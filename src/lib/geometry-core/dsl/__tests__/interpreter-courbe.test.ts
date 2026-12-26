@@ -7,6 +7,10 @@ import { parse } from '../parser';
 import { interpret } from '../interpreter';
 import { geoToNumber } from '../../compute/to-number';
 import { DslRuntimeError } from '../errors';
+import { marchingSquares } from '../../rendering/marching-squares';
+import { exportToSVG } from '../../rendering/export-svg';
+import { exportToTikZ } from '../../rendering/export-tikz';
+import { exportToTypst } from '../../rendering/export-typst';
 
 function run(script: string) {
 	const program = parse(script);
@@ -433,5 +437,123 @@ describe('inflections — find inflection points', () => {
 		if (pos) {
 			expect(geoToNumber(pos.x)).toBeCloseTo(0, 0);
 		}
+	});
+});
+
+// ─── V77 : conique dont un coefficient suit un curseur ───────────────
+
+describe('courbe — conique qui suit un curseur (V77)', () => {
+	const script = 'a = slider(0, 5, 2)\nc = courbe("x^2 + y^2 = a^2")';
+	const VIEW = { xMin: -6, xMax: 6, yMin: -6, yMax: 6 };
+
+	function curveOf(figure: ReturnType<typeof run>['figure'], id: string) {
+		const el = figure.getElementById(id);
+		if (!el || el.type !== 'quadraticCurve') throw new Error('c doit être une quadraticCurve');
+		return el;
+	}
+
+	it('slider(0, 5, 2) : min, max, valeur positionnels', () => {
+		const { figure, symbols } = run('a = slider(0, 5, 2)');
+		expect(figure.getScalarValue(symbols.get('a')!.figureId!)).toBe(2);
+	});
+
+	it('dessine le cercle de rayon a, et suit le curseur', () => {
+		const { figure, symbols } = run(script);
+		const cId = symbols.get('c')!.figureId!;
+		expect(curveOf(figure, cId).conic.type).toBe('circle');
+		expect(curveOf(figure, cId).conic.a).toBeCloseTo(2, 9);
+
+		figure.moveSlider(symbols.get('a')!.figureId!, 3);
+		figure.recompute();
+		expect(curveOf(figure, cId).conic.type).toBe('circle');
+		expect(curveOf(figure, cId).conic.a).toBeCloseTo(3, 9);
+	});
+
+	it('curseur à 0 : rien dessiné, sans erreur ; le cercle revient ensuite', () => {
+		const { figure, symbols } = run('a = slider(0, 5, 0)\nc = courbe("x^2 + y^2 = a^2")');
+		const cId = symbols.get('c')!.figureId!;
+		expect(curveOf(figure, cId).conic.type).toBe('degenerate');
+		expect(() => exportToSVG(figure, VIEW)).not.toThrow();
+		expect(() => exportToTikZ(figure, VIEW)).not.toThrow();
+		expect(() => exportToTypst(figure, VIEW)).not.toThrow();
+
+		figure.moveSlider(symbols.get('a')!.figureId!, 1);
+		figure.recompute();
+		expect(curveOf(figure, cId).conic.type).toBe('circle');
+		expect(curveOf(figure, cId).conic.a).toBeCloseTo(1, 9);
+	});
+});
+
+// ─── L59 : équation sans y (x² = 4) ───────────────────────────────────
+
+describe('courbe — équation sans y (L59)', () => {
+	const VIEW = { xMin: -5, xMax: 5, yMin: -5, yMax: 5 };
+
+	function implicitOf(script: string) {
+		const { figure, symbols } = run(script);
+		const el = figure.getElementById(symbols.get('c')!.figureId!);
+		if (!el || el.type !== 'implicitCurve') throw new Error('c doit être une implicitCurve');
+		return el;
+	}
+
+	it('x^2 = 4 : visible, les deux droites x = −2 et x = 2', () => {
+		const el = implicitOf('c = courbe("x^2 = 4")');
+		expect(el.visible).toBe(true);
+		const xs = marchingSquares(el.compiledFn, VIEW).flatMap((c) => c.points.map((p) => p.x));
+		expect(xs.length).toBeGreaterThan(0);
+		for (const x of xs) expect(Math.abs(Math.abs(x) - 2)).toBeLessThan(0.01);
+		expect(xs.some((x) => x < 0)).toBe(true);
+		expect(xs.some((x) => x > 0)).toBe(true);
+	});
+
+	it('x^2 - 1 sans « = » : erreur « y absente », pas de courbe implicite', () => {
+		expect(() => run('c = courbe("x^2 - 1")')).toThrow(/la variable y est absente/);
+	});
+
+	it('x^2 = -1 : courbe vide, sans erreur', () => {
+		const el = implicitOf('c = courbe("x^2 = -1")');
+		expect(marchingSquares(el.compiledFn, VIEW)).toEqual([]);
+	});
+});
+
+// PR C10b-2 (registre-reference, Q-C10b-4 (a)) : `extrema(f)` pose la même
+// question que le registre — même méthode de mathAST, même réponse
+describe('extrema — la méthode commune du registre (C10b-2)', () => {
+	function abscissas(script: string): number[] {
+		const { figure } = run(script);
+		return figure
+			.getAllElements()
+			.filter((e) => e.type === 'pointOnCurve')
+			.map((p) => {
+				const pos = figure.getPosition(p.id);
+				return pos ? geoToNumber(pos.x) : NaN;
+			})
+			.sort((a, b) => a - b);
+	}
+
+	it('x³ − 3x : exactement deux extremums, en −1 et 1', () => {
+		const xs = abscissas('f = courbe("y = x^3 - 3*x")\nE = extrema(f)');
+		expect(xs).toHaveLength(2);
+		expect(xs[0]).toBeCloseTo(-1, 8);
+		expect(xs[1]).toBeCloseTo(1, 8);
+	});
+
+	// ⚠️ Le DSL lit sin et cos en DEGRÉS : multiplier x² par 180/π y redonne sin(x²) en radians
+	it('sin(x²) sur ]-10 ; 10[ : les 65 extremums (l’étude en manque, le balayage les trouve)', () => {
+		expect(abscissas('f = courbe("y = sin(x^2*57.29577951308232)")\nE = extrema(f)')).toHaveLength(
+			65
+		);
+	});
+
+	it('cos(x²) + x : f’(x) = 0 non résolue, les extremums approchés quand même', () => {
+		const xs = abscissas('f = courbe("y = cos(x^2*57.29577951308232) + x")\nE = extrema(f)');
+		// Changements de sens de cos(x²) + x sur ]-10 ; 10[, comptés à part
+		let expected = 0;
+		const g = (x: number) => -2 * x * Math.sin(x * x) + 1;
+		for (let i = 1; i < 400_000; i++) {
+			const [a, b] = [-10 + ((i - 1) * 20) / 400_000, -10 + (i * 20) / 400_000];
+			if (g(a) * g(b) < 0) expected++;
+		}
+		expect(xs).toHaveLength(expected);
 	});
 });

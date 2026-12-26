@@ -22,8 +22,18 @@
 import type { MathNode, RelationNode } from '../types';
 import type { PeriodicSolutionFamily, Solution, SolveResult, SolveOptions } from './types';
 import { isSolverFailure } from './types';
+import { differencePeriodicFamily } from './periodic';
+import {
+	type FamilyCuts,
+	type FamilyOnDomain,
+	combineCuts,
+	cutsOfExpression,
+	familyOnCuts,
+	firstMembers
+} from './family-domain';
 import type { SolveStepRecorder } from './types';
 import { canonicalForm } from '../normal';
+import { nodesEqual } from '../normal/hash';
 import { equals, number } from '../factory';
 import { hasVariable } from '../eval/substitute';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
@@ -91,6 +101,12 @@ export function tryRationalDecomposition(
 
 	// Step 1 : canonicalize. May or may not produce a single fraction.
 	const canonical = canonicalForm(expr);
+	// Rien de gagné : la forme canonique n'est pas une fraction et c'est
+	// l'expression elle-même (`|1/x| − 2`, la fraction DANS une fonction).
+	// Résoudre « son numérateur » rappellerait `solve` sur la même équation,
+	// avec une garde de profondeur neuve à chaque appel : sans fin (V150,
+	// RangeError). On rend la main aux replis (valeur absolue).
+	if (canonical.type !== 'division' && nodesEqual(canonical, expr)) return null;
 
 	// Decide what the "numerator equation" is :
 	// - if canonical is a division, use its numerator ;
@@ -165,7 +181,54 @@ export function tryRationalDecomposition(
 		validSolutions.push(enriched);
 	}
 
+	// La famille du numérateur sur le domaine du quotient, quand les chemins
+	// ci-dessous ne la gardent pas entière : `tan x + 1/tan x = 2` (tan non
+	// définie partout, V145), `sin x / x` (kπ privé de 0 → k ∈ ℤ*, V149),
+	// `sin 2x / (sin x (x − π/2))`, dont toutes les solutions listées sont
+	// des pôles.
+	const onDomain = (): SolveResult | null => {
+		const candidate = numResult.periodicSolutions ?? numResult.droppedPeriodicSolutions;
+		if (candidate === undefined) return null;
+		const cut = quotientFamilyOnDomain(
+			candidate,
+			expr,
+			[numerator, ...denominatorsToCheck],
+			denominatorsToCheck,
+			variable,
+			solveFn
+		);
+		if (cut === null) return null;
+		return {
+			variable,
+			status: 'multiple',
+			solutions: cut.kind === 'whole' ? validSolutions : firstMembers(cut.family),
+			equationType: 'rational',
+			strategy: 'algebraic',
+			steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+			...(cut.kind === 'whole'
+				? { periodicSolutions: cut.family }
+				: { droppedPeriodicSolutions: candidate, restrictedSolutions: cut.family })
+		};
+	};
+
 	if (validSolutions.length === 0) {
+		const onQuotientDomain = onDomain();
+		if (onQuotientDomain !== null) return onQuotientDomain;
+		// Une famille dont la liste d'une période n'a que des pôles n'est pas
+		// sans solution : `sin x / (x(x − π))` a 2π, −π… La famille reste
+		// écartée, et l'affichage refuse au lieu de dire « pas de solution ».
+		const candidate = numResult.periodicSolutions ?? numResult.droppedPeriodicSolutions;
+		if (candidate !== undefined) {
+			return {
+				variable,
+				status: 'multiple',
+				solutions: [],
+				equationType: 'rational',
+				strategy: 'algebraic',
+				steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+				droppedPeriodicSolutions: candidate
+			};
+		}
 		return {
 			variable,
 			status: 'no-solution',
@@ -187,12 +250,45 @@ export function tryRationalDecomposition(
 	// 3π/2, 5π/2… Seulement quand numérateur et dénominateurs sont définis sur ℝ
 	// et qu'AUCUN membre n'annule un dénominateur : la liste ci-dessus est
 	// filtrée, une famille ne peut pas l'être membre à membre.
+	// Les points isolés de la famille (`(x − 1) cos x`, ADR 0047) sont filtrés
+	// comme la liste : un pôle n'en est pas un.
+	const numeratorFamily =
+		numResult.periodicSolutions === undefined
+			? undefined
+			: withoutExtraneousIsolated(numResult.periodicSolutions, (solution) =>
+					denominatorsToCheck.some((d) => annulsAt(d, variable, ensureApproximate(solution)))
+				);
+	const defined =
+		numeratorFamily !== undefined &&
+		definedEverywhere([numerator, ...denominatorsToCheck], variable);
 	const family =
-		numResult.periodicSolutions !== undefined &&
-		definedEverywhere([numerator, ...denominatorsToCheck], variable) &&
-		familyAvoidsDenominators(numResult.periodicSolutions, denominatorsToCheck, variable, solveFn)
-			? numResult.periodicSolutions
+		defined && familyAvoidsDenominators(numeratorFamily, denominatorsToCheck, variable, solveFn)
+			? numeratorFamily
 			: undefined;
+	// Des membres annulent un dénominateur : la famille privée des pôles, quand
+	// le reste est encore une famille (`sin 2x / sin x` : kπ/2 ∖ kπ → π/2 + kπ,
+	// V144). L'écriture du manuel, celle de la famille entière, ne vaut plus.
+	const reduced =
+		defined && family === undefined
+			? familyWithoutPoles(numeratorFamily, denominatorsToCheck, variable, solveFn)
+			: null;
+
+	if (family === undefined && reduced === null) {
+		const onQuotientDomain = onDomain();
+		if (onQuotientDomain !== null) return onQuotientDomain;
+	}
+
+	if (reduced !== null) {
+		return {
+			variable,
+			status: 'multiple',
+			solutions: validSolutions,
+			equationType: 'rational',
+			strategy: 'algebraic',
+			steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+			periodicSolutions: reduced
+		};
+	}
 
 	return {
 		variable,
@@ -203,6 +299,12 @@ export function tryRationalDecomposition(
 		steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
 		...(numResult.periodicSolutions !== undefined &&
 			family === undefined && { droppedPeriodicSolutions: numResult.periodicSolutions }),
+		// Famille déjà écartée par le numérateur (`cos x · √(sin x)`, domaine
+		// non lu) : elle suit, sinon la liste d'une période passait pour complète
+		...(numResult.periodicSolutions === undefined &&
+			numResult.droppedPeriodicSolutions !== undefined && {
+				droppedPeriodicSolutions: numResult.droppedPeriodicSolutions
+			}),
 		...(family !== undefined && {
 			periodicSolutions: family,
 			...(numResult.displayFamilies !== undefined && {
@@ -213,6 +315,108 @@ export function tryRationalDecomposition(
 			})
 		})
 	};
+}
+
+/** La famille sans ceux de ses points isolés qui sont rejetés (`extraneous`). */
+function withoutExtraneousIsolated(
+	family: PeriodicSolutionFamily,
+	extraneous: (solution: Solution) => boolean
+): PeriodicSolutionFamily {
+	if (family.isolatedSolutions === undefined) return family;
+	const kept = family.isolatedSolutions.filter((solution) => !extraneous(solution));
+	if (kept.length === family.isolatedSolutions.length) return family;
+	return {
+		baseSolutions: family.baseSolutions,
+		period: family.period,
+		periodNumeric: family.periodNumeric,
+		...(kept.length > 0 ? { isolatedSolutions: kept } : {})
+	};
+}
+
+/**
+ * La famille privée des zéros de chaque dénominateur, calculée par la brique
+ * (`differencePeriodicFamily`) — `null` si un dénominateur ne se résout pas
+ * ou si le reste ne s'écrit pas en famille (`sin x / x` : kπ privé de 0).
+ */
+function familyWithoutPoles(
+	family: PeriodicSolutionFamily,
+	denominators: readonly MathNode[],
+	variable: string,
+	solveFn: (eq: RelationNode, options?: SolveOptions) => SolveResult
+): PeriodicSolutionFamily | null {
+	let rest: PeriodicSolutionFamily | null = family;
+	for (const denominator of denominators) {
+		if (rest === null) return null;
+		let poles: SolveResult;
+		try {
+			poles = solveFn(equals(denominator, number('0')), { variable, verbosity: 'result' });
+		} catch {
+			return null;
+		}
+		if (isSolverFailure(poles) || poles.status === 'infinite') return null;
+		if (poles.periodicSolutions === undefined && poles.droppedPeriodicSolutions !== undefined) {
+			return null;
+		}
+		rest =
+			poles.periodicSolutions === undefined
+				? differencePeriodicFamily(rest, undefined, poles.solutions)
+				: differencePeriodicFamily(rest, poles.periodicSolutions, []);
+	}
+	return rest;
+}
+
+/**
+ * La famille sur le domaine du quotient : coupes du domaine de l'expression
+ * (à défaut, de chacun de ses morceaux : numérateur, dénominateurs), et zéros
+ * de chaque dénominateur retirés. `null` si un domaine ne se lit pas, si un
+ * dénominateur ne se résout pas, ou si la famille coupée ne s'écrit pas.
+ *
+ * Un dénominateur dont la famille de zéros est elle-même écartée
+ * (`√x sin x` : kπ, k ∈ ℕ) retire la famille entière : les membres retirés
+ * en trop sont hors de son domaine, donc déjà coupés.
+ */
+function quotientFamilyOnDomain(
+	family: PeriodicSolutionFamily,
+	whole: MathNode,
+	parts: readonly MathNode[],
+	denominators: readonly MathNode[],
+	variable: string,
+	solveFn: (eq: RelationNode, options?: SolveOptions) => SolveResult
+): FamilyOnDomain | null {
+	const cuts: FamilyCuts[] = [];
+	const wholeCuts = cutsOfExpression(whole, variable);
+	if (wholeCuts !== null) cuts.push(wholeCuts);
+	for (const part of parts) {
+		const partCuts = cutsOfExpression(part, variable);
+		if (partCuts === null) return null;
+		cuts.push(partCuts);
+	}
+	for (const denominator of denominators) {
+		let poles: SolveResult;
+		try {
+			poles = solveFn(equals(denominator, number('0')), { variable, verbosity: 'result' });
+		} catch {
+			return null;
+		}
+		if (isSolverFailure(poles) || poles.status === 'infinite') return null;
+		const polesFamily = poles.periodicSolutions ?? poles.droppedPeriodicSolutions;
+		cuts.push(
+			polesFamily === undefined
+				? { lower: null, removedFamilies: [], removedPoints: poles.solutions }
+				: {
+						lower: null,
+						removedFamilies: [
+							{
+								baseSolutions: polesFamily.baseSolutions,
+								period: polesFamily.period,
+								periodNumeric: polesFamily.periodNumeric
+							}
+						],
+						removedPoints: [...(polesFamily.isolatedSolutions ?? []), ...poles.solutions]
+					}
+		);
+	}
+	return familyOnCuts(family, combineCuts(cuts));
 }
 
 // =============================================================================

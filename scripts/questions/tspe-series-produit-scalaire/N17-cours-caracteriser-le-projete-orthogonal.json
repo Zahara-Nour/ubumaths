@@ -1,0 +1,180 @@
+{
+	"id": "d25dadc4-1348-4563-8d9b-89e332ba7513",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-561"
+	},
+	"title": "Cours : caractériser le projeté orthogonal et la distance à un plan",
+	"description": "Choix : caractériser le projeté orthogonal sur une droite, sur un plan, et la distance d'un point à un plan (pièges : colinéaire au directeur, un seul vecteur du plan, MA quelconque)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$d$ est la droite passant par $A$ de vecteur directeur $\\vec{u}$. Le point $H$ est le projeté orthogonal du point $M$ sur $d$ si et seulement si…\n\n```choix\n- $H\\in d$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$.\n- $H\\in d$ et $\\overrightarrow{MH}$ est colinéaire à $\\vec{u}$.\n- $\\overrightarrow{MH}\\cdot\\vec{u}=0$.\n- $H\\in d$ et $\\overrightarrow{AH}\\cdot\\vec{u}=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut les **deux** conditions : $H$ est sur $d$, et $\\overrightarrow{MH}$ est orthogonal à $d$.",
+					"Seule, $\\overrightarrow{MH}\\cdot\\vec{u}=0$ décrit tout un plan de points $H$. Et $\\overrightarrow{MH}$ colinéaire à $\\vec{u}$ dirait que $(MH)$ est **parallèle** à $d$, pas orthogonale."
+				]
+			},
+			"hint": "Le projeté appartient à la droite (au plan), et le vecteur qui y mène depuis $M$ lui est orthogonal."
+		},
+		{
+			"statement": "$\\mathcal{P}$ est le plan passant par $A$ de vecteur normal $\\vec{n}$. Le point $H$ est le projeté orthogonal du point $M$ sur $\\mathcal{P}$ si et seulement si…\n\n```choix\n- $H\\in\\mathcal{P}$ et $\\overrightarrow{MH}$ est colinéaire à $\\vec{n}$.\n- $H\\in\\mathcal{P}$ et $\\overrightarrow{MH}$ est orthogonal à un vecteur non nul de $\\mathcal{P}$.\n- $H\\in\\mathcal{P}$ et $\\overrightarrow{MH}\\cdot\\vec{n}=0$.\n- $\\overrightarrow{MH}$ est colinéaire à $\\vec{n}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MH}$ doit être **normal** au plan, c'est-à-dire colinéaire à $\\vec{n}$, et $H$ doit être dans le plan.",
+					"Orthogonal à un seul vecteur du plan ne suffit pas (il en faut deux non colinéaires) ; $\\overrightarrow{MH}\\cdot\\vec{n}=0$ dirait au contraire que $(MH)$ est parallèle au plan."
+				]
+			},
+			"hint": "Le projeté appartient à la droite (au plan), et le vecteur qui y mène depuis $M$ lui est orthogonal."
+		},
+		{
+			"statement": "$H$ est le projeté orthogonal du point $M$ sur le plan $\\mathcal{P}$. La distance du point $M$ au plan $\\mathcal{P}$ est…\n\n```choix\n- la longueur $MH$.\n- la longueur $MA$, pour n'importe quel point $A$ de $\\mathcal{P}$.\n- la plus grande des longueurs $MA$, pour $A$ dans $\\mathcal{P}$.\n- le carré $MH^2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$H$ est le point de $\\mathcal{P}$ le plus proche de $M$ : pour tout $A$ de $\\mathcal{P}$, $MA^2=MH^2+HA^2\\geqslant MH^2$.",
+					"La distance de $M$ à $\\mathcal{P}$ est donc la **plus petite** des longueurs $MA$ : c'est $MH$. Un point $A$ quelconque du plan donne une longueur trop grande, sauf si $A=H$."
+				]
+			},
+			"hint": "Le projeté appartient à la droite (au plan), et le vecteur qui y mène depuis $M$ lui est orthogonal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "H ∈ d et MH·u = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : MH colinéaire à u",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans H ∈ d",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AH·u = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "MH colinéaire à n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul vecteur du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MH·n = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans H ∈ P",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "MH",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : MA quelconque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la plus grande",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MH²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

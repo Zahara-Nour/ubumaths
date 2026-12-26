@@ -35,7 +35,7 @@ const near = (...objects: string[]) => ({ objects, radius: 0.2 });
 
 /** La position calculée du point construit `name`, en nombres. */
 function positionOf(atelier: Atelier, name: string): [number, number] | null {
-	const outcome = constructionOf(atelier, name);
+	const outcome = constructionOf(atelier.memory, name);
 	if (!outcome.ok || outcome.built.shape !== 'point') return null;
 	const { at } = outcome.built;
 	return [geoToNumber(at.x), geoToNumber(at.y)];
@@ -392,7 +392,7 @@ describe('Revue de la PR 3', () => {
 
 		expect(written()).toEqual([]);
 		expect(toolbox.notice).toBe(
-			'L’intersection d’une fonction et d’un cercle n’est pas encore dans l’atelier.'
+			'L’intersection d’une fonction et d’un cercle ne se calcule pas encore.'
 		);
 	});
 

@@ -1,0 +1,16 @@
+{
+	"migration": "supabase/migrations/20261129142450_questions_idees_2de_statistiques_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7c28efae-186e-4248-931a-8ed79b5776a5",
+			"title": "Vocabulaire statistique : population, caractère",
+			"fichier": "n1-vocabulaire-statistique.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": []
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

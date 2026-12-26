@@ -1,0 +1,19 @@
+{
+	"title": "Connexions stables à un réseau",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-509",
+		"TSPE-526",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "25-MATJ1AN1",
+	"notes": ["B.2 : « égale aux nombres de connexions » corrigé en « égale au nombre »."]
+}

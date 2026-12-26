@@ -10,8 +10,8 @@
  * - La mémoire est UNIQUE (Q165) : `srs_card_stats` (élève, `template`, modèle),
  *   par le même pipeline FSRS que le Programme (`applyFsrsReview`). Une question
  *   aussi présente dans le Programme y voit donc son échéance avancer.
- * - Auto-évaluation (boutons FSRS) : un seul résultat par jour et par question,
- *   le meilleur (ADR 0016, `bestOfDay`).
+ * - Chaque réponse replanifie la question, même plusieurs fois le même jour
+ *   (ADR 0060).
  * - Trace `skill_attempts` identique à celle du Programme (Q169 a,
  *   `recordSrsReviewAttempt`), questions de cours comprises — Q113 ne porte que
  *   sur l'entrée dans le paquet Programme.
@@ -19,6 +19,8 @@
  *   L6 : une question de cours n'y entre jamais).
  * - Coup de pouce ouvert (`withHelp`, idée 5 du chantier `idees-format`) :
  *   « Réussi » devient « Difficile » (`helpedGrade`), trace « avec indice ».
+ * - Répondu en QCM (`answeredAsChoice`, chantier `revision-qcm`) : de même,
+ *   « Difficile », trace « répondu en QCM ».
  */
 
 import { error } from '@sveltejs/kit';
@@ -56,9 +58,9 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	}
 
 	const { chapterId } = paramsValidation.data;
-	const { templateId, timeSpent, withHelp } = bodyValidation.data;
-	// Coup de pouce ouvert : demi-réussite (« Difficile »), jamais une note plus haute
-	const grade = helpedGrade(bodyValidation.data.grade, withHelp);
+	const { templateId, timeSpent, withHelp, answeredAsChoice } = bodyValidation.data;
+	// Coup de pouce ouvert ou QCM : demi-réussite (« Difficile »), jamais une note plus haute
+	const grade = helpedGrade(bodyValidation.data.grade, withHelp || answeredAsChoice);
 	const supabase = locals.supabase;
 	const now = new Date();
 
@@ -85,28 +87,25 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			templateId,
 			grade,
 			timeSpent,
-			{ bestOfDay: { now }, verifyWrite: true }
+			{ verifyWrite: true }
 		);
 	} catch (err) {
 		logger.error('[srs/chapters/submit] Mémoire non mise à jour :', err);
 		throw error(500, 'Impossible d’enregistrer la révision');
 	}
 
-	// Toutes les réponses laissent une trace, même celles que `bestOfDay` n'a pas
-	// retenues pour la planification (ADR 0016)
 	const attemptRecorded = await recordSrsReviewAttempt(
 		supabase,
 		user.id,
 		templateId,
 		grade,
-		withHelp
+		withHelp,
+		answeredAsChoice
 	);
 
 	return Response.json({
 		success: true,
 		attemptRecorded,
-		// `false` : la journée avait déjà un résultat au moins aussi bon (ADR 0016)
-		recorded: updated !== null,
 		stats: updated
 			? {
 					state: updated.state,

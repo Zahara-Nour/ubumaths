@@ -1,0 +1,85 @@
+{
+	"id": "dea3d422-1396-49ff-a7a6-f772188dc19f",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Méthode : construire un triangle d'un côté et deux angles",
+	"description": "Étapes à ranger : [AB], angle en A, angle en B, C au point commun (mesures tirées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{a}}\\,\\text{cm}$, $\\widehat{BAC}={{x}}^\\circ$ et $\\widehat{ABC}={{y}}^\\circ$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer le segment $[AB]$ de ${{a}}\\,\\text{cm}$\n- Au rapporteur, tracer en $A$ une demi-droite qui fait ${{x}}^\\circ$ avec $[AB]$\n- Au rapporteur, tracer en $B$ une demi-droite qui fait ${{y}}^\\circ$ avec $[BA]$\n- Placer $C$ au point commun des deux demi-droites\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "x",
+					"expression": "30..60"
+				},
+				{
+					"name": "y",
+					"expression": "40..70"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On trace d'abord le côté connu : les angles se construisent à ses deux bouts.",
+					"$C$ est sur les deux demi-droites, donc à leur $\\textcolor{{{color:primary.0}}}{\\text{point commun}}$."
+				]
+			},
+			"hint": "Les angles donnés ont leur sommet en $A$ et en $B$ : que faut-il tracer avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

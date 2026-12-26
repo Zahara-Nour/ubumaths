@@ -167,7 +167,7 @@
 				"answers": ["z*3*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -261,7 +261,7 @@
 				"answers": ["z*3*z"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "products", "form"]
 				}
 			},
 			{
@@ -288,7 +288,7 @@
 				"answers": ["z*z*3"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "products", "form"]
 				}
 			},
 			{

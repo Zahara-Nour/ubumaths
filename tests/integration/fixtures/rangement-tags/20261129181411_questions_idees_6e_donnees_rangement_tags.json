@@ -1,0 +1,45 @@
+{
+	"migration": "supabase/migrations/20261129181411_questions_idees_6e_donnees_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "04cccd58-2b24-4525-acf7-fdd48af4b9a7",
+			"title": "Lire un emploi du temps",
+			"fichier": "idees-6e-donnees-neufs/lire-un-emploi-du-temps.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["CM2-107"]
+		}
+	],
+	"niveaux": [
+		{
+			"id": "4e196673-02f1-43e1-b895-394185bad8d2",
+			"title": "Lis la courbe (heure par heure, kg, km)",
+			"fichier": "idees-6e-donnees-publies/4e196673.json",
+			"avant": ["CM2"],
+			"apres": ["CM2", "6"]
+		},
+		{
+			"id": "9d601156-86e1-4b56-ac11-f6cbf96182b4",
+			"title": "Lis le diagramme en barres (axe de 100, 200 ou 500)",
+			"fichier": "idees-6e-donnees-publies/9d601156.json",
+			"avant": ["CM2"],
+			"apres": ["CM2", "6"]
+		},
+		{
+			"id": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+			"title": "Lis un tableau (grands nombres, décimaux, double entrée)",
+			"fichier": "idees-6e-donnees-publies/c382e240.json",
+			"avant": ["CM2"],
+			"apres": ["CM2", "6"]
+		},
+		{
+			"id": "d8a1484c-3a3c-46ca-8396-5aaacd8c261f",
+			"title": "Lis le diagramme circulaire",
+			"fichier": "idees-6e-donnees-publies/d8a1484c.json",
+			"avant": ["CM2"],
+			"apres": ["CM2", "6"]
+		}
+	],
+	"tags": []
+}

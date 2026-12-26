@@ -100,11 +100,11 @@ describe('GraphSVG — épingler une étiquette au clic', () => {
 		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
 		const svg = container.querySelector('svg');
 
-		// Le terme de rang 3 vaut -0.375, soit -3/8.
+		// Le terme de rang 3 vaut -0,375, soit -3/8.
 		await clickAt(svg!, (WIDTH * (3 - -1)) / 7, (HEIGHT * (4 - -0.375)) / 8);
 
 		expect(grapheurStore.pinnedLabels).toHaveLength(1);
-		expect(container.textContent).toContain('0.375');
+		expect(container.textContent).toContain('0,375');
 
 		// Une seule boîte sur le point : celle du clic. Deux superposées et
 		// c'est l'exacte du survol qu'on lit, par-dessus la décimale.

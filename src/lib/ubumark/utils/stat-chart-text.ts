@@ -33,11 +33,15 @@ export type IndicatorRowId =
 interface StatText {
 	kind: {
 		barres: string;
+		/** Barres empilées (outil 114) */
+		stacked: string;
 		circulaire: string;
 		histogramme: string;
 		'frequences-cumulees': string;
 		'tableau-croise': string;
 	};
+	/** Circulaire en `forme: demi-disque` (outil 88) */
+	halfPie: string;
 	/** Titres d'axe par défaut */
 	axis: { count: string; relative: string; cumulative: string };
 	/** Barre à construire (`placer:`), dans la description accessible : son effectif est tu */
@@ -94,6 +98,28 @@ interface StatText {
 		exponential: (lambda: string) => string;
 		/** N(μ ; σ²) (2026-10-09) */
 		normal: (mu: string, variance: string) => string;
+		/** Lois post-bac (L1b) : P(λ), T(ν), χ²(ν) */
+		poisson: (lambda: string) => string;
+		student: (nu: string) => string;
+		chiSquared: (nu: string) => string;
+		/** Lois à densité à deux paramètres (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) */
+		fisher: (d1: string, d2: string) => string;
+		gamma: (k: string, lambda: string) => string;
+		beta: (a: string, b: string) => string;
+		/** H(N ; K ; n) (L4b-H) */
+		hypergeometric: (population: number, successes: number, draws: number) => string;
+		/** « X = 0 à coup sûr » : une seule valeur possible (L4b-H) */
+		certain: (variable: string, value: number) => string;
+		/** « Γ(1 ; 3), c’est-à-dire E(3) » (L4b) */
+		alias: (name: string, alias: string) => string;
+		/**
+		 * « E(T) n’existe pas pour ν ⩽ 1 » : `moment` déjà écrit (`E(T)`) ;
+		 * `parameter` : ν par défaut, d₂ pour Fisher (L4b)
+		 */
+		noMoment: (moment: string, bound: string, parameter?: string) => string;
+		/** Sous la courbe du khi-deux pour ν < 2 : elle part de l'infini */
+		curveCut: string;
+
 		/** Après « P(X = 3) = 0 » */
 		pointZero: (variable: string) => string;
 		/** Axe vertical et description de la courbe */
@@ -102,6 +128,9 @@ interface StatText {
 		shadedArea: (event: string) => string;
 		/** Fonction de répartition */
 		cdfUniform: (formula: string, interval: string) => string;
+		/** Son dessin (L1f) : titre et axe vertical */
+		cdfChart: string;
+		cdfAxis: string;
 		cdfExponential: (exponent: string) => string;
 		/** Lecture d'un exposant : « e puissance −1 » */
 		power: string;
@@ -171,11 +200,13 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 	fr: {
 		kind: {
 			barres: 'Diagramme en barres',
+			stacked: 'Diagramme en barres empilées',
 			circulaire: 'Diagramme circulaire',
 			histogramme: 'Histogramme',
 			'frequences-cumulees': 'Polygone des fréquences cumulées',
 			'tableau-croise': 'Tableau croisé'
 		},
+		halfPie: 'Diagramme semi-circulaire',
 		axis: {
 			count: 'Effectif',
 			relative: 'Fréquence (%)',
@@ -240,6 +271,18 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			uniformDensity: (interval) => `loi uniforme sur ${interval}`,
 			exponential: (lambda) => `E(${lambda})`,
 			normal: (mu, variance) => `N(${mu} ; ${variance})`,
+			poisson: (lambda) => `P(${lambda})`,
+			student: (nu) => `T(${nu})`,
+			chiSquared: (nu) => `χ²(${nu})`,
+			fisher: (d1, d2) => `F(${d1} ; ${d2})`,
+			gamma: (k, lambda) => `Γ(${k} ; ${lambda})`,
+			beta: (a, b) => `Bêta(${a} ; ${b})`,
+			hypergeometric: (N, K, n) => `H(${N} ; ${K} ; ${n})`,
+			certain: (variable, value) => `${variable} = ${value} à coup sûr`,
+			alias: (name, alias) => `${name}, c’est-à-dire ${alias}`,
+			noMoment: (moment, bound, parameter = 'ν') =>
+				`${moment} n’existe pas pour ${parameter} ⩽ ${bound}`,
+			curveCut: 'la courbe monte au-delà du cadre',
 			pointZero: (variable) => `loi à densité : P(${variable} = x) = 0`,
 			density: 'Densité',
 			densityCurve: 'Courbe de densité',
@@ -247,6 +290,8 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			cdfUniform: (formula, interval) =>
 				`F(x) = ${formula} pour x ∈ ${interval} ; 0 avant, 1 après`,
 			cdfExponential: (exponent) => `F(x) = 1 − e^(${exponent}) pour x ⩾ 0`,
+			cdfChart: 'Fonction de répartition',
+			cdfAxis: 'F(x)',
 			power: 'puissance'
 		},
 		simulation: {
@@ -292,12 +337,14 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 	en: {
 		kind: {
 			barres: 'Bar chart',
+			stacked: 'Stacked bar chart',
 			circulaire: 'Pie chart',
 			histogramme: 'Histogram',
 			// Q122 : le polygone trace des FRÉQUENCES, pas des effectifs cumulés (revue)
 			'frequences-cumulees': 'Cumulative relative frequency polygon',
 			'tableau-croise': 'Two-way table'
 		},
+		halfPie: 'Semicircular chart',
 		axis: {
 			count: 'Frequency',
 			relative: 'Relative frequency (%)',
@@ -363,12 +410,26 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			uniformDensity: (interval) => `uniform distribution on ${interval}`,
 			exponential: (lambda) => `Exp(${lambda})`,
 			normal: (mu, variance) => `N(${mu}, ${variance})`,
+			poisson: (lambda) => `Pois(${lambda})`,
+			student: (nu) => `t(${nu})`,
+			chiSquared: (nu) => `χ²(${nu})`,
+			fisher: (d1, d2) => `F(${d1}, ${d2})`,
+			gamma: (k, lambda) => `Gamma(${k}, ${lambda})`,
+			beta: (a, b) => `Beta(${a}, ${b})`,
+			hypergeometric: (N, K, n) => `Hypergeometric(${N}, ${K}, ${n})`,
+			certain: (variable, value) => `${variable} = ${value} for certain`,
+			alias: (name, alias) => `${name}, i.e. ${alias}`,
+			noMoment: (moment, bound, parameter = 'ν') =>
+				`${moment} does not exist for ${parameter} ⩽ ${bound}`,
+			curveCut: 'the curve rises above the frame',
 			pointZero: (variable) => `continuous distribution: P(${variable} = x) = 0`,
 			density: 'Density',
 			densityCurve: 'Density curve',
 			shadedArea: (event) => `shaded area: ${event}`,
 			cdfUniform: (formula, interval) => `F(x) = ${formula} for x ∈ ${interval}; 0 before, 1 after`,
 			cdfExponential: (exponent) => `F(x) = 1 − e^(${exponent}) for x ⩾ 0`,
+			cdfChart: 'Cumulative distribution function',
+			cdfAxis: 'F(x)',
 			power: 'to the power'
 		},
 		simulation: {

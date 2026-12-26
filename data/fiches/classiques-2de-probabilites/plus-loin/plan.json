@@ -1,0 +1,57 @@
+{
+  "fiche": "Probabilités conditionnelles · Pour aller plus loin",
+  "fiche_en": "Conditional probability · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la 1re",
+      "position": 1,
+      "en": "Towards Year 12"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Deux tests valent-ils mieux qu'un ?",
+      "en_title": "Are two tests better than one?",
+      "category": "recherche",
+      "noeuds": [
+        "independance",
+        "inversion",
+        "tableaux"
+      ],
+      "themes": [
+        "Probabilités conditionnelles"
+      ],
+      "points": [
+        "1SPE-336",
+        "1SPE-341",
+        "1SPE-424"
+      ],
+      "explique": "l'indépendance de deux évènements, définie avec un exemple, puis des erreurs de tests indépendantes"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "Le filtre antispam",
+      "en_title": "The spam filter",
+      "category": "recherche",
+      "noeuds": [
+        "inversion",
+        "tableaux",
+        "independance"
+      ],
+      "themes": [
+        "Probabilités conditionnelles"
+      ],
+      "note": "Formule de Bayes répétée, écrite avec des cotes (filtre bayésien naïf) : au programme d'aucune classe de lycée sous cette forme. L'énoncé définit la cote, donne la règle de mise à jour avec un exemple et la fait démontrer ; le reste se fait avec les probabilités conditionnelles de 2de."
+    }
+  ]
+}

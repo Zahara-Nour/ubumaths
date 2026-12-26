@@ -207,7 +207,8 @@ async function correctedCells(page: Page): Promise<string[]> {
 
 /**
  * La bordure d'une case juste et d'une case fausse du tableau corrigé, et les jetons que la feuille de
- * style de `SignCellPicker` leur donne (`--color-success`, `--color-destructive`), en un seul passage
+ * style de `SignCellPicker` leur donne (`--color-answer-correct`, `--color-answer-incorrect`, palette
+ * commune des réponses depuis a0153c4fed), en un seul passage
  * dans la page ; les jetons sont lus par une sonde (`color: var(--…)`) pour avoir la même forme calculée
  */
 async function couleursDesCases(
@@ -229,8 +230,8 @@ async function couleursDesCases(
 		return {
 			juste: bordure('juste'),
 			fausse: bordure('fausse'),
-			success: jeton('--color-success'),
-			destructive: jeton('--color-destructive')
+			success: jeton('--color-answer-correct'),
+			destructive: jeton('--color-answer-incorrect')
 		};
 	});
 }
@@ -368,10 +369,10 @@ test('#2287 — au doigt : le menu s’ouvre sous la case (+ / − ; 0 / ‖ / r
 			theme === 'dark'
 		);
 		const couleurs = await couleursDesCases(page);
-		expect(couleurs.juste, `bordure d'une case juste (${theme}) = --color-success`).toBe(
+		expect(couleurs.juste, `bordure d'une case juste (${theme}) = --color-answer-correct`).toBe(
 			couleurs.success
 		);
-		expect(couleurs.fausse, `bordure d'une case fausse (${theme}) = --color-destructive`).toBe(
+		expect(couleurs.fausse, `bordure d'une case fausse (${theme}) = --color-answer-incorrect`).toBe(
 			couleurs.destructive
 		);
 		expect(couleurs.juste, `juste ≠ fausse (${theme})`).not.toBe(couleurs.fausse);

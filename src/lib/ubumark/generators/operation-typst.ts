@@ -7,10 +7,13 @@
  *
  * Sur papier, l'élève écrit ses retenues où il veut : les cases de retenue
  * à remplir ne sont pas dessinées, les cases du résultat sont des carreaux
- * vides. En mode résolu (`cases: aucune`), tout est écrit. Multiplication :
+ * vides. En mode résolu (`cases: aucune`), tout est écrit ; `cases: termes` : les
+ * nombres seuls (bien ou mal alignés), résultat en carreaux vides. Multiplication :
  * produits partiels entre les deux traits, + devant le dernier. Division :
  * potence (trait vertical, trait sous le diviseur), depuis la scène de
- * `buildDivisionScene` ; à remplir, la zone des étapes est quadrillée.
+ * `buildDivisionScene` ; à remplir, la zone des étapes est quadrillée. Nombres à
+ * placer (`placer: oui`, outil 119, Q5) : on ne décale pas une ligne sur papier, le
+ * calcul est écrit en ligne au-dessus d'un quadrillage vide de la même taille.
  *
  * Seuls des chiffres entrent dans le Typst : rien n'y est lu comme du
  * balisage. Un bloc en erreur devient le cadre neutre « Opération
@@ -22,7 +25,12 @@
 
 import { buildOperationScene, type OperationMark } from '../utils/operation-scene';
 import { buildDivisionScene, type DivisionCell } from '../utils/operation-division-scene';
-import { OPERATION_UNAVAILABLE, type OperationNode, type OperationSpec } from '../types/operation';
+import {
+	OPERATION_UNAVAILABLE,
+	type OperationNode,
+	type OperationSpec,
+	type OperationTerm
+} from '../types/operation';
 
 // ============================================================================
 // CONSTANTES
@@ -124,10 +132,33 @@ function divisionTypst(spec: OperationSpec): string {
 	return table(split + right, lines, cells);
 }
 
+/** Espace fine insécable des milliers */
+const THIN_SPACE = '\u202F';
+
+/** `1245` → `1 245`, `12,5` → `12,5` (chiffres, virgule et espaces seulement) */
+function frenchTerm(term: OperationTerm): string {
+	const integer =
+		term.integer.length < 4 ? term.integer : term.integer.replace(/\B(?=(\d{3})+$)/g, THIN_SPACE);
+	return term.decimal === '' ? integer : `${integer},${term.decimal}`;
+}
+
+/** Placer (Q5) : « Pose et calcule : 1 245 + 87 », puis le quadrillage vide de l'opération */
+function placerTypst(spec: OperationSpec): string {
+	const scene = buildOperationScene(spec);
+	const sign = ` ${SIGN[scene.operator]} `;
+	const calcul = spec.terms.map(frenchTerm).join(sign);
+	const width = scene.columns + 1;
+	// Retenues, une rangée par terme, le résultat
+	const rows = 1 + scene.terms.length + 1;
+	const grid = table(width, [], Array<string>(width * rows).fill('[]'));
+	return `#align(center)[Pose et calcule : ${calcul}]\n${grid}`;
+}
+
 /** Typst d'un bloc ```operation */
 export function generateOperationTypst(node: OperationNode): string {
 	if (node.errors.length > 0 || node.spec === null) return UNAVAILABLE_TYPST;
 	if (node.spec.operator === '÷') return divisionTypst(node.spec);
+	if (node.spec.placer && node.spec.cells === 'résultat') return placerTypst(node.spec);
 	const scene = buildOperationScene(node.spec);
 
 	const cells: string[] = [];

@@ -392,8 +392,10 @@ test('#1385 — « Simuler avec probabilités M » : simuler L M 100, lettres s�
 	await chooseSetting(page, 'Écriture mathématique');
 	await cardAction(page, 'L', 'Avec une autre liste');
 	await page.getByRole('menuitem', { name: /Simuler avec probabilités M/ }).click();
-	const value = await mathValue(mathConsole(page));
-	expect(value.replace(/\s+/g, '')).toBe('\\text{simuler}\\,L\\,M\\,100');
+	// La console se remplit après la fermeture du menu : lue jusqu'à ce qu'elle le soit
+	await expect
+		.poll(async () => (await mathValue(mathConsole(page))).replace(/\s+/g, ''))
+		.toBe('\\text{simuler}\\,L\\,M\\,100');
 });
 
 /** Le bouton ☰ et le bouton du clavier virtuel d'un champ MathLive sont-ils affichés ? */
@@ -566,6 +568,10 @@ test('#1811 — réglage « Simplifications qui changent le domaine »', async (
 		'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »)'
 	);
 	expectLatex(await calc(page, 'x/x avec x ≠ 0'), '1');
+	// Étape H de registre-reference : « avec » sans suite était lu comme les lettres a, v, e, c
+	const missing = await calc(page, '.simplifier x/x avec');
+	expect(missing.refused).toBe(true);
+	expect(missing.text).toContain('Il manque ce qui suit « avec ».');
 
 	await chooseSetting(page, 'Simplifier en disant la condition');
 	const simplified = await calc(page, 'x/x');
@@ -696,5 +702,19 @@ test(
 		await page.goto('/grapheur');
 		await showCards(page, { afterLoad: true });
 		await expect(consoleButton(page)).toHaveAttribute('aria-expanded', 'false');
+	}
+);
+
+test(
+	'V353 — des milliers tapés dans le champ mathématique, sous une fraction aussi',
+	{ tag: ['@clavier-mathlive', '@bureau'] },
+	async ({ page }) => {
+		await chooseSetting(page, 'Écriture mathématique');
+		const sum = await calcMath(page, '123 450+1');
+		await expect(sum.locator('.reponse .math')).toHaveAttribute('data-latex', /123\\,451/);
+		// MathLive ne met en fraction que le dernier groupe, `000`
+		const quotient = await calcMath(page, '1 000 000/4');
+		await expect(quotient.locator('.reponse .math')).toHaveAttribute('data-latex', /250\\,000/);
+		await page.screenshot({ path: test.info().outputPath('champ.png'), fullPage: false });
 	}
 );

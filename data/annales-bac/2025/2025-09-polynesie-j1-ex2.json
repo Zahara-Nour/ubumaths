@@ -1,0 +1,32 @@
+{
+	"title": "Population d'une réserve : deux équations différentielles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle",
+		"derivation",
+		"limites-fonctions",
+		"convexite"
+	],
+	"points": [
+		"TSPE-607",
+		"TSPE-473",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-416",
+		"TSPE-595",
+		"TSPE-420",
+		"TCOMP-255",
+		"TCOMP-250",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Tableau des effectifs mis en colonnes (une année par ligne) pour tenir sur un téléphone.",
+		"Partie B : l'équation différentielle n'est pas nommée dans la source, alors que la question 1 parle de (E_2) ; le nom (E_2) est ajouté à côté de l'équation.",
+		"B.1 : le sujet écrit « pour tout x ∈ ℝ » alors que f est définie sur [0 ; +∞[ ; gardé tel quel.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

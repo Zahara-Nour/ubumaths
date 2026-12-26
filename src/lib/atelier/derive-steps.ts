@@ -27,6 +27,7 @@ import {
 } from '#lib/mathAST/cli/core/variable-argument.ts';
 import { astOf } from './parse';
 import { summaryOf } from './steps-summary';
+import { renderedStepShown, stepWithTrees, unitsShown, type AngleWriting } from './steps-angles';
 
 // =============================================================================
 // Types
@@ -68,11 +69,15 @@ export interface DerivedSteps {
  *   Sans elle : `x`, comme `.diff` — aucune devinette (décision de David,
  *   2026-10-06) : `.dériver t^3` répond `0`, et la ligne indique comment
  *   choisir t (`variableHintOf`, côté `calcul.ts`).
+ * @param angles - L'écriture des angles tapés en degrés (`typedAngleWriting`) :
+ *   l'expression arrive en radians, les étapes s'écrivent `cos(20°)` comme la
+ *   réponse du registre, de bout en bout
  */
 export function deriveSteps(
 	expression: string,
 	name?: string,
-	variable?: string
+	variable?: string,
+	angles?: AngleWriting
 ): DerivedSteps | null {
 	try {
 		const parsed = astOf(expression, 'text');
@@ -105,7 +110,10 @@ export function deriveSteps(
 		if (result.steps.length === 0) return null;
 
 		const renderer = new PedagogicalDifferentiationRenderer();
-		const restored = result.steps.map((step) => restoreStep(step, indexed.restore));
+		const write = angles ?? ((tree: MathNode) => tree);
+		const restored = result.steps.map((step) =>
+			stepWithTrees(restoreStep(step, indexed.restore), write)
+		);
 		const steps = renderer.renderAll(restored, { schoolLevel: 'lycee', verbosity: 'detailed' });
 		if (steps.length === 0) return null;
 
@@ -113,11 +121,13 @@ export function deriveSteps(
 		// la dérivée brute (`3 \cdot 3x^2`, retour de David), c'est une étape de
 		// plus — la réponse ne tombe pas du ciel. Étape partagée avec les
 		// corrections de questions (`pedagogical-differentiation/tidy-step.ts`).
-		const { steps: allSteps, derivativeLatex: derivative } = withTidyStep(
+		const { steps: tidied, derivativeLatex: computed } = withTidyStep(
 			steps,
-			indexed.restore(result.derivative),
-			indexed.restore(node)
+			write(indexed.restore(result.derivative)),
+			write(indexed.restore(node))
 		);
+		const allSteps = angles === undefined ? tidied : tidied.map(renderedStepShown);
+		const derivative = angles === undefined ? computed : unitsShown(computed);
 		if (derivative.trim() === '') return null;
 
 		// Le même calcul, rédigé sans les « pourquoi » (interrupteur du dépliage).
@@ -126,9 +136,9 @@ export function deriveSteps(
 			allSteps,
 			withTidyStep(
 				renderer.renderAll(restored, { schoolLevel: 'lycee', verbosity: 'summarized' }),
-				indexed.restore(result.derivative),
-				indexed.restore(node)
-			).steps
+				write(indexed.restore(result.derivative)),
+				write(indexed.restore(node))
+			).steps.map((step) => (angles === undefined ? step : renderedStepShown(step)))
 		);
 
 		return {

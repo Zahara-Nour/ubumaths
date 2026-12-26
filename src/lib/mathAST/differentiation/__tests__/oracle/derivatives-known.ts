@@ -138,12 +138,8 @@ export const KNOWN_FORM_DIFF: Readonly<Record<string, string>> = {
 		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
 	'quot-07 @ carte':
 		'\\dfrac{-\\sin\\left( x \\right)^2 - \\cos\\left( x \\right)^2}{\\sin\\left( x \\right)^2}',
-	'quot-08 @ latex-péda': '\\dfrac{2 \\sqrt{x} - \\dfrac{x}{\\sqrt{x}}}{\\sqrt{x}^2}',
-	'quot-08 @ commande':
-		'\\dfrac{2 \\left( \\sqrt{x} - \\dfrac{x}{2 \\sqrt{x}} \\right)}{\\sqrt{x}^2}',
-	'quot-08 @ bouton':
-		'\\dfrac{2 \\left( \\sqrt{x} - \\dfrac{x}{2 \\sqrt{x}} \\right)}{\\sqrt{x}^2}',
-	'quot-08 @ carte': '\\dfrac{2 \\left( \\sqrt{x} - \\dfrac{x}{2 \\sqrt{x}} \\right)}{\\sqrt{x}^2}',
+	// quot-08 (2x/√x) : sorti le 2026-12-13, la dérivée rend 1/√x depuis que le
+	// moteur pédagogique simplifie x/√x (chantier fusion-moteurs, § 3.15)
 	'quot-13 @ latex-péda':
 		'\\dfrac{\\ln\\left( x \\right) - 1}{\\left( \\ln\\left( x \\right) \\right)^2}',
 	'quot-13 @ commande':

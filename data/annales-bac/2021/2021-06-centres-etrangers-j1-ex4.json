@@ -1,0 +1,20 @@
+{
+	"title": "Tétraèdre SABC : hauteur, volume et angle au sommet S",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-567",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-625",
+		"TSPE-355",
+		"TSPE-354"
+	],
+	"tags": [],
+	"official": "21-MATJ1G11",
+	"notes": ["Exercice A (au choix du candidat)."]
+}

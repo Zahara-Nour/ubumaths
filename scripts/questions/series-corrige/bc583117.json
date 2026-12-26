@@ -1,0 +1,121 @@
+{
+	"id": "bc583117-e020-4c1f-a4b3-faaff95f547a",
+	"title": "Cours : vrai ou faux sur la mesure d'un angle",
+	"description": "Vrai ou faux : la mesure ne dépend pas de la longueur des côtés, centre du rapporteur sur le sommet, un angle obtus se lit au-delà de 90",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Les côtés d'un angle sont des demi-droites : ont-ils une longueur ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si on prolonge les côtés d'un angle, sa mesure augmente.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La mesure d'un angle dit **l'ouverture** entre ses côtés, pas leur longueur.",
+					"Prolonger les côtés ne change pas l'ouverture : la mesure reste la même."
+				]
+			}
+		},
+		{
+			"hint": "D'où partent les deux côtés d'un angle ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour mesurer un angle, on pose le centre du rapporteur sur le sommet de l'angle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le **centre** du rapporteur va sur le **sommet**, puis on aligne un $0$ sur un côté."
+				]
+			}
+		},
+		{
+			"hint": "Un angle obtus est-il plus petit ou plus grand qu'un angle droit ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un angle obtus se lit sur la graduation qui donne un nombre plus petit que $90$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un angle **obtus** mesure plus de $90^\\circ$ : sur le rapporteur, on lit le nombre **plus grand** que $90$.",
+					"Estimer d'abord si l'angle est aigu ou obtus évite de lire la mauvaise graduation."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

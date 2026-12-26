@@ -1,0 +1,341 @@
+{
+	"id": "050cfad9-4d34-4a39-8e6c-5b0be9dbbffc",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > propriétés",
+		"point": "CM2-088"
+	},
+	"title": "Choisir la figure bien codée",
+	"description": "Choisir parmi quatre figures celle qui est nommée et codée comme le dit l'énoncé (triangle isocèle, équilatéral, rectangle, rectangle isocèle ; carré, rectangle, losange ; rectangle de longueur AB) ; pièges : traits sur les mauvais côtés, angle droit au mauvais sommet, codes manquants, sommets qui ne suivent pas l'ordre du tour, [AB] petit côté ou diagonale",
+	"grades": ["CM2", "6"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle {{if:t==0|isocèle en $A$|{{if:t==1|équilatéral|{{if:t==2|rectangle en $A$|rectangle isocèle en $A$}}}}}}. Quelle figure le représente, bien nommée et bien codée ?\n\n````choix\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2\n  taille: petite\n  description: Un triangle ABC avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(-0.37, 2.64, etiquette=\"haut\")\n  B = point(-1.3, -1.53, etiquette=\"bas-gauche\")\n  C = point(1.67, -1.11, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==1|A = point(-2.63, -0.46, etiquette=\"gauche\")\n  B = point(1.57, -1.25, etiquette=\"bas-droite\")\n  C = point(1.05, 1.71, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==2|A = point(0.74, -2.56, etiquette=\"bas\")\n  B = point(1.07, 1.7, etiquette=\"haut-droite\")\n  C = point(-1.81, 0.87, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|A = point(2.61, 0.55, etiquette=\"droite\")\n  B = point(-1.62, 1.19, etiquette=\"haut-gauche\")\n  C = point(-0.99, -1.74, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)}}}}}}|{{if:t==1|{{if:o==0|A = point(-0.29, 2.06, etiquette=\"haut\")\n  B = point(-1.64, -1.28, etiquette=\"bas-gauche\")\n  C = point(1.93, -0.78, etiquette=\"droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A)|{{if:o==1|A = point(-2.05, -0.36, etiquette=\"gauche\")\n  B = point(1.34, -1.59, etiquette=\"bas-droite\")\n  C = point(0.71, 1.95, etiquette=\"haut\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A)|{{if:o==2|A = point(0.57, -2, etiquette=\"bas\")\n  B = point(1.44, 1.5, etiquette=\"haut-droite\")\n  C = point(-2.02, 0.5, etiquette=\"gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A)|A = point(2.03, 0.43, etiquette=\"droite\")\n  B = point(-1.39, 1.54, etiquette=\"haut-gauche\")\n  C = point(-0.64, -1.98, etiquette=\"bas\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A)}}}}}}|{{if:t==2|{{if:o==0|A = point(-1.15, -0.94, etiquette=\"bas-gauche\")\n  B = point(2.62, -0.41, etiquette=\"droite\")\n  C = point(-1.47, 1.34, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(0.97, -1.11, etiquette=\"bas-droite\")\n  B = point(0.32, 2.63, etiquette=\"haut\")\n  C = point(-1.29, -1.51, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(1.01, 1.09, etiquette=\"haut-droite\")\n  B = point(-2.65, 0.04, etiquette=\"gauche\")\n  C = point(1.64, -1.12, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|A = point(-1.01, 1.08, etiquette=\"haut-gauche\")\n  B = point(-0.22, -2.64, etiquette=\"bas\")\n  C = point(1.24, 1.56, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|A = point(-0.88, -1.17, etiquette=\"bas-gauche\")\n  B = point(2.19, -0.74, etiquette=\"droite\")\n  C = point(-1.31, 1.9, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==1|A = point(1.2, -0.84, etiquette=\"bas-droite\")\n  B = point(0.66, 2.21, etiquette=\"haut\")\n  C = point(-1.86, -1.38, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==2|A = point(0.71, 1.28, etiquette=\"haut-droite\")\n  B = point(-2.27, 0.42, etiquette=\"gauche\")\n  C = point(1.56, -1.7, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(A, C)|A = point(-1.23, 0.8, etiquette=\"haut-gauche\")\n  B = point(-0.58, -2.24, etiquette=\"bas\")\n  C = point(1.81, 1.44, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(A, C)}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2\n  taille: petite\n  description: Un triangle ABC avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(-2.63, -0.46, etiquette=\"gauche\")\n  B = point(1.57, -1.25, etiquette=\"bas-droite\")\n  C = point(1.05, 1.71, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|{{if:o==1|A = point(0.74, -2.56, etiquette=\"bas\")\n  B = point(1.07, 1.7, etiquette=\"haut-droite\")\n  C = point(-1.81, 0.87, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|{{if:o==2|A = point(2.61, 0.55, etiquette=\"droite\")\n  B = point(-1.62, 1.19, etiquette=\"haut-gauche\")\n  C = point(-0.99, -1.74, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|A = point(-0.37, 2.64, etiquette=\"haut\")\n  B = point(-1.3, -1.53, etiquette=\"bas-gauche\")\n  C = point(1.67, -1.11, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)}}}}}}|{{if:t==1|{{if:o==0|A = point(-2.63, -0.46, etiquette=\"gauche\")\n  B = point(1.57, -1.25, etiquette=\"bas-droite\")\n  C = point(1.05, 1.71, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==1|A = point(0.74, -2.56, etiquette=\"bas\")\n  B = point(1.07, 1.7, etiquette=\"haut-droite\")\n  C = point(-1.81, 0.87, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==2|A = point(2.61, 0.55, etiquette=\"droite\")\n  B = point(-1.62, 1.19, etiquette=\"haut-gauche\")\n  C = point(-0.99, -1.74, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|A = point(-0.37, 2.64, etiquette=\"haut\")\n  B = point(-1.3, -1.53, etiquette=\"bas-gauche\")\n  C = point(1.67, -1.11, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)}}}}}}|{{if:t==2|{{if:o==0|B = point(0.97, -1.11, etiquette=\"bas-droite\")\n  C = point(0.32, 2.63, etiquette=\"haut\")\n  A = point(-1.29, -1.51, etiquette=\"bas-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|{{if:o==1|B = point(1.01, 1.09, etiquette=\"haut-droite\")\n  C = point(-2.65, 0.04, etiquette=\"gauche\")\n  A = point(1.64, -1.12, etiquette=\"bas-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|{{if:o==2|B = point(-1.01, 1.08, etiquette=\"haut-gauche\")\n  C = point(-0.22, -2.64, etiquette=\"bas\")\n  A = point(1.24, 1.56, etiquette=\"haut-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|B = point(-1.15, -0.94, etiquette=\"bas-gauche\")\n  C = point(2.62, -0.41, etiquette=\"droite\")\n  A = point(-1.47, 1.34, etiquette=\"haut-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|A = point(1.2, -0.84, etiquette=\"bas-droite\")\n  B = point(0.66, 2.21, etiquette=\"haut\")\n  C = point(-1.86, -1.38, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(0.71, 1.28, etiquette=\"haut-droite\")\n  B = point(-2.27, 0.42, etiquette=\"gauche\")\n  C = point(1.56, -1.7, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(-1.23, 0.8, etiquette=\"haut-gauche\")\n  B = point(-0.58, -2.24, etiquette=\"bas\")\n  C = point(1.81, 1.44, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")|A = point(-0.88, -1.17, etiquette=\"bas-gauche\")\n  B = point(2.19, -0.74, etiquette=\"droite\")\n  C = point(-1.31, 1.9, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2\n  taille: petite\n  description: Un triangle ABC avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|B = point(0.74, -2.56, etiquette=\"bas\")\n  C = point(1.07, 1.7, etiquette=\"haut-droite\")\n  A = point(-1.81, 0.87, etiquette=\"haut-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  marque_segment(B, C)\n  marque_segment(B, A)|{{if:o==1|B = point(2.61, 0.55, etiquette=\"droite\")\n  C = point(-1.62, 1.19, etiquette=\"haut-gauche\")\n  A = point(-0.99, -1.74, etiquette=\"bas-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  marque_segment(B, C)\n  marque_segment(B, A)|{{if:o==2|B = point(-0.37, 2.64, etiquette=\"haut\")\n  C = point(-1.3, -1.53, etiquette=\"bas-gauche\")\n  A = point(1.67, -1.11, etiquette=\"bas-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  marque_segment(B, C)\n  marque_segment(B, A)|B = point(-2.63, -0.46, etiquette=\"gauche\")\n  C = point(1.57, -1.25, etiquette=\"bas-droite\")\n  A = point(1.05, 1.71, etiquette=\"haut-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  marque_segment(B, C)\n  marque_segment(B, A)}}}}}}|{{if:t==1|{{if:o==0|A = point(0.57, -2, etiquette=\"bas\")\n  B = point(1.44, 1.5, etiquette=\"haut-droite\")\n  C = point(-2.02, 0.5, etiquette=\"gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|{{if:o==1|A = point(2.03, 0.43, etiquette=\"droite\")\n  B = point(-1.39, 1.54, etiquette=\"haut-gauche\")\n  C = point(-0.64, -1.98, etiquette=\"bas\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|{{if:o==2|A = point(-0.29, 2.06, etiquette=\"haut\")\n  B = point(-1.64, -1.28, etiquette=\"bas-gauche\")\n  C = point(1.93, -0.78, etiquette=\"droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|A = point(-2.05, -0.36, etiquette=\"gauche\")\n  B = point(1.34, -1.59, etiquette=\"bas-droite\")\n  C = point(0.71, 1.95, etiquette=\"haut\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)}}}}}}|{{if:t==2|{{if:o==0|A = point(1.01, 1.09, etiquette=\"haut-droite\")\n  B = point(-2.65, 0.04, etiquette=\"gauche\")\n  C = point(1.64, -1.12, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|{{if:o==1|A = point(-1.01, 1.08, etiquette=\"haut-gauche\")\n  B = point(-0.22, -2.64, etiquette=\"bas\")\n  C = point(1.24, 1.56, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|{{if:o==2|A = point(-1.15, -0.94, etiquette=\"bas-gauche\")\n  B = point(2.62, -0.41, etiquette=\"droite\")\n  C = point(-1.47, 1.34, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)|A = point(0.97, -1.11, etiquette=\"bas-droite\")\n  B = point(0.32, 2.63, etiquette=\"haut\")\n  C = point(-1.29, -1.51, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)}}}}}}|{{if:o==0|A = point(0.71, 1.28, etiquette=\"haut-droite\")\n  B = point(-2.27, 0.42, etiquette=\"gauche\")\n  C = point(1.56, -1.7, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==1|A = point(-1.23, 0.8, etiquette=\"haut-gauche\")\n  B = point(-0.58, -2.24, etiquette=\"bas\")\n  C = point(1.81, 1.44, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|{{if:o==2|A = point(-0.88, -1.17, etiquette=\"bas-gauche\")\n  B = point(2.19, -0.74, etiquette=\"droite\")\n  C = point(-1.31, 1.9, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)|A = point(1.2, -0.84, etiquette=\"bas-droite\")\n  B = point(0.66, 2.21, etiquette=\"haut\")\n  C = point(-1.86, -1.38, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C)}}}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.4 ; 3.4 ; -3.2 ; 3.2\n  taille: petite\n  description: Un triangle ABC avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(2.61, 0.55, etiquette=\"droite\")\n  B = point(-1.62, 1.19, etiquette=\"haut-gauche\")\n  C = point(-0.99, -1.74, etiquette=\"bas-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C, traits=2)|{{if:o==1|A = point(-0.37, 2.64, etiquette=\"haut\")\n  B = point(-1.3, -1.53, etiquette=\"bas-gauche\")\n  C = point(1.67, -1.11, etiquette=\"bas-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C, traits=2)|{{if:o==2|A = point(-2.63, -0.46, etiquette=\"gauche\")\n  B = point(1.57, -1.25, etiquette=\"bas-droite\")\n  C = point(1.05, 1.71, etiquette=\"haut-droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C, traits=2)|A = point(0.74, -2.56, etiquette=\"bas\")\n  B = point(1.07, 1.7, etiquette=\"haut-droite\")\n  C = point(-1.81, 0.87, etiquette=\"haut-gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(A, C, traits=2)}}}}}}|{{if:t==1|{{if:o==0|A = point(2.03, 0.43, etiquette=\"droite\")\n  B = point(-1.39, 1.54, etiquette=\"haut-gauche\")\n  C = point(-0.64, -1.98, etiquette=\"bas\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A, traits=2)|{{if:o==1|A = point(-0.29, 2.06, etiquette=\"haut\")\n  B = point(-1.64, -1.28, etiquette=\"bas-gauche\")\n  C = point(1.93, -0.78, etiquette=\"droite\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A, traits=2)|{{if:o==2|A = point(-2.05, -0.36, etiquette=\"gauche\")\n  B = point(1.34, -1.59, etiquette=\"bas-droite\")\n  C = point(0.71, 1.95, etiquette=\"haut\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A, traits=2)|A = point(0.57, -2, etiquette=\"bas\")\n  B = point(1.44, 1.5, etiquette=\"haut-droite\")\n  C = point(-2.02, 0.5, etiquette=\"gauche\")\n  polygone(A, B, C, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, A, traits=2)}}}}}}|{{if:t==2|{{if:o==0|C = point(-1.01, 1.08, etiquette=\"haut-gauche\")\n  A = point(-0.22, -2.64, etiquette=\"bas\")\n  B = point(1.24, 1.56, etiquette=\"haut-droite\")\n  polygone(C, A, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|C = point(-1.15, -0.94, etiquette=\"bas-gauche\")\n  A = point(2.62, -0.41, etiquette=\"droite\")\n  B = point(-1.47, 1.34, etiquette=\"haut-gauche\")\n  polygone(C, A, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|C = point(0.97, -1.11, etiquette=\"bas-droite\")\n  A = point(0.32, 2.63, etiquette=\"haut\")\n  B = point(-1.29, -1.51, etiquette=\"bas-gauche\")\n  polygone(C, A, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, C, A, marque=\"carre\", couleur=\"noir\")|C = point(1.01, 1.09, etiquette=\"haut-droite\")\n  A = point(-2.65, 0.04, etiquette=\"gauche\")\n  B = point(1.64, -1.12, etiquette=\"bas-droite\")\n  polygone(C, A, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, C, A, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|B = point(-1.23, 0.8, etiquette=\"haut-gauche\")\n  C = point(-0.58, -2.24, etiquette=\"bas\")\n  A = point(1.81, 1.44, etiquette=\"haut-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  marque_segment(B, C)\n  marque_segment(B, A)|{{if:o==1|B = point(-0.88, -1.17, etiquette=\"bas-gauche\")\n  C = point(2.19, -0.74, etiquette=\"droite\")\n  A = point(-1.31, 1.9, etiquette=\"haut-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  marque_segment(B, C)\n  marque_segment(B, A)|{{if:o==2|B = point(1.2, -0.84, etiquette=\"bas-droite\")\n  C = point(0.66, 2.21, etiquette=\"haut\")\n  A = point(-1.86, -1.38, etiquette=\"bas-gauche\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  marque_segment(B, C)\n  marque_segment(B, A)|B = point(0.71, 1.28, etiquette=\"haut-droite\")\n  C = point(-2.27, 0.42, etiquette=\"gauche\")\n  A = point(1.56, -1.7, etiquette=\"bas-droite\")\n  polygone(B, C, A, couleur=\"bleu\", epaisseur=2)\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  marque_segment(B, C)\n  marque_segment(B, A)}}}}}}}}}}}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "o",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit les **codes**, pas le dessin à l'œil : les petits traits marquent les côtés de même longueur (même nombre de traits), le petit carré marque l'angle droit.",
+					"{{if:t==0|Isocèle en $A$ : les deux côtés qui partent de $A$, $[AB]$ et $[AC]$, portent $\\textcolor{{{color:primary.0}}}{\\text{le même code}}$.|{{if:t==1|Équilatéral : $\\textcolor{{{color:primary.0}}}{\\text{les trois côtés}}$ portent le même code.|{{if:t==2|Rectangle en $A$ : $\\textcolor{{{color:primary.0}}}{\\text{le petit carré est en A}}$.|Rectangle isocèle en $A$ : $\\textcolor{{{color:primary.0}}}{\\text{le petit carré en A}}$ **et** le même code sur $[AB]$ et $[AC]$.}}}}}}",
+					"{{if:t==0|Les autres figures ne conviennent pas : des traits sur $[AB]$ et $[BC]$ disent « isocèle en $B$ » ; un triangle dont le sommet principal s'appelle $B$ aussi ; un trait et deux traits disent que les côtés ne sont pas codés égaux.|{{if:t==1|Les autres figures ne conviennent pas : deux côtés codés seulement, c'est isocèle ; sans code, on ne sait rien des longueurs ; un côté à deux traits n'est pas égal aux autres.|{{if:t==2|Les autres figures ne conviennent pas : un petit carré en $B$ ou en $C$ dit « rectangle en $B$ » ou « en $C$ » ; sans petit carré, l'angle droit n'est pas codé.|Les autres figures ne conviennent pas : le carré seul dit « rectangle », les traits seuls disent « isocèle » ; un petit carré en $B$ dit « rectangle isocèle en $B$ ».}}}}}}"
+				]
+			},
+			"hint": "Pour chaque figure, demande-toi ce que disent ses codes (petits traits, petit carré) et en quel sommet : est-ce exactement ce que dit l'énoncé ?"
+		},
+		{
+			"statement": "$ABCD$ est {{if:t==0|un carré|{{if:t==1|un rectangle|un losange}}}}. Quelle figure le représente, bien nommée et bien codée ?\n\n````choix\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(-1.31, -2.02, etiquette=\"bas-gauche\")\n  B = point(2.02, -1.31, etiquette=\"bas-droite\")\n  C = point(1.31, 2.02, etiquette=\"haut-droite\")\n  D = point(-2.02, 1.31, etiquette=\"haut-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==1|A = point(2.06, -1.24, etiquette=\"bas-droite\")\n  B = point(1.24, 2.06, etiquette=\"haut-droite\")\n  C = point(-2.06, 1.24, etiquette=\"haut-gauche\")\n  D = point(-1.24, -2.06, etiquette=\"bas-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==2|A = point(1.13, 2.12, etiquette=\"haut-droite\")\n  B = point(-2.12, 1.13, etiquette=\"haut-gauche\")\n  C = point(-1.13, -2.12, etiquette=\"bas-gauche\")\n  D = point(2.12, -1.13, etiquette=\"bas-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|A = point(-2.18, 1.02, etiquette=\"haut-gauche\")\n  B = point(-1.02, -2.18, etiquette=\"bas-gauche\")\n  C = point(2.18, -1.02, etiquette=\"bas-droite\")\n  D = point(1.02, 2.18, etiquette=\"haut-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)}}}}}}|{{if:t==1|{{if:o==0|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  C = point(1.88, 1.73, etiquette=\"haut-droite\")\n  D = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  C = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  D = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  C = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  D = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  C = point(1.97, -1.62, etiquette=\"bas-droite\")\n  D = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|A = point(-2.25, -0.48, etiquette=\"gauche\")\n  B = point(0.29, -1.37, etiquette=\"bas\")\n  C = point(2.25, 0.48, etiquette=\"droite\")\n  D = point(-0.29, 1.37, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==1|A = point(0.56, -2.23, etiquette=\"bas\")\n  B = point(1.36, 0.34, etiquette=\"droite\")\n  C = point(-0.56, 2.23, etiquette=\"haut\")\n  D = point(-1.36, -0.34, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==2|A = point(2.2, 0.67, etiquette=\"droite\")\n  B = point(-0.41, 1.34, etiquette=\"haut\")\n  C = point(-2.2, -0.67, etiquette=\"gauche\")\n  D = point(0.41, -1.34, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|A = point(-0.79, 2.16, etiquette=\"haut\")\n  B = point(-1.32, -0.48, etiquette=\"gauche\")\n  C = point(0.79, -2.16, etiquette=\"bas\")\n  D = point(1.32, 0.48, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(2.06, -1.24, etiquette=\"bas-droite\")\n  B = point(1.24, 2.06, etiquette=\"haut-droite\")\n  C = point(-2.06, 1.24, etiquette=\"haut-gauche\")\n  D = point(-1.24, -2.06, etiquette=\"bas-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==1|A = point(1.13, 2.12, etiquette=\"haut-droite\")\n  B = point(-2.12, 1.13, etiquette=\"haut-gauche\")\n  C = point(-1.13, -2.12, etiquette=\"bas-gauche\")\n  D = point(2.12, -1.13, etiquette=\"bas-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==2|A = point(-2.18, 1.02, etiquette=\"haut-gauche\")\n  B = point(-1.02, -2.18, etiquette=\"bas-gauche\")\n  C = point(2.18, -1.02, etiquette=\"bas-droite\")\n  D = point(1.02, 2.18, etiquette=\"haut-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|A = point(-1.31, -2.02, etiquette=\"bas-gauche\")\n  B = point(2.02, -1.31, etiquette=\"bas-droite\")\n  C = point(1.31, 2.02, etiquette=\"haut-droite\")\n  D = point(-2.02, 1.31, etiquette=\"haut-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)}}}}}}|{{if:t==1|{{if:o==0|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  C = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  D = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  C = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  D = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  C = point(1.97, -1.62, etiquette=\"bas-droite\")\n  D = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  C = point(1.88, 1.73, etiquette=\"haut-droite\")\n  D = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|A = point(0.56, -2.23, etiquette=\"bas\")\n  B = point(1.36, 0.34, etiquette=\"droite\")\n  C = point(-0.56, 2.23, etiquette=\"haut\")\n  D = point(-1.36, -0.34, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|{{if:o==1|A = point(2.2, 0.67, etiquette=\"droite\")\n  B = point(-0.41, 1.34, etiquette=\"haut\")\n  C = point(-2.2, -0.67, etiquette=\"gauche\")\n  D = point(0.41, -1.34, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|{{if:o==2|A = point(-0.79, 2.16, etiquette=\"haut\")\n  B = point(-1.32, -0.48, etiquette=\"gauche\")\n  C = point(0.79, -2.16, etiquette=\"bas\")\n  D = point(1.32, 0.48, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)|A = point(-2.25, -0.48, etiquette=\"gauche\")\n  B = point(0.29, -1.37, etiquette=\"bas\")\n  C = point(2.25, 0.48, etiquette=\"droite\")\n  D = point(-0.29, 1.37, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(1.13, 2.12, etiquette=\"haut-droite\")\n  B = point(-2.12, 1.13, etiquette=\"haut-gauche\")\n  C = point(-1.13, -2.12, etiquette=\"bas-gauche\")\n  D = point(2.12, -1.13, etiquette=\"bas-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==1|A = point(-2.18, 1.02, etiquette=\"haut-gauche\")\n  B = point(-1.02, -2.18, etiquette=\"bas-gauche\")\n  C = point(2.18, -1.02, etiquette=\"bas-droite\")\n  D = point(1.02, 2.18, etiquette=\"haut-droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|{{if:o==2|A = point(-1.31, -2.02, etiquette=\"bas-gauche\")\n  B = point(2.02, -1.31, etiquette=\"bas-droite\")\n  C = point(1.31, 2.02, etiquette=\"haut-droite\")\n  D = point(-2.02, 1.31, etiquette=\"haut-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)|A = point(2.06, -1.24, etiquette=\"bas-droite\")\n  B = point(1.24, 2.06, etiquette=\"haut-droite\")\n  C = point(-2.06, 1.24, etiquette=\"haut-gauche\")\n  D = point(-1.24, -2.06, etiquette=\"bas-gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(B, C)\n  marque_segment(C, D)\n  marque_segment(D, A)}}}}}}|{{if:t==1|{{if:o==0|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  D = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  C = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  D = point(1.97, -1.62, etiquette=\"bas-droite\")\n  C = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  D = point(1.88, 1.73, etiquette=\"haut-droite\")\n  C = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  D = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  C = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")}}}}}}|{{if:o==0|A = point(2.2, 0.67, etiquette=\"droite\")\n  B = point(-0.41, 1.34, etiquette=\"haut\")\n  C = point(-2.2, -0.67, etiquette=\"gauche\")\n  D = point(0.41, -1.34, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==1|A = point(-0.79, 2.16, etiquette=\"haut\")\n  B = point(-1.32, -0.48, etiquette=\"gauche\")\n  C = point(0.79, -2.16, etiquette=\"bas\")\n  D = point(1.32, 0.48, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==2|A = point(-2.25, -0.48, etiquette=\"gauche\")\n  B = point(0.29, -1.37, etiquette=\"bas\")\n  C = point(2.25, 0.48, etiquette=\"droite\")\n  D = point(-0.29, 1.37, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|A = point(0.56, -2.23, etiquette=\"bas\")\n  B = point(1.36, 0.34, etiquette=\"droite\")\n  C = point(-0.56, 2.23, etiquette=\"haut\")\n  D = point(-1.36, -0.34, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)}}}}}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:t==0|{{if:o==0|A = point(-2.18, 1.02, etiquette=\"haut-gauche\")\n  C = point(-1.02, -2.18, etiquette=\"bas-gauche\")\n  B = point(2.18, -1.02, etiquette=\"bas-droite\")\n  D = point(1.02, 2.18, etiquette=\"haut-droite\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|{{if:o==1|A = point(-1.31, -2.02, etiquette=\"bas-gauche\")\n  C = point(2.02, -1.31, etiquette=\"bas-droite\")\n  B = point(1.31, 2.02, etiquette=\"haut-droite\")\n  D = point(-2.02, 1.31, etiquette=\"haut-gauche\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|{{if:o==2|A = point(2.06, -1.24, etiquette=\"bas-droite\")\n  C = point(1.24, 2.06, etiquette=\"haut-droite\")\n  B = point(-2.06, 1.24, etiquette=\"haut-gauche\")\n  D = point(-1.24, -2.06, etiquette=\"bas-gauche\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|A = point(1.13, 2.12, etiquette=\"haut-droite\")\n  C = point(-2.12, 1.13, etiquette=\"haut-gauche\")\n  B = point(-1.13, -2.12, etiquette=\"bas-gauche\")\n  D = point(2.12, -1.13, etiquette=\"bas-droite\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)}}}}}}|{{if:t==1|{{if:o==0|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  C = point(1.97, -1.62, etiquette=\"bas-droite\")\n  D = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==1|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  C = point(1.88, 1.73, etiquette=\"haut-droite\")\n  D = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|{{if:o==2|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  C = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  D = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  C = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  D = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, B)\n  marque_segment(C, D)\n  marque_segment(B, C, traits=2)\n  marque_segment(D, A, traits=2)}}}}}}|{{if:o==0|A = point(-0.79, 2.16, etiquette=\"haut\")\n  C = point(-1.32, -0.48, etiquette=\"gauche\")\n  B = point(0.79, -2.16, etiquette=\"bas\")\n  D = point(1.32, 0.48, etiquette=\"droite\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|{{if:o==1|A = point(-2.25, -0.48, etiquette=\"gauche\")\n  C = point(0.29, -1.37, etiquette=\"bas\")\n  B = point(2.25, 0.48, etiquette=\"droite\")\n  D = point(-0.29, 1.37, etiquette=\"haut\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|{{if:o==2|A = point(0.56, -2.23, etiquette=\"bas\")\n  C = point(1.36, 0.34, etiquette=\"droite\")\n  B = point(-0.56, 2.23, etiquette=\"haut\")\n  D = point(-1.36, -0.34, etiquette=\"gauche\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)|A = point(2.2, 0.67, etiquette=\"droite\")\n  C = point(-0.41, 1.34, etiquette=\"haut\")\n  B = point(-2.2, -0.67, etiquette=\"gauche\")\n  D = point(0.41, -1.34, etiquette=\"bas\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  marque_segment(A, C)\n  marque_segment(C, B)\n  marque_segment(B, D)\n  marque_segment(D, A)}}}}}}}}}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $ABCD$, les sommets se suivent **dans l'ordre du tour** : $A$, puis $B$, puis $C$, puis $D$. Les codes disent les côtés égaux (petits traits) et les angles droits (petits carrés).",
+					"{{if:t==0|Un carré a $\\textcolor{{{color:primary.0}}}{\\text{quatre angles droits et quatre côtés égaux}}$ : il faut les quatre petits carrés et le même code sur les quatre côtés.|{{if:t==1|Un rectangle a $\\textcolor{{{color:primary.0}}}{\\text{quatre angles droits}}$ : un petit carré dans chaque coin.|Un losange a $\\textcolor{{{color:primary.0}}}{\\text{quatre côtés égaux}}$ : le même code sur les quatre côtés.}}}}",
+					"{{if:t==0|Les autres ne conviennent pas : un trait et deux traits sur les côtés opposés, c'est un rectangle ; sans angle droit, c'est un losange ; et si les noms ne suivent pas le tour, la figure ne s'appelle pas $ABCD$.|{{if:t==1|Les autres ne conviennent pas : deux angles droits ne suffisent pas ; des côtés opposés égaux sans angle droit, c'est un parallélogramme ; et si les noms ne suivent pas le tour, la figure ne s'appelle pas $ABCD$.|Les autres ne conviennent pas : deux côtés codés, ou les côtés opposés seulement, ne disent pas que les quatre côtés sont égaux ; et si les noms ne suivent pas le tour, la figure ne s'appelle pas $ABCD$.}}}}"
+				]
+			},
+			"hint": "Fais le tour de chaque figure : les noms se suivent-ils dans l'ordre $A$, $B$, $C$, $D$ ? Les codes disent-ils tout ce que demande l'énoncé ?"
+		},
+		{
+			"statement": "$ABCD$ est un rectangle de **longueur** $AB$. Quelle figure le représente ?\n\n````choix\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:o==0|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  C = point(1.88, 1.73, etiquette=\"haut-droite\")\n  D = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  C = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  D = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  C = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  D = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  C = point(1.97, -1.62, etiquette=\"bas-droite\")\n  D = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, C, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, C, marque=\"carre\", couleur=\"noir\")\n  angle(B, C, D, marque=\"carre\", couleur=\"noir\")\n  angle(C, D, A, marque=\"carre\", couleur=\"noir\")}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:o==0|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  D = point(0.73, 2.45, etiquette=\"haut\")\n  C = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  B = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, D, C, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, A, D, marque=\"carre\", couleur=\"noir\")\n  angle(A, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  D = point(-2.48, 0.6, etiquette=\"gauche\")\n  C = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  B = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, D, C, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, A, D, marque=\"carre\", couleur=\"noir\")\n  angle(A, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  D = point(-0.47, -2.51, etiquette=\"bas\")\n  C = point(1.97, -1.62, etiquette=\"bas-droite\")\n  B = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, D, C, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, A, D, marque=\"carre\", couleur=\"noir\")\n  angle(A, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, A, marque=\"carre\", couleur=\"noir\")|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  D = point(2.42, -0.81, etiquette=\"droite\")\n  C = point(1.88, 1.73, etiquette=\"haut-droite\")\n  B = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, D, C, B, couleur=\"bleu\", epaisseur=2)\n  angle(B, A, D, marque=\"carre\", couleur=\"noir\")\n  angle(A, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, A, marque=\"carre\", couleur=\"noir\")}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:o==0|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  C = point(-2.48, 0.6, etiquette=\"gauche\")\n  B = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  D = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  C = point(-0.47, -2.51, etiquette=\"bas\")\n  B = point(1.97, -1.62, etiquette=\"bas-droite\")\n  D = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  C = point(2.42, -0.81, etiquette=\"droite\")\n  B = point(1.88, 1.73, etiquette=\"haut-droite\")\n  D = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  C = point(0.73, 2.45, etiquette=\"haut\")\n  B = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  D = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, C, B, D, couleur=\"bleu\", epaisseur=2)\n  angle(D, A, C, marque=\"carre\", couleur=\"noir\")\n  angle(A, C, B, marque=\"carre\", couleur=\"noir\")\n  angle(C, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, A, marque=\"carre\", couleur=\"noir\")}}}}}}\n  ```\n- ```figure\n  fenetre: -3.5 ; 3.5 ; -3.3 ; 3.3\n  taille: petite\n  description: Un quadrilatère ABCD avec des codes.\n  ---\n  {{if:o==0|A = point(-1.97, 1.62, etiquette=\"haut-gauche\")\n  B = point(-0.47, -2.51, etiquette=\"bas\")\n  D = point(1.97, -1.62, etiquette=\"bas-droite\")\n  C = point(0.47, 2.51, etiquette=\"haut\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==1|A = point(-1.88, -1.73, etiquette=\"bas-gauche\")\n  B = point(2.42, -0.81, etiquette=\"droite\")\n  D = point(1.88, 1.73, etiquette=\"haut-droite\")\n  C = point(-2.42, 0.81, etiquette=\"gauche\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|{{if:o==2|A = point(1.79, -1.82, etiquette=\"bas-droite\")\n  B = point(0.73, 2.45, etiquette=\"haut\")\n  D = point(-1.79, 1.82, etiquette=\"haut-gauche\")\n  C = point(-0.73, -2.45, etiquette=\"bas\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")|A = point(1.72, 1.89, etiquette=\"haut-droite\")\n  B = point(-2.48, 0.6, etiquette=\"gauche\")\n  D = point(-1.72, -1.89, etiquette=\"bas-gauche\")\n  C = point(2.48, -0.6, etiquette=\"droite\")\n  polygone(A, B, D, C, couleur=\"bleu\", epaisseur=2)\n  angle(C, A, B, marque=\"carre\", couleur=\"noir\")\n  angle(A, B, D, marque=\"carre\", couleur=\"noir\")\n  angle(B, D, C, marque=\"carre\", couleur=\"noir\")\n  angle(D, C, A, marque=\"carre\", couleur=\"noir\")}}}}}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans un rectangle $ABCD$, les sommets se suivent dans l'ordre du tour : $[AB]$, $[BC]$, $[CD]$ et $[DA]$ sont ses côtés.",
+					"La **longueur** est le grand côté : il faut que $[AB]$ soit un $\\textcolor{{{color:primary.0}}}{\\text{grand côté}}$, et que l'on rencontre $C$ puis $D$ en continuant le tour.",
+					"Les autres ne conviennent pas : dans l'une $[AB]$ est un petit côté (la largeur) ; dans une autre $A$ et $B$ sont opposés, $[AB]$ est une diagonale ; dans la dernière le tour est $A$, $B$, $D$, $C$ : ce rectangle s'appelle $ABDC$."
+				]
+			},
+			"hint": "Fais le tour de chaque rectangle en partant de $A$ : rencontres-tu $B$, $C$, $D$ dans cet ordre ? Et $[AB]$ est-il un grand côté ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Isocèle en A : la figure codée [AB] et [AC]",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : traits sur [AB] et [BC]",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : sommet principal nommé B",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Équilatéral : trois côtés codés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : équilatéral pris à l'œil, sans codes",
+			"variationIndex": 0,
+			"variables": {
+				"t": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Rectangle en A : carré en A",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"o": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : angle droit codé en B",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"o": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Rectangle isocèle en A",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : seulement l'angle droit codé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Carré : quatre angles droits, quatre côtés codés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : carré codé comme un rectangle",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : carré mal nommé (ACBD)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Rectangle : quatre angles droits",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : deux angles droits seulement",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Losange : quatre côtés codés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : losange sans ses quatre codes",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Tour ABCD, [AB] grand côté",
+			"variationIndex": 2,
+			"variables": {
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Tour ABCD, [AB] grand côté (autre orientation)",
+			"variationIndex": 2,
+			"variables": {
+				"o": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : [AB] petit côté",
+			"variationIndex": 2,
+			"variables": {
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : [AB] diagonale (ACBD)",
+			"variationIndex": 2,
+			"variables": {
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : tour ABDC",
+			"variationIndex": 2,
+			"variables": {
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	]
+}

@@ -25,7 +25,7 @@ Tu analyses et réduis une lenteur **constatée** dans Chiphre : chargement de p
 
 - Un index ou une vue = une migration : passer par `supabase-expert` (CLAUDE.md §Migrations).
 - Pas de `pnpm build` / `pnpm analyze` sans accord de la session principale (gros process sous verrou, CLAUDE.md §Gros process).
-- Dev : `pnpm dev --port 5175 --strictPort` (5173 = David).
+- Dev : `pnpm dev --port 5176 --strictPort`, dans un worktree (port libre à partir de 5176) (5173 = David).
 - Une RLS qui « coûte » ne se contourne pas par un client service-role.
 
 ## Rapport

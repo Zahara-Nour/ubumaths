@@ -1,6 +1,6 @@
 # 0037 — Cinq formes de série, deux boutons d'auto-évaluation
 
-- **Statut** : acceptée — mise en œuvre par le chantier `formes-de-serie` (journal :
+- **Statut** : acceptée, complétée par l'[ADR 0051](0051-grand-prix-sixieme-forme-de-serie.md) (sixième forme) — mise en œuvre par le chantier `formes-de-serie` (journal :
   [`docs/archive/wip/formes-de-serie-progress.md`](../archive/wip/formes-de-serie-progress.md))
 - **Date** : 2026-11-11 · **Décidée par** : David
 

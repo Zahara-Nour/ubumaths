@@ -76,10 +76,10 @@ const worksheet = {
 	exercises: []
 } as unknown as WorksheetWithRelations;
 
-/** Nom du fichier que le bouton « Telecharger » fait enregistrer */
+/** Nom du fichier que le bouton « Télécharger » fait enregistrer */
 async function downloadedFileName(): Promise<string> {
 	const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-	await page.getByRole('button', { name: 'Telecharger' }).click();
+	await page.getByRole('button', { name: 'Télécharger', exact: true }).click();
 	const anchor = click.mock.contexts[0] as HTMLAnchorElement;
 	click.mockRestore();
 	return anchor.download;

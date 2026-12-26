@@ -1,0 +1,253 @@
+{
+	"id": "48bbed24-eefe-42a6-8ec6-43719baf128b",
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "TCOMP-317"
+	},
+	"title": "Simuler un lancer de dé avec random()",
+	"description": "Python : int(6*random()) + 1 simule un dé ; valeur renvoyée pour random() = 0,u ; valeurs possibles (choix) ; compléter int(? * random()) + 1 pour la loi uniforme sur {1, …, n}",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm",
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$. La fonction `int` renvoie la partie entière d'un nombre positif : `int(4.38)` vaut `4`. On considère la fonction Python suivante, qui simule un lancer de dé.\n\n```python\nfrom random import random\n\ndef de():\n    return int(6 * random()) + 1\n```\n\nOn appelle `de()`, et `random()` renvoie $0{,}{{u}}$. Que renvoie la fonction ?\n\n$?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["mod(u,10) != 0", "mod(6*u,100) > 50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(6*u/100)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(6*u/100)}}",
+							"message": "Tu as oublié le « + 1 » : `int(6 * random())` donne un entier de $0$ à $5$, et on ajoute $1$ pour obtenir la face du dé.",
+							"label": "Oubli du + 1"
+						},
+						{
+							"answer": "{{eval:round(6*u/100)+1}}",
+							"message": "Tu as arrondi à l'entier le plus proche. `int` prend la **partie entière** : elle garde le chiffre des unités, sans arrondir.",
+							"label": "Arrondi au lieu de partie entière"
+						},
+						{
+							"answer": "{{eval:6*u/100+1}}",
+							"message": "Tu as oublié `int` : la fonction ne renvoie pas $6 u + 1$, mais la partie entière de $6 u$, plus $1$. Un dé renvoie un entier.",
+							"label": "6u + 1 sans int"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$6\\times0{,}{{u}}={{eval:6*u/100;d}}$, dont la partie entière est ${{eval:floor(6*u/100)}}$.",
+					"La fonction renvoie ${{eval:floor(6*u/100)}}+1=\\textcolor{{{color:primary.0}}}{{{eval:floor(6*u/100)+1}}}$."
+				]
+			},
+			"hint": "Calcule 6 × random(), prends la partie entière, puis ajoute 1."
+		},
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$. La fonction `int` renvoie la partie entière d'un nombre positif : `int(4.38)` vaut `4`. On considère la fonction Python suivante, qui simule un lancer de dé.\n\n```python\nfrom random import random\n\ndef de():\n    return int(6 * random()) + 1\n```\n\nQuelles valeurs la fonction `de()` peut-elle renvoyer ?\n\n```choix\n- les entiers $1$, $2$, $3$, $4$, $5$ et $6$\n- les entiers de $0$ à $5$\n- les entiers de $1$ à $7$\n- tous les nombres de l'intervalle $[1\\,;7[$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`random()` est dans $[0\\,;1[$, donc `6 * random()` est dans $[0\\,;6[$ : sa partie entière est un entier de $0$ à $5$. On ajoute $1$ : de $1$ à $6$, chacun avec la probabilité $\\dfrac{1}{6}$.",
+					"Le piège : oublier le « + 1 » (de $0$ à $5$), croire que $6$ est atteint par `6 * random()` (de $1$ à $7$), ou oublier `int`, qui rend un entier."
+				]
+			},
+			"hint": "Encadre 6 × random(), puis sa partie entière."
+		},
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$. La fonction `int` renvoie la partie entière d'un nombre positif : `int(4.38)` vaut `4`. On veut une fonction Python qui simule une variable aléatoire qui suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;{{n}}\\}$ : chaque entier de $1$ à ${{n}}$ a la même probabilité.\n\n```python\nfrom random import random\n\ndef tirage():\n    return int(... * random()) + 1\n```\n\nQuel nombre faut-il écrire à la place des points de suspension ?\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..20"
+				}
+			],
+			"conditions": ["n != 5", "n != 6", "n != 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"message": "Avec ce nombre, `int(… * random())` irait jusqu'à ${{n}}$, et la fonction renverrait ${{eval:n+1}}$ : une valeur de trop.",
+							"label": "n + 1"
+						},
+						{
+							"answer": "{{eval:n-1}}",
+							"message": "Avec ce nombre, la fonction renverrait au plus ${{eval:n-1}}$ : la valeur ${{n}}$ ne sortirait jamais.",
+							"label": "n − 1"
+						},
+						{
+							"answer": "6",
+							"message": "Tu as gardé le $6$ du dé. Ici, la variable prend ${{n}}$ valeurs : `int(… * random())` doit aller de $0$ à ${{eval:n-1}}$.",
+							"label": "Le 6 du dé recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`int(a * random())` donne un entier de $0$ à $a-1$, chacun avec la probabilité $\\dfrac{1}{a}$ ; avec le « + 1 », de $1$ à $a$.",
+					"Pour aller de $1$ à ${{n}}$, il faut $a=\\textcolor{{{color:primary.0}}}{{{n}}}$ : `int({{n}} * random()) + 1`."
+				]
+			},
+			"hint": "Pour le dé, `int(6 * random()) + 1` donne les entiers de $1$ à $6$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u = 0,42 → 3",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli du + 1",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le « + 1 » : `int(6 * random())` donne un entier de $0$ à $5$, et on ajoute $1$ pour obtenir la face du dé."
+			}
+		},
+		{
+			"description": "Arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi à l'entier le plus proche. `int` prend la **partie entière** : elle garde le chiffre des unités, sans arrondir."
+			}
+		},
+		{
+			"description": "Sans int",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42"
+			},
+			"answers": ["3{,}52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié `int` : la fonction ne renvoie pas $6 u + 1$, mais la partie entière de $6 u$, plus $1$. Un dé renvoie un entier."
+			}
+		},
+		{
+			"description": "1 à 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0 à 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 7",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intervalle [1 ; 7[",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n = 10",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n + 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, `int(… * random())` irait jusqu'à $10$, et la fonction renverrait $11$ : une valeur de trop."
+			}
+		},
+		{
+			"description": "n − 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, la fonction renverrait au plus $9$ : la valeur $10$ ne sortirait jamais."
+			}
+		},
+		{
+			"description": "6 recopié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le $6$ du dé. Ici, la variable prend $10$ valeurs : `int(… * random())` doit aller de $0$ à $9$."
+			}
+		}
+	]
+}

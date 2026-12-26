@@ -13,11 +13,12 @@
  * définition, pas sur son contenu.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { expressionOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 function withF(definition = 'x^2-3x+1') {
 	const atelier = new Atelier();
@@ -41,7 +42,7 @@ describe('g = f’ crée une fonction', () => {
 		const atelier = withF();
 		atelier.create({ kind: 'function', name: 'g', definition: "f'" }, 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 
 		expect(expression.ok).toBe(true);
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('2x-3');
@@ -53,7 +54,7 @@ describe('g = f’ crée une fonction', () => {
 
 		expect(atelier.get('g')?.status).toBe('ok');
 		atelier.setPlotted('g', true);
-		expect(atelier.get('g')?.plotted).toBe(true);
+		expect(pouchOf(atelier.get('g')).plotted).toBe(true);
 	});
 });
 
@@ -65,7 +66,7 @@ describe('la référence est VIVANTE', () => {
 
 		atelier.update('f', 'x^3', 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('3x^2');
 	});
 
@@ -104,7 +105,7 @@ describe('f’ s’emploie partout où une fonction s’emploie', () => {
 		const atelier = withF();
 		atelier.create({ kind: 'function', name: 'g', definition: "f'+1" }, 'text');
 
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toContain('2x-3');
 	});

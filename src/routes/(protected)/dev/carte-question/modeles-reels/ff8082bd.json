@@ -1,0 +1,127 @@
+{
+	"id": "ff8082bd-fe4d-4747-bddc-19eced72839f",
+	"title": "Factoriser $a^2-b^2$",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}+{{c}})({{a}}-{{c}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:a^2}}-{{c}}^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Identité remarquable.** $(a + b)(a - b) = a^2 - b^2$ : le produit de la somme par la différence de deux termes est la différence de leurs carrés.",
+					"On lit l’égalité de droite à gauche : ${{eval:a^2}}$ est le carré de $\\textcolor{{{color:primary.0}}}{{{a}}}$ ; c’est une différence de deux carrés.",
+					"$$\\begin{align} {{eval:a^2}} - {{c}}^2 &= \\textcolor{{{color:primary.0}}}{{{a}}}^2 - \\textcolor{{{color:primary.1}}}{{{c}}}^2 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "({{c}}+{{a}})({{c}}-{{a}})"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{c}}^2-{{eval:a^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Identité remarquable.** $(a + b)(a - b) = a^2 - b^2$ : le produit de la somme par la différence de deux termes est la différence de leurs carrés.",
+					"On lit l’égalité de droite à gauche : ${{eval:a^2}}$ est le carré de $\\textcolor{{{color:primary.1}}}{{{a}}}$ ; c’est une différence de deux carrés.",
+					"$$\\begin{align} {{c}}^2 - {{eval:a^2}} &= \\textcolor{{{color:primary.0}}}{{{c}}}^2 - \\textcolor{{{color:primary.1}}}{{{a}}}^2 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["(7+z)(7-z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(z+7)(z-7)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(7-z)(7+z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "facteurs permutés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(7-z)^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "carré au lieu de a²−b²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["49-z^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "non factorisé",
+			"variationIndex": 0
+		}
+	]
+}

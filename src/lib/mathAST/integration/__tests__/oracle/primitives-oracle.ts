@@ -35,7 +35,8 @@ import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
 import { isDivision, isVariable } from '#lib/mathAST/guards.ts';
 import { checkForm } from '#lib/mathAST/cosmetic-transforms.ts';
 import { parse as parseAtelierNotation } from '#lib/mathAST/cli/core/pipeline.ts';
-import { runInput, type CalcSession } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '#lib/atelier/calcul.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import {
 	PARAMETER_SETS,

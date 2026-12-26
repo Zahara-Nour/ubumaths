@@ -27,6 +27,10 @@ const evaluation: EvaluationWithSeries = {
 		description: null,
 		grade: '6',
 		items: [{ templateId: '11111111-1111-4111-8111-111111111111', quantity: 2, delay: 20 }],
+		notion_node_id: null,
+		series_type: null,
+		group_name: null,
+		part_name: null,
 		created_by: 't',
 		created_at: '2026-09-30T10:00:00Z',
 		updated_at: '2026-09-30T10:00:00Z'
@@ -81,5 +85,81 @@ describe('EvaluationCard — tentative ouverte après une tentative terminée', 
 	it('terminée sans tentative ouverte : pas de « Reprendre »', async () => {
 		const { container } = await renderCard(assignment({}));
 		expect(container.textContent).not.toContain('Reprendre');
+	});
+});
+
+describe('EvaluationCard — contrôle archivé (D22)', () => {
+	function buttons(container: HTMLElement): string[] {
+		return [...container.querySelectorAll('button')].map(
+			(b) => b.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+		);
+	}
+
+	async function renderTeacher(status: 'published' | 'archived') {
+		const handlers = {
+			onAssign: vi.fn(),
+			onViewResults: vi.fn(),
+			onArchive: vi.fn(),
+			onUnarchive: vi.fn()
+		};
+		const result = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status },
+			variant: 'teacher',
+			...handlers
+		});
+		return { ...result, ...handlers };
+	}
+
+	it('prof, contrôle publié : « Archiver » à côté d’« Assigner » et « Résultats »', async () => {
+		const { container, onArchive } = await renderTeacher('published');
+		// « Ajouter au cahier de texte » : mon-travail PR 6 (contrôle publié seulement)
+		expect(buttons(container)).toEqual([
+			'Assigner',
+			'Ajouter au cahier de texte',
+			'Résultats',
+			'Archiver'
+		]);
+		[...container.querySelectorAll('button')]
+			.find((b) => b.textContent?.includes('Archiver'))!
+			.click();
+		expect(onArchive).toHaveBeenCalledTimes(1);
+	});
+
+	it('prof, contrôle archivé : « Résultats » et « Désarchiver », plus d’« Assigner »', async () => {
+		const { container, onUnarchive } = await renderTeacher('archived');
+		expect(buttons(container)).toEqual(['Résultats', 'Désarchiver']);
+		[...container.querySelectorAll('button')]
+			.find((b) => b.textContent?.includes('Désarchiver'))!
+			.click();
+		expect(onUnarchive).toHaveBeenCalledTimes(1);
+	});
+
+	it('élève, archivé et composé : sa note et « Voir les résultats »', async () => {
+		const { container } = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status: 'archived' },
+			variant: 'student',
+			assignmentData: assignment({}),
+			onViewResults: vi.fn()
+		});
+		const text = container.textContent?.replace(/\s+/g, ' ') ?? '';
+		expect(text).toContain('16/20');
+		expect(buttons(container)).toEqual(['Voir les résultats']);
+	});
+
+	it('élève, archivé jamais composé : « Archivé », rien à commencer', async () => {
+		const { container } = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status: 'archived' },
+			variant: 'student',
+			assignmentData: assignment({
+				status: 'expired',
+				attempts_count: 0,
+				best_grade: null,
+				last_attempt_at: null
+			}),
+			onStart: vi.fn()
+		});
+		expect(buttons(container)).toEqual(['Archivé']);
+		expect(container.querySelector('button')?.disabled).toBe(true);
+		expect(container.textContent).not.toContain('Expiré');
 	});
 });

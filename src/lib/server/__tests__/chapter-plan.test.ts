@@ -134,6 +134,28 @@ describe('buildChapterPlan', () => {
 		expect(plan[0].items.map((i) => i.kind)).toEqual(['exercise', 'document']);
 	});
 
+	it('range un exercice Blocs dans sa section, à sa place (mon-travail PR 5)', () => {
+		const plan = buildChapterPlan(
+			entree({
+				sections: [section('a', 'Les exercices', 1)],
+				documents: [document('d1', 'a', 0)],
+				blockly: [
+					{
+						exerciseId: 'bl1',
+						title: 'Le carré',
+						href: '/blocs/exercices/bl1',
+						solved: true,
+						sectionId: 'a',
+						sectionOrder: 1
+					}
+				]
+			})
+		);
+
+		expect(plan[0].items.map((i) => i.kind)).toEqual(['document', 'blockly']);
+		expect(plan[0].items[1]).toMatchObject({ kind: 'blockly', blockly: { solved: true } });
+	});
+
 	it('range les fiches d’après leur placement', () => {
 		const plan = buildChapterPlan(
 			entree({
@@ -226,7 +248,13 @@ describe('buildChapterPlan — séries de chapitre', () => {
 			hidden: false,
 			title: `Série ${id}`,
 			questionCount: 3,
-			launchHref: '/automaths/test?mode=flash'
+			launchHref: '/automaths/test?mode=flash',
+			seriesType: null,
+			notion: null,
+			notionPart: null,
+			groupName: null,
+			partName: null,
+			templateIds: []
 		};
 	}
 

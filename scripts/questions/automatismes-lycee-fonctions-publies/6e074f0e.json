@@ -1,0 +1,609 @@
+{
+	"id": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+	"title": "Équation d'une droite passant par deux points",
+	"description": "Équation de (AB) : pente puis ordonnée à l'origine, pente fractionnaire (par le déterminant), droite x = c quand x_A = x_B ; forme libre (pièges : droite par un seul des deux points, pente Δx/Δy)",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "y={{k}}x{{eval:(ay)-(k)*(ax);+}}"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dx",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:(k)*(dx)"
+				},
+				{
+					"name": "p0",
+					"expression": "eval:(ay)-(k)*(ax)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x_A\\neq x_B$ : la droite $(AB)$ a une équation de la forme $y=mx+p$, de pente :",
+					"$$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{dy}} }{ {{dx}} }={{k}}$$",
+					"Elle passe par $A$ : ${{ay}}={{k}}\\times{{ax;()}}+p$, donc $p={{eval:(ay)-(k)*(ax)}}$.",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{y={{if:k==1|x}}{{if:k==-1|-x}}{{if:k>1|{{k}}x}}{{if:k< -1|{{k}}x}}{{if:p0>0|+{{p0}}}}{{if:p0< 0|{{p0}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "{{dy}}x{{eval:-(dx);+}}y{{eval:(dx)*(ay)-(dy)*(ax);+}}=0"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "dy",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "mdx",
+					"expression": "eval:-(dx)"
+				},
+				{
+					"name": "c0",
+					"expression": "eval:(dx)*(ay)-(dy)*(ax)"
+				}
+			],
+			"conditions": ["mod(dy, dx) != 0"],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{dx}}\\\\{{dy}}\\end{pmatrix}$ dirige $(AB)$. Le point $M(x\\,;\\,y)$ est sur $(AB)$ si et seulement si $\\overrightarrow{AM}\\begin{pmatrix}x{{eval:-(ax);+}}\\\\y{{eval:-(ay);+}}\\end{pmatrix}$ et $\\overrightarrow{AB}$ sont colinéaires :",
+					"$$\\det\\left(\\overrightarrow{AM},\\overrightarrow{AB}\\right)={{dy;()}}(x{{eval:-(ax);+}})-{{dx;()}}(y{{eval:-(ay);+}})=0$$",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{{{if:dy==1|x}}{{if:dy==-1|-x}}{{if:dy>1|{{dy}}x}}{{if:dy< -1|{{dy}}x}}{{if:mdx==1|+y}}{{if:mdx==-1|-y}}{{if:mdx>1|+{{mdx}}y}}{{if:mdx< -1|{{mdx}}y}}{{if:c0>0|+{{c0}}}}{{if:c0< 0|{{c0}}}}=0}$, soit $y={{eval:(dy)/(dx)}}x{{eval:(ay)-(dy)*(ax)/(dx);+}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "x={{ax}}"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{ax}}\\,;\\,{{eval:(ay)+(dy)}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dy",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même abscisse ${{ax}}$ : la droite $(AB)$ est parallèle à l'axe des ordonnées, elle n'a pas de pente.",
+					"Une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{x={{ax}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Compare les ordonnées de $A$ et de $B$ : que vaut la pente de $(AB)$ ?",
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"expectedAnswer": "y={{ay}}",
+					"expectedErrors": [
+						{
+							"label": "x = c au lieu de y = c",
+							"answer": "x={{ay}}",
+							"message": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$."
+						},
+						{
+							"label": "Pente nulle prise pour l'équation",
+							"answer": "y=0",
+							"message": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$."
+						},
+						{
+							"label": "Droite verticale par A",
+							"answer": "x={{ax}}",
+							"message": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale."
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère du plan, on considère les points $A({{ax}}\\,;\\,{{ay}})$ et $B({{eval:(ax)+(dx)}}\\,;\\,{{ay}})$.\n\nDonne une équation de la droite $(AB)$.\n\n$?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ay",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "dx",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même ordonnée ${{ay}}$ : la droite $(AB)$ est parallèle à l'axe des abscisses. Sa pente est nulle : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{0}{ {{dx}} }=0$.",
+					"Tous ses points ont pour ordonnée ${{ay}}$ : une équation de $(AB)$ est $\\textcolor{{{color:primary.0}}}{y={{ay}}}$."
+				]
+			}
+		},
+		{
+			"statement": "On sait que $f$ est une fonction affine telle que $f({{a}})={{b}}$ et $f({{c}})={{d}}$.\n\nDonne l'expression de $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "dc",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+(dc)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(m)*(a)+(p)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(m)*(c)+(p)"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:(b)-(a)/(m)"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:(b)+(m)*(a)"
+				}
+			],
+			"conditions": ["a != 0", "c != 0", "c != a", "b != 0", "d != 0", "p != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x{{p;+}}",
+					"requiredForm": {
+						"pattern": "u*$x+v"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(m)}}x{{p1;+}}",
+							"message": "Tu as inversé le quotient : la pente est la variation des images divisée par la variation des nombres.",
+							"label": "Pente Δx/Δy"
+						},
+						{
+							"answer": "{{m}}x{{b;+}}",
+							"message": "Tu as pris ${{b}}$ pour l'ordonnée à l'origine : ${{b}}$ est l'image de ${{a}}$, pas celle de $0$.",
+							"label": "f(a) pris pour l'ordonnée à l'origine"
+						},
+						{
+							"answer": "{{eval:-(m)}}x{{p3;+}}",
+							"message": "Vérifie le signe de la pente : fais la différence dans le même ordre en haut et en bas.",
+							"label": "Signe de la pente"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est $m=\\dfrac{f({{c}})-f({{a}})}{ {{c}}-{{eval:a;()}} }=\\dfrac{ {{d}}-{{eval:b;()}} }{ {{eval:(c)-(a)}} }={{m}}$.",
+					"Alors $f(x)={{m}}x+p$ et $f({{a}})={{b}}$ donne ${{m}}\\times{{eval:a;()}}+p={{b}}$, donc $p={{p}}$.",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{m}}x{{p;+}}}$."
+				]
+			},
+			"hint": "La pente est le quotient de la variation de $f(x)$ par la variation de $x$ ; l'un des deux renseignements te donne ensuite l'ordonnée à l'origine."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y=3x-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "A(1 ; 2), B(3 ; 8) → y = 3x − 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3x-y-1=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Cartésienne 3x − y − 1 = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=3x+2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Erreur : p = y_A (y = 3x + 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=\\frac{1}{3}x+\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"ax": "1",
+				"ay": "2",
+				"dx": "2",
+				"dy": "6"
+			},
+			"description": "Erreur : pente Δx/Δy",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-6x-4y+6=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "A(−1 ; 3), B(3 ; −3) → −6x − 4y + 6 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=-\\frac{3}{2}x+\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Réduite y = −3/2 x + 3/2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x+2y-3=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Simplifiée 3x + 2y − 3 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x+2y-4=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "-1",
+				"ay": "3",
+				"dx": "4",
+				"dy": "-6"
+			},
+			"description": "Erreur : c faux (3x + 2y − 4 = 0)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x=2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "2",
+				"ay": "-1",
+				"dy": "4"
+			},
+			"description": "x_A = x_B = 2 → x = 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["y=2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ax": "2",
+				"ay": "-1",
+				"dy": "4"
+			},
+			"description": "Erreur : y = 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["y=3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "y_A = y_B = 3 → y = 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["y-3=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "Cartésienne y − 3 = 0",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["y=0x+3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "Réduite y = 0x + 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite est horizontale : tous ses points ont la même ordonnée, son équation est de la forme $y = c$."
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "Erreur : x = 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente est nulle, mais pas l'ordonnée à l'origine : la droite passe par $A$."
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "Erreur : y = 0",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A$ et $B$ n'ont pas la même abscisse : la droite n'est pas verticale."
+			},
+			"variables": {
+				"ax": "-2",
+				"ay": "3",
+				"dx": "4"
+			},
+			"description": "Erreur : x = −2",
+			"variationIndex": 3
+		},
+		{
+			"description": "f(1) = 5, f(3) = 9 : f(x) = 2x+3",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2x+3"]
+		},
+		{
+			"description": "f(1) = 5, f(3) = 9 : espaces autour du signe",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2x + 3"]
+		},
+		{
+			"description": "f(1) = 5, f(3) = 9 : termes dans l'autre ordre",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3+2x"]
+		},
+		{
+			"description": "f(1) = 5, f(3) = 9 : forme non réduite refusée",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2x+3+1-1"]
+		},
+		{
+			"description": "Erreur : pente Δx/Δy",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : la pente est la variation des images divisée par la variation des nombres."
+			},
+			"answers": ["\\frac{1}{2}x+\\frac{9}{2}"]
+		},
+		{
+			"description": "Erreur : f(a) pris pour l'ordonnée à l'origine",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $5$ pour l'ordonnée à l'origine : $5$ est l'image de $1$, pas celle de $0$."
+			},
+			"answers": ["2x+5"]
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "3",
+				"a": "1",
+				"dc": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la pente : fais la différence dans le même ordre en haut et en bas."
+			},
+			"answers": ["-2x+7"]
+		},
+		{
+			"description": "f(-2) = 10, f(1) = 1 : f(x) = -3x+4",
+			"variationIndex": 4,
+			"variables": {
+				"m": "-3",
+				"p": "4",
+				"a": "-2",
+				"dc": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3x+4"]
+		},
+		{
+			"description": "f(2) = 3, f(-1) = -9 : f(x) = 4x-5",
+			"variationIndex": 4,
+			"variables": {
+				"m": "4",
+				"p": "-5",
+				"a": "2",
+				"dc": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4x-5"]
+		}
+	]
+}

@@ -73,7 +73,14 @@ describe('construction — lecture du bloc', () => {
 		);
 		expect(
 			node.construction?.checks.map((c) =>
-				c.kind === 'point' || c.kind === 'droite' || c.kind === 'cercle' || c.kind === 'segment'
+				c.kind === 'point' ||
+				c.kind === 'droite' ||
+				c.kind === 'cercle' ||
+				c.kind === 'segment' ||
+				c.kind === 'segment_somme' ||
+				c.kind === 'colorier' ||
+				c.kind === 'codes' ||
+				c.kind === 'point_sur'
 					? null
 					: c.points
 			)
@@ -113,7 +120,7 @@ describe('construction — erreurs situées', () => {
 				block('fenetre: 0 ; 10 ; 0 ; 6', 'outils: crayon', 'verifier: droite_par A ; B', '---')
 			)
 		).toContain(
-			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle)'
+			'Ligne 2 : outil « crayon » inconnu (droite, segment, point, equerre, compas, report, rapporteur, regle, colorier, noms, codes, demidroite)'
 		);
 	});
 
@@ -121,7 +128,7 @@ describe('construction — erreurs situées', () => {
 		expect(
 			messages(block('fenetre: 0 ; 10 ; 0 ; 6', 'verifier: cercle_par A ; B', '---'))
 		).toContain(
-			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment)'
+			'Ligne 2 : vérification « cercle_par » inconnue (droite_par, carre, rectangle, symetrique, point, droite, cercle, triangle, angle, mesure, segment, arc, colorier, codes, pave, losange, translation, regulier, demidroite)'
 		);
 	});
 
@@ -325,5 +332,239 @@ describe('nom du bloc (décision de David du 2026-10-25)', () => {
 			].join('\n')
 		).children[0];
 		expect(node?.type).not.toBe('figure');
+	});
+});
+
+describe('arc de cercle (outil n° 84, chantier `outil-compas-arcs`, 2026-11-29)', () => {
+	const messages = (markdown: string) => firstNode(markdown).errors.map((e) => e.message);
+	const BODY = ['---', 'O = point(4, 4)', 'A = point(6, 4)', 'B = point(4, 6)', 'C = point(2, 4)'];
+
+	it('`verifier: arc(A, O, B)` : les trois points, l’auteur dans son ordre', () => {
+		const node = firstNode(
+			block('fenetre: 0 ; 10 ; 0 ; 8', 'grille: 1', 'verifier: arc(A, O, B)', ...BODY)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction).toEqual({
+			tools: ['compas'],
+			checks: [{ kind: 'arc', points: ['A', 'O', 'B'], line: 3 }]
+		});
+	});
+
+	it('papier uni : le compas aussi, déduit', () => {
+		const node = firstNode(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O, B)', ...BODY));
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.tools).toEqual(['compas']);
+	});
+
+	it('`outils: compas` écrit, deux arcs : une forme', () => {
+		const node = firstNode(
+			block(
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'grille: 1',
+				'outils: compas',
+				'verifier: arc(A, O, B)',
+				'verifier: arc( B ,O,C )',
+				...BODY
+			)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.checks).toEqual([
+			{ kind: 'arc', points: ['A', 'O', 'B'], line: 4 },
+			{ kind: 'arc', points: ['B', 'O', 'C'], line: 5 }
+		]);
+	});
+
+	it('erreur : pas trois points', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O)', ...BODY))).toContain(
+			'Ligne 2 : arc attend trois points, le centre au milieu : « arc(A, O, B) » (centre O, de A à B dans le sens inverse des aiguilles d’une montre)'
+		);
+	});
+
+	it('erreur : les deux extrémités sont le même point', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(A, O, A)', ...BODY))).toContain(
+			'Ligne 2 : arc(A, O, A) : les deux extrémités doivent être différentes (le cercle entier : « verifier: cercle c = cercle(O, passant=A) »)'
+		);
+	});
+
+	it('erreur : le centre est une extrémité', () => {
+		expect(messages(block('fenetre: 0 ; 10 ; 0 ; 8', 'verifier: arc(O, O, B)', ...BODY))).toContain(
+			'Ligne 2 : arc(O, O, B) : le centre O doit être différent des extrémités'
+		);
+	});
+
+	it('erreur : deux fois le même arc', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'verifier: arc(A, O, B)',
+					'verifier: arc(A, O, B)',
+					...BODY
+				)
+			)
+		).toContain('Ligne 3 : deux fois le même arc arc(A, O, B)');
+	});
+
+	it('erreur : un arc ne se mêle pas à d’autres vérifications', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'grille: 1',
+					'outils: compas',
+					'verifier: arc(A, O, B)',
+					'verifier: cercle c = cercle(O, passant=A)',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 4 : arc(A, O, B) : un arc de cercle ne se mêle pas à d’autres vérifications'
+		);
+	});
+
+	it('erreur : un outil hors de la palette', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'outils: compas, droite',
+					'verifier: arc(A, O, B)',
+					...BODY
+				)
+			)
+		).toContain('Ligne 3 : arc(A, O, B) : outil droite hors de la palette (compas)');
+	});
+
+	it('erreur : sans le compas', () => {
+		expect(
+			messages(
+				block('fenetre: 0 ; 10 ; 0 ; 8', 'outils: segment', 'verifier: arc(A, O, B)', ...BODY)
+			)
+		).toContain('Ligne 3 : arc se trace avec l’outil compas (outils: compas)');
+	});
+
+	it('erreur : pas dans une figure composée', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 10 ; 0 ; 8',
+					'outils: compas, segment',
+					'verifier: arc(A, O, B)',
+					'verifier: segment [AB]',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 3 : arc ne se mêle pas à une figure composée (segment de longueur donnée, carré ou rectangle coté, triangle à construire, segment [AC], droite (AB), droite à construire, demi-droite [CD), cercle, point)'
+		);
+	});
+});
+
+describe('segment bout à bout au compas (outil n° 83, chantier `outil-compas-arcs`, 2026-11-29)', () => {
+	const messages = (markdown: string) => firstNode(markdown).errors.map((e) => e.message);
+	const BODY = [
+		'---',
+		'D = point(1, 9)',
+		'E = point(4, 9)',
+		'F = point(4, 5)',
+		'polygone(D, E, F)',
+		'A = point(2, 2)',
+		'X = point(19, 2, visible=faux)',
+		'x = demidroite(A, X)'
+	];
+	const PERIMETER = 'verifier: segment AB = DE + EF + FD sur [Ax)';
+
+	it('`segment AB = DE + EF + FD sur [Ax)` : les côtés dans l’ordre de l’auteur ; Report · Segment', () => {
+		const node = firstNode(block('fenetre: 0 ; 20 ; 0 ; 10', PERIMETER, ...BODY));
+		expect(node.errors).toEqual([]);
+		expect(node.construction).toEqual({
+			tools: ['report', 'segment'],
+			checks: [
+				{
+					kind: 'segment_somme',
+					point: 'A',
+					end: 'B',
+					sides: [
+						['D', 'E'],
+						['E', 'F'],
+						['F', 'D']
+					],
+					ray: 'x',
+					line: 2
+				}
+			]
+		});
+	});
+
+	it('`outils: report, segment` écrit, espaces libres autour des +', () => {
+		const node = firstNode(
+			block(
+				'fenetre: 0 ; 20 ; 0 ; 10',
+				'outils: report, segment',
+				'verifier: segment AB = DE+EF +  FD sur [Ax)',
+				...BODY
+			)
+		);
+		expect(node.errors).toEqual([]);
+		expect(node.construction?.checks[0]).toMatchObject({ kind: 'segment_somme' });
+	});
+
+	it.each([
+		['segment AB = DE + EF', 'la somme se reporte sur une demi-droite d’origine A'],
+		['segment AB = DE sur [Ax)', 'au moins deux segments'],
+		['segment AB = DE + E sur [Ax)', 'chaque segment s’écrit par ses deux bouts'],
+		['segment AB = DE + 3 cm sur [Ax)', 'chaque segment s’écrit par ses deux bouts'],
+		['segment AB = DD + EF sur [Ax)', 'DD : deux points différents'],
+		['segment AB = DE + EB sur [Ax)', 'B est le bout à construire'],
+		['segment AB = DE + EF sur [Bx)', 'part de A']
+	])('« %s » refusé', (verifier, message) => {
+		const errors = messages(block('fenetre: 0 ; 20 ; 0 ; 10', `verifier: ${verifier}`, ...BODY));
+		expect(errors.join(' ; ')).toContain(message);
+	});
+
+	it('erreur : sur quadrillage (on compterait les carreaux)', () => {
+		expect(messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'grille: 1', PERIMETER, ...BODY))).toContain(
+			'Ligne 3 : segment AB : les longueurs se reportent au compas sur papier uni (sur quadrillage, on compterait les carreaux) ; retirer « grille: » (ou écrire « grille: non »)'
+		);
+	});
+
+	it.each(['report, segment, regle', 'report, segment, compas'])(
+		'erreur : un outil hors de la palette (outils: %s)',
+		(tools) => {
+			const errors = messages(
+				block('fenetre: 0 ; 20 ; 0 ; 10', `outils: ${tools}`, PERIMETER, ...BODY)
+			);
+			expect(errors.join(' ; ')).toMatch(
+				/Ligne 3 : segment AB : outil \S+ hors de la palette \(report, segment\)/
+			);
+		}
+	);
+
+	it('erreur : sans le Report, ou sans le segment', () => {
+		expect(
+			messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'outils: segment', PERIMETER, ...BODY))
+		).toContain(
+			'Ligne 3 : segment AB : les côtés se reportent au Report, puis [AB] se trace au segment (outils: report, segment)'
+		);
+		expect(
+			messages(block('fenetre: 0 ; 20 ; 0 ; 10', 'outils: report', PERIMETER, ...BODY))
+		).toContain(
+			'Ligne 3 : segment AB : les côtés se reportent au Report, puis [AB] se trace au segment (outils: report, segment)'
+		);
+	});
+
+	it('erreur : ne se mêle pas à d’autres vérifications', () => {
+		expect(
+			messages(
+				block(
+					'fenetre: 0 ; 20 ; 0 ; 10',
+					PERIMETER,
+					'verifier: segment AC = DE + FD sur [Ax)',
+					...BODY
+				)
+			)
+		).toContain(
+			'Ligne 2 : segment AB : un segment bout à bout ne se mêle pas à d’autres vérifications'
+		);
 	});
 });

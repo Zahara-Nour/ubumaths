@@ -52,6 +52,9 @@ export function buddyRow(studentId: string, overrides: Partial<StudentBuddy> = {
 		constance_week_start: null,
 		constance_days_this_week: 0,
 		created_at: '2026-10-01T00:00:00.000Z',
+		// Choisi par défaut : un Palotin tiré au hasard se donne par `chosen_at: null`
+		chosen_at: '2026-10-01T00:00:00.000Z',
+		choice_reminder_dismissed_at: null,
 		updated_at: nextUpdatedAt(),
 		...overrides
 	};
@@ -69,7 +72,8 @@ export function createFakeBuddyDb(db: FakeBuddyDb) {
 
 	function respond(table: string, calls: Call[]): Result {
 		const op = calls[0]?.method;
-		const filters = calls.filter((c) => c.method === 'eq');
+		// `.is(col, null)` filtre comme `.eq(col, null)`
+		const filters = calls.filter((c) => c.method === 'eq' || c.method === 'is');
 		const filterMatch = (row: Row) => filters.every((c) => row[c.args[0] as string] === c.args[1]);
 
 		if (op === 'select') {

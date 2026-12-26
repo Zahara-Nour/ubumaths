@@ -17,12 +17,15 @@
 		viewport,
 		transformer,
 		width,
-		height
+		height,
+		xName = 'x'
 	}: {
 		viewport: Viewport;
 		transformer: CoordinateTransformer;
 		width: number;
 		height: number;
+		/** Le nom de l'axe horizontal : n pour le nuage d'une suite (calculatrice, K10a) */
+		xName?: string;
 	} = $props();
 
 	// ==========================================================================
@@ -250,7 +253,7 @@
 	<!-- Axis name labels -->
 	<!-- X axis label at right edge -->
 	<text x={width - 12} y={xAxisY - 8} class="axis-name" text-anchor="end" aria-hidden="true">
-		x
+		{xName}
 	</text>
 
 	<!-- Y axis label at top -->

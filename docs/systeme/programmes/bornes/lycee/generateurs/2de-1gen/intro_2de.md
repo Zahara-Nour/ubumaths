@@ -1,3 +1,9 @@
+## En clair
+
+Le **texte d'introduction** qu'un script a recopié en tête de la page des bornes
+[2de.md](../../2de.md), quand il l'a produite. Ces scripts sont figés et ne tournent plus :
+c'est la page des bornes qu'il faut lire et corriger.
+
 # Bornes des points de seconde
 
 Objectif : pour chaque point de programme actif de seconde générale et technologique (`grade` = `2`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 292 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).

@@ -1,0 +1,958 @@
+{
+	"id": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+	"title": "Déterminer une image par une fonction affine",
+	"grades": ["3"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d}}"
+				}
+			],
+			"statement": "Quelle est l'image de ${{c}}$ par la fonction affine :\n\n$$f(x)={{a}}x{{eval:b;+}}$$\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				},
+				{
+					"name": "d",
+					"expression": "a*(c)+(b)"
+				}
+			],
+			"correction": {
+				"steps": ["$f({{c}})={{a}} \\times {{eval:c;()}}{{eval:b;+}}={{solution}}$."]
+			}
+		},
+		{
+			"hint": "Remplace $x$ par ${{c}}$, entre parenthèses s'il est négatif ; fais d'abord la multiplication, puis l'addition.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c+b}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant oublié",
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as oublié le terme constant ${{b}}$ : après le produit, il faut encore l'ajouter."
+						},
+						{
+							"label": "a + x au lieu de a × x",
+							"answer": "{{eval:a+c+b}}",
+							"message": "${{a}} x$, c'est ${{a}}\\times x$ : on **multiplie** ${{a}}$ par ${{c}}$, on ne les additionne pas."
+						},
+						{
+							"label": "Signe du terme constant perdu",
+							"answer": "{{eval:a*c-b}}",
+							"message": "Garde le signe du terme constant : on ajoute ${{b}}$ tel qu'il est écrit."
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'image de ${{c}}$ par la fonction affine :\n\n$$f(x)={{b}}{{a;+}}x$$\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"c != 0",
+				"a*c+b != a*c",
+				"a*c+b != a+c+b",
+				"a*c+b != a*c-b",
+				"a*c != a+c+b",
+				"a*c != a*c-b",
+				"a+c+b != a*c-b"
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{c}}$, puis on calcule le produit avant la somme :",
+					"$f({{c}})={{b}}{{a;+}} \\times {{eval:c;()}}={{b}}{{eval:a*c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*c+b}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Remplace $x$ par ${{c}}$, entre parenthèses s'il est négatif ; fais d'abord la multiplication, puis l'addition.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c+b}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant oublié",
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as oublié le terme constant ${{b}}$ : après le produit, il faut encore l'ajouter."
+						},
+						{
+							"label": "a + x au lieu de a × x",
+							"answer": "{{eval:a+c+b}}",
+							"message": "${{a}} x$, c'est ${{a}}\\times x$ : on **multiplie** ${{a}}$ par ${{c}}$, on ne les additionne pas."
+						},
+						{
+							"label": "Signe du terme constant perdu",
+							"answer": "{{eval:a*c-b}}",
+							"message": "Garde le signe du terme constant : on ajoute ${{b}}$ tel qu'il est écrit."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f : x \\mapsto {{a}}x{{eval:b;+}}$.\n\nQuelle est l'image de ${{c}}$ par $f$ ?\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [
+				"c != 0",
+				"a*c+b != a*c",
+				"a*c+b != a+c+b",
+				"a*c+b != a*c-b",
+				"a*c != a+c+b",
+				"a*c != a*c-b",
+				"a+c+b != a*c-b"
+			],
+			"correction": {
+				"steps": [
+					"$f : x \\mapsto {{a}}x{{eval:b;+}}$ veut dire $f(x)={{a}}x{{eval:b;+}}$ : l'image de ${{c}}$ est $f({{c}})$.",
+					"$f({{c}})={{a}} \\times {{eval:c;()}}{{eval:b;+}}={{eval:a*c}}{{eval:b;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*c+b}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Pour multiplier ${{c}}$ par une fraction de dénominateur $2$, multiplie par son numérateur et divise par $2$ ; ajoute ensuite le terme constant.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*m+b}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant oublié",
+							"answer": "{{eval:k*m}}",
+							"message": "Tu as oublié le terme constant ${{b}}$ : après le produit, il faut encore l'ajouter."
+						},
+						{
+							"label": "a + x au lieu de a × x",
+							"answer": "{{eval:k/2+c+b}}",
+							"message": "Le coefficient **multiplie** $x$ : on calcule ${{if:sg<0|-|}}\\dfrac{ {{kk}} }{2} \\times {{eval:c;()}}$, on n'additionne pas."
+						},
+						{
+							"label": "Signe du terme constant perdu",
+							"answer": "{{eval:k*m-b}}",
+							"message": "Garde le signe du terme constant : on ajoute ${{b}}$ tel qu'il est écrit."
+						},
+						{
+							"label": "Dénominateur 2 oublié",
+							"answer": "{{eval:k*c+b}}",
+							"message": "Tu as multiplié par ${{kk}}$ sans diviser par $2$ : le coefficient est une **fraction**."
+						}
+					]
+				}
+			],
+			"statement": "Quelle est l'image de ${{c}}$ par la fonction affine :\n\n$$f(x)={{if:sg<0|-|}}\\dfrac{ {{kk}} }{2}x{{eval:b;+}}$$\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "kk",
+					"expression": "1|3|5|7"
+				},
+				{
+					"name": "k",
+					"expression": "eval:sg*kk"
+				},
+				{
+					"name": "m",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*m"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"k*m+b != k*m",
+				"k*m+b != k*m-b",
+				"k*m+b != k*c+b",
+				"k*m != k*m-b",
+				"k*m != k*c+b",
+				"k*m-b != k*c+b"
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par ${{if:sg<0|-|}}\\dfrac{ {{kk}} }{2}$, c'est multiplier par ${{k}}$, puis diviser par $2$ :",
+					"${{if:sg<0|-|}}\\dfrac{ {{kk}} }{2} \\times {{eval:c;()}}=\\dfrac{ {{eval:k*c}} }{2}={{eval:k*m}}$",
+					"$f({{c}})={{eval:k*m}}{{eval:b;+}}=\\textcolor{{{color:primary.0}}}{{{eval:k*m+b}}}$."
+				]
+			}
+		},
+		{
+			"statement": "On considère la fonction affine $f : x \\mapsto {{a}}x{{eval:b;+}}$.\n\n{{if:o==0|Calcule $f({{c}})+f({{d}})$.|{{if:o==1|Calcule $f({{c}})-f({{d}})$.|Calcule $2f({{c}})$.}}}}\n\n${{if:o==0|f({{c}})+f({{d}})|{{if:o==1|f({{c}})-f({{d}})|2f({{c}})}}}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(((a)*(c)+(b))+((a)*(d)+(b)))*(1-min(abs(o-0),1))+(((a)*(c)+(b))-((a)*(d)+(b)))*(1-min(abs(o-1),1))+(2*((a)*(c)+(b)))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "ea",
+					"expression": "eval:((a)*((c)+(d))+(b))*(1-min(abs(o-0),1))+((a)*((c)-(d))+(b))*(1-min(abs(o-1),1))+((a)*(2*(c))+(b))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "eb",
+					"expression": "eval:((a)*((c)+(d)))*(1-min(abs(o-0),1))+((a)*((c)-(d))+2*(b))*(1-min(abs(o-1),1))+(2*(a)*(c))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "ec",
+					"expression": "eval:(((a)*(c)+(b))*((a)*(d)+(b)))*(1-min(abs(o-0),1))+(((a)*(c)+(b))+((a)*(d)+(b)))*(1-min(abs(o-1),1))+(((a)*(c)+(b))*((a)*(c)+(b)))*(1-min(abs(o-2),1))"
+				}
+			],
+			"conditions": ["r != ea", "r != eb", "r != ec", "ea != eb", "ea != ec", "eb != ec"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{ea}}",
+							"message": "Tu as appliqué $f$ à la combinaison des deux nombres : calcule d'abord chaque image séparément, puis combine les deux résultats.",
+							"label": "f de la combinaison des nombres"
+						},
+						{
+							"answer": "{{eb}}",
+							"message": "Vérifie le terme constant : il fait partie de chaque image, et le signe moins devant une image s'applique à toute l'image.",
+							"label": "Terme constant mal traité"
+						},
+						{
+							"answer": "{{ec}}",
+							"message": "Ce n'est pas l'opération demandée : relis l'énoncé (somme, différence ou double).",
+							"label": "Mauvaise opération"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule {{if:o==2|l'image|chaque image}} : $f({{c}})={{a}}\\times{{eval:c;()}}{{eval:b;+}}={{eval:(a)*(c)+(b)}}${{if:o==2| | et $f({{d}})={{a}}\\times{{eval:d;()}}{{eval:b;+}}={{eval:(a)*(d)+(b)}}$}}.",
+					"${{if:o==0|f({{c}})+f({{d}})={{eval:(a)*(c)+(b)}}+{{eval:(a)*(d)+(b);()}}|{{if:o==1|f({{c}})-f({{d}})={{eval:(a)*(c)+(b)}}-{{eval:(a)*(d)+(b);()}}|2f({{c}})=2\\times{{eval:(a)*(c)+(b);()}}}}}}=\\textcolor{{{color:primary.0}}}{{{r}}}$."
+				]
+			},
+			"hint": "Calcule chaque image séparément, en remplaçant $x$ par le nombre (entre parenthèses s'il est négatif), puis combine les deux résultats."
+		},
+		{
+			"statement": "On sait que $f$ est une fonction affine de la forme $f(x)={{a}}x+b$, où $b$ est un nombre inconnu, et que $f({{c}})={{y}}$.\n\nCalcule $f({{d}})$.\n\n$f({{d}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "d",
+					"expression": "-5..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:(a)*(c)+(b)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(a)*(d)+(b)"
+				},
+				{
+					"name": "ea",
+					"expression": "eval:(a)*(d)"
+				},
+				{
+					"name": "eb",
+					"expression": "eval:(a)*(d)+(y)+(a)*(c)"
+				},
+				{
+					"name": "ec",
+					"expression": "eval:(a)*(d)+(y)"
+				}
+			],
+			"conditions": [
+				"d != c",
+				"y != 0",
+				"ea != r",
+				"ea != eb",
+				"ea != ec",
+				"eb != ec",
+				"eb != r",
+				"ec != r"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{ea}}",
+							"message": "Tu as oublié le terme constant $b$ : il faut l'ajouter au produit de ${{a}}$ par ${{d}}$.",
+							"label": "Terme constant b oublié"
+						},
+						{
+							"answer": "{{eb}}",
+							"message": "Pour trouver $b$, on retranche à ${{y}}$ le produit de ${{a}}$ par ${{c}}$ : on ne l'ajoute pas.",
+							"label": "Mauvais signe pour b"
+						},
+						{
+							"answer": "{{ec}}",
+							"message": "Tu as pris ${{y}}$ pour la valeur de $b$ : ${{y}}$ est l'image de ${{c}}$ par $f$, il faut encore enlever le produit de ${{a}}$ par ${{c}}$.",
+							"label": "f(c) pris pour b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Comme $f({{c}})={{y}}$ : ${{a}}\\times{{eval:c;()}}+b={{y}}$, donc $b={{y}}-{{eval:(a)*(c);()}}={{b}}$.",
+					"$f(x)={{a}}x{{eval:b;+}}$, donc $f({{d}})={{a}}\\times{{eval:d;()}}{{eval:b;+}}=\\textcolor{{{color:primary.0}}}{{{r}}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{c}}$ dans ${{a}}x+b$ et utilise $f({{c}})={{y}}$ : tu obtiens une équation dont l'inconnue est $b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-61"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6"
+			},
+			"description": "f(-6)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["61"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-47"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6"
+			},
+			"description": "9×(-6)+7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "0"
+			},
+			"description": "c = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"c": "-5"
+			},
+			"description": "F1a : 4 − 3x, f(−5) = 19",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $4$ : après le produit, il faut encore l'ajouter."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"c": "-5"
+			},
+			"description": "F1a : terme constant oublié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3 x$, c'est $-3\\times x$ : on **multiplie** $-3$ par $-5$, on ne les additionne pas."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"c": "-5"
+			},
+			"description": "F1a : a + x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du terme constant : on ajoute $4$ tel qu'il est écrit."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"c": "-5"
+			},
+			"description": "F1a : signe du terme constant",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "7",
+				"c": "3"
+			},
+			"description": "F1a : 7 − 2x, f(3) = 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "-8",
+				"c": "3"
+			},
+			"description": "F1b : x ↦ 6x − 8, f(3) = 10",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $-8$ : après le produit, il faut encore l'ajouter."
+			},
+			"variables": {
+				"a": "6",
+				"b": "-8",
+				"c": "3"
+			},
+			"description": "F1b : terme constant oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6 x$, c'est $6\\times x$ : on **multiplie** $6$ par $3$, on ne les additionne pas."
+			},
+			"variables": {
+				"a": "6",
+				"b": "-8",
+				"c": "3"
+			},
+			"description": "F1b : a + x",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du terme constant : on ajoute $-8$ tel qu'il est écrit."
+			},
+			"variables": {
+				"a": "6",
+				"b": "-8",
+				"c": "3"
+			},
+			"description": "F1b : signe du terme constant",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "5",
+				"m": "2",
+				"kk": "3",
+				"sg": "-1"
+			},
+			"description": "F1c : −3/2 x + 5, f(4) = −1",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $5$ : après le produit, il faut encore l'ajouter."
+			},
+			"variables": {
+				"b": "5",
+				"m": "2",
+				"kk": "3",
+				"sg": "-1"
+			},
+			"description": "F1c : terme constant oublié",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du terme constant : on ajoute $5$ tel qu'il est écrit."
+			},
+			"variables": {
+				"b": "5",
+				"m": "2",
+				"kk": "3",
+				"sg": "-1"
+			},
+			"description": "F1c : signe du terme constant",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $3$ sans diviser par $2$ : le coefficient est une **fraction**."
+			},
+			"variables": {
+				"b": "5",
+				"m": "2",
+				"kk": "3",
+				"sg": "-1"
+			},
+			"description": "F1c : dénominateur oublié",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient **multiplie** $x$ : on calcule $-\\dfrac{ 3 }{2} \\times 4$, on n'additionne pas."
+			},
+			"variables": {
+				"b": "5",
+				"m": "2",
+				"kk": "3",
+				"sg": "-1"
+			},
+			"description": "F1c : a + x",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "-3",
+				"m": "-3",
+				"kk": "5",
+				"sg": "1"
+			},
+			"description": "F1c : 5/2 x − 3, f(−6) = −18",
+			"variationIndex": 3
+		},
+		{
+			"description": "f(1) + f(-2) pour 3x -4 = -11",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-11"]
+		},
+		{
+			"description": "f(1) + f(-2), erreur f de la combinaison (-7)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué $f$ à la combinaison des deux nombres : calcule d'abord chaque image séparément, puis combine les deux résultats."
+			},
+			"answers": ["-7"]
+		},
+		{
+			"description": "f(1) + f(-2), erreur terme constant (-3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : il fait partie de chaque image, et le signe moins devant une image s'applique à toute l'image."
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "f(1) + f(-2), erreur opération (10)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas l'opération demandée : relis l'énoncé (somme, différence ou double)."
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "f(1) − f(-2) pour 3x -4 = 9",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "f(1) − f(-2), erreur f de la combinaison (5)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué $f$ à la combinaison des deux nombres : calcule d'abord chaque image séparément, puis combine les deux résultats."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "f(1) − f(-2), erreur terme constant (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : il fait partie de chaque image, et le signe moins devant une image s'applique à toute l'image."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "f(1) − f(-2), erreur opération (-11)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas l'opération demandée : relis l'énoncé (somme, différence ou double)."
+			},
+			"answers": ["-11"]
+		},
+		{
+			"description": "2f(1) pour 3x -4 = -2",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2"]
+		},
+		{
+			"description": "2f(1), erreur f de la combinaison (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué $f$ à la combinaison des deux nombres : calcule d'abord chaque image séparément, puis combine les deux résultats."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "2f(1), erreur terme constant (6)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le terme constant : il fait partie de chaque image, et le signe moins devant une image s'applique à toute l'image."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "2f(1), erreur opération (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "1",
+				"d": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas l'opération demandée : relis l'énoncé (somme, différence ou double)."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "f(2) + f(-3) pour -2x +5 = 12",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"c": "2",
+				"d": "-3",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "f(3) − f(-1) pour -5x +7 = -20",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "3",
+				"d": "-1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-20"]
+		},
+		{
+			"description": "2f(2) pour -2x +5 = 2",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"c": "2",
+				"d": "-3",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "f(x) = 3x + b, f(2) = 2 : f(-1) = -7",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-7"]
+		},
+		{
+			"description": "f(x) = 3x + b, f(2) = 2 : erreur b oublié (-3)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme constant $b$ : il faut l'ajouter au produit de $3$ par $-1$."
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "f(x) = 3x + b, f(2) = 2 : erreur mauvais signe pour b (5)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver $b$, on retranche à $2$ le produit de $3$ par $2$ : on ne l'ajoute pas."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "f(x) = 3x + b, f(2) = 2 : erreur f(c) pris pour b (-1)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $2$ pour la valeur de $b$ : $2$ est l'image de $2$ par $f$, il faut encore enlever le produit de $3$ par $2$."
+			},
+			"answers": ["-1"]
+		},
+		{
+			"description": "f(x) = -2x + b, f(-1) = 7 : f(3) = -1",
+			"variationIndex": 5,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"c": "-1",
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-1"]
+		},
+		{
+			"description": "f(x) = 5x + b, f(1) = 7 : f(4) = 22",
+			"variationIndex": 5,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["22"]
+		}
+	]
+}

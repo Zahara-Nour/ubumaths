@@ -1,0 +1,131 @@
+{
+	"id": "9f660581-dcd2-470e-9ad1-6c7b5982ee1c",
+	"title": "Carré et opposé d'un carré",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 15,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-1"
+				},
+				{
+					"name": "expression1",
+					"expression": "(a)^2"
+				}
+			],
+			"correction": {
+				"steps": ["$$({{a}})^2=({{a}})\\times({{a}})={{solution}}$$"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "-a^2"
+				}
+			],
+			"correction": {
+				"steps": ["$$-{{a}}^2=-{{a}} \\times {{a}}={{solution}}$$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["49"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-7"
+			},
+			"description": "(-7)²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-7"
+			},
+			"description": "(-7)² signe faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1"
+			},
+			"description": "borne (-1)²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-9"
+			},
+			"description": "borne (-9)²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "-9²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "-9² confondu avec (-9)²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "borne -1²",
+			"variationIndex": 1
+		}
+	]
+}

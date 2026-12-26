@@ -3,14 +3,19 @@
  * ===========================================================
  *
  * Vercel ne déploie que la branche `production`. Le script part du dernier
- * commit de main vérifié par la CI, crée la version (`pnpm release`), attend la
- * CI de ce commit de version, puis avance `production` jusqu'à lui. Gardé ici :
+ * commit de main vérifié par la CI, crée la version (`pnpm release`), avance
+ * `production` jusqu'à elle dès le tag poussé (Vercel construit pendant la CI et
+ * retient la version : contrôle « CI Summary »), puis attend la CI de ce commit
+ * de version. Gardé ici :
  * - seul un commit au « CI Summary » vert est livré, toujours avec une version ;
  * - les commits de doc qui le suivent sont enjambés (ils n'ont pas de CI) ;
  * - CI en cours sur main → attente sous le verrou (personne ne merge), puis livraison ;
  *   `--essai` n'attend pas ; CI rouge ou commit de code sans CI → ni version, ni prod ;
  * - main local qui diffère d'origin/main → arrêt, en nommant les commits en cause ;
- * - CI de la version rouge → la version reste, la prod ne bouge pas ;
+ * - `production` n'avance tôt que si Vercel retient bien la version (garde lue
+ *   chez Vercel) ; garde en échec → ordre d'avant, CI verte d'abord ;
+ * - CI de la version rouge → la version reste, `production` pointe dessus et le
+ *   message dit que Vercel la retient ; relancer `deploy:prod` reprend l'attente ;
  * - rien de nouveau → ni version, ni prod ; jamais de force-push ;
  * - `--essai` ne crée rien ;
  * - un second deploy:prod pendant le premier (verrou « deploy ») sort en exit 2
@@ -20,6 +25,9 @@
  * - avant toute création aussi : le schéma de la prod doit être celui du `database.ts`
  *   du commit à livrer (« prod = dépôt ») ; sauté avec `--migration-apres` ou
  *   `--sans-controle-types` ;
+ * - pendant l'attente de la CI de la version : un job anormalement long est
+ *   signalé, une seule fois, sans rien arrêter ; l'outil qui les cherche illisible
+ *   → aucune alerte, l'attente continue ;
  * - après la mise en prod : construction de Vercel attendue, puis le site doit
  *   servir la nouvelle construction et ses pages publiques répondre ; un échec
  *   sort en erreur sans rien défaire ; `--verifier` rejoue ce contrôle seul.
@@ -83,6 +91,10 @@ function env(): NodeJS.ProcessEnv {
 		DEPLOY_PROD_TYPES_PROD: `bash ${join(racine, 'bin/types-prod')}`,
 		TYPES_PROD_APPELS: join(racine, 'types-prod-appels'),
 		DEPLOY_PROD_SANTE: `bash ${join(racine, 'bin/sante')}`,
+		DEPLOY_PROD_JOBS_LENTS: `bash ${join(racine, 'bin/jobs-lents')}`,
+		JOBS_LENTS_APPELS: join(racine, 'jobs-lents-appels'),
+		DEPLOY_PROD_GARDE_VERCEL: `bash ${join(racine, 'bin/garde-vercel')}`,
+		GARDE_APPELS: join(racine, 'garde-appels'),
 		DEPLOY_PROD_SITE: 'https://site.test',
 		MIGRATIONS_JOUEES: join(racine, 'migrations-prod'),
 		GITHUB_NU: github,
@@ -148,7 +160,7 @@ beforeEach(() => {
 	// Bouchon de `gh` : l'état de la CI de chaque commit est lu dans $ETATS_CI
 	// (dernière ligne pour ce SHA). Le n° de run d'un commit est son SHA.
 	// « running » : la CI tourne, donc « CI Summary » n'existe pas encore ;
-	// « running-then-success » : deux lectures en cours, puis vert ;
+	// « running-then-success » : deux lectures en cours ($LECTURES_EN_COURS), puis vert ;
 	// « plantage » : rouge sur le plantage connu des tests navigateur ;
 	// « client-rouge » : vrai test client rouge, wrapDynamicImport au log mais
 	// navigateur resté ouvert ;
@@ -172,7 +184,12 @@ case "$1 $2" in
 "api "*/status)
 	# Statut « Vercel » du commit : $VERCEL (vert par défaut) ; « absent » = rien de posé.
 	echo "$2" >> "$ETATS_CI.vercel"
-	case "\${VERCEL:-success}" in absent) echo absent ;; *) echo "\${VERCEL:-success} https://vercel.test/construction" ;; esac
+	v="\${VERCEL:-success}"
+	# « failure-then-success » : le rouge de la CI d'avant traîne deux lectures, puis vert.
+	if [ "$v" = failure-then-success ]; then
+		[ "$(grep -c . "$ETATS_CI.vercel")" -le 2 ] && v=failure || v=success
+	fi
+	case "$v" in absent) echo absent ;; *) echo "$v https://vercel.test/construction" ;; esac
 	exit 0 ;;
 *) sha=$(printf '%s\\n' "$@" | grep -oE 'commits/[0-9a-f]+' | head -1 | cut -d/ -f2) ;;
 esac
@@ -180,15 +197,15 @@ etat=$(grep "^$sha " "$ETATS_CI" | tail -1 | cut -d' ' -f2)
 if [ "$etat" = running-then-success ]; then
 	n=$(cat "$ETATS_CI.$sha" 2>/dev/null || echo 0)
 	[ "$1 $2" = "run list" ] && echo $((n + 1)) > "$ETATS_CI.$sha"
-	[ "$n" -lt 2 ] && etat=running || etat=success
+	[ "$n" -lt "\${LECTURES_EN_COURS:-2}" ] && etat=running || etat=success
 fi
 case "$1 $2" in
 "run view")
 	if printf '%s\\n' "$@" | grep -qx jobs; then
 		case "$etat" in
-		plantage | client-rouge) printf 'Client Tests (browser, shard 1/2)\\nCI Summary\\n' ;;
-		mixte) printf 'Client Tests (browser, shard 1/2)\\nServer Tests\\nCI Summary\\n' ;;
-		plantage-et-silencieux) printf 'Client Tests (browser, shard 1/2)\\nBuild\\nCI Summary\\n' ;;
+		plantage | client-rouge) printf 'Client Tests (browser, shard 1/4)\\nCI Summary\\n' ;;
+		mixte) printf 'Client Tests (browser, shard 1/4)\\nServer Tests\\nCI Summary\\n' ;;
+		plantage-et-silencieux) printf 'Client Tests (browser, shard 1/4)\\nBuild\\nCI Summary\\n' ;;
 		*) printf 'Server Tests\\nCI Summary\\n' ;;
 		esac
 		exit 0
@@ -201,18 +218,18 @@ case "$1 $2" in
 	plantage | plantage-et-silencieux)
 		# Comme le vrai log : l'erreur wrapDynamicImport, la fermeture du navigateur,
 		# puis des milliers de lignes du même job (au-delà du tampon d'un tuyau).
-		printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:29Z TypeError: Cannot read properties of undefined (reading %swrapDynamicImport%s)\\n' "'" "'"
-		printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:29Z Error: [vitest] Browser connection was closed while running tests. Was the page closed unexpectedly?\\n'
-		for i in $(seq 1 5000); do printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:30Z  ✓ src/lib/f%s.test.ts (3 tests) 12ms\\n' "$i"; done
+		printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:29Z TypeError: Cannot read properties of undefined (reading %swrapDynamicImport%s)\\n' "'" "'"
+		printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:29Z Error: [vitest] Browser connection was closed while running tests. Was the page closed unexpectedly?\\n'
+		for i in $(seq 1 5000); do printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:30Z  ✓ src/lib/f%s.test.ts (3 tests) 12ms\\n' "$i"; done
 		printf 'CI Summary\\tUNKNOWN STEP\\t09:29:30Z ❌ Client Tests: failure\\n' ;;
 	client-rouge)
 		# Vrai test client rouge : wrapDynamicImport est dans TOUS les logs du job
 		# client, verts compris, mais le navigateur ne s'est pas fermé.
-		printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:29Z TypeError: Cannot read properties of undefined (reading %swrapDynamicImport%s)\\n' "'" "'"
-		printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:30Z AssertionError: expected 2 to be 3\\n'
+		printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:29Z TypeError: Cannot read properties of undefined (reading %swrapDynamicImport%s)\\n' "'" "'"
+		printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:30Z AssertionError: expected 2 to be 3\\n'
 		printf 'CI Summary\\tUNKNOWN STEP\\t09:29:30Z ❌ Client Tests: failure\\n' ;;
 	mixte)
-		printf 'Client Tests (browser, shard 1/2)\\tUNKNOWN STEP\\t09:22:29Z Error: [vitest] Browser connection was closed while running tests. Was the page closed unexpectedly?\\n'
+		printf 'Client Tests (browser, shard 1/4)\\tUNKNOWN STEP\\t09:22:29Z Error: [vitest] Browser connection was closed while running tests. Was the page closed unexpectedly?\\n'
 		printf 'Server Tests\\tUNKNOWN STEP\\t09:22:30Z AssertionError: expected 2 to be 3\\n'
 		printf 'CI Summary\\tUNKNOWN STEP\\t09:29:30Z ❌ failure\\n' ;;
 	muet) exit 1 ;;
@@ -304,6 +321,26 @@ git tag "v0.$n.0"
 echo "$(git rev-parse HEAD) $CI_VERSION" >> "$ETATS_CI"
 `
 	);
+	// Bouchon de la garde « Vercel retient la version » (scripts/vercel-controle-ci.py) :
+	// note son appel dans $GARDE_APPELS ; $GARDE_VERCEL_CODE ≠ 0 = contrôle absent ou illisible.
+	writeFileSync(
+		join(racine, 'bin/garde-vercel'),
+		`#!/bin/bash
+echo appel >> "$GARDE_APPELS"
+if [ "\${GARDE_VERCEL_CODE:-0}" != 0 ]; then echo "⛔ Aucun contrôle « CI Summary » qui retient le domaine chez Vercel."; fi
+exit "\${GARDE_VERCEL_CODE:-0}"
+`
+	);
+	// Bouchon de scripts/durees/jobs-lents.ts : note le n° de run reçu, écrit
+	// $JOBS_LENTS_SORTIE (« <job>\t<message> » par ligne), sort en $JOBS_LENTS_CODE.
+	writeFileSync(
+		join(racine, 'bin/jobs-lents'),
+		`#!/bin/bash
+echo "$1" >> "$JOBS_LENTS_APPELS"
+[ -n "\${JOBS_LENTS_SORTIE:-}" ] && printf '%b\\n' "$JOBS_LENTS_SORTIE"
+exit "\${JOBS_LENTS_CODE:-0}"
+`
+	);
 	git(github, 'init', '-q', '--bare');
 	git(github, 'symbolic-ref', 'HEAD', 'refs/heads/main');
 	git(local, 'init', '-q');
@@ -379,15 +416,15 @@ describe('deploy-prod.sh — ce qui part en prod', () => {
 
 	it('un commit déjà tagué (relance après interruption) : pas de nouvelle version', () => {
 		pousser('success', 'src/a.ts');
-		ciVersion = 'pending'; // la CI de la version ne finit pas : la prod ne bouge pas
+		ciVersion = 'pending'; // la CI de la version ne finit pas : Vercel la retient
 		const r1 = deployer();
 		expect(r1.status, r1.sortie).toBe(1);
-		expect(production()).toBeNull();
 		const v = version();
+		expect(production()).toBe(v.sha);
 		appendFileSync(etats, `${v.sha} success\n`);
 		const r2 = deployer();
 		expect(r2.status, r2.sortie).toBe(0);
-		expect(r2.sortie).toContain('Déjà une version');
+		expect(r2.sortie).toContain('rien à livrer');
 		expect(git(local, 'tag').split('\n').length).toBe(1);
 		expect(production()).toBe(v.sha);
 	});
@@ -423,6 +460,54 @@ describe('deploy-prod.sh — attendre la CI', () => {
 		const sortie = `${r.stdout}${r.stderr}`;
 		expect(r.status, sortie).toBe(0);
 		expect(sortie).toContain('⏳ CI de la version : pending…');
+		expect(production()).toBe(version().sha);
+	});
+});
+
+describe('deploy-prod.sh — alerte sur un job anormalement long', () => {
+	function attendreLaVersion() {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'running-then-success';
+		const r = spawnSync('bash', [SCRIPT], {
+			cwd: dansLeBac(local),
+			env: { ...env(), DEPLOY_PROD_ATTENTE_MAX: '60', DEPLOY_PROD_PAUSE: '0' },
+			encoding: 'utf8'
+		});
+		return { status: r.status, sortie: `${r.stdout}${r.stderr}` };
+	}
+
+	it('un job signalé à chaque lecture n’est écrit qu’une fois, et la mise en prod se fait', () => {
+		decor = {
+			// Chaque attente lit `run list` deux fois (état, puis n° du run) : 3 attentes.
+			LECTURES_EN_COURS: '6',
+			JOBS_LENTS_SORTIE: 'Lint\\t⚠️  Lint tourne depuis 10 min : anormal. https://github.test/job/1'
+		};
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		const alertes = r.sortie.split('\n').filter((l) => l.startsWith('⚠️  Lint tourne'));
+		expect(alertes).toEqual(['⚠️  Lint tourne depuis 10 min : anormal. https://github.test/job/1']);
+		// Interrogé à chaque lecture « en cours », sur le run du commit de version.
+		const appels = readFileSync(join(racine, 'jobs-lents-appels'), 'utf8').trim().split('\n');
+		expect(appels.length).toBeGreaterThanOrEqual(2);
+		expect(new Set(appels)).toEqual(new Set([version().sha]));
+		expect(production()).toBe(version().sha);
+	});
+
+	it('deux jobs lents : chacun a sa ligne', () => {
+		decor = { JOBS_LENTS_SORTIE: 'Lint\\tLint lent\\nBuild\\tBuild lent' };
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie.split('\n').filter((l) => l === 'Lint lent' || l === 'Build lent')).toEqual([
+			'Lint lent',
+			'Build lent'
+		]);
+	});
+
+	it('outil illisible : aucune alerte, l’attente continue et la mise en prod se fait', () => {
+		decor = { JOBS_LENTS_SORTIE: 'Lint\\tLint lent', JOBS_LENTS_CODE: '1' };
+		const r = attendreLaVersion();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).not.toContain('Lint lent');
 		expect(production()).toBe(version().sha);
 	});
 });
@@ -476,13 +561,17 @@ describe('deploy-prod.sh — la CI allégée de main n’est pas attendue', () =
 });
 
 describe('deploy-prod.sh — ce qui arrête tout', () => {
-	it('CI de la version rouge : la version reste, la prod ne bouge pas', () => {
+	it('CI de la version rouge : la version reste, Vercel la retient, le message le dit', () => {
 		pousser('success', 'src/a.ts');
 		ciVersion = 'failure';
 		const r = deployer();
 		expect(r.status, r.sortie).toBe(1);
 		expect(r.sortie).toContain('sur la version');
-		expect(production()).toBeNull();
+		expect(r.sortie).toContain('Vercel la retient');
+		expect(r.sortie).toContain("l'ancienne version reste en ligne");
+		expect(r.sortie).not.toContain("Rien n'est mis en prod");
+		expect(r.sortie).not.toContain('Vérification des pages');
+		expect(production()).toBe(version().sha);
 	});
 
 	it('main local en retard sur origin : rien ne se fait', () => {
@@ -576,14 +665,14 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		expect(production()).toBe(version().sha);
 	});
 
-	it('plantage connu encore après deux relances : arrêt, la prod ne bouge pas', () => {
+	it('plantage connu encore après deux relances : arrêt, Vercel retient la version', () => {
 		pousser('success', 'src/a.ts');
 		ciVersion = 'plantage';
 		const r = lancer([], { APRES_RELANCE: 'plantage' });
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toHaveLength(2);
 		expect(r.sortie).toContain('sur la version');
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('vraie CI rouge : aucune relance, et le message propose --relancer-ci', () => {
@@ -593,7 +682,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toEqual([]);
 		expect(r.sortie).toContain('--relancer-ci');
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	// 2026-11-08 : wrapDynamicImport est aussi dans les logs verts du job client ;
@@ -604,7 +693,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		const r = lancer();
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toEqual([]);
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('un job sur le plantage connu, un autre vraiment rouge : aucune relance', () => {
@@ -613,7 +702,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		const r = lancer();
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toEqual([]);
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('un autre job rouge sans log d’échec (timeout, setup) : aucune relance', () => {
@@ -622,7 +711,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		const r = lancer();
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toEqual([]);
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('logs d’échec illisibles : traité comme un échec inconnu, aucune relance', () => {
@@ -631,7 +720,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		const r = lancer();
 		expect(r.status, r.sortie).toBe(1);
 		expect(relances()).toEqual([]);
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('pointe de main rouge sur le plantage connu : relancée, puis livrée', () => {
@@ -663,6 +752,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		expect(relances()).toEqual([v.sha]);
 		expect(git(local, 'tag')).toBe(v.tag); // pas de seconde version
 		expect(production()).toBe(v.sha);
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/); // la reprise vérifie le site
 	});
 
 	it('gh refuse la relance : arrêt, avec son message', () => {
@@ -671,7 +761,7 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		const r = lancer([], { RELANCE_REFUSEE: '1' });
 		expect(r.status, r.sortie).toBe(1);
 		expect(r.sortie).toContain('HTTP 403');
-		expect(production()).toBeNull();
+		expect(production()).toBe(version().sha); // retenue par Vercel
 	});
 
 	it('--essai ne relance rien', () => {
@@ -687,6 +777,199 @@ describe('deploy-prod.sh — relancer sous le verrou, au lieu de le rendre', () 
 		expect(r.status, r.sortie).toBe(1);
 		expect(r.sortie).toContain('Usage');
 		expect(git(local, 'tag')).toBe('');
+	});
+});
+
+describe('deploy-prod.sh — production avance dès le tag, Vercel retient la version', () => {
+	function lancer(args: string[] = [], extra: NodeJS.ProcessEnv = {}) {
+		const r = spawnSync('bash', [SCRIPT, ...args], {
+			cwd: dansLeBac(local),
+			env: { ...env(), DEPLOY_PROD_ATTENTE_MAX: '60', DEPLOY_PROD_PAUSE: '0', ...extra },
+			encoding: 'utf8'
+		});
+		return { status: r.status, sortie: `${r.stdout}${r.stderr}` };
+	}
+
+	function gardeAppelee(): boolean {
+		return existsSync(join(racine, 'garde-appels'));
+	}
+
+	it('production est avancée avant l’attente de la CI de la version', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'running-then-success';
+		const r = lancer();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('dès le tag');
+		expect(r.sortie.indexOf('🚀')).toBeGreaterThan(-1);
+		expect(r.sortie.indexOf('🚀')).toBeLessThan(r.sortie.indexOf('⏳ CI de la version'));
+		expect(production()).toBe(version().sha);
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/);
+	});
+
+	it('garde en échec : dit, et ordre d’avant (CI verte d’abord, production ensuite)', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'running-then-success';
+		const r = lancer([], { GARDE_VERCEL_CODE: '1' });
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('Aucun contrôle « CI Summary »');
+		expect(r.sortie).toContain('production attend la CI verte');
+		expect(r.sortie.indexOf('⏳ CI de la version')).toBeLessThan(r.sortie.indexOf('🚀'));
+		expect(production()).toBe(version().sha);
+	});
+
+	it('garde en échec et CI de la version rouge : la prod ne bouge pas', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		const r = lancer([], { GARDE_VERCEL_CODE: '1' });
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain("Rien n'est mis en prod");
+		expect(r.sortie).not.toContain('Vercel la retient');
+		expect(production()).toBeNull();
+	});
+
+	it('--essai, ou rien à livrer : la garde n’est pas interrogée', () => {
+		pousser('success', 'src/a.ts');
+		expect(lancer(['--essai']).status).toBe(0);
+		expect(gardeAppelee()).toBe(false);
+		expect(lancer().status).toBe(0);
+		rmSync(join(racine, 'garde-appels'));
+		expect(lancer().sortie).toContain('rien à livrer');
+		expect(gardeAppelee()).toBe(false);
+	});
+
+	it('CI trop longue : arrêt, le message dit que Vercel retient la version', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'pending';
+		const r = lancer([], { DEPLOY_PROD_ATTENTE_MAX: '0' });
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain('toujours pas verte');
+		expect(r.sortie).toContain('Vercel la retient');
+		expect(production()).toBe(version().sha);
+	});
+
+	it('relance alors que production est déjà sur la version : attend la CI, puis vérifie le site', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'pending';
+		expect(lancer([], { DEPLOY_PROD_ATTENTE_MAX: '0' }).status).toBe(1);
+		const v = version();
+		rmSync(join(racine, 'garde-appels'));
+		appendFileSync(etats, `${v.sha} running-then-success\n`);
+		// Deux lectures « en cours » sont prises avant l'attente (choix du commit, reprise).
+		const r = lancer([], { LECTURES_EN_COURS: '4' });
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('production est déjà sur');
+		expect(r.sortie).toContain('⏳ CI de la version');
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/);
+		expect(r.sortie).not.toContain('rien à livrer');
+		expect(git(local, 'tag')).toBe(v.tag); // pas de seconde version
+		expect(production()).toBe(v.sha);
+		expect(r.sortie).not.toContain('ne garantit plus');
+	});
+
+	it('reprise alors que le contrôle a disparu chez Vercel : prévient que la version est peut-être en ligne', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'pending';
+		expect(lancer([], { DEPLOY_PROD_ATTENTE_MAX: '0' }).status).toBe(1);
+		appendFileSync(etats, `${version().sha} running-then-success\n`);
+		const r = lancer([], { LECTURES_EN_COURS: '4', GARDE_VERCEL_CODE: '1' });
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('ne garantit plus');
+	});
+
+	it('reprise : migrations et « prod = dépôt » ne sont pas rejoués (la base a pu avancer depuis)', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const v = version();
+		// une autre PR a joué une migration en prod depuis : le dépôt de la version ne la connaît pas
+		decor = { TYPES_PROD_ETAT: 'ecart' };
+		rmSync(join(racine, 'types-prod-appels'));
+		const r = lancer(['--relancer-ci']);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('pas rejoués');
+		expect(r.sortie).not.toContain("Rien n'est créé");
+		expect(existsSync(join(racine, 'types-prod-appels'))).toBe(false);
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/);
+		expect(production()).toBe(v.sha);
+	});
+
+	it('reprise avec --migration-apres : le rappel de la jouer est donné à la fin', () => {
+		const m = '20250202000000';
+		pousser('success', `supabase/migrations/${m}_retire.sql`);
+		ciVersion = 'failure';
+		expect(lancer(['--migration-apres', m]).status).toBe(1);
+		const r = lancer(['--relancer-ci', '--migration-apres', m]);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain(`Reste à jouer en prod`);
+		expect(r.sortie).toContain(m);
+	});
+
+	it('gh refuse la relance d’une version retenue : le message ne dit pas « rien n’est mis en prod »', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const r = lancer(['--relancer-ci'], { RELANCE_REFUSEE: '1' });
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain('Vercel la retient');
+		expect(r.sortie).not.toContain("Rien n'est mis en prod");
+	});
+
+	it('CI devenue verte entre deux lancements : rien à livrer, renvoi vers --verifier, rappel de la migration', () => {
+		const m = '20250202000000';
+		pousser('success', `supabase/migrations/${m}_retire.sql`);
+		ciVersion = 'pending';
+		expect(lancer(['--migration-apres', m], { DEPLOY_PROD_ATTENTE_MAX: '0' }).status).toBe(1);
+		appendFileSync(etats, `${version().sha} success\n`);
+		const r = lancer(['--migration-apres', m]);
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).toContain('rien à livrer');
+		expect(r.sortie).toContain('pnpm deploy:prod --verifier');
+		expect(r.sortie).toContain(m);
+	});
+
+	it('relance sur une version rouge retenue, sans --relancer-ci : arrêt, les deux suites sont dites', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const r = lancer();
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain('Vercel la retient');
+		expect(r.sortie).toContain('--relancer-ci');
+		expect(r.sortie).toContain('PR, merge');
+	});
+
+	it('vrai défaut corrigé par un merge : nouvelle version, production avance en avance rapide', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		const rouge = version();
+		ciVersion = 'success';
+		const correctif = pousser('success', 'src/correctif.ts');
+		const r = lancer();
+		expect(r.status, r.sortie).toBe(0);
+		expect(version().parent).toBe(correctif);
+		expect(version().sha).not.toBe(rouge.sha);
+		expect(production()).toBe(version().sha);
+	});
+
+	it('statut Vercel encore rouge juste après le vert de la CI : pas pris pour une construction ratée', () => {
+		pousser('success', 'src/a.ts');
+		decor = { VERCEL: 'failure-then-success' };
+		const r = lancer();
+		expect(r.status, r.sortie).toBe(0);
+		expect(r.sortie).not.toContain('a échoué');
+		expect(r.sortie).toMatch(/✅ v0\.\d+\.0 en ligne/);
+	});
+
+	it('--verifier sur une version retenue (CI rouge) : dit que Vercel la retient, pas « construction ratée »', () => {
+		pousser('success', 'src/a.ts');
+		ciVersion = 'failure';
+		expect(lancer().status).toBe(1);
+		decor = { VERCEL: 'failure' };
+		const r = lancer(['--verifier']);
+		expect(r.status, r.sortie).toBe(1);
+		expect(r.sortie).toContain('Vercel retient');
+		expect(r.sortie).not.toContain('a échoué');
 	});
 });
 

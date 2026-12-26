@@ -161,6 +161,14 @@ export {
 	isCalculBlockStart
 } from './calcul-parser';
 
+// Bloc ```python-a-ecrire
+export {
+	parsePythonAEcrire,
+	parsePythonAEcrireContent,
+	findPythonAEcrireBlocks,
+	isPythonAEcrireBlockStart
+} from './python-a-ecrire-parser';
+
 // Bloc ```robot
 export { parseRobot, parseRobotContent, findRobotBlocks, isRobotBlockStart } from './robot-parser';
 
@@ -171,6 +179,53 @@ export {
 	findLabyrintheBlocks,
 	isLabyrintheBlockStart
 } from './labyrinthe-parser';
+
+// Bloc ```rayer
+export { parseRayer, parseRayerContent, findRayerBlocks, isRayerBlockStart } from './rayer-parser';
+// Bloc ```traverser
+export {
+	parseTraverser,
+	parseTraverserContent,
+	findTraverserBlocks,
+	isTraverserBlockStart
+} from './traverser-parser';
+
+// Bloc ```engrenages
+export {
+	parseEngrenages,
+	parseEngrenagesContent,
+	findEngrenagesBlocks,
+	isEngrenagesBlockStart
+} from './engrenages-parser';
+
+// Bloc ```tri
+export { parseTri, parseTriContent, findTriBlocks, isTriBlockStart } from './tri-parser';
+
+// Bloc ```yohaku
+export {
+	parseYohaku,
+	parseYohakuContent,
+	findYohakuBlocks,
+	isYohakuBlockStart
+} from './yohaku-parser';
+
+// Bloc ```tableur
+export {
+	parseTableur,
+	parseTableurContent,
+	findTableurBlocks,
+	isTableurBlockStart
+} from './tableur-parser';
+// Bloc ```echiquier
+export {
+	parseEchiquier,
+	parseEchiquierContent,
+	findEchiquierBlocks,
+	isEchiquierBlockStart
+} from './echiquier-parser';
+
+// Bloc ```motif
+export { parseMotif, parseMotifContent, findMotifBlocks, isMotifBlockStart } from './motif-parser';
 
 // Bloc ```partage
 export {

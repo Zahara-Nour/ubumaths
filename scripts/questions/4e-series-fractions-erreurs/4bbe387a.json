@@ -1,0 +1,251 @@
+{
+	"id": "4bbe387a-6577-437f-8ae5-58619f22c115",
+	"title": "Calculer un produit",
+	"description": "avec simplification simple",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!a,cd(b)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{b}}}{{{c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*a*b*c}}}{{{eval:a*c}}}",
+							"message": "Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+							"label": "Dénominateur commun gardé"
+						},
+						{
+							"answer": "\\frac{{{eval:a*a}}}{{{eval:c*b}}}",
+							"message": "Tu as multiplié en croix : on multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+							"label": "Produit en croix"
+						},
+						{
+							"answer": "{{if:a*(c+a)!=b*b*c|\\frac{{{eval:a*b}}}{{{eval:c+a}}}|\\frac{{{eval:a*a*b*c}}}{{{eval:a*c}}}}}",
+							"message": "{{if:a*(c+a)!=b*b*c|Tu as additionné les dénominateurs : dans un produit, on les multiplie.|Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux.}}",
+							"label": "Dénominateurs additionnés"
+						}
+					]
+				}
+			],
+			"statement": "Calcule en remarquant la simplification.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{a/c}*{b/a}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\\dfrac{{{a}}}{{{c}}} \\times \\dfrac{{{b}}}{{{a}}} \t\t\t\t\t\t\t\t&= \\dfrac{\\enclose{updiagonalstrike}[2px solid red]{{{a}}}}{{{c}}} \\times \\dfrac{{{b}}}{\\enclose{updiagonalstrike}[2px solid red]{{{a}}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{c}}}{{{b}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:c*b*a*a}}}{{{eval:a*b}}}",
+							"message": "Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+							"label": "Dénominateur commun gardé"
+						},
+						{
+							"answer": "{{if:b!=a*a*a|\\frac{{{eval:c*b}}}{{{eval:a*a}}}|\\frac{{{eval:c*b*a*a}}}{{{eval:a*b}}}}}",
+							"message": "{{if:b!=a*a*a|Tu as multiplié en croix : on multiplie les numérateurs entre eux et les dénominateurs entre eux.|Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux.}}",
+							"label": "Produit en croix"
+						},
+						{
+							"answer": "\\frac{{{eval:c*a}}}{{{eval:a+b}}}",
+							"message": "Tu as additionné les dénominateurs : dans un produit, on les multiplie.",
+							"label": "Dénominateurs additionnés"
+						}
+					]
+				}
+			],
+			"statement": "Calcule en remarquant la simplification.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{c/a}*{a/b}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\dfrac{{{c}}}{{{a}}} \\times \\dfrac{{{a}}}{{{b}}} \t\t\t\t\t\t\t\t&= \\dfrac{{{c}}}{\\enclose{updiagonalstrike}[2px solid red]{{{a}}}} \\times \\dfrac{\\enclose{updiagonalstrike}[2px solid red]{{{a}}}}{{{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{30}{35}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"description": "v1 sans simplifier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"description": "v1 inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9",
+				"c": "7"
+			},
+			"description": "v2 bornes",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : dénominateur commun gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit en croix",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["\\frac{25}{42}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié en croix : on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateurs additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["\\frac{30}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les dénominateurs : dans un produit, on les multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur commun gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as traité le produit comme une somme, avec un dénominateur commun : on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit en croix",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["\\frac{42}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié en croix : on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateurs additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7"
+			},
+			"answers": ["\\frac{35}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les dénominateurs : dans un produit, on les multiplie."
+			}
+		}
+	]
+}

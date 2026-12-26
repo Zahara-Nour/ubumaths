@@ -626,7 +626,10 @@ export interface GeoScalar extends GeoElementBase {
 		| 'coordinate'
 		| 'arcLength'
 		| 'curvature';
-	/** Display unit ('rad' | 'deg') for angle_measure / vectors_angle_measure kinds. Default: 'rad'. */
+	/**
+	 * Display unit ('rad' | 'deg') for angle_measure / vectors_angle_measure kinds. Default: 'rad'.
+	 * Pour polar_angle : défaut 'deg' (figures enregistrées avant l'unité, bissectrice).
+	 */
 	readonly unite?: 'rad' | 'deg';
 	/** Target element IDs for primitive kinds (points for distance/angle/area, vector for norme). */
 	readonly targetIds: readonly string[];
@@ -926,6 +929,26 @@ export interface GeoAnnulus extends GeoElementBase {
 	readonly centerId: string;
 	readonly innerRadius: ScalarParam;
 	readonly outerRadius: ScalarParam;
+	readonly dependsOn: readonly string[];
+}
+
+// =============================================================================
+// Zone (surface bordée de segments et de morceaux d'arcs — DSL `zone(...)`)
+// =============================================================================
+
+/**
+ * Surface remplie, sans bord : on en fait le tour par ses coins (points), dans
+ * l'ordre ; de `cornerIds[i]` à `cornerIds[i + 1]` (le dernier revient au
+ * premier), on va tout droit si `edgeCurveIds[i]` est `null`, sinon on suit
+ * l'arc (la portion entre les deux coins) ou le cercle (le petit arc).
+ * Géométrie : `graph/zone-contour.ts` ; indéfinie si un coin quitte son arc.
+ */
+export interface GeoZone extends GeoElementBase {
+	readonly type: 'zone';
+	/** Coins dans l'ordre du tour (au moins 2). */
+	readonly cornerIds: readonly string[];
+	/** Même longueur que `cornerIds` : arc ou cercle suivi après le coin i, ou `null`. */
+	readonly edgeCurveIds: readonly (string | null)[];
 	readonly dependsOn: readonly string[];
 }
 
@@ -1423,6 +1446,7 @@ export type GeoElement =
 	| GeoSectorByPoints
 	| GeoSectorByAngles
 	| GeoAnnulus
+	| GeoZone
 	| GeoPolygon
 	| GeoFunction
 	| GeoQuadraticCurve
@@ -1699,6 +1723,10 @@ export function isSector(el: GeoElement): el is GeoSector {
 
 export function isAnnulus(el: GeoElement): el is GeoAnnulus {
 	return el.type === 'annulus';
+}
+
+export function isZone(el: GeoElement): el is GeoZone {
+	return el.type === 'zone';
 }
 
 export function isPolygon(el: GeoElement): el is GeoPolygon {

@@ -1,0 +1,543 @@
+{
+	"id": "9815bed5-0680-42da-8e41-5840cfae89f8",
+	"title": "Écrire une formule",
+	"description": "Écrire en fonction de n le double (2n), le triple (3n), la moitié, le carré (n²), le successeur (n + 1) et le prédécesseur (n − 1) d'un nombre n",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2n",
+					"expectedErrors": [
+						{
+							"label": "Carré",
+							"answer": "n^2",
+							"message": "Tu as écrit le carré de $n$ : le double, c’est $n$ multiplié par 2."
+						},
+						{
+							"label": "n + 2",
+							"answer": "n+2",
+							"message": "Tu as ajouté 2 : le double, c’est $n$ multiplié par 2."
+						},
+						{
+							"label": "Moitié",
+							"answer": "\\dfrac{n}{2}",
+							"message": "Tu as écrit la moitié de $n$ : le double, c’est $n$ multiplié par 2."
+						}
+					]
+				}
+			],
+			"statement": "Écris le double du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Écriture.** On peut supprimer le signe $\\times$ devant une lettre : $3 \\times n$ s'écrit $3n$. Le nombre s'écrit devant la lettre.",
+					"Le double de $n$, c'est $2 \\times n$, qui s'écrit $\\textcolor{{{color:primary.0}}}{2n}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3n",
+					"expectedErrors": [
+						{
+							"label": "Cube",
+							"answer": "n^3",
+							"message": "Tu as écrit le cube de $n$ : le triple, c’est $n$ multiplié par 3."
+						},
+						{
+							"label": "n + 3",
+							"answer": "n+3",
+							"message": "Tu as ajouté 3 : le triple, c’est $n$ multiplié par 3."
+						},
+						{
+							"label": "Tiers",
+							"answer": "\\dfrac{n}{3}",
+							"message": "Tu as écrit le tiers de $n$ : le triple, c’est $n$ multiplié par 3."
+						}
+					]
+				}
+			],
+			"statement": "Écris le triple du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Écriture.** On peut supprimer le signe $\\times$ devant une lettre : $3 \\times n$ s'écrit $3n$. Le nombre s'écrit devant la lettre.",
+					"Le triple de $n$, c'est $3 \\times n$, qui s'écrit $\\textcolor{{{color:primary.0}}}{3n}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"acceptDecimal": true,
+					"expectedAnswer": "\\dfrac{n}{2}",
+					"expectedErrors": [
+						{
+							"label": "Double",
+							"answer": "2n",
+							"message": "Tu as écrit le double de $n$ : la moitié, c’est $n$ divisé par 2."
+						},
+						{
+							"label": "n − 2",
+							"answer": "n-2",
+							"message": "Tu as retiré 2 : la moitié, c’est $n$ divisé par 2."
+						},
+						{
+							"label": "2 divisé par n",
+							"answer": "\\dfrac{2}{n}",
+							"message": "Tu as divisé 2 par $n$ : la moitié, c’est $n$ divisé par 2."
+						}
+					]
+				}
+			],
+			"statement": "Écris la moitié du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Moitié.** Prendre la moitié, c'est diviser par $2$ : on peut écrire $\\dfrac{n}{2}$, $n \\div 2$ ou $0{,}5n$.",
+					"La moitié de $n$, c'est $n \\div 2$, qui s'écrit $\\textcolor{{{color:primary.0}}}{\\dfrac{n}{2}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "n^2",
+					"expectedErrors": [
+						{
+							"label": "Double",
+							"answer": "2n",
+							"message": "Tu as écrit le double de $n$ : le carré, c’est $n$ multiplié par lui-même."
+						},
+						{
+							"label": "n + 2",
+							"answer": "n+2",
+							"message": "Tu as ajouté 2 : le carré, c’est $n$ multiplié par lui-même."
+						},
+						{
+							"label": "Cube",
+							"answer": "n^3",
+							"message": "Tu as écrit le cube de $n$ : le carré, c’est $n$ multiplié par lui-même."
+						}
+					]
+				}
+			],
+			"statement": "Écris le carré du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Carré.** Le carré d'un nombre est ce nombre multiplié par lui-même : $n \\times n$ s'écrit $n^2$. Attention : $n^2$ n'est pas $2n$.",
+					"Le carré de $n$, c'est $n \\times n$, qui s'écrit $\\textcolor{{{color:primary.0}}}{n^2}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "n+1",
+					"expectedErrors": [
+						{
+							"label": "Prédécesseur",
+							"answer": "n-1",
+							"message": "Tu as écrit le prédécesseur : le successeur vient juste après $n$, on ajoute 1."
+						},
+						{
+							"label": "Double",
+							"answer": "2n",
+							"message": "Tu as multiplié par 2 : le successeur vient juste après $n$, on ajoute 1."
+						},
+						{
+							"label": "n + 2",
+							"answer": "n+2",
+							"message": "Tu as ajouté 2 : le successeur vient juste après $n$, on ajoute seulement 1."
+						}
+					]
+				}
+			],
+			"statement": "Écris le successeur du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Successeur.** Le successeur d'un nombre entier est le nombre qui le suit : on ajoute $1$.",
+					"Le successeur de $n$, c'est $n + 1$, qui s'écrit $\\textcolor{{{color:primary.0}}}{n + 1}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "n-1",
+					"expectedErrors": [
+						{
+							"label": "Successeur",
+							"answer": "n+1",
+							"message": "Tu as écrit le successeur : le prédécesseur vient juste avant $n$, on retire 1."
+						},
+						{
+							"label": "1 − n",
+							"answer": "1-n",
+							"message": "Tu as calculé 1 moins $n$ : le prédécesseur, c’est $n$ moins 1."
+						},
+						{
+							"label": "n − 2",
+							"answer": "n-2",
+							"message": "Tu as retiré 2 : le prédécesseur vient juste avant $n$, on retire seulement 1."
+						}
+					]
+				}
+			],
+			"statement": "Écris le prédécesseur du nombre $n$.\n\n$?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Prédécesseur.** Le prédécesseur d'un nombre entier est le nombre qui le précède : on retire $1$.",
+					"Le prédécesseur de $n$, c'est $n - 1$, qui s'écrit $\\textcolor{{{color:primary.0}}}{n - 1}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2n"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Double : 2n",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["n^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : n² pour le double",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : n + 2 pour le double",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["n+n"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {},
+			"description": "n + n : pas la formule attendue",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3n"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Triple : 3n",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["n^3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : n³ pour le triple",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{n}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Moitié : n/2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["n\\div2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Moitié : n ÷ 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}5n"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Moitié : 0,5n",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2n pour la moitié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["n^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Carré : n²",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2n pour le carré",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["n+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Successeur : n + 1",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1+n"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Successeur : 1 + n",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["n-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : n − 1 pour le successeur",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["n-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Prédécesseur : n − 1",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["n+1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : n + 1 pour le prédécesseur",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue : Carré (n^2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le carré de $n$ : le double, c’est $n$ multiplié par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 2 (n+2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 : le double, c’est $n$ multiplié par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Moitié (\\dfrac{n}{2})",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{n}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la moitié de $n$ : le double, c’est $n$ multiplié par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Cube (n^3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le cube de $n$ : le triple, c’est $n$ multiplié par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 3 (n+3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 3 : le triple, c’est $n$ multiplié par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tiers (\\dfrac{n}{3})",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{n}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le tiers de $n$ : le triple, c’est $n$ multiplié par 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double (2n)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le double de $n$ : la moitié, c’est $n$ divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : n − 2 (n-2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["n-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré 2 : la moitié, c’est $n$ divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2 divisé par n (\\dfrac{2}{n})",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{2}{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé 2 par $n$ : la moitié, c’est $n$ divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double (2n)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le double de $n$ : le carré, c’est $n$ multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 2 (n+2)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 : le carré, c’est $n$ multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Cube (n^3)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["n^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le cube de $n$ : le carré, c’est $n$ multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Prédécesseur (n-1)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["n-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le prédécesseur : le successeur vient juste après $n$, on ajoute 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double (2n)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 2 : le successeur vient juste après $n$, on ajoute 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : n + 2 (n+2)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 2 : le successeur vient juste après $n$, on ajoute seulement 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : Successeur (n+1)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le successeur : le prédécesseur vient juste avant $n$, on retire 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1 − n (1-n)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1-n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé 1 moins $n$ : le prédécesseur, c’est $n$ moins 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : n − 2 (n-2)",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["n-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré 2 : le prédécesseur vient juste avant $n$, on retire seulement 1."
+			}
+		}
+	]
+}

@@ -25,6 +25,12 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { GET as studentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { GET as teacherPreview } from '../../src/routes/api/worksheets/assignments/[assignmentId]/preview/+server';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
 	process.env.SUPABASE_TEST_ANON_KEY ||

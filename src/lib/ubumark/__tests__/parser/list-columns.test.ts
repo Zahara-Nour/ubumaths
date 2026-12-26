@@ -157,7 +157,8 @@ describe('cas limites relevés en relecture (2026-09-25)', () => {
 
 	it('marqueur après une continuation tardive, devant une sous-liste DÉJÀ ouverte : texte visible', () => {
 		const md = '1. a\n   a. x\n\n   texte parent\n   :colonnes 2\n   b. y\n   c. z';
-		expect(sousListes(md).map((l) => l.columns)).toEqual([undefined, undefined]);
+		// Le texte parent coupe la sous-liste en deux (x | y, z), à sa place (écart V315)
+		expect(sousListes(md).map((l) => l.columns)).toEqual([undefined, undefined, undefined]);
 		expect(JSON.stringify(parseMarkdown(md))).toContain(':colonnes 2');
 	});
 

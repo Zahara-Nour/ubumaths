@@ -154,6 +154,8 @@ async function createEvaluation(
 		deadline?: string | null;
 		status?: 'draft' | 'published';
 		items?: Json;
+		/** V72 : sans mélange par défaut, pour que les tests lisent l'ordre de la série */
+		shuffle_questions?: boolean;
 	} = {}
 ): Promise<{ evaluationId: string; assignmentId: string }> {
 	const { data: series, error: seriesError } = await service
@@ -176,6 +178,7 @@ async function createEvaluation(
 			max_attempts: settings.max_attempts ?? null,
 			deadline: settings.deadline ?? null,
 			status: settings.status ?? 'published',
+			shuffle_questions: settings.shuffle_questions ?? false,
 			created_by: teacher.id
 		})
 		.select('id')
@@ -674,6 +677,48 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 		});
 	});
 
+	describe('Contrôle archivé pendant une copie ouverte (D22)', () => {
+		let evaluationId: string;
+		let attempt: AttemptStart;
+
+		beforeAll(async () => {
+			let assignmentId: string;
+			({ evaluationId, assignmentId } = await createEvaluation());
+			attempt = await start(student, assignmentId);
+			const { error } = await service
+				.from('evaluations')
+				.update({ status: 'archived' })
+				.eq('id', evaluationId);
+			expect(error, 'décor : archivage').toBeNull();
+		});
+
+		it('envoi d’une copie ouverte avant l’archivage → 403, rien d’écrit', async () => {
+			const instances = await oracle(attempt.attemptId);
+			const status = await statusOf(
+				submitEvaluationAttempt(actors(student), attempt.attemptId, {
+					answers: instances.map((instance, position) => ({ position, ...rightAnswer(instance) }))
+				})
+			);
+			expect(status).toBe(403);
+			expect(await answersOf(attempt.attemptId)).toHaveLength(0);
+			expect((await sessionRow(attempt.attemptId)).completed_at).toBeNull();
+		});
+
+		it('désarchivé : la même copie s’envoie et se note', async () => {
+			const { error } = await service
+				.from('evaluations')
+				.update({ status: 'published' })
+				.eq('id', evaluationId);
+			expect(error, 'décor : désarchivage').toBeNull();
+			const instances = await oracle(attempt.attemptId);
+			const result = await submitEvaluationAttempt(actors(student), attempt.attemptId, {
+				answers: instances.map((instance, position) => ({ position, ...rightAnswer(instance) }))
+			});
+			expect(result.attemptId).toBe(attempt.attemptId);
+			expect((await sessionRow(attempt.attemptId)).completed_at).not.toBeNull();
+		});
+	});
+
 	describe('Course aux nombres : temps restant, envoi tardif (C12)', () => {
 		let assignmentId: string;
 
@@ -707,6 +752,69 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 			const session = await sessionRow(attempt.attemptId);
 			expect(session.completed_at).not.toBeNull();
 			expect(Number(session.grade)).toBe(0);
+		});
+
+		it('ADR 0060 : envoi hors délai → note 0, réponses données enregistrées pour les révisions', async () => {
+			// Élève neuf : ses traces ne viennent que de cette copie
+			const latecomer = await person('student');
+			const { error: memberError } = await service
+				.from('class_members')
+				.insert({ class_id: classId, student_id: latecomer.id, status: 'active' });
+			expect(memberError, 'décor : inscription').toBeNull();
+
+			const attempt = await start(latecomer, assignmentId);
+			const instances = await oracle(attempt.attemptId);
+			const send = () =>
+				submitEvaluationAttempt(
+					actors(latecomer, { now: () => new Date(Date.now() + 95_000) }),
+					attempt.attemptId,
+					{
+						answers: [
+							{ position: 0, ...rightAnswer(instances[0]), timeSpent: 12, endReason: 'validated' },
+							// Rien de tapé : pas une réponse, aucune trace
+							{ position: 1, timeSpent: 60, endReason: 'timeout' },
+							{ position: 2, ...wrongAnswer(instances[2]), timeSpent: 30, endReason: 'validated' }
+						]
+					}
+				);
+			// Deux envois en même temps : un seul clôt la copie, un seul laisse des traces
+			const settled = await Promise.allSettled([send(), send()]);
+			const won = settled.filter((s) => s.status === 'fulfilled');
+			expect(won).toHaveLength(1);
+			const result = won[0].value;
+			expect(result).toMatchObject({ late: true, grade: 0, pointsEarned: 0, correctCount: 0 });
+			// La copie rendue reste vide : aucun verdict montré, rien dans `test_answers`
+			expect(result.questions.map((q) => [q.status, q.answer])).toEqual([
+				['empty', null],
+				['empty', null],
+				['empty', null]
+			]);
+			expect(await answersOf(attempt.attemptId)).toHaveLength(0);
+			expect(Number((await sessionRow(attempt.attemptId)).grade)).toBe(0);
+
+			const traces = async () => {
+				const { data, error } = await service
+					.from('skill_attempts')
+					.select('template_id, success, source, place, response_ms, allotted_ms, end_reason')
+					.eq('student_id', latecomer.id);
+				expect(error).toBeNull();
+				return (data ?? []).sort((a, b) => Number(b.success) - Number(a.success));
+			};
+			const base = {
+				source: 'auto',
+				place: 'evaluation',
+				allotted_ms: 60_000,
+				end_reason: 'validated'
+			};
+			const expected = [
+				{ ...base, template_id: FILL_ID, success: true, response_ms: 12_000 },
+				{ ...base, template_id: QCM_ID, success: false, response_ms: 30_000 }
+			];
+			expect(await traces()).toEqual(expected);
+
+			// Renvoyée : 409, aucune trace de plus
+			expect(await statusOf(send())).toBe(409);
+			expect(await traces()).toEqual(expected);
 		});
 
 		it('C12 : dans les 30 s de grâce → accepté et noté', async () => {
@@ -938,6 +1046,52 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 				answers: instances.map((instance, position) => ({ position, ...rightAnswer(instance) }))
 			});
 			expect(result.grade).toBe(20);
+		});
+	});
+
+	describe('V72 : « Mélanger l’ordre des questions »', () => {
+		// Graines : un compteur (tirages distincts) ; mélange : toujours 0, donc
+		// FILL, FILL, QCM → QCM, FILL, FILL (i = 2) → FILL, QCM, FILL (i = 1)
+		function drawsWithFixedShuffle(): (max: number) => number {
+			let seed = 1;
+			return (max) => (max >= 1000 ? seed++ : 0);
+		}
+
+		async function templateOrder(attemptId: string): Promise<string[]> {
+			const { data, error } = await service
+				.from('evaluation_attempt_questions')
+				.select('position, template_id')
+				.eq('test_session_id', attemptId)
+				.order('position');
+			if (error) throw new Error(error.message);
+			return (data ?? []).map((row) => row.template_id);
+		}
+
+		it('case cochée : l’ordre tiré est rangé, la reprise le garde', async () => {
+			const { assignmentId } = await createEvaluation({ shuffle_questions: true });
+			const pupil = await person('student');
+			const { error } = await service
+				.from('class_members')
+				.insert({ class_id: classId, student_id: pupil.id, status: 'active' });
+			expect(error, 'décor : inscription').toBeNull();
+
+			const attempt = await start(pupil, assignmentId, { randomInt: drawsWithFixedShuffle() });
+			expect(await templateOrder(attempt.attemptId)).toEqual([FILL_ID, QCM_ID, FILL_ID]);
+
+			const resumed = await start(pupil, assignmentId);
+			expect(resumed.questions).toEqual(attempt.questions);
+		});
+
+		it('case décochée : l’ordre de la série', async () => {
+			const { assignmentId } = await createEvaluation({ shuffle_questions: false });
+			const pupil = await person('student');
+			const { error } = await service
+				.from('class_members')
+				.insert({ class_id: classId, student_id: pupil.id, status: 'active' });
+			expect(error, 'décor : inscription').toBeNull();
+
+			const attempt = await start(pupil, assignmentId, { randomInt: drawsWithFixedShuffle() });
+			expect(await templateOrder(attempt.attemptId)).toEqual([FILL_ID, FILL_ID, QCM_ID]);
 		});
 	});
 

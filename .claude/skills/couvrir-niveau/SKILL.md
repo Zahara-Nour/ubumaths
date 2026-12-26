@@ -42,7 +42,7 @@ monnaie ; réponses en case, QCM écrit en case « choix » (ADR 0033 ; l'ancien
 figure à compléter, gestes `placer:` (droite, repère, cercle trigo, horloge). Un point classé C à
 tort coûte un chantier. **Puis la liste unique des outils manquants,
 `docs/wip/outils-manquants.md`** : le geste y est peut-être déjà prévu ; un point classé C s'y ajoute
-(jamais une liste à part dans le journal du niveau).
+(jamais une liste à part dans le journal du niveau). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 
 Un point qui demande un outil absent n'est pas abandonné : je **propose l'outil** (bloc ubumark
 d'affichage, QCM de dessins, geste de réponse comme « construire » ou « placer »), ce qu'il
@@ -61,15 +61,17 @@ couvre (ce niveau et les suivants) et sa place dans l'ordre des lots. David déc
    plages, niveaux numérotés, forme de réponse, **question d'accès** de la migration. Attendre
    la validation ; consigner les décisions dans le journal.
 2. **Écrire** : script `docs/wip/questions/lot-<x>.py` (gabarit `lot-c.py`) → JSON de
-   `scripts/questions/<niveau>-<lot>/` ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
+   `scripts/questions/<niveau>-<lot>/` ; **énoncés au plus court** ([enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md) :
+   phrase à trou au lieu d'une question, `exerciseInstruction` `Calcule.` + calcul seul) ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
    message à l'élève, `couvrir-un-niveau.md` § 5), proposées par le script, que le prof complète,
    trois par case visées (QCM possible) ; un **coup de pouce** par variation (`hint` ou
    `hintFromFirstStep`, jamais la réponse) ; forme et réglages du modèle selon les faits vérifiés du même § ;
    `create-questions` en simulation tout vert ; essai en base **locale** (`.env.local` chargé) et
    modèles joués dans l'aperçu admin. PR des fichiers (revue : aucune, contenu), merge.
 3. **Prod** : `deploy:prod` si un bloc neuf l'exige (David seul) ; **David** lance
-   `create-questions --publier` (brouillons) ; l'`id` de chaque modèle est écrit en tête de son
-   fichier : commiter les fichiers. Un fichier ne porte ni `theme`, ni `domain`, ni `subdomain`
+   `create-questions --publier` (brouillons), avec en `--dir` le **chemin absolu du worktree** de
+   la suite, ouvert avant (doc, § 6 : jamais un chemin relatif, qui écrirait dans le dépôt
+   principal) ; l'`id` de chaque modèle est écrit en tête de son fichier : commiter les fichiers. Un fichier ne porte ni `theme`, ni `domain`, ni `subdomain`
    (refusés, ADR 0035).
 4. **Migration nœud + tag, générée** (doc, § 6) : champ `rangement` dans chaque fichier du lot
    (`{ "noeud": "Branche > Notion > Sous-notion", "point": "6-115" }`), puis

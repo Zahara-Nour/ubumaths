@@ -17,17 +17,21 @@
 			href: '/dashboard/teacher/moderation/gestion',
 			label: 'Gestion',
 			icon: ShieldAlert as unknown as Component,
+			// Compteur illisible : « ? », jamais rien (rien = zéro signalement, écart L123)
 			badge:
-				data.pendingReportsCount !== null && data.pendingReportsCount > 0
-					? data.pendingReportsCount
-					: undefined
+				data.pendingReportsCount === null
+					? ('?' as const)
+					: data.pendingReportsCount > 0
+						? data.pendingReportsCount
+						: undefined,
+			badgeLabel: data.pendingReportsCount === null ? 'Nombre de signalements inconnu' : undefined
 		}
 	]);
 </script>
 
 <GroupedRouteLayout
-	title="Moderation"
-	description="Gerez les avertissements eleves et les signalements de messages"
+	title="Modération"
+	description="Gérez les avertissements des élèves et les signalements de messages"
 	{tabs}
 >
 	{@render children()}

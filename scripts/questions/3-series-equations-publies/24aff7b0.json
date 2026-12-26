@@ -1,0 +1,448 @@
+{
+	"id": "24aff7b0-dded-4530-b743-1072643bd7be",
+	"title": "Résoudre une inéquation ax ⩾ b",
+	"description": "Résoudre une inéquation du type ax ⩾ b, les quatre sens (<, ⩽, >, ⩾), a positif ou négatif (3x ⩾ 12, −2x < 6, −7x < 3) ; réponse écrite en inégalité « x > 4 »",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}{{k}}",
+							"message": "Tu as changé le sens : on divise par un nombre **positif**, le sens de l'inégalité ne change pas.",
+							"label": "Sens de l'inégalité changé"
+						},
+						{
+							"answer": "{{if:a==2 && k==2|x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}{{k}}|x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(a)*(k)-(a)}}}}",
+							"message": "Tu as soustrait le coefficient de $x$ : $x$ est multiplié par ce nombre, on **divise** donc les deux membres par lui.",
+							"label": "Soustraction au lieu de division"
+						},
+						{
+							"answer": "x{{if:s==0|\\leqslant |{{if:s==1|<|{{if:s==2|\\geqslant |>}}}}}}{{k}}",
+							"message": "Inégalité stricte et large confondues : relis le symbole de l'inéquation, la borne est-elle comprise ?",
+							"label": "Stricte et large confondues"
+						}
+					]
+				}
+			],
+			"statement": "Résous l'inéquation ${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:a*k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..10;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise les deux membres par ${{a}}$, un nombre **positif** : le sens de l'inégalité **ne change pas**.",
+					"$${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:a*k}} \\iff x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}\\dfrac{{{eval:a*k}}}{{{a}}} \\iff \\textcolor{{{color:primary.0}}}{x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}}$$",
+					"{{if:s==0|L'inégalité est **stricte** : la borne n'est pas solution.|{{if:s==2|L'inégalité est **stricte** : la borne n'est pas solution.|L'inégalité est **large** : la borne est solution.}}}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}",
+							"message": "Tu as gardé le sens : on divise par un nombre **négatif**, le sens de l'inégalité change.",
+							"label": "Sens de l'inégalité gardé"
+						},
+						{
+							"answer": "x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}{{eval:-(k)}}",
+							"message": "Attention au signe de la borne : le quotient de deux nombres de même signe est positif, de signes contraires il est négatif.",
+							"label": "Signe de la borne"
+						},
+						{
+							"answer": "x{{if:s==0|\\geqslant |{{if:s==1|>|{{if:s==2|\\leqslant |<}}}}}}{{k}}",
+							"message": "Inégalité stricte et large confondues : relis le symbole de l'inéquation, la borne est-elle comprise ?",
+							"label": "Stricte et large confondues"
+						}
+					]
+				}
+			],
+			"statement": "Résous l'inéquation ${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:a*k}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "k",
+					"expression": "1..10;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise les deux membres par ${{a}}$, un nombre **négatif** : le sens de l'inégalité **change**.",
+					"$${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:a*k}} \\iff x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}\\dfrac{{{eval:a*k}}}{{{a}}} \\iff \\textcolor{{{color:primary.0}}}{x{{if:s==0|>|{{if:s==1|\\geqslant |{{if:s==2|<|\\leqslant }}}}}}{{k}}}$$",
+					"{{if:s==0|L'inégalité est **stricte** : la borne n'est pas solution.|{{if:s==2|L'inégalité est **stricte** : la borne n'est pas solution.|L'inégalité est **large** : la borne est solution.}}}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x{{if:r==0|<|{{if:r==1|\\leqslant |{{if:r==2|>|\\geqslant }}}}}}{{eval:(b)/(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "x{{if:r==0|>|{{if:r==1|\\geqslant |{{if:r==2|<|\\leqslant }}}}}}{{eval:(b)/(a)}}",
+							"message": "Attention au sens de l'inégalité : il change seulement quand on divise par un nombre **négatif**.",
+							"label": "Sens de l'inégalité"
+						},
+						{
+							"answer": "x{{if:r==0|<|{{if:r==1|\\leqslant |{{if:r==2|>|\\geqslant }}}}}}{{eval:(a)/(b)}}",
+							"message": "Tu as renversé le quotient : on divise le second membre par le coefficient de $x$, pas l'inverse.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "x{{if:r==0|<|{{if:r==1|\\leqslant |{{if:r==2|>|\\geqslant }}}}}}{{eval:(b)-(a)}}",
+							"message": "Tu as soustrait le coefficient de $x$ : $x$ est multiplié par ce nombre, on **divise** donc les deux membres par lui.",
+							"label": "Soustraction au lieu de division"
+						}
+					]
+				}
+			],
+			"statement": "Résous l'inéquation ${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{b}}$.\n\nLes solutions sont les nombres $x$ tels que $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9|-7|-6|-3|3|6|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:mod(s+(abs(a)-a)/abs(a),4)}}"
+				}
+			],
+			"conditions": ["gcd(abs(a), abs(b)) == 1"],
+			"correction": {
+				"steps": [
+					"{{if:a>0|On divise les deux membres par ${{a}}$, un nombre **positif** : le sens de l'inégalité **ne change pas**.|On divise les deux membres par ${{a}}$, un nombre **négatif** : le sens de l'inégalité **change**.}}",
+					"$${{a}}x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{b}} \\iff x{{if:r==0|<|{{if:r==1|\\leqslant |{{if:r==2|>|\\geqslant }}}}}}\\dfrac{{{b}}}{{{a}}} \\iff \\textcolor{{{color:primary.0}}}{x{{if:r==0|<|{{if:r==1|\\leqslant |{{if:r==2|>|\\geqslant }}}}}}{{eval:(b)/(a)}}}$$",
+					"La fraction ne tombe pas juste : on la garde sous forme de fraction irréductible, sans valeur approchée. {{if:s==0|L'inégalité est **stricte** : la borne n'est pas solution.|{{if:s==2|L'inégalité est **stricte** : la borne n'est pas solution.|L'inégalité est **large** : la borne est solution.}}}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["x>4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"description": "3x > 12 : x > 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x>9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"description": "Erreur : soustraction x > 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x\\geqslant 4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"description": "Erreur : inégalité large x ⩾ 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x>-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"description": "−2x < 6 : x > −3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x<-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"description": "Erreur : sens non changé x < −3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x>3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"description": "Erreur : signe perdu x > 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x\\geqslant \\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "3",
+				"s": "3"
+			},
+			"description": "3x ⩾ 2 : x ⩾ 2/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x\\geqslant 0{,}67"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "3",
+				"s": "3"
+			},
+			"description": "Erreur : valeur approchée x ⩾ 0,67",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x>-\\frac{3}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-7",
+				"b": "3",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "−7x < 3 : x > −3/7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x<-\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-7",
+				"b": "3",
+				"r": "2",
+				"s": "0"
+			},
+			"description": "Erreur : sens non changé x < −3/7",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 sens changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"answers": ["x<4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens : on divise par un nombre **positif**, le sens de l'inégalité ne change pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"answers": ["x>9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de $x$ : $x$ est multiplié par ce nombre, on **divise** donc les deux membres par lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 large au lieu de stricte",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"s": "2"
+			},
+			"answers": ["x\\geqslant 4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Inégalité stricte et large confondues : relis le symbole de l'inéquation, la borne est-elle comprise ?"
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 a = k = 2 : sens changé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "2",
+				"s": "1"
+			},
+			"answers": ["x\\geqslant 2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le sens : on divise par un nombre **positif**, le sens de l'inégalité ne change pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 sens gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"answers": ["x<-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le sens : on divise par un nombre **négatif**, le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 signe de la borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"answers": ["x>3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de la borne : le quotient de deux nombres de même signe est positif, de signes contraires il est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 large au lieu de stricte",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"k": "-3",
+				"s": "0"
+			},
+			"answers": ["x\\geqslant -3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Inégalité stricte et large confondues : relis le symbole de l'inéquation, la borne est-elle comprise ?"
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 sens gardé (a < 0)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-7",
+				"b": "3",
+				"r": "2",
+				"s": "0"
+			},
+			"answers": ["x<-\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au sens de l'inégalité : il change seulement quand on divise par un nombre **négatif**."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 sens changé (a > 0)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"r": "3",
+				"s": "3"
+			},
+			"answers": ["x\\leqslant \\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au sens de l'inégalité : il change seulement quand on divise par un nombre **négatif**."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 quotient renversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-7",
+				"b": "3",
+				"r": "2",
+				"s": "0"
+			},
+			"answers": ["x>-\\frac{7}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le second membre par le coefficient de $x$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 soustraction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-7",
+				"b": "3",
+				"r": "2",
+				"s": "0"
+			},
+			"answers": ["x>10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de $x$ : $x$ est multiplié par ce nombre, on **divise** donc les deux membres par lui."
+			}
+		}
+	]
+}

@@ -26,10 +26,11 @@
 	import { Separator } from '#lib/components/ui/separator/index.ts';
 	import { Variable, Eye, EyeOff, GraduationCap, Tag } from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
-	import type { GradeCode } from '#lib/types/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
-	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
-	import { getExerciseContentSafe, EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import { isParameterized } from '#lib/exercises/generator/instance-generator.ts';
+	import type { Exercise } from '#lib/exercises/types.ts';
+	import { getExerciseContentSafe, exerciseCategoryLabel } from '#lib/exercises/types.ts';
 
 	// Props
 	interface Props {
@@ -42,18 +43,20 @@
 	// Get content from variations (single source of truth)
 	let content = $derived(getExerciseContentSafe(exercise));
 
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	let shownGrades = $derived(displayedGrades(exercise.level));
+
 	// Local state for solution toggle
 	let showSolution = $state(false);
 
 	// Derived values
-	let hasVariables = $derived(exercise.variables && exercise.variables.length > 0);
+	let hasVariables = $derived(isParameterized(exercise));
 
 	/**
 	 * Get category label from category value
 	 */
-	function getCategoryLabel(category: ExerciseCategory): string {
-		const found = EXERCISE_CATEGORIES.find((c) => c.value === category);
-		return found?.label || category;
+	function getCategoryLabel(category: string): string {
+		return exerciseCategoryLabel(category);
 	}
 </script>
 
@@ -68,28 +71,28 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<!-- Category -->
 			<Badge variant="secondary">
-				{getCategoryLabel(exercise.category as ExerciseCategory)}
+				{getCategoryLabel(exercise.category)}
 			</Badge>
 
 			<!-- Parameterized indicator -->
 			{#if hasVariables}
 				<Badge variant="outline" class="gap-1">
 					<Variable class="h-3 w-3" />
-					Parametrable
+					Paramétrable
 				</Badge>
 			{/if}
 
 			<!-- Grade levels -->
-			{#if exercise.grades && exercise.grades.length > 0}
+			{#if shownGrades.length > 0}
 				<div class="flex items-center gap-1">
 					<GraduationCap class="h-4 w-4 text-muted-foreground" />
-					{#each exercise.grades.slice(0, 3) as grade (grade)}
+					{#each shownGrades.slice(0, 3) as grade (grade)}
 						<Badge variant="outline" class="text-xs">
-							{formatGradeShort(grade as GradeCode)}
+							{formatGradeShort(grade)}
 						</Badge>
 					{/each}
-					{#if exercise.grades.length > 3}
-						<span class="text-xs text-muted-foreground">+{exercise.grades.length - 3}</span>
+					{#if shownGrades.length > 3}
+						<span class="text-xs text-muted-foreground">+{shownGrades.length - 3}</span>
 					{/if}
 				</div>
 			{/if}
@@ -142,8 +145,8 @@
 			class="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-950"
 		>
 			<p class="text-sm text-blue-700 dark:text-blue-300">
-				<span class="font-medium">{lore.learning.exercise} parametrable:</span>
-				{exercise.variables?.length} variable(s) definies. Chaque eleve recevra des valeurs differentes.
+				<span class="font-medium">{lore.learning.exercise} paramétrable :</span>
+				valeurs tirées au sort.
 			</p>
 		</div>
 	{/if}

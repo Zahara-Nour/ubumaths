@@ -1,0 +1,31 @@
+{
+	"title": "Une courbe en S et l'équation y′ = y − y²/6",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"limites-fonctions",
+		"convexite",
+		"calcul-integral",
+		"equations-differentielles"
+	],
+	"points": [
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-415",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-487",
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-473"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME3",
+	"notes": [
+		"Énoncé transcrit du PDF officiel (aucune autre source).",
+		"B.3.b : « les fonctions g_m définie » corrigé en « définies ».",
+		"A.4 : les deux puces du sujet sont écrites avec des tirets, pour que les sous-questions gardent leur rang à l'écran."
+	]
+}

@@ -32,7 +32,7 @@ describe('AccountDeletionDialog', () => {
 
 		await page.getByRole('button', { name: 'Je comprends, continuer' }).click();
 		await page.getByRole('textbox').fill('SUPPRIMER MON COMPTE');
-		await page.getByRole('button', { name: 'Supprimer definitivement' }).click();
+		await page.getByRole('button', { name: 'Supprimer définitivement' }).click();
 
 		await expect.poll(() => localStorage.getItem('chatHistory:eleve-a')).toBeNull();
 		expect(localStorage.getItem('minesweeper_game')).toBeNull();

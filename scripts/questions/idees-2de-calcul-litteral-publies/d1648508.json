@@ -1,0 +1,1420 @@
+{
+	"id": "d1648508-035e-4a2f-abce-87592365038f",
+	"title": "Factoriser une expression du second degré",
+	"grades": ["2"],
+	"level": 9,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedAnswer": "({{c}}-{{a}})^2"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{c}}^2-{{eval:2*a}}{{c}}+{{eval:a^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît l'identité remarquable $a^2-2ab+b^2=(a-b)^2$, avec $a={{c}}$ et $b={{a}}$ :",
+					"$$\\begin{align} {{c}}^2 - {{eval:2*a}}{{c}} + {{eval:a^2}} &= {{c}}^2 - 2 \\times {{c}} \\times {{a}} + {{a}}^2 \\\\ &= {{solution}} \\end{align}$$",
+					"L'écriture $({{a}}-{{c}})^2$ est aussi juste : $({{a}}-{{c}})^2=(-({{c}}-{{a}}))^2=({{c}}-{{a}})^2$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u^2",
+						"acceptable": "u*v"
+					},
+					"expectedAnswer": "({{c}}+{{a}})^2"
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{c}}^2+{{eval:2*a}}{{c}}+{{eval:a^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît l'identité remarquable $a^2+2ab+b^2=(a+b)^2$, avec $a={{c}}$ et $b={{a}}$ :",
+					"$$\\begin{align} {{c}}^2 + {{eval:2*a}}{{c}} + {{eval:a^2}} &= {{c}}^2 + 2 \\times {{c}} \\times {{a}} + {{a}}^2 \\\\ &= {{solution}} \\end{align}$$",
+					"L'écriture $(-{{c}}-{{a}})^2$ est aussi juste : $(-{{c}}-{{a}})^2=(-({{c}}+{{a}}))^2=({{c}}+{{a}})^2$."
+				]
+			}
+		},
+		{
+			"statement": "Factorise l'expression. Écris chaque facteur sous sa forme la plus simple.\n\n$${{if:k==1|({{eval:a*x+(b)}})^2|({{eval:a*x+(b)}})({{eval:c*x+(d)}})}}{{if:w==0|+|-}}({{eval:a*x+(b)}})({{eval:m*x+(n)}})$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "w",
+					"expression": "0..1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:1-2*w"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "eval:c*(1-k)+a*k"
+				},
+				{
+					"name": "v",
+					"expression": "eval:d*(1-k)+b*k"
+				},
+				{
+					"name": "g",
+					"expression": "eval:u+s*m"
+				},
+				{
+					"name": "h",
+					"expression": "eval:v+s*n"
+				}
+			],
+			"conditions": [
+				"g != 0",
+				"h != 0",
+				"g*b != h*a",
+				"gcd(abs(a),abs(b)) == 1",
+				"gcd(abs(g),abs(h)) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "({{eval:a*x+(b)}})({{eval:g*x+(h)}})",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==1|({{eval:a*x+(b)}})({{eval:(u+m)*x+(v+n)}})|({{eval:a*x+(b)}})({{eval:g*x+(h)}})}}",
+							"message": "Quand le facteur commun est suivi de $-$, le signe s'applique à TOUS les termes du second facteur, pas seulement au premier.",
+							"label": "Signe − non appliqué au second facteur"
+						},
+						{
+							"answer": "{{if:w==1|({{eval:a*x+(b)}})({{eval:g*x+(v+n)}})|({{eval:a*x+(b)}})({{eval:g*x+(h)}})}}",
+							"message": "Il y a un signe $-$ devant le second produit : il faut le retrancher en entier, constante comprise.",
+							"label": "Signe − appliqué au seul terme en x"
+						},
+						{
+							"answer": "{{if:k==1|({{eval:a*x+(b)}})({{eval:s*m*x+(1+s*n)}})|({{eval:a*x+(b)}})({{eval:g*x+(h)}})}}",
+							"message": "Quand on met $A$ en facteur dans $A^2$, il reste $A$ (et pas $1$) : $A^2 = A \\times A$.",
+							"label": "Il reste 1 à la place de (ax + b)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux termes ont un facteur commun : la parenthèse $\\textcolor{{{color:primary.0}}}{({{eval:a*x+(b)}})}$. On la met en facteur.",
+					"$$\\begin{align} {{if:k==1|({{eval:a*x+(b)}})^2|({{eval:a*x+(b)}})({{eval:c*x+(d)}})}}{{if:w==0|+|-}}({{eval:a*x+(b)}})({{eval:m*x+(n)}}) &= \\textcolor{{{color:primary.0}}}{({{eval:a*x+(b)}})}\\big({{if:k==1|({{eval:a*x+(b)}})|({{eval:c*x+(d)}})}}{{if:w==0|+|-}}({{eval:m*x+(n)}})\\big) \\\\ &= {{solution}} \\end{align}$$",
+					"Dans le second facteur, on a réduit la somme : les termes en $x$ ensemble, les nombres ensemble."
+				]
+			},
+			"hint": "Repère la parenthèse qui apparaît dans les deux termes : c'est le facteur commun. Ce qui reste de chaque terme, tu l'écris dans une seconde parenthèse, puis tu la réduis."
+		},
+		{
+			"statement": "Factorise le plus possible : le facteur commun comprend un nombre et la lettre.\n\n$${{eval:g*a*x^2+(g*b)*x}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["gcd(abs(a),abs(b)) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g*x}}({{eval:a*x+(b)}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g*x}}({{eval:a*x}}{{eval:b*x;+}})",
+							"message": "Après avoir mis $x$ en facteur, le terme en $x$ devient un simple nombre : on divise chaque terme par $x$.",
+							"label": "Terme en x non divisé par x"
+						},
+						{
+							"answer": "{{eval:g*x}}({{eval:a*x+(g*b)}})",
+							"message": "Quand on met ${{g}}$ en facteur, on divise chaque terme par ${{g}}$ : ce nombre ne doit pas rester dans la parenthèse.",
+							"label": "Nombre commun resté dans la parenthèse"
+						},
+						{
+							"answer": "{{eval:g*(a*x+(b))}}",
+							"message": "Ton produit n'a plus de terme en $x^2$ : il manque le facteur $x$, commun aux deux termes.",
+							"label": "Facteur x oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux termes sont des multiples de ${{g}}$ et de $x$ : le facteur commun est $\\textcolor{{{color:primary.0}}}{{{eval:g*x}}}$.",
+					"$$\\begin{align} {{eval:g*a*x^2+(g*b)*x}} &= \\textcolor{{{color:primary.0}}}{{{eval:g*x}}}\\times({{eval:a*x+(b)}}) \\\\ &= {{solution}} \\end{align}$$",
+					"Le second facteur n'a plus de facteur commun : la factorisation est finie."
+				]
+			},
+			"hint": "Cherche le plus grand nombre qui divise les deux coefficients, et regarde la puissance de $x$ la plus petite dans les deux termes."
+		},
+		{
+			"statement": "Factorise l'expression. Écris chaque facteur sous sa forme la plus simple.\n\n$$({{eval:a*x+(b)}})^2-{{if:t==0|{{n}}^2|({{eval:c*x+(d)}})^2}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..8;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..8;±"
+				},
+				{
+					"name": "p",
+					"expression": "eval:t*c"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(1-t)*n+t*d"
+				},
+				{
+					"name": "u1",
+					"expression": "eval:a-p"
+				},
+				{
+					"name": "u2",
+					"expression": "eval:a+p"
+				},
+				{
+					"name": "v1",
+					"expression": "eval:b-q"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:b+q"
+				}
+			],
+			"conditions": [
+				"u1 != 0",
+				"u2 != 0",
+				"v1 != 0",
+				"v2 != 0",
+				"gcd(abs(u1),abs(v1)) == 1",
+				"gcd(abs(u2),abs(v2)) == 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "({{eval:u1*x+(v1)}})({{eval:u2*x+(v2)}})",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==1|({{eval:u1*x+(b+q)}})({{eval:u2*x+(v2)}})|({{eval:u1*x+(v1)}})({{eval:u2*x+(v2)}})}}",
+							"message": "Le signe $-$ devant $\\left( c x + d \\right)$ s'applique aux deux termes de la parenthèse : $-\\left( c x + d \\right) = -c x - d$.",
+							"label": "Signe − non distribué"
+						},
+						{
+							"answer": "({{eval:u1*x+(v1)}})^2",
+							"message": "$A^2 - B^2$ se factorise en $\\left( A - B \\right) \\left( A + B \\right)$ : un produit d'une différence par une somme, pas un carré.",
+							"label": "Carré de la différence"
+						},
+						{
+							"answer": "{{if:t==1|({{eval:a*x+(v1)}})({{eval:a*x+(v2)}})|({{eval:u1*x+(v1)}})({{eval:u2*x+(v2)}})}}",
+							"message": "Dans $\\left( c x + d \\right)^2$, le terme en $x$ compte aussi : $c x + d$ n'est pas un simple nombre.",
+							"label": "Terme en x de la seconde parenthèse oublié"
+						},
+						{
+							"answer": "{{if:t==0|({{eval:a*x-(n)}})({{eval:a*x+(n)}})|({{eval:u1*x+(v1)}})({{eval:u2*x+(v2)}})}}",
+							"message": "Le terme $b$ de $\\left( a x + b \\right)$ fait partie de $A$ : il faut le garder dans chaque facteur.",
+							"label": "Constante de la parenthèse oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une différence de deux carrés, $A^2 - B^2 = (A - B)(A + B)$, avec $A = \\textcolor{{{color:primary.0}}}{{{eval:a*x+(b)}}}$ et $B = \\textcolor{{{color:primary.1}}}{{{if:t==0|{{n}}|{{eval:c*x+(d)}}}}}$.",
+					"$$\\begin{align} ({{eval:a*x+(b)}})^2-{{if:t==0|{{n}}^2|({{eval:c*x+(d)}})^2}} &= ({{eval:a*x+(b)}}-{{if:t==0|{{n}}|({{eval:c*x+(d)}})}})({{eval:a*x+(b)}}+{{if:t==0|{{n}}|({{eval:c*x+(d)}})}}) \\\\ &= {{solution}} \\end{align}$$",
+					"On a ôté les parenthèses intérieures (en changeant les signes après le $-$) puis réduit chaque facteur."
+				]
+			},
+			"hint": "Reconnais une différence de deux carrés $A^2 - B^2$ : repère $A$ et $B$, écris $(A - B)(A + B)$ puis réduis chaque parenthèse."
+		},
+		{
+			"statement": "Factorise l'expression. Les nombres écrits dans les facteurs sont exacts (racine carrée ou fraction irréductible).\n\n$$x^2-{{if:t==0|{{a}}|\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|(x-\\sqrt{ {{a}} })(x+\\sqrt{ {{a}} })|(x-{{eval:p/q}})(x+{{eval:p/q}})}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|(x-{{a}})(x+{{a}})|(x-{{eval:p^2/q^2}})(x+{{eval:p^2/q^2}})}}",
+							"message": "{{if:t==0|Le nombre ${{a}}$ est le carré de $\\sqrt{ {{a}} }$ : ce sont $\\sqrt{ {{a}} }$ et $-\\sqrt{ {{a}} }$ qui apparaissent dans les facteurs, pas ${{a}}$.|La fraction $\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }$ est le carré de $\\dfrac{ {{p}} }{ {{q}} }$ : c'est $\\dfrac{ {{p}} }{ {{q}} }$ qui apparaît dans les facteurs.}}",
+							"label": "Le carré au lieu de sa racine"
+						},
+						{
+							"answer": "{{if:t==0|(x-\\sqrt{ {{a}} })^2|(x-{{eval:p/q}})^2}}",
+							"message": "$x^2 - a^2$ se factorise en $\\left( x - a \\right) \\left( x + a \\right)$ : un produit d'une différence par une somme, pas un carré.",
+							"label": "Carré de la différence"
+						},
+						{
+							"answer": "{{if:t==1|(x-{{eval:p/q^2}})(x+{{eval:p/q^2}})|(x-\\sqrt{ {{a}} })(x+\\sqrt{ {{a}} })}}",
+							"message": "Pour retrouver le nombre dont on a pris le carré, on prend la racine du numérateur ET celle du dénominateur.",
+							"label": "Racine du numérateur seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit le nombre comme un carré : {{if:t==0|${{a}} = \\textcolor{{{color:primary.0}}}{(\\sqrt{ {{a}} })^2}$.|$\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} } = \\textcolor{{{color:primary.0}}}{\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}$.}}",
+					"$$\\begin{align} x^2-{{if:t==0|{{a}}|\\dfrac{ {{eval:p^2}} }{ {{eval:q^2}} }}} &= x^2-{{if:t==0|(\\sqrt{ {{a}} })^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}} \\\\ &= {{solution}} \\end{align}$$",
+					"On a utilisé $A^2 - B^2 = (A - B)(A + B)$ avec $A = x$."
+				]
+			},
+			"hint": "Écris d'abord le nombre qui est soustrait comme le carré d'un nombre, puis pense à $A^2 - B^2$."
+		},
+		{
+			"statement": "Factorise, si c'est possible, l'expression. Si elle n'est pas factorisable, appuie sur le bouton « pas factorisable ».\n\n$${{eval:x^2+(z*2*s*a)*x+(kc)*a^2}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "w",
+					"expression": "0..1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:1-2*w"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1-t)*(2-t)/2"
+				},
+				{
+					"name": "kc",
+					"expression": "eval:1-2*t*(2-t)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|(x{{eval:s*a;+}})^2|{{if:t==1|(x-{{a}})(x+{{a}})|impossible}}}}",
+					"impossibleLabel": "pas factorisable",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|(x{{eval:-s*a;+}})^2|{{if:t==1|(x-{{a}})^2|(x+{{a}})^2}}}}",
+							"message": "{{if:t==0|Dans la parenthèse, le signe est celui du double produit $2 a x$ : $\\left( x + a \\right)^2$ donne $+2 a x$, $\\left( x - a \\right)^2$ donne $-2 a x$.|{{if:t==1|$\\left( x - a \\right)^2$ contient un double produit $-2 a x$ : ici il n'y a pas de terme en $x$, c'est une différence de deux carrés.|$\\left( x + a \\right)^2 = x^2 + 2 a x + a^2$ : il y a un double produit qui manque ici. Une somme de deux carrés ne se factorise pas.}}}}",
+							"label": "Carré au lieu de la bonne identité"
+						},
+						{
+							"answer": "{{if:t==1|{{if:t==0|(x{{eval:s*a;+}})^2|{{if:t==1|(x-{{a}})(x+{{a}})|impossible}}}}|(x-{{a}})(x+{{a}})}}",
+							"message": "{{if:t==0|$\\left( x - a \\right) \\left( x + a \\right)$ donne $x^2 - a^2$ : ce n'est pas un carré parfait, il y a un terme en $x$ dans $x^2 + 2 a x + a^2$.|$\\left( x - a \\right) \\left( x + a \\right) = x^2 - a^2$ : le signe devant $a^2$ n'est pas le même. Une somme de deux carrés ne se factorise pas.}}",
+							"label": "Produit somme-différence au lieu de la bonne identité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==0|C'est le développement d'un carré : $A^2 + 2AB + B^2 = (A + B)^2$ (ou $A^2 - 2AB + B^2 = (A - B)^2$), avec $A = x$ et $B = {{a}}$ ; le signe de la parenthèse est celui du terme en $x$.|{{if:t==1|C'est une différence de deux carrés : $x^2 - {{eval:a^2}} = x^2 - {{a}}^2 = (x - {{a}})(x + {{a}})$.|C'est une **somme** de deux carrés, $x^2 + {{a}}^2$ : il n'y a pas de terme en $x$ pour faire un carré, et le signe $+$ interdit la différence de deux carrés.}}}}",
+					"{{if:t==2|$x^2 + {{eval:a^2}}$ n'est pas factorisable (dans les réels) : on appuie sur le bouton « pas factorisable ».|La réponse est $\\textcolor{{{color:primary.0}}}{{{solution}}}$.}}"
+				]
+			},
+			"hint": "Regarde les trois formes : $A^2 + 2AB + B^2$, $A^2 - 2AB + B^2$, $A^2 - B^2$. Si aucune ne convient, l'expression peut ne pas être factorisable."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["(z-7)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 carré de la différence",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(7-z)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 carré, binôme opposé : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(z-7)(z-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 produit de deux facteurs égaux : perfectible",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["z^2-14z+49"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 recopie de l'énoncé : refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(z+7)^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 erreur de signe : fausse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(z+7)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 carré de la somme",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(7+z)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 carré, termes inversés : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(z+7)(z+7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 produit de deux facteurs égaux : perfectible",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["z^2+14z+49"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 recopie de l'énoncé : refusée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(z-7)^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 erreur de signe : fausse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(-z+7)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v0 (-z+7)² : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(-z-7)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 (-z-7)², binôme opposé : juste (cohérent avec (7-z)² en v0)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(-7-z)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 (-7-z)² : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(-z-7)(-z-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 (-z-7)(-z-7) : perfectible",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(z-7)^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"c": "z|z"
+			},
+			"description": "v1 (z-7)² : faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(y-1)^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"c": "y|y"
+			},
+			"description": "v0 a=1 : (y-1)²",
+			"variationIndex": 0
+		},
+		{
+			"description": "F1 commun : (2x+3)(x−2) + (2x+3)(3x+4) = (2x+3)(4x+2)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(2x+3)(4x+2)"]
+		},
+		{
+			"description": "F1 commun : facteurs dans l'autre ordre",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(4x+2)(2x+3)"]
+		},
+		{
+			"description": "F1 commun : second facteur non réduit",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["(2x+3)(x-2+3x+4)"]
+		},
+		{
+			"description": "F1 commun : développé recopié",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["8x^2+16x+6"]
+		},
+		{
+			"description": "F1 commun : facteur numérique sorti (tirage écarté par les conditions)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2(2x+3)(2x+1)"]
+		},
+		{
+			"description": "F1 commun : (2x+3)(x−2) − (2x+3)(3x+4) = (2x+3)(−2x−6)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(2x+3)(-2x-6)"]
+		},
+		{
+			"description": "F1 commun : − non appliqué au second facteur",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le facteur commun est suivi de $-$, le signe s'applique à TOUS les termes du second facteur, pas seulement au premier."
+			},
+			"answers": ["(2x+3)(4x+2)"]
+		},
+		{
+			"description": "F1 commun : − appliqué au seul terme en x",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "0",
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "3",
+				"n": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe $-$ devant le second produit : il faut le retrancher en entier, constante comprise."
+			},
+			"answers": ["(2x+3)(-2x+2)"]
+		},
+		{
+			"description": "F1 commun : (2x+3)² + (2x+3)(x+5) = (2x+3)(3x+8)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "1",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "1",
+				"n": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(2x+3)(3x+8)"]
+		},
+		{
+			"description": "F1 commun : il reste 1 au lieu de (2x+3)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "1",
+				"w": "0",
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"d": "-2",
+				"m": "1",
+				"n": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on met $A$ en facteur dans $A^2$, il reste $A$ (et pas $1$) : $A^2 = A \\times A$."
+			},
+			"answers": ["(2x+3)(x+6)"]
+		},
+		{
+			"description": "F1 commun : (3x−2)² − (3x−2)(2x+1) = (3x−2)(x−3)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "1",
+				"w": "1",
+				"a": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "-2",
+				"m": "2",
+				"n": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(3x-2)(x-3)"]
+		},
+		{
+			"description": "F1 commun : − non appliqué (carré)",
+			"variationIndex": 2,
+			"variables": {
+				"x": "x|x",
+				"k": "1",
+				"w": "1",
+				"a": "3",
+				"b": "-2",
+				"c": "1",
+				"d": "-2",
+				"m": "2",
+				"n": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le facteur commun est suivi de $-$, le signe s'applique à TOUS les termes du second facteur, pas seulement au premier."
+			},
+			"answers": ["(3x-2)(5x-1)"]
+		},
+		{
+			"description": "F1 ax²+bx : 6x² + 9x = 3x(2x+3)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3x(2x+3)"]
+		},
+		{
+			"description": "F1 ax²+bx : x(6x+9) non fini",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["x(6x+9)"]
+		},
+		{
+			"description": "F1 ax²+bx : 3(2x²+3x) non fini",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["3(2x^2+3x)"]
+		},
+		{
+			"description": "F1 ax²+bx : terme en x non divisé par x",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après avoir mis $x$ en facteur, le terme en $x$ devient un simple nombre : on divise chaque terme par $x$."
+			},
+			"answers": ["3x(2x+3x)"]
+		},
+		{
+			"description": "F1 ax²+bx : 3 resté dans la parenthèse",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on met $3$ en facteur, on divise chaque terme par $3$ : ce nombre ne doit pas rester dans la parenthèse."
+			},
+			"answers": ["3x(2x+9)"]
+		},
+		{
+			"description": "F1 ax²+bx : facteur x oublié",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "3",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton produit n'a plus de terme en $x^2$ : il manque le facteur $x$, commun aux deux termes."
+			},
+			"answers": ["3(2x+3)"]
+		},
+		{
+			"description": "F1 ax²+bx : 4x² − 20x = 4x(x − 5)",
+			"variationIndex": 3,
+			"variables": {
+				"x": "x|x",
+				"g": "4",
+				"a": "1",
+				"b": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4x(x-5)"]
+		},
+		{
+			"description": "F1 carrés : (3x−2)² − 5² = (3x−7)(3x+3)",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(3x-7)(3x+3)"]
+		},
+		{
+			"description": "F1 carrés : autre ordre",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(3x+3)(3x-7)"]
+		},
+		{
+			"description": "F1 carrés : (3x−2−5)(3x−2+5) non réduit",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["(3x-2-5)(3x-2+5)"]
+		},
+		{
+			"description": "F1 carrés : facteur numérique sorti (tirage écarté par les conditions)",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "2",
+				"b": "1",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["4(x-2)(x+3)"]
+		},
+		{
+			"description": "F1 carrés : carré de la différence",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A^2 - B^2$ se factorise en $\\left( A - B \\right) \\left( A + B \\right)$ : un produit d'une différence par une somme, pas un carré."
+			},
+			"answers": ["(3x-7)^2"]
+		},
+		{
+			"description": "F1 carrés : constante b oubliée",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "1",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme $b$ de $\\left( a x + b \\right)$ fait partie de $A$ : il faut le garder dans chaque facteur."
+			},
+			"answers": ["(3x-5)(3x+5)"]
+		},
+		{
+			"description": "F1 carrés : (3x−2)² − (2x+1)² = (x−3)(5x−1)",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "2",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-3)(5x-1)"]
+		},
+		{
+			"description": "F1 carrés : signe − non distribué",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "2",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant $\\left( c x + d \\right)$ s'applique aux deux termes de la parenthèse : $-\\left( c x + d \\right) = -c x - d$."
+			},
+			"answers": ["(x-1)(5x-1)"]
+		},
+		{
+			"description": "F1 carrés : terme en x de (2x+1) oublié",
+			"variationIndex": 4,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"a": "3",
+				"b": "-2",
+				"n": "5",
+				"c": "2",
+				"d": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\left( c x + d \\right)^2$, le terme en $x$ compte aussi : $c x + d$ n'est pas un simple nombre."
+			},
+			"answers": ["(3x-3)(3x-1)"]
+		},
+		{
+			"description": "F1 racine : x² − 7 = (x − √7)(x + √7)",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-\\sqrt{7})(x+\\sqrt{7})"]
+		},
+		{
+			"description": "F1 racine : autre ordre",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x+\\sqrt{7})(x-\\sqrt{7})"]
+		},
+		{
+			"description": "F1 racine : (x − 7)(x + 7)",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre $7$ est le carré de $\\sqrt{7}$ : ce sont $\\sqrt{7}$ et $-\\sqrt{7}$ qui apparaissent dans les facteurs, pas $7$."
+			},
+			"answers": ["(x-7)(x+7)"]
+		},
+		{
+			"description": "F1 racine : carré de la différence",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"a": "7",
+				"p": "3",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 - a^2$ se factorise en $\\left( x - a \\right) \\left( x + a \\right)$ : un produit d'une différence par une somme, pas un carré."
+			},
+			"answers": ["(x-\\sqrt{7})^2"]
+		},
+		{
+			"description": "F1 fractions : x² − 9/16 = (x − 3/4)(x + 3/4)",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"p": "3",
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-\\frac{3}{4})(x+\\frac{3}{4})"]
+		},
+		{
+			"description": "F1 fractions : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"p": "3",
+				"q": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["(x-\\frac{6}{8})(x+\\frac{6}{8})"]
+		},
+		{
+			"description": "F1 fractions : le carré au lieu de sa racine",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"p": "3",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction $\\dfrac{9}{16}$ est le carré de $\\dfrac{3}{4}$ : c'est $\\dfrac{3}{4}$ qui apparaît dans les facteurs."
+			},
+			"answers": ["(x-\\frac{9}{16})(x+\\frac{9}{16})"]
+		},
+		{
+			"description": "F1 fractions : racine du numérateur seul",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"a": "7",
+				"p": "3",
+				"q": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour retrouver le nombre dont on a pris le carré, on prend la racine du numérateur ET celle du dénominateur."
+			},
+			"answers": ["(x-\\frac{3}{16})(x+\\frac{3}{16})"]
+		},
+		{
+			"description": "F1 types : x² + 10x + 25 = (x + 5)²",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "0",
+				"a": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x+5)^2"]
+		},
+		{
+			"description": "F1 types : x² − 8x + 16 = (x − 4)²",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "1",
+				"a": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-4)^2"]
+		},
+		{
+			"description": "F1 types : produit de deux facteurs égaux",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "0",
+				"a": "5"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["(x+5)(x+5)"]
+		},
+		{
+			"description": "F1 types : signe du double produit",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "1",
+				"a": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, le signe est celui du double produit $2 a x$ : $\\left( x + a \\right)^2$ donne $+2 a x$, $\\left( x - a \\right)^2$ donne $-2 a x$."
+			},
+			"answers": ["(x+4)^2"]
+		},
+		{
+			"description": "F1 types : produit somme-différence pour un carré",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "0",
+				"a": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( x - a \\right) \\left( x + a \\right)$ donne $x^2 - a^2$ : ce n'est pas un carré parfait, il y a un terme en $x$ dans $x^2 + 2 a x + a^2$."
+			},
+			"answers": ["(x-5)(x+5)"]
+		},
+		{
+			"description": "F1 types : x² − 36 = (x − 6)(x + 6)",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"w": "0",
+				"a": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["(x-6)(x+6)"]
+		},
+		{
+			"description": "F1 types : carré au lieu de somme-différence",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"w": "0",
+				"a": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( x - a \\right)^2$ contient un double produit $-2 a x$ : ici il n'y a pas de terme en $x$, c'est une différence de deux carrés."
+			},
+			"answers": ["(x-6)^2"]
+		},
+		{
+			"description": "F1 types : x² + 9, bouton « pas factorisable »",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "2",
+				"w": "0",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\u001fimpossible"]
+		},
+		{
+			"description": "F1 types : x² + 9 factorisé en carré",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "2",
+				"w": "0",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( x + a \\right)^2 = x^2 + 2 a x + a^2$ : il y a un double produit qui manque ici. Une somme de deux carrés ne se factorise pas."
+			},
+			"answers": ["(x+3)^2"]
+		},
+		{
+			"description": "F1 types : x² + 9 factorisé en somme-différence",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "2",
+				"w": "0",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( x - a \\right) \\left( x + a \\right) = x^2 - a^2$ : le signe devant $a^2$ n'est pas le même. Une somme de deux carrés ne se factorise pas."
+			},
+			"answers": ["(x-3)(x+3)"]
+		},
+		{
+			"description": "F1 types : bouton cliqué sur un carré parfait",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "0",
+				"w": "0",
+				"a": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\u001fimpossible"]
+		},
+		{
+			"description": "F1 types : bouton cliqué sur x² − 36",
+			"variationIndex": 6,
+			"variables": {
+				"x": "x|x",
+				"t": "1",
+				"w": "0",
+				"a": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\u001fimpossible"]
+		}
+	]
+}

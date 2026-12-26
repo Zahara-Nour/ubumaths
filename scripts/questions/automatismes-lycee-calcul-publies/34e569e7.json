@@ -1,0 +1,491 @@
+{
+	"id": "34e569e7-7834-456f-8e48-65b2a1183030",
+	"title": "Opposé d'une expression",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..2;±"
+			},
+			{
+				"name": "b",
+				"expression": "1..9;±"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(a)x}}"
+				}
+			],
+			"statement": "Quel est l'opposé de l'expression :\n\n$${{eval:ax}}$$\n\nL'opposé est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$.",
+					"On change le signe du terme $\\textcolor{{{color:primary.0}}}{{{eval:ax}}}$.",
+					"$$\\begin{align} -\\left( \\textcolor{{{color:primary.0}}}{{{eval:ax}}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-x{{eval:-(b);+}}"
+				}
+			],
+			"statement": "Quel est l'opposé de l'expression :\n\n$$x{{eval:b;+}}$$\n\nL'opposé est $?$.",
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$.",
+					"On change le signe de chaque terme : $\\textcolor{{{color:primary.0}}}{x}$ devient $\\textcolor{{{color:primary.1}}}{-x}$ et $\\textcolor{{{color:primary.0}}}{{{eval:b;+}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(b);+}}}$.",
+					"$$\\begin{align} -\\left( \\textcolor{{{color:primary.0}}}{x}\\textcolor{{{color:primary.0}}}{{{eval:b;+}}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(b)}}+x"
+				}
+			],
+			"statement": "Quel est l'opposé de l'expression :\n\n$${{b}}-x$$\n\nL'opposé est $?$.",
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$.",
+					"On change le signe de chaque terme : $\\textcolor{{{color:primary.0}}}{{{b}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(b)}}}$ et $\\textcolor{{{color:primary.0}}}{-x}$ devient $\\textcolor{{{color:primary.1}}}{+x}$.",
+					"$$\\begin{align} -\\left( \\textcolor{{{color:primary.0}}}{{{b}}} \\textcolor{{{color:primary.0}}}{- x} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"statement": "Écris sans parenthèses :\n\n$$-({{u}}-{{w}})=?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "x|m|t"
+				},
+				{
+					"name": "w",
+					"expression": "y|n|k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{u}}+{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{u}}-{{w}}",
+							"message": "Le signe $-$ devant les parenthèses change le signe de **chaque** terme, pas seulement du premier.",
+							"label": "Signe changé sur le premier terme seulement"
+						},
+						{
+							"answer": "{{u}}+{{w}}",
+							"message": "Le signe $-$ devant les parenthèses change aussi le signe du **premier** terme, pas seulement du second.",
+							"label": "Signe changé sur le second terme seulement"
+						},
+						{
+							"answer": "{{u}}-{{w}}",
+							"message": "Tu as recopié l'expression sans rien changer : le signe $-$ devant les parenthèses change le signe de chaque terme.",
+							"label": "Expression recopiée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$ et $-(a - b) = -a + b$.",
+					"On change le signe de chaque terme : ${{u}}$ devient $-{{u}}$ et $-{{w}}$ devient $+{{w}}$.",
+					"$$-({{u}}-{{w}})=\\textcolor{{{color:primary.0}}}{-{{u}}+{{w}}}$$"
+				]
+			},
+			"hint": "Il y a deux termes dans la parenthèse : ${{u}}$ et $-{{w}}$. Change le signe de chacun."
+		},
+		{
+			"statement": "Écris sans parenthèses :\n\n$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "x|m|t"
+				},
+				{
+					"name": "w",
+					"expression": "y|n|k"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "t0",
+					"expression": "0..1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:1-2*t0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(p)*u-(s)*(q)*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(p)*u+(s)*(q)*w}}",
+							"message": "Le signe $-$ devant les parenthèses change le signe de **chaque** terme, pas seulement du premier.",
+							"label": "Signe changé sur le premier terme seulement"
+						},
+						{
+							"answer": "{{eval:(p)*u-(s)*(q)*w}}",
+							"message": "Le signe $-$ devant les parenthèses change aussi le signe du **premier** terme, pas seulement du second.",
+							"label": "Signe changé sur le second terme seulement"
+						},
+						{
+							"answer": "{{eval:(p)*u+(s)*(q)*w}}",
+							"message": "Tu as recopié l'expression sans rien changer : le signe $-$ devant les parenthèses change le signe de chaque terme.",
+							"label": "Expression recopiée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$ et $-(a - b) = -a + b$.",
+					"On change le signe de chaque terme : $\\textcolor{{{color:primary.0}}}{{{eval:(p)*u}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(p)*u}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:(s)*(q)*w;+}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(s)*(q)*w;+}}}$.",
+					"$$-({{p}}{{u}}{{if:t0==0|+|-}}{{q}}{{w}})=\\textcolor{{{color:primary.0}}}{{{eval:-(p)*u-(s)*(q)*w}}}$$"
+				]
+			},
+			"hint": "Il y a deux termes dans la parenthèse. Change le signe de chacun, sans oublier le signe du premier."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"x": "x|x"
+			},
+			"description": "v0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"x": "x|x"
+			},
+			"description": "v0 a=-1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"x": "x|x"
+			},
+			"description": "v0 inchangé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-x-9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-9-x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v1 ordre libre",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-x+9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v1 signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-(x+9)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v1 parenthèses non supprimées",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x-9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9+x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "9"
+			},
+			"description": "v2 signe",
+			"variationIndex": 2
+		},
+		{
+			"description": "P10 : −(x − y) = −x + y",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-x+y"]
+		},
+		{
+			"description": "P10 : −(x − y) = y − x (ordre libre)",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y-x"]
+		},
+		{
+			"description": "P10 : −(x − y), parenthèses gardées",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-(x-y)"]
+		},
+		{
+			"description": "P10 : −(x − y) = −x − y",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant les parenthèses change le signe de **chaque** terme, pas seulement du premier."
+			},
+			"answers": ["-x-y"]
+		},
+		{
+			"description": "P10 : −(x − y) = x + y",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant les parenthèses change aussi le signe du **premier** terme, pas seulement du second."
+			},
+			"answers": ["x+y"]
+		},
+		{
+			"description": "P10 : −(x − y) = x − y",
+			"variationIndex": 3,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression sans rien changer : le signe $-$ devant les parenthèses change le signe de chaque terme."
+			},
+			"answers": ["x-y"]
+		},
+		{
+			"description": "P10 : −(3x + 5y) = −3x − 5y",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3x-5y"]
+		},
+		{
+			"description": "P10 : −(3x + 5y) = −5y − 3x (ordre libre)",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-5y-3x"]
+		},
+		{
+			"description": "P10 : −(4m − 7n) = −4m + 7n",
+			"variationIndex": 4,
+			"variables": {
+				"u": "m|m",
+				"w": "n|n",
+				"p": "4",
+				"q": "7",
+				"t0": "1",
+				"s": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4m+7n"]
+		},
+		{
+			"description": "P10 : −(3x + 5y), parenthèses gardées",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-(3x+5y)"]
+		},
+		{
+			"description": "P10 : −(3x + 5y) = −3x + 5y",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant les parenthèses change le signe de **chaque** terme, pas seulement du premier."
+			},
+			"answers": ["-3x+5y"]
+		},
+		{
+			"description": "P10 : −(3x + 5y) = 3x − 5y",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant les parenthèses change aussi le signe du **premier** terme, pas seulement du second."
+			},
+			"answers": ["3x-5y"]
+		},
+		{
+			"description": "P10 : −(3x + 5y) = 3x + 5y",
+			"variationIndex": 4,
+			"variables": {
+				"u": "x|x",
+				"w": "y|y",
+				"p": "3",
+				"q": "5",
+				"t0": "0",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'expression sans rien changer : le signe $-$ devant les parenthèses change le signe de chaque terme."
+			},
+			"answers": ["3x+5y"]
+		},
+		{
+			"description": "P10 : −(4m − 7n) = −4m − 7n",
+			"variationIndex": 4,
+			"variables": {
+				"u": "m|m",
+				"w": "n|n",
+				"p": "4",
+				"q": "7",
+				"t0": "1",
+				"s": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe $-$ devant les parenthèses change le signe de **chaque** terme, pas seulement du premier."
+			},
+			"answers": ["-4m-7n"]
+		}
+	]
+}

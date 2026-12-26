@@ -1,0 +1,261 @@
+{
+	"id": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TCOMP-299"
+	},
+	"title": "Problème : surréservation, stock, test d'une pièce avec une table",
+	"description": "Plus petit k tel que P(X ⩽ k) ⩾ s avec une table (surréservation B(100 ; 0,9), stock B(60 ; 0,3)) ; intervalle [a ; b] du test d'une pièce B(100 ; 0,5)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une compagnie vend $100$ billets pour un vol. Chaque passager se présente avec la probabilité $0{,}9$, indépendamment des autres : le nombre $X$ de passagers présents suit la loi $\\mathcal{B}(100\\,;0{,}9)$. Voici un extrait de la table de ses probabilités cumulées.\n\n| $k$ | $P(X\\leqslant k)$ |\n|---|---|\n| $88$ | $0{,}2970$ |\n| $89$ | $0{,}4168$ |\n| $90$ | $0{,}5487$ |\n| $91$ | $0{,}6791$ |\n| $92$ | $0{,}7939$ |\n| $93$ | $0{,}8828$ |\n| $94$ | $0{,}9424$ |\n| $95$ | $0{,}9763$ |\n| $96$ | $0{,}9922$ |\n| $97$ | $0{,}9981$ |\n\nCombien de places l'avion doit-il avoir, au minimum, pour que tous les passagers présents aient une place avec une probabilité d'au moins ${{s}}$ ?\n\nNombre de places : $?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:j==1|0.9|{{if:j==2|0.95|0.99}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:j==1|94|{{if:j==2|95|96}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r-1}}",
+							"message": "À ce rang, $P(X\\leqslant k)$ n'atteint pas encore le seuil : il faut le rang suivant.",
+							"label": "Rang d'avant"
+						},
+						{
+							"answer": "{{eval:r+1}}",
+							"message": "Ce rang convient, mais ce n'est pas le plus petit : regarde la ligne d'avant.",
+							"label": "Rang d'après"
+						},
+						{
+							"answer": "90",
+							"message": "$90$ est le nombre **moyen** de présents : avec $90$ places, $P(X\\leqslant 90)\\approx0{,}55$ seulement.",
+							"label": "Espérance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit $k$ tel que $P(X\\leqslant k)\\geqslant{{s}}$.",
+					"$P(X\\leqslant{{eval:r-1}})<{{s}}\\leqslant P(X\\leqslant{{r}})$, donc il faut $\\textcolor{{{color:primary.0}}}{{{r}} }$ places."
+				]
+			},
+			"hint": "Cherche dans la table la première valeur qui atteint le seuil."
+		},
+		{
+			"statement": "Pour tester une pièce, on la lance $100$ fois. Si elle est équilibrée, le nombre $X$ de « pile » suit la loi $\\mathcal{B}(100\\,;0{,}5)$. Voici un extrait de la table de ses probabilités cumulées.\n\n| $k$ | $P(X\\leqslant k)$ |\n|---|---|\n| $38$ | $0{,}0105$ |\n| $39$ | $0{,}0176$ |\n| $40$ | $0{,}0284$ |\n| $41$ | $0{,}0443$ |\n| $\\ldots$ | $\\ldots$ |\n| $58$ | $0{,}9557$ |\n| $59$ | $0{,}9716$ |\n| $60$ | $0{,}9824$ |\n| $61$ | $0{,}9895$ |\n\nOn cherche l'intervalle $[a\\,;b]$ où $a$ est le plus petit entier tel que $P(X\\leqslant a)>0{,}025$ et $b$ le plus petit entier tel que $P(X\\leqslant b)\\geqslant0{,}975$.\n\n$a=?$ et $b=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "40",
+					"expectedErrors": [
+						{
+							"answer": "39",
+							"message": "$P(X\\leqslant39)\\approx0{,}0176$ ne dépasse pas $0{,}025$ : il faut le rang suivant.",
+							"label": "a trop petit"
+						},
+						{
+							"answer": "41",
+							"message": "$P(X\\leqslant40)\\approx0{,}0284$ dépasse déjà $0{,}025$ : $a=40$ suffit.",
+							"label": "a trop grand"
+						},
+						{
+							"answer": "38",
+							"message": "$P(X\\leqslant38)\\approx0{,}0105$ ne dépasse pas $0{,}025$.",
+							"label": "Première ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "60",
+					"expectedErrors": [
+						{
+							"answer": "59",
+							"message": "$P(X\\leqslant59)\\approx0{,}9716$ n'atteint pas $0{,}975$ : il faut le rang suivant.",
+							"label": "b trop petit"
+						},
+						{
+							"answer": "61",
+							"message": "$P(X\\leqslant60)\\approx0{,}9824$ atteint déjà $0{,}975$ : $b=60$ suffit.",
+							"label": "b trop grand"
+						},
+						{
+							"answer": "50",
+							"message": "$50$ est l'espérance : l'intervalle cherché l'entoure, de $a$ à $b$.",
+							"label": "Espérance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant39)\\approx0{,}0176\\leqslant0{,}025<P(X\\leqslant40)$, donc $a=\\textcolor{{{color:primary.0}}}{40}$.",
+					"$P(X\\leqslant59)\\approx0{,}9716<0{,}975\\leqslant P(X\\leqslant60)$, donc $b=\\textcolor{{{color:primary.0}}}{60}$.",
+					"$P(40\\leqslant X\\leqslant60)\\geqslant0{,}95$ : si on obtient moins de $40$ ou plus de $60$ « pile », on juge la pièce truquée (avec un risque d'erreur d'environ $5\\,\\%$)."
+				]
+			},
+			"hint": "Cherche dans la table la première valeur qui atteint le seuil."
+		},
+		{
+			"statement": "Chaque jour, $60$ clients entrent dans une boutique ; chacun achète un certain article avec la probabilité $0{,}3$, indépendamment des autres. Le nombre $X$ d'articles demandés suit la loi $\\mathcal{B}(60\\,;0{,}3)$. Voici un extrait de la table de ses probabilités cumulées.\n\n| $k$ | $P(X\\leqslant k)$ |\n|---|---|\n| $18$ | $0{,}5632$ |\n| $19$ | $0{,}6692$ |\n| $20$ | $0{,}7622$ |\n| $21$ | $0{,}8382$ |\n| $22$ | $0{,}8959$ |\n| $23$ | $0{,}9368$ |\n| $24$ | $0{,}9638$ |\n| $25$ | $0{,}9804$ |\n\nQuel stock minimal faut-il prévoir pour satisfaire toute la demande du jour avec une probabilité d'au moins ${{s}}$ ?\n\nStock minimal : $?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..2"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:j==1|0.9|0.95}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:j==1|23|24}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r-1}}",
+							"message": "À ce rang, $P(X\\leqslant k)$ n'atteint pas encore le seuil : il faut le rang suivant.",
+							"label": "Rang d'avant"
+						},
+						{
+							"answer": "{{eval:r+1}}",
+							"message": "Ce rang convient, mais ce n'est pas le plus petit : regarde la ligne d'avant.",
+							"label": "Rang d'après"
+						},
+						{
+							"answer": "18",
+							"message": "$18$ est la demande **moyenne** : avec $18$ articles, $P(X\\leqslant18)\\approx0{,}56$ seulement.",
+							"label": "Espérance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit $k$ tel que $P(X\\leqslant k)\\geqslant{{s}}$.",
+					"$P(X\\leqslant{{eval:r-1}})<{{s}}\\leqslant P(X\\leqslant{{r}})$ : il faut un stock de $\\textcolor{{{color:primary.0}}}{{{r}} }$ articles."
+				]
+			},
+			"hint": "Cherche dans la table la première valeur qui atteint le seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0,95 → 95",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang d'avant",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, $P(X\\leqslant k)$ n'atteint pas encore le seuil : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,99 → 96",
+			"variationIndex": 0,
+			"variables": {
+				"j": "3"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "[40 ; 60]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["40", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a = 39",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["39", "60"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "b = 59",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["40", "59"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,9 → 23",
+			"variationIndex": 2,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Espérance 18",
+			"variationIndex": 2,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

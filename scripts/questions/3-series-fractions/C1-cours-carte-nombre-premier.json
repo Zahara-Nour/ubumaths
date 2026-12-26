@@ -1,0 +1,45 @@
+{
+	"id": "2a76a576-97d9-4c58-af41-1f05705f17e4",
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Cours : qu'est-ce qu'un nombre premier ?",
+	"description": "Carte de cours : définition d'un nombre premier, les nombres premiers jusqu'à 30",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un nombre premier ? Cite les nombres premiers inférieurs à $30$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **nombre premier** est un entier naturel qui a **exactement deux diviseurs** : $1$ et lui-même.",
+					"$1$ n'est pas premier : il n'a qu'un diviseur. $2$ est le seul nombre premier pair.",
+					"Les nombres premiers inférieurs à $30$ : $2$, $3$, $5$, $7$, $11$, $13$, $17$, $19$, $23$, $29$."
+				]
+			},
+			"hint": "Compte les diviseurs du nombre."
+		},
+		{
+			"statement": "$1$ est-il un nombre premier ? Et $2$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **nombre premier** est un entier naturel qui a **exactement deux diviseurs** : $1$ et lui-même.",
+					"$1$ n'est pas premier : il n'a qu'un diviseur. $2$ est le seul nombre premier pair.",
+					"Les nombres premiers inférieurs à $30$ : $2$, $3$, $5$, $7$, $11$, $13$, $17$, $19$, $23$, $29$."
+				]
+			},
+			"hint": "Combien de diviseurs ont $1$ et $2$ ?"
+		}
+	],
+	"testSpecs": []
+}

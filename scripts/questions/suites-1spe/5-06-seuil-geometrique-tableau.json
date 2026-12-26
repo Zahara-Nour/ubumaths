@@ -387,5 +387,8 @@
 			},
 			"answers": ["3"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

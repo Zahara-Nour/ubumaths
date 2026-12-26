@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { mergeInto } from '../merge';
 import { renamedOnReadMessage } from '../geometry';
 import { AtelierFigure, syncFigure } from '../figure-sync';
@@ -78,7 +78,8 @@ describe('1. u_3 tapé dans Calcul : le terme de rang 3', () => {
 
 	it('un refus ou une réponse en lettres citent u_3 tel que tapé, pas u(3)', () => {
 		const s = withLines('u(n) = 2n + 1');
-		expect(said(s, 'u_3 + w')).toBe('u_3+w');
+		// Q-C3-1 (David, 2026-12-02) : une ligne à lettre libre répond la valeur du terme
+		expect(said(s, 'u_3 + w')).toBe('7+w');
 		expect(said(s, '.évaluer u_3 + w')).toContain('.évalueru_3+wenw=3');
 		expect(said(s, '.évaluer u_3 + w')).not.toContain('u(3)');
 	});
@@ -310,9 +311,9 @@ describe('3. x_1 est une autre lettre que x : il se comporte comme a', () => {
 		atelier.create({ kind: 'value', name: 'a_1', definition: '2' }, 'text');
 		atelier.create({ kind: 'point', name: 'M', definition: '(a_1 ; 2a_1)' }, 'text');
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		atelier.slideTo('a_1', 3);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		const el = target.figure.getAllElements().find((e) => e.visible && e.label === 'M');
 		const position = el === undefined ? null : target.figure.getPosition(el.id);
 		expect(position && [geoToNumber(position.x), geoToNumber(position.y)]).toEqual([3, 6]);

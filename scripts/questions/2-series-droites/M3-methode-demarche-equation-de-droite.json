@@ -1,0 +1,286 @@
+{
+	"id": "10b57514-9f1f-4569-b0b7-97e1987ffa9a",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Méthode : quelle démarche pour une équation de droite ?",
+	"description": "Choisir la démarche, sans calculer : deux points (pente puis p), point et vecteur directeur (det(AM, u) = 0), point et pente (remplacer), parallèle (même pente), même abscisse (x = c) (pièges : p = y_A, Δx/Δy, vecteur pris pour (a ; b))",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut une équation de la droite passant par $A(1\\,;3)$ et $B(4\\,;9)$. On commence par :\n\n```choix\n- calculer la pente $m=\\dfrac{9-3}{4-1}$, puis trouver $p$ avec les coordonnées de $A$\n- écrire $y=mx+3$, car la droite passe par $A$ d'ordonnée $3$\n- calculer la pente $m=\\dfrac{4-1}{9-3}$, puis trouver $p$\n- écrire $y=3x+9$ avec les ordonnées de $A$ et $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux points d'abscisses différentes : la pente $\\textcolor{{{color:primary.0}}}{m=\\dfrac{6}{3}=2}$, puis $3=2\\times 1+p$ donne $p=1$.",
+					"$p$ est l'ordonnée du point d'abscisse $0$, pas celle de $A$. On peut aussi écrire $\\det(\\overrightarrow{AM},\\overrightarrow{AB})=0$."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : deux points, un point et une direction, une droite parallèle ?"
+		},
+		{
+			"statement": "On veut une équation de la droite $d$ passant par $A(2\\,;-1)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}3\\\\1\\end{pmatrix}$. On écrit, pour $M(x\\,;y)$ :\n\n```choix\n- $\\det(\\overrightarrow{AM},\\vec{u})=0$, soit $(x-2)\\times 1-(y+1)\\times 3=0$\n- $3x+y+c=0$, puis on trouve $c$ avec $A$\n- $\\det(\\overrightarrow{OM},\\vec{u})=0$\n- $y=3x+1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M\\in d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{u}$ sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$, c'est-à-dire $\\det(\\overrightarrow{AM},\\vec{u})=0$.",
+					"Avec $\\vec{u}\\begin{pmatrix}3\\\\1\\end{pmatrix}$, l'équation est de la forme $x-3y+c=0$ (vecteur $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$), pas $3x+y+c=0$ ; $\\overrightarrow{OM}$ oublie le point $A$."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : deux points, un point et une direction, une droite parallèle ?"
+		},
+		{
+			"statement": "On veut l'équation réduite de la droite de pente $-2$ passant par $A(3\\,;5)$. On écrit $y=-2x+p$, puis :\n\n```choix\n- on remplace par les coordonnées de $A$ : $5=-2\\times 3+p$, d'où $p$\n- on prend $p=5$, l'ordonnée de $A$\n- on prend $p=3$, l'abscisse de $A$\n- on remplace : $3=-2\\times 5+p$, d'où $p$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est sur la droite : ses coordonnées $\\textcolor{{{color:primary.0}}}{\\text{vérifient l'équation}}$, donc $5=-6+p$ et $p=11$.",
+					"$p$ est l'ordonnée du point d'abscisse $0$ ; ici $A$ a pour abscisse $3$. Attention à ne pas échanger $x$ et $y$."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : deux points, un point et une direction, une droite parallèle ?"
+		},
+		{
+			"statement": "On veut l'équation réduite de la droite $d$ passant par $A(1\\,;4)$ et parallèle à la droite $d'$ d'équation $y=3x-7$. On sait déjà que :\n\n```choix\n- $d$ a la même pente que $d'$, $3$ ; il reste à trouver $p$ avec $A$\n- $d$ a la même ordonnée à l'origine que $d'$, $-7$\n- $d$ a pour équation $y=3x-7$\n- $d$ a pour pente $-\\dfrac{1}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites non verticales sont parallèles si et seulement si elles ont la $\\textcolor{{{color:primary.0}}}{\\text{même pente}}$ : $y=3x+p$, puis $4=3+p$, $p=1$.",
+					"Même ordonnée à l'origine et même pente donneraient la même droite ; $-\\dfrac{1}{3}$ n'a rien à voir avec le parallélisme."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : deux points, un point et une direction, une droite parallèle ?"
+		},
+		{
+			"statement": "On veut une équation de la droite passant par $A(2\\,;1)$ et $B(2\\,;7)$. On remarque que :\n\n```choix\n- $x_A=x_B$ : la droite est parallèle à l'axe des ordonnées, d'équation $x=2$\n- $x_A=x_B$ : la pente est $0$, l'équation est $y=2$\n- la pente est $\\dfrac{7-1}{2-2}=6$\n- la droite a pour équation $y=2x+1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les points ont la même abscisse $2$ : c'est la droite $\\textcolor{{{color:primary.0}}}{x=2}$, sans pente.",
+					"On ne peut pas diviser par $x_B-x_A=0$ ; $y=2$ serait horizontale."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : deux points, un point et une direction, une droite parallèle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "pente puis p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p = y_A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Δx/Δy",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées recopiées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "det(AM, u) = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (a ; b) = u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OM au lieu de AM",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées de u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "remplacer avec A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p = y_A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p = x_A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x et y échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même pente",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même p",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse opposé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x = 2",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : y = 2",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division par 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y = mx + p forcé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

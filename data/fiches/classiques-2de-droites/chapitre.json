@@ -1,0 +1,73 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "equations": {
+      "id": "d04f8c65-cc93-432a-bf13-1efd30a63386",
+      "nom": "équations de droites"
+    },
+    "intersection": {
+      "id": "61a67215-f01f-4373-abbe-874c73f915ab",
+      "nom": "intersection de deux droites"
+    },
+    "directeur": {
+      "id": "93d7c87b-041e-4cbc-a124-b643b29ad72c",
+      "nom": "vecteur directeur"
+    },
+    "coefficient": {
+      "id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+      "nom": "coefficient directeur et ordonnée à l'origine"
+    },
+    "reperee": {
+      "id": "41a2f42a-5052-4826-bc3b-b67fab9c83a3",
+      "nom": "Géométrie repérée"
+    },
+    "colinearite": {
+      "id": "5fed3dde-0161-484e-9f71-97a74d00bf8d",
+      "nom": "colinéarité"
+    },
+    "aires": {
+      "id": "8f71054a-d8a4-429f-8829-b6eead9c6cd8",
+      "nom": "Aires"
+    },
+    "airesQuadrillage": {
+      "id": "43d1b746-ad1f-48a7-9d07-21d106fbb9bb",
+      "nom": "aires sur quadrillage"
+    },
+    "aireTriangle": {
+      "id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+      "nom": "triangle quelconque"
+    },
+    "carreCourbe": {
+      "id": "9f59bc2b-0a83-479d-b925-f17908e0cd79",
+      "nom": "définition et courbe"
+    },
+    "multiples": {
+      "id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+      "nom": "multiples et diviseurs"
+    },
+    "isoler": {
+      "id": "25b5d574-e6e9-4faf-bb44-330281429eea",
+      "nom": "isoler une variable"
+    },
+    "vitesse": {
+      "id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+      "nom": "Vitesse"
+    },
+    "generalites": {
+      "id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+      "nom": "Généralités sur les fonctions"
+    },
+    "inequations": {
+      "id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+      "nom": "Inéquations : premier degré"
+    },
+    "absurde": {
+      "id": "bae1ecd2-3289-476a-bb3b-2f583022f773",
+      "nom": "par l'absurde"
+    }
+  },
+  "notions": [
+    "equations"
+  ],
+  "deja_en_base": []
+}

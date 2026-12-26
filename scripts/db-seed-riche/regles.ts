@@ -32,17 +32,26 @@ export const COPIE: readonly string[] = [
 	'exercise_versions',
 	'exercise_classifications',
 	'exercise_curriculum_points',
+	'exercise_theme_groups',
+	'exercise_themes',
+	'exercise_theme_nodes',
+	'exercise_theme_links',
 	'exercise_templates',
 	'tags',
 	'resource_tags',
 	'source_types',
+	'exam_papers',
 	// Dictionnaire
 	'dictionary_entries',
 	'dictionary_entry_versions',
 	// Feuilles, séries, évaluations (le contenu, pas les passages)
 	'worksheets',
+	'worksheet_versions',
 	'worksheet_sections',
 	'worksheet_exercises',
+	// Déclinaisons d'une fiche et lignes exclues (ADR 0050)
+	'worksheet_tracks',
+	'worksheet_exercise_track_exclusions',
 	'worksheet_templates',
 	'worksheet_styles',
 	'worksheet_classifications',
@@ -54,17 +63,21 @@ export const COPIE: readonly string[] = [
 	// Chapitres
 	'chapter_templates',
 	'chapter_template_instantiations',
+	'chapter_template_points',
 	'class_chapters',
 	'chapter_sections',
 	'chapter_series',
 	'chapter_worksheets',
 	'chapter_exercises',
 	'chapter_checklist_items',
+	'chapter_blockly_exercises',
 	'coursework_categories',
-	// Python, géométrie, tableaux, devinettes
+	// Python, Blocs, géométrie, tableaux, devinettes
 	'python_exercises',
 	'python_notebooks',
 	'python_files',
+	'blockly_exercises',
+	'blockly_exercise_solutions',
 	'constructions',
 	'construction_demo_scripts',
 	'geometry_figures',
@@ -117,11 +130,21 @@ export const INVENTE: readonly string[] = [
 	// Comptes
 	'profiles',
 	'class_members',
+	// Groupes de la classe (ADR 0054) : noms et membres, jamais copiés
+	'class_groups',
+	'class_group_members',
 	// Fiches et exercices assignés
 	'worksheet_assignments',
 	'worksheet_assignment_classes',
 	'worksheet_assignment_students',
 	'worksheet_assignment_exercise_settings',
+	// Écrite par le déclencheur des affectations (ADR 0050, Q30)
+	'worksheet_assignment_history',
+	// Groupes d'une distribution (ADR 0054) : noms et membres, jamais copiés ; réglage au départ
+	// écrit par le déclencheur de `class_members`
+	'worksheet_assignment_groups',
+	'worksheet_assignment_group_members',
+	'worksheet_assignment_departure_groups',
 	'worksheet_error_reports',
 	'exercise_assignments',
 	'exercise_completions',
@@ -146,6 +169,8 @@ export const INVENTE: readonly string[] = [
 	'student_achievements',
 	'daily_game_rewards',
 	'weekly_best_rewards',
+	'comptes_daily_wins',
+	'epures_daily_wins',
 	'vip_cards_activity',
 	// Boutique, Mathoux, Palotins
 	'student_avatars',
@@ -181,6 +206,12 @@ export const INVENTE: readonly string[] = [
 	'python_file_assignments',
 	'python_notebook_assignments',
 	'python_notebook_checkpoint_runs',
+	// Exercices Blocs donnés, et les essais des élèves (blockly-playground, étape 3)
+	'blockly_exercise_assignments',
+	'blockly_exercise_attempts',
+	// Séries données à des élèves choisis, et leurs passages terminés (donner-serie)
+	'series_assignments',
+	'series_assignment_runs',
 	// Échanges et modération
 	'conversations',
 	'conversation_participants',
@@ -198,11 +229,6 @@ export const INVENTE: readonly string[] = [
 	'tutor_messages',
 	'user_restrictions',
 	'moderation_logs',
-	// Modèles de messages et leurs favoris : aucun en prod le 2026-11-21, les copier viderait
-	// ceux de la base locale.
-	'message_templates',
-	'message_template_versions',
-	'user_favorite_templates',
 	// Marché
 	'marketplace_listings',
 	'marketplace_proposals',
@@ -218,9 +244,10 @@ export const INVENTE: readonly string[] = [
 	'pending_students',
 	// Cahier de texte : jamais copié (2026-10-10), inventé (2026-11-21)
 	'class_journal_entries',
-	'journal_entry_activities',
 	'journal_entry_homework',
 	'journal_entry_points',
+	'journal_homework_completions',
+	'journal_homework_worksheets',
 	// Liens de partage : de faux liens pour ouvrir les pages publiques
 	'class_course_share_tokens',
 	'class_journal_share_tokens',
@@ -236,6 +263,8 @@ export const INVENTE: readonly string[] = [
 
 /** Tables ni copiées ni inventées : elles restent vides en local. */
 export const JAMAIS: readonly string[] = [
+	// Texte libre du prof, pour lui seul : l'exercice se copie avec sa case, sans la note
+	'exercise_off_programme_notes',
 	// Traces et compteurs techniques
 	'audit_logs',
 	'error_logs',
@@ -243,14 +272,12 @@ export const JAMAIS: readonly string[] = [
 	'background_job_runs',
 	'rate_limits',
 	'server_cache',
-	'template_audit_log',
 	'account_deletion_audit',
 	'achievement_migrations',
 	'migration_images',
 	'orphaned_documents',
 	'web_vital_samples',
 	'whiteboard_export_counters',
-	'template_usage_stats',
 	'minesweeper_reference_times_history',
 	'welcome_emails_sent',
 	// Calculées ou éphémères
@@ -259,6 +286,21 @@ export const JAMAIS: readonly string[] = [
 	'minesweeper_multiplayer_queue',
 	'minesweeper_multiplayer_matches',
 	'minesweeper_multiplayer_game_state',
+	// Grand Prix : courses éphémères, effacées quelques heures après la fin (ADR 0052)
+	'grand_prix_races',
+	'grand_prix_teams',
+	'grand_prix_riders',
+	'grand_prix_questions',
+	'grand_prix_flags',
+	// Bataille contre le Czar : éphémère comme le Grand Prix (ADR 0056)
+	'czar_battles',
+	'czar_fighters',
+	'czar_questions',
+	'czar_flags',
+	// Polonais masqué : duels éphémères entre élèves, effacés 30 jours après la fin (D15)
+	'polonais_duels',
+	'polonais_duel_players',
+	'polonais_duel_secrets',
 	'srs_anti_fraud_flags',
 	'short_links',
 	// Clôtures d'année : la ligne garde les identifiants des inscriptions d'élèves, sans clé

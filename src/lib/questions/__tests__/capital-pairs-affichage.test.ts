@@ -116,7 +116,7 @@ describe('correction rédigée', () => {
 		return {
 			...base,
 			capitalPairs,
-			correction: { generatedSteps: { kind: 'simplify', expression: '3AB+2AB', intent: 'reduire' } }
+			correction: { generatedSteps: { kind: 'simplify', expression: '3AB+2AB', intent: 'reduced' } }
 		};
 	}
 

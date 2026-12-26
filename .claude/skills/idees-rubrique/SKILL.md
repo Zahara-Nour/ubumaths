@@ -5,7 +5,7 @@ description: Reprendre les idées d'exercices d'une rubrique d'une autre platefo
 
 # Idées d'une rubrique, une session par rubrique
 
-Ce skill découle du chantier `ensembles-2de` ([journal](../../../docs/wip/ensembles-2de-progress.md)),
+Ce skill découle du chantier `ensembles-2de` ([journal](../../../docs/archive/wip/ensembles-2de/ensembles-2de-progress.md)),
 qui a couvert les rubriques « nombres et calculs » de Seconde. Chaque session prend **une rubrique d'un
 niveau** et la mène jusqu'à la publication. Pour la démarche des lots, il s'appuie sur
 [couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) (étapes, gabarits, pièges du § 9).
@@ -60,7 +60,7 @@ ignoré par git ; depuis un worktree, on y accède par ce chemin absolu.
 - Comparer avec nos modèles **de tous les niveaux**, relevés en prod (MCP en lecture seule) : titres,
   variations, pools. Le BO du niveau se trouve sous `src/lib/server/programmes/transcriptions/`.
 - Écrire le relevé dans `docs/wip/<sujet>-releve.md`, sur le gabarit de
-  [ensembles-2de-releve-nombres.md](../../../docs/wip/ensembles-2de-releve-nombres.md). Une ligne par
+  [ensembles-2de-releve-nombres.md](../../../docs/archive/wip/ensembles-2de/ensembles-2de-releve-nombres.md). Une ligne par
   exercice : ce qu'on demande, forme de réponse, nos modèles, verdict ✅ / 🟡 / ❌.
 - Une grosse rubrique peut se répartir entre des agents (`model: sonnet`, 10 à 15 exercices chacun,
   brief borné). Je relis leurs verdicts **dans le code**, pas dans leur résumé.
@@ -85,7 +85,7 @@ ignoré par git ; depuis un worktree, on y accède par ce chemin absolu.
 - **Hors programme** : la fiche est gardée, le modèle est rangé **sans point**, si David le veut.
   Pour le Seconde, il l'a voulu le 2026-11-20.
 - Un outil manque ? Le proposer, et l'ajouter à `docs/wip/outils-manquants.md` (jamais une liste à
-  part).
+  part). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 - **Question d'accès** de la migration (en général : personne, on range des modèles).
 - Une question sans réponse n'est pas tranchée. Tout consigner dans le journal.
 
@@ -115,6 +115,11 @@ avant la migration de rangement :
 
 Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lots-de-modeles`).
 
+- **Énoncés au plus court** (règles du 2026-12-15, [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md)) :
+  la phrase à trou remplace la question ; consigne courte à l'impératif avec un point, prise dans la liste
+  fermée des consignes communes et mise en `exerciseInstruction`, l'énoncé ne gardant que la formule
+  (`$$3+5=?$$`) ; équations : `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde. Vaut
+  aussi pour les variations ajoutées à un modèle publié.
 - **Modèles neufs** : script `docs/wip/questions/<sujet>-<x>.py` → `scripts/questions/<sujet>-<x>/`.
   Chaque modèle et chaque variation ajoutée a ses **`testSpecs`** : des réponses justes sous
   plusieurs écritures (acceptées) **et** les erreurs typiques des élèves (refusées), comme dans
@@ -122,7 +127,7 @@ Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lo
   case (réponse + message à l'élève, même §), que le prof complète ensuite : **trois par case**
   visées (QCM possible), message écrit sous sa forme réécrite (`$10^3$`, `$b - a$`). Chaque
   variation a son **coup de pouce** (`hint`, ou `hintFromFirstStep`), qui ne donne jamais la
-  réponse (lu par la prod depuis la 0.101.0, 2026-11-22). Forme : faits vérifiés du même § (motif qui compare
+  réponse. Forme : faits vérifiés du même § (motif qui compare
   deux parties, case unique, pas de Oui / Non au hasard, consigne qui dit ce qu'elle refuse,
   réglages du modèle fixés dès la création). Une variation sans spec ne part pas. `create-questions` en
   simulation, `question:specs`, puis essai dans la base **locale**, modèle joué dans l'aperçu
@@ -141,12 +146,19 @@ Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lo
 
 ## 4. En prod (David écrit, je vérifie)
 
-1. David lance `create-questions --publier` (brouillons). Je commite les ids écrits en tête des
-   fichiers.
+1. **J'ouvre d'abord le worktree de rangement** (sur `origin/main`, la PR des fichiers mergée), puis
+   je donne à David la commande **avec le chemin absolu de ce worktree** :
+   `pnpm tsx scripts/create-questions.ts --dir /…/ubumaths-wt-<sujet>/scripts/questions/<lot> --publier`
+   (brouillons). Le script écrit les ids en tête des fichiers du dossier donné : ils arrivent ainsi
+   sur ma branche, où je les commite. ⛔ Jamais un `--dir` relatif : la commande `!` de David tourne
+   dans le dépôt principal, les ids s'y écriraient et bloqueraient le `git pull` de toutes les
+   sessions (2026-11-29, trois rubriques). Après son lancement : `git status -sb` du dépôt
+   principal, sans aucun de mes fichiers.
 2. Migrations de rangement (nœud + tag) et de contenu, **générées** toutes les deux, avec leur
    fixture (aucun test à écrire) : champ `rangement` dans les fichiers puis
    `scripts/questions/migration-rangement.ts --dir …` (modèle neuf : `{ noeud, point }` ; modèle
-   publié qui gagne un niveau : `{ niveauxAjoutes }`), et `migration-contenu.ts --dir …`.
+   publié qui gagne un niveau ou un tag : `{ niveauxAjoutes, pointsAjoutes }` ; un point par
+   programme : `"point": ["1SPE-…", "1TECHNO-…"]`), et `migration-contenu.ts --dir …`.
    `security-auditor` sur la PR.
 3. `db:migrate` selon les 4 conditions de `CLAUDE.md`. ⚠️ Avec plusieurs sessions,
    `migration list --linked` d'abord : si **une autre** migration est en attente, stop.

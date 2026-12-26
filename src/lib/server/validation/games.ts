@@ -5,6 +5,8 @@
  */
 
 import { z } from 'zod';
+import { NOMBRE_EPURES } from '#lib/games/epures/campagne.ts';
+import { CONSTRUCTION_ANSWER_LIMITS } from '#lib/questions/construction/answer.ts';
 import { GAME_LEADERBOARD_GAMES, GAME_LEADERBOARD_SCOPES } from '#lib/games/leaderboards.ts';
 
 // ============================================================================
@@ -194,4 +196,98 @@ export const gameLeaderboardQuerySchema = z.object({
 			const t = Math.trunc(n);
 			return Math.min(Math.max(Number.isFinite(t) ? t : 50, 1), 200);
 		})
+});
+
+// ============================================================================
+// COMPTES DE MÈRE UBU
+// ============================================================================
+
+/** Une case rayée : ligne et colonne, de 1 à 6 (taille la plus grande du bloc ```rayer) */
+const comptesCaseSchema = z
+	.object({
+		ligne: z.number().int().min(1).max(6),
+		col: z.number().int().min(1).max(6)
+	})
+	.strict();
+
+/**
+ * Une grille validée, juste ou fausse
+ * POST /api/games/comptes
+ *
+ * Le serveur retire la grille de la partie (registre, graine ou date) et rejuge les cases
+ * rayées : rien de ce que dit le navigateur sur la grille n'est cru.
+ */
+export const comptesGrilleSchema = z
+	.object({
+		partie: z.discriminatedUnion('kind', [
+			z.object({ kind: z.literal('registre'), numero: z.number().int().min(1).max(15) }).strict(),
+			z
+				.object({
+					kind: z.literal('libre'),
+					graine: z.number().int().min(1).max(2_147_483_647)
+				})
+				.strict(),
+			z
+				.object({
+					kind: z.literal('jour'),
+					date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue')
+				})
+				.strict()
+		]),
+		rayees: z.array(comptesCaseSchema).min(1).max(36),
+		/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+		renvoi: z.boolean().default(false)
+	})
+	.strict();
+
+export type ComptesGrille = z.infer<typeof comptesGrilleSchema>;
+
+/** Réponse de POST /api/games/comptes */
+export const comptesGrilleResponseSchema = z.object({
+	/** Le verdict du serveur sur la grille */
+	juste: z.boolean(),
+	/** Ce qu'il est advenu de la gidouille du jour (`ComptesRecompense`) ; null si la grille est fausse */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable(),
+	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
+	compte_du_jour_nouveau: z.boolean().nullable()
+});
+
+// ============================================================================
+// ÉPURES D'ACHRAS
+// ============================================================================
+
+/**
+ * Une construction vérifiée, juste ou fausse
+ * POST /api/games/epures
+ *
+ * Le serveur retire l'épure de son numéro (campagne) ou de sa date (épure du jour), et rejuge
+ * la construction.
+ */
+const epuresEnvoi = {
+	/** Ce que l'élève a tracé (`droite(…)|cercle(…)`) */
+	construction: z.string().min(1).max(CONSTRUCTION_ANSWER_LIMITS.chars),
+	/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+	renvoi: z.boolean().default(false)
+};
+
+export const epuresConstructionSchema = z.union([
+	z.object({ numero: z.number().int().min(1).max(NOMBRE_EPURES), ...epuresEnvoi }).strict(),
+	z
+		.object({
+			date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue'),
+			/** Empreinte de la figure affichée (`lireEpureDuJour`) */
+			empreinte: z.string().regex(/^[0-9a-f]{16}$/, 'Empreinte attendue'),
+			...epuresEnvoi
+		})
+		.strict()
+]);
+
+export type EpuresConstruction = z.infer<typeof epuresConstructionSchema>;
+
+/** Réponse de POST /api/games/epures */
+export const epuresConstructionResponseSchema = z.object({
+	/** Le verdict du serveur */
+	verdict: z.enum(['gagnee', 'trop_longue', 'fausse']),
+	/** Ce qu'il est advenu de la gidouille du jour ; null si l'épure n'est pas gagnée */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable()
 });

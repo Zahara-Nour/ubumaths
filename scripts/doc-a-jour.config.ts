@@ -64,5 +64,5 @@ export const COVERAGE_CONFIG: CoverageConfig = {
 	// Retirer une zone quand sa doc est écrite (et lui donner son `couvre:`) : `--couverture`
 	// échoue sur un trou périmé. Ordre : un fichier appartient au PREMIER trou qui le
 	// désigne, un glob précis passe donc avant le glob large qui le contient.
-	trous: [{ glob: 'src/routes/(protected)/calculatrice/**', note: 'calculatrice' }]
+	trous: []
 };

@@ -13,7 +13,12 @@ import type {
 	BehaviorCheck,
 	TestCaseResult
 } from '#lib/shared/python/index.ts';
+import { codedValuesMatch } from '#lib/shared/python/validation/coded-value-compare.ts';
 import { compareOutputs } from '#lib/shared/python/validation/output-compare.ts';
+import {
+	unitTestValuesMatch,
+	type UnitTestTolerance
+} from '#lib/shared/python/validation/unit-test-compare.ts';
 import {
 	compareValue,
 	type VariableCompareOptions
@@ -23,23 +28,183 @@ import {
 // Types
 // =============================================================================
 
+/** Un cas généré : la réponse de la solution du prof, déjà calculée. */
+type ReferenceCase = {
+	argsRepr: string;
+	/** Valeur codée par `CODER_PY`, lue par `codedValuesMatch` */
+	expected: unknown;
+	expectedRepr: string;
+};
+
+/** Tous les cas générés, préparés avant de charger le programme de l'élève. */
+type PreparedCases = {
+	cases: ReferenceCase[];
+	/** Erreur du générateur ou de la solution, au cas `cases.length` */
+	teacherError?: string;
+	/** Liste Python des arguments de chaque cas */
+	argsList: PyProxy;
+	/** Portée où le générateur a tourné (les arguments peuvent y renvoyer) */
+	generatorScope: PyProxy;
+};
+
 type GeneratorCaseResult =
-	| {
-			kind: 'compared';
-			passed: boolean;
-			argsRepr: string;
-			expectedRepr: string;
-			actualRepr: string;
-	  }
-	| {
-			kind: 'student_error';
-			argsRepr: string;
-			error: string;
-	  }
-	| {
-			kind: 'teacher_error';
-			error: string;
-	  };
+	| { kind: 'compared'; passed: boolean; actualRepr: string }
+	| { kind: 'student_error'; error: string };
+
+// =============================================================================
+// Constants
+// =============================================================================
+
+/**
+ * Appel de la fonction de l'élève, dans une portée jetable (L209). Le résultat
+ * en ressort en JSON, comparé ensuite en JS : la valeur attendue n'entre
+ * jamais dans Python. Tout ce qui tourne ici est du domaine de l'élève.
+ * Un argument renvoyé tel quel est un JsProxy : `to_py`. Les clés de
+ * dictionnaire doivent être des chaînes (le JSON changerait `1` en `"1"`).
+ */
+const UNIT_TEST_CALL_PY = `
+import json as _chiphre_json
+
+def _chiphre_natif(o):
+    if hasattr(o, 'to_py'):
+        return o.to_py()
+    raise TypeError(f"valeur renvoyée de type {type(o).__name__} : impossible de la comparer")
+
+def _chiphre_cles_chaines(v):
+    v = _chiphre_natif(v) if hasattr(v, 'to_py') else v
+    if isinstance(v, dict):
+        for k, x in v.items():
+            if not isinstance(k, str):
+                raise TypeError(f"clé de dictionnaire {k!r} : seules les chaînes sont comparables")
+            _chiphre_cles_chaines(x)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            _chiphre_cles_chaines(x)
+
+_chiphre_actual = _chiphre_fn(*_chiphre_test_args)
+_chiphre_cles_chaines(_chiphre_actual)
+_chiphre_actual_json = _chiphre_json.dumps(_chiphre_actual, default=_chiphre_natif)
+`;
+
+/**
+ * Code une valeur Python en listes `[étiquette, …]` que le JSON garde sans
+ * perte (tuple, ensemble, clés non chaînes, grands entiers). Comparées en JS
+ * par `codedValuesMatch`. Un objet inconnu est codé par son type et son `repr`.
+ */
+const CODER_PY = `
+import json as _chiphre_json
+import numbers as _chiphre_numbers
+import random as _chiphre_random
+
+def _chiphre_coder(v):
+    if hasattr(v, 'to_py'):
+        v = v.to_py()
+    if v is None:
+        return ['n']
+    if isinstance(v, bool):
+        return ['b', v]
+    if isinstance(v, int):
+        return ['i', str(int(v))]
+    if isinstance(v, float):
+        return ['f', repr(float(v))]
+    if isinstance(v, complex):
+        return ['c', repr(v.real), repr(v.imag)]
+    if isinstance(v, str):
+        return ['s', str(v)]
+    if isinstance(v, (list, tuple)):
+        return ['l', [_chiphre_coder(x) for x in v]]
+    if isinstance(v, (set, frozenset)):
+        return ['e', [_chiphre_coder(x) for x in v]]
+    if isinstance(v, dict):
+        return ['d', [[_chiphre_coder(k), _chiphre_coder(x)] for k, x in v.items()]]
+    if type(v).__module__ == 'numpy' and hasattr(v, 'tolist'):
+        if getattr(v, 'ndim', 0) == 0:
+            return _chiphre_coder(v.tolist())
+        return ['a', [_chiphre_coder(x) for x in v]]
+    if isinstance(v, _chiphre_numbers.Number):
+        try:
+            if float(v) == v:
+                return ['f', repr(float(v))]
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return ['o', type(v).__name__, repr(v)]
+`;
+
+/**
+ * Remplit la portée du générateur : `random`, `math` et ce que la solution
+ * IMPORTE (modules, et noms qui sont le même objet dans leur module d'origine).
+ * Rien de ce qu'elle définit : cette portée vit pendant que l'élève tourne, et
+ * un `memo = {}`, une fonction `@lru_cache` ou une liste de fonctions lui
+ * donneraient les réponses par `gc.get_objects()` (L230).
+ */
+const GENERATOR_SCOPE_PY = `
+import math as _chiphre_math
+import random as _chiphre_random
+import sys as _chiphre_sys
+
+def _chiphre_importe(nom, v):
+    if isinstance(v, type(_chiphre_sys)):
+        return True
+    origine = getattr(v, '__module__', None)
+    if origine == '__main__':
+        return False
+    origine = _chiphre_sys.modules.get(origine) if isinstance(origine, str) else None
+    noms = (nom, getattr(v, '__name__', None))
+    return any(
+        isinstance(n, str) and m is not None and getattr(m, n, _chiphre_sys) is v
+        for m in (origine, _chiphre_math, _chiphre_sys.modules.get('numpy'))
+        for n in noms
+    )
+
+_chiphre_gen_scope['random'] = _chiphre_random
+_chiphre_gen_scope['math'] = _chiphre_math
+for _chiphre_nom, _chiphre_valeur in list(_chiphre_ref_globals.items()):
+    if not _chiphre_nom.startswith('_') and _chiphre_importe(_chiphre_nom, _chiphre_valeur):
+        _chiphre_gen_scope[_chiphre_nom] = _chiphre_valeur
+`;
+
+/**
+ * Calcule tous les cas générés, dans une portée à part : la solution peut avoir
+ * redéfini `str` ou `range` dans la sienne. Les erreurs sont
+ * attrapées ici, pas en JS : l'interpréteur garde sinon la dernière exception,
+ * dont la trace mène à la solution.
+ */
+const PREPARE_CASES_PY = `
+import copy as _chiphre_copy
+import traceback as _chiphre_traceback
+
+_chiphre_cas = []
+_chiphre_cas_args = []
+_chiphre_erreur = None
+for _chiphre_i in range(_chiphre_count):
+    try:
+        _chiphre_random.seed(_chiphre_seed + _chiphre_i)
+        _chiphre_args = _chiphre_gen_inputs()
+        if not isinstance(_chiphre_args, tuple):
+            raise TypeError("Le générateur doit renvoyer un tuple d'arguments (une virgule est nécessaire, ex: (x,))")
+        _chiphre_args_repr = repr(_chiphre_args)
+        _chiphre_ref_args = _chiphre_copy.deepcopy(_chiphre_args)
+        _chiphre_random.seed(_chiphre_seed + _chiphre_i)
+        _chiphre_expected = _chiphre_ref_func(*_chiphre_ref_args)
+        _chiphre_stu_args = _chiphre_copy.deepcopy(_chiphre_args)
+        _chiphre_cas.append({
+            'argsRepr': _chiphre_args_repr,
+            'expected': _chiphre_coder(_chiphre_expected),
+            'expectedRepr': repr(_chiphre_expected),
+        })
+        _chiphre_cas_args.append(_chiphre_stu_args)
+    except BaseException:
+        _chiphre_erreur = _chiphre_traceback.format_exc()
+        break
+_chiphre_json.dumps({'cases': _chiphre_cas, 'teacherError': _chiphre_erreur})
+`;
+
+/** Appel de la fonction de l'élève sur un cas généré, même graine que la solution. */
+const GENERATED_CALL_PY = `
+_chiphre_random.seed(_chiphre_seed)
+_chiphre_actual = _chiphre_fn(*_chiphre_args)
+_chiphre_actual_json = _chiphre_json.dumps({'actual': _chiphre_coder(_chiphre_actual), 'repr': repr(_chiphre_actual)})
+`;
 
 // =============================================================================
 // Functions
@@ -139,6 +304,10 @@ async function runAssertBehavior(
  * timeout. The comparator's namespace is separate from the student's: neither
  * can see the other's locals.
  *
+ * L231 : la portée est vidée dans tous les cas, et une erreur de `compare` est
+ * attrapée en Python. Sinon la sortie attendue d'un test caché restait lisible
+ * au test suivant, par `gc.get_objects()` ou par la trace de `sys.last_value`.
+ *
  * Accepts either a bool return (treated as `{ passed: bool }`) or a dict with
  * `passed` (and optionally `diff`/`error`). Anything else degrades to a clear
  * `passed: false` with an explanatory error.
@@ -183,19 +352,23 @@ async function compareWithCustomScript(
 		const compareCall = pyodide.runPythonAsync(
 			`
 import json as _chiphre_json
-_chiphre_raw = compare(_chiphre_cmp_expected, _chiphre_cmp_actual, _chiphre_cmp_stdin)
-if isinstance(_chiphre_raw, bool):
-    _chiphre_payload = {'passed': _chiphre_raw}
-elif isinstance(_chiphre_raw, dict):
-    _chiphre_payload = {
-        'passed': bool(_chiphre_raw.get('passed', False)),
-    }
-    if 'diff' in _chiphre_raw and _chiphre_raw['diff'] is not None:
-        _chiphre_payload['diff'] = str(_chiphre_raw['diff'])
-    if 'error' in _chiphre_raw and _chiphre_raw['error'] is not None:
-        _chiphre_payload['error'] = str(_chiphre_raw['error'])
-else:
-    _chiphre_payload = {'passed': False, 'error': "Le comparateur doit retourner True/False ou un dict {'passed': ..., 'diff'?: ...}."}
+import traceback as _chiphre_traceback
+try:
+    _chiphre_raw = compare(_chiphre_cmp_expected, _chiphre_cmp_actual, _chiphre_cmp_stdin)
+    if isinstance(_chiphre_raw, bool):
+        _chiphre_payload = {'passed': _chiphre_raw}
+    elif isinstance(_chiphre_raw, dict):
+        _chiphre_payload = {
+            'passed': bool(_chiphre_raw.get('passed', False)),
+        }
+        if 'diff' in _chiphre_raw and _chiphre_raw['diff'] is not None:
+            _chiphre_payload['diff'] = str(_chiphre_raw['diff'])
+        if 'error' in _chiphre_raw and _chiphre_raw['error'] is not None:
+            _chiphre_payload['error'] = str(_chiphre_raw['error'])
+    else:
+        _chiphre_payload = {'passed': False, 'error': "Le comparateur doit retourner True/False ou un dict {'passed': ..., 'diff'?: ...}."}
+except BaseException:
+    _chiphre_payload = {'passed': False, 'error': 'Erreur dans le comparateur : ' + _chiphre_traceback.format_exc()}
 _chiphre_json.dumps(_chiphre_payload)
 `,
 			{ globals: namespace }
@@ -206,14 +379,6 @@ _chiphre_json.dumps(_chiphre_payload)
 		);
 
 		const jsonStr = (await Promise.race([compareCall, timeoutPromise])) as string;
-
-		try {
-			namespace.delete('_chiphre_cmp_expected');
-			namespace.delete('_chiphre_cmp_actual');
-			namespace.delete('_chiphre_cmp_stdin');
-		} catch {
-			// Ignore cleanup errors (keys may not exist on early failure)
-		}
 
 		const parsed = JSON.parse(jsonStr) as {
 			passed?: boolean;
@@ -234,24 +399,96 @@ _chiphre_json.dumps(_chiphre_payload)
 			error: `Erreur dans le comparateur : ${e instanceof Error ? e.message : String(e)}`
 		};
 	} finally {
-		if (typeof (namespace as { destroy?: () => void }).destroy === 'function') {
-			(namespace as { destroy: () => void }).destroy();
-		}
+		clearPyDict(namespace);
+		destroyIfProxy(namespace);
+	}
+}
+
+/** Message montré à l'élève quand un test caché plante (L173). */
+const HIDDEN_TEST_ERROR = 'Erreur pendant un test caché.';
+
+/** Un dictionnaire Python neuf, vide : un espace de noms jetable. */
+function newPyDict(pyodide: PyodideInterface): PyProxy {
+	return pyodide.runPython('dict()') as PyProxy;
+}
+
+/**
+ * Le résultat de l'élève, sorti de Python en JSON. Une valeur que JSON ne sait
+ * pas lire (NaN, Infinity) ou un faux résultat (l'élève peut truquer `json`)
+ * fait échouer le test, avec un message.
+ */
+function parseStudentJson(raw: unknown): unknown {
+	if (typeof raw !== 'string') throw new Error('Valeur renvoyée impossible à comparer.');
+	try {
+		return JSON.parse(raw);
+	} catch {
+		throw new Error('Valeur renvoyée impossible à comparer (NaN ou infini ?).');
+	}
+}
+
+/** Vide un dictionnaire Python (méthode `dict.clear` exposée par le PyProxy). */
+function clearPyDict(scope: PyProxy): void {
+	(scope as unknown as { clear: () => void }).clear();
+}
+
+/** Élément d'une liste Python (le type de `PyProxy.get` ne connaît que les dictionnaires). */
+function listItem(list: PyProxy, index: number): unknown {
+	return (list as unknown as { get: (i: number) => unknown }).get(index);
+}
+
+/**
+ * Libère un PyProxy ; une valeur JS ordinaire passe sans rien faire. Une
+ * fonction Python est un PyProxy de type `function`, pas `object` : oubliée,
+ * elle resterait en mémoire, à portée de `gc.get_objects()` (L230).
+ */
+function destroyIfProxy(value: unknown): void {
+	if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return;
+	const { destroy } = value as { destroy?: unknown };
+	if (typeof destroy === 'function') destroy.call(value);
+}
+
+/**
+ * Appelle la fonction de l'élève dans une portée jetable et rend son résultat,
+ * sorti de Python en JSON. Commun à `unit_test` (L209) et aux cas fixes de
+ * `reference_solution` (L230).
+ */
+async function callStudentFunction(
+	pyodide: PyodideInterface,
+	namespace: PyProxy,
+	fnName: string,
+	args: unknown[]
+): Promise<unknown> {
+	const callScope = newPyDict(pyodide);
+	let studentFn: unknown = undefined;
+	try {
+		studentFn = namespace.get(fnName);
+		callScope.set('_chiphre_fn', studentFn);
+		callScope.set('_chiphre_test_args', args);
+		await pyodide.runPythonAsync(UNIT_TEST_CALL_PY, { globals: callScope });
+		return parseStudentJson(callScope.get('_chiphre_actual_json'));
+	} finally {
+		// Vider AVANT de libérer : les fonctions définies dans la portée la
+		// référencent (cycle) ; elle survivrait jusqu'au ramasse-miettes,
+		// que l'élève peut couper (`gc.disable()`) pour la fouiller.
+		destroyIfProxy(studentFn);
+		clearPyDict(callScope);
+		destroyIfProxy(callScope);
 	}
 }
 
 /**
- * Strip sensitive fields (input/expected/actual/diff) from a TestCaseResult
- * when the source test case is hidden. The student-visible result then only
- * contains `passed`, `hidden: true`, and `error` if there was a runtime crash.
+ * Retire d'un TestCaseResult les champs sensibles (input/expected/actual/diff)
+ * quand le test est caché. Il ne reste que `passed`, `hidden: true` et, en cas
+ * de plantage, un message d'erreur neutre : le message d'origine peut contenir
+ * ce que le code de l'élève y a mis, par exemple la valeur attendue lue dans
+ * l'espace global (`raise Exception(repr(_chiphre_test_expected))`, L173).
  *
- * Done off the main thread (not on the client) so the redacted fields never
- * cross the postMessage boundary — even DevTools won't see them.
+ * Fait dans le worker, pour que les champs retirés ne passent pas le postMessage.
  */
 function redactIfHidden(result: TestCaseResult, hidden: boolean): TestCaseResult {
 	if (!hidden) return result;
 	const redacted: TestCaseResult = { passed: result.passed, hidden: true };
-	if (result.error !== undefined) redacted.error = result.error;
+	if (result.error !== undefined) redacted.error = HIDDEN_TEST_ERROR;
 	return redacted;
 }
 
@@ -378,8 +615,8 @@ sys.stdout = _chiphre_old_stdout
  * Run the unit-test behavior layer.
  *
  * @param namespace Isolated Python dict where the student-defined function
- *   lives and is invoked. Test args/expected are also injected into this
- *   namespace via `namespace.set(...)` so they don't leak to globals.
+ *   lives. Test args and expected values are NEVER injected into it: each
+ *   test runs in throwaway dicts (L209).
  */
 async function runUnitTestBehavior(
 	pyodide: PyodideInterface,
@@ -417,121 +654,52 @@ async function runUnitTestBehavior(
 			};
 		}
 
-		// Run test cases
+		// Run test cases.
+		// L209 : la valeur attendue n'entre JAMAIS dans l'interpréteur Python.
+		// L'appel se fait dans un dictionnaire jetable (la fonction et ses
+		// arguments), d'où le résultat sort en JSON ; la comparaison se fait en
+		// JS (`unitTestValuesMatch`). En Python, l'élève pouvait remplacer
+		// d'avance `json`, `isinstance`, `abs`… (modules et builtins partagés),
+		// ou renvoyer un objet dont `__eq__` espionne, et recevoir la valeur
+		// attendue d'un test caché pour la ressortir par un test visible.
 		for (const testCase of behavior.test_cases) {
+			const input = `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`;
 			try {
-				// Inject test args/expected into the isolated namespace
-				namespace.set('_chiphre_test_args', testCase.args);
-				namespace.set('_chiphre_test_expected', testCase.expected);
-				namespace.set('_chiphre_eps_abs', behavior.tolerance?.eps_abs ?? 0);
-				namespace.set('_chiphre_eps_rel', behavior.tolerance?.eps_rel ?? 0);
-
-				// Call function and compare result, all within the namespace.
-				// Recursive comparison handles:
-				//   - tuple ↔ list (Pyodide tuples vs JSON arrays)
-				//   - dict ↔ dict (same keys, value-wise)
-				//   - numeric tolerance (when behavior.tolerance is set, e.g.
-				//     for transcendentals like math.exp / math.log that aren't
-				//     mandated correctly-rounded by IEEE 754 — bit-level drift
-				//     between Pyodide and the test author's environment).
-				//   - everything else: strict `==`.
-				const result = (await pyodide.runPythonAsync(
-					`
-def _chiphre_to_py(v):
-    """Force-convert a Pyodide JsProxy (JS array/object) into a real
-    Python list/dict so that subsequent isinstance(..., (list, dict))
-    checks recognise it. Plain Python values pass through."""
-    return v.to_py() if hasattr(v, 'to_py') else v
-
-def _chiphre_compare(a, b, eps_abs, eps_rel):
-    a = _chiphre_to_py(a)
-    b = _chiphre_to_py(b)
-    if isinstance(a, (tuple, list)) and isinstance(b, (tuple, list)):
-        if len(a) != len(b):
-            return False
-        return all(_chiphre_compare(x, y, eps_abs, eps_rel) for x, y in zip(a, b))
-    if isinstance(a, dict) and isinstance(b, dict):
-        if set(a.keys()) != set(b.keys()):
-            return False
-        return all(_chiphre_compare(a[k], b[k], eps_abs, eps_rel) for k in a)
-    # Booleans must be excluded from the numeric branch (bool is a subclass of int)
-    if (
-        isinstance(a, (int, float))
-        and isinstance(b, (int, float))
-        and not isinstance(a, bool)
-        and not isinstance(b, bool)
-    ):
-        diff = abs(a - b)
-        threshold = max(eps_abs, eps_rel * max(abs(a), abs(b)))
-        return diff <= threshold
-    return a == b
-
-_args = _chiphre_test_args
-_expected = _chiphre_test_expected
-_actual = ${behavior.function_name}(*_args)
-_passed = _chiphre_compare(_actual, _expected, _chiphre_eps_abs, _chiphre_eps_rel)
-{
-    'passed': _passed,
-    'actual': _actual,
-    'expected': _expected
-}
-`,
-					{ globals: namespace }
-				)) as PyProxy;
-
-				const jsResult = result.toJs() as {
-					passed: boolean;
-					actual: unknown;
-					expected: unknown;
-				};
-
-				// Clean up PyProxy
-				if (typeof (result as { destroy?: () => void }).destroy === 'function') {
-					(result as { destroy: () => void }).destroy();
-				}
-
-				allPassed = allPassed && jsResult.passed;
+				const actual = await callStudentFunction(
+					pyodide,
+					namespace,
+					behavior.function_name,
+					testCase.args
+				);
+				// Tolérance (`behavior.tolerance`) pour les transcendantes comme
+				// math.exp / math.log, que IEEE 754 n'impose pas arrondies au plus près.
+				const passed = unitTestValuesMatch(actual, testCase.expected, behavior.tolerance);
+				allPassed = allPassed && passed;
 
 				testResults.push(
 					redactIfHidden(
 						{
-							passed: jsResult.passed,
-							expected: JSON.stringify(jsResult.expected),
-							actual: JSON.stringify(jsResult.actual),
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`
+							passed,
+							expected: JSON.stringify(testCase.expected),
+							actual: JSON.stringify(actual),
+							input
 						},
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected from namespace
-				namespace.delete('_chiphre_test_args');
-				namespace.delete('_chiphre_test_expected');
-				namespace.delete('_chiphre_eps_abs');
-				namespace.delete('_chiphre_eps_rel');
 			} catch (error) {
 				allPassed = false;
 				testResults.push(
 					redactIfHidden(
 						{
 							passed: false,
-							input: `${behavior.function_name}(${testCase.args.map((a) => JSON.stringify(a)).join(', ')})`,
+							input,
 							expected: JSON.stringify(testCase.expected),
 							error: error instanceof Error ? error.message : String(error)
 						},
 						testCase.hidden === true
 					)
 				);
-
-				// Clean up test args/expected on error too
-				try {
-					namespace.delete('_chiphre_test_args');
-					namespace.delete('_chiphre_test_expected');
-					namespace.delete('_chiphre_eps_abs');
-					namespace.delete('_chiphre_eps_rel');
-				} catch {
-					// Ignore cleanup errors (key may not exist)
-				}
 			}
 		}
 	} catch (error) {
@@ -729,11 +897,12 @@ function serializeForDisplay(v: unknown): string {
  *      `count` generated cases pass, we emit a single synthetic
  *      "passed" result so the UI reflects that work happened.
  *
- * Reference code runs in a separate namespace (`refNs`) so the student's
- * code cannot inspect or shadow the teacher's helpers. The reference
- * function object is then injected back into the student's namespace
- * under `_chiphre_ref_func` for the per-case snippets to invoke side by
- * side.
+ * L230 : la solution du prof tourne et répond à tous les cas générés AVANT que
+ * le programme de l'élève soit chargé, dans une portée (`refNs`) vidée ensuite.
+ * Ses réponses ne vivent plus qu'en JS, où se fait la comparaison : l'élève ne
+ * peut ni appeler la solution, ni lire une valeur attendue. Limite : un
+ * programme joué plus tôt dans le même worker a pu remplacer une fonction
+ * partagée (`random.seed`…) qui verrait passer la solution.
  *
  * @param namespace Isolated Python dict for the student code.
  */
@@ -744,19 +913,20 @@ async function runReferenceSolutionBehavior(
 	namespace: PyProxy
 ): Promise<{ valid: boolean; test_results: TestCaseResult[] }> {
 	const fnName = behavior.function_name;
-	const epsAbs = behavior.tolerance?.eps_abs ?? 0;
-	const epsRel = behavior.tolerance?.eps_rel ?? 0;
 	const testResults: TestCaseResult[] = [];
 	let allPassed = true;
 
-	// 1. Sandbox namespace for the teacher reference. Cleaned up in `finally`.
-	const refNs = pyodide.runPython('dict()') as PyProxy;
+	// 1. Sandbox namespace for the teacher reference. Cleared before the
+	//    student code is loaded, and destroyed in `finally`.
+	const refNs = newPyDict(pyodide);
+	let prepared: PreparedCases | undefined;
 
 	try {
 		// 2. Load reference_code into refNs. Errors here are teacher-side
 		//    bugs: surface a single global error and stop everything.
 		try {
-			await pyodide.runPythonAsync(behavior.reference_code, { globals: refNs });
+			// La valeur de la dernière ligne, si c'est une expression, est à libérer (L230)
+			destroyIfProxy(await pyodide.runPythonAsync(behavior.reference_code, { globals: refNs }));
 		} catch (error) {
 			return {
 				valid: false,
@@ -786,7 +956,13 @@ async function runReferenceSolutionBehavior(
 			};
 		}
 
-		// 3. Load student code into the validation namespace.
+		// 3. Réponses de la solution, puis oubli de la solution (L230).
+		if (behavior.generator) {
+			prepared = await prepareGeneratedCases(pyodide, fnName, behavior.generator, refNs);
+		}
+		forgetScope(pyodide, refNs);
+
+		// 4. Load student code into the validation namespace.
 		try {
 			await pyodide.runPythonAsync(code, { globals: namespace });
 		} catch (error) {
@@ -816,50 +992,10 @@ async function runReferenceSolutionBehavior(
 			};
 		}
 
-		// 4. Inject the reference function + helpers into the student
-		//    namespace so per-case snippets can call both side by side.
-		const refFunc = refNs.get(fnName) as unknown;
-		namespace.set('_chiphre_ref_func', refFunc as never);
-		namespace.set('_chiphre_eps_abs', epsAbs);
-		namespace.set('_chiphre_eps_rel', epsRel);
-
-		await pyodide.runPythonAsync(
-			`
-import copy as _chiphre_copy
-import random as _chiphre_random
-
-def _chiphre_to_py(v):
-    return v.to_py() if hasattr(v, 'to_py') else v
-
-def _chiphre_compare(a, b, eps_abs, eps_rel):
-    a = _chiphre_to_py(a)
-    b = _chiphre_to_py(b)
-    if isinstance(a, (tuple, list)) and isinstance(b, (tuple, list)):
-        if len(a) != len(b):
-            return False
-        return all(_chiphre_compare(x, y, eps_abs, eps_rel) for x, y in zip(a, b))
-    if isinstance(a, dict) and isinstance(b, dict):
-        if set(a.keys()) != set(b.keys()):
-            return False
-        return all(_chiphre_compare(a[k], b[k], eps_abs, eps_rel) for k in a)
-    if (
-        isinstance(a, (int, float))
-        and isinstance(b, (int, float))
-        and not isinstance(a, bool)
-        and not isinstance(b, bool)
-    ):
-        diff = abs(a - b)
-        threshold = max(eps_abs, eps_rel * max(abs(a), abs(b)))
-        return diff <= threshold
-    return a == b
-`,
-			{ globals: namespace }
-		);
-
 		// 5. Run fixed cases — all errors surfaced (no short-circuit).
 		if (behavior.fixed) {
 			for (const tc of behavior.fixed.cases) {
-				const result = await runOneFixedRefCase(pyodide, fnName, tc, namespace);
+				const result = await runOneFixedRefCase(pyodide, fnName, tc, namespace, behavior.tolerance);
 				allPassed = allPassed && result.passed;
 				testResults.push(
 					redactIfHidden(
@@ -878,31 +1014,37 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
 		}
 
 		// 6. Run generator cases — STOP at first failure (Q1).
-		if (behavior.generator) {
+		if (behavior.generator && prepared) {
 			const generator = behavior.generator;
 			let aborted = false;
 
 			for (let i = 0; i < generator.count; i++) {
-				const result = await runOneGeneratorRefCase(
-					pyodide,
-					fnName,
-					generator.code,
-					generator.seed + i,
-					namespace
-				);
-
-				if (result.kind === 'teacher_error') {
+				const refCase = prepared.cases.at(i);
+				if (!refCase) {
 					// Generator or reference threw — global teacher-side error.
-					testResults.push({ passed: false, error: result.error });
+					testResults.push({
+						passed: false,
+						error: `Solution de référence ou générateur (seed=${generator.seed + i}) : ${prepared.teacherError ?? 'réponse absente'}`
+					});
 					allPassed = false;
 					aborted = true;
 					break;
 				}
 
+				const result = await runOneGeneratorRefCase(
+					pyodide,
+					fnName,
+					listItem(prepared.argsList, i),
+					refCase,
+					generator.seed + i,
+					namespace,
+					behavior.tolerance
+				);
+
 				if (result.kind === 'student_error') {
 					testResults.push({
 						passed: false,
-						input: `${fnName}(${result.argsRepr})`,
+						input: `${fnName}(${refCase.argsRepr})`,
 						error: result.error
 					});
 					allPassed = false;
@@ -913,8 +1055,8 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
 				if (!result.passed) {
 					testResults.push({
 						passed: false,
-						input: `${fnName}(${result.argsRepr})`,
-						expected: result.expectedRepr,
+						input: `${fnName}(${refCase.argsRepr})`,
+						expected: refCase.expectedRepr,
 						actual: result.actualRepr,
 						diff: 'La solution de référence et ta fonction divergent sur cette entrée.'
 					});
@@ -937,76 +1079,121 @@ def _chiphre_compare(a, b, eps_abs, eps_rel):
 			}
 		}
 
-		// Cleanup the helpers injected into the student namespace.
-		try {
-			namespace.delete('_chiphre_ref_func');
-			namespace.delete('_chiphre_eps_abs');
-			namespace.delete('_chiphre_eps_rel');
-		} catch {
-			// Ignore cleanup errors
-		}
-
 		return { valid: allPassed, test_results: testResults };
 	} finally {
-		if (typeof (refNs as { destroy?: () => void }).destroy === 'function') {
-			(refNs as { destroy: () => void }).destroy();
+		clearPyDict(refNs);
+		destroyIfProxy(refNs);
+		if (prepared) {
+			destroyIfProxy(prepared.argsList);
+			clearPyDict(prepared.generatorScope);
+			destroyIfProxy(prepared.generatorScope);
 		}
 	}
 }
 
 /**
- * Run a single fixed-case for the reference_solution layer. Behaves like
- * the unit_test path: inject args + expected into the namespace, call the
- * student function, compare via `_chiphre_compare` (already injected by
- * the caller), and return `{passed, actualJson?, diff?, error?}`.
+ * Vide une portée, puis force le ramasse-miettes : une classe définie par la
+ * solution se référence elle-même et survivrait au vidage.
+ */
+function forgetScope(pyodide: PyodideInterface, scope: PyProxy): void {
+	clearPyDict(scope);
+	const scratch = newPyDict(pyodide);
+	try {
+		pyodide.runPython('import gc\ngc.collect()', { globals: scratch });
+	} finally {
+		destroyIfProxy(scratch);
+	}
+}
+
+/**
+ * Tire les arguments de chaque cas et y fait répondre la solution du prof.
+ * S'arrête à la première erreur (`teacherError`), qui n'est montrée que si
+ * l'élève réussit les cas d'avant.
+ *
+ * Le hasard est refixé (même graine) juste avant l'appel de la solution, et de
+ * nouveau juste avant celui de l'élève : un programme qui tire au hasard
+ * (`randint`…) voit les mêmes nombres des deux côtés.
+ */
+async function prepareGeneratedCases(
+	pyodide: PyodideInterface,
+	fnName: string,
+	generator: { code: string; count: number; seed: number },
+	refNs: PyProxy
+): Promise<PreparedCases> {
+	const generatorScope = newPyDict(pyodide);
+	const workScope = newPyDict(pyodide);
+	const refFunc = refNs.get(fnName) as unknown;
+	let generatorFn: unknown = undefined;
+	try {
+		workScope.set('_chiphre_ref_globals', refNs);
+		workScope.set('_chiphre_gen_scope', generatorScope);
+		await pyodide.runPythonAsync(GENERATOR_SCOPE_PY, { globals: workScope });
+
+		try {
+			await pyodide.runPythonAsync(`def _chiphre_gen_inputs():\n    return ${generator.code}\n`, {
+				globals: generatorScope
+			});
+		} catch (error) {
+			return {
+				cases: [],
+				teacherError: error instanceof Error ? error.message : String(error),
+				argsList: pyodide.runPython('list()') as PyProxy,
+				generatorScope
+			};
+		}
+		generatorFn = generatorScope.get('_chiphre_gen_inputs');
+
+		workScope.set('_chiphre_ref_func', refFunc);
+		workScope.set('_chiphre_gen_inputs', generatorFn);
+		workScope.set('_chiphre_count', generator.count);
+		workScope.set('_chiphre_seed', generator.seed);
+		await pyodide.runPythonAsync(CODER_PY, { globals: workScope });
+		const json = (await pyodide.runPythonAsync(PREPARE_CASES_PY, {
+			globals: workScope
+		})) as string;
+		const { cases, teacherError } = JSON.parse(json) as {
+			cases: ReferenceCase[];
+			teacherError: string | null;
+		};
+		return {
+			cases,
+			...(teacherError !== null ? { teacherError } : {}),
+			argsList: workScope.get('_chiphre_cas_args') as PyProxy,
+			generatorScope
+		};
+	} catch (error) {
+		clearPyDict(generatorScope);
+		destroyIfProxy(generatorScope);
+		throw error;
+	} finally {
+		destroyIfProxy(refFunc);
+		destroyIfProxy(generatorFn);
+		clearPyDict(workScope);
+		destroyIfProxy(workScope);
+	}
+}
+
+/**
+ * Un cas fixe de `reference_solution` : même chemin que `unit_test`, la valeur
+ * attendue n'entre jamais dans Python (L230).
  */
 async function runOneFixedRefCase(
 	pyodide: PyodideInterface,
 	fnName: string,
 	tc: { args: unknown[]; expected: unknown },
-	namespace: PyProxy
+	namespace: PyProxy,
+	tolerance: UnitTestTolerance | undefined
 ): Promise<{ passed: boolean; actualJson?: string; diff?: string; error?: string }> {
 	try {
-		namespace.set('_chiphre_fc_args', tc.args);
-		namespace.set('_chiphre_fc_expected', tc.expected);
-
-		const result = (await pyodide.runPythonAsync(
-			`
-_chiphre_fc_actual = ${fnName}(*_chiphre_fc_args)
-_chiphre_fc_passed = _chiphre_compare(_chiphre_fc_actual, _chiphre_fc_expected, _chiphre_eps_abs, _chiphre_eps_rel)
-{'passed': _chiphre_fc_passed, 'actual': _chiphre_fc_actual}
-`,
-			{ globals: namespace }
-		)) as PyProxy;
-
-		const jsResult = result.toJs() as { passed: boolean; actual: unknown };
-		if (typeof (result as { destroy?: () => void }).destroy === 'function') {
-			(result as { destroy: () => void }).destroy();
-		}
-
-		namespace.delete('_chiphre_fc_args');
-		namespace.delete('_chiphre_fc_expected');
-		namespace.delete('_chiphre_fc_actual');
-		namespace.delete('_chiphre_fc_passed');
-
+		const actual = await callStudentFunction(pyodide, namespace, fnName, tc.args);
+		const passed = unitTestValuesMatch(actual, tc.expected, tolerance);
+		const actualJson = JSON.stringify(actual);
 		return {
-			passed: jsResult.passed,
-			actualJson: JSON.stringify(jsResult.actual),
-			...(jsResult.passed
-				? {}
-				: {
-						diff: `attendu ${JSON.stringify(tc.expected)}, obtenu ${JSON.stringify(jsResult.actual)}`
-					})
+			passed,
+			actualJson,
+			...(passed ? {} : { diff: `attendu ${JSON.stringify(tc.expected)}, obtenu ${actualJson}` })
 		};
 	} catch (error) {
-		try {
-			namespace.delete('_chiphre_fc_args');
-			namespace.delete('_chiphre_fc_expected');
-			namespace.delete('_chiphre_fc_actual');
-			namespace.delete('_chiphre_fc_passed');
-		} catch {
-			// Ignore cleanup
-		}
 		return {
 			passed: false,
 			error: error instanceof Error ? error.message : String(error)
@@ -1015,111 +1202,46 @@ _chiphre_fc_passed = _chiphre_compare(_chiphre_fc_actual, _chiphre_fc_expected, 
 }
 
 /**
- * Run a single generated case: seed RNG, build args via the teacher's
- * generator code, deep-copy them, call reference and student
- * side-by-side, compare. Reference-side failures (bad generator,
- * reference throws) are flagged `teacher_error`; student-side failures
- * are `student_error`.
+ * Un cas généré : la fonction de l'élève, seule dans une portée jetable, sur
+ * les arguments préparés ; comparaison en JS avec la réponse de la solution.
  */
 async function runOneGeneratorRefCase(
 	pyodide: PyodideInterface,
 	fnName: string,
-	generatorCode: string,
-	seedValue: number,
-	namespace: PyProxy
+	args: unknown,
+	refCase: ReferenceCase,
+	seed: number,
+	namespace: PyProxy,
+	tolerance: UnitTestTolerance | undefined
 ): Promise<GeneratorCaseResult> {
-	namespace.set('_chiphre_seed_value', seedValue);
-
-	// Step A — generate args + call reference (teacher-side errors flagged here).
-	let argsRepr: string;
+	const callScope = newPyDict(pyodide);
+	let studentFn: unknown = undefined;
 	try {
-		const phaseA = (await pyodide.runPythonAsync(
-			`
-_chiphre_random.seed(_chiphre_seed_value)
+		studentFn = namespace.get(fnName);
+		callScope.set('_chiphre_fn', studentFn);
+		callScope.set('_chiphre_args', args);
+		callScope.set('_chiphre_seed', seed);
+		await pyodide.runPythonAsync(CODER_PY, { globals: callScope });
+		await pyodide.runPythonAsync(GENERATED_CALL_PY, { globals: callScope });
 
-def _chiphre_gen_inputs():
-    return ${generatorCode}
-
-_chiphre_args = _chiphre_gen_inputs()
-if not isinstance(_chiphre_args, tuple):
-    raise TypeError('Le générateur doit renvoyer un tuple d\\'arguments (une virgule est nécessaire, ex: (x,))')
-
-_chiphre_ref_args = _chiphre_copy.deepcopy(_chiphre_args)
-_chiphre_expected = _chiphre_ref_func(*_chiphre_ref_args)
-{'args_repr': repr(_chiphre_args), 'expected_repr': repr(_chiphre_expected)}
-`,
-			{ globals: namespace }
-		)) as PyProxy;
-
-		const phaseAjs = phaseA.toJs() as { args_repr: string; expected_repr: string };
-		if (typeof (phaseA as { destroy?: () => void }).destroy === 'function') {
-			(phaseA as { destroy: () => void }).destroy();
-		}
-		argsRepr = phaseAjs.args_repr;
-
-		// Step B — call student with a fresh deepcopy (Q4) and compare.
-		try {
-			const phaseB = (await pyodide.runPythonAsync(
-				`
-_chiphre_stu_args = _chiphre_copy.deepcopy(_chiphre_args)
-_chiphre_actual = ${fnName}(*_chiphre_stu_args)
-_chiphre_passed = _chiphre_compare(_chiphre_actual, _chiphre_expected, _chiphre_eps_abs, _chiphre_eps_rel)
-{'passed': _chiphre_passed, 'actual_repr': repr(_chiphre_actual)}
-`,
-				{ globals: namespace }
-			)) as PyProxy;
-
-			const phaseBjs = phaseB.toJs() as { passed: boolean; actual_repr: string };
-			if (typeof (phaseB as { destroy?: () => void }).destroy === 'function') {
-				(phaseB as { destroy: () => void }).destroy();
-			}
-
-			// Cleanup namespace from per-case scratch variables (best-effort).
-			cleanupGenCaseScratch(namespace);
-
-			return {
-				kind: 'compared',
-				passed: phaseBjs.passed,
-				argsRepr,
-				expectedRepr: phaseAjs.expected_repr,
-				actualRepr: phaseBjs.actual_repr
-			};
-		} catch (error) {
-			cleanupGenCaseScratch(namespace);
-			return {
-				kind: 'student_error',
-				argsRepr,
-				error: error instanceof Error ? error.message : String(error)
-			};
-		}
-	} catch (error) {
-		cleanupGenCaseScratch(namespace);
-		const message = error instanceof Error ? error.message : String(error);
+		const parsed = parseStudentJson(callScope.get('_chiphre_actual_json')) as {
+			actual?: unknown;
+			repr?: unknown;
+		} | null;
 		return {
-			kind: 'teacher_error',
-			error: `Solution de référence ou générateur (seed=${seedValue}) : ${message}`
+			kind: 'compared',
+			passed: codedValuesMatch(parsed?.actual, refCase.expected, tolerance),
+			actualRepr: String(parsed?.repr)
 		};
-	}
-}
-
-function cleanupGenCaseScratch(namespace: PyProxy): void {
-	// `_chiphre_gen_inputs` is the `def` injected per case — without
-	// deleting it here, the function persists in the student's namespace
-	// past the validation run, holding a closure over `_chiphre_ref_func`.
-	for (const k of [
-		'_chiphre_seed_value',
-		'_chiphre_args',
-		'_chiphre_ref_args',
-		'_chiphre_stu_args',
-		'_chiphre_expected',
-		'_chiphre_actual',
-		'_chiphre_passed',
-		'_chiphre_gen_inputs'
-	]) {
-		try {
-			namespace.delete(k);
-		} catch {
-			// Ignore — variable may not exist if the snippet failed early.
-		}
+	} catch (error) {
+		return {
+			kind: 'student_error',
+			error: error instanceof Error ? error.message : String(error)
+		};
+	} finally {
+		destroyIfProxy(studentFn);
+		destroyIfProxy(args);
+		clearPyDict(callScope);
+		destroyIfProxy(callScope);
 	}
 }

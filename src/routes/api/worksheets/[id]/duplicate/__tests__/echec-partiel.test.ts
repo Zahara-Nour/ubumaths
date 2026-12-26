@@ -41,6 +41,7 @@ const TEACHER_ID = '550e8400-e29b-41d4-a716-446655440001';
 const ORIGINAL_ID = '550e8400-e29b-41d4-a716-446655440011';
 const COPY_ID = '550e8400-e29b-41d4-a716-446655440099';
 const SECTION_ID = '550e8400-e29b-41d4-a716-446655440021';
+const VERSION_ID = '550e8400-e29b-41d4-a716-446655440051';
 
 const ORIGINAL = {
 	id: ORIGINAL_ID,
@@ -65,6 +66,8 @@ const ORIGINAL = {
 
 const EXERCISE = {
 	id: '550e8400-e29b-41d4-a716-446655440031',
+	line_id: '550e8400-e29b-41d4-a716-446655440031',
+	worksheet_version_id: VERSION_ID,
 	worksheet_id: ORIGINAL_ID,
 	exercise_id: '550e8400-e29b-41d4-a716-446655440041',
 	section_id: null,
@@ -84,6 +87,8 @@ const EXERCISE = {
 
 const SECTION = {
 	id: SECTION_ID,
+	line_id: SECTION_ID,
+	worksheet_version_id: VERSION_ID,
 	worksheet_id: ORIGINAL_ID,
 	title: 'Partie A',
 	instructions: null,
@@ -99,6 +104,7 @@ const SECTION = {
 // ============================================================================
 
 const loggerError = vi.hoisted(() => vi.fn());
+const tagMocks = vi.hoisted(() => ({ fetchNames: vi.fn(), sync: vi.fn() }));
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRoles: async () => ({
@@ -108,8 +114,8 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 }));
 
 vi.mock('#lib/server/resource-tags.ts', () => ({
-	fetchResourceTagNames: async () => [],
-	syncResourceTags: async () => undefined
+	fetchResourceTagNames: tagMocks.fetchNames,
+	syncResourceTags: tagMocks.sync
 }));
 
 vi.mock('#lib/utils/logger.ts', () => ({
@@ -142,8 +148,11 @@ function client(scenario: Scenario, sections: unknown[]) {
 			const resolve = (): Result => {
 				if (call.op === 'select') {
 					if (table === 'worksheets') return { data: ORIGINAL, error: null };
+					// Dernière version de la fiche (l'originale comme la copie neuve)
+					if (table === 'worksheet_versions') return { data: { id: VERSION_ID }, error: null };
 					if (table === 'worksheet_sections') return { data: sections, error: null };
 					if (table === 'worksheet_exercises') return { data: [EXERCISE], error: null };
+					if (table === 'worksheet_classifications') return { data: [], error: null };
 				}
 				if (call.op === 'insert') {
 					if (table === 'worksheets') return { data: { ...ORIGINAL, id: COPY_ID }, error: null };
@@ -156,6 +165,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 			const query = {
 				select: () => query,
 				order: () => query,
+				limit: () => query,
 				eq: (column: string, value: unknown) => {
 					call.filters.push([column, value]);
 					return query;
@@ -168,6 +178,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 					call.op = 'delete';
 					return query;
 				},
+				maybeSingle: async () => resolve(),
 				single: async () => {
 					const result = resolve();
 					if (result.error) return result;
@@ -188,7 +199,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 
 async function duplicate(scenario: Scenario, sections: unknown[] = []) {
 	const locals = { supabase: client(scenario, sections) } as unknown as App.Locals;
-	return POST({ locals, params: { id: ORIGINAL_ID } } as never);
+	return POST({ locals, params: { id: ORIGINAL_ID }, url: new URL('http://localhost') } as never);
 }
 
 function deletes(): Call[] {
@@ -207,6 +218,8 @@ const OK_SECTION: Result = { data: [{ id: '550e8400-e29b-41d4-a716-446655440022'
 beforeEach(() => {
 	calls = [];
 	loggerError.mockClear();
+	tagMocks.fetchNames.mockReset().mockResolvedValue([]);
+	tagMocks.sync.mockReset().mockResolvedValue(undefined);
 });
 
 describe('dupliquer une fiche : une copie incomplète est supprimée', () => {
@@ -252,14 +265,33 @@ describe('dupliquer une fiche : une copie incomplète est supprimée', () => {
 		);
 	});
 
-	it('nettoyage qui ne supprime rien → toujours 500, et l’échec du nettoyage est journalisé', async () => {
+	// L252 : sans annulation, un nouvel essai laissait deux copies
+	it('enregistrement des tags en échec → 500 et copie supprimée', async () => {
+		tagMocks.fetchNames.mockResolvedValue(['suites']);
+		tagMocks.sync.mockRejectedValue(new Error('panne'));
+
+		await expect(
+			duplicate({
+				sectionInsert: OK_SECTION,
+				exerciseInsert: { data: [{ id: 'x' }], error: null },
+				worksheetDelete: OK_DELETE
+			})
+		).rejects.toMatchObject(ABORTED);
+
+		expect(deletes()).toEqual([{ table: 'worksheets', op: 'delete', filters: [['id', COPY_ID]] }]);
+	});
+
+	it('nettoyage qui ne supprime rien → 500 qui dit que la copie existe, échec journalisé', async () => {
 		await expect(
 			duplicate({
 				sectionInsert: OK_SECTION,
 				exerciseInsert: { data: null, error: { message: 'boom' } },
 				worksheetDelete: { data: [], error: null }
 			})
-		).rejects.toMatchObject(ABORTED);
+		).rejects.toMatchObject({
+			status: 500,
+			body: { message: expect.stringContaining('existe déjà') }
+		});
 
 		expect(deletes()).toHaveLength(1);
 		expect(loggerError).toHaveBeenCalledWith(

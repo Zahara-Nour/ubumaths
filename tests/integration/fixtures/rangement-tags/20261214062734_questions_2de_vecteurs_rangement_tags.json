@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261214062734_questions_2de_vecteurs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "702c4f95-1599-440d-9088-313b86f0e5e7",
+			"title": "Cours : égalité de vecteurs",
+			"fichier": "C1-cours-carte-egalite-de-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-287"]
+		},
+		{
+			"id": "c02b749d-7826-4d4a-8002-0fca1f6638c4",
+			"title": "Cours : calculer avec des coordonnées, vrai ou faux",
+			"fichier": "C10-cours-vrai-faux-calculer-avec-des-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "norme",
+			"points": ["2-293"]
+		},
+		{
+			"id": "1eb05c54-cece-40f8-91c8-8e8173a80abd",
+			"title": "Cours : distance et milieu dans un repère",
+			"fichier": "C11-cours-carte-distance-et-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-302"]
+		},
+		{
+			"id": "fde7baab-3004-47ce-9f0a-6f09cc23f1bf",
+			"title": "Cours : distance et milieu, vrai ou faux",
+			"fichier": "C12-cours-vrai-faux-distance-et-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "milieu et distance",
+			"points": ["2-301"]
+		},
+		{
+			"id": "db376788-e324-45bb-abd2-68f83dfaacbe",
+			"title": "Cours : déterminant et colinéarité",
+			"fichier": "C13-cours-carte-determinant-et-colinearite.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-295"]
+		},
+		{
+			"id": "78a38d68-50ef-4073-a3d2-5371502a1eb5",
+			"title": "Cours : déterminant et colinéarité, vrai ou faux",
+			"fichier": "C14-cours-vrai-faux-determinant.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-435"]
+		},
+		{
+			"id": "7684d993-cc4c-4c8e-9ca1-dad4bc4233b7",
+			"title": "Cours : égalité de vecteurs, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-egalite-de-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-288"]
+		},
+		{
+			"id": "43a219d3-841d-4fe8-8c61-28f1f5bbe00b",
+			"title": "Cours : somme de deux vecteurs",
+			"fichier": "C3-cours-carte-somme-de-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "648716fb-b95c-4e88-9937-9f0052b04b34",
+			"title": "Cours : somme de vecteurs, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-somme-de-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["2-297"]
+		},
+		{
+			"id": "95117269-4765-4caf-ba18-e2989baaf16e",
+			"title": "Cours : produit par un réel, colinéarité",
+			"fichier": "C5-cours-carte-produit-et-colinearite.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "produit par un réel",
+			"points": ["2-289"]
+		},
+		{
+			"id": "21d4c670-9657-462e-9b3f-adc301a8fcb2",
+			"title": "Cours : produit par un réel et colinéarité, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-colinearite.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-290"]
+		},
+		{
+			"id": "3d4b2216-e140-4346-b7d6-3d5201e3177e",
+			"title": "Cours : base orthonormée et coordonnées d'un vecteur",
+			"fichier": "C7-cours-carte-base-et-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-292"]
+		},
+		{
+			"id": "a63115fc-0c20-49b5-af2a-903f501c545a",
+			"title": "Cours : coordonnées d'un vecteur, vrai ou faux",
+			"fichier": "C8-cours-vrai-faux-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-434"]
+		},
+		{
+			"id": "f7ed03ed-55ed-4b36-9840-e0781c939434",
+			"title": "Cours : calculer avec des coordonnées",
+			"fichier": "C9-cours-carte-calculer-avec-des-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-300"]
+		},
+		{
+			"id": "a5663a1e-6da5-4800-a4cc-d6044c44016e",
+			"title": "Méthode : vecteurs et coordonnées, quel calcul",
+			"fichier": "M1-methode-quel-calcul-avec-des-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "coordonnées",
+			"points": ["2-294"]
+		},
+		{
+			"id": "bfc9252f-b849-4f57-ad54-b3853346845d",
+			"title": "Méthode : problème de géométrie, quelle méthode",
+			"fichier": "M2-methode-quelle-methode-probleme-de-geometrie.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": null,
+			"points": ["2-493"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -27,6 +27,9 @@ const logger = createServerLogger('server/srs/curriculum-point-badge');
 
 type SB = SupabaseClient<Database>;
 
+/** Points par appel de `my_point_badges` : sous le plafond `max_rows` de PostgREST. */
+export const RPC_MAX_POINTS = 1000;
+
 export type CurriculumPointBadge =
 	'a_remedier' | 'a_renforcer' | 'acquise_en_memoire' | 'en_apprentissage' | 'non_commencee';
 
@@ -39,7 +42,66 @@ interface FsrsStateRow {
 }
 
 /**
- * Récupère et agrège les badges FSRS pour une liste de point_ids et un élève.
+ * Badges FSRS de l'élève CONNECTÉ pour une liste de point_ids.
+ *
+ * Retourne une Map point_id → badge. Les points sans aucun template tagué
+ * (ou sans carte de l'élève sur leurs templates) reçoivent `non_commencee`.
+ *
+ * Une seule demande à la base : `my_point_badges` (chantier `badges-legers`, Q2)
+ * applique la règle de `templateToBadge` + `worstBadge` aux cartes de
+ * `auth.uid()`, avec les droits de l'élève. Elle tourne à chaque retour à
+ * l'accueil (tuile « Ma progression ») et dans la Chatterie : avant elle, 10 à
+ * 30 paquets par appel faisaient tomber la base quand une classe revenait d'une
+ * course. Copie SQL de la règle prouvée identique par
+ * `tests/integration/badges-en-une-demande.test.ts`.
+ *
+ * Pas d'identifiant d'élève : la fonction ne lit que les cartes de l'élève
+ * connecté au client `supabase` (la vue du prof, pour un autre élève, ne passe
+ * pas ici).
+ *
+ * Lecture en échec : par défaut, `non_commencee` partout (la page reste
+ * affichée). `onError: 'throw'` lève à la place : la Chatterie l'exige, une
+ * panne y effacerait toutes les siestes en silence.
+ */
+export async function computePointBadges(
+	supabase: SB,
+	pointIds: string[],
+	options: { onError?: 'neutral' | 'throw' } = {}
+): Promise<Map<string, CurriculumPointBadge>> {
+	const result = new Map<string, CurriculumPointBadge>();
+	if (pointIds.length === 0) return result;
+
+	// Au plus une ligne par point demandé : des paquets de RPC_MAX_POINTS points ne
+	// sont jamais tronqués par PostgREST (`max_rows` = 1 000, en silence). Un seul
+	// paquet dans les cas réels (300 points pour la tuile d'une 2de).
+	const batches: string[][] = [];
+	for (let i = 0; i < pointIds.length; i += RPC_MAX_POINTS) {
+		batches.push(pointIds.slice(i, i + RPC_MAX_POINTS));
+	}
+	const results = await Promise.all(
+		batches.map((batch) => supabase.rpc('my_point_badges', { p_point_ids: batch }))
+	);
+	const error = results.find((r) => r.error)?.error;
+
+	if (error) {
+		if (options.onError === 'throw') throw new Error(`Badges illisibles : ${error.message}`);
+		logger.error('[curriculum-point-badge] badges illisibles :', error);
+		for (const id of pointIds) result.set(id, 'non_commencee');
+		return result;
+	}
+
+	for (const id of pointIds) result.set(id, 'non_commencee');
+	for (const row of results.flatMap((r) => r.data ?? [])) {
+		if (isBadge(row.badge)) result.set(row.point_id, row.badge);
+	}
+	return result;
+}
+
+/**
+ * Badges FSRS d'un AUTRE élève que l'utilisateur connecté : la vue du professeur
+ * (`readMathouCollection`). Pour l'élève connecté, `computePointBadges` (une
+ * seule demande) ; ici, l'ancien calcul en paquets, sous la RLS du client passé
+ * (le prof lit les cartes de ses élèves), inchangé (chantier `badges-legers`).
  *
  * Retourne une Map point_id → badge. Les points sans aucun template tagué
  * (ou sans srs_card_stats sur leurs templates) reçoivent `non_commencee`.
@@ -52,7 +114,7 @@ interface FsrsStateRow {
  * affichée). `onError: 'throw'` lève à la place : la Chatterie l'exige, une
  * panne y effacerait toutes les siestes en silence.
  */
-export async function computePointBadges(
+export async function computeStudentPointBadges(
 	supabase: SB,
 	studentId: string,
 	pointIds: string[],
@@ -61,9 +123,16 @@ export async function computePointBadges(
 	const result = new Map<string, CurriculumPointBadge>();
 	if (pointIds.length === 0) return result;
 
-	// 1. Mapping point → templates (M2M), par lots d'URL raisonnables
+	// 1. Mapping point → templates (M2M), par lots d'URL raisonnables. Modèles
+	// publiés seulement : l'élève ne lit que leurs liens (`my_point_badges`, sous
+	// sa RLS, 20261219060937) ; le prof, qui lit aussi ceux des brouillons, doit
+	// voir le même badge que lui (lot rls-lecture, David le 2026-12-19).
 	const { data: tagMappings, error: tagErr } = await fetchInChunks(pointIds, (batch) =>
-		supabase.from('question_template_points').select('point_id, template_id').in('point_id', batch)
+		supabase
+			.from('question_template_points')
+			.select('point_id, template_id, question_templates!inner(status)')
+			.eq('question_templates.status', 'published')
+			.in('point_id', batch)
 	);
 
 	if (tagErr) {
@@ -125,6 +194,10 @@ export async function computePointBadges(
 	}
 
 	return result;
+}
+
+function isBadge(value: string): value is CurriculumPointBadge {
+	return Object.hasOwn(BADGE_PRIORITY, value);
 }
 
 /**

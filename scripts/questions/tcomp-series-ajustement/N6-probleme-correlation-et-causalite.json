@@ -1,0 +1,174 @@
+{
+	"id": "c8ab29ff-6de0-4602-a766-1e91e856d6e4",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Problème : corrélation ou causalité ?",
+	"description": "Corrélation et causalité : glaces et noyades (chaleur), pointure et lecture (âge), pompiers et dégâts (taille de l'incendie)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur les jours d'un été, on relève le nombre de glaces vendues sur une plage ($x$) et le nombre de noyades ($y$). On trouve $r\\approx0{,}9$. Que peut-on conclure ?\n\n```choix\n- La liaison est forte, mais elle ne prouve pas une cause : la chaleur agit sur les deux\n- Manger une glace augmente le risque de noyade\n- Les noyades font vendre des glaces\n- Il n'y a pas de liaison entre $x$ et $y$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r\\approx0{,}9$ : forte liaison affine. Mais les jours chauds, on vend plus de glaces **et** on se baigne plus : la chaleur explique les deux."
+				]
+			},
+			"hint": "Cherche une cause qui ferait varier les deux grandeurs en même temps."
+		},
+		{
+			"statement": "Dans une école primaire, on relève la pointure ($x$) et le score à un test de lecture ($y$) de chaque élève. On trouve $r\\approx0{,}85$. Que peut-on conclure ?\n\n```choix\n- La liaison est forte, mais elle ne prouve pas une cause : l'âge des élèves agit sur les deux\n- Avoir de grands pieds aide à lire\n- Lire fait grandir les pieds\n- Il n'y a pas de liaison entre $x$ et $y$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les élèves plus âgés ont de plus grands pieds **et** lisent mieux : l'âge explique la liaison."
+				]
+			},
+			"hint": "Cherche une cause qui ferait varier les deux grandeurs en même temps."
+		},
+		{
+			"statement": "Sur des incendies, on relève le nombre de pompiers envoyés ($x$) et le montant des dégâts ($y$). On trouve $r\\approx0{,}8$. Que peut-on conclure ?\n\n```choix\n- La liaison est forte, mais elle ne prouve pas une cause : la taille de l'incendie agit sur les deux\n- Les pompiers causent les dégâts\n- Il faudrait envoyer moins de pompiers\n- Il n'y a pas de liaison entre $x$ et $y$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un grand incendie fait plus de dégâts **et** demande plus de pompiers : sa taille explique la liaison."
+				]
+			},
+			"hint": "Cherche une cause qui ferait varier les deux grandeurs en même temps."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "facteur caché : chaleur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : glace → noyade",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : noyade → glace",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de liaison",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "facteur caché : âge",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pieds → lecture",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lecture → pieds",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de liaison",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "facteur caché : taille",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pompiers → dégâts",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moins de pompiers",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de liaison",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

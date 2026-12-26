@@ -12,7 +12,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { expressionOf } from '../engine';
 
 function session() {
@@ -58,7 +58,7 @@ describe('dériver un objet dont un paramètre manque', () => {
 
 		atelier.create({ kind: 'value', name: 'b', definition: '7' }, 'text');
 
-		const expression = expressionOf(atelier, 'm');
+		const expression = expressionOf(atelier.memory, 'm');
 		expect(expression.ok && expression.expression.replace(/\s/g, '')).toBe('7');
 	});
 });

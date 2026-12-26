@@ -2,7 +2,7 @@
  * JavaScript Code Generator Helpers
  *
  * Provides JavaScript-specific code generation utilities for Blockly,
- * including helper functions and code wrapping for sandboxed execution.
+ * including helper functions. Le JavaScript généré n'est jamais exécuté (ADR 0039).
  */
 
 import { javascriptGenerator, Order } from 'blockly/javascript';
@@ -12,12 +12,12 @@ import { javascriptGenerator, Order } from 'blockly/javascript';
 // =============================================================================
 
 /**
- * Remplace les générateurs JavaScript de Blockly qui ne conviennent pas au sandbox.
+ * Remplace les générateurs JavaScript de Blockly qui ne conviennent pas à Chiphre.
  * Idempotent ; appelé avant chaque génération (pas au chargement du module : un module de
  * `src/lib` qui agit au chargement peut disparaître du build).
  *
- * - `text_print` : Blockly génère `window.alert(…)`, or `window` est bloqué dans le sandbox →
- *   on écrit dans la console de l'élève.
+ * - `text_print` : Blockly génère `window.alert(…)` ; on écrit `console.log(…)`, l'équivalent
+ *   d'un `print`.
  */
 export function installerGenerateursChiphre(): void {
 	javascriptGenerator.forBlock['text_print'] = (block, generator) => {

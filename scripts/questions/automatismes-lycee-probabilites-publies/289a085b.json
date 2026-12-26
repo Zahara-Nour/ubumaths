@@ -1,0 +1,1274 @@
+{
+	"id": "289a085b-f715-4efe-8765-13ee57d30ce8",
+	"title": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+	"description": "Sans arbre : calculer P(A ∩ B) à partir de P(A) et P_A(B), ou P_A(B) à partir de P(A) et P(A ∩ B), en décimaux, en fractions ou en situation.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"hint": "La définition : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"label": "Somme au lieu du produit",
+							"answer": "{{eval:(a+b)/10}}",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						},
+						{
+							"label": "P_A(B) recopiée",
+							"answer": "{{eval:b/10}}",
+							"message": "$P_A(B)$ est la probabilité de $B$ quand $A$ est réalisé, pas la probabilité de $A\\cap B$."
+						},
+						{
+							"label": "Division au lieu du produit",
+							"answer": "{{eval:b/a}}",
+							"message": "Tu as divisé : de $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)$ en multipliant par $P(A)$."
+						}
+					]
+				}
+			],
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$ et $P_A(B)={{eval:b/10;d}}$.\n\nCalcule $P(A\\cap B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, donc $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"$P(A\\cap B)={{eval:a/10;d}}\\times{{eval:b/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/100;d}} }$, soit ${{eval:a*b/100}}$."
+				]
+			}
+		},
+		{
+			"hint": "La définition : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/10}}",
+					"expectedErrors": [
+						{
+							"label": "Multiplié par P(A)",
+							"answer": "{{eval:a*a*b/1000}}",
+							"message": "Tu as multiplié par $P(A)$ : pour retrouver $P_A(B)$, on divise $P(A\\cap B)$ par $P(A)$."
+						},
+						{
+							"label": "Quotient à l'envers",
+							"answer": "{{eval:10/b}}",
+							"message": "Ton quotient est à l'envers : $P(A\\cap B)$ va au numérateur."
+						},
+						{
+							"label": "P(A ∩ B) recopiée",
+							"answer": "{{eval:a*b/100}}",
+							"message": "$P(A\\cap B)$ n'est pas $P_A(B)$ : il reste à diviser par $P(A)$."
+						}
+					]
+				}
+			],
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$ et $P(A\\cap B)={{eval:a*b/100;d}}$.\n\nCalcule $P_A(B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+					"$P_A(B)=\\dfrac{ {{eval:a*b/100;d}} }{ {{eval:a/10;d}} }=\\textcolor{{{color:primary.0}}}{ {{eval:b/10;d}} }$, soit ${{eval:b/10}}$."
+				]
+			}
+		},
+		{
+			"hint": "La définition : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*r/(d*s)}}",
+					"expectedErrors": [
+						{
+							"label": "Somme au lieu du produit",
+							"answer": "{{eval:n/d+r/s}}",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						},
+						{
+							"label": "Dénominateurs additionnés",
+							"answer": "{{eval:n*r/(d+s)}}",
+							"message": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux **et** les dénominateurs entre eux."
+						},
+						{
+							"label": "Division au lieu du produit",
+							"answer": "{{eval:r*d/(s*n)}}",
+							"message": "Tu as divisé : de $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)$ en multipliant par $P(A)$."
+						}
+					]
+				}
+			],
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)=\\dfrac{ {{n}} }{ {{d}} }$ et $P_A(B)=\\dfrac{ {{r}} }{ {{s}} }$.\n\nCalcule $P(A\\cap B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [
+				"n < d",
+				"gcd(n, d) = 1",
+				"r < s",
+				"gcd(r, s) = 1",
+				"d*s != d+s",
+				"gcd(n*r, d*s) > 1"
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, donc $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"$P(A\\cap B)=\\dfrac{ {{n}} }{ {{d}} }\\times\\dfrac{ {{r}} }{ {{s}} }=\\dfrac{ {{eval:n*r;d}} }{ {{eval:d*s;d}} }=\\textcolor{{{color:primary.0}}}{ {{eval:n*r/(d*s)}} }$."
+				]
+			}
+		},
+		{
+			"hint": "La définition : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/s}}",
+					"expectedErrors": [
+						{
+							"label": "Multiplié par P(A)",
+							"answer": "{{eval:n*n*r/(d*d*s)}}",
+							"message": "Tu as multiplié par $P(A)$ : pour retrouver $P_A(B)$, on divise $P(A\\cap B)$ par $P(A)$."
+						},
+						{
+							"label": "Quotient à l'envers",
+							"answer": "{{eval:s/r}}",
+							"message": "Ton quotient est à l'envers : $P(A\\cap B)$ va au numérateur."
+						},
+						{
+							"label": "P(A ∩ B) recopiée",
+							"answer": "{{eval:n*r/(d*s)}}",
+							"message": "$P(A\\cap B)$ n'est pas $P_A(B)$ : il reste à diviser par $P(A)$."
+						}
+					]
+				}
+			],
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)=\\dfrac{ {{n}} }{ {{d}} }$ et $P(A\\cap B)={{eval:n*r/(d*s)}}$.\n\nCalcule $P_A(B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..8"
+				}
+			],
+			"conditions": ["n < d", "gcd(n, d) = 1", "r < s", "gcd(r, s) = 1"],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+					"Diviser par une fraction, c'est multiplier par son inverse : $P_A(B)={{eval:n*r/(d*s)}}\\times\\dfrac{ {{d}} }{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:r/s}} }$."
+				]
+			}
+		},
+		{
+			"hint": "La définition : $P_S(D)=\\dfrac{P(S\\cap D)}{P(S)}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x*y/10000}}",
+					"expectedErrors": [
+						{
+							"label": "P_S(D) recopiée",
+							"answer": "{{eval:y/100}}",
+							"message": "$P_S(D)$ est la proportion de messages supprimés **parmi les spams**, pas parmi tous les messages."
+						},
+						{
+							"label": "Spam non supprimé",
+							"answer": "{{eval:x*(100-y)/10000}}",
+							"message": "Tu as calculé la probabilité qu'un message soit un spam **non** supprimé."
+						},
+						{
+							"label": "Somme au lieu du produit",
+							"answer": "{{eval:(x+y)/100}}",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						}
+					]
+				}
+			],
+			"statement": "Une messagerie trie les messages reçus : ${{x}}\\,\\%$ des messages sont des spams, et son logiciel supprime ${{y}}\\,\\%$ des spams.\n\nOn choisit un message au hasard. On note $S$ l'évènement « le message est un spam » et $D$ l'évènement « le message est supprimé par le logiciel ».\n\nQuelle est la probabilité que le message soit un spam supprimé par le logiciel ? Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(S\\cap D)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "10..40"
+				},
+				{
+					"name": "y",
+					"expression": "80..98"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'énoncé donne $P(S)={{eval:x/100;d}}$ et, parmi les spams, $P_S(D)={{eval:y/100;d}}$.",
+					"Par définition, $P_S(D)=\\dfrac{P(S\\cap D)}{P(S)}$, donc $P(S\\cap D)=P(S)\\times P_S(D)$.",
+					"$P(S\\cap D)={{eval:x/100;d}}\\times{{eval:y/100;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:x*y/10000;d}} }$."
+				]
+			}
+		},
+		{
+			"statement": "Dans un lycée, on interroge des élèves. On note $A$ l'évènement « l'élève joue d'un instrument » et $B$ l'évènement « l'élève chante dans la chorale ». Le diagramme donne le nombre d'élèves dans chaque zone.\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ntaille: grande\ndescription: Diagramme de Venn dans un rectangle : {{a}} élèves dans A seulement, {{c}} dans A et B, {{b}} dans B seulement, {{d}} ni dans A ni dans B.\n---\nR1 = point(0.2, 0.2, visible=faux)\nR2 = point(11.8, 0.2, visible=faux)\nR3 = point(11.8, 6.8, visible=faux)\nR4 = point(0.2, 6.8, visible=faux)\npolygone(R1, R2, R3, R4, couleur=\"gris\")\nOA = point(4.2, 3.5, visible=faux)\nOB = point(7.8, 3.5, visible=faux)\ncercle(OA, rayon=2.6, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.12)\ncercle(OB, rayon=2.6, couleur=\"rouge\", remplissage=\"rouge\", opacite_fond=0.12)\ntexte(2.1, 6.0, \"A\")\ntexte(9.9, 6.0, \"B\")\ntexte(3.0, 3.5, \"{{a}}\")\ntexte(6.0, 3.5, \"{{c}}\")\ntexte(9.0, 3.5, \"{{b}}\")\ntexte(1.0, 1.0, \"{{d}}\")\n```\n\nOn choisit au hasard un élève parmi ceux qui ont été interrogés. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n{{if:t==0|$P(A\\cap B)=?$|{{if:t==1|$P_A(B)=?$|$P_B(A)=?$}}}}",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..14"
+				},
+				{
+					"name": "b",
+					"expression": "3..14"
+				},
+				{
+					"name": "c",
+					"expression": "2..12"
+				},
+				{
+					"name": "d",
+					"expression": "3..14"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "N",
+					"expression": "eval:a+b+c+d"
+				},
+				{
+					"name": "num",
+					"expression": "{{c}}"
+				},
+				{
+					"name": "den",
+					"expression": "{{if:t==0|{{N}}|{{if:t==1|{{eval:a+c}}|{{eval:b+c}}}}}}"
+				},
+				{
+					"name": "G",
+					"expression": "eval:gcd(num,den)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:num/G"
+				},
+				{
+					"name": "Rd",
+					"expression": "eval:den/G"
+				},
+				{
+					"name": "w1n",
+					"expression": "{{if:t==0|{{c}}|{{if:t==1|{{c}}|{{c}}}}}}"
+				},
+				{
+					"name": "w1d",
+					"expression": "{{if:t==0|{{eval:a+b+c}}|{{if:t==1|{{a}}|{{b}}}}}}"
+				},
+				{
+					"name": "w2n",
+					"expression": "{{if:t==0|{{c}}|{{if:t==1|{{c}}|{{c}}}}}}"
+				},
+				{
+					"name": "w2d",
+					"expression": "{{if:t==0|{{eval:a+c}}|{{if:t==1|{{N}}|{{N}}}}}}"
+				},
+				{
+					"name": "w3n",
+					"expression": "{{if:t==0|{{c}}|{{if:t==1|{{c}}|{{c}}}}}}"
+				},
+				{
+					"name": "w3d",
+					"expression": "{{if:t==0|1|{{if:t==1|{{eval:b+c}}|{{eval:a+c}}}}}}"
+				}
+			],
+			"conditions": ["a != b", "a != b + c", "b != a + c"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Rd}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{w1n}} }{ {{w1d}} }",
+							"message": "{{if:t==0|Les élèves hors de A et de B comptent dans l'effectif total : ne les oublie pas.|{{if:t==1|Le groupe A comprend aussi les élèves de A et B : ne prends pas seulement « A seul ».|Le groupe B comprend aussi les élèves de A et B : ne prends pas seulement « B seul ».}}}}",
+							"label": "Première erreur"
+						},
+						{
+							"answer": "\\frac{ {{w2n}} }{ {{w2d}} }",
+							"message": "{{if:t==0|Tu as divisé par l'effectif de A : on cherche l'intersection, sur l'ensemble des élèves.|{{if:t==1|Sachant A, on ne garde que les élèves de A : divise par leur effectif, pas par le total.|Sachant B, on ne garde que les élèves de B : divise par leur effectif, pas par le total.}}}}",
+							"label": "Deuxième erreur"
+						},
+						{
+							"answer": "\\frac{ {{w3n}} }{ {{w3d}} }",
+							"message": "{{if:t==0|Un effectif n'est pas une probabilité : divise-le par l'effectif total.|{{if:t==1|Tu as calculé la probabilité de A sachant B : on garde ici les élèves de A.|Tu as calculé la probabilité de B sachant A : on garde ici les élèves de B.}}}}",
+							"label": "Troisième erreur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres du diagramme sont des effectifs : ${{a}}$ élèves dans $A$ seulement, ${{c}}$ dans $A$ et $B$, ${{b}}$ dans $B$ seulement, ${{d}}$ dans aucun des deux. Il y a ${{a}}+{{c}}+{{b}}+{{d}}={{N}}$ élèves en tout.",
+					"{{if:t==0|$P(A\\cap B)=\\dfrac{ {{c}} }{ {{N}} }$ : les élèves de $A\\cap B$ sont dans la zone commune, sur l'effectif total.|{{if:t==1|$P_A(B)=\\dfrac{ {{c}} }{ {{eval:a+c}} }$ : sachant $A$, on ne garde que le cercle $A$ (${{a}}+{{c}}={{eval:a+c}}$ élèves), dont ${{c}}$ sont aussi dans $B$.|$P_B(A)=\\dfrac{ {{c}} }{ {{eval:b+c}} }$ : sachant $B$, on ne garde que le cercle $B$ (${{b}}+{{c}}={{eval:b+c}}$ élèves), dont ${{c}}$ sont aussi dans $A$.}}}}",
+					"$\\dfrac{ {{num}} }{ {{den}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Rd}} } }}$ : la réponse est $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Rd}} } }$."
+				]
+			},
+			"hint": "{{if:t==0|Les élèves de $A\\cap B$ sont dans la zone commune aux deux cercles : compare leur nombre à celui de tous les élèves interrogés, y compris ceux qui sont hors des deux cercles.|{{if:t==1|Sachant $A$, on se restreint au cercle de $A$ : il contient deux zones, compte les deux. Parmi ces élèves, combien sont aussi dans $B$ ?|Sachant $B$, on se restreint au cercle de $B$ : il contient deux zones, compte les deux. Parmi ces élèves, combien sont aussi dans $A$ ?}}}}"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "0,3 × 0,4 = 0,12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Fraction irréductible 3/25",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Point décimal 0.12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{12}{100}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Fraction non réduite 12/100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Somme",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P_A \\left( B \\right)$ est la probabilité de $B$ quand $A$ est réalisé, pas la probabilité de $A\\cap B$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "P_A(B) recopiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : de $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)$ en multipliant par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Division",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "0,24 / 0,4 = 0,6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Fraction 3/5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}096"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $P \\left( A \\right)$ : pour retrouver $P_A \\left( B \\right)$, on divise $P(A\\cap B)$ par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Multiplié par P(A)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : $P(A\\cap B)$ va au numérateur."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Quotient à l'envers",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P(A\\cap B)$ n'est pas $P_A \\left( B \\right)$ : il reste à diviser par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "P(A ∩ B) recopiée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "2/3 × 3/4 = 1/2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "Décimal exact 0,5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{6}{12}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "Non réduite 6/12",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{17}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "Somme",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux **et** les dénominateurs entre eux."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "Dénominateurs additionnés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{9}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : de $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)$ en multipliant par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "4"
+			},
+			"description": "Division",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "2/5 ÷ 2/3 = 3/5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "Décimal exact 0,6",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{4}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $P \\left( A \\right)$ : pour retrouver $P_A \\left( B \\right)$, on divise $P(A\\cap B)$ par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "Multiplié par P(A)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : $P(A\\cap B)$ va au numérateur."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "Quotient à l'envers",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P(A\\cap B)$ n'est pas $P_A \\left( B \\right)$ : il reste à diviser par $P \\left( A \\right)$."
+			},
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"r": "3",
+				"s": "5"
+			},
+			"description": "P(A ∩ B) recopiée",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}19"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "0,2 × 0,95 = 0,19",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{19}{100}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "Fraction 19/100",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["19\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "Pourcentage refusé",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P_S \\left( D \\right)$ est la proportion de messages supprimés **parmi les spams**, pas parmi tous les messages."
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "P_S(D) recopiée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité qu'un message soit un spam **non** supprimé."
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "Spam non supprimé",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			},
+			"variables": {
+				"x": "20",
+				"y": "95"
+			},
+			"description": "Somme",
+			"variationIndex": 4
+		},
+		{
+			"description": "Venn P(A∩B), a = 11, c = 3, b = 5, d = 7 : \\frac{3}{26}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "11",
+				"b": "5",
+				"c": "3",
+				"d": "7",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{26}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 11, c = 3, b = 5, d = 7 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "11",
+				"b": "5",
+				"c": "3",
+				"d": "7",
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{6}{52}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 11, c = 3, b = 5, d = 7 : erreur sans les élèves hors de A et B",
+			"variationIndex": 5,
+			"variables": {
+				"a": "11",
+				"b": "5",
+				"c": "3",
+				"d": "7",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les élèves hors de A et de B comptent dans l'effectif total : ne les oublie pas."
+			},
+			"answers": ["\\frac{3}{19}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 11, c = 3, b = 5, d = 7 : erreur P_A(B) donnée",
+			"variationIndex": 5,
+			"variables": {
+				"a": "11",
+				"b": "5",
+				"c": "3",
+				"d": "7",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de A : on cherche l'intersection, sur l'ensemble des élèves."
+			},
+			"answers": ["\\frac{3}{14}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 11, c = 3, b = 5, d = 7 : erreur effectif au lieu de la probabilité",
+			"variationIndex": 5,
+			"variables": {
+				"a": "11",
+				"b": "5",
+				"c": "3",
+				"d": "7",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Venn P_A(B), a = 9, c = 12, b = 3, d = 10 : \\frac{4}{7}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "9",
+				"b": "3",
+				"c": "12",
+				"d": "10",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{7}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 9, c = 12, b = 3, d = 10 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "9",
+				"b": "3",
+				"c": "12",
+				"d": "10",
+				"t": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{8}{14}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 9, c = 12, b = 3, d = 10 : erreur A seul au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "9",
+				"b": "3",
+				"c": "12",
+				"d": "10",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le groupe A comprend aussi les élèves de A et B : ne prends pas seulement « A seul »."
+			},
+			"answers": ["\\frac{4}{3}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 9, c = 12, b = 3, d = 10 : erreur effectif total au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "9",
+				"b": "3",
+				"c": "12",
+				"d": "10",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant A, on ne garde que les élèves de A : divise par leur effectif, pas par le total."
+			},
+			"answers": ["\\frac{6}{17}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 9, c = 12, b = 3, d = 10 : erreur P_B(A)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "9",
+				"b": "3",
+				"c": "12",
+				"d": "10",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de A sachant B : on garde ici les élèves de A."
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : \\frac{11}{20}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{20}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : décimal 0{,}55",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}55"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : décimal à point",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.55"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{22}{40}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : pourcentage refusé",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["55\\%"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : erreur B seul au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le groupe B comprend aussi les élèves de A et B : ne prends pas seulement « B seul »."
+			},
+			"answers": ["\\frac{11}{9}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : erreur effectif total au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant B, on ne garde que les élèves de B : divise par leur effectif, pas par le total."
+			},
+			"answers": ["\\frac{11}{34}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 7, c = 11, b = 9, d = 7 : erreur P_A(B)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "11",
+				"d": "7",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de B sachant A : on garde ici les élèves de B."
+			},
+			"answers": ["\\frac{11}{18}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 3, c = 2, b = 9, d = 14 : \\frac{1}{14}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "9",
+				"c": "2",
+				"d": "14",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{14}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 3, c = 2, b = 9, d = 14 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "9",
+				"c": "2",
+				"d": "14",
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{28}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 3, c = 2, b = 9, d = 14 : erreur sans les élèves hors de A et B",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "9",
+				"c": "2",
+				"d": "14",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les élèves hors de A et de B comptent dans l'effectif total : ne les oublie pas."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 3, c = 2, b = 9, d = 14 : erreur P_A(B) donnée",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "9",
+				"c": "2",
+				"d": "14",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif de A : on cherche l'intersection, sur l'ensemble des élèves."
+			},
+			"answers": ["\\frac{2}{5}"]
+		},
+		{
+			"description": "Venn P(A∩B), a = 3, c = 2, b = 9, d = 14 : erreur effectif au lieu de la probabilité",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"b": "9",
+				"c": "2",
+				"d": "14",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Venn P_A(B), a = 8, c = 7, b = 10, d = 6 : \\frac{7}{15}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "8",
+				"b": "10",
+				"c": "7",
+				"d": "6",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{15}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 8, c = 7, b = 10, d = 6 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "8",
+				"b": "10",
+				"c": "7",
+				"d": "6",
+				"t": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{14}{30}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 8, c = 7, b = 10, d = 6 : erreur A seul au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "8",
+				"b": "10",
+				"c": "7",
+				"d": "6",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le groupe A comprend aussi les élèves de A et B : ne prends pas seulement « A seul »."
+			},
+			"answers": ["\\frac{7}{8}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 8, c = 7, b = 10, d = 6 : erreur effectif total au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "8",
+				"b": "10",
+				"c": "7",
+				"d": "6",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant A, on ne garde que les élèves de A : divise par leur effectif, pas par le total."
+			},
+			"answers": ["\\frac{7}{31}"]
+		},
+		{
+			"description": "Venn P_A(B), a = 8, c = 7, b = 10, d = 6 : erreur P_B(A)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "8",
+				"b": "10",
+				"c": "7",
+				"d": "6",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de A sachant B : on garde ici les élèves de A."
+			},
+			"answers": ["\\frac{7}{17}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 14, c = 8, b = 3, d = 10 : \\frac{8}{11}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "14",
+				"b": "3",
+				"c": "8",
+				"d": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{8}{11}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 14, c = 8, b = 3, d = 10 : fraction non réduite",
+			"variationIndex": 5,
+			"variables": {
+				"a": "14",
+				"b": "3",
+				"c": "8",
+				"d": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{16}{22}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 14, c = 8, b = 3, d = 10 : erreur B seul au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "14",
+				"b": "3",
+				"c": "8",
+				"d": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le groupe B comprend aussi les élèves de A et B : ne prends pas seulement « B seul »."
+			},
+			"answers": ["\\frac{8}{3}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 14, c = 8, b = 3, d = 10 : erreur effectif total au dénominateur",
+			"variationIndex": 5,
+			"variables": {
+				"a": "14",
+				"b": "3",
+				"c": "8",
+				"d": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant B, on ne garde que les élèves de B : divise par leur effectif, pas par le total."
+			},
+			"answers": ["\\frac{8}{35}"]
+		},
+		{
+			"description": "Venn P_B(A), a = 14, c = 8, b = 3, d = 10 : erreur P_A(B)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "14",
+				"b": "3",
+				"c": "8",
+				"d": "10",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de B sachant A : on garde ici les élèves de B."
+			},
+			"answers": ["\\frac{4}{11}"]
+		}
+	]
+}

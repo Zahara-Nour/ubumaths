@@ -1,0 +1,361 @@
+{
+	"id": "c8b439d7-795f-42d0-adb4-6418d92cfae1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Calculer avec des fractions et donner un résultat irréductible",
+	"description": "Calculer une somme (dénominateurs quelconques), un produit, un quotient de fractions et donner le résultat irréductible",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Calcule et donne le résultat sous forme d'une fraction irréductible.\n\n$$\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|6|8|9|10|12"
+				},
+				{
+					"name": "d",
+					"expression": "6|9|10|12|14|15"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [
+				"b<d",
+				"mod(d,b)!=0",
+				"gcd(b,d)>1",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"mod(a*d+c*b,b*d)!=0",
+				"gcd(a*d+c*b,b*d)>1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:(a*d+c*b)/gcd(a*d+c*b,b*d)}} }{ {{eval:(b*d)/gcd(a*d+c*b,b*d)}} }",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:a+c}} }{ {{eval:b+d}} }",
+							"message": "On n'additionne pas les dénominateurs : mets d'abord les fractions au même dénominateur.",
+							"label": "Dénominateurs additionnés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au même dénominateur : $\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{eval:a*d}} }{ {{eval:b*d}} }+\\dfrac{ {{eval:c*b}} }{ {{eval:b*d}} }=\\dfrac{ {{eval:a*d+c*b}} }{ {{eval:b*d}} }$.",
+					"On simplifie par ${{eval:gcd(a*d+c*b,b*d)}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:(a*d+c*b)/gcd(a*d+c*b,b*d)}} }{ {{eval:(b*d)/gcd(a*d+c*b,b*d)}} }}$."
+				]
+			},
+			"hint": "Cherche un dénominateur commun, puis simplifie le résultat."
+		},
+		{
+			"statement": "Calcule et donne le résultat sous forme d'une fraction irréductible.\n\n$$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "x",
+					"expression": "1..4"
+				},
+				{
+					"name": "y",
+					"expression": "1..4"
+				},
+				{
+					"name": "z",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "eval:p*x"
+				},
+				{
+					"name": "d",
+					"expression": "eval:p*y"
+				},
+				{
+					"name": "c",
+					"expression": "eval:q*z"
+				},
+				{
+					"name": "b",
+					"expression": "eval:q*w"
+				}
+			],
+			"conditions": [
+				"p!=q",
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"c!=d",
+				"a!=b",
+				"mod(a*c,b*d)!=0",
+				"mod(b*d,a*c)!=0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:(a*c)/gcd(a*c,b*d)}} }{ {{eval:(b*d)/gcd(a*c,b*d)}} }",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:(a*d)/gcd(a*d,b*c)}} }{ {{eval:(b*c)/gcd(a*d,b*c)}} }",
+							"message": "Pour multiplier, on ne renverse pas la seconde fraction : on multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+							"label": "Seconde fraction inversée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{c}} }{ {{d}} }=\\dfrac{ {{a}}\\times{{c}} }{ {{b}}\\times{{d}} }=\\dfrac{ {{eval:a*c}} }{ {{eval:b*d}} }$.",
+					"On simplifie par ${{eval:gcd(a*c,b*d)}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:(a*c)/gcd(a*c,b*d)}} }{ {{eval:(b*d)/gcd(a*c,b*d)}} }}$."
+				]
+			},
+			"hint": "Avant de multiplier, cherche les facteurs communs à un numérateur et à un dénominateur."
+		},
+		{
+			"statement": "Calcule et donne le résultat sous forme d'une fraction irréductible.\n\n$$\\dfrac{ {{a}} }{ {{b}} }\\div\\dfrac{ {{c}} }{ {{d}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..15"
+				},
+				{
+					"name": "b",
+					"expression": "2..15"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [
+				"gcd(a,b)==1",
+				"gcd(c,d)==1",
+				"c!=d",
+				"gcd(a*d,b*c)>1",
+				"mod(a*d,b*c)!=0",
+				"mod(b*c,a*d)!=0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:(a*d)/gcd(a*d,b*c)}} }{ {{eval:(b*c)/gcd(a*d,b*c)}} }",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:(a*c)/gcd(a*c,b*d)}} }{ {{eval:(b*d)/gcd(a*c,b*d)}} }",
+							"message": "Tu as multiplié : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "Multiplié"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(b*c)/gcd(b*c,a*d)}} }{ {{eval:(a*d)/gcd(b*c,a*d)}} }",
+							"message": "C'est la seconde fraction qu'on inverse, pas la première.",
+							"label": "Première inversée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\dfrac{ {{c}} }{ {{d}} }$, c'est multiplier par son inverse $\\dfrac{ {{d}} }{ {{c}} }$ : $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{d}} }{ {{c}} }=\\dfrac{ {{eval:a*d}} }{ {{eval:b*c}} }$.",
+					"On simplifie par ${{eval:gcd(a*d,b*c)}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:(a*d)/gcd(a*d,b*c)}} }{ {{eval:(b*c)/gcd(a*d,b*c)}} }}$."
+				]
+			},
+			"hint": "Par quoi remplace-t-on une division par une fraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 5/6 + 7/15 = 13/10",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7",
+				"d": "15"
+			},
+			"answers": ["\\frac{13}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non simplifié : 117/90",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7",
+				"d": "15"
+			},
+			"answers": ["\\frac{117}{90}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : dénominateurs additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "7",
+				"d": "15"
+			},
+			"answers": ["\\frac{12}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les dénominateurs : mets d'abord les fractions au même dénominateur."
+			}
+		},
+		{
+			"description": "v1 : 14/15 × 25/21 = 10/9",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7",
+				"q": "5",
+				"x": "2",
+				"y": "3",
+				"z": "5",
+				"w": "3",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{10}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non simplifié : 350/315",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7",
+				"q": "5",
+				"x": "2",
+				"y": "3",
+				"z": "5",
+				"w": "3",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{350}{315}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : seconde inversée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "7",
+				"q": "5",
+				"x": "2",
+				"y": "3",
+				"z": "5",
+				"w": "3",
+				"a": "14",
+				"b": "15",
+				"c": "25",
+				"d": "21"
+			},
+			"answers": ["\\frac{98}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier, on ne renverse pas la seconde fraction : on multiplie les numérateurs entre eux et les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "v2 : 9/10 ÷ 3/4 = 6/5",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "10",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{6}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non simplifié : 36/30",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "10",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{36}{30}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "10",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{27}{40}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur : première inversée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "9",
+				"b": "10",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la seconde fraction qu'on inverse, pas la première."
+			}
+		}
+	]
+}

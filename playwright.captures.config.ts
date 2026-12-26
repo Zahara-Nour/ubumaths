@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
-import { requestedProjects } from './e2e/verifs/projets';
+import { requestedProjects, traceFor } from './e2e/verifs/projets';
+import { devServerCommandFromPackage } from './e2e/verifs/serveur-de-dev';
 
 /**
  * Captures des vérifications « à l'œil » (`e2e/verifs/captures/`)
@@ -56,11 +57,18 @@ export default defineConfig({
 			use: { ...devices['Desktop Chrome'] }
 		},
 		...(process.env.CAPTURES_IPHONE === '1'
-			? [{ name: 'iphone', dependencies: ['comptes'], use: { ...devices['iPhone 15'] } }]
+			? [
+					{
+						name: 'iphone',
+						dependencies: ['comptes'],
+						// WebKit sous macOS : trace sans captures (`traceFor`, WindowServer)
+						use: { ...devices['iPhone 15'], trace: traceFor('webkit', 'retain-on-failure') }
+					}
+				]
 			: [])
 	],
 	webServer: {
-		command: `pnpm dev --port ${port} --strictPort`,
+		command: devServerCommandFromPackage(port),
 		port,
 		reuseExistingServer: true,
 		timeout: 120 * 1000

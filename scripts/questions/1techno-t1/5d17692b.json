@@ -198,5 +198,8 @@
 			"description": "Erreur : doubles",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -7,6 +7,8 @@
  */
 
 import type { Database } from './database';
+import type { ChapterSeriesForm } from './database-helpers';
+import type { SeriesType } from '#lib/validation/series-type.ts';
 
 // ===========================================================================
 // DATABASE ROW TYPES (snake_case, from database.ts)
@@ -237,7 +239,8 @@ export interface ChapterDocument {
  * dans une table fermée, pour qu'un formulaire ne puisse jamais désigner la
  * table à écrire.
  */
-export type ChapterContentType = 'document' | 'exercise' | 'checklist' | 'worksheet' | 'series';
+export type ChapterContentType =
+	'document' | 'exercise' | 'checklist' | 'worksheet' | 'series' | 'blockly';
 
 /**
  * Chapter checklist item - an item students can check off
@@ -373,14 +376,18 @@ export interface ChapterWorksheet {
  *
  * Le lien SUIT la série (Q125) : titre et composition sont relus à chaque
  * chargement, une modification de la série est donc visible dans le chapitre.
- * `form` est choisie au rattachement (Q124 a) : flash-cards par défaut, ou
- * entraînement — jamais une évaluation, donc sans note.
+ * `form` est choisie au rattachement (Q124 a) : flash-cards par défaut,
+ * Contrôle blanc ou Saisie — jamais une évaluation, donc sans note.
+ *
+ * `seriesType`, `notion`, `groupName` et `partName` viennent de la série
+ * (chantier `bilan-chapitre`) : une série typée va dans le bloc « Je vérifie
+ * que j'ai compris », rangée par partie puis par groupe.
  */
 export interface ChapterSeries {
 	id: string;
 	chapterId: string;
 	seriesId: string;
-	form: 'flash' | 'interactive';
+	form: ChapterSeriesForm;
 	displayOrder: number;
 	/** Section du chapitre qui range ce contenu. `null` = « Non classé ». */
 	sectionId: string | null;
@@ -403,7 +410,83 @@ export interface ChapterSeries {
 	questionCount: number;
 	/** Lien de lancement dans la forme choisie, `null` si la composition est illisible. */
 	launchHref: string | null;
+	/** Type de la série, `null` = hors du bloc « Je vérifie que j'ai compris ». */
+	seriesType: SeriesType | null;
+	/** Notion (ou sous-notion) de la série, `null` si aucune ou illisible. */
+	notion: { id: string; name: string } | null;
+	/**
+	 * Notion (niveau notion de l'arbre) qui contient `notion` : elle-même si
+	 * c'en est une, sa notion parente pour une sous-notion, `null` sinon.
+	 */
+	notionPart: { id: string; name: string } | null;
+	/** Nom de groupe écrit par le prof, `null` = sous le nom de la notion. */
+	groupName: string | null;
+	/** Partie écrite par le prof, `null` = la notion (`notionPart`). */
+	partName: string | null;
+	/** Modèles de la série, chacun une fois, dans l'ordre de la composition (vide si illisible). */
+	templateIds: string[];
 }
+
+/**
+ * Maîtrise d'une série par un élève (bloc « Je vérifie que j'ai compris ») :
+ * modèles réussis sur ses modèles, et s'il a déjà répondu à l'un d'eux.
+ */
+export type SeriesMastery = {
+	mastered: number;
+	total: number;
+	started: boolean;
+};
+
+/**
+ * Ce que le bloc « Je vérifie que j'ai compris » lit d'une série : de quoi la
+ * ranger et de quoi dessiner sa carte. Le chapitre de l'élève y met une
+ * `ChapterSeries` entière ; le lien de consultation sans compte, seulement ces
+ * champs (`server/course-share-tokens`).
+ */
+export type CheckSeries = Pick<
+	ChapterSeries,
+	| 'id'
+	| 'title'
+	| 'form'
+	| 'questionCount'
+	| 'launchHref'
+	| 'seriesType'
+	| 'notion'
+	| 'notionPart'
+	| 'groupName'
+	| 'partName'
+>;
+
+/**
+ * Ce que le rangement du bloc lit d'une série (`utils/chapter-check-block`) :
+ * l'éditeur du plan n'a ni lien de lancement ni nombre de questions.
+ */
+export type CheckPlacement = Pick<
+	ChapterSeries,
+	'seriesType' | 'notion' | 'notionPart' | 'groupName' | 'partName'
+>;
+
+/**
+ * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une
+ * notion, « Plusieurs notions », un bilan (`utils/chapter-check-block`).
+ */
+export type CheckGroup<S extends CheckPlacement = ChapterSeries> = {
+	/** Clé stable dans le bloc */
+	key: string;
+	title: string;
+	series: S[];
+};
+
+/**
+ * Une partie du bloc « Je vérifie que j'ai compris ». `title` est `null` quand
+ * il ne s'affiche pas : moins de deux parties, ou les séries sans partie.
+ */
+export type CheckPart<S extends CheckPlacement = ChapterSeries> = {
+	/** Clé stable dans le bloc */
+	key: string;
+	title: string | null;
+	groups: CheckGroup<S>[];
+};
 
 /**
  * Orphaned document - document from a deleted chapter
@@ -693,3 +776,36 @@ export function getFileTypeLabel(mimeType: string | null): string {
 
 	return mimeToLabel[mimeType] || 'Fichier';
 }
+
+/** Une colonne du tableau du prof : une série publiée du bloc (chantier `bilan-chapitre`, PR 4). */
+export type CheckTableColumn = {
+	/** Rattachement (`ChapterSeries.id`) */
+	id: string;
+	title: string | null;
+	seriesType: SeriesType;
+};
+
+/** Un groupe de colonnes, dans l'ordre du bloc de l'élève. */
+export type CheckTableGroup = {
+	key: string;
+	/** Partie affichée au-dessus, `null` si le bloc n'en montre pas. */
+	partTitle: string | null;
+	title: string;
+	columns: CheckTableColumn[];
+};
+
+/** Une ligne du tableau : un élève, sa maîtrise par colonne. */
+export type CheckTableRow = {
+	studentId: string;
+	name: string;
+	/** Par colonne (`CheckTableColumn.id`) ; `null` si les réponses ne se lisent pas. */
+	cells: Record<string, SeriesMastery> | null;
+};
+
+/** Le tableau élèves × séries du bloc « Je vérifie que j'ai compris », côté prof. */
+export type CheckTable = {
+	groups: CheckTableGroup[];
+	rows: CheckTableRow[];
+	/** Réponses illisibles : cases sans couleur, « Progression indisponible ». */
+	unavailable: boolean;
+};

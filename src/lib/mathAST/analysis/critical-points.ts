@@ -166,8 +166,11 @@ export function findCriticalInflections(
  * The candidate is compared to the magnitude the function reaches just beside
  * it, so a steep function keeps a proportionally looser tolerance and a genuine
  * root lost to cancellation is not rejected.
+ *
+ * Aussi la garde de la méthode approchée de `.résoudre … dans I` (PR C10b-1) :
+ * la dichotomie converge vers un SAUT (`floor(x) = 0.5`) comme vers un zéro.
  */
-function annulsFunction(compiledFn: CompiledFn, variable: string, x: number): boolean {
+export function annulsFunction(compiledFn: CompiledFn, variable: string, x: number): boolean {
 	const y = compiledFn({ [variable]: x });
 	if (!Number.isFinite(y)) return false;
 
@@ -222,9 +225,12 @@ function solveExact(
 			});
 		}
 
-		// Periodic solutions (e.g., sin(x) = 0 → x = kπ)
-		if (result.periodicSolutions) {
-			const { baseSolutions, periodNumeric } = result.periodicSolutions;
+		// Periodic solutions (e.g., sin(x) = 0 → x = kπ). Une famille écartée
+		// (`√(x − 2) cos x` : membres hors du domaine) s'énumère aussi :
+		// `annulsFunction` rejette les membres où f′ n'est pas définie.
+		const family = result.periodicSolutions ?? result.droppedPeriodicSolutions;
+		if (family) {
+			const { baseSolutions, periodNumeric } = family;
 			for (const base of baseSolutions) {
 				const baseNum = base.approximate ?? evaluateToNumber(base.value);
 				if (baseNum === null) continue;

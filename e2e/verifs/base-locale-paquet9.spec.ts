@@ -7,7 +7,14 @@ import {
 	type TestInfo
 } from '@playwright/test';
 import { assertLocalServerEnv, login, sql } from './helpers/carnet';
-import { collectErrors, expectNoHorizontalOverflow, gotoSettled } from './helpers/pages';
+import {
+	collectErrors,
+	expectNoHorizontalOverflow,
+	gotoSettled,
+	isNavigationAbortNoise
+} from './helpers/pages';
+import { requiresParentalConsent } from '../../src/lib/utils/consent';
+import { decorHolds, staleDecorReason } from './helpers/decor-date';
 
 /**
  * Base locale remplie (`pnpm db:seed-riche`) — paquet 9 du tri
@@ -35,13 +42,92 @@ test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale s
 // CONSTANTES
 // ============================================================================
 
-const ELEVE02 = { email: 'eleve02@local.test', password: 'local-eleve' };
+const MOT_DE_PASSE_ELEVE = 'local-eleve';
 const TEACHER = { email: 'teacher@local.test', password: 'local-teacher' };
 const ADMIN = { email: 'admin@local.test', password: 'local-admin' };
-const ELEVE02_ID = '5eed0000-0000-4000-8000-000000000002';
-/** « 1SPE 2 » : la classe de l'année, six élèves « Élève NN » */
+/**
+ * Le mute du seed (`scripts/db-seed-riche/echanges.ts`, identifiants `5eed5c03-…`) : un élève de la
+ * première classe (Élève 12 au remplissage du 2026-11-23, Élève 22 à celui du 2026-12-14). Lu en
+ * base, avec son nom à l'écran (prénom + nom).
+ */
+const MUTE_DU_SEED = `select concat_ws(' ', p.firstname, p.lastname) as nom,
+		(r.expires_at is null or r.expires_at > now()) as actif
+	from user_restrictions r join profiles p on p.id = r.user_id
+	where r.id::text like '5eed5c03-%' and r.restriction_type = 'mute'
+	order by r.created_at desc limit 1`;
+/** « 1SPE 2 » : une classe de l'année, des élèves « Élève NN » (analytics) */
 const CLASSE = '25f632f6-99a4-42ff-898a-fdb4d85ac487';
+/**
+ * L'élève « étoile » du remplissage : premier élève de la première classe (`scripts/db-seed-riche/`),
+ * le seul à qui il assigne un exercice « Pour aller plus loin. ». Elle porte le décor des pages de
+ * l'élève (20/20, trois paquets, demande de carte VIP, échanges…) ; sa classe, celui du carnet des
+ * parents et des signalements. Lue en base : la première classe dépend des identifiants des classes
+ * copiées de la prod (Élève 02 de 1SPE 2 au remplissage du 2026-11-23, Élève 06 de JADE019 à celui
+ * du 2026-12-14, nuit du 2026-12-15). Son nom à l'écran est prénom + nom : « Élève NN », ou
+ * « Anouk Fictivea » quand la vérification du carnet (`helpers/carnet.ts`) a renommé les trois
+ * premiers élèves de la même classe.
+ */
+const ETOILE = `select p.id, p.email, concat_ws(' ', p.firstname, p.lastname) as nom, a.exercise_id as exercice,
+		c.id as classe, c.name as nom_classe
+	from exercise_assignments a
+	join profiles p on p.id = a.student_id
+	join class_members m on m.student_id = p.id and m.status = 'active'
+	join classes c on c.id = m.class_id and c.is_active and c.join_code like 'LOCAL%'
+	where a.id::text like '5eed5c01-%' and a.assigned_to_type = 'student'
+		and a.notes = 'Pour aller plus loin.'`;
+/** Le signalement de message en attente du décor : un camarade de l'auteur, dans la classe de l'étoile */
+const SIGNALE_PAR = `select concat_ws(' ', p.firstname, p.lastname) as nom from message_reports r
+	join profiles p on p.id = r.reported_by
+	where r.status = 'pending' order by r.created_at desc limit 1`;
+/** Élèves qui ont joué le tournoi (« N participants » : un élève, pas une partie ; E109) */
+const PARTICIPANTS_DU_TOURNOI = `select count(distinct g.student_id)::int as n
+	from minesweeper_tournament_games g
+	join minesweeper_tournaments t on t.id = g.tournament_id
+	where t.name = $1`;
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
+/** Le tournoi du décor : en cours du remplissage − 10 jours au remplissage + 5 jours */
+const TOURNOI = 'Tournoi de démineur de novembre';
+const TOURNOI_EN_COURS = `select exists(select 1 from minesweeper_tournaments
+	where name = $1 and now() between start_date and end_date) as ok`;
+/** Le devoir de la dernière séance du décor, à rendre une semaine après le remplissage */
+const DEVOIR_A_VENIR = `select exists(select 1 from journal_entry_homework
+	where content like 'Fiche de révision à finir%' and due_date >= (now() at time zone 'Europe/Paris')::date) as ok`;
+/** « Fait cette semaine » : l'activité du décor date de la semaine du remplissage */
+const SEMAINE_DU_REMPLISSAGE = `select date_trunc('week', created_at at time zone 'Europe/Paris')
+	= date_trunc('week', now() at time zone 'Europe/Paris') as ok
+	from auth.users where email = 'eleve02@local.test'`;
+/**
+ * Le parent qui a refusé, posé par le remplissage dans la classe de l'étoile. La vérification du
+ * carnet (`helpers/carnet.ts`) remet à zéro les parents des trois premiers élèves de la première
+ * classe : avec quatre élèves par classe (remplissage du 2026-12-14), le refus du décor disparaît.
+ */
+const PARENT_REFUS = `select exists(select 1 from parent_contacts pc
+	join class_members cs on cs.student_id = pc.student_id
+	where cs.class_id = $1 and pc.status = 'refused') as ok`;
+/** L'échange en cours de l'étoile : à son tour, ou à celui de son ami (`echanges.ts`) */
+const ECHANGE_EN_COURS = `select (last_offer_by = $1) as attend from marketplace_trades
+	where status = 'negotiating' and $1 in (initiator_id, partner_id)
+	order by created_at desc limit 1`;
+/** Un parent de la classe en attente, dont la confirmation n'a pas expiré (5 jours dans le décor) */
+const PARENT_EN_ATTENTE = `select exists(select 1 from parent_contacts pc
+	join class_members cs on cs.student_id = pc.student_id
+	where cs.class_id = $1 and pc.status = 'pending' and pc.confirm_expires_at > now()) as ok`;
+/**
+ * Mathoux d'une classe, comptés comme la page (mémoire, notion et branche non archivées).
+ * Lus en base et pas écrits en dur : le remplissage les calcule sur l'arbre et les modèles du
+ * jour (51 et 71 au 2026-11-23, 38 et 32 au 2026-12-14), et une séance jouée dans la classe en
+ * fait naître (mesure de Grand Prix du 2026-12-13, nuit du 2026-12-14).
+ */
+const MATHOUX_DE_LA_CLASSE = `select count(*)::int as n from student_mathoux sm
+	join class_members m on m.student_id = sm.student_id and m.status = 'active'
+	join classes c on c.id = m.class_id and c.is_active
+	join classification_nodes n on n.id = sm.notion_id and n.kind = 'notion' and n.archived_at is null
+	join classification_nodes b on b.id = n.parent_id and b.kind = 'branch' and b.archived_at is null
+	where c.name = $1`;
+/** Élèves actifs d'une classe (le remplissage du 2026-12-14 en met 4, celui du 2026-11-23 en mettait 6) */
+const ELEVES_DE_LA_CLASSE = `select count(*)::int as n from class_members m
+	join classes c on c.id = m.class_id and c.is_active
+	where m.status = 'active' and c.name = $1`;
 const WAIT = 30_000;
 /** Image absente en prod aussi (#3012) et cartes Mathémo (images statiques absentes, § Doutes) */
 const IMAGES_ABSENTES = /2048-bomb-3|mathemo-/;
@@ -62,6 +148,24 @@ interface Session {
 	errors: { errors: string[] };
 	/** Hôtes non locaux appelés pour une image */
 	foreignImages: string[];
+}
+
+interface Etoile {
+	id: string;
+	email: string;
+	nom: string;
+	exercice: string;
+	classe: string;
+	nom_classe: string;
+}
+
+/** L'élève étoile du décor, lue en base (voir `ETOILE`) */
+async function etoile(): Promise<Etoile> {
+	const lignes = await sql<Etoile>(ETOILE);
+	expect(lignes.length, 'une seule élève étoile dans le décor (sinon : remplissage changé)').toBe(
+		1
+	);
+	return lignes[0];
 }
 
 /** Contexte neuf aux réglages du projet (téléphone compris), connecté (ou anonyme si `compte` est null) */
@@ -99,18 +203,30 @@ async function openSession(
 	return { context, page, errors, foreignImages };
 }
 
+/**
+ * Firefox : page préchargée au survol d'un lien (`/python?file=…` au tableau de bord), coupée par
+ * la navigation suivante. L'erreur nomme une AUTRE page que celle qu'on regarde : pas la sienne.
+ */
+function isAbandonedPreload(error: string, currentUrl: string): boolean {
+	if (!error.includes('error loading dynamically imported module')) return false;
+	const target = /"url":"([^"]+)"/.exec(error)?.[1];
+	return target !== undefined && new URL(target).pathname !== new URL(currentUrl).pathname;
+}
+
 /** Erreurs de la page, sans le bruit des requêtes de fond coupées */
 function realErrors(session: Session): string[] {
 	// Écartés : le bruit de la journalisation limitée (429), les requêtes de fond coupées par la
-	// navigation (WebKit : « Load failed », Chromium : « Failed to fetch »), et les images documentées
+	// navigation (`isNavigationAbortNoise`, les trois moteurs), et les images documentées
 	// absentes (#3012 : `2048-bomb-3` absente en prod aussi, 4 cartes Mathémo sans image)
 	return session.errors.errors.filter(
 		(e) =>
 			!e.includes('/api/errors/log') &&
 			!e.includes('BugReportsConfigStore') &&
-			!/(TypeError: (Load failed|Failed to fetch)|status: 500, error: Load failed)/.test(e) &&
+			!/status: 500, error: Load failed/.test(e) &&
+			!isNavigationAbortNoise(e, test.info().project.name) &&
 			// WebKit : requête de fond coupée par la navigation, signalée comme « access control checks »
 			!/^exception : .*due to access control checks/.test(e) &&
+			!isAbandonedPreload(e, session.page.url()) &&
 			// Serveur de dev : rechargement d'un module en cours de page
 			!/Importing a module script failed|\[vite\]/.test(e) &&
 			!(/^HTTP 4\d\d/.test(e) && IMAGES_ABSENTES.test(e))
@@ -359,26 +475,26 @@ test.describe('#3012 — images du contenu, sans visiteur connecté', () => {
 
 test.describe('#3012 — images du contenu, compte élève', () => {
 	let session: Session;
+	let star: Etoile;
 	test.beforeAll(async ({ browser }, info) => {
 		info.setTimeout(180_000);
 		assertLocalServerEnv();
-		session = await openSession(browser, info, ELEVE02);
+		star = await etoile();
+		session = await openSession(browser, info, { email: star.email, password: MOT_DE_PASSE_ELEVE });
 	});
 	test.afterAll(() => closeSession(session));
 	test.afterEach(() => {
 		expect(session.foreignImages, 'image lue hors du serveur local').toEqual([]);
 	});
 
-	test('#3012 : un exercice illustré affiche ses images (« Le stand de la fête foraine », assigné à Élève 02)', async () => {
-		const url = '/dashboard/student/exercises/0151950f-3d0b-4d0b-bc0b-30085f27e0f9';
+	test('#3012 : un exercice illustré affiche ses images (« Le stand de la fête foraine », assigné à l’élève étoile)', async () => {
+		// L'exercice « Pour aller plus loin. » du décor : le troisième de la base (0151950f,
+		// « Le stand de la fête foraine », illustré), assigné à l'étoile seule
+		const url = `/dashboard/student/exercises/${star.exercice}`;
 		const response = await go(session.page, url);
 		await session.page.waitForTimeout(1500);
-		// Symptôme constaté : la page de l'exercice assigné est introuvable pour l'élève (404)
-		// → ÉCART : `student_has_exercise_access` ne regarde que les fiches (`worksheet_exercises`),
-		// jamais `exercise_assignments` ; la RLS de `exercises` masque donc l'exercice assigné.
-		expect(response?.status(), 'statut de la page de l’exercice').toBe(404);
-		await expectText(session.page, 'Exercice non trouvé', 'symptôme');
-		test.fail(true, 'Un exercice assigné directement à l’élève est masqué par la RLS (404)');
+		// E78 (corrigé) : la page de l'exercice assigné répondait 404, la règle de lecture
+		// d'`exercises` ne regardait que les fiches, jamais `exercise_assignments`
 		expect(response?.status()).toBeLessThan(400);
 		const report = await imageReport(session.page, /exercise-images/);
 		expect(report.loaded.length, 'images de l’exercice').toBeGreaterThan(0);
@@ -422,12 +538,6 @@ test.describe('#3012 — images du contenu, compte élève', () => {
 			.annotations.some(
 				(a) => a.type === 'constat' && /games\/2048.*page d’erreur/.test(a.description ?? '')
 			);
-		if (erreurAuPremierChargement) {
-			test.fail(
-				true,
-				'ÉCART : /games/2048 tombe sur la page d’erreur (« Réessayer ») au premier chargement (erreur client appendChild)'
-			);
-		}
 		expect(erreurAuPremierChargement, 'page d’erreur au premier chargement de /games/2048').toBe(
 			false
 		);
@@ -483,12 +593,13 @@ test.describe('#3012 — images du contenu, compte élève', () => {
 // #3011 · #2986 · #2980 · #2981 — COMPTE ÉLÈVE
 // ============================================================================
 
-test.describe('Base locale — compte élève (Élève 02), lecture seule', () => {
+test.describe('Base locale — compte élève (l’élève étoile), lecture seule', () => {
 	let session: Session;
 	test.beforeAll(async ({ browser }, info) => {
 		info.setTimeout(180_000);
 		assertLocalServerEnv();
-		session = await openSession(browser, info, ELEVE02);
+		const star = await etoile();
+		session = await openSession(browser, info, { email: star.email, password: MOT_DE_PASSE_ELEVE });
 	});
 	test.afterAll(() => closeSession(session));
 
@@ -501,6 +612,9 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 	}
 
 	test('#3011 : Marché — annonces, échanges conclus et un en cours', async () => {
+		const star = await etoile();
+		const [enCours] = await sql<{ attend: boolean }>(ECHANGE_EN_COURS, [star.id]);
+		expect(enCours, 'un échange en cours de l’étoile dans le décor').toBeDefined();
 		await visit(session, '/dashboard/student/marketplace');
 		await expectText(session.page, /Marketplace/, 'marché');
 		// Annonces
@@ -514,16 +628,20 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 		// Activité : échanges conclus et en cours
 		await openTab(session.page, /Activité/, /Votre tour|Complété/);
 		const activite = await bodyText(session.page);
-		expect(activite, 'échange en cours (« Votre tour »)').toMatch(/Votre tour/);
+		// L'étoile a fait la dernière offre (« En attente ») ou son ami (« Votre tour ») : lu en base
+		expect(activite, 'échange en cours').toMatch(enCours.attend ? /En attente/ : /Votre tour/);
 		expect(activite, 'échange conclu (« Complété »)').toMatch(/Complété/);
-		await expectText(session.page, /En attente/, 'annonce en attente (Activité)');
 		await expectFits(session.page, 'marché');
 	});
 
 	test('#3011 : Cahier de texte — la semaine et le travail à faire', async () => {
+		test.skip(
+			!(await decorHolds(DEVOIR_A_VENIR)),
+			await staleDecorReason('le devoir « Fiche de révision à finir » est déjà rendu')
+		);
 		await check(
 			'/dashboard/student/cahier-texte',
-			['Cahier de Texte', 'Travail a faire', /Fiche de révision à finir/],
+			['Cahier de texte', 'Travail à faire', /Fiche de révision à finir/],
 			'cahier de texte'
 		);
 	});
@@ -539,7 +657,8 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 	test('#3011 : Notifications — la notification du prof', async () => {
 		await check(
 			'/dashboard/notifications',
-			['Notifications', 'Nouvelle fiche disponible', /1 \/ 1 affichées/],
+			// Toutes chargées : le remplissage du 2026-12-14 en donne deux à l'étoile
+			['Notifications', 'Nouvelle fiche disponible', /\b([1-9]\d*) \/ \1 affichées/],
 			'notifications'
 		);
 	});
@@ -564,6 +683,10 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 	});
 
 	test('#2986 : « Tournoi de démineur de novembre » en cours, avec la position de l’élève', async () => {
+		test.skip(
+			!(await decorHolds(TOURNOI_EN_COURS, [TOURNOI])),
+			await staleDecorReason(`le « ${TOURNOI} » est fini`)
+		);
 		await check(
 			'/dashboard/student/minesweeper/tournaments',
 			[
@@ -580,21 +703,22 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 		await session.page.waitForURL(/\/tournaments\/[0-9a-f-]{36}/, { timeout: WAIT });
 		await expectText(session.page, /Classement|Rang|Participants/i, 'page du tournoi');
 		const text = await bodyText(session.page);
-		expect(text, 'position de l’élève dans le classement').toMatch(/Anouk|\bVous\b|#\d+|\b1er\b/);
+		expect(text, 'position de l’élève dans le classement').toMatch(/\bVous\b|#\d+|\b1er\b/);
 		await expectFits(session.page, 'page du tournoi');
 	});
 
 	test('#2986 : Classements — 2048, Mathémo, Démineur (lignes de classement)', async () => {
 		await check(
 			'/games/leaderboards',
-			['Classements', /Anouk/, /[1-9][\d\s\u00a0\u202f]*/],
+			// L'étoile y a sa ligne, « Vous » ; les noms des autres dépendent du décor
+			['Classements', /\bVous\b/, /[1-9][\d\s\u00a0\u202f]*/],
 			'classements 2048'
 		);
 		for (const jeu of [/Mathémo/, /Démineur/]) {
 			await session.page.getByText(jeu).first().click();
 			await session.page.waitForTimeout(1500);
 			const text = await bodyText(session.page);
-			expect(text, `classement ${jeu.source} : des joueurs`).toMatch(/Élève \d+|Basile|Anouk/);
+			expect(text, `classement ${jeu.source} : un premier`).toMatch(/🥇\s*\S/);
 			expect(text, `classement ${jeu.source}`).not.toMatch(/Aucun (score|joueur|classement)/i);
 		}
 		await expectFits(session.page, 'classements');
@@ -632,12 +756,27 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 		);
 		await check(
 			'/dashboard/student/progression',
-			['Ma progression', /Programme de 1ère spécialité maths — [1-9]\d* notions/, /Second degré/],
+			// Le programme de la classe de l'étoile (1re spé au 2026-11-23, 3e au 2026-12-14)
+			['Ma progression', /Programme de .+ — [1-9]\d* notions/, /\d+\/[1-9]\d* atteintes/],
 			'ma progression'
 		);
+		// « Fait cette semaine » : seulement la semaine du remplissage (le reste de la page, toujours)
+		const thisWeek = await decorHolds(SEMAINE_DU_REMPLISSAGE);
+		if (!thisWeek) {
+			test.info().annotations.push({
+				type: 'décor passé',
+				description: await staleDecorReason(
+					'« Fait cette semaine » ne lit plus le travail du décor'
+				)
+			});
+		}
 		await check(
 			'/dashboard/student/work',
-			['Mon travail', /[1-9]\d* éléments au total/, /Fait cette semaine \([1-9]\d*\)/],
+			[
+				'Mon travail',
+				/[1-9]\d* éléments au total/,
+				...(thisWeek ? [/Fait cette semaine \([1-9]\d*\)/] : [])
+			],
 			'mon travail'
 		);
 		await check(
@@ -760,72 +899,138 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		await expectFits(session.page, label);
 	}
 
+	// #2977, puis écart D43 : le dictionnaire est passé de l'admin au prof (« Mes contenus »)
+	test('#2977 / D43 : Mes contenus › Dictionnaire (675 entrées)', async () => {
+		await check('/dashboard/teacher/contenu/dictionnaire', [/675 entrées/], 'dictionnaire');
+	});
+
 	test('#3011 : Modération › gestion — un signalement en attente, un élève muet', async () => {
+		const [signalant] = await sql<{ nom: string }>(SIGNALE_PAR);
+		expect(signalant, 'le décor a un signalement en attente').toBeDefined();
 		await check(
 			'/dashboard/teacher/moderation/gestion',
-			[/1 signalement en attente de traitement/, /Inapproprié/, /Anouk Fictivea/],
+			[/1 signalement en attente de traitement/, /Inapproprié/, signalant.nom],
 			'modération'
 		);
 		await openTab(session.page, /Restrictions actives/, /Liste des restrictions/);
-		const [muet] = await sql<{ n: string }>(
-			`select count(*) as n from user_restrictions
-			  where restriction_type in ('mute', 'timeout') and (expires_at is null or expires_at > now())`
+		// Seul le mute du seed compte : d'autres vérifications posent et lèvent leurs propres
+		// restrictions sur la même base. Il dure environ un jour après le seed, puis expire
+		// (`scripts/db-seed-riche/echanges.ts`) : passé ce délai, rien à voir, on le dit.
+		const [muteDuSeed] = await sql<{ nom: string; actif: boolean }>(MUTE_DU_SEED);
+		expect(
+			muteDuSeed,
+			'le seed rend un élève muet (sinon : seed changé, test à revoir)'
+		).toBeDefined();
+		test.skip(
+			!muteDuSeed.actif,
+			`Le mute du seed (${muteDuSeed.nom}) a expiré : à rejouer après \`pnpm db:neuf\``
 		);
-		// Constat : la restriction « mute » du seed dure 24 h après sa pose, puis expire
-		const [expirees] = await sql<{ n: string }>(
-			`select count(*) as n from user_restrictions where restriction_type = 'mute' and expires_at <= now()`
-		);
-		if (Number(muet.n) === 0) {
-			expect(Number(expirees.n), 'restriction du seed expirée').toBeGreaterThanOrEqual(1);
-			await expectText(session.page, 'Aucune restriction active', 'symptôme');
-			test.fail(
-				true,
-				'Le seed pose le mute avec une fin à +24 h : après un jour, plus aucun élève muet'
-			);
-		}
-		expect(Number(muet.n), 'un élève muet (restriction non expirée)').toBeGreaterThanOrEqual(1);
+		await expectText(session.page, muteDuSeed.nom, 'élève muet du seed visible');
 		expect(await bodyText(session.page), 'un élève muet visible').not.toMatch(
 			/Aucune restriction/i
 		);
 	});
 
 	test('#3011 : Statistiques du tuteur', async () => {
+		// Les compteurs de la page = ceux de la base : les conversations du seed vieillissent
+		// (« Cette semaine » se vide) et d'autres vérifications en ajoutent. Période « Tout »,
+		// conversations rattachées à une classe du prof (règle de `/api/tutor/stats`).
+		// SQL sans RLS : toutes les classes sont celles du prof (mono-professeur).
 		await check(
 			'/dashboard/tutor-stats',
-			['Statistiques du Tuteur IA', /Conversations 4/, /Galopins actifs 4/, /Score d'effort moyen/],
+			['Statistiques du Tuteur IA', /Score d'effort moyen/],
 			'tuteur'
 		);
+		await session.page.getByRole('combobox').filter({ hasText: 'Cette semaine' }).click();
+		await session.page.getByRole('option', { name: /^Tout( ✓)?$/ }).click();
+		const [attendu] = await sql<{ conversations: string; eleves: string }>(
+			`select count(*) as conversations, count(distinct student_id) as eleves
+			   from tutor_conversations where class_id in (select id from classes)`
+		);
+		expect(Number(attendu.conversations), 'conversations du seed en base').toBeGreaterThanOrEqual(
+			1
+		);
+		await expectText(
+			session.page,
+			new RegExp(`Conversations ${attendu.conversations} Total`),
+			'tuteur'
+		);
+		await expectText(session.page, new RegExp(`Galopins actifs ${attendu.eleves} `), 'tuteur');
+		expect(realErrors(session), 'tuteur : erreurs de la page').toEqual([]);
 	});
 
-	test('#3011 : Consentements — 13 concernés, 4 accordés, 8 en période de grâce, 1 en attente', async () => {
+	test('#3011 : Consentements — compteurs de la page = états en base', async () => {
+		// Les nombres de la ligne (13 / 4 / 8 / 1) sont ceux du jour du seed : les périodes de
+		// grâce expirent et d'autres vérifications ajoutent des élèves. On recompte en base avec
+		// la règle de la page (`dashboard/teacher/consent/+page.server.ts`).
+		const lignes = await sql<{
+			grade: string | null;
+			consent_required: boolean;
+			consent_granted_at: string | null;
+			consent_grace_period_ends: string | null;
+		}>(
+			`select p.grade, p.consent_required, p.consent_granted_at, p.consent_grace_period_ends
+			   from class_members m
+			   join classes c on c.id = m.class_id and c.is_active
+			   join profiles p on p.id = m.student_id`
+		);
+		const now = Date.now();
+		const concernes = lignes.filter((l) => requiresParentalConsent(l.grade) || l.consent_required);
+		const soumis = concernes.filter((l) => l.consent_required);
+		const accordes = soumis.filter((l) => l.consent_granted_at).length;
+		const grace = soumis.filter(
+			(l) =>
+				!l.consent_granted_at &&
+				l.consent_grace_period_ends &&
+				new Date(l.consent_grace_period_ends).getTime() > now
+		).length;
+		const attente = soumis.length - accordes - grace;
+		expect(concernes.length, 'élèves du seed concernés').toBeGreaterThanOrEqual(1);
 		await check(
 			'/dashboard/teacher/consent',
 			[
-				/13 Galopins concernés/,
-				/4 Consentements accordés/,
-				/8 En période de grâce/,
-				/1 En attente/
+				new RegExp(`(^|\\s)${concernes.length} Galopins concernés`),
+				new RegExp(`(^|\\s)${accordes} Consentements accordés`),
+				new RegExp(`(^|\\s)${grace} En période de grâce`),
+				new RegExp(`(^|\\s)${attente} En attente`)
 			],
 			'consentements'
 		);
 	});
 
 	test('#3011 : une classe › Carnet — parents confirmé, en attente, refus', async () => {
+		// Le remplissage donne des parents aux élèves de la première classe, celle de l'étoile
+		const star = await etoile();
 		await check(
-			`/dashboard/teacher/classes/${CLASSE}/carnet`,
-			['Carnet de liaison — 1SPE 2', /Quand prévenir les parents/],
+			`/dashboard/teacher/classes/${star.classe}/carnet`,
+			[`Carnet de liaison — ${star.nom_classe}`, /Quand prévenir les parents/],
 			'carnet de la classe'
 		);
 		const text = await bodyText(session.page);
 		expect(text, 'parent confirmé').toMatch(/Confirmée/);
-		expect(text, 'parent en attente').toMatch(/En attente de confirmation/);
-		expect(text, 'parent refus').toMatch(/Je ne suis pas le parent de cet élève/);
+		if (await decorHolds(PARENT_EN_ATTENTE, [star.classe])) {
+			expect(text, 'parent en attente').toMatch(/En attente de confirmation/);
+		} else {
+			test.info().annotations.push({
+				type: 'décor passé',
+				description: await staleDecorReason('la confirmation du parent en attente a expiré')
+			});
+		}
+		if (await decorHolds(PARENT_REFUS, [star.classe])) {
+			expect(text, 'parent refus').toMatch(/Je ne suis pas le parent de cet élève/);
+		} else {
+			test.info().annotations.push({
+				type: 'décor passé',
+				description:
+					'le refus du parent a été effacé par la vérification du carnet (helpers/carnet.ts), qui remet à zéro les parents de la même classe'
+			});
+		}
 	});
 
 	test('#3011 : Cahier de texte et Avancement de la classe', async () => {
 		await check(
 			'/dashboard/teacher/cahier-texte',
-			['Cahier de Texte', /1SPE 1/, /Lien de consultation/],
+			['Cahier de texte', /1SPE 1/, /Lien de consultation/],
 			'cahier de texte'
 		);
 		await check(
@@ -848,62 +1053,81 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 	});
 
 	test('#2986 : Gamification › Mathoux — compteurs par classe', async () => {
+		const lines: RegExp[] = [];
+		for (const name of ['1SPE 2', '2DE 3']) {
+			const [mathoux] = await sql<{ n: number }>(MATHOUX_DE_LA_CLASSE, [name]);
+			const [eleves] = await sql<{ n: number }>(ELEVES_DE_LA_CLASSE, [name]);
+			// « N élèves · N Mathoux » au pluriel : le décor en donne plusieurs à chaque classe
+			expect(
+				mathoux.n > 1 && eleves.n > 1,
+				`décor de ${name} : ${eleves.n} élèves, ${mathoux.n} Mathoux`
+			).toBe(true);
+			lines.push(new RegExp(`${name}\\s*${eleves.n} élèves · ${mathoux.n} Mathoux`));
+		}
 		await check(
 			'/dashboard/teacher/gamification/mathoux',
-			['Mathoux des élèves', /1SPE 2\s*6 élèves · 51 Mathoux/, /2DE 3\s*6 élèves · 71 Mathoux/],
+			['Mathoux des élèves', ...lines],
 			'Mathoux'
 		);
 	});
 
-	test('#2986 : Récompenses › Demandes d’activation VIP — 1 demande d’Élève 02', async () => {
+	test('#2986 : Récompenses › Demandes d’activation VIP — 1 demande de l’élève étoile', async () => {
 		await check(
 			'/dashboard/teacher/gamification/rewards',
 			['Gestion des Recompenses', /Demandes d'activation VIP\s*1/],
 			'récompenses'
 		);
 		await openTab(session.page, /Demandes d'activation VIP/, /Demandes en attente/);
-		// L'élève 02 s'appelle « Anouk Fictivea » à l'écran (comme dans son Journal)
-		await expectText(session.page, /Anouk Fictivea\s+Détecteur/, 'demande d’Élève 02');
+		// La carte demandée est tirée par le remplissage : on lit le nom de l'élève, suivi d'une carte
+		const star = await etoile();
+		await expectText(session.page, new RegExp(`${star.nom}\\s+\\S`), 'demande de l’étoile');
 	});
 
 	test('#2986 : Démineur › tournois — classement du tournoi', async () => {
+		test.skip(
+			!(await decorHolds(TOURNOI_EN_COURS, [TOURNOI])),
+			await staleDecorReason(`le « ${TOURNOI} » est fini`)
+		);
+		// « N participants » : les élèves qui ont joué, lus en base (le remplissage du 2026-12-14
+		// en fait jouer 7, 21 parties). Rouge tant que la page compte les parties (E109).
+		const [participants] = await sql<{ n: number }>(PARTICIPANTS_DU_TOURNOI, [TOURNOI]);
 		await check(
 			'/dashboard/teacher/minesweeper/tournaments',
-			['Tournoi de démineur de novembre', /En cours 1/, /Termines 4/, /38 participants/],
+			[
+				'Tournoi de démineur de novembre',
+				/En cours 1/,
+				/Terminés 4/,
+				new RegExp(`(^|\\s)${participants.n} participants?`)
+			],
 			'tournois du prof'
 		);
 		await session.page.getByText('Tournoi de démineur de novembre').first().click();
 		await session.page.waitForURL(/\/tournaments\/[0-9a-f-]{36}/, { timeout: WAIT });
 		await expectText(session.page, /Classement|Rang|Participants/i, 'page du tournoi');
 		const text = await bodyText(session.page);
-		expect(text, 'classement : des élèves').toMatch(/Élève \d+|Anouk/);
+		expect(text, 'classement : des élèves').toMatch(/Élève \d+/);
 		await expectFits(session.page, 'tournoi du prof');
 	});
 
 	test('#2986 : un élève › Journal — gidouilles, cartes, succès', async () => {
+		const star = await etoile();
 		await check(
-			`/dashboard/teacher/students/${ELEVE02_ID}/journal`,
-			[
-				'Journal de Anouk Fictivea',
-				/Chatterie : naissance de/,
-				/Gidouilles/,
-				/Cartes VIP/,
-				/Succès/
-			],
+			`/dashboard/teacher/students/${star.id}/journal`,
+			[`Journal de ${star.nom}`, /Chatterie : naissance de/, /Gidouilles/, /Cartes VIP/, /Succès/],
 			'journal'
 		);
 	});
 
 	test('#2977 : tournois de démineur (4 terminés, sans description), styles de fiches (13)', async () => {
 		await visit(session, '/dashboard/teacher/minesweeper/tournaments');
-		await openTab(session.page, /Termines/, null);
+		await openTab(session.page, /Terminés/, null);
 		await session.page.waitForTimeout(1500);
 		const cartes = await session.page.getByText(/participants/).count();
 		expect(cartes, 'tournois terminés affichés').toBeGreaterThanOrEqual(4);
 		await expectFits(session.page, 'tournois terminés');
-		// 13 styles : les « Templates par defaut » (boîte de dialogue) = les 13 styles de Chiphre en base
+		// 13 styles : les « Templates par défaut » (boîte de dialogue) = les 13 styles de Chiphre en base
 		await visit(session, '/dashboard/teacher/contenu/worksheets/templates');
-		await session.page.getByRole('button', { name: /Templates par defaut/ }).click();
+		await session.page.getByRole('button', { name: /Templates par défaut/ }).click();
 		const dialog = session.page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
 		const nomsBase = (
@@ -919,7 +1143,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		session.errors.errors.length = 0;
 		await visit(session, `/dashboard/teacher/classes/${CLASSE}/analytics`);
 		for (const text of [
-			'Analytics — 1SPE 2',
+			'Acquisition — 1SPE 2',
 			/Grille points × Galopins/,
 			/Entiers : addition et soustraction/
 		]) {
@@ -936,18 +1160,8 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 			}
 			expect(text, `onglet ${onglet.source}`).not.toMatch(/Aucune donnée|Aucun élève/i);
 		}
-		// ÉCART : la liste des alertes anti-fraude (onglet Surveillance) répond 500 — la route lit
-		// `profiles(first_name, last_name)` alors que les colonnes s'appellent `firstname`, `lastname`
-		const erreurs = realErrors(session);
-		expect(
-			erreurs.some((e) => /^HTTP 500 .*anti-fraud\/flags/.test(e)),
-			`symptôme attendu (HTTP 500 sur anti-fraud/flags) ; vu : ${JSON.stringify(erreurs)}`
-		).toBe(true);
-		test.fail(
-			true,
-			'GET /api/teacher/classes/[classId]/anti-fraud/flags répond 500 (colonnes first_name/last_name)'
-		);
-		expect(erreurs, 'erreurs de la page analytics').toEqual([]);
+		// E79 (corrigé) : la liste des signalements de l'onglet Surveillance répondait 500
+		expect(realErrors(session), 'erreurs de la page analytics').toEqual([]);
 	});
 
 	test('#2980 : résultats du contrôle « Essai évaluation » — 12 assignés, bilan par question', async () => {
@@ -995,30 +1209,36 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		);
 	});
 
-	test('#2989 : Palotins du prof — chaque classe active, ses élèves, Palotin, niveau et Constance ; un élève sans Palotin listé', async () => {
+	test('#2989 : Palotins du prof — chaque classe active, ses élèves, Palotin, niveau et Constance ; plus d’élève sans Palotin', async () => {
+		// Depuis f1798661fd (Palotin tiré au hasard à la création du compte, décision de David du
+		// 2026-12-08), la migration a donné un Palotin à chaque élève qui n'en avait pas : 1SPE 2
+		// passe de 5/6 à 6/6, « Pas de Palotin » ne se voit plus. Élèves par classe lus en base
+		// (6 au remplissage du 2026-11-23, 4 à celui du 2026-12-14).
+		const [n2] = await sql<{ n: number }>(ELEVES_DE_LA_CLASSE, ['1SPE 2']);
+		const [n1] = await sql<{ n: number }>(ELEVES_DE_LA_CLASSE, ['1SPE 1']);
+		expect(n2.n > 1 && n1.n > 1, `décor : ${n2.n} et ${n1.n} élèves`).toBe(true);
 		await check(
 			'/dashboard/teacher/gamification/buddies',
 			[
 				'Palotins des élèves',
-				/1SPE 2\s*5\/6 eleves avec un Palotin/,
-				/1SPE 1\s*6\/6 eleves avec un Palotin/
+				new RegExp(`1SPE 2\\s*${n2.n}/${n2.n} élèves avec un Palotin`),
+				new RegExp(`1SPE 1\\s*${n1.n}/${n1.n} élèves avec un Palotin`)
 			],
 			'Palotins'
 		);
 		expect(await bodyText(session.page), 'plus « Aucun Bataillon actif »').not.toMatch(
 			/Aucun .*actif/
 		);
-		// Ouvre « 1SPE 2 » : 6 élèves, dont un sans Palotin
-		await expect(async () => {
-			await session.page.getByRole('button', { name: /1SPE 2\s*5\/6/ }).click({ timeout: 5000 });
-			await expect(session.page.getByText('Pas de Palotin')).toBeVisible({ timeout: 4000 });
-		}).toPass({ timeout: 40_000 });
+		// Ouvre « 1SPE 2 » : tous ses élèves, chacun avec un Palotin
 		const rows = session.page.locator('div.divide-y > div');
-		await expect(rows, 'six élèves listés').toHaveCount(6);
-		expect(await session.page.getByText('Pas de Palotin').count(), 'un seul sans Palotin').toBe(1);
-		const avecPalotin = (await rows.allInnerTexts()).filter((t) => !/Pas de Palotin/.test(t));
-		expect(avecPalotin.length).toBe(5);
-		for (const row of avecPalotin) {
+		await expect(async () => {
+			await session.page
+				.getByRole('button', { name: new RegExp(`1SPE 2\\s*${n2.n}/${n2.n}`) })
+				.click({ timeout: 5000 });
+			await expect(rows, `${n2.n} élèves listés`).toHaveCount(n2.n, { timeout: 4000 });
+		}).toPass({ timeout: 40_000 });
+		expect(await session.page.getByText('Pas de Palotin').count(), 'aucun sans Palotin').toBe(0);
+		for (const row of await rows.allInnerTexts()) {
 			expect(row, 'niveau + Constance').toMatch(/\d+\s*\n?\s*\d+ sem\./);
 			expect(row, 'nom de Palotin').toMatch(
 				/Pile|Giron|Cotice|Bande|Chef|Franc|Bordure|Chevron|Pal|Fasce/i
@@ -1065,9 +1285,19 @@ test.describe('Base locale — compte admin, lecture seule', () => {
 	});
 
 	test('#3011 : Signalements de bug — 10', async () => {
+		// Lus en base : le seed en écrit 10 (3 en attente), le décor des captures de la doc en
+		// ajoute deux (a256ace3e9, `captures-de-la-doc.md`), absents d'une base neuve
+		const [rapports] = await sql<{ total: string; attente: string }>(
+			`select count(*) as total, count(*) filter (where status = 'pending') as attente from bug_reports`
+		);
+		expect(Number(rapports.total), 'signalements en base').toBeGreaterThanOrEqual(10);
 		await check(
 			'/dashboard/admin/bug-reports',
-			['Rapports de bugs', /Total 10 rapports/, /En attente 3/],
+			[
+				'Rapports de bugs',
+				new RegExp(`Total ${rapports.total} rapports`),
+				new RegExp(`En attente ${rapports.attente}`)
+			],
 			'signalements de bug'
 		);
 	});
@@ -1091,8 +1321,7 @@ test.describe('Base locale — compte admin, lecture seule', () => {
 		expect(session.foreignImages, 'image lue hors du serveur local').toEqual([]);
 	});
 
-	test('#2977 : dictionnaire (675 entrées) et relecture des modèles (verdicts présents)', async () => {
-		await check('/dashboard/admin/dictionnaire', [/675 entrées/], 'dictionnaire');
+	test('#2977 : relecture des modèles (verdicts présents)', async () => {
 		await check(
 			'/dev/modeles',
 			['Revue des modèles de questions', /modèles en base/, /\d+ validés/],

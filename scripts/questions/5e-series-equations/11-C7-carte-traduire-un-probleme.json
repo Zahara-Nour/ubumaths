@@ -1,0 +1,34 @@
+{
+	"id": "2c9cadb9-f731-4996-b6db-e7d97cb8bb17",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "5-044"
+	},
+	"title": "Cours : traduire un problème par une équation (carte)",
+	"description": "Carte de cours : choisir l'inconnue, addition à trou → x + b = c, multiplication à trou → ax = c, résoudre, vérifier, répondre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre un problème avec une équation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **choisit l'inconnue** et on dit ce qu'elle représente : « $x$ est le prix d'un cahier ».",
+					"On **écrit l'égalité** que dit l'énoncé : une addition à trou donne $x + b = c$ (« j'avais $x$ billes, j'en gagne $5$, j'en ai $12$ » : $x + 5 = 12$) ; une multiplication à trou donne $ax = c$ (« $4$ cahiers coûtent $10$ € » : $4x = 10$).",
+					"On **résout** l'équation par l'opération inverse.",
+					"On **vérifie** dans l'énoncé, puis on **répond** par une phrase."
+				]
+			},
+			"hint": "Que faut-il dire de $x$ avant d'écrire l'équation ?"
+		}
+	],
+	"testSpecs": []
+}

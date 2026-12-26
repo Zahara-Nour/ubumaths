@@ -428,5 +428,8 @@
 			"description": "`u < A` refusé",
 			"variationIndex": 4
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

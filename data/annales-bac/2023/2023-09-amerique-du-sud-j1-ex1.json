@@ -1,0 +1,15 @@
+{
+	"title": "La fonction ln(x)/(1 + x²) et l'abscisse de son maximum",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": ["TSPE-580", "TSPE-581", "TSPE-413", "TSPE-416", "TSPE-430", "TSPE-433", "1SPE-272"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"A.5 : deux-points manquants après « def dichotomie(p) » ajoutés ; « écrit en Python » corrigé en « écrite » ; point d'interrogation après « instruction précédente » remplacé par un point.",
+		"A.3 : « de la fonction » précisé en « de la fonction f ».",
+		"Points TCOMP non ajoutés : la limite en 0 demande une croissance comparée, absente du programme de Terminale complémentaires."
+	]
+}

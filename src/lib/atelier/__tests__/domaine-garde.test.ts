@@ -14,7 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function line(input: string): Extract<CalcResult, { kind: 'calcul' | 'commande' }> {
 	const s: CalcSession = { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -111,9 +112,9 @@ describe('le domaine ne change pas : la simplification a lieu, sans bouton', () 
 });
 
 describe('une condition qu’on ne sait pas écrire : pas de simplification, pas de bouton', () => {
-	// `tan` s'écrit depuis le § 5 (L3) : `cot` reste sans condition écrivable
-	it('.simplifier cot(x)/cot(x)', () => {
-		const result = line('.simplifier cot(x)/cot(x)');
+	// `tan` s'écrit depuis le § 5 (L3), `cot` depuis L64 : `sec` reste sans condition écrivable
+	it('.simplifier sec(x)/sec(x)', () => {
+		const result = line('.simplifier sec(x)/sec(x)');
 		expect(flat(result.latex)).not.toBe('1');
 		expect(result.alternative).toBeUndefined();
 	});
@@ -171,9 +172,11 @@ describe('plusieurs lettres : une réécriture qui rétrécit le domaine n’a p
 		}
 	);
 
-	it('.simplifier ln((x+y)z) : x + y > 0 porte sur deux lettres, ni bouton ni simplification', () => {
+	// L62 (David, 2026-11-29) : `x + y > 0` est affine, sans lettre commune avec
+	// `z > 0` : il reste un point, le bouton vient comme pour `ln(xy)`
+	it('.simplifier ln((x+y)z) : la ligne garde l’écriture, le bouton « pour x+y > 0 et z > 0 »', () => {
 		const result = line('.simplifier ln((x+y)z)');
-		expect(result.alternative).toBeUndefined();
+		expect(result.alternative?.label).toBe('Simplifier pour x+y > 0 et z > 0');
 		expect(flat(result.latex)).not.toContain('+\\ln\\left(z\\right)');
 	});
 });

@@ -1,0 +1,198 @@
+{
+	"id": "10d707b8-186c-4d0f-80f3-d42504c48444",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Lire le coefficient d'une fonction linéaire sur sa droite",
+	"description": "Lire a sur la droite de f(x) = ax : entier (±2, ±3), fraction (±1/2, ±1/3, ±2/3, ±3/2) avec un point marqué (erreurs : rapport renversé, signe, image de 2, numérateur seul)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$.\n\n```courbe\nx: -5 ; 5\ny: {{eval:-3*abs(a)-1}} ; {{eval:3*abs(a)+1}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D passant par l'origine, représentant une fonction linéaire f.\n```\n\nQuel est le coefficient de $f$ ?\n\n$a=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/a}}",
+							"message": "Tu as renversé le rapport : c'est le déplacement vertical divisé par le déplacement horizontal.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Regarde le sens de la droite : elle {{if:a>0|monte|descend}} de gauche à droite.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Tu as lu l'image de $2$ : le coefficient est l'image de $1$.",
+							"label": "Image de 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passe par l'origine et par le point $(1\\,;\\,{{a}})$.",
+					"$f(1)={{a}}$, donc le coefficient est $a=\\textcolor{{{color:primary.0}}}{{{a}}}$."
+				]
+			},
+			"hint": "Pars de l'origine, avance de $1$ (ou de plusieurs carreaux) vers la droite et compte de combien la droite monte ou descend."
+		},
+		{
+			"statement": "La droite $\\mathcal{D}$ ci-dessous représente une fonction linéaire $f$. Le point $A$ est sur $\\mathcal{D}$.\n\n```courbe\nx: -5 ; 5\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x   bleu   nom=\\mathcal{D}\npoints: A({{q}} ; {{n}})\ntaille: moyenne\ndescription: Droite D passant par l'origine, représentant une fonction linéaire f.\n```\n\nQuel est le coefficient de $f$ ?\n\n$a=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				}
+			],
+			"conditions": ["gcd(abs(n), q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/n}}",
+							"message": "Tu as renversé le rapport : c'est le déplacement vertical divisé par le déplacement horizontal.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:-n/q}}",
+							"message": "Regarde le sens de la droite : elle {{if:n>0|monte|descend}} de gauche à droite.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as lu le déplacement vertical seulement : divise-le par le déplacement horizontal.",
+							"label": "Déplacement vertical seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De l'origine à $A({{q}}\\,;\\,{{n}})$ : on avance de ${{q}}$ et on {{if:n>0|monte|descend}} de ${{eval:abs(n)}}$.",
+					"Le coefficient est $a=\\dfrac{ {{n}} }{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{eval:n/q}}}$."
+				]
+			},
+			"hint": "Pars de l'origine, avance de $1$ (ou de plusieurs carreaux) vers la droite et compte de combien la droite monte ou descend."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = −3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : c'est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		},
+		{
+			"description": "v0 : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : elle descend de gauche à droite."
+			}
+		},
+		{
+			"description": "v0 : image de 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'image de $2$ : le coefficient est l'image de $1$."
+			}
+		},
+		{
+			"description": "v1 : a = 2/3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : renversé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : c'est le déplacement vertical divisé par le déplacement horizontal."
+			}
+		},
+		{
+			"description": "v1 : signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"q": "3"
+			},
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la droite : elle monte de gauche à droite."
+			}
+		},
+		{
+			"description": "v1 : vertical seul",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le déplacement vertical seulement : divise-le par le déplacement horizontal."
+			}
+		}
+	]
+}

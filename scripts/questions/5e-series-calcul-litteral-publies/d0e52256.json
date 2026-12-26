@@ -1,0 +1,183 @@
+{
+	"id": "d0e52256-07bd-40b5-bfbf-4f768c232ef8",
+	"title": "Calculer en substituant une valeur",
+	"description": "Expressions simples. Pas de simplification de la multiplication.",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "l",
+				"expression": "a|b|c"
+			},
+			{
+				"name": "v",
+				"expression": "2..9"
+			},
+			{
+				"name": "k",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*v}}"
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "k*l"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{k}} \\times \\textcolor{{{color:primary.0}}}{{{l}}} &= {{k}} \\times \\textcolor{{{color:primary.0}}}{{{v}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*k}}"
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "l*k"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{l}}} \\times {{k}} &= \\textcolor{{{color:primary.0}}}{{{v}}} \\times {{k}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k+v}}"
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "k+l"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{k}} + \\textcolor{{{color:primary.0}}}{{{l}}} &= {{k}} + \\textcolor{{{color:primary.0}}}{{{v}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v+k}}"
+				}
+			],
+			"statement": "Calcule avec ${{l}}={{v}}$.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "l+k"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{l}}} + {{k}} &= \\textcolor{{{color:primary.0}}}{{{v}}} + {{k}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "6",
+				"l": "a|a",
+				"v": "7"
+			},
+			"description": "6 × a avec a = 7 → 42",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6a"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "6",
+				"l": "a|a",
+				"v": "7"
+			},
+			"description": "réponse littérale non substituée refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5",
+				"l": "c|c",
+				"v": "3"
+			},
+			"description": "c × 5 avec c = 3 → 15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"l": "b|b",
+				"v": "9"
+			},
+			"description": "4 + b avec b = 9 → 13",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"l": "b|b",
+				"v": "9"
+			},
+			"description": "confusion + / × refusée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"l": "c|c",
+				"v": "2"
+			},
+			"description": "c + 8 avec c = 2 → 10",
+			"variationIndex": 3
+		}
+	]
+}

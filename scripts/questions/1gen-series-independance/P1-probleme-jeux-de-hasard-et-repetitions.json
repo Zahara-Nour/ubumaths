@@ -1,0 +1,438 @@
+{
+	"id": "a8ada6c5-093c-4fd3-bc4d-3df4e63e6bcb",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-046"
+	},
+	"title": "Problème : jeux de hasard et répétitions",
+	"description": "Situations du BO : pari du chevalier de Méré (au moins un six en 4 lancers) ; jeu de d'Alembert (au moins un pile en 2 lancers, 3/4 et non 2/3) ; QCM répondu au hasard (toutes justes, au moins une juste) ; contrôle de 3 pièces (exactement une défectueuse)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Au XVIIᵉ siècle, le chevalier de Méré pariait qu'en lançant quatre fois un dé équilibré à six faces, il obtiendrait au moins un six. Les lancers sont indépendants.\n\nRéponds par une fraction irréductible.\n\nLa probabilité d'obtenir au moins un six en quatre lancers est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(5/6)^4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4/6}}",
+							"message": "Tu as ajouté quatre fois un sixième, comme le chevalier de Méré : les évènements « six au premier lancer », « six au deuxième »… ne sont pas incompatibles. Passe par le contraire : aucun six.",
+							"label": "Quatre fois un sixième"
+						},
+						{
+							"answer": "{{eval:(5/6)^4}}",
+							"message": "C'est la probabilité de n'obtenir aucun six : on demande le contraire, au moins un six.",
+							"label": "Aucun six"
+						},
+						{
+							"answer": "{{eval:1-(1/6)^4}}",
+							"message": "Tu as calculé la probabilité de ne pas avoir quatre six : le contraire de « au moins un six » est « aucun six ».",
+							"label": "Pas quatre six"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un six » est « aucun six » : quatre échecs, de probabilité $\\left(\\dfrac{5}{6}\\right)^4=\\dfrac{625}{1296}$.",
+					"Au moins un six : $1-\\dfrac{625}{1296}=\\textcolor{{{color:primary.0}}}{\\dfrac{671}{1296}}\\approx0{,}518$. Le pari est favorable, de peu."
+				]
+			},
+			"hint": "Passe par l'évènement contraire : aucun six en quatre lancers."
+		},
+		{
+			"statement": "Dans l'Encyclopédie, d'Alembert étudie le jeu suivant : on lance deux fois une pièce équilibrée, et l'on gagne si pile sort au moins une fois. Il compte trois cas : pile au premier lancer ; face puis pile ; face puis face.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de gagner est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3/4}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/3}}",
+							"message": "Comme d'Alembert, tu as compté trois cas comme s'ils étaient équiprobables : « pile au premier lancer » a la probabilité un demi, chacun des deux autres un quart.",
+							"label": "Trois cas équiprobables"
+						},
+						{
+							"answer": "{{eval:1/2}}",
+							"message": "C'est la probabilité de pile en un seul lancer : on lance deux fois, et l'on peut avoir pile au premier ou au second.",
+							"label": "Un seul lancer"
+						},
+						{
+							"answer": "{{eval:1/4}}",
+							"message": "C'est la probabilité d'avoir deux fois pile : on demande au moins une fois pile.",
+							"label": "Deux fois pile"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'arbre des deux lancers a quatre chemins équiprobables, de probabilité $\\dfrac{1}{2}\\times\\dfrac{1}{2}=\\dfrac{1}{4}$ ; un seul fait perdre : face puis face.",
+					"La probabilité de gagner est $1-\\dfrac{1}{4}=\\textcolor{{{color:primary.0}}}{\\dfrac{3}{4}}$. Les trois cas de d'Alembert ne sont pas équiprobables."
+				]
+			},
+			"hint": "Dessine l'arbre des deux lancers, même quand pile sort au premier."
+		},
+		{
+			"statement": "Un QCM compte ${{n}}$ questions, chacune à ${{m}}$ réponses dont une seule est juste. Léo répond à chaque question au hasard, de façon indépendante.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que Léo réponde juste aux ${{n}}$ questions est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "3|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/m^n}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/m}}",
+							"message": "Tu as ajouté les probabilités des questions : sur des épreuves indépendantes, on multiplie le long d'un chemin de l'arbre.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:1/m}}",
+							"message": "C'est la probabilité de répondre juste à une seule question : il faut multiplier pour toutes les questions.",
+							"label": "Une seule question"
+						},
+						{
+							"answer": "{{eval:1-((m-1)/m)^n}}",
+							"message": "C'est la probabilité d'avoir au moins une réponse juste : on demande que toutes soient justes.",
+							"label": "Au moins une"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque question, la réponse est juste avec la probabilité $\\dfrac{1}{ {{m}} }$.",
+					"Un seul chemin : ${{n}}$ réponses justes, $\\left(\\dfrac{1}{ {{m}} }\\right)^{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:(1/m)^n}} }$."
+				]
+			},
+			"hint": "Multiplie le long du chemin « juste, juste, … »."
+		},
+		{
+			"statement": "Un QCM compte ${{n}}$ questions, chacune à ${{m}}$ réponses dont une seule est juste. Léo répond à chaque question au hasard, de façon indépendante.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que Léo ait au moins une réponse juste est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "3|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-((m-1)/m)^n}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/m}}",
+							"message": "Tu as ajouté les probabilités des questions : sur des épreuves indépendantes, on multiplie le long d'un chemin de l'arbre.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:((m-1)/m)^n}}",
+							"message": "C'est la probabilité de n'avoir aucune réponse juste : on demande le contraire.",
+							"label": "Aucune juste"
+						},
+						{
+							"answer": "{{eval:1-(1/m)^n}}",
+							"message": "Tu as calculé la probabilité de ne pas avoir tout juste : le contraire de « au moins une juste » est « aucune juste ».",
+							"label": "Pas toutes justes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins une juste » est « aucune juste » : ${{n}}$ réponses fausses, de probabilité $\\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)^{ {{n}} }$.",
+					"Au moins une juste : $1-\\left(\\dfrac{ {{eval:m-1}} }{ {{m}} }\\right)^{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:1-((m-1)/m)^n}} }$."
+				]
+			},
+			"hint": "Passe par l'évènement contraire : aucune réponse juste."
+		},
+		{
+			"statement": "Dans un lot de pièces anciennes, chaque pièce est défectueuse avec la probabilité ${{eval:t/100;d}}$, indépendamment des autres. On contrôle trois pièces.\n\nRéponds par un nombre décimal exact.\n\nLa probabilité qu'exactement une des trois pièces soit défectueuse est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*t*(100-t)^2/1000000}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t*(100-t)^2/1000000}}",
+							"message": "Tu n'as compté qu'un chemin : la pièce défectueuse peut être la première, la deuxième ou la troisième, soit trois chemins.",
+							"label": "Un seul chemin"
+						},
+						{
+							"answer": "{{eval:3*t/100}}",
+							"message": "Tu as oublié que les deux autres pièces doivent être bonnes : chaque chemin a la probabilité p(1 − p)².",
+							"label": "Trois fois p"
+						},
+						{
+							"answer": "{{eval:1-(100-t)^3/1000000}}",
+							"message": "C'est la probabilité d'avoir au moins une pièce défectueuse : on en demande exactement une.",
+							"label": "Au moins une"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $D$ « la pièce est défectueuse », trois chemins conviennent : $D\\,\\overline{D}\\,\\overline{D}$, $\\overline{D}\\,D\\,\\overline{D}$, $\\overline{D}\\,\\overline{D}\\,D$, chacun de probabilité ${{eval:t/100;d}}\\times{{eval:1-t/100;d}}^2$.",
+					"$3\\times{{eval:t/100;d}}\\times{{eval:1-t/100;d}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:3*t*(100-t)^2/1000000;d}} }$."
+				]
+			},
+			"hint": "Combien de chemins comptent exactement une pièce défectueuse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{671}{1296}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Méré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté quatre fois un sixième, comme le chevalier de Méré : les évènements « six au premier lancer », « six au deuxième »… ne sont pas incompatibles. Passe par le contraire : aucun six."
+			}
+		},
+		{
+			"description": "Erreur prévue : aucun six",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{625}{1296}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'obtenir aucun six : on demande le contraire, au moins un six."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas quatre six",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1295}{1296}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de ne pas avoir quatre six : le contraire de « au moins un six » est « aucun six »."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0,75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bonne réponse décimale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0,75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : d'Alembert",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comme d'Alembert, tu as compté trois cas comme s'ils étaient équiprobables : « pile au premier lancer » a la probabilité un demi, chacun des deux autres un quart."
+			}
+		},
+		{
+			"description": "Erreur prévue : un lancer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de pile en un seul lancer : on lance deux fois, et l'on peut avoir pile au premier ou au second."
+			}
+		},
+		{
+			"description": "Erreur prévue : deux pile",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0,25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir deux fois pile : on demande au moins une fois pile."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "5"
+			},
+			"answers": ["0,008"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "5"
+			},
+			"answers": ["0,6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les probabilités des questions : sur des épreuves indépendantes, on multiplie le long d'un chemin de l'arbre."
+			}
+		},
+		{
+			"description": "Erreur prévue : une question",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "5"
+			},
+			"answers": ["0,2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de répondre juste à une seule question : il faut multiplier pour toutes les questions."
+			}
+		},
+		{
+			"description": "Erreur prévue : au moins une",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "5"
+			},
+			"answers": ["0,488"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir au moins une réponse juste : on demande que toutes soient justes."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "3"
+			},
+			"answers": ["\\frac{19}{27}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : aucune",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "3"
+			},
+			"answers": ["\\frac{8}{27}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de n'avoir aucune réponse juste : on demande le contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas toutes",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "3"
+			},
+			"answers": ["\\frac{26}{27}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de ne pas avoir tout juste : le contraire de « au moins une juste » est « aucune juste »."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 4,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["0,243"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : un chemin",
+			"variationIndex": 4,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["0,081"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un chemin : la pièce défectueuse peut être la première, la deuxième ou la troisième, soit trois chemins."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3p",
+			"variationIndex": 4,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["0,3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié que les deux autres pièces doivent être bonnes : chaque chemin a la probabilité p(1 − p)²."
+			}
+		},
+		{
+			"description": "Erreur prévue : au moins une",
+			"variationIndex": 4,
+			"variables": {
+				"t": "10"
+			},
+			"answers": ["0,271"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir au moins une pièce défectueuse : on en demande exactement une."
+			}
+		}
+	]
+}

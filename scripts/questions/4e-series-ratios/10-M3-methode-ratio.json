@@ -1,0 +1,230 @@
+{
+	"id": "778b50a5-2151-4e76-a0c4-6552bf0a8e9d",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-053"
+	},
+	"title": "Méthode : comparer, simplifier ou lire un ratio",
+	"description": "Choisir sans calculer : comparer deux ratios, simplifier un ratio, la part du total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On compare deux sirops : le sirop A est dans le ratio sirop : eau $1 : {{a}}$, le sirop B dans le ratio $2 : {{b}}$. Pour savoir lequel est le plus sucré, on…\n\n```choix\n- ramène les deux à la même quantité de sirop, puis on compare l'eau\n- compare les différences ${{a}} - 1$ et ${{b}} - 2$\n- compare ${{a}}$ et ${{b}}$\n- compare les sommes $1 + {{a}}$ et $2 + {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "7..11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un ratio se compare comme un rapport : pour $1$ part de sirop, le sirop B a ${{b}} \\div 2$ parts d'eau, qu'on compare à ${{a}}$.",
+					"Les différences ou les sommes ne tiennent pas compte de la quantité de sirop ; comparer ${{a}}$ et ${{b}}$ oublie que B a deux parts de sirop."
+				]
+			},
+			"hint": "Combien de parts d'eau le sirop B a-t-il pour **une** part de sirop ?"
+		},
+		{
+			"statement": "Pour simplifier le ratio ${{eval:a*m}} : {{eval:b*m}}$, on…\n\n```choix\n- divise les deux nombres par le même nombre\n- soustrait le même nombre aux deux\n- divise seulement le premier nombre\n- ne peut rien faire : un ratio ne se simplifie pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a<b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un ratio se simplifie comme une fraction : ${{eval:a*m}} : {{eval:b*m}} = {{a}} : {{b}}$ (on divise par ${{m}}$).",
+					"Soustraire change le rapport ; diviser un seul nombre aussi."
+				]
+			},
+			"hint": "Comment simplifie-t-on la fraction $\\dfrac{ {{eval:a*m}} }{ {{eval:b*m}} }$ ?"
+		},
+		{
+			"statement": "Deux quantités sont dans le ratio $a : b$. La part de la première dans le total est…\n\n```choix\n- $\\dfrac{a}{a + b}$\n- $\\dfrac{a}{b}$\n- $\\dfrac{b}{a}$\n- $\\dfrac{a}{a \\times b}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a $a + b$ parts en tout, dont $a$ pour la première quantité : $\\dfrac{a}{a + b}$.",
+					"$\\dfrac{a}{b}$ compare la première quantité à la seconde, pas au total."
+				]
+			},
+			"hint": "Combien de parts y a-t-il en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Même quantité de sirop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différences",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : comparer a et b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sommes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Diviser les deux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a / (a + b)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a / b",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b / a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a / (a × b)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

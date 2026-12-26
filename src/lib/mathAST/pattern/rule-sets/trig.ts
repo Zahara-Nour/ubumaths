@@ -415,6 +415,55 @@ function valueRule(name: string, fn: 'sin' | 'cos' | 'tan', table: Record<string
 	);
 }
 
+/** `0.5` : la fraction réduite d'un décimal écrit (`[1, 2]`), `null` pour un entier ou autre chose. */
+function decimalFraction(node: MathNode): [number, number] | null {
+	if (node.type !== 'number') return null;
+	const written = /^(\d+)\.(\d+)$/.exec(node.value);
+	if (written === null || written[2].length > 6) return null;
+	const d = 10 ** written[2].length;
+	const n = Number(written[1]) * d + Number(written[2]);
+	return Number.isSafeInteger(n) ? reduceFraction(n, d) : null;
+}
+
+/** `0.5π` ou `π·0.5` : le coefficient k de l'angle kπ, k décimal non entier ; sinon `null`. */
+function decimalPiCoefficient(angle: MathNode): [number, number] | null {
+	if (angle.type !== 'multiplication') return null;
+	const isPi = (n: MathNode) => n.type === 'constant' && n.constant === 'pi';
+	const factor = isPi(angle.right) ? angle.left : isPi(angle.left) ? angle.right : null;
+	const coefficient = factor === null ? null : decimalFraction(factor);
+	return coefficient === null || coefficient[1] === 1 ? null : coefficient;
+}
+
+/**
+ * `cos(0,5π)` → `cos(π/2)` : l'angle écrit en fraction de π (L69), seulement
+ * pour arriver à une valeur de la table (la période et la valeur suivent,
+ * chacune son étape) ; `cos(0,3π)` reste.
+ */
+function decimalAngleRule(
+	name: string,
+	fn: 'sin' | 'cos' | 'tan',
+	table: Record<string, ValueBuilder>
+): Rule {
+	return createRule(
+		P.func(fn, [P._('angle')]),
+		(bindings) => {
+			const [n, d] = decimalPiCoefficient(bindings.get('angle') as MathNode)!;
+			return astFunc(fn, [piAngle(n, d)]);
+		},
+		{
+			name,
+			condition: (bindings) => {
+				const angle = bindings.get('angle');
+				if (angle === undefined || !isMathNodeBinding(angle)) return false;
+				const coefficient = decimalPiCoefficient(angle);
+				if (coefficient === null) return false;
+				const [n, d] = reduceAngle(coefficient[0], coefficient[1]);
+				return table[`${n}:${d}`] !== undefined;
+			}
+		}
+	);
+}
+
 /** Les noms des règles de valeur (titres d'étape, regroupement en une seule étape). */
 export const TRIG_VALUE_RULE_NAMES: ReadonlySet<string> = new Set([
 	'sin-remarkable-value',
@@ -423,10 +472,14 @@ export const TRIG_VALUE_RULE_NAMES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Pour `réduire` : la période (`sin-remarkable-period`…), puis la valeur
- * (`sin-remarkable-value`…), deux étapes. `tan(π/2)` n'a pas de valeur : gardé.
+ * Pour `réduire` : l'angle décimal en fraction de π (`cos-decimal-angle`…), la
+ * période (`sin-remarkable-period`…), puis la valeur (`sin-remarkable-value`…),
+ * une étape chacune. `tan(π/2)` n'a pas de valeur : gardé.
  */
 export const trigRemarkableStepRules: readonly Rule[] = [
+	decimalAngleRule('sin-decimal-angle', 'sin', SIN_TABLE),
+	decimalAngleRule('cos-decimal-angle', 'cos', COS_TABLE),
+	decimalAngleRule('tan-decimal-angle', 'tan', TAN_TABLE),
 	periodRule('sin-remarkable-period', 'sin', SIN_TABLE),
 	periodRule('cos-remarkable-period', 'cos', COS_TABLE),
 	periodRule('tan-remarkable-period', 'tan', TAN_TABLE),

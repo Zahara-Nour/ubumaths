@@ -1,0 +1,318 @@
+{
+	"id": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Problème : deux déplacements à la suite",
+	"description": "Somme de deux déplacements : distance au port (Pythagore : la longueur de u + v n'est pas la somme des longueurs) ; déplacement unique d'un robot ; erreurs : longueurs ajoutées, différence, racine oubliée, un déplacement oublié",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un bateau quitte le port. Il navigue ${{a}}~\\unit{km}$ vers l'est, puis ${{b}}~\\unit{km}$ vers le nord. À quelle distance du port se trouve-t-il ?\n\n$d = ?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:t==0|3|}}{{if:t==1|6|}}{{if:t==2|5|}}{{if:t==3|8|}}{{if:t==4|9|}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:t==0|4|}}{{if:t==1|8|}}{{if:t==2|12|}}{{if:t==3|15|}}{{if:t==4|12|}}"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:t==0|5|}}{{if:t==1|10|}}{{if:t==2|13|}}{{if:t==3|17|}}{{if:t==4|15|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Les longueurs ne s'ajoutent pas : les deux déplacements forment un triangle rectangle, utilise le théorème de Pythagore.",
+							"label": "Longueurs ajoutées"
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Ce n'est pas une différence : utilise le théorème de Pythagore dans le triangle rectangle.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:a*a+b*b}}",
+							"message": "Tu as trouvé le carré de la distance : prends sa racine carrée.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le déplacement unique qui remplace les deux est leur somme : du port à l'arrivée.",
+					"Les deux trajets sont perpendiculaires (est, puis nord) : le triangle est rectangle, et d'après le théorème de Pythagore, $d^2 = {{a}}^2 + {{b}}^2 = {{eval:a*a+b*b}}$.",
+					"$d = \\sqrt{ {{eval:a*a+b*b}} } = \\textcolor{{{color:primary.0}}}{{{d}}~\\unit{km}}$, et non ${{eval:a+b}}~\\unit{km}$."
+				]
+			},
+			"hint": "Dessine les deux trajets bout à bout, puis le trajet direct : quel triangle obtiens-tu ?"
+		},
+		{
+			"statement": "Un robot se déplace sur un quadrillage. Il fait ${{a}}$ carreau(x) vers la droite et ${{b}}$ vers le haut, puis {{if:c>0|{{c}} carreau(x) vers la droite|{{eval:-c}} carreau(x) vers la gauche}} et {{if:d>0|{{d}} vers le haut|{{eval:-d}} vers le bas}}. Quel déplacement unique remplace ces deux déplacements ?\n\nVers la droite : $?$ carreau(x) ; vers le haut : $?$ carreau(x).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["c != 0", "d != 0", "a+c > 0", "b+d > 0", "c*d < 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-c}}",
+							"message": "Tu as retranché les déplacements : on les ajoute, en comptant négatif un déplacement vers la gauche ou vers le bas.",
+							"label": "Retranché"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu n'as gardé que le premier déplacement : le second compte aussi.",
+							"label": "Premier seul"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Tu n'as gardé que le second déplacement : le premier compte aussi.",
+							"label": "Second seul"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-d}}",
+							"message": "Tu as retranché les déplacements : on les ajoute, en comptant négatif un déplacement vers la gauche ou vers le bas.",
+							"label": "Retranché"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Tu n'as gardé que le premier déplacement : le second compte aussi.",
+							"label": "Premier seul"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu n'as gardé que le second déplacement : le premier compte aussi.",
+							"label": "Second seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux déplacements à la suite = un seul déplacement : leur somme.",
+					"Vers la droite : ${{a}} + {{eval:c;()}} = \\textcolor{{{color:primary.0}}}{{{eval:a+c}}}$ ; vers le haut : ${{b}} + {{eval:d;()}} = \\textcolor{{{color:primary.0}}}{{{eval:b+d}}}$ (un déplacement vers la gauche ou vers le bas compte en négatif)."
+				]
+			},
+			"hint": "Compte un déplacement vers la gauche ou vers le bas en négatif, puis ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 3-4-5",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les longueurs ne s'ajoutent pas : les deux déplacements forment un triangle rectangle, utilise le théorème de Pythagore."
+			}
+		},
+		{
+			"description": "v0 : différence",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas une différence : utilise le théorème de Pythagore dans le triangle rectangle."
+			}
+		},
+		{
+			"description": "v0 : racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "4",
+				"d": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le carré de la distance : prends sa racine carrée."
+			}
+		},
+		{
+			"description": "v0 : 5-12-13",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2",
+				"a": "5",
+				"b": "12",
+				"d": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["2", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : retranché (droite)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["6", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché les déplacements : on les ajoute, en comptant négatif un déplacement vers la gauche ou vers le bas."
+			}
+		},
+		{
+			"description": "v1 : premier seul (droite)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le premier déplacement : le second compte aussi."
+			}
+		},
+		{
+			"description": "v1 : second seul (droite)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["-2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le second déplacement : le premier compte aussi."
+			}
+		},
+		{
+			"description": "v1 : retranché (haut)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché les déplacements : on les ajoute, en comptant négatif un déplacement vers la gauche ou vers le bas."
+			}
+		},
+		{
+			"description": "v1 : premier seul (haut)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le premier déplacement : le second compte aussi."
+			}
+		},
+		{
+			"description": "v1 : second seul (haut)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "-2",
+				"d": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le second déplacement : le premier compte aussi."
+			}
+		}
+	]
+}

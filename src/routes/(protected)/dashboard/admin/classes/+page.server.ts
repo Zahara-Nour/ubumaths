@@ -4,7 +4,9 @@ import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import {
 	adminClassCreateSchema,
 	adminClassIdSchema,
-	adminClassUpdateSchema
+	adminClassUpdateSchema,
+	JOIN_CODE_MIN_LENGTH,
+	JOIN_CODE_TOO_SHORT_MESSAGE
 } from '#lib/server/validation/admin.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -200,6 +202,11 @@ export const actions: Actions = {
 		}
 
 		if (join_code !== currentClass.join_code) {
+			// Un code qui change suit la longueur minimale ; un code existant plus court reste
+			if (join_code.length < JOIN_CODE_MIN_LENGTH) {
+				return fail(400, { message: JOIN_CODE_TOO_SHORT_MESSAGE });
+			}
+
 			// Validate new join code is unique
 			const { data: existingClass, error: checkError } = await supabase
 				.from('classes')

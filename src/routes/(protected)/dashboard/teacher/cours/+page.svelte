@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head>
-	<title>Gestion des cours | Chiphre</title>
+	<title>Mes cours | Chiphre</title>
 </svelte:head>
 
 <main class="container mx-auto max-w-6xl px-4 py-8">
@@ -38,7 +38,7 @@
 				<Book class="h-6 w-6 text-primary" />
 			</div>
 			<div>
-				<h1 class="text-3xl font-bold tracking-tight">Gestion des cours</h1>
+				<h1 class="text-3xl font-bold tracking-tight">Mes cours</h1>
 				<p class="text-muted-foreground">
 					{data.totalChapters} chapitre{data.totalChapters > 1 ? 's' : ''} au total
 				</p>

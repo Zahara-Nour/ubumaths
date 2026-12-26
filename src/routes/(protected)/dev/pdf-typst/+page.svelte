@@ -5,14 +5,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { FileDown, Eye, AlertCircle } from '@lucide/svelte';
-
-	// Type for typst library
-	type TypstLibrary = {
-		setCompilerInitOptions: (options: { getModule: () => string }) => void;
-		setRendererInitOptions: (options: { getModule: () => string }) => void;
-		svg: (options: { mainContent: string }) => Promise<string>;
-		pdf: (options: { mainContent: string }) => Promise<Uint8Array>;
-	};
+	import { getTypstCompiler, type TypstCompiler } from '#lib/typst/compiler/index.ts';
 
 	// State
 	let typstContent = $state(`= Démonstration Typst.ts
@@ -73,38 +66,13 @@ Typst permet de créer facilement des documents mathématiques professionnels av
 	// Debounce timer for preview updates
 	let previewTimer: ReturnType<typeof setTimeout> | null = null;
 
-	/**
-	 * Initialize typst.ts compiler and renderer
-	 */
-	function initializeTypst() {
-		const typst = (window as { $typst?: TypstLibrary }).$typst;
-		if (!typst) {
-			error = 'Typst library not loaded';
-			return;
-		}
-
-		try {
-			typst.setCompilerInitOptions({
-				getModule: () =>
-					'https://cdn.jsdelivr.net/npm/@myriaddreamin/typst-ts-web-compiler@0.6.1-rc5/pkg/typst_ts_web_compiler_bg.wasm'
-			});
-			typst.setRendererInitOptions({
-				getModule: () =>
-					'https://cdn.jsdelivr.net/npm/@myriaddreamin/typst-ts-renderer@0.6.1-rc5/pkg/typst_ts_renderer_bg.wasm'
-			});
-			isInitialized = true;
-			error = null;
-		} catch (err) {
-			error = `Initialization error: ${err}`;
-			console.error('Typst initialization error:', err);
-		}
-	}
+	// Compilateur partagé (fichiers et polices servis par Chiphre)
+	let typst: TypstCompiler | null = null;
 
 	/**
 	 * Render typst content to SVG
 	 */
 	async function renderPreview(content: string) {
-		const typst = (window as { $typst?: TypstLibrary }).$typst;
 		if (!isInitialized || !typst) {
 			return;
 		}
@@ -128,7 +96,6 @@ Typst permet de créer facilement des documents mathématiques professionnels av
 	 * Export content as PDF
 	 */
 	async function exportPdf() {
-		const typst = (window as { $typst?: TypstLibrary }).$typst;
 		if (!isInitialized || !typst) {
 			return;
 		}
@@ -178,33 +145,20 @@ Typst permet de créer facilement des documents mathématiques professionnels av
 	}
 
 	onMount(() => {
-		// Load typst.ts library from CDN
-		const script = document.createElement('script');
-		script.type = 'module';
-		script.src =
-			'https://cdn.jsdelivr.net/npm/@myriaddreamin/typst.ts@0.6.1-rc5/dist/esm/contrib/all-in-one-lite.bundle.js';
-		script.id = 'typst-script';
-
-		script.addEventListener('load', () => {
-			initializeTypst();
-			// Initial render
-			renderPreview(typstContent);
-		});
-
-		script.addEventListener('error', () => {
-			error = 'Failed to load Typst library from CDN';
-		});
-
-		document.head.appendChild(script);
+		getTypstCompiler()
+			.then((compiler) => {
+				typst = compiler;
+				isInitialized = true;
+				renderPreview(typstContent);
+			})
+			.catch((err: unknown) => {
+				error = `Typst indisponible : ${err}`;
+			});
 
 		// Cleanup
 		return () => {
 			if (previewTimer) {
 				clearTimeout(previewTimer);
-			}
-			const existingScript = document.getElementById('typst-script');
-			if (existingScript) {
-				existingScript.remove();
 			}
 		};
 	});

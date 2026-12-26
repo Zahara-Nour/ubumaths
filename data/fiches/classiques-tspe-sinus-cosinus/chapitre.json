@@ -1,0 +1,79 @@
+{
+	"grade": "T_SPE",
+	"noeuds": {
+		"trigo": {
+			"id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
+			"nom": "Fonctions trigonométriques"
+		},
+		"cosinus": {
+			"id": "f7e20059-daa8-400c-bab1-42c02f37f252",
+			"nom": "cosinus et sinus d'un réel"
+		},
+		"derivees": {
+			"id": "e11a0649-391b-4a93-8f27-f352f071f6cd",
+			"nom": "dérivées et variations"
+		},
+		"equations": {
+			"id": "17ebe7a5-b2e6-4a69-939c-fde0f48bd788",
+			"nom": "équations"
+		},
+		"parite": {
+			"id": "731d1b43-43de-4d7b-985e-36aa00a2be4d",
+			"nom": "parité et périodicité"
+		},
+		"extremums": {
+			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"nom": "variations et extremums"
+		},
+		"composees": {
+			"id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"nom": "fonctions composées"
+		},
+		"longueurs": {
+			"id": "cb12c9a6-fd51-42ef-92ac-12c5e41d8e94",
+			"nom": "calcul de longueurs"
+		},
+		"angles": {
+			"id": "27425ad9-ea54-4b6d-89aa-fb79616e8dda",
+			"nom": "calcul d'angles"
+		},
+		"pointFixe": {
+			"id": "ea5971b4-0faa-43ba-9275-762abc484fc8",
+			"nom": "point fixe"
+		},
+		"comparaisonSuites": {
+			"id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+			"nom": "comparaison et encadrement"
+		},
+		"comparaison": {
+			"id": "e48121fd-dc80-46d0-9735-3f01e61896a9",
+			"nom": "comparaison et encadrement"
+		},
+		"asymptotes": {
+			"id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+			"nom": "asymptotes"
+		},
+		"tvi": {
+			"id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"nom": "valeurs intermédiaires"
+		},
+		"addition": {
+			"id": "a9591f17-6267-46c8-bcad-9b6e1e644e6b",
+			"nom": "formules d'addition et de duplication"
+		},
+		"point": {
+			"id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+			"nom": "limite en un point"
+		},
+		"inequationsLn": {
+			"id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"nom": "équations et inéquations"
+		},
+		"inequationsExp": {
+			"id": "9283c10f-aefc-4592-be61-71e1718ee07a",
+			"nom": "équations et inéquations"
+		}
+	},
+	"notions": ["trigo"],
+	"deja_en_base": []
+}

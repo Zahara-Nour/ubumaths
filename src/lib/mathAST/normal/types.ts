@@ -56,6 +56,10 @@ export interface Rational {
  * - index >= 2
  * - radicand has no perfect index-th power factors extractable
  *   (e.g., sqrt(18) is invalid since sqrt(18) = 3*sqrt(2))
+ * - index is minimal: radicand is not a perfect d-th power for any divisor
+ *   d > 1 of index (e.g., ⁴√4 is invalid since ⁴√4 = √2 ; `reduceRadicalIndex`)
+ *   — tenu par la forme normale (`normalize.ts`, `algebraic.ts`) ; `createRadical`,
+ *   `mulRadicalsSameIndex` et `mulRadicals` (`radical.ts`) ne le garantissent pas
  *
  * @example
  * // sqrt(2) - square root of 2

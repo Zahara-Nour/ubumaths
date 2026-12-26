@@ -84,6 +84,13 @@ describe('.valeurs', () => {
 		expect(lastLine(desk).text).toBe('Tes valeurs :\n  d = k + 1 (en attente)');
 	});
 
+	it('une grandeur s’écrit comme sa réponse, pas en écriture interne (PR D2)', () => {
+		const { desk } = deskWith('d = 5 km', 't = 2 h 30 min', 'w = 90°', 'q = (3/4) km', '.valeurs');
+		expect(lastLine(desk).text).toBe(
+			'Tes valeurs :\n  d = 5 km\n  t = 2 h 30 min\n  w = 90°\n  q = (3/4) km'
+		);
+	});
+
 	it('l’alias moteur `.vars` donne la même réponse', () => {
 		const { desk } = deskWith('a = 5', '.vars');
 		expect(lastLine(desk).text).toBe('Tes valeurs :\n  a = 5');

@@ -1,0 +1,46 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "mesures": {
+      "id": "77bce7c1-9774-44f8-a188-e497a50632d7",
+      "nom": "Orthogonalité et distances dans l'espace"
+    },
+    "scalaire": {
+      "id": "5d0029cf-79b8-4628-978c-789df16aa964",
+      "nom": "produit scalaire dans l'espace"
+    },
+    "ortho": {
+      "id": "693da656-88cf-4b32-8215-6dfa91c4ce3f",
+      "nom": "orthogonalité de droites et plans"
+    },
+    "angles": {
+      "id": "f9f20b89-f681-4985-b1f0-882f75ea8132",
+      "nom": "angles"
+    },
+    "projete": {
+      "id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+      "nom": "projeté orthogonal"
+    },
+    "normal": {
+      "id": "f3a922c4-4d93-418e-8569-d1783202b058",
+      "nom": "vecteur normal et équation cartésienne"
+    },
+    "sphere": {
+      "id": "6a3afdaa-f175-4fba-99b1-12ed67a41082",
+      "nom": "sphère"
+    },
+    "solides": {
+      "id": "ae67e98f-5588-45e0-a23e-cd6eece43dc8",
+      "nom": "propriétés"
+    }
+  },
+  "notions": [
+    "mesures"
+  ],
+  "deja_en_base": [
+    {
+      "id": "93e3891a-dbe3-4762-ba32-6087001d0229",
+      "titre": "Un théorème de Pythagore pour un tétraèdre"
+    }
+  ]
+}

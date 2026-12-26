@@ -51,6 +51,13 @@ const MATH_ZONE_REGEX = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
  */
 const EXPR_MARKER_REGEX = /^<<expr:(expression[a-zA-Z0-9]*)>>/;
 
+/**
+ * Factorielle suivie d'un égal (`4!=24`, `n!=…`) : `!` collé à ce qui le précède (`\!`, espace
+ * négative, exclu). Entre dollars, c'est la lecture LaTeX, où « différent de » s'écrit `\neq` ;
+ * la syntaxe maison y lirait « ≠ » et affichait « 4 ≠ 24 » (V392, décision de David, 2026-12-25).
+ */
+const FACTORIAL_EQUALS_REGEX = /(?<=[^\s\\])!=/g;
+
 // Nombres exacts rendus par `{{eval:…}}` : `\dfrac{9}{7}`, `\sqrt{2}`, `\dfrac{\sqrt{3}}{2}`.
 // Arguments NUMÉRIQUES seulement : une formule d'auteur (`\dfrac{-b}{2a}`) n'est pas réécrite.
 const EXACT_SQRT_REGEX = /\\sqrt\{([\d.\s]+)\}/g;
@@ -86,9 +93,9 @@ const NAMED_FORMULA_REGEX = new RegExp(
 /**
  * `P : -1x+(0)y+(1)z+(0)=0` nettoyé en `P : -x + z = 0`, le nom gardé tel qu'écrit.
  * Lue d'un bloc, la formule devenait `P : (-1)·x…` (le −1 n'était plus un coefficient
- * de tête), `(P)` perdait ses parenthèses et `\\mathcal{P}` la rendait illisible. Seule
- * une RELATION après le nom est concernée ; rien à nettoyer → `null` (lecture d'un bloc,
- * comme avant).
+ * de tête), `(P)` perdait ses parenthèses et `\\mathcal{P}` la rendait illisible. Relation
+ * ou expression après le nom (`P : 1x+0` → `P : x`, écart V272) ; rien à nettoyer → `null`
+ * (lecture d'un bloc, comme avant).
  */
 function cleanNamedFormula(
 	content: string,
@@ -104,7 +111,7 @@ function cleanNamedFormula(
 			genericFunctions,
 			capitalPairs
 		}).ast;
-	if (!ast || ast.type !== 'relation') return null;
+	if (!ast) return null;
 	const cleaned = cleanCoefficientsAst(ast);
 	if (cleaned === ast) return null;
 	return `${name} ${separator} ${toLatex(cleaned, { preserveHoles: true })}`;
@@ -177,8 +184,9 @@ function cleanLogicalPieces(
 			// Sans chiffre, aucun coefficient à nettoyer : `(E)\\iff …` garde le nom de
 			// l'équation (la règle des parenthèses en ferait `E`)
 			if (!/\d/.test(core)) return piece;
-			const cleaned = customToLatex(core, genericFunctions, true, capitalPairs);
-			const plain = customToLatex(core, genericFunctions, false, capitalPairs);
+			const formula = core.replace(FACTORIAL_EQUALS_REGEX, '! =');
+			const cleaned = customToLatex(formula, genericFunctions, true, capitalPairs);
+			const plain = customToLatex(formula, genericFunctions, false, capitalPairs);
 			if (cleaned === null || cleaned === plain) return piece;
 			const start = piece.indexOf(core);
 			return piece.slice(0, start) + cleaned + piece.slice(start + core.length);
@@ -198,6 +206,8 @@ function cleanLogicalPieces(
  *   Without this, the parser would emit \placeholder[N]{} with local 1-based
  *   indices per zone. assignBlankIndices needs raw `?` to assign global 0-based
  *   indices across statement blanks, text blanks, AND expression answerFormats.
+ *
+ * - `4!=24` : une factorielle suivie d'un égal, jamais « ≠ » (FACTORIAL_EQUALS_REGEX)
  *
  * Note: ~...~ and ~~...~~ zones are NOT converted - they stay in custom
  * syntax for answer comparison and other non-display purposes.
@@ -229,7 +239,7 @@ function convertMathZonesToLatex(
 
 		// preserveHoles: ? stays as ? (not \placeholder[N]{}) for assignBlankIndices
 		const latex = customToLatex(
-			mathContent.trim(),
+			mathContent.trim().replace(FACTORIAL_EQUALS_REGEX, '! ='),
 			genericFunctions,
 			cleanCoefficients,
 			capitalPairs

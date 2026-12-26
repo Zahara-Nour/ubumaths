@@ -87,14 +87,27 @@
 		 * élève. `reader` : voir et télécharger, rien d'autre.
 		 *
 		 * `reader` sert au lien de consultation du cahier de texte. Ce n'est pas
-		 * qu'une question d'encombrement : le mode « correction » y serait une
-		 * fuite, et les onglets de source n'ont aucun sens pour une famille.
+		 * qu'une question d'encombrement : le choix du mode « correction » y
+		 * serait une fuite (la correction n'y vient que par `withCorrection`,
+		 * décidé en base), et les onglets de source n'ont aucun sens pour une famille.
 		 * Un seul réglage plutôt qu'un drapeau par bouton à masquer.
 		 */
 		variant?: 'editor' | 'reader';
+		/**
+		 * Lecteur seulement : énoncé suivi de la correction (« Fiche + corrigé »),
+		 * sans choix. Pour un sujet d'évaluation passée (cahier de texte, PR 5) ;
+		 * la base décide quand, jamais ce composant.
+		 */
+		withCorrection?: boolean;
 	}
 
-	let { worksheet, classId, students = [], variant = 'editor' }: Props = $props();
+	let {
+		worksheet,
+		classId,
+		students = [],
+		variant = 'editor',
+		withCorrection = false
+	}: Props = $props();
 
 	const estLecteur = $derived(variant === 'reader');
 
@@ -102,6 +115,8 @@
 	let typst = $state<TypstCompiler | null>(null);
 	let isTypstLoading = $state(true);
 	let typstError = $state<string | null>(null);
+	// Compilation de la fiche en échec, Typst chargé : affichée dans l'aperçu (V273)
+	let compileError = $state<string | null>(null);
 
 	// Preview state : les trois PDF de la fiche
 	const PDF_KIND_ITEMS: { value: WorksheetPdfKind; label: string }[] = [
@@ -115,7 +130,13 @@
 
 	// Verrou, pas simple masquage : même si un sélecteur subsistait quelque part,
 	// le mode retomberait sur « fiche ».
-	const mode = $derived(estLecteur ? ('worksheet' as const) : modeChoisi);
+	const mode = $derived(
+		estLecteur
+			? withCorrection
+				? ('worksheet_correction' as const)
+				: ('worksheet' as const)
+			: modeChoisi
+	);
 	// Ce que le générateur reçoit : « Fiche + corrigé » est une fiche, corrections sous les énoncés
 	const generatorMode = $derived(mode === 'worksheet_correction' ? ('worksheet' as const) : mode);
 	const inlineCorrections = $derived(mode === 'worksheet_correction');
@@ -183,7 +204,7 @@
 	);
 
 	// Add "Preview generique" option
-	let previewItems = $derived([{ value: 'generic', label: 'Apercu generique' }, ...studentItems]);
+	let previewItems = $derived([{ value: 'generic', label: 'Aperçu générique' }, ...studentItems]);
 
 	// ============================================================================
 	// LIFECYCLE
@@ -326,6 +347,7 @@
 
 		isGenerating = true;
 		svgContent = '';
+		compileError = null;
 		// Le niveau de CETTE génération : changé entre-temps, on recommence
 		const levelAtStart = printLevel;
 		const sizeAtStart = textSize;
@@ -384,12 +406,12 @@
 			pageCount = pdfPageCount(compiled.data.pdf);
 			pdfFilename = worksheetPdfFileName(worksheet.title, mode, studentName, localeAtStart);
 
-			toaster.success('PDF genere avec succes');
+			toaster.success('PDF généré avec succès');
 			if (compiled.fallbackError) toaster.warning(fallbackWarning(compiled.fallbackError));
 		} catch (err) {
 			console.error('PDF generation error:', err);
-			typstError = `Erreur de compilation: ${err}`;
-			toaster.error('Erreur lors de la generation du PDF');
+			compileError = err instanceof Error ? err.message : String(err);
+			toaster.error('Erreur lors de la génération du PDF');
 		} finally {
 			isGenerating = false;
 		}
@@ -636,7 +658,7 @@
 			folder.file('00_SOMMAIRE.txt', summary);
 
 			batchProgress = batchTotal;
-			batchCurrentStudent = 'Creation du fichier ZIP...';
+			batchCurrentStudent = 'Création du fichier ZIP…';
 
 			// Generate zip file
 			const zipData = await zip.generateAsync({
@@ -653,11 +675,11 @@
 			link.click();
 			URL.revokeObjectURL(url);
 
-			toaster.success(`${batchTotal} PDFs generes et telecharges avec succes`);
+			toaster.success(`${batchTotal} PDF générés et téléchargés avec succès`);
 			if (firstFallbackError) toaster.warning(fallbackWarning(firstFallbackError));
 		} catch (err) {
 			console.error('Batch PDF generation error:', err);
-			toaster.error('Erreur lors de la generation des PDFs en lot');
+			toaster.error('Erreur lors de la génération des PDF en lot');
 		} finally {
 			isBatchGenerating = false;
 			batchProgress = 0;
@@ -757,10 +779,9 @@ INFORMATIONS
 		<Card.Header>
 			<Card.Title class="flex items-center gap-2">
 				<FileDown class="h-5 w-5" />
-				Generation PDF
+				Génération PDF
 			</Card.Title>
-			<Card.Description>Generez et previsualisez les PDFs de la feuille de travail</Card.Description
-			>
+			<Card.Description>Générez et prévisualisez les PDF de la feuille de travail</Card.Description>
 		</Card.Header>
 	{/if}
 	<Card.Content class="space-y-4">
@@ -769,7 +790,7 @@ INFORMATIONS
 			<div class="flex items-center justify-center py-8">
 				<div class="space-y-3 text-center">
 					<Loader2 class="mx-auto h-8 w-8 animate-spin text-primary" />
-					<p class="text-sm text-muted-foreground">Chargement du generateur PDF...</p>
+					<p class="text-sm text-muted-foreground">Chargement du générateur PDF…</p>
 				</div>
 			</div>
 		{:else if typstError && !typst}
@@ -782,7 +803,7 @@ INFORMATIONS
 						<p class="mt-1 text-sm text-muted-foreground">{typstError}</p>
 						<Button variant="outline" size="sm" class="mt-3" onclick={retryLoadTypst}>
 							<RefreshCw class="mr-2 h-4 w-4" />
-							Reessayer
+							Réessayer
 						</Button>
 					</div>
 				</div>
@@ -794,7 +815,7 @@ INFORMATIONS
 					<Tabs.List class="grid w-full grid-cols-4">
 						<Tabs.Trigger value="preview">
 							<Eye class="mr-2 h-4 w-4" />
-							Apercu
+							Aperçu
 						</Tabs.Trigger>
 						<Tabs.Trigger value="markdown">
 							<FileCode class="mr-2 h-4 w-4" />
@@ -900,17 +921,17 @@ INFORMATIONS
 							>
 								{#if isGenerating}
 									<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-									Generation...
+									Génération…
 								{:else}
 									<RefreshCw class="mr-2 h-4 w-4" />
-									Rafraichir
+									Rafraîchir
 								{/if}
 							</Button>
 						{/if}
 
 						<Button onclick={downloadSinglePdf} disabled={!pdfBlob || isGenerating}>
 							<Download class="mr-2 h-4 w-4" />
-							Telecharger
+							Télécharger
 						</Button>
 
 						{#if !estLecteur}
@@ -953,6 +974,22 @@ INFORMATIONS
 						<Separator />
 					{/if}
 
+					{#if compileError && !isGenerating}
+						<div role="alert" class="rounded-lg border border-destructive/50 bg-destructive/5 p-4">
+							<div class="flex items-start gap-3">
+								<AlertCircle class="mt-0.5 h-5 w-5 text-destructive" />
+								<div class="flex-1">
+									<p class="font-medium text-destructive">Le PDF n’a pas pu être généré</p>
+									<p class="mt-1 text-sm break-words text-muted-foreground">{compileError}</p>
+									<Button variant="outline" size="sm" class="mt-3" onclick={generatePreview}>
+										<RefreshCw class="mr-2 h-4 w-4" />
+										Réessayer
+									</Button>
+								</div>
+							</div>
+						</div>
+					{/if}
+
 					<!-- SVG Preview -->
 					<PdfSvgView svg={svgContent} generating={isGenerating} />
 				</Tabs.Content>
@@ -966,7 +1003,7 @@ INFORMATIONS
 								size="sm"
 								onclick={() => {
 									navigator.clipboard.writeText(markdownContent);
-									toaster.success('Markdown copie dans le presse-papier');
+									toaster.success('Markdown copié dans le presse-papiers');
 								}}
 							>
 								<Copy class="mr-2 h-4 w-4" />
@@ -978,7 +1015,7 @@ INFORMATIONS
 						<div class="rounded-lg border border-dashed border-muted-foreground/25 bg-muted/5 p-12">
 							<div class="space-y-3 text-center">
 								<FileCode class="mx-auto h-12 w-12 text-muted-foreground/50" />
-								<p class="text-muted-foreground">Generez un apercu pour voir le markdown</p>
+								<p class="text-muted-foreground">Générez un aperçu pour voir le markdown</p>
 							</div>
 						</div>
 					{/if}
@@ -993,7 +1030,7 @@ INFORMATIONS
 								size="sm"
 								onclick={() => {
 									navigator.clipboard.writeText(typstContent);
-									toaster.success('Code Typst copie dans le presse-papier');
+									toaster.success('Code Typst copié dans le presse-papiers');
 								}}
 							>
 								<Copy class="mr-2 h-4 w-4" />
@@ -1005,7 +1042,7 @@ INFORMATIONS
 						<div class="rounded-lg border border-dashed border-muted-foreground/25 bg-muted/5 p-12">
 							<div class="space-y-3 text-center">
 								<Code class="mx-auto h-12 w-12 text-muted-foreground/50" />
-								<p class="text-muted-foreground">Generez un apercu pour voir le code Typst</p>
+								<p class="text-muted-foreground">Générez un aperçu pour voir le code Typst</p>
 							</div>
 						</div>
 					{/if}
@@ -1018,10 +1055,10 @@ INFORMATIONS
 							<div class="flex items-start gap-3">
 								<AlertCircle class="mt-0.5 h-5 w-5 text-warning" />
 								<div class="flex-1">
-									<p class="font-medium">Aucun eleve disponible</p>
+									<p class="font-medium">Aucun élève disponible</p>
 									<p class="mt-1 text-sm text-muted-foreground">
-										La generation en lot necessite qu'un {lore.entities.class} avec des eleves soit associee
-										a cette feuille de travail.
+										La génération en lot nécessite qu'un {lore.entities.class} avec des élèves soit associé
+										à cette feuille de travail.
 									</p>
 								</div>
 							</div>
@@ -1031,7 +1068,7 @@ INFORMATIONS
 						<div class="rounded-lg border bg-muted/5 p-4">
 							<div class="space-y-2">
 								<div class="flex items-center gap-2">
-									<Badge variant="secondary">{students.length} eleves</Badge>
+									<Badge variant="secondary">{students.length} élèves</Badge>
 									<Badge variant={mode === 'worksheet' ? 'outline' : 'default'}>
 										PDF : {PDF_KIND_ITEMS.find((item) => item.value === mode)?.label}
 									</Badge>
@@ -1089,10 +1126,10 @@ INFORMATIONS
 							<Button onclick={generateBatchPdfs} disabled={isLongRunning || isGenerating}>
 								{#if isBatchGenerating}
 									<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-									Generation en cours...
+									Génération en cours…
 								{:else}
 									<Users class="mr-2 h-4 w-4" />
-									Generer pour tous les eleves
+									Générer pour tous les élèves
 								{/if}
 							</Button>
 						</div>
@@ -1112,21 +1149,21 @@ INFORMATIONS
 						<div class="space-y-3 rounded-lg border p-4">
 							<h4 class="flex items-center gap-2 font-medium">
 								<CheckCircle class="h-4 w-4 text-green-600" />
-								Fonctionnalites incluses
+								Fonctionnalités incluses
 							</h4>
 							<ul class="space-y-1 text-sm text-muted-foreground">
-								<li>- PDF personnalise avec le nom de chaque eleve</li>
+								<li>- PDF personnalisé avec le nom de chaque élève</li>
 								<li>- Variantes de {lore.learning.exercise}s selon la configuration</li>
-								<li>- Fichier ZIP contenant tous les PDFs</li>
-								<li>- Document de synthese avec la liste des eleves</li>
+								<li>- Fichier ZIP contenant tous les PDF</li>
+								<li>- Document de synthèse avec la liste des élèves</li>
 								{#if mode === 'worksheet_correction'}
-									<li>- Chaque correction sous son enonce</li>
+									<li>- Chaque correction sous son énoncé</li>
 								{:else if mode === 'correction'}
-									<li>- Correction generale incluse</li>
+									<li>- Correction générale incluse</li>
 								{:else if mode === 'answers'}
-									<li>- Reponses generales incluses</li>
+									<li>- Réponses générales incluses</li>
 								{/if}
-								<li>- Generation 100% cote client (pas de serveur)</li>
+								<li>- Génération 100 % côté client (pas de serveur)</li>
 							</ul>
 						</div>
 					{/if}

@@ -1,0 +1,177 @@
+{
+	"id": "48e2e682-3696-467b-b320-694670b8e4f0",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-321"
+	},
+	"title": "Cours : la droite des moindres carrés (choix)",
+	"description": "Choix : la droite des moindres carrés minimise la somme des carrés des écarts verticaux, passe par G, b = ȳ − a x̄",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que rend minimale la droite des moindres carrés $y=ax+b$ ?\n\n```choix\n- La somme des carrés des écarts verticaux $y_i-\\left(ax_i+b\\right)$\n- La somme des distances des points aux axes\n- La somme des carrés des écarts horizontaux\n- Le nombre de points qui ne sont pas sur la droite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On minimise $S=\\left(y_1-ax_1-b\\right)^{2}+\\cdots+\\left(y_n-ax_n-b\\right)^{2}$ : écarts **verticaux**, au carré."
+				]
+			},
+			"hint": "Pense aux écarts verticaux $y_i-\\left(ax_i+b\\right)$, et au point moyen."
+		},
+		{
+			"statement": "Par quel point passe la droite des moindres carrés ?\n\n```choix\n- $G\\left(\\overline{x}\\,;\\overline{y}\\right)$\n- $O(0\\,;0)$\n- $\\left(x_1\\,;y_1\\right)$\n- $\\left(\\overline{y}\\,;\\overline{x}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite des moindres carrés passe par le point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$."
+				]
+			},
+			"hint": "Pense aux écarts verticaux $y_i-\\left(ax_i+b\\right)$, et au point moyen."
+		},
+		{
+			"statement": "La droite des moindres carrés a pour équation $y=ax+b$. Que vaut $b$ ?\n\n```choix\n- $b=\\overline{y}-a\\overline{x}$\n- $b=\\overline{x}-a\\overline{y}$\n- $b=\\overline{y}+a\\overline{x}$\n- $b=\\dfrac{\\overline{y}}{\\overline{x}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G$ est sur la droite : $\\overline{y}=a\\overline{x}+b$, donc $b=\\overline{y}-a\\overline{x}$."
+				]
+			},
+			"hint": "Écris que $G$ est sur la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "écarts verticaux au carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : distances aux axes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : écarts horizontaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de points",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "G",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : origine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (ȳ ; x̄)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ȳ − a x̄",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x̄ − a ȳ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ȳ + a x̄",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ȳ / x̄",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

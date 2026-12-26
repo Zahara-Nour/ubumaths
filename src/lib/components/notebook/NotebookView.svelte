@@ -34,7 +34,8 @@
 		isReadonly = false,
 		isTeacher = false,
 		previewMode = false,
-		foreignStudentNotebook = false
+		foreignStudentNotebook = false,
+		checkpointNotebookId = null
 	}: {
 		notebookId?: string | null;
 		isReadonly?: boolean;
@@ -59,6 +60,11 @@
 		 * par `isForeignStudentNotebook`.
 		 */
 		foreignStudentNotebook?: boolean;
+		/**
+		 * Carnet sous lequel enregistrer les vérifications : le carnet d'origine
+		 * quand celui-ci est la copie d'un élève (V265). `null` : ce carnet.
+		 */
+		checkpointNotebookId?: string | null;
 	} = $props();
 
 	// Tout markdown rendu sous cette vue (cellules, checkpoints) est restreint
@@ -98,6 +104,8 @@
 
 		// Verrou AVANT le chargement : le store ne crée alors aucun worker
 		if (foreignStudentNotebook) notebook.lockExecution();
+		// Avant le chargement : `loadNotebook` lit déjà les vérifications.
+		notebook.checkpointNotebookId = checkpointNotebookId;
 
 		const loaded = await notebook.loadNotebook(notebookId);
 		if (loaded) {
@@ -130,13 +138,25 @@
 		}
 	}
 
-	// Track cell content for autosave detection
-	let previousCellsHash = $state('');
+	// Empreinte des cellules, et le carnet auquel elle appartient. Pas de $state :
+	// ce sont des mémoires de l'effet, pas des dépendances.
+	let previousCellsHash = '';
+	let previousNotebookId: string | null = null;
 
 	// Setup autosave effect - watches for cell changes and schedules debounced save
 	$effect(() => {
 		// Create a snapshot of current cell content
 		const cellsHash = notebook.cells.map((c) => `${c.id}:${c.source}`).join('|');
+		const notebookId = notebook.notebook?.id ?? null;
+
+		// Carnet qu'on vient de charger : son contenu est la référence, pas un
+		// changement (V316 : sinon « Non enregistré » dès l'ouverture, et un
+		// enregistrement 5 s plus tard sans que rien n'ait bougé).
+		if (notebookId !== previousNotebookId) {
+			previousNotebookId = notebookId;
+			previousCellsHash = cellsHash;
+			return;
+		}
 
 		// Detect if cells have changed
 		if (cellsHash !== previousCellsHash) {

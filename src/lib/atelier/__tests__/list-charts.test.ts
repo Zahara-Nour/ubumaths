@@ -205,6 +205,36 @@ describe('diagramme en bâtons', () => {
 		expect(atelier.chartOf('L')).toEqual({ partner: null });
 	});
 
+	it('renommer la liste ou sa partenaire : le diagramme suit le nouveau nom', () => {
+		const atelier = atelierWith({ L: '1 ; 2', M: '3 ; 4' });
+		atelier.toggleChart('L', 'M');
+
+		expect(atelier.rename('M', 'N').ok).toBe(true);
+		expect(atelier.chartOf('L')).toEqual({ partner: 'N' });
+
+		expect(atelier.rename('L', 'K').ok).toBe(true);
+		expect(atelier.chartOf('L')).toBeUndefined();
+		expect(atelier.chartOf('K')).toEqual({ partner: 'N' });
+	});
+
+	it('un renommage refusé laisse le diagramme où il est', () => {
+		const atelier = atelierWith({ L: '1 ; 2', M: '3 ; 4' });
+		atelier.toggleChart('L', 'M');
+
+		expect(atelier.rename('M', 'L').ok).toBe(false);
+		expect(atelier.chartOf('L')).toEqual({ partner: 'M' });
+	});
+
+	it('retirer le nom de la colonne retire le diagramme de la liste, et celui dont elle donnait les effectifs', () => {
+		const atelier = atelierWith({ L: '1 ; 2', M: '3 ; 4', P: '5 ; 6' });
+		atelier.toggleChart('L', null);
+		atelier.toggleChart('P', 'L');
+
+		expect(atelier.unnameColumn(atelier.columnOf('L')!).ok).toBe(true);
+		expect(atelier.chartOf('L')).toBeUndefined();
+		expect(atelier.chartOf('P')).toBeUndefined();
+	});
+
 	it('supprimer la liste retire son diagramme', () => {
 		const atelier = atelierWith({ L: '1' });
 		new CalcDesk(atelier).runFromPanel('chart', 'L');

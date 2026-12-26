@@ -73,10 +73,10 @@
 	</div>
 	<p class="mt-2 text-sm text-muted-foreground">
 		{#if isPublic}
-			Cette {lore.learning.exercise} est accessible a tous via son lien direct.
+			Cette {lore.learning.exercise} est accessible à tous via son lien direct.
 		{:else}
-			Cette {lore.learning.exercise} est privée. Seuls les eleves assignes ou avec un lien de partage
-			peuvent y acceder.
+			Cette {lore.learning.exercise} est privée. Seuls les élèves assignés ou avec un lien de partage
+			peuvent y accéder.
 		{/if}
 	</p>
 

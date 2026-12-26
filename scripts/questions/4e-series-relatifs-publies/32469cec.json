@@ -1,0 +1,172 @@
+{
+	"id": "32469cec-a95f-4a47-9672-870707027eba",
+	"title": "Calculer une somme",
+	"description": "Cas général",
+	"grades": ["5"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(-a)+b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Addition de deux nombres relatifs.** Deux nombres de même signe : on garde ce signe et on additionne leurs distances à zéro. Deux nombres de signes contraires : on prend le signe de celui qui est le plus éloigné de zéro, et on soustrait les distances à zéro.",
+					"$\\textcolor{{{color:primary.0}}}{-}{{a}}$ et ${{b}}$ sont de $\\textcolor{{{color:primary.1}}}{\\text{signes contraires}}$. {{if:(a)>(b)|$\\textcolor{{{color:primary.0}}}{-}{{a}}$ est le plus éloigné de zéro : la somme est $\\textcolor{{{color:primary.2}}}{\\text{négatif}}$.|{{if:(a)<(b)|${{b}}$ est le plus éloigné de zéro : la somme est $\\textcolor{{{color:primary.2}}}{\\text{positif}}$.|Ils ont la même distance à zéro : ils sont opposés, leur somme est nulle.}}}} {{if:(a)=(b)||On soustrait les distances à zéro.}}",
+					"$$\\begin{align} \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) + {{b}} {{if:(a)>(b)|&= \\textcolor{{{color:primary.2}}}{-}\\left( {{a}} - {{b}} \\right) \\\\ |{{if:(a)<(b)|&= \\textcolor{{{color:primary.2}}}{+}\\left( {{b}} - {{a}} \\right) \\\\ |}}}}&= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "(-a)+(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Addition de deux nombres relatifs.** Deux nombres de même signe : on garde ce signe et on additionne leurs distances à zéro. Deux nombres de signes contraires : on prend le signe de celui qui est le plus éloigné de zéro, et on soustrait les distances à zéro.",
+					"$\\textcolor{{{color:primary.0}}}{-}{{a}}$ et $\\textcolor{{{color:primary.0}}}{-}{{b}}$ sont de $\\textcolor{{{color:primary.1}}}{\\text{même signe}}$ : la somme est $\\textcolor{{{color:primary.2}}}{\\text{négatif}}$, et on additionne les distances à zéro.",
+					"$$\\begin{align} \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) + \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) &= \\textcolor{{{color:primary.2}}}{-}\\left( {{a}} + {{b}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "a+(-b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Addition de deux nombres relatifs.** Deux nombres de même signe : on garde ce signe et on additionne leurs distances à zéro. Deux nombres de signes contraires : on prend le signe de celui qui est le plus éloigné de zéro, et on soustrait les distances à zéro.",
+					"${{a}}$ et $\\textcolor{{{color:primary.0}}}{-}{{b}}$ sont de $\\textcolor{{{color:primary.1}}}{\\text{signes contraires}}$. {{if:(a)>(b)|${{a}}$ est le plus éloigné de zéro : la somme est $\\textcolor{{{color:primary.2}}}{\\text{positif}}$.|{{if:(a)<(b)|$\\textcolor{{{color:primary.0}}}{-}{{b}}$ est le plus éloigné de zéro : la somme est $\\textcolor{{{color:primary.2}}}{\\text{négatif}}$.|Ils ont la même distance à zéro : ils sont opposés, leur somme est nulle.}}}} {{if:(a)=(b)||On soustrait les distances à zéro.}}",
+					"$$\\begin{align} {{a}} + \\left( \\textcolor{{{color:primary.0}}}{-}{{b}} \\right) {{if:(a)>(b)|&= \\textcolor{{{color:primary.2}}}{+}\\left( {{a}} - {{b}} \\right) \\\\ |{{if:(a)<(b)|&= \\textcolor{{{color:primary.2}}}{-}\\left( {{b}} - {{a}} \\right) \\\\ |}}}}&= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "(-a)+b positif",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "5"
+			},
+			"description": "(-a)+b nul",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "(-a)+b mauvais signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "(-a)+(-b) bornes hautes",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "(-a)+(-b) signe oublié",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "a+(-b) négatif",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"description": "a+(-b) mauvais signe",
+			"variationIndex": 2
+		}
+	]
+}

@@ -22,7 +22,7 @@ interface SubmissionSummary {
  *
  * Routes the exercise through /api/python-exercises/[id] so RLS + solution_code
  * stripping happens in one place. Submissions are fetched in parallel via
- * /my-submissions (auth-only; RLS does the rest).
+ * /my-submissions (the caller's own submissions only, V286).
  *
  * `canSubmit` is an optimistic flag (true for any authenticated student). The
  * actual gate is RLS at INSERT time — this just controls UI affordance.
@@ -105,6 +105,9 @@ export const load: PageServerLoad = async ({ params, fetch, locals }) => {
 		isAuthenticated: Boolean(locals.user),
 		masteryStatus: role === 'student' ? masteryPayload.status : null,
 		canViewResults,
-		canEdit: isAuthor
+		canEdit: isAuthor,
+		// « Ajouter au cahier de texte » (mon-travail PR 9) : un prof ne lit que ses exercices
+		// et les publics (RLS), ceux que le raccourci accepte
+		canAddToJournal: role === 'teacher'
 	};
 };

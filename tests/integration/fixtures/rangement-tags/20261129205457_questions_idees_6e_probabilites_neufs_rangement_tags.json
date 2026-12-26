@@ -1,0 +1,16 @@
+{
+	"migration": "supabase/migrations/20261129205457_questions_idees_6e_probabilites_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cc4bd4ba-a833-4bc7-aa16-2a2b81d9b36d",
+			"title": "Tirer au hasard : une sorte, ne pas, ou",
+			"fichier": "tirer-au-hasard-une-sorte-ne-pas-ou.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

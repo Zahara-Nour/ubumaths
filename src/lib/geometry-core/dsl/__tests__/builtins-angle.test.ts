@@ -327,14 +327,14 @@ describe('mesure() — rejection of non-angle types', () => {
 		}
 	});
 
-	it('mesure(s) with a segment throws DslRuntimeError with hint about longueur(s)', () => {
+	it('mesure(s) with a segment throws DslRuntimeError with hint about distance(A, B) (L164)', () => {
 		try {
 			run(['A = point(0, 0)', 'B = point(1, 0)', 's = segment(A, B)', 'm = mesure(s)'].join('\n'));
 			expect.unreachable();
 		} catch (e) {
 			expect(e).toBeInstanceOf(DslRuntimeError);
 			const err = e as DslRuntimeError;
-			expect(err.details?.hint).toMatch(/longueur/i);
+			expect(err.details?.hint).toMatch(/distance\(A, B\)/);
 		}
 	});
 

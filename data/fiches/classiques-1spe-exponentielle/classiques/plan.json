@@ -1,0 +1,60 @@
+{
+  "fiche": "Fonction exponentielle · Grands classiques",
+  "fiche_en": "Exponential function · Great classics",
+  "sections": [
+    { "id": "S1", "title": "Construire l'exponentielle", "position": 1, "en": "Building the exponential function" },
+    { "id": "S2", "title": "Modéliser avec l'exponentielle", "position": 2, "en": "Modelling with the exponential function" }
+  ],
+  "exercises": [
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La méthode d'Euler construit l'exponentielle",
+      "en_title": "Euler's method builds the exponential function",
+      "category": "application",
+      "noeuds": ["exponentielle", "approximation"],
+      "themes": ["Exponentielle", "Dérivation", "Suites"],
+      "points": ["1SPE-298", "1SPE-299", "1SPE-390"]
+    },
+    {
+      "key": "C04",
+      "section": "S1",
+      "title": "Une seule fonction égale à sa dérivée",
+      "en_title": "Only one function equal to its own derivative",
+      "category": "application",
+      "noeuds": ["exponentielle", "algebre", "extremums"],
+      "themes": ["Exponentielle", "Dérivation", "Logique et raisonnement"],
+      "points": ["1SPE-300", "1SPE-301", "1SPE-400"]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Les intérêts de Bernoulli et le nombre e",
+      "en_title": "Bernoulli's compound interest and the number e",
+      "category": "application",
+      "noeuds": ["exponentielle", "extremums"],
+      "themes": ["Exponentielle", "Suites", "Pourcentages et évolutions"],
+      "points": ["1SPE-299", "1SPE-285"]
+    },
+    {
+      "key": "C01",
+      "section": "S2",
+      "title": "La datation au carbone 14",
+      "en_title": "Carbon-14 dating",
+      "category": "application",
+      "noeuds": ["croissance", "expDerivee"],
+      "themes": ["Exponentielle", "Suites"],
+      "points": ["1SPE-297", "1SPE-293", "1SPE-295"]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La chaînette",
+      "en_title": "The catenary",
+      "category": "application",
+      "noeuds": ["expDerivee", "extremums", "algebre"],
+      "themes": ["Exponentielle", "Dérivation"],
+      "points": ["1SPE-295", "1SPE-283", "1SPE-294"]
+    }
+  ]
+}

@@ -72,6 +72,22 @@ export interface FigureStep {
 	y: number;
 }
 
+/**
+ * `papier:` (outil 30) : mot de l'en-tête → dessin de la grille. Quadrillé et
+ * pointé : seul le dessin change, nœuds, aimantation et jugement sont ceux de
+ * `grille:`. Triangulaire et hexagonal (outil 111) : nœuds du réseau en
+ * triangles, `utils/figure-lattice.ts`.
+ */
+export const FIGURE_PAPERS = {
+	quadrillé: 'quadrille',
+	quadrille: 'quadrille',
+	pointé: 'pointe',
+	pointe: 'pointe',
+	triangulaire: 'triangulaire',
+	hexagonal: 'hexagonal'
+} as const;
+export type FigurePaper = (typeof FIGURE_PAPERS)[keyof typeof FIGURE_PAPERS];
+
 export interface FigureHeader {
 	/** null : fenêtre absente ou invalide (erreur dans `errors`) */
 	window: FigureWindow | null;
@@ -81,6 +97,11 @@ export interface FigureHeader {
 	axes: boolean;
 	/** `grille:` : pas du quadrillage ; null = pas de grille */
 	grid: FigureStep | null;
+	/**
+	 * `papier:` : dessin de la grille, des lignes (quadrillé) ou un point par nœud
+	 * (pointé, triangulaire, hexagonal)
+	 */
+	paper: FigurePaper;
 	/**
 	 * `graduations:` : pas des graduations ; null = celui de la grille, sinon 1 ;
 	 * false = `graduations: non` (axes sans graduation)
@@ -135,9 +156,9 @@ export interface FigureNode extends BaseNode {
 	/** Ligne du bloc où commence le script (ligne 1 du script) */
 	scriptStartLine: number;
 	/**
-	 * Réglages interactifs (`deplacable:`, `rendu:`) : présents seulement quand le
-	 * parseur les accepte (`interactive: true`, figures stockées) ; absents d'un
-	 * bloc d'exercice.
+	 * Réglages interactifs (`deplacable:`, `rendu:`) : présents pour une figure
+	 * stockée (option `interactive: true` du parseur), et dans tout bloc dont
+	 * l'en-tête écrit `deplacable:` ou `rendu:` ; absents sinon.
 	 */
 	interactive?: FigureInteractiveSettings;
 	/** Erreurs de l'en-tête ou de structure (le script n'est alors pas interprété) */
@@ -177,5 +198,11 @@ export const FIGURE_LIMITS = {
 	/** Rapport hauteur / largeur de la fenêtre, dans [1/aspect ; aspect] */
 	aspect: 4,
 	/** Lignes de grille ou graduations par axe (la borne de ```courbe) */
-	gridLines: 200
+	gridLines: 200,
+	/**
+	 * Papier pointé (outil 30) : points par axe (triangulaire et hexagonal, outil
+	 * 111 : points par rangée et rangées). Au-delà, des milliers de points
+	 * ralentissent la toile et le PDF, et ils se touchent (petite : 280 px / 40 = 7 px)
+	 */
+	gridDots: 40
 } as const;

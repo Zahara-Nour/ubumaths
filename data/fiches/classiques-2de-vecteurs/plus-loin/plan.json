@@ -1,0 +1,34 @@
+{
+  "fiche": "Vecteurs · Pour aller plus loin",
+  "fiche_en": "Vectors · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les théorèmes de Ceva et de Ménélaüs",
+      "en_title": "Ceva's and Menelaus' theorems",
+      "category": "recherche",
+      "noeuds": [
+        "vecteurs",
+        "colinearite",
+        "triangles",
+        "thales",
+        "aireTriangle"
+      ],
+      "themes": [
+        "Géométrie plane",
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Théorèmes de Ceva et de Ménélaüs : au programme d'aucune classe de lycée. L'énoncé explique le nombre attaché à un point d'un côté et n'utilise que des aires de triangles, le théorème de Thalès et des vecteurs colinéaires."
+    }
+  ]
+}

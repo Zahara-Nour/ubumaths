@@ -1,0 +1,47 @@
+{
+	"id": "b9d07c7b-1e16-4e77-8772-f6e544b7dffe",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > courbe",
+		"point": "TCOMP-225"
+	},
+	"title": "Cours : la courbe de la fonction ln",
+	"description": "Carte de cours : ln strictement croissante, points (1 ; 0) et (e ; 1), signe de ln x, courbe symétrique de celle de exp par rapport à y = x",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Décris la courbe de la fonction $\\ln$ : sens de variation, points remarquables, signe.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction $\\ln$ est **strictement croissante** sur $\\left]0\\,;+\\infty\\right[$.",
+					"Sa courbe passe par les points $(1\\,;0)$ et $(\\mathrm{e}\\,;1)$.",
+					"**Signe** : $\\ln x<0$ pour $0<x<1$ ; $\\ln x>0$ pour $x>1$.",
+					"Dans un repère orthonormé, les courbes de $\\ln$ et de $\\exp$ sont **symétriques par rapport à la droite d'équation $y=x$**.\n\n```courbe\nx: -3 ; 5\ny: -3 ; 5\ngrille: 1 ; 1\nf(x) = exp(x)   bleu   nom=C_{exp}\ng(x) = ln(x)   rouge   nom=C_{ln}\nh(x) = x   gris pointillé\ntaille: moyenne\ndescription: Courbes de l'exponentielle (bleue) et du logarithme (rouge), symétriques par rapport à la droite y = x tracée en pointillés.\n```"
+				]
+			},
+			"hint": "Pense à la courbe de $\\exp$, et à la symétrie par rapport à $y=x$."
+		},
+		{
+			"statement": "Quel est le signe de $\\ln x$ selon les valeurs de $x>0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction $\\ln$ est **strictement croissante** sur $\\left]0\\,;+\\infty\\right[$.",
+					"Sa courbe passe par les points $(1\\,;0)$ et $(\\mathrm{e}\\,;1)$.",
+					"**Signe** : $\\ln x<0$ pour $0<x<1$ ; $\\ln x>0$ pour $x>1$.",
+					"Dans un repère orthonormé, les courbes de $\\ln$ et de $\\exp$ sont **symétriques par rapport à la droite d'équation $y=x$**.\n\n```courbe\nx: -3 ; 5\ny: -3 ; 5\ngrille: 1 ; 1\nf(x) = exp(x)   bleu   nom=C_{exp}\ng(x) = ln(x)   rouge   nom=C_{ln}\nh(x) = x   gris pointillé\ntaille: moyenne\ndescription: Courbes de l'exponentielle (bleue) et du logarithme (rouge), symétriques par rapport à la droite y = x tracée en pointillés.\n```"
+				]
+			},
+			"hint": "Que vaut $\\ln 1$ ? Et $\\ln$ est-elle croissante ?"
+		}
+	],
+	"testSpecs": []
+}

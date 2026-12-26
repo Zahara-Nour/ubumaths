@@ -27,6 +27,7 @@ import {
 } from '#lib/validation/series.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { isDeadlinePassed } from '#lib/utils/dates.ts';
+import { toSeriesType, type SeriesType } from '#lib/validation/series-type.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { ownerColumn, ownerInsert, toOwner, type ContentOwner } from './content-owner';
 import { placementColumns, type SectionPlacement } from './chapters';
@@ -58,6 +59,17 @@ type Result<T> = { data: T | null; error: ChapterSeriesError | null };
 /** Une série du professeur, telle que le sélecteur de rattachement la montre. */
 export type AvailableSeries = { id: string; title: string; questionCount: number };
 
+/** Ce que le chapitre relit d'une série : titre, composition, et son rangement dans le bloc. */
+export interface ChapterSeriesSource {
+	title: string;
+	items: SeriesItem[] | null;
+	seriesType?: SeriesType | null;
+	notion?: { id: string; name: string } | null;
+	notionPart?: { id: string; name: string } | null;
+	groupName?: string | null;
+	partName?: string | null;
+}
+
 // Constantes
 /** Plafond de séries proposées au rattachement (même plafond que les fiches). */
 const AVAILABLE_SERIES_LIMIT = 100;
@@ -65,7 +77,7 @@ const AVAILABLE_SERIES_LIMIT = 100;
 // Functions
 
 function toForm(value: string): ChapterSeriesForm {
-	return value === 'interactive' ? 'interactive' : 'flash';
+	return value === 'interactive' || value === 'typing' ? value : 'flash';
 }
 
 /**
@@ -74,7 +86,7 @@ function toForm(value: string): ChapterSeriesForm {
  */
 export function toChapterSeries(
 	row: ChapterSeriesRow,
-	series: { title: string; items: SeriesItem[] | null } | undefined
+	series: ChapterSeriesSource | undefined
 ): ChapterSeries {
 	const form = toForm(row.form);
 	const lisible = series?.items && series.items.length > 0 ? series.items : null;
@@ -94,7 +106,13 @@ export function toChapterSeries(
 		title: series?.title ?? null,
 		questionCount: lisible ? totalQuestions(lisible) : 0,
 		// Lien RELATIF : la même page sert l'élève connecté, sans origine à deviner.
-		launchHref: lisible ? buildSeriesLink('', lisible, { mode: form }) : null
+		launchHref: lisible ? buildSeriesLink('', lisible, { mode: form }) : null,
+		seriesType: series?.seriesType ?? null,
+		notion: series?.notion ?? null,
+		notionPart: series?.notionPart ?? null,
+		groupName: series?.groupName ?? null,
+		partName: series?.partName ?? null,
+		templateIds: lisible ? [...new Set(lisible.map((item) => item.templateId))] : []
 	};
 }
 
@@ -128,7 +146,7 @@ export async function listChapterSeries(
 	const seriesIds = [...new Set(links.map((l) => l.series_id))];
 	const { data: series, error: seriesError } = await supabase
 		.from('series')
-		.select('id, title, items')
+		.select('id, title, items, series_type, notion_node_id, group_name, part_name')
 		.in('id', seriesIds);
 
 	if (seriesError) {
@@ -145,14 +163,90 @@ export async function listChapterSeries(
 	}
 
 	const read = readStoredSeriesMany(series ?? []);
+	const notions = await readSeriesNotions(
+		(series ?? []).map((s) => s.notion_node_id),
+		supabase
+	);
 
 	return {
 		data: links.map((l) => {
 			const s = parId.get(l.series_id);
-			return toChapterSeries(l, s ? { title: s.title, items: read.get(s.id) ?? null } : undefined);
+			if (!s) return toChapterSeries(l, undefined);
+			const notion = s.notion_node_id ? notions.get(s.notion_node_id) : undefined;
+			return toChapterSeries(l, {
+				title: s.title,
+				items: read.get(s.id) ?? null,
+				seriesType: toSeriesType(s.series_type),
+				notion: notion ? { id: notion.id, name: notion.name } : null,
+				notionPart: notion?.part ?? null,
+				groupName: s.group_name,
+				partName: s.part_name
+			});
 		}),
 		error: null
 	};
+}
+
+/** Une notion lue dans l'arbre, avec la notion (niveau notion) qui la contient. */
+export type NotionRead = { id: string; name: string; part: { id: string; name: string } | null };
+
+/**
+ * Notions des séries (bloc « Je vérifie que j'ai compris »), avec, pour chacune,
+ * la notion de niveau notion qui la contient (la partie par défaut) : elle-même
+ * pour une notion, sa parente pour une sous-notion, aucune pour une branche.
+ * Une lecture en échec ne fait pas tomber le chapitre : les séries restent, sans
+ * notion (rangées dans « Plusieurs notions »), et l'échec se journalise.
+ *
+ * Aussi pour le lien de consultation sans compte : l'arbre est lisible par `anon`.
+ */
+export async function readSeriesNotions(
+	nodeIds: readonly (string | null)[],
+	supabase: SupabaseClient<Database>
+): Promise<Map<string, NotionRead>> {
+	const ids = [...new Set(nodeIds.filter((id): id is string => id !== null))];
+	if (ids.length === 0) return new Map();
+	const { data, error } = await supabase
+		.from('classification_nodes')
+		.select('id, name, kind, parent_id')
+		.in('id', ids);
+	if (error) {
+		logger.error('[readSeriesNotions] Notions illisibles :', error);
+		return new Map();
+	}
+	const nodes = data ?? [];
+
+	// Les parentes des sous-notions, en une seule lecture de plus.
+	const parentIds = [
+		...new Set(
+			nodes.flatMap((node) => (node.kind === 'subnotion' && node.parent_id ? [node.parent_id] : []))
+		)
+	];
+	const parents = new Map<string, { id: string; name: string }>();
+	if (parentIds.length > 0) {
+		const { data: parentRows, error: parentError } = await supabase
+			.from('classification_nodes')
+			.select('id, name, kind')
+			.in('id', parentIds);
+		if (parentError) {
+			// Sans parente, la sous-notion reste rangée, mais sans partie par défaut.
+			logger.error('[readSeriesNotions] Notions parentes illisibles :', parentError);
+		}
+		// Seule une notion fait une partie (arbre : branche → notion → sous-notion).
+		for (const row of parentRows ?? []) {
+			if (row.kind === 'notion') parents.set(row.id, { id: row.id, name: row.name });
+		}
+	}
+
+	return new Map(
+		nodes.map((node) => {
+			let part: NotionRead['part'] = null;
+			if (node.kind === 'notion') part = { id: node.id, name: node.name };
+			else if (node.kind === 'subnotion' && node.parent_id) {
+				part = parents.get(node.parent_id) ?? null;
+			}
+			return [node.id, { id: node.id, name: node.name, part }];
+		})
+	);
 }
 
 /** Les séries enregistrées du professeur, pour le sélecteur de rattachement. */

@@ -9,6 +9,7 @@
  * Asserte le RENDU et ce que l'atelier a rangé.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -86,7 +87,7 @@ describe('Échap dans les champs d’une suite', () => {
 	it('les marches : Échap rétablit, et quitter le champ ne range rien', async () => {
 		const { atelier, card } = await cobwebSequence();
 		const steps = input(card, 'marches de u');
-		const before = sequenceOf(atelier).display?.cobwebSteps;
+		const before = pouchOf(sequenceOf(atelier)).display?.cobwebSteps;
 
 		// Une valeur VALABLE (4 marches) : ajoutée au bout, « 109 » serait refusée
 		steps.focus();
@@ -94,7 +95,7 @@ describe('Échap dans les champs d’une suite', () => {
 		await userEvent.keyboard('4{Escape}{Tab}');
 
 		expect(steps.value).toBe(String(before));
-		expect(sequenceOf(atelier).display?.cobwebSteps).toBe(before);
+		expect(pouchOf(sequenceOf(atelier)).display?.cobwebSteps).toBe(before);
 	});
 
 	it('Échap efface le refus affiché sur le champ', async () => {

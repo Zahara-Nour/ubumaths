@@ -15,7 +15,7 @@
  */
 
 import { reservedVariableRefusal } from '../../common/reserved-letters';
-import type { MathNode, RelationNode } from '../../types';
+import type { FunctionNode, MathNode, RelationNode } from '../../types';
 import type { Domain, PeriodicExclusion } from '../../domain/types';
 import { computeNumericValueOrInfinity } from '../../eval/numeric-value';
 import type { SignAnalysisResult, SignedInterval } from '../../sign/types';
@@ -27,10 +27,19 @@ import {
 	type SolveInequalityResult,
 	type InequalityStatus
 } from './types';
-import { isRelation } from '../../guards';
+import {
+	isDelimiter,
+	isDivision,
+	isFunction,
+	isMultiplication,
+	isNumber,
+	isRelation
+} from '../../guards';
 import { analyzeSign } from '../../sign';
 import { detectVariable } from '../classify';
-import { subtract } from '../../factory';
+import { number, opposite, relation as relationNode, subtract } from '../../factory';
+import { findNodes, replaceNode } from '../../transforms';
+import { nodesEqual } from '../../normal/hash';
 import { canonicalForm } from '../../normal';
 import { getVariables } from '../../eval/substitute';
 import { isEmpty as isDomainEmpty, union, difference, intersect } from '../../domain/algebra';
@@ -117,13 +126,19 @@ export function solveInequality(
 	// si aucun pôle ne tombe dans le domaine imposé (\tan x ≥ 0 sur [-1 ; 1]), ou
 	// si le domaine imposé est BORNÉ : `intersect` y énumère alors les pôles
 	// (\tan x > 0 sur [0 ; π] → ]0 ; π/2[, complet)
+	// Valeur absolue d'une expression en x (|x| > x) : le signe de |x| − x ne se
+	// lit pas sur ses zéros (|x| = x vaut pour tout x ⩾ 0), le résultat était
+	// partiel et vide (V40). On découpe : |u| vaut u où u ⩾ 0, −u où u < 0.
+	const split = solveSplittingAbsoluteValue(relation, inequalityOp, variable, domain, options);
+	if (split !== null) return split;
+
 	const periodicDomain =
 		definition.domain.kind === 'condition_domain' ||
 		(definition.domain.kind === 'periodic_exclusion' &&
 			(options.domain === undefined ||
 				(periodicPoleInside(definition.domain, options.domain) && !isBoundedSet(domain))));
 
-	const signResult = analyzeSign(expression, {
+	const signResult = analyzeSign(writtenFactorsOrCanonical(relation, expression), {
 		variable,
 		domain,
 		numericFallback: options.numericFallback ?? true,
@@ -207,6 +222,75 @@ function resolveConstantInequality(expression: MathNode, op: InequalityOp): Solv
 	};
 }
 
+/** Une valeur absolue dont l'argument contient l'inconnue. */
+function isAbsoluteValueIn(node: MathNode, variable: string): node is FunctionNode {
+	return (
+		isFunction(node) &&
+		node.name === 'abs' &&
+		node.args.length === 1 &&
+		getVariables(node.args[0]).has(variable)
+	);
+}
+
+/**
+ * L'inéquation résolue en découpant sur le signe de l'argument u de sa
+ * première valeur absolue : sur {u ⩾ 0}, |u| est remplacée par u ; sur
+ * {u < 0}, par −u ; les deux ensembles solutions sont réunis. Chaque morceau
+ * repasse par `solveInequality` (une autre valeur absolue s'y découpe à son
+ * tour). `null` sans valeur absolue en x, ou dès qu'un morceau n'est pas
+ * conclu (partiel, ou refus) : le chemin ordinaire reprend la main.
+ */
+function solveSplittingAbsoluteValue(
+	inequality: RelationNode,
+	op: InequalityOp,
+	variable: string,
+	domain: Domain,
+	options: SolveInequalityOptions
+): SolveInequalityResult | null {
+	const [first] = findNodes(inequality, (node) => isAbsoluteValueIn(node, variable));
+	if (first === undefined || !isFunction(first)) return null;
+	const argument = first.args[0];
+	const sub: SolveInequalityOptions = { ...options, variable, strictMode: false };
+	try {
+		const nonNegative = solveInequality(relationNode('>=', argument, number('0')), {
+			...sub,
+			domain
+		});
+		const negative = solveInequality(relationNode('<', argument, number('0')), { ...sub, domain });
+		if (nonNegative.status === 'partial' || negative.status === 'partial') return null;
+
+		let solution: Domain = emptyDomain();
+		for (const [part, replacement] of [
+			[nonNegative.solution, argument],
+			[negative.solution, opposite(argument)]
+		] as const) {
+			if (isDomainEmpty(part)) continue;
+			const replaced = replaceNode(
+				inequality,
+				(node) => isAbsoluteValueIn(node, variable) && nodesEqual(node.args[0], argument),
+				replacement
+			);
+			if (!isRelation(replaced)) return null;
+			const piece = solveInequality(replaced, { ...sub, domain: part });
+			if (piece.status === 'partial') return null;
+			// Points exclus écrits en intervalles : la réunion ne les garde pas en double
+			solution = union(solution, normalizeExcludedPoints(piece.solution));
+		}
+		// Chaque morceau est déjà dans le domaine : `part` y a été résolue
+		return {
+			variable,
+			relation: op,
+			expression: canonicalForm(subtract(inequality.left, inequality.right)),
+			domain,
+			solution,
+			status: computeStatus(domain, solution, false, false)
+		};
+	} catch {
+		// Un morceau non résolu : le chemin ordinaire décide
+		return null;
+	}
+}
+
 /** Un ensemble d'intervalles aux bornes toutes finies. */
 function isBoundedSet(domain: Domain): boolean {
 	return (
@@ -220,25 +304,61 @@ function isBoundedSet(domain: Domain): boolean {
 }
 
 /**
- * Un point de `base + k·période` tombe-t-il dans `imposed` (bornes comprises) ?
- * Dans le doute (borne ou période non évaluable, domaine non intervalle) : oui.
+ * Un point de `base + k·période` (pour l'une des bases) ou un point isolé
+ * exclu tombe-t-il dans `imposed` (bornes comprises) ? Dans le doute (borne
+ * ou période non évaluable, domaine non intervalle) : oui.
  */
 function periodicPoleInside(periodic: PeriodicExclusion, imposed: Domain): boolean {
 	if (imposed.kind === 'empty') return false;
 	if (imposed.kind !== 'interval_set') return true;
-	const base = computeNumericValueOrInfinity(periodic.basePoint);
 	const period = computeNumericValueOrInfinity(periodic.period);
-	if (base === null || period === null || period <= 0) return true;
+	if (period === null || period <= 0) return true;
+	const bases: number[] = [];
+	for (const basePoint of periodic.basePoints) {
+		const base = computeNumericValueOrInfinity(basePoint);
+		if (base === null) return true;
+		bases.push(base);
+	}
+	const isolated: number[] = [];
+	for (const point of periodic.isolatedPoints) {
+		const value = computeNumericValueOrInfinity(point);
+		if (value === null) return true;
+		isolated.push(value);
+	}
 	for (const piece of imposed.intervals) {
 		const lo = computeNumericValueOrInfinity(piece.lower.value);
 		const hi = computeNumericValueOrInfinity(piece.upper.value);
 		if (lo === null || hi === null) return true;
 		if (!Number.isFinite(lo) || !Number.isFinite(hi)) return true;
-		// Premier pôle ≥ lo, à une tolérance près (un pôle sur une borne compte)
-		const first = base + Math.ceil((lo - base) / period - 1e-9) * period;
-		if (first <= hi + 1e-9) return true;
+		for (const base of bases) {
+			// Premier pôle ≥ lo, à une tolérance près (un pôle sur une borne compte)
+			const first = base + Math.ceil((lo - base) / period - 1e-9) * period;
+			if (first <= hi + 1e-9) return true;
+		}
+		if (isolated.some((x) => x >= lo - 1e-9 && x <= hi + 1e-9)) return true;
 	}
 	return false;
+}
+
+/**
+ * L'expression dont on étudie le signe : la forme ÉCRITE quand c'est un produit
+ * ou un quotient comparé à 0, la forme canonique sinon.
+ *
+ * ⚠️ La forme canonique développe : `(x − 50)·e^{−x}` y devient
+ * `x e^{−x} − 50 e^{−x}`, une somme de termes de signes contraires, sans règle ;
+ * échantillonnée sur ]50 ; +∞[ (≈ 10⁻²³), elle était lue « nulle » et
+ * `(x-50)*e^(-x) > 0` répondait S = ∅ (V164, 2026-12-06). Les facteurs écrits
+ * se lisent chacun, comme dans un tableau de signes.
+ */
+function writtenFactorsOrCanonical(relation: RelationNode, canonical: MathNode): MathNode {
+	const right = stripDelimiters(relation.right);
+	if (!isNumber(right) || Number(right.value) !== 0) return canonical;
+	const left = stripDelimiters(relation.left);
+	return isMultiplication(left) || isDivision(left) ? left : canonical;
+}
+
+function stripDelimiters(node: MathNode): MathNode {
+	return isDelimiter(node) ? stripDelimiters(node.content) : node;
 }
 
 /**

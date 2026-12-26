@@ -40,6 +40,8 @@
  */
 
 import { browser } from '$app/env';
+import { describeActionTarget } from '#lib/utils/describe-action-target.ts';
+import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
 
 // =============================================================================
 // Configuration
@@ -76,19 +78,9 @@ export interface UserAction {
 	timestamp: string;
 }
 
-export interface WebVitalsData {
-	LCP?: number;
-	FID?: number;
-	CLS?: number;
-	FCP?: number;
-	TTFB?: number;
-	INP?: number;
-}
-
 interface FreezeStoreState {
 	freezeEvents: FreezeEvent[];
 	actions: UserAction[];
-	webVitals: WebVitalsData;
 	isUnresponsive: boolean;
 	lastHeartbeat: number;
 }
@@ -124,7 +116,6 @@ export function setAutoReportCallback(callback: AutoReportCallback): void {
 const state: FreezeStoreState = {
 	freezeEvents: [],
 	actions: [],
-	webVitals: {},
 	isUnresponsive: false,
 	lastHeartbeat: Date.now()
 };
@@ -185,21 +176,6 @@ export function getRecentActions(): UserAction[] {
 }
 
 /**
- * Get web vitals
- */
-function getWebVitals(): WebVitalsData {
-	return { ...state.webVitals };
-}
-
-/**
- * Update web vitals
- */
-export function updateWebVitals(vitals: Partial<WebVitalsData>): void {
-	state.webVitals = { ...state.webVitals, ...vitals };
-	persistState();
-}
-
-/**
  * Get last action
  */
 function getLastAction(): UserAction | undefined {
@@ -219,8 +195,7 @@ function persistState(): void {
 	try {
 		const dataToStore = {
 			freezeEvents: state.freezeEvents,
-			actions: state.actions,
-			webVitals: state.webVitals
+			actions: state.actions
 		};
 		sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(dataToStore));
 	} catch {
@@ -240,7 +215,6 @@ function restoreState(): void {
 			const data = JSON.parse(stored);
 			state.freezeEvents = data.freezeEvents || [];
 			state.actions = data.actions || [];
-			state.webVitals = data.webVitals || {};
 		}
 	} catch {
 		// Ignore parse errors
@@ -317,8 +291,12 @@ function initLongTaskObserver(): void {
 
 					addFreezeEvent(event);
 
-					// Log to error monitoring if very long
-					if (duration > LONG_TASK_ERROR_THRESHOLD_MS) {
+					// Log to error monitoring if very long — sauf si l'admin a coupé
+					// « Détection des freezes » dans la configuration (écart L110)
+					if (
+						duration > LONG_TASK_ERROR_THRESHOLD_MS &&
+						bugReportsConfigStore.freezeDetectionEnabled
+					) {
 						// Import dynamically to avoid circular dependencies
 						import('./errorMonitoring')
 							.then(({ capturePerformance }) => {
@@ -507,18 +485,21 @@ function initHeartbeat(): void {
 				}
 			}
 
-			// Log to error monitoring
-			import('./errorMonitoring')
-				.then(({ captureError }) => {
-					captureError(new Error(`UI unresponsive for ${drift}ms`), {
-						severity: drift > FREEZE_AUTO_REPORT_THRESHOLD_MS ? 'critical' : 'error',
-						context: { drift, url: window.location.href },
-						tags: ['freeze', 'unresponsive']
+			// Log to error monitoring — sauf si l'admin a coupé « Détection des
+			// freezes » dans la configuration (écart L110)
+			if (bugReportsConfigStore.freezeDetectionEnabled) {
+				import('./errorMonitoring')
+					.then(({ captureError }) => {
+						captureError(new Error(`UI unresponsive for ${drift}ms`), {
+							severity: drift > FREEZE_AUTO_REPORT_THRESHOLD_MS ? 'critical' : 'error',
+							context: { drift, url: window.location.href },
+							tags: ['freeze', 'unresponsive']
+						});
+					})
+					.catch(() => {
+						// Ignore import errors
 					});
-				})
-				.catch(() => {
-					// Ignore import errors
-				});
+			}
 		} else {
 			state.isUnresponsive = false;
 		}
@@ -551,18 +532,6 @@ function pageAddress(url: string): string {
 }
 
 /**
- * Get simple CSS selector for an element
- */
-function getSimpleSelector(el: HTMLElement): string {
-	if (el.id) return `#${el.id}`;
-	if (el.className && typeof el.className === 'string') {
-		const firstClass = el.className.split(' ')[0];
-		if (firstClass) return `.${firstClass}`;
-	}
-	return el.tagName.toLowerCase();
-}
-
-/**
  * Initialize Activity Tracking
  * Records user interactions for debugging context
  */
@@ -575,11 +544,10 @@ function initActivityTracking(): void {
 		'click',
 		(e) => {
 			lastUserInteractionTime = Date.now();
-			const target = e.target as HTMLElement;
-			if (target) {
+			if (e.target instanceof Element) {
 				addAction({
 					type: 'click',
-					target: getSimpleSelector(target)
+					target: describeActionTarget(e.target)
 				});
 			}
 		},
@@ -594,11 +562,10 @@ function initActivityTracking(): void {
 			lastUserInteractionTime = Date.now();
 			clearTimeout(inputTimeout);
 			inputTimeout = setTimeout(() => {
-				const target = e.target as HTMLElement;
-				if (target) {
+				if (e.target instanceof Element) {
 					addAction({
 						type: 'input',
-						target: getSimpleSelector(target)
+						target: describeActionTarget(e.target)
 					});
 				}
 			}, 500);
@@ -671,22 +638,6 @@ function initActivityTracking(): void {
 				target: pageAddress(window.location.href)
 			});
 		});
-	}
-}
-
-// =============================================================================
-// Web Vitals Integration
-// =============================================================================
-
-/**
- * Integrate with existing Web Vitals monitoring
- * This is called from errorMonitoring.ts when vitals are reported
- */
-export function reportWebVital(name: string, value: number): void {
-	const vitalName = name.toUpperCase() as keyof WebVitalsData;
-	if (['LCP', 'FID', 'CLS', 'FCP', 'TTFB', 'INP'].includes(vitalName)) {
-		state.webVitals[vitalName] = value;
-		persistState();
 	}
 }
 
@@ -813,11 +764,9 @@ export function cleanupFreezeDetection(): void {
 export function getFreezeDetectionContext(): {
 	freezeEvents: FreezeEvent[];
 	recentActions: UserAction[];
-	webVitals: WebVitalsData;
 } {
 	return {
 		freezeEvents: getRecentFreezeEvents(),
-		recentActions: getRecentActions(),
-		webVitals: getWebVitals()
+		recentActions: getRecentActions()
 	};
 }

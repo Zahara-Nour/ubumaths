@@ -1,0 +1,605 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Comparer par un rapport : ratios et grandeurs quotients",
+		"id": "526e6420-98d8-400d-9f8b-01b0e0ccb960"
+	},
+	"grade": "4",
+	"niveauxAcceptes": ["5"],
+	"niveauxPreparation": ["5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "75e18d6a-1f88-4fb2-b564-062713b1bb98",
+			"title": "4e · Grandeurs quotients · Cours",
+			"series_type": "course",
+			"notion": "Vitesse",
+			"notion_node_id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"group_name": "Grandeurs quotients",
+			"part_name": "Grandeurs quotients",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les grandeurs quotients",
+					"templateId": "a50d2396-3899-4d4d-bd00-71a5febcbab1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les grandeurs quotients",
+					"templateId": "7f5677fb-9ac5-4059-9822-b8ea11585dbb",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "06d5c0ae-6c20-4733-aef0-96facd186d8c",
+			"title": "4e · Grandeurs quotients · Méthodes",
+			"series_type": "methods",
+			"notion": "Vitesse",
+			"notion_node_id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"group_name": "Grandeurs quotients",
+			"part_name": "Grandeurs quotients",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : vitesse, distance ou durée, quel calcul ?",
+					"templateId": "08ac941d-91d9-4f87-8a31-a4a51bb39b07",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour convertir des km/h en m/s",
+					"templateId": "1875f834-c092-4cc4-b2b3-3ad09475612d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "67b2fe34-9d12-4378-a51f-3708b76b953a",
+			"title": "4e · Grandeurs quotients · Applications",
+			"series_type": "applications",
+			"notion": "Vitesse",
+			"notion_node_id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"group_name": "Grandeurs quotients",
+			"part_name": "Grandeurs quotients",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une vitesse moyenne",
+					"templateId": "6b44d220-2485-4d2c-aa35-70e74abec66e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Convertir dans une grandeur quotient",
+					"templateId": "1f44f932-d96c-41d9-aba8-079f41cd7040",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Convertir des vitesses",
+					"templateId": "1dd4d0ea-26d6-40a8-b804-e4dbf412c710",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Distance ou durée avec des heures et des minutes",
+					"templateId": "2029a4be-24ef-4a99-9f36-ef8f9f420496",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des km/h en m/s et des m/s en km/h",
+					"templateId": "2ee4e3c9-312b-4d3e-b4c3-ae55024ed4b8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d19fdc15-3af6-4ae5-979f-e0631025e64c",
+			"title": "4e · Grandeurs quotients · Problèmes",
+			"series_type": "problems",
+			"notion": "Vitesse",
+			"notion_node_id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"group_name": "Grandeurs quotients",
+			"part_name": "Grandeurs quotients",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : quelle offre est la moins chère ?",
+					"templateId": "ae994710-45a4-4f8c-98b7-cac8d702c9b3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : des grandeurs quotients de la vie courante",
+					"templateId": "1e39a8c5-ddb8-4406-b09f-86ec37cd8eec",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e66e8904-d93f-46f9-b745-a53275259d64",
+			"title": "4e · Grandeurs quotients · Bilan",
+			"series_type": "review",
+			"notion": "Vitesse",
+			"notion_node_id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+			"group_name": null,
+			"part_name": "Grandeurs quotients",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer une vitesse moyenne",
+					"templateId": "6b44d220-2485-4d2c-aa35-70e74abec66e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Convertir dans une grandeur quotient",
+					"templateId": "1f44f932-d96c-41d9-aba8-079f41cd7040",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Convertir des vitesses",
+					"templateId": "1dd4d0ea-26d6-40a8-b804-e4dbf412c710",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Problème : quelle offre est la moins chère ?",
+					"templateId": "ae994710-45a4-4f8c-98b7-cac8d702c9b3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les grandeurs quotients",
+					"templateId": "7f5677fb-9ac5-4059-9822-b8ea11585dbb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : vitesse, distance ou durée, quel calcul ?",
+					"templateId": "08ac941d-91d9-4f87-8a31-a4a51bb39b07",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour convertir des km/h en m/s",
+					"templateId": "1875f834-c092-4cc4-b2b3-3ad09475612d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance ou durée avec des heures et des minutes",
+					"templateId": "2029a4be-24ef-4a99-9f36-ef8f9f420496",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des km/h en m/s et des m/s en km/h",
+					"templateId": "2ee4e3c9-312b-4d3e-b4c3-ae55024ed4b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : des grandeurs quotients de la vie courante",
+					"templateId": "1e39a8c5-ddb8-4406-b09f-86ec37cd8eec",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eeeaed56-625b-4dc9-87b8-c10570230134",
+			"title": "4e · Rapport et ratio · Cours",
+			"series_type": "course",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Rapport et ratio",
+			"part_name": "Rapports et ratios",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : rapport et ratio",
+					"templateId": "25a41e1b-e993-4951-9599-b2001db0d506",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les ratios",
+					"templateId": "b37659eb-c536-4a2e-9583-fb78fbbebfad",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ec7f2f38-934f-4d44-a15b-352c36993e72",
+			"title": "4e · Rapport et ratio · Méthodes",
+			"series_type": "methods",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Rapport et ratio",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer, simplifier ou lire un ratio",
+					"templateId": "778b50a5-2151-4e76-a0c4-6552bf0a8e9d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5ecf10a6-f68a-4bc6-90c8-60d792b5163f",
+			"title": "4e · Rapport et ratio · Applications",
+			"series_type": "applications",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Rapport et ratio",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer avec un rapport",
+					"templateId": "342cff76-193d-4610-be08-e99faca5e9e3",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Écrire et simplifier un ratio",
+					"templateId": "67a5fe5a-db10-47fa-a2aa-f19f22eec8c8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6737a878-8c27-4f65-ae9d-de898f609aae",
+			"title": "4e · Rapport et ratio · Problèmes",
+			"series_type": "problems",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Rapport et ratio",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un ratio dans une recette ou une maquette",
+					"templateId": "9092c9f8-f4c2-44f4-9697-ec3793ed3037",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f0d8a673-92a6-4b6d-ab5f-935ee6189aa2",
+			"title": "4e · Quatrième proportionnelle · Cours",
+			"series_type": "course",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Quatrième proportionnelle",
+			"part_name": "Rapports et ratios",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : égalités de rapports et produit en croix",
+					"templateId": "d69a5d2a-775c-48bc-b8a4-714156cc8ecd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les égalités de rapports",
+					"templateId": "f0171440-9072-4711-be57-aa5387fe55c9",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f510b737-5dd5-42d0-bcb4-0ff6ca436dbe",
+			"title": "4e · Quatrième proportionnelle · Méthodes",
+			"series_type": "methods",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Quatrième proportionnelle",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une quatrième proportionnelle par le produit en croix",
+					"templateId": "dd9dcccb-438d-42a8-9783-bc5ebde74d41",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fb6cd134-94e8-435c-9bb9-13ef7c8ebc95",
+			"title": "4e · Quatrième proportionnelle · Applications",
+			"series_type": "applications",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Quatrième proportionnelle",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Égalités de rapports",
+					"templateId": "21c79ea0-cb67-445b-b515-a698de63425e",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				}
+			]
+		},
+		{
+			"id": "2cf3ef9c-7e40-418c-9b7d-8df683e7d6bb",
+			"title": "4e · Quatrième proportionnelle · Problèmes",
+			"series_type": "problems",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Quatrième proportionnelle",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une quatrième proportionnelle en situation",
+					"templateId": "4e87d171-9481-4042-ae0f-4eab3bf4f251",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b7e0f090-4acf-4047-a976-1cfe767a5029",
+			"title": "4e · Partage proportionnel · Méthodes",
+			"series_type": "methods",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Partage proportionnel",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes d'un partage proportionnel",
+					"templateId": "94c1dc44-d305-45e7-a21f-4f9e9e7cd818",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bec30894-90f0-4bca-8a59-7b773ebeb8cf",
+			"title": "4e · Partage proportionnel · Applications",
+			"series_type": "applications",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Partage proportionnel",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Partage proportionnel",
+					"templateId": "0c5f6039-2a38-4418-b08b-3c890a784f90",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Partage proportionnel à l'envers",
+					"templateId": "75637d68-c444-4dfd-8c56-079e6b998cdc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cdeb0e95-0c2d-47f5-aa0f-daa331cd7903",
+			"title": "4e · Partage proportionnel · Problèmes",
+			"series_type": "problems",
+			"notion": "ratio",
+			"notion_node_id": "38228cd1-5020-4e7e-b715-72856672d35b",
+			"group_name": "Partage proportionnel",
+			"part_name": "Rapports et ratios",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Partage proportionnel",
+					"templateId": "0c5f6039-2a38-4418-b08b-3c890a784f90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Problème : partager selon un ratio",
+					"templateId": "dbc728a4-5c55-4466-af03-c44a60334886",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f7486884-47eb-4eda-9ce1-0c7ce53509ad",
+			"title": "4e · Rapports et ratios · Bilan",
+			"series_type": "review",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": null,
+			"part_name": "Rapports et ratios",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Comparer avec un rapport",
+					"templateId": "342cff76-193d-4610-be08-e99faca5e9e3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Égalités de rapports",
+					"templateId": "21c79ea0-cb67-445b-b515-a698de63425e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Partage proportionnel",
+					"templateId": "0c5f6039-2a38-4418-b08b-3c890a784f90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les ratios",
+					"templateId": "b37659eb-c536-4a2e-9583-fb78fbbebfad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer, simplifier ou lire un ratio",
+					"templateId": "778b50a5-2151-4e76-a0c4-6552bf0a8e9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire et simplifier un ratio",
+					"templateId": "67a5fe5a-db10-47fa-a2aa-f19f22eec8c8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un ratio dans une recette ou une maquette",
+					"templateId": "9092c9f8-f4c2-44f4-9697-ec3793ed3037",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les égalités de rapports",
+					"templateId": "f0171440-9072-4711-be57-aa5387fe55c9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une quatrième proportionnelle par le produit en croix",
+					"templateId": "dd9dcccb-438d-42a8-9783-bc5ebde74d41",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une quatrième proportionnelle en situation",
+					"templateId": "4e87d171-9481-4042-ae0f-4eab3bf4f251",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'un partage proportionnel",
+					"templateId": "94c1dc44-d305-45e7-a21f-4f9e9e7cd818",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Partage proportionnel à l'envers",
+					"templateId": "75637d68-c444-4dfd-8c56-079e6b998cdc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : partager selon un ratio",
+					"templateId": "dbc728a4-5c55-4466-af03-c44a60334886",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "556f4cf4-f12b-4e70-b614-b6469b5cdd92",
+			"title": "4e · Préparation · Coefficient, quotients et « par » en 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : « prix au kilo », « par minute », « par personne »",
+					"templateId": "1843ccd9-0469-4e52-873a-da7cf5c0e52c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le coefficient de proportionnalité",
+					"templateId": "8658f28c-d3d5-4424-9c9a-60a06833af3d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître la proportionnalité avec les quotients",
+					"templateId": "2f031150-8033-4912-a964-190e90ee3eb8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Calculer une vitesse moyenne en km/h",
+					"templateId": "961e9745-b01f-416d-9c5d-bf467ab4705e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Compléter un tableau avec le coefficient de proportionnalité",
+					"templateId": "a1096194-777d-405b-8729-c8649847fc92",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Reconnaître la proportionnalité par les quotients",
+					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Résoudre un problème par le retour à l'unité",
+					"templateId": "3cfccd63-1627-4ba5-9243-033aabb651a0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}

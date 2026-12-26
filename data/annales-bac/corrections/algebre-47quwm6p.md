@@ -1,0 +1,2 @@
+1. **Fausse.** Soit ~p~ et ~q~ deux nombres premiers distincts. Si le quotient $\dfrac{p}{q}$ était un entier, ~q~ serait un diviseur de ~p~. Or les seuls diviseurs positifs du nombre premier ~p~ sont ~1~ et ~p~, et ~q~ n'est égal ni à ~1~ (qui n'est pas premier) ni à ~p~. Le quotient n'est donc jamais un entier.
+2. **Vraie.** Il suffit d'un exemple : ~2~ et ~5~ sont deux nombres premiers distincts et $\dfrac{2}{5}=0.4$ est un nombre décimal.

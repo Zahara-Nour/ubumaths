@@ -15,6 +15,8 @@
 	- Points à placer (`placer:`) : rendu par `TrigPlacer` (le geste de l'élève),
 	  qui redessine ce cercle sans `placer:`, avec ses graduations (`ticks`) et
 	  les points de l'élève ou de la correction (`marks`)
+	- Corrigé imprimé (`solution: oui` avec `placer:`, outil 24) : ce cercle redessiné sans
+	  `placer:`, ses graduations et les points justes en vert, sans geste
 	- Erreur : message situé pour le prof (`showErrors`, ou contexte posé par
 	  `MarkdownRenderer`), cadre neutre « Figure indisponible » pour l'élève
 	- Dark mode support via CSS variables
@@ -36,9 +38,10 @@
 		TRIG_DEFAULT_COLOR,
 		isNamedPointAngle
 	} from '#lib/ubumark/types/trig-circle.ts';
-	import { TRIG_RADIUS, TRIG_SVG_SIZE } from '#lib/ubumark/utils/trig-placer.ts';
+	import { TRIG_PLACER_STEPS, TRIG_RADIUS, TRIG_SVG_SIZE } from '#lib/ubumark/utils/trig-placer.ts';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import TrigPlacer from './TrigPlacer.svelte';
+	import TrigCircle from './TrigCircle.svelte';
 
 	/** Point posé par-dessus le cercle (point à placer) : disque coloré et nom */
 	interface TrigMark {
@@ -59,6 +62,20 @@
 	}
 
 	let { node, showErrors, ticks = 0, marks = [], class: className = '' }: Props = $props();
+
+	/** Couleur des points justes d'un cercle résolu (`solution: oui`) */
+	const SOLUTION_COLOR = 'vert';
+
+	/** Cercle résolu : le bloc sans `placer:`, les points justes posés par-dessus */
+	let solvedBase = $derived<TrigCircleNode>({
+		...node,
+		placer: undefined,
+		caseIndex: undefined,
+		solved: undefined
+	});
+	let solvedMarks = $derived<TrigMark[]>(
+		(node.placer ?? []).map((point) => ({ point, color: SOLUTION_COLOR }))
+	);
 
 	// =========================================================================
 	// LAYOUT CONSTANTS
@@ -425,7 +442,15 @@
 	});
 </script>
 
-{#if node.placer !== undefined && errors.length === 0}
+{#if node.placer !== undefined && node.solved && errors.length === 0}
+	<TrigCircle
+		node={solvedBase}
+		{showErrors}
+		ticks={TRIG_PLACER_STEPS}
+		marks={solvedMarks}
+		class={className}
+	/>
+{:else if node.placer !== undefined && errors.length === 0}
 	<TrigPlacer {node} {showErrors} class={className} />
 {:else if errors.length > 0}
 	{#if errorsVisible}

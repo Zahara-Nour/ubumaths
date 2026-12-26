@@ -30,6 +30,10 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import {
+	RETRAIT_ANCIENS_CHAMPS,
+	RETRAIT_COLONNE_VARIABLES
+} from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -51,6 +55,9 @@ interface LigneRendue {
 // ============================================================================
 
 const MIGRATION = 'supabase/migrations/20261125163605_versions_exercices.sql';
+const MIGRATION_EDITEUR = 'supabase/migrations/20261125183550_versions_exercices_editeur.sql';
+const MIGRATION_RETRAIT =
+	'supabase/migrations/20261126221127_versions_exercices_retrait_ancien_contenu.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -177,7 +184,7 @@ beforeAll(async () => {
 	exoPrive = (
 		await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, false) returning id`,
+			 values ($1, 'technique', $2, false) returning id`,
 			[RUN, prof.id]
 		)
 	)[0].id;
@@ -198,7 +205,7 @@ beforeAll(async () => {
 	exoPublic = (
 		await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, true) returning id`,
+			 values ($1, 'technique', $2, true) returning id`,
 			[RUN, prof.id]
 		)
 	)[0].id;
@@ -339,6 +346,13 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				`delete from public.exercises e
 				  where not exists (select 1 from public.profiles p where p.id = e.created_by)`
 			);
+			// Les migrations suivantes passent d'abord, de la plus récente à la plus ancienne : la PR 4
+			// remet les anciennes colonnes de contenu, puis les fonctions de l'éditeur (PR 2), qui
+			// dépendent de la table, s'en vont.
+			await pg.query(extractRollback(RETRAIT_COLONNE_VARIABLES));
+			await pg.query(extractRollback(RETRAIT_ANCIENS_CHAMPS));
+			await pg.query(extractRollback(MIGRATION_RETRAIT));
+			await pg.query(extractRollback(MIGRATION_EDITEUR));
 			await pg.query(rollback);
 
 			// L'état d'avant : plus de table des versions, plus de colonne de version
@@ -348,14 +362,14 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			const exo = (
 				await sql<{ id: string }>(
 					`insert into public.exercises (title, category, created_by, variations, shared, generic_functions)
-					 values ($1, 'automatisme', $2, $3, $4, $5) returning id`,
+					 values ($1, 'technique', $2, $3, $4, $5) returning id`,
 					[RUN, auteurId, JSON.stringify(V1.variations), JSON.stringify(V1.shared), ['h']]
 				)
 			)[0].id;
 			const vide = (
 				await sql<{ id: string }>(
 					`insert into public.exercises (title, category, created_by)
-					 values ($1, 'automatisme', $2) returning id`,
+					 values ($1, 'technique', $2) returning id`,
 					[RUN, auteurId]
 				)
 			)[0].id;
@@ -531,7 +545,7 @@ describe('structure et suppression', () => {
 // 3. ACCÈS
 // ============================================================================
 
-describe('accès : une version se lit exactement quand son exercice se lit', () => {
+describe('accès : une version se lit comme son exercice, sauf par une fiche', () => {
 	const acteurs = () =>
 		[
 			['l’auteur', auteur],
@@ -541,20 +555,22 @@ describe('accès : une version se lit exactement quand son exercice se lit', () 
 			['un visiteur anonyme', visiteur]
 		] as const;
 
-	it('exercice privé : lisent l’auteur et l’élève qui a la fiche, personne d’autre', async () => {
+	it('exercice privé : lisent l’auteur et l’élève affecté ; par une fiche, l’exercice sans sa version', async () => {
 		const lus: Record<string, number[]> = {};
 		for (const [nom, client] of acteurs()) {
 			lus[nom] = await versionsLues(client, exoPrive);
-			// Parité : jamais une version sans son exercice, ni l'inverse
-			expect(lus[nom].length > 0, nom).toBe(await exerciceLu(client, exoPrive));
+			// Par une fiche, l'exercice se lit sans sa version, qui porte la correction
+			// (20261222131834) ; partout ailleurs, l'un ne va pas sans l'autre
+			const attendu = nom === 'un élève de la classe qui a la fiche' || lus[nom].length > 0;
+			expect(await exerciceLu(client, exoPrive), nom).toBe(attendu);
 		}
 		expect(lus).toEqual({
 			'l’auteur': [1, 2],
-			'un élève de la classe qui a la fiche': [1, 2],
+			'un élève de la classe qui a la fiche': [],
 			'un élève d’une autre classe': [],
-			// L'élève affecté sans fiche lit l'exercice par le serveur (API), pas par la RLS :
-			// la version suit l'exercice, elle n'ouvre rien de plus
-			'un élève à qui l’exercice est affecté sans fiche': [],
+			// L'élève affecté sans fiche lit l'exercice (E78, 20261126091954) : la version suit
+			// l'exercice, elle n'ouvre rien de plus
+			'un élève à qui l’exercice est affecté sans fiche': [1, 2],
 			'un visiteur anonyme': []
 		});
 	});
@@ -642,7 +658,7 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 	it.each([
 		['get_worksheet_by_share_token', JOURNAL_TOKEN],
 		['get_course_worksheet_by_share_token', COURSE_TOKEN]
-	])('%s rend la v1 de la fiche', async (fonction, token) => {
+	])('%s rend la v1 de la fiche, sans son contenu', async (fonction, token) => {
 		const { data, error } = await visiteur.rpc(fonction, {
 			p_token: token,
 			p_worksheet_id: ficheId
@@ -650,12 +666,17 @@ describe('fiche restée en v1, exercice passé en v2', () => {
 		expect(error).toBeNull();
 		const lignes = (data as { exercises: LigneRendue[] }).exercises;
 		expect(lignes).toHaveLength(1);
-		expect(contenuDe(lignes[0].exercise)).toEqual(V1);
+		// Le contenu est retiré en base (L237) : la version se reconnaît à ses fonctions déclarées
+		expect(lignes[0].exercise).toEqual({
+			id: exoPrive,
+			title: expect.any(String),
+			generic_functions: V1.generic_functions
+		});
 	});
 
-	it('get_exercise_by_share_token (hors fiche) rend la dernière version', async () => {
+	it('get_shared_exercise (hors fiche) rend la dernière version', async () => {
 		const { data, error } = await visiteur
-			.rpc('get_exercise_by_share_token', { p_token: EXERCISE_TOKEN })
+			.rpc('get_shared_exercise', { p_token: EXERCISE_TOKEN })
 			.maybeSingle();
 		expect(error).toBeNull();
 		expect(contenuDe(data as LigneRendue['exercise'])).toEqual(V2);

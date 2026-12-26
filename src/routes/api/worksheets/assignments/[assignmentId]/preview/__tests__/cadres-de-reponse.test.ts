@@ -20,6 +20,12 @@ import {
 
 const visibility = vi.hoisted(() => ({ visible: false }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/worksheets/correction-visibility.ts', () => ({
 	getCorrectionVisibilityMap: async (_s: unknown, _a: unknown, ids: string[]) =>
 		new Map(ids.map((id) => [id, visibility.visible]))

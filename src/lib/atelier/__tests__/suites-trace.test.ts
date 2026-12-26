@@ -7,6 +7,7 @@
  * écrit `u_n` — la forme que le grapheur sait relire.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
@@ -31,7 +32,7 @@ function recurrence(definition = '0,5u_n + 3', firstTerm = '2'): Atelier {
 function displayOf(atelier: Atelier, name = 'u') {
 	const o = atelier.get(name);
 	if (!o || !isSequence(o)) throw new Error('pas une suite');
-	return o.display;
+	return pouchOf(o).display;
 }
 
 function onlySequence(graph: GrapheurStore): SequencePlottable {
@@ -280,7 +281,7 @@ describe('saisie MathLive d’une récurrence', () => {
 		);
 		atelier.setSequence('u', { firstTerm: '2' });
 
-		const terms = termsOf(atelier, 'u', 2);
+		const terms = termsOf(atelier.memory, 'u', 2);
 
 		expect(atelier.get('u')).toMatchObject({ mode: 'recurrence', status: 'ok' });
 		expect(terms.ok && terms.terms.map((t) => t.value)).toEqual([2, 4, 5]);
@@ -315,7 +316,7 @@ describe('revue du lot 5b', () => {
 
 		syncPlots(atelier, graph);
 
-		const terms = termsOf(atelier, 'v', 2);
+		const terms = termsOf(atelier.memory, 'v', 2);
 		expect(terms.ok && terms.terms.map((t) => t.value)).toEqual([1, 1, 3]);
 		const v = graph.functions.find((p) => p.type === 'sequence') as SequencePlottable;
 		expect(v.parseError).toBeUndefined();
@@ -330,7 +331,7 @@ describe('revue du lot 5b', () => {
 
 		syncPlots(atelier, graph);
 
-		const terms = termsOf(atelier, 'u', 1);
+		const terms = termsOf(atelier.memory, 'u', 1);
 		expect(terms.ok && terms.terms.length).toBe(2);
 		expect(onlySequence(graph)).toMatchObject({ parseError: undefined, visible: true });
 	});

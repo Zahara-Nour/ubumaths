@@ -1,0 +1,176 @@
+{
+	"id": "9c7978da-6bf9-4ff6-b117-f26733bda9f0",
+	"title": "Calculer un quotient",
+	"description": "Diviser par $0,1$ ; $0,01$ ou $0,001$",
+	"grades": ["5"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "m",
+				"expression": "1..2"
+			},
+			{
+				"name": "q",
+				"expression": "0..3"
+			},
+			{
+				"name": "a",
+				"expression": "digits:m.q"
+			},
+			{
+				"name": "b",
+				"expression": "0.1|0.01|0.001"
+			},
+			{
+				"name": "c1",
+				"expression": "1..9|11..99|101..999"
+			},
+			{
+				"name": "c",
+				"expression": "eval:c1:1000"
+			}
+		],
+		"conditions": ["mod(a*10^q,10)!=0", "a>=10^(m-1)"]
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:c;d}}:{{b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:c;d}} \\textcolor{{{color:primary.0}}}{\\div {{eval:b;d}}} \t\t\t\t\t\t\t\t&= {{eval:c;d}} \\textcolor{{{color:primary.0}}}{\\times {{eval:1:b;d}}} \\\\ \t\t\t\t\t\t\t\t&=  {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "a:b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:a;d}} \\textcolor{{{color:primary.0}}}{\\div {{eval:b;d}}} \t\t\t\t\t\t\t\t&= {{eval:a;d}} \\textcolor{{{color:primary.0}}}{\\times {{eval:1:b;d}}} \\\\ \t\t\t\t\t\t\t\t&=  {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "0,003 : 0,01 = 0,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}000\\,03"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "divise au lieu de multiplier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1\\,838{,}8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "18,388 : 0,01 = 1 838,8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1838{,}8"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "1838,8 sans espace",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}183\\,88"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "18.388",
+				"b": "0.01",
+				"m": "2",
+				"q": "3",
+				"c1": "3"
+			},
+			"description": "mauvais sens",
+			"variationIndex": 1
+		}
+	]
+}

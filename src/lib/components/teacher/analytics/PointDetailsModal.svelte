@@ -11,6 +11,7 @@
 	Props:
 	- open (bindable), classId, pointId, title
 	- students: élèves concernés (nom, légende)
+	- anonymized: mode projection, l'onglet « Erreurs » ne nomme personne (V298)
 -->
 
 <script lang="ts">
@@ -38,6 +39,7 @@
 		pointId: string;
 		title: string;
 		students: StudentEntry[];
+		anonymized?: boolean;
 	}
 
 	type ErrorsState =
@@ -46,7 +48,14 @@
 		| { phase: 'error' }
 		| { phase: 'done'; templates: PointTemplateErrors[] };
 
-	let { open = $bindable(), classId, pointId, title, students }: Props = $props();
+	let {
+		open = $bindable(),
+		classId,
+		pointId,
+		title,
+		students,
+		anonymized = false
+	}: Props = $props();
 
 	let tab = $state('students');
 	let errorsState = $state<ErrorsState>({ phase: 'idle' });
@@ -132,7 +141,7 @@
 										{#if entry.capped}
 											· séries : seules les réponses les plus récentes sont montrées{/if}
 									</p>
-									<QuestionErrorsPanel errors={entry.errors} />
+									<QuestionErrorsPanel errors={entry.errors} hideNames={anonymized} />
 								</section>
 							{/each}
 						</div>

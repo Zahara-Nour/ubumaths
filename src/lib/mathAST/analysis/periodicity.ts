@@ -18,7 +18,7 @@ import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { computeNumericValue } from '../eval/numeric-value';
 import { extractLinearForm } from './coefficient-utils';
 import { toLatex } from '../latex-generator';
-import { periodicExclusion, tanDomain, cotDomain, universalDomain } from '../domain/factory';
+import { periodicExclusionPoints, tanDomain, cotDomain, universalDomain } from '../domain/factory';
 
 // =============================================================================
 // Types
@@ -417,27 +417,33 @@ function scalePeriodicExclusion(
 		return exclusion;
 	}
 
-	// Scale both basePoint and period by dividing by coefficient
-	const scaledBasePoint = divide(exclusion.basePoint, coefficient, 'fraction');
-	const scaledPeriod = divide(exclusion.period, coefficient, 'fraction');
+	// Scale every point (bases, isolated) and the period by dividing by coefficient
+	const scale = (node: MathNode): MathNode => divide(node, coefficient, 'fraction');
+	const [first, ...others] = exclusion.basePoints;
 
-	return periodicExclusion(scaledBasePoint, scaledPeriod);
+	return periodicExclusionPoints(
+		[scale(first), ...others.map(scale)],
+		scale(exclusion.period),
+		exclusion.isolatedPoints.map(scale)
+	);
 }
 
 /**
  * Format a periodic exclusion for display.
  */
 function formatDiscontinuities(exclusion: PeriodicExclusion, variable: string): string {
-	const baseStr = formatPeriod(exclusion.basePoint);
 	const periodStr = formatPeriod(exclusion.period);
-
-	// Check if basePoint is 0
-	const isZeroBase = isNumber(exclusion.basePoint) && exclusion.basePoint.value === '0';
-
-	if (isZeroBase) {
-		return `${variable} = k \\cdot ${periodStr}, k \\in \\mathbb{Z}`;
-	}
-	return `${variable} = ${baseStr} + k \\cdot ${periodStr}, k \\in \\mathbb{Z}`;
+	// Une écriture par point de base, puis les points isolés (ADR 0047)
+	const families = exclusion.basePoints.map((basePoint) => {
+		// Check if basePoint is 0
+		const isZeroBase = isNumber(basePoint) && basePoint.value === '0';
+		if (isZeroBase) {
+			return `${variable} = k \\cdot ${periodStr}`;
+		}
+		return `${variable} = ${formatPeriod(basePoint)} + k \\cdot ${periodStr}`;
+	});
+	const isolated = exclusion.isolatedPoints.map((point) => `${variable} = ${formatPeriod(point)}`);
+	return `${[...families, ...isolated].join(' \\text{ ou } ')}, k \\in \\mathbb{Z}`;
 }
 
 // =============================================================================

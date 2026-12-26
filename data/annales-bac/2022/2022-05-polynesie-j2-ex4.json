@@ -1,0 +1,10 @@
+{
+	"title": "Distance de B au plan (AIG), par deux méthodes",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-563", "TSPE-352", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": null,
+	"notes": ["Aucun PDF officiel : comparé à la version typ et à l'image."]
+}

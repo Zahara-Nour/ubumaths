@@ -1,6 +1,6 @@
 /**
  * Identités remarquables sur un polynôme en une variable, coefficients compris
- * (ADR 0024, lot 2, stratégie 2 de `factoriser`).
+ * (ADR 0024, lot 2, stratégie 2 de `factored`).
  *
  * Les règles numériques de `pattern/rule-sets/algebraic-identities.ts` ne voient
  * le carré d'un nombre que s'il est écrit seul : `4x^2-25` et `9x^2-12x+4`
@@ -9,11 +9,11 @@
  * `4x² − 25 = (2x)² − 5²`. Les facteurs sortent dans l'ordre du noyau
  * (`factor/`, décision Q3) : `(2x − 5)(2x + 5)`, `(x − 2)(x + 2)`.
  *
- * Ces règles REMPLACENT, dans `factoriser` seulement, les quatre règles
+ * Ces règles REMPLACENT, dans `factored` seulement, les quatre règles
  * numériques de même nom : même nom, même phrase, un seul chemin par entrée.
  * Hors du domaine polynomial (`sin²x − 4`, plusieurs lettres, polynôme écrit
  * développable comme `(x+1)² − 1`), la règle d'origine s'applique telle quelle.
- * `auto` et `simplify` gardent les règles d'origine (ADR 0007).
+ * `cleanest` et `simplify` gardent les règles d'origine (ADR 0007).
  *
  * @module mathAST/pedagogical-simplify/pedagogical-rules/polynomial-identities
  */
@@ -289,7 +289,7 @@ export function identityNode(identity: PolynomialIdentity, variable: string): Ma
 }
 
 // =============================================================================
-// Règles de `factoriser`
+// Règles de `factored`
 // =============================================================================
 
 const RULE_KINDS: Readonly<Record<string, IdentityKind>> = {

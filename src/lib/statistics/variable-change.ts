@@ -1,8 +1,9 @@
 /**
  * Statistiques — changement de variable d'un nuage (manche 15, PR b)
  *
- * `z = ln(y)` (ou y², √y, 1/y) ajuste z = ax + b ; `t = ln(x)` (ou x², √x,
- * 1/x) ajuste y = at + b. La relation retrouvée entre x et y sert la courbe et
+ * `z = ln(y)` (ou log(y), y², √y, 1/y, 1/√y) ajuste z = ax + b ; `t = ln(x)`
+ * (ou log(x), x², √x, 1/x, 1/√x) ajuste y = at + b. `log` = logarithme
+ * décimal (outil 42, BO de Tle techno). La relation retrouvée entre x et y sert la courbe et
  * les prévisions, avec les coefficients EXACTS de l'ajustement, jamais les
  * arrondis affichés (décision de David). Calcul en décimal : ln et √ sont
  * irrationnels (Q172) ; affichage arrondi une fois.
@@ -19,7 +20,7 @@ import { readExactValue, toSafeNumber } from './bivariate';
 // =============================================================================
 
 /** La fonction appliquée à la variable changée */
-export type ChangeFunction = 'ln' | 'square' | 'sqrt' | 'inverse';
+export type ChangeFunction = 'ln' | 'log' | 'square' | 'sqrt' | 'inverse' | 'invsqrt';
 
 /** `z = ln(y)` : `{ variable: 'z', on: 'y', fn: 'ln' }` ; `t` change toujours x */
 export interface VariableChange {
@@ -60,9 +61,11 @@ const MAX_COMPUTED_VALUE = 1e15;
 const VARIABLE_CHANGES: { written: string; spellings: string[]; change: VariableChange }[] = (
 	[
 		['ln', (v: string) => [`ln(${v})`]],
+		['log', (v: string) => [`log(${v})`]],
 		['square', (v: string) => [`${v}²`, `${v}^2`]],
 		['sqrt', (v: string) => [`√${v}`, `√(${v})`, `sqrt(${v})`]],
-		['inverse', (v: string) => [`1/${v}`]]
+		['inverse', (v: string) => [`1/${v}`]],
+		['invsqrt', (v: string) => [`1/√${v}`, `1/√(${v})`, `1/sqrt(${v})`]]
 	] as const
 ).flatMap(([fn, spell]) =>
 	(
@@ -77,7 +80,7 @@ const VARIABLE_CHANGES: { written: string; spellings: string[]; change: Variable
 	}))
 );
 
-/** Les huit formes, pour les messages : les quatre en z, puis les quatre en t */
+/** Les douze formes, pour les messages : les six en z, puis les six en t */
 export const VARIABLE_CHANGE_LIST = [
 	...VARIABLE_CHANGES.filter((c) => c.change.variable === 'z'),
 	...VARIABLE_CHANGES.filter((c) => c.change.variable === 't')
@@ -89,13 +92,13 @@ export const VARIABLE_CHANGE_LIST = [
 // Fonctions
 // =============================================================================
 
-/** `z = ln(y)`, `t=x^2`, `Z = SQRT(y)` : un des huit changements de variable, ou null */
+/** `z = ln(y)`, `t=x^2`, `Z = SQRT(y)` : un des douze changements de variable, ou null */
 export function readVariableChange(text: string): VariableChange | null {
 	const compact = text.replace(/\s+/g, '').toLowerCase();
 	return VARIABLE_CHANGES.find((c) => c.spellings.includes(compact))?.change ?? null;
 }
 
-/** Écriture d'une fonction dans les messages : `ln(y)`, `y²`, `√y`, `1/y` */
+/** Écriture d'une fonction dans les messages : `ln(y)`, `log(y)`, `y²`, `√y`, `1/y`, `1/√y` */
 function changeName(change: VariableChange): string {
 	return VARIABLE_CHANGES.find(
 		(c) => c.change.fn === change.fn && c.change.on === change.on
@@ -122,7 +125,7 @@ export function changeDomainProblem(
 	const index = values.findIndex((v) => transformValue(change.fn, v) === null);
 	if (index === -1) return null;
 	const reason =
-		change.fn === 'ln'
+		change.fn === 'ln' || change.fn === 'log' || change.fn === 'invsqrt'
 			? 'n’est pas strictement positif'
 			: change.fn === 'sqrt'
 				? 'est négatif'
@@ -135,17 +138,21 @@ function computed(value: number): number | 'overflow' {
 	return Number.isFinite(value) && Math.abs(value) <= MAX_COMPUTED_VALUE ? value : 'overflow';
 }
 
-/** f(v), ou null hors du domaine (ln v ⩽ 0, √ d'un négatif, 1/0) */
+/** f(v), ou null hors du domaine (ln v, log v, 1/√v pour v ⩽ 0, √ d'un négatif, 1/0) */
 export function transformValue(fn: ChangeFunction, v: number): number | null {
 	switch (fn) {
 		case 'ln':
 			return v > 0 ? Math.log(v) : null;
+		case 'log':
+			return v > 0 ? Math.log10(v) : null;
 		case 'square':
 			return v * v;
 		case 'sqrt':
 			return v >= 0 ? Math.sqrt(v) : null;
 		case 'inverse':
 			return v === 0 ? null : 1 / v;
+		case 'invsqrt':
+			return v > 0 ? 1 / Math.sqrt(v) : null;
 	}
 }
 
@@ -157,12 +164,16 @@ function inverseValue(fn: ChangeFunction, w: number, sign: number): number | nul
 	switch (fn) {
 		case 'ln':
 			return Math.exp(w);
+		case 'log':
+			return 10 ** w;
 		case 'square':
 			return w >= 0 ? sign * Math.sqrt(w) : null;
 		case 'sqrt':
 			return w >= 0 ? w * w : null;
 		case 'inverse':
 			return w === 0 ? null : 1 / w;
+		case 'invsqrt':
+			return w > 0 ? 1 / (w * w) : null;
 	}
 }
 
@@ -253,9 +264,12 @@ export function relationX(
 	return x === null ? null : computed(x);
 }
 
-/** Abscisse où la relation n'est pas définie et part à l'infini, ou null. */
+/**
+ * Abscisse où la relation n'est pas définie et part à l'infini, ou null.
+ * 1/√ : la relation n'existe que d'un côté (x > 0, ax + b > 0).
+ */
 export function relationPole(change: VariableChange, fit: DecimalFit): number | null {
-	if (change.fn !== 'inverse') return null;
+	if (change.fn !== 'inverse' && change.fn !== 'invsqrt') return null;
 	if (change.on === 'x') return 0;
 	return fit.slope === 0 ? null : -fit.intercept / fit.slope;
 }

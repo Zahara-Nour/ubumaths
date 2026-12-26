@@ -1,6 +1,6 @@
-# 0022 — Le dictionnaire vit en base, l'admin le modifie
+# 0022 — Le dictionnaire vit en base, le prof le modifie (l'admin jusqu'au 2026-12-05)
 
-- **Statut** : acceptée
+- **Statut** : acceptée — **amendée le 2026-12-05** (écart D43) : le prof modifie, plus l'admin
 - **Date** : 2026-10-10 · **Décidée par** : David
 
 ## Contexte
@@ -42,3 +42,19 @@ ajouter des définitions lui-même. Il l'avait prévu « pour plus tard » le 20
   repérage des mots cliquables doit garder son coût (index par niveau, ~19 ms une fois).
 - Migration additive (tables, policies) : `db:migrate` au merge ; la suppression du fichier suit la
   mise en prod du code qui lit la base.
+
+## Amendement du 2026-12-05 — le dictionnaire passe au prof (écart D43)
+
+Décision de David (« je valide », 2026-12-05) : le dictionnaire est du **contenu pédagogique**, et le
+contenu pédagogique s'écrit dans l'espace prof.
+
+- **Accès** : le prof ajoute, modifie, masque, réaffiche, lit les entrées masquées et l'historique,
+  **sans élévation**, avec son propre compte. L'admin perd ces accès (élévation comprise). Élèves et
+  visiteurs : inchangés (lecture des entrées visibles).
+- **Page** : onglet « Dictionnaire » de « Mes contenus » (`/dashboard/teacher/contenu/dictionnaire`) ;
+  API `/api/teacher/dictionnaire`. La page d'admin est retirée.
+- **Base** : policies et garde du trigger d'historique passent de `is_admin()` à `is_teacher()`
+  (migration `20261205155549_dictionnaire_au_prof`), sur le modèle des constructions
+  (`20261024120100`). Mesuré en prod le jour même : aucune entrée ni version écrite par un compte
+  (toutes par des migrations), aucune entrée masquée — personne ne perd rien qu'il utilisait.
+- Les cartes VIP restent à l'admin (décision du 2026-11-24).

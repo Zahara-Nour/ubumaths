@@ -1,0 +1,461 @@
+{
+	"id": "0c5f6039-2a38-4418-b08b-3c890a784f90",
+	"title": "Partage proportionnel",
+	"description": "Partager une quantité en parts proportionnelles : 80 € dans le ratio 5 : 11 ; 90 € dans le ratio 4 : 3 : 2 ; un gain partagé proportionnellement aux mises",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/2;d}}",
+							"message": "Le partage n'est pas égal : dans le ratio ${{a}} : {{b}}$, Inès reçoit ${{a}}$ parts sur ${{a}} + {{b}}$.",
+							"label": "Partage égal"
+						},
+						{
+							"answer": "\\frac{{{eval:N*a}}}{{{b}}}",
+							"message": "Le ratio ${{a}} : {{b}}$ ne veut pas dire « les $\\dfrac{{{a}}}{{{b}}}$ du total » : il y a ${{a}} + {{b}}$ parts en tout.",
+							"label": "Ratio lu comme une fraction du total"
+						},
+						{
+							"answer": "{{eval:b*u}}",
+							"message": "C'est la part de **Tom**, qui reçoit ${{b}}$ parts. Inès en reçoit ${{a}}$.",
+							"label": "Part de Tom"
+						}
+					]
+				}
+			],
+			"statement": "Inès et Tom se partagent ${{N}}~\\unit{€}$ dans le ratio ${{a}} : {{b}}$.\n\nQuelle est la part d'Inès ?\n\n$$?~\\text{€}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..11"
+				},
+				{
+					"name": "b",
+					"expression": "2..11"
+				},
+				{
+					"name": "u",
+					"expression": "2..20"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(a+b)*u"
+				}
+			],
+			"conditions": ["a!=b", "gcd(a,b)==1"],
+			"correction": {
+				"steps": [
+					"**Partage proportionnel.** Partager dans le ratio $a : b$, c'est faire $a + b$ parts égales : le premier en reçoit $a$, le second $b$.",
+					"Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts. Une part vaut ${{N}} \\div {{eval:a+b}} = {{u}}~\\unit{€}$.",
+					"Inès reçoit ${{a}}$ parts : $${{a}} \\times {{u}} = \\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{€}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(3*n-a-b-c)*(3*(b*(1-k)*(2-k)/2+c*k*(2-k)+a*k*(k-1)/2)-a-b-c)!=0&&mod(N,3)==0|{{eval:N/3;d}}|{{N}}}}",
+							"message": "{{if:(3*n-a-b-c)*(3*(b*(1-k)*(2-k)/2+c*k*(2-k)+a*k*(k-1)/2)-a-b-c)!=0&&mod(N,3)==0|Le partage n'est pas égal : chacun reçoit son nombre de parts du ratio.|C'est la somme à partager : la part cherchée n'en est qu'une partie, ${{n}}$ parts sur ${{a}} + {{b}} + {{c}}$.}}",
+							"label": "Partage égal"
+						},
+						{
+							"answer": "{{eval:(b*(1-k)*(2-k)/2+c*k*(2-k)+a*k*(k-1)/2)*u}}",
+							"message": "C'est la part d'une autre personne : lis bien l'ordre du ratio.",
+							"label": "Part d'une autre personne"
+						},
+						{
+							"answer": "{{if:(n*n-a-b-c)*(n*(b*(1-k)*(2-k)/2+c*k*(2-k)+a*k*(k-1)/2)-a-b-c)*(n-3)!=0|\\frac{{{N}}}{{{n}}}|{{N}}}}",
+							"message": "{{if:(n*n-a-b-c)*(n*(b*(1-k)*(2-k)/2+c*k*(2-k)+a*k*(k-1)/2)-a-b-c)*(n-3)!=0|On ne divise pas le total par le nombre de parts de la personne : on le divise par le nombre **total** de parts, ${{a}} + {{b}} + {{c}}$.|C'est la somme à partager : la part cherchée n'en est qu'une partie, ${{n}}$ parts sur ${{a}} + {{b}} + {{c}}$.}}",
+							"label": "Total divisé par ses parts"
+						}
+					]
+				}
+			],
+			"statement": "Ali, Béa et Chloé se partagent ${{N}}~\\unit{€}$ dans le ratio ${{a}} : {{b}} : {{c}}$ (dans cet ordre).\n\nQuelle est la part de {{if:k==0|Ali|{{if:k==1|Béa|Chloé}}}} ?\n\n$$?~\\text{€}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "2..15"
+				},
+				{
+					"name": "N",
+					"expression": "eval:(a+b+c)*u"
+				},
+				{
+					"name": "n",
+					"expression": "eval:a*(1-k)*(2-k)/2+b*k*(2-k)+c*k*(k-1)/2"
+				}
+			],
+			"conditions": ["a!=b", "b!=c", "a!=c"],
+			"correction": {
+				"steps": [
+					"**Partage proportionnel.** Partager dans le ratio $a : b$, c'est faire $a + b$ parts égales : le premier en reçoit $a$, le second $b$.",
+					"Il y a ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$ parts. Une part vaut ${{N}} \\div {{eval:a+b+c}} = {{u}}~\\unit{€}$.",
+					"{{if:k==0|Ali|{{if:k==1|Béa|Chloé}}}} reçoit ${{n}}$ parts : $${{n}} \\times {{u}} = \\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{€}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:G/2;d}}",
+							"message": "Le partage n'est pas égal : il suit les mises, ${{m}}$ € et ${{p}}$ €.",
+							"label": "Partage égal"
+						},
+						{
+							"answer": "{{if:(G-2*m)*(m-b*u)!=0|{{m}}|{{G}}}}",
+							"message": "{{if:(G-2*m)*(m-b*u)!=0|C'est la mise de Lina : on cherche sa part du gain.|C'est le gain entier : Lina n'en reçoit qu'une partie, selon sa mise.}}",
+							"label": "Mise recopiée"
+						},
+						{
+							"answer": "{{eval:b*u}}",
+							"message": "C'est la part de **Noé**, qui a misé ${{p}}$ €.",
+							"label": "Part de Noé"
+						}
+					]
+				}
+			],
+			"statement": "Lina a versé ${{m}}~\\unit{€}$ et Noé ${{p}}~\\unit{€}$ pour acheter un billet de tombola. Ils gagnent ${{G}}~\\unit{€}$ et se partagent le gain proportionnellement à leurs mises.\n\nQuelle est la part de Lina ?\n\n$$?~\\text{€}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "11..40"
+				},
+				{
+					"name": "m",
+					"expression": "eval:10*a"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*b"
+				},
+				{
+					"name": "G",
+					"expression": "eval:(a+b)*u"
+				}
+			],
+			"conditions": ["a!=b", "gcd(a,b)==1"],
+			"correction": {
+				"steps": [
+					"**Partage proportionnel.** Les parts sont proportionnelles aux mises ${{m}}$ et ${{p}}$, c'est-à-dire au ratio ${{a}} : {{b}}$.",
+					"Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts. Une part vaut ${{G}} \\div {{eval:a+b}} = {{u}}~\\unit{€}$.",
+					"Lina reçoit ${{a}}$ parts : $${{a}} \\times {{u}} = \\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{€}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"description": "80 € dans le ratio 5 : 11 : 25 €",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"description": "Erreur : partage égal 40",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"description": "Erreur : 80 ÷ 5 = 16",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "90",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"k": "1",
+				"n": "3",
+				"u": "10"
+			},
+			"description": "90 € dans le ratio 4 : 3 : 2, Béa : 30 €",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "90",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"k": "2",
+				"n": "2",
+				"u": "10"
+			},
+			"description": "Erreur : la part de Béa (30) pour Chloé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "90",
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"k": "2",
+				"n": "2",
+				"u": "10"
+			},
+			"description": "90 € dans le ratio 4 : 3 : 2, Chloé : 20 €",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"G": "120",
+				"a": "3",
+				"b": "5",
+				"m": "30",
+				"p": "50",
+				"u": "15"
+			},
+			"description": "Mises 30 € et 50 €, gain 120 € : Lina 45 €",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"G": "120",
+				"a": "3",
+				"b": "5",
+				"m": "30",
+				"p": "50",
+				"u": "15"
+			},
+			"description": "Erreur : partage égal 60",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0, partage égal",
+			"variationIndex": 0,
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le partage n'est pas égal : dans le ratio $5 : 11$, Inès reçoit $5$ parts sur $5 + 11$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, ratio lu comme une fraction du total",
+			"variationIndex": 0,
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"answers": ["\\frac{400}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le ratio $5 : 11$ ne veut pas dire « les $\\dfrac{5}{11}$ du total » : il y a $5 + 11$ parts en tout."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, part de Tom",
+			"variationIndex": 0,
+			"variables": {
+				"N": "80",
+				"a": "5",
+				"b": "11",
+				"u": "5"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part de **Tom**, qui reçoit $11$ parts. Inès en reçoit $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, partage égal",
+			"variationIndex": 1,
+			"variables": {
+				"N": "66",
+				"a": "6",
+				"b": "3",
+				"c": "2",
+				"k": "0",
+				"n": "6",
+				"u": "6"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le partage n'est pas égal : chacun reçoit son nombre de parts du ratio."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, part d'une autre personne",
+			"variationIndex": 1,
+			"variables": {
+				"N": "66",
+				"a": "6",
+				"b": "3",
+				"c": "2",
+				"k": "0",
+				"n": "6",
+				"u": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part d'une autre personne : lis bien l'ordre du ratio."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, total divisé par ses parts",
+			"variationIndex": 1,
+			"variables": {
+				"N": "66",
+				"a": "6",
+				"b": "3",
+				"c": "2",
+				"k": "0",
+				"n": "6",
+				"u": "6"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise pas le total par le nombre de parts de la personne : on le divise par le nombre **total** de parts, $6 + 3 + 2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, partage égal",
+			"variationIndex": 2,
+			"variables": {
+				"G": "120",
+				"a": "3",
+				"b": "5",
+				"m": "30",
+				"p": "50",
+				"u": "15"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le partage n'est pas égal : il suit les mises, $30$ € et $50$ €."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, mise recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"G": "120",
+				"a": "3",
+				"b": "5",
+				"m": "30",
+				"p": "50",
+				"u": "15"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la mise de Lina : on cherche sa part du gain."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, part de Noé",
+			"variationIndex": 2,
+			"variables": {
+				"G": "120",
+				"a": "3",
+				"b": "5",
+				"m": "30",
+				"p": "50",
+				"u": "15"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part de **Noé**, qui a misé $50$ €."
+			}
+		}
+	]
+}

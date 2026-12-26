@@ -52,7 +52,7 @@ import { classifyWithSign, type SignedLimitValue } from '../limits/sign-tracking
 import { substitute } from '../eval/substitute';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { isInfinity, isFunction } from '../guards';
-import { findNodes } from '../transforms';
+import { findNodes, getChildren } from '../transforms';
 import { shouldIncludeStep } from '../common/verbosity';
 import { formatNumber } from '../common/format';
 import { ZERO_TOLERANCE } from '../common/constants';
@@ -160,7 +160,12 @@ export function analyzeContinuity(
 		'detailed'
 	);
 
-	const { candidates, unresolved } = collectDiscontinuityCandidates(expr, variable, domain, opts);
+	const { candidates, unresolved, excludedIsolated } = collectDiscontinuityCandidates(
+		expr,
+		variable,
+		domain,
+		opts
+	);
 
 	// Step 3: Analyze each candidate
 	const discontinuities: Discontinuity[] = [];
@@ -190,7 +195,8 @@ export function analyzeContinuity(
 	// Step 4: Determine if continuous on domain
 	// ⚠️ Des sauts de sign(u) peuvent manquer quand u = 0 n'est pas résolue :
 	// la continuité n'est alors pas établie.
-	const isContinuousOnDomain = !unresolved && checkContinuousOnDomain(discontinuities, domain);
+	const isContinuousOnDomain =
+		!unresolved && checkContinuousOnDomain(discontinuities, domain, excludedIsolated);
 
 	// Add summary step
 	if (opts.verbosity !== 'result') {
@@ -247,10 +253,15 @@ function collectDiscontinuityCandidates(
 	variable: string,
 	domain?: Domain,
 	options: ContinuityOptions = {}
-): { readonly candidates: DiscontinuityCandidate[]; readonly unresolved: boolean } {
+): {
+	readonly candidates: DiscontinuityCandidate[];
+	readonly unresolved: boolean;
+	readonly excludedIsolated: ReadonlySet<string>;
+} {
 	const opts: Required<ContinuityOptions> = { ...DEFAULT_OPTIONS, ...options };
 	const candidates: DiscontinuityCandidate[] = [];
 	const seenPoints = new Set<string>();
+	const excludedIsolated = new Set<string>();
 
 	// Get domain if not provided
 	const actualDomain = domain ?? computeDomain(expr, variable).domain;
@@ -311,6 +322,23 @@ function collectDiscontinuityCandidates(
 				candidates.push(pc);
 			}
 		}
+
+		// 2a. Le type `Domain` ne sait pas écrire « famille + points » : intersect
+		// garde la famille seule, et le 3 de tan(x) + 1/(x − 3) disparaît (L60).
+		// On relit donc les points exclus des sous-expressions sans fonction
+		// périodique.
+		// Ces points sont hors du domaine réel, même si la famille « contient » :
+		// un point effaçable n'y casse pas la continuité. Un point de la famille
+		// (1/(x − π/2) à côté de tan) y est déjà, sous une autre écriture.
+		// Les points isolés du domaine lui-même (ADR 0047) passent par le même chemin
+		const isolated = [...periodic.isolatedPoints, ...isolatedPointsBesidePeriodic(expr, variable)];
+		for (const point of isolated) {
+			const key = getPointKey(point);
+			if (seenPoints.has(key) || onPeriodicFamily(periodic, point)) continue;
+			seenPoints.add(key);
+			excludedIsolated.add(key);
+			candidates.push({ point, source: detectSourceFromExpression(expr, point, variable) });
+		}
 	}
 
 	// 2b. Fallback: detect periodic functions when domain didn't capture them
@@ -334,7 +362,7 @@ function collectDiscontinuityCandidates(
 		}
 	}
 
-	return { candidates, unresolved: piecewise.unresolved };
+	return { candidates, unresolved: piecewise.unresolved, excludedIsolated };
 }
 
 /**
@@ -631,32 +659,43 @@ function analyzeKnownJumpDiscontinuity(
 }
 
 /**
- * Enumerate periodic discontinuity points within a standard interval.
+ * Enumerate periodic discontinuity points within a standard interval,
+ * famille par famille (une par point de base, ADR 0047).
  */
 function enumeratePeriodicPoints(
 	periodic: PeriodicExclusion,
 	opts: Required<ContinuityOptions>
 ): DiscontinuityCandidate[] {
 	const candidates: DiscontinuityCandidate[] = [];
+	for (const basePoint of periodic.basePoints) {
+		candidates.push(...enumerateFamilyPoints(basePoint, periodic.period, opts));
+	}
+	return candidates;
+}
+
+/** Les points `basePoint + k·period` de l'intervalle standard. */
+function enumerateFamilyPoints(
+	basePoint: MathNode,
+	period: MathNode,
+	opts: Required<ContinuityOptions>
+): DiscontinuityCandidate[] {
+	const candidates: DiscontinuityCandidate[] = [];
 
 	// Try to evaluate base point and period numerically
-	const baseValue = computeNumericValue(periodic.basePoint);
-	const periodValue = computeNumericValue(periodic.period);
+	const baseValue = computeNumericValue(basePoint);
+	const periodValue = computeNumericValue(period);
 
 	if (baseValue === null || periodValue === null || periodValue <= 0) {
 		// Can't enumerate, just return the base point
+		const source = detectSourceFromPeriodicFamily(basePoint, period);
 		return [
 			{
-				point: periodic.basePoint,
-				source: detectSourceFromPeriodicExclusion(periodic),
+				point: basePoint,
+				source,
 				periodic: {
-					basePoint: periodic.basePoint,
-					period: periodic.period,
-					description: describePeriodicPattern(
-						periodic.basePoint,
-						periodic.period,
-						detectSourceFromPeriodicExclusion(periodic)
-					)
+					basePoint,
+					period,
+					description: describePeriodicPattern(basePoint, period, source)
 				}
 			}
 		];
@@ -674,14 +713,14 @@ function enumeratePeriodicPoints(
 		if (pointValue > max) break;
 
 		if (pointValue >= min) {
-			const source = detectSourceFromPeriodicExclusion(periodic);
+			const source = detectSourceFromPeriodicFamily(basePoint, period);
 			candidates.push({
 				point: { type: 'number', value: formatNumber(pointValue) },
 				source,
 				periodic: {
-					basePoint: periodic.basePoint,
-					period: periodic.period,
-					description: describePeriodicPattern(periodic.basePoint, periodic.period, source)
+					basePoint,
+					period,
+					description: describePeriodicPattern(basePoint, period, source)
 				}
 			});
 			count++;
@@ -689,7 +728,6 @@ function enumeratePeriodicPoints(
 
 		k++;
 	}
-
 	return candidates;
 }
 
@@ -815,6 +853,42 @@ function findPeriodicFunctionDiscontinuities(
 	return candidates;
 }
 
+/** Le point est-il un membre base + k·période d'une des familles (points isolés exclus) ? */
+function onPeriodicFamily(periodic: PeriodicExclusion, point: MathNode): boolean {
+	const value = computeNumericValue(point);
+	const period = computeNumericValue(periodic.period);
+	if (value === null || period === null || period === 0) return false;
+	return periodic.basePoints.some((basePoint) => {
+		const base = computeNumericValue(basePoint);
+		if (base === null) return false;
+		const k = (value - base) / period;
+		return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
+	});
+}
+
+/**
+ * Les points exclus des plus grandes sous-expressions qui ne contiennent
+ * aucune fonction périodique (1/(x − 3) dans tan(x) + 1/(x − 3)). Appelé
+ * seulement quand le domaine est une exclusion périodique : il couvre alors
+ * tout ℝ hors de la famille, et ses points isolés ont été perdus.
+ */
+function isolatedPointsBesidePeriodic(expr: MathNode, variable: string): MathNode[] {
+	const points: MathNode[] = [];
+	const visit = (node: MathNode): void => {
+		const hasPeriodic =
+			findNodes(node, (n) => isFunction(n) && isPeriodicTrigFunction(n.name)).length > 0;
+		if (hasPeriodic) {
+			for (const child of getChildren(node)) visit(child);
+			return;
+		}
+		const { domain } = computeDomain(node, variable);
+		if (domain.kind !== 'interval_set') return;
+		for (const ep of domain.excludedPoints) points.push(ep.value);
+	};
+	visit(expr);
+	return points;
+}
+
 /**
  * Find zeros of an argument expression.
  *
@@ -915,15 +989,18 @@ function normalizeSolutionToNumber(node: MathNode): MathNode {
  */
 function checkContinuousOnDomain(
 	discontinuities: readonly Discontinuity[],
-	domain: Domain
+	domain: Domain,
+	excludedIsolated: ReadonlySet<string> = new Set()
 ): boolean {
 	if (isEmpty(domain)) {
 		return true; // Vacuously continuous on empty domain
 	}
 
 	for (const disc of discontinuities) {
-		// Check if the discontinuity point is IN the domain
-		const pointInDomain = containsNode(domain, disc.point);
+		// Check if the discontinuity point is IN the domain (les points isolés
+		// lus à côté d'une famille périodique en sont exclus, cf. étape 2a)
+		const pointInDomain =
+			!excludedIsolated.has(getPointKey(disc.point)) && containsNode(domain, disc.point);
 
 		if (pointInDomain) {
 			// Discontinuity is inside the domain - function is not continuous on its domain
@@ -997,12 +1074,15 @@ function detectSourceFromExpression(
 }
 
 /**
- * Detect source from periodic exclusion pattern.
+ * Detect source from one periodic family (base point and period).
  */
-function detectSourceFromPeriodicExclusion(periodic: PeriodicExclusion): DiscontinuitySource {
+function detectSourceFromPeriodicFamily(
+	basePoint: MathNode,
+	period: MathNode
+): DiscontinuitySource {
 	// Heuristic based on base point and period
-	const baseValue = computeNumericValue(periodic.basePoint);
-	const periodValue = computeNumericValue(periodic.period);
+	const baseValue = computeNumericValue(basePoint);
+	const periodValue = computeNumericValue(period);
 
 	if (periodValue !== null && Math.abs(periodValue - Math.PI) < 0.01) {
 		// Period is π

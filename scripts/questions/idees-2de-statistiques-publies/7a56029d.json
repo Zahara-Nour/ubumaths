@@ -1,0 +1,729 @@
+{
+	"id": "7a56029d-3c3b-4dcd-a7fc-c94912d9d80f",
+	"title": "Lire un polygone des fréquences cumulées",
+	"description": "Fréquence cumulée lue à une borne de classe ; médiane lue à 50 %",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{fc}}"
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) de $100$ appels téléphoniques. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nQuel pourcentage des appels ont duré moins de ${{eval:(x0)+(c)*(h)}}$ minutes ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30|40"
+				},
+				{
+					"name": "h",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "a1",
+					"expression": "1..4"
+				},
+				{
+					"name": "a3",
+					"expression": "1..3"
+				},
+				{
+					"name": "a4",
+					"expression": "1..3"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:10*(a1)"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:50-(n1)"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:10*(a3)"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:10*(a4)"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:50-(n3)-(n4)"
+				},
+				{
+					"name": "c",
+					"expression": "1|3|4"
+				},
+				{
+					"name": "fc",
+					"expression": "eval:(n1)*min(1,max(0,(c)-0))+(n2)*min(1,max(0,(c)-1))+(n3)*min(1,max(0,(c)-2))+(n4)*min(1,max(0,(c)-3))+(n5)*min(1,max(0,(c)-4))"
+				}
+			],
+			"conditions": ["n5 >= 10"],
+			"correction": {
+				"steps": [
+					"Le polygone passe, à la borne droite de chaque classe, par la fréquence cumulée : la part des valeurs **inférieures** à cette borne.",
+					"À l'abscisse ${{eval:(x0)+(c)*(h)}}$, on lit $\\textcolor{{{color:primary.0}}}{{{fc}}\\,\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(x0)+2*(h)}}"
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) de $100$ appels téléphoniques. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLis une valeur de la médiane de la durée des appels.\n\nMédiane : $?$ minutes",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30|40"
+				},
+				{
+					"name": "h",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "a1",
+					"expression": "1..4"
+				},
+				{
+					"name": "a3",
+					"expression": "1..3"
+				},
+				{
+					"name": "a4",
+					"expression": "1..3"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:10*(a1)"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:50-(n1)"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:10*(a3)"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:10*(a4)"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:50-(n3)-(n4)"
+				}
+			],
+			"conditions": ["n5 >= 10"],
+			"correction": {
+				"steps": [
+					"La médiane est l'abscisse du point du polygone d'ordonnée $50\\,\\%$.",
+					"```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\nlecture: médiane\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```",
+					"On lit $\\textcolor{{{color:primary.0}}}{{{eval:(x0)+2*(h)}}}$ minutes."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{X}}",
+					"expectedErrors": [
+						{
+							"answer": "{{ME}}",
+							"message": "Tu as lu la médiane, à $50\\,\\%$. Le quartile demandé se lit à {{if:g==0|$25\\,\\%$|$75\\,\\%$}}.",
+							"label": "Médiane lue à 50 % au lieu du quartile"
+						},
+						{
+							"answer": "{{Y}}",
+							"message": "Tu as lu l'autre quartile : {{if:g==0|$Q_1$ se lit à $25\\,\\%$|$Q_3$ se lit à $75\\,\\%$}}.",
+							"label": "L'autre quartile"
+						},
+						{
+							"answer": "{{P}}",
+							"message": "Tu as donné une fréquence cumulée. Le quartile est une durée : lis-le sur l'axe horizontal.",
+							"label": "La fréquence cumulée (25 ou 75) au lieu de la durée"
+						}
+					]
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) de $100$ appels téléphoniques. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLis le {{if:g==0|premier quartile $Q_1$|troisième quartile $Q_3$}} de la durée des appels.\n\n{{if:g==0|$Q_1$|$Q_3$}} : $?$ minutes",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30|40"
+				},
+				{
+					"name": "h",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "3..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "b2",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "F1",
+					"expression": "{{if:q==1|25|{{eval:5*a}}}}"
+				},
+				{
+					"name": "F2",
+					"expression": "{{if:q==2|25|{{eval:25+5*b}}}}"
+				},
+				{
+					"name": "F3",
+					"expression": "{{if:r==3|75|{{if:q==1|{{eval:25+5*b+5*b2}}|{{eval:25+5*b}}}}}}"
+				},
+				{
+					"name": "F4",
+					"expression": "{{if:r==4|75|{{eval:75+5*c}}}}"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:F1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:F2-F1"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:F3-F2"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:F4-F3"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:100-F4"
+				},
+				{
+					"name": "Q1",
+					"expression": "eval:(x0)+(q)*(h)"
+				},
+				{
+					"name": "Q3",
+					"expression": "eval:(x0)+(r)*(h)"
+				},
+				{
+					"name": "ME",
+					"expression": "eval:(x0)+(q+1)*(h)"
+				},
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "X",
+					"expression": "eval:(1-g)*(Q1)+(g)*(Q3)"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:(g)*(Q1)+(1-g)*(Q3)"
+				},
+				{
+					"name": "P",
+					"expression": "eval:25+50*g"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:g==0|$Q_1$|$Q_3$}} est l'abscisse du point du polygone d'ordonnée {{if:g==0|$25\\,\\%$|$75\\,\\%$}} : au moins {{if:g==0|un quart|trois quarts}} des appels ont duré moins longtemps.",
+					"```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\nlecture: quartiles\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```",
+					"On lit $\\textcolor{{{color:primary.0}}}{{{X}}}$ minutes."
+				]
+			},
+			"hint": "Pars de {{if:g==0|$25\\,\\%$|$75\\,\\%$}} sur l'axe vertical, va jusqu'au polygone, puis descends lire la durée sur l'axe horizontal."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{E}}",
+					"expectedErrors": [
+						{
+							"answer": "{{Q3}}",
+							"message": "Tu as donné $Q_3$. L'écart interquartile est la différence $Q_3 - Q_1$.",
+							"label": "$Q_3$ seul"
+						},
+						{
+							"answer": "{{S}}",
+							"message": "Tu as additionné $Q_1$ et $Q_3$. L'écart interquartile est leur différence $Q_3 - Q_1$.",
+							"label": "Somme des quartiles"
+						},
+						{
+							"answer": "50",
+							"message": "Tu as donné l'écart des fréquences cumulées ($75 - 25$). L'écart interquartile est une durée : la différence des deux quartiles, lus sur l'axe horizontal.",
+							"label": "Écart des fréquences (50) au lieu des durées"
+						}
+					]
+				}
+			],
+			"statement": "On a relevé la durée (en minutes) de $100$ appels téléphoniques. Voici le polygone des fréquences cumulées croissantes.\n\n```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```\n\nLis le premier quartile $Q_1$ et le troisième quartile $Q_3$ de la durée des appels, puis donne l'écart interquartile.\n\nÉcart interquartile : $?$ minutes",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20|30|40"
+				},
+				{
+					"name": "h",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "3..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "b2",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "F1",
+					"expression": "{{if:q==1|25|{{eval:5*a}}}}"
+				},
+				{
+					"name": "F2",
+					"expression": "{{if:q==2|25|{{eval:25+5*b}}}}"
+				},
+				{
+					"name": "F3",
+					"expression": "{{if:r==3|75|{{if:q==1|{{eval:25+5*b+5*b2}}|{{eval:25+5*b}}}}}}"
+				},
+				{
+					"name": "F4",
+					"expression": "{{if:r==4|75|{{eval:75+5*c}}}}"
+				},
+				{
+					"name": "n1",
+					"expression": "eval:F1"
+				},
+				{
+					"name": "n2",
+					"expression": "eval:F2-F1"
+				},
+				{
+					"name": "n3",
+					"expression": "eval:F3-F2"
+				},
+				{
+					"name": "n4",
+					"expression": "eval:F4-F3"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:100-F4"
+				},
+				{
+					"name": "Q1",
+					"expression": "eval:(x0)+(q)*(h)"
+				},
+				{
+					"name": "Q3",
+					"expression": "eval:(x0)+(r)*(h)"
+				},
+				{
+					"name": "ME",
+					"expression": "eval:(x0)+(q+1)*(h)"
+				},
+				{
+					"name": "E",
+					"expression": "eval:(Q3)-(Q1)"
+				},
+				{
+					"name": "S",
+					"expression": "eval:(Q3)+(Q1)"
+				}
+			],
+			"conditions": ["E != 50"],
+			"correction": {
+				"steps": [
+					"$Q_1$ se lit à $25\\,\\%$ et $Q_3$ à $75\\,\\%$ :",
+					"```frequences-cumulees\naxes: Durée (min) ; Fréquence cumulée\nlecture: quartiles\n[{{eval:(x0)+0*(h)}} ; {{eval:(x0)+1*(h)}}[ = {{n1}}\n[{{eval:(x0)+1*(h)}} ; {{eval:(x0)+2*(h)}}[ = {{n2}}\n[{{eval:(x0)+2*(h)}} ; {{eval:(x0)+3*(h)}}[ = {{n3}}\n[{{eval:(x0)+3*(h)}} ; {{eval:(x0)+4*(h)}}[ = {{n4}}\n[{{eval:(x0)+4*(h)}} ; {{eval:(x0)+5*(h)}}[ = {{n5}}\ndescription: Polygone des fréquences cumulées croissantes de cinq classes.\n```",
+					"$Q_1 = {{Q1}}$ et $Q_3 = {{Q3}}$, donc l'écart interquartile vaut $Q_3 - Q_1 = {{Q3}} - {{Q1}} = \\textcolor{{{color:primary.0}}}{{{E}}}$ minutes."
+				]
+			},
+			"hint": "Lis $Q_1$ à $25\\,\\%$ et $Q_3$ à $75\\,\\%$ sur l'axe vertical, puis fais la différence des deux durées."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "3",
+				"h": "5",
+				"a1": "2",
+				"a3": "2",
+				"a4": "2",
+				"fc": "70",
+				"n1": "20",
+				"n2": "30",
+				"n3": "20",
+				"n4": "20",
+				"n5": "10",
+				"x0": "0"
+			},
+			"description": "Moins de 15 min : 70 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "3",
+				"h": "5",
+				"a1": "2",
+				"a3": "2",
+				"a4": "2",
+				"fc": "70",
+				"n1": "20",
+				"n2": "30",
+				"n3": "20",
+				"n4": "20",
+				"n5": "10",
+				"x0": "0"
+			},
+			"description": "Erreur : effectif de la classe (20)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "5",
+				"a1": "2",
+				"a3": "2",
+				"a4": "2",
+				"n1": "20",
+				"n2": "30",
+				"n3": "20",
+				"n4": "20",
+				"n5": "10",
+				"x0": "0"
+			},
+			"description": "Médiane : 10",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "5",
+				"a1": "2",
+				"a3": "2",
+				"a4": "2",
+				"n1": "20",
+				"n2": "30",
+				"n3": "20",
+				"n4": "20",
+				"n5": "10",
+				"x0": "0"
+			},
+			"description": "Erreur : 50 (l'ordonnée)",
+			"variationIndex": 1
+		},
+		{
+			"description": "(1, 3), h = 10, Q1 : 20",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2",
+				"g": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur : la médiane (30)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2",
+				"g": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la médiane, à $50\\,\\%$. Le quartile demandé se lit à $25\\,\\%$."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Erreur : Q3 (40) au lieu de Q1",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2",
+				"g": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'autre quartile : $Q_1$ se lit à $25\\,\\%$."
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "Erreur : 25 (la fréquence)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2",
+				"g": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une fréquence cumulée. Le quartile est une durée : lis-le sur l'axe horizontal."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "(2, 4), h = 5, Q3 : 20",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"q": "2",
+				"r": "4",
+				"a": "2",
+				"b": "4",
+				"b2": "1",
+				"c": "1",
+				"g": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur : 75 (la fréquence)",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"q": "2",
+				"r": "4",
+				"a": "2",
+				"b": "4",
+				"b2": "1",
+				"c": "1",
+				"g": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une fréquence cumulée. Le quartile est une durée : lis-le sur l'axe horizontal."
+			},
+			"answers": ["75"]
+		},
+		{
+			"description": "Erreur : Q1 (10) au lieu de Q3",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"q": "2",
+				"r": "4",
+				"a": "2",
+				"b": "4",
+				"b2": "1",
+				"c": "1",
+				"g": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'autre quartile : $Q_3$ se lit à $75\\,\\%$."
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "(1, 3), h = 10 : 40 − 20 = 20",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Erreur : Q3 seul (40)",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $Q_3$. L'écart interquartile est la différence $Q_3 - Q_1$."
+			},
+			"answers": ["40"]
+		},
+		{
+			"description": "Erreur : Q1 + Q3 (60)",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $Q_1$ et $Q_3$. L'écart interquartile est leur différence $Q_3 - Q_1$."
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Erreur : 75 − 25 = 50",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"q": "1",
+				"r": "3",
+				"a": "1",
+				"b": "3",
+				"b2": "1",
+				"c": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des fréquences cumulées ($75 - 25$). L'écart interquartile est une durée : la différence des deux quartiles, lus sur l'axe horizontal."
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "(2, 4), h = 5 : 20 − 10 = 10",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "0",
+				"h": "5",
+				"q": "2",
+				"r": "4",
+				"a": "2",
+				"b": "4",
+				"b2": "1",
+				"c": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "(1, 4), h = 20, x0 = 40 : 120 − 60 = 60",
+			"variationIndex": 3,
+			"variables": {
+				"x0": "40",
+				"h": "20",
+				"q": "1",
+				"r": "4",
+				"a": "1",
+				"b": "2",
+				"b2": "3",
+				"c": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60"]
+		}
+	]
+}

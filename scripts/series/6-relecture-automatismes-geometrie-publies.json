@@ -1,0 +1,20 @@
+{
+	"id": "9d2f1090-3582-4b7b-9848-f4920444cdbf",
+	"title": "Relecture — automatismes, géométrie (6e), 2 modèles publiés complétés",
+	"grade": "6",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 6e auxquels le chantier automatismes-lycee-geometrie a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Calculer le périmètre d'un disque",
+			"templateId": "cfb4c692-04d8-4cd9-9849-3b5cb94628e5",
+			"quantity": 1,
+			"delay": 30
+		},
+		{
+			"modele": "Calcul de l'aire d'un rectangle.",
+			"templateId": "fdd849f5-56b8-4da5-82d8-37f819e3ceaf",
+			"quantity": 1,
+			"delay": 15
+		}
+	]
+}

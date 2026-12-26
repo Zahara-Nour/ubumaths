@@ -1,0 +1,14 @@
+{
+	"title": "Cinq questions : asymptotes, convexité, suites et seuil",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["derivation", "limites-fonctions", "convexite", "suites"],
+	"points": ["TSPE-413", "TSPE-580", "TSPE-581", "TSPE-404", "TSPE-590", "TSPE-591", "TSPE-392"],
+	"tags": ["python"],
+	"official": "21-MATJ2JA1",
+	"notes": [
+		"Réponses A, B, C du sujet affichées a), b), c).",
+		"Question 3 : le titre écrit dans le dessin (« Courbe de la fonction dérivée seconde f'' ») n'est pas repris, la phrase de l'énoncé le dit déjà ; le bloc courbe marque d'un point les extrémités, ce que le dessin officiel ne fait pas.",
+		"Question 5 : défaut du sujet. La suite est majorée par 20, la condition u < 45 reste vraie et la fonction ne s'arrête jamais ; énoncé gardé, remarque ajoutée à la correction."
+	]
+}

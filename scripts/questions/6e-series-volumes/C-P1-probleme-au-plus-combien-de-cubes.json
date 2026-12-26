@@ -1,0 +1,137 @@
+{
+	"id": "37f5ce57-6636-45c5-9258-fbfac7af6102",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-208"
+	},
+	"title": "Problème : au plus combien de cubes ?",
+	"description": "Problème : nombre maximal de cubes d'après la vue de face et la vue de droite (erreurs prévues : somme des deux vues, vue de face seule, 9 × la plus haute)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici la vue de face et la vue de droite d'un assemblage de cubes posé sur un sol de $3 \\times 3$ cases.\n\n**Vue de face**\n\n```cubes\nhauteurs: {{H}}\nvue: face\n```\n\n**Vue de droite**\n\n```cubes\nhauteurs: {{H}}\nvue: droite\n```\n\nCet assemblage compte au plus $?$ cubes.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:k==1|3 2 2 / 1 1 2 / 3 2 1|{{if:k==2|1 3 1 / 1 1 2 / 1 1 2|{{if:k==3|1 3 2 / 1 1 1 / 2 3 2|{{if:k==4|2 1 1 / 2 1 1 / 3 3 3|{{if:k==5|2 2 1 / 1 1 3 / 1 2 3|1 3 3 / 1 2 3 / 2 3 3}}}}}}}}}}"
+				},
+				{
+					"name": "X",
+					"expression": "{{if:k==1|20|{{if:k==2|16|{{if:k==3|17|{{if:k==4|21|{{if:k==5|20|24}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:k==1|10|{{if:k==2|8|{{if:k==3|11|{{if:k==4|13|{{if:k==5|10|11}}}}}}}}}}"
+				},
+				{
+					"name": "S",
+					"expression": "{{if:k==1|15|{{if:k==2|13|{{if:k==3|14|{{if:k==4|16|{{if:k==5|15|17}}}}}}}}}}"
+				},
+				{
+					"name": "T",
+					"expression": "{{if:k==1|7|{{if:k==2|6|{{if:k==3|7|{{if:k==4|9|{{if:k==5|7|8}}}}}}}}}}"
+				},
+				{
+					"name": "Z",
+					"expression": "{{if:k==1|27|{{if:k==2|27|{{if:k==3|27|{{if:k==4|27|{{if:k==5|27|27}}}}}}}}}}"
+				},
+				{
+					"name": "F",
+					"expression": "{{if:k==1|3 ; 2 ; 2|{{if:k==2|1 ; 3 ; 2|{{if:k==3|2 ; 3 ; 2|{{if:k==4|3 ; 3 ; 3|{{if:k==5|2 ; 2 ; 3|2 ; 3 ; 3}}}}}}}}}}"
+				},
+				{
+					"name": "G",
+					"expression": "{{if:k==1|3 ; 2 ; 3|{{if:k==2|3 ; 2 ; 2|{{if:k==3|3 ; 1 ; 3|{{if:k==4|2 ; 2 ; 3|{{if:k==5|2 ; 3 ; 3|3 ; 3 ; 3}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{X}}",
+					"expectedErrors": [
+						{
+							"answer": "{{S}}",
+							"message": "Tu as ajouté les cubes des deux vues. Un même cube se voit de face et de droite : il ne compte qu'une fois.",
+							"label": "somme des deux vues"
+						},
+						{
+							"answer": "{{T}}",
+							"message": "Tu as compté seulement les cubes de la vue de face. Derrière, d'autres piles peuvent être cachées.",
+							"label": "vue de face seule"
+						},
+						{
+							"answer": "{{Z}}",
+							"message": "Tu as mis partout des piles aussi hautes que la plus haute. La vue de droite limite aussi chaque rangée.",
+							"label": "9 × la plus haute"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Colonnes, de gauche à droite (vue de face) : ${{F}}$. Rangées, du devant au fond (vue de droite) : ${{G}}$.",
+					"Pour avoir le plus de cubes, on met une pile sur chaque case, la plus haute possible : la plus petite des deux limites, celle de sa colonne et celle de sa rangée.",
+					"En ajoutant les $9$ piles : au plus $\\textcolor{{{color:primary.0}}}{{{X}}}$ cubes."
+				]
+			},
+			"hint": "Sur chaque case, une pile ne peut dépasser ni la hauteur de sa colonne, ni celle de sa rangée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 20",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté les cubes des deux vues. Un même cube se voit de face et de droite : il ne compte qu'une fois.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les cubes des deux vues. Un même cube se voit de face et de droite : il ne compte qu'une fois."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté seulement les cubes de la vue de face. Derrière, d'autres piles peuvent être cachées.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les cubes de la vue de face. Derrière, d'autres piles peuvent être cachées."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as mis partout des piles aussi hautes que la plus haute. La vue de droite limite aussi chaque rangée.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis partout des piles aussi hautes que la plus haute. La vue de droite limite aussi chaque rangée."
+			}
+		}
+	]
+}

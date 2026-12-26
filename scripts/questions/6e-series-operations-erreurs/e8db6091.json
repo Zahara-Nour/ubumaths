@@ -1,0 +1,253 @@
+{
+	"id": "e8db6091-2d87-4f76-aab4-af17aa3071f3",
+	"title": "Multiplier par $1.5$",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+15)/10;d}}",
+							"message": "Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+							"label": "1,5 ajouté"
+						},
+						{
+							"answer": "{{eval:(10*a+5)/10;d}}",
+							"message": "Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+							"label": "0,5 ajouté"
+						},
+						{
+							"answer": "{{eval:15*a}}",
+							"message": "Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule.",
+							"label": "Virgule oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*1.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 1.5 &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 0.5 \\\\ &= {{a}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+15)/10;d}}",
+							"message": "Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+							"label": "1,5 ajouté"
+						},
+						{
+							"answer": "{{eval:(10*a+5)/10;d}}",
+							"message": "Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+							"label": "0,5 ajouté"
+						},
+						{
+							"answer": "{{eval:15*a}}",
+							"message": "Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule.",
+							"label": "Virgule oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "1.5*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 1.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + 0.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= {{a}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["22.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "15 × 1,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["22{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "borne 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "v1 borne 20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v1 virgule",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "seulement la moitié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "a + 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30{,}0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "zéro inutile",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["5{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["5{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 1,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté 0,5 : multiplier par 1,5, c'est ajouter au nombre sa moitié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule de 1,5 : le produit a un chiffre après la virgule."
+			}
+		}
+	]
+}

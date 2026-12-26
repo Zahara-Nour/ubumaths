@@ -4,7 +4,7 @@
 	Le Palotin chez lui : accueil élève et Chatterie, sa « maison » (chantier
 	`palotins`, docs/wip/palotins-progress.md). Ailleurs, `PalotinPresence`
 	montre l'écusson et les passages. Monté par `PalotinPresence`.
-	Fixed position bottom-right, above BugReportFAB.
+	Fixed position bottom-right.
 	Shows speech bubbles and status panel on click.
 -->
 
@@ -132,7 +132,7 @@
 	 * coupée.
 	 */
 	async function greetOrAnnounceChatterie(mountedAt: number, afterWelcomeBack: boolean) {
-		const announcement = await fetchChatterieAnnouncement();
+		const announcement = await fetchChatterieAnnouncement(buddy?.student_id);
 		if (!buddy) return;
 		// Après la réplique du retour, sa bulle passe d'abord, et pas de salutation
 		const minDelay = afterWelcomeBack ? 1000 + BUBBLE_DURATION : GREETING_DELAY;
@@ -262,7 +262,8 @@
 </script>
 
 {#if buddy}
-	<div class="fixed right-6 bottom-20 z-40">
+	<!-- `data-sous-calculatrice` : masqué pendant que la calculatrice d'une question est ouverte -->
+	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice data-hors-capture>
 		<!-- Speech bubble -->
 		<BuddySpeechBubble
 			message={currentMessage}

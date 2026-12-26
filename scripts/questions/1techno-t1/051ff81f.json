@@ -240,5 +240,8 @@
 			"description": "Erreur : éléments pairs",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

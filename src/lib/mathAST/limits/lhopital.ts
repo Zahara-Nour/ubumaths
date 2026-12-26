@@ -27,6 +27,7 @@ import { exactConstantNode } from './generalized-degree';
 import { divide } from '../factory';
 import { canonicalForm } from '../normal';
 import { nodesEqual } from '../pattern/match';
+import { findNodes } from '../transforms';
 
 // =============================================================================
 // L'Hôpital's Rule
@@ -61,6 +62,9 @@ export interface LhopitalResult {
 	 */
 	readonly approximate?: boolean;
 }
+
+/** Taille, en nœuds, au-delà de laquelle f'/g' n'est plus poursuivi. */
+const MAX_QUOTIENT_NODES = 1000;
 
 /**
  * Apply L'Hôpital's rule to a division expression.
@@ -138,6 +142,18 @@ export function applyLhopital(
 			denominator: denDerivative,
 			displayStyle: 'fraction'
 		};
+
+		// Dérivées qui grossissent à chaque tour : la forme réduite d'un tel
+		// quotient épuisait la mémoire au troisième
+		if (findNodes(newExpr, () => true).length > MAX_QUOTIENT_NODES) {
+			return {
+				applicable: true,
+				value: null,
+				iterations,
+				resolvedForm: form,
+				error: 'Quotient des dérivées trop grand'
+			};
+		}
 
 		// Record step
 		recorder.recordStep(
@@ -410,6 +426,15 @@ function tryDirectEvaluationExact(
 			if (Number.isFinite(result)) {
 				return numericNode(cleanNumberString(result));
 			}
+		}
+		// L76 : deux limites finies exactes sans valeur rationnelle (π, e) — le
+		// quotient exact, écrit (1/π). Choix écrit, plutôt que de compter sur
+		// le repli numérique pour échouer : un évaluateur flottant qui lirait π
+		// rendait 0.3183098862 « approché » pour (x + 1)/(πx) en +∞.
+		if ((numVal === null || denVal === null) && !isZeroResult(denResult)) {
+			const numNode = resultToNode(numResult);
+			const denNode = resultToNode(denResult);
+			if (numNode !== null && denNode !== null) return divide(numNode, denNode, 'fraction');
 		}
 	}
 

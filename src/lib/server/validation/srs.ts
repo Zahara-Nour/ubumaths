@@ -48,15 +48,24 @@ export const createCardSchema = z.discriminatedUnion('cardType', [
 ]);
 
 /**
+ * Note envoyée en révision : « Pas réussi » (1) ou « Réussi » (3), les deux boutons.
+ * « Difficile » (2) est posée par le serveur (`helpedGrade`) ; « Facile » (4), répétée,
+ * repousserait une question de plusieurs mois.
+ */
+const reviewGradeSchema = z.literal([1, 3], { error: 'Note invalide (1 ou 3)' });
+
+/**
  * Schema for submitting a review
  */
 export const submitReviewSchema = z.object({
 	cardId: z.string().uuid(),
 	deckId: z.string().uuid(),
-	grade: z.number().int().min(1).max(4),
+	grade: reviewGradeSchema,
 	timeSpent: z.number().int().nonnegative().max(3600).optional(),
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
-	withHelp: z.boolean().default(false)
+	withHelp: z.boolean().default(false),
+	/** Répondu en QCM (chantier `revision-qcm`) : une réussite devient « Difficile » */
+	answeredAsChoice: z.boolean().default(false)
 });
 
 /** Paquet calculé d'un chapitre : identifiant du chapitre (paramètre de route). */
@@ -66,16 +75,17 @@ export const chapterDeckParamsSchema = z.object({
 
 /**
  * Réponse à une question du paquet d'un chapitre : le modèle et la note FSRS
- * (1 = À revoir … 4 = Facile). Le serveur revérifie que le modèle appartient au
+ * (1 = pas réussi, 3 = réussi). Le serveur revérifie que le modèle appartient au
  * paquet calculé au moment de l'envoi.
  */
 export const chapterReviewSubmitSchema = z.object({
 	templateId: z.string().uuid('Question invalide'),
-	// Littéraux : le type `Grade` (1 | 2 | 3 | 4) sort du schéma, sans transtypage
-	grade: z.literal([1, 2, 3, 4], { error: 'Note invalide (1 à 4)' }),
+	grade: reviewGradeSchema,
 	timeSpent: z.number().int().nonnegative().max(3600).optional(),
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
-	withHelp: z.boolean().default(false)
+	withHelp: z.boolean().default(false),
+	/** Répondu en QCM (chantier `revision-qcm`) : une réussite devient « Difficile » */
+	answeredAsChoice: z.boolean().default(false)
 });
 
 /**
@@ -159,6 +169,15 @@ export const uuidParamSchema = z.object({
  */
 const CARD_STATES = ['new', 'learning', 'review', 'relearning'] as const;
 
+/**
+ * Séance en QCM (chantier `revision-qcm`) : `?mode=qcm` ; absent, la question
+ * est tirée comme avant (flash-cards, saisie). Toute autre valeur : 400.
+ */
+const reviewModeSchema = z
+	.literal('qcm', { error: 'Mode de révision invalide' })
+	.optional()
+	.transform((value) => value === 'qcm');
+
 export const dueCardsQuerySchema = z.object({
 	deck_id: z.string().uuid(),
 	states: z
@@ -183,8 +202,12 @@ export const dueCardsQuerySchema = z.object({
 	all: z
 		.string()
 		.optional()
-		.transform((val) => val === 'true')
+		.transform((val) => val === 'true'),
+	mode: reviewModeSchema
 });
+
+/** Séance du paquet calculé d'un chapitre : seul le mode se lit dans l'adresse */
+export const chapterDueQuerySchema = z.object({ mode: reviewModeSchema });
 
 // ============================================================================
 // RESPONSE SCHEMAS

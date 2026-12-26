@@ -1,0 +1,233 @@
+{
+	"id": "d7064d62-6e2e-4012-8e9b-c53f71d4c4ca",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Méthode : écrire une expression en un seul quotient, par quoi commencer",
+	"description": "Choisir la démarche : dénominateur commun 2x ou x(x − 1), multiplier par l'inverse, 1 = x/x (pièges : additionner numérateurs et dénominateurs, simplifier des termes, x²)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $x\\neq0$, on veut écrire $\\dfrac{3}{x}+\\dfrac{1}{2x}$ en un seul quotient. Par quoi commencer ?\n\n```choix\n- mettre au même dénominateur $2x$ : $\\dfrac{3}{x}=\\dfrac{6}{2x}$\n- ajouter les numérateurs et les dénominateurs : $\\dfrac{4}{3x}$\n- mettre au même dénominateur $2x^2$\n- ajouter les numérateurs et garder $2x$ : $\\dfrac{4}{2x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute deux quotients de **même dénominateur** ; $2x$ est un multiple de $x$.",
+					"$\\dfrac{6}{2x}+\\dfrac{1}{2x}=\\textcolor{{{color:primary.0}}}{\\dfrac{7}{2x}}$."
+				]
+			},
+			"hint": "Somme : quel dénominateur commun ? Quotient : par quoi multiplier ? Un nombre seul : comment l'écrire en quotient ?"
+		},
+		{
+			"statement": "Pour $x\\neq0$, on veut écrire $\\dfrac{2}{x}\\div\\dfrac{4}{x^2}$ en un seul quotient. Par quoi commencer ?\n\n```choix\n- multiplier $\\dfrac{2}{x}$ par l'inverse de $\\dfrac{4}{x^2}$, c'est-à-dire $\\dfrac{x^2}{4}$\n- diviser les numérateurs et les dénominateurs : $\\dfrac{2\\div4}{x\\div x^2}$\n- mettre au même dénominateur $x^2$\n- multiplier par l'inverse de $\\dfrac{2}{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par un quotient, c'est multiplier par son **inverse**.",
+					"$\\dfrac{2}{x}\\times\\dfrac{x^2}{4}=\\dfrac{2x^2}{4x}=\\textcolor{{{color:primary.0}}}{\\dfrac{x}{2}}$."
+				]
+			},
+			"hint": "Somme : quel dénominateur commun ? Quotient : par quoi multiplier ? Un nombre seul : comment l'écrire en quotient ?"
+		},
+		{
+			"statement": "Pour $x\\neq0$, on veut écrire $1+\\dfrac{3}{x}$ en un seul quotient. Par quoi commencer ?\n\n```choix\n- écrire $1=\\dfrac{x}{x}$\n- ajouter $1$ au numérateur : $\\dfrac{4}{x}$\n- écrire $1=\\dfrac{1}{1}$ et ajouter : $\\dfrac{4}{x+1}$\n- multiplier : $1\\times\\dfrac{3}{x}=\\dfrac{3}{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour ajouter un nombre et un quotient, on écrit le nombre avec le même dénominateur.",
+					"$1+\\dfrac{3}{x}=\\dfrac{x}{x}+\\dfrac{3}{x}=\\textcolor{{{color:primary.0}}}{\\dfrac{x+3}{x}}$."
+				]
+			},
+			"hint": "Somme : quel dénominateur commun ? Quotient : par quoi multiplier ? Un nombre seul : comment l'écrire en quotient ?"
+		},
+		{
+			"statement": "Pour $x\\neq0$ et $x\\neq1$, on veut écrire $\\dfrac{2}{x-1}-\\dfrac{1}{x}$ en un seul quotient. Par quoi commencer ?\n\n```choix\n- mettre au même dénominateur $x(x-1)$\n- soustraire les numérateurs et les dénominateurs : $\\dfrac{1}{-1}$\n- simplifier les $x$ : $\\dfrac{2}{-1}-\\dfrac{1}{1}$\n- mettre au même dénominateur $x^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les dénominateurs $x-1$ et $x$ n'ont pas de facteur commun : le dénominateur commun est leur produit.",
+					"$\\dfrac{2x}{x(x-1)}-\\dfrac{x-1}{x(x-1)}=\\textcolor{{{color:primary.0}}}{\\dfrac{x+1}{x(x-1)}}$."
+				]
+			},
+			"hint": "Somme : quel dénominateur commun ? Quotient : par quoi multiplier ? Un nombre seul : comment l'écrire en quotient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dénominateur 2x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout additionner",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur 2x²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs seuls",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par l'inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser terme à terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même dénominateur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse de la première",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 = x/x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 au numérateur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout additionner",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dénominateur x(x − 1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout soustraire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : simplifier des termes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur x²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

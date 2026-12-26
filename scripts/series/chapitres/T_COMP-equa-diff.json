@@ -1,0 +1,725 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver une fonction à partir de sa vitesse de variation : primitives et équations différentielles",
+		"id": "2032997d-e3e6-412d-a564-581999ba2dca"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "caa5f91c-16fc-4876-ba96-4dd5b82ad89c",
+			"title": "Term Comp · Notion de primitive · Cours",
+			"series_type": "course",
+			"notion": "primitives : notion",
+			"notion_node_id": "b6a784a9-d16f-4c47-b4d8-7fe539da8a08",
+			"group_name": "Notion de primitive",
+			"part_name": "Primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : primitive d'une fonction",
+					"templateId": "ef817d24-8b34-4c11-9f9b-6222dd66a5a0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : primitives, vrai ou faux",
+					"templateId": "2a4f9a7d-c490-4d87-bcd1-6cc51bbe5f23",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bc943f83-324b-4cd5-b7b8-3bdd4774f06c",
+			"title": "Term Comp · Notion de primitive · Applications",
+			"series_type": "applications",
+			"notion": "primitives : notion",
+			"notion_node_id": "b6a784a9-d16f-4c47-b4d8-7fe539da8a08",
+			"group_name": "Notion de primitive",
+			"part_name": "Primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "F est-elle une primitive de f ?",
+					"templateId": "4329e837-f3ca-48e9-9d4b-b1e34418fb2a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Deux primitives d'une même fonction diffèrent d'une constante",
+					"templateId": "3dbc5a7b-ceea-4ab9-8922-b77ee206f329",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "03d3b61e-77cd-4ef3-a32e-c9a6ee9dfe1d",
+			"title": "Term Comp · Notion de primitive · Démonstrations",
+			"series_type": "proofs",
+			"notion": "primitives : notion",
+			"notion_node_id": "b6a784a9-d16f-4c47-b4d8-7fe539da8a08",
+			"group_name": "Notion de primitive",
+			"part_name": "Primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que deux primitives d'une même fonction diffèrent d'une constante",
+					"templateId": "eaf0f7f5-3c73-407c-8fa7-d5233b461e3f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ba1104e9-981b-48cd-9497-d152e8e185a9",
+			"title": "Term Comp · Primitives des fonctions de référence · Cours",
+			"series_type": "course",
+			"notion": "primitives des fonctions de référence",
+			"notion_node_id": "dbc9c8bb-ea8f-48ae-82ae-95d4729d059a",
+			"group_name": "Primitives des fonctions de référence",
+			"part_name": "Primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Primitive de x ↦ xⁿ",
+					"templateId": "9f47bf89-8973-4047-bf46-3e88b8700dd2",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de x ↦ 1/√x",
+					"templateId": "10c6d48e-22b6-4e03-90a2-2cc25bf6dc87",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de la fonction exponentielle",
+					"templateId": "b46ed512-5233-415b-9cfa-f5f448f846d4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : primitives des fonctions de référence",
+					"templateId": "1ba6d957-a48f-4f78-8592-6609f0d00bee",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ef18cc71-e898-4c0a-a647-ac933ea1736a",
+			"title": "Term Comp · Primitives des fonctions de référence · Applications",
+			"series_type": "applications",
+			"notion": "primitives des fonctions de référence",
+			"notion_node_id": "dbc9c8bb-ea8f-48ae-82ae-95d4729d059a",
+			"group_name": "Primitives des fonctions de référence",
+			"part_name": "Primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Primitive d'un polynôme vérifiant une condition",
+					"templateId": "fe25be0a-db90-4052-8f4e-fffcafd763e8",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 4, 5, 6]
+				},
+				{
+					"modele": "Primitive de 1/x, eˣ, 1/x² ou 1/√x vérifiant une condition",
+					"templateId": "d0930e8c-a11b-489e-a931-0a8679cef3c6",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 7]
+				}
+			]
+		},
+		{
+			"id": "d3f68527-a8ba-4fe7-913a-73772b6c5a87",
+			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Cours",
+			"series_type": "course",
+			"notion": "forme (v′∘u)×u′",
+			"notion_node_id": "0482ff25-66a4-4e74-a2fc-76c192b704c9",
+			"group_name": "Formes 2uu′, u′eᵘ, u′/u",
+			"part_name": "Primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : primitives des formes 2uu′, u′eᵘ, u′/u",
+					"templateId": "28a3d016-c2a3-4766-a807-3d1f1fac8aac",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5779eb26-cd05-4f47-8180-ed2eab88abb1",
+			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Méthodes",
+			"series_type": "methods",
+			"notion": "forme (v′∘u)×u′",
+			"notion_node_id": "0482ff25-66a4-4e74-a2fc-76c192b704c9",
+			"group_name": "Formes 2uu′, u′eᵘ, u′/u",
+			"part_name": "Primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle forme reconnaître pour une primitive ?",
+					"templateId": "9a165e2a-e0e5-447a-9983-98cef0961d71",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6e8ff3c8-046b-47ea-bccd-6acc6c7f4afc",
+			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Applications",
+			"series_type": "applications",
+			"notion": "forme (v′∘u)×u′",
+			"notion_node_id": "0482ff25-66a4-4e74-a2fc-76c192b704c9",
+			"group_name": "Formes 2uu′, u′eᵘ, u′/u",
+			"part_name": "Primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Coefficient d'une primitive de la forme 2uu′",
+					"templateId": "5439aae4-4660-42ba-9ba8-7271c4ee4fcd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient d'une primitive de la forme u′/u",
+					"templateId": "11eac96b-ee1d-4a42-ac8f-1dfc48e0e7a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient d'une primitive de la forme u′eᵘ",
+					"templateId": "f01270c2-3c63-45c5-bfbb-8233154fadc6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de la forme 2uu′",
+					"templateId": "0cbbbe91-9898-4c47-bc12-85766ed3de9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Primitive de la forme u′eᵘ",
+					"templateId": "2d480f3d-2092-4f25-91b5-b92887f7b71b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Primitive de la forme u′/u",
+					"templateId": "194a7c10-455e-4b96-b7ae-684909392fb3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "39b2b6c9-3f60-4be7-8531-fa8f8c57878a",
+			"title": "Term Comp · Primitives · Bilan",
+			"series_type": "review",
+			"notion": "y′ = f",
+			"notion_node_id": "d6f7ed4d-66c0-477e-9037-a1b0ca7a36ec",
+			"group_name": null,
+			"part_name": "Primitives",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "F est-elle une primitive de f ?",
+					"templateId": "4329e837-f3ca-48e9-9d4b-b1e34418fb2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux primitives d'une même fonction diffèrent d'une constante",
+					"templateId": "3dbc5a7b-ceea-4ab9-8922-b77ee206f329",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de x ↦ xⁿ",
+					"templateId": "9f47bf89-8973-4047-bf46-3e88b8700dd2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de x ↦ 1/√x",
+					"templateId": "10c6d48e-22b6-4e03-90a2-2cc25bf6dc87",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de la fonction exponentielle",
+					"templateId": "b46ed512-5233-415b-9cfa-f5f448f846d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive d'un polynôme vérifiant une condition",
+					"templateId": "fe25be0a-db90-4052-8f4e-fffcafd763e8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 4, 5, 6]
+				},
+				{
+					"modele": "Primitive de 1/x, eˣ, 1/x² ou 1/√x vérifiant une condition",
+					"templateId": "d0930e8c-a11b-489e-a931-0a8679cef3c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 7]
+				},
+				{
+					"modele": "Coefficient d'une primitive de la forme 2uu′",
+					"templateId": "5439aae4-4660-42ba-9ba8-7271c4ee4fcd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient d'une primitive de la forme u′/u",
+					"templateId": "11eac96b-ee1d-4a42-ac8f-1dfc48e0e7a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient d'une primitive de la forme u′eᵘ",
+					"templateId": "f01270c2-3c63-45c5-bfbb-8233154fadc6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Primitive de la forme 2uu′",
+					"templateId": "0cbbbe91-9898-4c47-bc12-85766ed3de9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Primitive de la forme u′eᵘ",
+					"templateId": "2d480f3d-2092-4f25-91b5-b92887f7b71b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Primitive de la forme u′/u",
+					"templateId": "194a7c10-455e-4b96-b7ae-684909392fb3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : primitives, vrai ou faux",
+					"templateId": "2a4f9a7d-c490-4d87-bcd1-6cc51bbe5f23",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle forme reconnaître pour une primitive ?",
+					"templateId": "9a165e2a-e0e5-447a-9983-98cef0961d71",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e0add69f-d351-49db-ad3e-76bc5580aed2",
+			"title": "Term Comp · Notion de solution · Cours",
+			"series_type": "course",
+			"notion": "notion de solution",
+			"notion_node_id": "77e6b717-302d-4d25-9bbd-d7a8f37d080d",
+			"group_name": "Notion de solution",
+			"part_name": "Équations différentielles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : qu'est-ce qu'une solution d'une équation différentielle ?",
+					"templateId": "399689df-ff37-4c72-8b83-073a6b47c124",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : équation différentielle et solution",
+					"templateId": "7acb2bab-15f3-4fbe-b97c-c6042c880a8b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "60121190-a27b-4574-8048-d0a80fcbf38f",
+			"title": "Term Comp · Notion de solution · Applications",
+			"series_type": "applications",
+			"notion": "notion de solution",
+			"notion_node_id": "77e6b717-302d-4d25-9bbd-d7a8f37d080d",
+			"group_name": "Notion de solution",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une solution d'une équation différentielle",
+					"templateId": "efb12f4b-8f51-4e22-b6a3-2a5d977583b5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier qu'une fonction est solution : trouver le paramètre",
+					"templateId": "233f68c0-f822-4f7b-879f-a9ccb0618ae2",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b7ee4894-47d8-4e55-8aa5-ee6b62a36025",
+			"title": "Term Comp · y′ = ay · Cours",
+			"series_type": "course",
+			"notion": "y′ = ay",
+			"notion_node_id": "58838eda-abe1-4bc2-9dca-207f19d3e176",
+			"group_name": "y′ = ay",
+			"part_name": "Équations différentielles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : solutions de y′ = ay",
+					"templateId": "d8e0a5e0-d35f-4f65-a73e-27c90b8fd581",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les solutions de y′ = ay",
+					"templateId": "25638771-3557-4a38-b033-d86bf4cca814",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bb9f4440-419f-41c7-b832-8437d8df5d0d",
+			"title": "Term Comp · y′ = ay · Applications",
+			"series_type": "applications",
+			"notion": "y′ = ay",
+			"notion_node_id": "58838eda-abe1-4bc2-9dca-207f19d3e176",
+			"group_name": "y′ = ay",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Solution de y′ = ay vérifiant une condition initiale",
+					"templateId": "968f4295-08a9-44a4-8327-9087de7efd85",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				}
+			]
+		},
+		{
+			"id": "0ba9880d-d7f5-4549-8f14-b7a082ddad55",
+			"title": "Term Comp · y′ = ay · Démonstrations",
+			"series_type": "proofs",
+			"notion": "y′ = ay",
+			"notion_node_id": "58838eda-abe1-4bc2-9dca-207f19d3e176",
+			"group_name": "y′ = ay",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la résolution de l'équation différentielle y′ = ay",
+					"templateId": "3885e298-197d-4813-a368-993b045e3495",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "973c7c14-90bf-43a3-8b27-dfe812584a7a",
+			"title": "Term Comp · y′ = ay + b · Cours",
+			"series_type": "course",
+			"notion": "y′ = ay + b",
+			"notion_node_id": "1756e07f-a3e1-4474-8d40-26a90f4360f6",
+			"group_name": "y′ = ay + b",
+			"part_name": "Équations différentielles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Solutions de l'équation y′ = ay + b",
+					"templateId": "c79a1c43-18c6-4ea6-b729-d32819d30419",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : solutions de y′ = ay + b",
+					"templateId": "08c6f887-d584-4b75-b918-7e87eb944ec2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f8c1e5fa-7f82-4907-8dd1-1517c642a887",
+			"title": "Term Comp · y′ = ay + b · Méthodes",
+			"series_type": "methods",
+			"notion": "y′ = ay + b",
+			"notion_node_id": "1756e07f-a3e1-4474-8d40-26a90f4360f6",
+			"group_name": "y′ = ay + b",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre y′ = ay + b avec une condition initiale, étapes",
+					"templateId": "91ec014d-7be8-410e-8973-d73c99b5692f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel type d'équation différentielle, quelle démarche ?",
+					"templateId": "325e984a-44e9-4f5d-866b-162f07877b83",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aa5d9c19-eab3-41f5-9e0e-865b40a7488e",
+			"title": "Term Comp · y′ = ay + b · Applications",
+			"series_type": "applications",
+			"notion": "y′ = ay + b",
+			"notion_node_id": "1756e07f-a3e1-4474-8d40-26a90f4360f6",
+			"group_name": "y′ = ay + b",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Solution constante de y′ = ay + b",
+					"templateId": "32bb4b83-1323-435e-b21d-4dd722321dd7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Solution de y′ = ay + b vérifiant une condition initiale",
+					"templateId": "2a1413ff-de6d-4380-912f-e8fbd977a8c9",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "d979668d-8325-45bf-b6cc-b47f49a06670",
+			"title": "Term Comp · Allure des courbes · Applications",
+			"series_type": "applications",
+			"notion": "allure des courbes",
+			"notion_node_id": "65b240f6-1112-4c18-a083-ba90002dee94",
+			"group_name": "Allure des courbes",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Allure des solutions de y′ = ay",
+					"templateId": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Allure des solutions de y′ = ay + b",
+					"templateId": "624bf511-0830-4aa7-91cc-1d016a94df2b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "20c8b3fa-011b-42cc-a554-954c69754c90",
+			"title": "Term Comp · Méthode d'Euler · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "méthode d'Euler",
+			"notion_node_id": "82f5536e-0b7e-4a17-8fb6-d27df31a86a6",
+			"group_name": "Méthode d'Euler",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode d'Euler en Python : y′ = f et y′ = ay + b",
+					"templateId": "848e62ff-b404-4dba-910a-9346012bfd51",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode d'Euler en Python",
+					"templateId": "5dfda1d8-34e6-40d1-8e3c-4d62049d9814",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode d'Euler à la main : deux pas",
+					"templateId": "a422a3b9-3c85-4d84-ab7b-e44cb5261496",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "34bd2d78-2601-48f2-b40d-e74cc9c3e63c",
+			"title": "Term Comp · Équations différentielles · Modéliser une évolution · Problèmes",
+			"series_type": "problems",
+			"notion": "Équations différentielles",
+			"notion_node_id": "aa4502ec-8825-4779-aaad-9911829c204f",
+			"group_name": "Modéliser une évolution",
+			"part_name": "Équations différentielles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : modéliser une évolution par une équation différentielle",
+					"templateId": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "46423192-3053-417a-a643-8aa8ff1bf6d1",
+			"title": "Term Comp · Équations différentielles · Bilan",
+			"series_type": "review",
+			"notion": "Équations différentielles",
+			"notion_node_id": "aa4502ec-8825-4779-aaad-9911829c204f",
+			"group_name": null,
+			"part_name": "Équations différentielles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : qu'est-ce qu'une solution d'une équation différentielle ?",
+					"templateId": "399689df-ff37-4c72-8b83-073a6b47c124",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une solution d'une équation différentielle",
+					"templateId": "efb12f4b-8f51-4e22-b6a3-2a5d977583b5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Solution de y′ = ay vérifiant une condition initiale",
+					"templateId": "968f4295-08a9-44a4-8327-9087de7efd85",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				},
+				{
+					"modele": "Solutions de l'équation y′ = ay + b",
+					"templateId": "c79a1c43-18c6-4ea6-b729-d32819d30419",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Solution constante de y′ = ay + b",
+					"templateId": "32bb4b83-1323-435e-b21d-4dd722321dd7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Solution de y′ = ay + b vérifiant une condition initiale",
+					"templateId": "2a1413ff-de6d-4380-912f-e8fbd977a8c9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Allure des solutions de y′ = ay",
+					"templateId": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Allure des solutions de y′ = ay + b",
+					"templateId": "624bf511-0830-4aa7-91cc-1d016a94df2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier qu'une fonction est solution : trouver le paramètre",
+					"templateId": "233f68c0-f822-4f7b-879f-a9ccb0618ae2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les solutions de y′ = ay",
+					"templateId": "25638771-3557-4a38-b033-d86bf4cca814",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre y′ = ay + b avec une condition initiale, étapes",
+					"templateId": "91ec014d-7be8-410e-8973-d73c99b5692f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel type d'équation différentielle, quelle démarche ?",
+					"templateId": "325e984a-44e9-4f5d-866b-162f07877b83",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : modéliser une évolution par une équation différentielle",
+					"templateId": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "076d13bf-4a17-4c00-bfbb-6522855ba161",
+			"title": "Term Comp · Préparation · Dériver pour reconnaître une primitive (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : tableau des dérivées usuelles",
+					"templateId": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : dérivées de exp et de t ↦ e^(at)",
+					"templateId": "0433a959-3bdb-4ab0-b26c-4017b5281e6f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de t ↦ e^(at)",
+					"templateId": "6c51aaaa-c669-456c-8f2b-abfedeab2e28",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Dériver un polynôme",
+					"templateId": "1666b8e9-8225-4e66-8b8c-4d5190806ed1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Dériver une exponentielle de fonction affine",
+					"templateId": "227f2c9c-3494-412d-bf88-e9b2c48c01a6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Fonction de dérivée nulle",
+					"templateId": "75b2aa08-1481-4a82-9551-9d9378b3dbb8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,309 @@
+{
+	"id": "6240931f-d1c2-4a8c-a810-840a772b0a7c",
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-407"
+	},
+	"title": "Cours : la bonne notation d'un intervalle",
+	"description": "Notation des intervalles : inégalité ↔ intervalle, crochet de l'infini, borne comprise ou exclue",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quel intervalle est l'ensemble des réels $x$ tels que ${{a}}\\leqslant x<{{b}}$ ?\n\n```choix\n- $[{{a}}\\,;{{b}}[$\n- $]{{a}}\\,;{{b}}]$\n- $[{{a}}\\,;{{b}}]$\n- $]{{a}}\\,;{{b}}[$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\leqslant x$ : ${{a}}$ est compris, crochet fermé ; $x<{{b}}$ : ${{b}}$ est exclu, crochet ouvert.",
+					"$x\\in\\textcolor{{{color:primary.0}}}{[{{a}}\\,;{{b}}[}$."
+				]
+			},
+			"hint": "Inégalité large : la borne est comprise, crochet tourné vers elle. Stricte : exclue."
+		},
+		{
+			"statement": "Quel intervalle est l'ensemble des réels $x$ tels que $x>{{a}}$ ?\n\n```choix\n- $]{{a}}\\,;+\\infty[$\n- $[{{a}}\\,;+\\infty[$\n- $]{{a}}\\,;+\\infty]$\n- $]-\\infty\\,;{{a}}[$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x>{{a}}$ : ${{a}}$ est exclu, crochet ouvert ; $x$ peut être aussi grand qu'on veut : jusqu'à $+\\infty$, toujours ouvert.",
+					"$x\\in\\textcolor{{{color:primary.0}}}{]{{a}}\\,;+\\infty[}$."
+				]
+			},
+			"hint": "Inégalité large : la borne est comprise, crochet tourné vers elle. Stricte : exclue."
+		},
+		{
+			"statement": "Laquelle de ces écritures est correcte ?\n\n```choix\n- $[{{a}}\\,;+\\infty[$\n- $[{{a}}\\,;+\\infty]$\n- $]+\\infty\\,;{{a}}]$\n- $[{{b}}\\,;{{a}}]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..4"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+3}}..{{eval:a+6}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Du côté de $+\\infty$, le crochet est toujours ouvert ; la plus petite borne s'écrit à gauche.",
+					"$\\textcolor{{{color:primary.0}}}{[{{a}}\\,;+\\infty[}$ est l'ensemble des réels $x\\geqslant{{a}}$."
+				]
+			},
+			"hint": "L'infini est-il un nombre qu'on pourrait atteindre ? Dans quel ordre écrit-on les bornes ?"
+		},
+		{
+			"statement": "Le nombre ${{a}}$ appartient à l'intervalle :\n\n```choix\n- $[{{a}}\\,;{{b}}[$\n- $]{{a}}\\,;{{b}}]$\n- $]{{a}}\\,;{{b}}[$\n- $]{{b}}\\,;+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..2"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+2}}..{{eval:a+5}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $[{{a}}\\,;{{b}}[$, le crochet est tourné vers ${{a}}$ : ${{a}}$ est compris.",
+					"Dans $]{{a}}\\,;{{b}}]$ et $]{{a}}\\,;{{b}}[$, ${{a}}$ est exclu ; $]{{b}}\\,;+\\infty[$ ne contient que des réels plus grands que ${{b}}$."
+				]
+			},
+			"hint": "Regarde le crochet du côté de ce nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "[a ; b[",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : crochets inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout fermé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout ouvert",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "]a ; +∞[",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a compris",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞ fermé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "[a ; +∞[",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞ fermé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bornes inversées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b plus grand à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "[a ; b[",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a exclu, b compris",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a exclu",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au-delà de b",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

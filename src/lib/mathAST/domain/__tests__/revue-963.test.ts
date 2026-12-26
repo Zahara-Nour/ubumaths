@@ -55,10 +55,19 @@ describe('1. limites de u^v par e^{v ln u}', () => {
 });
 
 describe('2. domaine non résolu : refus, jamais un domaine', () => {
-	it.each(['sqrt(sin(x))', 'tan(x)+1/x'])('`.variations %s` refuse', (expression) => {
+	it.each(['sqrt(sin(x))'])('`.variations %s` refuse', (expression) => {
 		const result = run(`.variations ${expression}`);
 		expect(result.success).toBe(false);
 		expect(result.code).toBe('DOMAIN_UNRESOLVED');
+		expect(result.output).not.toContain('Domaine');
+	});
+
+	// ADR 0047 : le domaine de tan x + 1/x s'établit (ℝ ∖ {0 ; π/2 + kπ}),
+	// l'étude des variations, qui ne lit qu'une famille, refuse encore
+	it('`.variations tan(x)+1/x` refuse, sans domaine', () => {
+		const result = run('.variations tan(x)+1/x');
+		expect(result.success).toBe(false);
+		expect(result.code).toBe('VARIATIONS_UNSUPPORTED');
 		expect(result.output).not.toContain('Domaine');
 	});
 

@@ -3,8 +3,9 @@
  * ===============================================================================
  *
  * Étape 1 du chantier « questions de cours » (docs/archive/wip/questions-de-cours-progress.md) :
- *   1. le filtre PostgREST `COURSE_QUESTION_FILTER` retrouve une carte de cours ET un
- *      modèle marqué `options.courseQuestion`, et pas un modèle ordinaire ;
+ *   1. le filtre PostgREST `COURSE_QUESTION_FILTER` retrouve une carte de cours et les
+ *      intentions Cours et Méthode (ADR 0057) ; ni un modèle ordinaire, ni une
+ *      démonstration, ni l'ancien marqueur `options.courseQuestion` seul (PR 3, R2) ;
  *   2. un élève lit les `options` d'un modèle publié par la jointure utilisée pour le
  *      paquet Programme (sinon plus aucun modèle n'y entrerait).
  *
@@ -31,8 +32,11 @@ const THEME = 'ZZ-questions-de-cours';
 const IDS = {
 	carte: crypto.randomUUID(),
 	marque: crypto.randomUUID(),
+	cours: crypto.randomUUID(),
 	ordinaire: crypto.randomUUID(),
-	brouillon: crypto.randomUUID()
+	brouillon: crypto.randomUUID(),
+	methode: crypto.randomUUID(),
+	demonstration: crypto.randomUUID()
 };
 let pointId = '';
 let brancheId = '';
@@ -72,7 +76,10 @@ describe('questions de cours : filtre et lecture élève', () => {
 				template(IDS.carte, 'course_card', { courseCard: true }, 1),
 				template(IDS.marque, 'fill_in_blanks', { courseQuestion: true }, 2),
 				template(IDS.ordinaire, 'fill_in_blanks', {}, 3),
-				template(IDS.brouillon, 'fill_in_blanks', {}, 4)
+				template(IDS.brouillon, 'fill_in_blanks', {}, 4),
+				template(IDS.methode, 'fill_in_blanks', { intent: 'method' }, 5),
+				template(IDS.demonstration, 'fill_in_blanks', { intent: 'proof' }, 6),
+				template(IDS.cours, 'fill_in_blanks', { intent: 'course' }, 7)
 			] as never);
 		expect(error, 'décor non posé').toBeNull();
 
@@ -139,25 +146,27 @@ describe('questions de cours : filtre et lecture élève', () => {
 		await cleanupAllTestData();
 	});
 
-	it('le filtre du catalogue retrouve la carte et le modèle marqué, pas le modèle ordinaire', async () => {
+	it("le filtre du catalogue retrouve la carte, le cours et la méthode ; ni le modèle ordinaire, ni la démonstration, ni l'ancien marqueur seul (ADR 0057)", async () => {
 		const { data, error } = await service
 			.from('question_templates')
 			.select('id')
 			.like('title', `${THEME}%`)
 			.or(COURSE_QUESTION_FILTER);
 		expect(error).toBeNull();
-		expect((data ?? []).map((r) => r.id).sort()).toEqual([IDS.carte, IDS.marque].sort());
+		expect((data ?? []).map((r) => r.id).sort()).toEqual(
+			[IDS.carte, IDS.cours, IDS.methode].sort()
+		);
 	});
 
 	it("un élève lit les options d'un modèle publié (jointure du paquet Programme)", async () => {
 		const { data, error } = await eleve
 			.from('question_templates')
 			.select('id, options, status')
-			.eq('id', IDS.marque)
+			.eq('id', IDS.cours)
 			.single();
 		expect(error).toBeNull();
 		expect(data?.status).toBe('published');
-		expect((data?.options as { courseQuestion?: boolean } | null)?.courseQuestion).toBe(true);
+		expect((data?.options as { intent?: string } | null)?.intent).toBe('course');
 	});
 
 	it('la jointure réelle du paquet Programme rend options et statut du modèle publié, rien pour un brouillon', async () => {

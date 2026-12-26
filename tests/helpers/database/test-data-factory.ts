@@ -10,6 +10,13 @@ import { generateTestId, generateTestEmail, createServiceRoleClient } from './tr
 import { insertAuthUser } from './postgres-client';
 
 type Tables = Database['public']['Tables'];
+/** Contenu d'une version (ADR 0044) : il ne vit plus sur la ligne d'`exercises`. */
+type ExerciseContent = Pick<
+	Tables['exercise_versions']['Row'],
+	'variations' | 'shared' | 'generic_functions'
+>;
+/** Un exercice de test : sa fiche d'identité et le contenu de sa version 1. */
+export type TestExercise = Tables['exercises']['Row'] & ExerciseContent;
 
 /**
  * Builder for creating test profiles
@@ -104,8 +111,10 @@ export class ProfileBuilder {
 		// create_game_profile_for_new_user → a game_players row. If the final role is
 		// not 'student', remove that artifact so the test profile matches a real
 		// non-student user (teachers/admins have no game_players).
+		// Same for assign_default_palotin → a student_buddies row (palotin drawn at random).
 		if (this.data.role && this.data.role !== 'student') {
 			await client.from('game_players').delete().eq('user_id', this.data.id!);
+			await client.from('student_buddies').delete().eq('student_id', this.data.id!);
 		}
 
 		return data[0];
@@ -159,13 +168,13 @@ export class ClassBuilder {
  * Builder for creating test exercises
  */
 export class ExerciseBuilder {
-	private data: Partial<Tables['exercises']['Insert']> = {};
+	private data: Partial<Tables['exercises']['Insert'] & ExerciseContent> = {};
 
 	constructor(createdBy: string) {
 		this.data = {
 			id: generateTestId('exercise'),
 			created_by: createdBy,
-			category: 'automatisme',
+			category: 'technique',
 			variations: [
 				{
 					label: 'default',
@@ -227,7 +236,7 @@ export class ExerciseBuilder {
 	 * shared, generic_functions) va dans la version, la ligne d'`exercises` garde l'identité.
 	 * Rend la ligne avec le contenu de la v1.
 	 */
-	async create(): Promise<Tables['exercises']['Row']> {
+	async create(): Promise<TestExercise> {
 		const client = createServiceRoleClient();
 		const { variations, shared, generic_functions, ...identity } = this.data;
 		const { data, error } = await client

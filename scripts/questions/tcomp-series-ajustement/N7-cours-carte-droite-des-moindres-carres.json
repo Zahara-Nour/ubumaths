@@ -1,0 +1,45 @@
+{
+	"id": "72224c16-7ef0-4e87-942a-173945ba34b2",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-321"
+	},
+	"title": "Cours : la droite des moindres carrés (carte)",
+	"description": "Carte de cours : droite y = ax + b qui rend minimale la somme des carrés des écarts verticaux, passe par G, b = ȳ − a x̄, a par la formule ou à la calculatrice",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la droite des moindres carrés d'un nuage de points ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **droite des moindres carrés** (ou droite de régression de $y$ en $x$) est la droite $y=ax+b$ qui rend **minimale** la somme des carrés des écarts verticaux $S=\\left(y_1-ax_1-b\\right)^{2}+\\cdots+\\left(y_n-ax_n-b\\right)^{2}$.",
+					"Elle passe par le point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$, donc $b=\\overline{y}-a\\overline{x}$.",
+					"$a=\\dfrac{\\left(x_1-\\overline{x}\\right)\\left(y_1-\\overline{y}\\right)+\\cdots+\\left(x_n-\\overline{x}\\right)\\left(y_n-\\overline{y}\\right)}{\\left(x_1-\\overline{x}\\right)^{2}+\\cdots+\\left(x_n-\\overline{x}\\right)^{2}}$ ; en pratique, $a$ et $b$ se lisent à la calculatrice ou au tableur.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: 3 ; 5 ; 6 ; 9 ; 10 ; 12\najustement: affine\nindicateurs: point moyen ; équation\ntaille: petite\ndescription: Nuage de six points et sa droite des moindres carrés, qui passe par le point moyen G.\n```"
+				]
+			},
+			"hint": "Pense aux écarts verticaux entre les points et la droite."
+		},
+		{
+			"statement": "Comment obtenir $a$ et $b$ dans l'équation $y=ax+b$ de la droite des moindres carrés ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **droite des moindres carrés** (ou droite de régression de $y$ en $x$) est la droite $y=ax+b$ qui rend **minimale** la somme des carrés des écarts verticaux $S=\\left(y_1-ax_1-b\\right)^{2}+\\cdots+\\left(y_n-ax_n-b\\right)^{2}$.",
+					"Elle passe par le point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$, donc $b=\\overline{y}-a\\overline{x}$.",
+					"$a=\\dfrac{\\left(x_1-\\overline{x}\\right)\\left(y_1-\\overline{y}\\right)+\\cdots+\\left(x_n-\\overline{x}\\right)\\left(y_n-\\overline{y}\\right)}{\\left(x_1-\\overline{x}\\right)^{2}+\\cdots+\\left(x_n-\\overline{x}\\right)^{2}}$ ; en pratique, $a$ et $b$ se lisent à la calculatrice ou au tableur.\n\n```nuage\nx: 1 ; 2 ; 3 ; 4 ; 5 ; 6\ny: 3 ; 5 ; 6 ; 9 ; 10 ; 12\najustement: affine\nindicateurs: point moyen ; équation\ntaille: petite\ndescription: Nuage de six points et sa droite des moindres carrés, qui passe par le point moyen G.\n```"
+				]
+			},
+			"hint": "La droite passe par le point moyen."
+		}
+	],
+	"testSpecs": []
+}

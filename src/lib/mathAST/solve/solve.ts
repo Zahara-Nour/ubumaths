@@ -57,12 +57,19 @@ import type {
 	SolvingStrategy,
 	EquationSolver
 } from './types';
-import { DEFAULT_SOLVE_OPTIONS, SolveError, isSolverFailure } from './types';
+import { DEFAULT_SOLVE_OPTIONS, SolveError, hasPeriodicFamily, isSolverFailure } from './types';
 import { trySubstitution } from './substitution';
 import { tryLiteralParameter } from './literal-parameter';
 import { trySinCosRatio } from './sin-cos-ratio';
 import { tryTrigEquality } from './trig-equality';
 import { mergePeriodicFamilies } from './periodic';
+import {
+	type FamilyOnDomain,
+	combineCuts,
+	cutsOfExpression,
+	familyOnCuts,
+	firstMembers
+} from './family-domain';
 import { isDelimiter, isDivision, isMultiplication, isOpposite, isRelation } from '../guards';
 import {
 	classifyEquation,
@@ -76,14 +83,11 @@ import { linearSolver } from './solvers/linear';
 import { quadraticSolver } from './solvers/quadratic';
 import { polynomialSolver } from './solvers/polynomial';
 import { quarticSolver } from './solvers/quartic';
-import {
-	transcendentalSolver,
-	extractTranscendentalEquation,
-	computeUSolutions
-} from './solvers/transcendental';
+import { transcendentalSolver, extractTranscendentalEquation } from './solvers/transcendental';
 import { extractLinearForm } from '../analysis/coefficient-utils';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { solveByPowerSubstitution } from './power-substitution';
+import { isVariablePower } from '../common/variable-base-and-exponent';
 import { containsDecimal, solveConstantBaseExponential } from './constant-base-exponential';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { computeNumericValue } from '../eval/numeric-value';
@@ -332,7 +336,16 @@ function ensureApproximate(sol: Solution): Solution {
 function deduplicateSolutions(solutions: Solution[], tolerance = 1e-10): Solution[] {
 	const result: Solution[] = [];
 	for (const sol of solutions) {
-		const isDuplicate = result.some((existing) => {
+		const duplicateIndex = result.findIndex((existing) => {
+			// Deux conditions différentes sont deux cas : « 0 si a = 0 » ne dit pas
+			// « 0 si c = 0 » ((x² − a²b)(x² − c²d) = 0), les deux restent écrits
+			if (
+				existing.condition !== undefined &&
+				sol.condition !== undefined &&
+				!nodesEqual(existing.condition, sol.condition)
+			) {
+				return false;
+			}
 			// Compare by approximate value if both are defined
 			if (existing.approximate !== undefined && sol.approximate !== undefined) {
 				return Math.abs(existing.approximate - sol.approximate) < tolerance;
@@ -340,8 +353,12 @@ function deduplicateSolutions(solutions: Solution[], tolerance = 1e-10): Solutio
 			// Compare by normalized form as fallback
 			return normalFormsEquivalent(normalize(existing.value), normalize(sol.value));
 		});
-		if (!isDuplicate) {
+		if (duplicateIndex === -1) {
 			result.push(sol);
+		} else if (result[duplicateIndex].condition !== undefined && sol.condition === undefined) {
+			// La même valeur sans condition l'emporte : « 0 si a = 0 » ne doit pas
+			// faire perdre le 0 toujours solution (V124, x⁴ − a²bx² = 0)
+			result[duplicateIndex] = sol;
 		}
 	}
 	return result;
@@ -374,17 +391,52 @@ const MAX_PRODUCT_DECOMPOSITION_DEPTH = 5;
  *
  * ⚠️ Recopier les SEULES solutions de base sans leur famille rendait
  * `e^{sin²x} = 1` → « x = 0 », complet en apparence, au lieu de x = kπ.
- * Si une sous-équation a des solutions sans famille et une autre une famille,
- * aucune famille ne décrit tout : `'incomplete'`, l'appelant rend la main.
+ * Les solutions d'une sous-équation sans famille, à côté d'une autre qui en a
+ * une, sont les points isolés de la famille réunie (ADR 0047) ; si la réunion
+ * ne s'écrit pas : `'incomplete'`, l'appelant rend la main.
  */
 function familyOfSubResults(
 	subResults: readonly SolveResult[]
 ): PeriodicSolutionFamily | null | 'incomplete' {
 	const withSolutions = subResults.filter((r) => r.solutions.length > 0);
+	// Une famille écartée ne se recopie pas en points isolés
+	if (withSolutions.some((r) => r.periodicSolutions === undefined && hasPeriodicFamily(r))) {
+		return 'incomplete';
+	}
 	const families = withSolutions.flatMap((r) => (r.periodicSolutions ? [r.periodicSolutions] : []));
 	if (families.length === 0) return null;
-	if (families.length !== withSolutions.length) return 'incomplete';
-	return mergePeriodicFamilies(families) ?? 'incomplete';
+	const isolated = withSolutions.flatMap((r) => (r.periodicSolutions ? [] : r.solutions));
+	const [first, ...others] = families;
+	const withIsolated =
+		isolated.length === 0
+			? families
+			: [
+					{ ...first, isolatedSolutions: [...(first.isolatedSolutions ?? []), ...isolated] },
+					...others
+				];
+	return mergePeriodicFamilies(withIsolated) ?? 'incomplete';
+}
+
+/**
+ * La famille d'un produit nul : la réunion des familles des facteurs, avec
+ * pour points isolés les solutions des facteurs sans famille ; un point déjà
+ * dans la famille ne se redit pas (`x sin x = 0` → kπ). `null` sans famille,
+ * ou si la réunion des familles ne s'écrit pas.
+ */
+function productFamily(
+	families: readonly PeriodicSolutionFamily[],
+	isolated: readonly Solution[]
+): PeriodicSolutionFamily | null {
+	const [first] = families;
+	if (first === undefined) return null;
+	const merged = families.length === 1 ? first : mergePeriodicFamilies(families);
+	if (merged === null || isolated.length === 0) return merged;
+	const withIsolated: PeriodicSolutionFamily = {
+		...merged,
+		isolatedSolutions: [...(merged.isolatedSolutions ?? []), ...isolated]
+	};
+	// Points indécidables : la famille seule, comme avant les points isolés
+	return mergePeriodicFamilies([withIsolated]) ?? merged;
 }
 
 function tryProductDecomposition(
@@ -417,6 +469,9 @@ function tryProductDecomposition(
 
 	const allSolutions: Solution[] = [];
 	const periodicFamilies: PeriodicSolutionFamily[] = [];
+	// Solutions des facteurs sans famille (`x − 1` dans `(x − 1) cos x`) : les
+	// points isolés de la famille réunie (V143, ADR 0047)
+	const isolatedSolutions: Solution[] = [];
 
 	productDecompositionDepth++;
 	try {
@@ -436,8 +491,14 @@ function tryProductDecomposition(
 
 			allSolutions.push(...factorResult.solutions.map(ensureApproximate));
 
-			if (factorResult.periodicSolutions) {
-				periodicFamilies.push(factorResult.periodicSolutions);
+			// Une famille écartée par le facteur (`sin x / x`) est recoupée plus
+			// bas par le domaine de chaque facteur : la prendre pour une liste
+			// finie perdait ses autres membres.
+			const factorFamily = factorResult.periodicSolutions ?? factorResult.droppedPeriodicSolutions;
+			if (factorFamily) {
+				periodicFamilies.push(factorFamily);
+			} else {
+				isolatedSolutions.push(...factorResult.solutions.map(ensureApproximate));
 			}
 		}
 	} finally {
@@ -458,27 +519,47 @@ function tryProductDecomposition(
 	// Plusieurs familles (sin x · cos x) : on les RÉUNIT — n'attacher que la
 	// première faisait perdre des zéros au module de signe. Sans période
 	// commune, on rend la main : jamais de famille partielle.
-	const family =
-		periodicFamilies.length === 0
-			? null
-			: periodicFamilies.length === 1
-				? periodicFamilies[0]
-				: mergePeriodicFamilies(periodicFamilies);
-	if (periodicFamilies.length > 0 && family === null) return null;
+	const merged = productFamily(periodicFamilies, isolatedSolutions);
+	if (periodicFamilies.length > 0 && merged === null) return null;
 
 	const deduplicated = deduplicateSolutions(allSolutions);
 	deduplicated.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0));
 
+	const onDomain =
+		merged === null ? null : productFamilyOnDomain(merged, variableFactors, variable);
+	const family = onDomain?.kind === 'whole' ? onDomain.family : null;
+	const restricted = onDomain?.kind === 'restricted' ? onDomain.family : undefined;
+
 	return {
 		variable,
 		// Une famille périodique, c'est une infinité de solutions.
-		status: deduplicated.length === 1 && family === null ? 'unique' : 'multiple',
-		solutions: deduplicated,
+		status: deduplicated.length === 1 && merged === null ? 'unique' : 'multiple',
+		solutions: restricted === undefined ? deduplicated : firstMembers(restricted),
 		equationType: 'mixed',
 		strategy: 'algebraic',
 		steps: recorder.getStepsFiltered(opts.verbosity),
-		...(family ? { periodicSolutions: family } : {})
+		...(family ? { periodicSolutions: family } : {}),
+		...(merged !== null && family === null && { droppedPeriodicSolutions: merged }),
+		...(restricted !== undefined && { restrictedSolutions: restricted })
 	};
+}
+
+/**
+ * La famille d'un produit nul sur le domaine de ses facteurs : un membre où un
+ * facteur n'est pas défini n'est pas solution. `√(x − 2) cos x = 0` →
+ * π/2 + kπ, k ∈ ℕ* (V147) ; `tan(x − 1) sin(2x − 2) = 0` → 1 + kπ (V148).
+ * `null` quand un domaine ne se lit pas ou que la famille coupée ne s'écrit
+ * pas : la famille est alors écartée (`droppedPeriodicSolutions`), jamais
+ * rendue entière par défaut.
+ */
+function productFamilyOnDomain(
+	family: PeriodicSolutionFamily,
+	factors: readonly MathNode[],
+	variable: string
+): FamilyOnDomain | null {
+	const cuts = factors.map((factor) => cutsOfExpression(unwrapGrouping(factor), variable));
+	if (cuts.some((cut) => cut === null)) return null;
+	return familyOnCuts(family, combineCuts(cuts.filter((cut) => cut !== null)));
 }
 
 // =============================================================================
@@ -827,12 +908,17 @@ function tryPowerDecomposition(
 
 	return {
 		variable,
-		status: solutions.length === 1 ? 'unique' : 'multiple',
+		status: solutions.length === 1 && !hasPeriodicFamily(baseResult) ? 'unique' : 'multiple',
 		solutions,
 		equationType: 'mixed',
 		strategy: 'algebraic',
 		steps: recorder.getStepsFiltered(opts.verbosity),
-		...(baseResult.periodicSolutions ? { periodicSolutions: baseResult.periodicSolutions } : {})
+		...(baseResult.periodicSolutions ? { periodicSolutions: baseResult.periodicSolutions } : {}),
+		// La famille écartée et sa forme coupée suivent : (√x sin x)² = 0
+		...(baseResult.droppedPeriodicSolutions && {
+			droppedPeriodicSolutions: baseResult.droppedPeriodicSolutions
+		}),
+		...(baseResult.restrictedSolutions && { restrictedSolutions: baseResult.restrictedSolutions })
 	};
 }
 
@@ -841,25 +927,10 @@ function tryPowerDecomposition(
 // =============================================================================
 
 /**
- * Recursion guard for trig recursive decomposition.
- */
-let trigRecursiveDepth = 0;
-const MAX_TRIG_RECURSIVE_DEPTH = 3;
-
-/**
- * Try to solve a trig equation with a non-linear argument by recursive decomposition.
+ * sin(f(x)) = c, f non affine : seule l'absence de solution se démontre ici
+ * (|c| > 1 pour sin et cos). Sinon `null` (voir la fin de la fonction, V198).
  *
- * For sin(f(x)) = c, compute u-values (arcsin(c), π - arcsin(c)),
- * then solve f(x) = u recursively.
- *
- * Only activates when the trig argument is non-linear. Linear arguments
- * (sin(ax+b) = c) are left to the normal solver which produces PeriodicSolutionFamily.
- *
- * **Limitation**: Only base u-values are used (k=0); additional periods of the trig
- * function in u-space are not enumerated. For sin(x²) = 0 this gives
- * {0, ±√π} but not ±√(2π), ±√(3π), etc.
- *
- * @returns SolveResult if decomposition applies, null otherwise
+ * @returns « pas de solution » si |c| > 1, `null` sinon
  */
 function tryTrigRecursiveDecomposition(
 	expr: MathNode,
@@ -869,12 +940,10 @@ function tryTrigRecursiveDecomposition(
 		domain?: Domain;
 	}
 ): SolveResult | null {
-	if (trigRecursiveDepth >= MAX_TRIG_RECURSIVE_DEPTH) return null;
-
 	const extracted = extractTranscendentalEquation(expr, variable);
 	if (!extracted || extracted.kind !== 'trig') return null;
 
-	const { funcName, argument, constantNode, constantNumeric } = extracted;
+	const { funcName, constantNumeric } = extracted;
 
 	// c paramétré (`a\sin(x^2) = 1`) : existence et valeurs inconnues, refus (V41)
 	if (constantNumeric === null) return null;
@@ -899,80 +968,14 @@ function tryTrigRecursiveDecomposition(
 		};
 	}
 
-	// If argument is linear, let the normal trig solver handle it (with PeriodicSolutionFamily)
-	const linearForm = extractLinearForm(argument, variable);
-	if (linearForm) return null;
-
-	// Compute u-space solutions
-	const basePeriod = funcName === 'tan' ? Math.PI : 2 * Math.PI;
-	const uSolutions = computeUSolutions(funcName, constantNode, constantNumeric, basePeriod);
-
-	const recorder = createStepRecorder();
-	recorder.recordStep(
-		'trig-recursive-decomposition',
-		getRuleDescription('trig-recursive-decomposition'),
-		expr,
-		expr,
-		'summarized'
-	);
-
-	const allSolutions: Solution[] = [];
-
-	trigRecursiveDepth++;
-	try {
-		for (const uSol of uSolutions) {
-			// Solve: argument = uSol.symbolic
-			const subEquation = equals(argument, uSol.symbolic);
-			const subResult = solve(subEquation, { variable, verbosity: opts.verbosity });
-
-			// Sous-équation non résolue : un échec, jamais « pas de solution ».
-			if (isSolverFailure(subResult)) return null;
-
-			if (subResult.status === 'no-solution' || subResult.status === 'no-real-solution') {
-				continue;
-			}
-
-			// Ensure approximate values and filter out non-real solutions
-			for (const sol of subResult.solutions) {
-				let approx = sol.approximate;
-				if (approx === undefined) {
-					try {
-						approx = evaluateNodeToApproximatedNumber(sol.value);
-					} catch {
-						// If evaluation fails, skip this solution (likely imaginary)
-						continue;
-					}
-				}
-				if (!isFinite(approx)) continue;
-				allSolutions.push({ ...sol, approximate: approx });
-			}
-		}
-	} finally {
-		trigRecursiveDepth--;
-	}
-
-	if (allSolutions.length === 0) {
-		return {
-			variable,
-			status: 'no-real-solution',
-			solutions: [],
-			equationType: 'trigonometric',
-			strategy: 'algebraic',
-			steps: recorder.getStepsFiltered(opts.verbosity)
-		};
-	}
-
-	const deduplicated = deduplicateSolutions(allSolutions);
-	deduplicated.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0));
-
-	return {
-		variable,
-		status: deduplicated.length === 1 ? 'unique' : 'multiple',
-		solutions: deduplicated,
-		equationType: 'trigonometric',
-		strategy: 'algebraic',
-		steps: recorder.getStepsFiltered(opts.verbosity)
-	};
+	// Argument affine : le solveur trigonométrique, qui écrit la famille.
+	// Argument non affine (`sin(x²)`, `cos(√x)`, `sin(1/x)`) : chaque valeur
+	// u = α + 2kπ donne ses solutions en x, et elles ne s'écrivent pas en UNE
+	// famille de période fixe. Ne garder que k = 0 rendait une liste d'une
+	// « période » de u présentée comme complète — `sin(x²) = 0` → {0 ; ±√π},
+	// et `.variations sin(x^2)` trois points critiques sur ℝ (V198). On rend la
+	// main : un échec, que les appelants disent (« donne un intervalle »).
+	return null;
 }
 
 // =============================================================================
@@ -1567,14 +1570,24 @@ function tryRadicalDecomposition(
 		if (isSolverFailure(subResult)) return null;
 		family = familyOfSubResults([subResult]);
 		if (family === 'incomplete') return null;
+		// ∅ quand le radicande cite une lettre libre : ∅ pour une valeur de la
+		// lettre, pas pour toutes (`√(x/(x + a)) = 1` : tout x ≠ 0 si a = 0,
+		// revue de V141). On rend la main, comme sans le radical.
+		const empty = subResult.status === 'no-solution' || subResult.status === 'no-real-solution';
+		if (empty && [...getVariables(argument)].some((name) => name !== variable)) return null;
 
-		if (subResult.status !== 'no-solution' && subResult.status !== 'no-real-solution') {
+		if (!empty) {
 			for (const sol of subResult.solutions) {
 				let approx = sol.approximate;
 				if (approx === undefined) {
 					try {
 						approx = evaluateNodeToApproximatedNumber(sol.value);
 					} catch {
+						// Une solution littérale (`√(x + a) = 1` → x = 1 − a, a non
+						// posé) : gardée exacte, sans valeur approchée. La sauter
+						// rendait « pas de solution » (V141). u = c^(q/p) avec c ⩾ 0
+						// est toujours dans le domaine : aucune condition perdue.
+						if (getVariables(sol.value).size > 0) allSolutions.push(sol);
 						continue;
 					}
 				}
@@ -1741,7 +1754,7 @@ function trySquareRootIsolation(
 		} finally {
 			radicalDecompositionDepth--;
 		}
-		if (isSolverFailure(subResult) || subResult.periodicSolutions) return null;
+		if (isSolverFailure(subResult) || hasPeriodicFamily(subResult)) return null;
 		if (subResult.status === 'infinite') return null;
 
 		let vAt: (x: number) => number;
@@ -1830,10 +1843,46 @@ function filterSolutionsByDomain(
 		}
 	}
 
+	// Une famille, gardée ou écartée, c'est une infinité de solutions : la
+	// liste d'une période réduite à un membre n'en fait pas une solution unique
 	const newStatus: import('./types').SolutionStatus =
-		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
+		kept.length === 0 && !hasPeriodicFamily(result)
+			? 'no-solution'
+			: kept.length === 1 && !hasPeriodicFamily(result)
+				? 'unique'
+				: result.status;
 
-	return { ...result, solutions: kept, status: newStatus, domain };
+	return {
+		...withoutExcludedIsolated(result, kept),
+		solutions: kept,
+		status: newStatus,
+		domain
+	};
+}
+
+/**
+ * Les points isolés de la famille suivent le filtre des solutions : un point
+ * écarté de `solutions` (hors du domaine, pôle) ne reste pas dans
+ * `periodicSolutions.isolatedSolutions`, d'où l'affichage le relirait
+ * (`(x − π/2) tan x = 0` affichait π/2 à côté des kπ, revue de la PR 3 du
+ * chantier familles-periodiques).
+ */
+function withoutExcludedIsolated(result: SolveResult, kept: readonly Solution[]): SolveResult {
+	const family = result.periodicSolutions;
+	const isolated = family?.isolatedSolutions;
+	if (family === undefined || isolated === undefined || isolated.length === 0) return result;
+	const excluded = result.solutions.filter((s) => !kept.includes(s));
+	if (excluded.length === 0) return result;
+
+	const valueOf = (s: Solution): number | null => s.approximate ?? computeNumericValue(s.value);
+	const sameValue = (a: Solution, b: Solution): boolean => {
+		const [x, y] = [valueOf(a), valueOf(b)];
+		if (x === null || y === null) return nodesEqual(a.value, b.value);
+		return Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(x));
+	};
+	const remaining = isolated.filter((point) => !excluded.some((s) => sameValue(s, point)));
+	if (remaining.length === isolated.length) return result;
+	return { ...result, periodicSolutions: { ...family, isolatedSolutions: remaining } };
 }
 
 /**
@@ -1906,7 +1955,7 @@ function filterSolutionsByDefinition(
 
 	const status: import('./types').SolutionStatus =
 		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
-	return { ...result, solutions: kept, status };
+	return { ...withoutExcludedIsolated(result, kept), solutions: kept, status };
 }
 
 type DefinitionVerdict = 'defined' | 'forbidden' | 'pole' | 'unknown';
@@ -2004,6 +2053,16 @@ function withIndexedRestored(
 		}),
 		...(result.droppedPeriodicSolutions && {
 			droppedPeriodicSolutions: restoreFamily(result.droppedPeriodicSolutions)
+		}),
+		...(result.restrictedSolutions && {
+			restrictedSolutions: {
+				...result.restrictedSolutions,
+				base: restoreSolution(result.restrictedSolutions.base),
+				period: restore(result.restrictedSolutions.period),
+				...(result.restrictedSolutions.isolatedSolutions && {
+					isolatedSolutions: result.restrictedSolutions.isolatedSolutions.map(restoreSolution)
+				})
+			}
 		}),
 		...(result.displayFamilies && { displayFamilies: result.displayFamilies.map(restoreFamily) })
 	};
@@ -2257,7 +2316,7 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 
 	// Validate input: must be a relation with '='
 	if (!isRelation(equation)) {
-		throw new SolveError("L'entree doit etre une equation", 'unknown', 'Expected RelationNode');
+		throw new SolveError("L'entrée doit être une équation", 'unknown', 'Expected RelationNode');
 	}
 
 	if (equation.relation !== '=') {
@@ -2432,8 +2491,24 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 
 	let result: SolveResult | null = null;
 
+	// u^v, l'inconnue dans u et dans v : strictement positive sur son domaine,
+	// jamais nulle (V201 : f' de x^x est x^x (ln x + 1))
+	if (isVariablePower(expr, variable)) {
+		result = {
+			variable,
+			status: 'no-real-solution',
+			solutions: [],
+			equationType: 'exponential',
+			strategy: 'algebraic',
+			steps: [],
+			conclusive: true
+		};
+	}
+
 	// Try product decomposition (zero-product property) before classification
-	result = tryProductDecomposition(expr, variable, opts);
+	if (!result) {
+		result = tryProductDecomposition(expr, variable, opts);
+	}
 
 	// A power vanishes where its base does: (x²-2)² = 0 reduces to x²-2 = 0
 	if (!result) {
@@ -2633,7 +2708,7 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 export function solveEquation(node: MathNode, options?: SolveOptions): SolveResult {
 	if (!isRelation(node)) {
 		throw new SolveError(
-			"L'entree doit etre une equation (ex: 2x + 3 = 0)",
+			"L'entrée doit être une équation (ex: 2x + 3 = 0)",
 			'unknown',
 			`Type recu: ${node.type}`
 		);

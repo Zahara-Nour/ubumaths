@@ -45,7 +45,8 @@ describe('.diff : témoins déjà propres, inchangés', () => {
 			'x\\sin(x)',
 			'd/dx(xsin(x)) = sin(x)+xcos(x)\nLaTeX: \\sin\\left( x \\right) + x \\cos\\left( x \\right)'
 		],
-		['\\ln(x)', 'd/dx(ln(x)) = 1/x\nLaTeX: \\dfrac{1}{x}']
+		// La restriction que `1/x` n'écrit plus est dite (registre-reference, Q-H5)
+		['\\ln(x)', 'd/dx(ln(x)) = 1/x, pour x > 0\nLaTeX: \\dfrac{1}{x}']
 	])('.diff %s', (input, expected) => {
 		expect(diff(input)).toBe(expected);
 	});

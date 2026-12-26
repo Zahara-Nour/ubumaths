@@ -649,6 +649,62 @@ test('#2595 — le même jour sans cinq réponses (4 traces) : rien à l’arriv
 	expect(await weekCelebratedOn(E17)).toBeNull();
 });
 
+test('#2595 — 5 réponses d’un Contrôle blanc le même jour : c’est du travail autonome (décision N3 de `regularite`), le Palotin fête la 1re activité de la semaine à l’accueil', async ({
+	page
+}) => {
+	test.setTimeout(300_000);
+	await baseline(E18);
+	const template = await makeTemplate('2595 contrôle blanc');
+	await loginAs(page, E18);
+	await playMockTest(page, template, 5);
+	await expect
+		.poll(
+			async () =>
+				(
+					await sql<{ n: string }>(
+						`select count(*)::text as n from skill_attempts
+						  where student_id = $1 and template_id = $2 and source = 'auto'
+						    and place is distinct from 'evaluation'`,
+						[E18.id, template]
+					)
+				)[0].n
+		)
+		.toBe('5');
+	await page.goto(HOME_PAGE);
+	await page.waitForLoadState('networkidle');
+	const said = await waitForLine(page, E18, 'week_first_activity');
+	expect(said).not.toMatch(FORBIDDEN_IN_BUBBLE);
+	await shootPage(page, '2595-controle-blanc-accueil');
+	await expect.poll(() => weekCelebratedOn(E18)).toBe(await mondayOfThisWeek());
+});
+
+test('#2595 — 5 réponses d’un contrôle le même jour (lieu `evaluation`, hors travail autonome) : rien à l’accueil ni sur une page de l’espace élève', async ({
+	page
+}) => {
+	test.setTimeout(120_000);
+	await baseline(E19);
+	// Les traces qu'écrit l'envoi d'une copie de contrôle (`evaluation-attempts.ts`)
+	await sql(
+		`insert into skill_attempts (student_id, template_id, success, source, place, created_at)
+		 select $1, $2::uuid, true, 'auto', 'evaluation', now() - (i * interval '1 minute')
+		   from generate_series(1, 5) i`,
+		[E19.id, await getMarkerTemplate()]
+	);
+	await loginAs(page, E19);
+	const weekLines = [
+		...(await lines(E19, 'week_first_activity')),
+		...(await lines(E19, 'active_weeks_3'))
+	];
+	const onHome = await watchBubble(page, 7000);
+	expect(onHome.filter((text) => weekLines.includes(text))).toEqual([]);
+	await shootPage(page, '2595-controle-accueil');
+	await visit(page, PASSAGE_PAGE);
+	await expect(page.getByTestId('palotin-presence')).toBeVisible();
+	const onPassage = await watchBubble(page, 7000);
+	expect(onPassage.filter((text) => weekLines.includes(text))).toEqual([]);
+	expect(await weekCelebratedOn(E19)).toBeNull();
+});
+
 for (const [weeks, context] of [
 	[3, 'active_weeks_3'],
 	[5, 'active_weeks_5'],
@@ -1216,11 +1272,11 @@ test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque
 	await expect(emblem.getByRole('button', { name: 'Porter' })).toBeVisible();
 });
 
-/** Décor : E19 sans consentement parental (délai de grâce passé), 100 gidouilles, un avatar déjà acquis */
-async function plantWithoutConsent(): Promise<void> {
-	await baseline(E19);
+/** Décor : `student` (E19 par défaut) sans consentement parental (grâce passée), 100 gidouilles, un avatar acquis */
+async function plantWithoutConsent(student: Student = E19): Promise<void> {
+	await baseline(student);
 	await plantCatalog();
-	await setProfile(E19, {
+	await setProfile(student, {
 		gidouilles: 100,
 		consent_required: true,
 		consent_granted_at: null,
@@ -1228,10 +1284,10 @@ async function plantWithoutConsent(): Promise<void> {
 		avatar_url: GOOGLE_PHOTO,
 		google_avatar_url: GOOGLE_PHOTO
 	});
-	await sql(`delete from student_avatars where student_id = $1`, [E19.id]);
+	await sql(`delete from student_avatars where student_id = $1`, [student.id]);
 	await sql(
 		`insert into student_avatars (student_id, avatar_key, price_paid) values ($1, 'verifs7_galopin', 30)`,
-		[E19.id]
+		[student.id]
 	);
 }
 
@@ -1239,9 +1295,12 @@ test('#2574 — sans consentement parental, Marché : la page s’affiche, « Ac
 	page
 }) => {
 	test.setTimeout(120_000);
-	await plantWithoutConsent();
+	// La question d'âge ne se pose qu'en 2nde et changer le niveau d'un profil rouvre le délai de
+	// grâce (trigger de consentement) : on prend eleve20, déjà en 2nde dans le décor du
+	// db:neuf du 2026-12-14 (eleve19 y est en 1re spé)
+	await plantWithoutConsent(E20);
 	await stubAvatarImages(page);
-	await loginAs(page, E19);
+	await loginAs(page, E20);
 	await visit(page, '/dashboard/student/marketplace');
 	// Attendu de la ligne : le Marché s'affiche, « Acheter » y est bloqué, « Porter » marche
 	// Sélecteurs prouvés en positif plus haut : l'onglet (`avatarsTab`, test « catalogue vide »,
@@ -1273,6 +1332,15 @@ test('#2574 — sans consentement parental, « Mon profil » : « Porter » marc
 	await loginAs(page, E19);
 	await visit(page, '/dashboard/profile');
 	const section = page.getByRole('region', { name: 'Avatars' });
+	// Solde de départ lu en base ici : le premier passage du jour d'un élève peut lui verser des
+	// gidouilles (succès débloqués à la connexion, +18 vus pour eleve19) avant tout achat ; ce
+	// que le test garantit, c'est que le refus ne débite rien, pas la valeur plantée
+	const startBalance = Number(
+		(
+			await sql<{ g: string }>('select gidouilles::text as g from profiles where id = $1', [E19.id])
+		)[0].g
+	);
+	expect(startBalance, 'le solde paierait l’Emblème (15)').toBeGreaterThanOrEqual(100);
 	// Porter celui qu'on a déjà : marche, et l'en-tête change
 	const owned = section.locator('article', { hasText: 'Verifs7 Galopin' });
 	await owned.getByRole('button', { name: 'Porter' }).click();
@@ -1298,7 +1366,7 @@ test('#2574 — sans consentement parental, « Mon profil » : « Porter » marc
 		'select gidouilles::text as g from profiles where id = $1',
 		[E19.id]
 	);
-	expect(Number(balance[0].g)).toBe(100);
+	expect(Number(balance[0].g)).toBe(startBalance);
 	const bought = await sql<{ n: string }>(
 		`select count(*)::text as n from student_avatars where student_id = $1 and avatar_key = 'verifs7_emblem'`,
 		[E19.id]

@@ -24,8 +24,16 @@ import { hasCourbeToPlace } from '#lib/ubumark/parser/courbe-parser.ts';
 import { hasTrigCircleToPlace } from '#lib/ubumark/parser/trig-circle-parser.ts';
 import { hasTortueToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { hasCalculToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
+import { hasPythonAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { hasSchemaBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
 import { hasRobotToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
+import { hasGrilleARayer } from '#lib/ubumark/parser/rayer-parser.ts';
+import { hasGrilleATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
+import { hasYohakuARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { hasTableurARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { hasEchiquierAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
+import { hasMotifAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
 import { hasRangerToPlace } from '#lib/ubumark/parser/ranger-parser.ts';
 import { hasAssocierToPlace } from '#lib/ubumark/parser/associer-parser.ts';
 import { hasTrousToPlace } from '#lib/ubumark/parser/trous-parser.ts';
@@ -183,6 +191,7 @@ function validateVariation(
 	// Type-specific validation (per-variation)
 	switch (questionType) {
 		case 'fill_in_blanks':
+			errors.push(...parametricPlacementErrors(variation, prefix, shared));
 			// Un bloc ```operation à remplir porte sa propre case (sa réponse vient du calcul),
 			// un bloc ```figure-a-completer aussi (la figure de l'élève), un bloc ```collection
 			// ou ```monnaie à construire aussi (sa réponse est sa valeur), une droite ou une horloge
@@ -190,7 +199,7 @@ function validateVariation(
 			// une figure à colorier aussi,
 			// un assemblage de cubes à geste aussi, un patron à geste aussi, un repère à points
 			// à placer aussi, un cercle trigonométrique à points à placer aussi, un tableau de
-			// signes à compléter aussi (ses cellules cachées), un programme tortue ou de calcul aussi
+			// signes à compléter aussi (ses cellules cachées), un programme tortue, de calcul ou Python aussi
 			if (
 				(!variation.blanks || variation.blanks.length === 0) &&
 				!hasOperationToFill(String(variation.statement ?? shared?.statement ?? '')) &&
@@ -205,6 +214,14 @@ function validateVariation(
 				!hasCalculToProgram(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasRobotToProduce(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasLabyrintheAParcourir(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasGrilleARayer(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasGrilleATraverser(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasYohakuARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasTableurARemplir(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasEchiquierAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasMotifAConstruire(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasPythonAEcrire(String(variation.statement ?? shared?.statement ?? '')) &&
+				!hasSchemaBarresACompleter(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasRangerToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasAssocierToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
 				!hasTrousToPlace(String(variation.statement ?? shared?.statement ?? '')) &&
@@ -246,13 +263,38 @@ function validateVariation(
 	return errors;
 }
 
-/** Énoncé avec un bloc ```operation à remplir (pas `cases: aucune`) */
+/**
+ * Case « droite-parametrique » posée ailleurs que seule dans un bloc `$$?$$` : l'élève
+ * n'aurait qu'un champ, jamais les trois lignes, et aucune réponse ne serait juste
+ */
+function parametricPlacementErrors(
+	variation: QuestionVariation,
+	prefix: string,
+	shared?: SharedVariationDefaults
+): string[] {
+	const blanks = variation.blanks ?? [];
+	const defaultKind =
+		variation.blankDefaults?.answerKind ?? shared?.blankDefaults?.answerKind ?? undefined;
+	if (!blanks.some((blank) => (blank.answerKind ?? defaultKind) === 'droite-parametrique')) {
+		return [];
+	}
+	const { statement } = assignBlankIndices(String(variation.statement ?? shared?.statement ?? ''));
+	return blanks.flatMap((blank, i) => {
+		if ((blank.answerKind ?? defaultKind) !== 'droite-parametrique') return [];
+		const alone = new RegExp(`\\$\\$\\s*\\\\placeholder\\[${i}\\]\\{\\}\\s*\\$\\$`);
+		return alone.test(statement)
+			? []
+			: [`${prefix} case ${i + 1} (droite paramétrique) : à poser seule dans un bloc $$?$$`];
+	});
+}
+
+/** Énoncé avec un bloc ```operation à remplir (pas `cases: aucune` ni `cases: termes`) */
 function hasOperationToFill(statement: string): boolean {
 	// En retrait ou cité compris : le générateur dira qu'il doit être au premier niveau
 	const blocks = statement.split(/^\s*>?\s*```operation\s*$/m).slice(1);
 	return blocks.some((rest) => {
 		const body = rest.replace(/^\n/, '').split(/^\s*>?\s*```\s*$|^\s*$/m)[0] ?? '';
-		return !/^\s*cases\s*:\s*aucune\s*$/im.test(body);
+		return !/^\s*cases\s*:\s*(aucune|termes)\s*$/im.test(body);
 	});
 }
 

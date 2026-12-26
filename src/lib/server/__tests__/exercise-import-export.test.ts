@@ -34,16 +34,13 @@ const sampleExercise: Exercise = {
 	id: 'ex-123',
 	title: 'Test Exercise',
 	source: 'Test Book',
-	category: 'automatisme',
+	category: 'technique',
 	tags: ['algèbre', 'équations'],
-	grades: ['3', '2'],
-	topic: 'Algèbre',
 	created_at: '2024-01-01T00:00:00Z',
 	updated_at: '2024-01-01T00:00:00Z',
 	created_by: 'user-123',
 	distribution_mode: 'on_demand',
 	is_public: false,
-	variables: [],
 	// Content is in variations (single source of truth)
 	variations: [
 		{
@@ -71,6 +68,7 @@ const createMockSupabase = () => {
 
 	return {
 		from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : mockQuery)),
+		rpc: createRpc(versions),
 		__mockQuery: mockQuery,
 		__versions: versions
 	};
@@ -89,26 +87,33 @@ function versionRow(exerciseId: string, variations: unknown, shared: unknown = n
 }
 
 /**
- * Table `exercise_versions` : `order` rend les versions lues (`select().in().order()`),
- * `select()` en fin d'écriture (`insert/update … .select()`) rend une ligne écrite.
+ * Table `exercise_versions` : `select()` en fin d'écriture (`insert … .select()`) rend une ligne
+ * écrite. Les lectures et le remplacement passent par `rpc` (`createRpc`) : `latestSelect` rend
+ * les dernières versions demandées (reçoit les identifiants), `saveSingle` la version écrite par
+ * `save_exercise_with_version`.
  */
 function createVersionsQuery() {
 	const q = {
-		in: vi.fn(),
-		eq: vi.fn(),
 		insert: vi.fn(),
-		update: vi.fn(),
-		order: vi.fn().mockResolvedValue({ data: [], error: null }),
-		select: vi.fn()
+		select: vi.fn(),
+		latestSelect: vi.fn().mockResolvedValue({ data: [], error: null }),
+		saveSingle: vi.fn().mockResolvedValue({ data: versionRow('written', []), error: null })
 	};
-	q.in.mockReturnValue(q);
-	q.eq.mockReturnValue(q);
 	q.insert.mockReturnValue(q);
-	q.update.mockReturnValue(q);
 	q.select.mockImplementation(() =>
-		Object.assign(Promise.resolve({ data: [versionRow('written', [])], error: null }), q)
+		Promise.resolve({ data: [versionRow('written', [])], error: null })
 	);
 	return q;
+}
+
+/** `supabase.rpc` simulé : `latest_exercise_versions` et `save_exercise_with_version`. */
+function createRpc(versions: ReturnType<typeof createVersionsQuery>) {
+	return vi.fn((name: string, args: Record<string, unknown>) => {
+		if (name === 'latest_exercise_versions') {
+			return { select: () => versions.latestSelect(args.p_exercise_ids) };
+		}
+		return { select: () => ({ single: () => versions.saveSingle(args) }) };
+	});
 }
 
 /** Client dont `exercises` suit l'ordre des requêtes données, `exercise_versions` la table dédiée. */
@@ -116,7 +121,8 @@ function clientWithQueues(exercisesQueries: unknown[], versions = createVersions
 	const queue = [...exercisesQueries];
 	return {
 		client: {
-			from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : queue.shift()))
+			from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : queue.shift())),
+			rpc: createRpc(versions)
 		} as any,
 		versions
 	};
@@ -128,14 +134,14 @@ describe('exportExerciseToJSON', () => {
 		const parsed = JSON.parse(json);
 
 		expect(parsed.version).toBe('2.0');
-		expect(parsed.category).toBe('automatisme');
+		expect(parsed.category).toBe('technique');
 		expect(parsed.tags).toEqual(['algèbre', 'équations']);
 		expect(parsed.statement_md).toBe('Résoudre $x^2 = 4$');
 		expect(parsed.solution_md).toBe('$x = \\pm 2$');
 		expect(parsed.title).toBe('Test Exercise');
 		expect(parsed.source).toBe('Test Book');
-		expect(parsed.grades).toEqual(['3', '2']);
-		expect(parsed.topic).toBe('Algèbre');
+		expect(parsed).not.toHaveProperty('grades');
+		expect(parsed).not.toHaveProperty('topic');
 		// v2.0 includes variations
 		expect(parsed.variations).toEqual([
 			{ label: 'default', statement_md: 'Résoudre $x^2 = 4$', solution_md: '$x = \\pm 2$' }
@@ -160,7 +166,7 @@ describe('exportExerciseToJSON', () => {
 	it('should handle exercise with minimal fields', () => {
 		const minimalExercise: Exercise = {
 			id: 'ex-min',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -175,7 +181,7 @@ describe('exportExerciseToJSON', () => {
 		const parsed = JSON.parse(json);
 
 		expect(parsed.version).toBe('2.0');
-		expect(parsed.category).toBe('automatisme');
+		expect(parsed.category).toBe('technique');
 		expect(parsed.tags).toEqual([]);
 		// Optional fields that are undefined in source are not included in export
 		expect(parsed.title).toBeUndefined();
@@ -193,7 +199,7 @@ describe('exportExerciseToMarkdown', () => {
 		expect(markdown).toContain('---');
 		expect(markdown).toContain('version:');
 		expect(markdown).toContain('2.0');
-		expect(markdown).toContain('category: automatisme');
+		expect(markdown).toContain('category: technique');
 		expect(markdown).toContain('title:');
 		expect(markdown).toContain('Test Exercise');
 		expect(markdown).toContain('- algèbre');
@@ -207,7 +213,7 @@ describe('exportExerciseToMarkdown', () => {
 	it('should handle exercise with minimal fields', () => {
 		const minimalExercise: Exercise = {
 			id: 'ex-min',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			created_at: '2024-01-01T00:00:00Z',
 			updated_at: '2024-01-01T00:00:00Z',
@@ -218,7 +224,7 @@ describe('exportExerciseToMarkdown', () => {
 
 		const markdown = exportExerciseToMarkdown(minimalExercise);
 
-		expect(markdown).toContain('category: automatisme');
+		expect(markdown).toContain('category: technique');
 		expect(markdown).toContain('tags: []');
 		expect(markdown).toContain('# Énoncé');
 		expect(markdown).toContain('Q');
@@ -276,7 +282,7 @@ describe('importExerciseFromJSON', () => {
 		const mockSupabase = createMockSupabase() as any;
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['test'],
 			statement_md: 'Question',
 			solution_md: 'Answer',
@@ -303,7 +309,7 @@ describe('importExerciseFromJSON', () => {
 		const mockSupabase = createMockSupabase() as any;
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Duplicate Question',
 			solution_md: 'Answer',
@@ -315,7 +321,7 @@ describe('importExerciseFromJSON', () => {
 			data: [{ id: 'existing-ex-id', title: 'Duplicate' }],
 			error: null
 		});
-		mockSupabase.__versions.order.mockResolvedValue({
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('existing-ex-id', [
 					{ label: 'default', statement_md: 'Duplicate Question', solution_md: 'Answer' }
@@ -337,7 +343,7 @@ describe('importExerciseFromJSON', () => {
 		const mockSupabase = createMockSupabase() as any;
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['updated'],
 			statement_md: 'Updated Question',
 			solution_md: 'Updated Answer',
@@ -356,7 +362,7 @@ describe('importExerciseFromJSON', () => {
 			],
 			error: null
 		});
-		mockSupabase.__versions.order.mockResolvedValue({
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('existing-ex-id', [
 					{ label: 'default', statement_md: 'Updated Question', solution_md: 'Updated Answer' }
@@ -371,21 +377,6 @@ describe('importExerciseFromJSON', () => {
 			error: null
 		});
 
-		// Mock successful update
-		mockSupabase.__mockQuery.single.mockResolvedValueOnce({
-			data: {
-				id: 'existing-ex-id',
-				category: 'automatisme',
-				tags: ['updated'],
-				statement_md: 'Updated Question',
-				solution_md: 'Updated Answer',
-				title: 'Updated Title',
-				created_by: 'user-123',
-				updated_at: expect.any(String)
-			},
-			error: null
-		});
-
 		const result = await importExerciseFromJSON(mockSupabase, jsonData, 'user-123', {
 			onDuplicate: 'replace'
 		});
@@ -393,24 +384,65 @@ describe('importExerciseFromJSON', () => {
 		expect(result.success).toBe(true);
 		expect(result.exerciseId).toBe('existing-ex-id');
 		expect(result.skipped).toBeUndefined();
-		// Verify update was called
-		expect(mockSupabase.from).toHaveBeenCalledWith('exercises');
-		// Le contenu remplacé part vers la version existante, pas vers la ligne d'`exercises`
-		const identityUpdate = mockSupabase.__mockQuery.update.mock.calls[0][0];
-		expect(identityUpdate).not.toHaveProperty('variations');
-		expect(identityUpdate).not.toHaveProperty('shared');
-		expect(mockSupabase.__versions.update).toHaveBeenCalledTimes(1);
-		const versionUpdate = mockSupabase.__versions.update.mock.calls[0][0];
-		expect(JSON.stringify(versionUpdate.variations)).toContain('Updated Question');
-		expect(mockSupabase.__versions.eq).toHaveBeenCalledWith('id', 'version-existing-ex-id');
-		expect(mockSupabase.__versions.eq).toHaveBeenCalledWith('exercise_id', 'existing-ex-id');
+		// Identité ET contenu partent ensemble, dans UN appel de la base (tout ou rien)
+		expect(mockSupabase.__versions.saveSingle).toHaveBeenCalledTimes(1);
+		const saveArgs = mockSupabase.__versions.saveSingle.mock.calls[0][0];
+		expect(saveArgs.p_exercise_id).toBe('existing-ex-id');
+		// Le contenu remplacé part vers la version (la dernière : pas de version ciblée)...
+		expect(JSON.stringify(saveArgs.p_content.variations)).toContain('Updated Question');
+		expect(saveArgs).not.toHaveProperty('p_version_id');
+		// ... pas dans l'identité, et plus d'écriture directe sur `exercises`
+		expect(saveArgs.p_identity).not.toHaveProperty('variations');
+		expect(saveArgs.p_identity).not.toHaveProperty('shared');
+		expect(saveArgs.p_identity).toMatchObject({ title: 'Updated Title' });
+		expect(mockSupabase.__mockQuery.update).not.toHaveBeenCalled();
+	});
+
+	it('« remplacer » un exercice qui porte des points par un hors programme : refus en français', async () => {
+		const mockSupabase = createMockSupabase() as any;
+		const variations = [{ label: 'default', statement_md: 'Question', solution_md: 'Réponse' }];
+		mockSupabase.__mockQuery.range.mockResolvedValueOnce({
+			data: [{ id: 'existing-ex-id', title: 'Titre' }],
+			error: null
+		});
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
+			data: [versionRow('existing-ex-id', variations)],
+			error: null
+		});
+		mockSupabase.__mockQuery.single.mockResolvedValueOnce({
+			data: { created_by: 'user-123' },
+			error: null
+		});
+		mockSupabase.__versions.saveSingle.mockResolvedValueOnce({
+			data: null,
+			error: {
+				code: '23514',
+				message: 'exercise has curriculum points: remove them before off programme'
+			}
+		});
+
+		const result = await importExerciseFromJSON(
+			mockSupabase,
+			{
+				version: '1.0',
+				category: 'technique',
+				tags: [],
+				statement_md: 'Question',
+				solution_md: 'Réponse',
+				title: 'Titre'
+			},
+			'user-123',
+			{ onDuplicate: 'replace' }
+		);
+		expect(result.success).toBe(false);
+		expect(result.error).toContain('porte des points du programme');
 	});
 
 	it('should reject replace when user does not own the exercise', async () => {
 		const mockSupabase = createMockSupabase() as any;
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Question',
 			solution_md: 'Answer',
@@ -422,7 +454,7 @@ describe('importExerciseFromJSON', () => {
 			data: [{ id: 'other-user-ex-id', title: 'Title' }],
 			error: null
 		});
-		mockSupabase.__versions.order.mockResolvedValue({
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('other-user-ex-id', [
 					{ label: 'default', statement_md: 'Question', solution_md: 'Answer' }
@@ -462,7 +494,7 @@ describe('importExerciseFromJSON', () => {
 			})
 		};
 		const versions = createVersionsQuery();
-		versions.order.mockResolvedValue({
+		versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('existing-ex-id', [
 					{ label: 'default', statement_md: 'Duplicate Question', solution_md: 'Answer' }
@@ -486,7 +518,7 @@ describe('importExerciseFromJSON', () => {
 				data: {
 					id: 'new-copy-id',
 					title: 'Original Title (copie)',
-					category: 'automatisme',
+					category: 'technique',
 					tags: ['test'],
 					statement_md: 'Duplicate Question',
 					solution_md: 'Answer',
@@ -503,7 +535,7 @@ describe('importExerciseFromJSON', () => {
 
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: ['test'],
 			statement_md: 'Duplicate Question',
 			solution_md: 'Answer',
@@ -536,7 +568,7 @@ describe('importExerciseFromJSON', () => {
 			})
 		};
 		const versions = createVersionsQuery();
-		versions.order.mockResolvedValue({
+		versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('existing-ex-id', [
 					{ label: 'default', statement_md: 'Question', solution_md: 'Answer' }
@@ -560,7 +592,7 @@ describe('importExerciseFromJSON', () => {
 				data: {
 					id: 'new-copy-id-3',
 					title: 'Title (copie 3)',
-					category: 'automatisme',
+					category: 'technique',
 					tags: [],
 					statement_md: 'Question',
 					solution_md: 'Answer',
@@ -577,7 +609,7 @@ describe('importExerciseFromJSON', () => {
 
 		const jsonData = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Question',
 			solution_md: 'Answer',
@@ -610,37 +642,25 @@ describe('importExerciseFromJSON', () => {
 		expect(result.error).toContain('invalide');
 	});
 
-	it('should skip validation when validate is false', async () => {
+	// L'ancienne option `validate: false` écrivait le fichier tel quel (L247)
+	it('valide toujours, même quand un ancien client demande `validate: false`', async () => {
 		const mockSupabase = createMockSupabase() as any;
-		const dataWithInvalidDifficulty = {
-			version: '1.0',
-			category: 'invalid_category',
-			tags: [],
-			statement_md: 'Question',
-			solution_md: 'Answer'
-		};
-
-		// Mock no duplicates
-		mockSupabase.__mockQuery.range.mockResolvedValue({ data: [], error: null });
-		// Mock successful insert (would fail validation normally)
-		mockSupabase.__mockQuery.single.mockResolvedValue({
-			data: { id: 'new-id', category: 'invalid_category', created_by: 'user-123' },
-			error: null
-		});
-
+		const options = { validate: false, onDuplicate: 'skip' as const };
 		const result = await importExerciseFromJSON(
 			mockSupabase,
-			dataWithInvalidDifficulty,
-			'user-123',
 			{
-				validate: false,
-				onDuplicate: 'skip'
-			}
+				version: '1.0',
+				category: 'invalid_category',
+				tags: [],
+				statement_md: 'Question',
+				solution_md: 'Answer',
+				variables: [{ name: 'a', expression: '{{1..10}}' }]
+			},
+			'user-123',
+			options
 		);
-
-		// Since validation is skipped, it proceeds to insert (which would work in this mock)
-		expect(mockSupabase.from).toHaveBeenCalled();
-		expect(result.success).toBe(true);
+		expect(result.success).toBe(false);
+		expect(mockSupabase.from).not.toHaveBeenCalled();
 	});
 });
 
@@ -653,7 +673,7 @@ describe('importExerciseFromMarkdown', () => {
 		const mockSupabase = createMockSupabase() as any;
 		const markdown = `---
 version: "1.0"
-category: 'automatisme'
+category: 'technique'
 tags:
   - test
 title: "Markdown Import"
@@ -675,7 +695,7 @@ Answer from markdown
 			data: {
 				id: 'markdown-ex-id',
 				title: 'Markdown Import',
-				category: 'automatisme',
+				category: 'technique',
 				created_by: 'user-123'
 			},
 			error: null
@@ -718,14 +738,14 @@ describe('importExercisesFromJSON', () => {
 		const exercises = [
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Q1',
 				solution_md: 'A1'
 			},
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Q2',
 				solution_md: 'A2'
@@ -754,14 +774,14 @@ describe('importExercisesFromJSON', () => {
 		const exercises = [
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Success',
 				solution_md: 'A'
 			},
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Duplicate',
 				solution_md: 'A',
@@ -785,7 +805,7 @@ describe('importExercisesFromJSON', () => {
 			data: [{ id: 'existing', title: 'Dup' }],
 			error: null
 		});
-		mockSupabase.__versions.order.mockResolvedValue({
+		mockSupabase.__versions.latestSelect.mockResolvedValue({
 			data: [
 				versionRow('existing', [{ label: 'default', statement_md: 'Duplicate', solution_md: 'A' }])
 			],
@@ -811,7 +831,7 @@ describe('importExercisesFromJSON', () => {
 		const mockSupabase = createMockSupabase() as any;
 		const notAnArray = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Q',
 			solution_md: 'A'
@@ -839,12 +859,7 @@ describe('doublons à l’import : TOUS les exercices de l’auteur', () => {
 				error: null
 			});
 		// Contenu : les versions lues par paquets d'identifiants (l'adresse de la requête est bornée)
-		let askedIds: string[] = [];
-		mockSupabase.__versions.in.mockImplementation((_column: string, ids: string[]) => {
-			askedIds = ids;
-			return mockSupabase.__versions;
-		});
-		mockSupabase.__versions.order.mockImplementation(async () => ({
+		mockSupabase.__versions.latestSelect.mockImplementation(async (askedIds: string[]) => ({
 			data: askedIds.map((id) =>
 				versionRow(id, [
 					{
@@ -861,7 +876,7 @@ describe('doublons à l’import : TOUS les exercices de l’auteur', () => {
 			mockSupabase,
 			{
 				version: '1.0',
-				category: 'automatisme',
+				category: 'technique',
 				tags: [],
 				statement_md: 'Question tardive',
 				solution_md: 'R',

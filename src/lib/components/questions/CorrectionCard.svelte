@@ -8,7 +8,7 @@
 	- Recto : statut global (juste / ½ point / faux, barème de l'évaluation même
 	  en entraînement, Q105), énoncé (s'il n'est pas déjà rempli dans le résultat
 	  attendu ; comparaison R1 : sa consigne seule, Q104), puis le résultat attendu
-	  (`ExpectedResultView`) — remplace « Votre réponse » / « Réponse correcte ».
+	  (`SimpleCorrectionView`) — remplace « Votre réponse » / « Réponse correcte ».
 	- Verso : la correction, concise ↔ détaillée (`CorrectionView`) ; étapes
 	  générées (mode B) inchangées.
 
@@ -21,17 +21,28 @@
 	  (Q173) : statut de la question et solution seuls, mention « Détail indisponible »
 	- questionNumber: number (optional) - Question number for display
 	- size: 'sm' | 'md' | 'lg' - Card size variant
+	- own?: boolean - la réponse est celle de l'utilisateur connecté : « Un souci avec cette
+	  correction ? » sous la carte, et sa réponse jointe au signalement. Jamais sur la copie
+	  d'un élève regardée par le prof
+	- reportSource?: QuestionSource - contrôle : où le serveur garde cette question
 -->
 
 <script lang="ts">
 	import type { TestAnswerResult } from '#lib/types/test.ts';
 	import { getQuestionType, isCourseQuestion } from '#lib/questions/types.ts';
-	import { buildExpectedResult, showsInstructionOnly } from '#lib/questions/expected-result.ts';
+	import {
+		buildSimpleCorrection,
+		showsInstructionOnly,
+		withoutBuildCases,
+		withoutChoiceCases,
+		withoutFigureCases,
+		withoutSignTableCases
+	} from '#lib/questions/simple-correction.ts';
 	import {
 		filledMarkdown,
 		expectedOnlyMarkdown,
 		solutionMarkdown
-	} from '#lib/questions/expected-result-markdown.ts';
+	} from '#lib/questions/simple-correction-markdown.ts';
 	import {
 		globalVerdictOf,
 		instructionOf,
@@ -56,12 +67,18 @@
 	import { RotateCw, Check, X, TriangleAlert } from '@lucide/svelte';
 	import { cn } from '#lib/utils.ts';
 	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
-	import ExpectedResultView from './ExpectedResultView.svelte';
+	import SimpleCorrectionView from './SimpleCorrectionView.svelte';
 	import CorrectionView from './CorrectionView.svelte';
 	import { provideChoiceCaseResults } from '#lib/components/markdown/choice-case-results.ts';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 
 	// Props
 	interface Props {
@@ -70,9 +87,18 @@
 		verdict?: CorrectedDetail;
 		questionNumber?: number;
 		size?: 'sm' | 'md' | 'lg';
+		own?: boolean;
+		reportSource?: QuestionSource;
 	}
 
-	let { answerResult, verdict, questionNumber, size = 'md' }: Props = $props();
+	let {
+		answerResult,
+		verdict,
+		questionNumber,
+		size = 'md',
+		own = false,
+		reportSource
+	}: Props = $props();
 
 	// ============================================================================
 	// STATE MANAGEMENT
@@ -160,8 +186,8 @@
 		isCourseCard || waitsForPositions
 			? null
 			: detailUnavailable || needsPositions
-				? buildExpectedResult(instance)
-				: buildExpectedResult(instance, studentAnswer, detailedVerdict)
+				? buildSimpleCorrection(instance)
+				: buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
 	);
 	// Statut de la question : toujours celui du serveur quand il est fourni
 	const globalStatus = $derived(verdict?.status ?? detailedVerdict?.status);
@@ -174,10 +200,22 @@
 		waitsForPositions || (expected !== null && showsInstructionOnly(expected.lines))
 	);
 	const instruction = $derived(isComparison ? instructionOf(instance.statement) : '');
-	// L'énoncé rempli tient lieu d'énoncé ; sinon (QCM, attendu seul) on le montre
+	// L'énoncé rempli tient lieu d'énoncé quand il est ENTIER ; des lignes sans case
+	// retirées (décision « une seule carte », 2026-12-15), ou QCM, attendu seul : on le montre
+	const contextRemoved = $derived(
+		expected?.lines.some((l) => l.kind === 'filled-statement' && l.contextRemoved) ?? false
+	);
 	const showStatement = $derived(
-		!isComparison &&
-			!expected?.lines.some((l) => l.kind === 'filled-statement' || l.kind === 'your-answer')
+		!isComparison && (contextRemoved || !expected?.lines.some((l) => l.kind === 'filled-statement'))
+	);
+	// Énoncé montré au-dessus des lignes à case : sans les blocs déjà rendus dans la
+	// correction (choix à leur place, figure, construction, tableau de signes)
+	const shownStatement = $derived(
+		contextRemoved
+			? withoutChoiceCases(
+					withoutSignTableCases(withoutBuildCases(withoutFigureCases(instance.statement)))
+				)
+			: instance.statement
 	);
 
 	// Mode A — explicit author-written steps win over Mode B (generated) when both
@@ -201,7 +239,7 @@
 	});
 
 	// Réponse attendue seule (R9) : ce que montre la vue concise si tout est détail (D6)
-	const solutionResult = $derived(isCourseCard ? null : buildExpectedResult(instance));
+	const solutionResult = $derived(isCourseCard ? null : buildSimpleCorrection(instance));
 	// Cases « choix » de la réponse attendue seule : bons choix marqués dans leur bloc
 	// (le résultat attendu de l'élève pose les siens, plus près, `ChoiceCasesScope`)
 	provideChoiceCaseResults(() =>
@@ -268,6 +306,19 @@
 		isFlipped = !isFlipped;
 	}
 
+	// « Un souci ? » : la question corrigée ; réponse et verdict seulement si c'est la sienne
+	let cardElement = $state<HTMLElement>();
+	function reportedWork() {
+		if (!own) return questionWork(instance);
+		// Sans case (carte de cours), la « réponse » est une auto-évaluation : rien à joindre
+		const value = instance.blanks?.length ? answerResult.userAnswer?.value : undefined;
+		return questionWork(instance, value === undefined ? undefined : [value].flat().map(String), {
+			source: reportSource,
+			correction: { detail: verdict ?? detailedVerdict }
+		});
+	}
+	provideWorkInProgress(reportedWork, () => cardElement);
+
 	// ============================================================================
 	// SIZE CLASSES
 	// ============================================================================
@@ -280,7 +331,10 @@
 </script>
 
 <!-- Correction Card Component -->
-<div class={cn('correction-card-wrapper mx-auto w-full', sizeClasses[size])}>
+<div
+	bind:this={cardElement}
+	class={cn('correction-card-wrapper mx-auto w-full', sizeClasses[size])}
+>
 	<!-- Flip container -->
 	<div
 		class="flip-container"
@@ -289,12 +343,14 @@
 	>
 		<div
 			class="flip-inner"
+			data-capture-flip
 			class:flipped={isFlipped}
 			style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 		>
 			<!-- ===================== FRONT FACE ===================== -->
 			<div
 				class={cn('flip-face flip-front', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'hidden' : 'shown'}
 				inert={isFlipped}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
@@ -340,7 +396,10 @@
 								class="statement-content rounded-lg border bg-muted/30 p-4"
 								data-testid="statement"
 							>
-								<MarkdownRenderer content={instance.statement} inputsDisabled {genericFunctions} />
+								<!-- Carte de correction : aucun mot du dictionnaire (R2 des mots cliquables) -->
+								<LexiconOff>
+									<MarkdownRenderer content={shownStatement} inputsDisabled {genericFunctions} />
+								</LexiconOff>
 							</div>
 						{:else if instruction}
 							<div data-testid="instruction">
@@ -356,7 +415,7 @@
 						{:else if expected}
 							<!-- Résultat attendu : aucun mot du dictionnaire (R2) -->
 							<LexiconOff>
-								<ExpectedResultView result={expected} />
+								<SimpleCorrectionView result={expected} />
 							</LexiconOff>
 						{:else if waitsForPositions}
 							<!-- Calcul des positions en cours de chargement : cadre de la figure -->
@@ -402,6 +461,7 @@
 			<!-- ===================== BACK FACE ===================== -->
 			<div
 				class={cn('flip-face flip-back', isScrollable && 'scrollable')}
+				data-capture-face={isFlipped ? 'shown' : 'hidden'}
 				inert={!isFlipped}
 				style="height: {currentHeight > 0 ? currentHeight + 'px' : 'auto'};"
 			>
@@ -453,6 +513,11 @@
 			</div>
 		</div>
 	</div>
+	{#if own}
+		<div class="flex justify-end">
+			<ReportProblemButton place="correction" work={reportedWork} />
+		</div>
+	{/if}
 </div>
 
 <style>

@@ -6,8 +6,8 @@
 	"level": 3,
 	"status": "published",
 	"options": {
-		"courseCard": true,
-		"courseQuestion": true
+		"intent": "course",
+		"courseCard": true
 	},
 	"variations": [
 		{

@@ -5,9 +5,12 @@
 	Figure d'analyse STATIQUE : SVG sans store ni interaction, dessiné depuis la
 	scène pure `buildCourbeScene` (la même que le PDF Typst).
 
-	- Repère anisotrope : la fenêtre x et y de l'auteur remplit un cadre 4:3.
+	- Repère anisotrope : la fenêtre x et y de l'auteur remplit un cadre 4:3 ; avec
+	  `repere: orthonormé`, le cadre prend la forme de la fenêtre.
 	- Suites : un disque par terme (n ; u_n), non reliés ; ou, avec `escalier`,
-	  courbe de la relation, droite y = x et escalier dans le repère (u_n ; u_{n+1}).
+	  courbe de la relation, droite y = x et escalier dans le repère (u_n ; u_{n+1}) ;
+	  avec `construire N` (question), u₀ seul : l'élève construit l'escalier
+	  (`CourbeConstruire`).
 	- Couleurs par tokens `var(--color-*)` (clair / sombre).
 	- `role="img"` + `aria-label` (description de l'auteur, sinon automatique).
 	- Erreur (Q48) : message situé pour le prof (`showErrors`, ou contexte posé
@@ -41,19 +44,21 @@
 </script>
 
 <script lang="ts">
-	import {
-		COURBE_COLORS,
-		COURBE_DATA_COLOR,
-		type CourbeLabel,
-		type CourbeNode
-	} from '#lib/ubumark/types/courbe.ts';
+	import { COURBE_COLORS, type CourbeLabel, type CourbeNode } from '#lib/ubumark/types/courbe.ts';
 	import { namedColorScreen, namedColorTable } from '#lib/theme/named-colors.ts';
 	import {
 		buildCourbeScene,
 		COURBE_PAD,
 		type ScenePoint
 	} from '#lib/ubumark/utils/courbe-scene.ts';
+	import { solvedOverlay } from '#lib/ubumark/utils/courbe-solution.ts';
+	import {
+		labelDirection,
+		svgTextPlacement
+	} from '#lib/geometry-core/rendering/label-placement.ts';
 	import CourbePlacer from './CourbePlacer.svelte';
+	import CourbeConstruire from './CourbeConstruire.svelte';
+	import CourbeTracee from './CourbeTracee.svelte';
 	import type { BuildCase } from './CollectionConstruire.svelte';
 	import { readContentLocale } from '../content-locale';
 	import { readAuthoringErrors } from '../authoring-errors';
@@ -87,6 +92,12 @@
 	/** Marge autour du cadre, en px, pour les étiquettes */
 	const PAD = COURBE_PAD;
 
+	/** Place à droite du cadre pour les graduations de l'axe de droite (outil 115), en px */
+	const RIGHT_AXIS_EXTRA = 44;
+
+	/** Début des nombres de l'axe de droite, en px après le cadre (au-delà de la flèche de l'axe x) */
+	const RIGHT_LABEL_OFFSET = 15;
+
 	/** Décalage des rangs u_k de l'escalier sous l'axe, en px (sous les graduations) */
 	const RANK_OFFSET = 26;
 
@@ -95,6 +106,11 @@
 	const ARROW_HALF_WIDTH = 5;
 	/** Écart du nom d'un vecteur donné à sa flèche, en px */
 	const VECTOR_LABEL_GAP = 10;
+	/** Écart du nom d'un point à son disque, et taille de ce nom (`.courbe-point-nom`), en px */
+	const POINT_NAME_GAP = 5;
+	const POINT_NAME_SIZE = 12;
+	/** Réponse dessinée d'un corrigé (`solution: oui`) : le vert des corrections */
+	const SOLUTION_COLOR = 'vert' as const;
 
 	/** Couleurs : palette commune des figures (app.css), claire ou sombre */
 	const COLOR_VAR = namedColorTable(COURBE_COLORS, namedColorScreen);
@@ -122,15 +138,39 @@
 	 * `CourbePlacer` qui compte au budget
 	 */
 	let toPlace = $derived(
-		node.spec?.placer !== undefined ||
-			node.spec?.tracer !== undefined ||
-			node.spec?.vecteur !== undefined
+		node.spec?.solution !== true &&
+			(node.spec?.placer !== undefined ||
+				node.spec?.tracer !== undefined ||
+				node.spec?.vecteur !== undefined ||
+				node.spec?.courbeTracee !== undefined ||
+				node.spec?.construire !== undefined)
 	);
+	/** `solution: oui` : la réponse attendue dessinée en vert, rien à faire (V108) */
+	let overlay = $derived(node.spec?.solution === true ? solvedOverlay(node.spec) : null);
+	let shownMarks = $derived<CourbeMark[]>([
+		...marks,
+		...(overlay?.marks ?? []).map((m) => ({ ...m, color: SOLUTION_COLOR }))
+	]);
+	let shownTraces = $derived<CourbeTrace[]>([
+		...traces,
+		...(overlay?.traces ?? []).map((t) => ({ ...t, color: SOLUTION_COLOR }))
+	]);
 	let admitted = $derived(toPlace || (budget()?.admits(node) ?? true));
 	let computed = $derived.by(() => {
 		const spec = node.spec;
 		if (!spec || !admitted || toPlace) return null;
-		return withinBudget(budget(), () => buildCourbeScene(spec, { locale: locale() }));
+		// Corrigé dessiné : le repère sans ses gestes, la réponse par-dessus
+		const drawn = overlay
+			? {
+					...spec,
+					placer: undefined,
+					tracer: undefined,
+					vecteur: undefined,
+					courbeTracee: undefined,
+					construire: undefined
+				}
+			: spec;
+		return withinBudget(budget(), () => buildCourbeScene(drawn, { locale: locale() }));
 	});
 	let overBudget = $derived(node.spec !== null && computed === null);
 	let scene = $derived(computed);
@@ -140,6 +180,10 @@
 	let axisTitles = $derived(node.spec?.axisTitles);
 	let width = $derived(scene?.pixelSize.width ?? 0);
 	let height = $derived(scene?.pixelSize.height ?? 0);
+	/** Place à droite du cadre pour les nombres de l'axe de droite */
+	let rightExtra = $derived(scene?.rightAxis ? RIGHT_AXIS_EXTRA : 0);
+	/** Avec un axe de droite, l'axe de gauche prend la couleur de sa série ; sinon le trait ordinaire */
+	let leftAxisColor = $derived(scene?.rightAxis ? COLOR_VAR[scene.dataColor] : undefined);
 	/** Place sous le cadre pour les rangs u_k quand l'axe des abscisses est en bas */
 	let bottomExtra = $derived(
 		scene?.sequences.some((s) => (s.staircase?.termLabels.length ?? 0) > 0) ? RANK_OFFSET : 0
@@ -214,20 +258,28 @@
 		return SCRIPT_HOLES[upper] ?? String.fromCodePoint(0x1d49c + upper.charCodeAt(0) - 65);
 	}
 
+	/** Motif des aires hachurées : un identifiant par figure de la page */
+	const uid = $props.id();
+	const hatchId = `courbe-hachures-${uid}`;
+
 	function areaFill(color: CourbeColor): string {
 		return `color-mix(in srgb, ${COLOR_VAR[color]} 22%, transparent)`;
 	}
 </script>
 
-{#if toPlace}
+{#if toPlace && node.spec?.courbeTracee !== undefined}
+	<CourbeTracee {node} {answers} {showErrors} class={className} />
+{:else if toPlace && node.spec?.construire !== undefined}
+	<CourbeConstruire {node} {answers} {showErrors} {showControls} class={className} />
+{:else if toPlace}
 	<CourbePlacer {node} {answers} {showErrors} {showControls} class={className} />
 {:else if scene}
 	<figure class="courbe-figure {className}">
 		<svg
 			role="img"
 			aria-label={scene.ariaLabel}
-			viewBox="0 0 {width + 2 * PAD} {height + 2 * PAD + bottomExtra}"
-			style:max-width="{width + 2 * PAD}px"
+			viewBox="0 0 {width + 2 * PAD + rightExtra} {height + 2 * PAD + bottomExtra}"
+			style:max-width="{width + 2 * PAD + rightExtra}px"
 			class="courbe-svg"
 		>
 			<!-- Grille -->
@@ -242,10 +294,29 @@
 
 			<!-- Aires sous la courbe -->
 			{#each scene.areas as area, i (i)}
+				{#if area.hatched}
+					<pattern
+						id="{hatchId}-{i}"
+						width="7"
+						height="7"
+						patternUnits="userSpaceOnUse"
+						patternTransform="rotate(-45)"
+					>
+						<line
+							x1="0"
+							y1="0"
+							x2="0"
+							y2="7"
+							stroke-width="2"
+							style:stroke={COLOR_VAR[area.color]}
+						/>
+					</pattern>
+				{/if}
 				<polygon
 					class="courbe-aire"
 					points={pointsAttr(area.polygon)}
-					style:fill={areaFill(area.color)}
+					style:fill={area.hatched ? `url(#${hatchId}-${i})` : areaFill(area.color)}
+					style:stroke={area.hatched ? COLOR_VAR[area.color] : undefined}
 				/>
 			{/each}
 
@@ -257,6 +328,7 @@
 					y1={PAD + height}
 					x2={sx(scene.axes.yAxisX)}
 					y2={PAD - 8}
+					style:stroke={leftAxisColor}
 				/>
 				<polygon
 					points="{PAD + width + 12},{sy(scene.axes.xAxisY)} {PAD + width + 5},{sy(
@@ -267,8 +339,54 @@
 					points="{sx(scene.axes.yAxisX)},{PAD - 12} {sx(scene.axes.yAxisX) - 3.5},{PAD - 5} {sx(
 						scene.axes.yAxisX
 					) + 3.5},{PAD - 5}"
+					style:fill={leftAxisColor}
 				/>
 			</g>
+
+			<!-- Axe de droite (`droite:`, outil 115) : bord droit du cadre, couleur de sa série -->
+			{#if scene.rightAxis}
+				{@const right = scene.rightAxis}
+				{@const color = COLOR_VAR[right.color]}
+				<g class="courbe-axe-droite" aria-hidden="true">
+					<line
+						x1={PAD + width}
+						y1={PAD + height}
+						x2={PAD + width}
+						y2={PAD - 8}
+						style:stroke={color}
+					/>
+					<polygon
+						points="{PAD + width},{PAD - 12} {PAD + width - 3.5},{PAD - 5} {PAD +
+							width +
+							3.5},{PAD - 5}"
+						style:fill={color}
+					/>
+					{#each right.ticks as tick, i (i)}
+						<line
+							x1={PAD + width - 3}
+							y1={sy(tick.value)}
+							x2={PAD + width + 3}
+							y2={sy(tick.value)}
+							style:stroke={color}
+						/>
+						<text
+							x={PAD + width + RIGHT_LABEL_OFFSET}
+							y={sy(tick.value) + 3.5}
+							text-anchor="start"
+							style:fill={color}>{tick.label}</text
+						>
+					{/each}
+				</g>
+				{#if axisTitles?.droite}
+					<text
+						class="courbe-titre-axe"
+						x={PAD + width + rightExtra}
+						y={PAD - 13}
+						text-anchor="end"
+						style:fill={color}>{axisTitles.droite}</text
+					>
+				{/if}
+			{/if}
 
 			<!-- Titres des axes (`axes:`), au bout de chaque axe -->
 			{#if axisTitles?.x}
@@ -286,7 +404,8 @@
 					class="courbe-titre-axe"
 					x={sx(scene.axes.yAxisX) + (yAxisRight ? -8 : 8)}
 					y={PAD - 13}
-					text-anchor={yAxisRight ? 'end' : 'start'}>{axisTitles.y}</text
+					text-anchor={yAxisRight ? 'end' : 'start'}
+					style:fill={leftAxisColor}>{axisTitles.y}</text
 				>
 			{/if}
 
@@ -299,9 +418,6 @@
 						x2={sx(tick.value)}
 						y2={sy(scene.axes.xAxisY) + 3}
 					/>
-					<text x={sx(tick.value)} y={sy(scene.axes.xAxisY) + 13} text-anchor="middle">
-						{tick.label}
-					</text>
 				{/each}
 				{#each scene.ticks.y as tick, i (i)}
 					<line
@@ -309,14 +425,9 @@
 						y1={sy(tick.value)}
 						x2={sx(scene.axes.yAxisX) + 3}
 						y2={sy(tick.value)}
+						style:stroke={leftAxisColor}
 					/>
-					<text x={sx(scene.axes.yAxisX) - 5} y={sy(tick.value) + 3.5} text-anchor="end">
-						{tick.label}
-					</text>
 				{/each}
-				{#if scene.originVisible}
-					<text x={sx(0) - 5} y={sy(0) + 13} text-anchor="end">O</text>
-				{/if}
 			</g>
 
 			<!-- Asymptotes données -->
@@ -347,18 +458,19 @@
 				<polyline
 					class="courbe-donnees"
 					points={pointsAttr(poly)}
-					style:stroke={COLOR_VAR[COURBE_DATA_COLOR]}
+					style:stroke={COLOR_VAR[scene.dataColor]}
 				/>
 			{/each}
-			{#each scene.data.marks as p, i (i)}
-				<circle
-					class="courbe-donnee"
-					cx={sx(p.x)}
-					cy={sy(p.y)}
-					r="3"
-					style:fill={COLOR_VAR[COURBE_DATA_COLOR]}
-				/>
-			{/each}
+			{#if scene.rightAxis}
+				{@const right = scene.rightAxis}
+				{#each right.polylines as poly, i (i)}
+					<polyline
+						class="courbe-donnees courbe-donnees-droite"
+						points={pointsAttr(poly)}
+						style:stroke={COLOR_VAR[right.color]}
+					/>
+				{/each}
+			{/if}
 
 			<!-- Escaliers : droite y = x, relation, rappels, escalier, rangs u_k -->
 			{#each scene.sequences as seq, s (s)}
@@ -412,6 +524,66 @@
 						style:stroke={COLOR_VAR[t.color]}
 					/>
 				{/each}
+			{/each}
+
+			<!-- Nombres des axes, par-dessus les tracés : leur contour couleur du fond les garde lisibles -->
+			<g class="courbe-nombres" aria-hidden="true">
+				{#each scene.ticks.x as tick, i (i)}
+					<!-- Courbe de données sous 0 : le nombre sous le cadre, le trait sur l'axe (outil 116) -->
+					<text x={sx(tick.value)} y={sy(scene.axes.xLabelsY) + 13} text-anchor="middle">
+						{tick.label}
+					</text>
+				{/each}
+				{#each scene.ticks.y as tick, i (i)}
+					<text
+						x={sx(scene.axes.yAxisX) - 5}
+						y={sy(tick.value) + 3.5}
+						text-anchor="end"
+						style:fill={leftAxisColor}
+					>
+						{tick.label}
+					</text>
+				{/each}
+				{#if scene.originVisible}
+					<text x={sx(0) - 5} y={sy(0) + 13} text-anchor="end">O</text>
+				{/if}
+			</g>
+
+			<!-- Disques des tracés : après les nombres des axes, qui les couvriraient -->
+			{#each scene.data.marks as p, i (i)}
+				<circle
+					class="courbe-donnee"
+					cx={sx(p.x)}
+					cy={sy(p.y)}
+					r="3"
+					style:fill={COLOR_VAR[scene.dataColor]}
+				/>
+			{/each}
+			{#if scene.rightAxis}
+				{@const right = scene.rightAxis}
+				{#each right.marks as p, i (i)}
+					<circle
+						class="courbe-donnee courbe-donnee-droite"
+						cx={sx(p.x)}
+						cy={sy(p.y)}
+						r="3"
+						style:fill={COLOR_VAR[right.color]}
+					/>
+				{/each}
+			{/if}
+			{#each scene.sequences as seq, s (s)}
+				{#if seq.staircase?.start}
+					<!-- Escalier à construire : u₀ marqué sur l'axe -->
+					<circle
+						class="courbe-depart"
+						cx={sx(seq.staircase.start.x)}
+						cy={sy(seq.staircase.start.y)}
+						r="3.5"
+						style:fill={COLOR_VAR[seq.color]}
+					/>
+				{/if}
+			{/each}
+			{#each scene.tangents as t, k (k)}
 				<circle
 					class="courbe-contact"
 					cx={sx(t.point.x)}
@@ -449,8 +621,21 @@
 
 			<!-- Points nommés -->
 			{#each scene.points as p, i (i)}
+				{@const dir = labelDirection(p.corner)}
+				{@const name = svgTextPlacement(
+					sx(p.x) + dir.ux * POINT_NAME_GAP,
+					sy(p.y) - dir.uy * POINT_NAME_GAP,
+					dir,
+					POINT_NAME_SIZE
+				)}
 				<circle class="courbe-point" cx={sx(p.x)} cy={sy(p.y)} r="2.75" />
-				<text class="courbe-point-nom" x={sx(p.x) + 5} y={sy(p.y) - 5}>{p.name}</text>
+				<text
+					class="courbe-point-nom"
+					class:contour={p.halo}
+					x={name.x}
+					y={name.y}
+					text-anchor={name.anchor}>{p.name}</text
+				>
 			{/each}
 
 			<!-- Vecteurs donnés (`vecteurs:`) : flèche, nom près du milieu -->
@@ -479,7 +664,7 @@
 			{/each}
 
 			<!-- Droites tracées (droite à tracer) et flèches (vecteur à tracer) -->
-			{#each traces as t, i (i)}
+			{#each shownTraces as t, i (i)}
 				{#if t.arrow}
 					{@const head = arrowHead(t)}
 					<g
@@ -511,7 +696,7 @@
 			{/each}
 
 			<!-- Points posés (repère à points à placer) -->
-			{#each marks as m, i (i)}
+			{#each shownMarks as m, i (i)}
 				<circle
 					class="courbe-pose"
 					cx={sx(m.x)}
@@ -531,7 +716,11 @@
 
 			<!-- Noms des courbes -->
 			{#each scene.curveLabels as l, i (i)}
-				<text class="courbe-nom" x={sx(l.x) + 6} y={sy(l.y) - 6} style:fill={COLOR_VAR[l.color]}
+				<text
+					class="courbe-nom"
+					x={sx(l.x) + 6}
+					y={sy(l.y) + (l.below ? 14 : -6)}
+					style:fill={COLOR_VAR[l.color]}
 					>{baseLetter(l.label)}{#if l.label.sub}<tspan class="courbe-indice" dy="4"
 							>{l.label.sub}</tspan
 						>{/if}</text
@@ -598,8 +787,26 @@
 		stroke-width: 1;
 	}
 
-	.courbe-graduations text {
+	.courbe-nombres text {
 		fill: var(--color-foreground);
+		font-size: 10px;
+	}
+
+	/* Contour couleur du fond, sous le texte : interrompt les tracés qui passent dessous */
+	.courbe-nombres text,
+	.courbe-point-nom.contour {
+		stroke: var(--color-background);
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		paint-order: stroke;
+	}
+
+	/* Axe de droite (outil 115) : couleur de sa série en ligne (style:), tailles des graduations */
+	.courbe-axe-droite line {
+		stroke-width: 1.1;
+	}
+
+	.courbe-axe-droite text {
 		font-size: 10px;
 	}
 

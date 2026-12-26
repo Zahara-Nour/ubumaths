@@ -1,0 +1,121 @@
+{
+	"id": "843c3186-afc6-4ccd-83f7-beab64d3e420",
+	"title": "Déterminer l'opposé d'une expression",
+	"description": "opposé d'une somme algébrique",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(p)r}}{{eval:-(q);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(p)r}}{{eval:q;+}}",
+							"message": "Tu n'as changé que le signe du premier terme : l'opposé change le signe de chaque terme.",
+							"label": "Seul le premier terme changé"
+						},
+						{
+							"answer": "{{eval:pr}}{{eval:-(q);+}}",
+							"message": "Tu n'as changé que le signe du second terme : l'opposé change le signe de chaque terme.",
+							"label": "Seul le second terme changé"
+						}
+					]
+				}
+			],
+			"statement": "Quel est l'opposé de cette expression ?\n\n$${{eval:pr}}{{eval:q;+}}$$\n\nL'opposé est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "a|b|x|y"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Opposé d'une expression.** On obtient l'opposé d'une expression en changeant le signe de chacun de ses termes : $-(a + b) = -a - b$.",
+					"On change le signe de chaque terme : $\\textcolor{{{color:primary.0}}}{{{eval:pr}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(p)r}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:q;+}}}$ devient $\\textcolor{{{color:primary.1}}}{{{eval:-(q);+}}}$.",
+					"$$\\begin{align} -\\left( \\textcolor{{{color:primary.0}}}{{{eval:pr}}}\\textcolor{{{color:primary.0}}}{{{eval:q;+}}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-9a+7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "-7",
+				"r": "a|a"
+			},
+			"description": "bonne réponse -9a+7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9a-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "9",
+				"q": "-7",
+				"r": "a|a"
+			},
+			"description": "-9a-7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7-9a"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "9",
+				"q": "-7",
+				"r": "a|a"
+			},
+			"description": "7-9a",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : premier terme seul",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"q": "-7",
+				"r": "a|a"
+			},
+			"answers": ["-9a-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as changé que le signe du premier terme : l'opposé change le signe de chaque terme."
+			}
+		},
+		{
+			"description": "Erreur prévue : second terme seul",
+			"variationIndex": 0,
+			"variables": {
+				"p": "9",
+				"q": "-7",
+				"r": "a|a"
+			},
+			"answers": ["9a+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as changé que le signe du second terme : l'opposé change le signe de chaque terme."
+			}
+		}
+	]
+}

@@ -74,6 +74,18 @@ function asFractions(node: MathNode): MathNode {
 	);
 }
 
+/** Premier point interdit ≥ lo de la famille base + k·période ; aucun si elle ne s'évalue pas. */
+function firstMemberFrom(basePoint: MathNode, periodNode: MathNode, lo: number): MathNode[] {
+	const base = numericValueOrNaN(basePoint);
+	const period = numericValueOrNaN(periodNode);
+	if (!Number.isFinite(base) || !Number.isFinite(period) || period === 0) return [];
+	const steps = Math.ceil((lo - base) / Math.abs(period) - BOUND_TOLERANCE);
+	// Nombre de périodes signé : la période du domaine peut être négative
+	const k = period > 0 ? steps : -steps;
+	if (k === 0) return [basePoint];
+	return [reduced(add(basePoint, multiply(numericNode(k), periodNode, 'implicit')))];
+}
+
 /** Valeurs du domaine à examiner (avant tri et filtrage sur [lo ; hi]) */
 function candidatesOf(domain: Domain, lo: number): MathNode[] {
 	switch (domain.kind) {
@@ -82,17 +94,12 @@ function candidatesOf(domain: Domain, lo: number): MathNode[] {
 				...domain.excludedPoints.map((p) => p.value),
 				...domain.intervals.flatMap((i) => [i.lower.value, i.upper.value])
 			];
-		case 'periodic_exclusion': {
-			// Premier point interdit ≥ lo : base + k·période
-			const base = numericValueOrNaN(domain.basePoint);
-			const period = numericValueOrNaN(domain.period);
-			if (!Number.isFinite(base) || !Number.isFinite(period) || period === 0) return [];
-			const steps = Math.ceil((lo - base) / Math.abs(period) - BOUND_TOLERANCE);
-			// Nombre de périodes signé : la période du domaine peut être négative
-			const k = period > 0 ? steps : -steps;
-			if (k === 0) return [domain.basePoint];
-			return [reduced(add(domain.basePoint, multiply(numericNode(k), domain.period, 'implicit')))];
-		}
+		case 'periodic_exclusion':
+			// Chaque famille (une par point de base) et les points isolés (ADR 0047)
+			return [
+				...domain.basePoints.flatMap((basePoint) => firstMemberFrom(basePoint, domain.period, lo)),
+				...domain.isolatedPoints
+			];
 		default:
 			return [];
 	}

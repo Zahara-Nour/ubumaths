@@ -1,0 +1,362 @@
+{
+	"id": "33b1b496-0de3-47bb-b19a-ff016fd08ef5",
+	"title": "Simplifier le symbole de multiplication",
+	"description": "Devant une parenthèse",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c|x|y"
+			},
+			{
+				"name": "q",
+				"expression": "a|b|c|x|y!p"
+			},
+			{
+				"name": "r",
+				"expression": "a|b|c|x|y"
+			},
+			{
+				"name": "s",
+				"expression": "2..9"
+			},
+			{
+				"name": "t",
+				"expression": "2..9"
+			}
+		]
+	},
+	"options": {
+		"constraints": {
+			"products": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}({{p}}+{{q}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "a|b|c|x|y!p"
+				},
+				{
+					"name": "expression1",
+					"expression": "r*(p+q)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"Le signe $\\textcolor{{{color:primary.0}}}{\\times}$ est devant une parenthèse : on le supprime.",
+					"$$\\begin{align} {{r}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{q}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}({{p}}+{{s}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "a|b|c|x|y!p"
+				},
+				{
+					"name": "expression2",
+					"expression": "r*(p+s)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"Le signe $\\textcolor{{{color:primary.0}}}{\\times}$ est devant une parenthèse : on le supprime.",
+					"$$\\begin{align} {{r}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{s}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}({{p}}+{{q}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "t*(p+q)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"Le signe $\\textcolor{{{color:primary.0}}}{\\times}$ est devant une parenthèse : on le supprime.",
+					"$$\\begin{align} {{t}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{q}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}({{p}}+{{s}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "t*(p+s)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"Le signe $\\textcolor{{{color:primary.0}}}{\\times}$ est devant une parenthèse : on le supprime.",
+					"$$\\begin{align} {{t}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{s}} \\right) &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}({{p}}+{{q}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "(p+q)*t"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"On échange les facteurs pour écrire le nombre $\\textcolor{{{color:primary.1}}}{{{t}}}$ en premier, puis on supprime le signe $\\textcolor{{{color:primary.0}}}{\\times}$.",
+					"$$\\begin{align} \\left( {{p}} + {{q}} \\right) \\times \\textcolor{{{color:primary.1}}}{{{t}}} &= \\textcolor{{{color:primary.1}}}{{{t}}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{q}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}({{p}}+{{s}})"
+				}
+			],
+			"statement": "Simplifie l'écriture de cette expression.\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "(p+s)*t"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Convention d'écriture.** On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse ; le nombre s’écrit alors en premier.",
+					"On échange les facteurs pour écrire le nombre $\\textcolor{{{color:primary.1}}}{{{t}}}$ en premier, puis on supprime le signe $\\textcolor{{{color:primary.0}}}{\\times}$.",
+					"$$\\begin{align} \\left( {{p}} + {{s}} \\right) \\times \\textcolor{{{color:primary.1}}}{{{t}}} &= \\textcolor{{{color:primary.1}}}{{{t}}} \\textcolor{{{color:primary.0}}}{\\times} \\left( {{p}} + {{s}} \\right) \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["a(y+a)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse a(y+a)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["a*(y+a)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée a*(y+a)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["a(y+6)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse a(y+6)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["a*(y+6)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée a*(y+6)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7(y+a)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse 7(y+a)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7*(y+a)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée 7*(y+a)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7(y+6)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse 7(y+6)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7*(y+6)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée 7*(y+6)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7(y+a)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse 7(y+a)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["(y+a)*7"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée (y+a)*7",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["7(y+6)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "bonne réponse 7(y+6)",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["(y+6)*7"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["numberFirst", "form"]
+			},
+			"variables": {
+				"p": "y|y",
+				"q": "a|a",
+				"r": "a|a",
+				"s": "6",
+				"t": "7"
+			},
+			"description": "expression recopiée (y+6)*7",
+			"variationIndex": 5
+		}
+	]
+}

@@ -32,6 +32,11 @@
 	  la correction, la règle posée en A et le bon segment ; cercle de rayon donné
 	  en cm (PR 3) : au compas, l'ouverture s'aimante à la graduation du mm, ‹ › la
 	  décalent d'1 mm ; à la correction, la règle posée au centre et le cercle ;
+	- arcs de cercle (outil n° 84, `verifier: arc(A, O, B)`) : au compas, le centre,
+	  puis le départ (l'ouverture), puis l'arc suit le pointeur (souris, ou doigt qui
+	  glisse) comme la mine d'un vrai compas ; un toucher sur l'arrivée (aimantée sur le
+	  cercle, aux nœuds ou aux points de la figure) le trace ; sans mouvement, l'arc le
+	  plus court ; un tour complet, le cercle ; à la correction, les arcs attendus ;
 	- clavier : les points nommés sont des boutons (Tab, puis Entrée ou Espace),
 	  avec les instruments les intersections aussi, et les droites pour l'équerre ;
 	  sur quadrillage, un curseur se déplace de nœud en nœud avec les flèches ;
@@ -50,6 +55,7 @@
 <script lang="ts">
 	import type { FigureNode } from '#lib/ubumark/types/figure.ts';
 	import type { FigureScene } from '#lib/ubumark/utils/figure-scene.ts';
+	import { isTriangularPaper, latticeNeighbor } from '#lib/ubumark/utils/figure-lattice.ts';
 	import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
 	// Inscrit aussi le calcul des positions du juge (effet de bord voulu, cf. positions.ts)
 	import {
@@ -60,7 +66,10 @@
 	import {
 		CHECK_TOOL,
 		INSTRUMENT_TOOLS,
+		isCompositeFigure,
 		isDiagonalRectangleCheck,
+		triangleMeasuresOf,
+		triangleTools,
 		type ConstructionTool
 	} from '#lib/ubumark/types/construction.ts';
 	import {
@@ -72,30 +81,40 @@
 		snapInstrument,
 		isStraight,
 		straightAt,
+		traitOf,
 		traitsOfObjects,
 		type SnapTargets,
 		type StraightTrait,
 		type Trait
 	} from '#lib/questions/construction/instruments.ts';
 	import {
+		arcEndOf,
+		isDrawnArc,
 		isDrawnCircle,
 		isDrawnLine,
+		isDrawnRay,
 		isDrawnPoint,
 		isDrawnReport,
 		isDrawnRepere,
 		parseConstructionAnswer,
 		serializeConstructionAnswer,
 		serializeMeasuredAnswer,
-		splitMeasuredAnswer,
+		serializeMeasuredAnswers,
+		splitMeasuredAnswers,
 		type DrawnLine,
+		type DrawnRay,
 		type DrawnRegle
 	} from '#lib/questions/construction/answer.ts';
 	import type { Position } from '#lib/questions/construction/judge.ts';
+	import type { PointSolution } from '#lib/questions/construction/point.ts';
 	import {
-		constructionExpected,
-		constructionPositions
-	} from '#lib/questions/construction/positions.ts';
-	import type { ExpectedPoints, PointSolution } from '#lib/questions/construction/point.ts';
+		compositeCorrectionOf,
+		correctionPaveLabels,
+		correctionPoints,
+		correctionSteps,
+		type CorrectionFigure,
+		type CorrectionStep
+	} from '#lib/questions/construction/correction-steps.ts';
 	import {
 		SNAP_RADIUS_PX,
 		addTap,
@@ -105,6 +124,11 @@
 		clipLineToWindow,
 		currentRuler,
 		eraseLast,
+		gridNodesNear,
+		resumeArcStart,
+		snapArcEnd,
+		trackArc,
+		turnArc,
 		flipProtractor,
 		flipRuler,
 		markDegree,
@@ -114,22 +138,31 @@
 		snapTap,
 		snapWithInstruments,
 		snapToGrid,
+		solutionArcs,
 		solutionCircles,
 		solutionCodages,
 		solutionLines,
-		solutionPoints,
 		solutionAngle,
 		solutionBissectrices,
 		solutionRulers,
 		solutionSegmentMeasure,
+		solutionThroughLines,
+		solutionTriangleMeasures,
 		solutionTriangle,
 		type ConstructionAnswerInput,
 		type Drawing,
-		type Protractor as PosedProtractor
+		type PendingArc,
+		type Protractor as PosedProtractor,
+		type RulerShape
 	} from '#lib/questions/construction/drawing.ts';
 	import { PROTRACTOR_RADIUS } from '#lib/constructions-v2/constants.ts';
 	import { protractorRadiusOf } from '#lib/questions/construction/angle.ts';
 	import { posedProtractorOf } from '#lib/questions/construction/measure.ts';
+	import {
+		coloredRuns,
+		regionSolution,
+		type ExpectedRegion
+	} from '#lib/questions/construction/region.ts';
 	import Protractor from '#lib/constructions-v2/instruments/components/Protractor.svelte';
 	import Ruler from '#lib/constructions-v2/instruments/components/Ruler.svelte';
 	import { formatLength, rulerLengthOf } from '#lib/questions/construction/segment-length.ts';
@@ -154,6 +187,8 @@
 		showSolution = false,
 		class: className = ''
 	}: Props = $props();
+	/** Identifiants des motifs SVG (hachures, enclos) : un par bloc de la page */
+	const uid = $props.id();
 
 	/**
 	 * Départ d'une droite, en attente du second toucher (jamais dans la réponse),
@@ -167,23 +202,53 @@
 		guide?: StraightTrait | null;
 		span?: { a: Position; b: Position } | null;
 		protractor?: PosedProtractor | null;
+		arc?: PendingArc | null;
 	} | null>(null);
 	/** Outil choisi dans la palette, lié au bloc comme `pending` */
 	let chosen = $state.raw<{ node: FigureNode; tool: ConstructionTool } | null>(null);
+	/** Outil n° 102 : le segment en tirets (arête cachée), lié au bloc comme `chosen` */
+	let dashedChoice = $state.raw<{ node: FigureNode; dashed: boolean } | null>(null);
 	/** « Touche d'abord une droite. » (équerre), lié au bloc */
 	let hint = $state.raw<{ node: FigureNode; text: string } | null>(null);
 
 	let interactive = $derived(answer !== undefined && !answer.disabled);
+	/**
+	 * Outil n° 97 : un triangle à construire, puis ses mesures (une case chacune, sous la
+	 * figure) ; dans l'énoncé masqué, `verifier: ? · mesure MC` (les cases seules)
+	 */
+	let triangleMeasures = $derived(node.construction ? triangleMeasuresOf(node.construction) : null);
 	/** Angle à mesurer (lot 6, § 19) : la mesure se tape sous la figure, à part des repères */
-	let measureCheck = $derived(node.construction?.checks.find((c) => c.kind === 'mesure') ?? null);
+	let measureCheck = $derived(
+		triangleMeasures ? null : (node.construction?.checks.find((c) => c.kind === 'mesure') ?? null)
+	);
 	/** Segment à mesurer (n° 26) : la longueur se tape sous la figure, à part des règles posées */
 	let segmentMeasure = $derived(
-		node.construction?.checks.find((c) => c.kind === 'mesure_segment') ?? null
+		triangleMeasures
+			? null
+			: (node.construction?.checks.find((c) => c.kind === 'mesure_segment') ?? null)
 	);
 	/** Une case à taper sous la figure (angle ou segment) : la réponse finit par `mesure(n)` */
-	let typed = $derived(measureCheck !== null || segmentMeasure !== null);
-	let measured = $derived(typed ? splitMeasuredAnswer(answer?.value ?? '') : null);
-	let typedMeasure = $derived(measured?.measure ?? null);
+	let typed = $derived(
+		measureCheck !== null || segmentMeasure !== null || triangleMeasures !== null
+	);
+	let measured = $derived(
+		typed ? splitMeasuredAnswers(answer?.value ?? '', triangleMeasures?.measures.length ?? 1) : null
+	);
+	/** Les mesures tapées, une par case (null : case vide) */
+	let typedMeasures = $derived(measured?.measures ?? []);
+	/** Outil n° 97 : le texte tapé dans chaque case de mesure, virgule comprise */
+	let measureTexts = $state<Record<number, string>>({});
+	let typedMeasure = $derived(typedMeasures[0] ?? null);
+	/**
+	 * Outil n° 97 : la règle graduée ne sert qu'à mesurer (le triangle ne s'en sert pas) :
+	 * posée sans rien régler, les segments ne s'arrêtent pas sur ses graduations. Énoncé
+	 * masqué (triangle inconnu) : la règle garde son rôle de construction
+	 */
+	let measuringRuler = $derived(
+		triangleMeasures?.triangle
+			? !triangleTools(triangleMeasures.triangle, Boolean(node.header.grid)).includes('regle')
+			: false
+	);
 	/** Rapporteur déjà posé (lot 8, § 23) : figé, aucun outil ; l'élève tape seulement la mesure */
 	let posedMeasure = $derived(measureCheck?.posed === true);
 	/** L'élève peut-il tracer ? (pas quand le rapporteur est déjà posé) */
@@ -192,8 +257,12 @@
 		parseConstructionAnswer(typed ? (measured?.drawn ?? '') : (answer?.value ?? '')) ?? []
 	);
 	let lines = $derived(objects.filter(isDrawnLine));
+	/** Demi-droites tracées (outil n° 85) */
+	let rays = $derived(objects.filter(isDrawnRay));
 	let placedPoints = $derived(objects.filter(isDrawnPoint));
 	let circles = $derived(objects.filter(isDrawnCircle));
+	/** Arcs du compas (outil n° 84) */
+	let arcs = $derived(objects.filter(isDrawnArc));
 	/** Cercles du report, dessinés comme ceux du compas */
 	let reports = $derived(
 		objects.filter(isDrawnReport).map((r) => ({
@@ -211,7 +280,8 @@
 		start: mine?.at ?? null,
 		...(mine?.guide && { guide: mine.guide }),
 		...(mine?.span && { span: mine.span }),
-		...(mine?.protractor && { protractor: mine.protractor })
+		...(mine?.protractor && { protractor: mine.protractor }),
+		...(mine?.arc && { arc: mine.arc })
 	});
 	/** Règle graduée posée (la dernière de la réponse), tant que l'élève trace */
 	let ruler = $derived(drawable ? currentRuler(drawing) : null);
@@ -221,9 +291,23 @@
 	let rulerMm = $derived(rulerSegmentMm(drawing, rulerLength));
 	let corrected = $derived(answer?.isCorrect === false || showSolution);
 	let checks = $derived(node.construction?.checks ?? []);
+	/** Question d'arcs (outil n° 84) : le Compas trace des arcs */
+	let arcCheck = $derived(checks.some((c) => c.kind === 'arc'));
+	/** Pavé en perspective (outil n° 102) : le segment se trace en trait plein ou en tirets */
+	let paveCheck = $derived(checks.some((c) => c.kind === 'pave'));
+	let dashedStroke = $derived(paveCheck && dashedChoice?.node === node && dashedChoice.dashed);
 	let tools = $derived<ConstructionTool[]>(node.construction?.tools ?? ['droite']);
 	/** Palette au compas sans segment : le cercle de rayon donné en cm (PR 3) */
-	let compassOnly = $derived(tools.includes('compas') && !tools.includes('segment'));
+	/**
+	 * Outil n° 38 : la règle graduée marque un point (le milieu), sans Segment dans la
+	 * palette ; ‹ › y déplacent le point, quel que soit l'outil choisi (revue)
+	 */
+	let rulerMarksPoint = $derived(
+		tools.includes('regle') && tools.includes('point') && !tools.includes('segment')
+	);
+	let compassOnly = $derived(
+		tools.includes('compas') && !tools.includes('segment') && !rulerMarksPoint
+	);
 	/** Outil de départ : celui de la vérification s'il est dans la palette (le point, le segment) */
 	let firstTool = $derived.by((): ConstructionTool => {
 		// Cercle de rayon donné en cm (PR 3) : on pose la règle avant d'ouvrir le compas
@@ -236,8 +320,13 @@
 	 * Le trait que mène la règle : le cercle au compas (PR 3 ; ou le Compas choisi
 	 * dans une palette qui a aussi le segment, triangle coté en cm), sinon le segment
 	 */
-	let rulerShape = $derived<'segment' | 'cercle'>(
-		compassOnly || (tools.includes('compas') && tool === 'compas') ? 'cercle' : 'segment'
+	let rulerShape = $derived<RulerShape>(
+		compassOnly || (tools.includes('compas') && tool === 'compas')
+			? 'cercle'
+			: // Outil n° 38 : le milieu marqué au Point sur la règle
+				tool === 'point' || rulerMarksPoint
+				? 'point'
+				: 'segment'
 	);
 	/** Palette avec équerre ou compas : aimantation des instruments (hors quadrillage) */
 	let instruments = $derived(tools.some((t) => INSTRUMENT_TOOLS.includes(t)));
@@ -245,6 +334,18 @@
 	let reportHint = $derived.by(() => {
 		if (!interactive) return '';
 		if (posedMeasure) return 'Lis la mesure sur le rapporteur, puis tape-la sous la figure.';
+		// Outil n° 82 : le pot de peinture
+		if (tool === 'colorier') {
+			return 'Touche l’intérieur d’une zone fermée pour la colorier ; touche-la encore pour la décolorier.';
+		}
+		// Outil n° 84 : le compas d'une question d'arcs
+		if (arcCheck && tool === 'compas') {
+			if (drawing.arc) {
+				return 'Tourne le compas : glisse le doigt (ou la souris) dans le sens de l’arc, ou touche ↺ ↻, puis touche le point où il finit. Un tour complet trace le cercle.';
+			}
+			if (drawing.start) return 'Touche le point où commence l’arc, pour ouvrir le compas.';
+			return 'Touche où piquer le compas : le centre de l’arc.';
+		}
 		if (tool === 'rapporteur') {
 			if (drawing.protractor && measureCheck) {
 				return 'Lis la mesure sur le rapporteur, puis tape-la sous la figure. Pour le reposer, touche Rapporteur.';
@@ -263,16 +364,25 @@
 			if (ruler && rulerShape === 'cercle') {
 				return 'Règle posée : touche Compas pour l’ouvrir sur la règle. Pour la reposer, touche où mettre le 0.';
 			}
+			// Outil n° 38 : le milieu se marque au Point sur une graduation
+			if (ruler && rulerMarksPoint) {
+				return 'Règle posée : touche Point pour marquer une graduation. Pour la reposer, touche où mettre le 0.';
+			}
+			// Segment à mesurer (n° 26), ou mesure après un triangle (outil n° 97)
+			if (ruler && (segmentMeasure || measuringRuler)) {
+				return 'Règle posée : lis la longueur du segment, puis tape-la sous la figure. Pour la reposer, touche où mettre le 0.';
+			}
 			// Triangle coté en cm : le compas s'ouvre sur la règle ; avec l'angle (rapporteur), le
 			// côté se trace aussi le long de la règle (revue de #2658), comme au rectangle sans
 			// équerre (O à 3 cm, D à 6 cm de B)
 			if (ruler && tools.includes('compas')) {
-				return tools.includes('rapporteur') || checks.some(isDiagonalRectangleCheck)
+				// Figure composée (outil n° 45) : une étape peut tracer le long de la règle
+				return tools.includes('rapporteur') ||
+					checks.some(isDiagonalRectangleCheck) ||
+					checks.some((c) => c.kind === 'losange') ||
+					isCompositeFigure(checks)
 					? 'Règle posée : touche Compas pour l’ouvrir sur la règle, ou Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.'
 					: 'Règle posée : touche Compas pour l’ouvrir sur la règle. Pour la reposer, touche où mettre le 0.';
-			}
-			if (ruler && segmentMeasure) {
-				return 'Règle posée : lis la longueur du segment, puis tape-la sous la figure. Pour la reposer, touche où mettre le 0.';
 			}
 			if (ruler) {
 				return 'Règle posée : touche Segment pour tracer le long de la règle. Pour la reposer, touche où mettre le 0.';
@@ -281,6 +391,9 @@
 		}
 		if (tool === 'segment' && ruler) {
 			return 'Trace le segment le long de la règle : son bout s’arrête sur une graduation, ‹ › pour l’ajuster d’un millimètre.';
+		}
+		if (tool === 'point' && ruler) {
+			return 'Marque le point sur une graduation de la règle, ‹ › pour l’ajuster d’un millimètre.';
 		}
 		if (tool === 'compas' && ruler && rulerShape === 'cercle') {
 			return 'Pique le compas au 0 de la règle, puis ouvre-le sur une graduation, ‹ › pour l’ajuster d’un millimètre.';
@@ -294,58 +407,86 @@
 	let workDone = $derived(node.construction?.work === true && answer !== undefined && !interactive);
 	/** Droite à construire (lot 3) : sur quadrillage, tous ses outils vont aux nœuds */
 	let lineCheck = $derived(checks.some((c) => c.kind === 'droite'));
+	/** Outil n° 1 : la droite et le cercle images d'un symétrique se tracent aux nœuds */
+	let symmetryImage = $derived(
+		(tool === 'droite' || tool === 'compas') && checks.some((c) => c.kind === 'symetrique')
+	);
 	/** Quadrillage + segment ou point (ou droite à construire) : touchers sur les nœuds (sinon aimantation sur les points) */
 	let grid = $derived(
-		tool === 'segment' || tool === 'point' || lineCheck ? node.header.grid : null
+		tool === 'segment' ||
+			tool === 'point' ||
+			tool === 'demidroite' ||
+			lineCheck ||
+			arcCheck ||
+			symmetryImage
+			? node.header.grid
+			: // Outil n° 85 : figure composée sur quadrillage, la droite (AB) aussi aux nœuds
+				isCompositeFigure(checks)
+				? node.header.grid
+				: null
+	);
+	/** La figure telle que la lit la correction (`correction-steps.ts`, commune au PDF) */
+	let correctionFigure = $derived<CorrectionFigure | null>(
+		node.construction
+			? { source: node.source, construction: node.construction, grid: Boolean(node.header.grid) }
+			: null
+	);
+	/**
+	 * Figure composée (outil n° 45) : les étapes de la correction, chacune avec ses points
+	 * (ceux construits aux étapes d'avant, du côté où l'élève a tracé) ; null sinon
+	 */
+	let compositeCorrection = $derived(
+		corrected && correctionFigure ? compositeCorrectionOf(correctionFigure, objects) : null
+	);
+	function stepsOf(scene: FigureScene, allPoints: ReadonlyMap<string, Position>): CorrectionStep[] {
+		return correctionFigure
+			? correctionSteps(
+					correctionFigure,
+					compositeCorrection,
+					allPoints,
+					figureShapes(scene, node.header)
+				)
+			: [];
+	}
+	/** Outil n° 102 : les noms des sommets du fond (F, G, H), écrits à la correction */
+	let paveLabels = $derived(
+		corrected && correctionFigure ? correctionPaveLabels(correctionFigure) : []
 	);
 	/** Points à placer, montrés à la correction (calculés à part : jamais aimantés) */
-	let pointSolutions = $derived.by((): PointSolution[] => {
-		if (!corrected || !checks.some((c) => c.kind === 'point')) return [];
-		try {
-			return solutionPoints(
-				checks,
-				constructionExpected(node.source),
-				constructionPositions(node.source)
-			);
-		} catch {
-			// Figure qui ne se construit pas : l'erreur est celle de la figure
-			return [];
-		}
-	});
-	/** Droites et points attendus (droite à construire, lot 3) ; rien si la figure ne se construit pas */
-	function expectedOf(): ExpectedPoints | undefined {
-		try {
-			return constructionExpected(node.source);
-		} catch {
-			return undefined;
-		}
-	}
+	let pointSolutions = $derived(
+		corrected && correctionFigure
+			? correctionPoints(correctionFigure, compositeCorrection, lines)
+			: []
+	);
 	/** Curseur clavier sur le quadrillage (nœud), affiché quand la zone a le focus */
 	let cursor = $state.raw<Position | null>(null);
 
 	function apply(next: Drawing) {
 		pending =
-			next.start || next.guide || next.span || next.protractor
+			next.start || next.guide || next.span || next.protractor || next.arc
 				? {
 						node,
 						at: next.start,
 						guide: next.guide ?? null,
 						span: next.span ?? null,
-						protractor: next.protractor ?? null
+						protractor: next.protractor ?? null,
+						arc: next.arc ?? null
 					}
 				: null;
 		hint = null;
 		if (next.objects !== drawing.objects) {
 			answer?.onChange(
-				typed
-					? serializeMeasuredAnswer(next.objects, typedMeasure)
-					: serializeConstructionAnswer(next.objects)
+				triangleMeasures
+					? serializeMeasuredAnswers(next.objects, typedMeasures)
+					: typed
+						? serializeMeasuredAnswer(next.objects, typedMeasure)
+						: serializeConstructionAnswer(next.objects)
 			);
 		}
 	}
 
 	/** « Au degré près » : une virgule a été tapée (lot 6), liée au bloc */
-	let measureHint = $state.raw<FigureNode | null>(null);
+	let measureHint = $state.raw<{ node: FigureNode; index: number } | null>(null);
 
 	/**
 	 * Mesure tapée (lot 6) : chiffres seulement, trois au plus ; vide = rien de
@@ -354,10 +495,57 @@
 	function typeMeasure(event: Event & { currentTarget: HTMLInputElement }) {
 		const raw = event.currentTarget.value;
 		const decimal = /[,.]/.test(raw);
-		measureHint = decimal ? node : null;
+		measureHint = decimal ? { node, index: 0 } : null;
 		const digits = raw.split(/[,.]/)[0].replace(/\D/g, '').slice(0, 3);
 		event.currentTarget.value = digits;
 		answer?.onChange(serializeMeasuredAnswer(objects, digits === '' ? null : Number(digits)));
+	}
+
+	/**
+	 * Outil n° 97 : la mesure tapée dans la case `index`. Longueur : chiffres et une
+	 * virgule (le point devient virgule), deux décimales au plus ; angle : chiffres
+	 * seulement, comme `typeMeasure`. Vide = rien de tapé.
+	 */
+	function typeTriangleMeasure(
+		event: Event & { currentTarget: HTMLInputElement },
+		index: number,
+		length: boolean
+	) {
+		const raw = event.currentTarget.value;
+		let text: string;
+		if (length) {
+			const [whole = '', ...rest] = raw.replace(/\./g, ',').split(',');
+			const decimals = rest.join('').replace(/\D/g, '').slice(0, 2);
+			text = whole.replace(/\D/g, '').slice(0, 3) + (rest.length > 0 ? `,${decimals}` : '');
+			measureHint = null;
+		} else {
+			measureHint = /[,.]/.test(raw) ? { node, index } : null;
+			text = raw.split(/[,.]/)[0].replace(/\D/g, '').slice(0, 3);
+		}
+		event.currentTarget.value = text;
+		measureTexts[index] = text;
+		// Une case par mesure, même si la réponse gardée est illisible (jamais de trou)
+		const count = triangleMeasures?.measures.length ?? 1;
+		const next = Array.from({ length: count }, (_, i) => typedMeasures[i] ?? null);
+		next[index] = measureOfText(text);
+		answer?.onChange(serializeMeasuredAnswers(objects, next));
+	}
+
+	/** Le nombre d'un texte de case (« 3,4 », « 3, ») ; null si aucun chiffre */
+	function measureOfText(text: string): number | null {
+		const value = text.replace(',', '.').replace(/\.$/, '');
+		return /\d/.test(value) ? Number(value) : null;
+	}
+
+	/**
+	 * Une mesure dans sa case : le texte tapé tant qu'il dit le nombre de la réponse
+	 * (« 3, » ou « 3,0 » gardent leur virgule), sinon le nombre à la française (3,4)
+	 */
+	function shownMeasure(index: number): string {
+		const value = typedMeasures[index];
+		const text = measureTexts[index];
+		if (text !== undefined && measureOfText(text) === (value ?? null)) return text;
+		return value === null || value === undefined ? '' : String(value).replace('.', ',');
 	}
 
 	/** Rayon du rapporteur à poser (unités de la figure), choisi par l'écran au premier toucher */
@@ -365,7 +553,13 @@
 
 	function tapAt(position: Position) {
 		if (!drawable) return;
-		apply(addTap(drawing, position, tool, { protractorRadius }));
+		apply(
+			addTap(drawing, position, tool, {
+				protractorRadius,
+				arcs: arcCheck,
+				dashed: dashedStroke
+			})
+		);
 	}
 
 	/** ‹ › et flèches : décaler le repère du rapporteur */
@@ -382,7 +576,7 @@
 	/** ‹ › et flèches : décaler d'un millimètre le bout du segment le long de la règle */
 	function nudgeRuler(delta: number) {
 		// Segment à mesurer (n° 26) : rien à tracer, la règle seule
-		if (!drawable || segmentMeasure) return;
+		if (!drawable || segmentMeasure || measuringRuler) return;
 		apply(
 			nudgeRulerEnd(drawing, delta, {
 				rulerLength,
@@ -578,6 +772,11 @@
 		return { d: arc.d, tick };
 	}
 
+	/** Outil n° 102 : trait plein ou tirets pour les prochains segments */
+	function selectStroke(dashed: boolean) {
+		dashedChoice = { node, dashed };
+	}
+
 	function selectTool(next: ConstructionTool) {
 		chosen = { node, tool: next };
 		apply(cancelPending(drawing));
@@ -644,20 +843,82 @@
 		compas: 'Compas',
 		report: 'Report',
 		rapporteur: 'Rapporteur',
-		regle: 'Règle graduée'
+		regle: 'Règle graduée',
+		colorier: 'Colorier',
+		// Outil n° 86 : jamais dans cette vue (`FigureCodesView`)
+		noms: 'Noms',
+		codes: 'Codes',
+		demidroite: 'Demi-droite'
 	};
+
+	/**
+	 * Un événement du pointeur en coordonnées de la figure, et le rayon d'aimantation
+	 * (unités de la figure) ; null hors d'un élément SVG
+	 */
+	function pointerToMath(
+		event: MouseEvent,
+		scene: FigureScene,
+		width: number,
+		height: number
+	): { math: Position; radius: number } | null {
+		const target = event.currentTarget;
+		if (!(target instanceof SVGGraphicsElement)) return null;
+		const matrix = target.getScreenCTM();
+		if (!matrix) return null;
+		const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+		const transformer = createTransformer(scene.viewport, width, height);
+		// Rayon à l'écran → unités de la fenêtre (échelle d'affichage) → unités de la figure
+		const radius = SNAP_RADIUS_PX / Math.abs(matrix.a) / transformer.scaleX;
+		return { math: transformer.svgToMath(local.x, local.y), radius };
+	}
+
+	/**
+	 * Outil n° 84 : la mine du compas suit le pointeur (souris qui survole, doigt qui
+	 * glisse : l'iPhone n'a pas de survol, la zone ne fait alors pas défiler la page)
+	 */
+	function handlePointerMove(
+		event: PointerEvent,
+		scene: FigureScene,
+		width: number,
+		height: number
+	) {
+		if (!drawable || !drawing.arc) return;
+		const at = pointerToMath(event, scene, width, height);
+		if (at) apply(trackArc(drawing, at.math));
+	}
 
 	/** Toucher (doigt, souris) : coordonnées de la fenêtre, puis de la figure */
 	function handleTap(event: MouseEvent, scene: FigureScene, width: number, height: number) {
-		const target = event.currentTarget;
-		if (!(target instanceof SVGGraphicsElement)) return;
-		const matrix = target.getScreenCTM();
-		if (!matrix) return;
-		const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-		const transformer = createTransformer(scene.viewport, width, height);
-		const math = transformer.svgToMath(local.x, local.y);
-		// Rayon à l'écran → unités de la fenêtre (échelle d'affichage) → unités de la figure
-		const radius = SNAP_RADIUS_PX / Math.abs(matrix.a) / transformer.scaleX;
+		const at = pointerToMath(event, scene, width, height);
+		if (!at) return;
+		const { math, radius } = at;
+		// Outil n° 82 : le pot de peinture vise une zone, jamais aimanté
+		if (tool === 'colorier') {
+			tapAt(math);
+			return;
+		}
+		// Outil n° 84 : l'arrivée de l'arc, aimantée sur le cercle (nœud, point de la figure)
+		if (tool === 'compas' && drawing.arc) {
+			const targets = grid ? null : snapTargets(scene);
+			const candidates = targets
+				? [...targets.points, ...targets.intersections]
+				: grid
+					? gridNodesNear(math, grid, radius, scene.viewport, node.header.paper)
+					: [];
+			const end = snapArcEnd(drawing.arc, math, candidates, radius);
+			if (cursor) cursor = end;
+			tapAt(end);
+			return;
+		}
+		// Reprendre un arc levé en chemin : le départ va au bout (ou sur le cercle) d'un arc de ce centre
+		if (arcCheck && tool === 'compas' && drawing.start) {
+			const resumed = resumeArcStart(drawing.start, math, objects, radius);
+			if (resumed) {
+				if (cursor) cursor = resumed;
+				tapAt(resumed);
+				return;
+			}
+		}
 		if (grid) {
 			// Équerre (droite à construire sur quadrillage) : d'abord la droite à longer
 			if (tool === 'equerre' && !drawing.guide) {
@@ -666,7 +927,7 @@
 				else if (interactive) hint = { node, text: 'Touche d’abord une droite.' };
 				return;
 			}
-			const nearest = snapToGrid(math, grid, scene.viewport);
+			const nearest = snapToGrid(math, grid, scene.viewport, node.header.paper);
 			// Le curseur clavier (s'il est là) suit le dernier toucher
 			if (cursor) cursor = nearest;
 			tapAt(nearest);
@@ -692,7 +953,7 @@
 		// Règle posée : le départ va d'abord à un point (A, le 0) ; le bout, sur le bord de la
 		// règle, à la graduation du mm la plus proche avant tout point (revue de #2485 : sinon
 		// A, tout proche, avale les petites longueurs)
-		if ((tool === 'segment' || tool === 'compas') && ruler) {
+		if ((tool === 'segment' || tool === 'compas') && ruler && !measuringRuler) {
 			const onRuler = rulerGraduationNear(math, ruler, rulerLength, radius, scene.viewport);
 			const onPoint = snapInstrument(
 				math,
@@ -719,6 +980,12 @@
 					: null;
 			const first = start ? (crossing ?? onRuler ?? onPoint) : (onPoint ?? onRuler);
 			tapAt(first ?? snapWithInstruments(math, targets, radius));
+			return;
+		}
+		// Outil n° 38 : règle posée, le Point marque une graduation (le milieu de [AB])
+		if (tool === 'point' && ruler) {
+			const onRuler = rulerGraduationNear(math, ruler, rulerLength, radius, scene.viewport);
+			tapAt(onRuler ?? snapWithInstruments(math, targets, radius));
 			return;
 		}
 		if (tool === 'equerre' && !drawing.guide) {
@@ -748,7 +1015,8 @@
 					y: (scene.viewport.yMin + scene.viewport.yMax) / 2
 				},
 				grid,
-				scene.viewport
+				scene.viewport,
+				node.header.paper
 			);
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
@@ -759,9 +1027,11 @@
 		const move = ARROWS[event.key];
 		if (!move) return;
 		event.preventDefault();
-		const next = { x: at.x + move[0] * grid.x, y: at.y + move[1] * grid.y };
-		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = next.x >= xMin && next.x <= xMax && next.y >= yMin && next.y <= yMax ? next : at;
+		// Outil 111 : sur papier triangulaire, haut / bas = la rangée voisine
+		const next = latticeNeighbor(at, move, grid, node.header.paper, scene.viewport);
+		cursor = next;
+		// Outil n° 84 : la mine du compas suit le curseur clavier
+		if (drawing.arc) apply(trackArc(drawing, cursor));
 	}
 
 	/** Focus au clavier seulement (un clic donne aussi le focus : pas de curseur au centre) */
@@ -771,7 +1041,12 @@
 			return;
 		}
 		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = snapToGrid({ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 }, grid, scene.viewport);
+		cursor = snapToGrid(
+			{ x: (xMin + xMax) / 2, y: (yMin + yMax) / 2 },
+			grid,
+			scene.viewport,
+			node.header.paper
+		);
 	}
 
 	/** Annonce du lecteur d'écran : nœud du curseur (quadrillage), départ ou droite choisis */
@@ -779,6 +1054,7 @@
 		if (hintText) return hintText;
 		if (!cursor) {
 			if (drawing.guide) return 'Équerre : droite choisie, touche un point';
+			if (drawing.arc) return `Compas : arc de ${Math.round(Math.abs(drawing.arc.sweep))} degrés`;
 			if (drawing.start && tool === 'compas') return 'Compas : centre choisi';
 			if (drawing.start && tool === 'report')
 				return 'Report : premier point de l’écartement choisi';
@@ -791,17 +1067,23 @@
 			if (drawing.start && tool === 'regle') return 'Règle : 0 choisi';
 			if (ruler) {
 				if (rulerMm === null) return 'Règle posée';
+				if (rulerShape === 'point') return `Règle posée, point à ${formatLength(rulerMm, 'cm-mm')}`;
 				return rulerShape === 'cercle'
 					? `Règle posée, compas ouvert à ${formatLength(rulerMm, 'cm-mm')}`
 					: `Règle posée, segment de ${formatLength(rulerMm, 'cm-mm')}`;
 			}
 			return drawing.start ? 'Départ choisi' : '';
 		}
-		const count = tool === 'point' ? placedPoints.length : lines.length;
+		const count = tool === 'point' ? placedPoints.length : lines.length + rays.length;
 		const plural = count > 1 ? 's' : '';
 		const what =
 			tool === 'point' ? `point${plural} placé${plural}` : `trait${plural} tracé${plural}`;
-		return `Nœud ${cursor.x} ; ${cursor.y}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
+		// Outil 111 : sur papier triangulaire, la rangée (l'ordonnée n'est pas un nombre rond)
+		const where =
+			grid && isTriangularPaper(node.header.paper)
+				? `Point ${Math.round(cursor.x * 100) / 100}, rangée ${Math.round(cursor.y / (grid.x * (Math.sqrt(3) / 2)))}`
+				: `Nœud ${cursor.x} ; ${cursor.y}`;
+		return `${where}${drawing.start ? ', départ choisi' : ''}, ${count} ${what}`;
 	});
 
 	function handlePointKey(event: KeyboardEvent, position: Position, scene: FigureScene) {
@@ -815,6 +1097,12 @@
 			return;
 		}
 		tapAt({ x: position.x, y: position.y });
+	}
+
+	/** Boutons ↺ ↻ (clavier, papier uni compris) : tourner la mine de 15° */
+	function turnTheArc(delta: number) {
+		if (!drawable) return;
+		apply(turnArc(drawing, delta));
 	}
 
 	function erase() {
@@ -833,8 +1121,11 @@
 		return toScreen(line, scene, width, height);
 	}
 
-	/** Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, le segment tel quel */
-	function toScreen(line: DrawnLine, scene: FigureScene, width: number, height: number) {
+	/**
+	 * Un trait à l'écran, en coordonnées SVG : la droite est découpée à la fenêtre, la
+	 * demi-droite de son origine au bord (outil n° 85), le segment tel quel
+	 */
+	function toScreen(line: DrawnLine | DrawnRay, scene: FigureScene, width: number, height: number) {
 		const clipped = line.kind === 'segment' ? line : clipLineToWindow(line, scene.viewport);
 		if (!clipped) return null;
 		const transformer = createTransformer(scene.viewport, width, height);
@@ -927,6 +1218,91 @@
 			};
 		});
 	}
+
+	/**
+	 * Un arc de cercle (outil n° 84) en chemin SVG : centre, départ, angle balayé en degrés
+	 * (sens trigonométrique de la figure si positif) ; un tour : le cercle, en deux moitiés
+	 */
+	function arcPath(
+		arc: { center: Position; from: Position; sweep: number },
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		const r = Math.hypot(arc.from.x - arc.center.x, arc.from.y - arc.center.y);
+		const rx = r * transformer.scaleX;
+		const ry = r * transformer.scaleY;
+		const start = transformer.mathToSvg(arc.from.x, arc.from.y);
+		const at = (deg: number) => {
+			const p = arcEndOf({
+				kind: 'arc',
+				cx: arc.center.x,
+				cy: arc.center.y,
+				sx: arc.from.x,
+				sy: arc.from.y,
+				deg
+			});
+			return transformer.mathToSvg(p.x, p.y);
+		};
+		// Sens trigonométrique de la figure (y vers le haut) = drapeau 0 à l'écran (y vers le bas)
+		const flag = arc.sweep > 0 ? 0 : 1;
+		if (Math.abs(arc.sweep) >= 360) {
+			const half = at(180);
+			return `M ${start.x} ${start.y} A ${rx} ${ry} 0 0 ${flag} ${half.x} ${half.y} A ${rx} ${ry} 0 0 ${flag} ${start.x} ${start.y}`;
+		}
+		const end = at(arc.sweep);
+		const large = Math.abs(arc.sweep) > 180 ? 1 : 0;
+		return `M ${start.x} ${start.y} A ${rx} ${ry} 0 ${large} ${flag} ${end.x} ${end.y}`;
+	}
+
+	/** Outil n° 82 : les zones coloriées, en un seul tracé (pas de joint entre les rangées) */
+	function coloredPath(scene: FigureScene, width: number, height: number): string {
+		const shapes = figureShapes(scene, node.header);
+		const runs = coloredRuns(shapes.window ?? scene.viewport, shapes, objects);
+		const transformer = createTransformer(scene.viewport, width, height);
+		return runs
+			.map((run) => {
+				const a = transformer.mathToSvg(run.x, run.y + run.height);
+				const b = transformer.mathToSvg(run.x + run.width, run.y);
+				return `M${a.x} ${a.y}H${b.x}V${b.y}H${a.x}Z`;
+			})
+			.join('');
+	}
+
+	/** La région attendue : le disque, moins le petit disque (règle pair-impair) */
+	function regionPath(
+		region: ExpectedRegion,
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		return [region.disc, ...(region.hole ? [region.hole] : [])]
+			.map(({ center, radius }) => {
+				const c = transformer.mathToSvg(center.x, center.y);
+				const rx = radius * transformer.scaleX;
+				const ry = radius * transformer.scaleY;
+				return `M${c.x - rx} ${c.y}A${rx} ${ry} 0 1 0 ${c.x + rx} ${c.y}A${rx} ${ry} 0 1 0 ${c.x - rx} ${c.y}Z`;
+			})
+			.join('');
+	}
+
+	/** Les sommets d'un polygone, à l'écran */
+	function polygonPoints(
+		polygon: readonly Position[],
+		scene: FigureScene,
+		width: number,
+		height: number
+	): string {
+		const transformer = createTransformer(scene.viewport, width, height);
+		return polygon
+			.map((p) => {
+				const q = transformer.mathToSvg(p.x, p.y);
+				return `${q.x},${q.y}`;
+			})
+			.join(' ');
+	}
 </script>
 
 {#snippet layer({ scene, width, height }: { scene: FigureScene; width: number; height: number })}
@@ -949,7 +1325,9 @@
 					role="button"
 					tabindex="0"
 					aria-label="Quadrillage : flèches pour choisir un nœud, Entrée pour le toucher"
+					class:arc-en-cours={Boolean(drawing.arc)}
 					onclick={(event) => handleTap(event, scene, width, height)}
+					onpointermove={(event) => handlePointerMove(event, scene, width, height)}
 					onfocus={(event) => focusGrid(event, scene)}
 					onblur={() => (cursor = null)}
 					onkeydown={(event) => handleGridKey(event, scene)}
@@ -964,9 +1342,20 @@
 					{height}
 					fill="transparent"
 					role="presentation"
+					class:arc-en-cours={Boolean(drawing.arc)}
 					onclick={(event) => handleTap(event, scene, width, height)}
+					onpointermove={(event) => handlePointerMove(event, scene, width, height)}
 				/>
 			{/if}
+		{/if}
+		<!-- Outil n° 82 : les zones coloriées, sous les traits (le toucher passe au travers) -->
+		{#if objects.some((o) => o.kind === 'colorier')}
+			<path
+				data-testid="zone-coloriee"
+				class="zone-coloriee"
+				class:zone-juste={answer?.isCorrect === true}
+				d={coloredPath(scene, width, height)}
+			/>
 		{/if}
 		{#each placedPoints as point, i (i)}
 			{@const p = transformer.mathToSvg(point.x, point.y)}
@@ -980,14 +1369,19 @@
 				<line x1={p.x - 6} y1={p.y + 6} x2={p.x + 6} y2={p.y - 6} />
 			</g>
 		{/each}
-		{#each lines as line, i (i)}
+		{#each [...lines, ...rays] as line, i (i)}
 			{@const s = toScreen(line, scene, width, height)}
 			{#if s}
 				<line
-					data-testid={line.kind === 'segment' ? 'segment-eleve' : 'droite-eleve'}
+					data-testid={line.kind === 'segment'
+						? 'segment-eleve'
+						: line.kind === 'demidroite'
+							? 'demi-droite-eleve'
+							: 'droite-eleve'}
 					class="droite-eleve"
 					class:droite-juste={answer?.isCorrect === true}
 					class:droite-travail={workDone}
+					class:trait-tirets={line.kind === 'segment' && line.dashed}
 					x1={s.x1}
 					y1={s.y1}
 					x2={s.x2}
@@ -1021,6 +1415,37 @@
 				r={Math.hypot(edge.x - center.x, edge.y - center.y)}
 			/>
 		{/each}
+		{#each arcs as a, i (i)}
+			<path
+				data-testid="arc-eleve"
+				class="cercle-eleve"
+				class:droite-juste={answer?.isCorrect === true}
+				class:droite-travail={workDone}
+				d={arcPath(
+					{ center: { x: a.cx, y: a.cy }, from: { x: a.sx, y: a.sy }, sweep: a.deg },
+					scene,
+					width,
+					height
+				)}
+			/>
+		{/each}
+		{#if drawable && drawing.arc}
+			{@const c = transformer.mathToSvg(drawing.arc.center.x, drawing.arc.center.y)}
+			{@const from = transformer.mathToSvg(drawing.arc.from.x, drawing.arc.from.y)}
+			<!-- Outil n° 84 : le cercle que suit la mine (trait fin), l'arc déjà tourné, le centre -->
+			<g data-testid="arc-en-cours" class="arc-en-cours-trace">
+				<path class="arc-guide" d={arcPath({ ...drawing.arc, sweep: 360 }, scene, width, height)} />
+				{#if drawing.arc.sweep !== 0}
+					<path
+						data-testid="arc-apercu"
+						class="arc-apercu"
+						d={arcPath(drawing.arc, scene, width, height)}
+					/>
+				{/if}
+				<circle class="depart" cx={c.x} cy={c.y} r="5" />
+				<circle class="depart" cx={from.x} cy={from.y} r="9" />
+			</g>
+		{/if}
 		{#each marks as mark, i (i)}
 			{@const t = markTick(mark, scene, width, height)}
 			{#if t}
@@ -1060,7 +1485,7 @@
 				<Protractor x={p.x} y={p.y} rotation={p.rotation} pixelsPerUnit={p.pixelsPerUnit} />
 			</g>
 		{/if}
-		{#if ruler && segmentMeasure}
+		{#if ruler && (segmentMeasure || measuringRuler)}
 			{@const r = rulerOnScreen(ruler, scene, width, height)}
 			<!-- Segment à mesurer (n° 26) : la règle posée, rien à régler au clavier -->
 			<g
@@ -1090,7 +1515,9 @@
 				tabindex="0"
 				aria-label={rulerShape === 'cercle'
 					? 'Règle graduée : flèches pour régler l’ouverture du compas'
-					: 'Règle graduée : flèches pour régler la longueur du segment'}
+					: rulerShape === 'point'
+						? 'Règle graduée : flèches pour déplacer le point d’un millimètre'
+						: 'Règle graduée : flèches pour régler la longueur du segment'}
 				aria-valuemin={0}
 				aria-valuemax={rulerLength * 10}
 				aria-valuenow={rulerMm ?? 0}
@@ -1118,205 +1545,361 @@
 				<line data-testid="droite-choisie" class="droite-choisie" {...g} />
 			{/if}
 		{/if}
-		{#if corrected}
-			<!-- Segment de longueur donnée (ou cercle de rayon donné en cm) : la règle posée en A (ou en O) -->
-			{#each solutionRulers(checks, allPoints, figureShapes(scene, node.header), objects) as goodRuler, i (i)}
-				{@const r = rulerOnScreen(goodRuler, scene, width, height)}
-				<g data-testid="bonne-regle" class="bonne-regle" aria-hidden="true">
-					<Ruler
-						x={r.x}
-						y={r.y}
-						rotation={r.rotation}
-						length={rulerLength}
-						pixelsPerUnit={r.pixelsPerUnit}
-						mirrored={r.mirrored}
-					/>
+		<!-- Figure composée (outil n° 45) : la correction de chaque étape, avec ses points -->
+		{#each stepsOf(scene, allPoints) as step, k (k)}
+			{#if corrected && step.epure}
+				<!-- Épure (chantier `epures-achras`) : les traits de l'auteur, en fin, à la place de la
+				     construction ordinaire (équerre, arcs) ; la réponse en trait plein par-dessus -->
+				<g data-testid="bonne-epure" class="bon-cercle">
+					{#each step.epure as trait, i (i)}
+						{#if trait.kind === 'cercle' || trait.kind === 'report'}
+							{@const c = traitOf(trait)}
+							{#if c?.kind === 'circle'}
+								{@const center = transformer.mathToSvg(c.center.x, c.center.y)}
+								<circle
+									data-testid="bonne-epure-cercle"
+									class="bon-triangle-arc"
+									cx={center.x}
+									cy={center.y}
+									r={c.radius * transformer.scaleX}
+								/>
+							{/if}
+						{:else if trait.kind === 'droite' || trait.kind === 'segment'}
+							{@const s = toScreen(trait, scene, width, height)}
+							{#if s}
+								<line
+									data-testid="bonne-epure-trait"
+									class="bon-cercle-mediatrice"
+									x1={s.x1}
+									y1={s.y1}
+									x2={s.x2}
+									y2={s.y2}
+								/>
+							{/if}
+						{/if}
+					{/each}
 				</g>
-			{/each}
-			{#each solutionLines(checks, allPoints, objects, figureShapes(scene, node.header), expectedOf()) as line, i (i)}
-				{@const s = toScreen(line, scene, width, height)}
-				{#if s}
-					<line
-						data-testid={line.kind === 'segment' ? 'bon-segment' : 'bonne-droite'}
-						class="bonne-droite"
-						x1={s.x1}
-						y1={s.y1}
-						x2={s.x2}
-						y2={s.y2}
-					/>
-				{/if}
-			{/each}
-		{/if}
-		{#if corrected}
-			{#each solutionCodages(checks, allPoints) as m, i (i)}
-				{@const c = codage(
-					{ name: '', at: m.to, from: m.from, foot: m.foot, axial: true },
-					scene,
-					width,
-					height
-				)}
-				{#if c}
-					<g data-testid="codage-mediatrice" class="bon-point">
-						{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}
-						{#each c.ticks as t, j (j)}<line class="bon-point-codage" {...t} />{/each}
+			{/if}
+			{#if corrected}
+				<!-- Segment de longueur donnée (ou cercle de rayon donné en cm) : la règle posée en A (ou en O) -->
+				{#each solutionRulers(step.checks, step.points, step.shapes, objects) as goodRuler, i (i)}
+					{@const r = rulerOnScreen(goodRuler, scene, width, height)}
+					<g data-testid="bonne-regle" class="bonne-regle" aria-hidden="true">
+						<Ruler
+							x={r.x}
+							y={r.y}
+							rotation={r.rotation}
+							length={rulerLength}
+							pixelsPerUnit={r.pixelsPerUnit}
+							mirrored={r.mirrored}
+						/>
+					</g>
+				{/each}
+				{#each solutionLines(step.checks, step.points, objects, step.shapes, step.expected) as line, i (i)}
+					{@const s = toScreen(line, scene, width, height)}
+					{#if s}
+						<line
+							data-testid={line.kind === 'segment'
+								? 'bon-segment'
+								: line.kind === 'demidroite'
+									? 'bonne-demi-droite'
+									: 'bonne-droite'}
+							class="bonne-droite"
+							class:arete-vue={paveCheck && !(line.kind === 'segment' && line.dashed)}
+							class:arete-cachee={paveCheck && line.kind === 'segment' && line.dashed}
+							x1={s.x1}
+							y1={s.y1}
+							x2={s.x2}
+							y2={s.y2}
+						/>
+					{/if}
+				{/each}
+			{/if}
+			{#if corrected}
+				{#each solutionCodages(step.checks, step.points) as m, i (i)}
+					{@const c = codage(
+						{ name: '', at: m.to, from: m.from, foot: m.foot, axial: true },
+						scene,
+						width,
+						height
+					)}
+					{#if c}
+						<g data-testid="codage-mediatrice" class="bon-point">
+							{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}
+							{#each c.ticks as t, j (j)}<line class="bon-point-codage" {...t} />{/each}
+						</g>
+					{/if}
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Perpendiculaire ou parallèle par un point (outil n° 40) : l'angle droit codé au pied ;
+			     pour la parallèle, la perpendiculaire par le point en trait fin -->
+				{#each step.epure ? [] : solutionThroughLines(step.checks, step.points, step.shapes) as solution, i (i)}
+					<g data-testid="bonne-droite-equerre" class="bon-point">
+						{#each solution.guides as guide, j (j)}
+							{@const s = toScreen(guide, scene, width, height)}
+							{#if s}
+								<line
+									data-testid="bonne-droite-perpendiculaire"
+									class="bon-cercle-mediatrice"
+									x1={s.x1}
+									y1={s.y1}
+									x2={s.x2}
+									y2={s.y2}
+								/>
+							{/if}
+						{/each}
+						{#each solution.rightAngles as corner, j (j)}
+							{@const d = rightCorner(corner, scene, width, height)}
+							{#if d}
+								<path data-testid="bonne-droite-angle-droit" class="bon-point-codage" {d} />
+							{/if}
+						{/each}
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Arcs à tracer (outil n° 84) : chaque arc attendu, en vert -->
+				{#each solutionArcs(step.checks, step.points) as solution, i (i)}
+					<g data-testid="bon-arc" class="bon-cercle">
+						<path class="bon-cercle-trait" d={arcPath(solution, scene, width, height)} />
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Région à colorier (outil n° 82) : la région hachurée, ses cercles en pointillés -->
+				{#each step.checks as check, i (i)}
+					{#if check.kind === 'colorier'}
+						{@const region = regionSolution(check, step.expected, step.points)}
+						{#if region}
+							{@const id = `${uid}-${k}-${i}`}
+							<g data-testid="bonne-region" class="bonne-region">
+								<defs>
+									<pattern
+										id="{id}-hachures"
+										width="8"
+										height="8"
+										patternUnits="userSpaceOnUse"
+										patternTransform="rotate(45)"
+									>
+										<line class="bonne-region-hachure" x1="0" y1="0" x2="0" y2="8" />
+									</pattern>
+									{#if region.polygon}
+										<clipPath id="{id}-enclos">
+											<polygon points={polygonPoints(region.polygon, scene, width, height)} />
+										</clipPath>
+									{/if}
+								</defs>
+								<path
+									d={regionPath(region, scene, width, height)}
+									fill="url(#{id}-hachures)"
+									fill-rule="evenodd"
+									clip-path={region.polygon ? `url(#${id}-enclos)` : undefined}
+								/>
+								{#each [region.disc, ...(region.hole ? [region.hole] : [])] as circle, j (j)}
+									{@const center = transformer.mathToSvg(circle.center.x, circle.center.y)}
+									<ellipse
+										class="bonne-region-cercle"
+										cx={center.x}
+										cy={center.y}
+										rx={circle.radius * transformer.scaleX}
+										ry={circle.radius * transformer.scaleY}
+									/>
+								{/each}
+							</g>
+						{/if}
+					{/if}
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Cercle à construire (lot 3b) : le cercle, son centre, deux médiatrices en traits fins -->
+				{#each solutionCircles(step.checks, step.expected, step.points, step.shapes) as solution (solution.name)}
+					{@const center = transformer.mathToSvg(solution.center.x, solution.center.y)}
+					{@const edge = transformer.mathToSvg(
+						solution.center.x + solution.radius,
+						solution.center.y
+					)}
+					<g data-testid="bon-cercle" class="bon-cercle">
+						{#each step.epure ? [] : solution.mediatrices as line, i (i)}
+							{@const s = toScreen(line, scene, width, height)}
+							{#if s}
+								<line
+									data-testid="bon-cercle-mediatrice"
+									class="bon-cercle-mediatrice"
+									x1={s.x1}
+									y1={s.y1}
+									x2={s.x2}
+									y2={s.y2}
+								/>
+							{/if}
+						{/each}
+						<circle
+							class="bon-cercle-trait"
+							cx={center.x}
+							cy={center.y}
+							r={Math.hypot(edge.x - center.x, edge.y - center.y)}
+						/>
+						<circle class="bon-cercle-centre" cx={center.x} cy={center.y} r="3.5" />
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Triangle à construire (lot 4) : arcs de report en traits fins, longueurs codées ;
+			     lot 7 : angles donnés codés -->
+				{@const triangle = solutionTriangle(step.checks, step.points, step.shapes, lines)}
+				{#if triangle}
+					<g data-testid="bon-triangle" class="bon-cercle">
+						{#each step.epure ? [] : triangle.arcs as arc, i (i)}
+							{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
+							{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
+							<circle
+								data-testid="bon-triangle-arc"
+								class="bon-triangle-arc"
+								cx={center.x}
+								cy={center.y}
+								r={Math.hypot(edge.x - center.x, edge.y - center.y)}
+							/>
+						{/each}
+						{#each triangle.marks as mark, i (i)}
+							{#each lengthTicks(mark, scene, width, height) as t, j (j)}
+								<line data-testid="bon-triangle-marque" class="bon-point-codage" {...t} />
+							{/each}
+						{/each}
+						<!-- Angles donnés (lot 7) : l'arc codé de leur mesure, comme au lot 5 -->
+						{#each triangle.angles as angle, i (i)}
+							{@const a = angleArc(angle, scene, width, height)}
+							<g data-testid="bon-triangle-angle" class="bon-point">
+								<path class="bon-point-codage" d={a.d} />
+								<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+									>{a.text}</text
+								>
+							</g>
+						{/each}
+						<!-- Triangle rectangle (n° 20) : la perpendiculaire à l'équerre en trait fin,
+					     l'angle droit codé d'un petit carré -->
+						{#each triangle.guides as guide, i (i)}
+							{@const s = toScreen(guide, scene, width, height)}
+							{#if s}
+								<line
+									data-testid="bon-triangle-perpendiculaire"
+									class="bon-cercle-mediatrice"
+									x1={s.x1}
+									y1={s.y1}
+									x2={s.x2}
+									y2={s.y2}
+								/>
+							{/if}
+						{/each}
+						{#each triangle.rightAngles as corner, i (i)}
+							{@const d = rightCorner(corner, scene, width, height)}
+							{#if d}
+								<path data-testid="bon-triangle-angle-droit" class="bon-point-codage" {d} />
+							{/if}
+						{/each}
 					</g>
 				{/if}
-			{/each}
-		{/if}
-		{#if corrected}
-			<!-- Cercle à construire (lot 3b) : le cercle, son centre, deux médiatrices en traits fins -->
-			{#each solutionCircles(checks, expectedOf(), allPoints, figureShapes(scene, node.header)) as solution (solution.name)}
-				{@const center = transformer.mathToSvg(solution.center.x, solution.center.y)}
-				{@const edge = transformer.mathToSvg(
-					solution.center.x + solution.radius,
-					solution.center.y
-				)}
-				<g data-testid="bon-cercle" class="bon-cercle">
-					{#each solution.mediatrices as line, i (i)}
-						{@const s = toScreen(line, scene, width, height)}
-						{#if s}
-							<line
-								data-testid="bon-cercle-mediatrice"
-								class="bon-cercle-mediatrice"
-								x1={s.x1}
-								y1={s.y1}
-								x2={s.x2}
-								y2={s.y2}
-							/>
-						{/if}
-					{/each}
-					<circle
-						class="bon-cercle-trait"
-						cx={center.x}
-						cy={center.y}
-						r={Math.hypot(edge.x - center.x, edge.y - center.y)}
-					/>
-					<circle class="bon-cercle-centre" cx={center.x} cy={center.y} r="3.5" />
-				</g>
-			{/each}
-		{/if}
-		{#if corrected}
-			<!-- Triangle à construire (lot 4) : arcs de report en traits fins, longueurs codées ;
-			     lot 7 : angles donnés codés -->
-			{@const triangle = solutionTriangle(
-				checks,
-				allPoints,
-				figureShapes(scene, node.header),
-				lines
-			)}
-			{#if triangle}
-				<g data-testid="bon-triangle" class="bon-cercle">
-					{#each triangle.arcs as arc, i (i)}
-						{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
-						{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
-						<circle
-							data-testid="bon-triangle-arc"
-							class="bon-triangle-arc"
-							cx={center.x}
-							cy={center.y}
-							r={Math.hypot(edge.x - center.x, edge.y - center.y)}
-						/>
-					{/each}
-					{#each triangle.marks as mark, i (i)}
-						{#each lengthTicks(mark, scene, width, height) as t, j (j)}
-							<line data-testid="bon-triangle-marque" class="bon-point-codage" {...t} />
-						{/each}
-					{/each}
-					<!-- Angles donnés (lot 7) : l'arc codé de leur mesure, comme au lot 5 -->
-					{#each triangle.angles as angle, i (i)}
-						{@const a = angleArc(angle, scene, width, height)}
-						<g data-testid="bon-triangle-angle" class="bon-point">
-							<path class="bon-point-codage" d={a.d} />
-							<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
-								>{a.text}</text
-							>
-						</g>
-					{/each}
-					<!-- Triangle rectangle (n° 20) : la perpendiculaire à l'équerre en trait fin,
-					     l'angle droit codé d'un petit carré -->
-					{#each triangle.guides as guide, i (i)}
-						{@const s = toScreen(guide, scene, width, height)}
-						{#if s}
-							<line
-								data-testid="bon-triangle-perpendiculaire"
-								class="bon-cercle-mediatrice"
-								x1={s.x1}
-								y1={s.y1}
-								x2={s.x2}
-								y2={s.y2}
-							/>
-						{/if}
-					{/each}
-					{#each triangle.rightAngles as corner, i (i)}
-						{@const d = rightCorner(corner, scene, width, height)}
-						{#if d}
-							<path data-testid="bon-triangle-angle-droit" class="bon-point-codage" {d} />
-						{/if}
-					{/each}
-				</g>
 			{/if}
-		{/if}
-		{#if corrected}
-			<!-- Bissectrice à construire (lot 9) : l'arc en O et les deux arcs égaux en traits fins,
+			{#if corrected}
+				<!-- Bissectrice à construire (lot 9) : l'arc en O et les deux arcs égaux en traits fins,
 			     les deux demi-angles codés du même signe -->
-			{#each solutionBissectrices(checks, allPoints) as solution, i (i)}
-				<g data-testid="bonne-bissectrice" class="bon-point">
-					{#each solution.arcs as arc, j (j)}
-						{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
-						{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
-						<circle
-							data-testid="bonne-bissectrice-arc"
-							class="bon-triangle-arc"
-							cx={center.x}
-							cy={center.y}
-							r={Math.hypot(edge.x - center.x, edge.y - center.y)}
+				{#each solutionBissectrices(step.checks, step.points) as solution, i (i)}
+					<g data-testid="bonne-bissectrice" class="bon-point">
+						{#each step.epure ? [] : solution.arcs as arc, j (j)}
+							{@const center = transformer.mathToSvg(arc.center.x, arc.center.y)}
+							{@const edge = transformer.mathToSvg(arc.center.x + arc.radius, arc.center.y)}
+							<circle
+								data-testid="bonne-bissectrice-arc"
+								class="bon-triangle-arc"
+								cx={center.x}
+								cy={center.y}
+								r={Math.hypot(edge.x - center.x, edge.y - center.y)}
+							/>
+						{/each}
+						{#each [[solution.from, solution.middle], [solution.middle, solution.to]] as [from, to], j (j)}
+							{@const h = halfAngleCodage(
+								solution.center,
+								from,
+								to,
+								solution.sens,
+								scene,
+								width,
+								height
+							)}
+							<path data-testid="bonne-bissectrice-demi-angle" class="bon-point-codage" d={h.d} />
+							<line class="bon-point-codage" {...h.tick} />
+						{/each}
+					</g>
+				{/each}
+			{/if}
+			{#if corrected}
+				<!-- Segment à mesurer (n° 26) : sa longueur, écrite du côté opposé au corps de la règle -->
+				{@const measuredSegment = solutionSegmentMeasure(step.checks, step.points, step.shapes)}
+				{#if measuredSegment}
+					{@const l = segmentLabel(measuredSegment, scene, width, height)}
+					<g data-testid="bonne-longueur" class="bon-point">
+						<text x={l.x} y={l.y} text-anchor="middle" dominant-baseline="middle"
+							>{measuredSegment.text}</text
+						>
+					</g>
+				{/if}
+			{/if}
+			{#if corrected}
+				<!-- Outil n° 97 : les mesures du triangle, écrites sur la figure corrigée -->
+				{@const triangleMeasured = solutionTriangleMeasures(
+					step.checks,
+					step.points,
+					step.shapes,
+					lines
+				)}
+				{#each triangleMeasured.segments as measuredSegment, i (i)}
+					{@const l = segmentLabel(measuredSegment, scene, width, height)}
+					{@const p1 = transformer.mathToSvg(measuredSegment.from.x, measuredSegment.from.y)}
+					{@const p2 = transformer.mathToSvg(measuredSegment.to.x, measuredSegment.to.y)}
+					<g data-testid="bonne-longueur" class="bon-point">
+						<!-- Le segment mesuré, que l'élève n'avait pas à tracer -->
+						<line
+							data-testid="segment-mesure"
+							class="bon-point-segment"
+							x1={p1.x}
+							y1={p1.y}
+							x2={p2.x}
+							y2={p2.y}
 						/>
-					{/each}
-					{#each [[solution.from, solution.middle], [solution.middle, solution.to]] as [from, to], j (j)}
-						{@const h = halfAngleCodage(
-							solution.center,
-							from,
-							to,
-							solution.sens,
-							scene,
-							width,
-							height
-						)}
-						<path data-testid="bonne-bissectrice-demi-angle" class="bon-point-codage" d={h.d} />
-						<line class="bon-point-codage" {...h.tick} />
-					{/each}
-				</g>
-			{/each}
-		{/if}
-		{#if corrected}
-			<!-- Segment à mesurer (n° 26) : sa longueur, écrite du côté opposé au corps de la règle -->
-			{@const measuredSegment = solutionSegmentMeasure(
-				checks,
-				allPoints,
-				figureShapes(scene, node.header)
-			)}
-			{#if measuredSegment}
-				{@const l = segmentLabel(measuredSegment, scene, width, height)}
-				<g data-testid="bonne-longueur" class="bon-point">
-					<text x={l.x} y={l.y} text-anchor="middle" dominant-baseline="middle"
-						>{measuredSegment.text}</text
-					>
-				</g>
+						<text x={l.x} y={l.y} text-anchor="middle" dominant-baseline="middle"
+							>{measuredSegment.text}</text
+						>
+					</g>
+				{/each}
+				{#each triangleMeasured.angles as measuredAngle, i (i)}
+					{@const a = angleArc(measuredAngle, scene, width, height)}
+					<g data-testid="bonne-mesure" class="bon-point">
+						<path class="bon-point-codage" d={a.d} />
+						<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+							>{a.text}</text
+						>
+					</g>
+				{/each}
 			{/if}
-		{/if}
-		{#if corrected}
-			<!-- Angle à construire (lot 5) : l'arc de l'angle, codé de sa mesure -->
-			{@const arc = solutionAngle(checks, allPoints, figureShapes(scene, node.header), lines)}
-			{#if arc}
-				{@const a = angleArc(arc, scene, width, height)}
-				<g data-testid="bon-angle" class="bon-point">
-					<path class="bon-point-codage" d={a.d} />
-					<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
-						>{a.text}</text
-					>
-				</g>
+			{#if corrected}
+				<!-- Angle à construire (lot 5) : l'arc de l'angle, codé de sa mesure -->
+				{@const arc = solutionAngle(step.checks, step.points, step.shapes, lines)}
+				{#if arc}
+					{@const a = angleArc(arc, scene, width, height)}
+					<g data-testid="bon-angle" class="bon-point">
+						<path class="bon-point-codage" d={a.d} />
+						<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+							>{a.text}</text
+						>
+					</g>
+				{/if}
 			{/if}
-		{/if}
+		{/each}
+		{#each paveLabels as label (label.name)}
+			{@const p = transformer.mathToSvg(label.at.x, label.at.y)}
+			<g data-testid="nom-sommet-pave" class="bon-point">
+				<text x={p.x + 7} y={p.y - 7}>{label.name.replaceAll("'", '’')}</text>
+			</g>
+		{/each}
 		{#each pointSolutions as solution (solution.name)}
 			{@const p = transformer.mathToSvg(solution.at.x, solution.at.y)}
 			{@const c = codage(solution, scene, width, height)}
@@ -1339,12 +1922,21 @@
 						<line class="bon-point-codage" {...t} />
 					{/each}
 				{/each}
+				<!-- Rotation sur papier uni (outil n° 71a) : l'arc de l'angle, codé de sa mesure -->
+				{#if solution.angle}
+					{@const a = angleArc(solution.angle, scene, width, height)}
+					<path data-testid="bon-point-angle" class="bon-point-codage" d={a.d} />
+					<text x={a.label.x} y={a.label.y} text-anchor="middle" dominant-baseline="middle"
+						>{a.text}</text
+					>
+				{/if}
 				{#if c}
 					<line class="bon-point-segment" {...c.segment} />
 					{#if c.corner}<path class="bon-point-codage" d={c.corner} />{/if}
 					{#each c.ticks as t, i (i)}<line class="bon-point-codage" {...t} />{/each}
 				{/if}
-				<circle cx={p.x} cy={p.y} r="6" />
+				<!-- Point d'une étape (`nommer:` d'une épure) : plein, la réponse reste cerclée -->
+				<circle class:etape={solution.step} cx={p.x} cy={p.y} r={solution.step ? 3.5 : 6} />
 				<text x={p.x + 9} y={p.y - 9}>{solution.name.replaceAll("'", '’')}</text>
 			</g>
 		{/each}
@@ -1487,16 +2079,36 @@
 					</Button>
 				</div>
 			{/if}
+			{#if drawing.arc}
+				<div class="palette" role="group" aria-label="Compas">
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-plus"
+						aria-label="Tourner le compas de 15 degrés, sens inverse des aiguilles d’une montre"
+						onclick={() => turnTheArc(15)}>↺ 15°</Button
+					>
+					<Button
+						variant="outline"
+						size="sm"
+						data-testid="arc-tourner-moins"
+						aria-label="Tourner le compas de 15 degrés, sens des aiguilles d’une montre"
+						onclick={() => turnTheArc(-15)}>15° ↻</Button
+					>
+				</div>
+			{/if}
 			{#if ruler}
 				<div class="palette" role="group" aria-label="Règle graduée">
-					{#if !segmentMeasure}
+					{#if !segmentMeasure && !measuringRuler}
 						<Button
 							variant="outline"
 							size="sm"
 							data-testid="regle-moins"
 							aria-label={rulerShape === 'cercle'
 								? 'Compas : un millimètre de moins'
-								: 'Segment : un millimètre de moins'}
+								: rulerShape === 'point'
+									? 'Point : un millimètre de moins'
+									: 'Segment : un millimètre de moins'}
 							onclick={() => nudgeRuler(-1)}>‹ 1 mm</Button
 						>
 						<Button
@@ -1505,12 +2117,36 @@
 							data-testid="regle-plus"
 							aria-label={rulerShape === 'cercle'
 								? 'Compas : un millimètre de plus'
-								: 'Segment : un millimètre de plus'}
+								: rulerShape === 'point'
+									? 'Point : un millimètre de plus'
+									: 'Segment : un millimètre de plus'}
 							onclick={() => nudgeRuler(1)}>1 mm ›</Button
 						>
 					{/if}
 					<Button variant="outline" size="sm" data-testid="regle-retourner" onclick={flipTheRuler}>
 						Retourner
+					</Button>
+				</div>
+			{/if}
+			{#if paveCheck}
+				<div class="palette" role="group" aria-label="Trait">
+					<Button
+						variant={dashedStroke ? 'outline' : 'default'}
+						size="sm"
+						aria-pressed={!dashedStroke}
+						data-testid="trait-plein"
+						onclick={() => selectStroke(false)}
+					>
+						Trait plein
+					</Button>
+					<Button
+						variant={dashedStroke ? 'default' : 'outline'}
+						size="sm"
+						aria-pressed={dashedStroke}
+						data-testid="trait-tirets"
+						onclick={() => selectStroke(true)}
+					>
+						Tirets
 					</Button>
 				</div>
 			{/if}
@@ -1544,7 +2180,7 @@
 			/>
 			<span aria-hidden="true">°</span>
 		</label>
-		{#if interactive && measureHint === node}
+		{#if interactive && measureHint?.node === node}
 			<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
 				Au degré près : tape un nombre entier.
 			</p>
@@ -1570,11 +2206,59 @@
 			/>
 			<span aria-hidden="true">{segmentMeasure.unit}</span>
 		</label>
-		{#if interactive && measureHint === node}
+		{#if interactive && measureHint?.node === node}
 			<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
 				Tape un nombre entier de {segmentMeasure.unit}.
 			</p>
 		{/if}
+	{/if}
+	{#if triangleMeasures && answer !== undefined}
+		<!-- Outil n° 97 : une case par mesure, dans l'ordre de verifier: -->
+		{#each triangleMeasures.measures as measure, i (i)}
+			{@const name = measure.points.join('')}
+			{#if measure.kind === 'mesure_segment'}
+				<label class="figure-a-completer-mesure">
+					<span>Longueur du segment [{name}] :</span>
+					<Input
+						class="w-20 text-center"
+						type="text"
+						inputmode="decimal"
+						autocomplete="off"
+						maxlength={6}
+						data-testid="mesure-segment"
+						aria-label="Longueur du segment [{name}], en {measure.unit}"
+						value={shownMeasure(i)}
+						disabled={!interactive}
+						aria-invalid={answer.isCorrect === false || undefined}
+						oninput={(event) => typeTriangleMeasure(event, i, true)}
+					/>
+					<span aria-hidden="true">{measure.unit}</span>
+				</label>
+			{:else}
+				<label class="figure-a-completer-mesure">
+					<span>Mesure de l’angle {name} :</span>
+					<Input
+						class="w-20 text-center"
+						type="text"
+						inputmode="numeric"
+						autocomplete="off"
+						maxlength={3}
+						data-testid="mesure-angle"
+						aria-label="Mesure de l’angle {name}, en degrés"
+						value={shownMeasure(i)}
+						disabled={!interactive}
+						aria-invalid={answer.isCorrect === false || undefined}
+						oninput={(event) => typeTriangleMeasure(event, i, false)}
+					/>
+					<span aria-hidden="true">°</span>
+				</label>
+				{#if interactive && measureHint?.node === node && measureHint.index === i}
+					<p class="figure-a-completer-consigne" data-testid="mesure-consigne">
+						Au degré près : tape un nombre entier.
+					</p>
+				{/if}
+			{/if}
+		{/each}
 	{/if}
 	<!-- Zone toujours présente : une zone live insérée déjà remplie est souvent tue -->
 	<p class="sr-only" role="status">
@@ -1620,6 +2304,21 @@
 		pointer-events: none;
 	}
 
+	/* Outil n° 102 : un segment en tirets (arête cachée d'une perspective) */
+	.trait-tirets {
+		stroke-dasharray: 6 5;
+		stroke-linecap: butt;
+	}
+
+	/* … et la correction du pavé : les arêtes qui se voient en trait plein, les cachées en tirets */
+	.bonne-droite.arete-vue {
+		stroke-dasharray: none;
+	}
+
+	.bonne-droite.arete-cachee {
+		stroke-dasharray: 6 5;
+	}
+
 	.point-eleve line {
 		stroke: var(--color-primary);
 		stroke-width: 2.5;
@@ -1639,6 +2338,23 @@
 		pointer-events: none;
 	}
 
+	.zone-coloriee {
+		pointer-events: none;
+		fill: color-mix(in srgb, var(--color-primary) 30%, transparent);
+	}
+	.zone-coloriee.zone-juste {
+		fill: color-mix(in srgb, var(--color-success) 30%, transparent);
+	}
+	.bonne-region-hachure {
+		stroke: var(--color-success);
+		stroke-width: 2;
+	}
+	.bonne-region-cercle {
+		fill: none;
+		stroke: var(--color-success);
+		stroke-width: 2;
+		stroke-dasharray: 6 4;
+	}
 	.bon-cercle-trait {
 		fill: none;
 		stroke: var(--color-success);
@@ -1668,9 +2384,22 @@
 		stroke-dasharray: 4 3;
 	}
 
+	.bon-point circle.etape {
+		fill: var(--color-success);
+		stroke: none;
+	}
+
+	/* Nom d'un point d'étape : des traits passent souvent dessous, un liseré du fond le détache */
+	.bon-point circle.etape + text {
+		stroke: var(--color-background);
+		stroke-width: calc(3px * var(--figure-zoom, 1));
+		paint-order: stroke;
+	}
+
 	.bon-point text {
 		fill: var(--color-success);
-		font-size: 15px;
+		/* `--figure-zoom` : posé par FigureBlockView, la figure réduite (outil n° 37) */
+		font-size: calc(15px * var(--figure-zoom, 1));
 		font-style: italic;
 	}
 
@@ -1699,6 +2428,30 @@
 		stroke-width: 2;
 		stroke-dasharray: 3 2;
 		pointer-events: none;
+	}
+
+	/* Outil n° 84 : le doigt qui glisse tourne le compas, la page ne défile pas */
+	.zone-de-trace.arc-en-cours {
+		touch-action: none;
+	}
+
+	.arc-en-cours-trace {
+		pointer-events: none;
+	}
+
+	.arc-guide {
+		fill: none;
+		stroke: var(--color-ring);
+		stroke-width: 1;
+		stroke-dasharray: 3 4;
+		opacity: 0.6;
+	}
+
+	.arc-apercu {
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		opacity: 0.7;
 	}
 
 	.zone-de-trace:focus-visible {

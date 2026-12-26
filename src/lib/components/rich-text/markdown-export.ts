@@ -9,6 +9,10 @@
  */
 
 import type { JSONContent } from '@tiptap/core';
+import { ACTIVITY_KIND_WORDS, isActivityKind } from '#lib/ubumark/utils/activity-kinds.ts';
+import { CALLOUT_KIND_WORDS, isCalloutKind } from '#lib/ubumark/utils/detail-kinds.ts';
+import { pointMarkupLabel } from '#lib/resources/references.ts';
+import { namedColorFromEditor } from './text-color';
 
 // ============================================================================
 // MAIN CONVERTER
@@ -58,6 +62,8 @@ function convertBlockToMarkdown(block: JSONContent, indentLevel = 0): string | n
 			return convertOrderedListToMarkdown(block, indentLevel);
 
 		case 'blockquote':
+			// Encadré d'activité vide : pas enregistré (décision de David, 2026-12-08)
+			if (isEmptyActivityQuote(block)) return null;
 			return convertBlockquoteToMarkdown(block);
 
 		case 'codeBlock':
@@ -341,6 +347,8 @@ function convertListItemToMarkdown(
 			parts.push(codeOutput);
 		} else if (child.type === 'blockquote') {
 			// Blockquote inside list item - needs proper indentation for each line
+			// Encadré d'activité vide : pas enregistré, ici non plus
+			if (isEmptyActivityQuote(child)) continue;
 			const quoteMarkdown = convertBlockquoteToMarkdown(child);
 
 			// Blockquotes are multi-line, need to indent each line
@@ -427,6 +435,27 @@ function convertListItemToMarkdown(
 	return parts.join('');
 }
 
+/** Mot du marqueur `[!mot]` d'une citation, ou `null` pour une citation ordinaire. */
+function calloutMarkerWord(attrs: JSONContent['attrs']): string | null {
+	if (isActivityKind(attrs?.activity)) return ACTIVITY_KIND_WORDS[attrs.activity];
+	if (isCalloutKind(attrs?.callout)) return CALLOUT_KIND_WORDS[attrs.callout];
+	return null;
+}
+
+/** Bloc sans aucun texte ni nœud atomique (formule, référence, image…). */
+function isEmptyBlock(block: JSONContent): boolean {
+	if (block.type === 'text') return !block.text?.trim();
+	if (block.type === 'hardBreak') return true;
+	if (!block.content || block.content.length === 0)
+		return block.type === 'paragraph' || block.type === 'blockquote';
+	return block.content.every(isEmptyBlock);
+}
+
+/** Encadré d'activité sans contenu : jamais enregistré (décision de David du 2026-12-08). */
+function isEmptyActivityQuote(block: JSONContent): boolean {
+	return isActivityKind(block.attrs?.activity) && isEmptyBlock(block);
+}
+
 /**
  * Convert blockquote to Markdown
  */
@@ -436,6 +465,10 @@ function convertBlockquoteToMarkdown(quote: JSONContent, level = 1): string {
 	const prefix = '> '.repeat(level);
 	const lines: string[] = [];
 
+	// Encadré typé (ADR 0017) ou d'activité (cahier) : marqueur seul en tête
+	const marker = calloutMarkerWord(quote.attrs);
+	if (marker) lines.push(`${prefix}[!${marker}]`);
+
 	for (const child of quote.content) {
 		if (child.type === 'paragraph') {
 			// Handle newlines within the paragraph text
@@ -444,6 +477,7 @@ function convertBlockquoteToMarkdown(quote: JSONContent, level = 1): string {
 			lines.push(...paraLines.map((line) => prefix + line));
 		} else if (child.type === 'blockquote') {
 			// Nested blockquote
+			if (isEmptyActivityQuote(child)) continue;
 			lines.push(convertBlockquoteToMarkdown(child, level + 1));
 		} else {
 			// Other block types in blockquotes
@@ -725,6 +759,13 @@ function convertInlineNodeToMarkdown(node: JSONContent): string {
 		case 'hashtag':
 			return `#${node.attrs?.tag || ''}`;
 
+		case 'curriculumPoint': {
+			// Repère sans ce qui couperait la référence ni marque lue avant elle
+			// (`$`, `*`, `_`…) : l'id fait foi.
+			const label = pointMarkupLabel(String(node.attrs?.label || 'Point')) || 'Point';
+			return `[[point:${node.attrs?.id || ''}|${label}]]`;
+		}
+
 		case 'mention':
 			return `@${node.attrs?.username || ''}`;
 
@@ -736,7 +777,7 @@ function convertInlineNodeToMarkdown(node: JSONContent): string {
 /**
  * Convert text node with marks to Markdown
  *
- * Handles marks in order: code > strikethrough > bold+italic > bold > italic > link
+ * Handles marks in order: code > strikethrough > bold+italic > bold > italic > color > link
  * Link mark wraps the entire formatted text.
  */
 function convertTextNodeToMarkdown(node: JSONContent): string {
@@ -777,6 +818,11 @@ function convertTextNodeToMarkdown(node: JSONContent): string {
 		}
 	}
 
+	// Couleur (ADR 0042) ; jamais sur un texte lié : le lien relu ne porte pas de couleur
+	if (!linkMark) {
+		result = withNamedColor(result, node.marks);
+	}
+
 	// Link wraps the entire formatted text
 	if (linkMark) {
 		const href = linkMark.attrs?.href as string;
@@ -805,11 +851,21 @@ function convertMathInlineToMarkdown(node: JSONContent): string {
 	const expression = originalExpression || latex || '';
 
 	// Use appropriate delimiters based on syntax
-	if (syntax === 'custom') {
-		return `~${expression}~`;
-	} else {
-		return `$${expression}$`;
-	}
+	const math = syntax === 'custom' ? `~${expression}~` : `$${expression}$`;
+	return withNamedColor(math, node.marks);
+}
+
+/**
+ * Entoure `markdown` de `[…]{.nom}` si les marques portent une couleur de la
+ * palette (ADR 0042) ; une autre teinte (collée depuis Word…) n'est pas écrite.
+ * Un crochet dans le texte ou la formule (`a]b`, `$]0;1[$`) : pas de couleur,
+ * ubumark ne relit aucun crochet échappé et le marquage serait cassé.
+ */
+function withNamedColor(markdown: string, marks: JSONContent['marks']): string {
+	if (/[[\]]/.test(markdown)) return markdown;
+	const colorMark = marks?.find((m) => m.type === 'textStyle');
+	const namedColor = namedColorFromEditor(colorMark?.attrs?.color);
+	return namedColor ? `[${markdown}]{.${namedColor}}` : markdown;
 }
 
 /**

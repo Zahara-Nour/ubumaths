@@ -335,7 +335,7 @@ export class FigureToolbox {
 
 	#directionOf(tool: DirectionTool, first: string): { dx: number; dy: number } | null {
 		if (this.#isPoint(first)) return null;
-		const support = supportNamed(this.#atelier, first);
+		const support = supportNamed(this.#atelier.memory, first);
 		if (support === null || support.type !== 'line') return null;
 		const dx = geoToNumber(support.to.x) - geoToNumber(support.from.x);
 		const dy = geoToNumber(support.to.y) - geoToNumber(support.from.y);
@@ -368,7 +368,7 @@ export class FigureToolbox {
 		else if (object.kind === 'point') kept = tool !== 'intersection';
 		else {
 			// Un objet choisi doit rester coupable (Intersection), ou une droite (Parallèle…)
-			const support = supportNamed(this.#atelier, first);
+			const support = supportNamed(this.#atelier.memory, first);
 			kept = tool === 'intersection' ? support !== null : isLine(support);
 		}
 		if (!kept) this.chosen = [];
@@ -430,7 +430,7 @@ export class FigureToolbox {
 		if (tool === 'milieu' && first === undefined && point === null) {
 			// L'objet le plus proche seulement : un cercle visé près d'un segment reste le cercle
 			const [segment] = near.objects;
-			const support = segment === undefined ? null : supportNamed(this.#atelier, segment);
+			const support = segment === undefined ? null : supportNamed(this.#atelier.memory, segment);
 			if (support !== null && support.type === 'line' && support.shape === 'segment') {
 				this.#write(`${nextPointName(this.#atelier)} = milieu(${segment})`);
 				return;
@@ -458,7 +458,9 @@ export class FigureToolbox {
 	 * second clic.
 	 */
 	#intersectionClick(x: number, y: number, near: ToolNear): void {
-		const objects = near.objects.filter((name) => supportNamed(this.#atelier, name) !== null);
+		const objects = near.objects.filter(
+			(name) => supportNamed(this.#atelier.memory, name) !== null
+		);
 		const [first] = this.chosen;
 		if (first === undefined) {
 			if (objects.length === 0) {
@@ -475,8 +477,8 @@ export class FigureToolbox {
 				objects.length === 0 ? OBJECT_NOTICE : `Choisis un autre objet que ${displayName(first)}.`;
 			return;
 		}
-		const a = supportNamed(this.#atelier, first);
-		const b = supportNamed(this.#atelier, second);
+		const a = supportNamed(this.#atelier.memory, first);
+		const b = supportNamed(this.#atelier.memory, second);
 		const pair = `${displayName(first)} et ${displayName(second)}`;
 		const common = a === null || b === null ? null : commonPoints(a, b);
 		if (common?.kind === 'unsupported') {
@@ -509,7 +511,7 @@ export class FigureToolbox {
 		near: ToolNear
 	): void {
 		const [first] = this.chosen;
-		const line = near.objects.find((name) => isLine(supportNamed(this.#atelier, name)));
+		const line = near.objects.find((name) => isLine(supportNamed(this.#atelier.memory, name)));
 		if (first === undefined) {
 			if (point !== null) this.chosen = [point];
 			else if (line !== undefined) this.chosen = [line];
@@ -558,7 +560,7 @@ export class FigureToolbox {
 	 */
 	#placeAtCrossing(x: number, y: number, near: ToolNear): string | null | undefined {
 		const objects = near.objects.slice(0, CROSSING_CANDIDATES);
-		const supports = objects.map((name) => supportNamed(this.#atelier, name));
+		const supports = objects.map((name) => supportNamed(this.#atelier.memory, name));
 		let best: { a: string; b: string; k: number | null; distance: number } | null = null;
 		for (let i = 0; i < objects.length; i++) {
 			for (let j = i + 1; j < objects.length; j++) {
@@ -584,7 +586,7 @@ export class FigureToolbox {
 	 */
 	#placeOn(x: number, y: number, near: ToolNear): string | null | undefined {
 		for (const object of near.objects) {
-			const support = supportNamed(this.#atelier, object);
+			const support = supportNamed(this.#atelier.memory, object);
 			// Fluide : au pixel près ; aimanté : à la moitié du rayon de visée
 			const fluid = this.#atelier.fluidPixel(near.pixel ?? 0);
 			const tolerance = fluid ?? near.radius / 2;

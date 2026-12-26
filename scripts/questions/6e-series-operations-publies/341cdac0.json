@@ -1,0 +1,149 @@
+{
+	"id": "341cdac0-a149-438b-a1a4-ec9255fbca1c",
+	"title": "Multiplier par $0.5$",
+	"description": "Un entier",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*0.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}} \\times 0.5 &= {{a}} \\div 2 \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "0.5*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 0.5 \\times {{a}} &= {{a}} \\div 2 \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "a=15, point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "a=15, virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "borne a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne a=20, v1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "v1 virgule",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "oubli de la virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "fraction non calculée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10{,}0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "zéro inutile",
+			"variationIndex": 1
+		}
+	]
+}

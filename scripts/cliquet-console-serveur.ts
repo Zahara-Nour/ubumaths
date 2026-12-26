@@ -1,5 +1,5 @@
 /**
- * Cliquet des `console.*` du code serveur (écart L8 de docs/systeme/serveur.md).
+ * Cliquet des `console.*` du code serveur.
  *
  * Le code serveur journalise en partie par `console.*` direct, sans le masquage
  * des données personnelles de `createServerLogger` (src/lib/utils/logger.ts).

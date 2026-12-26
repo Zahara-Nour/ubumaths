@@ -64,7 +64,7 @@
 		// (teacher dry-run / presentation) and in non-browser contexts.
 		// Failure is silent: the UI verdict is the source of truth, the
 		// dashboard signal is supplementary.
-		const notebookId = notebook?.notebook?.id;
+		const notebookId = notebook?.checkpointTargetId;
 		if (notebookId && !notebook?.previewMode && typeof window !== 'undefined') {
 			void fetch(
 				`/api/python-notebooks/${notebookId}/checkpoint-runs/${encodeURIComponent(cell.id)}/hint-revealed`,

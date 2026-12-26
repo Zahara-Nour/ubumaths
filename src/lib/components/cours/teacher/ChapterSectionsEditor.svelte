@@ -41,6 +41,13 @@
 	modèle), il se MASQUE. Un élément masqué quitte le plan, sauf si
 	l'interrupteur « Afficher ce qui est masqué » est allumé.
 
+	Zone « Je vérifie que j'ai compris » (chantier `bilan-chapitre`, 2026-12-01) :
+	une série qui a un TYPE (Cours, Méthodes…) va, chez l'élève, dans ce bloc en
+	bas du chapitre, quelle que soit sa section. L'éditeur la montre donc là, rangée
+	comme chez l'élève (`utils/chapter-check-block`), et NON dans une section ou
+	« Non classé » : c'est le type, la partie et le groupe qui décident de sa place,
+	pas le glisser-déposer. Ses gestes restent (forme, publication, masquage, retrait).
+
 	@module components/cours/teacher/ChapterSectionsEditor
 -->
 <script lang="ts">
@@ -59,6 +66,7 @@
 	import { flip } from 'svelte/animate';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
+	import { resolve } from '$app/paths';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Switch } from '#lib/components/ui/switch/index.ts';
@@ -67,7 +75,9 @@
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import { ConfirmDialog } from '#lib/components/ui/confirm-dialog/index.ts';
 	import PublicationToggle from './PublicationToggle.svelte';
-	import { enhance } from '$app/forms';
+	import { SERIES_TYPE_LABELS } from '#lib/validation/series-type.ts';
+	import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import {
 		GripVertical,
 		Pencil,
@@ -81,6 +91,7 @@
 		BookOpen,
 		ClipboardList,
 		Layers,
+		Puzzle,
 		Eye,
 		EyeOff
 	} from '@lucide/svelte';
@@ -113,7 +124,24 @@
 	type ExerciseRow = Placed & Pick<ChapterExercise, 'exerciseId'>;
 	type ChecklistRow = Placed & Pick<ChapterChecklistItem, 'content' | 'description'>;
 	type WorksheetRow = Placed & Pick<ChapterWorksheet, 'worksheetId'> & { title: string | null };
-	type SeriesRow = Placed & Pick<ChapterSeries, 'form'> & { title: string | null };
+	type SeriesRow = Placed &
+		Pick<ChapterSeries, 'form' | 'seriesId'> & {
+			title: string | null;
+			/** Type de série : une série typée va dans la zone « Je vérifie que j'ai compris ». */
+			seriesType?: ChapterSeries['seriesType'];
+			/** Rangement dans cette zone (partie, groupe), comme chez l'élève. */
+			notion?: ChapterSeries['notion'];
+			notionPart?: ChapterSeries['notionPart'];
+			groupName?: ChapterSeries['groupName'];
+			partName?: ChapterSeries['partName'];
+		};
+	/** Exercice Blocs rangé (`chapter_blockly_exercises`, mon-travail PR 5). */
+	type BlocklyRow = Placed & {
+		blocklyExerciseId: string;
+		title: string | null;
+		/** Archivé : il ne se publie plus ; déjà publié, il reste ouvert. */
+		archived: boolean;
+	};
 	type SectionRow = Pick<ChapterSection, 'id' | 'title' | 'displayOrder'> & {
 		sourceId?: string | null;
 		/** Masquée dans ce chapitre : son contenu l'est avec elle (absent dans un modèle). */
@@ -132,6 +160,8 @@
 		worksheets: WorksheetRow[];
 		/** Séries rattachées au chapitre (`chapter_series`). */
 		chapterSeries?: SeriesRow[];
+		/** Exercices Blocs rangés (`chapter_blockly_exercises`). */
+		chapterBlockly?: BlocklyRow[];
 		/** Titres des exercices, par identifiant d'exercice. */
 		exerciseDetails?: Record<string, { title: string | null }>;
 		/**
@@ -170,6 +200,7 @@
 		checklistItems,
 		worksheets,
 		chapterSeries = [],
+		chapterBlockly = [],
 		exerciseDetails = {},
 		distributedWorksheetIds = [],
 		onAdd,
@@ -198,7 +229,14 @@
 	 */
 	const nombreMasques = $derived(
 		sectionsMasquees.size +
-			[...documents, ...exercises, ...checklistItems, ...worksheets, ...chapterSeries].filter(
+			[
+				...documents,
+				...exercises,
+				...checklistItems,
+				...worksheets,
+				...chapterSeries,
+				...chapterBlockly
+			].filter(
 				(e) => e.hidden === true && !(e.sectionId !== null && sectionsMasquees.has(e.sectionId))
 			).length
 	);
@@ -241,6 +279,10 @@
 		description?: string | null;
 		/** Série seulement : la forme de lancement choisie (Q124 a). */
 		seriesForm?: ChapterSeries['form'];
+		/** Série seulement : sa page de modification (titre, notion, type de série). */
+		editUrl?: string;
+		/** Exercice Blocs seulement : archivé, il ne se publie plus. */
+		archived?: boolean;
 		/** Élément du modèle relié par ce chapitre : il se masque, il ne se retouche pas. */
 		linked: boolean;
 		/** Masqué dans ce chapitre (affiché seulement quand l'interrupteur est allumé). */
@@ -273,7 +315,9 @@
 		worksheet: { action: '?/unlinkWorksheet', champ: 'chapterWorksheetId' },
 		document: { action: '?/deleteDocument', champ: 'documentId' },
 		// Retirer = détacher : la série elle-même reste (S4).
-		series: { action: '?/unlinkSeries', champ: 'chapterSeriesId' }
+		series: { action: '?/unlinkSeries', champ: 'chapterSeriesId' },
+		// Retirer du chapitre : l'exercice reste ouvert à la classe (Q24).
+		blockly: { action: '?/unlinkBlockly', champ: 'chapterBlocklyId' }
 	};
 
 	/** Ce que `PublicationToggle` attend : « checklistItem » s'y dit « checklist ». */
@@ -282,15 +326,20 @@
 		exercise: 'exercise',
 		worksheet: 'worksheet',
 		document: 'document',
-		series: 'series'
+		series: 'series',
+		blockly: 'blockly'
 	};
 
-	/** Libellé de la forme d'une série, et la forme vers laquelle le bouton bascule. */
+	/**
+	 * Libellé de la forme d'une série, et la forme vers laquelle le bouton
+	 * bascule : Flash-cards → Saisie → Contrôle blanc → Flash-cards.
+	 */
 	const FORMES_SERIE: Record<
 		ChapterSeries['form'],
 		{ label: string; autre: ChapterSeries['form'] }
 	> = {
-		flash: { label: 'Flash-cards', autre: 'interactive' },
+		flash: { label: 'Flash-cards', autre: 'typing' },
+		typing: { label: 'Saisie', autre: 'interactive' },
 		interactive: { label: 'Contrôle blanc', autre: 'flash' }
 	};
 
@@ -300,7 +349,8 @@
 		{ kind: 'exercise' as const, label: capitaliser(lore.learning.exercise), icon: BookOpen },
 		{ kind: 'worksheet' as const, label: 'Fiche', icon: ClipboardList },
 		{ kind: 'document' as const, label: 'Document', icon: FileText },
-		{ kind: 'series' as const, label: 'Série', icon: Layers }
+		{ kind: 'series' as const, label: 'Série', icon: Layers },
+		{ kind: 'blockly' as const, label: 'Exercice Blocs', icon: Puzzle }
 	];
 
 	function capitaliser(mot: string): string {
@@ -406,20 +456,28 @@
 						distributed: distributedWorksheetIds.includes(w.worksheetId)
 					}
 				})),
-				...chapterSeries.map((cs) => ({
-					sectionId: cs.sectionId,
-					ordre: cs.sectionOrder,
+				...chapterBlockly.map((b) => ({
+					sectionId: b.sectionId,
+					ordre: b.sectionOrder,
 					ressource: {
-						id: `series:${cs.id}`,
-						kind: 'series' as const,
-						contentId: cs.id,
-						label: cs.title ?? 'Série sans titre',
-						typeLabel: 'Série',
-						...etat(cs),
-						openUrl: null,
-						seriesForm: cs.form
+						id: `blockly:${b.id}`,
+						kind: 'blockly' as const,
+						contentId: b.id,
+						label: b.title ?? 'Exercice Blocs sans titre',
+						typeLabel: 'Exercice Blocs',
+						...etat(b),
+						openUrl: resolve('/(public)/blocs/exercices/[id]', { id: b.blocklyExerciseId }),
+						archived: b.archived
 					}
-				}))
+				})),
+				// Une série typée n'est dans aucune zone : elle va dans « Je vérifie que j'ai compris ».
+				...chapterSeries
+					.filter((cs) => !cs.seriesType)
+					.map((cs) => ({
+						sectionId: cs.sectionId,
+						ordre: cs.sectionOrder,
+						ressource: ressourceSerie(cs)
+					}))
 			]
 				// Tri secondaire sur le libellé : `section_order` vaut 0 par défaut,
 				// donc tout ce qui n'a jamais été rangé est à égalité.
@@ -430,6 +488,49 @@
 				.map(({ ressource, sectionId }) => ({ ressource, sectionId }))
 		);
 	}
+
+	function ressourceSerie(cs: SeriesRow): Ressource {
+		return {
+			id: `series:${cs.id}`,
+			kind: 'series',
+			contentId: cs.id,
+			label: cs.title ?? 'Série sans titre',
+			typeLabel: cs.seriesType ? SERIES_TYPE_LABELS[cs.seriesType] : 'Série',
+			...etat(cs),
+			openUrl: null,
+			seriesForm: cs.form,
+			editUrl: `/dashboard/teacher/series/${cs.seriesId}/edit`
+		};
+	}
+
+	/**
+	 * La zone « Je vérifie que j'ai compris » : les séries typées, rangées comme
+	 * chez l'élève. Recalculée depuis les props (rien ne s'y glisse).
+	 */
+	const blocVerification = $derived(
+		buildCheckBlock(
+			chapterSeries
+				// Comme dans les sections : un masqué, ou une série d'une section masquée,
+				// n'apparaît que si l'interrupteur est allumé.
+				.filter(
+					(cs) =>
+						cs.seriesType &&
+						(afficherMasques ||
+							(cs.hidden !== true &&
+								!(cs.sectionId !== null && sectionsMasquees.has(cs.sectionId))))
+				)
+				.map((cs) => ({
+					seriesType: cs.seriesType ?? null,
+					notion: cs.notion ?? null,
+					notionPart: cs.notionPart ?? null,
+					groupName: cs.groupName ?? null,
+					partName: cs.partName ?? null,
+					ressource: ressourceSerie(cs),
+					// Dans une section masquée, elle revient avec sa section, pas seule.
+					masquee: cs.sectionId !== null && sectionsMasquees.has(cs.sectionId)
+				}))
+		)
+	);
 
 	function instantanerSections(avecMasquees = afficherMasques): SectionLocale[] {
 		const toutes = toutesLesRessources();
@@ -515,7 +616,8 @@
 				checklistItems,
 				worksheets,
 				distributedWorksheetIds,
-				series: chapterSeries
+				series: chapterSeries,
+				blockly: chapterBlockly
 			})
 	);
 
@@ -911,6 +1013,182 @@
 	{/if}
 {/snippet}
 
+{#snippet ligneRessource(ressource: Ressource, masquee: boolean, glissable: boolean)}
+	{#if glissable}
+		<GripVertical class="h-4 w-4 shrink-0 cursor-grab text-muted-foreground" />
+	{/if}
+	<Badge variant="secondary" class="shrink-0">{ressource.typeLabel}</Badge>
+	{#if ressource.linked}
+		{@render marqueModele()}
+	{/if}
+	<span
+		class="min-w-0 flex-1 basis-40 truncate text-sm {ressource.hidden
+			? 'text-muted-foreground line-through'
+			: ''}">{ressource.label}</span
+	>
+	{#if ressource.hidden}
+		<Badge variant="outline" class="shrink-0 text-muted-foreground">Masqué</Badge>
+	{/if}
+
+	<!--
+			Pendant un glisser, la bibliothèque duplique la ligne : afficher ses
+			boutons sur la copie donnerait deux fois la même suppression, et le
+			second envoi porterait sur une ligne déjà supprimée.
+		-->
+	{#if !estOmbre(ressource) && ressource.id !== SHADOW_PLACEHOLDER_ITEM_ID}
+		<!-- Un objectif du modèle se corrige dans le modèle (Q2), pas ici. -->
+		{#if ressource.kind === 'checklistItem' && !ressource.linked}
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				class="shrink-0"
+				aria-label="Modifier {ressource.label}"
+				onclick={() =>
+					onEditChecklistItem({
+						id: ressource.contentId,
+						content: ressource.label,
+						description: ressource.description ?? null
+					})}
+			>
+				<Pencil class="h-4 w-4" />
+			</Button>
+		{/if}
+
+		{#if ressource.kind === 'series' && ressource.seriesForm && ressource.linked}
+			<!-- La forme d'une série du modèle se choisit dans le modèle. -->
+			<span class="shrink-0 text-xs text-muted-foreground">
+				{FORMES_SERIE[ressource.seriesForm].label}
+			</span>
+		{:else if ressource.kind === 'series' && ressource.seriesForm}
+			{@const forme = FORMES_SERIE[ressource.seriesForm]}
+			<!--
+					La forme se change d'un clic, en boucle sur les trois. Le bouton
+					affiche la forme ACTUELLE, son titre dit vers laquelle il bascule.
+				-->
+			<form method="POST" action="?/setSeriesForm" use:enhance class="shrink-0">
+				<input type="hidden" name="chapterSeriesId" value={ressource.contentId} />
+				<input type="hidden" name="form" value={forme.autre} />
+				<Button
+					type="submit"
+					variant="outline"
+					size="sm"
+					disabled={busy}
+					title="Passer en {FORMES_SERIE[forme.autre].label.toLowerCase()}"
+					aria-label="Forme de {ressource.label} : {forme.label}. Passer en {FORMES_SERIE[
+						forme.autre
+					].label.toLowerCase()}"
+				>
+					{forme.label}
+				</Button>
+			</form>
+		{/if}
+
+		{#if ressource.kind === 'series' && ressource.editUrl && !ressource.linked}
+			<!-- Titre, notion et type de série se changent sur la page de la série. -->
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				class="shrink-0"
+				href={ressource.editUrl}
+				aria-label="Modifier la série {ressource.label}"
+				title="Modifier la série (titre, notion, type)"
+			>
+				<Pencil class="h-4 w-4" />
+			</Button>
+		{/if}
+
+		{#if ressource.openUrl}
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				href={ressource.openUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="shrink-0"
+				aria-label="Ouvrir {ressource.label}"
+			>
+				<ExternalLink class="h-4 w-4" />
+			</Button>
+		{/if}
+
+		<!--
+				Publier n'existe que pour une classe : un modèle ne donne rien aux
+				élèves. Un élément masqué n'est jamais publié — il se réaffiche
+				d'abord.
+			-->
+		{#if ressource.archived}
+			<!--
+				Archivé : il ne s'ouvre plus à la classe, donc ne se publie plus (point 5).
+				Le badge reste sur une ligne encore publiée (R7) et dans un modèle (R6).
+			-->
+			<Badge
+				variant="secondary"
+				class="shrink-0"
+				title="Cet exercice est archivé : il ne se publie plus">Archivé</Badge
+			>
+		{/if}
+		{#if !isTemplate && !ressource.hidden && !masquee && !(ressource.archived && !ressource.publishedAt)}
+			<PublicationToggle
+				contentType={TYPE_PUBLICATION[ressource.kind]}
+				itemId={ressource.contentId}
+				publishedAt={ressource.publishedAt}
+				distributed={ressource.distributed}
+			/>
+		{/if}
+
+		{#if masquee}
+			<!-- Il revient avec sa section, pas seul. -->
+		{:else if ressource.linked}
+			<!--
+					Élément du modèle : on ne le supprime pas du chapitre, on le
+					masque (« pas cette année »). Il revient d'un clic.
+				-->
+			<form method="POST" action="?/setHidden" use:enhance class="shrink-0">
+				<input type="hidden" name="contentType" value={TYPE_PUBLICATION[ressource.kind]} />
+				<input type="hidden" name="itemId" value={ressource.contentId} />
+				<input type="hidden" name="hidden" value={ressource.hidden ? 'false' : 'true'} />
+				<Button
+					type="submit"
+					variant="ghost"
+					size="sm"
+					disabled={busy}
+					title={ressource.hidden
+						? 'Remettre dans le plan, non publié'
+						: 'Retirer du plan de ce chapitre, sans toucher au modèle'}
+					aria-label="{ressource.hidden ? 'Réafficher' : 'Masquer'} {ressource.label}"
+				>
+					{#if ressource.hidden}
+						<Eye class="mr-1 h-4 w-4" />
+						Réafficher
+					{:else}
+						<EyeOff class="mr-1 h-4 w-4" />
+						Masquer
+					{/if}
+				</Button>
+			</form>
+		{:else}
+			<form method="POST" action={SUPPRESSION[ressource.kind].action} use:enhance class="shrink-0">
+				<input type="hidden" name={SUPPRESSION[ressource.kind].champ} value={ressource.contentId} />
+				<Button
+					type="submit"
+					variant="ghost"
+					size="icon-sm"
+					disabled={busy}
+					class="text-destructive"
+					title={isTemplate
+						? 'Retirer du modèle — il reste chez les classes qui l’ont déjà publié'
+						: undefined}
+					aria-label={isTemplate
+						? `Retirer ${ressource.label} du modèle`
+						: `Retirer ${ressource.label} du chapitre`}
+				>
+					<Trash2 class="h-4 w-4" />
+				</Button>
+			</form>
+		{/if}
+	{/if}
+{/snippet}
+
 {#snippet zoneRessources(sectionId: string | null, liste: Ressource[], masquee = false)}
 	<!--
 		Une section masquée ne reçoit rien et ne laisse rien partir : un élément
@@ -933,164 +1211,10 @@
 		{#each liste as ressource (dndKey(ressource))}
 			<div
 				animate:flip={{ duration: FLIP_MS }}
-				class="flex items-center gap-2 rounded-md border bg-card px-2 py-1.5
+				class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-card px-2 py-1.5
 					{ressource.id === SHADOW_PLACEHOLDER_ITEM_ID || estOmbre(ressource) ? 'opacity-40' : ''}"
 			>
-				<GripVertical class="h-4 w-4 shrink-0 cursor-grab text-muted-foreground" />
-				<Badge variant="secondary" class="shrink-0">{ressource.typeLabel}</Badge>
-				{#if ressource.linked}
-					{@render marqueModele()}
-				{/if}
-				<span
-					class="min-w-0 flex-1 truncate text-sm {ressource.hidden
-						? 'text-muted-foreground line-through'
-						: ''}">{ressource.label}</span
-				>
-				{#if ressource.hidden}
-					<Badge variant="outline" class="shrink-0 text-muted-foreground">Masqué</Badge>
-				{/if}
-
-				<!--
-					Pendant un glisser, la bibliothèque duplique la ligne : afficher ses
-					boutons sur la copie donnerait deux fois la même suppression, et le
-					second envoi porterait sur une ligne déjà supprimée.
-				-->
-				{#if !estOmbre(ressource) && ressource.id !== SHADOW_PLACEHOLDER_ITEM_ID}
-					<!-- Un objectif du modèle se corrige dans le modèle (Q2), pas ici. -->
-					{#if ressource.kind === 'checklistItem' && !ressource.linked}
-						<Button
-							variant="ghost"
-							size="icon-sm"
-							class="shrink-0"
-							aria-label="Modifier {ressource.label}"
-							onclick={() =>
-								onEditChecklistItem({
-									id: ressource.contentId,
-									content: ressource.label,
-									description: ressource.description ?? null
-								})}
-						>
-							<Pencil class="h-4 w-4" />
-						</Button>
-					{/if}
-
-					{#if ressource.kind === 'series' && ressource.seriesForm && ressource.linked}
-						<!-- La forme d'une série du modèle se choisit dans le modèle. -->
-						<span class="shrink-0 text-xs text-muted-foreground">
-							{FORMES_SERIE[ressource.seriesForm].label}
-						</span>
-					{:else if ressource.kind === 'series' && ressource.seriesForm}
-						{@const forme = FORMES_SERIE[ressource.seriesForm]}
-						<!--
-							La forme se change d'un clic : il n'y en a que deux. Le bouton
-							affiche la forme ACTUELLE, son titre dit vers laquelle il bascule.
-						-->
-						<form method="POST" action="?/setSeriesForm" use:enhance class="shrink-0">
-							<input type="hidden" name="chapterSeriesId" value={ressource.contentId} />
-							<input type="hidden" name="form" value={forme.autre} />
-							<Button
-								type="submit"
-								variant="outline"
-								size="sm"
-								disabled={busy}
-								title="Passer en {FORMES_SERIE[forme.autre].label.toLowerCase()}"
-								aria-label="Forme de {ressource.label} : {forme.label}. Passer en {FORMES_SERIE[
-									forme.autre
-								].label.toLowerCase()}"
-							>
-								{forme.label}
-							</Button>
-						</form>
-					{/if}
-
-					{#if ressource.openUrl}
-						<Button
-							variant="ghost"
-							size="icon-sm"
-							href={ressource.openUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="shrink-0"
-							aria-label="Ouvrir {ressource.label}"
-						>
-							<ExternalLink class="h-4 w-4" />
-						</Button>
-					{/if}
-
-					<!--
-						Publier n'existe que pour une classe : un modèle ne donne rien aux
-						élèves. Un élément masqué n'est jamais publié — il se réaffiche
-						d'abord.
-					-->
-					{#if !isTemplate && !ressource.hidden && !masquee}
-						<PublicationToggle
-							contentType={TYPE_PUBLICATION[ressource.kind]}
-							itemId={ressource.contentId}
-							publishedAt={ressource.publishedAt}
-							distributed={ressource.distributed}
-						/>
-					{/if}
-
-					{#if masquee}
-						<!-- Il revient avec sa section, pas seul. -->
-					{:else if ressource.linked}
-						<!--
-							Élément du modèle : on ne le supprime pas du chapitre, on le
-							masque (« pas cette année »). Il revient d'un clic.
-						-->
-						<form method="POST" action="?/setHidden" use:enhance class="shrink-0">
-							<input type="hidden" name="contentType" value={TYPE_PUBLICATION[ressource.kind]} />
-							<input type="hidden" name="itemId" value={ressource.contentId} />
-							<input type="hidden" name="hidden" value={ressource.hidden ? 'false' : 'true'} />
-							<Button
-								type="submit"
-								variant="ghost"
-								size="sm"
-								disabled={busy}
-								title={ressource.hidden
-									? 'Remettre dans le plan, non publié'
-									: 'Retirer du plan de ce chapitre, sans toucher au modèle'}
-								aria-label="{ressource.hidden ? 'Réafficher' : 'Masquer'} {ressource.label}"
-							>
-								{#if ressource.hidden}
-									<Eye class="mr-1 h-4 w-4" />
-									Réafficher
-								{:else}
-									<EyeOff class="mr-1 h-4 w-4" />
-									Masquer
-								{/if}
-							</Button>
-						</form>
-					{:else}
-						<form
-							method="POST"
-							action={SUPPRESSION[ressource.kind].action}
-							use:enhance
-							class="shrink-0"
-						>
-							<input
-								type="hidden"
-								name={SUPPRESSION[ressource.kind].champ}
-								value={ressource.contentId}
-							/>
-							<Button
-								type="submit"
-								variant="ghost"
-								size="icon-sm"
-								disabled={busy}
-								class="text-destructive"
-								title={isTemplate
-									? 'Retirer du modèle — il reste chez les classes qui l’ont déjà publié'
-									: undefined}
-								aria-label={isTemplate
-									? `Retirer ${ressource.label} du modèle`
-									: `Retirer ${ressource.label} du chapitre`}
-							>
-								<Trash2 class="h-4 w-4" />
-							</Button>
-						</form>
-					{/if}
-				{/if}
+				{@render ligneRessource(ressource, masquee, true)}
 			</div>
 		{/each}
 	</div>
@@ -1293,6 +1417,44 @@
 			{@render menuAjout(null)}
 		</Card.Content>
 	</Card.Root>
+
+	{#if blocVerification.length > 0}
+		<!--
+			Pas de zone de dépose : la place d'une série typée vient de son type, de
+			sa partie et de son groupe (page de la série), pas du glisser-déposer.
+		-->
+		<Card.Root data-zone="bloc-verification">
+			<Card.Header class="space-y-1">
+				<Card.Title class="text-lg">Je vérifie que j’ai compris</Card.Title>
+				<Card.Description>
+					Les séries qui ont un type, rangées comme les élèves les voient en bas du chapitre : par
+					partie, puis par groupe. Leur type, leur partie et leur groupe se changent sur la page de
+					la série.
+				</Card.Description>
+			</Card.Header>
+			<Card.Content class="space-y-4 pb-3">
+				{#each blocVerification as partie (partie.key)}
+					<div class="space-y-3">
+						{#if partie.title}
+							<h3 class="text-base font-semibold">{partie.title}</h3>
+						{/if}
+						{#each partie.groups as groupe (groupe.key)}
+							<div class="space-y-1">
+								<h4 class="text-sm font-medium text-muted-foreground">{groupe.title}</h4>
+								{#each groupe.series as serie (serie.ressource.id)}
+									<div
+										class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border bg-card px-2 py-1.5"
+									>
+										{@render ligneRessource(serie.ressource, serie.masquee, false)}
+									</div>
+								{/each}
+							</div>
+						{/each}
+					</div>
+				{/each}
+			</Card.Content>
+		</Card.Root>
+	{/if}
 
 	{#if isAddingSection}
 		<div class="flex items-center gap-2">

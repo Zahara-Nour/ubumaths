@@ -8,10 +8,11 @@
 	la correction), « Suivante » passe à la question d'après. Le retournement
 	n'est offert qu'après « Valider » : valider à vide montre la réponse.
 	Carte de cours : comme en Flash-cards (retourner, puis « Pas réussi /
-	Réussi »).
+	Réussi »). Visiteur non connecté : rien n'est enregistré, donc un seul
+	bouton « Suivante » ; la carte ne revient pas dans « Revoir ».
 
 	Fin : bilan « k questions réussies sur n » (cartes de cours à part), puis
-	revoir les ratées (sans nouvelle trace), recommencer avec de nouvelles
+	revoir les ratées (réponses enregistrées aussi, ADR 0060), recommencer avec de nouvelles
 	questions, ou revenir au panier. Gain du Palotin et nouvelles de la
 	Chatterie (calculés par la page après `onComplete`) affichés sous le bilan.
 
@@ -20,11 +21,13 @@
 	- isLoggedIn: boolean - Visiteur non connecté : message « Connecte-toi… »
 	- loginNote?: boolean - false : pas de message « Connecte-toi… » (vitrine `/demo/questions`)
 	- onComplete: (result: TestResult) => void - Appelé une seule fois, à la fin du premier tour
+	- onReviewed?: () => void - Appelé à la fin de chaque tour « Revoir » (traces perdues à dire)
 	- onRestart: () => void - Nouvelles questions (la page régénère)
-	- onBack: () => void - Retour à ma série
-	- traceRecorder: élève connecté → une trace par question du premier tour,
+	- onBack: () => void - Retour à l'origine de l'entraînement (`practice`)
+	- practice: page d'origine (panier par défaut, travail libre) et libellé du retour
+	- traceRecorder: élève connecté → une trace par question, « Revoir » compris,
 	  envoyée à « Valider » (ou à l'auto-évaluation d'une carte de cours), lieu
-	  `typing` (ADR 0038) ; `null` → rien. « Revoir » n'en laisse pas.
+	  `typing` (ADR 0038) ; `null` → rien.
 	  Coup de pouce ouvert (idée 5 du chantier `idees-format`) : la trace dit
 	  « avec indice » (demi-réussite pour la révision espacée).
 	- buddyGain, mathouNews : affichés sur le bilan (`null` → rien)
@@ -38,6 +41,10 @@
 	import MathouNewsCard from '#lib/components/mathoux/MathouNewsCard.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
+	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import { computeTestScore } from '#lib/utils/test-score.ts';
@@ -56,10 +63,12 @@
 		isLoggedIn: boolean;
 		loginNote?: boolean;
 		onComplete: (result: TestResult) => void;
+		onReviewed?: () => void;
 		onRestart: () => void;
 		/** « Mêmes nombres pour tous » : Recommencer redonne les mêmes questions */
 		sameQuestions?: boolean;
 		onBack: () => void;
+		practice?: ReturnLink;
 		traceRecorder?: TraceRecorder | null;
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
@@ -70,9 +79,11 @@
 		isLoggedIn,
 		loginNote = true,
 		onComplete,
+		onReviewed,
 		onRestart,
 		sameQuestions = false,
 		onBack,
+		practice = CART_RETURN,
 		traceRecorder = null,
 		buddyGain = null,
 		mathouNews = null
@@ -89,7 +100,7 @@
 	let currentAnswer = $state<AnswerData | null>(null);
 	let revealed = $state(false);
 	let isFinished = $state(false);
-	// Seul le premier tour laisse des traces ; « Revoir » ne rappelle jamais onComplete
+	// « Revoir » laisse ses traces (ADR 0060) mais ne rappelle jamais onComplete
 	let isFirstRound = $state(true);
 	// Force une nouvelle FlashCard (au recto, vide) à chaque question, même si elle revient
 	let cardKey = $state(0);
@@ -124,9 +135,9 @@
 		root?.querySelector<HTMLElement>(selector)?.focus();
 	}
 
-	/** Trace de la question (premier tour seulement), envoyée tout de suite */
+	/** Trace de la question (« Revoir » compris, ADR 0060), envoyée tout de suite */
 	function recordTrace(instance: QuestionInstance, answer: AnswerData) {
-		if (!isFirstRound || !traceRecorder) return;
+		if (!traceRecorder) return;
 		const trace = buildSeriesTrace({ place: 'typing', instance, answer, withHelp: helped });
 		if (trace) traceRecorder.record(trace);
 	}
@@ -156,7 +167,7 @@
 	function handleFlip(isFlipped: boolean) {
 		if (currentIsCourseCard && isFlipped && !revealed) {
 			revealed = true;
-			void focusIn('[data-self-assess="found"]');
+			void focusIn(isLoggedIn ? '[data-self-assess="found"]' : '[data-typing-next]');
 		}
 	}
 
@@ -166,6 +177,20 @@
 		keepAnswer({
 			value: isCorrect ? 'knew' : 'did_not_know',
 			isCorrect,
+			timeSpent: 0,
+			attempts: 1,
+			submittedAt: new Date().toISOString()
+		});
+		goNext();
+	}
+
+	/** Carte de cours, visiteur non connecté : « Suivante », sans auto-évaluation */
+	function handleCourseCardNext() {
+		if (!revealed || !currentIsCourseCard) return;
+		keepAnswer({
+			value: 'seen',
+			// Hors score (carte de cours) ; « réussie » : elle ne revient pas dans « Revoir »
+			isCorrect: true,
 			timeSpent: 0,
 			attempts: 1,
 			submittedAt: new Date().toISOString()
@@ -185,6 +210,8 @@
 		if (isFirstRound) {
 			isFirstRound = false;
 			onComplete(buildResult());
+		} else {
+			onReviewed?.();
 		}
 	}
 
@@ -265,7 +292,7 @@
 					</Button>
 					<Button variant="ghost" onclick={onBack}>
 						<ArrowLeft class="mr-2 h-4 w-4" aria-hidden="true" />
-						Retour à ma série
+						{practice.label}
 					</Button>
 				</div>
 			</Card.Content>
@@ -275,8 +302,14 @@
 		<BuddyGainCard gain={buddyGain} />
 		<MathouNewsCard news={mathouNews} />
 	{:else if currentInstance}
-		<!-- Saisie : entraînement seulement, jamais en contrôle → toujours le panier -->
-		<BackLink href="/automaths/panier" label="Quitter" kind="quit" class="mb-0" />
+		<!-- Saisie : entraînement seulement, jamais en contrôle → sa page d'origine -->
+		<div class="flex items-center gap-2">
+			<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0" />
+			<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+			<EasyReadingToggle />
+			<PalotinSeanceBadge />
+			<ReportProblemButton place="page" />
+		</div>
 		<div class="space-y-2">
 			<p class="text-sm text-muted-foreground" data-testid="typing-position">
 				Question {position + 1} / {round.length}
@@ -287,7 +320,13 @@
 		<div data-testid="typing-card">
 			{#key cardKey}
 				{#if currentIsCourseCard}
-					<FlashCard instance={currentInstance} interactive={false} size="lg" onFlip={handleFlip} />
+					<FlashCard
+						instance={currentInstance}
+						interactive={false}
+						size="lg"
+						showCalculator
+						onFlip={handleFlip}
+					/>
 				{:else}
 					<FlashCard
 						instance={currentInstance}
@@ -296,6 +335,8 @@
 						flippable={currentAnswer !== null}
 						size="lg"
 						showHint
+						showCalculator
+						centerBlanks
 						onHintOpen={() => (helped = true)}
 						onAnswerSubmit={handleAnswerSubmit}
 					/>
@@ -304,8 +345,15 @@
 		</div>
 
 		{#if currentIsCourseCard}
-			{#if revealed}
+			{#if revealed && isLoggedIn}
 				<SelfAssessButtons onAssess={handleSelfAssessment} keyboard />
+			{:else if revealed}
+				<div class="flex justify-center">
+					<Button size="lg" onclick={handleCourseCardNext} data-typing-next>
+						{position + 1 < round.length ? 'Suivante' : 'Terminer'}
+						<ArrowRight class="ml-2 h-4 w-4" aria-hidden="true" />
+					</Button>
+				</div>
 			{:else}
 				<p class="text-center text-sm text-muted-foreground">
 					Retourne la carte pour voir la réponse.
@@ -326,7 +374,7 @@
 				<p class="text-muted-foreground">Aucune question à afficher pour cette série.</p>
 				<Button variant="ghost" onclick={onBack}>
 					<ArrowLeft class="mr-2 h-4 w-4" aria-hidden="true" />
-					Retour à ma série
+					{practice.label}
 				</Button>
 			</Card.Content>
 		</Card.Root>

@@ -1,0 +1,135 @@
+{
+	"id": "7607426e-7e1e-4312-a1ee-d3c70a64764d",
+	"title": "Multiplier par $2.5$",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*2.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 2.5 &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 2 + \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 0.5 \\\\ &= {{eval:a*2}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "2.5*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 2.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} &= 2 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + 0.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= {{eval:a*2}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["37.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "15 × 2,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["37{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "borne 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "v1 borne 20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["47{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "v1 19",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "2a + 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "seulement 2a",
+			"variationIndex": 1
+		}
+	]
+}

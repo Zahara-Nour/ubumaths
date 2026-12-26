@@ -1,0 +1,274 @@
+{
+	"id": "cf42e634-9fb9-48d9-9ab5-27b1aa5cb5c4",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-027"
+	},
+	"title": "Quand la grandeur est-elle positive ?",
+	"description": "S = ? sur l'intervalle d'étude : bénéfice −k(q − q1)(q − q2), hauteur −5t(t − T), évolution d'une population −a(t + u)(t − w) ; pièges : complémentaire, bornes, intervalle d'étude oublié",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique chaque jour $q$ centaines d'objets, avec $q\\in\\left[0\\,;10\\right]$. Son bénéfice, en milliers d'euros, est $B(q)=-{{k}}(q-{{u}})(q-{{w}})$.\n\nL'entreprise est bénéficiaire, $B(q)>0$, pour $q$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{u}};{{w}}[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{u}}[\\cup]{{w}};10]",
+							"message": "Ce sont les valeurs où la grandeur est négative : le coefficient devant les parenthèses est négatif, donc elle est positive entre les racines.",
+							"label": "Complémentaire"
+						},
+						{
+							"answer": "[{{u}};{{w}}]",
+							"message": "L'inégalité est stricte : aux racines, la grandeur est nulle, elles ne sont pas solutions.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]-\\infty;{{u}}[\\cup]{{w}};+\\infty[",
+							"message": "La variable ne prend que les valeurs de l'intervalle d'étude : restreins les solutions à cet intervalle.",
+							"label": "Complémentaire hors de l'intervalle d'étude"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B(q)=0$ pour $q={{u}}$ ou $q={{w}}$. Le coefficient $-{{k}}$ est négatif : $B(q)$ est positif $\\textcolor{{{color:primary.0}}}{\\text{entre les racines}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]{{u}}\\,;{{w}}\\right[}$."
+				]
+			},
+			"hint": "Cherche les racines de B, puis utilise le signe du coefficient devant les parenthèses."
+		},
+		{
+			"statement": "Un ballon est frappé depuis le sol. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=-5t(t-{{T}})$, pour $t\\in\\left[0\\,;{{eval:T+1}}\\right]$.\n\nLe ballon est en l'air, $h(t)>0$, pour $t$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{T}}[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{T}}]",
+							"message": "L'inégalité est stricte : aux racines, la grandeur est nulle, elles ne sont pas solutions.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]{{T}};{{eval:T+1}}]",
+							"message": "Après le retour au sol, le modèle ne décrit plus le ballon. Il est en l'air entre les deux racines.",
+							"label": "Après le retour au sol"
+						},
+						{
+							"answer": "]-\\infty;0[\\cup]{{T}};+\\infty[",
+							"message": "La variable ne prend que les valeurs de l'intervalle d'étude : restreins les solutions à cet intervalle.",
+							"label": "Complémentaire hors de l'intervalle d'étude"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$h(t)=0$ pour $t=0$ ou $t={{T}}$. Le coefficient $-5$ est négatif : $h(t)>0$ $\\textcolor{{{color:primary.0}}}{\\text{entre les racines}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]0\\,;{{T}}\\right[}$ : le ballon retombe au sol au bout de ${{T}}$ s."
+				]
+			},
+			"hint": "Quand le ballon est-il au sol ? Il est en l'air entre ces deux instants."
+		},
+		{
+			"statement": "L'évolution annuelle d'une population d'insectes, en milliers, est modélisée par $E(t)=-{{a}}(t+{{u}})(t-{{w}})$, où $t$ est le nombre d'années écoulées, pour $t\\in\\left[0\\,;10\\right]$.\n\nLa population augmente, $E(t)>0$, pour $t$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{w}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{w}};10]",
+							"message": "Ce sont les valeurs où l'évolution est négative : la population diminue. Elle augmente avant la racine positive.",
+							"label": "Complémentaire"
+						},
+						{
+							"answer": "]0;{{w}}[",
+							"message": "En 0, l'évolution n'est pas nulle : 0 est dans l'intervalle d'étude et vérifie l'inégalité.",
+							"label": "0 exclu"
+						},
+						{
+							"answer": "]-{{u}};{{w}}[",
+							"message": "La variable ne prend que les valeurs de l'intervalle d'étude : restreins les solutions à cet intervalle.",
+							"label": "Hors de l'intervalle d'étude"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(t)=0$ pour $t=-{{u}}$ ou $t={{w}}$. Le coefficient $-{{a}}$ est négatif : $E(t)>0$ entre $-{{u}}$ et ${{w}}$.",
+					"Sur l'intervalle d'étude, $S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{w}}\\right[}$."
+				]
+			},
+			"hint": "Cherche les racines de E, le signe entre elles, puis garde seulement t ≥ 0."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["]2;7["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : complémentaire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["[0;2[\\cup]7;10]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs où la grandeur est négative : le coefficient devant les parenthèses est négatif, donc elle est positive entre les racines."
+			}
+		},
+		{
+			"description": "Erreur prévue : bornes incluses",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["[2;7]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : aux racines, la grandeur est nulle, elles ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : hors intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["]-\\infty;2[\\cup]7;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable ne prend que les valeurs de l'intervalle d'étude : restreins les solutions à cet intervalle."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"T": "4"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : après le retour au sol",
+			"variationIndex": 1,
+			"variables": {
+				"T": "4"
+			},
+			"answers": ["]4;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après le retour au sol, le modèle ne décrit plus le ballon. Il est en l'air entre les deux racines."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"w": "5"
+			},
+			"answers": ["[0;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 0 exclu",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"w": "5"
+			},
+			"answers": ["]0;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En 0, l'évolution n'est pas nulle : 0 est dans l'intervalle d'étude et vérifie l'inégalité."
+			}
+		},
+		{
+			"description": "Erreur prévue : hors intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"w": "5"
+			},
+			"answers": ["]-1;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variable ne prend que les valeurs de l'intervalle d'étude : restreins les solutions à cet intervalle."
+			}
+		}
+	]
+}

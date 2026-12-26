@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261129173012_questions_2de_programmes_2_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "82607a3c-e94d-4b1f-9dd5-14657299ae8a",
+			"title": "Répéter en Python une fonction qui renvoie un nombre aléatoire",
+			"fichier": "01-nombre-aleatoire-serie.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-230"]
+		},
+		{
+			"id": "92efdd46-a36b-4f98-bf7b-67f3820c5e1f",
+			"title": "Programmer en Python une expérience aléatoire",
+			"fichier": "02-experience-aleatoire.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-234"]
+		},
+		{
+			"id": "1ade63d6-83b2-4e9d-9a55-337e3e758134",
+			"title": "Observer la loi des grands nombres en Python",
+			"fichier": "03-loi-grands-nombres.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["2-392"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

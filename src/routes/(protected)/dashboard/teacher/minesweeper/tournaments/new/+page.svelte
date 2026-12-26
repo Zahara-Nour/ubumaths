@@ -100,14 +100,14 @@
 		// Basic client-side validation (server does full Zod validation)
 		const trimmedName = name.trim();
 		if (!trimmedName || trimmedName.length < 3) {
-			validationErrors['name'] = 'Le nom doit contenir au moins 3 caracteres';
+			validationErrors['name'] = 'Le nom doit contenir au moins 3 caractères';
 		}
 		if (trimmedName.length > 100) {
-			validationErrors['name'] = 'Le nom ne peut pas depasser 100 caracteres';
+			validationErrors['name'] = 'Le nom ne peut pas dépasser 100 caractères';
 		}
 
 		if (!startDate) {
-			validationErrors['start_date'] = 'La date de debut est requise';
+			validationErrors['start_date'] = 'La date de début est requise';
 		}
 
 		if (!endDate) {
@@ -115,11 +115,11 @@
 		}
 
 		if (startDate && endDate && new Date(endDate) <= new Date(startDate)) {
-			validationErrors['end_date'] = 'La date de fin doit etre apres la date de debut';
+			validationErrors['end_date'] = 'La date de fin doit être après la date de début';
 		}
 
 		if (selectedClassIds.length === 0) {
-			validationErrors['class_ids'] = `Au moins un ${lore.entities.class} doit etre selectionne`;
+			validationErrors['class_ids'] = `Au moins un ${lore.entities.class} doit être sélectionné`;
 		}
 
 		// Validate podium rewards
@@ -127,7 +127,7 @@
 		for (let i = 1; i <= places; i++) {
 			if (podiumRewards[String(i)] === undefined || podiumRewards[String(i)] < 0) {
 				validationErrors['podium_rewards'] =
-					'Les recompenses doivent etre definies pour chaque place';
+					'Les récompenses doivent être définies pour chaque place';
 				break;
 			}
 		}
@@ -164,16 +164,16 @@
 
 			if (!response.ok) {
 				const errorData = await response.json().catch(() => ({}));
-				throw new Error(errorData.message || 'Erreur lors de la creation du tournoi');
+				throw new Error(errorData.message || 'Erreur lors de la création du tournoi');
 			}
 
 			const { tournament_id } = await response.json();
 
-			toaster.success('Tournoi cree avec succes');
+			toaster.success('Tournoi créé avec succès');
 			goto(`/dashboard/teacher/minesweeper/tournaments/${tournament_id}`).then(() => {});
 		} catch (err) {
 			console.error('Failed to create tournament:', err);
-			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la creation du tournoi');
+			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la création du tournoi');
 		} finally {
 			isSubmitting = false;
 		}
@@ -207,7 +207,7 @@
 		<div>
 			<h1 class="text-3xl font-bold tracking-tight">Nouveau Tournoi</h1>
 			<p class="mt-2 text-muted-foreground">
-				Creez un tournoi de demineur pour vos {lore.entities.class}s
+				Créez un tournoi de démineur pour vos {lore.entities.class}s
 			</p>
 		</div>
 	</div>
@@ -222,7 +222,7 @@
 		<!-- Basic Info -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Informations generales</Card.Title>
+				<Card.Title>Informations générales</Card.Title>
 			</Card.Header>
 			<Card.Content class="space-y-6">
 				<!-- Name -->
@@ -231,7 +231,7 @@
 					<Input
 						id="name"
 						bind:value={name}
-						placeholder="Ex: Tournoi de Noel"
+						placeholder="Ex: Tournoi de Noël"
 						class={validationErrors['name'] ? 'border-destructive' : ''}
 					/>
 					{#if validationErrors['name']}
@@ -245,19 +245,19 @@
 					<Textarea
 						id="description"
 						bind:value={description}
-						placeholder="Decrivez le tournoi..."
+						placeholder="Décrivez le tournoi..."
 						rows={3}
 					/>
 				</div>
 
 				<!-- Difficulty -->
 				<div class="space-y-2">
-					<Label>Difficulte *</Label>
+					<Label>Difficulté *</Label>
 					<MySelect
 						type="single"
 						bind:value={difficulty}
 						items={difficultyItems}
-						placeholder="Selectionnez une difficulte"
+						placeholder="Sélectionnez une difficulté"
 					/>
 					{#if validationErrors['difficulty']}
 						<p class="text-sm text-destructive">{validationErrors['difficulty']}</p>
@@ -269,13 +269,13 @@
 		<!-- Dates -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Periode du tournoi</Card.Title>
+				<Card.Title>Période du tournoi</Card.Title>
 			</Card.Header>
 			<Card.Content class="space-y-6">
 				<div class="grid gap-6 md:grid-cols-2">
 					<!-- Start Date -->
 					<div class="space-y-2">
-						<Label for="start_date">Date de debut *</Label>
+						<Label for="start_date">Date de début *</Label>
 						<Input
 							id="start_date"
 							type="datetime-local"
@@ -307,18 +307,18 @@
 		<!-- Game Settings -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Parametres de jeu</Card.Title>
+				<Card.Title>Paramètres de jeu</Card.Title>
 			</Card.Header>
 			<Card.Content class="space-y-6">
 				<!-- Top X Games -->
 				<div class="space-y-4">
 					<div class="flex items-center justify-between">
-						<Label>Meilleures parties comptabilisees</Label>
+						<Label>Meilleures parties comptabilisées</Label>
 						<span class="font-semibold">{topXGames[0]}</span>
 					</div>
 					<Slider type="multiple" bind:value={topXGames} min={1} max={20} step={1} class="w-full" />
 					<p class="text-sm text-muted-foreground">
-						Le classement sera base sur la moyenne des {topXGames[0]} meilleures parties de chaque joueur
+						Le classement sera basé sur la moyenne des {topXGames[0]} meilleures parties de chaque joueur
 					</p>
 				</div>
 			</Card.Content>
@@ -329,7 +329,7 @@
 			<Card.Header>
 				<Card.Title>{lore.entities.class}s participants *</Card.Title>
 				<Card.Description
-					>Selectionnez les {lore.entities.class}s qui participeront au tournoi</Card.Description
+					>Sélectionnez les {lore.entities.class}s qui participeront au tournoi</Card.Description
 				>
 			</Card.Header>
 			<Card.Content class="space-y-4">
@@ -338,7 +338,7 @@
 						<AlertTriangle class="h-4 w-4" />
 						<Alert.Title>Aucun {lore.entities.class}</Alert.Title>
 						<Alert.Description>
-							Vous devez avoir au moins un {lore.entities.class} pour creer un tournoi.
+							Vous devez avoir au moins un {lore.entities.class} pour créer un tournoi.
 						</Alert.Description>
 					</Alert.Root>
 				{:else}
@@ -348,7 +348,7 @@
 								<MyCheckbox
 									checked={selectedClasses[classItem.id] ?? false}
 									onchange={(value: boolean) => (selectedClasses[classItem.id] = value)}
-									label={`${classItem.name} (${classItem.student_count} eleves)`}
+									label={`${classItem.name} (${classItem.student_count} élèves)`}
 								/>
 							</div>
 						{/each}
@@ -356,10 +356,10 @@
 					{#if selectedClassIds.length > 0}
 						<p class="text-sm text-muted-foreground">
 							{selectedClassIds.length}
-							{lore.entities.class}{selectedClassIds.length > 1 ? 's' : ''} selectionnee{selectedClassIds.length >
+							{lore.entities.class}{selectedClassIds.length > 1 ? 's' : ''} sélectionnée{selectedClassIds.length >
 							1
 								? 's'
-								: ''} ({totalStudents} eleves au total)
+								: ''} ({totalStudents} élèves au total)
 						</p>
 					{/if}
 					{#if validationErrors['class_ids']}
@@ -376,7 +376,7 @@
 					<Trophy class="h-5 w-5" />
 					Configuration du podium
 				</Card.Title>
-				<Card.Description>Definissez les recompenses pour les meilleurs joueurs</Card.Description>
+				<Card.Description>Définissez les récompenses pour les meilleurs joueurs</Card.Description>
 			</Card.Header>
 			<Card.Content class="space-y-6">
 				<!-- Podium Places -->
@@ -387,7 +387,7 @@
 						value={podiumPlaces}
 						onchange={handlePodiumPlacesChange}
 						items={podiumPlacesItems}
-						placeholder="Selectionnez le nombre de places"
+						placeholder="Sélectionnez le nombre de places"
 					/>
 				</div>
 
@@ -434,7 +434,7 @@
 				Annuler
 			</Button>
 			<Button type="submit" disabled={isSubmitting || data.classes.length === 0}>
-				{isSubmitting ? 'Creation en cours...' : 'Creer le tournoi'}
+				{isSubmitting ? 'Création en cours...' : 'Créer le tournoi'}
 			</Button>
 		</div>
 	</form>

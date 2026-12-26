@@ -15,7 +15,7 @@
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import { cn } from '#lib/utils.ts';
 	import { CheckCircle2, Circle, Target } from '@lucide/svelte';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 
 	// Item with progress included
 	type ChecklistItemWithProgress = ChapterChecklistItem & {

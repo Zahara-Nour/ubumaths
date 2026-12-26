@@ -360,6 +360,13 @@ function differentiateNode(
 // Function Differentiation
 // =============================================================================
 
+/**
+ * L'argument d'une fonction définie se pose en UNE passe : il vit dans la
+ * portée de l'appelant. Itérer remplaçait aussi le x de l'argument — avec
+ * f(x) = x², `.diff f(2x)` rendait 4096x (dix passes ; 2026-11-30).
+ */
+const ARGUMENT_ONCE = { maxIterations: 1 } as const;
+
 /** sec, csc, cot et leurs hyperboliques, écrites avec les fonctions que le moteur dérive. */
 const RECIPROCAL_DEFINITIONS: Readonly<Record<string, (u: MathNode) => MathNode>> = {
 	sec: (u) => fraction(number('1'), func('cos', [u])),
@@ -575,9 +582,7 @@ function differentiateDerivativeFunction(
 		}
 		// Now differentiate once more (we're differentiating f^(n)(x))
 		// Apply chain rule: d/dx[f^(n)(g(x))] = f^(n+1)(g(x)) * g'(x)
-		const substituted = substitute(expr, {
-			[funcDef.parameters[0]]: node.args[0]
-		});
+		const substituted = substitute(expr, { [funcDef.parameters[0]]: node.args[0] }, ARGUMENT_ONCE);
 		return differentiateNode(substituted, variable, simplify, functions);
 	}
 
@@ -648,6 +653,22 @@ function differentiateGenericFunction(
 		);
 	}
 
+	// Plusieurs variables (`f(x,y) = x·y²`) : la formule, ses arguments posés,
+	// se dérive comme une expression. La règle de la chaîne ci-dessous ne lit
+	// que le premier argument : `.diff f(x,y) ; y` rendait 0.
+	if (funcDef.parameters.length > 1) {
+		const bindings: Record<string, MathNode> = {};
+		for (let i = 0; i < funcDef.parameters.length; i++) {
+			bindings[funcDef.parameters[i]] = node.args[i];
+		}
+		return differentiateNode(
+			substitute(funcDef.expression, bindings, ARGUMENT_ONCE),
+			variable,
+			simplify,
+			functions
+		);
+	}
+
 	// If derivative is pre-computed, use it with chain rule
 	if (funcDef.derivative) {
 		return applyChainRuleWithDerivative(node, funcDef, variable, simplify, functions);
@@ -677,9 +698,11 @@ function applyChainRuleWithDerivative(
 	}
 
 	// Substitute u into f'
-	const dfSubstituted = substitute(funcDef.derivative!, {
-		[funcDef.parameters[0]]: u
-	});
+	const dfSubstituted = substitute(
+		funcDef.derivative!,
+		{ [funcDef.parameters[0]]: u },
+		ARGUMENT_ONCE
+	);
 
 	if (simplify) {
 		return simplifiedMultiply(dfSubstituted, du);
@@ -712,9 +735,7 @@ function applyChainRuleFromExpression(
 	const df = differentiateNode(funcDef.expression, param, simplify, functions);
 
 	// Substitute u for the parameter in f'
-	const dfSubstituted = substitute(df, {
-		[param]: u
-	});
+	const dfSubstituted = substitute(df, { [param]: u }, ARGUMENT_ONCE);
 
 	if (simplify) {
 		return simplifiedMultiply(dfSubstituted, du);
@@ -770,7 +791,7 @@ function substituteDerivative(funcDef: FunctionDefinition, args: readonly MathNo
 	for (let i = 0; i < funcDef.parameters.length; i++) {
 		bindings[funcDef.parameters[i]] = args[i];
 	}
-	return substitute(funcDef.derivative!, bindings);
+	return substitute(funcDef.derivative!, bindings, ARGUMENT_ONCE);
 }
 
 /**
@@ -781,5 +802,5 @@ function substituteInverse(funcDef: FunctionDefinition, args: readonly MathNode[
 	for (let i = 0; i < funcDef.parameters.length; i++) {
 		bindings[funcDef.parameters[i]] = args[i];
 	}
-	return substitute(funcDef.inverse!, bindings);
+	return substitute(funcDef.inverse!, bindings, ARGUMENT_ONCE);
 }

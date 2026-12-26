@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateStudentWorksheetTypst } from '../student-worksheet-typst';
 import type { StudentWorksheetView } from '#lib/types/worksheets.ts';
+import { DEFAULT_TEMPLATE_IDS } from '#lib/typst/templates/default-templates.ts';
 
 const createWorksheet = (overrides?: Partial<StudentWorksheetView>): StudentWorksheetView =>
 	({
@@ -179,5 +180,24 @@ describe('generateStudentWorksheetTypst — sens de AB (capital_pairs)', () => {
 		expect(generateStudentWorksheetTypst(worksheetWithPrimes('product'), 'correction')).toBe(
 			before
 		);
+	});
+});
+
+// V255 : la consigne de l'affectation est posée dans un bloc `[...]` du gabarit ;
+// un `]` du prof fermait le bloc et le PDF ne se compilait plus
+describe('generateStudentWorksheetTypst — crochets dans la consigne (V255)', () => {
+	// Les gabarits qui posent `{{instructions}}` eux-mêmes : Standard et Contrôle
+	it.each([
+		['Standard', DEFAULT_TEMPLATE_IDS.standard],
+		['Contrôle', DEFAULT_TEMPLATE_IDS.assessment]
+	])('style %s : les crochets de la consigne sont imprimés tels quels', (_, styleId) => {
+		const typst = generateStudentWorksheetTypst(
+			createWorksheet({
+				style_id: styleId,
+				instructions: 'Exercices 1 à 3 [calculatrice autorisée]'
+			} as Partial<StudentWorksheetView>),
+			'none'
+		);
+		expect(typst).toContain('Exercices 1 à 3 \\[calculatrice autorisée\\]');
 	});
 });

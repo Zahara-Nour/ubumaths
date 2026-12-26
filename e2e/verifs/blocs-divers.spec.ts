@@ -1241,17 +1241,54 @@ async function textsOnStrokes(drawing: Locator): Promise<string[]> {
 			}
 			return t0 <= t1;
 		};
+		// Cadre de l'encre des lettres, pas getBoundingClientRect : le Firefox de Playwright gonfle
+		// celui-ci aux petits corps (police de 0,37 unité agrandie par le viewBox : « I » large de
+		// 10,7 px au lieu de 3,7, haut de 21 au lieu de 16) ; vérifié aux pixels le 2026-11-27.
+		// Largeur : union des cases de caractères ; hauteur : encre mesurée par un canvas, posée
+		// sur le point d'ancrage du texte (ligne de base, ou milieu avec `dominant-baseline: central`).
+		// Suppose un texte d'un seul tenant (sans tspan décalé) et non tourné : c'est le cas des
+		// noms de sommets et des cotes de ces dessins.
+		const ctx = document.createElement('canvas').getContext('2d');
+		const inkBox = (text: SVGTextElement) => {
+			const m = text.getScreenCTM();
+			const n = text.getNumberOfChars();
+			if (!m || n === 0 || !ctx) return text.getBoundingClientRect();
+			const toScreenX = (x: number, y: number) => m.a * x + m.c * y + m.e;
+			const toScreenY = (x: number, y: number) => m.b * x + m.d * y + m.f;
+			let left = Infinity;
+			let right = -Infinity;
+			for (let i = 0; i < n; i++) {
+				const c = text.getExtentOfChar(i);
+				left = Math.min(left, toScreenX(c.x, c.y), toScreenX(c.x + c.width, c.y));
+				right = Math.max(right, toScreenX(c.x, c.y), toScreenX(c.x + c.width, c.y));
+			}
+			const scale = Math.hypot(m.a, m.b);
+			const style = getComputedStyle(text);
+			const px = parseFloat(style.fontSize) * scale;
+			ctx.font = `${style.fontStyle} ${style.fontWeight} ${px}px ${style.fontFamily}`;
+			// Même repère que le texte : `central` (milieu du cadratin) = `middle` du canvas
+			ctx.textBaseline = style.dominantBaseline === 'central' ? 'middle' : 'alphabetic';
+			const ink = ctx.measureText(text.textContent ?? '');
+			const start = text.getStartPositionOfChar(0);
+			const baseline = toScreenY(start.x, start.y);
+			return {
+				left,
+				right,
+				top: baseline - ink.actualBoundingBoxAscent,
+				bottom: baseline + ink.actualBoundingBoxDescent
+			};
+		};
 		const found: string[] = [];
 		for (const text of svg.querySelectorAll('text')) {
 			const label = (text.textContent ?? '').trim();
 			if (label === '') continue;
-			const box = text.getBoundingClientRect();
-			// Un peu rentré : le cadre d'un texte est plus large que ses lettres
+			const box = inkBox(text);
+			// Rentré à l'horizontale seulement : les cases de caractères débordent les lettres
 			const inner = {
 				l: box.left + 1.5,
-				t: box.top + 1.5,
+				t: box.top,
 				rr: box.right - 1.5,
-				bb: box.bottom - 1.5
+				bb: box.bottom
 			};
 			if (segments.some(([a, b]) => hits(a, b, inner))) found.push(label);
 		}
@@ -1457,14 +1494,14 @@ test('#2023 — « retrouver: face, droite » : pas de perspective, une case par
 	page
 }, info) => {
 	await openBloc(page, CUBES_PATH);
-	const zone = rendered(page, 'Retrouver l’assemblage d’après ses vues (geste)');
+	const zone = rendered(page, 'Retrouver l’assemblage d’après deux vues (geste, plus difficile)');
 	// Pas de perspective : les vues de dessus, de face et de droite seulement
 	await expect(zone.locator('svg[aria-label="Assemblage de cubes en perspective"]')).toHaveCount(0);
 	await expect(zone.getByText('Vue de dessus')).toBeVisible();
 	await expect(zone.getByText('Vue de face')).toBeVisible();
 	await expect(zone.getByText('Vue de droite')).toBeVisible();
 	const inputs = zone.locator('input.cubes-saisie-entree');
-	// hauteurs 2 1 / 1 2 : quatre carreaux
+	// hauteurs 3 1 / 1 2 : quatre carreaux
 	await expect(inputs).toHaveCount(4);
 	for (let i = 0; i < 4; i++) {
 		await expect(inputs.nth(i), 'clavier numérique').toHaveAttribute('inputmode', 'numeric');
@@ -1615,6 +1652,8 @@ test('#2046 — les 4 exemples de section : orange translucide en clair et en so
 	await expect(cube.locator('text', { hasText: /^2 cm$/ })).toHaveCount(1);
 	await shootThemes(page, rendered(page, SECTION_TITLES[0]), '2046-section-pave', info);
 	await shootThemes(page, rendered(page, SECTION_TITLES[3]), '2046-section-boule', info);
+	// E93 : la distance à l'axe, renvoyée hors du cylindre quand l'ovale est trop plat
+	await shootThemes(page, rendered(page, SECTION_TITLES[2]), '2046-section-cylindre', info);
 });
 
 test('#2046 — pavé coupé : les noms des sommets (F, K…) et la cote ne touchent aucun trait', async ({

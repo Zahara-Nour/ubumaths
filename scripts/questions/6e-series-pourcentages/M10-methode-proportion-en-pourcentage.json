@@ -1,0 +1,95 @@
+{
+	"id": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "6-140"
+	},
+	"title": "Méthode : exprimer une proportion en pourcentage",
+	"description": "Choix de la démarche : fraction égale sur 100 (pièges : a %, d − a, ÷ 100), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une classe de ${{d}}$ élèves, ${{a}}$ font du judo. Pour exprimer cette proportion en pourcentage, que fait-on ?\n\n```choix\n- On multiplie ${{a}}$ et ${{d}}$ par ${{eval:100/d}}$ pour avoir une fraction de dénominateur $100$\n- On écrit ${{a}}\\,\\%$\n- On calcule ${{d}} - {{a}}$\n- On divise ${{a}}$ par $100$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion est $\\dfrac{{{a}}}{{{d}}}$ ; on multiplie en haut et en bas par ${{eval:100/d}}$ : $\\dfrac{{{eval:a*100/d}}}{100} = \\textcolor{{{color:primary.0}}}{{{eval:a*100/d}}\\,\\%}$.",
+					"${{a}}\\,\\%$ voudrait dire ${{a}}$ sur $100$ ; ${{d}} - {{a}}$ compte les élèves qui ne font pas de judo ; diviser par $100$ donne un autre nombre."
+				]
+			},
+			"hint": "Écris la proportion comme une fraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dénominateur 100",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a %",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : d − a",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

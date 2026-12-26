@@ -1,0 +1,24 @@
+{
+	"title": "Carte de fidélité et bons d'achat d'un site de vente",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": ["« ci-contre » remplacé par « ci-dessous » (arbre)."]
+}

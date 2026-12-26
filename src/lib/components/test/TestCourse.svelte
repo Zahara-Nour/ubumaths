@@ -47,6 +47,7 @@
 	import { computeTestScore } from '#lib/utils/test-score.ts';
 	import type { TestSession, TestResult, TestAnswerResult } from '#lib/types/test.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 	import QuestionCard from '#lib/components/questions/QuestionCard.svelte';
 	import TestTimer from './TestTimer.svelte';
 	import TestResults from './TestResults.svelte';
@@ -56,7 +57,10 @@
 	import type { MathouNews } from '#lib/mathoux/news.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { automathsQuitLink } from '#lib/navigation/return-links.ts';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
+	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CheckCircle2, ArrowUp } from '@lucide/svelte';
 	import { cn } from '#lib/utils.ts';
@@ -78,9 +82,13 @@
 		collectOnly?: boolean;
 		showResults?: boolean;
 		unitKeys?: (string[] | undefined)[];
+		/** Contrôle : où le serveur garde chaque question, pour « Un souci ? » */
+		reportSources?: (QuestionSource | undefined)[];
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
 		traceRecorder?: TraceRecorder | null;
+		/** Page d'origine d'un entraînement (panier par défaut, « Mes séries ») et libellé du retour */
+		practice?: ReturnLink;
 	}
 
 	let {
@@ -94,13 +102,22 @@
 		collectOnly = false,
 		showResults = true,
 		unitKeys = [],
+		reportSources = [],
 		buddyGain = null,
 		mathouNews = null,
-		traceRecorder = null
+		traceRecorder = null,
+		practice = CART_RETURN
 	}: Props = $props();
 
-	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, le panier sinon
-	const quit = $derived(automathsQuitLink({ inEvaluation, attemptOpen: collectOnly, timed: true }));
+	// « Quitter » : « Mes contrôles » (avec confirmation) en contrôle, la page d'origine sinon
+	const quit = $derived(
+		automathsQuitLink({
+			inEvaluation,
+			attemptOpen: collectOnly,
+			timed: true,
+			practiceHref: practice.href
+		})
+	);
 
 	// State
 	let answers = $state<Map<number, AnswerData>>(new Map());
@@ -111,6 +128,8 @@
 	let isCompleted = $state(false);
 	let testResult = $state<TestResult | null>(null);
 	let showScrollTop = $state(false);
+	/** Racine de la course : son conteneur qui défile est cherché à partir d'elle */
+	let courseRoot = $state<HTMLElement>();
 	// « C'est parti ! » cliqué (entraînement libre) : la course démarre
 	let started = $state(false);
 	// Début de la course : au clic ; contrôle, sans page d'attente : celui de la session
@@ -140,6 +159,9 @@
 	 * Handle answer submission for a specific question
 	 */
 	function handleAnswerSubmit(index: number, answerData: AnswerData) {
+		// Course finie (chrono, « Terminer ») : une validation tardive (programme Python qui
+		// tournait encore) n'écrit ni seconde trace ni réponse après le score
+		if (testResult) return;
 		if (!answers.has(index)) {
 			validated.add(index);
 			recordTrace(index, answerData, {
@@ -291,24 +313,43 @@
 	}
 
 	/**
-	 * Scroll to top
+	 * Conteneur qui défile : le premier ancêtre en `overflow-y: auto | scroll` (calque
+	 * plein écran de la page de test, `main` du site), sinon la fenêtre
 	 */
-	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+	function scrollContainerOf(element: HTMLElement): HTMLElement | Window {
+		for (let node = element.parentElement; node; node = node.parentElement) {
+			const overflowY = getComputedStyle(node).overflowY;
+			if (overflowY === 'auto' || overflowY === 'scroll') return node;
+		}
+		return window;
 	}
 
-	/**
-	 * Handle scroll to show/hide scroll-to-top button
-	 */
-	function handleScroll() {
-		showScrollTop = window.scrollY > 300;
+	/** Position de défilement du conteneur */
+	function scrollTopOf(container: HTMLElement | Window): number {
+		return container instanceof Window ? container.scrollY : container.scrollTop;
 	}
 
-	// Écoute du défilement, retirée au démontage (composant remonté à chaque « Recommencer »)
+	// Défilement suivi sur le conteneur qui défile vraiment (la page de test est un calque :
+	// la fenêtre ne défile plus) ; retiré au démontage (« Recommencer » remonte la course)
+	let scrollContainer: HTMLElement | Window | null = null;
 	$effect(() => {
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
+		if (!courseRoot) return;
+		const container = scrollContainerOf(courseRoot);
+		scrollContainer = container;
+		const handleScroll = () => {
+			showScrollTop = scrollTopOf(container) > 300;
+		};
+		container.addEventListener('scroll', handleScroll);
+		return () => {
+			container.removeEventListener('scroll', handleScroll);
+			scrollContainer = null;
+		};
 	});
+
+	/** « Retour en haut » : remonte le conteneur qui défile */
+	function scrollToTop() {
+		(scrollContainer ?? window).scrollTo({ top: 0, behavior: 'smooth' });
+	}
 </script>
 
 {#if showStartScreen}
@@ -321,7 +362,7 @@
 	/>
 {:else if !isCompleted}
 	<!-- Course aux nombres mode -->
-	<div class="space-y-6">
+	<div class="space-y-6" bind:this={courseRoot}>
 		<!-- Sticky header with timer and stats -->
 		<div
 			class="sticky top-0 z-30 -mx-4 bg-background/95 px-4 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60"
@@ -331,13 +372,19 @@
 					<div class="flex flex-wrap items-center justify-between gap-4">
 						<!-- Left: Back button and title -->
 						<div>
-							<BackLink
-								href={quit.href}
-								label="Quitter"
-								kind="quit"
-								confirmLeave={quit.confirmLeave}
-								class="mb-0"
-							/>
+							<div class="flex items-center gap-2">
+								<BackLink
+									href={quit.href}
+									label="Quitter"
+									kind="quit"
+									confirmLeave={quit.confirmLeave}
+									class="mb-0"
+								/>
+								<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+								<EasyReadingToggle />
+								<PalotinSeanceBadge />
+								<ReportProblemButton place="page" />
+							</div>
 							<div>
 								<h1 class="font-bold">Course aux nombres</h1>
 								<p class="text-sm text-muted-foreground">
@@ -387,6 +434,8 @@
 							size="sm"
 							{collectOnly}
 							unitKeys={unitKeys[index]}
+							reportSource={reportSources[index]}
+							centerBlanks
 						/>
 					</div>
 				</div>
@@ -418,6 +467,7 @@
 		onRestart={handleRestart}
 		{sameQuestions}
 		onBackToCart={onBack}
+		backLabel={practice.label}
 		{inEvaluation}
 		{buddyGain}
 		{mathouNews}

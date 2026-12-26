@@ -25,6 +25,11 @@
  * Tout le reste (CHANGELOG, commit de release, tag) reste à commit-and-tag-version,
  * qui lit toujours `.versionrc.json`.
  *
+ * Le commit de version emporte aussi la liste « À revérifier » de la page Documentation
+ * (`scripts/docs-index/a-reverifier.json`, chantier accueil-doc) : le build de Vercel n'a pas
+ * l'historique git qui la calcule, le Mac l'a. `--commit-all` la fait entrer dans le commit ;
+ * rien d'autre n'y entre, puisque la liste n'est écrite que si rien n'était indexé avant.
+ *
  *   feat / feature   → MINEUR  (au lieu de patch)
  *   rupture `!` ou BREAKING CHANGE → MINEUR  (inchangé : on reste en 0.x)
  *   tout le reste    → patch   (inchangé)
@@ -41,6 +46,17 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { writeSnapshot } from './docs-index/a-reverifier.ts';
+
+/** Ce que `addReverifySnapshot` fait au dépôt (remplacé dans les tests). */
+export interface SnapshotSteps {
+	/** Des fichiers sont-ils déjà indexés (`git add`) ? */
+	hasStaged: () => boolean;
+	/** Écrit la liste ; rend le chemin du fichier. */
+	write: () => string;
+	/** L'indexe. */
+	add: (file: string) => void;
+}
 
 export type Bump = 'minor' | 'patch';
 
@@ -92,6 +108,40 @@ export function readCommitsSinceLastTag(tag: string | null): string[] {
 		.filter(Boolean);
 }
 
+/**
+ * Écrit et indexe la liste « À revérifier » ; rend les options à passer à commit-and-tag-version
+ * (`--commit-all`), ou rien si la liste n'a pas pu être écrite : la version part quand même, la
+ * page montrera la liste de la version précédente (datée) ou « indisponible ».
+ */
+export function addReverifySnapshot(steps: SnapshotSteps): string[] {
+	if (steps.hasStaged()) {
+		console.warn(
+			'⚠️  Des fichiers sont déjà indexés : la liste « À revérifier » n’est pas écrite (elle les emporterait dans la version).'
+		);
+		return [];
+	}
+	try {
+		steps.add(steps.write());
+		return ['--commit-all'];
+	} catch (cause) {
+		console.warn('⚠️  Liste « À revérifier » non écrite :', cause);
+		return [];
+	}
+}
+
+function realSnapshotSteps(root: string): SnapshotSteps {
+	const git = (args: string[]) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+	return {
+		// `git diff --cached --quiet` : 0 rien d'indexé, 1 quelque chose ; autre chose : prudence
+		hasStaged: () => git(['diff', '--cached', '--quiet']).status !== 0,
+		write: () => writeSnapshot(root),
+		add: (file) => {
+			const res = git(['add', '--', file]);
+			if (res.status !== 0) throw new Error(`git add a échoué : ${res.stderr?.trim()}`);
+		}
+	};
+}
+
 function main(): void {
 	const passthrough = process.argv.slice(2);
 	const forced = passthrough.some(
@@ -108,6 +158,12 @@ function main(): void {
 			`ℹ️  ${commits.length} commit(s) depuis ${tag ?? 'le début'} → version ${bump === 'minor' ? 'MINEURE' : 'de correctif'}`
 		);
 		args = ['--release-as', bump, ...passthrough];
+	}
+
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	// Un essai à blanc ne crée pas de commit : rien à écrire ni à indexer
+	if (!passthrough.includes('--dry-run')) {
+		args = [...args, ...addReverifySnapshot(realSnapshotSteps(root))];
 	}
 
 	const cli = fileURLToPath(

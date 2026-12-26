@@ -32,7 +32,7 @@ describe('signalement validé', () => {
 		await notifyErrorReportValidated({
 			studentId: STUDENT,
 			worksheetTitle: 'Dérivées',
-			exerciseNumber: 7,
+			exerciseNumber: '7',
 			assignmentId: ASSIGNMENT,
 			worksheetExerciseId: WE_ID
 		});
@@ -63,13 +63,13 @@ describe('signalement rejeté', () => {
 		await notifyErrorReportRejected({
 			studentId: STUDENT,
 			worksheetTitle: 'Dérivées',
-			exerciseNumber: 3,
+			exerciseNumber: '3+',
 			assignmentId: ASSIGNMENT,
 			worksheetExerciseId: WE_ID,
 			response: 'Relis la consigne.'
 		});
 		const [notification] = created.calls;
-		expect(notification.message).toContain('<strong>3</strong>');
+		expect(notification.message).toContain('<strong>3+</strong>');
 		expect(notification.message).toContain('Relis la consigne.');
 		expect(notification.action_url).toBe(ACTION_URL);
 	});

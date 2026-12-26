@@ -1,0 +1,95 @@
+{
+	"id": "d24b7118-024b-4c5b-a67f-86d08db3d97e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "6-125"
+	},
+	"title": "Méthode : trouver la forme décimale d'une fraction",
+	"description": "Choix : la forme décimale de a/b se trouve en posant a ÷ b (pièges : a,b ; b ÷ a ; 0,ab)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment trouver la forme décimale de $\\frac{{{a}}}{{{b}}}$ ?\n\n```choix\n- Poser la division ${{a}}\\div{{b}}$\n- Écrire ${{a}}.{{b}}$\n- Poser la division ${{b}}\\div{{a}}$\n- Écrire $0.{{a}}{{b}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fraction est un quotient : $\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}\\div{{b}}}$.",
+					"On pose la division : $\\frac{{{a}}}{{{b}}}={{eval:a/b;d}}$."
+				]
+			},
+			"hint": "La barre de fraction est-elle une virgule ou une division ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a ÷ b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a,b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,ab",
+			"variationIndex": 0,
+			"variables": {
+				"b": "8",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

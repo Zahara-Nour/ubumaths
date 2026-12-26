@@ -1,7 +1,6 @@
 ---
 name: reprendre
 description: Reprendre un chantier après un /clear ou dans une nouvelle session, en ne lisant que son bloc « Reprendre ici ». Utiliser quand David tape /reprendre, « reprends le chantier X », « reprends » ou « on en était où ? ».
-model: sonnet
 ---
 
 # Reprendre un chantier
@@ -31,7 +30,7 @@ s=<sujet>; for d in "$PWD" $(git worktree list --porcelain | sed -n 's/^worktree
 ## 2. Lire le bloc, et seulement lui
 
 ```bash
-# f = l'exemplaire choisi à l'étape 1 (worktree d'abord)
+# f = l'exemplaire choisi à l'étape 1 (le plus récent)
 sed -n '1,/^---$/p' "$f" | head -8                        # en-tête (status:)
 awk '/^## Reprendre ici/{on=1;print;next} on&&/^## /{exit} on' "$f"
 ```
@@ -60,6 +59,11 @@ Une PR que le bloc dit ouverte est `MERGED` → le bloc est en retard : le signa
 - **En attente de David** (s'il y a lieu : le reposer tel quel)
 - Si la session ne porte pas encore ce nom : « Pour la nommer : `/rename <sujet>` »
 
-Puis **toujours** attendre son go, même si le bloc dit qu'une action validée était en cours : la skill tourne en Sonnet (`model: sonnet`) jusqu'au message suivant de David, et le travail reprend ensuite sur le modèle de la session.
+Puis (décision de David, 2026-12-22) :
+
+- **rien n'attend David et le bloc dit vrai** (étape 3) → enchaîner aussitôt sur la prochaine action, sans demander le go ;
+- **une question l'attend, ou le bloc est contredit** → la poser et s'arrêter.
+
+Pas de `model:` dans l'en-tête de cette skill : il vaudrait aussi pour le travail enchaîné.
 
 Ne lire d'autres sections du journal, ou d'autres docs, que lorsque la prochaine action l'exige.

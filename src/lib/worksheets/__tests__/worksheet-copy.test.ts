@@ -21,7 +21,7 @@ import {
 
 function row(id = 'we-1', variationIndex: number | null = null): WorksheetExerciseCopyRow {
 	return {
-		id,
+		line_id: id,
 		variation_index: variationIndex,
 		exercise: {
 			id: 'ex-1',
@@ -173,11 +173,12 @@ function worksheetOf(rows: WorksheetExerciseCopyRow[]): WorksheetForCopy {
 		id: 'fiche-1',
 		config: {},
 		sections: [
-			{ id: 's2', title: 'B', instructions: null, position: 2 },
-			{ id: 's1', title: 'A', instructions: 'Lire', position: 1 }
+			{ id: 's2', line_id: 's2', title: 'B', instructions: null, position: 2 },
+			{ id: 's1', line_id: 's1', title: 'A', instructions: 'Lire', position: 1 }
 		],
 		worksheet_exercises: rows.map((r, i) => ({
-			id: r.id,
+			id: r.line_id,
+			line_id: r.line_id,
 			exercise_id: r.exercise.id,
 			position: rows.length - i,
 			points: i + 1,
@@ -238,14 +239,14 @@ describe('hasPerStudentValues : le corrigé de la classe vaut-il pour tous ?', (
 // Sens de deux majuscules collées (lot 6 des longueurs, Q-J) : le thème de l'exercice
 describe('buildWorksheetCopy : sens de AB selon le thème de l’exercice', () => {
 	const scope = assignmentCopyScope(ASSIGNMENT);
-	const withTopic = (topic: string | null | undefined) =>
-		worksheetOf([{ ...row(), exercise: { ...row().exercise, topic } }]);
 
 	it.each([
-		['Géométrie', 'length'],
-		[null, 'length'],
-		['Graphes et matrices', 'product']
-	] as const)('thème %s → %s', (topic, expected) => {
-		expect(buildWorksheetCopy(withTopic(topic), scope).exercises[0].capital_pairs).toBe(expected);
+		['length', 'length'],
+		['product', 'product'],
+		// Lecture sans les thèmes : longueur
+		[undefined, 'length']
+	] as const)('sens lu %s → %s', (capital_pairs, expected) => {
+		const worksheet = worksheetOf([{ ...row(), exercise: { ...row().exercise, capital_pairs } }]);
+		expect(buildWorksheetCopy(worksheet, scope).exercises[0].capital_pairs).toBe(expected);
 	});
 });

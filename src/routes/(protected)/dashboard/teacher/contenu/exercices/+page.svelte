@@ -2,8 +2,6 @@
 	import { lore } from '#lib/config/lore.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Input } from '#lib/components/ui/input/index.ts';
-	import { Label } from '#lib/components/ui/label/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Table from '#lib/components/ui/table/index.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -15,13 +13,20 @@
 	import ImportDialog from '#lib/components/exercises/ImportDialog.svelte';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
-	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
+	import ExerciseFiltersPanel from '#lib/components/exercises/ExerciseFiltersPanel.svelte';
+	import {
+		EMPTY_EXERCISE_FILTERS,
+		hasActiveExerciseFilters,
+		writeExerciseFilters,
+		type ExerciseFilterState
+	} from '#lib/exercises/filters.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
-	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import type { Exercise } from '#lib/exercises/types.ts';
+	import { exerciseCategoryLabel, exerciseFormatLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
-	import type { GradeCode } from '#lib/types/grades.ts';
 	import { formatGradeShort, getMinGradeOrder } from '#lib/utils/grades.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -35,23 +40,26 @@
 	// Local state for exercises (allows fetch-based updates).
 	// The server returns a reshaped object where tags are lifted to top-level string[];
 	// cast to Exercise[] so property accesses are typed correctly.
-	let exercises = $state<Exercise[]>(initialData.exercises as unknown as Exercise[]);
+	// `ranked` : rangée sur au moins une notion (D41).
+	let exercises = $state<(Exercise & { ranked?: boolean })[]>(
+		initialData.exercises as unknown as (Exercise & { ranked?: boolean })[]
+	);
 	let pagination = $state(initialData.pagination);
 	let sortBy = $state<SortByField>((initialData.sortBy as SortByField) || 'updated_at');
 	let sortOrder = $state<'asc' | 'desc'>(initialData.sortOrder || 'desc');
 	let isLoading = $state(false);
 
-	// Filter state
-	let searchQuery = $state(initialData.filters.search);
-	let selectedCategory = $state<ExerciseCategory | ''>(
-		(initialData.filters.category as ExerciseCategory) || ''
-	);
-	let selectedGradeLevels = $state<GradeCode[]>((initialData.filters.grades || []) as GradeCode[]);
+	// Filtres (ADR 0058 point 9) : lus de l'adresse par le serveur, réécrits dans l'adresse.
+	let filters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
+	/** Filtres de la liste affichée (pas ceux en cours de saisie) : message « aucun résultat ». */
+	let appliedFilters = $state<ExerciseFilterState>(structuredClone(initialData.filters));
 
 	// Delete confirmation
 	let deletingId = $state<string | null>(null);
 	let deleteDialogOpen = $state(false);
 	let exerciseToDelete = $state<{ id: string; title: string } | null>(null);
+	/** Fiches qui perdront l'exercice, nommées dans la confirmation (L198) */
+	let deleteWarning = $state('');
 
 	// Export/Import state
 	let selectedExercises = new SvelteSet<string>();
@@ -91,7 +99,18 @@
 	/**
 	 * Open delete confirmation dialog
 	 */
-	function openDeleteDialog(exercise: { id: string; title: string }) {
+	async function openDeleteDialog(exercise: { id: string; title: string }) {
+		// L198 : la confirmation nomme les fiches qui perdront l'exercice
+		deletingId = exercise.id;
+		const formData = new FormData();
+		formData.append('exercise_id', exercise.id);
+		const outcome = await submitAction<{ warning: string }>('?/deletePreview', formData);
+		deletingId = null;
+		if (!outcome.ok) {
+			toaster.error(outcome.message);
+			return;
+		}
+		deleteWarning = outcome.data?.warning ?? '';
 		exerciseToDelete = exercise;
 		deleteDialogOpen = true;
 	}
@@ -147,9 +166,7 @@
 	function buildParams(page = 1): URLSearchParams {
 		const params = new URLSearchParams();
 
-		if (searchQuery) params.set('search', searchQuery);
-		if (selectedCategory) params.set('category', selectedCategory);
-		if (selectedGradeLevels.length > 0) params.set('grades', selectedGradeLevels.join(','));
+		writeExerciseFilters(params, filters);
 		// grades sorting is client-side only, don't send to API
 		if (sortBy !== 'updated_at' && sortBy !== 'grades') params.set('sortBy', sortBy);
 		if (sortBy === 'grades') params.set('sortBy', 'grades'); // For URL persistence
@@ -174,8 +191,8 @@
 	 */
 	function sortByGradeLevels(exerciseList: typeof exercises): typeof exercises {
 		return [...exerciseList].sort((a, b) => {
-			const orderA = getMinGradeOrder(a.grades as GradeCode[] | null);
-			const orderB = getMinGradeOrder(b.grades as GradeCode[] | null);
+			const orderA = getMinGradeOrder(displayedGrades(a.level));
+			const orderB = getMinGradeOrder(displayedGrades(b.level));
 			return sortOrder === 'asc' ? orderA - orderB : orderB - orderA;
 		});
 	}
@@ -187,6 +204,7 @@
 		isLoading = true;
 
 		const params = buildParams(page);
+		const requested = $state.snapshot(filters);
 		// Don't send grades sort to API
 		if (sortBy === 'grades') {
 			params.delete('sortBy');
@@ -205,6 +223,7 @@
 				exercises = result.exercises;
 			}
 			pagination = result.pagination;
+			appliedFilters = requested;
 		} catch (err) {
 			console.error('Error fetching exercises:', err);
 			toaster.error(`Erreur lors du chargement des ${lore.learning.exercise}s`);
@@ -224,9 +243,7 @@
 	 * Clear all filters
 	 */
 	function clearFilters() {
-		searchQuery = '';
-		selectedCategory = '';
-		selectedGradeLevels = [];
+		filters = structuredClone(EMPTY_EXERCISE_FILTERS);
 		fetchExercises(1);
 	}
 
@@ -248,9 +265,8 @@
 	/**
 	 * Get category label from category value
 	 */
-	function getCategoryLabel(category: ExerciseCategory): string {
-		const found = EXERCISE_CATEGORIES.find((c) => c.value === category);
-		return found?.label || category;
+	function getCategoryLabel(category: string): string {
+		return exerciseCategoryLabel(category);
 	}
 
 	/**
@@ -293,51 +309,13 @@
 			<Card.Title>Filtres</Card.Title>
 		</Card.Header>
 		<Card.Content>
-			<form
-				onsubmit={(e) => {
-					e.preventDefault();
-					applyFilters();
-				}}
-				class="grid gap-4 md:grid-cols-4"
-			>
-				<!-- Search -->
-				<div class="space-y-2">
-					<Label for="search">Recherche</Label>
-					<Input
-						id="search"
-						type="text"
-						placeholder="Titre ou source..."
-						bind:value={searchQuery}
-					/>
-				</div>
-
-				<!-- Category -->
-				<div class="space-y-2">
-					<Label for="category">Catégorie</Label>
-					<select
-						id="category"
-						bind:value={selectedCategory}
-						class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-					>
-						<option value="">Toutes</option>
-						{#each EXERCISE_CATEGORIES as cat (cat.value)}
-							<option value={cat.value}>{cat.label}</option>
-						{/each}
-					</select>
-				</div>
-
-				<!-- Grade Level -->
-				<div class="space-y-2">
-					<Label>Niveau</Label>
-					<GradeBadgeSelector bind:value={selectedGradeLevels} placeholder="Tous niveaux" />
-				</div>
-
-				<!-- Actions -->
-				<div class="flex items-end gap-2">
-					<Button type="submit" class="flex-1">{lore.actions.filter}</Button>
-					<Button type="button" variant="outline" onclick={clearFilters}>Effacer</Button>
-				</div>
-			</form>
+			<ExerciseFiltersPanel
+				bind:value={filters}
+				options={data.filterOptions}
+				onapply={applyFilters}
+				onclear={clearFilters}
+				showUnranked
+			/>
 		</Card.Content>
 	</Card.Root>
 
@@ -348,7 +326,7 @@
 				Chargement...
 			{:else}
 				{pagination.total}
-				{lore.learning.exercise}{pagination.total > 1 ? 's' : ''} trouvé{pagination.total > 1
+				{lore.learning.exercise}{pagination.total > 1 ? 's' : ''} trouvée{pagination.total > 1
 					? 's'
 					: ''}
 			{/if}
@@ -373,11 +351,10 @@
 				<Table.Header>
 					<Table.Row>
 						<Table.Head class="w-12">
-							<input
-								type="checkbox"
+							<MyCheckbox
 								checked={selectedExercises.size === exercises.length && exercises.length > 0}
 								onchange={toggleSelectAll}
-								class="h-4 w-4 cursor-pointer"
+								aria-label="Tout sélectionner"
 							/>
 						</Table.Head>
 						<Table.Head>
@@ -427,31 +404,44 @@
 								{/if}
 							</button>
 						</Table.Head>
-						<Table.Head class="text-right">Actions</Table.Head>
+						<!-- Colonne collée à droite : visible même quand le tableau défile (V292) -->
+						<Table.Head class="sticky right-0 bg-card text-right">Actions</Table.Head>
 					</Table.Row>
 				</Table.Header>
 				<Table.Body>
 					{#if exercises.length === 0}
 						<Table.Row>
 							<Table.Cell colspan={7} class="py-8 text-center text-muted-foreground">
-								Aucune {lore.learning.exercise} trouvée. Créez votre première {lore.learning
-									.exercise} !
+								{#if hasActiveExerciseFilters(appliedFilters) || appliedFilters.search.trim()}
+									<p>Aucune {lore.learning.exercise} ne correspond à ces filtres.</p>
+									<Button variant="outline" class="mt-3" onclick={clearFilters}>
+										Retirer les filtres
+									</Button>
+								{:else}
+									Aucune {lore.learning.exercise} trouvée. Créez votre première {lore.learning
+										.exercise} !
+								{/if}
 							</Table.Cell>
 						</Table.Row>
 					{:else}
 						{#each exercises as exercise (exercise.id)}
+							{@const shownGrades = displayedGrades(exercise.level)}
 							<Table.Row>
 								<Table.Cell>
-									<input
-										type="checkbox"
+									<MyCheckbox
 										checked={selectedExercises.has(exercise.id)}
 										onchange={() => toggleExercise(exercise.id)}
-										class="h-4 w-4 cursor-pointer"
+										aria-label="Sélectionner « {exercise.title || '(Sans titre)'} »"
 									/>
 								</Table.Cell>
 								<Table.Cell class="font-medium">
 									<div class="flex items-center gap-2">
 										{exercise.title || '(Sans titre)'}
+										{#if exercise.ranked === false}
+											<Badge variant="outline" class="text-xs font-normal text-muted-foreground">
+												Non rangée
+											</Badge>
+										{/if}
 										{#if exercise.is_public}
 											<Tooltip.Provider>
 												<Tooltip.Root>
@@ -467,21 +457,24 @@
 									</div>
 								</Table.Cell>
 								<Table.Cell>
-									<Badge variant="secondary">
-										{getCategoryLabel(exercise.category as ExerciseCategory)}
-									</Badge>
+									<div class="flex flex-wrap gap-1">
+										<Badge variant="secondary">
+											{getCategoryLabel(exercise.category)}
+										</Badge>
+										{#if exercise.format && exercise.format !== 'classic'}
+											<Badge variant="outline">{exerciseFormatLabel(exercise.format)}</Badge>
+										{/if}
+									</div>
 								</Table.Cell>
 								<Table.Cell>
 									<div class="flex flex-wrap gap-1">
-										{#if exercise.grades && exercise.grades.length > 0}
-											{#each exercise.grades.slice(0, 3) as grade (grade)}
-												<Badge variant="secondary" class="text-xs"
-													>{formatGradeShort(grade as GradeCode)}</Badge
-												>
+										{#if shownGrades.length > 0}
+											{#each shownGrades.slice(0, 3) as grade (grade)}
+												<Badge variant="secondary" class="text-xs">{formatGradeShort(grade)}</Badge>
 											{/each}
-											{#if exercise.grades.length > 3}
+											{#if shownGrades.length > 3}
 												<Badge variant="secondary" class="text-xs">
-													+{exercise.grades.length - 3}
+													+{shownGrades.length - 3}
 												</Badge>
 											{/if}
 										{:else}
@@ -508,20 +501,26 @@
 								<Table.Cell class="text-sm text-muted-foreground">
 									{formatDate(exercise.updated_at)}
 								</Table.Cell>
-								<Table.Cell class="text-right">
+								<Table.Cell class="sticky right-0 bg-card text-right">
 									<Tooltip.Provider>
 										<div class="flex justify-end gap-1">
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														onclick={() => openPreview(exercise)}
-														class="h-8 w-8"
-													>
-														<Eye class="h-4 w-4" />
-														<span class="sr-only">Prévisualiser</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															onclick={(event: MouseEvent) => {
+																if (typeof props.onclick === 'function') props.onclick(event);
+																openPreview(exercise);
+															}}
+															class="h-8 w-8"
+														>
+															<Eye class="h-4 w-4" />
+															<span class="sr-only">Prévisualiser</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Prévisualiser</p>
@@ -529,15 +528,18 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														href="/dashboard/teacher/contenu/exercices/{exercise.id}/assign"
-														class="h-8 w-8"
-													>
-														<Send class="h-4 w-4" />
-														<span class="sr-only">Assigner</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															href="/dashboard/teacher/contenu/exercices/{exercise.id}/assign"
+															class="h-8 w-8"
+														>
+															<Send class="h-4 w-4" />
+															<span class="sr-only">Assigner</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Assigner</p>
@@ -545,15 +547,18 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														href="/dashboard/teacher/contenu/exercices/{exercise.id}"
-														class="h-8 w-8"
-													>
-														<Pencil class="h-4 w-4" />
-														<span class="sr-only">Modifier</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															href="/dashboard/teacher/contenu/exercices/{exercise.id}"
+															class="h-8 w-8"
+														>
+															<Pencil class="h-4 w-4" />
+															<span class="sr-only">Modifier</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>Modifier</p>
@@ -561,24 +566,29 @@
 											</Tooltip.Root>
 											<Tooltip.Root>
 												<Tooltip.Trigger>
-													<Button
-														size="icon"
-														variant="ghost"
-														onclick={() =>
-															openDeleteDialog({
-																id: exercise.id,
-																title: exercise.title || '(Sans titre)'
-															})}
-														disabled={deletingId === exercise.id}
-														class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
-													>
-														{#if deletingId === exercise.id}
-															<Loader2 class="h-4 w-4 animate-spin" />
-														{:else}
-															<Trash2 class="h-4 w-4" />
-														{/if}
-														<span class="sr-only">{lore.actions.delete}</span>
-													</Button>
+													{#snippet child({ props })}
+														<Button
+															{...props}
+															size="icon"
+															variant="ghost"
+															onclick={(event: MouseEvent) => {
+																if (typeof props.onclick === 'function') props.onclick(event);
+																openDeleteDialog({
+																	id: exercise.id,
+																	title: exercise.title || '(Sans titre)'
+																});
+															}}
+															disabled={deletingId === exercise.id}
+															class="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+														>
+															{#if deletingId === exercise.id}
+																<Loader2 class="h-4 w-4 animate-spin" />
+															{:else}
+																<Trash2 class="h-4 w-4" />
+															{/if}
+															<span class="sr-only">{lore.actions.delete}</span>
+														</Button>
+													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content>
 													<p>{lore.actions.delete}</p>
@@ -627,7 +637,7 @@
 <ConfirmDialog
 	bind:open={deleteDialogOpen}
 	title="Supprimer cette {lore.learning.exercise} ?"
-	description={`Vous allez supprimer la ${lore.learning.exercise} "${exerciseToDelete?.title || ''}". Cette action est irréversible.`}
+	description={`Vous allez supprimer la ${lore.learning.exercise} "${exerciseToDelete?.title || ''}". ${deleteWarning ? `${deleteWarning} ` : ''}Cette action est irréversible.`}
 	confirmLabel={lore.actions.delete}
 	variant="destructive"
 	onConfirm={handleDelete}

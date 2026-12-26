@@ -1,0 +1,33 @@
+{
+	"id": "2f8cec2b-3a21-4938-a534-cae6b6314ef6",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-165"
+	},
+	"title": "Cours : la médiatrice d'un segment",
+	"description": "Carte de cours : la médiatrice, droite perpendiculaire au segment en son milieu ; codage ; axe de symétrie du segment",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la médiatrice d'un segment ? Comment la code-t-on sur une figure ?\n\n```figure\nfenetre: -1 ; 7 ; -2.8 ; 2.8\ngrille: non\ndescription: Un segment [AB], son milieu I et sa médiatrice d, perpendiculaire à [AB] en I ; AI et IB sont codés égaux, l'angle droit est codé.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nI = point(3, 0, etiquette=\"bas-droite\")\nK = point(3, 2.5, visible=faux)\nsegment(A, B)\nd = mediatrice(A, B, couleur=\"bleu\")\ntexte(3.3, 2.3, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nangle(B, I, K, marque=\"carre\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **médiatrice** d'un segment est la **droite** qui est **perpendiculaire** au segment et qui passe par son **milieu**.",
+					"On la code avec un **angle droit** et **deux longueurs égales** : ici $AI=IB$ et $d\\perp(AB)$.",
+					"La médiatrice est un **axe de symétrie** du segment : en pliant le long de $d$, $A$ vient sur $B$."
+				]
+			},
+			"hint": "Deux mots à retenir : perpendiculaire, milieu."
+		}
+	],
+	"testSpecs": []
+}

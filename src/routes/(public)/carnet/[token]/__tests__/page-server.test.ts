@@ -139,3 +139,14 @@ describe('actions des courriels', () => {
 		expect(setStopped).not.toHaveBeenCalled();
 	});
 });
+
+describe('plafond par IP en IPv6 (L152)', () => {
+	it('compte l’abonné par son préfixe /64, pas par son adresse exacte', async () => {
+		readCarnet.mockResolvedValue(CARNET);
+		const { ev } = evenement<LoadEvent>(JETON);
+		(ev as unknown as { getClientAddress: () => string }).getClientAddress = () =>
+			'2001:db8:1:2:aaaa::7';
+		await load(ev);
+		expect(rateLimit).toHaveBeenCalledWith('carnet:2001:db8:1:2', 30, 60_000);
+	});
+});

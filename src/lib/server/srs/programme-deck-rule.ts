@@ -8,7 +8,7 @@
  *
  * - Le modèle doit être lu (ligne présente) et publié : un brouillon y serait une
  *   carte fantôme, la révision le relit avec les droits de l'élève.
- * - Une question de cours (`options.courseQuestion`, ou carte de cours) n'y
+ * - Une question de cours (intention Cours ou Méthode, ou carte de cours) n'y
  *   entre jamais : elle se révise dans le paquet de son chapitre (Q112).
  *
  * Module séparé de `programme-deck.ts` : les tests des routes simulent ce

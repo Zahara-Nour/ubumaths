@@ -21,6 +21,7 @@
 		<ChatWindow
 			userId={data.user.id}
 			isTeacher={data.profile.role === 'teacher' || data.profile.role === 'admin'}
+			isAdmin={data.profile.role === 'admin'}
 			supabase={data.supabase}
 		/>
 	{:else}

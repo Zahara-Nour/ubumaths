@@ -12,6 +12,7 @@ import {
 	deleteSeries,
 	duplicateSeries,
 	getTeacherSeries,
+	listPlacementNames,
 	SERIES_IN_USE_MESSAGE,
 	SERIES_LOCKED_DELETE_MESSAGE,
 	SERIES_LOCKED_UPDATE_MESSAGE,
@@ -65,10 +66,60 @@ describe('createSeries (B11)', () => {
 				grade: '6',
 				description: null,
 				items: [ITEM],
+				notion_node_id: null,
+				series_type: null,
+				group_name: null,
+				part_name: null,
 				created_by: TEACHER
 			})
 		).toBe(true);
 		expect(series).toMatchObject({ id: SERIES_ID, items: [ITEM] });
+	});
+
+	it('enregistre la notion et le type de série quand ils sont choisis (bilan-chapitre)', async () => {
+		const NOTION = '33333333-3333-4333-8333-333333333333';
+		const fake = createFakeSupabase(() => ({
+			data: seriesRow({ notion_node_id: NOTION, series_type: 'methods' })
+		}));
+		const series = await createSeries(
+			fake.client,
+			{
+				title: '1ère Spé · Arbres pondérés · Méthodes',
+				grade: '1_SPE',
+				description: null,
+				items: [ITEM],
+				notion_node_id: NOTION,
+				series_type: 'methods'
+			},
+			TEACHER
+		);
+		const insert = fake.on('series')[0].calls.find((c) => c.method === 'insert')!;
+		expect(insert.args[0]).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
+		expect(series).toMatchObject({ notion_node_id: NOTION, series_type: 'methods' });
+	});
+
+	it('enregistre le nom de groupe et la partie quand ils sont écrits (bilan-chapitre, PR 2)', async () => {
+		const fake = createFakeSupabase(() => ({
+			data: seriesRow({ group_name: 'Arbres pondérés', part_name: 'Probabilités' })
+		}));
+		const series = await createSeries(
+			fake.client,
+			{
+				title: '1ère Spé · Arbres pondérés · Méthodes',
+				grade: '1_SPE',
+				description: null,
+				items: [ITEM],
+				group_name: 'Arbres pondérés',
+				part_name: 'Probabilités'
+			},
+			TEACHER
+		);
+		const insert = fake.on('series')[0].calls.find((c) => c.method === 'insert')!;
+		expect(insert.args[0]).toMatchObject({
+			group_name: 'Arbres pondérés',
+			part_name: 'Probabilités'
+		});
+		expect(series).toMatchObject({ group_name: 'Arbres pondérés', part_name: 'Probabilités' });
 	});
 
 	it('une panne à l’insertion est une erreur 500, pas un succès', async () => {
@@ -188,6 +239,51 @@ describe('updateSeries — description', () => {
 	});
 });
 
+describe('updateSeries — notion et type (bilan-chapitre)', () => {
+	it('une notion inconnue (clé étrangère) est une 400, pas une panne', async () => {
+		const fake = createFakeSupabase(() => ({ error: { code: '23503', message: 'fk' } }));
+		await expect(
+			updateSeries(fake.client, SERIES_ID, {
+				description: undefined,
+				notion_node_id: '44444444-4444-4444-8444-444444444444'
+			})
+		).rejects.toMatchObject({ status: 400 });
+		await expect(
+			createSeries(
+				fake.client,
+				{
+					title: 'T',
+					grade: '6',
+					description: null,
+					items: [ITEM],
+					notion_node_id: '44444444-4444-4444-8444-444444444444'
+				},
+				TEACHER
+			)
+		).rejects.toMatchObject({ status: 400 });
+	});
+
+	it('écrit la notion et le type seuls, et les efface avec null', async () => {
+		const fake = createFakeSupabase(() => ({ data: [seriesRow()] }));
+		await updateSeries(fake.client, SERIES_ID, {
+			description: undefined,
+			notion_node_id: null,
+			series_type: 'course'
+		});
+		const update = fake.on('series')[0].calls.find((c) => c.method === 'update')!;
+		expect(update.args[0]).toEqual({ notion_node_id: null, series_type: 'course' });
+	});
+
+	it('un type inconnu relu en base devient null', async () => {
+		const fake = createFakeSupabase(() => ({ data: [seriesRow({ series_type: 'inconnu' })] }));
+		const updated = await updateSeries(fake.client, SERIES_ID, {
+			description: undefined,
+			series_type: 'course'
+		});
+		expect(updated.series_type).toBeNull();
+	});
+});
+
 describe('deleteSeries (Q31)', () => {
 	it('le message d’une série utilisée propose une action qui existe (dupliquer)', () => {
 		expect(SERIES_IN_USE_MESSAGE).toBe(
@@ -251,6 +347,61 @@ describe('getTeacherSeries (C17)', () => {
 		expect(called(fake.on('test_sessions')[0], 'in', 'evaluation_id', [EVAL_A, EVAL_B])).toBe(true);
 	});
 
+	// E106 : 464 séries d'un coup dans l'adresse → « URI too long », « Mes séries » en 500.
+	describe('des centaines de séries : identifiants envoyés par lots (E106)', () => {
+		const uuid = (prefix: string, i: number) =>
+			`${prefix}${String(i).padStart(7, '0')}-0000-4000-8000-000000000000`;
+		const SERIES_COUNT = 250;
+		const seriesIds = Array.from({ length: SERIES_COUNT }, (_, i) => uuid('a', i));
+		// Une évaluation par série ; la dernière série a une séance (verrou)
+		const evaluationOf = (seriesId: string) => uuid('e', seriesIds.indexOf(seriesId));
+		const inList = (calls: Call[]) =>
+			(calls.find((c) => c.method === 'in')?.args[1] as string[] | undefined) ?? [];
+
+		function fakeWithManySeries(failingEvaluationsBatch = -1) {
+			let evaluationsBatch = 0;
+			return createFakeSupabase((table, calls) => {
+				if (table === 'series') {
+					return { data: seriesIds.map((id) => seriesRow({ id, title: id })) };
+				}
+				if (table === 'evaluations') {
+					if (evaluationsBatch++ === failingEvaluationsBatch) {
+						return { error: { message: 'URI too long\n' } };
+					}
+					return {
+						data: inList(calls).map((series_id) => ({ id: evaluationOf(series_id), series_id }))
+					};
+				}
+				if (table === 'test_sessions') {
+					const last = evaluationOf(seriesIds[SERIES_COUNT - 1]);
+					return { data: inList(calls).includes(last) ? [{ evaluation_id: last }] : [] };
+				}
+				return { data: [] };
+			});
+		}
+
+		it('évaluations et séances lues par lots de 100 au plus, toutes les séries comptées', async () => {
+			const fake = fakeWithManySeries();
+
+			const list = await getTeacherSeries(fake.client, TEACHER);
+
+			expect(list).toHaveLength(SERIES_COUNT);
+			expect(list.every((s) => s.evaluations_count === 1)).toBe(true);
+			expect(list.filter((s) => s.locked).map((s) => s.id)).toEqual([seriesIds[SERIES_COUNT - 1]]);
+			for (const table of ['evaluations', 'test_sessions']) {
+				const batches = fake.on(table).map((q) => inList(q.calls));
+				expect(batches.length, table).toBe(3);
+				expect(Math.max(...batches.map((b) => b.length)), table).toBeLessThanOrEqual(100);
+				expect(batches.flat(), table).toHaveLength(SERIES_COUNT);
+			}
+		});
+
+		it('un lot d’évaluations en échec : erreur, jamais un compte partiel', async () => {
+			const fake = fakeWithManySeries(1);
+			await expect(getTeacherSeries(fake.client, TEACHER)).rejects.toThrow(SeriesError);
+		});
+	});
+
 	it('une série d’ancienne forme (catégories) n’est plus relue : liste vide, pas de plantage', async () => {
 		const fake = createFakeSupabase((table) =>
 			table === 'series' ? { data: [seriesRow({ items: [LEGACY_ITEM] })] } : { data: [] }
@@ -265,5 +416,33 @@ describe('getTeacherSeries (C17)', () => {
 		);
 		const [series] = await getTeacherSeries(fake.client, TEACHER);
 		expect(series.items).toEqual([]);
+	});
+});
+
+describe('listPlacementNames (bilan-chapitre, PR 2)', () => {
+	it('noms du professeur sans doublon à la casse ou aux espaces près, triés', async () => {
+		const fake = createFakeSupabase(() => ({
+			data: [
+				{ group_name: 'Arbres pondérés', part_name: 'Probabilités conditionnelles' },
+				{ group_name: ' arbres  pondérés', part_name: null },
+				{ group_name: 'Espérance', part_name: 'Variables aléatoires' },
+				{ group_name: null, part_name: 'probabilités conditionnelles' }
+			]
+		}));
+		const names = await listPlacementNames(fake.client, TEACHER);
+		expect(names).toEqual({
+			groupNames: ['Arbres pondérés', 'Espérance'],
+			partNames: ['Probabilités conditionnelles', 'Variables aléatoires']
+		});
+		const [query] = fake.on('series');
+		expect(called(query, 'eq', 'created_by', TEACHER)).toBe(true);
+	});
+
+	it('illisibles : listes vides, sans faire tomber la page', async () => {
+		const fake = createFakeSupabase(() => ({ error: { code: '42501', message: 'rls' } }));
+		expect(await listPlacementNames(fake.client, TEACHER)).toEqual({
+			groupNames: [],
+			partNames: []
+		});
 	});
 });

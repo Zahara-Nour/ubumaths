@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { CORPUS } from '#lib/mathAST/differentiation/__tests__/oracle/derivatives-corpus.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { deriveSteps } from '../derive-steps';
-import { decimalCommaLatex } from '../decimal-comma';
+import { decimalCommaLatex } from '#lib/mathAST/cli/core/decimal-comma.ts';
 
 const CASES = CORPUS.filter((c) => c.custom !== undefined && c.setup === undefined).map(
 	(c) => [c.id, c.custom ?? '', c.variable] as const
@@ -30,8 +30,11 @@ function answers(
 		`.diff ${custom}${variable === undefined ? '' : ` ; ${variable}`}`
 	);
 	if (derived === null || !registre.success || registre.answer === undefined) return null;
+	// La dérivée seule : la restriction effacée que le registre dit avec elle
+	// (`1/x, pour x > 0`, PR H-b) n'est pas une étape du calcul
+	const answer = registre.restriction?.answer ?? registre.answer;
 	// La virgule décimale est l'habillage de l'Atelier, appliqué aux deux
-	return { steps: decimalCommaLatex(derived.answer), registre: decimalCommaLatex(registre.answer) };
+	return { steps: decimalCommaLatex(derived.answer), registre: decimalCommaLatex(answer) };
 }
 
 /** Les lignes où les deux répondent (sans étapes : `sec`, valeur absolue — R4). */

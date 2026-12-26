@@ -1,0 +1,13 @@
+{
+	"title": "Distances d'un point à un plan et à une droite de ce plan",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-563", "TSPE-352", "TSPE-367", "TSPE-562", "TSPE-551", "TSPE-370", "TSPE-356"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Les points A, B, C et D sont donnés dans la phrase, au lieu d'une ligne centrée."
+	]
+}

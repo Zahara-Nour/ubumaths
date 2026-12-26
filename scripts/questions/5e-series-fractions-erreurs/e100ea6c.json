@@ -1,0 +1,143 @@
+{
+	"id": "e100ea6c-c52e-4f35-aec5-df72768d2041",
+	"title": "Soustraire des fractions",
+	"description": "Dénominateur multiple de l'autre, nombres positifs, sans simplification",
+	"grades": ["5"],
+	"level": 9,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(a),cd(b)"
+			},
+			{
+				"name": "d",
+				"expression": "2..9!cd(b)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*d-b}}}{{{eval:c*d}}}",
+					"expectedErrors": [
+						{
+							"label": "tout soustrait",
+							"answer": "\\frac{{{eval:a-b}}}{{{eval:c*d-c}}}",
+							"message": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec le même dénominateur."
+						},
+						{
+							"label": "numérateur inchangé (ou mauvaise fraction)",
+							"answer": "{{if:a==b|\\frac{{{eval:a-b*d}}}{{{eval:c*d}}}|\\frac{{{eval:a-b}}}{{{eval:c*d}}}}}",
+							"message": "{{if:a==b|Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change dont on multiplie aussi le numérateur.|Tu as changé le dénominateur d'une fraction sans changer son numérateur : on les multiplie tous les deux par le même nombre.}}"
+						},
+						{
+							"label": "dénominateur gardé",
+							"answer": "\\frac{{{eval:a*d-b}}}{{{eval:c}}}",
+							"message": "Tu as multiplié le numérateur de $\\frac{{{a}}}{{{c}}}$ par ${{d}}$, mais gardé son dénominateur : on multiplie les deux par le même nombre."
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{a}}/{{c}}-{{b}}/{{eval:c*d}}"
+				}
+			],
+			"conditions": ["a*d>b && gcd(a*d-b,c*d)=1"],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} - \\dfrac{{{b}}}{{{eval:c*d}}} &= \\dfrac{{{a}}\\textcolor{{{color:primary.1}}}{\\times {{d}}}}{{{c}}\\textcolor{{{color:primary.1}}}{\\times {{d}}}} - \\dfrac{{{b}}}{{{eval:c*d}}} \\\\ &= \\dfrac{{{eval:a*d}}}{\\textcolor{{{color:primary.0}}}{{{eval:c*d}}}} - \\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{eval:c*d}}}} \\\\ &= \\dfrac{{{eval:a*d}}-{{b}}}{\\textcolor{{{color:primary.0}}}{{{eval:c*d}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{18}{35}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{0}{30}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "v0 soustraction terme à terme",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : tout soustrait",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{0}{30}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les numérateurs entre eux et les dénominateurs entre eux : écris d'abord les deux fractions avec le même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur inchangé (ou mauvaise fraction)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{-18}{35}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur de la mauvaise fraction : c'est celle dont le dénominateur change dont on multiplie aussi le numérateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["\\frac{18}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le numérateur de $\\frac{3}{5}$ par $7$, mais gardé son dénominateur : on multiplie les deux par le même nombre."
+			}
+		}
+	]
+}

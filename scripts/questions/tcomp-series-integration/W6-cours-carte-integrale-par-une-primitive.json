@@ -1,0 +1,49 @@
+{
+	"id": "a5965651-580e-4e6a-b028-0ba03889c314",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TCOMP-273"
+	},
+	"title": "Cours : calculer une intégrale avec une primitive (carte)",
+	"description": "Carte de cours : intégrale = [F(x)] de a à b = F(b) − F(a), toute primitive convient, ordre des bornes, exemples 2x et eˣ",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ à l'aide d'une primitive ? Le résultat dépend-il de la primitive choisie ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f$ est continue sur $[a;b]$ et si $F$ est **une** primitive de $f$ sur $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=\\Big[F(x)\\Big]_a^b=F(b)-F(a)$.",
+					"Toute primitive convient : avec $F+C$, la constante disparaît dans la différence, $(F(b)+C)-(F(a)+C)=F(b)-F(a)$.",
+					"L'ordre compte : c'est $F(b)-F(a)$, la borne du haut moins la borne du bas.",
+					"Exemple : $\\displaystyle\\int_1^3 2x\\,\\mathrm{d}x=\\Big[x^2\\Big]_1^3=9-1=8$.",
+					"Exemple : $\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=\\Big[e^{x}\\Big]_0^1=e-1$ : on n'oublie pas la valeur en $0$, qui vaut $1$."
+				]
+			},
+			"hint": "Pense à la notation entre crochets."
+		},
+		{
+			"statement": "Calcule $\\displaystyle\\int_1^3 2x\\,\\mathrm{d}x$ et $\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x$ avec une primitive.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f$ est continue sur $[a;b]$ et si $F$ est **une** primitive de $f$ sur $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=\\Big[F(x)\\Big]_a^b=F(b)-F(a)$.",
+					"Toute primitive convient : avec $F+C$, la constante disparaît dans la différence, $(F(b)+C)-(F(a)+C)=F(b)-F(a)$.",
+					"L'ordre compte : c'est $F(b)-F(a)$, la borne du haut moins la borne du bas.",
+					"Exemple : $\\displaystyle\\int_1^3 2x\\,\\mathrm{d}x=\\Big[x^2\\Big]_1^3=9-1=8$.",
+					"Exemple : $\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=\\Big[e^{x}\\Big]_0^1=e-1$ : on n'oublie pas la valeur en $0$, qui vaut $1$."
+				]
+			},
+			"hint": "Une primitive de 2x est x² ; celle de l'exponentielle est elle-même."
+		}
+	],
+	"testSpecs": []
+}

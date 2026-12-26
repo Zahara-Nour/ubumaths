@@ -1,9 +1,73 @@
-# Procédure de sauvegarde et de restauration de la base, progression
+---
+rubrique: claude
+verifie: 2026-12-08
+---
+
+# Sauvegarder et restaurer la base
 
 > Ouvert le 2026-09-29 à la demande de David. **Procédure établie et testée
 > sur la pile LOCALE le 2026-09-29** (section « Procédure testée »). **Jamais
 > exécutée contre la prod** : tant que les points « Reste à établir » ne sont
 > pas levés, aucune opération risquée sur la prod ne doit compter dessus.
+
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment faire une copie de secours de la base des élèves, et surtout comment la
+**remettre en place** si une opération tourne mal. Une sauvegarde qu'on ne sait pas restaurer ne
+protège rien : le 2026-09-29, on a découvert que l'ancienne « sauvegarde » des listes de
+vérification ne contenait que la structure des tables, sans aucune donnée, et que la commande
+prévue pour la restaurer n'existait pas.
+
+La procédure a été mise au point et prouvée **sur la base locale de l'ordinateur**, jamais sur
+la production. Elle tient en trois fichiers : la structure, les données, et quelques réglages
+rangés ailleurs (comme celui qui crée le profil d'un élève à son inscription).
+
+Exemple : avec seulement deux fichiers, la base revenait avec toutes ses données, mais toute
+nouvelle inscription créait un compte sans profil, sans le moindre message d'erreur. Les tests
+l'ont révélé (21 échecs) ; c'est ce qui a imposé le troisième fichier. Avec les trois, la base
+restaurée a passé tous les tests (1 065).
+
+### Comment s'en servir
+
+**David** :
+
+- a trois questions ouvertes à trancher, en bas de la doc : quelle perte de données serait
+  acceptable (une heure ? un jour ?), qui vérifie les sauvegardes proposées par Supabase, et
+  où garder une copie de la base de prod, combien de temps ;
+- toute écriture sur la prod passe par lui.
+
+**Claude** :
+
+- ne compte pas sur cette procédure pour une opération risquée sur la prod tant que les points
+  « Reste à établir » ne sont pas levés ;
+- tient à jour la liste des tâches automatiques de la base de prod (les nettoyages, les
+  récompenses de la semaine…) chaque fois qu'il en ajoute, change ou retire une : elles ont été
+  programmées à la main, et ce tableau est leur seule trace.
+
+### Les décisions et pourquoi
+
+- **Prouver la restauration, pas seulement la sauvegarde** : la base a été volontairement
+  abîmée (lignes, table et compte supprimés), puis restaurée, puis comparée à l'originale sur
+  253 mesures et contrôlée par toute la suite de tests.
+- **Un contrôle inverse** : retirer exprès les réglages du troisième fichier fait échouer
+  21 tests ; le succès avec eux prouve donc quelque chose.
+- **Couper le site et suspendre les tâches automatiques pendant une restauration** : certaines
+  tournent toutes les 10 minutes et travailleraient sur une base à moitié vide.
+- **Une copie de la base de prod ne va jamais dans le dépôt** : elle contient les données
+  d'élèves mineurs.
+
+### Ce qu'on pourrait améliorer
+
+- **Jamais essayée sur la prod** : ni la sauvegarde (durée, taille inconnues), ni une
+  restauration de répétition sur une base à part.
+- **Ce que la copie ne contient pas** : les fichiers déposés (documents, captures), et la
+  configuration du projet (connexion, e-mails, secrets).
+- **Les sauvegardes automatiques de Supabase** n'ont pas été vérifiées : existent-elles, à quel
+  rythme, combien de temps sont-elles gardées ?
+- **Les relevés de la prod datent du 2026-09-29** (tâches automatiques, droits) : non revus
+  depuis.
 
 ## Pourquoi
 
@@ -18,10 +82,12 @@ en convertissant les check-lists de `scripts/` (commit `f05a02ddf`) :
   n'existe pas**.
 
 Si ces check-lists ont été suivies, la sauvegarde faite alors était inutile
-pour restaurer des données. Il n'existe aujourd'hui **aucune procédure de
-restauration testée**.
+pour restaurer des données. Il n'existait alors **aucune procédure de
+restauration testée** ; la section « Procédure testée » ci-dessous l'établit (en local).
 
-## Ce qui est vérifié (CLI du projet, 2.118.0, `pnpm exec supabase`)
+_Vérifié le 2026-12-08._
+
+## Ce qui est vérifié (CLI du projet, 2.120.0, `pnpm exec supabase`)
 
 - `db dump` **sans option** passe `--schema-only` à `pg_dump` (vu avec
   `pnpm exec supabase db dump --local --dry-run`) : schéma seul.
@@ -38,6 +104,8 @@ exécutées sur la prod** :
 pnpm exec supabase db dump --linked -f backup-<date>-schema.sql
 pnpm exec supabase db dump --linked --data-only -f backup-<date>-data.sql
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Ce qui n'est PAS établi
 
@@ -63,6 +131,8 @@ pnpm exec supabase db dump --linked --data-only -f backup-<date>-data.sql
    mineurs. Où le stocker, combien de temps, et comment le détruire (RGPD) ?
    Jamais dans le dépôt.
 
+_Vérifié le 2026-12-08._
+
 ## Plan de test (sur la pile LOCALE uniquement)
 
 1. `pnpm db:reset` + `pnpm db:dev-accounts` → une base locale avec des données
@@ -77,6 +147,8 @@ pnpm exec supabase db dump --linked --data-only -f backup-<date>-data.sql
    RLS et triggers toujours en place ?
 7. Écrire ici la procédure qui a marché, avec ses commandes exactes et ce
    qu'elle ne restaure pas.
+
+_Vérifié le 2026-12-08._
 
 ## Procédure testée (pile locale, 2026-09-29)
 
@@ -136,6 +208,8 @@ client installé sur le Mac.
 
 ### Preuves
 
+_(Mesures du 2026-09-29 sur la pile locale d'alors : non rejouées le 2026-12-08, la base ayant depuis changé.)_
+
 - Casse réaliste : lignes supprimées (`worksheet_templates`), table supprimée
   en cascade (`curriculum_points`, 453 lignes), compte supprimé (élève).
 - Restauration : **0 erreur**. Empreinte **identique** à la référence : nombre
@@ -167,11 +241,13 @@ client installé sur le Mac.
   ci-dessus toujours ouverts).
 - **Restaurer à côté** plutôt que sur place : non testé.
 
+_Vérifié le 2026-12-08._
+
 ## Recensement des objets hors `public` (2026-09-29)
 
 Deux angles : le catalogue de la base locale (objets appartenant au rôle des
 migrations, `postgres`, hors `public` ; publications ; `pg_cron`) et le texte
-des 123 migrations.
+des migrations (123 au 2026-09-29, 866 fichiers aujourd'hui).
 
 | Objet                                                                                                                                                          | Où                                      | Couvert par la sauvegarde ?                                                                                                                                                   |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -185,7 +261,14 @@ des 123 migrations.
 | Policies `cron_job_policy`, `cron_job_run_details_policy`                                                                                                      | `cron`                                  | — fournies par l'extension `pg_cron`                                                                                                                                          |
 
 Aucune fonction, vue, type ou table du projet hors `public` (hors
-`supabase_migrations`).
+`supabase_migrations`) : revérifié le 2026-12-08 sur les migrations.
+
+Depuis le relevé, les migrations ont ajouté d'autres objets de ce type, tous repris par
+`x-hors-public.sql` (qui extrait **tous** les triggers de `auth` / `storage` et **toutes** les
+policies de `storage`, pas une liste fixe) : 4 policies « Teachers can … template documents » et
+5 policies de captures de rapports de bug sur `storage.objects`, et le trigger
+`guard_child_account_domain_trg` sur `auth.users`. Les 4 policies « chapter documents » existent
+toujours.
 
 ### Conséquences pour la procédure
 
@@ -198,6 +281,8 @@ Aucune fonction, vue, type ou table du projet hors `public` (hors
   (`pnpm maintenance:on`, puis `:off`).
 - **Liste des tâches de prod** : relevée le 2026-09-29 (section « Tâches
   `pg_cron` de la production » ci-dessous).
+
+_Vérifié le 2026-12-08._
 
 ## Tâches `pg_cron` de la production (relevées le 2026-09-29)
 
@@ -217,14 +302,14 @@ chaque tâche ajoutée, modifiée ou supprimée en prod.
 | 7     | `cleanup-all`                       | `0 2 * * *`         | `SELECT public.run_cleanup_all()`                       |
 | 8     | `rgpd-retention-cleanup`            | `0 3 * * 0`         | `SELECT public.run_cleanup_expired_data()`              |
 
-Toutes actives, exécutées par `postgres`. Les 8 fonctions appelées existent
+Toutes actives, exécutées par `postgres` (état de la prod au 2026-09-29, non vérifié le 2026-12-08 : lecture seule de la prod, hors de portée de cette revérification). Les 8 fonctions appelées existent
 dans le schéma issu des migrations (vérifié sur la pile locale) : une
 restauration les recrée.
 
 `flag_stale_python_rechecks`, que la migration
 `20260827120000_python_submission_server_verification.sql` décrivait comme « à
-programmer », n'a jamais tourné : la fonction et sa table ont été supprimées le
-2026-10-13 (migration `20261016103000`, re-vérification Python abandonnée).
+programmer », n'a jamais tourné : la fonction et sa table ont été supprimées
+(migration `20261016103000`, re-vérification Python abandonnée).
 
 **Recréer dans un nouveau projet :**
 
@@ -250,6 +335,8 @@ select cron.alter_job(jobid, active := true)  from cron.job;  -- après
 toutes les heures : une restauration de plus de quelques minutes les croisera
 presque sûrement.
 
+_Vérifié le 2026-12-08._
+
 ## Droits du rôle `postgres` en prod (vérifiés le 2026-09-29)
 
 Même requête, en lecture seule, sur la pile locale et sur la prod
@@ -272,8 +359,16 @@ restauration locale a fait les deux. C'est `supautils` qui accorde ces droits à
 l'exécution. **Seule vraie différence** : le propriétaire de `public`
 (`pg_database_owner` en prod, `postgres` en local) → étape 1 corrigée.
 
-Vérifié par le catalogue, **pas par l'action** sur la prod : la preuve par
+(Droits de la prod relevés le 2026-09-29, non revérifiés le 2026-12-08.) Vérifié par le catalogue, **pas par l'action** sur la prod : la preuve par
 l'action reste une restauration de répétition (base à part, ou staging).
+
+_Vérifié le 2026-12-08._
+
+## Suite : chantier `sauvegarde`
+
+Sauvegarde automatique chaque nuit, répétition de restauration, fiche « piratage » : décisions de
+David, mesures de prod du 2026-12-08 et ce qui a changé depuis cette procédure sont dans le journal
+[sauvegarde-progress.md](../wip/sauvegarde-progress.md).
 
 ## Questions pour David
 
@@ -283,6 +378,8 @@ l'action reste une restauration de répétition (base à part, ou staging).
 - Accès au tableau de bord pour vérifier les sauvegardes disponibles
   (point 3) : qui le fait, toi ou moi via un outil en lecture seule ?
 - Où conserver un dump de prod, et combien de temps ?
+
+_Vérifié le 2026-12-08._
 
 ## Journal
 
@@ -310,4 +407,6 @@ l'action reste une restauration de répétition (base à part, ou staging).
   différence : `public` appartient à `pg_database_owner` en prod → étape 1 de la
   restauration corrigée (`create schema public authorization pg_database_owner`).
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

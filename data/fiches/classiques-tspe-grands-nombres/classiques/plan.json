@@ -1,0 +1,144 @@
+{
+  "fiche": "Sommes et concentration · Grands classiques",
+  "fiche_en": "Sums and concentration · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Additionner des variables aléatoires",
+      "position": 1,
+      "en": "Adding random variables"
+    },
+    {
+      "id": "S2",
+      "title": "Ce que dit la loi des grands nombres",
+      "position": 2,
+      "en": "What the law of large numbers says"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Les lettres mal adressées",
+      "en_title": "The misaddressed letters",
+      "category": "application",
+      "noeuds": [
+        "esperance_somme",
+        "variance",
+        "loi",
+        "bienayme"
+      ],
+      "themes": [
+        "Variables aléatoires",
+        "Concentration et loi des grands nombres"
+      ],
+      "points": [
+        "TSPE-525",
+        "TSPE-526",
+        "TSPE-519",
+        "TSPE-530"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Les dés de Sicherman",
+      "en_title": "Sicherman dice",
+      "category": "application",
+      "noeuds": [
+        "loi",
+        "esperance_somme",
+        "variance"
+      ],
+      "themes": [
+        "Variables aléatoires"
+      ],
+      "points": [
+        "TSPE-518",
+        "TSPE-526",
+        "TSPE-527",
+        "TSPE-520"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Ne pas mettre tous ses œufs dans le même panier",
+      "en_title": "Don't put all your eggs in one basket",
+      "category": "application",
+      "noeuds": [
+        "esperance_somme",
+        "variance",
+        "echantillons",
+        "bienayme",
+        "extremums"
+      ],
+      "themes": [
+        "Variables aléatoires",
+        "Concentration et loi des grands nombres",
+        "Optimisation"
+      ],
+      "points": [
+        "TSPE-520",
+        "TSPE-521",
+        "TSPE-527",
+        "TSPE-524",
+        "TSPE-622",
+        "TSPE-530"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Combien de personnes interroger pour un sondage ?",
+      "en_title": "How many people should a poll ask?",
+      "category": "application",
+      "noeuds": [
+        "concentration",
+        "estimation",
+        "grands_nombres",
+        "echantillons",
+        "expression"
+      ],
+      "themes": [
+        "Concentration et loi des grands nombres",
+        "Échantillonnage",
+        "Loi binomiale"
+      ],
+      "points": [
+        "TSPE-533",
+        "TSPE-531",
+        "TSPE-532",
+        "TSPE-537",
+        "TSPE-620"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Le rouge est sorti dix fois : le noir va-t-il sortir ?",
+      "en_title": "Red has come up ten times: is black due?",
+      "category": "application",
+      "noeuds": [
+        "grands_nombres",
+        "concentration",
+        "epreuves",
+        "binomiale_ev",
+        "bienayme",
+        "esperance_somme"
+      ],
+      "themes": [
+        "Concentration et loi des grands nombres",
+        "Loi binomiale"
+      ],
+      "points": [
+        "TSPE-532",
+        "TSPE-531",
+        "TSPE-507",
+        "TSPE-526",
+        "TSPE-534",
+        "TSPE-624"
+      ]
+    }
+  ]
+}

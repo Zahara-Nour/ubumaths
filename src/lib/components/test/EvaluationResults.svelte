@@ -87,7 +87,7 @@
 			{#if result.late}
 				<p class="flex items-center justify-center gap-2 text-sm text-destructive" role="alert">
 					<Clock class="h-4 w-4" aria-hidden="true" />
-					Ta copie est arrivée après la fin du temps : aucune réponse n'a pu être comptée.
+					Ta copie est arrivée après la fin du temps : aucune réponse n'a pu être comptée dans la note.
 				</p>
 			{/if}
 		</Card.Content>
@@ -109,6 +109,12 @@
 						verdict={result.questions[index].detail}
 						questionNumber={index + 1}
 						size="md"
+						own
+						reportSource={{
+							kind: 'assessment',
+							id: result.attemptId,
+							position: result.questions[index].position
+						}}
 					/>
 				</div>
 			{/each}

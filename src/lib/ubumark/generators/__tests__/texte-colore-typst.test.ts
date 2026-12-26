@@ -112,7 +112,8 @@ describe('texte coloré dans une cellule de tableau', () => {
 
 	it('crochets sans accolade, intervalle dans une formule : rien ne change', () => {
 		expect(processTableCellContent('$[0;1]$')).not.toContain('#text');
-		expect(processTableCellContent('[x]')).toBe('[x]');
+		// Crochets échappés (L140) : imprimés « [x] », sans fermer le bloc de la cellule
+		expect(processTableCellContent('[x]')).toBe('\\[x\\]');
 	});
 
 	it('dans un tableau entier : la cellule est colorée', () => {

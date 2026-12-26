@@ -20,7 +20,7 @@ import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
-import { astOf } from './parse';
+import { astOf, type Provenance } from './parse';
 import { summaryOf } from './steps-summary';
 import { engineAlternative, type DomainAlternative } from './domain-guard';
 import { simplifiedKeepingDomain } from '#lib/mathAST/pedagogical-simplify/keep-domain.ts';
@@ -69,7 +69,7 @@ export interface SimplifiedSteps {
  * qu'elles disent deux choses — sur `√12 + √3`, « on simplifie le radical »
  * puis « on regroupe les termes semblables ».
  */
-function collapseRepeats(steps: readonly RenderedStep[]): readonly RenderedStep[] {
+export function collapseRepeats(steps: readonly RenderedStep[]): readonly RenderedStep[] {
 	return steps.filter((step, index) => {
 		if (index === 0) return true;
 		const previous = steps[index - 1];
@@ -119,10 +119,16 @@ function rendered(
  * plus demande exactement ce que `auto` décrit — réduire, et n'appliquer que
  * les transformations non ambiguës. `x² - 4` reste donc `x² - 4` : le
  * factoriser serait répondre à une autre question.
+ *
+ * @param provenance - `'url'` pour un argument déjà en langue interne (la ligne de
+ *   commande : `binom(10,2)`, la virgule y sépare les arguments), `'text'` sinon
  */
-export function simplifySteps(expression: string): SimplifiedSteps | null {
+export function simplifySteps(
+	expression: string,
+	provenance: Provenance = 'text'
+): SimplifiedSteps | null {
 	try {
-		const node = astOf(expression, 'text');
+		const node = astOf(expression, provenance);
 		if (node === null) return null;
 
 		// Le domaine est gardé (David, 2026-10-26) : la ligne s'arrête avant la
@@ -133,7 +139,7 @@ export function simplifySteps(expression: string): SimplifiedSteps | null {
 		const simplified = simplifiedKeepingDomain(node);
 		if (simplified === null) return null;
 		const { full, domain } = simplified;
-		const alternative = engineAlternative(node, full, () => rendered(full) ?? undefined);
+		const alternative = engineAlternative(node, full, (calc) => rendered(calc) ?? undefined);
 		// Des étapes, mais aucune qui garde le domaine : la ligne garde
 		// l'expression, sans étapes
 		const shown = rendered(domain.kept);

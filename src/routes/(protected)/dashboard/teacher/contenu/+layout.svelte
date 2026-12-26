@@ -1,7 +1,14 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import GroupedRouteLayout from '#lib/components/navigation/GroupedRouteLayout.svelte';
-	import { Layers, BookOpen, Lightbulb, FileSpreadsheet, NotebookPen } from '@lucide/svelte';
+	import {
+		Layers,
+		BookOpen,
+		Lightbulb,
+		FileSpreadsheet,
+		NotebookPen,
+		LibraryBig
+	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
 	let { children } = $props();
@@ -11,7 +18,7 @@
 	const tabs = [
 		{
 			href: '/dashboard/teacher/contenu/templates',
-			label: 'Templates',
+			label: 'Modèles de chapitres',
 			icon: Layers as unknown as Component
 		},
 		{
@@ -21,25 +28,32 @@
 		},
 		{
 			href: '/dashboard/teacher/contenu/enigmes',
-			label: 'Enigmes',
+			label: 'Énigmes',
 			icon: Lightbulb as unknown as Component
 		},
 		{
 			href: '/dashboard/teacher/contenu/worksheets',
-			label: 'Worksheets',
+			label: 'Fiches',
 			icon: FileSpreadsheet as unknown as Component
 		},
 		{
 			href: '/dashboard/teacher/contenu/notebooks',
-			label: 'Notebooks',
+			label: 'Carnets Python',
 			icon: NotebookPen as unknown as Component
+		},
+		// Le dictionnaire est du contenu pédagogique : le prof l'écrit (écart D43, ADR 0022)
+		{
+			href: '/dashboard/teacher/contenu/dictionnaire',
+			label: 'Dictionnaire',
+			icon: LibraryBig as unknown as Component
 		}
 	];
 </script>
 
 <GroupedRouteLayout
-	title="Contenu pedagogique"
-	description="Gerez vos templates, {lore.learning.exercise}s, enigmes et fiches de travail"
+	title="Contenu pédagogique"
+	description="Gérez vos modèles de chapitres, {lore.learning
+		.exercise}s, énigmes, fiches et le dictionnaire"
 	{tabs}
 >
 	{@render children()}

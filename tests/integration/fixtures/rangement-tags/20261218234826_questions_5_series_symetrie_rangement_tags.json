@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261218234826_questions_5_series_symetrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0cbc5ab7-140d-4270-a434-66bdfa7d3856",
+			"title": "Cours : le symétrique d'un point par rapport à un point",
+			"fichier": "01-C1-cours-carte-symetrique-point.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "6a9d5b04-bb64-4f45-a916-e9ec916ae452",
+			"title": "Cours : vrai ou faux sur la symétrie centrale",
+			"fichier": "02-C2-vrai-faux-symetrie-centrale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "ac42642f-9fa1-4037-a06a-2c2cf8a7c0f4",
+			"title": "Méthode : les étapes pour construire le symétrique d'un point par rapport à un point",
+			"fichier": "03-M1-methode-etapes-symetrique-point-compas.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "78da5ace-9ca8-45d7-9be3-56f3a8f70014",
+			"title": "Méthode : placer un symétrique par rapport à un point sur quadrillage",
+			"fichier": "04-M2-methode-symetrique-quadrillage.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "e55c0aff-3f4f-40de-85a3-0c054a77eb05",
+			"title": "Longueurs et milieu dans une symétrie centrale",
+			"fichier": "05-A1-longueurs-milieu-symetrie-centrale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "999870f6-58f3-4f88-8279-1106d7f95269",
+			"title": "Cours : ce que conserve la symétrie centrale",
+			"fichier": "06-C3-cours-carte-ce-que-conserve-symetrie-centrale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-055"]
+		},
+		{
+			"id": "ca92e52c-90c1-489f-8661-97e1b48f3db0",
+			"title": "Cours : vrai ou faux sur ce que conserve la symétrie centrale",
+			"fichier": "07-C4-vrai-faux-ce-que-conserve-symetrie-centrale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-055"]
+		},
+		{
+			"id": "eb9517dd-dd0d-4e74-a91e-917648df8459",
+			"title": "Méthode : une longueur ou un angle par symétrie centrale",
+			"fichier": "08-M3-methode-longueur-angle-symetrie-centrale.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-055"]
+		},
+		{
+			"id": "2f7804b1-8eec-4f28-ab82-8e5bd06ce670",
+			"title": "Méthode : construire le symétrique d'une figure par rapport à un point",
+			"fichier": "09-M4-methode-construire-symetrique-figure.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-055"]
+		},
+		{
+			"id": "1d08a237-b33a-498b-9dad-e27602c7b984",
+			"title": "Rayon, périmètre et aire de l'image par une symétrie centrale",
+			"fichier": "10-A2-rayon-perimetre-aire-image.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-055"]
+		},
+		{
+			"id": "7c620842-9d4f-4dc9-afa4-3667d1a90bc5",
+			"title": "Problème : une figure qui a un centre de symétrie",
+			"fichier": "11-P1-probleme-centre-de-symetrie.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie centrale",
+			"sousNotion": null,
+			"points": ["5-054"]
+		},
+		{
+			"id": "e341defc-2fbe-417c-90db-1f5b19394d24",
+			"title": "Cours : les angles de l'équerre",
+			"fichier": "12-C5-cours-carte-angles-equerre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["5-056"]
+		},
+		{
+			"id": "5a75f9dd-f6d5-4987-86ea-7717a339c660",
+			"title": "Accoler deux angles d'équerre",
+			"fichier": "13-A3-accoler-angles-equerre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Angles",
+			"sousNotion": null,
+			"points": ["5-056"]
+		},
+		{
+			"id": "56bd9e26-0dac-4cf5-a38d-5445b534e237",
+			"title": "Cours : angles alternes-internes et correspondants",
+			"fichier": "14-C6-cours-carte-alternes-internes-correspondants.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		},
+		{
+			"id": "a2c43c3f-a5d9-4be5-87d1-9278c263852c",
+			"title": "Cours : vrai ou faux sur les angles alternes-internes et correspondants",
+			"fichier": "15-C7-vrai-faux-alternes-internes-correspondants.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		},
+		{
+			"id": "1fb48163-7fce-449d-b84f-6041882bf4ee",
+			"title": "Méthode : savoir si deux droites sont parallèles",
+			"fichier": "16-M5-methode-savoir-si-droites-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		},
+		{
+			"id": "5009dfc3-4e82-4b4c-8bff-a94555243b56",
+			"title": "Méthode : quelle propriété des angles et des parallèles utiliser",
+			"fichier": "17-M6-methode-quelle-propriete-paralleles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		},
+		{
+			"id": "d2c30278-267d-42eb-84e1-cd5ea211eae0",
+			"title": "Un angle supplémentaire d'un angle alterne-interne ou correspondant",
+			"fichier": "18-A4-angle-supplementaire-alterne-correspondant.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		},
+		{
+			"id": "503d17bb-9d97-4f5f-a1a9-01a4317d7b43",
+			"title": "Problème : des droites parallèles en situation",
+			"fichier": "19-P2-probleme-paralleles-en-situation.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "perpendiculaires et parallèles",
+			"points": ["5-057"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

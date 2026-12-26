@@ -1,0 +1,224 @@
+{
+	"id": "503d17bb-9d97-4f5f-a1a9-01a4317d7b43",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > perpendiculaires et parallèles",
+		"point": "5-057"
+	},
+	"title": "Problème : des droites parallèles en situation",
+	"description": "Choix : rails (angles alternes-internes différents), étagères (angle correspondant), rues (réciproque)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux rails sont coupés par une traverse posée en biais. Sami mesure deux angles alternes-internes : ${{a}}^\\circ$ et ${{eval:a+w}}^\\circ$. Les rails sont-ils parallèles ?\n\n```choix\n- non : les angles alternes-internes n'ont pas la même mesure\n- oui : les deux angles sont presque égaux\n- oui : des rails sont toujours parallèles\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "50..80"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si les rails étaient parallèles, les angles alternes-internes auraient exactement la même mesure.",
+					"${{a}}^\\circ \\neq {{eval:a+w}}^\\circ$ : les rails ne sont pas parallèles, ils finiront par se rapprocher."
+				]
+			},
+			"hint": "Que dit la propriété des droites parallèles sur ces angles ?"
+		},
+		{
+			"statement": "Deux étagères parallèles sont fixées sur un montant incliné. La première fait avec le montant un angle de ${{a}}^\\circ$, au-dessus de l'étagère et à droite du montant. Quel angle fait la seconde, au même endroit ?\n\n```choix\n- ${{a}}^\\circ$\n- ${{eval:180-a}}^\\circ$\n- ${{eval:90-a}}^\\circ$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "50..80"
+				}
+			],
+			"conditions": ["a!=60"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux étagères sont parallèles, le montant est une sécante.",
+					"Les deux angles sont **correspondants** : ils ont la même mesure, ${{a}}^\\circ$."
+				]
+			},
+			"hint": "Les deux angles sont-ils alternes-internes ou correspondants ?"
+		},
+		{
+			"statement": "Deux rues sont coupées par une avenue. Avec l'avenue, elles font deux angles correspondants de ${{a}}^\\circ$ chacun. Que peut-on dire des deux rues ?\n\n```choix\n- elles sont parallèles\n- elles sont perpendiculaires à l'avenue\n- elles se coupent\n- on ne peut rien dire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux angles correspondants ont la même mesure.",
+					"Par la réciproque de la propriété, les deux rues sont parallèles."
+				]
+			},
+			"hint": "Que prouvent deux angles correspondants de même mesure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "non parallèles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "62",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : presque égaux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "62",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 0,
+			"variables": {
+				"a": "62",
+				"w": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne sait pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "62",
+				"w": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même angle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 180 − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 90 − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne sait pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "parallèles",
+			"variationIndex": 2,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : perpendiculaires",
+			"variationIndex": 2,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : se coupent",
+			"variationIndex": 2,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {
+				"a": "55"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

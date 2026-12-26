@@ -33,6 +33,16 @@ describe('journalContentPreview', () => {
 		expect(journalContentPreview('court', 9)).toBe('court');
 	});
 
+	it('encadré d’activité : « Cours : » puis le texte, jamais le marqueur', () => {
+		const md = 'Début\n\n> [!cours]\n> Les suites\n\n> [!évaluation]\n> Sujet A';
+		expect(journalContentPreview(md)).toBe('Début Cours : Les suites Évaluation : Sujet A');
+	});
+
+	it('encadré de détail et citation ordinaire : ni marqueur ni chevron', () => {
+		expect(journalContentPreview('> [!méthode]\n> On isole x')).toBe('Méthode : On isole x');
+		expect(journalContentPreview('> Une citation')).toBe('Une citation');
+	});
+
 	it('vide ou absent : chaîne vide', () => {
 		expect(journalContentPreview('')).toBe('');
 		expect(journalContentPreview(null)).toBe('');

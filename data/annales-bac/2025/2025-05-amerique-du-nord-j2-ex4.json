@@ -1,0 +1,22 @@
+{
+	"title": "Exponentielle, sinus et aire entre deux courbes",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "convexite", "fonctions-trigonometriques", "calcul-integral"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-454",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-488",
+		"TSPE-490"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Figure : quadrillage léger ajouté ; le segment vertical sous le domaine hachuré n'est pas repris.",
+		"Les deux intégrales I et J, sur une ligne dans la source, sont sur deux lignes."
+	]
+}

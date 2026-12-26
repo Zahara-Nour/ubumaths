@@ -1,0 +1,52 @@
+{
+	"migration": "supabase/migrations/20261130070719_questions_1spe_programmes_2_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "47213fe6-916d-4a34-99b9-3c2aff317fa0",
+			"title": "Calculer un terme d'une suite en Python",
+			"fichier": "01-terme-d-une-suite.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-236"]
+		},
+		{
+			"id": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+			"title": "Écrire un algorithme de seuil en Python",
+			"fichier": "02-seuil.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1SPE-237"]
+		},
+		{
+			"id": "1534a5f4-a87f-42f2-b274-bf4c4609145d",
+			"title": "Écrire le calcul d'une factorielle en Python",
+			"fichier": "03-factorielle.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "factorielle",
+			"points": ["1SPE-238"]
+		},
+		{
+			"id": "cb9886cf-2784-4d9e-97cb-b0d3b494d5cf",
+			"title": "Écrire les premiers termes de Syracuse ou de Fibonacci en Python",
+			"fichier": "04-syracuse-fibonacci.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-239"]
+		},
+		{
+			"id": "e3835833-6781-47de-8f09-7ebc60340a10",
+			"title": "Écrire le calcul d'une somme de termes en Python",
+			"fichier": "05-somme-de-termes.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-380"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,249 @@
+{
+	"id": "c3511b2e-12c2-4be5-a822-3fde4d761a9d",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-176"
+	},
+	"title": "Problème : la maison, un carré et un triangle",
+	"description": "Problème : une maison, carré surmonté d'un toit équilatéral ou rectangle isocèle ; angle du toit, angle entre mur et toit (90 + 60, 90 + 45) ; erreurs prévues par case",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La façade d'une maison est un carré $ABCD$, posé sur $[AB]$, surmonté d'un toit $DCE$ en forme de **triangle équilatéral**.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 10.5\ngrille: non\ndescription: La façade d'une maison : un carré ABCD, [AB] au sol, surmonté d'un toit DCE, triangle équilatéral ; les angles droits du carré sont codés, les côtés du toit codés égaux.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(6, 6, etiquette=\"droite\")\nD = point(0, 6, etiquette=\"gauche\")\nE = point(3, 11.2, etiquette=\"haut\")\npolygone(A, B, C, D, couleur=\"noir\", epaisseur=2)\npolygone(D, C, E, couleur=\"noir\", epaisseur=2)\nangle(B, A, D, marque=\"carre\")\nangle(C, B, A, marque=\"carre\")\nangle(D, C, B, marque=\"carre\")\nangle(A, D, C, marque=\"carre\")\nmarque_segment(D, C)\nmarque_segment(C, E)\nmarque_segment(E, D)\n```\n\nL'angle $\\widehat{DEC}$, en haut du toit, mesure $?^\\circ$.\n\nL'angle $\\widehat{ADE}$, entre le mur $[AD]$ et le toit, mesure $?^\\circ$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "60",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "Le toit n'a pas d'angle droit : c'est un triangle équilatéral.",
+							"label": "90"
+						},
+						{
+							"answer": "120",
+							"message": "Tu as pris $180^\\circ-60^\\circ$. Dans un triangle équilatéral, chaque angle mesure $180^\\circ\\div3$.",
+							"label": "180 − 60"
+						},
+						{
+							"answer": "180",
+							"message": "$180^\\circ$ est la somme des trois angles du toit, pas un seul angle.",
+							"label": "180"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "150",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit.",
+							"label": "angle du carré seul"
+						},
+						{
+							"answer": "60",
+							"message": "Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré.",
+							"label": "angle du toit seul"
+						},
+						{
+							"answer": "120",
+							"message": "Tu as pris $180^\\circ-60^\\circ$. Les deux angles, celui du carré et celui du toit, se mettent bout à bout : on les ajoute.",
+							"label": "180 − 60"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le toit est **équilatéral** : ses trois angles sont égaux, $180^\\circ\\div3=\\textcolor{{{color:primary.0}}}{60^\\circ}$.",
+					"En $D$, l'angle du carré $\\widehat{ADC}=90^\\circ$ et l'angle du toit $\\widehat{CDE}=60^\\circ$ sont côte à côte : $\\widehat{ADE}=90^\\circ+60^\\circ=\\textcolor{{{color:primary.0}}}{150^\\circ}$."
+				]
+			},
+			"hint": "Que sait-on des angles d'un triangle équilatéral ? Et des angles d'un carré ?"
+		},
+		{
+			"statement": "La façade d'une maison est un carré $ABCD$, posé sur $[AB]$, surmonté d'un toit $DCE$ en forme de **triangle rectangle et isocèle en $E$**.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 9.6\ngrille: non\ndescription: La façade d'une maison : un carré ABCD, [AB] au sol, surmonté d'un toit DCE, triangle rectangle et isocèle en E ; angles droits codés, ED et EC codés égaux.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(6, 6, etiquette=\"droite\")\nD = point(0, 6, etiquette=\"gauche\")\nE = point(3, 9, etiquette=\"haut\")\npolygone(A, B, C, D, couleur=\"noir\", epaisseur=2)\npolygone(D, C, E, couleur=\"noir\", epaisseur=2)\nangle(B, A, D, marque=\"carre\")\nangle(C, B, A, marque=\"carre\")\nangle(D, C, B, marque=\"carre\")\nangle(A, D, C, marque=\"carre\")\nangle(D, E, C, marque=\"carre\")\nmarque_segment(E, D)\nmarque_segment(E, C)\n```\n\nL'angle $\\widehat{EDC}$, à la base du toit, mesure $?^\\circ$.\n\nL'angle $\\widehat{ADE}$, entre le mur $[AD]$ et le toit, mesure $?^\\circ$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "45",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "$90^\\circ$ est l'angle au sommet $E$. Les deux angles à la base du toit se partagent ce qui reste de $180^\\circ$.",
+							"label": "90"
+						},
+						{
+							"answer": "60",
+							"message": "Le toit n'est pas équilatéral : il est rectangle et isocèle en $E$.",
+							"label": "comme un équilatéral"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "135",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"message": "Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit.",
+							"label": "angle du carré seul"
+						},
+						{
+							"answer": "45",
+							"message": "Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré.",
+							"label": "angle du toit seul"
+						},
+						{
+							"answer": "150",
+							"message": "Tu as pris un toit équilatéral ($90^\\circ+60^\\circ$). Ici, l'angle à la base du toit mesure $45^\\circ$.",
+							"label": "comme un équilatéral"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le toit est rectangle en $E$ : ses deux autres angles font $90^\\circ$ à eux deux. Il est isocèle : ils sont égaux, $90^\\circ\\div2=\\textcolor{{{color:primary.0}}}{45^\\circ}$.",
+					"En $D$, l'angle du carré et l'angle du toit sont côte à côte : $\\widehat{ADE}=90^\\circ+45^\\circ=\\textcolor{{{color:primary.0}}}{135^\\circ}$."
+				]
+			},
+			"hint": "Que sait-on des angles aigus d'un triangle rectangle isocèle ? Et des angles d'un carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 60, 150",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["60", "150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Le toit n'a pas d'angle droit : c'est un triangle équilatéral.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["90", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le toit n'a pas d'angle droit : c'est un triangle équilatéral."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as pris $180^\\circ-60^\\circ$. Dans un triangle équilatéral, chaque angle mesure $180^\\circ\\div3$.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["120", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $180^\\circ-60^\\circ$. Dans un triangle équilatéral, chaque angle mesure $180^\\circ\\div3$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : $180^\\circ$ est la somme des trois angles du toit, pas un seul angle.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["180", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$180^\\circ$ est la somme des trois angles du toit, pas un seul angle."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["60", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["60", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as pris $180^\\circ-60^\\circ$. Les deux angles, celui du carré et celui du toit, se mettent bout à bout : on les ajoute.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["60", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $180^\\circ-60^\\circ$. Les deux angles, celui du carré et celui du toit, se mettent bout à bout : on les ajoute."
+			}
+		},
+		{
+			"description": "Réponses justes : 45, 135",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["45", "135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : $90^\\circ$ est l'angle au sommet $E$. Les deux angles à la base du toit se partagent ce qui reste de $180^\\circ$.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["90", "135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$90^\\circ$ est l'angle au sommet $E$. Les deux angles à la base du toit se partagent ce qui reste de $180^\\circ$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Le toit n'est pas équilatéral : il est rectangle et isocèle en $E$.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["60", "135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le toit n'est pas équilatéral : il est rectangle et isocèle en $E$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["45", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que l'angle du carré. L'angle entre le mur et le toit est fait de l'angle du carré **et** de l'angle du toit."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["45", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que l'angle du toit. Il faut lui ajouter l'angle droit du carré."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as pris un toit équilatéral ($90^\\circ+60^\\circ$). Ici, l'angle à la base du toit mesure $45^\\circ$.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["45", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un toit équilatéral ($90^\\circ+60^\\circ$). Ici, l'angle à la base du toit mesure $45^\\circ$."
+			}
+		}
+	]
+}

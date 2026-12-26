@@ -29,15 +29,20 @@
  *   positif.
  *
  * Comme à l'étape 1 : **réduire pour comparer, pas pour écrire**. Rien de tout
- * ceci ne touche la forme que `simplify` affiche.
+ * ceci ne touche la forme que le moteur pédagogique affiche.
  */
 
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseCustom } from '../../parser/custom';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toCustom } from '../../custom-generator';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseCustom(a), parseCustom(b));
 const eqLatex = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
@@ -214,9 +219,9 @@ describe('non-régression', () => {
 	});
 
 	it('l’affichage ne bouge pas : réduire pour comparer, pas pour écrire', () => {
-		expect(toCustom(simplify(parseCustom('sin(2x)')).result)).toBe('sin(2x)');
-		expect(toCustom(simplify(parseCustom('sin(x)*cos(x)')).result)).toBe('cos(x)sin(x)');
-		expect(toCustom(simplify(parseCustom('sin(x)^2')).result)).toBe('sin(x)^2');
+		expect(toCustom(shown(parseCustom('sin(2x)')))).toBe('sin(2x)');
+		expect(toCustom(shown(parseCustom('sin(x)*cos(x)')))).toBe('cos(x)sin(x)');
+		expect(toCustom(shown(parseCustom('sin(x)^2')))).toBe('sin(x)^2');
 	});
 });
 

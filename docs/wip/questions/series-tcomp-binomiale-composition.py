@@ -1,0 +1,152 @@
+# Découpage et composition des séries de « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle comp.)
+# m = (id8, quantité) ou (id8, quantité, [variations retenues, numérotées depuis 0]) ;
+# « ecrire » = modèles à écrire ; « note » = recommandation.
+# Rangement : r = notion de la série (nom de l'arbre) ; g = nom de groupe.
+# t = 'Bilan' : un exemplaire de chaque modèle évaluable des séries de la partie (ni carte, ni algorithme,
+# ni démonstration), plus une question de chaque neuf évaluable. t = 'Préparation' : section « Préparation ».
+P1, P2, P3 = 'Épreuves répétées', 'Loi binomiale', 'Probabilités conditionnelles'
+S = [
+ # --- Partie 1 : Épreuves répétées -----------------------------------------------------------------------
+ dict(p=P1, g='n-uplets', r='produit cartésien', t='Cours',
+  m=[('71a12f45', 4, [2, 3, 4, 5]), ('21822e75', 2)], ecrire=[],
+  note="6 questions : l'ordre compte dans un couple, n-uplet et ensemble, triplet d'une situation, nom (couple, triplet), élément et cardinal de A × B (Tle spé)."),
+ dict(p=P1, g='n-uplets', r='produit cartésien', t='Applications',
+  m=[('71a12f45', 2, [0, 1]), ('db8b5dc8', 2), ('bd9b293f', 3)], ecrire=[],
+  note="7 questions : composantes d'un n-uplet, couples de A × B, nombre d'issues d'une succession d'épreuves ({0 ; 1}ⁿ compris, Tle spé)."),
+ dict(p=P1, g='Loi de Bernoulli', r='schéma de Bernoulli', t='Cours',
+  m=[('ef34cc66', 4), ('4ccf75c2', 1, [0])], ecrire=[
+  "Carte : épreuve de Bernoulli (deux issues, succès de probabilité p) ; X vaut 1 ou 0 ; P(X = 1) = p, P(X = 0) = 1 − p ; E(X) = p, σ(X) = √(p(1 − p)) — TCOMP-286"],
+  note="6 questions : valeurs prises, P(X = 0), paramètre en contexte et lu dans un tableau, E(X) = p. Aucune carte aujourd'hui."),
+ dict(p=P1, g='Loi de Bernoulli', r='schéma de Bernoulli', t='Applications',
+  m=[('77498f1b', 1), ('4ccf75c2', 3, [1, 2, 3]), ('1043c29e', 1)], ecrire=[
+  "Écart type d'une loi de Bernoulli : p décimal, p fraction (valeur exacte), en contexte (case, 3 var.) ×2 — TCOMP-359"],
+  note="7 questions. Le BO demande l'écart type ; seule la variance (1043c29e) existe."),
+ dict(p=P1, g='Loi de Bernoulli', r='schéma de Bernoulli', t='Démonstrations',
+  m=[('02f4f4db', 4, [0, 1, 2, 4]), ('582bece8', 4, [0, 1, 2, 4])], ecrire=[],
+  note="8 questions : les deux démonstrations du BO (espérance, écart type), étapes à trous puis à ranger ; les exemples numériques (v3) restent hors de la série, ce sont des applications."),
+ dict(p=P1, g='Schéma de Bernoulli', r='schéma de Bernoulli', t='Cours',
+  m=[('c9413261', 4)], ecrire=[],
+  note="4 questions : définition, avec ou sans remise, probabilité qui change, taille n."),
+ dict(p=P1, g='Schéma de Bernoulli', r='schéma de Bernoulli', t='Applications',
+  m=[('4d0ee639', 4), ('42bb2d66', 2), ('f2ed0ea0', 1), ('7e357962', 1)], ecrire=[],
+  note="8 questions : l'arbre d'un schéma de taille 3 (chemins, chemins à k succès, probabilité d'un chemin, 2ⁿ chemins), compléter les branches d'échec, probabilité d'une issue (x₁, …, xₙ)."),
+ dict(p=P1, g='Schéma de Bernoulli', r='schéma de Bernoulli', t='Problèmes',
+  m=[('d8c9cb60', 3), ('d5780995', 2), ('b535b8fd', 2), ('e82450c7', 3)], ecrire=[],
+  note="10 questions (TCOMP-303, thème « Répétition d'expériences ») : exactement j succès et « au moins un » par les chemins, sans la loi binomiale ; composants en série et en parallèle (Tle spé). Rangement : schéma de Bernoulli (épreuves indépendantes répétées)."),
+ dict(p=P1, g='Loi uniforme', r='loi uniforme discrète', t='Cours', m=[], ecrire=[
+  "Carte : X uniforme sur {1, …, n} : P(X = k) = 1/n ; E(X) = (n + 1)/2 ; exemple du dé à n faces — TCOMP-285",
+  "Loi uniforme ou non ? numéro d'un dé équilibré (oui), somme de deux dés (non), dé truqué (non), jeton tiré dans un sac numéroté de 1 à n (oui) (choix simple, 4 var.) ×3 — TCOMP-285"],
+  note="4 questions. Aucun cours de la loi uniforme aujourd'hui."),
+ dict(p=P1, g='Loi uniforme', r='loi uniforme discrète', t='Applications',
+  m=[('3cb90b97', 2), ('b71b4874', 2), ('fea56448', 1, [2])], ecrire=[],
+  note="5 questions : P(X ⩽ k), P(a ⩽ X ⩽ b), E(X) = (n + 1)/2, gain moyen, mise équitable."),
+ dict(p=P1, g='Loi uniforme', r='loi uniforme discrète', t='Démonstrations',
+  m=[('f311cebd', 4, [0, 1, 2, 4])], ecrire=[],
+  note="4 questions : la démonstration du BO (espérance), à trous puis à ranger."),
+ dict(p=P1, g=None, r='Probabilités', t='Bilan', m='BILAN', ecrire=[]),
+
+ # --- Partie 2 : Loi binomiale ----------------------------------------------------------------------------
+ dict(p=P2, g='Coefficients binomiaux', r='Combinaisons', t='Cours',
+  m=[('cbe5b289', 1, [0]), ('9b11c40f', 2)], ecrire=[
+  "Carte : (n k) = nombre de chemins à k succès dans l'arbre d'un schéma de Bernoulli de taille n ; (n 0) = (n n) = 1, (n 1) = n ; symétrie ; triangle de Pascal (chaque case = somme des deux cases au-dessus) — TCOMP-288"],
+  note="4 questions. La carte de Tle spé (c65d8590) part de (n 2) et de la formule factorielle : une carte de Tle comp. part des chemins, comme le BO."),
+ dict(p=P2, g='Coefficients binomiaux', r='Combinaisons', t='Applications',
+  m=[('07ebdcbe', 1), ('4dcbae71', 1), ('970dab52', 1), ('04e65a91', 3), ('ef3c495c', 2)], ecrire=[],
+  note="8 questions : chemins à k succès, valeurs particulières, symétrie, lire et construire le triangle (n ⩽ 10), relation de Pascal sur deux voisins et ligne suivante."),
+ dict(p=P2, g='Loi binomiale', r='Loi binomiale', t='Cours',
+  m=[('9fa1b0e9', 4), ('30b597c3', 2), ('e56be9b5', 2)], ecrire=[
+  "Carte : X ~ B(n ; p) compte les succès d'un schéma de Bernoulli de taille n ; P(X = k) = (n k) pᵏ (1 − p)ⁿ⁻ᵏ ; E(X) = np, σ(X) = √(np(1 − p)) — TCOMP-289"],
+  note="9 questions : ce que compte X, valeurs de 0 à n, « aucun », « au moins un » ; binomiale ou non (sans remise) ; formule de P(X = k) (Tle spé, « À savoir » → Cours)."),
+ dict(p=P2, g='Loi binomiale', r='Loi binomiale', t='Méthodes', m=[], ecrire=[
+  "Justifier qu'une variable suit une loi binomiale : épreuve à deux issues, succès de probabilité p, répétée n fois de façon identique et indépendante, X compte les succès, donc X ~ B(n ; p) (étapes à ranger, 2 var. : urne avec remise, prélèvement assimilé à un tirage avec remise) ×2 — TCOMP-367",
+  "Quel calcul pour cette probabilité ? P(X = k) petit n → la formule ; P(X = k) grand n → calculatrice ; P(X ⩽ k) → probabilités cumulées ; P(X ⩾ k) → 1 − P(X ⩽ k − 1) ; « au moins un » → 1 − P(X = 0) (choix simple, 5 var.) ×3 — TCOMP-297"],
+  note="5 questions. Aucune méthode aujourd'hui."),
+ dict(p=P2, g='Loi binomiale', r='Loi binomiale', t='Applications',
+  m=[('4ff9d049', 3), ('a95a9c0d', 4), ('a3aa8f4a', 2, [0, 1]), ('4943ca05', 1), ('7a58b19e', 1), ('f0c8c1fc', 1)], ecrire=[],
+  note="12 questions, plus d'une dizaine parce que la série porte les trois gestes du BO : identifier n et p, calculer à la main (n ⩽ 5), à la calculatrice (Tle spé, TCOMP-297 dit « calculatrice ou logiciel ») et avec une table cumulée (=, entre, >). Coupable en deux (identifier et calculer à la main / calculatrice et table) si David le préfère."),
+ dict(p=P2, g='Loi binomiale', r='Loi binomiale', t='Problèmes',
+  m=[('1220760b', 4), ('a3aa8f4a', 1, [1])], ecrire=[],
+  note="5 questions (Tle spé) : traduire « au plus », « au moins », « plus de », « entre » en P(X ⩽ …) dans un contexte (tirs, graines, QCM, clients, ampoules), puis calculer."),
+ dict(p=P2, g='Espérance et écart type', r='espérance et variance', t='Applications',
+  m=[('dbee4649', 2), ('38001c3f', 2), ('bacd052e', 2, [0, 1])], ecrire=[],
+  note="6 questions : E(X) = np, variance et écart type, diagramme en bâtons (valeur la plus probable, retrouver p : TCOMP-292)."),
+ dict(p=P2, g='Espérance et écart type', r='espérance et variance', t='Démonstrations',
+  m=[('fb3803b5', 5)], ecrire=[],
+  note="5 questions : la démonstration du BO (E(X) = np pour n ⩽ 3, par le calcul)."),
+ dict(p=P2, g='Espérance et écart type', r='espérance et variance', t='Problèmes',
+  m=[('fea56448', 2, [0, 3])], ecrire=[
+  "Décider avec l'espérance : nombre moyen de pièces défectueuses d'un lot et coût moyen des retours ; nombre moyen de passagers présents et places vides ; bonnes réponses moyennes à un QCM au hasard et note moyenne avec points négatifs (case, 3 var.) ×3 — TCOMP-300"],
+  note="5 questions (TCOMP-300). fea56448 : variations binomiale et Bernoulli seulement ; ses variations à loi géométrique (1, 4) attendent le ch. 7."),
+ dict(p=P2, g='Intervalle de fluctuation', r='intervalle de fluctuation', t='Méthodes', m=[], ecrire=[
+  "Plus petit k tel que P(X ⩽ k) ⩾ 1 − α : lire la table des probabilités cumulées dans l'ordre, s'arrêter à la première valeur ⩾ 1 − α, conclure I = [0 ; k] (étapes à ranger, 2 var. : [0 ; k], intervalle [a ; b] avec P(X < a) ⩽ α/2 et P(X > b) ⩽ α/2) ×2 — TCOMP-299"],
+  note="2 questions. Aucune méthode aujourd'hui."),
+ dict(p=P2, g='Intervalle de fluctuation', r='intervalle de fluctuation', t='Problèmes',
+  m=[('6c80b4ec', 2)], ecrire=[
+  "Surréservation et test d'une pièce avec une table : places à prévoir pour que le vol soit complet avec probabilité ⩾ 0,95 ; intervalle centré sur n/2 pour B(n ; 1/2) et décision (pièce truquée ou non) ; stock à prévoir (case, 3 var.) ×3 — TCOMP-299"],
+  note="5 questions : les deux problèmes du BO (surréservation, test d'une pièce). 6c80b4ec n'a que des tables abstraites."),
+ dict(p=P2, g='Programmer la loi binomiale', r='Loi binomiale', t='Algorithmes',
+  m=[('96be181c', 1), ('42ff780b', 2), ('a29488bc', 2), ('88d644e6', 2), ('5035383b', 2), ('bacd052e', 1, [2])], ecrire=[],
+  note="10 questions (Tle spé), les exemples d'algorithme du thème « Répétition d'expériences » : triangle de Pascal (lire, écrire), planche de Galton (simulation), surréservation (compléter, écrire), hauteur d'un bâton. Aucun point d'algorithme n'est relié au chapitre : question 1."),
+ dict(p=P2, g=None, r='Probabilités', t='Bilan', m='BILAN', ecrire=[]),
+
+ # --- Partie 3 : Probabilités conditionnelles -----------------------------------------------------------
+ dict(p=P3, g='Arbres et probabilités totales', r='Probabilités conditionnelles', t='Cours',
+  m=[('526ea067', 2, [0, 2]), ('ad1e88e2', 2), ('f11b9fd9', 2), ('832ca79c', 1), ('253004ec', 1, [0])], ecrire=[],
+  note="8 questions (2de) : définition, formule du produit, règle du nœud, ce que porte une branche, probabilité d'un chemin."),
+ dict(p=P3, g='Arbres et probabilités totales', r='Probabilités conditionnelles', t='Méthodes',
+  m=[('1317fe6f', 2), ('8513366b', 2), ('ca014a7e', 2), ('57847ca4', 2)], ecrire=[],
+  note="8 questions (2de, 1re spé) : premier niveau de l'arbre, que calculer avec P(A) et P_A(B), chemin ou somme de chemins, quels chemins additionner."),
+ dict(p=P3, g='Arbres et probabilités totales', r='Probabilités conditionnelles', t='Applications',
+  m=[('9d7c4d98', 2), ('1cfc575d', 2), ('5ba712bc', 2), ('6dd2f133', 2), ('0bcf9fae', 2)], ecrire=[],
+  note="10 questions : compléter une branche, chemin, probabilités totales, arbre tiré d'un énoncé, retrouver P(A)."),
+ dict(p=P3, g='Inverser le conditionnement', r='Probabilités conditionnelles', t='Cours',
+  m=[('b90cefd3', 2, [0, 1]), ('73bbca44', 4), ('85f4e5b0', 1, [0])], ecrire=[
+  "Carte : formule de Bayes P_B(A) = P_A(B) × P(A) / P(B) ; P(B) par les probabilités totales ; P_B(A) ≠ P_A(B) (exemple du test de dépistage) — TCOMP-302"],
+  note="8 questions : « et », « parmi », « sachant », P_B(A) n'est sur aucune branche, P_A(B) ≠ P_B(A). Le BO du thème « Inférence bayésienne » fait de cette distinction « un objectif majeur »."),
+ dict(p=P3, g='Inverser le conditionnement', r='Probabilités conditionnelles', t='Méthodes',
+  m=[('23b6bb77', 3), ('209861fb', 2), ('406224a9', 3)], ecrire=[],
+  note="8 questions (2de) : P_M(T), P_T(M) ou P(M ∩ T) ; étapes du calcul d'une probabilité inverse ; un pourcentage, quelle probabilité."),
+ dict(p=P3, g='Inverser le conditionnement', r='Probabilités conditionnelles', t='Applications',
+  m=[('69a05f98', 3), ('b90cefd3', 1, [2]), ('f3e68e4b', 1), ('4016b05c', 2), ('289a085b', 2, [1, 3])], ecrire=[],
+  note="9 questions : probabilité inverse sur un arbre, P_B(A) = P(A ∩ B)/P(B), dans un tableau croisé."),
+ dict(p=P3, g='Inverser le conditionnement', r='Probabilités conditionnelles', t='Problèmes',
+  m=[('a9c71276', 2), ('94b22887', 2), ('2c116f4d', 2), ('201e64fd', 2), ('77d6fedc', 2)], ecrire=[],
+  note="10 questions, les problèmes du thème « Inférence bayésienne » : test de dépistage (valeurs prédictives), faux positifs, « d'où vient la pièce ? », données mélangées, sondage."),
+ dict(p=P3, g=None, r='Probabilités conditionnelles', t='Bilan', m='BILAN', ecrire=[]),
+
+ # --- Préparation -------------------------------------------------------------------------------------
+ dict(p='Préparation', g='Variables aléatoires et espérance (rappels de 1re)', r=None, t='Préparation',
+  m=[('1544f4b2', 1), ('8354a0e7', 2), ('6fbc355c', 2), ('74f338e2', 2), ('a3f92832', 2), ('52798214', 1)], ecrire=[],
+  note="10 questions de 1re spé : formule de l'espérance, l'espérance d'une loi donnée, d'un énoncé, vrai/faux, interprétation, étapes du calcul. C'est ce que la loi de Bernoulli, la loi uniforme et la loi binomiale reprennent."),
+]
+
+ECARTES = {
+    '4ee9a359': 'seuil par 1 − (1 − p)ⁿ ⩾ s et le logarithme : ch. 4',
+    'fea56448#1': 'variation loi géométrique : ch. 7',
+    'fea56448#4': 'variation loi géométrique : ch. 7',
+    '7d9d9b81': '(n 2), (n 3) par la formule : Tle spé (le BO de Tle comp. ne donne que le triangle)',
+    'c65d8590': 'carte de Tle spé partie de (n 2) et de la relation de Pascal : une carte de Tle comp. est à écrire',
+    '3ca56be0': 'démonstration de la relation de Pascal : Tle spé',
+    '185496e9': 'démonstration de la relation de Pascal : Tle spé',
+    '040b57c3': 'démonstration par la linéarité (Tle spé) ; le BO de Tle comp. demande n ⩽ 3, fb3803b5',
+    '3e797f0a': 'démonstration de la variance : Tle spé',
+    'a4b9281f': "démonstration de l'expression de la loi : Tle spé",
+    '7f9366af': 'marche aléatoire, S = 2X − n et sa variance : Tle spé',
+    '4bd92a32': 'marche aléatoire : doublon de d8c9cb60 pour ce chapitre',
+    '36248788': 'planche de Galton à écrire : a29488bc suffit',
+    '8319bfce': 'marche aléatoire en Python : Tle spé',
+    '957c2012': 'marche aléatoire en Python : Tle spé',
+    '98ce1795': 'Tle techno seulement (doublon de ef3c495c)',
+    '8ad50484': 'Tle techno seulement',
+    '82a0e909': 'Tle techno seulement',
+    'ae383e7c': 'Tle techno seulement',
+    '5925e666': 'tirages sans remise : hors schéma de Bernoulli',
+    '883c9922': 'arbre de trois épreuves différentes : 42bb2d66 et 4d0ee639 suffisent',
+    'eb12ac14': 'doublon de 4d0ee639',
+    '303aeac2': 'doublon de c9413261',
+    'ea48f760': 'doublon de 1cfc575d (Tle spé)',
+    'ecf4d46b': 'probabilités totales à trois machines (Tle spé) : 5ba712bc suffit',
+    'e0520082': "partition : 1re spé, rien de neuf pour le chapitre",
+    '5dc47734': "partition : 1re spé, rien de neuf pour le chapitre",
+}
+CARTES = set()

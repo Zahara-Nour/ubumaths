@@ -1,0 +1,29 @@
+{
+	"title": "Les déplacements d'un robot sur un axe",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-387",
+		"TSPE-577",
+		"TSPE-618",
+		"TSPE-510"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME3",
+	"notes": [
+		"Énoncé transcrit du PDF officiel (aucune autre source).",
+		"« événement » et « évènement », mêlés dans le sujet, écrits « évènement » partout."
+	]
+}

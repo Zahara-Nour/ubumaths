@@ -16,7 +16,7 @@ function sheet(overrides: Partial<Sheet> = {}): Sheet {
 		statusLabel: 'Publié',
 		published: true,
 		typeLabel: 'À trous',
-		courseQuestion: false,
+		intentLabel: null,
 		grades: ['CM1'],
 		path: [
 			{ name: 'Nombres et calculs', archived: false },

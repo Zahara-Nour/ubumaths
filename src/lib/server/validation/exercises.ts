@@ -7,8 +7,15 @@
  */
 
 import { z } from 'zod';
-import { gradeCodeSchema, gradeFlexibleSchema } from './grades';
+import { gradeCodeSchema } from './grades';
 import { SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE } from '#lib/server/exercise-search-indexed.ts';
+import { EXERCISE_CATEGORY_VALUES, EXERCISE_FORMAT_VALUES } from '#lib/exercises/categories.ts';
+import { EXAM_EXERCISE_NUMBER_MAX } from '#lib/exercises/exam-papers.ts';
+import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
+import {
+	OFF_PROGRAMME_NOTE_MAX,
+	OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE
+} from '#lib/exercises/off-programme.ts';
 
 // ============================================================================
 // RE-EXPORT EXISTING VALIDATION
@@ -224,24 +231,23 @@ export const exerciseRowTranslationsSchema = z
 	})
 	.strict();
 
+/** Sujet d'examen et numéro : tous deux donnés, ou tous deux absents (contrainte en base). */
+const examPaperWithNumber = {
+	check: (data: { exam_paper_id?: string | null; exam_exercise_number?: number | null }) =>
+		(data.exam_paper_id == null) === (data.exam_exercise_number == null) &&
+		(data.exam_paper_id === undefined) === (data.exam_exercise_number === undefined),
+	params: {
+		message: 'Un sujet d’examen demande le numéro de l’exercice, et inversement',
+		path: ['exam_exercise_number']
+	}
+};
+
 const exerciseBaseSchema = z.object({
 	// Statement and solution are optional when using variations system
 	statement_md: z.string().trim().max(50000, 'Énoncé trop long').optional(),
 	solution_md: z.string().trim().max(50000, 'Correction trop longue').optional(),
-	category: z.enum(
-		[
-			'automatisme',
-			'application',
-			'adaptation',
-			'recherche',
-			'tache_complexe',
-			'situation_probleme',
-			'challenge',
-			'mission',
-			'synthese'
-		],
-		{ message: 'Catégorie invalide' }
-	),
+	category: z.enum(EXERCISE_CATEGORY_VALUES, { message: 'Catégorie invalide' }),
+	format: z.enum(EXERCISE_FORMAT_VALUES, { message: 'Format invalide' }).optional(),
 	slug: z
 		.string()
 		.trim()
@@ -259,22 +265,34 @@ const exerciseBaseSchema = z.object({
 		.default([])
 		.optional()
 		.nullable(),
-	grades: z
-		.array(z.string().trim().min(1).max(20))
-		.max(7, '7 niveaux au maximum')
+	// « Possible aussi en… » (ADR 0058) : niveaux ajoutés au niveau calculé, à la main
+	extra_grades: z
+		.array(gradeCodeSchema)
+		.max(18, '18 niveaux au maximum')
+		.refine((list) => new Set(list).size === list.length, 'Niveau en double')
+		.optional(),
+	// Hors programme (ADR 0058) : exige un niveau ci-dessus (refine plus bas, CHECK en base)
+	off_programme: z.boolean().optional(),
+	// Note du prof, écrite hors de la ligne `exercises` ; null la retire
+	off_programme_note: z
+		.string()
+		.trim()
+		.max(OFF_PROGRAMME_NOTE_MAX, 'Note trop longue')
 		.optional()
-		.nullable()
-		.default([]),
-	topic: z.string().trim().max(100, 'Notion trop longue').optional().nullable(),
+		.nullable(),
 	source: z.string().trim().max(200, 'Source trop longue').optional().nullable(),
+	// Sujet d'examen (ADR 0058) : avec lui, la base écrit `source` ; les deux vont ensemble
+	exam_paper_id: z.string().uuid('Sujet d’examen invalide').optional().nullable(),
+	exam_exercise_number: z
+		.number()
+		.int()
+		.min(1, 'Numéro d’exercice invalide')
+		.max(EXAM_EXERCISE_NUMBER_MAX, 'Numéro d’exercice invalide')
+		.optional()
+		.nullable(),
 	title: z.string().trim().max(200, 'Titre trop long').optional().nullable(),
 	// Titre traduit, même borne que le titre français ; null efface la traduction
 	translations: exerciseRowTranslationsSchema.optional().nullable(),
-	// Legacy variables format (kept for backward compatibility)
-	variables: z
-		.union([z.array(z.any()), z.record(z.string(), z.any())])
-		.optional()
-		.nullable(),
 	// Visibilité et « Afficher sur Google » (refine plus bas, CHECK en base).
 	// Pas de `.default()` ici : sous `.partial()`, Zod 4 l'appliquerait aussi à
 	// une mise à jour qui ne parle pas de la case, et dépublierait / décocherait
@@ -333,6 +351,13 @@ const searchIndexedRequiresPublic = {
 	params: { message: SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE, path: ['search_indexed'] }
 };
 
+/** Hors programme : aucun niveau calculé, un niveau se choisit à la main dans la même écriture. */
+const offProgrammeRequiresGrade = {
+	check: (data: { off_programme?: boolean; extra_grades?: unknown[] }) =>
+		data.off_programme !== true || (data.extra_grades?.length ?? 0) > 0,
+	params: { message: OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE, path: ['extra_grades'] }
+};
+
 export const createExerciseSchema = exerciseBaseSchema
 	.refine(
 		(data) => {
@@ -345,6 +370,8 @@ export const createExerciseSchema = exerciseBaseSchema
 		{ message: 'Il faut des niveaux de guidage, ou un énoncé et une correction' }
 	)
 	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
+	.refine(examPaperWithNumber.check, examPaperWithNumber.params)
+	.refine(offProgrammeRequiresGrade.check, offProgrammeRequiresGrade.params)
 	// Non coché à la création tant que le professeur ne le demande pas.
 	.transform((data) => ({
 		...data,
@@ -359,10 +386,13 @@ export const createExerciseSchema = exerciseBaseSchema
  */
 export const updateExerciseSchema = exerciseBaseSchema
 	.partial()
-	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params);
+	.refine(searchIndexedRequiresPublic.check, searchIndexedRequiresPublic.params)
+	.refine(examPaperWithNumber.check, examPaperWithNumber.params)
+	.refine(offProgrammeRequiresGrade.check, offProgrammeRequiresGrade.params);
 
 /**
- * Schema for listing exercises query parameters (GET /api/exercises)
+ * Pagination de GET /api/exercises. Les filtres sont lus à part par `parseExerciseFilters`
+ * (bornés, une valeur invalide est ignorée : ADR 0058 point 9).
  */
 export const listExercisesQuerySchema = z.object({
 	page: z.coerce
@@ -376,37 +406,7 @@ export const listExercisesQuerySchema = z.object({
 		.int('La limite doit être un nombre entier')
 		.positive('La limite doit être positive')
 		.max(100, '100 éléments au maximum par page')
-		.default(50),
-	category: z
-		.enum([
-			'automatisme',
-			'application',
-			'adaptation',
-			'recherche',
-			'tache_complexe',
-			'situation_probleme',
-			'challenge',
-			'mission',
-			'synthese'
-		])
-		.optional(),
-	grades: z
-		.string()
-		.max(200)
-		.optional()
-		.transform((val) => {
-			if (!val) return undefined;
-			const grades = val
-				.split(',')
-				.map((s) => s.trim())
-				.filter(Boolean);
-			if (grades.length === 0) return undefined;
-			return grades;
-		})
-		.pipe(z.array(gradeFlexibleSchema).optional()), // Validates grade codes
-	topic: z.string().trim().max(100).optional(),
-	tags: z.string().max(500).optional(), // Comma-separated
-	search: z.string().trim().max(200, 'Recherche trop longue').optional()
+		.default(50)
 });
 
 /**
@@ -422,17 +422,14 @@ export const bulkAssignSchema = z
 			.array(z.string().uuid('Identifiant de classe invalide'))
 			.max(50, '50 classes au maximum')
 			.optional(),
-		make_public: z.boolean().optional(),
 		optional_deadline: z.string().datetime('Date invalide').optional().nullable(),
 		notes: z.string().trim().max(1000, 'Notes trop longues').optional()
 	})
 	.refine(
 		(data) =>
-			(data.students && data.students.length > 0) ||
-			(data.classes && data.classes.length > 0) ||
-			data.make_public === true,
+			(data.students && data.students.length > 0) || (data.classes && data.classes.length > 0),
 		{
-			message: 'Choisir au moins un élève ou une classe, ou rendre l’exercice public'
+			message: 'Choisir au moins un élève ou une classe'
 		}
 	);
 
@@ -441,7 +438,8 @@ export const bulkAssignSchema = z
  */
 export const singleAssignSchema = z
 	.object({
-		assigned_to_type: z.enum(['student', 'class', 'public'], {
+		// « public » n'est plus une cible : on n'assigne qu'à un élève ou à une classe.
+		assigned_to_type: z.enum(['student', 'class'], {
 			message: 'Type d’affectation invalide'
 		}),
 		student_id: z.string().uuid('Identifiant d’élève invalide').optional(),
@@ -452,8 +450,7 @@ export const singleAssignSchema = z
 	.refine(
 		(data) => {
 			if (data.assigned_to_type === 'student') return !!data.student_id;
-			if (data.assigned_to_type === 'class') return !!data.class_id;
-			return true; // public doesn't need student_id or class_id
+			return !!data.class_id;
 		},
 		{
 			message:
@@ -478,29 +475,6 @@ export const assignmentQuerySchema = z.object({
 		.string()
 		.optional()
 		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined))
-});
-
-/**
- * Schema for student exercise filters (GET /api/exercises/assigned)
- */
-export const studentExerciseFiltersSchema = z.object({
-	completed: z
-		.string()
-		.optional()
-		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined)),
-	assigned_only: z
-		.string()
-		.optional()
-		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined)),
-	public: z
-		.string()
-		.optional()
-		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined)),
-	has_deadline: z
-		.string()
-		.optional()
-		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined)),
-	search: z.string().trim().max(200, 'Recherche trop longue').optional()
 });
 
 /**
@@ -540,8 +514,7 @@ export const importExercisesSchema = z.object({
 					message: 'Option de doublon invalide (« skip », « replace » ou « create-copy »)'
 				})
 				.default('skip')
-				.optional(),
-			validate: z.boolean().default(true).optional()
+				.optional()
 		})
 		.optional()
 });
@@ -606,13 +579,6 @@ export function validateAssignmentQuery(params: URLSearchParams) {
 }
 
 /**
- * Validate student exercise filters
- */
-export function validateStudentExerciseFilters(params: URLSearchParams) {
-	return studentExerciseFiltersSchema.safeParse(Object.fromEntries(params));
-}
-
-/**
  * Validate export exercises request body
  */
 export function validateExportExercises(data: unknown) {
@@ -643,12 +609,22 @@ export function validateUpdateAssignment(data: unknown) {
 const exerciseVariationResponseSchema = z.object({
 	label: z.string(),
 	statement_md: z.string(),
-	solution_md: z.string(),
+	// Une correction peut manquer (filtre « Sans correction ») : l’exiger ferait échouer toute la liste
+	solution_md: z.string().optional(),
 	// Sans ces clés, le schéma les retire en silence de la réponse
 	answers_md: z.string().optional(),
 	translations: z.unknown().optional(),
 	hints: z.array(z.unknown()).optional(),
 	variables: z.array(z.unknown()).optional()
+});
+
+/** Niveau calculé joint à un exercice (`ExerciseLevel`, ADR 0058). */
+const exerciseLevelResponseSchema = z.object({
+	basis: z.enum(['points', 'nodes']).nullable(),
+	computed: z.array(gradeCodeSchema),
+	extra: z.array(gradeCodeSchema),
+	unlinkedNodeIds: z.array(z.string().uuid()),
+	offProgramme: z.boolean().optional()
 });
 
 /**
@@ -658,29 +634,20 @@ const exerciseVariationResponseSchema = z.object({
 export const exerciseResponseSchema = z.object({
 	id: z.string().uuid(),
 	slug: z.string().nullable().optional(),
-	category: z.enum([
-		'automatisme',
-		'application',
-		'adaptation',
-		'recherche',
-		'tache_complexe',
-		'situation_probleme',
-		'challenge',
-		'mission',
-		'synthese'
-	]),
+	// Une valeur inconnue repart en `technique` (ADR 0058)
+	category: z.string().transform(asExerciseCategory),
+	format: z.string().optional().transform(asExerciseFormat),
 	tags: z.array(z.string()).optional(),
-	grades: z.array(gradeCodeSchema).optional(),
-	topic: z.string().nullable().optional(),
+	extra_grades: z.array(gradeCodeSchema).optional(),
+	off_programme: z.boolean().optional(),
+	// Niveau calculé (ADR 0058) : sans la clé, le schéma le retire et le badge disparaît
+	level: exerciseLevelResponseSchema.nullable().optional(),
+	// Thèmes choisis : sens de `AB` et PDF ; sans la clé, le schéma les retire
+	themes: z.array(z.object({ name: z.string(), group_key: z.string() })).optional(),
 	source: z.string().nullable().optional(),
 	title: z.string().nullable().optional(),
 	// Titre traduit : sans la clé, le schéma la retire et l'éditeur perd l'anglais
 	translations: z.record(z.string(), z.unknown()).nullable().optional(),
-	// Variables can be an array (from DB) or a record - accept both
-	variables: z
-		.union([z.array(z.any()), z.record(z.string(), z.any())])
-		.nullable()
-		.optional(),
 	// Generic function identifiers for math parsing
 	generic_functions: z.array(z.string()).nullable().optional(),
 	// Variations contain statement_md and solution_md
@@ -747,42 +714,6 @@ export const exerciseAssignmentSchema = z.object({
  */
 export const exerciseAssignmentsResponseSchema = z.object({
 	assignments: z.array(exerciseAssignmentSchema)
-});
-
-/**
- * Assigned exercise (for student view) schema
- */
-export const assignedExerciseSchema = z.object({
-	id: z.string().uuid(),
-	statement_md: z.string(),
-	solution_md: z.string(),
-	category: z.enum([
-		'automatisme',
-		'application',
-		'adaptation',
-		'recherche',
-		'tache_complexe',
-		'situation_probleme',
-		'challenge',
-		'mission',
-		'synthese'
-	]),
-	tags: z.array(z.string()).optional(),
-	grades: z.array(gradeCodeSchema).optional(),
-	topic: z.string().nullable().optional(),
-	title: z.string().nullable().optional(),
-	assignment_id: z.string().uuid().nullable().optional(),
-	optional_deadline: z.string().datetime().nullable().optional(),
-	notes: z.string().nullable().optional(),
-	completed: z.boolean().optional(),
-	completed_at: z.string().datetime().nullable().optional()
-});
-
-/**
- * Student exercises response schema (GET /api/exercises/assigned)
- */
-export const studentExercisesResponseSchema = z.object({
-	exercises: z.array(assignedExerciseSchema)
 });
 
 /**

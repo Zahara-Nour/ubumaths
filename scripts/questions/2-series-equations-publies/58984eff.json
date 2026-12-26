@@ -1,0 +1,246 @@
+{
+	"id": "58984eff-03a7-4cf6-9050-a486e7eefee9",
+	"title": "Résoudre une équation a + x = b",
+	"description": "Ensemble des solutions de x + a = b (entiers relatifs) et de a + x = b (décimaux)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:(b)-(a)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(b)+(a)}} \\}",
+							"message": "Pour isoler $x$, fais aux deux membres l'opération contraire de celle qui accompagne $x$ : tu as fait la même.",
+							"label": "Même opération au lieu de la contraire"
+						},
+						{
+							"answer": "\\{ {{eval:(a)-(b)}} \\}",
+							"message": "Tu as soustrait dans le mauvais ordre : remplace $x$ par ta valeur dans l'équation pour vérifier.",
+							"label": "Soustraction dans le mauvais ordre"
+						},
+						{
+							"answer": "\\{ {{b}} \\}",
+							"message": "Tu as oublié le nombre qui accompagne $x$ : il faut l'enlever des deux membres.",
+							"label": "Nombre qui accompagne x oublié"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $x{{eval:a;+}}={{b}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "b",
+					"expression": "-20..20"
+				}
+			],
+			"conditions": ["b != a"],
+			"correction": {
+				"steps": [
+					"On isole $x$ : on {{if:a>0|soustrait ${{a}}$|ajoute ${{eval:-(a)}}$}} aux deux membres de l'équation.",
+					"$$x{{eval:a;+}}={{b}}\\iff x={{b}}{{eval:-(a);+}}\\iff x={{eval:(b)-(a)}}$$",
+					"L'équation a une seule solution. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:(b)-(a)}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:((B)-(A))/10;d}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:((B)+(A))/10;d}} \\}",
+							"message": "Pour isoler $x$, fais aux deux membres l'opération contraire de celle qui accompagne $x$ : tu as fait la même.",
+							"label": "Même opération au lieu de la contraire"
+						},
+						{
+							"answer": "\\{ {{eval:((A)-(B))/10;d}} \\}",
+							"message": "Tu as soustrait dans le mauvais ordre : remplace $x$ par ta valeur dans l'équation pour vérifier.",
+							"label": "Soustraction dans le mauvais ordre"
+						},
+						{
+							"answer": "\\{ {{b}} \\}",
+							"message": "Tu as oublié le nombre qui accompagne $x$ : il faut l'enlever des deux membres.",
+							"label": "Nombre qui accompagne x oublié"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{a}}+x={{b}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1..99;±"
+				},
+				{
+					"name": "B",
+					"expression": "-99..99"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(A)/10;d"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(B)/10;d"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "B != A"],
+			"correction": {
+				"steps": [
+					"On isole $x$ : on {{if:a>0|soustrait ${{a}}$|ajoute ${{eval:-(a)}}$}} aux deux membres de l'équation.",
+					"$${{a}}+x={{b}}\\iff x={{b}}{{eval:-(a);+}}\\iff x={{eval:((B)-(A))/10;d}}$$",
+					"L'équation a une seule solution. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:((B)-(A))/10;d}} \\}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-10\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "x + 7 = −3 : S = {−10}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["S=\\{-10\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "« S = » tapé en tête",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "Erreur : la solution sans accolades",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{3{,}8\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "-23",
+				"B": "15",
+				"a": "-2.3",
+				"b": "1.5"
+			},
+			"description": "−2,3 + x = 1,5 : S = {3,8}",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : b + a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $x$, fais aux deux membres l'opération contraire de celle qui accompagne $x$ : tu as fait la même."
+			}
+		},
+		{
+			"description": "Erreur prévue : a − b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"answers": ["\\{10\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait dans le mauvais ordre : remplace $x$ par ta valeur dans l'équation pour vérifier."
+			}
+		},
+		{
+			"description": "Erreur prévue : b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"answers": ["\\{-3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre qui accompagne $x$ : il faut l'enlever des deux membres."
+			}
+		},
+		{
+			"description": "Erreur prévue : b + a",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-23",
+				"B": "15",
+				"a": "-2.3",
+				"b": "1.5"
+			},
+			"answers": ["\\{-0{,}8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $x$, fais aux deux membres l'opération contraire de celle qui accompagne $x$ : tu as fait la même."
+			}
+		},
+		{
+			"description": "Erreur prévue : a − b",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-23",
+				"B": "15",
+				"a": "-2.3",
+				"b": "1.5"
+			},
+			"answers": ["\\{-3{,}8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait dans le mauvais ordre : remplace $x$ par ta valeur dans l'équation pour vérifier."
+			}
+		},
+		{
+			"description": "Erreur prévue : b",
+			"variationIndex": 1,
+			"variables": {
+				"A": "-23",
+				"B": "15",
+				"a": "-2.3",
+				"b": "1.5"
+			},
+			"answers": ["\\{1{,}5\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre qui accompagne $x$ : il faut l'enlever des deux membres."
+			}
+		}
+	]
+}

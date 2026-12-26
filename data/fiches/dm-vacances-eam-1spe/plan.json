@@ -1,0 +1,45 @@
+{
+  "fiche": {
+    "title": "DM de vacances — annales de l'épreuve anticipée",
+    "type": "homework",
+    "grades": ["1_SPE"]
+  },
+  "sourceType": "Épreuve anticipée",
+  "exercises": [
+    {
+      "key": "E1",
+      "title": "EAM Juin 2026 Antilles Ex 2",
+      "source": "EAM Juin 2026 Antilles",
+      "topic": "Probabilités",
+      "category": "synthese",
+      "generic": [],
+      "classifications": [
+        { "branch": "Probabilités", "notion": "Probabilités conditionnelles", "subnotion": "probabilités totales" },
+        { "branch": "Probabilités", "notion": "Variables aléatoires", "subnotion": "loi d'une variable aléatoire" }
+      ]
+    },
+    {
+      "key": "E2",
+      "title": "EAM Sujet 0 (2025) Ex 2",
+      "source": "EAM Sujet 0 (2025)",
+      "topic": "Suites",
+      "category": "synthese",
+      "generic": [],
+      "classifications": [
+        { "branch": "Suites", "notion": "Suites arithmético-géométriques", "subnotion": "suite auxiliaire" }
+      ]
+    },
+    {
+      "key": "E3",
+      "title": "EAM Septembre 2026 Antilles Ex 1",
+      "source": "EAM Septembre 2026 Antilles",
+      "topic": "Second degré",
+      "category": "synthese",
+      "generic": ["f", "g", "h"],
+      "classifications": [
+        { "branch": "Fonctions", "notion": "Second degré", "subnotion": null },
+        { "branch": "Fonctions", "notion": "Dérivation", "subnotion": "position relative de deux courbes" }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,12 @@
  * asserté est ce que l'élève voit : l'objet créé, la ligne de Calcul, le refus.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { nameRejectionMessage, validateName } from '../names';
 import { actionsFor } from '../actions';
 import { MAX_FIGURE_OBJECTS } from '../types';
@@ -60,7 +62,7 @@ describe('1. écrire une courbe', () => {
 
 		s.atelier.setPlotted('d', true);
 
-		expect(s.atelier.get('d')?.plotted).not.toBe(true);
+		expect(pouchOf(s.atelier.get('d')).plotted).not.toBe(true);
 		// Les actions communes à toute carte, et aucune autre (modifier = le champ)
 		expect(actionsFor(s.atelier.get('d')!, s.atelier).map((a) => a.id)).toEqual([
 			'properties',
@@ -286,7 +288,7 @@ describe('2. écrire un point', () => {
 
 		s.atelier.setPlotted('A', true);
 
-		expect(s.atelier.get('A')?.plotted).not.toBe(true);
+		expect(pouchOf(s.atelier.get('A')).plotted).not.toBe(true);
 	});
 
 	it('P1 : la carte se crée aussi par « + Objet » (create), nommée A', () => {
@@ -563,7 +565,7 @@ describe('5. commandes et couple tapé seul', () => {
 
 	it.each(['(1 ; 2 ; 3)', '(1;2)+(3;4)'])('%s garde le refus des couples', (input) => {
 		expect(refusal(runInput(session(), input))).toBe(
-			"Les couples (a ; b) ne sont pas encore pris en charge dans l'atelier."
+			'Les couples (a ; b) ne sont pas encore pris en charge.'
 		);
 	});
 });

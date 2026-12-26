@@ -24,6 +24,7 @@
 import { parseMarkdown } from '#lib/ubumark/parser/markdown-parser.ts';
 import { generateTypst } from '#lib/ubumark/generators/index.ts';
 import { escapeTypstBrackets } from '#lib/ubumark/generators/index.ts';
+import { CODE_TYPST_DEFINITIONS } from '#lib/ubumark/generators/code-typst.ts';
 import { BaseTypstGenerator } from './base-generator';
 import type { GenerateResult, GeneratorConfig, GeneratorContext } from '../types';
 import type {
@@ -124,6 +125,7 @@ export class NotebookGenerator extends BaseTypstGenerator<NotebookGeneratorInput
 #set heading(numbering: none)
 #show raw.where(block: true): set text(font: "DejaVu Sans Mono", size: 8.5pt)
 #show raw.where(block: false): set text(font: "DejaVu Sans Mono")
+${CODE_TYPST_DEFINITIONS.join('\n')}
 `;
 	}
 
@@ -214,7 +216,7 @@ export class NotebookGenerator extends BaseTypstGenerator<NotebookGeneratorInput
 		// let crafted Python (or a shared checkpoint's `config.code`) break
 		// out of the code block and emit Typst markup. `#raw` takes a string
 		// literal and we escape it carefully via `escapeRawTypst`.
-		const raw = `#raw(block: true, lang: "python", "${escapeRawTypst(source)}")`;
+		const raw = `#ubu-code(raw(block: true, lang: "python", "${escapeRawTypst(source)}"))`;
 		return `#block(
   fill: rgb("${fill}"),
   inset: (x: 10pt, y: 8pt),
@@ -257,7 +259,7 @@ export class NotebookGenerator extends BaseTypstGenerator<NotebookGeneratorInput
 		if (config.mode === 'assert') {
 			// `#raw` rather than a triple-backtick fence: prevents arbitrary
 			// Typst injection if `config.code` contains \`\`\` somewhere.
-			const raw = `#raw(block: true, lang: "python", "${escapeRawTypst(config.code)}")`;
+			const raw = `#ubu-code(raw(block: true, lang: "python", "${escapeRawTypst(config.code)}"))`;
 			return `#text(size: 9pt)[Le test suivant doit passer :]
   #v(2pt)
   ${raw}`;

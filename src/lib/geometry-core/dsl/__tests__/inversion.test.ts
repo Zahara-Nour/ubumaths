@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { runDsl } from '../index';
+import { DslRuntimeError } from '../errors';
 import { geoToNumber } from '../../compute/to-number';
 import type { GeoElement } from '../../types/elements';
 import { serialize } from '../serializer';
@@ -147,6 +148,28 @@ describe('Inversion circulaire', () => {
 				].join('\n')
 			)
 		).toThrow();
+	});
+
+	// L164 : erreur du DSL, avec sa ligne, pas une Error nue.
+	it('segment : DslRuntimeError à la ligne du transforme', () => {
+		let caught: unknown;
+		try {
+			runDsl(
+				[
+					'O = point(0, 0)',
+					'A = point(1, 1)',
+					'B = point(2, 2)',
+					's = segment(A, B)',
+					'inv = inversion(centre=O, rayon=2)',
+					's2 = transforme(inv, s)'
+				].join('\n')
+			);
+		} catch (e) {
+			caught = e;
+		}
+		expect(caught).toBeInstanceOf(DslRuntimeError);
+		expect((caught as DslRuntimeError).line).toBe(6);
+		expect((caught as DslRuntimeError).message).toMatch(/inversion ne s’applique pas/);
 	});
 
 	it('throws on polygone', () => {

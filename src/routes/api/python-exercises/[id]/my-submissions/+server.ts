@@ -3,12 +3,11 @@
  *
  * GET — list submissions on this exercise that the caller is allowed to see.
  *
- * Authorisation is enforced entirely by RLS on `python_exercise_submissions`:
- *   - students see their own submissions
- *   - teachers see submissions on exercises they authored, or from students
- *     in their classes, or for assignments they created
- *
- * The handler itself only filters by `exercise_id` and applies pagination.
+ * Authorisation is enforced by RLS on `python_exercise_submissions`. The RLS
+ * also lets a teacher read the submissions of their students, so the handler
+ * keeps only the caller's own rows (`student_id`, V286): the page shows them
+ * under « Mes tentatives précédentes ». It also filters by `exercise_id` and
+ * applies pagination.
  */
 
 import { error } from '@sveltejs/kit';
@@ -24,7 +23,7 @@ const MAX_LIMIT = 50;
 
 export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const exerciseId = validateUuidParam(params.id);
-	await requireAuth(locals);
+	const { user } = await requireAuth(locals);
 	const { supabase } = locals;
 
 	const rawLimit = parseInt(url.searchParams.get('limit') ?? '', 10);
@@ -38,6 +37,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			'id, code, validation_result, is_correct, attempt_number, execution_time_ms, created_at, assignment_id, student_id'
 		)
 		.eq('exercise_id', exerciseId)
+		.eq('student_id', user.id)
 		.order('created_at', { ascending: false })
 		.limit(limit);
 

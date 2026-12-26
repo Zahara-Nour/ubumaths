@@ -78,7 +78,9 @@ function data(initialStudentId: string | null, discardedStudent = false) {
 			}
 		],
 		initialStudentId,
-		discardedStudent
+		discardedStudent,
+		groups: [],
+		groupsUnreadable: false
 	};
 }
 

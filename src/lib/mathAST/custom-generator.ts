@@ -382,6 +382,32 @@ function gluesCommandToLetter(left: string, right: string): boolean {
 }
 
 /**
+ * Un exposant d'UNE lettre suivi d'une lettre : `2^x` puis `e^x` donnait `2^xe^x`,
+ * que `parseCustom` refuse (rien ne dit où l'exposant s'arrête). Une espace les
+ * sépare (`2^x e^x`, V97), lue comme un produit (V161). Un nom de fonction de
+ * plusieurs lettres (`2^xsin(x)`) se relit déjà : inchangé.
+ */
+function gluesExponentToLetter(left: string, right: string, rightNode: MathNode): boolean {
+	return /\^[a-zA-Z]$/.test(left) && /^[a-zA-Z]/.test(right) && !startsWithNamedFunction(rightNode);
+}
+
+/** Le premier facteur écrit est-il une fonction au nom de plusieurs lettres (`sin`, `ln`) ? */
+function startsWithNamedFunction(node: MathNode): boolean {
+	switch (node.type) {
+		case 'function':
+			return node.name.length > 1;
+		case 'multiplication':
+			return startsWithNamedFunction(node.left);
+		case 'division':
+			return startsWithNamedFunction(node.numerator);
+		case 'superscript':
+			return startsWithNamedFunction(node.base);
+		default:
+			return false;
+	}
+}
+
+/**
  * Whether `left`, a term ending in a number juxtaposed with Euler's `e` (or the
  * variable `E`), would read as scientific notation once followed by `+`/`-` and
  * `right`: `2e-3` (2·e − 3) and `2E-3` (2·E − 3) are read back `0.002`. A space
@@ -604,13 +630,14 @@ export class CustomGenerator {
 					this.emit(')', meta);
 				} else {
 					this.visitMultiplicationOperatorSpan(node);
-					// `\pi x`, pas `\pix` (même règle que generateMultiplication)
+					// `\pi x`, pas `\pix` ; `2^x e^x`, pas `2^xe^x` (comme generateMultiplication)
 					if (
 						node.displayStyle === 'implicit' &&
 						!groupRight &&
 						!groupLeft &&
 						!wrapLeft &&
-						gluesCommandToLetter(leftPlain, rhsPlain)
+						(gluesCommandToLetter(leftPlain, rhsPlain) ||
+							gluesExponentToLetter(leftPlain, rhsPlain, node.right))
 					) {
 						this.emit(' ', meta);
 					}
@@ -1391,7 +1418,12 @@ export class CustomGenerator {
 				if (startsWithUnarySign(right)) {
 					return `${wrappedLeft}*(${right})`;
 				}
-				if (gluesCommandToLetter(wrappedLeft, right)) return `${wrappedLeft} ${right}`;
+				if (
+					gluesCommandToLetter(wrappedLeft, right) ||
+					gluesExponentToLetter(wrappedLeft, right, node.right)
+				) {
+					return `${wrappedLeft} ${right}`;
+				}
 				return `${wrappedLeft}${right}`;
 			}
 			case 'dot':

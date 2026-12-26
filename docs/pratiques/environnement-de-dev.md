@@ -1,4 +1,5 @@
 ---
+rubrique: claude
 couvre:
   - src/lib/server/email/capture.ts
   - src/lib/server/email/capture-index.ts
@@ -16,6 +17,7 @@ couvre:
   - scripts/check-incremental.sh
   - scripts/cliquet-types-tests.ts
   - scripts/deploy-prod.sh
+  - scripts/vercel-controle-ci.py
   - scripts/release.ts
   - scripts/lint-fast.sh
   - scripts/lint-fast-fichiers.sh
@@ -25,6 +27,11 @@ couvre:
   - 'scripts/pile-de-test/**'
   - scripts/ci-nature-changement.sh
   - scripts/ci-tests-contenu.sh
+  - scripts/ci-tests-lies.ts
+  - scripts/ci-lancer-tests-cibles.sh
+  - scripts/ci-base-version-verte.sh
+  - scripts/ci-suite-entiere-utile.sh
+  - scripts/lib/tests-cibles.ts
   - scripts/garde-migrations-horodatage.sh
   - scripts/vercel-ignore-build.sh
   - scripts/releve-web-vitals.ts
@@ -39,14 +46,102 @@ couvre:
   - scripts/bilan-machine.sh
   - scripts/liberer-disque.sh
   - 'scripts/durees/**'
+verifie: 2026-12-08
 ---
 
-# Environnement de dev : la carte
+# Les outils autour du code : la carte
 
 > Ce qui est en place autour du code, pourquoi, et où lire le détail. C'est une **carte** : elle
-> renvoie aux docs qui font foi au lieu de les recopier. Écrite le 2026-10-11.
+> renvoie aux docs qui font foi au lieu de les recopier. Écrite le 2026-10-11. Revérifiée en entier
+> le 2026-12-08 (`verifie:`).
 > Tenue à jour par la garde `pnpm docs:check-a-jour` : modifier un fichier de l'en-tête `couvre:`
 > réclame une mise à jour de cette page (liste dans `scripts/doc-a-jour.config.ts`).
+
+## En clair
+
+### Ce que ça fait
+
+Cette page est la carte de tout ce qui entoure le code de Chiphre : le Mac mini où travaillent les
+sessions de Claude, GitHub où le code est vérifié, Vercel qui sert le site, Supabase qui garde la
+base. Elle dit, pour chaque étage, ce qui est en place et pourquoi, et renvoie à la page qui fait
+foi pour le détail.
+
+Le trajet d'un changement, du Mac au site des élèves :
+
+1. Claude travaille dans un dossier à part (un worktree), sur sa propre branche.
+2. À chaque commit, puis à chaque envoi vers GitHub, des contrôles rapides tournent sur le Mac
+   (formatage, erreurs courantes, liens de la doc).
+3. Sur GitHub, la CI rejoue tous les contrôles et les tests. Tout doit être vert pour fusionner le
+   changement dans `main`.
+4. Fusionner ne met rien en ligne. C'est `pnpm deploy:prod`, lancé seulement à la demande de
+   David, qui crée une version et la donne à Vercel.
+
+Exemple : supposons qu'une correction de la page des séries rejoigne `main` le matin, CI verte.
+Les élèves ne la voient pas encore ; ils la verront le soir, quand David lancera la mise en prod
+qui emporte toutes les corrections de la journée.
+
+### Comment s'en servir
+
+**David** :
+
+- décide seul des mises en prod (`pnpm deploy:prod`) ; le script s'arrête de lui-même si une
+  migration n'a pas été jouée en prod ou si la CI est rouge, et il signale une prod qui ne répond
+  plus après coup ;
+- reçoit sur l'iPhone les alertes du Mac mini (machine surchargée, disque qui se remplit,
+  redémarrage) et un « RAS » chaque matin ;
+- lit les durées de la CI et de la mise en prod par `pnpm durees`, face à une référence que lui
+  seul change.
+
+**Claude** : respecter les verrous du Mac (un seul gros calcul à la fois ; une session qui trouve
+le verrou pris attend au lieu de forcer), n'utiliser que les ports 5176 et suivants (le 5173 est
+celui de David), attendre la CI verte avant de fusionner, et ne consulter la base de prod qu'en
+lecture seule.
+
+### Les décisions et pourquoi
+
+- **Mise en prod à la main, par une branche `production`** (ADR 0021, 2026-10-10) : avant, chaque
+  fusion partait en ligne (~45 constructions par jour), ce qui épuisait les quotas de Vercel ; et
+  David voulait choisir le moment où le site change.
+- **Un gros calcul à la fois sur le Mac** (2026-10-10) : une vérification complète prend 4 à 6 Go
+  de mémoire, et plusieurs sessions travaillent en même temps sur une machine de 24 Go.
+- **Vérification rapide sur le Mac, complète en CI** (2026-10-10) : le Mac utilise un moteur de
+  vérification des types plus de deux fois plus rapide ; la CI garde le moteur classique, qui fait
+  foi.
+- **Trois jours d'attente avant d'installer une nouvelle version d'une bibliothèque** (2026-10-11) :
+  une version piégée est presque toujours retirée en quelques heures.
+- **CI allégée selon ce que change la PR** (novembre 2026) : une PR qui n'ajoute que des modèles de
+  questions, des fichiers de séries de chapitre ou de la doc saute la plupart des étapes (~6 min au lieu de ~30), et les tests de la
+  base ne rejouent que ce que la PR touche.
+- **Tests ciblés sur les PR de code** (2026-12-22) : une PR ne lance plus que les tests liés aux
+  fichiers qu'elle change, au lieu des 3 800 fichiers de test. La suite entière tourne sur `main`
+  toutes les 2 heures et à chaque mise en prod.
+- **Base de test séparée de la base locale** (2026-11-21) : les tests ne peuvent plus abîmer la
+  base où le site s'essaie sur le Mac.
+- **Surveillance du Mac mini** (après le gel de la machine du 2026-11-19) : un relevé régulier
+  prévient David avant que la machine ne se bloque.
+- **Le site tourne à Paris** (région `cdg1`) et la base en Europe (eu-west-3), pour les données
+  d'élèves.
+
+### Ce qu'on pourrait améliorer
+
+- **Plusieurs points ne sont pas vérifiables depuis le dépôt** : réglages du tableau de bord
+  Vercel, routines cloud de claude.ai, droits du jeton GitHub local, chiffres de durées et de
+  mémoire (non revérifiés le 2026-12-08).
+- **La page est très longue** (près de 700 lignes) pour une carte : la partie « Local » détaille
+  des outils qui ont désormais leur propre page (voir une page, prévenir David, tester sur un
+  autre appareil).
+- **Examiné puis écarté par David le 2026-12-25** (mesures dans le
+  [journal `runners-satures`](../archive/wip/runners-satures-progress.md)) : tenir pour neutres,
+  dans la portée des tests d'intégration, les fichiers que la suite ne lit pas (`e2e/`,
+  `.claude/`, scripts non importés) : environ 13 % des minutes d'intégration, 91 % allant aux
+  suites complètes, surtout sur les PR à migration ; faire relire `deploy:prod` toutes les 10 s au
+  lieu de 30 : 10 s de gain par mise en prod.
+- **Pas encore vu** : ce que vaut `VERCEL_GIT_PREVIOUS_SHA` (lu par
+  `scripts/vercel-ignore-build.sh`) après une version construite mais jamais mise en ligne (CI
+  rouge, version retenue). À lire sur la version suivante le jour où cela arrive.
+- **Deux petits écarts restent** : l'en-tête du CHANGELOG nomme encore l'ancien outil de version
+  (`standard-version`), et les commentaires de `check-incremental.sh` parlent tour à tour de
+  « guard 2 » et « guard 3 » pour la même chose.
 
 ## En une minute
 
@@ -70,6 +165,8 @@ worktree frère ──► commit ──► push ──► PR ──► CI (quali
 Détail : [git-workflow.md](git-workflow.md) · [worktrees.md](worktrees.md) ·
 [ADR 0021](../adr/0021-branche-production-mise-en-prod-manuelle.md).
 
+_Vérifié le 2026-12-08._
+
 ## Local : Mac mini M6, 24 Go
 
 **Un gros process à la fois.** `pnpm check`, `pnpm build`, `pnpm lint` et `check:incremental`
@@ -92,8 +189,9 @@ entier ; pour découper une sortie de commande, `${=var}` ou `while read`. Pour 
 2026-10-10 : ~18 s, ~20 s à froid (`FRESH=1`), au lieu de ~45 s / ~80 s. **La CI garde le moteur
 classique** (`pnpm check`), qui fait foi : sur 1 812 erreurs comparées, les deux moteurs concordent
 à 2 près, dont un vrai angle mort de tsgo (type des fonctions exposées d'un composant Svelte passé
-à `render`). Rejoue le dernier verdict si rien n'a changé (`FORCE=1` pour forcer). En-tête de
-`scripts/check-incremental.sh`.
+à `render`). Rejoue le dernier verdict si rien n'a changé dans `src/`, `scripts/nuit/` (seul
+dossier de `scripts/` lu par le `tsconfig.json`) ou les configs de la racine (`FORCE=1` pour
+forcer). En-tête de `scripts/check-incremental.sh`.
 
 **Cliquet des types des tests : `pnpm types:cliquet`.** `pnpm check` exclut les tests ; ce cliquet
 les vérifie (tsgo), fichier par fichier, contre `tests/cliquet-types-tests.json`. **À 0 depuis le
@@ -111,7 +209,17 @@ l'arbre prenait 19 à 24 min par PR. Les règles d'erreur ne lisent qu'un fichie
 la PR touche la config ESLint, une règle maison, les dépendances, `.gitignore`, `vite.config`, un
 `tsconfig`, un `.d.ts` ou `.nvmrc`, ou plus de 300 fichiers de code. Le filet :
 `lint-nocturne.yml` relit tout l'arbre chaque nuit sur `main` et y enregistre le cache ESLint que
-les PR restaurent (`main` ne lance pas le Lint sur push).
+les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de version de
+`pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la dernière version à la CI
+verte, avec ses importeurs. Cette base est cherchée chez GitHub par
+`scripts/ci-base-version-verte.sh` (une version rouge ou en cours est enjambée ; aucune trouvée :
+tout l'arbre). Ce n'est plus `origin/production` depuis le 2026-12-24 : `deploy:prod` l'avance avant
+la CI, le diff serait vide et rien ne serait relu. Le Lint ne repasse jamais repasser à tout l'arbre pour une config ou
+une dépendance changée : la PR qui les a changées a déjà tout relu. Le 2026-12-11, une config ESLint
+changée le midi avait invalidé le cache ; tout l'arbre a dépassé 45 min et fait abandonner la mise en
+prod de la v0.145.0. Le cache d'une PR n'y était pour rien : GitHub ne laisse jamais un run de
+`main` lire le cache d'une PR (portée par branche), et tous les caches ESLint couvrent l'arbre
+entier (~0,5 Mo chacun) ; restaurer sans enregistrer sur les PR n'aurait rien changé.
 
 **Cache Prettier** : `prettier --check .` revérifie tout l'arbre en ~270 s sans cache, ~30 s avec. Une
 PR ne restaure que son propre cache ou celui de `main`, et `main` ne lance pas le Lint sur push :
@@ -174,7 +282,9 @@ démarrer dans le dépôt principal (pas en CI). Un `pnpm dev` qui sort en ⛔ =
 
 **Surveillance du Mac mini** (après le gel du 2026-11-19) : `scripts/surveillance-machine.sh`, lancé
 toutes les 5 min par launchd (`pnpm surveillance:installer`, `--desinstaller` pour la retirer). Que faire à chaque
-alerte, et toutes les commandes : [alertes-machine.md](alertes-machine.md).
+alerte, et toutes les commandes : [alertes-machine.md](alertes-machine.md). Les plists écrits par l'installation échappent leurs chemins
+(XML) et passent le dépôt en argument de `bash -c` ; `SURVEILLANCE_SANS_LAUNCHCTL=1` les écrit sans
+les charger (test : `scripts/__tests__/surveillance-installer.test.ts`).
 
 - serveur de dev dans le dépôt principal de Chiphre → **arrêté**, et signalé (jamais celui d'un worktree ni d'un autre projet) ;
 - processus de test **orphelins** (vitest, svelte-check, tsgo, navigateur de Playwright dont le
@@ -236,11 +346,11 @@ pour voir une phase devenue nettement plus lente que la normale.
 - **référence** : `scripts/durees/reference.json`, la durée normale de chaque phase en secondes (CI
   entière d'une PR de code, ouverture → merge d'une PR à un seul push, chaque job de `quality.yml`,
   les étapes svelte-check et Prettier, la suite d'intégration entière, les étapes de la mise en
-  prod, les commandes du Mac mini) et la date `depuis` avant
+  prod, les commandes du Mac mini ; la référence actuelle ne porte que la CI, la PR, les jobs, deux étapes et la mise en prod) et la date `depuis` avant
   laquelle aucune mesure n'est lue. **David seul la change**, par `pnpm durees --reference
 [--depuis AAAA-MM-JJ]` après un changement voulu, puis une PR ; jamais d'ajustement automatique
   (une lenteur installée deviendrait la normale). Une phase n'y entre qu'avec 5 mesures et 20 s
-  (5 s pour une commande du Mac mini : `check:incremental` en dure 18). `pnpm pr:merger` et
+  (5 s pour une commande du Mac mini : `check:incremental` dure ~18 s). `pnpm pr:merger` et
   `test:integration` du Mac mini n'y entrent jamais : le tableau les montre en « simple
   information », sans alerte (l'attente de la CI et la suite d'intégration sont déjà surveillées
   côté CI) ;
@@ -270,6 +380,12 @@ pour voir une phase devenue nettement plus lente que la normale.
 - **tâche de nuit** : chaque nuit à 2 h, launchd lance `pnpm nuit --lancer` (même installation) :
   preuves des écarts, `test:verifs:tout`, gardes de doc, dans son propre worktree →
   [tache-de-nuit.md](tache-de-nuit.md) ;
+- **alerte en direct, mise en prod** : pendant qu'il attend la CI de la version, `pnpm deploy:prod`
+  signale une fois chaque job encore en cours depuis plus de **3 fois** sa référence (`job:<nom>`),
+  avec son lien (`scripts/durees/jobs-lents.ts`, règle `jobsLents`) ; il n'arrête rien, et GitHub
+  illisible ne fait que taire l'alerte. 3 et non 1,5 : en direct, une seule mesure compte, et 1,5
+  aurait sonné à tort sur la v0.146.0 (Lint 161 s pour 92 s) ; à 3, le Lint de 34 min de la
+  v0.145.0 aurait été signalé après 4 min 36 ;
 - **alerte** : chaque matin à 6 h 40, launchd lance `pnpm durees --releve` depuis le dépôt principal
   (installé par `pnpm surveillance:installer`, journal `~/.local/state/durees/launchd.log`).
   Médiane du jour d'au moins 1,5 fois la référence sur au moins 5 mesures → notification par le
@@ -299,7 +415,7 @@ les processus de test orphelins (même règle que la surveillance). À distance 
 **Tester depuis le MacBook ou l'iPhone (Tailscale)** : [tester-sur-un-autre-appareil.md](tester-sur-un-autre-appareil.md)
 (`pnpm lien` : lien HTTPS du tailnet et QR code en une commande ; tunnel SSH et `--host` en secours ;
 cookie `Secure`, Supabase local, limiteur de connexion). En dev sur la base locale, le serveur de dev
-relaie Supabase local sous `/__dev/supabase` (plugin `supabaseRelay` de `vite.config.ts`) et accepte
+relaie Supabase local sous `/__dev/supabase` (plugin `supabaseRelay` de `vite.config.ts`, code dans `scripts/relais/plugin.ts`) et accepte
 les noms du tailnet : `pnpm dev` se lance sans variable, un seul port se publie.
 
 **Voir une page sans écran** : [voir-une-page.md](voir-une-page.md) (`pnpm voir <page>` : image au
@@ -360,8 +476,8 @@ jointes, captures de signalements et documents de chapitre (`COMPARTIMENTS_JAMAI
 aucune des deux listes. Copie isolée de la pile : `SEED_RICHE_API_URL` (adresse de son API) à côté de
 `SEED_RICHE_PG_URL`.
 
-**Ce que font les élèves fictifs** : ils sont rangés dans les classes de l'année en cours (6 par
-classe), avec le niveau de leur classe sur leur profil, et leur activité est inventée par quatre plans
+**Ce que font les élèves fictifs** : ils sont rangés à tour de rôle dans les classes de l'année en cours
+(les classes archivées sont écartées), avec le niveau de leur classe sur leur profil, et leur activité est inventée par quatre plans
 purs, testés sans base : `activite.ts` (fiches assignées, Gidouilles, discussion, amitiés),
 `suivi.ts` (évaluations passées, entraînement, révisions, Python, devinettes, signalements,
 exercices, compétences), `jeux.ts` (démineur et son tournoi en cours, 2048, Mathémo, succès,
@@ -384,7 +500,7 @@ plus remplie réussit tout, le dernier de cette classe n'a rien fait (dernière 
 trois semaines), et l'élève hors classe n'a qu'une fiche à son nom. Relancer le seed remplace tout ce
 que le prof local a assigné (fiches, exercices, Python, devinettes) ; ses paquets de révision faits à
 la main restent. Rien n'est inventé pour Navadra (entrée masquée), la Descente de la Vistule (pas
-encore branchée) ni la boutique d'avatars (catalogue vide).
+encore branchée) ni les achats de la boutique d'avatars (`student_avatars` reste vide).
 `pnpm db:a-jour` joue les migrations qui manquent à la base locale **sans rien effacer** ; `pnpm dev`
 le fait tout seul avant de démarrer (`scripts/db-a-jour-auto.sh` : migrations d'`origin/main`
 seulement, jamais bloquant). `db:seed-riche` met la base à jour avant de copier et la marque
@@ -414,6 +530,8 @@ sans les jouer, les migrations de contenu déjà passées en prod (`scripts/db-a
 - Agents : [.claude/agents/README.md](../../.claude/agents/README.md). Skills du projet
   (`.claude/skills/`) et skills personnels (`~/.claude/skills/`) : [skills-claude.md](skills-claude.md).
 
+_Vérifié le 2026-12-08 (sauf ce qui dépend de la machine hors dépôt : launchd, ntfy, Homebrew, tailnet, versions installées, durées mesurées ; et, pour le seed riche, ce qu'invente chaque plan — `jeux.ts`, `echanges.ts`, `suivi.ts` — vu à leurs en-têtes seulement)._
+
 ### Courriels en local : capturés, jamais envoyés
 
 `.env` porte la clé Brevo de prod. Sur la **base locale** (adresse Supabase `localhost`,
@@ -430,18 +548,21 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
 → envoi réel. Le dossier ne se vide jamais seul. Code : `src/lib/server/email/capture.ts`,
 `src/lib/server/email/capture-index.ts`.
 
+_Vérifié le 2026-12-08._
+
 ## GitHub
 
 | Workflow                    | Déclencheur                                                           | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | --------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `quality.yml`               | toute PR sur main ; push sur main hors doc pure ; manuel              | **La CI** : lint (+ gardes CSS, barils, doc, données sensibles, `render`), typecheck classique, types des tests, build (+ garde chunk < 100 Ko, Safari ; garde `light-dark()` intact ; outils du serveur de dev absents du build : bouton « Signaler », comptes fictifs), tests serveur (4 shards) et client (2 shards), audit, garde SECURITY DEFINER → **CI Summary**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `quality.yml`               | toute PR sur main ; push sur main hors doc pure ; manuel              | **La CI** : lint (+ gardes CSS, barils, doc, données sensibles, `render`), typecheck classique, types des tests, build (+ garde chunk < 100 Ko, Safari ; garde `light-dark()` intact ; outils du serveur de dev absents du build : bouton « Signaler », comptes fictifs), tests serveur (4 shards, 6 sur un commit de version) et client (4 shards), audit, garde SECURITY DEFINER → **CI Summary**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `nightly-integration.yml`   | chaque nuit 02:17 UTC ; PR touchant la base ou ce qu'atteint la suite | `test:integration` contre un Supabase local ; job `paths-filter` qui vérifie que le filtre suit les imports. PR qui n'ajoute qu'une migration de rangement (`*rangement*.sql`) avec son test, ou une migration de contenu de publiés (`*_contenu.sql`) avec sa fixture `contenu-publie/`, des JSON de modèles et de la doc : seuls ses tests tournent (`scripts/ci-integration-ciblee.sh`). PR qui ne modifie que du code (`src/`), de la doc et des tests d'intégration : seuls tournent les tests dont les imports atteignent un fichier modifié (fichiers chargés en lot par `import.meta.glob` compris, même sous `docs/`), plus les tests de la PR ; aucun atteint → morceau vert sans démarrer la stack ; une seule stack jusqu'à 40 tests (`scripts/ci-integration-touches.ts`, fermeture par test de `check-integration-paths.ts`) ; fichier atteint par le global-setup, `src/env.ts`, fichier supprimé ou outillage → suite complète. Autres PR : les tests marqués `@migration-de-donnees` sont laissés de côté, sauf ceux que la PR touche (`scripts/ci-integration-exclusions.sh`, garde `pnpm check:migrations-de-donnees`). Push d'une PR dont l'empreinte (fichiers du filtre sur le commit de merge + portée) a déjà eu un passage entièrement vert : morceaux verts sans relancer les tests (`scripts/ci-integration-empreinte.sh`, job `memoriser`, cache de la PR) ; jamais la nuit ni à la main. « Re-run all jobs » d'un tel passage saute aussi les tests : pour les forcer, lancement à la main (sur la branche, pas le commit de merge) ; un test instable vert une fois reste gardé, la nocturne est le filet. Jamais check obligatoire. |
 | `nightly-pyodide.yml`       | chaque nuit 03:00 UTC ; manuel                                        | tests Pyodide réels (`*-real.svelte.test.ts`), exclus de la CI.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `codeql.yml`                | push sur main hors doc et hors commit de version ; lundi 04:00 UTC    | analyse de sécurité `security-extended`. Pas sur les PR : il bloquait l'auto-merge sans être requis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `codeql.yml`                | chaque nuit à 03:47 UTC ; manuel                                      | analyse de sécurité `security-extended` (17 à 20 min). Plus sur les pushes de main depuis le 2026-12-22 : coupée par son délai, elle prenait 15 % des runners sans résultat. Pas sur les PR : il bloquait l'auto-merge sans être requis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `suite-entiere-main.yml`    | toutes les 2 heures (minute 23, UTC) ; manuel                         | **suite de tests entière sur main** (serveur 4 shards, client 2 shards), seulement si du code a changé depuis le dernier commit dont la suite entière est verte (`scripts/ci-suite-entiere-utile.sh` : dernier passage vert de ce workflow, ou commit de version plus récent ; les commits de doc ne comptent pas ; un rouge est rejoué toutes les 2 heures jusqu'au vert). Filet des tests ciblés des PR. Workflow à part de `quality.yml`, avec ses noms de jobs : `deploy:prod` lit le dernier run de `quality.yml` et « CI Summary » du commit de version. Un rouge : courriel de GitHub.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `production-health.yml`     | chaque jour 06:00 UTC ; manuel                                        | appelle les pages publiques du sitemap lu sur la branche `production`, celle qui est en ligne (`scripts/check-production-health.ts`), ouvre / commente / referme l'issue « Pages publiques en échec ».                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `web-vitals.yml`            | le 1er du mois 06:00 UTC ; manuel                                     | relevé de nos mesures de performance sur 28 j (`scripts/releve-web-vitals.ts`, qui appelle `GET /api/web-vitals/releve`) publié en issue « Core Web Vitals — relevé AAAA-MM ».                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `web-vitals.yml`            | le 1er du mois 06:00 UTC ; manuel                                     | relevé de nos mesures de performance sur 28 j, `NAV` compris (`scripts/releve-web-vitals.ts`, qui appelle `GET /api/web-vitals/releve`) publié en issue « Core Web Vitals — relevé AAAA-MM ».                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `release.yml`               | push d'un tag `v*`                                                    | publie la GitHub Release, notes tirées du CHANGELOG.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `dependabot-auto-merge.yml` | PR de Dependabot (`pull_request_target`)                              | active l'auto-merge (merge commit) des montées patch et mineures ; les majeures restent à relire. Durci le 2026-10-11 : auteur de la PR et dépôt d'origine vérifiés, `fetch-metadata` épinglé par SHA.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `dependabot-auto-merge.yml` | PR de Dependabot (`pull_request`)                                     | active l'auto-merge (merge commit) des montées patch et mineures, mises à jour de sécurité comprises ; les majeures restent à relire. Durci le 2026-10-11 : auteur de la PR et dépôt d'origine vérifiés, `fetch-metadata` épinglé par SHA. `pull_request` depuis le 2026-12-05 : GitHub bloque `pull_request_target` par défaut sur un dépôt public depuis le 2026-12-02.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `bundle-analyze.yml`        | manuel                                                                | build `ANALYZE=1`, treemap du bundle en artefact.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 - **CI allégée sur main** (2026-11-01) : sur un push de main, seuls Type Check et Build tournent ;
@@ -453,15 +574,68 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   migrations (aucun doublon ; `scripts/garde-migrations-horodatage.sh` contre `origin/main`). S'il
   échoue, tous les jobs lourds sont sautés et « CI Summary » rougit en ~20 s, au lieu de 15 jobs
   pour un rouge certain (main cassée par `20261101215000` en double avait saturé la file des runners).
-- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), doc, `.md` hors
+- **Commit de version** (`chore(release): …` de `pnpm deploy:prod`, 2026-12-24) : la CI complète,
+  avec deux écarts pour raccourcir l'attente de la mise en prod.
+  - **Type Check repris de `main`** (`scripts/ci-typecheck-repris.sh`, lancé par la porte de la CI) :
+    le commit de version ne change que `CHANGELOG.md`, la ligne `version` de `package.json` et
+    `scripts/docs-index/a-reverifier.json`, rien que `pnpm check` lise. Si le job Type Check du
+    dernier commit de `main` qui a une CI est **vert** (les commits de doc, sans CI, sont
+    enjambés ; jamais un commit de code), celui de la version est sauté et « CI Summary » l'accepte.
+    Le verdict est lu dans le run que le push de `main` a lancé, jamais dans celui d'une PR.
+    En cours (`deploy:prod` n'attend pas la CI allégée de `main`), rouge, absent, GitHub illisible,
+    ou un autre fichier touché par le commit de version : il tourne. La raison est écrite dans le
+    journal de la porte de la CI.
+  - **Tests serveur en 6 shards** au lieu de 4 (sortie `shards_serveur` de la porte) : les PR gardent
+    4 shards, dont les noms « Server Tests (shard n/4) » sont exigés par la protection de `main`.
+- **PR de contenu seul** : modèles de questions (`scripts/questions/**/*.json`), fichiers de séries
+  de chapitre (`scripts/series/chapitres/*.json`, depuis le 2026-12-23), doc, `.md` hors
   `src/`, `static/`, `data/` (`scripts/ci-nature-changement.sh`) → typecheck, types des tests, build,
   audit, garde SECURITY DEFINER et tests client sautés (« skipped » compte comme réussi pour les
   checks exigés). Le Lint tourne sans ESLint. Les 4 jobs de tests serveur (checks exigés) restent,
-  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` (liste calculée par
+  mais le shard 1 ne lance que les tests qui lisent `scripts/questions` ou
+  `scripts/series/chapitres` (liste calculée par
   `scripts/ci-tests-contenu.sh` d'après le chemin écrit dans leur source ; liste vide = échec), et
   les shards 2-4 s'arrêtent aussitôt. ~6 min de runner au lieu de ~30 par PR de contenu (2026-11-02).
-  Un test qui lirait les modèles sans écrire `scripts/questions` dans sa source échapperait au tri :
-  garder ce chemin en clair.
+  Un test qui lirait les modèles ou les séries sans écrire `scripts/questions` ou
+  `scripts/series/chapitres` dans sa source échapperait au tri : garder ce chemin en clair.
+- **PR de code : tests ciblés** (2026-12-22). Si chaque fichier de la PR est soit du code que les
+  imports suivent (`.ts`, `.js`, `.mjs`, `.svelte` sous `src/` ou `scripts/`), soit de la doc, la
+  porte de la CI dit `cible=true` (`scripts/ci-nature-changement.sh`). Chaque job de tests demande
+  alors à `scripts/ci-tests-lies.ts` les fichiers de test liés aux fichiers changés, pour son
+  projet (`server` ou `client`) :
+  - liés **par les imports** (`related` de vitest ; un fichier de test modifié se lance lui-même) ;
+  - ou qui **écrivent le nom** d'un fichier changé, supprimé ou renommé dans leur source (un test
+    qui lit ou lance un fichier sans l'importer). Nom seul (`+layout.svelte`, `release.ts`) ; avec
+    son dossier pour les noms trop communs (`atelier/index.ts`, `types.*`, `utils.*`…).
+
+  Un fichier **chargé par tous les tests** (importé par `vitest-setup-*.ts` ou par `vite.config.ts`,
+  comme `src/lib/zod-locale.ts` ou `scripts/lib/shards-equilibres.ts`) n'est relié à aucun test par
+  les imports : s'il change, suite entière (le « socle », calculé à chaque fois).
+
+  Puis `scripts/ci-lancer-tests-cibles.sh` : aucun test lié → job vert qui le dit ; 50 au plus → le
+  shard 1 les lance, les autres s'arrêtent (après l'installation, ~1 min 30) ; de 51 à 200 → chaque
+  shard lance sa part de ces tests (`--shard` de vitest, sans doublon ni oubli ; avant le
+  2026-12-23, 197 tests client liés occupaient le shard 1 seul pendant 603 s) ; plus de 200 pour ce
+  projet → suite entière sur les shards ; script en échec ou liste incomplète (pas de ligne `FIN`) → le job finit en **rouge** sans rien lancer : le relancer, et si l'échec revient, étiquette `ci-complete` puis « Re-run all jobs » ou un push (un shard qui passerait seul en suite entière laisserait des tests liés sans runner). **Suite entière d'office** dès qu'un
+  fichier de la PR n'est pas suivi par les imports : JSON (modèles compris), CSS, `.d.ts`, `data/`,
+  `static/`, `tests/`, `package.json`, lockfile, `vite.config.ts`, `.github/`, `supabase/`, script
+  shell. **Étiquette `ci-complete`** sur la PR : suite entière (lue par l'API : la poser puis
+  « Re-run all jobs », ou pousser). Le reste de la CI (lint, typecheck, build…) ne change pas.
+  Mesuré sur 13 PR : le plus souvent moins de 1 % des tests serveur, aucun test client sur 9 PR.
+  **Ce que le ciblage ne voit pas** : un test qui parcourt un dossier entier (gardes de conventions)
+  ou lit un fichier de code sans l'importer ni le nommer. Filets : `suite-entiere-main.yml` (au plus
+  2 heures après le merge) et la CI complète du commit de version. Essayer en local :
+  `pnpm exec tsx scripts/ci-tests-lies.ts server --sortie /tmp/lies.txt -- <fichiers>`.
+
+- **Pièges des shards et de la suite entière** (chantier `runners-satures`, clos le 2026-12-25) :
+  la liste `FICHIERS_LOURDS` de `scripts/lib/shards-equilibres.ts` est relevée à la main (un test
+  devenu lourd n'y entre pas seul) ; un shard ne finit jamais avant son fichier de test le plus
+  long, donc ajouter des shards ne gagne plus rien en dessous de cette durée ; vitest nomme le
+  projet navigateur `client (chromium)`, pas `client` ; `scripts/deploy-prod.sh` lit le dernier
+  run de `quality.yml` pour le commit de version : ne jamais ajouter de `schedule` à ce workflow
+  (d'où `suite-entiere-main.yml` à part) ; un rouge de `suite-entiere-main.yml` n'est rejoué
+  qu'au passage suivant, qui peut venir 2 à 7 heures plus tard (créneaux sautés par GitHub).
+
 - **CI de main jamais annulée** (chaque commit de main doit avoir son verdict, `deploy:prod` cherche
   le dernier vert) ; sur une branche, un
   run périmé est annulé par le suivant.
@@ -469,45 +643,68 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   `main`), merge commit (`--merge`), branche supprimée seulement une fois l'état `MERGED` vérifié.
   La branche `production` est protégée : ni force-push, ni suppression.
 - **Dependabot** (`.github/dependabot.yml`) : npm et GitHub Actions, **mensuel** (lundi 06:00 Paris),
-  5 PR au plus ; patch + mineures groupées en une PR, chaque majeure à part.
+  5 PR au plus ; patch + mineures groupées en deux PR (appli, outils de dev), chaque majeure à part.
+  La [tâche de nuit](tache-de-nuit.md) relance celles restées rouges, en conflit ou périmées.
 - **Délai de 3 jours avant toute nouvelle version** (2026-10-11) : `cooldown` de Dependabot et
   `minimumReleaseAge` de pnpm (`pnpm-workspace.yaml`). Une version piégée est presque toujours
-  retirée en quelques heures. Correctif urgent plus récent : `minimumReleaseAgeExclude`.
+  retirée en quelques heures. Faille dont le correctif est plus récent (CI « Security Audit » rouge) :
+  trier d'abord, puis `auditConfig.ignoreGhsas` daté si elle n'est pas exploitable chez nous,
+  `minimumReleaseAgeExclude` d'une version exacte en dernier recours →
+  [failles-de-dependances.md](failles-de-dependances.md).
   ⚠️ pnpm 12 vérifie **aussi le lockfile** contre ce délai, même avec `--frozen-lockfile` : une
   version de moins de 3 jours entrée dans `pnpm-lock.yaml` fait échouer l'installation partout
   (CI, worktrees, Vercel). Mesuré le 2026-10-11 : `mathlive@0.111.1` (#1081) a cassé
   l'installation de `main`, débloquée par une exception datée.
 - **Versions retenues exprès** (2026-10-12) — ne pas les monter sans relire la raison :
-  `prettier` 3.9.9 et
+  `prettier` 3.9.10 et
   `prettier-plugin-svelte` 4.1.1 **exactes** (#1179) : une montée reformate des centaines de
   fichiers, elle se fait dans sa propre PR. `typst` reste en 0.6.1-rc5 tant qu'aucune nouveauté
   n'est nécessaire. Une PR Dependabot qui touche l'une d'elles échoue en CI ou se ferme.
+- **Paquet corrigé chez nous : `mathlive` 0.111.4** (2026-12-24, écart V362, `pnpm patch`) :
+  `patches/mathlive-0.111.4.patch`, déclaré dans `patchedDependencies` (`pnpm-workspace.yaml`) et
+  réappliqué à chaque installation. Il corrige les trois fichiers que le site charge
+  (`mathlive.mjs`, `mathlive.min.mjs`, `mathlive-ssr.min.mjs`) ; 1,1 Mo parce que deux sont minifiés.
+  Le patch vaut pour cette version **exacte** : Dependabot ignore donc `mathlive`
+  (`.github/dependabot.yml`), sa montée se fait à la main. À une montée de MathLive : si la version contient
+  arnog/mathlive#3184, supprimer le fichier et la ligne `patchedDependencies` ; sinon, refaire le
+  patch (`pnpm patch mathlive@<version>`, même formule dans les trois fichiers, puis la commande qu'elle affiche).
+  Dans les deux cas, `src/lib/utils/__tests__/mathlive-chapeau.test.ts` : ses tests de rendu doivent
+  rester verts ; ceux qui lisent la formule dans les fichiers partent avec le patch.
 - **Paquets de la config ESLint** (`typescript-eslint`, `eslint-plugin-svelte`, `globals`) : leur
   montée invalide tout le cache ESLint, donc relecture de tout l'arbre à froid en CI (au-delà de 30 min sur #2537 et
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux
   positif `$bindable` de la 8.71.1 (sveltejs/eslint-plugin-svelte#1607) est corrigé dans
   `svelte-eslint-parser` 1.10.
-- **Routines cloud claude.ai** (agents sur cron, gérées sur claude.ai/code/routines) : tri des CI
+- **Routines cloud claude.ai** (non vérifié le 2026-12-08 : réglages hors dépôt ; agents sur cron, gérées sur claude.ai/code/routines) : tri des CI
   échouées chaque nuit (03:30 UTC, PR `ci-fix/*` ou issue), audit sécurité / dépendances le lundi (PR
   `deps/security-audit-<date>`), scan de secrets quotidien (issue sans valeur en clair), hygiène des
   PR et branches le vendredi (lecture seule, une issue). Jamais de push sur `main`. **Limite : pas de
   secrets en cloud**, ni connecteurs MCP : tout ce qui demande un jeton (base, Vercel) reste en local
   ou en GitHub Action.
-- **Jeton `gh` local** : il lui faut le droit `workflow` pour merger une PR qui touche
+- **Jeton `gh` local** (non vérifié le 2026-12-08) : il lui faut le droit `workflow` pour merger une PR qui touche
   `.github/workflows/`.
 - **Secret `WEB_VITALS_RELEVE_TOKEN`** (Action `web-vitals.yml`) : même valeur que la variable
   d'environnement de production du même nom sur Vercel ; il n'ouvre que
   `GET /api/web-vitals/releve` ([core-web-vitals.md](core-web-vitals.md#le-relevé-mensuel)).
   L'ancien secret `VERCEL_TOKEN` ne sert plus à ce workflow.
 
+_Vérifié le 2026-12-08 (chiffres de runs et de durées mesurés ailleurs : non vérifiés)._
+
 ## Vercel et Supabase
 
-**Vercel, plan Hobby.**
+**Vercel, plan Hobby** (plan et réglages du tableau de bord : non vérifié le 2026-12-08).
 
 - Seule la branche `production` déploie (`git.deploymentEnabled` de `vercel.json`), avancée par
   `pnpm deploy:prod` (`scripts/deploy-prod.sh`) : dernier commit de main vert → `pnpm release`
-  (numéro, CHANGELOG, tag, via `commit-and-tag-version`) → CI de la version → avance rapide de
-  `production`. Jamais de mise en prod automatique (ADR 0021). `--essai` montre ce qui partirait.
+  (numéro, CHANGELOG, tag, via `commit-and-tag-version` ; le commit emporte aussi la liste
+  « À revérifier » de la page Documentation, `scripts/docs-index/a-reverifier.json`, que le build de
+  Vercel ne peut pas calculer sans l'historique git) → avance rapide de `production` dès le tag
+  poussé → CI de la version, pendant laquelle Vercel construit la version et la retient (contrôle
+  de déploiement « CI Summary », relu avant par `scripts/vercel-controle-ci.py` ; absent ou
+  illisible : `production` n'avance qu'après la CI verte). Depuis le 2026-12-24 ; détail dans
+  [git-workflow.md § 5](git-workflow.md#5-déploiement). Jamais de mise en prod automatique (ADR 0021). `--essai` montre ce qui partirait.
+  Le script pose `GIT_PAGER=cat` : la liste des commits à livrer s'affiche d'un trait, sans
+  attendre de touche (une mise en prod est restée bloquée six heures dessus le 2026-11-28).
 - **Avant de créer la version** (et avec `--essai`) : le script lit les migrations jouées en prod
   (`supabase migration list --linked`, lecture seule) et les compare à celles du commit à livrer.
   Une migration pas encore jouée arrête tout, en nommant le fichier : le code livré pourrait dépendre
@@ -552,7 +749,7 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   build montait à ~7,7 Go (graphes serveur et client gardés jusqu'à la fin) : deux builds de v0.52.0
   tués en OOM, rustine de heap à 6144 (#1892). Vite 8 (Rolldown, #1899) : pic **~4,9 Go**, heap
   vivant ~0,25 Go, build Vercel ~3 min au lieu de ~5 ; plus de plafond de heap (#1900).
-  Mesurer **dans Docker** (`--memory=8g --memory-swap=8g --cpus=2 node:22-bookworm`, pic lu dans
+  Mesurer (chiffres non revérifiés le 2026-12-08) **dans Docker** (`--memory=8g --memory-swap=8g --cpus=2 node:22-bookworm`, pic lu dans
   `memory.peak` du cgroup), jamais sur le Mac, qui sous-estime Linux.
 - ⚠️ **Une montée de l'outil de build se vérifie sur le rendu**, pas seulement sur les statuts et la
   console : un CSS invalide ne fait aucune erreur (couleurs perdues en v0.54.0, cf. décision du
@@ -561,11 +758,16 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
   `sveltekit()` depuis SvelteKit 3 : `regions: ['cdg1']`, runtime `nodejs22.x`) ; le `iad1` des réglages du projet n'est qu'un défaut remplacé. Fluid Compute actif.
 - `vercel.json` pose les en-têtes de cache : 30 jours pour `/fonts/` et `/upsilon-simulator/`, 1 jour
   (+ `stale-while-revalidate` 7 jours) pour les images, sons et CSS de `static/`.
-- `vercel.json` déclare **quatre crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
+  `/typst/` est gardé un an (`immutable`) : programme, wasm et polices de Typst, servis par
+  Chiphre sous des adresses qui portent leur version (écart D59). Le bundle et les wasm viennent de
+  `node_modules` par le plugin `typstAssets` de `vite.config.ts` (`scripts/typst-assets/plugin.ts`),
+  qui arrête le serveur et le build si un paquet `@myriaddreamin/*` n'est pas en `TYPST_VERSION`.
+- `vercel.json` déclare **cinq crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
   (énigme du jour), `/api/cron/deleted-account-files`, le dimanche à 04:00 UTC (fichiers des
-  comptes supprimés), `/api/cron/carnet-de-liaison`, chaque jour à 16:00 UTC (courriels du
+  comptes supprimés), `/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC (signalements
+  expirés et leurs captures), `/api/cron/carnet-de-liaison`, chaque jour à 16:00 UTC (courriels du
   carnet de liaison), et `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC
-  (invitations de cours particulier finies depuis 30 jours) — voir [serveur.md](../systeme/serveur.md). Vercel les appelle en GET
+  (invitations de cours particulier finies depuis 30 jours, et comptes orphelins d'une création interrompue) — voir [serveur.md](../systeme/serveur.md). Vercel les appelle en GET
   avec `Bearer CRON_SECRET` (variable définie en Production) ; ils ne tournent que sur le
   déploiement de production.
 - Speed Insights est branché dans `src/routes/+layout.svelte` ; relevé mensuel et diagnostic :
@@ -581,6 +783,8 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
 - Interroger la prod : MCP Supabase en **lecture seule**.
 - Détail : [base-de-donnees.md](base-de-donnees.md), [rls-echecs-silencieux.md](rls-echecs-silencieux.md),
   [procedure-restauration.md](procedure-restauration.md).
+
+_Vérifié le 2026-12-08 (chiffres des quotas et des mesures du tableau de bord Vercel : non vérifiés)._
 
 ## Décisions d'outillage
 
@@ -626,16 +830,21 @@ pour de vrai ; `EMAIL_CAPTURE_DIR` change le dossier. Base distante (worktree sa
 | 2026-11-21 | **base locale : toutes les tables classées** (chantier `seed-complet`) : trois listes `COPIE` / `INVENTE` / `JAMAIS`, un test refuse une table non classée ; 21 tables de contenu de plus copiées (dictionnaire, relectures, styles de fiches, tournois, réglages du prof…)                                                                                                                                                                                                                                                                                                        |
 | 2026-11-22 | **intégration ciblée, migrations de rangement générées** : une migration « nœud et tag » ajoutée, générée par `scripts/questions/migration-rangement.ts`, et sa fixture ajoutée du même nom (`tests/integration/fixtures/rangement-tags/`) ne lancent que `migrations-rangement-tags.test.ts` ; fixture sans sa migration, fixture existante modifiée, ou migration de rangement sans fixture dans une PR qui n'apporte aucun test → suite complète ; `scripts/lib/migration-rangement.ts` est dans le filtre `paths` de `nightly-integration.yml` (la suite rejoue le générateur) | chaque lot demandait une migration d'environ 200 lignes et un test d'environ 300 lignes recopiés d'un gabarit (265 migrations de ce type) ; une migration écrite à la main garde son test propre.                                                                                                                                                                                                                                    |
 | 2026-11-23 | **cache Prettier de la CI** : clé sur les versions de Prettier, de ses plugins et de Tailwind (`scripts/ci-cle-prettier.sh`) au lieu du lockfile entier, et cache enregistré chaque nuit sur `main` par `lint-nocturne.yml` ; la première CI d'une PR ne revérifie plus tout l'arbre (~270 s → ~30 s)                                                                                                                                                                                                                                                                              |
+| 2026-11-30 | **tests client toujours sans fenêtre** (`headless: true`, `vite.config.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Mac mini sans écran depuis le redémarrage de macOS 27.2.1 (2026-11-28) : Chromium à fenêtre s'arrêtait au lancement (« Browser connection was closed »), `test:client` ne jouait plus rien.                                                                                                                                                                                                                                          |
+| 2026-12-22 | **CodeQL une fois par nuit**, plus à chaque push de `main` : 82 jobs sur 95 coupés par le délai de 20 min du 20 au 22/12 (analyse passée de 6 à 17-20 min), soit 15 % des minutes de runner sans résultat ; délai porté à 60 min                                                                                                                                                                                                                                                                                                                                                   |
+| 2026-12-22 | **shards de tests équilibrés** (`scripts/lib/shards-equilibres.ts`, branché par `test.sequence.sequencer`) : les fichiers de test lourds sont répartis entre les shards au lieu de suivre la seule empreinte du chemin ; le shard serveur 4/4 durait 488 s contre ~300 s pour les autres (v0.168.0)                                                                                                                                                                                                                                                                                |
+| 2026-12-22 | **tests ciblés sur les PR de code** : tests liés aux fichiers changés (`scripts/ci-tests-lies.ts`), suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`) et sur le commit de version ; les tests des PR prenaient 60 % des minutes de runner, 21 % des jobs attendaient plus d'une minute                                                                                                                                                                                                                                                                       |
+| 2026-12-24 | **commit de version : Type Check repris de `main`, tests serveur en 6 shards ; tests client en 4 shards partout** (`scripts/ci-typecheck-repris.sh`) : sur les v0.174.0 et v0.175.0, Type Check (448 et 495 s), tests client (466 à 538 s) et tests serveur (jusqu'à 504 s) finissaient ensemble, et c'est le job le plus long qui fait l'attente de `pnpm deploy:prod`                                                                                                                                                                                                            |
+| 2026-12-25 | **PR 8 vue sur la v0.178.0** : Type Check sauté (verdict repris de `main`), 6 shards serveur de 237 à 379 s, 4 shards client de 308 à 384 s ; CI de la version 503 s, contre 664 s pour la v0.177.0 le matin même (une seule mesure, jour férié). Chantier `runners-satures` clos : [journal](../archive/wip/runners-satures-progress.md)                                                                                                                                                                                                                                          |
+
+_Vérifié le 2026-12-08 (numéros de PR, runs et durées mesurés : non vérifiés ; les décisions qui touchent des fichiers du dépôt le sont)._
 
 ## Écarts connus
 
-- `CLAUDE.md` §Gros process, ligne « Machine » : `check:incremental` 44 s à chaud / 82 s à froid
-  (mesure du 2026-09-29, moteur `--incremental`), alors que la puce suivante donne ~18 s / ~20 s
-  (tsgo, 2026-10-10).
-- `CLAUDE.md` §Worktrees : le verrou `typecheck` est attribué au seul `check:incremental` ; il couvre
-  aussi `check`, `build`, `lint` et `types:cliquet` depuis le 2026-10-10.
 - `.versionrc.json` : l'en-tête du CHANGELOG renvoie encore à `standard-version`.
 - `scripts/check-incremental.sh` : les commentaires parlent tour à tour de « guard 2 » et
   « guard 3 » pour le rejeu du verdict.
 - Routines cloud : la mémoire de Claude notait au 2026-09-30 que les droits d'écriture GitHub de
-  l'environnement cloud restaient à confirmer.
+  l'environnement cloud restaient à confirmer (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._

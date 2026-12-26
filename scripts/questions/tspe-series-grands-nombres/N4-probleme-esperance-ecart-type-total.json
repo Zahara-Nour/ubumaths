@@ -1,0 +1,394 @@
+{
+	"id": "067236d7-ead2-47da-a120-703d0dfd8c25",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Problème : espérance et écart type d'un total de variables indépendantes",
+	"description": "Espérance et écart type d'un total de variables indépendantes : 20 parties d'un jeu, score dé + pièce, temps de trajet d'une semaine ; les variances s'ajoutent, pas les écarts types",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À un jeu, le gain $G$ d'une partie, en euros, suit la loi :\n\n| $g$ | $-1$ | $2$ | $5$ |\n| --- | --- | --- | --- |\n| $P(G=g)$ | $0{,}6$ | $0{,}3$ | $0{,}1$ |\n\nOn admet que $V(G)=4{,}05$. Max joue $20$ parties indépendantes ; $T$ est son gain total.\n\n$E(T)=?$\n\n$\\sigma(T)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "0.5",
+							"message": "C'est l'espérance d'**une** partie. Le gain total est une somme de $20$ gains.",
+							"label": "n oublié"
+						},
+						{
+							"answer": "40",
+							"message": "Les gains ne sont pas équiprobables : chaque valeur se pondère par sa probabilité.",
+							"label": "Valeurs équiprobables"
+						},
+						{
+							"answer": "34",
+							"message": "La perte de $1$ euro compte négativement : $-1\\times0{,}6$.",
+							"label": "Perte comptée en gain"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "40.25",
+							"message": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent.",
+							"label": "Écarts types additionnés"
+						},
+						{
+							"answer": "81",
+							"message": "C'est la variance du gain total. L'écart type est sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "2.01",
+							"message": "C'est l'écart type d'**une** partie.",
+							"label": "n oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(G)=-1\\times0{,}6+2\\times0{,}3+5\\times0{,}1=0{,}5$, et $T=G_1+\\cdots+G_{20}$ : $E(T)=20\\times0{,}5=\\textcolor{{{color:primary.0}}}{10}$.",
+					"Les parties sont indépendantes : $V(T)=20\\times4{,}05=81$, donc $\\sigma(T)=\\sqrt{81}=\\textcolor{{{color:primary.0}}}{9}$.",
+					"Ce n'est pas $20\\,\\sigma(G)\\approx40{,}25$ : les écarts types ne s'ajoutent pas."
+				]
+			},
+			"hint": "Espérance : la linéarité. Écart type : additionne les variances (variables indépendantes), puis prends la racine."
+		},
+		{
+			"statement": "On lance un dé équilibré et une pièce équilibrée. Le score $S$ est le numéro du dé, plus $4$ points si la pièce tombe sur « pile ». On admet que la variance du numéro du dé est $\\dfrac{35}{12}$.\n\n$E(S)=?$\n\n$\\sigma(S)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5.5",
+					"expectedErrors": [
+						{
+							"answer": "7.5",
+							"message": "La pièce ne donne $4$ points qu'une fois sur deux : son espérance est $4\\times0{,}5$.",
+							"label": "Probabilité oubliée"
+						},
+						{
+							"answer": "3.5",
+							"message": "Le score compte aussi la pièce.",
+							"label": "Pièce oubliée"
+						},
+						{
+							"answer": "5",
+							"message": "L'espérance du dé est la moyenne $\\dfrac{1+2+\\cdots+6}{6}$, pas $3$.",
+							"label": "Espérance du dé fausse"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2.63",
+					"expectedErrors": [
+						{
+							"answer": "3.71",
+							"message": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent.",
+							"label": "Écarts types additionnés"
+						},
+						{
+							"answer": "6.92",
+							"message": "C'est la variance du score. L'écart type est sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "1.71",
+							"message": "C'est l'écart type du dé seul : la pièce ajoute sa variance.",
+							"label": "Pièce oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S=D+P$, où $D$ est le numéro du dé et $P$ vaut $4$ ou $0$ avec la probabilité $0{,}5$ : $E(D)=3{,}5$, $E(P)=2$, $E(S)=\\textcolor{{{color:primary.0}}}{5{,}5}$.",
+					"$V(P)=0{,}5\\times(4-2)^2+0{,}5\\times(0-2)^2=4$. $D$ et $P$ sont indépendantes : $V(S)=\\dfrac{35}{12}+4\\approx6{,}92$.",
+					"$\\sigma(S)=\\sqrt{V(S)}\\approx\\textcolor{{{color:primary.0}}}{2{,}63}$."
+				]
+			},
+			"hint": "Espérance : la linéarité. Écart type : additionne les variances (variables indépendantes), puis prends la racine."
+		},
+		{
+			"statement": "Chaque jour, Inès fait un aller et un retour. La durée d'un aller, en minutes, a pour espérance $25$ et pour écart type $3$ ; la durée d'un retour a pour espérance $40$ et pour écart type $4$. Toutes les durées sont indépendantes. $W$ est le temps total de trajet sur $5$ jours.\n\n$E(W)=?$\n\n$\\sigma(W)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "325",
+					"expectedErrors": [
+						{
+							"answer": "65",
+							"message": "C'est le temps d'**une** journée. La semaine en compte $5$.",
+							"label": "Une journée"
+						},
+						{
+							"answer": "125",
+							"message": "Il manque les retours : chaque jour compte un aller **et** un retour.",
+							"label": "Retours oubliés"
+						},
+						{
+							"answer": "650",
+							"message": "Un trajet ne dure pas $65$ minutes : $65$ est la durée de l'aller et du retour ensemble.",
+							"label": "Dix trajets de 65 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "11.18",
+					"expectedErrors": [
+						{
+							"answer": "35",
+							"message": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent.",
+							"label": "Écarts types additionnés"
+						},
+						{
+							"answer": "125",
+							"message": "C'est la variance du temps total. L'écart type est sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "5",
+							"message": "C'est l'écart type d'**une** journée.",
+							"label": "Une journée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W$ est la somme de $5$ allers et $5$ retours : $E(W)=5\\times25+5\\times40=\\textcolor{{{color:primary.0}}}{325}$.",
+					"Les durées sont indépendantes : $V(W)=5\\times3^2+5\\times4^2=125$.",
+					"$\\sigma(W)=\\sqrt{125}\\approx\\textcolor{{{color:primary.0}}}{11{,}18}$."
+				]
+			},
+			"hint": "Espérance : la linéarité. Écart type : additionne les variances (variables indépendantes), puis prends la racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}5", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance d'**une** partie. Le gain total est une somme de $20$ gains."
+			}
+		},
+		{
+			"description": "Valeurs équiprobables (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["40", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les gains ne sont pas équiprobables : chaque valeur se pondère par sa probabilité."
+			}
+		},
+		{
+			"description": "Perte comptée en gain (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["34", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La perte de $1$ euro compte négativement : $-1\\times0{,}6$."
+			}
+		},
+		{
+			"description": "Écarts types additionnés (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "40{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du gain total. L'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "n oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "2{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type d'**une** partie."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5{,}5", "2{,}63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7{,}5", "2{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce ne donne $4$ points qu'une fois sur deux : son espérance est $4\\times0{,}5$."
+			}
+		},
+		{
+			"description": "Pièce oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3{,}5", "2{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le score compte aussi la pièce."
+			}
+		},
+		{
+			"description": "Espérance du dé fausse (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "2{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance du dé est la moyenne $\\dfrac{1+2+\\cdots+6}{6}$, pas $3$."
+			}
+		},
+		{
+			"description": "Écarts types additionnés (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5{,}5", "3{,}71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5{,}5", "6{,}92"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du score. L'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Pièce oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5{,}5", "1{,}71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type du dé seul : la pièce ajoute sa variance."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["325", "11{,}18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une journée (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["65", "11{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le temps d'**une** journée. La semaine en compte $5$."
+			}
+		},
+		{
+			"description": "Retours oubliés (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["125", "11{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les retours : chaque jour compte un aller **et** un retour."
+			}
+		},
+		{
+			"description": "Dix trajets de 65 min (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["650", "11{,}18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un trajet ne dure pas $65$ minutes : $65$ est la durée de l'aller et du retour ensemble."
+			}
+		},
+		{
+			"description": "Écarts types additionnés (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["325", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les écarts types ne s'ajoutent pas : ce sont les variances qui s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["325", "125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du temps total. L'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Une journée (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["325", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type d'**une** journée."
+			}
+		}
+	]
+}

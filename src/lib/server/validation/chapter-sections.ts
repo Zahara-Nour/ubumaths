@@ -70,14 +70,15 @@ export type ReorderSectionsInput = z.infer<typeof reorderSectionsSchema>;
  *
  * Le quiz de chapitre a été retiré par la migration `20260915340000`, le moteur
  * de questions l'ayant remplacé ; les séries de chapitre (`20261002100000`) ont
- * pris la cinquième place.
+ * pris la cinquième place, les exercices Blocs (`20261213135909`) la sixième.
  */
 export const sectionContentKindSchema = z.enum([
 	'document',
 	'exercise',
 	'checklistItem',
 	'worksheet',
-	'series'
+	'series',
+	'blockly'
 ]);
 
 export type SectionContentKind = z.infer<typeof sectionContentKindSchema>;

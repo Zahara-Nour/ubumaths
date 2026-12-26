@@ -1,0 +1,782 @@
+{
+	"id": "36a37542-6efd-473d-9d2b-37227e1bcc2f",
+	"title": "Calcul littéral multiplicatif",
+	"description": "1/(a/b) = b/a ; (a/b)/(c/d) = ad/(bc) ; ax/b = (a/b) × x ; a/(−1) = −a",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{b}} }{ {{a}} }"
+				}
+			],
+			"statement": "Écris sous la forme d'une fraction : $\\dfrac{1}{\\dfrac{ {{a}} }{ {{b}} }}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!a"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"correction": {
+				"steps": [
+					"$$\\dfrac{1}{\\dfrac{a}{b}}=\\dfrac{b}{a}$$",
+					"$$\\dfrac{1}{\\dfrac{ {{a}} }{ {{b}} }}=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{b}} }{ {{a}} }}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a)*(d))/((b)*(c))}}"
+				}
+			],
+			"statement": "Écris sous la forme d'une fraction irréductible : $\\dfrac{\\dfrac{ {{a}} }{ {{b}} }}{\\dfrac{ {{c}} }{ {{d}} }}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "gcd(c,d) == 1", "(a)*(d) != (b)*(c)"],
+			"correction": {
+				"steps": [
+					"Diviser par une fraction, c'est multiplier par son inverse : $\\dfrac{\\dfrac{a}{b}}{\\dfrac{c}{d}}=\\dfrac{a}{b}\\times\\dfrac{d}{c}=\\dfrac{ad}{bc}$.",
+					"$$\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{ {{d}} }{ {{c}} }=\\dfrac{ {{eval:(a)*(d)}} }{ {{eval:(b)*(c)}} }=\\textcolor{{{color:primary.0}}}{{{eval:((a)*(d))/((b)*(c))}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)/(b)}}"
+				}
+			],
+			"statement": "Complète : $\\dfrac{ {{a}}x}{ {{b}} }=?\\times x$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\dfrac{ab}{c}=\\dfrac{a}{c}\\times b$$",
+					"$$\\dfrac{ {{a}}x}{ {{b}} }=\\textcolor{{{color:primary.0}}}{{{eval:(a)/(b)}}}\\times x$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}x"
+				}
+			],
+			"statement": "Simplifie : $\\dfrac{ {{a}}x}{-1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $-1$, c'est multiplier par $-1$ : $\\dfrac{a}{-1}=(-1)\\times a=-a$.",
+					"$$\\dfrac{ {{a}}x}{-1}=\\textcolor{{{color:primary.0}}}{-{{a}}x}$$"
+				]
+			}
+		},
+		{
+			"statement": "Complète. On suppose ${{p}}\\neq0$.\n\n$$\\dfrac{0}{ {{p}} }=?$$\n\n$$0\\times {{q}}=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "x|m|t"
+				},
+				{
+					"name": "q",
+					"expression": "y|n|k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Zéro partagé en parts égales reste $0$ : $\\dfrac{0}{a}=0$ dès que $a$ n'est pas nul.",
+							"label": "0/a = a"
+						},
+						{
+							"answer": "1",
+							"message": "Une fraction ne vaut $1$ que si son numérateur est égal à son dénominateur : ici le numérateur est $0$.",
+							"label": "0/a = 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Multiplier par $0$ donne toujours $0$, quel que soit l'autre facteur.",
+							"label": "0 × x = x"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Zéro.** $0$ divisé par un nombre non nul vaut $0$ ; $0$ multiplié par n'importe quel nombre vaut $0$.",
+					"$$\\dfrac{0}{ {{p}} }=\\textcolor{{{color:primary.0}}}{0}\\qquad 0\\times {{q}}=\\textcolor{{{color:primary.0}}}{0}$$"
+				]
+			},
+			"hint": "Imagine $0$ partagé en ${{p}}$ parts égales : que reçoit chaque part ? Et que donne $0$ fois un nombre ?"
+		},
+		{
+			"statement": "{{if:t0==0|Complète : $\\dfrac{ {{p}}{{q}} }{ {{r}} }={{p}}\\times\\dfrac{?}{ {{r}} }$|Complète : $\\dfrac{ {{a}}\\times{{b}} }{ {{c}} }={{a}}\\times\\dfrac{?}{ {{c}} }$}}",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "0..1"
+				},
+				{
+					"name": "p",
+					"expression": "x|m|t"
+				},
+				{
+					"name": "q",
+					"expression": "y|n|k"
+				},
+				{
+					"name": "r",
+					"expression": "z|u|w"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b", "b != c", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t0==0|{{q}}|{{b}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t0==0|{{p}}{{q}}|{{eval:(a)*(b)}}}}",
+							"message": "Tu as recopié tout le numérateur : le facteur ${{if:t0==0|{{p}}|{{a}}}}$ est déjà écrit devant la fraction, il ne reste que l'autre facteur.",
+							"label": "Numérateur recopié"
+						},
+						{
+							"answer": "{{if:t0==0|\\frac{ {{q}} }{ {{r}} }|\\frac{ {{b}} }{ {{c}} }}}",
+							"message": "Le dénominateur est déjà écrit sous la case : il ne faut pas diviser une seconde fois par lui.",
+							"label": "Division par le dénominateur en double"
+						},
+						{
+							"answer": "{{if:t0==0|{{p}}|{{a}}}}",
+							"message": "Le facteur ${{if:t0==0|{{p}}|{{a}}}}$ est déjà écrit devant : ce qui manque est l'autre facteur du numérateur.",
+							"label": "Facteur déjà écrit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Fraction et produit.** On peut sortir un facteur du numérateur : $\\dfrac{ab}{c}=a\\times\\dfrac{b}{c}$.",
+					"{{if:t0==0|$$\\dfrac{ {{p}}{{q}} }{ {{r}} }=\\textcolor{{{color:primary.0}}}{{{p}}}\\times\\dfrac{\\textcolor{{{color:primary.1}}}{{{q}}}}{ {{r}} }$$|$$\\dfrac{ {{a}}\\times{{b}} }{ {{c}} }=\\textcolor{{{color:primary.0}}}{{{a}}}\\times\\dfrac{\\textcolor{{{color:primary.1}}}{{{b}}}}{ {{c}} }$$}}"
+				]
+			},
+			"hint": "Dans le numérateur, ${{if:t0==0|{{p}}|{{a}}}}$ est déjà sorti de la fraction : quel est l'autre facteur qui reste au-dessus de la barre ?"
+		},
+		{
+			"statement": "Écris sous la forme d'une fraction irréductible : $\\dfrac{\\dfrac{ {{a}} }{ {{b}} }}{ {{c}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "a != c", "b*c != b+c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)/((b)*(c))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*(c)/(b)}}",
+							"message": "Quand on divise une fraction par $c$, $c$ va au dénominateur : $\\dfrac{a}{b}\\div c=\\dfrac{a}{b\\times c}$.",
+							"label": "c au numérateur"
+						},
+						{
+							"answer": "{{eval:(c)/((a)*(b))}}",
+							"message": "Tu as inversé la fraction : $\\dfrac{a}{b}\\div c$ garde $a$ au numérateur et multiplie le dénominateur par $c$.",
+							"label": "Fraction inversée"
+						},
+						{
+							"answer": "{{eval:(a)/((b)+(c))}}",
+							"message": "On ne divise pas par $c$ en l'ajoutant au dénominateur : $\\dfrac{a}{b}\\div c=\\dfrac{a}{b}\\times\\dfrac{1}{c}$.",
+							"label": "c ajouté au dénominateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $c$, c'est multiplier par son inverse : $\\dfrac{ \\dfrac{a}{b} }{c}=\\dfrac{a}{b}\\times\\dfrac{1}{c}=\\dfrac{a}{b\\times c}$.",
+					"$$\\dfrac{\\dfrac{ {{a}} }{ {{b}} }}{ {{c}} }=\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{1}{ {{c}} }=\\dfrac{ {{a}} }{ {{eval:(b)*(c)}} }=\\textcolor{{{color:primary.0}}}{{{eval:(a)/((b)*(c))}}}$$"
+				]
+			},
+			"hint": "Diviser par ${{c}}$, c'est multiplier par son inverse. Où se place ${{c}}$ dans la fraction obtenue ?"
+		},
+		{
+			"statement": "Écris sous la forme d'une fraction irréductible {{if:t==0|l'inverse du double de ${{n}}$|le double de l'inverse de ${{n}}$}}.\n\n$?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "3|5|7|9|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\frac{1}{ {{eval:2*n}} }|\\frac{2}{ {{n}} }}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\frac{2}{ {{n}} }|\\frac{1}{ {{eval:2*n}} }}}",
+							"message": "{{if:t==0|Tu as pris le double de l'inverse : ici on double d'abord le nombre, puis on prend l'inverse du résultat.|Tu as pris l'inverse du double : ici on prend d'abord l'inverse, puis on double.}}",
+							"label": "Ordre des deux opérations inversé"
+						},
+						{
+							"answer": "\\frac{ {{n}} }{2}",
+							"message": "{{if:t==0|Tu as pris la moitié du nombre : l'inverse de $x$ est $\\dfrac{1}{x}$, pas $\\dfrac{x}{2}$.|Tu as pris la moitié du nombre : l'inverse de $x$ est $\\dfrac{1}{x}$, pas $\\dfrac{x}{2}$.}}",
+							"label": "Moitié au lieu de l'inverse"
+						},
+						{
+							"answer": "{{if:t==0|\\frac{1}{ {{n}} }|{{eval:2*n}}}}",
+							"message": "{{if:t==0|Tu as oublié de doubler : l'inverse de ${{n}}$ est $\\dfrac{1}{ {{n}} }$, mais il faut l'inverse du double de ${{n}}$.|Tu as oublié de prendre l'inverse : l'inverse d'un nombre est un quotient $\\dfrac{1}{\\cdot}$.}}",
+							"label": "Une des deux opérations oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:t==0|Le double de ${{n}}$ est ${{eval:2*n}}$ ; son inverse est $\\dfrac{1}{ {{eval:2*n}} }$.|L'inverse de ${{n}}$ est $\\dfrac{1}{ {{n}} }$ ; son double est $2\\times\\dfrac{1}{ {{n}} }=\\dfrac{2}{ {{n}} }$.}}",
+					"$$\\textcolor{{{color:primary.0}}}{{{if:t==0|\\dfrac{1}{ {{eval:2*n}} }|\\dfrac{2}{ {{n}} }}}}$$"
+				]
+			},
+			"hint": "Repère les deux opérations (doubler, prendre l'inverse) et l'ordre dans lequel on les effectue : l'ordre du texte est celui du calcul."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"description": "1/(3/5) = 5/3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"description": "Erreur : 3/5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{14}{15}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "(2/3)/(5/7) = 14/15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "Erreur : (2 × 5)/(3 × 7)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "3x/4 = (3/4) × x",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : 4/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-5x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "5x/(−1) = −5x",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5x"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur : 5x",
+			"variationIndex": 3
+		},
+		{
+			"description": "P9 : 0/a = 0 et 0 × x = 0",
+			"variationIndex": 4,
+			"variables": {
+				"p": "x|x",
+				"q": "y|y"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "0"]
+		},
+		{
+			"description": "P9 : 0/a = a",
+			"variationIndex": 4,
+			"variables": {
+				"p": "x|x",
+				"q": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro partagé en parts égales reste $0$ : $\\dfrac{0}{a}=0$ dès que $a$ n'est pas nul."
+			},
+			"answers": ["x", "0"]
+		},
+		{
+			"description": "P9 : 0/a = 1",
+			"variationIndex": 4,
+			"variables": {
+				"p": "x|x",
+				"q": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fraction ne vaut $1$ que si son numérateur est égal à son dénominateur : ici le numérateur est $0$."
+			},
+			"answers": ["1", "0"]
+		},
+		{
+			"description": "P9 : 0 × x = x",
+			"variationIndex": 4,
+			"variables": {
+				"p": "x|x",
+				"q": "y|y"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par $0$ donne toujours $0$, quel que soit l'autre facteur."
+			},
+			"answers": ["0", "y"]
+		},
+		{
+			"description": "P9 : « impossible » écrit pour 0/a (pas de bouton, pas d'erreur prévue)",
+			"variationIndex": 4,
+			"variables": {
+				"p": "x|x",
+				"q": "y|y"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["impossible", "0"]
+		},
+		{
+			"description": "P9 : ab/c, lettres : ?=b",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "0",
+				"p": "x|x",
+				"q": "y|y",
+				"r": "z|z"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y"]
+		},
+		{
+			"description": "P9 : ab/c, lettres : numérateur recopié",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "0",
+				"p": "x|x",
+				"q": "y|y",
+				"r": "z|z"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié tout le numérateur : le facteur $x$ est déjà écrit devant la fraction, il ne reste que l'autre facteur."
+			},
+			"answers": ["xy"]
+		},
+		{
+			"description": "P9 : ab/c, lettres : divisé deux fois",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "0",
+				"p": "x|x",
+				"q": "y|y",
+				"r": "z|z"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est déjà écrit sous la case : il ne faut pas diviser une seconde fois par lui."
+			},
+			"answers": ["\\frac{y}{z}"]
+		},
+		{
+			"description": "P9 : ab/c, lettres : facteur déjà écrit",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "0",
+				"p": "x|x",
+				"q": "y|y",
+				"r": "z|z"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $x$ est déjà écrit devant : ce qui manque est l'autre facteur du numérateur."
+			},
+			"answers": ["x"]
+		},
+		{
+			"description": "P9 : 3 × 5 / 7 = 3 × 5/7 : ?=5",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "1",
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "P9 : 3 × 5 / 7 : produit recopié",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "1",
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié tout le numérateur : le facteur $3$ est déjà écrit devant la fraction, il ne reste que l'autre facteur."
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "P9 : 3 × 5 / 7 : divisé deux fois",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "1",
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est déjà écrit sous la case : il ne faut pas diviser une seconde fois par lui."
+			},
+			"answers": ["\\frac{5}{7}"]
+		},
+		{
+			"description": "P9 : 3 × 5 / 7 : facteur déjà écrit",
+			"variationIndex": 5,
+			"variables": {
+				"t0": "1",
+				"a": "3",
+				"b": "5",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $3$ est déjà écrit devant : ce qui manque est l'autre facteur du numérateur."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "P9 : (3/4)/5 = 3/20",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{20}"]
+		},
+		{
+			"description": "P9 : (4/3)/6 = 2/9 (simplifiée)",
+			"variationIndex": 6,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{9}"]
+		},
+		{
+			"description": "P9 : (4/3)/6 = 4/18 (non simplifiée)",
+			"variationIndex": 6,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{4}{18}"]
+		},
+		{
+			"description": "P9 : (3/4)/5 : c au numérateur",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on divise une fraction par $c$, $c$ va au dénominateur : $\\dfrac{a}{b}\\div c=\\dfrac{a}{b\\times c}$."
+			},
+			"answers": ["\\frac{15}{4}"]
+		},
+		{
+			"description": "P9 : (3/4)/5 : fraction inversée",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la fraction : $\\dfrac{a}{b}\\div c$ garde $a$ au numérateur et multiplie le dénominateur par $c$."
+			},
+			"answers": ["\\frac{5}{12}"]
+		},
+		{
+			"description": "P9 : (3/4)/5 : c ajouté au dénominateur",
+			"variationIndex": 6,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise pas par $c$ en l'ajoutant au dénominateur : $\\dfrac{a}{b}\\div c=\\dfrac{a}{b}\\times\\dfrac{1}{c}$."
+			},
+			"answers": ["\\frac{3}{9}"]
+		},
+		{
+			"description": "P9 : l'inverse du double de 7 = 1/14",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"n": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{14}"]
+		},
+		{
+			"description": "P9 : l'inverse du double de 7 = 2/7",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le double de l'inverse : ici on double d'abord le nombre, puis on prend l'inverse du résultat."
+			},
+			"answers": ["\\frac{2}{7}"]
+		},
+		{
+			"description": "P9 : l'inverse du double de 7 = 7/2",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié du nombre : l'inverse de $x$ est $\\dfrac{1}{x}$, pas $\\dfrac{x}{2}$."
+			},
+			"answers": ["\\frac{7}{2}"]
+		},
+		{
+			"description": "P9 : l'inverse du double de 7 = 1/7",
+			"variationIndex": 7,
+			"variables": {
+				"t": "0",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de doubler : l'inverse de $7$ est $\\dfrac{1}{7}$, mais il faut l'inverse du double de $7$."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "P9 : le double de l'inverse de 7 = 2/7",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"n": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{7}"]
+		},
+		{
+			"description": "P9 : le double de l'inverse de 7 = 1/14",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse du double : ici on prend d'abord l'inverse, puis on double."
+			},
+			"answers": ["\\frac{1}{14}"]
+		},
+		{
+			"description": "P9 : le double de l'inverse de 7 = 7/2",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié du nombre : l'inverse de $x$ est $\\dfrac{1}{x}$, pas $\\dfrac{x}{2}$."
+			},
+			"answers": ["\\frac{7}{2}"]
+		},
+		{
+			"description": "P9 : le double de l'inverse de 7 = 14",
+			"variationIndex": 7,
+			"variables": {
+				"t": "1",
+				"n": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de prendre l'inverse : l'inverse d'un nombre est un quotient $\\dfrac{1}{\\cdot}$."
+			},
+			"answers": ["14"]
+		}
+	]
+}

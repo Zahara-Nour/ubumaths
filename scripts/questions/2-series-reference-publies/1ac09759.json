@@ -1,0 +1,328 @@
+{
+	"id": "1ac09759-00b1-498f-ae7c-2a773ca175c4",
+	"title": "Résoudre graphiquement une équation √x = k",
+	"description": "Équation √x = k lue sur la courbe de la fonction racine carrée : k ∈ {1 ; 2 ; 3}, k = 0, k < 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{r}} ; {{r}} \\}",
+							"message": "$\\sqrt{x}$ n'est défini que pour $x\\geqslant 0$ : la courbe n'a qu'un point d'ordonnée ${{k}}$.",
+							"label": "{−k² ; k²}"
+						},
+						{
+							"answer": "{{if:k==1|\\{ -{{r}} ; {{r}} \\}|\\{ {{k}} \\} }}",
+							"message": "Tu as recopié ${{k}}$, l'ordonnée du point : la solution est son abscisse, lue sur l'axe horizontal.",
+							"label": "k recopié"
+						},
+						{
+							"answer": "{{if:k==1|\\{ -{{r}} ; {{r}} \\}|\\{ \\sqrt{ {{k}} } \\} }}",
+							"message": "Tu as pris la racine de ${{k}}$ : on cherche le nombre dont la racine vaut ${{k}}$, c'est son carré.",
+							"label": "{√k}"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction racine carrée $f : x\\mapsto \\sqrt{x}$, définie sur $[0\\,;+\\infty[$.\n\n```courbe\nx: -1 ; 10\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée.\n```\n\nRésous graphiquement l'équation $\\sqrt{x}={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(k)^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les solutions sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: -1 ; 10\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{r}} ; {{k}}), A'({{r}} ; 0)\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée et droite horizontale en pointillé, qui la coupe en A. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe la courbe en un seul point, d'abscisse ${{r}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ {{r}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\{ 0 \\}|\\varnothing}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ 0 \\} }}",
+							"message": "{{if:t==0|La courbe part de l'origine du repère : $\\sqrt{0}=0$, l'équation a une solution.|Tu as donné $0$, mais $\\sqrt{0}=0$ : une racine carrée n'est jamais négative, aucun point de la courbe n'a pour ordonnée ${{k}}$.}}",
+							"label": "∅ et {0} échangés"
+						},
+						{
+							"answer": "{{if:t==0|{{if:t==0|\\varnothing|\\{ 0 \\} }}|\\{ {{eval:(u)^2}} \\} }}",
+							"message": "Tu as élevé ${{k}}$ au carré, mais la racine de ${{eval:(u)^2}}$ est ${{u}}$ : une racine carrée n'est jamais négative.",
+							"label": "{k²}"
+						},
+						{
+							"answer": "{{if:t==0|{{if:t==0|\\varnothing|\\{ 0 \\} }}|\\{ {{k}} \\} }}",
+							"message": "Tu as recopié ${{k}}$ : on cherche l'abscisse d'un point de la courbe d'ordonnée ${{k}}$, et la courbe ne descend jamais sous l'axe des abscisses.",
+							"label": "k recopié"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction racine carrée $f : x\\mapsto \\sqrt{x}$, définie sur $[0\\,;+\\infty[$.\n\n```courbe\nx: -1 ; 10\ny: -5 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée.\n```\n\nRésous graphiquement l'équation $\\sqrt{x}={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:0-(t)*(u)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$.",
+					"```courbe\nx: -1 ; 10\ny: -5 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: {{if:t==0|O(0 ; 0)| }}\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée et droite y = {{k}}.\n```",
+					"{{if:t==0|La droite $y=0$ (l'axe des abscisses) touche la courbe en un seul point, l'origine. $S=\\textcolor{{{color:primary.0}}}{\\{ 0 \\}}$.|La droite est sous la courbe et ne la coupe pas : une racine carrée n'est jamais négative. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"r": "4"
+			},
+			"description": "√x = 2 : S = {4}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"r": "4"
+			},
+			"description": "Erreur : k recopié ({2})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\sqrt{2}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"r": "4"
+			},
+			"description": "Erreur : {√2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-4;4\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"r": "4"
+			},
+			"description": "Erreur : {−4 ; 4}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"t": "0",
+				"u": "2"
+			},
+			"description": "√x = 0 : S = {0}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-3",
+				"t": "1",
+				"u": "3"
+			},
+			"description": "√x = −3 : S = ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{9\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-3",
+				"t": "1",
+				"u": "3"
+			},
+			"description": "Erreur : {9}",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : {−k² ; k²}",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"r": "4"
+			},
+			"answers": ["\\{ -4 ; 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{x}$ n'est défini que pour $x\\geqslant 0$ : la courbe n'a qu'un point d'ordonnée $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "9"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié $3$, l'ordonnée du point : la solution est son abscisse, lue sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"r": "1"
+			},
+			"answers": ["\\{ -1 ; 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{x}$ n'est défini que pour $x\\geqslant 0$ : la courbe n'a qu'un point d'ordonnée $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {√k}",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "9"
+			},
+			"answers": ["\\{ \\sqrt{ 3 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la racine de $3$ : on cherche le nombre dont la racine vaut $3$, c'est son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : {√k} (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"r": "1"
+			},
+			"answers": ["\\{ -1 ; 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{x}$ n'est défini que pour $x\\geqslant 0$ : la courbe n'a qu'un point d'ordonnée $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et {0} échangés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "1",
+				"k": "-1"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $0$, mais $\\sqrt{0} = 0$ : une racine carrée n'est jamais négative, aucun point de la courbe n'a pour ordonnée $-1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k²}",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "3",
+				"k": "-3"
+			},
+			"answers": ["\\{ 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé $-3$ au carré, mais la racine de $9$ est $3$ : une racine carrée n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k²} (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "3",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe part de l'origine du repère : $\\sqrt{0} = 0$, l'équation a une solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "3",
+				"k": "-3"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié $-3$ : on cherche l'abscisse d'un point de la courbe d'ordonnée $-3$, et la courbe ne descend jamais sous l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "3",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe part de l'origine du repère : $\\sqrt{0} = 0$, l'équation a une solution."
+			}
+		}
+	]
+}

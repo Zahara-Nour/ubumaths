@@ -11,6 +11,7 @@
 	import { QUIZ_QUESTIONS } from '#lib/config/buddy-quiz.ts';
 	import { scoreQuiz } from '#lib/utils/buddy-xp.ts';
 	import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
+	import { fetchStudentBuddy } from '#lib/utils/student-buddy-fetch.ts';
 	import PalotinQuizQuestion from './PalotinQuizQuestion.svelte';
 	import PalotinResult from './PalotinResult.svelte';
 	import BuddyAvatar from './BuddyAvatar.svelte';
@@ -20,9 +21,11 @@
 
 	interface Props {
 		onComplete: () => void;
+		/** Ouvert depuis le bandeau du tableau de bord : l'élève peut repartir sans choisir */
+		onCancel?: () => void;
 	}
 
-	let { onComplete }: Props = $props();
+	let { onComplete, onCancel }: Props = $props();
 
 	type QuizStep = 'intro' | 'question' | 'result';
 
@@ -66,6 +69,14 @@
 				body: JSON.stringify({ palotinType: palotin })
 			});
 
+			if (response.status === 409) {
+				// Choisi entre-temps (autre appareil, changement) : on relit le Palotin et on ferme
+				const current = await fetchStudentBuddy();
+				if (current !== undefined) studentCache.hydrateBuddy(current);
+				toaster.info('Ton Palotin est déjà choisi.');
+				onComplete();
+				return;
+			}
 			if (!response.ok) {
 				const data = await response.json().catch(() => ({}));
 				throw new Error(data.message || 'Erreur lors du choix');
@@ -95,8 +106,8 @@
 			<div class="flex flex-col items-center gap-6 px-4" in:fade={{ duration: 200 }}>
 				<h2 class="text-center text-2xl! font-bold md:text-3xl!">Choisis ton Palotin !</h2>
 				<p class="max-w-md text-center text-muted-foreground">
-					Un Palotin est un compagnon qui t'accompagne dans tes maths. Reponds a 4 questions pour
-					decouvrir lequel te correspond le mieux.
+					Un Palotin est un compagnon qui t'accompagne dans tes maths. Réponds à 4 questions pour
+					découvrir lequel te correspond le mieux.
 				</p>
 
 				<!-- 3 silhouettes -->
@@ -121,6 +132,12 @@
 				scores={quizResult.scores}
 				onChoose={handleChoose}
 			/>
+		{/if}
+		<!-- Ouvert depuis le bandeau : une sortie à chaque étape (le quiz couvre l'écran) -->
+		{#if onCancel}
+			<div class="mt-4 flex justify-center">
+				<Button variant="ghost" onclick={onCancel}>Plus tard</Button>
+			</div>
 		{/if}
 	</div>
 </div>

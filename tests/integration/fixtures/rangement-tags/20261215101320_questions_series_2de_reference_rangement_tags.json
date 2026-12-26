@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261215101320_questions_series_2de_reference_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a491a380-33ab-4d63-bce5-543c4d860efd",
+			"title": "Résoudre 1/x = k par le calcul",
+			"fichier": "A2-resoudre-inverse-egal-k-par-le-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-464"]
+		},
+		{
+			"id": "e0249b03-99c1-4d35-90ba-65c229f33389",
+			"title": "Résoudre |x| = k par le calcul",
+			"fichier": "A3-resoudre-valeur-absolue-egal-k-par-le-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-458"]
+		},
+		{
+			"id": "88e0b0b9-e816-496e-82bd-ec82ffef749a",
+			"title": "Cours : la fonction carré",
+			"fichier": "C1-cours-carte-fonction-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["2-334"]
+		},
+		{
+			"id": "e737f52e-485f-4e50-9e9d-0fd09ea97aa2",
+			"title": "Cours : le répertoire des courbes de référence",
+			"fichier": "C10-cours-carte-repertoire-des-courbes.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "338a5f4b-0b2a-438f-829b-a30ee7b8b59c",
+			"title": "Cours : comparer des images, vrai ou faux",
+			"fichier": "C11-cours-vrai-faux-comparer-des-images.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "f4fd3a1a-deab-432d-bb08-cc106d8a0416",
+			"title": "Cours : la fonction carré, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-fonction-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "9122223f-0fce-4d42-b4b9-ab6bba6beead",
+			"title": "Cours : la fonction inverse",
+			"fichier": "C3-cours-carte-fonction-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "définition et courbe",
+			"points": ["2-335"]
+		},
+		{
+			"id": "44461dbd-cf6b-4eb7-96f3-87e7efd18977",
+			"title": "Cours : la fonction inverse, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-fonction-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "définition et courbe",
+			"points": ["2-335"]
+		},
+		{
+			"id": "eb16edeb-51d6-429b-91c6-3b53175f6f0e",
+			"title": "Cours : la fonction valeur absolue",
+			"fichier": "C5-cours-carte-fonction-valeur-absolue.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "courbe",
+			"points": ["2-333"]
+		},
+		{
+			"id": "87c4d22f-fa8f-42ed-82af-88505035cfcc",
+			"title": "Cours : la fonction racine carrée",
+			"fichier": "C6-cours-carte-fonction-racine-carree.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-467"]
+		},
+		{
+			"id": "7b3a08c4-5171-44c8-a94b-4874718595e9",
+			"title": "Cours : la fonction racine carrée, vrai ou faux",
+			"fichier": "C7-cours-vrai-faux-fonction-racine-carree.json",
+			"branche": "Fonctions",
+			"notion": "Fonction racine carrée",
+			"sousNotion": "√x = k, √x < k",
+			"points": ["2-469"]
+		},
+		{
+			"id": "efe5716d-8b65-40ab-816e-b8eee00e1590",
+			"title": "Cours : la fonction cube",
+			"fichier": "C8-cours-carte-fonction-cube.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-470"]
+		},
+		{
+			"id": "6b44a2fe-11ae-4cc6-8c81-1276cdbed516",
+			"title": "Cours : la fonction cube, vrai ou faux",
+			"fichier": "C9-cours-vrai-faux-fonction-cube.json",
+			"branche": "Fonctions",
+			"notion": "Fonction cube",
+			"sousNotion": "x³ = k, x³ < k",
+			"points": ["2-472"]
+		},
+		{
+			"id": "37669651-8ef1-44d0-948c-e7b05558f98a",
+			"title": "Méthode : x² = k ou x² < k, que faire ?",
+			"fichier": "M1-methode-carre-egal-k-que-faire.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["2-463"]
+		},
+		{
+			"id": "2c7f6c4d-8097-4974-9aef-edff76b68cb1",
+			"title": "Méthode : 1/x = k ou 1/x < k, que faire ?",
+			"fichier": "M2-methode-inverse-egal-k-que-faire.json",
+			"branche": "Fonctions",
+			"notion": "Fonction inverse",
+			"sousNotion": "1/x = k, 1/x < k",
+			"points": ["2-466"]
+		},
+		{
+			"id": "4a9d6e7c-16f9-4b05-bbc3-048c1d2a7e4a",
+			"title": "Méthode : comparer f(a) et f(b), que regarder ?",
+			"fichier": "M3-methode-comparer-des-images-que-regarder.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-356"]
+		},
+		{
+			"id": "ee4937fa-90e6-411a-a1aa-5ddecce7b793",
+			"title": "Problème : modéliser avec une fonction de référence",
+			"fichier": "P1-probleme-modeliser-avec-une-fonction-de-reference.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-495"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

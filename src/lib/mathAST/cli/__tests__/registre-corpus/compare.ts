@@ -22,6 +22,13 @@
  *   (texte, `\unit{m}` vaut `\mathrm{m}`), puis le nombre jugé comme une
  *   expression. Une autre unité est une autre réponse, même de même valeur
  *   (`12 km` n'est pas `12000 m`).
+ * - **Réponse qui dit ses ensembles** (`.réciproque` :
+ *   `\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]`) : la formule est comparée comme
+ *   une expression, les ensembles au texte près (espaces et `\\left` à part) ;
+ *   absents, autres ou en trop : statut `condition`.
+ * - **Réponse qui dit sa condition** (`1\text{,}\quad\text{pour }x \neq -1`) :
+ *   la réponse jugée comme une expression, la condition au texte près ; une
+ *   condition absente, autre ou en trop → `condition`.
  * - **Verdict** (`\text{vrai}`) et **refus** (message) : texte exact.
  * - **Écriture décimale** (`decimal`, décision A du lot 2) : jugée une fois la
  *   réponse juste, au texte près (virgule ou point, `\times 10^{n}` ou
@@ -54,10 +61,17 @@ export type Produced =
 			readonly decimal?: string;
 			/** Le registre dit si elle est exacte (`decimalExact`) ; sinon, le signe le dit */
 			readonly decimalExact?: boolean;
+			/** La phrase dite à côté de la réponse (`message` du corpus) */
+			readonly note?: string;
 	  }
 	| { readonly kind: 'refus'; readonly message: string }
 	/** Ni réponse brute lisible ni refus (sortie texte seule, champ absent) */
-	| { readonly kind: 'sans-reponse'; readonly detail: string };
+	| {
+			readonly kind: 'sans-reponse';
+			readonly detail: string;
+			/** La phrase dite à côté (`message` du corpus), pour une ligne `phrase` */
+			readonly note?: string;
+	  };
 
 export type Verdict =
 	| { readonly status: 'juste' }
@@ -74,8 +88,12 @@ export type Verdict =
 	| { readonly status: 'message'; readonly rendu: string }
 	/** Refus attendu : une réponse a été rendue */
 	| { readonly status: 'accepte'; readonly rendu: string }
+	/** La condition dite avec la réponse (« , pour x ≠ 0 ») : autre, absente, ou en trop */
+	| { readonly status: 'condition'; readonly rendu: string }
 	/** Réponse juste, écriture décimale autre ou absente */
 	| { readonly status: 'décimal'; readonly rendu: string }
+	/** Réponse juste, phrase d'à côté autre ou absente */
+	| { readonly status: 'note'; readonly rendu: string }
 	/** L'attendu lui-même ne se lit pas : bug du CORPUS */
 	| { readonly status: 'corpus'; readonly rendu: string };
 
@@ -115,6 +133,15 @@ interface SetAnswer {
 // Constantes
 // =============================================================================
 
+/** Ce qui sépare une réponse de sa condition : `\text{,}\quad\text{pour }` */
+const CONDITION_MARK = /\\text\{,\}\s*\\quad\s*\\text\{pour\s*\}/;
+
+/**
+ * Ce qui sépare une formule de ses ensembles (`.réciproque`, Q-R1) :
+ * `\\dfrac{x-3}{2}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}`
+ */
+const SETS_MARK = /\\text\{,\}\s*\\quad\s*(?!\\text\{pour)/;
+
 /** Points de contrôle, communs à toutes les lettres (x, C…) */
 const SAMPLE_POINTS: readonly number[] = [0.37, 1.3, 2.71, -0.6, 4.2, -1.9];
 
@@ -131,9 +158,11 @@ const MIN_POINTS = 3;
 /** Juger ce qu'un outil a rendu pour une entrée du corpus. */
 export function judge(c: RegistreCase, produced: Produced, options: JudgeOptions = {}): Verdict {
 	const verdict = judgeAnswer(c, produced);
-	if (verdict.status !== 'juste' || produced.kind !== 'reponse' || c.decimal === undefined) {
-		return verdict;
+	if (verdict.status !== 'juste' || produced.kind === 'refus') return verdict;
+	if (c.message !== undefined && produced.note !== c.message) {
+		return { status: 'note', rendu: produced.note ?? '(aucune)' };
 	}
+	if (c.decimal === undefined || produced.kind !== 'reponse') return verdict;
 	return judgeDecimal(c.decimal, c.decimalExact === true, produced, options);
 }
 
@@ -149,9 +178,43 @@ function judgeAnswer(c: RegistreCase, produced: Produced): Verdict {
 			: { status: 'sans-reponse', rendu: produced.detail };
 	}
 	if (produced.kind === 'refus') return { status: 'refus', rendu: produced.message };
+	if (c.phrase === true) {
+		// Une phrase à la place d'une réponse : ni refus ni écriture mathématique
+		if (produced.kind === 'reponse') return { status: 'accepte', rendu: produced.latex };
+		return produced.detail === c.attendu
+			? { status: 'juste' }
+			: { status: 'message', rendu: produced.detail };
+	}
 	if (produced.kind === 'sans-reponse') return { status: 'sans-reponse', rendu: produced.detail };
 
 	const rendu = produced.latex;
+	// `.réciproque` : la formule, puis ses deux ensembles, départ → arrivée
+	const withSets = splitSets(c.attendu);
+	if (withSets.sets !== null) {
+		const given = splitSets(rendu);
+		if (given.sets === null || compact(given.sets) !== compact(withSets.sets)) {
+			return { status: 'condition', rendu };
+		}
+		if (!readable(withSets.answer)) {
+			return { status: 'corpus', rendu: `attendu illisible : ${c.attendu}` };
+		}
+		const verdict = compareExpressions(given.answer, withSets.answer);
+		return verdict === 'juste' ? { status: 'juste' } : { status: verdict, rendu };
+	}
+	if (splitSets(rendu).sets !== null) return { status: 'condition', rendu };
+	const expected = splitCondition(c.attendu);
+	if (expected.condition !== null) {
+		const given = splitCondition(rendu);
+		if (given.condition === null || compact(given.condition) !== compact(expected.condition)) {
+			return { status: 'condition', rendu };
+		}
+		if (!readable(expected.answer)) {
+			return { status: 'corpus', rendu: `attendu illisible : ${c.attendu}` };
+		}
+		const verdict = compareExpressions(given.answer, expected.answer);
+		return verdict === 'juste' ? { status: 'juste' } : { status: verdict, rendu };
+	}
+	if (splitCondition(rendu).condition !== null) return { status: 'condition', rendu };
 	if (isText(c.attendu)) {
 		return compact(rendu) === compact(c.attendu)
 			? { status: 'juste' }
@@ -181,7 +244,15 @@ export function expectedProblem(c: RegistreCase): string | null {
 	if (c.decimal !== undefined && readDecimal(c.decimal) === null) {
 		return `écriture décimale illisible : ${c.decimal}`;
 	}
-	if (c.refus === true || isText(c.attendu)) return null;
+	if (c.refus === true || c.phrase === true || isText(c.attendu)) return null;
+	const withSets = splitSets(c.attendu);
+	if (withSets.sets !== null) {
+		return readable(withSets.answer) ? null : `attendu illisible : ${c.attendu}`;
+	}
+	const conditional = splitCondition(c.attendu);
+	if (conditional.condition !== null) {
+		return readable(conditional.answer) ? null : `attendu illisible : ${c.attendu}`;
+	}
 	if (/^[SD]\s*=/.test(c.attendu)) {
 		const set = readSet(c.attendu);
 		if (set === null) return `ensemble illisible : ${c.attendu}`;
@@ -193,6 +264,26 @@ export function expectedProblem(c: RegistreCase): string | null {
 		return readable(quantity.value) ? null : `grandeur illisible : ${c.attendu}`;
 	}
 	return readable(c.attendu) ? null : `attendu illisible : ${c.attendu}`;
+}
+
+/** `1\text{,}\quad\text{pour }x \neq 0` → la réponse `1`, la condition `x \neq 0` */
+function splitCondition(latex: string): { answer: string; condition: string | null } {
+	const match = CONDITION_MARK.exec(latex);
+	if (match === null) return { answer: latex, condition: null };
+	return {
+		answer: latex.slice(0, match.index),
+		condition: latex.slice(match.index + match[0].length)
+	};
+}
+
+/** `\\sqrt{x}\\text{,}\\quad [0 ; 4] \\to [0 ; 2]` → la formule `\\sqrt{x}`, les ensembles `[0 ; 4] \\to [0 ; 2]` */
+function splitSets(latex: string): { answer: string; sets: string | null } {
+	const match = SETS_MARK.exec(latex);
+	const sets = match === null ? null : latex.slice(match.index + match[0].length);
+	if (match === null || sets === null || !sets.includes('\\to')) {
+		return { answer: latex, sets: null };
+	}
+	return { answer: latex.slice(0, match.index), sets };
 }
 
 function isText(latex: string): boolean {
@@ -212,6 +303,11 @@ function compact(latex: string): string {
 		.replace(/\\geqslant/g, '\\geq')
 		.replace(/\\leqslant/g, '\\leq')
 		.replace(/\s+/g, '');
+}
+
+/** `20{}^{\circ}` → `20~\unit{°}` : la même unité, dans l'écriture que le parseur relit */
+function withDegreeUnit(latex: string): string {
+	return latex.replace(/(?:~|\\,|\s)*\{\}\^\{\\circ\}/g, '~\\unit{°}');
 }
 
 /** `0,75` / `0{,}75` → `0.75`, pour la lecture numérique seulement */
@@ -247,7 +343,14 @@ function variablesOf(latex: string): string[] {
 }
 
 /** `juste` (même forme), `forme` (même valeur), `valeur` (autre valeur ou incomparable) */
-function compareExpressions(rendered: string, expected: string): 'juste' | 'forme' | 'valeur' {
+function compareExpressions(
+	writtenRendered: string,
+	writtenExpected: string
+): 'juste' | 'forme' | 'valeur' {
+	// Un angle DANS l'expression (`\cos(20{}^{\circ})`, écriture de l'Atelier) : le
+	// parseur ne lit que `\unit{°}`, la même unité (registre-reference, `.intégrer`)
+	const rendered = withDegreeUnit(writtenRendered);
+	const expected = withDegreeUnit(writtenExpected);
 	if (compact(rendered) === compact(expected)) return 'juste';
 	if (/\\infty/.test(rendered) || /\\infty/.test(expected)) return 'valeur';
 	let form: ReturnType<typeof checkForm> | null;

@@ -14,7 +14,8 @@ import {
 	createChapter,
 	updateChapter,
 	deleteChapter,
-	reorderChapters
+	reorderChapters,
+	ChapterListMismatchError
 } from '#lib/server/chapters.ts';
 import {
 	listChapterTemplates,
@@ -23,8 +24,8 @@ import {
 } from '#lib/server/chapter-templates.ts';
 import {
 	createChapterSchema,
-	updateChapterSchema,
-	reorderChaptersSchema
+	reorderChaptersSchema,
+	updateChapterSchema
 } from '#lib/server/validation/chapters.ts';
 import { instantiateTemplateSchema } from '#lib/server/validation/chapter-templates.ts';
 import type { ChapterSummary } from '#lib/types/chapters.ts';
@@ -338,62 +339,45 @@ export const actions: Actions = {
 	},
 
 	/**
-	 * Reorder chapters
+	 * Enregistrer l'ordre des chapitres, glissé par le professeur.
+	 *
+	 * Champ `order` : la liste JSON des identifiants, dans l'ordre voulu. Elle
+	 * doit être exactement celle des chapitres de la classe, sinon 409 avant
+	 * toute écriture.
 	 */
 	reorder: async ({ request, locals, params }) => {
 		await requireRole(locals, 'teacher');
-		const { classId } = params;
 
-		// Verify class exists
-		const { data: classData, error: classDataError } = await locals.supabase
-			.from('classes')
-			.select('id')
-			.eq('id', classId)
-			.single();
-
-		// PGRST116 = la ligne n'existe pas, et le refus qui suit est légitime. Toute
-		// AUTRE panne produisait le même « accès refusé ».
-		if (classDataError && classDataError.code !== 'PGRST116') {
-			logger.error('Vérification impossible :', classDataError);
-			return fail(500, { error: 'Verification impossible' });
-		}
-
-		if (!classData) {
-			return fail(403, { error: 'Acces refuse', action: 'reorder' });
+		const classIdResult = classIdSchema.safeParse(params.classId);
+		if (!classIdResult.success) {
+			return fail(400, { error: 'Classe invalide', action: 'reorder' });
 		}
 
 		const formData = await request.formData();
-		const orderJson = formData.get('order') as string;
-
-		let orderUpdates: Array<{ id: string; displayOrder: number }>;
+		let chapterIds: unknown;
 		try {
-			orderUpdates = JSON.parse(orderJson);
+			chapterIds = JSON.parse(String(formData.get('order') ?? ''));
 		} catch {
-			return fail(400, { error: 'Format invalide', action: 'reorder' });
+			return fail(400, { error: 'Ordre illisible', action: 'reorder' });
 		}
 
-		// Validate input
-		const validation = reorderChaptersSchema.safeParse({
-			chapters: orderUpdates
-		});
-
+		const validation = reorderChaptersSchema.safeParse({ chapterIds });
 		if (!validation.success) {
-			return fail(400, {
-				error: validation.error.issues[0].message,
-				action: 'reorder'
-			});
+			return fail(400, { error: validation.error.issues[0].message, action: 'reorder' });
 		}
 
-		// Reorder chapters
 		const { error: reorderError } = await reorderChapters(
-			classId,
-			validation.data.chapters,
+			classIdResult.data,
+			validation.data.chapterIds,
 			locals.supabase
 		);
 
+		if (reorderError instanceof ChapterListMismatchError) {
+			return fail(409, { error: reorderError.message, action: 'reorder' });
+		}
 		if (reorderError) {
 			logger.error('[Reorder Chapters] Error:', reorderError);
-			return fail(500, { error: 'Erreur lors du reordonnancement', action: 'reorder' });
+			return fail(500, { error: 'Impossible d’enregistrer l’ordre', action: 'reorder' });
 		}
 
 		return { success: true, action: 'reorder' };

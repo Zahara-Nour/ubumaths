@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261218055024_questions_1_series_independance_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "137dedc0-d9ee-482c-a00e-9f5050902242",
+			"title": "Cours : l'indépendance de deux évènements (carte)",
+			"fichier": "C1-cours-carte-independance-de-deux-evenements.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1GEN-009"]
+		},
+		{
+			"id": "04527f11-398f-4484-926b-295f19b39a7c",
+			"title": "Cours : répéter une épreuve à deux issues (carte)",
+			"fichier": "C2-cours-carte-repeter-une-epreuve-a-deux-issues.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-010"]
+		},
+		{
+			"id": "465e69b8-04e3-4f1b-98bd-8e1cdd10d647",
+			"title": "Cours : vrai ou faux sur l'arbre d'une répétition",
+			"fichier": "C3-cours-vrai-ou-faux-arbre-d-une-repetition.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-011"]
+		},
+		{
+			"id": "3b882e87-7572-403c-921b-367afc93a852",
+			"title": "Méthode : justifier que deux évènements sont indépendants",
+			"fichier": "M1-methode-justifier-l-independance.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1GEN-047"]
+		},
+		{
+			"id": "f213edb3-7b35-4a9e-b1e9-ee6bbf3f26e9",
+			"title": "Méthode : utiliser l'indépendance de deux évènements",
+			"fichier": "M2-methode-utiliser-l-independance.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1GEN-012"]
+		},
+		{
+			"id": "55f98836-2a12-47d2-be71-7d9d1e1f03f2",
+			"title": "Méthode : répétition d'une épreuve, quel calcul ?",
+			"fichier": "M3-methode-repetition-quel-calcul.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		},
+		{
+			"id": "a8ada6c5-093c-4fd3-bc4d-3df4e63e6bcb",
+			"title": "Problème : jeux de hasard et répétitions",
+			"fichier": "P1-probleme-jeux-de-hasard-et-repetitions.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1GEN-046"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,235 @@
+{
+  "fiche": "Dénombrement · Grands classiques",
+  "fiche_en": "Combinatorics · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Dénombrer pour prévoir",
+      "position": 1,
+      "en": "Counting to predict"
+    },
+    {
+      "id": "S2",
+      "title": "Des mots et des chemins",
+      "position": 2,
+      "en": "Words and paths"
+    },
+    {
+      "id": "S3",
+      "title": "Se méfier, puis démontrer",
+      "position": 3,
+      "en": "Doubt, then prove"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le paradoxe des anniversaires",
+      "en_title": "The birthday paradox",
+      "category": "application",
+      "noeuds": [
+        "problemes",
+        "arrangements",
+        "uplets",
+        "equiprobabilite"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Probabilités simples",
+        "Logarithme"
+      ],
+      "points": [
+        "TSPE-307",
+        "TSPE-309",
+        "TSPE-317",
+        "TSPE-318",
+        "TSPE-319"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Les dérangements : personne ne reprend son chapeau",
+      "en_title": "Derangements: nobody gets their own hat back",
+      "category": "application",
+      "noeuds": [
+        "permutations",
+        "problemes",
+        "factorielle",
+        "recurrence",
+        "ipp",
+        "esperance"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Récurrence",
+        "Calcul intégral",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "TSPE-304",
+        "TSPE-310",
+        "TSPE-311",
+        "TSPE-318",
+        "TSPE-319",
+        "TSPE-488"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Les mains de poker",
+      "en_title": "Poker hands",
+      "category": "application",
+      "noeuds": [
+        "problemes",
+        "combinaisons",
+        "principes",
+        "coefficients",
+        "equiprobabilite"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Probabilités simples"
+      ],
+      "points": [
+        "TSPE-305",
+        "TSPE-306",
+        "TSPE-312",
+        "TSPE-313",
+        "TSPE-318",
+        "TSPE-319"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Les anagrammes",
+      "en_title": "Anagrams",
+      "category": "application",
+      "noeuds": [
+        "permutations",
+        "problemes",
+        "combinaisons",
+        "factorielle",
+        "principes"
+      ],
+      "themes": [
+        "Dénombrement"
+      ],
+      "points": [
+        "TSPE-306",
+        "TSPE-310",
+        "TSPE-311",
+        "TSPE-312",
+        "TSPE-318",
+        "TSPE-319",
+        "TSPE-545"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Les chemins dans un quadrillage et la formule de Vandermonde",
+      "en_title": "Lattice paths and Vandermonde's identity",
+      "category": "application",
+      "noeuds": [
+        "combinaisons",
+        "problemes",
+        "coefficients",
+        "principes",
+        "recurrence"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Probabilités simples",
+        "Récurrence"
+      ],
+      "points": [
+        "TSPE-304",
+        "TSPE-305",
+        "TSPE-306",
+        "TSPE-312",
+        "TSPE-313",
+        "TSPE-315",
+        "TSPE-317",
+        "TSPE-546"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "La formule du binôme de Newton",
+      "en_title": "Newton's binomial formula",
+      "category": "application",
+      "noeuds": [
+        "coefficients",
+        "combinaisons",
+        "pascal",
+        "parties",
+        "recurrence"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Récurrence",
+        "Calcul littéral"
+      ],
+      "points": [
+        "TSPE-304",
+        "TSPE-312",
+        "TSPE-313",
+        "TSPE-315",
+        "TSPE-316",
+        "TSPE-320"
+      ]
+    },
+    {
+      "key": "C07",
+      "section": "S3",
+      "title": "Partager un disque par des cordes",
+      "en_title": "Cutting a disc with chords",
+      "category": "application",
+      "noeuds": [
+        "coefficients",
+        "combinaisons",
+        "pascal",
+        "problemes"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "TSPE-312",
+        "TSPE-313",
+        "TSPE-315",
+        "TSPE-316",
+        "TSPE-317",
+        "TSPE-318"
+      ]
+    },
+    {
+      "key": "C08",
+      "section": "S3",
+      "title": "Le principe des tiroirs",
+      "en_title": "The pigeonhole principle",
+      "category": "application",
+      "noeuds": [
+        "problemes",
+        "parties",
+        "denombrer",
+        "divisibilite"
+      ],
+      "themes": [
+        "Dénombrement",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "TSPE-308",
+        "TSPE-317",
+        "TSPE-318"
+      ]
+    }
+  ]
+}

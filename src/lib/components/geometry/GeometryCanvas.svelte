@@ -1,5 +1,7 @@
 <script lang="ts">
+	import PrimedLabel from '#lib/components/geometry/PrimedLabel.svelte';
 	import '#lib/utils/mathlive-styles.ts';
+	import { escapeHtml } from '#lib/utils/html-escape.ts';
 	import ElementPopover from './ElementPopover.svelte';
 	import SliderControl from './SliderControl.svelte';
 	import type { Snippet } from 'svelte';
@@ -45,6 +47,7 @@
 		traceToSVG,
 		sectorToSVG,
 		annulusToSVG,
+		zoneToSVG,
 		imageToSVG
 	} from '#lib/geometry-core/rendering/svg-primitives.ts';
 	import {
@@ -76,6 +79,8 @@
 		roughCircleHTML,
 		roughArcHTML,
 		roughPolygonHTML,
+		roughZoneHTML,
+		zoneRoughOptions,
 		roughAngleHTML,
 		roughSegmentMarkHTML,
 		roughVectorHTML
@@ -463,10 +468,6 @@
 		} catch {
 			return [{ type: 'text', content, bold: false, italic: false, code: false }];
 		}
-	}
-
-	function escapeHtml(s: string): string {
-		return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 	}
 
 	/**
@@ -1331,6 +1332,39 @@
 				{/if}
 			{/each}
 
+			<!-- Zones (`zone(...)`) : remplies, sans bord, SOUS tous les traits -->
+			{#each elements as el (`${el.id}_zone_${version}`)}
+				{#if el.type === 'zone'}
+					{@const svg = zoneToSVG(el.id, figure, transformer)}
+					{@const sty = resolveScreenStyle(el, figure.defaults)}
+					{#if svg}
+						{#if isRough(sty, el.type) && rc}
+							<g
+								opacity={sty.roughFillStyle === 'solid'
+									? sty.opacity * sty.fillOpacity
+									: sty.opacity}
+								class="rough zone"
+								>{@html roughZoneHTML(
+									rc,
+									svg.path,
+									zoneRoughOptions(getRoughOpts(el.id, sty), sty)
+								)}</g
+							>
+						{:else}
+							<path
+								d={svg.path}
+								stroke="none"
+								style:fill={sty.fillColor ?? sty.color}
+								fill-opacity={sty.fillOpacity}
+								opacity={sty.opacity}
+								class="zone"
+								class:hovered={hoveredId === el.id}
+							/>
+						{/if}
+					{/if}
+				{/if}
+			{/each}
+
 			{#each elements as el (`${el.id}_${version}`)}
 				{@const sty = resolveScreenStyle(el, figure.defaults)}
 				{#if el.type === 'segment'}
@@ -1376,7 +1410,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1431,7 +1465,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1477,7 +1511,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1542,7 +1576,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1707,7 +1741,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1761,7 +1795,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -1812,7 +1846,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -1949,7 +1983,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2003,7 +2037,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{:else}
 								<text
@@ -2012,7 +2046,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2052,7 +2086,7 @@
 									class="label"
 									style:fill={labelFill(sty.color)}
 									stroke-width="3"
-									paint-order="stroke">{el.label}</text
+									paint-order="stroke"><PrimedLabel label={el.label} /></text
 								>
 							{/if}
 						{/if}
@@ -2084,12 +2118,12 @@
 						{/if}
 						{#if el.label}
 							<text
-								x={dims.width / 2 + (el.labelOffset?.dx ?? 10)}
-								y={dims.height / 2 + (el.labelOffset?.dy ?? -10)}
+								x={svg.labelPos.x + (el.labelOffset?.dx ?? 10)}
+								y={svg.labelPos.y + (el.labelOffset?.dy ?? -10)}
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -2115,7 +2149,7 @@
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
-								paint-order="stroke">{el.label}</text
+								paint-order="stroke"><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}
@@ -2319,7 +2353,8 @@
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"
 								paint-order="stroke"
-								onpointerdown={(e) => onLabelPointerDown(e, el.id)}>{el.label}</text
+								onpointerdown={(e) => onLabelPointerDown(e, el.id)}
+								><PrimedLabel label={el.label} /></text
 							>
 						{/if}
 					{/if}

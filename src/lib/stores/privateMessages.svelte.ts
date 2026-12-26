@@ -27,8 +27,8 @@ export interface PrivateMessage {
 	recipient_count: number;
 	has_attachments: boolean;
 	attachment_count: number;
-	parent_message_id: string | null;
-	thread_root_id: string | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 }
 
 export interface SentMessage {
@@ -41,8 +41,8 @@ export interface SentMessage {
 	is_group_message: boolean;
 	recipient_count: number;
 	has_attachments: boolean;
-	thread_root_id?: string | null;
-	parent_message_id?: string | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 	recipients: Array<{
 		id: string;
 		name: string;
@@ -50,10 +50,11 @@ export interface SentMessage {
 	}>;
 }
 
+/** Une ligne de `get_allowed_recipients` : la personne est désignée par `user_id` */
 export interface MessageRecipient {
-	id: string;
 	user_id: string;
-	full_name: string;
+	/** Nom affiché (nom complet, sinon « prénom nom ») ; vide si le compte n'a ni l'un ni l'autre */
+	full_name: string | null;
 	avatar_url: string | null;
 	role: string;
 	relationship: string;
@@ -101,6 +102,8 @@ export interface MessageDetails {
 	status: string;
 	attachments: MessageAttachment[] | null;
 	recipients: MessageRecipientDisplay[] | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 }
 
 /** Un message du fil, tel que le rend GET /api/messages/thread
@@ -118,6 +121,7 @@ export interface ThreadMessage {
 	parent_message_id: string | null;
 	level: number;
 	attachments: MessageAttachment[] | null;
+	recipients: Array<{ id: string; name: string | null }> | null;
 }
 
 class PrivateMessagesStore {
@@ -390,29 +394,6 @@ class PrivateMessagesStore {
 	}
 
 	/**
-	 * Move message to folder
-	 */
-	async moveToFolder(messageId: string, folderId: string) {
-		try {
-			const response = await fetch(`/api/messages/${messageId}`, {
-				method: 'PATCH',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ action: 'moveToFolder', folderId })
-			});
-
-			if (!response.ok) {
-				throw new Error('Erreur lors du déplacement vers le dossier');
-			}
-
-			toaster.success('Message déplacé vers le dossier');
-			await this.loadInbox();
-		} catch (error) {
-			console.error('Error moving to folder:', error);
-			toaster.error('Impossible de déplacer le message');
-		}
-	}
-
-	/**
 	 * Delete message
 	 */
 	async deleteMessage(messageId: string) {
@@ -449,46 +430,6 @@ class PrivateMessagesStore {
 			this.unreadCount = data.unreadCount;
 		} catch (error) {
 			console.error('Error loading unread count:', error);
-		}
-	}
-
-	/**
-	 * Search messages
-	 */
-	async searchMessages(params: {
-		query: string;
-		searchIn?: 'inbox' | 'sent' | 'all';
-		hasAttachments?: boolean;
-		senderName?: string;
-		dateFrom?: string;
-		dateTo?: string;
-	}) {
-		this.isLoading = true;
-		try {
-			const searchParams = new URLSearchParams({
-				q: params.query,
-				...(params.searchIn && { searchIn: params.searchIn }),
-				...(params.hasAttachments !== undefined && {
-					hasAttachments: String(params.hasAttachments)
-				}),
-				...(params.senderName && { senderName: params.senderName }),
-				...(params.dateFrom && { dateFrom: params.dateFrom }),
-				...(params.dateTo && { dateTo: params.dateTo })
-			});
-
-			const response = await fetch(`/api/messages/search?${searchParams}`);
-			if (!response.ok) {
-				throw new Error('Erreur lors de la recherche');
-			}
-
-			const data = await response.json();
-			return data.messages;
-		} catch (error) {
-			console.error('Error searching messages:', error);
-			toaster.error('Erreur lors de la recherche');
-			return [];
-		} finally {
-			this.isLoading = false;
 		}
 	}
 

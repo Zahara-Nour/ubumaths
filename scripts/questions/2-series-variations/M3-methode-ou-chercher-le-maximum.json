@@ -1,0 +1,286 @@
+{
+	"id": "cbc8cae2-4511-4084-9b2f-4eb4003ffe57",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-350"
+	},
+	"title": "Méthode : où chercher le maximum ?",
+	"description": "Choisir la démarche, sans calculer : sommets et bornes du tableau, ordonnée du point le plus haut, restreindre à l'intervalle, f croissante → f(b), modéliser (pièges : donner l'abscisse, garder un sommet hors de l'intervalle)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a le tableau de variations de $f$ sur $[a\\,;b]$. Où chercher son maximum ?\n\n```choix\n- comparer les nombres au bout des flèches qui montent : les sommets et les bornes\n- prendre le plus grand nombre de la ligne des $x$\n- prendre l'image de la borne de droite, $f(b)$\n- prendre le premier sommet du tableau, sans comparer\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum est la plus grande valeur de $f$ : on $\\textcolor{{{color:primary.0}}}{\\text{compare}}$ les sommets (en haut des flèches) et, si besoin, les images des bornes.",
+					"La ligne des $x$ donne des abscisses, pas des valeurs de $f$ ; $f(b)$ n'est le maximum que si $f$ est croissante jusqu'en $b$."
+				]
+			},
+			"hint": "Un maximum, c'est la plus grande valeur de f(x) sur l'intervalle demandé, et pas une abscisse."
+		},
+		{
+			"statement": "On a la courbe de $f$. Comment lire son maximum, et où il est atteint ?\n\n```choix\n- trouver le point le plus haut : son ordonnée est le maximum, son abscisse dit où il est atteint\n- trouver le point le plus haut : son abscisse est le maximum\n- trouver le point le plus à droite de la courbe\n- lire où la courbe coupe l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum est une valeur de $f$ : c'est l'$\\textcolor{{{color:primary.0}}}{\\text{ordonnée}}$ du point le plus haut ; son abscisse dit où il est atteint.",
+					"Le point le plus à droite a la plus grande abscisse, pas forcément la plus grande ordonnée."
+				]
+			},
+			"hint": "Un maximum, c'est la plus grande valeur de f(x) sur l'intervalle demandé, et pas une abscisse."
+		},
+		{
+			"statement": "Le tableau de variations de $f$ va de $-2$ à $5$. On cherche le maximum de $f$ sur $[0\\,;3]$. Que faire ?\n\n```choix\n- ne garder que la partie du tableau entre $0$ et $3$, puis y chercher la plus grande valeur\n- prendre le maximum de $f$ sur tout le tableau\n- prendre un sommet du tableau, même s'il est en dehors de $[0\\,;3]$\n- prendre $f(0)$, la première valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum dépend de l'intervalle : on $\\textcolor{{{color:primary.0}}}{\\text{restreint}}$ le tableau à $[0\\,;3]$.",
+					"Un sommet situé hors de $[0\\,;3]$ ne compte pas : la valeur doit être atteinte dans l'intervalle."
+				]
+			},
+			"hint": "Un maximum, c'est la plus grande valeur de f(x) sur l'intervalle demandé, et pas une abscisse."
+		},
+		{
+			"statement": "$f$ est croissante sur $[a\\,;b]$. Où est son maximum sur $[a\\,;b]$ ?\n\n```choix\n- c'est $f(b)$, atteint en $b$\n- c'est $f(a)$, atteint en $a$\n- c'est le nombre $b$\n- on ne peut pas le savoir sans la courbe\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ croissante : plus $x$ est grand, plus $f(x)$ est grand ; le maximum est $\\textcolor{{{color:primary.0}}}{f(b)}$.",
+					"$b$ est l'endroit où le maximum est atteint ; le maximum, c'est la valeur $f(b)$."
+				]
+			},
+			"hint": "Un maximum, c'est la plus grande valeur de f(x) sur l'intervalle demandé, et pas une abscisse."
+		},
+		{
+			"statement": "Un éleveur veut un enclos rectangulaire d'aire maximale avec une longueur de grillage donnée. Quelle démarche suivre ?\n\n```choix\n- exprimer l'aire en fonction d'une longueur $x$, puis lire le maximum sur la courbe ou le tableau de cette fonction\n- essayer deux ou trois rectangles et garder le plus grand\n- prendre $x$ le plus grand possible\n- calculer le périmètre de l'enclos\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{modélise}}$ : l'aire devient une fonction de $x$, dont on cherche le maximum.",
+					"Quelques essais ne garantissent pas d'avoir trouvé le plus grand ; le $x$ le plus grand peut donner une aire nulle."
+				]
+			},
+			"hint": "Un maximum, c'est la plus grande valeur de f(x) sur l'intervalle demandé, et pas une abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "comparer les sommets",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne des x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ordonnée du point le plus haut",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : abscisse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus à droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "restreindre le tableau",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout le tableau",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sommet hors de l'intervalle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(0)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(b)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(a)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le nombre b",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "modéliser par une fonction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quelques essais",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x le plus grand",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : périmètre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,88 @@
+{
+	"migration": "supabase/migrations/20261214105031_questions_tspe_series_binomiale_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ff607540-e4f9-4dbd-9ccc-9322382a8530",
+			"title": "Cours : succession d'épreuves indépendantes",
+			"fichier": "N1-cours-carte-succession-epreuves-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-501"]
+		},
+		{
+			"id": "d5491ef9-823b-4144-affa-6643356fe8be",
+			"title": "Épreuves indépendantes : vrai ou faux ?",
+			"fichier": "N2-cours-vrai-faux-epreuves-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-612"]
+		},
+		{
+			"id": "3dd0575e-60d7-4a87-8f55-f2854f7a7ec7",
+			"title": "Méthode : quel calcul pour une succession d'épreuves ?",
+			"fichier": "N3-methode-quel-calcul-succession.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-507"]
+		},
+		{
+			"id": "553c3963-ebed-4de6-ba98-457147762509",
+			"title": "Cours : succession de deux ou trois épreuves quelconques",
+			"fichier": "N4-cours-carte-epreuves-quelconques.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-615"]
+		},
+		{
+			"id": "7bba4905-26f5-47be-b7a7-f75266e75aaf",
+			"title": "Cours : épreuve, loi et schéma de Bernoulli",
+			"fichier": "N5-cours-carte-schema-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-503"]
+		},
+		{
+			"id": "8c477a50-3b69-4d18-807f-bcca2b473685",
+			"title": "Cours : la loi binomiale B(n ; p) et ses probabilités",
+			"fichier": "N6-cours-carte-loi-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-614"]
+		},
+		{
+			"id": "796e5353-a1d9-437f-a12a-86aead6be279",
+			"title": "Probabilités cumulées d'une loi binomiale : vrai ou faux ?",
+			"fichier": "N7-cours-vrai-faux-probabilites-cumulees.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-619"]
+		},
+		{
+			"id": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+			"title": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?",
+			"fichier": "N8-methode-quelle-demarche-seuil-intervalle.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "6167c3f3-08ec-43bf-89af-7f4e81267a77",
+			"title": "Problème : comparer deux probabilités de nombres de succès",
+			"fichier": "N9-probleme-comparer-deux-probabilites-binomiales.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

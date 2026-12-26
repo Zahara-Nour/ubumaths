@@ -33,9 +33,7 @@ import {
 	mulRational,
 	negRational,
 	isZero,
-	isNegative,
 	lcm,
-	absBigInt,
 	rationalToNumber,
 	compareRational
 } from '../normal/rational';
@@ -63,9 +61,12 @@ import {
 	toRationalFunction
 } from '../factor/polynomial';
 import { extractRationalRoots } from '../factor/rational-roots';
+import { rationalNode } from '../periodic-points/exact';
 import { quadraticRootParts } from '../factor/quadratic';
 
 export { toRationalFunction, evalPolyFloat };
+// Nœud d'un rationnel (`3`, `1/3`, `opposite(1/3)`) : déménagé dans la brique `periodic-points`
+export { rationalNode };
 export type { Poly, RationalFunction } from '../factor/polynomial';
 
 // =============================================================================
@@ -75,17 +76,6 @@ export type { Poly, RationalFunction } from '../factor/polynomial';
 export interface ExactRoot {
 	readonly value: number;
 	readonly node: MathNode;
-}
-
-/** Nœud d'un rationnel : `3`, `opposite(3)`, `1/3` (inline), `opposite(1/3)`. */
-export function rationalNode(r: Rational): MathNode {
-	const negative = isNegative(r);
-	const n = absBigInt(r.n);
-	const body: MathNode =
-		r.d === 1n
-			? number(n.toString())
-			: divide(number(n.toString()), number(r.d.toString()), 'inline');
-	return negative ? opposite(body) : body;
 }
 
 /**

@@ -1,0 +1,179 @@
+{
+	"id": "b896b6ce-9cf0-430a-87ef-b242204cbc3b",
+	"title": "Ajouter $2$ nombres opposés",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..15"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*a}}",
+							"message": "Tu as additionné les distances à zéro : deux nombres opposés ont des signes contraires, leur somme est zéro.",
+							"label": "distances à zéro additionnées"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Tu as oublié le signe moins : deux nombres opposés ont pour somme zéro.",
+							"label": "signe moins oublié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(-a)+a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Deux nombres opposés** ont la même distance à zéro et des signes contraires ; leur somme est égale à $0$.",
+					"$\\textcolor{{{color:primary.0}}}{-}{{a}}$ et ${{a}}$ sont opposés.",
+					"$$\\begin{align} \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) + {{a}} &= \\textcolor{{{color:primary.2}}}{0} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*a}}",
+							"message": "Tu as additionné les distances à zéro : deux nombres opposés ont des signes contraires, leur somme est zéro.",
+							"label": "distances à zéro additionnées"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Tu as oublié le signe moins : deux nombres opposés ont pour somme zéro.",
+							"label": "signe moins oublié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "a+(-a)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Deux nombres opposés** ont la même distance à zéro et des signes contraires ; leur somme est égale à $0$.",
+					"${{a}}$ et $\\textcolor{{{color:primary.0}}}{-}{{a}}$ sont opposés.",
+					"$$\\begin{align} {{a}} + \\left( \\textcolor{{{color:primary.0}}}{-}{{a}} \\right) &= \\textcolor{{{color:primary.2}}}{0} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "(-a)+a borne basse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "a+(-a) borne haute",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "réponse fausse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-0"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "-0 refusé",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue (distances à zéro additionnées) : -16",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : deux nombres opposés ont des signes contraires, leur somme est zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe moins oublié) : 16",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : deux nombres opposés ont pour somme zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (distances à zéro additionnées) : -16",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les distances à zéro : deux nombres opposés ont des signes contraires, leur somme est zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe moins oublié) : 16",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : deux nombres opposés ont pour somme zéro."
+			}
+		}
+	]
+}

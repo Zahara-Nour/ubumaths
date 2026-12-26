@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { resolveCommand } from '../commands';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
 
@@ -117,7 +117,10 @@ const LINES: readonly string[] = [
 	'x^2>0.25',
 	'x=x',
 	'x=x dans [0;1]',
-	'x=x+1 dans [0;1]'
+	'x=x+1 dans [0;1]',
+	// Paramètre dans un intervalle (2026-11-29) : refusé des deux côtés, plus de `S = ∅`
+	'x^2=a dans [0;1]',
+	'(x-a)(x-1)=0 dans [0;2]'
 ];
 
 /**
@@ -135,10 +138,11 @@ function flat(latex: string | undefined): string {
 describe('.résoudre : l’Atelier conclut sur la réponse du registre', () => {
 	it.each(LINES)('%s', (line) => {
 		const typed = `.résoudre ${line}`;
-		const registre = new WebReplEngine().execute(resolveCommand(typed));
+		// La ligne est tapée par un humain : le registre la reçoit par sa porte (ADR 0046)
+		const registre = new WebReplEngine().executeTyped(resolveCommand(typed));
 		const shown = runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, typed);
 		const answered = registre.success && registre.answer !== undefined;
-		// L'Atelier répond : le registre aussi (PR 2c — virgule, degrés, décimaux lus)
+		// L'Atelier répond : le registre aussi (PR 2c — degrés, décimaux lus ; virgule : la porte)
 		if (shown.kind === 'commande') expect(answered, 'l’Atelier répond, le registre non').toBe(true);
 		if (shown.kind !== 'commande') {
 			expect(answered, 'le registre répond, l’Atelier refuse').toBe(false);

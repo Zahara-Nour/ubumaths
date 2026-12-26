@@ -7,7 +7,7 @@
 	"delay": 30,
 	"status": "draft",
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	},
 	"shared": {
 		"blankDefaults": {

@@ -41,6 +41,32 @@ import {
 	NUMERIC_BOUND,
 	readCommandArguments
 } from '../core/variable-argument';
+import { collapseLnAbs } from '../../pedagogical-integration/latex';
+import { tidy } from '../../tidy';
+import {
+	withUniformCoefficients,
+	withValueInRegister
+} from '../../integration/coefficient-register';
+import { findNodes } from '../../transforms';
+import { isUnit } from '../../guards';
+import { format as formatUnit } from '../../units';
+import {
+	anglesAsTyped,
+	degreeBoundInRadians,
+	radiansInTrigonometry,
+	remarkableValuesInTrigonometry
+} from '../core/angle-radians';
+import {
+	freeParameters,
+	introducedConditions,
+	parameterBoundsRefusal,
+	reducedExponents
+} from '../core/integral-parameters';
+import { PARAMETER_DEPENDS } from './solve.command';
+import { getVariables, substitute } from '../../eval/substitute';
+import { computeNumericValue } from '../../eval/numeric-value';
+import type { AnswerCoordinate } from '../web/types';
+import { approximateTrimmed } from './variations-points';
 
 /**
  * Le refus d'une intégrale que le moteur ne sait pas calculer, en français :
@@ -57,6 +83,125 @@ const TECHNIQUE_LABELS: Readonly<Record<IntegrationTechnique, string>> = {
 	'trig-substitution': 'changement de variable trigonométrique',
 	numeric: 'approximation numérique'
 };
+
+/** Ce que la réponse doit à la ligne lue : intégrande tapée, paramètres, écriture des angles. */
+interface AnswerWriting {
+	/** L'intégrande telle que lue (décimaux, degrés tapés) */
+	readonly integrand: MathNode;
+	readonly variable: string;
+	/** Les lettres non posées (ni la variable, ni `.let a = 2`) */
+	readonly parameters: readonly string[];
+	readonly bounded: boolean;
+	/** Valeur approchée (`≈`) d'une intégrale bornée */
+	readonly approximate: boolean;
+	/** Les angles tapés en degrés, réécrits comme tapés (`cos(20°)`) */
+	readonly angles: (tree: MathNode) => MathNode;
+}
+
+/**
+ * La réponse écrite comme la montre l'Atelier (descendu de `atelier/calcul.ts`,
+ * registre-reference, PR `.intégrer`) :
+ * - une valeur à paramètre réduite (`e^{a * 0}` → 1, V56) et l'exposant à
+ *   paramètre réduit (`x^{a-1+1}` → `x^a`) ;
+ * - un seul registre quand l'intégrande tape un décimal (R5, Q42 b, Q49) :
+ *   `.integrate 0.5x` → `0.25 x^2 + C` ;
+ * - les conditions que le calcul introduit (Q3, V61) : `e^{ax}/a (a ≠ 0)` ;
+ * - `\ln\left| u \right|`, comme les étapes ; un angle tapé en degrés le reste.
+ *
+ * `ast` garde la valeur calculée : les étapes de l'Atelier la comparent.
+ */
+function writtenAnswer(result: CommandResult, writing: AnswerWriting): CommandResult {
+	if (!result.success || result.ast === undefined) return result;
+	const { integrand, variable, parameters, bounded } = writing;
+	const reduced = bounded && parameters.length > 0 ? tidy(result.ast) : result.ast;
+	const exponents = parameters.length > 0 ? reducedExponents(reduced, variable) : reduced;
+	const shown = bounded
+		? withValueInRegister(exponents, integrand)
+		: withUniformCoefficients(exponents, integrand);
+	const conditions = introducedConditions(shown, integrand, variable, parameters, bounded);
+	const latex = collapseLnAbs(toLatex(writing.angles(shown)));
+	// La valeur rangée (N3-2) : exacte, ou approchée à 4 décimales — celle que montre `answer`
+	const integral = bounded ? integralValue(shown, latex, writing.approximate) : null;
+	const value = !bounded
+		? `${latex} + C`
+		: writing.approximate
+			? `\\approx ${integral?.latex ?? latex}`
+			: latex;
+	const ranged = { ...result, ...(integral !== null && { integral }) };
+	if (conditions.length === 0) return { ...ranged, answer: value };
+	return {
+		...ranged,
+		output: withConditionsText(result.output, conditions.map((c) => c.text).join(', ')),
+		answer: `${value} \\quad (${conditions.map((c) => c.latex).join(',\\ ')})`
+	};
+}
+
+/**
+ * La valeur d'une intégrale bornée, rangée (PR C10b-3, N3-2) : exacte (son
+ * écriture, son arbre), ou approchée à 4 décimales (`0.7468`). `null` quand
+ * elle dépend d'une lettre (`x^2 de 0 à a`).
+ */
+function integralValue(
+	shown: MathNode,
+	latex: string,
+	approximate: boolean
+): AnswerCoordinate | null {
+	const value = computeNumericValue(shown);
+	if (value === null || !Number.isFinite(value)) return null;
+	if (approximate) return approximateTrimmed(value);
+	return { value, exact: true, text: toCustom(shown), latex, node: shown };
+}
+
+/**
+ * Les conditions écrites au bout de la dernière ligne de résultat — pas sur la
+ * ligne « LaTeX: », qu'un affichage retire : `∫ e^{ax} dx = e^{ax}/a + C (a ≠ 0)`.
+ */
+function withConditionsText(output: string, conditions: string): string {
+	const lines = output.split('\n');
+	const index = lines.findLastIndex((line) => !line.includes('LaTeX:'));
+	if (index === -1) return `${output} (${conditions})`;
+	lines[index] = `${lines[index]} (${conditions})`;
+	return lines.join('\n');
+}
+
+/** Un angle en degrés : `90 °`, `x °`. */
+function isDegreeUnit(node: MathNode): boolean {
+	return isUnit(node) && formatUnit(node.unit, 'original') === '°';
+}
+
+/** Une borne tapée en degrés (`90°`), en nombre de radians ; toute autre telle quelle. */
+function boundInRadians(bound: MathNode): MathNode {
+	const degrees = findNodes(bound, isDegreeUnit);
+	return degrees.length === 0 ? bound : (degreeBoundInRadians(bound) ?? bound);
+}
+
+/** Les écritures du signe degré dans une borne lue : `90[°]`, `90\unit{°}`, `90°`. */
+const DEGREE_IN_BOUND = /\s*(?:\[°\]|\\unit\s*\{°\}|°)/g;
+
+/**
+ * Le refus d'une variable comptée en degrés ET d'une borne en degrés :
+ * `sin(x°) de 0 à 90°` lisait 90° comme π/2, un nombre de degrés de x (≈ 0,02,
+ * faux). `null` si la variable n'est pas en degrés ou si aucune borne ne l'est —
+ * `sin(x°) de 0 à 90` (180/π) et `cos(x) de 0 à 90°` (1) répondent.
+ */
+function degreesCountedTwice(
+	integrand: MathNode,
+	variable: string,
+	typedBounds: { readonly lower: string; readonly upper: string },
+	bounds: readonly MathNode[]
+): string | null {
+	const variableInDegrees = findNodes(
+		integrand,
+		(node) => isUnit(node) && isDegreeUnit(node) && getVariables(node.expression).has(variable)
+	);
+	if (variableInDegrees.length === 0) return null;
+	const inDegrees = bounds.filter((bound) => findNodes(bound, isDegreeUnit).length > 0);
+	if (inDegrees.length === 0) return null;
+	const lower = typedBounds.lower.replace(DEGREE_IN_BOUND, '').trim();
+	const upper = typedBounds.upper.replace(DEGREE_IN_BOUND, '').trim();
+	const which = inDegrees.length === 1 ? 'la borne' : 'les bornes';
+	return `${variable} est déjà compté en degrés : écris ${which} sans °, de ${lower} à ${upper}.`;
+}
 
 /** Ajouter l'indication de variable (`otherVariableHint`) à la fin de la sortie. */
 function withHint(result: CommandResult, hint: string | null): CommandResult {
@@ -104,7 +249,7 @@ export class IntegrateCommand extends BaseCommand {
 		},
 		{
 			flag: '--numeric',
-			description: 'Allow numeric fallback for definite integrals'
+			description: 'Numeric fallback for definite integrals (always on since C10b-3)'
 		}
 	];
 
@@ -115,10 +260,11 @@ export class IntegrateCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
+					code: 'INPUT_REFUSED',
 					message:
-						'No expression to integrate. Usage: .integrate <expression>[ ; <variable>] [lower upper]'
+						'Rien à intégrer : écris une expression après « intégrer », comme intégrer x^2 de 0 à 1.'
 				}
 			};
 		}
@@ -145,7 +291,9 @@ export class IntegrateCommand extends BaseCommand {
 		const { expression, variable: explicitVariable, bounds } = reading.args;
 
 		// Parse the expression
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {
@@ -174,6 +322,29 @@ export class IntegrateCommand extends BaseCommand {
 		// est devinée ou exigée (décision de David, 2026-10-08, Q1)
 		const hint: string | null = null;
 
+		// Les degrés lus comme par `.solve` (PR 2c) : une valeur remarquable est
+		// calculée (`cos(60°)x` → `½x`), un angle quelconque est calculé en radians
+		// et réécrit comme tapé dans la réponse (`cos(20°)`), une variable en degrés
+		// (`cos(x°)`) devient `cos(πx/180)`
+		// Une lettre posée (`.let a = 2`) vaut sa valeur, dans l'intégrande et les
+		// bornes, comme pour `.solve` (PR 2c) : `1/x de 1 à a` avec a = −1 répondait
+		// ln|a| là où l'intégrale diverge (revue de la PR `.intégrer`)
+		const values = Object.fromEntries(
+			[...(ctx.evalState?.bindings ?? [])].filter(([name]) => name !== variable)
+		);
+		const given = (node: MathNode): MathNode => substitute(node, values);
+		const typed = given(parseResult.ast);
+		const read = remarkableValuesInTrigonometry(typed);
+		const integrand = radiansInTrigonometry(read);
+		const posed = Object.keys(values);
+		const writing = {
+			integrand: typed,
+			variable,
+			parameters: freeParameters(typed, variable, posed),
+			bounded: bounds !== null,
+			angles: anglesAsTyped(read, variable)
+		};
+
 		try {
 			// Determine verbosity from options
 			let verbosity: IntegrationVerbosity = 'result';
@@ -181,39 +352,82 @@ export class IntegrateCommand extends BaseCommand {
 				verbosity = 'detailed';
 			}
 
-			const allowNumeric = Boolean(ctx.options.numeric);
+			// Bornes numériques sans primitive connue : la valeur approchée, comme le
+			// dessin (`integralUnder`) — une seule réponse (PR C10b-3, Q-C10b3-3 (a)).
+			// Bornes littérales : `integrateDefinite` ne cherche pas ; une lettre libre
+			// dans l'intégrande (`1/(x^2+a^2+1)`) : pas de nombre, le refus du calcul
+			// exact reste (V61). `--numeric` reste accepté, sans effet.
+			const allowNumeric = writing.parameters.length === 0;
 
 			if (bounds) {
 				// Definite integral - create MathNode bounds
-				const lowerNode = this.boundNode(bounds.lower, parserOptions);
-				const upperNode = this.boundNode(bounds.upper, parserOptions);
-				if (lowerNode === null || upperNode === null) {
+				const readLower = this.boundNode(bounds.lower, parserOptions);
+				const readUpper = this.boundNode(bounds.upper, parserOptions);
+				if (readLower === null || readUpper === null) {
 					return {
 						success: false,
 						output: '',
 						error: { code: 'PARSE_ERROR', message: "Bornes d'intégration illisibles" }
 					};
 				}
+				const typedLower = given(readLower);
+				const typedUpper = given(readUpper);
+				// `sin(x°) de 0 à 90°` : x compte déjà des degrés, la borne en degrés
+				// le compterait deux fois (π/2 « degrés ») — refus (revue de la PR)
+				const twice = degreesCountedTwice(typed, variable, bounds, [typedLower, typedUpper]);
+				if (twice !== null) {
+					return {
+						success: false,
+						output: '',
+						error: { code: 'COMMAND_SYNTAX', message: twice }
+					};
+				}
+				// `de 0 à 90°` : 90° est π/2 (une borne sans degrés reste telle quelle)
+				const lowerNode = boundInRadians(typedLower);
+				const upperNode = boundInRadians(typedUpper);
 
-				const result = integrateDefinite(parseResult.ast, lowerNode, upperNode, {
+				// Une intégrale bornée qui dépend du paramètre sans le dire
+				// (`1/x de 1 à a`, `1/(x-a) de 0 à 1`, `x^a de 0 à 1`) : refus, comme
+				// `.solve` (V57) — que le calcul aboutisse ou non
+				const refused = parameterBoundsRefusal(
+					integrand,
+					variable,
+					{ lower: lowerNode, upper: upperNode },
+					posed
+				);
+				if (refused !== null) {
+					return {
+						success: false,
+						output: '',
+						error: { code: PARAMETER_DEPENDS, message: refused }
+					};
+				}
+
+				const result = integrateDefinite(integrand, lowerNode, upperNode, {
 					variable,
 					verbosity,
 					allowNumeric
 				});
 
 				return withHint(
-					this.formatDefiniteResult(parseResult.ast, variable, bounds, result, verbosity),
+					writtenAnswer(
+						this.formatDefiniteResult(parseResult.ast, variable, bounds, result, verbosity),
+						{ ...writing, approximate: result.status === 'approximate' }
+					),
 					hint
 				);
 			} else {
 				// Indefinite integral
-				const result = integrate(parseResult.ast, {
+				const result = integrate(integrand, {
 					variable,
 					verbosity
 				});
 
 				return withHint(
-					this.formatIndefiniteResult(parseResult.ast, variable, result, verbosity),
+					writtenAnswer(this.formatIndefiniteResult(parseResult.ast, variable, result, verbosity), {
+						...writing,
+						approximate: false
+					}),
 					hint
 				);
 			}

@@ -57,7 +57,7 @@ describe('```solide — forme:', () => {
 	it('forme absente, inconnue, base inconnue', () => {
 		expect(errors('sommets: A B')[0]).toMatch(/forme/);
 		expect(errors('forme: sphere 3')[0]).toMatch(/forme « sphere » inconnue/);
-		expect(errors('forme: pyramide pentagone 4 3')[0]).toMatch(/carree, rectangle, triangle/);
+		expect(errors('forme: pyramide dodecagone 4 3')[0]).toMatch(/carree, rectangle, triangle/);
 		expect(errors('forme: prisme carre 4 3 5')[0]).toMatch(/triangle, triangle-rectangle/);
 	});
 

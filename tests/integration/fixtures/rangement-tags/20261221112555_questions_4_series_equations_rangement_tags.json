@@ -1,0 +1,205 @@
+{
+	"migration": "supabase/migrations/20261221112555_questions_4_series_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b4174831-88cc-40dd-b8a5-9872bc855546",
+			"title": "Cours : équation et solution (carte)",
+			"fichier": "01-C1-carte-equation-et-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "68acaf68-3ca4-457e-99f7-3edc66620bde",
+			"title": "Cours : vrai ou faux sur la solution d'une équation",
+			"fichier": "02-C2-vrai-faux-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "20d08525-9b5e-4f22-ac6d-14ba38ea6991",
+			"title": "Choisir la solution d'une équation parmi quatre nombres",
+			"fichier": "03-A1-choisir-la-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "55c61224-f92b-42f3-9b59-4491bf64195f",
+			"title": "Cours : résoudre une équation en une étape (carte)",
+			"fichier": "04-C3-carte-une-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "88c86f71-f1e4-423a-a5fd-6f44f251d754",
+			"title": "Cours : vrai ou faux sur les équations en une étape",
+			"fichier": "05-C4-vrai-faux-une-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "9e1c3bfd-90df-438b-b2f5-7cd3cbaf4ee0",
+			"title": "Méthode : quelle opération pour résoudre en une étape ?",
+			"fichier": "06-M1-methode-une-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "a0dab45c-6443-4d0b-b5e3-c871f69c4c14",
+			"title": "Cours : résoudre ax + b = c (carte)",
+			"fichier": "07-C5-carte-ax-plus-b-egal-c.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "a77ddcf7-d9f4-4bd7-9835-8bdc9130045a",
+			"title": "Cours : vrai ou faux sur ax + b = c",
+			"fichier": "08-C6-vrai-faux-ax-plus-b-egal-c.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "569e4dca-cdfd-4e9a-b586-447c96a77c4d",
+			"title": "Méthode : la première étape pour résoudre ax + b = c",
+			"fichier": "09-M2-methode-premiere-etape-ax-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "e038c0b1-3029-4510-958e-9033084932f4",
+			"title": "Méthode : résoudre ax + b = c, les étapes",
+			"fichier": "10-M3-methode-etapes-ax-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["4-024"]
+		},
+		{
+			"id": "48b84d05-449a-43b2-8815-7e63636fb592",
+			"title": "Cours : résoudre ax + b = cx + d (carte)",
+			"fichier": "11-C7-carte-ax-plus-b-egal-cx-plus-d.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-025"]
+		},
+		{
+			"id": "18daeeb3-1866-46ba-938a-9d60ed1487e5",
+			"title": "Cours : vrai ou faux sur ax + b = cx + d",
+			"fichier": "12-C8-vrai-faux-ax-plus-b-egal-cx-plus-d.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-025"]
+		},
+		{
+			"id": "3d5f3591-fd74-4a83-b3cc-225921c349c2",
+			"title": "Méthode : la première étape pour résoudre ax + b = cx + d",
+			"fichier": "13-M4-methode-premiere-etape-ax-plus-b-cx-plus-d.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-025"]
+		},
+		{
+			"id": "8b7e357e-386f-4db9-bbba-a291a3466fae",
+			"title": "Méthode : résoudre ax + b = cx + d, les étapes",
+			"fichier": "14-M5-methode-etapes-ax-plus-b-cx-plus-d.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-025"]
+		},
+		{
+			"id": "105cef66-060e-4d1c-98fc-954a4a808119",
+			"title": "Cours : mettre un problème en équation (carte)",
+			"fichier": "15-C9-carte-mettre-en-equation.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-071"]
+		},
+		{
+			"id": "ceb83b15-ca3a-41e6-bdf4-3aaaa8e4ae0a",
+			"title": "Cours : vrai ou faux sur la mise en équation",
+			"fichier": "16-C10-vrai-faux-mettre-en-equation.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-071"]
+		},
+		{
+			"id": "1b6e8bdd-b832-4f6e-8f8c-df7b96da915c",
+			"title": "Méthode : mettre un problème en équation, les étapes",
+			"fichier": "17-M6-methode-etapes-mise-en-equation.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-071"]
+		},
+		{
+			"id": "7ce8bdcc-1308-4a5b-8880-81e449d932f9",
+			"title": "Méthode : exprimer une quantité en fonction de x",
+			"fichier": "18-M7-methode-exprimer-en-fonction-de-x.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["4-071"]
+		},
+		{
+			"id": "c57f5de1-445d-4326-a5a4-eee37d2d5965",
+			"title": "Tableur : chercher la solution d'une équation",
+			"fichier": "19-T1-tableur-chercher-la-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["4-026"]
+		},
+		{
+			"id": "2dfcca8b-a9e2-47ae-bd5e-aec2a8607643",
+			"title": "Tableur : la formule pour tester une équation",
+			"fichier": "20-T2-tableur-la-formule.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["4-026"]
+		},
+		{
+			"id": "68a601f6-80f4-4ac4-bf5d-6ed0a4ae6458",
+			"title": "Algorithme : un programme qui cherche la solution d'une équation",
+			"fichier": "21-AL1-programme-cherche-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["4-026"]
+		},
+		{
+			"id": "038c3680-33cd-434b-b6b8-27e4bb3300b1",
+			"title": "Algorithme : compléter un programme qui cherche une solution",
+			"fichier": "22-AL2-programme-a-completer.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["4-026"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

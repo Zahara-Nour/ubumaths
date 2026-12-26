@@ -1,0 +1,180 @@
+{
+	"id": "ceccb1d6-d12d-4c6e-a659-504dca8d971c",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-070"
+	},
+	"title": "Méthode : quelle propriété prouve que c'est un parallélogramme",
+	"description": "Choix : la propriété qui prouve le parallélogramme selon les codages (diagonales, côtés opposés, parallèles) ; piège : on ne peut pas conclure",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On ne se fie qu'aux codages de la figure.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un quadrilatère ABCD et ses diagonales, qui se coupent en O ; OA = OC (un trait) et OB = OD (deux traits).\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.25, 1.5, etiquette=\"bas\")\nmarque_segment(A, O)\nmarque_segment(O, C)\nmarque_segment(B, O, traits=2)\nmarque_segment(O, D, traits=2)\n```\n\n$ABCD$ est un parallélogramme parce que :\n\n```choix\n- ses diagonales ont le même milieu\n- ses côtés opposés sont parallèles deux à deux (définition)\n- ses côtés opposés ont la même longueur deux à deux, et il n'est pas croisé\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les codages disent $OA = OC$ et $OB = OD$ : $O$ est le milieu de $[AC]$ et de $[BD]$. Les diagonales ont le même milieu, donc $ABCD$ est un parallélogramme.",
+					"Aucun codage ne dit que des côtés sont parallèles ou de même longueur."
+				]
+			},
+			"hint": "Que disent les traits sur les diagonales ?"
+		},
+		{
+			"statement": "On ne se fie qu'aux codages de la figure.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un quadrilatère ABCD non croisé ; AB = DC (un trait) et AD = BC (deux traits).\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nmarque_segment(A, B)\nmarque_segment(D, C)\nmarque_segment(A, D, traits=2)\nmarque_segment(B, C, traits=2)\n```\n\n$ABCD$ est un parallélogramme parce que :\n\n```choix\n- ses côtés opposés ont la même longueur deux à deux, et il n'est pas croisé\n- ses côtés opposés sont parallèles deux à deux (définition)\n- ses diagonales ont le même milieu\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les codages disent $AB = DC$ et $AD = BC$, et $ABCD$ n'est pas croisé : ses côtés opposés ont la même longueur deux à deux, c'est un parallélogramme.",
+					"Aucun codage ne porte sur des parallèles ni sur les diagonales."
+				]
+			},
+			"hint": "Que disent les traits sur les côtés ?"
+		},
+		{
+			"statement": "On sait que $(AB) \\parallel (DC)$ et $(AD) \\parallel (BC)$.\n\n```figure\nfenetre: -1 ; 7.5 ; -1 ; 4\ngrille: non\ndescription: Un quadrilatère ABCD, sans codage.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(6.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\n```\n\n$ABCD$ est un parallélogramme parce que :\n\n```choix\n- ses côtés opposés sont parallèles deux à deux (définition)\n- ses côtés opposés ont la même longueur deux à deux, et il n'est pas croisé\n- ses diagonales ont le même milieu\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ses côtés opposés sont parallèles deux à deux : c'est la **définition** du parallélogramme.",
+					"Rien n'est dit sur les longueurs des côtés ni sur les diagonales."
+				]
+			},
+			"hint": "Que dit l'énoncé sur les côtés opposés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diagonales de même milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côtés opposés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "côtés opposés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : définition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diagonales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "définition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : côtés opposés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diagonales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

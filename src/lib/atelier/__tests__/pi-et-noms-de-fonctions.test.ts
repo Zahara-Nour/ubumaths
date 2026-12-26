@@ -14,7 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, runAction, type CalcSession } from '../calcul';
+import { runInput, runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { expressionOf } from '../engine';
 import { MIXED_NOTATION_MESSAGE } from '../parse';
 
@@ -134,7 +135,7 @@ describe('(B) un nom de fonction dans un exposant', () => {
 		runInput(s, 'f(x)=2e^(sin(x))');
 		s.atelier.createDerivative('f');
 
-		const derivative = expressionOf(s.atelier, "f'");
+		const derivative = expressionOf(s.atelier.memory, "f'");
 
 		expect(derivative).toEqual({ ok: true, expression: '2cos(x)e^{sin(x)}' });
 	});

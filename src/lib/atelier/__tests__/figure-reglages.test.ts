@@ -8,6 +8,7 @@
  * On lit le style que la toile PEINT (`resolveScreenStyle`, celui de `GeometryCanvas`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { AtelierFigure, syncFigure } from '../figure-sync';
@@ -35,7 +36,7 @@ function atelierOf(entries: Entry[]): Atelier {
 
 function synced(atelier: Atelier): AtelierFigure {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	return target;
 }
 
@@ -122,15 +123,15 @@ describe('les points : couleur, taille, étiquette', () => {
 
 		set(atelier, 'A', { color: 'curve-4', size: 'small', showLabel: false });
 
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(target.figure).toBe(figure);
 		expect(painted(figure, 'A').color).toBe('var(--color-curve-4)');
 		expect(painted(figure, 'A').pointSize).toBe(3);
 		expect(shown(figure, 'A').labelHidden).toBe(true);
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 
 		set(atelier, 'A', { showLabel: true });
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(shown(figure, 'A').labelHidden).toBe(false);
 	});
 
@@ -140,7 +141,7 @@ describe('les points : couleur, taille, étiquette', () => {
 		const target = synced(atelier);
 		atelier.create({ kind: 'point', name: 'B', definition: '(0 ; 0)' }, 'text');
 
-		expect(syncFigure(atelier, target)).toBe('rebuilt');
+		expect(syncFigure(atelier.memory, target)).toBe('rebuilt');
 		expect(painted(target.figure, 'A').pointSize).toBe(7);
 		expect(shown(target.figure, 'A').labelHidden).toBe(true);
 	});
@@ -224,7 +225,7 @@ describe('les courbes : couleur, style de trait, épaisseur', () => {
 
 		set(atelier, 'c', { color: 'curve-3', lineStyle: 'dashed' });
 
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(target.figure).toBe(figure);
 		expect(painted(figure, 'c').color).toBe('var(--color-curve-3)');
 		expect(painted(figure, 'c').dash).toBe('dashed');
@@ -240,10 +241,10 @@ describe('les courbes : couleur, style de trait, épaisseur', () => {
 
 		set(atelier, 'd', { lineWidth: 1 });
 
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(target.figure).toBe(figure);
 		expect(painted(figure, 'd').strokeWidth).toBe(1);
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 	});
 });
 
@@ -255,11 +256,11 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 
 		set(atelier, 'A', { size: 'large' });
 
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(painted(target.figure, 'A').color).toBe(before);
 		expect(painted(target.figure, 'A').pointSize).toBe(7);
 		const a = atelier.get('A');
-		expect(a?.kind === 'point' && a.display?.color).toBeUndefined();
+		expect(a?.kind === 'point' && pouchOf(a).display?.color).toBeUndefined();
 	});
 
 	it('masquer le nom d’un point garde sa couleur peinte', () => {
@@ -283,7 +284,7 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'd', { lineStyle: 'dashed' });
 		set(atelier, 'c', { lineWidth: 4 });
 
-		expect(syncFigure(atelier, target)).toBe('restyled');
+		expect(syncFigure(atelier.memory, target)).toBe('restyled');
 		expect(painted(target.figure, 'd').color).toBe(line);
 		expect(painted(target.figure, 'c').color).toBe(circle);
 		expect(resolveScreenStyle(circleName(target.figure), target.figure.defaults).color).toBe(name);
@@ -298,10 +299,10 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'A', { showLabel: true });
 
 		const a = atelier.get('A');
-		expect(a?.kind === 'point' && a.display).toBeUndefined();
+		expect(a?.kind === 'point' && pouchOf(a).display).toBeUndefined();
 		expect(atelier.revision).toBe(revision);
 		expect(atelier.serialize().objects.some((o) => 'figureDisplay' in o)).toBe(false);
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 	});
 
 	it('choisir le trait ou l’épaisseur déjà actifs sur une courbe sans réglage n’enregistre rien', () => {
@@ -313,10 +314,10 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'd', { lineWidth: 2 });
 
 		const d = atelier.get('d');
-		expect(d?.kind === 'curve' && d.display).toBeUndefined();
+		expect(d?.kind === 'curve' && pouchOf(d).display).toBeUndefined();
 		expect(atelier.revision).toBe(revision);
 		expect(atelier.serialize().objects.some((o) => 'figureDisplay' in o)).toBe(false);
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 	});
 
 	it('un réglage sans couleur se range et se relit tel quel', () => {
@@ -332,8 +333,8 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 
 		const a = fresh.get('A');
 		const d = fresh.get('d');
-		expect(a?.kind === 'point' && a.display).toEqual({ size: 'large', showLabel: true });
-		expect(d?.kind === 'curve' && d.display).toEqual({ lineStyle: 'solid', lineWidth: 4 });
+		expect(a?.kind === 'point' && pouchOf(a).display).toEqual({ size: 'large', showLabel: true });
+		expect(d?.kind === 'curve' && pouchOf(d).display).toEqual({ lineStyle: 'solid', lineWidth: 4 });
 	});
 
 	it('un réglage qui disparaît (sauvegarde relue sans lui) refait la figure, au dessin par défaut', () => {
@@ -347,7 +348,7 @@ describe('le premier réglage part de ce qui est dessiné', () => {
 		set(atelier, 'd', { color: 'curve-3', lineStyle: 'dotted', lineWidth: 4 });
 		const target = synced(atelier);
 
-		expect(syncFigure(atelierOf(entries), target)).toBe('rebuilt');
+		expect(syncFigure(atelierOf(entries).memory, target)).toBe('rebuilt');
 
 		expect(painted(target.figure, 'A')).toEqual(painted(plain, 'A'));
 		expect(shown(target.figure, 'A').labelHidden).toBeFalsy();

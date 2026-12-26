@@ -535,6 +535,7 @@
 	<div class="holo-card__translater">
 		<button
 			class="holo-card__rotator"
+			data-capture-flip
 			onclick={activate}
 			onpointermove={interact}
 			onmouseout={() => interactEnd(500)}
@@ -543,7 +544,7 @@
 			tabindex="0"
 		>
 			<!-- Card Back (Luxury Gold Design matching VipCard) -->
-			<div class="holo-card__back">
+			<div class="holo-card__back" data-capture-face={showBack ? 'shown' : 'hidden'}>
 				<div
 					class="relative h-full w-full overflow-hidden rounded-[2.5%/1.8%] bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600"
 				>
@@ -595,7 +596,11 @@
 			</div>
 
 			<!-- Card Front -->
-			<div class="holo-card__front" style={staticStyles}>
+			<div
+				class="holo-card__front"
+				data-capture-face={showBack ? 'hidden' : 'shown'}
+				style={staticStyles}
+			>
 				<img src={computedImagePath} alt={card.name} loading="lazy" width="660" height="921" />
 				<div class="holo-card__shine"></div>
 				<div class="holo-card__glare"></div>

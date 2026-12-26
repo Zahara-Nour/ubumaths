@@ -4,7 +4,14 @@ import { expect, test, type CDPSession, type Locator, type Page } from '@playwri
 import { associerEntry } from '../../src/lib/block-catalog/associer';
 import { figureACompleterEntry } from '../../src/lib/block-catalog/figure-a-completer';
 import { schemaBarresEntry } from '../../src/lib/block-catalog/schema-barres';
-import { ADMIN, assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import {
+	ADMIN,
+	assertLocalServerEnv,
+	login,
+	sql,
+	TEACHER,
+	withFirstVersion
+} from './helpers/carnet';
 import {
 	createWorksheet,
 	pdfText,
@@ -157,6 +164,9 @@ async function descriptions(scope: Locator): Promise<string[]> {
 
 /** L'étiquette juste de la courbe de la 2de, d'après sa description (jamais d'après le panneau de débogage) */
 function etiquetteDeReference(description: string): string {
+	// Le modèle publié a gagné, le 2026-11-29, les courbes « U retourné » (−x²) et « V retourné » (−|x|)
+	if (/en U retourné/.test(description)) return 'x\\mapsto-x^2';
+	if (/en V retourné/.test(description)) return 'x\\mapsto-|x|';
 	if (/en U/.test(description)) return 'x\\mapstox^2';
 	if (/Deux branches/.test(description)) return 'x\\mapsto\\dfrac{1}{x}';
 	if (/en V/.test(description)) return 'x\\mapsto|x|';
@@ -466,13 +476,13 @@ const NB_COURBES_2DE = 4;
 const NB_COURBES_3E = 3;
 
 test.describe('#2644, #2646 — brouillons « associer » 3e 27ac630c et 2de 5eec6d7d', () => {
-	test('#2644 — état de la base LOCALE : les deux brouillons (2de, 3e) y existent en brouillon, de bon niveau ; les tests suivants les jouent depuis cette base ; la publication reste à David', async () => {
+	test('#2644 — état de la base LOCALE : les deux modèles (2de, 3e) y existent, de bon niveau (la 2de a été publiée en prod le 2026-11-29, la 3e reste brouillon) ; les tests suivants les jouent depuis cette base ; la publication reste à David', async () => {
 		const rows = await sql<{ id: string; title: string; status: string; grades: string[] }>(
 			`select id, title, status, grades from question_templates where id = any($1::uuid[]) order by title`,
 			[[MODELE_2DE, MODELE_3E]]
 		);
 		expect(rows.map((r) => `${r.id.slice(0, 8)} ${r.status} ${r.grades.join(',')}`).sort()).toEqual(
-			['27ac630c draft 3', '5eec6d7d draft 2']
+			['27ac630c draft 3', '5eec6d7d published 2']
 		);
 	});
 
@@ -680,14 +690,17 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 			return parseFloat(getComputedStyle(text as Element).fontSize) * scale;
 		});
 		expect(px, 'texte ≈ 12 px').toBeLessThan(13.5);
-		// Barres plus courtes au téléphone (≈ 5,3 cm) qu'à l'ordinateur (8 cm)
+		// Barres plus courtes au téléphone qu'à l'ordinateur (8 cm) ; depuis E99, le dessin est sous
+		// la lettre, sur toute la largeur du bouton (≈ 7,3 à 7,8 cm au téléphone, 5,3 cm avant)
 		const largeur = (await schemas.first().boundingBox())?.width ?? 0;
 		if (isTouch()) {
+			const bouton =
+				(await carte(page).locator('.choice-button').first().boundingBox())?.width ?? 0;
 			expect(
-				largeur / PX_PER_CM,
-				`largeur d'un schéma au téléphone : ${Math.round(largeur)} px`
-			).toBeLessThan(6.5);
-			expect(largeur, 'mais pas écrasé').toBeGreaterThan(150);
+				largeur,
+				`largeur d'un schéma au téléphone : ${Math.round(largeur)} px, dans son bouton`
+			).toBeLessThan(bouton);
+			expect(largeur, 'mais pas écrasé').toBeGreaterThan(250);
 		} else {
 			expect(
 				largeur / PX_PER_CM,
@@ -700,13 +713,17 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 				const rects = [...svg.querySelectorAll('rect.schema-barres-segment')].map((r) =>
 					r.getBoundingClientRect()
 				);
-				// Les étiquettes de segments seulement : le total (accolade) est écrit à droite de toutes les barres
+				// Les étiquettes de segments seulement : le total (accolade) est écrit à droite de toutes
+				// les barres, ou dessous pour une accolade sous une partie de barre (outil 33, 2026-11-30)
 				const droiteDesBarres = Math.max(...rects.map((r) => r.right));
+				const basDesBarres = Math.max(...rects.map((r) => r.bottom));
 				const textes = [...svg.querySelectorAll('text.schema-barres-texte')].filter((t) => {
 					const content = (t.textContent ?? '').trim();
+					const box = t.getBoundingClientRect();
 					return (
 						(content === '?' || /^\d+$/.test(content)) &&
-						t.getBoundingClientRect().left < droiteDesBarres
+						box.left < droiteDesBarres &&
+						box.top < basDesBarres
 					);
 				});
 				return textes.flatMap((t) => {
@@ -726,6 +743,46 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 		await expectNoHorizontalOverflow(page, 'aperçu du modèle 6-142');
 		await shot(page, '2619-schemas');
 	});
+
+	// E99 : 8 ou 9 cases d'un nombre à deux chiffres. À côté de la lettre, le dessin n'avait que
+	// 218 px au téléphone (texte ≈ 9,5 px) ; dessous, sur toute la largeur du bouton (a′, 2026-12-04)
+	for (const seed of [5, 10]) {
+		test(`E99 — graine ${seed} : schéma de 8 ou 9 cases sous la lettre, texte d’au moins 10,5 px`, async ({
+			page
+		}) => {
+			await login(page, ADMIN.email, ADMIN.password);
+			await gotoSettled(page, `/dashboard/admin/questions/${MODELE_6_142}/preview`);
+			await page.waitForLoadState('networkidle');
+			// Pas `nouvelleGraine` : elle attend les cases d'un modèle « relier »
+			await page.getByLabel('Seed (optionnel)').fill(String(seed));
+			await page.getByRole('button', { name: 'Générer', exact: true }).click();
+			await expect(page.getByLabel('Seed (optionnel)')).toHaveValue(String(seed));
+			await page.waitForLoadState('networkidle');
+			const schemas = carte(page).locator('svg.schema-barres-figure');
+			await expect(schemas.first()).toBeVisible({ timeout: 30_000 });
+			const mesures: string[] = [];
+			for (let k = 0; k < (await schemas.count()); k++) {
+				const { px, text } = await smallestDrawingText(schemas.nth(k));
+				mesures.push(`${'ABC'[k]} ${px.toFixed(1)} px (« ${text} »)`);
+				expect(px, `schéma ${'ABC'[k]} : « ${text} » à ${px.toFixed(1)} px`).toBeGreaterThan(10.5);
+			}
+			console.log(`E99 graine ${seed} [${projectName()}] : ${mesures.join(' ; ')}`);
+			// La lettre est au-dessus du dessin, plus à côté
+			const bouton = carte(page).locator('.choice-button').first();
+			const lettre = await bouton.locator('.choice-letter').boundingBox();
+			const dessin = await bouton.locator('svg.schema-barres-figure').boundingBox();
+			expect(
+				(lettre?.y ?? 0) + (lettre?.height ?? 0),
+				'lettre au-dessus du dessin'
+			).toBeLessThanOrEqual((dessin?.y ?? 0) + 1);
+			await expectNoHorizontalOverflow(page, `aperçu du modèle 6-142, graine ${seed}`);
+			await mkdir(SHOTS, { recursive: true });
+			await carte(page)
+				.locator('.choices-grid')
+				.first()
+				.screenshot({ path: `${SHOTS}/e99-graine-${seed}-${projectName()}.png` });
+		});
+	}
 });
 
 // ============================================================================
@@ -862,8 +919,11 @@ async function exerciseOf(
 	solution: string
 ): Promise<{ exercise: { id: string; title: string } }> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, $4, '{}', 'Verifs7', $2, 'automatisme', $3::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
+			{ variations: '$3::jsonb' }
+		),
 		[
 			title,
 			TEACHER_ID,
@@ -947,6 +1007,37 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 		colonnes = await teacherPdf(page, ids.deux, { saveAs: 'paquet7-deux-colonnes.pdf' });
 		pdfToPng(fiche, 'paquet7-une-colonne', 70);
 		pdfToPng(colonnes, 'paquet7-deux-colonnes', 70);
+	}
+
+	/**
+	 * Le contour blanc d'un nombre des axes interrompt la courbe qu'il croise (V379) : deux morceaux
+	 * séparés de moins de 12 points (la largeur d'un nombre) sont la même courbe ; deux figures de
+	 * l'exemple sont à 20 points l'une de l'autre.
+	 */
+	function courbesEntieres(morceaux: Region[]): Region[] {
+		const ECART = 12;
+		const courbes: Region[] = [];
+		for (const morceau of morceaux) {
+			let courbe = { ...morceau };
+			for (let i = courbes.length - 1; i >= 0; i--) {
+				const autre = courbes[i];
+				const proche =
+					courbe.left - autre.right < ECART &&
+					autre.left - courbe.right < ECART &&
+					courbe.top - autre.bottom < ECART &&
+					autre.top - courbe.bottom < ECART;
+				if (!proche) continue;
+				courbe = {
+					left: Math.min(courbe.left, autre.left),
+					right: Math.max(courbe.right, autre.right),
+					top: Math.min(courbe.top, autre.top),
+					bottom: Math.max(courbe.bottom, autre.bottom)
+				};
+				courbes.splice(i, 1);
+			}
+			courbes.push(courbe);
+		}
+		return courbes;
 	}
 
 	/**
@@ -1129,6 +1220,7 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 		const pagesDesCourbes: number[] = [];
 		for (const size of pages) {
 			const raster = rasterPage(fiche, size.page, 100);
+			const morceaux: Region[] = [];
 			for (const composant of components(
 				raster,
 				(r, g, b) => b > 150 && b > r + 60 && b > g + 30
@@ -1138,8 +1230,9 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 					exercice3 !== undefined &&
 					(size.page < exercice3.page ||
 						(size.page === exercice3.page && composant.box.bottom < exercice3.top));
-				if (avant) pagesDesCourbes.push(size.page);
+				if (avant) morceaux.push(composant.box);
 			}
+			pagesDesCourbes.push(...courbesEntieres(morceaux).map(() => size.page));
 		}
 		console.log(
 			`#2637 PDF : numéros 1., 2., 3. pages ${pagesDesNumeros.join(', ')} ; courbes pages ${pagesDesCourbes.join(', ')} ; exercice 3 page ${exercice3?.page}`

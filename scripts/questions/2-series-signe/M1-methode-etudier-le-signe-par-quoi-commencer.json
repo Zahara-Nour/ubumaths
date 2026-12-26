@@ -1,0 +1,286 @@
+{
+	"id": "549b656e-fcfd-4343-9315-84b4b10751e6",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-268"
+	},
+	"title": "Méthode : étudier le signe d'une expression, par quoi commencer ?",
+	"description": "Choisir la démarche, sans calculer : produit (tableau de signes), somme x² − 4 (factoriser), 2x² − 6x (factoriser, pas développer), facteur −3 (change tous les signes), carré en facteur (positif ou nul) (pièges : développer, facteurs sans conclure, règle des signes sur une somme)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour étudier le signe de $(2x-1)(x+3)$, on commence par :\n\n```choix\n- chercher la valeur qui annule chaque facteur, puis dresser un tableau de signes\n- développer : $2x^2+5x-3$\n- étudier le signe de $2x-1$, puis celui de $x+3$, sans les réunir\n- additionner les signes des deux facteurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est déjà un $\\textcolor{{{color:primary.0}}}{\\text{produit}}$ de facteurs du premier degré : leurs valeurs qui annulent ($\\dfrac{1}{2}$ et $-3$) et leurs signes vont dans un tableau, et la règle des signes donne celui du produit.",
+					"Développer perd la forme produit ; étudier chaque facteur sans les réunir ne dit pas le signe du produit."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un produit, une somme, un carré, un nombre en facteur ?"
+		},
+		{
+			"statement": "Pour étudier le signe de $x^2-4$, on commence par :\n\n```choix\n- le factoriser : $x^2-4=(x-2)(x+2)$, puis dresser un tableau de signes\n- appliquer la règle des signes à $x^2$ et à $-4$\n- dire que $x^2-4$ est du signe de $x^2$, donc positif\n- dresser un tableau avec une ligne pour $x^2$ et une ligne pour $-4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2-4$ est une $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ : la règle des signes ne vaut que pour un produit. On factorise d'abord : $(x-2)(x+2)$.",
+					"$x^2-4$ n'est pas toujours positif : pour $x=0$, il vaut $-4$."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un produit, une somme, un carré, un nombre en facteur ?"
+		},
+		{
+			"statement": "Pour étudier le signe de $A(x)=2x^2-6x$, on commence par :\n\n```choix\n- le factoriser : $A(x)=2x(x-3)$, puis dresser un tableau de signes\n- étudier le signe de $2x^2$ et de $-6x$, puis appliquer la règle des signes\n- dire que $2x^2$ est positif, donc $A(x)$ aussi\n- calculer $A(x)$ pour quelques valeurs de $x$ et conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)$ est développé : on le $\\textcolor{{{color:primary.0}}}{\\text{factorise}}$ par $2x$, et le tableau de signes de $2x(x-3)$ donne son signe.",
+					"$2x^2$ et $-6x$ sont des termes, pas des facteurs : la règle des signes ne s'applique pas. Quelques valeurs ne suffisent pas à conclure."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un produit, une somme, un carré, un nombre en facteur ?"
+		},
+		{
+			"statement": "Dans le tableau de signes de $-3(x-2)(x+1)$, le facteur $-3$ :\n\n```choix\n- a sa ligne, toujours $-$ : il change tous les signes du produit\n- ne compte pas, car il ne s'annule jamais\n- s'annule en $x=-3$\n- change seulement le signe de $x-2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-3$ est $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$ pour tout $x$ : sa ligne porte $-$ partout, et la ligne du produit est l'inverse de celle de $(x-2)(x+1)$.",
+					"Un nombre ne s'annule pas, mais son signe compte dans la règle des signes."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un produit, une somme, un carré, un nombre en facteur ?"
+		},
+		{
+			"statement": "Dans le tableau de signes de $(x-1)^2(x+4)$, le facteur $(x-1)^2$ :\n\n```choix\n- est positif ou nul : il ne change aucun signe, il s'annule seulement en $1$\n- change de signe en $1$, comme $x-1$\n- est toujours strictement positif, il ne s'annule pas\n- est négatif à gauche de $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est $\\textcolor{{{color:primary.0}}}{\\text{positif ou nul}}$ : sa ligne porte $+$ partout, et $0$ sous $1$. Le produit a le signe de $x+4$, sauf en $1$ où il est nul.",
+					"$(x-1)^2$ ne change pas de signe en $1$ : il y touche $0$, puis redevient positif."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un produit, une somme, un carré, un nombre en facteur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "tableau de signes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteurs sans conclure",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signes additionnés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : règle des signes sur une somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de x²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lignes des termes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : règle des signes sur les termes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de 2x²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "toujours −",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ne compte pas",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : s'annule en −3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul facteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "positif ou nul",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : change de signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais nul",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : négatif à gauche",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

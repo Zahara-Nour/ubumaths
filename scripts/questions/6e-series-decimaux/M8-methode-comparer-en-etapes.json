@@ -1,0 +1,92 @@
+{
+	"id": "6d2b7f6c-5a2e-47c6-8e58-27e5063df659",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Méthode : comparer deux décimaux en étapes",
+	"description": "Étapes à ranger : comparer a,dcm et a,d(c+1) (parties entières, dixièmes, centièmes, conclusion), nombres tirés",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour comparer ${{a}}.{{d}}{{c}}{{m}}$ et ${{a}}.{{d}}{{eval:c+1}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Les parties entières sont égales : ${{a}}$.\n- Les chiffres des dixièmes sont égaux : ${{d}}$.\n- Chiffres des centièmes : ${{c}}<{{eval:c+1}}$.\n- Donc ${{a}}.{{d}}{{c}}{{m}}<{{a}}.{{d}}{{eval:c+1}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..30"
+				},
+				{
+					"name": "d",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Parties entières égales, puis dixièmes égaux : on passe aux centièmes.",
+					"${{c}}<{{eval:c+1}}$, donc $\\textcolor{{{color:primary.0}}}{{{a}}.{{d}}{{c}}{{m}}<{{a}}.{{d}}{{eval:c+1}}}$, même si ${{a}}.{{d}}{{c}}{{m}}$ a plus de chiffres."
+				]
+			},
+			"hint": "Compare d'abord les parties entières, puis les chiffres rang par rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"d": "3",
+				"c": "0",
+				"m": "7"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"d": "3",
+				"c": "0",
+				"m": "7"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"d": "3",
+				"c": "0",
+				"m": "7"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

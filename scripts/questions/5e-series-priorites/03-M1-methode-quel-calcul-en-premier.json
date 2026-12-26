@@ -1,0 +1,301 @@
+{
+	"id": "318abccb-8d63-4a1e-949e-be5f060ee093",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires",
+		"point": "5-007"
+	},
+	"title": "Méthode : quel calcul faire en premier",
+	"description": "Choix du calcul à faire en premier : a − b × c (b × c), a × (b + c) (b + c), a − b + c (a − b), a ÷ b × c (a ÷ b) ; pièges : le calcul de gauche, « on ne peut pas savoir »",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{a}} - {{b}} \\times {{c}}$$\n\n```choix\n- ${{b}} \\times {{c}}$\n- ${{a}} - {{b}}$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..60"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication a priorité sur la soustraction.",
+					"On commence donc par ${{b}} \\times {{c}}$."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		},
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{a}} \\times ({{b}} + {{c}})$$\n\n```choix\n- ${{b}} + {{c}}$\n- ${{a}} \\times {{b}}$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce qui est entre parenthèses se calcule avant tout le reste.",
+					"On commence donc par ${{b}} + {{c}}$."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		},
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{a}} - {{b}} + {{c}}$$\n\n```choix\n- ${{a}} - {{b}}$\n- ${{b}} + {{c}}$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15..30"
+				},
+				{
+					"name": "b",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La soustraction et l'addition ont la même priorité : on va de gauche à droite.",
+					"On commence donc par ${{a}} - {{b}}$."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		},
+		{
+			"statement": "Dans ce calcul, quel calcul fait-on en premier ?\n\n$${{a}} \\div {{b}} \\times {{c}}$$\n\n```choix\n- ${{a}} \\div {{b}}$\n- ${{b}} \\times {{c}}$\n- On ne peut pas savoir.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:b*k}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La division et la multiplication ont la même priorité : on va de gauche à droite.",
+					"On commence donc par ${{a}} \\div {{b}}$."
+				]
+			},
+			"hint": "Rappelle-toi l'ordre : parenthèses, puis $\\times$ et $\\div$, puis $+$ et $-$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "b × c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "b + c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a − b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "8",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b + c",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "8",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "8",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a ÷ b",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4",
+				"k": "6",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b × c",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4",
+				"k": "6",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 3,
+			"variables": {
+				"b": "4",
+				"k": "6",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

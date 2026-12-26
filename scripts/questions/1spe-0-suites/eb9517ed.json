@@ -232,5 +232,8 @@
 			"description": "valeur négative (sens non changé)",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

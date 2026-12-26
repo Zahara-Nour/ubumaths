@@ -1,0 +1,159 @@
+{
+	"id": "ac0e5b62-b6bc-4a82-85c4-d1b25a9d4d69",
+	"title": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+	"description": "de la forme avec puissances de $10$ à la forme décimale.",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*10^(a+1)}}",
+							"message": "Tu as écrit un zéro de trop : l'exposant de $10$ donne le nombre de zéros.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{if:a>0|{{eval:b*10^(a-1)}}|{{eval:b*10^(a+1)}}}}",
+							"message": "{{if:a>0|Tu as oublié un zéro : l'exposant de $10$ donne le nombre de zéros.|Tu as écrit un zéro de trop : l'exposant de $10$ donne le nombre de zéros.}}",
+							"label": "Un zéro de moins"
+						},
+						{
+							"answer": "{{if:a>1|{{eval:b*10*a}}|{{eval:b*10^(a+1)}}}}",
+							"message": "{{if:a>1|Tu as multiplié par $10$ puis par l'exposant : $10$ élevé à une puissance, c'est un $1$ suivi d'autant de zéros que l'exposant.|Tu as écrit un zéro de trop : l'exposant de $10$ donne le nombre de zéros.}}",
+							"label": "b × 10 × exposant"
+						}
+					]
+				}
+			],
+			"statement": "Écris ce nombre sous la forme d'un seul nombre entier.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "b*10^{a}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Puissances de $10$.** Pour $n \\geq 1$, $10^n$ s’écrit $1$ suivi de $n$ zéros ; $10^0 = 1$.",
+					"$10^{\\textcolor{{{color:primary.0}}}{{{a}}}}$ s’écrit $\\textcolor{{{color:primary.1}}}{{{eval:10^a}}}${{if:a>0| ($1$ suivi de $\\textcolor{{{color:primary.0}}}{{{a}}}$ zéro{{if:a>1|s|}})|}} ; on multiplie ensuite par ${{b}}$.",
+					"$$\\begin{align} {{b}} \\times 10^{\\textcolor{{{color:primary.0}}}{{{a}}}} &= {{b}} \\times \\textcolor{{{color:primary.1}}}{{{eval:10^a}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["900\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "9×10^5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"b": "2"
+			},
+			"description": "exposant 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["900000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "sans espace",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9\\,000\\,000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "un zéro de trop",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0",
+				"b": "2"
+			},
+			"description": "10^0 lu comme 10",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : un zéro de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["70\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit un zéro de trop : l'exposant de $10$ donne le nombre de zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : un zéro de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un zéro : l'exposant de $10$ donne le nombre de zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : b × 10 × exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $10$ puis par l'exposant : $10$ élevé à une puissance, c'est un $1$ suivi d'autant de zéros que l'exposant."
+			}
+		}
+	]
+}

@@ -1,0 +1,166 @@
+{
+	"id": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+	"title": "Problème : la température a-t-elle valu 20 °C ?",
+	"description": "Température continue, deux relevés : le TVI conclut (au moins une fois, sans unicité) ou ne conclut rien.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "La température varie sans sauter d'une valeur à l'autre : c'est une fonction continue du temps. Où se trouve $20$ par rapport aux deux relevés ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La température $T$ (en °C) dans une serre varie de façon continue au cours de la journée. À $0$ h, elle vaut ${{t0}}$ °C ; à $12$ h, elle vaut ${{t1}}$ °C. La température a-t-elle été égale à $20$ °C entre $0$ h et $12$ h ?\n\n```choix\n- Oui : $T$ est continue et $20$ est compris entre $T(0)$ et $T(12)$\n- Oui, et une seule fois, car $T$ est continue\n- On ne peut pas savoir sans l'expression de $T$\n- Non : la température a pu monter sans passer par $20$ °C\n```",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "8..17"
+				},
+				{
+					"name": "t1",
+					"expression": "23..31"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$T$ est continue sur $\\left[0\\,;12\\right]$, $T(0)={{t0}}<20$ et $T(12)={{t1}}>20$.",
+					"D'après le théorème des valeurs intermédiaires, il existe au moins un instant entre $0$ h et $12$ h où $T=20$. On ne sait pas s'il est unique : la température a pu monter et descendre plusieurs fois."
+				]
+			}
+		},
+		{
+			"hint": "La température varie sans sauter d'une valeur à l'autre : c'est une fonction continue du temps. Où se trouve $20$ par rapport aux deux relevés ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La température $T$ (en °C) dans une serre varie de façon continue au cours de la journée. À $0$ h, elle vaut ${{t0}}$ °C ; à $12$ h, elle vaut ${{t1}}$ °C. La température a-t-elle été égale à $20$ °C entre $0$ h et $12$ h ?\n\n```choix\n- On ne peut pas conclure : $20$ n'est pas compris entre $T(0)$ et $T(12)$\n- Non, jamais : $20$ n'est pas compris entre $T(0)$ et $T(12)$\n- Oui : $T$ est continue, d'après le théorème des valeurs intermédiaires\n- Oui, exactement une fois\n```",
+			"variables": [
+				{
+					"name": "t0",
+					"expression": "21..25"
+				},
+				{
+					"name": "t1",
+					"expression": "24..31"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$T(0)={{t0}}$ et $T(12)={{t1}}$ sont tous deux supérieurs à $20$ : le théorème des valeurs intermédiaires ne s'applique pas avec $k=20$.",
+					"Il ne permet pas non plus de dire « jamais » : la température a pu descendre sous $20$ °C pendant la nuit, puis remonter."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t0": "12",
+				"t1": "27"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "12",
+				"t1": "27"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "12",
+				"t1": "27"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "12",
+				"t1": "27"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t0": "22",
+				"t1": "28"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "22",
+				"t1": "28"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "22",
+				"t1": "28"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t0": "22",
+				"t1": "28"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-222"]
+	}
+}

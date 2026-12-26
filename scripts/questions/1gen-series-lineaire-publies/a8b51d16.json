@@ -1,0 +1,289 @@
+{
+	"id": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+	"title": "Calculer un terme d'une suite arithmétique",
+	"description": "Calculer un terme éloigné, ou un terme de rang inférieur",
+	"grades": ["1_SPE", "1_TECHNO", "1_GEN"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v+(b-a)*(r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)+(b)*(r)}}",
+							"message": "Tu as multiplié la raison par ${{b}}$ : de $u_{ {{a}} }$ à $u_{ {{b}} }$, il y a ${{eval:b-a}}$ pas.",
+							"label": "Rang b au lieu de b − a"
+						},
+						{
+							"answer": "{{eval:(v)+((b)-(a)-1)*(r)}}",
+							"message": "Tu as ajouté la raison une fois de moins qu'il ne faut : de $u_{ {{a}} }$ à $u_{ {{b}} }$, il y a ${{eval:b-a}}$ pas.",
+							"label": "Une raison de moins"
+						},
+						{
+							"answer": "{{if:(a)-1!=0|{{eval:(v)+((b)-(a)+1)*(r)}}|{{eval:(v)+((b)-(a)-1)*(r)}}}}",
+							"message": "Tu as ajouté la raison une fois de trop : de $u_{ {{a}} }$ à $u_{ {{b}} }$, il y a ${{eval:b-a}}$ pas.",
+							"label": "Une raison de trop"
+						}
+					]
+				}
+			],
+			"statement": "Calcule le terme demandé.\n\n$(u_n)$ est une suite arithmétique de raison ${{r}}$, et $u_{{a}}={{v}}$.\n\n$u_{{b}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "20..50"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "v",
+					"expression": "2..30;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u_{ {{a}} }$ à $u_{ {{b}} }$, on ajoute $\\textcolor{{{color:primary.0}}}{{{eval:b-a}}}$ fois la raison : $u_{ {{b}} }=u_{ {{a}} }+\\textcolor{{{color:primary.0}}}{{{eval:b-a}}}\\times{{eval:r;()}}={{v}}{{eval:(b-a)*(r);+}}={{solution}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v-k*(r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)+(k)*(r)}}",
+							"message": "Tu as avancé au lieu de reculer : $u_{ {{b}} }$ vient avant $u_{ {{a}} }$, on retranche la raison.",
+							"label": "Raison ajoutée au lieu de retranchée"
+						},
+						{
+							"answer": "{{eval:(v)-((k)-1)*(r)}}",
+							"message": "Tu as retranché la raison une fois de moins qu'il ne faut : de $u_{ {{b}} }$ à $u_{ {{a}} }$, il y a ${{k}}$ pas.",
+							"label": "Une raison de moins"
+						},
+						{
+							"answer": "{{eval:(v)-((k)+1)*(r)}}",
+							"message": "Tu as retranché la raison une fois de trop : de $u_{ {{b}} }$ à $u_{ {{a}} }$, il y a ${{k}}$ pas.",
+							"label": "Une raison de trop"
+						}
+					]
+				}
+			],
+			"statement": "Calcule le terme demandé.\n\n$(u_n)$ est une suite arithmétique de raison ${{r}}$, et $u_{{a}}={{v}}$.\n\n$u_{{b}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..15"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a-k"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "v",
+					"expression": "2..30;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{ {{b}} }$ vient $\\textcolor{{{color:primary.0}}}{{{k}}}$ rangs AVANT $u_{ {{a}} }$ : on retire $\\textcolor{{{color:primary.0}}}{{{k}}}$ fois la raison. $u_{ {{b}} }=u_{ {{a}} }-\\textcolor{{{color:primary.0}}}{{{k}}}\\times{{eval:r;()}}={{v}}{{eval:-k*(r);+}}={{solution}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["198"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"description": "u_3=10, r=4 → u_50=10+47×4=198",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"description": "rang 50 au lieu de 47 (10+50×4)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10+47\\times4"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"description": "calcul non effectué",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"description": "u_10=5, r=-3 → u_6=5+12=17",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"description": "raison ajoutée au lieu d'être retirée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5+12"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"description": "calcul non effectué",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : v + br",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la raison par $50$ : de $u_3$ à $u_{50}$, il y a $47$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v + (b − a − 1)r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"answers": ["194"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la raison une fois de moins qu'il ne faut : de $u_3$ à $u_{50}$, il y a $47$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v + (b − a + 1)r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "50",
+				"r": "4",
+				"v": "10"
+			},
+			"answers": ["202"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la raison une fois de trop : de $u_3$ à $u_{50}$, il y a $47$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v + kr",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as avancé au lieu de reculer : $u_6$ vient avant $u_{10}$, on retranche la raison."
+			}
+		},
+		{
+			"description": "Erreur prévue : v − (k − 1)r",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché la raison une fois de moins qu'il ne faut : de $u_6$ à $u_{10}$, il y a $4$ pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v − (k + 1)r",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"k": "4",
+				"r": "-3",
+				"v": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché la raison une fois de trop : de $u_6$ à $u_{10}$, il y a $4$ pas."
+			}
+		}
+	]
+}

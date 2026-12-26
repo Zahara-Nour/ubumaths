@@ -2,14 +2,15 @@
  * Policies qui interrogent classes / class_members : `authenticated`, plus `public`
  * ===============================================================================
  *
- * Migration `20261001130000_policies_classes_vers_authenticated` : 14 policies
+ * Migration `20261001130000_policies_classes_vers_authenticated` : 14 policies (13
+ * depuis L268, qui retire celle d'écriture des notifications par le prof)
  * de 10 tables passent de `TO public` à `TO authenticated`, sans changer leurs
  * conditions. C'est la préparation du retrait de SELECT à `anon` sur `classes`
  * et `class_members` (une sous-requête de policy tourne avec les droits de
  * l'appelant).
  *
  * Ce que le fichier prouve :
- *   1. les 14 policies ciblent `authenticated` (ROUGE avant la migration) ;
+ *   1. les 13 policies ciblent `authenticated` (ROUGE avant la migration) ;
  *   2. leurs USING / WITH CHECK sont identiques au caractère près (empreintes
  *      md5 relevées en prod le 2026-10-01, avant la migration) ;
  *   3. non-régression : l'élève membre lit toujours, l'élève extérieur ne lit
@@ -28,6 +29,7 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -50,7 +52,9 @@ const POLICIES = [
 		'Students can view schedules for their classes',
 		'4821babcccdee049c9a7df7cbbe96599'
 	],
-	['conversations', 'Users can view their conversations', '7d5e44ff789475cf5c23ef682f109efc'],
+	// conversations et messages : conditions réécrites par 20261213112931 (écart T41,
+	// tests/integration/ecarts-rgpd-acces-messages.test.ts).
+	['conversations', 'Users can view their conversations', '39a994d3af72f4a8f88a1ac9296daccb'],
 	[
 		'game_class_settings',
 		'Students can view class game settings',
@@ -65,12 +69,7 @@ const POLICIES = [
 	[
 		'messages',
 		'Users can view messages in their conversations',
-		'b1c597780bfe691497077dea77ca66a6'
-	],
-	[
-		'notifications',
-		'Teachers can create notifications for their classes',
-		'e4ff05319199094167b49bec6a20e1d9'
+		'a803b8342f171a1b43d23d2761083b08'
 	],
 	[
 		'notifications',
@@ -253,7 +252,8 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		seeded.riddle_attempts = tentative;
 		consentement = await insert('parental_consents', {
 			student_id: eleveId,
-			parent_email: 'parent.zz@example.com'
+			parent_email: 'parent.zz@example.com',
+			consent_token_hash: newConsentLink().hash
 		});
 		seeded.parental_consents = consentement;
 
@@ -346,22 +346,6 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		expect(data).toHaveLength(1);
 	});
 
-	it('le professeur crée toujours une notification pour sa classe', async () => {
-		const { data, error } = await enseignant
-			.from('notifications')
-			.insert({
-				title: 'Notif prof ZZ',
-				message: 'Rappel',
-				type: 'reminder',
-				target_type: 'classes',
-				target_class_ids: [classe],
-				created_by: profId
-			})
-			.select('id');
-		expect(error).toBeNull();
-		expect(data).toHaveLength(1);
-	});
-
 	it('le professeur assigne toujours son énigme à un élève', async () => {
 		const { data, error } = await enseignant
 			.from('riddle_assignments')
@@ -381,21 +365,23 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 		expect(data).toHaveLength(1);
 	});
 
-	it('le professeur crée et modifie toujours un consentement parental', async () => {
+	it('le professeur ne crée ni ne modifie un consentement parental (serveur seul, T53, T54)', async () => {
 		const created = await enseignant
 			.from('parental_consents')
-			.insert({ student_id: eleveId, parent_email: 'autre.parent.zz@example.com' })
+			.insert({
+				student_id: eleveId,
+				parent_email: 'autre.parent.zz@example.com',
+				consent_token_hash: newConsentLink().hash
+			})
 			.select('id');
-		expect(created.error).toBeNull();
-		expect(created.data).toHaveLength(1);
+		expect(created.error?.code).toBe('42501');
 
 		const updated = await enseignant
 			.from('parental_consents')
 			.update({ parent_email: 'parent.modifie.zz@example.com' })
 			.eq('id', consentement)
 			.select('id');
-		expect(updated.error).toBeNull();
-		expect(updated.data).toHaveLength(1);
+		expect(updated.error?.code).toBe('42501');
 	});
 
 	// --------------------------------------------------------------------------
@@ -431,7 +417,11 @@ describe('policies classes / class_members ciblées sur authenticated', () => {
 
 		const consent = await anon
 			.from('parental_consents')
-			.insert({ student_id: eleveId, parent_email: 'anon.zz@example.com' })
+			.insert({
+				student_id: eleveId,
+				parent_email: 'anon.zz@example.com',
+				consent_token_hash: newConsentLink().hash
+			})
 			.select('id');
 		expect(consent.error).not.toBeNull();
 	});

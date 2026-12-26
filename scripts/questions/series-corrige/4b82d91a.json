@@ -1,0 +1,122 @@
+{
+	"id": "4b82d91a-7d73-4c97-b3be-44bd74cbfbad",
+	"title": "Cours : vrai ou faux sur les diagrammes",
+	"description": "Vrai ou faux : un secteur de 25 % a un angle de 25° (faux, 90°) ; l’axe d’un diagramme en barres peut commencer à 50 (faux) ; les angles des secteurs font 360° en tout (vrai)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Combien de degrés fait le disque entier, qui représente $100\\,\\%$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans un diagramme circulaire, un secteur de fréquence $25\\,\\%$ a un angle de $25°$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le disque entier, $360°$, représente $100\\,\\%$ : l'angle est $\\dfrac{25}{100} \\times 360° = 90°$.",
+					"Un secteur de $25\\,\\%$ est un quart de disque : son angle est $\\textcolor{{{color:primary}}}{90°}$, pas $25°$."
+				]
+			}
+		},
+		{
+			"hint": "Dessine deux barres de $60$ et $70$, depuis $0$ puis depuis $50$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "L'axe d'un diagramme en barres peut commencer à $50$ sans changer ce que montre le diagramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La hauteur d'une barre doit être proportionnelle à l'effectif : l'axe commence à $0$.",
+					"Par exemple, pour $60$ et $70$ : depuis $0$, les barres sont presque égales ; depuis $50$, elles mesurent $10$ et $20$ graduations, et la seconde paraît deux fois plus grande."
+				]
+			}
+		},
+		{
+			"hint": "Que remplissent tous les secteurs réunis ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un diagramme circulaire, les angles de tous les secteurs font $360°$ en tout.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les secteurs remplissent tout le disque, qui représente $100\\,\\%$ des données.",
+					"La somme de leurs angles est donc l'angle du disque entier, $360°$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

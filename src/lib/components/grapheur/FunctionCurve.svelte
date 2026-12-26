@@ -13,7 +13,12 @@
 	import { LINE_STYLE_DASHARRAY } from '#lib/grapheur/types.ts';
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import { bindParameters, cachedEvaluator, sampleCached } from '#lib/grapheur/analysis.ts';
-	import { endpointMarkers, pieceViewports } from '#lib/grapheur/restriction.ts';
+	import {
+		curveMarkers,
+		cutViewports,
+		pieceViewports,
+		piecewiseCutsOf
+	} from '#lib/grapheur/restriction.ts';
 	import type { VariableBindings } from '#lib/grapheur/evaluator.ts';
 	import { curveToSVGPath, curveToPolylinePath } from '#lib/grapheur/bezier.ts';
 	import { curveColorValue } from '#lib/grapheur/colors.ts';
@@ -69,6 +74,9 @@
 	/** The expression with its parameters bound: the caches key on it. */
 	const bound = $derived(func.ast ? bindParameters(func.ast, bindings) : undefined);
 
+	/** Les coupures d'une fonction par morceaux (`x < 2`, `x = 1`), où le tracé se coupe. */
+	const cuts = $derived(bound ? piecewiseCutsOf(bound) : []);
+
 	const pathData = $derived.by(() => {
 		// Skip if no valid AST
 		if (!bound) return '';
@@ -82,7 +90,8 @@
 		// Un morceau par intervalle de l'ensemble (la fenêtre entière sans
 		// restriction), chacun ouvrant son propre sous-chemin `M…`.
 		const pieces: string[] = [];
-		for (const piece of pieceViewports(func.restriction, viewport)) {
+		// Coupé aussi à chaque coupure d'une fonction par morceaux, sans la toucher
+		for (const piece of cutViewports(pieceViewports(func.restriction, viewport), cuts)) {
 			// Sample the function across the piece. Cached on the expression: the
 			// panel hands over a fresh object at every render — moving a slider that
 			// changes nothing here would otherwise re-sample the whole curve.
@@ -101,8 +110,9 @@
 
 	/** Les points de bord de l'ensemble, en coordonnées SVG (aucun sans restriction). */
 	const markers = $derived.by(() => {
-		if (!bound || func.restriction === undefined) return [];
-		return endpointMarkers(func.restriction, cachedEvaluator(bound), viewport).map((m) => ({
+		if (!bound) return [];
+		// Bornes de l'ensemble choisi et ronds des coupures (plein, vide, point isolé)
+		return curveMarkers(func.restriction, cuts, cachedEvaluator(bound), viewport).map((m) => ({
 			...transformer.mathToSvg(m.x, m.y),
 			filled: m.filled
 		}));
@@ -138,7 +148,7 @@
 		role="img"
 		aria-label={ariaLabel}
 	/>
-	<!-- Bornes de l'ensemble : plein = fermée (atteinte), creux = ouverte. -->
+	<!-- Bornes de l'ensemble et coupures : plein = valeur atteinte, creux = non. -->
 	{#each markers as marker (`${marker.x},${marker.y}`)}
 		<circle
 			cx={marker.x}

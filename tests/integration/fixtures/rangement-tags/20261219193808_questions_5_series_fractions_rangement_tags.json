@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261219193808_questions_5_series_fractions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "629a0a85-1ca3-4e52-8b35-a4a7da7cf272",
+			"title": "Cours : le dénominateur commun de deux fractions",
+			"fichier": "01-C1-cours-carte-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "89970810-fb56-4d40-af78-ff4080beeb6d",
+			"title": "Cours : vrai ou faux sur le dénominateur commun",
+			"fichier": "02-C2-vrai-faux-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "d9ce2f29-4528-4c92-b0ee-c8d4e85b2f72",
+			"title": "Méthode : choisir un dénominateur commun",
+			"fichier": "03-M1-methode-choisir-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "7d31c5f5-27da-46f3-bb0a-12b1b954c4dc",
+			"title": "Méthode : les étapes pour mettre deux fractions au même dénominateur",
+			"fichier": "04-M2-methode-etapes-meme-denominateur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "58af1504-5724-4853-bc10-ea419eccc608",
+			"title": "Le plus petit dénominateur commun de deux fractions",
+			"fichier": "05-A1-plus-petit-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "65512a4b-adc1-437c-a759-985c33b4426b",
+			"title": "Écrire deux fractions avec un dénominateur commun donné",
+			"fichier": "06-A2-ecrire-avec-denominateur-commun.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "77a921eb-6127-4743-96af-ed4f49a3f9e5",
+			"title": "Cours : comparer deux fractions de dénominateurs quelconques",
+			"fichier": "07-C3-cours-carte-comparer-des-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "dbf9c104-e9b4-4673-bc12-87e354985150",
+			"title": "Cours : vrai ou faux pour comparer des fractions",
+			"fichier": "08-C4-vrai-faux-comparer-des-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "bc4a0af5-ea7b-4966-93fb-5d4d1c5fb41c",
+			"title": "Méthode : les étapes pour comparer deux fractions",
+			"fichier": "09-M3-methode-etapes-comparer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "80751843-19aa-4f52-b261-d51a053a32c4",
+			"title": "Comparer deux fractions de dénominateurs quelconques",
+			"fichier": "10-A3-comparer-denominateurs-quelconques.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "46131d82-cf84-4eaa-aff0-17d9cee45f8d",
+			"title": "Ranger des fractions de dénominateurs différents",
+			"fichier": "11-A4-ranger-denominateurs-differents.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "3f0915da-ac2f-4c62-bf64-ac1e07e8fd9c",
+			"title": "Problème : qui en a le plus ?",
+			"fichier": "12-P1-probleme-qui-en-a-le-plus.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["5-025"]
+		},
+		{
+			"id": "e338aa35-407d-4d14-b7a7-ddf030f1d83d",
+			"title": "Cours : additionner et soustraire des fractions de dénominateurs quelconques",
+			"fichier": "13-C5-cours-carte-additionner-soustraire.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-026"]
+		},
+		{
+			"id": "a7f9d165-9033-409b-b000-6b95a47123d9",
+			"title": "Cours : vrai ou faux sur les sommes de fractions de dénominateurs quelconques",
+			"fichier": "14-C6-vrai-faux-sommes-quelconques.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-026"]
+		},
+		{
+			"id": "9db94233-fd37-4b04-b4f6-c6c55e68027d",
+			"title": "Méthode : la première étape d'une somme de fractions",
+			"fichier": "15-M4-methode-premiere-etape-somme.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-026"]
+		},
+		{
+			"id": "faca2580-dbd2-48bd-9b56-7e1211d31aaa",
+			"title": "Méthode : les étapes pour soustraire deux fractions",
+			"fichier": "16-M5-methode-etapes-soustraire.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-123"]
+		},
+		{
+			"id": "5156d89b-ce07-40ba-9e85-ddd6cbabc6fb",
+			"title": "Additionner deux fractions de dénominateurs quelconques",
+			"fichier": "17-A5-additionner-denominateurs-quelconques.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-026"]
+		},
+		{
+			"id": "bd7c6362-b20a-403a-974b-fbd602720fbd",
+			"title": "Soustraire deux fractions de dénominateurs quelconques",
+			"fichier": "18-A6-soustraire-denominateurs-quelconques.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-123"]
+		},
+		{
+			"id": "74a3e618-7b97-4336-8eeb-7c8dd2ff5d85",
+			"title": "Méthode : quel calcul pour un problème de parts",
+			"fichier": "19-M6-methode-quel-calcul-probleme-parts.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-027"]
+		},
+		{
+			"id": "bcd5a5cf-4a12-4924-a657-7f90c1435788",
+			"title": "Problème : de combien de plus ?",
+			"fichier": "20-P2-probleme-de-combien-de-plus.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-027"]
+		},
+		{
+			"id": "5e29a5ed-3d0e-4cf2-8750-e73f781e9b8f",
+			"title": "Problème : ce qui reste après trois parts",
+			"fichier": "21-P3-probleme-ce-qui-reste-trois-parts.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["5-027"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

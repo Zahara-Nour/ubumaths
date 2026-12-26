@@ -64,7 +64,7 @@ describe('intersection dans la vue Géométrie', () => {
 	it('un point d’intersection est dessiné à ses coordonnées', () => {
 		const atelier = atelierOf([...PLANE, ['point', 'E', 'intersection(u, c, 1)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [-1, 0]);
 	});
 
@@ -77,10 +77,10 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(h, c, 1)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [-Math.sqrt(3) / 2, 0.5]);
 		atelier.slideTo('a', 0.6);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'E'), [-0.8, 0.6]);
 	});
 
@@ -97,7 +97,7 @@ describe('intersection dans la vue Géométrie', () => {
 		for (let i = 0; i <= 18; i++) {
 			const a = -0.9 + i * 0.1;
 			atelier.slideTo('a', a);
-			syncFigure(atelier, target);
+			syncFigure(atelier.memory, target);
 			const u = drawn(target, 'E');
 			const f = drawn(target, 'F');
 			// E toujours à gauche, F toujours à droite : aucun saut de branche
@@ -116,10 +116,10 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(c, k, 1)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		for (const r of [0.5, 0.8, 1, 1.4, 1.9]) {
 			atelier.slideTo('r', r);
-			expect(syncFigure(atelier, target)).toBe('moved');
+			expect(syncFigure(atelier.memory, target)).toBe('moved');
 			expect(drawn(target, 'E')![1]).toBeGreaterThan(0);
 		}
 	});
@@ -133,12 +133,12 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(h, c, 1)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		atelier.slideTo('a', 2);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		expect(drawn(target, 'E')).toBeNull();
 		atelier.slideTo('a', 0);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [-1, 0]);
 	});
 
@@ -150,10 +150,10 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(u, f, 2)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [Math.SQRT2, 0]);
 		atelier.slideTo('a', 4);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'E'), [2, 0]);
 	});
 
@@ -166,11 +166,11 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'G', 'intersection(u, f, 2)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [-15, 0]);
 		close(drawn(target, 'G'), [1, 0]);
 		atelier.slideTo('a', 12);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'E'), [-12, 0]);
 	});
 
@@ -182,7 +182,7 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(u, f, 2)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'E'), [5 * Math.sqrt(6), 0]);
 	});
 
@@ -196,10 +196,10 @@ describe('intersection dans la vue Géométrie', () => {
 			['point', 'I', 'milieu(E, O)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'I'), [0.5, 0]);
 		atelier.slideTo('a', 0.6);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'I'), [0.4, 0.3]);
 	});
 });
@@ -216,20 +216,20 @@ describe('point_sur dans la vue Géométrie', () => {
 			['point', 'M', 'point_sur(s ; 0,3)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'M'), [0.3, 1.6]);
 		atelier.slidePosition('M', 0.6);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'M'), [0.6, 2.2]);
 	});
 
 	it('M sur un cercle (degrés) : la position glisse, M tourne', () => {
 		const atelier = atelierOf([...PLANE, ['point', 'M', 'point_sur(c ; 0)']]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'M'), [1, 0]);
 		atelier.slidePosition('M', 90);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'M'), [0, 1]);
 	});
 
@@ -240,10 +240,10 @@ describe('point_sur dans la vue Géométrie', () => {
 			['point', 'M', 'point_sur(f ; 1)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		close(drawn(target, 'M'), [1, 1]);
 		atelier.slidePosition('M', 2);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'M'), [2, 4]);
 	});
 
@@ -255,9 +255,9 @@ describe('point_sur dans la vue Géométrie', () => {
 			['point', 'M', 'point_sur(s ; t)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		atelier.slideTo('t', 0.5);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		close(drawn(target, 'M'), [0.5, 2]);
 	});
 
@@ -270,7 +270,7 @@ describe('point_sur dans la vue Géométrie', () => {
 			['point', 'E', 'intersection(h, c)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		// M = A(0 ; 1) : la parallèle y = 1 est tangente au cercle en (0 ; 1)
 		close(drawn(target, 'E'), [0, 1]);
 	});

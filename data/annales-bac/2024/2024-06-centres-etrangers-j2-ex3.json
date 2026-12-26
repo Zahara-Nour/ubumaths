@@ -1,0 +1,24 @@
+{
+	"title": "L'aire d'un triangle dans un cube grâce à un volume",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "24-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis."
+	]
+}

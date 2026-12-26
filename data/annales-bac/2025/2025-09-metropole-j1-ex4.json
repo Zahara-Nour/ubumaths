@@ -1,0 +1,24 @@
+{
+	"title": "Visites de musée et audioguide",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"denombrement",
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"variables-aleatoires"
+	],
+	"points": [
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"1SPE-356"
+	],
+	"tags": [],
+	"official": "25-MATJ1ME3",
+	"notes": []
+}

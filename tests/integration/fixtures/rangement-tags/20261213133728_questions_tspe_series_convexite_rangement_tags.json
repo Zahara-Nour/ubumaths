@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261213133728_questions_tspe_series_convexite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6bae4a03-4252-4e0c-b34b-45c3ad351b20",
+			"title": "Cours : composée de deux fonctions et sa dérivée",
+			"fichier": "A1-cours-carte-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-408"]
+		},
+		{
+			"id": "958cc990-704d-4a91-8a4d-6361b37a92ec",
+			"title": "Cours : écrire une fonction comme une composée",
+			"fichier": "A2-cours-ecrire-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-407"]
+		},
+		{
+			"id": "e2d6f4c3-12b4-4eed-989c-ef110c9464b0",
+			"title": "Méthode : produit, quotient ou composée pour dériver ?",
+			"fichier": "A3-methode-quelle-formule-pour-deriver.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "9d8e3dd1-9d67-4d03-8a68-95645051c405",
+			"title": "Méthode : les étapes pour dériver une composée",
+			"fichier": "A4-methode-etapes-deriver-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-408"]
+		},
+		{
+			"id": "04493ccf-8595-4f73-94ac-f13eecb95fe3",
+			"title": "Méthode : de quoi dépend le signe de la dérivée d'une composée ?",
+			"fichier": "B1-methode-signe-de-la-derivee-d-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "b7d181d7-3526-4819-90ae-8359240c520e",
+			"title": "Cours : la dérivée seconde",
+			"fichier": "C1-cours-carte-derivee-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "ddf2124e-66fe-46ed-a25b-a38557bd28a3",
+			"title": "Cours : dérivée seconde de x³, de e^(kx), d'un trinôme",
+			"fichier": "C2-cours-calculer-une-derivee-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "07c21a6f-3b25-4b8c-9bfd-17f229878ae5",
+			"title": "Cours : fonction convexe, fonction concave",
+			"fichier": "D1-cours-carte-convexite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-410"]
+		},
+		{
+			"id": "bf866011-2684-4a39-8c12-d9d127afbee4",
+			"title": "Méthode : que regarder pour étudier la convexité ?",
+			"fichier": "D2-methode-que-regarder-pour-la-convexite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "11c4907f-f86b-4fad-b5eb-0354568f9814",
+			"title": "Méthode : les étapes pour étudier la convexité",
+			"fichier": "D3-methode-etapes-etudier-la-convexite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "05e4d81e-fa66-4a92-8715-4cfe39b30abf",
+			"title": "Cours : point d'inflexion",
+			"fichier": "E1-cours-carte-point-d-inflexion.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "ec3e3311-403f-4e88-aa8c-f0fbb174eae0",
+			"title": "Cours : vrai ou faux sur les points d'inflexion",
+			"fichier": "E2-cours-vrai-faux-point-d-inflexion.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "0dedd3de-b8a1-4849-bee1-d0b9db75a10e",
+			"title": "Méthode : quelle propriété pour démontrer une inégalité de convexité ?",
+			"fichier": "F1-methode-quelle-tangente-pour-une-inegalite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "84fa055a-e096-40e1-9f68-14ac4e887e80",
+			"title": "Méthode : les étapes d'une inégalité de convexité",
+			"fichier": "F2-methode-etapes-inegalite-de-convexite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "08a60264-bc14-40df-a10f-406c8c578a14",
+			"title": "Convexité en situation : le point d'inflexion d'une propagation",
+			"fichier": "G1-convexite-point-d-inflexion-en-situation.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-420"]
+		},
+		{
+			"id": "7b5a733c-eeca-400b-bfef-350e2a1810fa",
+			"title": "Convexité en situation : coût de production et coût marginal",
+			"fichier": "G2-convexite-cout-de-production.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-420"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

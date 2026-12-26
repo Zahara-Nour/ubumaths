@@ -1,0 +1,135 @@
+{
+  "fiche": "Probabilités conditionnelles · Grands classiques",
+  "fiche_en": "Conditional probability · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Bien compter les issues",
+      "position": 1,
+      "en": "Counting outcomes properly"
+    },
+    {
+      "id": "S2",
+      "title": "Une information change tout",
+      "position": 2,
+      "en": "One piece of information changes everything"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "L'erreur de d'Alembert",
+      "en_title": "D'Alembert's mistake",
+      "category": "application",
+      "noeuds": [
+        "equiprobabilite",
+        "evenements",
+        "arbres",
+        "simulation"
+      ],
+      "themes": [
+        "Probabilités simples",
+        "Échantillonnage"
+      ],
+      "points": [
+        "2-500",
+        "2-499",
+        "2-391",
+        "2-392",
+        "2-234"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Les deux enfants",
+      "en_title": "The two children",
+      "category": "application",
+      "noeuds": [
+        "conditionnelles",
+        "equiprobabilite",
+        "tableaux",
+        "simulation"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Probabilités simples"
+      ],
+      "points": [
+        "2-390",
+        "2-500",
+        "2-396",
+        "2-392"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Les trois coffrets de Bertrand",
+      "en_title": "Bertrand's three boxes",
+      "category": "application",
+      "noeuds": [
+        "arbres",
+        "inversion",
+        "tableaux",
+        "equiprobabilite"
+      ],
+      "themes": [
+        "Probabilités conditionnelles"
+      ],
+      "points": [
+        "2-393",
+        "2-397",
+        "2-399",
+        "2-394",
+        "2-396",
+        "2-400"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Le problème de Monty Hall",
+      "en_title": "The Monty Hall problem",
+      "category": "application",
+      "noeuds": [
+        "arbres",
+        "inversion",
+        "simulation"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Échantillonnage"
+      ],
+      "points": [
+        "2-393",
+        "2-397",
+        "2-399",
+        "2-392",
+        "2-234"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "L'erreur du procureur",
+      "en_title": "The prosecutor's fallacy",
+      "category": "application",
+      "noeuds": [
+        "inversion",
+        "tableaux"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "2-400",
+        "2-394",
+        "2-396",
+        "2-395"
+      ]
+    }
+  ]
+}

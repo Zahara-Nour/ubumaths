@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261213005432_questions_tcomp_continuite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "fc7e86be-0bdf-4833-a30c-32dc5ef1163f",
+			"title": "Cours : asymptote horizontale, asymptote verticale (complémentaires)",
+			"fichier": "A1-cours-carte-limites-et-asymptotes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TCOMP-219"]
+		},
+		{
+			"id": "8abfd66e-d175-4d9f-be82-cbe538e527e5",
+			"title": "Vrai ou faux : limites et asymptotes",
+			"fichier": "A2-cours-vrai-faux-asymptotes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TCOMP-219"]
+		},
+		{
+			"id": "1b56ba63-c89e-4ae3-81ed-61f406c670c2",
+			"title": "Méthode : quelle démarche pour calculer cette limite ?",
+			"fichier": "B1-methode-calculer-une-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TCOMP-230"]
+		},
+		{
+			"id": "ca26b9b6-ecea-44ef-b859-095015f86b13",
+			"title": "Méthode : résoudre f(x) ⩽ k avec le tableau de variation (étapes)",
+			"fichier": "C1-methode-resoudre-f-inferieur-a-k.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["TCOMP-234"]
+		},
+		{
+			"id": "0e73624f-0fd5-4e0f-9c1f-1e5c03c95db1",
+			"title": "Méthode : balayage, dichotomie ou Newton ?",
+			"fichier": "D1-methode-balayage-dichotomie-newton.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TCOMP-235"]
+		},
+		{
+			"id": "a5446ab7-20ba-4181-82e0-326f30011bdf",
+			"title": "Cours : la fonction réciproque et sa courbe",
+			"fichier": "E1-cours-carte-fonction-reciproque.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "fonction réciproque",
+			"points": ["TCOMP-223"]
+		},
+		{
+			"id": "76439243-1c70-4c46-a59a-837dcfff1649",
+			"title": "Cours : dériver f(ax + b), eᵘ et u²",
+			"fichier": "F1-cours-carte-derivees-composees.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-228"]
+		},
+		{
+			"id": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+			"title": "Vrai ou faux : dériver une composée",
+			"fichier": "F2-cours-vrai-faux-derivees-composees.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TCOMP-228"]
+		},
+		{
+			"id": "1da5e8f9-16b9-4b88-9c93-b9d8767b0e68",
+			"title": "Méthode : quelle formule pour dériver cette fonction (composées) ?",
+			"fichier": "F3-methode-quelle-formule-de-derivation.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["TCOMP-229"]
+		},
+		{
+			"id": "ba9f0b21-e31a-4530-b9fd-ffc3777c5348",
+			"title": "Dresser le tableau de variation complet, limites comprises (sans ln)",
+			"fichier": "G1-application-tableau-de-variation-complet.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TCOMP-231"]
+		},
+		{
+			"id": "02a19b5b-7708-4d74-ae3c-04508567077a",
+			"title": "Méthode : résoudre avec l'équation fonctionnelle de l'exponentielle (étapes)",
+			"fichier": "H1-methode-resoudre-avec-l-equation-fonctionnelle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-237"]
+		},
+		{
+			"id": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+			"title": "Résoudre une équation exponentielle après transformation",
+			"fichier": "H2-application-equation-apres-transformation.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-237"]
+		},
+		{
+			"id": "038b23bb-8213-461f-bab4-92dce61bed35",
+			"title": "Résoudre une inéquation exponentielle après transformation",
+			"fichier": "H3-application-inequation-apres-transformation.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TCOMP-344"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,9 +1,12 @@
 /**
- * Atelier — le moteur reflète les objets
+ * Atelier — ce que le registre sait des objets
  *
- * **Q1, option B**, tranchée le 2026-09-16 : l'atelier détient les noms,
- * `WebReplEngine` n'est qu'un calculateur qu'on remet en accord avant de s'en
- * servir. Un seul sens, comme `plot-sync` pour le grapheur.
+ * **Q1, option B**, tranchée le 2026-09-16 : l'atelier détient les noms — c'est
+ * désormais sa mémoire des objets (ADR 0048) —, le registre n'est qu'un
+ * calculateur. Il ne retient rien : la mémoire lui donne son **contexte de
+ * calcul** à chaque appel (`calculationContextOf`), là où l'Atelier recopiait
+ * ses objets dans le sac du registre avant de s'en servir (`syncEngine`, retirée
+ * à l'étape C du chantier `registre-reference`).
  *
  * Sans ce pont, `f` défini dans le panneau et `f` défini au clavier sont deux
  * `f` différents — le défaut n° 2 du cadrage, reproduit à l'intérieur de
@@ -12,31 +15,43 @@
  * @module atelier/engine
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
+import { awaitsFunction } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
-import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import {
-	setBinding,
-	createFunctionBinding,
-	clearBindings,
-	clearFunctions
-} from '#lib/mathAST/cli/core/eval-state.ts';
-import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
+import type {
+	CalculationContext,
+	ContextReciprocal,
+	FunctionSet,
+	PiecewiseFunction
+} from '#lib/mathAST/cli/core/calculation-context.ts';
+import type { RecurrenceSequence } from '#lib/mathAST/cli/core/eval-state.ts';
+import type { ContextList } from '#lib/mathAST/cli/core/context-lists.ts';
+import { getVariables, substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
+import { number } from '#lib/mathAST/factory.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
+import { derivativeAt, NotDifferentiableAt } from '#lib/mathAST/differentiation/local-formula.ts';
 import {
 	finalDerivative,
 	finalDerivativeOf
 } from '#lib/mathAST/pedagogical-differentiation/final-form.ts';
 import { radiansInTrigonometry } from './angle-radians';
-import { derivativeOf } from './names';
-import { INTERNAL_LETTER } from './letter';
-import { astOf, readNumber, type Provenance } from './parse';
-import { constantOf } from './constant';
+import { derivativeOf, reciprocalOf } from './names';
+import { INTERNAL_LETTER, typedLetterOf } from './letter';
+import { astOf, readingMode, readNumber, referencesOf, type Provenance } from './parse';
+import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
+import {
+	intervalDomainOf,
+	outsideIntervalRefusal,
+	pieceDomainsOf,
+	piecesNamesOf,
+	readInterval
+} from './interval';
+import { piecesOf } from './piecewise';
 import { perfStats, perfSwitches } from './perf-switches';
 import { transformAST } from '#lib/mathAST/visitor.ts';
 import { indexedNameOf } from '#lib/mathAST/common/indexed-names.ts';
@@ -64,16 +79,13 @@ export type Substituted =
 	| { readonly ok: false; readonly message: string };
 
 /**
- * Ce que le moteur connaît de l'atelier, par couple (atelier, moteur).
- *
- * Tenu à part pour ne rien refaire quand rien n'a changé : la vue Calcul
- * synchronisera à chaque frappe.
- *
- * ⚠️ Clé sur le COUPLE, pour la même raison qu'au lot 2 : deux moteurs pour un
- * même atelier ne doivent pas partager un état de synchronisation qui ne décrit
- * ni l'un ni l'autre.
+ * Le contexte de calcul déjà fabriqué, par mémoire, valable tant que son
+ * empreinte (`atelierMark`) ne change pas.
  */
-const pushed = new WeakMap<Atelier, WeakMap<WebReplEngine, string>>();
+const contexts = new WeakMap<
+	ObjectMemory,
+	{ readonly mark: string; readonly context: CalculationContext }
+>();
 
 /**
  * Les réciproques en cours de calcul, par atelier. Calculer `f⁻¹` relit f
@@ -82,7 +94,7 @@ const pushed = new WeakMap<Atelier, WeakMap<WebReplEngine, string>>();
  * indisponible : l'objet qui la cite est laissé de côté (f ne le cite pas,
  * sinon ce serait un cycle, déjà refusé).
  */
-const resolving = new WeakMap<Atelier, Set<string>>();
+const resolving = new WeakMap<ObjectMemory, Set<string>>();
 
 /**
  * Les formules de `f⁻¹` déjà calculées, par atelier, valables tant que
@@ -91,33 +103,40 @@ const resolving = new WeakMap<Atelier, Set<string>>();
  * `bindingsOf` : cinq réciproques citées prenaient 11 s (revue de la PR).
  */
 const formulas = new WeakMap<
-	Atelier,
+	ObjectMemory,
 	{ readonly mark: string; readonly byName: Map<string, MathNode | string> }
 >();
 
 /** Tout ce dont dépend une réciproque (et le moteur) : définitions, statuts, ensembles. */
-function atelierMark(atelier: Atelier): string {
+function atelierMark(memory: ObjectMemory): string {
 	return JSON.stringify([
 		// Une mesure d'angle change d'unité avec le réglage (2026-10-18)
-		atelier.angleUnit,
-		...atelier.objects.map((o) => [
+		memory.angleUnit,
+		...memory.objects.map((o) => [
 			o.name,
 			o.kind,
 			o.definition,
 			o.status,
 			o.provenance,
+			// Une suite n'entre dans le contexte de calcul qu'explicite (revue de C1)
+			// La lettre d'une fonction est dans le contexte (`letters`, `piecewise`) : `g(t) = …`
+			// réécrite `g(x) = …` range la même définition (revue de la PR C6a)
+			'letter' in o ? o.letter : null,
+			'mode' in o ? o.mode : null,
+			// Le premier rang et le premier terme d'une suite sont dans le contexte (PR C5) :
+			// sans eux ici, `u(0) = 3` posé après une lecture du contexte laissait u(0) à 0
+			'firstIndex' in o ? o.firstIndex : null,
+			'firstTerm' in o ? o.firstTerm : null,
 			'interval' in o ? o.interval : null,
 			'reciprocalOn' in o ? o.reciprocalOn : null,
-			'inheritedInterval' in o ? o.inheritedInterval : null
+			'inheritedInterval' in o ? o.inheritedInterval : null,
+			'parameterInterval' in o ? o.parameterInterval : null
 		])
 	]);
 }
 
 /** `f⁻¹` citée sans réciproque possible (f non bijective…) ; le message est le refus. */
 export class ReciprocalUnavailable extends Error {}
-
-/** `f^{-1}` écrit dans un texte (la forme rangée, `withReciprocalNotation`). */
-const INVERSE_WRITTEN = /\^\{-1\}/;
 
 // =============================================================================
 // Fonctions
@@ -130,8 +149,8 @@ const INVERSE_WRITTEN = /\^\{-1\}/;
  * n'importe quoi, loin de l'endroit où la faute est visible. Le panneau porte
  * déjà le message, c'est là que l'élève doit le lire.
  */
-function usable(atelier: Atelier): AtelierObject[] {
-	return atelier.objects.filter((o) => o.status === 'ok' && o.definition.trim() !== '');
+function usable(memory: ObjectMemory): AtelierObject[] {
+	return memory.objects.filter((o) => o.status === 'ok' && o.definition.trim() !== '');
 }
 
 /**
@@ -141,60 +160,427 @@ function usable(atelier: Atelier): AtelierObject[] {
  * définition lisible, donc dérivable. Seule une définition illisible est
  * écartée.
  */
-function derivable(atelier: Atelier): AtelierObject[] {
-	return atelier.objects.filter((o) => o.status !== 'error' && o.definition.trim() !== '');
+function derivable(memory: ObjectMemory): AtelierObject[] {
+	return memory.objects.filter((o) => o.status !== 'error' && o.definition.trim() !== '');
 }
 
 /**
- * Mettre le moteur en accord avec l'atelier.
+ * Le contexte de calcul d'une mémoire des objets (ADR 0048 ; registre-reference,
+ * étape C, PR C1) : ce que le registre reçoit avec chaque ligne, à la place de
+ * la recopie des objets dans son sac (`syncEngine`, retirée).
  *
- * ⚠️ **Idempotente**, comme `syncPlots` : appelée deux fois sans changement,
- * elle ne fait rien.
+ * Il porte les objets PRÊTS — valeurs, fonctions, suites explicites — par leur
+ * expression DÉVELOPPÉE, jamais la définition brute : le registre ne sait pas
+ * lier `f'` (`g = f'` puis `g(3)` rendait « Cannot evaluate derivative function
+ * 'f'(x) without a definition »), et une fonction par morceaux s'écrit
+ * `{ x si x<2, … }`, que le parseur maison ne relit pas — d'où l'ARBRE substitué.
  *
- * ⚠️ Vide les liaisons une par une plutôt qu'avec `clearAllState`, qui remet
- * aussi le mode à `exact` : l'élève qui bascule en décimal y serait ramené à la
- * frappe suivante, sans rien avoir demandé.
+ * Depuis la PR C5 : les récurrences (le registre itère leurs termes) et le
+ * premier rang des suites ; depuis la PR C6a : les ensembles « sur » ; depuis la PR C6b :
+ * les réciproques, calculées quand une ligne les cite ; depuis la PR C7a : les listes,
+ * relues quand une ligne les cite.
+ *
+ * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
+ * Calcul et les cartes le demandent à chaque ligne.
  */
-export function syncEngine(atelier: Atelier, engine: WebReplEngine): void {
-	const objects = usable(atelier);
+export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	// ⚠️ Pas seulement les définitions : `g(x) = f⁻¹(x)` change avec l'ensemble
 	// de f (`interval`, `reciprocalOn`, `inheritedInterval`) — revue de #1338
-	const mark = atelierMark(atelier);
+	const mark = atelierMark(memory);
+	const known = contexts.get(memory);
+	if (known?.mark === mark) return known.context;
 
-	const perEngine = pushed.get(atelier) ?? new WeakMap<WebReplEngine, string>();
-	if (perEngine.get(engine) === mark) return;
-
-	const state = engine.getState();
-	clearBindings(state);
-	clearFunctions(state);
-
-	for (const object of objects) {
-		// ⚠️ Le moteur reçoit l'expression DÉVELOPPÉE, jamais la définition brute.
-		//
-		// Vu à l'écran : après `g = f'`, taper `g(3)` rendait « Evaluation error:
-		// Cannot evaluate derivative function 'f'(x) without a definition » — le
-		// moteur ne sait pas lier `f'`. C'est le §6 bis appliqué à la
-		// synchronisation, au troisième endroit où il manquait après les commandes
-		// et les actions.
-		const substituted = expressionOf(atelier, object.name);
-		const ast = substituted.ok ? astOf(substituted.expression) : astOf(object.definition);
+	const values = new Map<string, MathNode>();
+	const functions: FunctionBindings = {};
+	for (const object of usable(memory)) {
+		const substituted = substitutedAstOf(memory, object.name);
+		const ast = substituted.ok ? substituted.ast : astOf(object.definition);
 		if (ast === null) continue;
 		if (object.kind === 'function') {
-			createFunctionBinding(state, object.name, ['x'], ast);
+			functions[object.name] = { expression: ast, parameters: ['x'] };
 		} else if (object.kind === 'sequence') {
 			// ⚠️ Une récurrence n'est PAS une fonction de n : la lier ainsi rendait
-			// une erreur en anglais (« free variables: u »). Ses termes passent par
-			// `termsOf`, et Calcul les substitue (`recurrenceTermsIn`, calcul.ts).
-			if (object.mode === 'explicit') createFunctionBinding(state, object.name, ['n'], ast);
+			// une erreur en anglais (« free variables: u »)
+			if (object.mode === 'explicit')
+				functions[object.name] = { expression: ast, parameters: ['n'] };
 		} else if (object.kind === 'value') {
-			setBinding(state, object.name, ast);
+			values.set(object.name, ast);
 		}
-		// Les listes n'ont pas de place dans l'`EvalState` : elles arrivent au
-		// lot 4, avec leurs propres commandes (`.stats`, `.linreg`).
 	}
 
-	perEngine.set(engine, mark);
-	pushed.set(atelier, perEngine);
+	// Tous les noms pris, prêts ou non : la lecture d'une ligne qui définit (PR C2)
+	const names = new Map(memory.objects.map((object) => [object.name, object.kind]));
+	const pending = pendingOf(memory);
+	const letters = lettersOf(memory);
+	const refused = refusedOf(memory);
+	const recurrences = recurrencesOf(memory);
+	const firstRanks = firstRanksOf(memory);
+	const sets = setsOf(memory);
+	const piecewise = piecewiseOf(memory);
+	const context: CalculationContext = {
+		values,
+		functions,
+		names,
+		reciprocals: reciprocalsOf(memory),
+		lists: () => listsOf(memory),
+		// Lue quand `P(X ⩽ 3)` est tapé : une loi retenue ne change pas la marque
+		lawOf: (variable) => memory.lawOf(variable),
+		...(pending !== null && { pending }),
+		...(letters.size > 0 && { letters }),
+		...(refused.size > 0 && { refused }),
+		...(recurrences.size > 0 && { recurrences }),
+		...(firstRanks.size > 0 && { firstRanks }),
+		...(sets.size > 0 && { sets }),
+		...(piecewise.size > 0 && { piecewise })
+	};
+	contexts.set(memory, { mark, context });
+	return context;
+}
+
+/** Le contexte de la console, par contexte des objets : refait quand les objets changent. */
+const consoleContexts = new WeakMap<CalculationContext, CalculationContext>();
+
+/**
+ * Le contexte de calcul d'une LIGNE DE LA CONSOLE (PR C9a) : celui des objets, plus
+ * le mode exact / décimal et la dernière réponse, lus dans la mémoire à chaque
+ * lecture — ils bougent à chaque ligne, les objets non. La grille et le tableau de
+ * valeurs prennent `calculationContextOf`, sans eux : une case `=1/3` reste exacte
+ * en mode décimal, et ne dépend pas de l'heure où elle a été tapée (revue de C9a).
+ */
+export function consoleContextOf(memory: ObjectMemory): CalculationContext {
+	const context = calculationContextOf(memory);
+	const known = consoleContexts.get(context);
+	if (known !== undefined) return known;
+	const live: CalculationContext = Object.defineProperties(
+		{ ...context },
+		{
+			mode: { get: () => memory.calcMode, enumerable: true },
+			previous: { get: () => memory.lastAnswer, enumerable: true }
+		}
+	);
+	consoleContexts.set(context, live);
+	return live;
+}
+
+/**
+ * Les réciproques, pour le contexte (PR C6b) : calculées par la mémoire quand
+ * une ligne les cite, pas avant (`computeReciprocal` étudie les variations et
+ * résout). Celle qui se cite (sans `on`) est gardée : le contexte ne vit que
+ * tant que la mémoire ne change pas (`atelierMark`).
+ */
+function reciprocalsOf(memory: ObjectMemory): NonNullable<CalculationContext['reciprocals']> {
+	const cited = new Map<string, ContextReciprocal>();
+	return (base, on) => {
+		const known = on === undefined ? cited.get(base) : undefined;
+		if (known !== undefined) return known;
+		// Redemandée pendant son propre calcul (voir `resolving`) : indisponible
+		const busy = resolving.get(memory) ?? new Set<string>();
+		resolving.set(memory, busy);
+		if (busy.has(base)) return { ok: false, message: `${base}⁻¹ se cite elle-même.` };
+		busy.add(base);
+		let entry: ContextReciprocal;
+		try {
+			entry = contextReciprocalOf(memory, base, on);
+		} finally {
+			busy.delete(base);
+		}
+		if (on === undefined) cited.set(base, entry);
+		return entry;
+	};
+}
+
+/** Ce que la mémoire a calculé pour `f⁻¹`, sous la forme que lit le registre. */
+function contextReciprocalOf(memory: ObjectMemory, base: string, on?: string): ContextReciprocal {
+	const outcome = memory.reciprocalOutcome(base, on);
+	if (!outcome.ok) {
+		return { ok: false, message: outcome.message, ...(outcome.formulas && { formulas: true }) };
+	}
+	const formula = astOf(outcome.definition, 'text', memory.functionNames);
+	if (formula === null) return { ok: false, message: `${base}⁻¹ ne se lit pas.` };
+	const read = outcome.interval === undefined ? null : readInterval(outcome.interval);
+	return {
+		ok: true,
+		formula,
+		departure: read !== null && read.ok ? read.domain : null,
+		output: outcome.text,
+		answer: outcome.line.answer,
+		steps: outcome.line.steps,
+		...(outcome.line.note !== undefined && { note: outcome.line.note })
+	};
+}
+
+/** Le corps et le premier terme d'une récurrence qui attend : jamais lus (`waiting`). */
+const ZERO: MathNode = number('0');
+
+/**
+ * Les suites récurrentes, pour le contexte (PR C5) : la relation (ses noms déjà
+ * remplacés), le premier rang, le premier terme. Celle qui attend une valeur y
+ * est avec la phrase de sa carte (`waiting`) : ses termes se refusent avec elle.
+ * Une récurrence en erreur y est aussi (son nom dit « récurrence » à la lecture
+ * d'une ligne : `u(0) = 3` pose son premier terme) ; `refusedOf` la refuse partout.
+ */
+function recurrencesOf(memory: ObjectMemory): Map<string, RecurrenceSequence> {
+	const recurrences = new Map<string, RecurrenceSequence>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'sequence' || object.mode !== 'recurrence') continue;
+		const { firstIndex } = object;
+		const waiting = (message: string): RecurrenceSequence => ({
+			body: ZERO,
+			firstIndex,
+			firstTerm: ZERO,
+			waiting: message
+		});
+		const body =
+			object.status === 'ok' && object.definition.trim() !== ''
+				? substitutedAstOf(memory, object.name)
+				: { ok: false as const, message: null };
+		if (!body.ok) {
+			const message = object.message ?? body.message;
+			recurrences.set(
+				object.name,
+				waiting(message ?? `« ${object.name} » n'est pas encore prête.`)
+			);
+			continue;
+		}
+		const firstTerm = firstTermAst(memory, object.firstTerm);
+		if (firstTerm === null) {
+			const refusal = firstTermValue(memory, object.firstTerm);
+			recurrences.set(
+				object.name,
+				waiting(
+					typeof refusal === 'string' ? refusal : `« ${object.name} » n'est pas encore prête.`
+				)
+			);
+			continue;
+		}
+		recurrences.set(object.name, { body: body.ast, firstIndex, firstTerm });
+	}
+	return recurrences;
+}
+
+/**
+ * L'ensemble de définition des fonctions qui en ont un, pour le contexte (PR C6a) :
+ * écrit après « sur » ou « pour », hérité des fonctions citées, borne lue avec les
+ * valeurs du moment (`intervalDomainOf`). Les cartes `f'` et `f^-1` y sont sous
+ * leur nom.
+ */
+function setsOf(memory: ObjectMemory): Map<string, FunctionSet> {
+	const sets = new Map<string, FunctionSet>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function') continue;
+		const domain = intervalDomainOf(object);
+		if (domain === null) continue;
+		sets.set(object.name, {
+			domain,
+			origin: object.interval === undefined ? 'inherited' : 'chosen',
+			conditions: object.inheritedConditions ?? [],
+			ready: object.status === 'ok'
+		});
+	}
+	return sets;
+}
+
+/**
+ * Les listes qui ont un contenu, pour le contexte (PR C7a) : leurs nombres et la
+ * ligne de la grille de chacun. Relues à chaque demande, jamais gardées avec le
+ * contexte : une liste suit les cellules de la grille, que `atelierMark` ne voit
+ * pas. Une liste vide n'y est pas — ceux qui la citent l'attendent, comme un
+ * objet non défini (`list-cited.ts`).
+ */
+function listsOf(memory: ObjectMemory): Map<string, ContextList> {
+	const lists = new Map<string, ContextList>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'list' || object.definition.trim() === '') continue;
+		const numeric = object.status === 'ok' && object.categories === undefined;
+		lists.set(object.name, {
+			values: object.status === 'ok' ? object.values : [],
+			rows: object.status === 'ok' ? object.rows : [],
+			numeric
+		});
+	}
+	return lists;
+}
+
+/**
+ * Les fonctions par morceaux, et celles qui en citent une (`g(x) = f(x) + 1`),
+ * pour le contexte (PR C6a). `f'` compte pour f. Prête et écrite par morceaux :
+ * ses morceaux, chacun avec sa formule en x et son ensemble (les valeurs des
+ * conditions sont celles du moment) ; en attente : ce qu'elle attend.
+ */
+function piecewiseOf(memory: ObjectMemory): Map<string, PiecewiseFunction> {
+	const found = new Map<string, PiecewiseFunction>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function' || object.status === 'error') continue;
+		const name = object.name.replace(/['′]+$/, '');
+		if (found.has(name)) continue;
+		const provenance = object.provenance ?? 'url';
+		const ready = object.status === 'ok';
+		const letter = object.letter ?? INTERNAL_LETTER;
+		if (piecesOf(object.definition, readingMode(provenance)) === null) {
+			const substituted = substitutedAstOf(memory, object.name);
+			if (substituted.ok && hasPiecewise(substituted.ast))
+				found.set(name, { itself: false, ready, letter });
+			continue;
+		}
+		if (object.status === 'pending') {
+			const missing = (object.missing ?? []).map((reference) => reference.name);
+			const waiting =
+				missing.length === 0
+					? `${name} est en attente : elle se calculera quand ce qu'elle cite existera.`
+					: `${name} attend ${missing.join(', ')} : définis ${missing.length === 1 ? 'cette valeur' : 'ces valeurs'} d'abord (par exemple ${missing[0]} = 2).`;
+			found.set(name, { itself: true, ready, letter, waiting });
+			continue;
+		}
+		const pieces = ready ? piecesInX(memory, object.name, object.definition, provenance) : null;
+		found.set(name, { itself: true, ready, letter, ...(pieces !== null && { pieces }) });
+	}
+	return found;
+}
+
+/** Chaque morceau d'une fonction par morceaux prête : sa formule en x, son ensemble ; `null` s'il ne se lit pas. */
+function piecesInX(
+	memory: ObjectMemory,
+	name: string,
+	definition: string,
+	provenance: Provenance
+): NonNullable<PiecewiseFunction['pieces']> | null {
+	// Les valeurs citées par les conditions (`x < k`) : celles du moment
+	const names = piecesNamesOf(definition, provenance);
+	const values = new Map<string, MathNode>();
+	for (const cited of names) {
+		if (memory.get(cited)?.kind !== 'value') return null;
+		const value = substitutedAstOf(memory, cited);
+		if (!value.ok) return null;
+		values.set(cited, value.ast);
+	}
+	const domains = pieceDomainsOf(definition, provenance, names.length === 0 ? undefined : values);
+	const substituted = substitutedAstOf(memory, name);
+	if (domains === null || !substituted.ok || substituted.ast.type !== 'piecewise') return null;
+	const ast = substituted.ast;
+	if (ast.pieces.length !== domains.pieces.length) return null;
+	const pieces = ast.pieces.map((piece, i) => ({ value: piece.value, domain: domains.pieces[i] }));
+	if (ast.otherwise !== undefined && domains.otherwise !== null) {
+		pieces.push({ value: ast.otherwise, domain: domains.otherwise });
+	}
+	return pieces;
+}
+
+/** L'arbre contient-il un nœud par morceaux ? */
+function hasPiecewise(node: unknown): boolean {
+	if (node === null || typeof node !== 'object') return false;
+	if (Array.isArray(node)) return node.some(hasPiecewise);
+	if ((node as MathNode).type === 'piecewise') return true;
+	return Object.values(node).some(hasPiecewise);
+}
+
+/** Le premier rang des suites explicites prêtes qui ne commencent pas à 0, pour le contexte (PR C5). */
+function firstRanksOf(memory: ObjectMemory): Map<string, number> {
+	const ranks = new Map<string, number>();
+	for (const object of usable(memory)) {
+		if (object.kind === 'sequence' && object.mode === 'explicit' && object.firstIndex > 0) {
+			ranks.set(object.name, object.firstIndex);
+		}
+	}
+	return ranks;
+}
+
+/** La lettre des fonctions écrites avec une autre lettre que x (`g(t) = t^3`), pour le contexte. */
+function lettersOf(memory: ObjectMemory): Map<string, string> {
+	const letters = new Map<string, string>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function' || object.status === 'error') continue;
+		const letter = typedLetterOf(memory, object);
+		if (letter !== INTERNAL_LETTER) letters.set(object.name, letter);
+	}
+	return letters;
+}
+
+/**
+ * Les objets qu'aucune ligne ne peut citer, et la phrase du refus (PR C4 ; V58) :
+ *
+ * - un objet EN ERREUR : le calcul prenait son nom pour une lettre, et
+ *   `.dériver f` répondait `d/dx(f) = 0` sur `f(x) = f(x)+1`. « mal définie…
+ *   corrige sa définition » quand c'est SA ligne qui est fautive
+ *   (`isMiswritten`) ; sinon « g : » + le message de la carte (`Dépend de
+ *   « f »…`), qui dit quoi corriger ;
+ * - une fonction ou une suite en attente d'une FONCTION (`awaitsFunction`) : le
+ *   message de sa carte.
+ *
+ * N'y sont pas : les cartes `f′` et `f⁻¹`, qui suivent f — leurs refus disent
+ * pourquoi la dérivée ou la réciproque manque ; les listes, des données que
+ * les simulations lisent par nom.
+ */
+function refusedOf(memory: ObjectMemory): Map<string, string> {
+	const refused = new Map<string, string>();
+	for (const object of memory.objects) {
+		if (awaitsFunction(object)) {
+			if (object.message !== undefined) refused.set(object.name, object.message);
+			continue;
+		}
+		if (object.status !== 'error' || object.kind === 'list') continue;
+		if (derivativeOf(object.name) !== null || reciprocalOf(object.name) !== null) continue;
+		if (object.message !== undefined && !memory.isMiswritten(object.name)) {
+			refused.set(object.name, `${object.name} : ${object.message}`);
+			continue;
+		}
+		const feminine = object.kind === 'function' || object.kind === 'sequence';
+		refused.set(
+			object.name,
+			`« ${object.name} » est mal défini${feminine ? 'e' : ''} (sa ligne est en erreur) : corrige sa définition d'abord.`
+		);
+	}
+	return refused;
+}
+
+/**
+ * Les objets EN ATTENTE d'une valeur, pour le contexte de calcul (PR C3) :
+ * `f(x) = a x` et `u(n) = a n` sans a, `a = b + 1` sans b. Leur formule, tout
+ * ce qui est connu remplacé — valeurs posées, fonctions citées, et les valeurs
+ * en attente entre elles (`c = a + 2` → `b + 3`) : seules les lettres attendues
+ * restent. `null` : aucun.
+ *
+ * ⚠️ En attente de VALEURS seulement (`missing` en `as: 'value'`, comme
+ * `parametersOf`) : sans la fonction qu'il attend, un objet ne vaut rien.
+ */
+function pendingOf(memory: ObjectMemory): CalculationContext['pending'] | null {
+	const bodies = new Map<string, { readonly ast: MathNode; readonly parameter: string | null }>();
+	const awaited = new Map<string, readonly string[]>();
+	for (const object of memory.objects) {
+		if (object.status !== 'pending') continue;
+		const missing = object.missing ?? [];
+		if (missing.length === 0 || missing.some((m) => m.as !== 'value')) continue;
+		if (awaitsFunction(object)) continue;
+		const parameter =
+			object.kind === 'function'
+				? 'x'
+				: object.kind === 'sequence' && object.mode === 'explicit'
+					? 'n'
+					: object.kind === 'value'
+						? null
+						: undefined;
+		if (parameter === undefined) continue;
+		const body = substitutedAstOf(memory, object.name, { forDerivation: true });
+		if (!body.ok) continue;
+		bodies.set(object.name, { ast: body.ast, parameter });
+		awaited.set(
+			object.name,
+			missing.map((m) => m.name)
+		);
+	}
+	if (bodies.size === 0) return null;
+
+	// Les valeurs en attente entre elles : `c = a + 2` avec `a = b + 1` vaut `b + 3`
+	// (`substitute` itère ; une définition circulaire est en erreur, jamais en attente)
+	const letters: Record<string, MathNode> = {};
+	for (const [name, body] of bodies) if (body.parameter === null) letters[name] = body.ast;
+	const values = new Map<string, MathNode>();
+	const functions: FunctionBindings = {};
+	for (const [name, body] of bodies) {
+		const ast = substitute(body.ast, letters);
+		if (body.parameter === null) values.set(name, ast);
+		else functions[name] = { expression: ast, parameters: [body.parameter] };
+	}
+	return { functions, values, awaited };
 }
 
 /**
@@ -277,16 +663,28 @@ function expandedCopy(
 	) {
 		const target = functions[current.name];
 		if (target !== undefined) {
-			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
-			let derived = target.expression;
-			for (let order = 0; order < (current.derivativeOrder ?? 1); order++) {
-				// La forme finale de f′, celle des corrections et de `.dériver`
-				// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
-				// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
-				derived = finalDerivative(differentiate(derived), target.expression);
-			}
-			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			const args = current.args ?? [];
+			// `g'(3)` avec g(x) = |x − 2| : en un point, la formule de g près de ce
+			// point (|u| = u ou −u, ⌊u⌋ constant) se dérive (V204) ; au point
+			// anguleux, `NotDifferentiableAt` dit pourquoi
+			const at = args.length === 1 && getVariables(args[0]).size === 0 ? args[0] : null;
+			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
+			const orders = current.derivativeOrder ?? 1;
+			const derive = (formula: MathNode, times: number): MathNode => {
+				let derived = formula;
+				for (let order = 0; order < times; order++) {
+					// La forme finale de f′, celle des corrections et de `.dériver`
+					// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
+					// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
+					derived = finalDerivative(differentiate(derived), target.expression);
+				}
+				return derived;
+			};
+			const derived =
+				at === null
+					? derive(target.expression, orders)
+					: derivativeAt(target.expression, target.parameters[0] ?? 'x', at, derive, orders);
+			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			if (args.length === 0) return expandDerivatives(derived, functions, reciprocals);
 			// ⚠️ Une seule passe : `f'(2x)` remplace x par 2x, puis plus rien —
 			// itérer donnait cos(1024x) (2026-10-06)
@@ -328,26 +726,24 @@ function expandedCopy(
 }
 
 /** Les réciproques de l'atelier, pour `expandDerivatives` (voir `ReciprocalResolver`). */
-function reciprocalResolver(atelier: Atelier): ReciprocalResolver {
+function reciprocalResolver(memory: ObjectMemory): ReciprocalResolver {
 	return (name) => {
-		if (atelier.get(name)?.kind !== 'function') return null;
-		const busy = resolving.get(atelier) ?? new Set<string>();
-		resolving.set(atelier, busy);
+		if (memory.get(name)?.kind !== 'function') return null;
+		const busy = resolving.get(memory) ?? new Set<string>();
+		resolving.set(memory, busy);
 		if (busy.has(name)) throw new ReciprocalUnavailable(`${name}⁻¹ se cite elle-même.`);
-		const mark = atelierMark(atelier);
-		let known = formulas.get(atelier);
+		const mark = atelierMark(memory);
+		let known = formulas.get(memory);
 		if (known === undefined || known.mark !== mark) {
 			known = { mark, byName: new Map() };
-			formulas.set(atelier, known);
+			formulas.set(memory, known);
 		}
 		let found = known.byName.get(name);
 		if (found === undefined) {
 			busy.add(name);
 			try {
-				const outcome = atelier.reciprocalOutcome(name);
-				const formula = outcome.ok
-					? astOf(outcome.definition, 'text', atelier.functionNames)
-					: null;
+				const outcome = memory.reciprocalOutcome(name);
+				const formula = outcome.ok ? astOf(outcome.definition, 'text', memory.functionNames) : null;
 				found = outcome.ok ? (formula ?? `${name}⁻¹ ne se lit pas.`) : outcome.message;
 			} finally {
 				busy.delete(name);
@@ -454,15 +850,15 @@ function collectNames(node: unknown, names: Set<string>): boolean {
  * `null` : on ne sait pas dire, tout lier (chantier perf du 2026-10-19 — une
  * coordonnée `a` relisait toutes les définitions, mesures comprises).
  */
-function wantedNames(atelier: Atelier, root: MathNode): ReadonlySet<string> | null {
+function wantedNames(memory: ObjectMemory, root: MathNode): ReadonlySet<string> | null {
 	const names = new Set<string>();
 	if (!collectNames(root, names)) return null;
-	const byName = new Map(derivable(atelier).map((o) => [o.name, o]));
+	const byName = new Map(derivable(memory).map((o) => [o.name, o]));
 	// Un `Set` parcouru visite aussi ce qu'on y ajoute en route : c'est le point fixe
 	for (const name of names) {
 		const object = byName.get(name);
 		if (object === undefined) continue;
-		const ast = atelier.definitionAst(object);
+		const ast = memory.definitionAst(object);
 		if (ast !== null && !collectNames(ast, names)) return null;
 	}
 	return names;
@@ -473,9 +869,9 @@ function wantedNames(atelier: Atelier, root: MathNode): ReadonlySet<string> | nu
  * Avec `root` : seulement celles dont cet arbre peut avoir besoin (`wantedNames`) —
  * les autres ne s'y appliqueraient à rien.
  */
-function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
-	const wanted = root === undefined ? null : wantedNames(atelier, root);
-	const reciprocals = reciprocalResolver(atelier);
+function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
+	const wanted = root === undefined ? null : wantedNames(memory, root);
+	const reciprocals = reciprocalResolver(memory);
 	const variables: Record<string, MathNode> = {};
 	const functions: Record<string, FunctionDefinition> = {};
 
@@ -486,12 +882,12 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
 	// mais il se dérive — `k'` vaut `b`, sans qu'on sache ce que `b` vaut. Seul
 	// ce qui ne se LIT pas est écarté.
 	const raw: Record<string, FunctionDefinition> = {};
-	for (const object of derivable(atelier)) {
+	for (const object of derivable(memory)) {
 		if (wanted !== null && !wanted.has(object.name)) continue;
 		// Compté en développement et en test seulement (garde-fou de performance)
-		if (import.meta.env.DEV) perfStats.boundDefinitions++;
+		if (import.meta.env?.DEV) perfStats.boundDefinitions++;
 		// Une mesure (`aire(A, B, C)`, `AM`) remplacée par sa valeur exacte (lot 2, L4)
-		const plain = atelier.definitionAst(object);
+		const plain = memory.definitionAst(object);
 		// `g(x) = f⁻¹(x)` : la réciproque développée AVANT toute dérivée (`g'`)
 		const ast = plain === null ? null : expandedOrSkipped(plain, {}, reciprocals);
 		if (ast === null) continue;
@@ -500,11 +896,11 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
 			raw[object.name] = { expression: ast, parameters: ['n'] };
 	}
 
-	for (const object of usable(atelier)) {
+	for (const object of usable(memory)) {
 		if (object.name === exclude) continue;
 		if (wanted !== null && !wanted.has(object.name)) continue;
 		// La réciproque déjà développée au premier passage, quand il y en a un
-		const plain = raw[object.name]?.expression ?? atelier.definitionAst(object);
+		const plain = raw[object.name]?.expression ?? memory.definitionAst(object);
 		// ⚠️ Développé ICI aussi : sans quoi une fonction qui cite `g` recevrait
 		// `f'` par substitution, et le développement du niveau supérieur — déjà
 		// passé — ne le verrait jamais.
@@ -533,59 +929,13 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
  * cite `g` reproduirait le défaut un étage plus bas.
  */
 /**
- * Développer les dérivées d'une saisie libre, avant de la donner au moteur.
- *
- * ⚠️ Le moteur ne connaît pas `f'` : `f'` n'est pas un identifiant qu'il puisse
- * lier. C'est donc à l'atelier de traduire avant d'appeler, comme pour les noms
- * d'objets.
- */
-export function expandInput(atelier: Atelier, text: string): string {
-	if (!text.includes("'") && !text.includes('’') && !INVERSE_WRITTEN.test(text)) return text;
-
-	const ast = astOf(text, 'url', atelier.functionNames);
-	if (ast === null) return text;
-
-	// ⚠️ Les bindings DÉRIVABLES, pas ceux de l'évaluation : `k(x) = bx` ne
-	// s'évalue pas mais se dérive, et `k'` doit valoir `b`.
-	const { derivableFunctions, reciprocals } = bindingsOf(atelier, '');
-	const expanded = expandedOrSkipped(ast, derivableFunctions, reciprocals);
-	return expanded === null ? text : toCustom(expanded);
-}
-
-/**
- * L'argument d'une commande qui cite une dérivée, prêt pour le moteur : les
- * dérivées développées PUIS les noms substitués, le tout dans l'ARBRE.
- *
- * ⚠️ Pas en texte : `expandInput` rendait `2ax` collé (toCustom), et la
- * substitution textuelle des noms ne retrouvait plus `a` — avec a = 2 et
- * f(x) = a x², `.resoudre f'(x)=4` répondait « pas de solution » (revue #859).
- *
- * @returns null si l'argument ne se lit pas : à l'appelant de garder son texte
- */
-export function expandCommandArgument(atelier: Atelier, text: string): string | null {
-	const ast = astOf(text, 'url', atelier.functionNames);
-	if (ast === null) return null;
-	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(atelier, '');
-	let expanded: MathNode;
-	try {
-		expanded = expandDerivatives(ast, derivableFunctions, reciprocals);
-	} catch {
-		return null;
-	}
-	const substituted = substituteAll(expanded, variables, substituteFunction, {
-		functions: functions satisfies FunctionBindings
-	});
-	return toCustom(substituted);
-}
-
-/**
  * L'ARBRE d'un objet, tous les noms qu'il cite remplacés — voir `expressionOf`.
  *
  * ⚠️ Les suites s'en servent directement : repasser par le texte (`toCustom`
  * puis relecture) perdait des constantes (revue du lot 5b) ; l'arbre ne perd rien.
  */
 export function substitutedAstOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	options?: {
 		readonly forDerivation?: boolean;
@@ -602,9 +952,9 @@ export function substitutedAstOf(
 	}
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
-	const object = atelier.get(name);
+	const object = memory.get(name);
 	if (object === undefined) {
-		return { ok: false, message: `« ${name} » n'existe pas dans l'atelier.` };
+		return { ok: false, message: `« ${name} » n'existe pas.` };
 	}
 	// ⚠️ **Évaluer et dériver n'ont pas les mêmes exigences.**
 	//
@@ -623,11 +973,11 @@ export function substitutedAstOf(
 		};
 	}
 
-	const ast = atelier.definitionAst(object);
+	const ast = memory.definitionAst(object);
 	if (ast === null) {
 		return { ok: false, message: `« ${object.definition} » ne se lit pas.` };
 	}
-	return substitutedTree(atelier, ast, name, options);
+	return substitutedTree(memory, ast, name, options);
 }
 
 /**
@@ -635,23 +985,23 @@ export function substitutedAstOf(
  * comme une définition d'objet — voir `substitutedAstOf`.
  */
 export function substitutedTextOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance | undefined,
 	options?: { readonly keepNames?: ReadonlySet<string> }
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
 	// Une mesure dans ce texte (`(AM ; 0)`, `cercle(A ; AM)`, revue de la PR 2)
-	const measured = atelier.textAst(text, provenance ?? 'url');
+	const measured = memory.textAst(text, provenance ?? 'url');
 	if (!measured.ok) return measured;
 	const ast = measured.ast;
 	if (ast === null) return { ok: false, message: `« ${text} » ne se lit pas.` };
-	return substitutedTree(atelier, ast, '', options);
+	return substitutedTree(memory, ast, '', options);
 }
 
 /** Le cœur de `substitutedAstOf` : dérivées développées, puis noms remplacés. */
 function substitutedTree(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	ast: MathNode,
 	name: string,
 	options?: {
@@ -667,7 +1017,7 @@ function substitutedTree(
 	// toutes les définitions, mesures comprises)
 	const scoped = perfSwitches.scopedBindings;
 	const { variables, functions, derivableFunctions, reciprocals } =
-		scoped && namesNothing(ast) ? NO_BINDINGS : bindingsOf(atelier, name, scoped ? ast : undefined);
+		scoped && namesNothing(ast) ? NO_BINDINGS : bindingsOf(memory, name, scoped ? ast : undefined);
 	// Les dérivées AVANT le reste : `f'` doit devenir une expression avant que
 	// `substituteAll` cherche à y remplacer des noms. Et on les développe avec
 	// les bindings DÉRIVABLES — un objet en attente se dérive.
@@ -681,6 +1031,11 @@ function substitutedTree(
 	} catch (error) {
 		// `g(x) = f⁻¹(x)` avec f non bijective : le refus de `.réciproque f`
 		if (error instanceof ReciprocalUnavailable) return { ok: false, message: error.message };
+		// `g'(2)` avec g(x) = |x − 2| : la vraie raison (V204)
+		if (error instanceof NotDifferentiableAt && error.studentMessage !== undefined) {
+			const reason = error.studentMessage;
+			return { ok: false, message: reason.charAt(0).toUpperCase() + reason.slice(1) };
+		}
 		const derivative = derivativeOf(name);
 		return {
 			ok: false,
@@ -737,26 +1092,26 @@ function substitutedTree(
  * déjà mise en forme.
  */
 export function derivativeAstOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
 	// La carte elle-même d'abord : son état (erreur, en attente) décide de l'affichage
-	const result = substitutedAstOf(atelier, name);
+	const result = substitutedAstOf(memory, name);
 	if (!result.ok) return result;
 	const derivative = derivativeOf(name);
 	if (derivative === null) return result;
-	const f = substitutedAstOf(atelier, derivative.base, { forDerivation: true });
+	const f = substitutedAstOf(memory, derivative.base, { forDerivation: true });
 	const ast = f.ok ? finalDerivativeOf(f.ast, derivative.order) : null;
 	return ast === null ? result : { ok: true, ast };
 }
 
 export function expressionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	options?: { readonly forDerivation?: boolean }
 ): Substituted {
-	const result = substitutedAstOf(atelier, name, options);
+	const result = substitutedAstOf(memory, name, options);
 	return result.ok ? { ok: true, expression: toCustom(result.ast) } : result;
 }
 
@@ -779,8 +1134,8 @@ export interface GridContext {
 		| { readonly ok: false; readonly message: string };
 }
 
-export function gridContext(atelier: Atelier): GridContext {
-	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(atelier, '');
+export function gridContext(memory: ObjectMemory): GridContext {
+	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(memory, '');
 	return {
 		values: (ast) => substituteAll(ast, variables, substituteFunction, { functions: {} }),
 		expand(ast) {
@@ -829,14 +1184,14 @@ export type Terms =
  * Réutilise le calcul du grapheur (`computeSequenceTerms`) : la définition
  * reçoit d'abord ses noms (valeurs, fonctions), puis le terme précédent —
  * écrit `u_n` ou `u(n)`, les deux (décision S2) — devient la variable que le
- * grapheur itère. Le premier terme est un nombre ou une valeur (S1).
+ * grapheur itère. Le premier terme est toute expression qui a une valeur (Q-C5-1).
  */
-export function termsOf(atelier: Atelier, name: string, lastIndex: number): Terms {
-	const object = atelier.get(name);
+export function termsOf(memory: ObjectMemory, name: string, lastIndex: number): Terms {
+	const object = memory.get(name);
 	if (object === undefined || object.kind !== 'sequence') {
 		return { ok: false, message: `« ${name} » n'est pas une suite.` };
 	}
-	const substituted = substitutedAstOf(atelier, name);
+	const substituted = substitutedAstOf(memory, name);
 	if (!substituted.ok) return substituted;
 	const parsed = substituted.ast;
 
@@ -849,7 +1204,7 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
 
 	let firstTerm: number | null = null;
 	if (object.mode === 'recurrence') {
-		const first = firstTermValue(atelier, object.firstTerm);
+		const first = firstTermValue(memory, object.firstTerm);
 		if (typeof first === 'string') return { ok: false, message: first };
 		firstTerm = first;
 	}
@@ -861,20 +1216,61 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
 	return { ok: true, terms };
 }
 
-/** La valeur numérique du premier terme : un nombre, ou une valeur de l'atelier. */
-export function firstTermValue(atelier: Atelier, firstTerm: string): number | string {
-	const plain = readNumber(firstTerm.replace(/\{,\}/g, ','));
-	if (plain !== null) return plain;
-	const cited = atelier.get(firstTerm);
-	// Une grandeur perdrait son unité en silence (revue du lot 5a, M1)
-	if (cited?.kind === 'value' && cited.unit !== undefined) {
-		return `Le premier terme « ${firstTerm} » est une grandeur en ${cited.unit} : une suite prend un nombre.`;
+/**
+ * Le premier terme d'une récurrence, lu : TOUTE expression qui a une valeur
+ * (Q-C5-1, David, 2026-12-02 — `3/2`, `sqrt(2)`, `a + 1` qui suit a), ses noms
+ * remplacés par les objets prêts de l'atelier. Le refus sinon : une lettre sans
+ * valeur (`z`), une grandeur (elle perdrait son unité en silence — revue du lot
+ * 5a, M1), un terme de la suite elle-même.
+ */
+function firstTermRead(
+	memory: ObjectMemory,
+	firstTerm: string
+): { readonly ast: MathNode; readonly value: number } | string {
+	const written = firstTerm.replace(/\{,\}/g, ',');
+	const plain = readNumber(written);
+	const number = plain === null ? null : astOf(written);
+	if (plain !== null && number !== null) return { ast: number, value: plain };
+	const noValue = `Le premier terme « ${firstTerm} » n'a pas de valeur : il faut un nombre, ou un calcul qui en donne un (3/2, a + 1).`;
+	for (const { name } of referencesOf(firstTerm, 'text', memory.functionNames)) {
+		const cited = memory.get(name);
+		if (cited?.kind === 'value' && cited.unit !== undefined) {
+			return `Le premier terme « ${firstTerm} » est une grandeur en ${cited.unit} : une suite prend un nombre.`;
+		}
+		const ready =
+			cited?.status === 'ok' &&
+			(cited.kind === 'value' ||
+				cited.kind === 'function' ||
+				(cited.kind === 'sequence' && cited.mode === 'explicit'));
+		if (!ready) return noValue;
 	}
-	const noValue = `Le premier terme « ${firstTerm} » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur.`;
-	if (cited?.kind !== 'value') return noValue;
-	const value = expressionOf(atelier, firstTerm);
-	if (!value.ok) return noValue;
-	return constantOf(value.expression, 'text', atelier.functionNames) ?? noValue;
+	// `f(3)` avec f sur [0 ; 2] : pas de valeur — l'ensemble n'est pas dans la formule
+	const outside = outsideIntervalRefusal((name) => memory.get(name), firstTerm);
+	if (outside !== null) return outside;
+	const substituted = substitutedTextOf(memory, firstTerm, 'text');
+	if (!substituted.ok) return noValue;
+	let value: unknown;
+	try {
+		const result = evaluate(substituted.ast, { mode: 'decimal' });
+		value = result.status === 'value' ? result.value : null;
+	} catch {
+		return noValue;
+	}
+	return typeof value === 'number' && Number.isFinite(value)
+		? { ast: substituted.ast, value }
+		: noValue;
+}
+
+/** L'arbre du premier terme, ses noms remplacés ; `null` s'il n'a pas de valeur. */
+function firstTermAst(memory: ObjectMemory, firstTerm: string): MathNode | null {
+	const read = firstTermRead(memory, firstTerm);
+	return typeof read === 'string' ? null : read.ast;
+}
+
+/** La valeur numérique du premier terme, ou la phrase du refus. */
+export function firstTermValue(memory: ObjectMemory, firstTerm: string): number | string {
+	const read = firstTermRead(memory, firstTerm);
+	return typeof read === 'string' ? read : read.value;
 }
 
 /**
@@ -908,8 +1304,8 @@ function previousTermAsVariable(ast: MathNode, name: string): MathNode {
  * précédent est écrit `u_n` — la seule forme que `parseSequence` du grapheur
  * relit ; l'élève, lui, a pu écrire `u(n)` (décision S2).
  */
-export function graphLatexOf(atelier: Atelier, name: string): string | null {
-	const substituted = substitutedAstOf(atelier, name);
+export function graphLatexOf(memory: ObjectMemory, name: string): string | null {
+	const substituted = substitutedAstOf(memory, name);
 	if (!substituted.ok) return null;
 	const parsed = substituted.ast;
 	const rewritten = transformAST(parsed, {

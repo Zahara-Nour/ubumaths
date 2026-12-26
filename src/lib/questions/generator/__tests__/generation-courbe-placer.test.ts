@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -224,7 +224,7 @@ describe('points à placer : les cases et leurs réponses', () => {
 
 	it('copie corrigée : UNE ligne pour le repère, la réponse de chaque point', () => {
 		const instance = generate(template({ statement: courbe(...WINDOW, PLACER_2) }));
-		const { lines } = buildExpectedResult(instance, { values: ['3;2', '-1;2'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['3;2', '-1;2'] });
 		const builds = lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({
@@ -241,7 +241,7 @@ describe('points à placer : les cases et leurs réponses', () => {
 
 	it('copie corrigée sans réponse : « Tu n’as rien placé. »', () => {
 		const instance = generate(template({ statement: courbe(...WINDOW, 'placer: A=(2 ; 3)') }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(lines.some((l) => l.kind === 'empty' && /rien placé/.test(l.text))).toBe(true);
 	});
 });

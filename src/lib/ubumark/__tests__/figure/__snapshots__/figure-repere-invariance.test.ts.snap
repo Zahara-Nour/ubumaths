@@ -3,6 +3,7 @@
 exports[`figure sans repère — rendu inchangé > asymetrique : SVG d'écran identique 1`] = `
 {
   "height": 196,
+  "labelFontPx": 13,
   "shapes": [
     {
       "color": "var(--color-foreground)",
@@ -102,6 +103,7 @@ exports[`figure sans repère — rendu inchangé > asymetrique : Typst identique
 exports[`figure sans repère — rendu inchangé > triangle : SVG d'écran identique 1`] = `
 {
   "height": 311,
+  "labelFontPx": 13,
   "shapes": [
     {
       "color": "var(--color-foreground)",
@@ -309,10 +311,10 @@ exports[`figure sans repère — rendu inchangé > triangle : Typst identique 1`
     line((0, -1), (0, 6), stroke: rgb("#000000") + 1.5pt)
     // element ray_10
     line((5, 0), (-1, 4.8), stroke: rgb("#000000") + 1.5pt)
-    // element circ_8
-    circle((0, 0), radius: 1, stroke: rgb("#000000") + 1.5pt, fill: none)
     // element poly_4
     line((0, 0), (5, 0), (0, 4), close: true, stroke: rgb("#000000") + 1.5pt, fill: none)
+    // element circ_8
+    circle((0, 0), radius: 1, stroke: rgb("#000000") + 1.5pt, fill: none)
     // element ang_5
     line((0.415, 0), (0.415, 0.415), (0, 0.415), stroke: rgb("#000000") + 1pt)
     // element segM_6

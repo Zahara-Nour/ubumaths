@@ -1,0 +1,936 @@
+{
+	"id": "75fe996a-ba8e-4e72-a1c3-536078b8254e",
+	"title": "Résoudre l'équation $f(x)=k$",
+	"description": "Graphiquement",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre ${{a}}$ : c'est l'image. On cherche l'abscisse du point de la droite qui a pour ordonnée ${{a}}$.",
+							"label": "Image recopiée"
+						},
+						{
+							"answer": "-1",
+							"message": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative.",
+							"label": "Opposé"
+						}
+					]
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-0-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-0-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative.",
+							"label": "Opposé"
+						},
+						{
+							"answer": "2",
+							"message": "Tu as lu où la droite coupe l'axe des ordonnées : on cherche le point de la droite qui a pour ordonnée ${{a}}$.",
+							"label": "Ordonnée à l’origine"
+						}
+					]
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-1-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-1-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre ${{a}}$ : c'est l'image. On cherche l'abscisse du point de la droite qui a pour ordonnée ${{a}}$.",
+							"label": "Image recopiée"
+						},
+						{
+							"answer": "1",
+							"message": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative.",
+							"label": "Opposé"
+						},
+						{
+							"answer": "-4",
+							"message": "Tu as placé ${{a}}$ sur l'axe des abscisses et lu son image : on cherche au contraire l'abscisse du point d'ordonnée ${{a}}$.",
+							"label": "Image de k (mauvais axe)"
+						}
+					]
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-2-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-2-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-3-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-3-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-4-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-4-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-5-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-5-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-6-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-6-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-7-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-7-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-8-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-8-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-9-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-9-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-10-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-10-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-11-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-11-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-12-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-12-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-13-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-13-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-14-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-14-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-15-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-15-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-16-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-16-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-17-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-17-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-18-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-18-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-19-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-19-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-20-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-20-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-21-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-21-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-22-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-22-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-23-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-23-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-24-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-24-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-2"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-25-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-25-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "4"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-26-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-26-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-27-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-27-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-28-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-28-600.png)"]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3"
+				}
+			],
+			"statement": "Résous graphiquement l'équation $f(x)={{a}}$.\n\n![Question image](fonctions-affines/exemples/fonction_affine-29-600.png)\n\n$f\\left(?\\right)={{a}}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				}
+			],
+			"correction": {
+				"steps": ["![Correction](fonctions-affines/equation/correction_equation-29-600.png)"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 15",
+			"variationIndex": 15
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 19 (corrigée)",
+			"variationIndex": 19
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "ancienne réponse erronée",
+			"variationIndex": 19
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "lit l'ordonnée à l'origine",
+			"variationIndex": 15
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 4",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 5",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 6",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 7",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 8",
+			"variationIndex": 8
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 9",
+			"variationIndex": 9
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 10",
+			"variationIndex": 10
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 11",
+			"variationIndex": 11
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 12",
+			"variationIndex": 12
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 13",
+			"variationIndex": 13
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 14",
+			"variationIndex": 14
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 16",
+			"variationIndex": 16
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 17",
+			"variationIndex": 17
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 18",
+			"variationIndex": 18
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 20",
+			"variationIndex": 20
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 21",
+			"variationIndex": 21
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 22",
+			"variationIndex": 22
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 23",
+			"variationIndex": 23
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 24",
+			"variationIndex": 24
+		},
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 25",
+			"variationIndex": 25
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 26",
+			"variationIndex": 26
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 27",
+			"variationIndex": 27
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 28",
+			"variationIndex": 28
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "image 29",
+			"variationIndex": 29
+		},
+		{
+			"description": "Erreur prévue : k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre $-3$ : c'est l'image. On cherche l'abscisse du point de la droite qui a pour ordonnée $-3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : −1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu où la droite coupe l'axe des ordonnées : on cherche le point de la droite qui a pour ordonnée $-1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre $2$ : c'est l'image. On cherche l'abscisse du point de la droite qui a pour ordonnée $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'abscisse lue : à gauche de l'axe des ordonnées, elle est négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as placé $2$ sur l'axe des abscisses et lu son image : on cherche au contraire l'abscisse du point d'ordonnée $2$."
+			}
+		}
+	]
+}

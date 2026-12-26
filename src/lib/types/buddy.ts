@@ -38,6 +38,10 @@ export interface BuddyState {
 	constance_week_start: string | null;
 	/** Constance Royale : jours travaillés de cette semaine (0 à 7) */
 	constance_days_this_week: number;
+	/** Palotin choisi par l'élève ; null = tiré au hasard à la création du compte */
+	chosen_at: string | null;
+	/** Bandeau « choisis ton Palotin » fermé par l'élève */
+	choice_reminder_dismissed_at: string | null;
 }
 
 /**
@@ -68,6 +72,10 @@ export function toBuddyState(row: {
 	constance_week_start: string | null;
 	/** Constance Royale : jours travaillés de cette semaine (0 à 7) */
 	constance_days_this_week: number;
+	/** Palotin choisi par l'élève ; null = tiré au hasard à la création du compte */
+	chosen_at: string | null;
+	/** Bandeau « choisis ton Palotin » fermé par l'élève */
+	choice_reminder_dismissed_at: string | null;
 }): BuddyState {
 	return {
 		...row,

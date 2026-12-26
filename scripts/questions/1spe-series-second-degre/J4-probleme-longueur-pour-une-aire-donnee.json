@@ -1,0 +1,158 @@
+{
+	"id": "345fb23d-5efb-4d83-8542-456017985f50",
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Problème : quelle longueur pour une aire donnée ?",
+	"description": "Aire d'un rectangle ou d'un jardin et de son allée : équation du second degré, solution positive.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle a pour largeur $x$ cm et pour longueur $x+{{d}}$ cm. Pour quelle valeur de $x$ son aire vaut-elle ${{eval:r*(r+d)}}~\\unit{cm^2}$ ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(r+d)}}",
+							"message": "Une longueur est positive : écarte la solution négative.",
+							"label": "Solution négative"
+						},
+						{
+							"answer": "{{eval:r+d}}",
+							"message": "C'est la longueur du rectangle ; on demande sa largeur $x$.",
+							"label": "Longueur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x(x+{{d}})={{eval:r*(r+d)}}\\iff x^2+{{d}}x-{{eval:r*(r+d)}}=0$.",
+					"$\\Delta={{eval:d^2}}+{{eval:4*r*(r+d)}}={{eval:(2*r+d)^2}}$ : solutions $-{{eval:r+d}}$ et ${{r}}$ ; une longueur est positive, $x=\\mathbf{ {{r}} }$."
+				]
+			},
+			"hint": "Écris l'équation $x(x+{{d}})={{eval:r*(r+d)}}$, puis ramène-la à un membre nul."
+		},
+		{
+			"statement": "Un jardin rectangulaire de ${{L}}$ m sur ${{w}}$ m est entouré d'une allée de largeur $x$ m. Le jardin et l'allée occupent ensemble ${{eval:(L+2*k)*(w+2*k)}}~\\unit{m^2}$. Quelle est la largeur de l'allée ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "10|12"
+				},
+				{
+					"name": "w",
+					"expression": "6|8"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(L+w)/2-k}}",
+							"message": "Une longueur est positive : écarte la solution négative.",
+							"label": "Solution négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le jardin et l'allée forment un rectangle de ${{L}}+2x$ m sur ${{w}}+2x$ m : $({{L}}+2x)({{w}}+2x)={{eval:(L+2*k)*(w+2*k)}}$.",
+					"En développant : $4x^2+{{eval:2*(L+w)}}x{{eval:L*w-(L+2*k)*(w+2*k);+}}=0$ ; solutions ${{k}}$ et ${{eval:-(L+w)/2-k}}$ ; une largeur est positive : $x=\\mathbf{ {{k}} }$ m."
+				]
+			},
+			"hint": "Exprime les dimensions du grand rectangle (jardin et allée) en fonction de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "r 5, d 3 : x = 5",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "3"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur est positive : écarte la solution négative."
+			}
+		},
+		{
+			"description": "Longueur",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"d": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du rectangle ; on demande sa largeur $x$."
+			}
+		},
+		{
+			"description": "L 10, w 6, k 2 : x = 2",
+			"variationIndex": 1,
+			"variables": {
+				"L": "10",
+				"w": "6",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 1,
+			"variables": {
+				"L": "10",
+				"w": "6",
+				"k": "2"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur est positive : écarte la solution négative."
+			}
+		}
+	]
+}

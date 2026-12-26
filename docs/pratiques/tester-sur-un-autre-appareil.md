@@ -1,12 +1,14 @@
 ---
+rubrique: claude
 couvre:
   - 'scripts/lien/**'
   - 'scripts/relais/**'
   - 'src/lib/dev/supabase-relay.ts'
   - 'src/lib/utils/supabase-address.ts'
+verifie: 2026-12-08
 ---
 
-# Tester sur l'iPhone ou le MacBook (Tailscale)
+# Tester sur l'iPhone ou le MacBook
 
 > Quand David demande « un lien pour tester sur mon téléphone / mon MacBook » : **`pnpm lien`**
 > dans le worktree (ci-dessous). Le reste de la page explique ce que fait la commande, et les
@@ -19,7 +21,77 @@ par ce chemin-là.
 
 Le serveur de dev tourne sur le Mac mini. Les autres appareils de David (iPhone, MacBook) le
 joignent par **Tailscale** : adresse du Mac mini `100.79.226.105`, nom
-`serveur.tail99357e.ts.net`.
+`serveur.tail99357e.ts.net` (non vérifié le 2026-12-08 : réglage du tailnet, hors dépôt).
+
+## En clair
+
+### Ce que ça fait
+
+Le site en cours de travail tourne sur le Mac mini, mais David l'essaie le plus souvent ailleurs :
+sur son iPhone ou sur son MacBook. Une adresse comme `localhost:5176` ne marche que sur le Mac
+mini lui-même. `pnpm lien` fabrique donc une **adresse en HTTPS**, comme celle d'un vrai site, qui
+ne s'ouvre que sur les appareils de David : ils sont reliés au Mac mini par **Tailscale**, un
+réseau privé entre ses machines (le « tailnet »). La commande donne le lien, un QR code à viser
+avec l'iPhone, et rappelle les comptes fictifs.
+
+Sur la page de connexion, trois boutons, « Prof », « Élève », « Admin », connectent d'un appui à
+un compte fictif : rien à taper sur le téléphone. Ils n'existent que sur le serveur de dev, jamais
+sur le site en ligne.
+
+<!-- capture: /auth/login format=telephone zone="[data-slot=card]" -->
+
+![La page de connexion du serveur de dev, avec sous le formulaire les trois boutons de comptes fictifs « Prof », « Élève », « Admin »](images/lien-comptes-fictifs.webp)
+
+Le navigateur de l'iPhone ne parle qu'au serveur de dev : celui-ci **relaie** vers la base de
+données locale tout ce que la page lui demande (connexion, images, mises à jour en direct). Un
+seul lien suffit donc.
+
+| Ce que Claude veut faire                           | Ce qu'il tape       |
+| -------------------------------------------------- | ------------------- |
+| donner à David un lien vers son serveur            | `pnpm lien`         |
+| voir tous les liens ouverts, chantier par chantier | `pnpm lien --liste` |
+| retirer son lien après l'essai                     | `pnpm lien --stop`  |
+
+### Comment s'en servir
+
+**Claude** : dès qu'il demande à David d'essayer quelque chose, lancer son serveur de dev dans
+son worktree, puis `pnpm lien`, et donner le lien d'office. Après l'essai, `pnpm lien --stop`.
+Pour regarder une page lui-même, il n'a pas besoin du lien : `pnpm voir`
+([voir-une-page.md](voir-une-page.md)).
+
+**David** : ouvrir le lien (ou viser le QR code), appuyer sur « Prof », « Élève » ou « Admin ».
+Sur le MacBook, il peut aussi taper `tunnel <port>` dans un terminal, puis ouvrir
+`http://localhost:<port>` (méthode de secours, plus bas).
+
+### Les décisions et pourquoi
+
+- **Réservé aux appareils de David** : le lien ne répond que sur le tailnet, jamais sur Internet
+  (pas de `funnel` ; la commande vérifie chaque lien et retire celui qui serait ouvert à
+  Internet). Par ce chemin, la limite d'essais de connexion ne s'applique pas : acceptable
+  seulement parce que personne d'autre ne peut l'emprunter.
+- **HTTPS, pas une simple adresse IP** : en HTTP sur une adresse IP, le navigateur jette le cookie
+  de connexion (la connexion « ne fait rien ») et l'Atelier plante au premier objet créé.
+- **Base locale seulement** : la commande refuse un serveur branché sur la vraie base. Sur un
+  autre appareil, aucune donnée d'élève réel ne peut s'afficher.
+- **Le serveur de la session, et lui seul** : la commande ne lance aucun serveur, prend celui de
+  son worktree et ne touche jamais aux liens des autres sessions (pas de `serve reset`). Chaque
+  lien a son port, à partir de 8444.
+- **Un relais plutôt qu'un second lien** : avant, la base locale avait son propre lien, à régler à
+  la main au lancement du serveur. Le relais ne vit que dans le serveur de dev : rien sur le site
+  en ligne.
+- **Le Mac mini s'appelle `serveur`** : un certificat HTTPS inscrit le nom de la machine dans des
+  registres publics, pour toujours. Son ancien nom contenait un prénom ; il a été changé avant.
+
+### Ce qu'on pourrait améliorer
+
+- **Un serveur lancé avant un `git pull`** montre un code d'avant : la commande prévient, mais ne
+  le relance pas. Une page qui refuse de charger se règle en relançant le serveur.
+- **Un lien reste ouvert tant qu'on ne le retire pas** : une session qui oublie `--stop` laisse
+  son lien, à retrouver par `--liste`.
+- **L'ancien lien de la base locale** (port 8443) n'est retiré par personne, au cas où un vieux
+  serveur s'en servirait encore.
+- **Une image oubliée par le relais** s'affiche cassée sur l'iPhone, pas sur le Mac mini : on ne
+  le voit qu'en essayant à distance.
 
 ## `pnpm lien` : le lien en une commande
 
@@ -126,7 +198,7 @@ Code : `scripts/lien/logique.ts` (décisions, testées par `scripts/__tests__/li
    cookies en `Secure`. Sur `http://100.79.226.105:<port>`, le navigateur jette le cookie : la
    connexion « ne fait rien » (côté serveur : « login successful » puis « Profile missing »).
    `crypto.randomUUID` n'existe pas non plus en HTTP sur une adresse IP (commit c05eadaa1, tableau de
-   variations). ⚠️ **L'Atelier plante alors au premier objet créé** (rien ne se trace, l'expression
+   variations, 2026-10-12). ⚠️ **L'Atelier plante alors au premier objet créé** (rien ne se trace, l'expression
    disparaît de sa carte, 2026-11-14) : même page publique, l'Atelier se teste en HTTPS (Tailscale
    Serve) ou par le tunnel SSH, jamais par `http://100.79.226.105`.
 2. **Le navigateur appelle Supabase lui-même.** L'adresse `PUBLIC_SUPABASE_URL` de `.env.local`
@@ -152,7 +224,7 @@ passe de Chrome ; ou donner à Chrome le lien de `pnpm lien`, jamais une adresse
 ### MacBook : tunnel SSH
 
 Sur le Mac mini, un serveur ordinaire (sans `--host`, sans rien changer à l'environnement) :
-le dépôt principal sur 5175, un worktree sur 5176+.
+celui d'un worktree, sur 5176 ou au-delà (jamais le dépôt principal).
 
 Sur le **MacBook** (commande que David tape lui-même) :
 
@@ -164,7 +236,7 @@ Un seul port suffit depuis le relais ; la fonction ci-dessous transporte encore 
 effet et sans gêne.
 
 puis ouvrir `http://localhost:<port>`. Raccourci sur le MacBook (fonction dans `~/.zshrc`) :
-`tunnel` (5175) ou `tunnel 5176` :
+`tunnel <port>` (5175 si on n'en donne pas ; fonction de David, non vérifiée le 2026-12-08) :
 
 ```zsh
 # Tunnel vers le serveur de dev du Mac mini (Chiphre) : tunnel [port], 5175 par défaut
@@ -265,5 +337,7 @@ corriger dans les commandes ; deux points de mise en route :
 Sous `pnpm dev`, une connexion venue de `127.0.0.1` ne compte pas (`skipsLoginRateLimit`,
 `docs/systeme/auth.md`). Le tunnel SSH et Serve arrivent en `127.0.0.1` : ils contournent le
 limiteur. C'est acceptable parce qu'ils restent privés : **jamais de tunnel public** (ngrok,
-`tailscale funnel`…). Depuis une autre IP (`--host`), le limiteur s'applique : 5 essais par IP
+`tailscale funnel`…). Depuis une autre IP (`--host`), le limiteur s'applique : 100 essais par IP
 en 15 min.
+
+_Vérifié le 2026-12-08 contre `scripts/lien`, `scripts/relais`, `src/lib/dev` et `src/lib/utils/supabase-address.ts` ; les adresses et réglages du tailnet et de Tailscale sont hors dépôt (non vérifiés)._

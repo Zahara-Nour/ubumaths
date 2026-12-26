@@ -12,7 +12,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { promote, runInput, type CalcResult, type CalcSession } from '../calcul';
+import { promote, runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { constructionSummaryOf } from '../construction';
 import { encodeAtelier, decodeAtelier } from '../url';
 import { readConstruction } from '../construction-read';
@@ -72,7 +73,7 @@ function define(s: CalcSession, line: string) {
 
 /** Ce que dit la ligne grise de la carte, en clair. */
 function card(s: CalcSession, name: string): string | undefined {
-	return constructionSummaryOf(s.atelier, name)?.text;
+	return constructionSummaryOf(s.atelier.memory, name)?.text;
 }
 
 function state(s: CalcSession, name: string): [string | undefined, string | undefined] {
@@ -259,14 +260,14 @@ describe('intersection(a, b, k) : courbes par équation et fonctions', () => {
 		const s = plane('f(x) = 2x^2 - 1');
 		define(s, 'E = intersection(u, f, 2)');
 		expect(card(s, 'E')).toBe('E(√2/2 ; 0)');
-		expect(constructionSummaryOf(s.atelier, 'E')?.latex).toContain('\\dfrac{\\sqrt{2}}{2}');
+		expect(constructionSummaryOf(s.atelier.memory, 'E')?.latex).toContain('\\dfrac{\\sqrt{2}}{2}');
 	});
 
 	it('une racine 1/2 avec curseur, en fraction, qui suit le curseur', () => {
 		const s = plane('a = 1', 'f(x) = 4x^2 - a');
 		define(s, 'E = intersection(u, f, 2)');
 		expect(card(s, 'E')).toBe('E(1/2 ; 0)');
-		expect(constructionSummaryOf(s.atelier, 'E')?.latex).toContain('\\dfrac{1}{2}');
+		expect(constructionSummaryOf(s.atelier.memory, 'E')?.latex).toContain('\\dfrac{1}{2}');
 		s.atelier.slideTo('a', 4);
 		expect(card(s, 'E')).toBe('E(1 ; 0)');
 	});
@@ -294,14 +295,14 @@ describe('intersection(a, b, k) : courbes par équation et fonctions', () => {
 	it('fonction et cercle : pas encore dans l’atelier (refus, comme le DSL)', () => {
 		const s = plane('f(x) = x^2');
 		expect(refusal(runInput(s, 'E = intersection(f, c, 1)'))).toBe(
-			'L’intersection d’une fonction et d’un cercle n’est pas encore dans l’atelier.'
+			'L’intersection d’une fonction et d’un cercle ne se calcule pas encore.'
 		);
 	});
 
 	it('une courbe implicite : refus', () => {
 		const s = plane('K : x^3 + y^3 = 1');
 		expect(refusal(runInput(s, 'E = intersection(d, K, 1)'))).toBe(
-			'K est une courbe implicite : ses intersections ne sont pas encore dans l’atelier.'
+			'K est une courbe implicite : ses intersections ne se calculent pas encore.'
 		);
 	});
 
@@ -415,7 +416,7 @@ describe('point_sur(objet, position)', () => {
 		const back = new Atelier();
 		back.setAngleUnit('rad');
 		if (decoded.ok) back.restore(decoded.state);
-		expect(constructionSummaryOf(back, 'M')?.text).toBe('M(√3 ; 1)');
+		expect(constructionSummaryOf(back.memory, 'M')?.text).toBe('M(√3 ; 1)');
 	});
 
 	it('sur la courbe d’une fonction : point_sur(f ; 3) = (3 ; f(3))', () => {
@@ -517,7 +518,7 @@ describe('point_sur : le curseur de position', () => {
 		expect(decoded.ok).toBe(true);
 		const back = new Atelier();
 		if (decoded.ok) back.restore(decoded.state);
-		expect(constructionSummaryOf(back, 'M')?.text).toBe('M(3/5 ; 11/5)');
+		expect(constructionSummaryOf(back.memory, 'M')?.text).toBe('M(3/5 ; 11/5)');
 	});
 });
 
@@ -577,12 +578,12 @@ describe('dépendances : attente, cascade, renommage, circularité', () => {
 			},
 			'mathfield'
 		);
-		expect(constructionSummaryOf(s.atelier, 'M')?.text).toBe('M(3/10 ; 8/5)');
+		expect(constructionSummaryOf(s.atelier.memory, 'M')?.text).toBe('M(3/10 ; 8/5)');
 		s.atelier.rename('s', 'u');
 		expect(s.atelier.get('M')?.definition).toBe(
 			'\\operatorname{point\\_sur}\\left(u,\\,0.3\\right)'
 		);
-		expect(constructionSummaryOf(s.atelier, 'M')?.text).toBe('M(3/10 ; 8/5)');
+		expect(constructionSummaryOf(s.atelier.memory, 'M')?.text).toBe('M(3/10 ; 8/5)');
 	});
 
 	it('une construction circulaire est refusée', () => {
@@ -644,8 +645,8 @@ describe('le LaTeX des réponses est intact (aucun antislash perdu)', () => {
 			latexOf(runInput(s, 'intersection(u, c, 1)')),
 			latexOf(runInput(s, 'E')),
 			latexOf(runInput(s, 'M')),
-			constructionSummaryOf(s.atelier, 'E')?.latex ?? '',
-			constructionSummaryOf(s.atelier, 'M')?.latex ?? ''
+			constructionSummaryOf(s.atelier.memory, 'E')?.latex ?? '',
+			constructionSummaryOf(s.atelier.memory, 'M')?.latex ?? ''
 		];
 		for (const latex of lines) {
 			expect(latex).not.toBe('');

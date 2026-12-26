@@ -29,12 +29,14 @@
 
 import { resolve } from '$app/paths';
 import {
+	Blocks,
 	BookOpen,
 	ClipboardCheck,
 	ClipboardList,
 	Compass,
 	FileText,
 	HelpCircle,
+	Layers,
 	NotebookPen,
 	PencilRuler,
 	Terminal
@@ -78,6 +80,46 @@ export interface ResourceRouteContext {
 	 * rend la référence inerte — le bon comportement hors du cahier partagé.
 	 */
 	shareToken?: string;
+	/**
+	 * Où mène chaque fiche citée, quand le lecteur le sait mieux que la route
+	 * générique : la carte d'un travail à faire de « Mon travail » mène à la
+	 * DISTRIBUTION que retient la ligne (ADR 0053), `null` quand la fiche n'est
+	 * pas encore ouverte à l'élève (référence inerte). Clé : id de la fiche, en
+	 * minuscules. Fiche absente de la table : route générique.
+	 */
+	worksheetLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices Blocs cités, pour la carte d'un travail à faire : `null` quand
+	 * l'exercice n'est pas encore ouvert à l'élève (référence inerte, ADR 0053).
+	 * Clé : id de l'exercice, en minuscules. Exercice absent : route générique.
+	 */
+	blocklyLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Contrôles cités, pour la carte d'un travail à faire : où mène chacun pour l'élève
+	 * (résultats ou passation, selon son assignation), `null` quand le contrôle ne lui est pas
+	 * encore donné (référence inerte). Clé : id de l'ÉVALUATION, en minuscules. Sans table, un
+	 * élève n'a aucune route : l'adresse d'un contrôle porte l'id de l'assignation, que la
+	 * référence ne connaît pas.
+	 */
+	assessmentLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices cités, pour la carte d'un travail à faire : `null` quand l'exercice n'est pas
+	 * encore ouvert à l'élève (référence inerte, mon-travail PR 8). Clé : id de l'exercice, en
+	 * minuscules. Exercice absent : route générique.
+	 */
+	exerciseLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices Python cités, pour la carte d'un travail à faire : `null` quand l'exercice n'est
+	 * pas ouvert à l'élève (référence inerte, mon-travail PR 9, Q40). Clé : id de l'exercice, en
+	 * minuscules. Exercice absent : route générique.
+	 */
+	pythonLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Constructions citées, pour la carte d'un travail à faire : `null` quand la construction n'est
+	 * pas publiée (brouillon, effacée : titre sans lien, mon-travail PR 11). Clé : id de la
+	 * construction, en minuscules. Construction absente : route générique.
+	 */
+	constructionLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -150,6 +192,19 @@ function publicWorksheetPath(token: string, worksheetId: string): string {
 	return resolve('/(public)/cahier/[token]/fiche/[id]', { token, id: worksheetId });
 }
 
+/** Page d'un exercice Blocs, la même pour tous : la RLS décide de ce qu'elle montre. */
+function blocklyExercisePath(exerciseId: string): string {
+	return resolve('/(public)/blocs/exercices/[id]', { id: exerciseId });
+}
+
+/**
+ * Lien d'une série : la page relit la série en base et lance la Saisie.
+ * Extrait pour la même raison que `teacherChapterPath`.
+ */
+function seriesLaunchPath(seriesId: string): string {
+	return resolve('/(public)/automaths/serie/[id]', { id: seriesId });
+}
+
 // ============================================================================
 // REGISTRY
 // ============================================================================
@@ -168,7 +223,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: PencilRuler,
 		routes: {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/contenu/exercices/[id]', { id }),
-			student: (id) => resolve('/(protected)/dashboard/student/exercises/[id]', { id }),
+			// Carte d'un travail à faire : référence inerte tant que l'exercice n'est pas ouvert
+			student: (id, { exerciseLinks }) =>
+				exerciseLinks && id.toLowerCase() in exerciseLinks
+					? exerciseLinks[id.toLowerCase()]
+					: resolve('/(protected)/dashboard/student/exercises/[id]', { id }),
 			// The exercise UI lives under /dashboard/teacher, which the teacher layout
 			// closes to admins.
 			admin: null,
@@ -194,13 +253,28 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: ClipboardCheck,
 		routes: {
 			// No read-only page exists; the edit page is the canonical entry point.
-			// `id` : évaluation, ou ancien assessment (la vue `resources` lit encore
-			// `assessments`) — `getEvaluation` retombe sur `legacy_assessment_id`.
+			// `id` : l'id de l'évaluation (la vue `resources` lit `evaluations`) ;
+			// `getEvaluation` retombe sur `legacy_assessment_id` pour les anciens liens.
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/assessments/[id]/edit', { id }),
-			// Students only ever reach an assessment through its results.
-			student: (id) => resolve('/(protected)/dashboard/student/assessments/[id]/results', { id }),
+			// Les pages de l'élève portent l'id de l'ASSIGNATION, pas celui de l'évaluation
+			// citée : la route ne peut pas se construire seule. Le lecteur qui connaît les
+			// assignations de l'élève (carte d'un travail à faire) passe `assessmentLinks`.
+			student: (id, { assessmentLinks }) => assessmentLinks?.[id.toLowerCase()] ?? null,
 			admin: null,
 			public: null
+		}
+	},
+	series: {
+		label: 'Série',
+		icon: Layers,
+		routes: {
+			teacher: (id) => resolve('/(protected)/dashboard/teacher/series/[id]/edit', { id }),
+			// Toute série se lance par son lien, d'où qu'elle vienne (décision 17
+			// du chantier cahier-de-texte) : la page relit la série au clic et
+			// lance l'entraînement en Saisie. Aucun jeton requis.
+			student: (id) => seriesLaunchPath(id),
+			admin: null,
+			public: (id) => seriesLaunchPath(id)
 		}
 	},
 	chapter: {
@@ -222,7 +296,10 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/contenu/worksheets/[id]', { id }),
 			// L'élève n'atteint pas une fiche mais la DISTRIBUTION qui le concerne :
 			// cette route fait la traduction et redirige.
-			student: (id) => resolve('/(protected)/dashboard/student/worksheets/fiche/[id]', { id }),
+			student: (id, { worksheetLinks }) =>
+				worksheetLinks && id.toLowerCase() in worksheetLinks
+					? worksheetLinks[id.toLowerCase()]
+					: resolve('/(protected)/dashboard/student/worksheets/fiche/[id]', { id }),
 			admin: null,
 			// Lisible SANS COMPTE, mais seulement par le lien de consultation du
 			// cahier — et seulement si la fiche y est CITÉE, ce que la base vérifie.
@@ -237,7 +314,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			// La page vit dans le groupe (public) : elle est donc atteignable par
 			// tous les rôles, la RLS décidant du contenu.
 			teacher: (id) => resolve('/(public)/python-exercises/[id]', { id }),
-			student: (id) => resolve('/(public)/python-exercises/[id]', { id }),
+			// Carte d'un travail à faire : référence inerte tant que l'exercice n'est pas ouvert
+			student: (id, { pythonLinks }) =>
+				pythonLinks && id.toLowerCase() in pythonLinks
+					? pythonLinks[id.toLowerCase()]
+					: resolve('/(public)/python-exercises/[id]', { id }),
 			admin: (id) => resolve('/(public)/python-exercises/[id]', { id }),
 			public: (id) => resolve('/(public)/python-exercises/[id]', { id })
 		}
@@ -258,10 +339,14 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		label: 'Construction',
 		icon: Compass,
 		routes: {
-			teacher: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			student: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			admin: (id) => resolve('/(protected)/constructions/[id]', { id }),
-			public: null
+			teacher: (id) => resolve('/(public)/constructions/[id]', { id }),
+			student: (id, { constructionLinks }) =>
+				constructionLinks && id.toLowerCase() in constructionLinks
+					? constructionLinks[id.toLowerCase()]
+					: resolve('/(public)/constructions/[id]', { id }),
+			admin: (id) => resolve('/(public)/constructions/[id]', { id }),
+			// Page ouverte à tous ; un brouillon y rend 404 (chantier constructions-publiques).
+			public: (id) => resolve('/(public)/constructions/[id]', { id })
 		}
 	},
 	worksheet_exercise: {
@@ -278,6 +363,22 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			student: (id) => resolve('/(protected)/dashboard/student/worksheets/exercice/[id]', { id }),
 			admin: null,
 			public: null
+		}
+	},
+	blockly_exercise: {
+		label: 'Exercice Blocs',
+		icon: Blocks,
+		routes: {
+			// La page vit dans le groupe (public) : la RLS décide (public, auteur, ou
+			// exercice donné à l'élève). Pour l'élève, la carte d'un travail à faire
+			// rend la référence inerte tant que l'exercice ne lui est pas ouvert.
+			teacher: (id) => blocklyExercisePath(id),
+			student: (id, { blocklyLinks }) =>
+				blocklyLinks && id.toLowerCase() in blocklyLinks
+					? blocklyLinks[id.toLowerCase()]
+					: blocklyExercisePath(id),
+			admin: (id) => blocklyExercisePath(id),
+			public: (id) => blocklyExercisePath(id)
 		}
 	},
 	document: {

@@ -21,9 +21,6 @@ class TestExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
 	}
-	isPersistentContext(): boolean {
-		return false;
-	}
 	protected onExecutionComplete(_duration: number): void {
 		// rien
 	}

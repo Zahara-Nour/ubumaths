@@ -1,0 +1,25 @@
+{
+	"title": "Une tangente horizontale et deux réels a et b à trouver",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"convexite"
+	],
+	"points": [
+		"1SPE-270",
+		"TSPE-413",
+		"TSPE-581",
+		"TSPE-580",
+		"TSPE-416",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": "21-MATJ1AN1",
+	"notes": [
+		"Exercice B, au choix du candidat.",
+		"Point A écrit A(1 ; 4), l'officiel écrit A(1, 4)."
+	]
+}

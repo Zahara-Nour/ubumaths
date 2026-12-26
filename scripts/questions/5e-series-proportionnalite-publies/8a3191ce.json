@@ -1,0 +1,79 @@
+{
+	"id": "8a3191ce-0c5a-488e-ad3f-d59d97cd6245",
+	"title": "Déterminer le coefficient de proportionnalité",
+	"description": "Valeur entière",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "Quel est le coefficient de proportionnalité de ce tableau, pour passer de la première ligne à la deuxième ?\n\n$$\\begin{array}{c|c}           {{a}}        &   {{b}} \\\\           {{eval:a*c}}  &  {{eval:b*c}}         \\end{array}$$\n\nLe coefficient de proportionnalité est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!m(a),d(a)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de proportionnalité du tableau  $\\begin{array}{c|c}               {{a}}        &   {{b}} \\\\               {{eval:a*c}}  &  {{eval:b*c}}           \\end{array}$ est {{solution:html}} car ${{eval:a*c}} \\div {{a}} = {{eval:b*c}} \\div {{b}} = {{solution:0}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Coefficient entier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Inverse (a÷ac)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "Rapport des colonnes b/a",
+			"variationIndex": 0
+		}
+	]
+}

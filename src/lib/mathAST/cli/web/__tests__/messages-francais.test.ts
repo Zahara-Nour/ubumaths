@@ -36,7 +36,8 @@ describe('les erreurs de lecture courantes, en français', () => {
 		['\\lim_{x} x', /\\to/],
 		['log_(2)', /indice/],
 		['\\begin{foo}', /Environnement inconnu : foo/],
-		["f'(2)", /f'/],
+		// Sans contexte, le contexte vide : la phrase de l'Atelier (PR C9b)
+		["f'(2)", /« f » n'existe pas : sa dérivée non plus/],
 		['2|x', /Valeur absolue non fermée/],
 		['| 2 + 3', /Valeur absolue non fermée/],
 		// V44 : restaient en anglais (2026-10-13)
@@ -101,7 +102,7 @@ describe('la traduction ne touche que le message', () => {
 
 	it.each([
 		['.mode zz', /exact/],
-		['.taylor sin(x)', /Forme attendue/],
+		['.taylor sin(x)', /Il manque l'ordre/],
 		['.def-deriv f 2x', /Commande inconnue/]
 	])('%s : la consigne reste, en français', (input, expected) => {
 		const line = run(input);
@@ -176,12 +177,16 @@ describe('les refus de .integrate, en français', () => {
 // V46 (2026-10-13) : une expression bien lue mais que `.variations` ne sait pas dériver
 // répondait « Écriture non reconnue », qui fait croire à une faute de saisie
 describe('.variations refuse sans accuser la saisie', () => {
-	it.each(['.variations \\frac{1}{|x|-2}', '.variations |x^2-1|'])('%s', (input) => {
+	// |u| s'étudie depuis V194 (2026-12-25), sauf une pente infinie (√|x| en 0)
+	// ou une infinité de coupures (|sin x|)
+	it.each(['.variations \\sqrt{|x|}', '.variations |\\sin(x)|'])('%s', (input) => {
 		const line = run(input);
 
 		expect(line.success).toBe(false);
-		expect(line.error?.message).toBe(
-			'Je ne sais pas encore dériver cette fonction : son sens de variation n’est pas étudié'
+		// PR C10b-2 (Q-C10b2-2 (a)) : le refus demande un intervalle, où la
+		// méthode approchée trouve les extremums
+		expect(line.error?.message).toMatch(
+			/^Je ne sais pas étudier le signe de la dérivée : donne un intervalle pour des extremums approchés, comme \.variations .+ dans \]-10 ; 10\[\.$/
 		);
 		expect(`${line.output}\n${line.error?.message ?? ''}`).not.toMatch(/non reconnue/);
 	});

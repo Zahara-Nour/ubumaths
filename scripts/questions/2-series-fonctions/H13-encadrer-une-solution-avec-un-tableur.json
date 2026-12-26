@@ -1,0 +1,253 @@
+{
+	"id": "9f46a440-a75d-42b0-9efb-da2114bd64a5",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-452"
+	},
+	"title": "Encadrer la solution de f(x) = g(x) avec un tableau de valeurs",
+	"description": "Tableau de valeurs du tableur (pas 0,1) : encadrer à 0,1 près la solution de f(x) = g(x), par le changement de signe de f(x) − g(x)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère les fonctions $f(x)=x^2$ et $g(x)=x+{{if:m==0|1|{{if:m==1|3|{{if:m==2|4|{{if:m==3|5|7}}}}}}}}$, définies sur $[0\\,;+\\infty[$. L'équation $f(x)=g(x)$ y a une seule solution, notée $\\alpha$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ | $g(x)$ |\n|---|---|---|\n| ${{if:m==0|1{,}4|{{if:m==1|2{,}1|{{if:m==2|2{,}3|{{if:m==3|2{,}5|2{,}9}}}}}}}}$ | ${{if:m==0|1{,}96|{{if:m==1|4{,}41|{{if:m==2|5{,}29|{{if:m==3|6{,}25|8{,}41}}}}}}}}$ | ${{if:m==0|2{,}4|{{if:m==1|5{,}1|{{if:m==2|6{,}3|{{if:m==3|7{,}5|9{,}9}}}}}}}}$ |\n| ${{if:m==0|1{,}5|{{if:m==1|2{,}2|{{if:m==2|2{,}4|{{if:m==3|2{,}6|3}}}}}}}}$ | ${{if:m==0|2{,}25|{{if:m==1|4{,}84|{{if:m==2|5{,}76|{{if:m==3|6{,}76|9}}}}}}}}$ | ${{if:m==0|2{,}5|{{if:m==1|5{,}2|{{if:m==2|6{,}4|{{if:m==3|7{,}6|10}}}}}}}}$ |\n| ${{if:m==0|1{,}6|{{if:m==1|2{,}3|{{if:m==2|2{,}5|{{if:m==3|2{,}7|3{,}1}}}}}}}}$ | ${{if:m==0|2{,}56|{{if:m==1|5{,}29|{{if:m==2|6{,}25|{{if:m==3|7{,}29|9{,}61}}}}}}}}$ | ${{if:m==0|2{,}6|{{if:m==1|5{,}3|{{if:m==2|6{,}5|{{if:m==3|7{,}7|10{,}1}}}}}}}}$ |\n| ${{if:m==0|1{,}7|{{if:m==1|2{,}4|{{if:m==2|2{,}6|{{if:m==3|2{,}8|3{,}2}}}}}}}}$ | ${{if:m==0|2{,}89|{{if:m==1|5{,}76|{{if:m==2|6{,}76|{{if:m==3|7{,}84|10{,}24}}}}}}}}$ | ${{if:m==0|2{,}7|{{if:m==1|5{,}4|{{if:m==2|6{,}6|{{if:m==3|7{,}8|10{,}2}}}}}}}}$ |\n| ${{if:m==0|1{,}8|{{if:m==1|2{,}5|{{if:m==2|2{,}7|{{if:m==3|2{,}9|3{,}3}}}}}}}}$ | ${{if:m==0|3{,}24|{{if:m==1|6{,}25|{{if:m==2|7{,}29|{{if:m==3|8{,}41|10{,}89}}}}}}}}$ | ${{if:m==0|2{,}8|{{if:m==1|5{,}5|{{if:m==2|6{,}7|{{if:m==3|7{,}9|10{,}3}}}}}}}}$ |\n| ${{if:m==0|1{,}9|{{if:m==1|2{,}6|{{if:m==2|2{,}8|{{if:m==3|3|3{,}4}}}}}}}}$ | ${{if:m==0|3{,}61|{{if:m==1|6{,}76|{{if:m==2|7{,}84|{{if:m==3|9|11{,}56}}}}}}}}$ | ${{if:m==0|2{,}9|{{if:m==1|5{,}6|{{if:m==2|6{,}8|{{if:m==3|8|10{,}4}}}}}}}}$ |\n\nEncadre $\\alpha$ à $0{,}1$ près.\n\n$$?<\\alpha<?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|1.6|{{if:m==1|2.3|{{if:m==2|2.5|{{if:m==3|2.7|3.1}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|2.56|{{if:m==1|5.29|{{if:m==2|6.25|{{if:m==3|7.29|9.61}}}}}}}}",
+							"message": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x.",
+							"label": "Valeur de f(x)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==0|1.7|{{if:m==1|2.4|{{if:m==2|2.6|{{if:m==3|2.8|3.2}}}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche où $f(x)-g(x)$ **change de signe** : entre deux lignes, $f(x)$ passe d'un côté à l'autre de $g(x)$.",
+					"C'est entre $x={{if:m==0|1{,}6|{{if:m==1|2{,}3|{{if:m==2|2{,}5|{{if:m==3|2{,}7|3{,}1}}}}}}}}$ et $x={{if:m==0|1{,}7|{{if:m==1|2{,}4|{{if:m==2|2{,}6|{{if:m==3|2{,}8|3{,}2}}}}}}}}$ : $\\textcolor{{{color:primary.0}}}{ {{if:m==0|1{,}6|{{if:m==1|2{,}3|{{if:m==2|2{,}5|{{if:m==3|2{,}7|3{,}1}}}}}}}}<\\alpha<{{if:m==0|1{,}7|{{if:m==1|2{,}4|{{if:m==2|2{,}6|{{if:m==3|2{,}8|3{,}2}}}}}}}} }$."
+				]
+			},
+			"hint": "Compare $f(x)$ et $g(x)$ ligne par ligne : entre quelles lignes l'ordre change-t-il ?"
+		},
+		{
+			"statement": "On considère les fonctions $f(x)=\\dfrac{ {{if:m==0|2|{{if:m==1|3|{{if:m==2|5|{{if:m==3|6|7}}}}}}}} }{x}$ et $g(x)=x$, définies sur $]0\\,;+\\infty[$. L'équation $f(x)=g(x)$ y a une seule solution, notée $\\alpha$.\n\nUn tableur donne ce tableau de valeurs (valeurs arrondies au centième) :\n\n| $x$ | $f(x)$ | $g(x)$ |\n|---|---|---|\n| ${{if:m==0|1{,}2|{{if:m==1|1{,}5|{{if:m==2|2|{{if:m==3|2{,}2|2{,}4}}}}}}}}$ | ${{if:m==0|1{,}67|{{if:m==1|2|{{if:m==2|2{,}5|{{if:m==3|2{,}73|2{,}92}}}}}}}}$ | ${{if:m==0|1{,}2|{{if:m==1|1{,}5|{{if:m==2|2|{{if:m==3|2{,}2|2{,}4}}}}}}}}$ |\n| ${{if:m==0|1{,}3|{{if:m==1|1{,}6|{{if:m==2|2{,}1|{{if:m==3|2{,}3|2{,}5}}}}}}}}$ | ${{if:m==0|1{,}54|{{if:m==1|1{,}88|{{if:m==2|2{,}38|{{if:m==3|2{,}61|2{,}8}}}}}}}}$ | ${{if:m==0|1{,}3|{{if:m==1|1{,}6|{{if:m==2|2{,}1|{{if:m==3|2{,}3|2{,}5}}}}}}}}$ |\n| ${{if:m==0|1{,}4|{{if:m==1|1{,}7|{{if:m==2|2{,}2|{{if:m==3|2{,}4|2{,}6}}}}}}}}$ | ${{if:m==0|1{,}43|{{if:m==1|1{,}76|{{if:m==2|2{,}27|{{if:m==3|2{,}5|2{,}69}}}}}}}}$ | ${{if:m==0|1{,}4|{{if:m==1|1{,}7|{{if:m==2|2{,}2|{{if:m==3|2{,}4|2{,}6}}}}}}}}$ |\n| ${{if:m==0|1{,}5|{{if:m==1|1{,}8|{{if:m==2|2{,}3|{{if:m==3|2{,}5|2{,}7}}}}}}}}$ | ${{if:m==0|1{,}33|{{if:m==1|1{,}67|{{if:m==2|2{,}17|{{if:m==3|2{,}4|2{,}59}}}}}}}}$ | ${{if:m==0|1{,}5|{{if:m==1|1{,}8|{{if:m==2|2{,}3|{{if:m==3|2{,}5|2{,}7}}}}}}}}$ |\n| ${{if:m==0|1{,}6|{{if:m==1|1{,}9|{{if:m==2|2{,}4|{{if:m==3|2{,}6|2{,}8}}}}}}}}$ | ${{if:m==0|1{,}25|{{if:m==1|1{,}58|{{if:m==2|2{,}08|{{if:m==3|2{,}31|2{,}5}}}}}}}}$ | ${{if:m==0|1{,}6|{{if:m==1|1{,}9|{{if:m==2|2{,}4|{{if:m==3|2{,}6|2{,}8}}}}}}}}$ |\n| ${{if:m==0|1{,}7|{{if:m==1|2|{{if:m==2|2{,}5|{{if:m==3|2{,}7|2{,}9}}}}}}}}$ | ${{if:m==0|1{,}18|{{if:m==1|1{,}5|{{if:m==2|2|{{if:m==3|2{,}22|2{,}41}}}}}}}}$ | ${{if:m==0|1{,}7|{{if:m==1|2|{{if:m==2|2{,}5|{{if:m==3|2{,}7|2{,}9}}}}}}}}$ |\n\nEncadre $\\alpha$ à $0{,}1$ près.\n\n$$?<\\alpha<?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|1.4|{{if:m==1|1.7|{{if:m==2|2.2|{{if:m==3|2.4|2.6}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|1.43|{{if:m==1|1.76|{{if:m==2|2.27|{{if:m==3|2.5|2.69}}}}}}}}",
+							"message": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x.",
+							"label": "Valeur de f(x)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==0|1.5|{{if:m==1|1.8|{{if:m==2|2.3|{{if:m==3|2.5|2.7}}}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche où $f(x)-g(x)$ **change de signe** : entre deux lignes, $f(x)$ passe d'un côté à l'autre de $g(x)$.",
+					"C'est entre $x={{if:m==0|1{,}4|{{if:m==1|1{,}7|{{if:m==2|2{,}2|{{if:m==3|2{,}4|2{,}6}}}}}}}}$ et $x={{if:m==0|1{,}5|{{if:m==1|1{,}8|{{if:m==2|2{,}3|{{if:m==3|2{,}5|2{,}7}}}}}}}}$ : $\\textcolor{{{color:primary.0}}}{ {{if:m==0|1{,}4|{{if:m==1|1{,}7|{{if:m==2|2{,}2|{{if:m==3|2{,}4|2{,}6}}}}}}}}<\\alpha<{{if:m==0|1{,}5|{{if:m==1|1{,}8|{{if:m==2|2{,}3|{{if:m==3|2{,}5|2{,}7}}}}}}}} }$."
+				]
+			},
+			"hint": "Compare $f(x)$ et $g(x)$ ligne par ligne : entre quelles lignes l'ordre change-t-il ?"
+		},
+		{
+			"statement": "On considère les fonctions $f(x)=x^3$ et $g(x)={{if:m==0|3|{{if:m==1|4|{{if:m==2|5|{{if:m==3|7|9}}}}}}}}-x$, définies sur $\\mathbb{R}$. L'équation $f(x)=g(x)$ y a une seule solution, notée $\\alpha$.\n\nUn tableur donne ce tableau de valeurs :\n\n| $x$ | $f(x)$ | $g(x)$ |\n|---|---|---|\n| ${{if:m==0|1|{{if:m==1|1{,}1|{{if:m==2|1{,}3|{{if:m==3|1{,}5|1{,}7}}}}}}}}$ | ${{if:m==0|1|{{if:m==1|1{,}331|{{if:m==2|2{,}197|{{if:m==3|3{,}375|4{,}913}}}}}}}}$ | ${{if:m==0|2|{{if:m==1|2{,}9|{{if:m==2|3{,}7|{{if:m==3|5{,}5|7{,}3}}}}}}}}$ |\n| ${{if:m==0|1{,}1|{{if:m==1|1{,}2|{{if:m==2|1{,}4|{{if:m==3|1{,}6|1{,}8}}}}}}}}$ | ${{if:m==0|1{,}331|{{if:m==1|1{,}728|{{if:m==2|2{,}744|{{if:m==3|4{,}096|5{,}832}}}}}}}}$ | ${{if:m==0|1{,}9|{{if:m==1|2{,}8|{{if:m==2|3{,}6|{{if:m==3|5{,}4|7{,}2}}}}}}}}$ |\n| ${{if:m==0|1{,}2|{{if:m==1|1{,}3|{{if:m==2|1{,}5|{{if:m==3|1{,}7|1{,}9}}}}}}}}$ | ${{if:m==0|1{,}728|{{if:m==1|2{,}197|{{if:m==2|3{,}375|{{if:m==3|4{,}913|6{,}859}}}}}}}}$ | ${{if:m==0|1{,}8|{{if:m==1|2{,}7|{{if:m==2|3{,}5|{{if:m==3|5{,}3|7{,}1}}}}}}}}$ |\n| ${{if:m==0|1{,}3|{{if:m==1|1{,}4|{{if:m==2|1{,}6|{{if:m==3|1{,}8|2}}}}}}}}$ | ${{if:m==0|2{,}197|{{if:m==1|2{,}744|{{if:m==2|4{,}096|{{if:m==3|5{,}832|8}}}}}}}}$ | ${{if:m==0|1{,}7|{{if:m==1|2{,}6|{{if:m==2|3{,}4|{{if:m==3|5{,}2|7}}}}}}}}$ |\n| ${{if:m==0|1{,}4|{{if:m==1|1{,}5|{{if:m==2|1{,}7|{{if:m==3|1{,}9|2{,}1}}}}}}}}$ | ${{if:m==0|2{,}744|{{if:m==1|3{,}375|{{if:m==2|4{,}913|{{if:m==3|6{,}859|9{,}261}}}}}}}}$ | ${{if:m==0|1{,}6|{{if:m==1|2{,}5|{{if:m==2|3{,}3|{{if:m==3|5{,}1|6{,}9}}}}}}}}$ |\n| ${{if:m==0|1{,}5|{{if:m==1|1{,}6|{{if:m==2|1{,}8|{{if:m==3|2|2{,}2}}}}}}}}$ | ${{if:m==0|3{,}375|{{if:m==1|4{,}096|{{if:m==2|5{,}832|{{if:m==3|8|10{,}648}}}}}}}}$ | ${{if:m==0|1{,}5|{{if:m==1|2{,}4|{{if:m==2|3{,}2|{{if:m==3|5|6{,}8}}}}}}}}$ |\n\nEncadre $\\alpha$ à $0{,}1$ près.\n\n$$?<\\alpha<?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|1.2|{{if:m==1|1.3|{{if:m==2|1.5|{{if:m==3|1.7|1.9}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|1.728|{{if:m==1|2.197|{{if:m==2|3.375|{{if:m==3|4.913|6.859}}}}}}}}",
+							"message": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x.",
+							"label": "Valeur de f(x)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==0|1.3|{{if:m==1|1.4|{{if:m==2|1.6|{{if:m==3|1.8|2}}}}}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche où $f(x)-g(x)$ **change de signe** : entre deux lignes, $f(x)$ passe d'un côté à l'autre de $g(x)$.",
+					"C'est entre $x={{if:m==0|1{,}2|{{if:m==1|1{,}3|{{if:m==2|1{,}5|{{if:m==3|1{,}7|1{,}9}}}}}}}}$ et $x={{if:m==0|1{,}3|{{if:m==1|1{,}4|{{if:m==2|1{,}6|{{if:m==3|1{,}8|2}}}}}}}}$ : $\\textcolor{{{color:primary.0}}}{ {{if:m==0|1{,}2|{{if:m==1|1{,}3|{{if:m==2|1{,}5|{{if:m==3|1{,}7|1{,}9}}}}}}}}<\\alpha<{{if:m==0|1{,}3|{{if:m==1|1{,}4|{{if:m==2|1{,}6|{{if:m==3|1{,}8|2}}}}}}}} }$."
+				]
+			},
+			"hint": "Compare $f(x)$ et $g(x)$ ligne par ligne : entre quelles lignes l'ordre change-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : c = 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.6", "1.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : c = 5, virgule",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2,7", "2,8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur de f(x)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["2.56", "1.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x."
+			}
+		},
+		{
+			"description": "Erreur : encadrement décalé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.7", "1.8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : c = 2",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.4", "1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : c = 6, virgule",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2,4", "2,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur de f(x)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.43", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x."
+			}
+		},
+		{
+			"description": "Erreur : encadrement décalé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.5", "1.6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v2 : c = 3",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.2", "1.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : c = 7, virgule",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1,7", "1,8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur de f(x)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.728", "1.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de f(x), pas de x : la solution se lit dans la colonne des x."
+			}
+		},
+		{
+			"description": "Erreur : encadrement décalé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["1.3", "1.4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

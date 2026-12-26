@@ -10,6 +10,7 @@
  *   montre le champ au démontage est rangé, même si la valeur liée a du retard.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
@@ -115,7 +116,7 @@ describe('carte de fonction — éléments indisponibles du menu', () => {
 		menuItem(menu, 'Tangente').click();
 		await new Promise((resolve) => setTimeout(resolve, 100));
 		const f = atelier.get('f');
-		expect(f && isFunction(f) ? f.display?.tangentAt : undefined).toBeUndefined();
+		expect(f && isFunction(f) ? pouchOf(f).display?.tangentAt : undefined).toBeUndefined();
 	});
 });
 
@@ -179,14 +180,14 @@ describe('carte de fonction — point de couleur au clavier', () => {
 		}
 
 		const f = atelier.get('f');
-		const before = f && isFunction(f) ? f.display?.color : undefined;
+		const before = f && isFunction(f) ? pouchOf(f).display?.color : undefined;
 		const checked = colors.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')!;
 		checked.focus();
 		await userEvent.keyboard('{ArrowRight}');
 
 		await vi.waitFor(() => {
 			const now = atelier.get('f');
-			expect(now && isFunction(now) ? now.display?.color : undefined).not.toBe(before);
+			expect(now && isFunction(now) ? pouchOf(now).display?.color : undefined).not.toBe(before);
 		});
 		expect(document.activeElement).not.toBe(checked);
 		expect((document.activeElement as HTMLElement).getAttribute('role')).toBe('radio');

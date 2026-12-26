@@ -86,4 +86,23 @@ describe('describeError', () => {
 		expect(describeError(404, 'page introuvable !').title).toBe('Page introuvable');
 		expect(describeError(404, '   ').title).toBe('Page introuvable');
 	});
+
+	it('coupure réseau : « Connexion perdue », sans code ni détail, avec Réessayer', () => {
+		expect(describeError(500, 'Connexion perdue', true)).toMatchObject({
+			title: 'Connexion perdue',
+			connexionPerdue: true,
+			explanation: expect.stringContaining('peut-être pas abouti'),
+			technicalDetail: null,
+			offerRetry: true,
+			offerLogin: false
+		});
+	});
+
+	it('une vraie erreur 500 reste « Le serveur a trébuché »', () => {
+		expect(describeError(500, 'Internal Error')).toMatchObject({
+			title: 'Le serveur a trébuché',
+			connexionPerdue: false,
+			explanation: null
+		});
+	});
 });

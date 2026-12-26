@@ -53,11 +53,60 @@ it('un document avec des blocs ```associer compile en PDF', async () => {
 				'- b -> 2',
 				'- -> 3',
 				'- -> 4',
-				'```'
+				'```',
+				'',
+				// Outil 27 : des horloges dans les éléments, ramenées à 4,5 cm (mesure + réduction)
+				'````associer',
+				'- ```horloge',
+				'  heure: 9 h 30',
+				'  ```',
+				'  -> 9 h 30',
+				'- ```horloge',
+				'  heure: 3 h 15',
+				'  ```',
+				'  -> 3 h 15',
+				'- -> 6 h 45',
+				'````',
+				'',
+				// Les autres blocs dessinés sans paquet @preview : chacun compile une fois réduit
+				'````associer',
+				'- ```collection',
+				'  dizaines: 2',
+				'  unités: 6',
+				'  ```',
+				'  -> 26',
+				'- ```partage',
+				'  forme: bande 8',
+				'  gris: 3',
+				'  ```',
+				'  -> 3/8',
+				'- ```monnaie',
+				'  billets: 10',
+				'  pièces: 2',
+				'  ```',
+				'  -> 12 €',
+				'- ```cubes',
+				'  hauteurs: 2 1 1 / 1 0 1',
+				'  ```',
+				'  -> 6 cubes',
+				'- ```solide',
+				'  forme: pave 4 2 3',
+				'  ```',
+				'  -> pavé',
+				'- ```schema-barres',
+				'  Or : 50 (4) ; 70 (2)',
+				'  total : 320 €',
+				'  ```',
+				'  -> schéma',
+				'- -> autre',
+				'````'
 			].join('\n')
 		)
 	);
 	expect(source).toContain('2.5cm');
+	expect(source).toContain('measure(body)');
+	// Chaque bloc dessiné, aucun cadre « … indisponible(s) » à la place
+	expect(source).not.toMatch(/indisponible/i);
 	// Police des formules, posée par le gabarit des fiches (`correction-fonts.ts`)
 	const pdf = await $typst.pdf({
 		mainContent: `#show math.equation: set text(font: "Chiphre Math")\n${source}`

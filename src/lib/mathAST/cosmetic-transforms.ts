@@ -52,16 +52,23 @@ import {
 	flattenSumShallow,
 	flattenProductShallow,
 	unflattenSum,
-	unflattenProduct
+	unflattenProduct,
+	type Sign,
+	type SignedTerm
 } from './flatten';
 import { parseLatexSafe, type CapitalPairs, type GenericFunctionConfig } from './parser';
 import { separateSpacedCapitals } from './parser/latex/point-names';
 import { canonicalSegment, figureNameRefusal } from './common/segment-names';
 import { bareDecimalCommaToPoint } from './decimal-comma';
 import { toLatex } from './latex-generator';
+import { comparisonReadBackwards } from './comparison-backwards';
 import { compareNodes } from './normal';
 import { digitsWouldTouch } from './superflu/transforms';
-import { SUPERFLU_AST_RULES, type SuperfluRuleId } from './superflu/rules';
+import {
+	SUPERFLU_AST_RULES,
+	withInheritedSuperfluSettings,
+	type SuperfluRuleId
+} from './superflu/rules';
 
 // =============================================================================
 // Re-exports from transforms.ts
@@ -99,7 +106,14 @@ const ZERO_DELIMITER = String.raw`(^|(?<!\\)[+\-*/=({]|(?<![\\{\d]),)`;
  * - Trailing decimal zeros: 1.0 → 1, 1.20 → 1.2
  */
 export function removeZeros(latex: string): string {
-	// Strip LaTeX thin spaces for analysis, we'll work on the raw string
+	return removeTrailingDecimalZeros(removeLeadingZeros(latex));
+}
+
+/**
+ * Zéros de tête seuls (01 → 1, 0\,565 → 565) : ceux qu'on retire même quand les
+ * zéros finaux disent quelque chose (arrondi demandé, centimes).
+ */
+export function removeLeadingZeros(latex: string): string {
 	let result = latex;
 
 	// Replace leading zeros in integer parts: 01 → 1, 007 → 7
@@ -114,6 +128,13 @@ export function removeZeros(latex: string): string {
 	// A zero at a position where leading zeros are valid (start or after operator),
 	// followed by \, and then digits, is a superfluous leading zero with grouping.
 	result = result.replace(new RegExp(`${ZERO_DELIMITER}0+(?:\\\\,\\s?)+(\\d)`, 'g'), '$1$2');
+
+	return result;
+}
+
+/** Zéros de fin d'une partie décimale (1,20 → 1,2 ; 1,0 → 1) */
+function removeTrailingDecimalZeros(latex: string): string {
+	let result = latex;
 
 	// Zéros de fin d'une partie décimale : 1.0 → 1, 1.20 → 1.2, 1{,}0 → 1, 1,20 → 1,2.
 	// La partie décimale est lue EN ENTIER, groupes à l'espace fine compris
@@ -461,11 +482,30 @@ export function isFinalNumberWriting(node: MathNode): boolean {
  * `20 %`, `12,5` pour `12,5 %`. Sert au message « N'oublie pas le symbole % ».
  */
 export function forgotPercentSign(answerLatex: string, expectedLatex: string): boolean {
+	return percentOfAnswerMatches(answerLatex, expectedLatex, 'percent');
+}
+
+/**
+ * Case qui accepte le pourcentage d'une proportion (`acceptPercent`) : la réponse est ce
+ * pourcentage, symbole oublié (`12,5` pour `\frac{1}{8}`). Même message que
+ * `forgotPercentSign` (accord de David du 2026-12-01). L'attendu n'est pas un pourcentage.
+ */
+export function forgotPercentSignOfProportion(answerLatex: string, expectedLatex: string): boolean {
+	return percentOfAnswerMatches(answerLatex, expectedLatex, 'proportion');
+}
+
+/** `answer %` vaut l'attendu, écrit en pourcentage (`percent`) ou non (`proportion`) */
+function percentOfAnswerMatches(
+	answerLatex: string,
+	expectedLatex: string,
+	expectedWriting: 'percent' | 'proportion'
+): boolean {
 	const answer = parseLatexSafe(normalizeDecimalComma(removeSpaces(answerLatex)));
 	const expected = parseLatexSafe(normalizeDecimalComma(removeSpaces(expectedLatex)));
 	if (!answer.ast || answer.errors.length > 0) return false;
 	if (!expected.ast || expected.errors.length > 0) return false;
-	if (!isPercentWriting(expected.ast) || !isFinalNumberWriting(answer.ast)) return false;
+	if (isPercentWriting(expected.ast) !== (expectedWriting === 'percent')) return false;
+	if (!isFinalNumberWriting(answer.ast)) return false;
 	return areEquivalent(percentage(answer.ast), expected.ast, { timeoutMs: 500 });
 }
 
@@ -511,6 +551,12 @@ export interface CheckFormOptions {
 	 * longueur ou produit). Absent : défaut du parseur (produit).
 	 */
 	capitalPairs?: CapitalPairs;
+	/**
+	 * Les zéros finaux de la partie décimale disent quelque chose (arrondi demandé,
+	 * centimes : cf. `questions/meaningful-zeros`) : `zeros` ne juge plus que les
+	 * zéros de tête. Lu par `cosmeticViolations` seulement. Absent : rien ne change.
+	 */
+	meaningfulTrailingZeros?: boolean;
 }
 
 /**
@@ -768,11 +814,24 @@ export function unifyComplexAlgebraicNotationAST(ast: MathNode): MathNode {
 	});
 }
 
-/** Facteur littéral d'un monôme : lettre, constante, ou puissance de l'une d'elles (`x^3`, `e^{2x}`) */
+/** Facteur littéral d'un monôme : lettre, constante, puissance de l'une d'elles (`x^3`, `e^{2x}`), racine d'un nombre */
 function isLiteralFactor(node: MathNode): boolean {
 	const letter = (n: MathNode): boolean =>
 		n.type === 'variable' || n.type === 'greek' || n.type === 'constant';
-	return letter(node) || (node.type === 'superscript' && letter(node.base));
+	return letter(node) || (node.type === 'superscript' && letter(node.base)) || isNumberRoot(node);
+}
+
+/**
+ * Racine carrée d'un nombre (`\\sqrt{2}`) : elle se range comme une lettre, `\\frac{-3\\sqrt{2}}{2}`
+ * s'écrit `-\\frac{3\\sqrt{2}}{2}` sans remarque, comme `\\frac{-2x}{3}` (outil n° 95)
+ */
+function isNumberRoot(node: MathNode): boolean {
+	return (
+		node.type === 'function' &&
+		node.name === 'sqrt' &&
+		node.args.length === 1 &&
+		isNumber(node.args[0])
+	);
 }
 
 /** Partie littérale d'un monôme : produit IMPLICITE de facteurs littéraux (`x`, `x^2y`) */
@@ -1099,6 +1158,60 @@ function unifyNegativeExponentialNotationAST(ast: MathNode): MathNode {
 	});
 }
 
+/**
+ * Terme d'une somme qui porte son signe moins dans un coefficient (`(−3)·x`,
+ * `−3`) : le moins passe au signe du terme, pour que `−3x + 2` et `2 − 3x`
+ * se lisent pareil.
+ */
+function liftTermSign(signed: SignedTerm): SignedTerm {
+	const { term, sign } = signed;
+	const flipped: Sign = sign === '+' ? '-' : '+';
+	if (term.type === 'multiplication' && isOpposite(term.left)) {
+		return { sign: flipped, term: { ...term, left: term.left.operand } };
+	}
+	if (isOpposite(term)) return { sign: flipped, term: term.operand };
+	return signed;
+}
+
+/**
+ * Somme écrite premier terme positif (après le tri des termes) : `3 − x` →
+ * `x − 3`. Ce qui n'est pas une somme reste tel quel.
+ */
+function sumWithPositiveLead(node: MathNode): MathNode {
+	if (node.type !== 'addition' && node.type !== 'subtraction') return node;
+	const terms = flattenSumShallow(node).map(liftTermSign);
+	if (terms.length < 2 || terms[0].sign === '+') return node;
+	const flipped = terms.map((t): SignedTerm => ({
+		sign: t.sign === '+' ? '-' : '+',
+		term: t.term
+	}));
+	const rebuilt = unflattenSum(flipped);
+	return rebuilt === null ? node : sortTermsAndFactorsAST(rebuilt);
+}
+
+/**
+ * |u| et |−u| sont la même écriture (outil n° 79) : `|3 − x|` pour `|x − 3|`
+ * n'est pas une faute de forme. Une somme entre les barres est écrite avec son
+ * premier terme positif : `|3 − x|` → `|x − 3|`. Une fraction entre les barres
+ * l'est au numérateur et au dénominateur, chacun pour soi (|a/b| = |−a/b| =
+ * |a/−b|) : `|(3 − x)/(1 − x)|` → `|(x − 3)/(x − 1)|`.
+ */
+function unifyAbsoluteOppositeAST(ast: MathNode): MathNode {
+	return mapNode(ast, (node) => {
+		if (node.type !== 'function' || node.name !== 'abs' || node.args.length !== 1) return node;
+		const [arg] = node.args;
+		const oriented =
+			arg.type === 'division'
+				? {
+						...arg,
+						numerator: sumWithPositiveLead(arg.numerator),
+						denominator: sumWithPositiveLead(arg.denominator)
+					}
+				: sumWithPositiveLead(arg);
+		return oriented === arg ? node : { ...node, args: [oriented] };
+	});
+}
+
 function buildASTPipeline(options: CheckFormOptions = {}): TransformerStep[] {
 	return [
 		{ transform: unifySegmentNotationAST, constraintId: null }, // notation, pas forme
@@ -1115,7 +1228,8 @@ function buildASTPipeline(options: CheckFormOptions = {}): TransformerStep[] {
 		})),
 		{ transform: unifyLogPowerNotationAST, constraintId: null }, // notation, pas forme
 		{ transform: unifyNegativeExponentialNotationAST, constraintId: null }, // notation, pas forme
-		{ transform: sortTermsAndFactorsAST, constraintId: null } // normalisation only
+		{ transform: sortTermsAndFactorsAST, constraintId: null }, // normalisation only
+		{ transform: unifyAbsoluteOppositeAST, constraintId: null } // |3 − x| = |x − 3|, pas une forme
 	];
 }
 
@@ -1315,7 +1429,7 @@ export function isQuantityValueLatex(latex: string): boolean {
  * unreduced fractions or superfluous brackets.
  *
  * @param answerLatex - Student's answer in LaTeX
- * @param constraints - Constraint configuration (id → 'strict' | 'warn' | 'off')
+ * @param templateConstraints - Constraint configuration (id → 'strict' | 'warn' | 'off'), réglages hérités complétés (`inheritsFrom`)
  * @param options - Pipeline options (e.g. allowFirstNegative)
  * @returns List of detected violations. Empty array if the answer cannot be
  *          parsed (we don't surface a "bad_form" here — parse failures are the
@@ -1323,15 +1437,20 @@ export function isQuantityValueLatex(latex: string): boolean {
  */
 export function cosmeticViolations(
 	answerLatex: string,
-	constraints: Record<string, ConstraintSeverity>,
+	templateConstraints: Record<string, ConstraintSeverity>,
 	options: CheckFormOptions = {}
 ): Array<{ id: string; severity: 'strict' | 'warn' }> {
+	const constraints = withInheritedSuperfluSettings(templateConstraints);
 	const violations: Array<{ id: string; severity: 'strict' | 'warn' }> = [];
 
 	// === Phase string (pre-AST) ===
 
 	const answerNoZeros = removeZeros(answerLatex);
-	if (answerNoZeros !== answerLatex && (constraints['zeros'] ?? 'warn') !== 'off') {
+	// Zéros finaux utiles (arrondi, centimes) : seuls les zéros de tête sont superflus
+	const superfluousZerosRemoved = options.meaningfulTrailingZeros
+		? removeLeadingZeros(answerLatex)
+		: answerNoZeros;
+	if (superfluousZerosRemoved !== answerLatex && (constraints['zeros'] ?? 'warn') !== 'off') {
 		const severity = (constraints['zeros'] ?? 'warn') as 'strict' | 'warn';
 		violations.push({ id: 'zeros', severity });
 	}
@@ -1402,15 +1521,16 @@ function spacesThreshold(options: CheckFormOptions): number {
  *
  * @param answerLatex - Student's answer in LaTeX
  * @param expectedLatex - Expected answer in LaTeX
- * @param constraints - Constraint configuration (id → 'strict' | 'warn' | 'off')
+ * @param templateConstraints - Constraint configuration (id → 'strict' | 'warn' | 'off'), réglages hérités complétés (`inheritsFrom`)
  * @returns CheckFormResult with validity, status, and violations
  */
 export function checkForm(
 	answerLatex: string,
 	expectedLatex: string,
-	constraints: Record<string, ConstraintSeverity>,
+	templateConstraints: Record<string, ConstraintSeverity>,
 	options: CheckFormOptions = {}
 ): CheckFormResult {
+	const constraints = withInheritedSuperfluSettings(templateConstraints);
 	const violations: Array<{ id: string; severity: 'strict' | 'warn' }> = [];
 	const messages: string[] = [];
 
@@ -1509,12 +1629,89 @@ export function checkForm(
 	const answerFinal = toLatex(withCrossMultiplication(answerAST));
 	const expectedFinal = toLatex(withCrossMultiplication(expectedAST));
 
-	if (answerFinal !== expectedFinal) {
+	// Comparaison lue de droite à gauche (`3 ⩾ x > −2` pour `−2 < x ⩽ 3`, n° 81) :
+	// la même écriture une fois retournée
+	const backwards = comparisonReadBackwards(answerAST);
+	const backwardsFinal = backwards === null ? null : toLatex(withCrossMultiplication(backwards));
+
+	if (
+		answerFinal !== expectedFinal &&
+		backwardsFinal !== expectedFinal &&
+		!sameFactorsUpToSign(answerAST, expectedAST, options)
+	) {
 		return { valid: false, status: 'bad_form', violations, messages };
 	}
 
 	// Form OK — check constraint violations
 	return verdictOf(violations, messages);
+}
+
+/**
+ * Opposé d'un facteur écrit terme à terme : x − 3 → −x + 3, −x → x, 2 → −2. Il passe
+ * ensuite par la chaîne cosmétique : seul le signe change, jamais un calcul.
+ */
+function oppositeTermByTerm(factor: MathNode): MathNode {
+	if (factor.type === 'opposite') return factor.operand;
+	const terms = flattenSumShallow(factor);
+	if (terms.length < 2) return opposite(factor);
+	const flipped = terms.map(({ sign, term }) => ({
+		sign: (sign === '+' ? '-' : '+') as Sign,
+		term
+	}));
+	return unflattenSum(flipped) ?? opposite(factor);
+}
+
+/**
+ * Facteurs d'un produit, parenthèses et signes « − » de tête retirés : leurs écritures et le
+ * nombre de signes retirés. `null` si `node` n'est pas un produit d'au moins deux facteurs.
+ */
+function productFactors(node: MathNode): { factors: MathNode[]; flips: number } | null {
+	let flips = 0;
+	let current = withoutParentheses(node);
+	while (current.type === 'opposite') {
+		flips++;
+		current = withoutParentheses(current.operand);
+	}
+	const factors = flattenProductShallow(current).map(({ factor }) => withoutParentheses(factor));
+	return factors.length < 2 ? null : { factors, flips };
+}
+
+/**
+ * Deux produits de mêmes facteurs à un signe près, et de même signe d'ensemble :
+ * (3 − x)(−5x − 3) et −(3 − x)(5x + 3) ont la forme de (x − 3)(5x + 3) (V156, David,
+ * 2026-12-05). Chaque facteur de la réponse est comparé, écriture contre écriture, à un
+ * facteur attendu ou à son opposé écrit terme à terme : un facteur non réduit
+ * ((5x + 4 − 1)) ou non décomposé ((2x − 6) pour 2(x − 3)) reste une autre forme.
+ */
+function sameFactorsUpToSign(
+	answer: MathNode,
+	expected: MathNode,
+	options: CheckFormOptions
+): boolean {
+	const expectedProduct = productFactors(expected);
+	if (expectedProduct === null) return false;
+	const answerProduct = productFactors(answer);
+	if (answerProduct === null) return false;
+	if (answerProduct.factors.length !== expectedProduct.factors.length) return false;
+
+	const writing = (node: MathNode) =>
+		toLatex(withCrossMultiplication(applyFullASTPipeline(node, options)));
+	const candidates = expectedProduct.factors.map((factor) => ({
+		own: writing(factor),
+		opposed: writing(oppositeTermByTerm(factor)),
+		used: false
+	}));
+
+	let flips = answerProduct.flips + expectedProduct.flips;
+	for (const factor of answerProduct.factors) {
+		const written = writing(factor);
+		const same = candidates.find((c) => !c.used && c.own === written);
+		const match = same ?? candidates.find((c) => !c.used && c.opposed === written);
+		if (match === undefined) return false;
+		match.used = true;
+		if (same === undefined) flips++;
+	}
+	return flips % 2 === 0;
 }
 
 /** Verdict d'une forme conforme : les violations strictes refusent, les autres avertissent */

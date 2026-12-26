@@ -83,7 +83,7 @@ const CONFIG_FICHE = {
 	shuffle_within_sections: false
 };
 
-type Categorie = 'automatisme' | 'application';
+type Categorie = 'technique' | 'application';
 type FicheDef = {
 	cle: 'technique' | 'applications';
 	dossier: string;
@@ -99,7 +99,7 @@ const FICHES: FicheDef[] = [
 	{
 		cle: 'technique',
 		dossier: 'technique',
-		category: 'automatisme',
+		category: 'technique',
 		title: 'Fonctions affines : entraînement technique',
 		description:
 			'Rédiger les calculs et justifier les réponses sur une copie. Pour les lectures graphiques, expliquer ce que l’on lit.',
@@ -149,7 +149,7 @@ const planSchema = z.object({
 				section: z.string().min(1).max(40),
 				title: z.string().min(1).max(200),
 				en_title: z.string().min(1).max(200),
-				category: z.enum(['automatisme', 'application'])
+				category: z.enum(['technique', 'application'])
 			})
 		)
 		.min(1)

@@ -115,6 +115,31 @@ test('#2501 — .résoudre lit comme le registre : degrés gardés, paramètre, 
 	);
 });
 
+test('V127, V128, V129 — .résoudre en trigonométrie : angle connu, degrés, intervalle', async ({
+	page
+}) => {
+	await openAtelier(page);
+
+	// V128 : l'angle lui-même, sans arccos
+	const radians = await calc(page, '.résoudre cos(x) = cos(π/5)');
+	expect(normalizeLatex(radians.latex ?? '')).toBe(
+		normalizeLatex(
+			'S = \\left\\{ -\\dfrac{\\pi}{5} + 2k\\pi \\,;\\, \\dfrac{\\pi}{5} + 2k\\pi ,\\; k \\in \\mathbb{Z} \\right\\}'
+		)
+	);
+
+	// V127 : 2cos(20°) > 1, aucune solution
+	const none = await calc(page, '.résoudre cos(x) = 2cos(20°)');
+	expect(normalizeLatex(none.latex ?? '')).toBe(normalizeLatex('S = \\emptyset'));
+
+	// V129 : l'intervalle se lit en degrés
+	const interval = await calc(page, '.résoudre cos(x) = cos(20°) dans [0;360]');
+	expect(normalizeLatex(interval.latex ?? '')).toBe(
+		normalizeLatex('S = \\left\\{ 20{}^{\\circ} \\,;\\, 340{}^{\\circ} \\right\\}')
+	);
+	expect(interval.latex + interval.text).not.toMatch(/\\unit|rad|arccos/);
+});
+
 test('#2545 — chargement allégé : polices de maths, étapes à la demande, stats, loi, figure', async ({
 	page
 }) => {
@@ -163,7 +188,9 @@ test('#2545 — chargement allégé : polices de maths, étapes à la demande, s
 	const stats = await calc(page, '.stats 12 ; 15 ; 9');
 	expect(stats.refused).toBe(false);
 	await expect(stats.line.locator('.reponse')).toContainText('Moyenne = 12');
-	await expect(stats.line.locator('.reponse')).toContainText('Écart type ≈ 2,45');
+	await expect(stats.line.locator('.reponse')).toContainText(
+		'Écart type σ ≈ 2,45 (division par n)'
+	);
 	const law = await calc(page, '.binomiale X 10 0,3');
 	expect(law.refused).toBe(false);
 	await expect(law.line.locator('.reponse')).toContainText('X suit B(10 ; 0,3)');
@@ -210,8 +237,8 @@ test('#2553 — silhouette de l’atelier pendant le chargement, rien ne saute �
 	for (const tab of ['Graphe', 'Géométrie', 'Données']) {
 		await expect(outline.locator('.onglets').getByText(tab, { exact: true })).toBeVisible();
 	}
-	// Barre d'outils en blocs gris : 5 + 3, aucun bouton
-	await expect(outline.locator('.barre .bloc.outil')).toHaveCount(8);
+	// Barre d'outils en blocs gris : 5 + 4 (Plein écran, 9d9ff37e32), aucun bouton
+	await expect(outline.locator('.barre .bloc.outil')).toHaveCount(9);
 	// Rien n'est cliquable : ni bouton ni lien, et les parties visibles sont inertes
 	await expect(outline.locator('button, a, input')).toHaveCount(0);
 	for (const part of ['.panneau', '.barre', '.onglets']) {

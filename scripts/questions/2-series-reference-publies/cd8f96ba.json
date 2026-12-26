@@ -1,0 +1,684 @@
+{
+	"id": "cd8f96ba-2aab-4e4f-b0ff-de7dd4713b54",
+	"title": "Résoudre √x < k",
+	"description": "Inéquation √x < k par la croissance de la fonction racine carrée et x ⩾ 0 : k entier ou décimal, les quatre sens ; k < 0 (∅ ou [0 ; +∞[), k = 0 (pièges : x ⩾ 0 oublié, k au lieu de k², 0 exclu, crochets)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|[0;{{eval:(k)^2}}[|{{if:s==1|[0;{{eval:(k)^2}}]|{{if:s==2|]{{eval:(k)^2}};+\\infty[|[{{eval:(k)^2}};+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]{{eval:(k)^2}};+\\infty[|{{if:s==1|[{{eval:(k)^2}};+\\infty[|{{if:s==2|[0;{{eval:(k)^2}}]|]0;{{eval:(k)^2}}[}}}}}}",
+							"message": "{{if:s<2|Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus petites que ${{k}}$ sont prises avant ${{eval:(k)^2}}$.|Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que ${{k}}$ sont prises après ${{eval:(k)^2}}$.}}",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{if:s==0|[0;{{eval:(k)^2}}]|{{if:s==1|]0;{{eval:(k)^2}}[|{{if:s==2|[{{eval:(k)^2}};+\\infty[|]{{eval:(k)^2}};+\\infty[}}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : ${{eval:(k)^2}}$ n'est pas solution.|{{if:s==2|L'inégalité est stricte : ${{eval:(k)^2}}$ n'est pas solution.|L'inégalité est large : ${{eval:(k)^2}}$ est solution.}}}}",
+							"label": "Crochet"
+						},
+						{
+							"answer": "{{if:s>1|{{if:s==0|]{{eval:(k)^2}};+\\infty[|{{if:s==1|[{{eval:(k)^2}};+\\infty[|{{if:s==2|[0;{{eval:(k)^2}}]|]0;{{eval:(k)^2}}[}}}}}}|{{if:s==0|]-\\infty;{{eval:(k)^2}}[|]-\\infty;{{eval:(k)^2}}]}}}}",
+							"message": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les solutions commencent à $0$.",
+							"label": "x ⩾ 0 oublié"
+						},
+						{
+							"answer": "{{if:k==1|{{if:s==0|]{{eval:(k)^2}};+\\infty[|{{if:s==1|[{{eval:(k)^2}};+\\infty[|{{if:s==2|[0;{{eval:(k)^2}}]|]0;{{eval:(k)^2}}[}}}}}}|{{if:s==0|]0;{{k}}[|{{if:s==1|[0;{{k}}]|{{if:s==2|]{{k}};+\\infty[|[{{k}};+\\infty[}}}}}}}}",
+							"message": "Tu as pris ${{k}}$ pour borne : si $\\sqrt{x}={{k}}$, alors $x$ est le carré de ${{k}}$.",
+							"label": "k au lieu de k²"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$, définie sur $\\left[0\\,;+\\infty\\right[$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions sont **toutes positives ou nulles**.",
+					"La fonction racine carrée est **croissante** sur $\\left[0\\,;+\\infty\\right[$ : elle **conserve** le sens. Comme $\\sqrt{{{eval:(k)^2}}}={{k}}$, pour $x\\geqslant 0$ : $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}\\iff x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(k)^2}}$.",
+					"Sur le graphique : on garde les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} la droite $y={{k}}$ ; {{if:s==0|l'abscisse de $A$ est **exclue**|{{if:s==1|l'abscisse de $A$ est **comprise**|{{if:s==2|l'abscisse de $A$ est **exclue**|l'abscisse de $A$ est **comprise**}}}}}}.",
+					"```courbe\nx: -1 ; {{eval:(k)^2+3}}\ny: -1 ; {{eval:(k)+2}}\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0|h(x) = sqrt(x) sur [0 ; {{k}}^2[   vert|{{if:s==1|h(x) = sqrt(x) sur [0 ; {{k}}^2]   vert|{{if:s==2|h(x) = sqrt(x) sur ]{{k}}^2 ; 100]   vert|h(x) = sqrt(x) sur [{{k}}^2 ; 100]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur [0 ; {{k}}^2[   vert|{{if:s==1|t(x) = 0 sur [0 ; {{k}}^2]   vert|{{if:s==2|t(x) = 0 sur ]{{k}}^2 ; 100]   vert|t(x) = 0 sur [{{k}}^2 ; 100]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\npoints: A({{k}}^2 ; {{k}})\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left[0\\,;{{eval:(k)^2}}\\right[|{{if:s==1|\\left[0\\,;{{eval:(k)^2}}\\right]|{{if:s==2|\\left]{{eval:(k)^2}}\\,;+\\infty\\right[|\\left[{{eval:(k)^2}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|[0;{{eval:(n)^2/100;d}}[|{{if:s==1|[0;{{eval:(n)^2/100;d}}]|{{if:s==2|]{{eval:(n)^2/100;d}};+\\infty[|[{{eval:(n)^2/100;d}};+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]{{eval:(n)^2/100;d}};+\\infty[|{{if:s==1|[{{eval:(n)^2/100;d}};+\\infty[|{{if:s==2|[0;{{eval:(n)^2/100;d}}]|]0;{{eval:(n)^2/100;d}}[}}}}}}",
+							"message": "{{if:s<2|Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus petites que ${{eval:floor((n)/10)}}{,}{{eval:mod(n,10)}}$ sont prises avant ${{eval:floor((n)^2/100)}}{,}{{if:mod((n)^2,100)<10|0|}}{{eval:mod((n)^2,100)}}$.|Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que ${{eval:floor((n)/10)}}{,}{{eval:mod(n,10)}}$ sont prises après ${{eval:floor((n)^2/100)}}{,}{{if:mod((n)^2,100)<10|0|}}{{eval:mod((n)^2,100)}}$.}}",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{if:s==0|[0;{{eval:(n)^2/100;d}}]|{{if:s==1|]0;{{eval:(n)^2/100;d}}[|{{if:s==2|[{{eval:(n)^2/100;d}};+\\infty[|]{{eval:(n)^2/100;d}};+\\infty[}}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : ${{eval:floor((n)^2/100)}}{,}{{if:mod((n)^2,100)<10|0|}}{{eval:mod((n)^2,100)}}$ n'est pas solution.|{{if:s==2|L'inégalité est stricte : ${{eval:floor((n)^2/100)}}{,}{{if:mod((n)^2,100)<10|0|}}{{eval:mod((n)^2,100)}}$ n'est pas solution.|L'inégalité est large : ${{eval:floor((n)^2/100)}}{,}{{if:mod((n)^2,100)<10|0|}}{{eval:mod((n)^2,100)}}$ est solution.}}}}",
+							"label": "Crochet"
+						},
+						{
+							"answer": "{{if:s>1|{{if:s==0|]{{eval:(n)^2/100;d}};+\\infty[|{{if:s==1|[{{eval:(n)^2/100;d}};+\\infty[|{{if:s==2|[0;{{eval:(n)^2/100;d}}]|]0;{{eval:(n)^2/100;d}}[}}}}}}|{{if:s==0|]-\\infty;{{eval:(n)^2/100;d}}[|]-\\infty;{{eval:(n)^2/100;d}}]}}}}",
+							"message": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les solutions commencent à $0$.",
+							"label": "x ⩾ 0 oublié"
+						},
+						{
+							"answer": "{{if:s==0|]0;{{eval:(n)/10;d}}[|{{if:s==1|[0;{{eval:(n)/10;d}}]|{{if:s==2|]{{eval:(n)/10;d}};+\\infty[|[{{eval:(n)/10;d}};+\\infty[}}}}}}",
+							"message": "Tu as pris ${{eval:floor((n)/10)}}{,}{{eval:mod(n,10)}}$ pour borne : si $\\sqrt{x}={{eval:floor((n)/10)}}{,}{{eval:mod(n,10)}}$, alors $x$ est le carré de ${{eval:floor((n)/10)}}{,}{{eval:mod(n,10)}}$.",
+							"label": "k au lieu de k²"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$, définie sur $\\left[0\\,;+\\infty\\right[$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(n)/10;d}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..19!10"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions sont **toutes positives ou nulles**.",
+					"La fonction racine carrée est **croissante** sur $\\left[0\\,;+\\infty\\right[$ : elle **conserve** le sens. Comme $\\sqrt{{{eval:(n)^2/100;d}}}={{eval:(n)/10;d}}$, pour $x\\geqslant 0$ : $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(n)/10;d}}\\iff x{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{eval:(n)^2/100;d}}$.",
+					"Sur le graphique : on garde les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} la droite $y={{eval:(n)/10;d}}$ ; {{if:s==0|l'abscisse de $A$ est **exclue**|{{if:s==1|l'abscisse de $A$ est **comprise**|{{if:s==2|l'abscisse de $A$ est **exclue**|l'abscisse de $A$ est **comprise**}}}}}}.",
+					"```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 2.5\nf(x) = sqrt(x)   bleu   nom=C_f\ng(x) = {{n}}/10   rouge   pointillé\n{{if:s==0|h(x) = sqrt(x) sur [0 ; ({{n}}/10)^2[   vert|{{if:s==1|h(x) = sqrt(x) sur [0 ; ({{n}}/10)^2]   vert|{{if:s==2|h(x) = sqrt(x) sur ]({{n}}/10)^2 ; 100]   vert|h(x) = sqrt(x) sur [({{n}}/10)^2 ; 100]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur [0 ; ({{n}}/10)^2[   vert|{{if:s==1|t(x) = 0 sur [0 ; ({{n}}/10)^2]   vert|{{if:s==2|t(x) = 0 sur ]({{n}}/10)^2 ; 100]   vert|t(x) = 0 sur [({{n}}/10)^2 ; 100]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2| | }}}}}}\npoints: A(({{n}}/10)^2 ; {{n}}/10)\ntaille: moyenne\ndescription: Courbe de la fonction racine carrée, droite y = k en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left[0\\,;{{eval:(n)^2/100\\,;d}}\\right[|{{if:s==1|\\left[0\\,;{{eval:(n)^2/100\\,;d}}\\right]|{{if:s==2|\\left]{{eval:(n)^2/100\\,;d}}\\,;+\\infty\\right[|\\left[{{eval:(n)^2/100\\,;d}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|\\varnothing|{{if:s==1|\\varnothing|{{if:s==2|[0;+\\infty[|[0;+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s<2|[0;+\\infty[|\\varnothing}}",
+							"message": "{{if:s<2|Une racine carrée n'est jamais négative : elle ne peut pas être plus petite que ${{k}}$.|Tu as donné $\\varnothing$, mais une racine carrée est toujours positive ou nulle, donc plus grande que ${{k}}$ : tout $x\\geqslant 0$ est solution.}}",
+							"label": "∅ et [0 ; +∞[ échangés"
+						},
+						{
+							"answer": "{{if:s==0|]0;{{eval:(k)^2}}[|{{if:s==1|[0;{{eval:(k)^2}}]|{{if:s==2|]{{eval:(k)^2}};+\\infty[|[{{eval:(k)^2}};+\\infty[}}}}}}",
+							"message": "Tu as élevé ${{k}}$ au carré comme un nombre positif : une racine carrée n'est jamais négative, compare-la directement à ${{k}}$.",
+							"label": "k² comme si k > 0"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;{{k}}[|{{if:s==1|]-\\infty;{{k}}]|{{if:s==2|]{{k}};+\\infty[|[{{k}};+\\infty[}}}}}}",
+							"message": "Tu as comparé $x$ à ${{k}}$ au lieu de sa racine carrée : une racine carrée n'est jamais négative.",
+							"label": "x comparé à k"
+						},
+						{
+							"answer": "{{if:s<2|{{if:s<2|[0;+\\infty[|\\varnothing}}|\\mathbb{R}}}",
+							"message": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les réels négatifs ne sont pas solutions.",
+							"label": "ℝ (x ⩾ 0 oublié)"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$, définie sur $\\left[0\\,;+\\infty\\right[$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-9..-1"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions sont **toutes positives ou nulles**. Une racine carrée n'est **jamais négative** : pour tout $x\\geqslant 0$, $\\sqrt{x}\\geqslant 0>{{k}}$.",
+					"{{if:s==0|Aucun réel n'est solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==1|Aucun réel n'est solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==2|Tous les réels positifs ou nuls sont solutions, et seulement eux. $S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$.|Tous les réels positifs ou nuls sont solutions, et seulement eux. $S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$.}}}}}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|\\varnothing|{{if:s==1|\\{0\\}|{{if:s==2|]0;+\\infty[|[0;+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|\\{ 0 \\}|{{if:s==1|\\varnothing|{{if:s==2|[0;+\\infty[|]0;+\\infty[}}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : $\\sqrt{0}=0$ n'est pas strictement négatif. Aucun réel n'est solution.|{{if:s==1|$\\sqrt{0}=0$ et $0\\leqslant 0$ : $0$ est solution.|{{if:s==2|$\\sqrt{0}=0$ n'est pas strictement positif : $0$ n'est pas solution.|L'inégalité est large : $\\sqrt{0}=0$ et $0\\geqslant 0$ : $0$ est solution.}}}}}}",
+							"label": "0 mal placé"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;0[|{{if:s==1|]-\\infty;0]|{{if:s==2|\\mathbb{R}\\setminus\\{0\\}|\\mathbb{R}}}}}}}",
+							"message": "{{if:s<2|Tu as comparé $x$ à $0$ au lieu de $\\sqrt{x}$ : la racine carrée n'est définie que pour $x\\geqslant 0$, et elle n'est jamais négative.|La racine carrée n'est définie que pour $x\\geqslant 0$ : les réels négatifs ne sont pas solutions.}}",
+							"label": "x ⩾ 0 oublié"
+						},
+						{
+							"answer": "{{if:s==0|[0;+\\infty[|{{if:s==1|]0;+\\infty[|{{if:s==2|\\{ 0 \\}|\\varnothing}}}}}}",
+							"message": "Tu as inversé le sens de l'inégalité : relis le symbole, en pensant qu'une racine carrée est toujours positive ou nulle.",
+							"label": "Sens inversé"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction racine carrée : $f(x)=\\sqrt{x}$, définie sur $\\left[0\\,;+\\infty\\right[$.\n\nRésous dans $\\mathbb{R}$ l'inéquation $\\sqrt{x}{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions sont **toutes positives ou nulles**. Une racine carrée n'est jamais négative, et $\\sqrt{x}=0$ seulement pour $x=0$.",
+					"{{if:s==0|Aucune racine carrée n'est strictement négative : $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==1|Une racine carrée négative ou nulle est nulle : seul $0$ est solution. $S=\\textcolor{{{color:primary.0}}}{\\{0\\}}$.|{{if:s==2|La racine carrée est strictement positive pour tout $x>0$. $S=\\textcolor{{{color:primary.0}}}{\\left]0\\,;+\\infty\\right[}$.|Une racine carrée est toujours positive ou nulle, là où elle existe : $S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$.}}}}}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[0;4["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"s": "0"
+			},
+			"description": "√x < 2 : S = [0 ; 4[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "0"
+			},
+			"description": "Erreur : x ⩾ 0 oublié ]−∞ ; 4[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "0"
+			},
+			"description": "Erreur : 0 exclu ]0 ; 4[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;2["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "0"
+			},
+			"description": "Erreur : k au lieu de k² [0 ; 2[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "0"
+			},
+			"description": "Erreur : crochet fermé [0 ; 4]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[9;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"s": "3"
+			},
+			"description": "√x ⩾ 3 : S = [9 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"s": "3"
+			},
+			"description": "Erreur : crochet ouvert ]9 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"s": "3"
+			},
+			"description": "Erreur : [3 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;2{,}25]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "15",
+				"s": "1"
+			},
+			"description": "√x ⩽ 1,5 : S = [0 ; 2,25]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[0;\\frac{9}{4}]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "15",
+				"s": "1"
+			},
+			"description": "En fraction [0 ; 9/4]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-\\infty;2{,}25]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "15",
+				"s": "1"
+			},
+			"description": "Erreur : ]−∞ ; 2,25]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "2"
+			},
+			"description": "√x > −2 : S = [0 ; +∞[",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "2"
+			},
+			"description": "Erreur : ℝ",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["]4;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "2"
+			},
+			"description": "Erreur : ]4 ; +∞[",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "√x < −2 : S = ∅",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["[0;4["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "Erreur : [0 ; 4[",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "√x ⩽ 0 : S = {0}",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "Erreur : ∅",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "2"
+			},
+			"description": "√x > 0 : S = ]0 ; +∞[",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "2"
+			},
+			"description": "Erreur : ℝ \\ {0}",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus petites que $3$ sont prises avant $9$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $9$ n'est pas solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : x ⩾ 0 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les solutions commencent à $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x ⩾ 0 oublié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "2"
+			},
+			"answers": ["[0;9]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que $3$ sont prises après $9$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k au lieu de k²",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"s": "2"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $3$ pour borne : si $\\sqrt{x}=3$, alors $x$ est le carré de $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k au lieu de k² (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"s": "2"
+			},
+			"answers": ["[0;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que $1$ sont prises après $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"s": "2"
+			},
+			"answers": ["[0;1.21]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que $1{,}1$ sont prises après $1{,}21$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"s": "2"
+			},
+			"answers": ["[1.21;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $1{,}21$ n'est pas solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : x ⩾ 0 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;1.21]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les solutions commencent à $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x ⩾ 0 oublié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"s": "3"
+			},
+			"answers": ["]0;1.21["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens : la fonction racine carrée est croissante, ses valeurs plus grandes que $1{,}1$ sont prises après $1{,}21$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k au lieu de k²",
+			"variationIndex": 1,
+			"variables": {
+				"n": "11",
+				"s": "2"
+			},
+			"answers": ["]1.1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $1{,}1$ pour borne : si $\\sqrt{x}=1{,}1$, alors $x$ est le carré de $1{,}1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et [0 ; +∞[ échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $\\varnothing$, mais une racine carrée est toujours positive ou nulle, donc plus grande que $-5$ : tout $x\\geqslant 0$ est solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : k² comme si k > 0",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["]25;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé $-5$ au carré comme un nombre positif : une racine carrée n'est jamais négative, compare-la directement à $-5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x comparé à k",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["]-5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé $x$ à $-5$ au lieu de sa racine carrée : une racine carrée n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : ℝ (x ⩾ 0 oublié)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"s": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les réels négatifs ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : ℝ (x ⩾ 0 oublié) (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-5",
+				"s": "1"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative : elle ne peut pas être plus petite que $-5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : 0 mal placé",
+			"variationIndex": 3,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{0} = 0$ n'est pas strictement positif : $0$ n'est pas solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : x ⩾ 0 oublié",
+			"variationIndex": 3,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est définie que pour $x\\geqslant 0$ : les réels négatifs ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens de l'inégalité : relis le symbole, en pensant qu'une racine carrée est toujours positive ou nulle."
+			}
+		}
+	]
+}

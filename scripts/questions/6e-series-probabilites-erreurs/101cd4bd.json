@@ -1,0 +1,792 @@
+{
+	"id": "101cd4bd-b042-44cc-8065-d27bed53454b",
+	"title": "Probabilité simple",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as donné le nombre de faces : une probabilité, c'est le nombre de cas favorables sur le nombre de cas possibles.",
+							"label": "Tu as donné le nombre de faces"
+						},
+						{
+							"answer": "{{if:b!=1|\\frac{{{b}}}{{{a}}}|{{a}}}}",
+							"message": "{{if:b!=1|Tu as mis le nombre cherché en haut : en haut, c'est le nombre de faces qui le portent.|Tu as donné le nombre de faces : une probabilité, c'est le nombre de cas favorables sur le nombre de cas possibles.}}",
+							"label": "Tu as mis le nombre cherché en haut"
+						},
+						{
+							"answer": "{{if:a!=6 and a!=6*b|\\frac{1}{6}|{{a}}}}",
+							"message": "{{if:a!=6 and a!=6*b|Ce dé n'a pas $6$ faces : compte les cas possibles sur ce dé.|Tu as donné le nombre de faces : une probabilité, c'est le nombre de cas favorables sur le nombre de cas possibles.}}",
+							"label": "Ce dé n'a pas 6 faces"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{a}}$ faces, numérotées de $1$ à ${{a}}$. Donne la probabilité d'obtenir le nombre ${{b}}$.\n\nLa probabilité est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6|8|10|12|20"
+				},
+				{
+					"name": "b",
+					"expression": "1..a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dé est équilibré : les ${{a}}$ issues sont équiprobables, et une seule donne le nombre ${{b}}$. La probabilité est donc ${{solution:0}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{{{a}}}",
+							"message": "Aucune face ne porte ce nombre : compte les faces qui le portent.",
+							"label": "Aucune face ne porte ce nombre"
+						},
+						{
+							"answer": "1",
+							"message": "Une probabilité de $1$, c'est un évènement certain : ce nombre peut-il sortir sur ce dé ?",
+							"label": "Une probabilité de 1, c'est un évènement certain"
+						},
+						{
+							"answer": "\\frac{{{b}}}{{{a}}}",
+							"message": "Une probabilité ne dépasse jamais $1$ : compte les faces qui portent ce nombre.",
+							"label": "Une probabilité ne dépasse jamais 1"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{a}}$ faces, numérotées de $1$ à ${{a}}$. Donne la probabilité d'obtenir le nombre ${{b}}$.\n\nLa probabilité est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6|8|10|12|20"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..{{eval:a+3}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucune face du dé ne porte le nombre ${{b}}$ : c'est un événement impossible. La probabilité est donc ${{solution:0}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{a}}}{2}",
+							"message": "Tu as compté les faces paires : divise ce nombre par le nombre de faces.",
+							"label": "Tu as compté les faces paires"
+						},
+						{
+							"answer": "\\frac{2}{{{a}}}",
+							"message": "Tu as mis $2$ en haut : en haut, c'est le nombre de faces paires.",
+							"label": "Tu as mis 2 en haut"
+						},
+						{
+							"answer": "\\frac{1}{{{a}}}",
+							"message": "Il y a plusieurs faces paires : compte-les toutes.",
+							"label": "Il y a plusieurs faces paires"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{a}}$ faces, numérotées de $1$ à ${{a}}$. Donne la probabilité d'obtenir un nombre pair.\n\nLa probabilité est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6|8|10|12|20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{a}}$ issues sont équiprobables, et ${{eval:a/2}}$ d'entre elles sont des nombres pairs. La probabilité est donc $\\frac{{{eval:a/2}}}{{{a}}}={{solution:0}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((a-mod(a, b))/b)/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "Tu as compté les multiples : divise ce nombre par le nombre de faces.",
+							"label": "Tu as compté les multiples"
+						},
+						{
+							"answer": "{{if:c*b!=a|\\frac{1}{{{b}}}|{{c}}}}",
+							"message": "{{if:c*b!=a|Compte les multiples un par un sur ce dé : combien de faces sur combien ?|Tu as compté les multiples : divise ce nombre par le nombre de faces.}}",
+							"label": "Compte les multiples un par un sur ce dé"
+						},
+						{
+							"answer": "{{if:b!=c|\\frac{{{b}}}{{{a}}}|{{c}}}}",
+							"message": "{{if:b!=c|Tu as mis ce nombre en haut : en haut, c'est le nombre de faces qui sont des multiples.|Tu as compté les multiples : divise ce nombre par le nombre de faces.}}",
+							"label": "Tu as mis ce nombre en haut"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{a}}$ faces, numérotées de $1$ à ${{a}}$. Donne la probabilité d'obtenir un multiple de ${{b}}$.\n\nLa probabilité est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6|8|10|12|20"
+				},
+				{
+					"name": "b",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a-mod(a, b))/b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{a}}$ issues sont équiprobables, et {{if:{{c}}=1|une seule d'entre elles est un multiple de ${{b}}$|${{c}}$ d'entre elles sont des multiples de ${{b}}$}}.",
+					"{{if:gcd({{c}}, {{a}})=1|La probabilité est donc ${{solution:0}}$.|La probabilité est donc $\\frac{{{c}}}{{{a}}}={{solution:0}}$.}}"
+				]
+			}
+		},
+		{
+			"hint": "La probabilité, c'est le nombre de boules rouges sur le nombre total de boules. Pour le pourcentage, cherche la fraction égale de dénominateur $100$.",
+			"blanks": [
+				{
+					"requiredForm": "fraction",
+					"expectedAnswer": "\\dfrac{{{r}}}{{{t}}}",
+					"expectedErrors": [
+						{
+							"label": "Divisé par les bleues",
+							"answer": "\\dfrac{{{r}}}{{{b}}}",
+							"message": "Tu as divisé par le nombre de boules bleues : il faut diviser par le nombre **total** de boules."
+						},
+						{
+							"label": "Probabilité de la bleue",
+							"answer": "\\dfrac{{{b}}}{{{t}}}",
+							"message": "C'est la probabilité de tirer une boule **bleue**."
+						},
+						{
+							"label": "Une seule boule",
+							"answer": "\\dfrac{1}{{{t}}}",
+							"message": "C'est la probabilité de tirer **une** boule précise. Combien de boules sont rouges ?"
+						}
+					]
+				},
+				{
+					"requiredForm": {
+						"message": "Écris la probabilité en écriture décimale, avec une virgule.",
+						"pattern": "a:number"
+					},
+					"expectedAnswer": "{{eval:r/t;d}}",
+					"expectedErrors": [
+						{
+							"label": "Fraction lue comme une virgule",
+							"answer": "0.{{r}}{{t}}",
+							"message": "Le trait de fraction n'est pas une virgule : $\\dfrac{a}{b}$, c'est $a \\div b$."
+						},
+						{
+							"label": "Probabilité de la bleue",
+							"answer": "{{eval:b/t;d}}",
+							"message": "C'est la probabilité de tirer une boule **bleue**."
+						},
+						{
+							"label": "Pourcentage dans la case décimale",
+							"answer": "{{eval:100*r/t}}",
+							"message": "Tu as écrit le pourcentage. En écriture décimale, une probabilité est entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:100*r/t}}",
+					"expectedErrors": [
+						{
+							"label": "Écriture décimale dans la case pourcentage",
+							"answer": "{{eval:r/t;d}}",
+							"message": "Tu as écrit l'écriture décimale. Un pourcentage compte sur $100$ : $0{,}5$, c'est $50~\\%$."
+						},
+						{
+							"label": "Probabilité de la bleue",
+							"answer": "{{eval:100*b/t}}",
+							"message": "C'est la probabilité de tirer une boule **bleue**."
+						},
+						{
+							"label": "Nombre de boules rouges",
+							"answer": "{{r}}",
+							"message": "Tu as écrit le nombre de boules rouges, pas un pourcentage."
+						}
+					]
+				}
+			],
+			"statement": "Un sac contient ${{r}}$ {{if:r==1|boule rouge|boules rouges}} et ${{b}}$ {{if:b==1|boule bleue|boules bleues}}. On tire une boule au hasard.\n\nÉcris la probabilité de tirer une boule rouge de trois façons.\n\n- En fraction : $?$\n- En écriture décimale : $?$\n- En pourcentage : $?~\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "4|5|10|20"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:t-1}}"
+				},
+				{
+					"name": "b",
+					"expression": "eval:t-r"
+				}
+			],
+			"conditions": ["2*r != t"],
+			"correction": {
+				"steps": [
+					"Il y a ${{t}}$ boules, dont ${{r}}$ {{if:r==1|rouge|rouges}} : ${{r}}$ {{if:r==1|chance|chances}} sur ${{t}}$. En fraction, la probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{r}}}{{{t}}}}$.",
+					"En écriture décimale : ${{r}} \\div {{t}} = \\textcolor{{{color:primary.0}}}{{{eval:r/t;d}}}$.",
+					"En pourcentage : $\\dfrac{{{r}}}{{{t}}} = \\dfrac{{{eval:100*r/t}}}{100}$, c'est-à-dire $\\textcolor{{{color:primary.0}}}{{{eval:100*r/t}}~\\%}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"description": "1 chance sur 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"description": "décimal exact 0,125 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{20}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "20"
+			},
+			"description": "borne b=a=20",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"description": "confusion avec le numéro tiré 3/8 refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"description": "8 (>1) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "événement impossible : 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9"
+			},
+			"description": "1/8 pour un nombre absent refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "pair : 1/2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "pair : 3/6 non réduite acceptée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "pair : 0,5 accepté",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "pair : effectif 3 au lieu de la probabilité refusé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "multiples de 5 sur 12 faces : 1/6",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{2}{12}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "2/12 non réduite acceptée",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{12}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "fraction renversée 12/2 (>1) refusée",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "1/b (confusion) refusé",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}17"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "5",
+				"c": "2"
+			},
+			"description": "arrondi 0,17 refusé",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "1"
+			},
+			"description": "borne c=1 : multiples de 4 sur 6 faces",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{3}{4}", "0{,}75", "75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "3 sur 4 : 3/4, 0,75, 75 %",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{20}", "0{,}15", "15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "17",
+				"r": "3",
+				"t": "20"
+			},
+			"description": "3 sur 20 : 3/20, 0,15, 15 %",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{15}{20}", "0{,}75", "75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Fraction égale 15/20 acceptée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}75", "0{,}75", "75"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Décimal dans la case fraction : forme refusée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{4}", "\\frac{3}{4}", "75"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Fraction dans la case décimale : forme refusée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{1}", "0{,}75", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : il faut diviser par le nombre **total** de boules."
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Erreur prévue : 3/1 (divisé par les bleues)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{4}", "0{,}34", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trait de fraction n'est pas une virgule : $\\dfrac{a}{b}$, c'est $a \\div b$."
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Erreur prévue : 0,34 (fraction lue comme une virgule)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{4}", "0{,}75", "0{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'écriture décimale. Un pourcentage compte sur $100$ : $0{,}5$, c'est $50~\\%$."
+			},
+			"variables": {
+				"b": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Erreur prévue : 0,75 dans la case pourcentage",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{17}{20}", "0{,}15", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule **bleue**."
+			},
+			"variables": {
+				"b": "17",
+				"r": "3",
+				"t": "20"
+			},
+			"description": "Erreur prévue : la bleue 17/20",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{20}", "15", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage. En écriture décimale, une probabilité est entre $0$ et $1$."
+			},
+			"variables": {
+				"b": "17",
+				"r": "3",
+				"t": "20"
+			},
+			"description": "Erreur prévue : 15 dans la case décimale",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{3}{20}", "0{,}15", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le nombre de boules rouges, pas un pourcentage."
+			},
+			"variables": {
+				"b": "17",
+				"r": "3",
+				"t": "20"
+			},
+			"description": "Erreur prévue : 3 % (nombre de boules)",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le nombre de faces : une probabilité, c'est le nombre de cas favorables sur le nombre de cas possibles.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "1"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de faces : une probabilité, c'est le nombre de cas favorables sur le nombre de cas possibles."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis le nombre cherché en haut : en haut, c'est le nombre de faces qui le portent.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le nombre cherché en haut : en haut, c'est le nombre de faces qui le portent."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ce dé n'a pas $6$ faces : compte les cas possibles sur ce dé.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "1"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce dé n'a pas $6$ faces : compte les cas possibles sur ce dé."
+			}
+		},
+		{
+			"description": "Erreur prévue : Aucune face ne porte ce nombre : compte les faces qui le portent.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"j": "1",
+				"b": "7"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune face ne porte ce nombre : compte les faces qui le portent."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une probabilité de $1$, c'est un évènement certain : ce nombre peut-il sortir sur ce dé ?",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"j": "1",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité de $1$, c'est un évènement certain : ce nombre peut-il sortir sur ce dé ?"
+			}
+		},
+		{
+			"description": "Erreur prévue : Une probabilité ne dépasse jamais $1$ : compte les faces qui portent ce nombre.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"j": "1",
+				"b": "7"
+			},
+			"answers": ["\\frac{7}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité ne dépasse jamais $1$ : compte les faces qui portent ce nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les faces paires : divise ce nombre par le nombre de faces.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les faces paires : divise ce nombre par le nombre de faces."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis $2$ en haut : en haut, c'est le nombre de faces paires.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis $2$ en haut : en haut, c'est le nombre de faces paires."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il y a plusieurs faces paires : compte-les toutes.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plusieurs faces paires : compte-les toutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les multiples : divise ce nombre par le nombre de faces.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les multiples : divise ce nombre par le nombre de faces."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis ce nombre en haut : en haut, c'est le nombre de faces qui sont des multiples.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis ce nombre en haut : en haut, c'est le nombre de faces qui sont des multiples."
+			}
+		},
+		{
+			"description": "Erreur prévue : Compte les multiples un par un sur ce dé : combien de faces sur combien ?",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les multiples un par un sur ce dé : combien de faces sur combien ?"
+			}
+		}
+	]
+}

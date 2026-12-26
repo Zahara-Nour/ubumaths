@@ -1,7 +1,7 @@
 {
 	"id": "dd286c93-c5f2-4938-92d8-c27855745c79",
 	"title": "Représenter un vecteur dont on connaît les coordonnées",
-	"description": "Tracer un représentant de u (a ; b) dans un repère, origine libre puis imposée (pièges : sens inversé, coordonnées échangées, signe, mauvaise origine)",
+	"description": "Tracer un représentant de u (a ; b) dans un repère, origine libre, origine imposée puis extrémité imposée (pièges : sens inversé, coordonnées échangées, signe, mauvaise origine)",
 	"grades": ["2"],
 	"level": 6,
 	"delay": 120,
@@ -59,6 +59,35 @@
 					"Pour représenter $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ : depuis l'origine choisie, on se déplace de ${{eval:abs(a)}}$ vers la {{if:a>0|droite|gauche}} et de ${{eval:abs(b)}}$ vers le {{if:b>0|haut|bas}} ; on arrive à l'extrémité, et la flèche va de l'origine à l'extrémité.",
 					"```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ntaille: moyenne\ndescription: Repère : le point A et la flèche de A qui représente u.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nvecteur({{a}}, {{b}}, ancre=({{xa}}, {{ya}}))\ntexte({{eval:round(100*((xa)+(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((ya)+(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\n```",
 					"Depuis $A({{xa}}\\,;\\,{{ya}})$, l'extrémité est le point $(\\textcolor{{{color:primary.0}}}{{{eval:(xa)+(a)}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{eval:(ya)+(b)}}})$."
+				]
+			}
+		},
+		{
+			"statement": "Dans le repère ci-dessous, trace le représentant du vecteur $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ d'extrémité $B$ : place son origine.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: B({{xb}} ; {{yb}})\ntracer: vecteur u = ({{a}} ; {{b}}) vers B\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "xb",
+					"expression": "-4..4"
+				},
+				{
+					"name": "yb",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)", "abs((xb)-(a)) <= 5", "abs((yb)-(b)) <= 5"],
+			"correction": {
+				"steps": [
+					"La flèche doit arriver en $B$ : on cherche l'origine en partant de $B$ et en faisant le chemin de $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$ à l'envers, ${{eval:abs(a)}}$ vers la {{if:a>0|gauche|droite}} et ${{eval:abs(b)}}$ vers le {{if:b>0|bas|haut}}. La flèche va ensuite de l'origine à $B$.",
+					"```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ntaille: moyenne\ndescription: Repère : le point B et la flèche qui représente u et arrive en B.\n---\nB = point({{xb}}, {{yb}}, etiquette=\"bas\")\nvecteur({{a}}, {{b}}, ancre=({{eval:(xb)-(a)}}, {{eval:(yb)-(b)}}))\ntexte({{eval:round(100*((xb)-(a)/2-0.6*(b)/sqrt((a)^2+(b)^2)))/100;d}}, {{eval:round(100*((yb)-(b)/2+0.6*(a)/sqrt((a)^2+(b)^2)))/100;d}}, \"u⃗\")\n```",
+					"L'origine est le point $(\\textcolor{{{color:primary.0}}}{{{eval:(xb)-(a)}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{eval:(yb)-(b)}}})$ : de là, ${{a}}$ en abscisse et ${{b}}$ en ordonnée mènent bien en $B({{xb}}\\,;\\,{{yb}})$."
 				]
 			}
 		}
@@ -214,6 +243,76 @@
 				"b": "3"
 			},
 			"answers": ["-1;2/"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u(3 ; −2) vers B(2 ; 0) → origine (−1 ; 2)",
+			"variationIndex": 2,
+			"variables": {
+				"xb": "2",
+				"yb": "0",
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["-1;2/2;0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u compté depuis B (mauvais sens)",
+			"variationIndex": 2,
+			"variables": {
+				"xb": "2",
+				"yb": "0",
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["5;-2/2;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : origine en B",
+			"variationIndex": 2,
+			"variables": {
+				"xb": "2",
+				"yb": "0",
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["2;0/2;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {
+				"xb": "2",
+				"yb": "0",
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["4;-3/2;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : origine non posée",
+			"variationIndex": 2,
+			"variables": {
+				"xb": "2",
+				"yb": "0",
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["/2;0"],
 			"expected": {
 				"status": "incorrect"
 			}

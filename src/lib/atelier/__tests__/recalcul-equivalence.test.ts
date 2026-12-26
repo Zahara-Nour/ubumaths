@@ -15,12 +15,14 @@
  *    (ce que fera « Annuler », lot 5).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, afterEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { valueAnswerOf } from '../calcul';
-import { figureSummaryOf, followsOf } from '../card-state';
+import { followsOf } from '../card-state';
+import { constructionSummaryOf } from '../construction';
 import { AtelierFigure, syncFigure } from '../figure-sync';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { isFigureObject } from '../types';
@@ -144,7 +146,7 @@ function functionStepsOf(seed: number, count: number): Step[] {
 /** Les points dessinés dans la vue Géométrie, arrondis. */
 function drawnPoints(atelier: Atelier): Record<string, [number, number] | null> {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	const drawn: Record<string, [number, number] | null> = {};
 	for (const el of target.figure.getAllElements()) {
 		if (!el.visible || el.label === undefined || el.label === '') continue;
@@ -177,7 +179,10 @@ function snapshot(atelier: Atelier, lines: readonly string[] = FIGURE_LINES): un
 				o.kind === 'value'
 					? valueAnswerOf(atelier, o.name)
 					: isFigureObject(o)
-						? { summary: figureSummaryOf(atelier, o.name), follows: followsOf(atelier, o) }
+						? {
+								summary: constructionSummaryOf(atelier.memory, o.name),
+								follows: followsOf(atelier, o)
+							}
 						: null
 		})),
 		calcul: lines.map((line) => runInput(session, line)),
@@ -374,7 +379,7 @@ describe('Annuler / Rétablir rendent exactement les ateliers d’avant et d’a
 					])
 			],
 			['titre', (a) => void a.setTitle(20, 'mesures')],
-			['montrer ou masquer k', (a) => a.setPlotted('k', !a.get('k')?.plotted)],
+			['montrer ou masquer k', (a) => a.setPlotted('k', !pouchOf(a.get('k')).plotted)],
 			['trait de k', (a) => void a.setDisplay('k', { lineStyle: 'dashed' })],
 			[
 				'liste',

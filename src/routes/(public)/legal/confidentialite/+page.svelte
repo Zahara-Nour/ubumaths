@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 25 novembre 2026 | Version 1.5</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 23 décembre 2026 | Version 1.8</p>
 
 		<hr />
 
@@ -187,7 +187,18 @@
 				la scolarité de leur enfant.
 			</p>
 
-			<h3>3.4 Données NON collectées</h3>
+			<h3>3.4 Signalements d'un problème</h3>
+			<p>
+				Quand vous signalez un problème avec « Un souci ? », nous recevons votre nom, la page, vos
+				derniers clics, votre navigateur, la taille de votre écran et, dans un exercice, la question
+				affichée, votre réponse et sa correction. Une image de la page est jointe, sauf dans la
+				messagerie et le chat ; elle vous est montrée avant l'envoi et vous pouvez la retirer. Elle
+				montre la page telle que vous la voyez : ce que vous y avez écrit et le nom d'un camarade
+				affiché peuvent y figurer, jamais vos mots de passe. Seul l'administrateur du site lit ces
+				signalements.
+			</p>
+
+			<h3>3.5 Données NON collectées</h3>
 			<p>
 				Conformément au principe de minimisation des données (Art. 5(1)(c) RGPD), nous ne collectons
 				<strong>pas</strong> :
@@ -232,8 +243,8 @@
 
 			<h3>5.1 Âge des utilisateurs</h3>
 			<p>
-				Chiphre est destiné principalement aux élèves âgés de <strong>11 à 18 ans</strong>.
-				Conformément à l'article 8 du RGPD et aux recommandations de la CNIL :
+				Chiphre est destiné aux élèves <strong>du CP à la Terminale</strong>. Conformément à
+				l'article 8 du RGPD et aux recommandations de la CNIL :
 			</p>
 			<ul>
 				<li>
@@ -328,6 +339,12 @@
 				</table>
 			</div>
 
+			<p>
+				Pour exécuter du Python, fabriquer un PDF ou afficher une vidéo, votre navigateur télécharge
+				des fichiers chez jsDelivr, Typst, Plotly ou YouTube (sans cookie), qui voient alors votre
+				adresse IP.
+			</p>
+
 			<p class="rounded-lg bg-muted p-4">
 				<strong>Nous ne vendons jamais vos données personnelles à des tiers.</strong>
 			</p>
@@ -399,11 +416,18 @@
 						</tr>
 						<tr>
 							<td>Lien du carnet de liaison</td>
-							<td>Expire le 31 août de chaque année ; effacé avec l'adresse</td>
+							<td>
+								Expire à la fin de l'année scolaire de l'école (le 31 août si elle n'a pas saisi ses
+								dates) ; effacé avec l'adresse
+							</td>
 						</tr>
 						<tr>
 							<td>Liste des courriels envoyés aux parents</td>
 							<td>Chaque courriel en est effacé 1 an après son envoi ; supprimée avec le profil</td>
+						</tr>
+						<tr>
+							<td>Signalements de bug (et leur capture d'écran)</td>
+							<td>90 jours après leur traitement, 1 an au plus après leur envoi</td>
 						</tr>
 						<tr>
 							<td>Logs techniques</td>
@@ -497,7 +521,8 @@
 					<strong>Protection CSRF</strong> : Protection contre les attaques Cross-Site Request Forgery
 				</li>
 				<li>
-					<strong>Cookies sécurisés</strong> : Attributs httpOnly, secure et sameSite
+					<strong>Cookies sécurisés</strong> : les cookies de session portent les attributs secure et
+					sameSite
 				</li>
 			</ul>
 		</section>

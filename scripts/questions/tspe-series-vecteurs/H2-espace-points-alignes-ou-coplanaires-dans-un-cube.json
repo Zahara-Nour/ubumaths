@@ -1,0 +1,190 @@
+{
+	"id": "97639918-b3d2-45e4-af69-a937fa8f63f4",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Espace : points alignés ou coplanaires dans un cube",
+	"description": "Dans un cube, coordonnées de deux vecteurs dans la base des arêtes, puis alignement (E, centre, C) ou coplanarité (A, I, G, J)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCDEFGH\nrepere: A ; AB, AD, AE\n```\n\n$O$ est le centre du cube : $\\overrightarrow{AO}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.\n\nDonne les coordonnées de $\\overrightarrow{EO}$ et de $\\overrightarrow{EC}$ dans la base $\\left(\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE}\\right)$.\n\n$\\overrightarrow{EO}(?\\,;\\,?\\,;\\,?)$\n\n$\\overrightarrow{EC}(?\\,;\\,?\\,;\\,?)$\n\nQue peut-on en conclure ?\n\n```choix\n- Les points $E$, $O$, $C$ sont alignés.\n- Les points $E$, $O$, $C$ ne sont pas alignés.\n- On ne peut pas conclure sans repère orthonormé.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/2}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-1/2}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/2}}",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:-1/2}}",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(0\\,;\\,0\\,;\\,1)$, $O\\left(\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\right)$, $C(1\\,;\\,1\\,;\\,0)$ dans le repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$.",
+					"$\\overrightarrow{EO}\\left(\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,-\\dfrac{1}{2}\\right)$ et $\\overrightarrow{EC}(1\\,;\\,1\\,;\\,-1)$.",
+					"$\\overrightarrow{EC}=2\\,\\overrightarrow{EO}$ : les vecteurs sont colinéaires, donc $E$, $O$, $C$ sont $\\textcolor{{{color:primary.0}}}{\\text{alignés}}$ ($O$ est le milieu de la grande diagonale $[EC]$)."
+				]
+			},
+			"hint": "Écris d'abord les coordonnées de $E$, $O$ et $C$ dans le repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu DH\nrepere: A ; AB, AD, AE\n```\n\n$I$ et $J$ sont les milieux des arêtes $[BF]$ et $[DH]$.\n\nDonne les coordonnées de $\\overrightarrow{AI}$ et de $\\overrightarrow{AJ}$ dans la base $\\left(\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE}\\right)$.\n\n$\\overrightarrow{AI}(?\\,;\\,?\\,;\\,?)$\n\n$\\overrightarrow{AJ}(?\\,;\\,?\\,;\\,?)$\n\nLes points $A$, $I$, $G$, $J$ sont-ils coplanaires ?\n\n```choix\n- Oui : $\\overrightarrow{AG}=\\overrightarrow{AI}+\\overrightarrow{AJ}$.\n- Non : $\\overrightarrow{AI}$, $\\overrightarrow{AJ}$ et $\\overrightarrow{AG}$ forment une base.\n- Non : $I$ et $J$ ne sont pas sur une même face que $A$ et $G$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:1/2}}",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:1/2}}",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I\\left(1\\,;\\,0\\,;\\,\\dfrac{1}{2}\\right)$ et $J\\left(0\\,;\\,1\\,;\\,\\dfrac{1}{2}\\right)$ dans le repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$.",
+					"$\\overrightarrow{AI}\\left(1\\,;\\,0\\,;\\,\\dfrac{1}{2}\\right)$ et $\\overrightarrow{AJ}\\left(0\\,;\\,1\\,;\\,\\dfrac{1}{2}\\right)$, donc $\\overrightarrow{AI}+\\overrightarrow{AJ}$ a pour coordonnées $(1\\,;\\,1\\,;\\,1)$ : ce sont celles de $\\overrightarrow{AG}$.",
+					"$\\overrightarrow{AG}=\\overrightarrow{AI}+\\overrightarrow{AJ}$ : $A$, $I$, $G$, $J$ sont $\\textcolor{{{color:primary.0}}}{\\text{coplanaires}}$ ($AIGJ$ est même un parallélogramme)."
+				]
+			},
+			"hint": "Écris d'abord les coordonnées de $I$ et $J$ dans le repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : coordonnées justes, alignés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}", "-\\frac{1}{2}", "1", "1", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : décimaux acceptés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0,5", "0,5", "-0,5", "1", "1", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens inverse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-\\frac{1}{2}", "-\\frac{1}{2}", "\\frac{1}{2}", "-1", "-1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : conclusion « non alignés »",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "\\frac{1}{2}", "-\\frac{1}{2}", "1", "1", "-1", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : coordonnées justes, coplanaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0", "\\frac{1}{2}", "0", "1", "\\frac{1}{2}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "-\\frac{1}{2}", "0", "1", "\\frac{1}{2}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : conclusion « base »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0", "\\frac{1}{2}", "0", "1", "\\frac{1}{2}", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion « pas une même face »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0", "\\frac{1}{2}", "0", "1", "\\frac{1}{2}", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

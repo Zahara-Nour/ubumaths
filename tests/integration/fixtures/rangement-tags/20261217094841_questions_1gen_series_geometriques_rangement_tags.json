@@ -1,0 +1,88 @@
+{
+	"migration": "supabase/migrations/20261217094841_questions_1gen_series_geometriques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d626833d-bf02-4da4-8480-b3b8b0da6924",
+			"title": "Seuil d'une suite géométrique par les termes successifs",
+			"fichier": "A1-seuil-d-une-suite-geometrique-par-les-termes-successifs.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "dfa271c2-c587-4e6f-b694-0c2c10eece85",
+			"title": "Reconnaître une suite géométrique à termes positifs",
+			"fichier": "A2-reconnaitre-une-suite-geometrique-a-termes-positifs.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "fa7c6a04-0996-4f2d-ade7-9946d175e767",
+			"title": "Cours : représentation graphique d'une suite géométrique",
+			"fichier": "C1-cours-representation-graphique-suite-geometrique.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-031"]
+		},
+		{
+			"id": "ea9bf0ea-c795-4419-a9e2-ae02969e8ff9",
+			"title": "Cours : croissance exponentielle, vrai ou faux",
+			"fichier": "C2-cours-croissance-exponentielle-vrai-ou-faux.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-038"]
+		},
+		{
+			"id": "e8ca3f03-0b0a-4a03-80e8-9620c32d966c",
+			"title": "Méthode : trouver la raison d'une suite géométrique, quel calcul ?",
+			"fichier": "M1-methode-raison-d-une-suite-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1GEN-028"]
+		},
+		{
+			"id": "a516b799-48fe-4e66-a239-854cde36ea35",
+			"title": "Méthode : quel calcul pour un terme de rang donné (suite géométrique) ?",
+			"fichier": "M2-methode-terme-de-rang-donne-suite-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1GEN-029"]
+		},
+		{
+			"id": "cb9595d5-eca1-43cd-98b3-51092bebefd4",
+			"title": "Méthode : suite arithmétique ou suite géométrique, quelle raison ?",
+			"fichier": "M3-methode-arithmetique-ou-geometrique-quelle-raison.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		},
+		{
+			"id": "8ece36da-2394-4717-bf3d-d1ca9126378e",
+			"title": "Méthode : seuil d'une suite géométrique (étapes)",
+			"fichier": "M4-methode-seuil-suite-geometrique-etapes.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-044"]
+		},
+		{
+			"id": "ed2a560d-323b-4ec6-ac88-0120b1e17d4b",
+			"title": "Problème : motifs, rumeur et épidémie",
+			"fichier": "P1-probleme-motifs-rumeur-et-epidemie.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "croissance et décroissance exponentielles",
+			"points": ["1GEN-056"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

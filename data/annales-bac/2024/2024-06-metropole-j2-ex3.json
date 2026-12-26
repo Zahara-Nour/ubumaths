@@ -1,0 +1,37 @@
+{
+	"title": "Le point d'une courbe le plus proche de J",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"convexite",
+		"continuite-tvi",
+		"optimisation"
+	],
+	"points": [
+		"TSPE-419",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-420",
+		"TSPE-447",
+		"1SPE-284",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME2",
+	"notes": [
+		"Partie A, question 2 : le sujet écrit « La courbe C_f est-elle convexe » ; corrigé en « La fonction f » (la convexité se dit d'une fonction).",
+		"Partie C : « ci-contre » remplacé par « ci-dessous ».",
+		"Les deux figures sont tracées avec le bloc figure (courbes en petits segments) : le bloc courbe pose mal les noms A, B, C_f et T, et ne sait pas dessiner un segment vertical en tirets. Première figure : les ordonnées sont divisées par 2 dans le script, comme l'échelle du sujet. Courbes en couleur, en noir dans le sujet.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

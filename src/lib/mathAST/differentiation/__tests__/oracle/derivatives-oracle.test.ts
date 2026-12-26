@@ -47,7 +47,8 @@ import { compile, type CompiledFn } from '#lib/mathAST/eval/index.ts';
 import { checkForm } from '#lib/mathAST/cosmetic-transforms.ts';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, runAction, type CalcSession } from '#lib/atelier/calcul.ts';
+import { runInput, runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '#lib/atelier/calcul.ts';
 import { derivativeAstOf } from '#lib/atelier/engine.ts';
 import {
 	CORPUS,
@@ -413,6 +414,15 @@ function parameterLines(entry: DerivativeCase, params: Params): string[] {
 	});
 }
 
+/**
+ * La dérivée seule : `.dériver` et le bouton disent en plus la restriction de f
+ * que f′ n'écrit plus (`\dfrac{1}{x}\text{,}\quad\text{pour }x > 0`,
+ * registre-reference, PR H-b), que l'oracle ne juge pas.
+ */
+function derivativeAlone(latex: string): string {
+	return latex.replace(/\\text\{,\}\\quad\\text\{pour \}.*$/s, '');
+}
+
 /** `.dériver …` : les paramètres restent des LETTRES (symbolique). */
 function command(entry: DerivativeCase): Verdict {
 	if (entry.custom === undefined) return ABSENT;
@@ -421,11 +431,12 @@ function command(entry: DerivativeCase): Verdict {
 	const suffix = entry.variable === undefined ? '' : ` ; ${entry.variable}`;
 	const result = runInput(session, `.dériver ${entry.custom}${suffix}`);
 	if (result.kind !== 'commande' || result.latex === undefined) return REFUS;
-	const reread = displayed(result.latex);
+	const latex = derivativeAlone(result.latex);
+	const reread = displayed(latex);
 	if (typeof reread === 'string') {
-		return { status: 'faux', detail: reread, residues: residuesOf(result.latex) };
+		return { status: 'faux', detail: reread, residues: residuesOf(latex) };
 	}
-	return judge(entry, 'commande', { node: reread, latex: result.latex }, true);
+	return judge(entry, 'commande', { node: reread, latex: latex }, true);
 }
 
 /**
@@ -455,13 +466,14 @@ function definedPaths(entry: DerivativeCase): {
 
 		if (bouton.status === 'ok') {
 			const outcome = runAction(session, 'derive', 'f');
-			const latex = outcome.ok ? outcome.latex?.replace(/^f'\(x\)\s*=\s*/, '') : undefined;
+			const said = outcome.ok ? outcome.latex?.replace(/^f'\(x\)\s*=\s*/, '') : undefined;
+			const latex = said === undefined ? undefined : derivativeAlone(said);
 			bouton =
 				latex === undefined ? REFUS : judgeTyped(single, 'bouton', latex, formChecked, bouton);
 		}
 		if (carte.status === 'ok') {
 			const created = session.atelier.createDerivative('f');
-			const derived = created.ok ? derivativeAstOf(session.atelier, "f'") : null;
+			const derived = created.ok ? derivativeAstOf(session.atelier.memory, "f'") : null;
 			// Exactement le rendu d'`ObjectCard` : l'arbre de `derivativeAstOf`, régénéré par `toLatex`
 			const ast = derived?.ok === true ? derived.ast : null;
 			carte = ast === null ? REFUS : judgeTyped(single, 'carte', toLatex(ast), formChecked, carte);

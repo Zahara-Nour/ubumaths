@@ -8,11 +8,12 @@
  * `f`, mesuré avant ce lot — `g(x) = f'(x)` valait déjà `2x-3`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { expressionOf } from '../engine';
 import { derivativeOf, displayName, isDerivativeName } from '../names';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { CalcDesk } from '../desk.svelte';
 import { mergeInto } from '../merge';
 import { actionsFor } from '../actions';
@@ -29,7 +30,7 @@ function withF(definition = 'x^2-3x+1'): Atelier {
 }
 
 function expression(atelier: Atelier, name: string): string | undefined {
-	const result = expressionOf(atelier, name);
+	const result = expressionOf(atelier.memory, name);
 	return result.ok ? result.expression : undefined;
 }
 
@@ -96,7 +97,7 @@ describe('créer la carte f′', () => {
 
 		atelier.createDerivative('f');
 
-		expect(atelier.get("f'")?.plotted).toBe(true);
+		expect(pouchOf(atelier.get("f'")).plotted).toBe(true);
 	});
 
 	it('ne l’est pas quand f ne l’est pas', () => {
@@ -104,7 +105,7 @@ describe('créer la carte f′', () => {
 
 		atelier.createDerivative('f');
 
-		expect(atelier.get("f'")?.plotted).toBeFalsy();
+		expect(pouchOf(atelier.get("f'")).plotted).toBeFalsy();
 	});
 
 	// D6
@@ -339,8 +340,8 @@ describe('revue du lot 3a', () => {
 
 		expect(() => atelier.update('f', 'abs(x)', 'text')).not.toThrow();
 
-		expect(() => expressionOf(atelier, "f'")).not.toThrow();
-		expect(expressionOf(atelier, "f'").ok).toBe(false);
+		expect(() => expressionOf(atelier.memory, "f'")).not.toThrow();
+		expect(expressionOf(atelier.memory, "f'").ok).toBe(false);
 		expect(atelier.get("f'")?.status).toBe('error');
 		expect(atelier.get("f'")?.message).toContain('ne se calcule pas');
 		expect(() => runInput({ atelier, engine: new WebReplEngine() }, 'f(2)')).not.toThrow();

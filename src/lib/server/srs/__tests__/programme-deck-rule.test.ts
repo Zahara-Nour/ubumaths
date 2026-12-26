@@ -7,7 +7,7 @@
  *
  * - le modèle doit être LISIBLE (ligne lue) et PUBLIÉ : un brouillon y serait une
  *   carte fantôme, la révision le relit avec les droits de l'élève ;
- * - une question de cours (`options.courseQuestion`, ou carte de cours) n'y
+ * - une question de cours (intention Cours ou Méthode, ou carte de cours) n'y
  *   entre jamais : elle a son paquet de chapitre (Q112).
  */
 
@@ -29,9 +29,7 @@ describe('entersProgrammeDeck', () => {
 	});
 
 	it('question de cours publiée → n’entre pas', () => {
-		expect(entersProgrammeDeck({ options: { courseQuestion: true }, status: 'published' })).toBe(
-			false
-		);
+		expect(entersProgrammeDeck({ options: { intent: 'course' }, status: 'published' })).toBe(false);
 	});
 
 	it('carte de cours publiée → n’entre pas', () => {

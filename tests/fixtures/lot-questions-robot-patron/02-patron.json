@@ -1,0 +1,16 @@
+{
+	"title": "Patron à désigner, patron à compléter",
+	"description": "Fixture de la page à cocher : toucher la face opposée, poser la face qui manque",
+	"grades": ["CM1"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Touche la face qui sera en face de la face grise.\n\n```patron\nsolide: cube\nforme: 1\nmarquer: face 1\ndesigner: opposee\n```"
+		},
+		{
+			"statement": "Pose la face qui manque.\n\n```patron\nsolide: cube\nforme: 1\ncompleter: 5\n```"
+		}
+	]
+}

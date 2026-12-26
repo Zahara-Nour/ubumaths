@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale technologique : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : ni exp ni ln : le seul logarithme est le logarithme décimal. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de terminale technologique
 
 Objectif : pour chaque point actif de terminale technologique (`points-lycee.csv`, grade `T_TECHNO`), dire jusqu'où vont les questions générées (« seulement »). 92 points. Programme du BO n° 14 du 2026-04-02 ; héritage : la 1re techno (`1techno.md`), dont rien n'est recopié sauf ce qui change.

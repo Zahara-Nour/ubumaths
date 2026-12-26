@@ -7,7 +7,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { commandCatalog } from '../commands';
 import { CalcDesk } from '../desk.svelte';
 
@@ -113,7 +114,7 @@ describe('.échantillons — N échantillons de taille n (Q75)', () => {
 		['.échantillons L M 10 1001', 'n doit être un entier entre 1 et 1000'],
 		[
 			'.échantillons L M 10',
-			'Écris la commande ainsi : .échantillons L M 50 100 (valeurs, probabilités, nombre d’échantillons, taille).'
+			'Écris la commande ainsi : .échantillons L M 50 100 (valeurs, probabilités, nombre d’échantillons, taille), ou .échantillons X 1000 30 pour la loi retenue de X.'
 		]
 	])('%s : refusé', (input, message) => {
 		expect(runInput(session(DIE), input)).toEqual({ kind: 'refus', message });

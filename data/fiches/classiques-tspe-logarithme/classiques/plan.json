@@ -1,0 +1,161 @@
+{
+  "fiche": "Logarithmes · Grands classiques",
+  "fiche_en": "Logarithms · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des échelles logarithmiques",
+      "position": 1,
+      "en": "Logarithmic scales"
+    },
+    {
+      "id": "S2",
+      "title": "Chiffres et puissances",
+      "position": 2,
+      "en": "Digits and powers"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Décibels, séismes et pH",
+      "en_title": "Decibels, earthquakes and pH",
+      "category": "application",
+      "noeuds": [
+        "decimal",
+        "algebre",
+        "equations"
+      ],
+      "themes": [
+        "Logarithme"
+      ],
+      "points": [
+        "TSPE-439",
+        "TSPE-444",
+        "TSPE-446",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La gamme tempérée",
+      "en_title": "The equal-tempered scale",
+      "category": "application",
+      "noeuds": [
+        "algebre",
+        "equations",
+        "geometriques"
+      ],
+      "themes": [
+        "Logarithme",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-439",
+        "TSPE-444",
+        "TSPE-446",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "La règle à calcul",
+      "en_title": "The slide rule",
+      "category": "application",
+      "noeuds": [
+        "decimal",
+        "algebre",
+        "derivee"
+      ],
+      "themes": [
+        "Logarithme"
+      ],
+      "points": [
+        "TSPE-439",
+        "TSPE-444",
+        "TSPE-440",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Combien de chiffres a le plus grand nombre premier connu ?",
+      "en_title": "How many digits does the largest known prime have?",
+      "category": "application",
+      "noeuds": [
+        "decimal",
+        "algebre",
+        "equations",
+        "puissances10"
+      ],
+      "themes": [
+        "Logarithme",
+        "Calcul numérique"
+      ],
+      "points": [
+        "TSPE-439",
+        "TSPE-444",
+        "TSPE-596",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La loi de Benford : le premier chiffre",
+      "en_title": "Benford's law: the leading digit",
+      "category": "application",
+      "noeuds": [
+        "decimal",
+        "algebre",
+        "equations",
+        "loi"
+      ],
+      "themes": [
+        "Logarithme",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "TSPE-439",
+        "TSPE-444",
+        "TSPE-446",
+        "TSPE-596",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "e^π ou π^e ? Et l'équation a^b = b^a en entiers",
+      "en_title": "e^π or π^e? And the equation a^b = b^a in integers",
+      "category": "application",
+      "noeuds": [
+        "logarithmes",
+        "derivee",
+        "croissances",
+        "courbe",
+        "algebre",
+        "extremums",
+        "tvi"
+      ],
+      "themes": [
+        "Logarithme",
+        "Dérivation",
+        "Équations et inéquations"
+      ],
+      "points": [
+        "TSPE-440",
+        "TSPE-441",
+        "TSPE-443",
+        "TSPE-444",
+        "TSPE-447",
+        "TSPE-416",
+        "TSPE-429"
+      ]
+    }
+  ]
+}

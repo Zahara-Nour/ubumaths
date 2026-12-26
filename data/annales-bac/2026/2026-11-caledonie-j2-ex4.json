@@ -1,0 +1,34 @@
+{
+	"title": "La fonction ln(1 + exp(x)) et un programme de seuil",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"exponentielle",
+		"limites-fonctions",
+		"derivation",
+		"convexite"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-447",
+		"TSPE-420",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-265"
+	],
+	"tags": [
+		"python"
+	],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"Programme mis en forme (retraits et espaces autour des opérateurs), lignes inchangées.",
+		"« 1og » corrigé en « log » (coquille de transcription).",
+		"Question 6 : Python affiche -4.699999999999999 (arrondi des flottants) ; la correction répond −4,7, avec une remarque.",
+		"Points TCOMP ajoutés : limites, dérivée de ln u, convexité et programme sont au programme de Terminale complémentaires."
+	]
+}

@@ -331,5 +331,8 @@
 				"constraintViolations": ["form"]
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

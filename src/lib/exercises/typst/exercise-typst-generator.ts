@@ -27,6 +27,9 @@
  */
 
 import type { Exercise, ExerciseInstance } from '#lib/exercises/types.ts';
+import { exerciseCategoryLabel } from '#lib/exercises/categories.ts';
+import { displayedGrades } from '#lib/exercises/level.ts';
+import { formatGradeShort } from '#lib/utils/grades.ts';
 import { generateExerciseInstance } from '#lib/exercises/generator/instance-generator.ts';
 import { generateTypst, escapeTypst } from '#lib/ubumark/generators/typst-generator.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
@@ -130,7 +133,7 @@ export async function generateExerciseTypst(
 	// Fonctions déclarées par l'exercice (`C'(x)`), lues comme à l'écran
 	const genericFunctions = genericFunctionsConfig(exercise.generic_functions);
 	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J), comme à l'écran
-	const capitalPairs = exerciseCapitalPairs(exercise.topic);
+	const capitalPairs = exerciseCapitalPairs(exercise.themes);
 
 	logger.info('generateExerciseTypst started', {
 		exerciseId: exercise.id,
@@ -277,23 +280,13 @@ function generateHeader(
 
 		// Category
 		if (exercise.category) {
-			const categoryLabels: Record<string, string> = {
-				automatisme: 'Automatisme',
-				application: 'Application',
-				adaptation: 'Adaptation',
-				recherche: 'Recherche',
-				tache_complexe: 'Tâche complexe',
-				situation_probleme: 'Situation-problème',
-				challenge: 'Challenge',
-				mission: 'Mission',
-				synthese: 'Synthèse'
-			};
-			meta.push(`Catégorie : ${categoryLabels[exercise.category] || exercise.category}`);
+			meta.push(`Catégorie : ${exerciseCategoryLabel(exercise.category)}`);
 		}
 
-		// Grade levels
-		if (exercise.grades?.length) {
-			meta.push(`Niveaux : ${exercise.grades.join(', ')}`);
+		// Niveau calculé et « possible aussi en… » (ADR 0058)
+		const grades = displayedGrades(exercise.level);
+		if (grades.length > 0) {
+			meta.push(`Niveaux : ${grades.map(formatGradeShort).join(', ')}`);
 		}
 
 		// Source
@@ -325,9 +318,11 @@ function generateHeader(
 			header += `]\n\n`;
 		}
 
-		// Topic
-		if (exercise.topic) {
-			header += `#text(size: 0.9em, fill: gray)[Thème : ${escapeTypst(exercise.topic)}]\n\n`;
+		// Thèmes choisis (ADR 0058)
+		if (exercise.themes?.length) {
+			const label = exercise.themes.length > 1 ? 'Thèmes' : 'Thème';
+			const names = exercise.themes.map((t) => escapeTypst(t.name)).join(', ');
+			header += `#text(size: 0.9em, fill: gray)[${label} : ${names}]\n\n`;
 		}
 	}
 

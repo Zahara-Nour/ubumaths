@@ -218,7 +218,7 @@ B = point(5, 2, etiquette="bas")
 C = point(5, 4, etiquette="aucune")
 texte(2, 4, "centre")`;
 
-	it('taille réelle = FIGURE_LABEL_FONT_PX, côtés et centrage respectés (boîtes mesurées)', async () => {
+	it('taille à l’écran = FIGURE_LABEL_FONT_PX, côtés et centrage respectés (boîtes mesurées)', async () => {
 		const { FIGURE_LABEL_FONT_PX } = await import('#lib/ubumark/utils/figure-svg.ts');
 		const node = parseFigureContent(PLACEMENT);
 		const screen = await render(FigureBlock, { target: mainElement(), props: { node } });
@@ -230,7 +230,11 @@ texte(2, 4, "centre")`;
 				`circle[data-element="${label.getAttribute('data-element')}"]`
 			) as SVGCircleElement;
 
-		expect(parseFloat(getComputedStyle(byText('A')).fontSize)).toBe(FIGURE_LABEL_FONT_PX);
+		// Taille À L'ÉCRAN (outil n° 37) : la figure réduite agrandit ses noms d'autant
+		const reduction = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+		await expect
+			.poll(() => parseFloat(getComputedStyle(byText('A')).fontSize) * reduction)
+			.toBeCloseTo(FIGURE_LABEL_FONT_PX, 0);
 		expect(getComputedStyle(byText('A')).fontStyle).toBe('italic');
 
 		// A à gauche : la boîte du nom finit avant le point, centrée verticalement sur lui

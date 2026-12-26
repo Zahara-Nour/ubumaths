@@ -33,7 +33,7 @@
  *
  * ## L'invariant visé
  *
- * `areEquivalent(e, simplify(e).result)` doit **toujours** valoir `true`. Un
+ * `areEquivalent(e, shown(e))` doit **toujours** valoir `true`. Un
  * moteur qui refuse sa propre sortie n'a pas de sens, et c'est ce que le
  * dernier bloc de ce fichier vérifie.
  */
@@ -41,7 +41,12 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -161,7 +166,7 @@ describe('non-régression', () => {
 // L'invariant : le moteur ne refuse plus sa propre sortie
 // =============================================================================
 
-describe('areEquivalent(e, simplify(e)) vaut toujours true', () => {
+describe('areEquivalent(e, forme montrée de e) vaut toujours true', () => {
 	it.each([
 		'\\frac{(x+y)^2}{x+y}',
 		'\\frac{x^2-y^2}{x-y}',
@@ -175,7 +180,7 @@ describe('areEquivalent(e, simplify(e)) vaut toujours true', () => {
 		'\\frac{1}{\\sqrt{2}}'
 	])('%s', (entree) => {
 		const node = parseLatex(entree);
-		const resultat = simplify(node).result;
+		const resultat = shown(node);
 		expect(areEquivalent(node, resultat)).toBe(true);
 	});
 });

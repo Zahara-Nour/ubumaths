@@ -446,8 +446,7 @@ export * from './normal/index.js';
 // Simplification
 // =============================================================================
 
-export { simplify, computeCost, cheapest } from './simplify';
-export type { SimplifyOptions, SimplifyResult, SimplifyStep, SimplifyPhase } from './simplify';
+export { computeCost } from './common/cost';
 
 // =============================================================================
 // Evaluation and Substitution
@@ -465,6 +464,8 @@ export type { EvalBindings, EvalOptions, EvalResult } from './eval';
 export { getVariables, hasVariable, hasAllBindings, getMissingBindings } from './eval';
 export { extractPiecewiseBoundaries } from './piecewise/boundaries';
 export type { PiecewiseBoundary } from './piecewise/boundaries';
+export { avoidingCuts, CUT_PROBE, cutMarkers, extractPiecewiseCuts } from './piecewise/cut-markers';
+export type { CutMarker, CutMarkers } from './piecewise/cut-markers';
 
 // Function bindings for generic functions (f, g, h)
 export type { FunctionDefinition, FunctionBindings } from './eval';
@@ -992,11 +993,6 @@ export {
 	isPerfectSquareTrinomial,
 	isSumOfCubes,
 	isDifferenceOfCubes,
-	// Symmetry detection
-	detectSymmetry,
-	isEven,
-	isOdd,
-	hasNoSymmetry,
 	// Periodicity detection
 	detectPeriodicity,
 	isPeriodic,
@@ -1047,9 +1043,6 @@ export type {
 	PerfectSquareTrinomialInfo,
 	SumOfCubesInfo,
 	DifferenceOfCubesInfo,
-	// Symmetry
-	SymmetryType,
-	SymmetryResult,
 	// Periodicity
 	PeriodicityResult,
 	PeriodicityStep,

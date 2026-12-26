@@ -1,15 +1,14 @@
 /**
  * Health Statistics Utilities
  * Fetches and caches expensive admin dashboard statistics
- *
- * NOTE: This file uses type assertions for new tables/views (server_cache, admin_* views, background_job_runs)
- * that are not yet in the generated database.ts types. Run `pnpm db:types` after migrations are pushed.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { HealthStatsResponse } from './validation/health';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { isCronJobFailure } from '#lib/config/cron-jobs.ts';
+import type { CronJobStatus } from '#lib/server/validation/cron.ts';
 
 const logger = createServerLogger('server/healthStats');
 
@@ -381,13 +380,13 @@ async function fetchJobStats(supabase: SupabaseClient<Database>) {
 
 	const total = jobs.length;
 	const running = jobs.filter((j) => j.status === 'running').length;
-	const failed = jobs.filter((j) => j.status === 'failed' || j.status === 'timeout').length;
+	const failed = jobs.filter((j) => isCronJobFailure(j.status)).length;
 
 	const jobRuns = (recentJobs ?? []) as BackgroundJobRun[];
 
 	const recentJobsFormatted = jobRuns.map((job) => ({
 		name: job.job_name,
-		status: job.status as 'running' | 'success' | 'failed' | 'timeout',
+		status: job.status as CronJobStatus,
 		lastRun: job.completed_at ?? job.started_at ?? null,
 		executionTime: job.execution_time_ms ?? null,
 		error: job.error_message ?? null

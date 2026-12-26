@@ -1,0 +1,31 @@
+{
+  "fiche": "Continuité · Pour aller plus loin",
+  "fiche_en": "Continuity · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La méthode de la sécante",
+      "en_title": "The secant method",
+      "category": "recherche",
+      "noeuds": [
+        "encadrement",
+        "tvi",
+        "recurrentes"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Suites"
+      ],
+      "note": "Méthode de la sécante : absente du programme de Terminale complémentaires, qui cite le balayage, la dichotomie et la méthode de Newton ; l'énoncé explique tout."
+    }
+  ]
+}

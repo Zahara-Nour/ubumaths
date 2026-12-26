@@ -2,8 +2,9 @@
  * La SECONDE classe d'une affectation de fiche (nécessite une base locale)
  * =======================================================================
  *
- * Une affectation peut viser plusieurs classes. La jonction
- * `worksheet_assignment_classes` les porte toutes ; la colonne historique
+ * Une classe seconde vise sa propre distribution (ADR 0054 : une distribution
+ * vise UNE classe ; avant, une affectation pouvait en porter plusieurs). La jonction
+ * `worksheet_assignment_classes` porte la classe ; la colonne historique
  * `worksheet_assignments.class_id` n'en retient que la PREMIÈRE
  * (`class_id: classIds[0] || null` à la création).
  *
@@ -84,7 +85,7 @@ async function insert(table: string, row: Record<string, unknown>): Promise<stri
 	return (data as { id: string }).id;
 }
 
-describe('affectation visant une seconde classe', () => {
+describe('distribution visant une seconde classe', () => {
 	let profId: string;
 	let profClient: SupabaseClient<Database>;
 	let eleveSecondeId: string;
@@ -92,7 +93,9 @@ describe('affectation visant une seconde classe', () => {
 	let elevePremiereId: string;
 	let elevePremiereClient: SupabaseClient<Database>;
 	let worksheetId: string;
-	let assignmentId: string;
+	/** Une distribution par classe (ADR 0054 : une distribution vise UNE classe). */
+	let assignmentPremiere: string;
+	let assignmentSeconde: string;
 	let classePremiere: string;
 	let classeSeconde: string;
 	const NOM_SECONDE = '1re B seconde-classe ZZ';
@@ -141,18 +144,21 @@ describe('affectation visant une seconde classe', () => {
 			position: 1
 		});
 
-		// Exactement ce que crée l'API : la colonne porte `classIds[0]`, la jonction
-		// porte les deux classes.
-		assignmentId = await insert('worksheet_assignments', {
-			worksheet_id: worksheetId,
-			status: 'active',
-			available_from: new Date(Date.now() - 86_400_000).toISOString(),
-			created_by: profId
-		});
+		// Exactement ce que crée l'API : une distribution par classe cochée. L'élève de la
+		// seconde classe ne voit que la distribution de SA classe, pas celle de la première.
+		const nouvelleDistribution = () =>
+			insert('worksheet_assignments', {
+				worksheet_id: worksheetId,
+				status: 'active',
+				available_from: new Date(Date.now() - 86_400_000).toISOString(),
+				created_by: profId
+			});
+		assignmentPremiere = await nouvelleDistribution();
+		assignmentSeconde = await nouvelleDistribution();
 
 		const { error: jonctionError } = await service.from('worksheet_assignment_classes').insert([
-			{ assignment_id: assignmentId, class_id: classePremiere },
-			{ assignment_id: assignmentId, class_id: classeSeconde }
+			{ assignment_id: assignmentPremiere, class_id: classePremiere },
+			{ assignment_id: assignmentSeconde, class_id: classeSeconde }
 		]);
 		expect(jonctionError).toBeNull();
 	});
@@ -181,21 +187,23 @@ describe('affectation visant une seconde classe', () => {
 
 	it('la fiche apparaît dans la liste de l’élève de la seconde classe', async () => {
 		const fiches = await fichesDe(eleveSecondeId, eleveSecondeClient);
-		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentId);
+		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentSeconde);
+		// ... et celle de la classe voisine, qui n'est pas la sienne, n'y figure pas.
+		expect(fiches.map((f) => f.assignment_id)).not.toContain(assignmentPremiere);
 	});
 
 	it('filtrée sur SA classe, la liste n’est pas vide — c’est ce que demande « Mon cours »', async () => {
 		// Le filtre portait sur la colonne historique, qui vaut la PREMIÈRE classe :
 		// la page de chapitre de l'élève affichait « aucune fiche ».
 		const fiches = await fichesDe(eleveSecondeId, eleveSecondeClient, classeSeconde);
-		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentId);
+		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentSeconde);
 	});
 
 	it('la classe rapportée à l’élève est la SIENNE, pas la première de l’affectation', async () => {
 		// Lui afficher « 1re A » alors qu'il est en « 1re B » nomme devant lui une
 		// classe dont il n'est pas membre, et désigne le mauvais groupe.
 		const fiche = (await fichesDe(eleveSecondeId, eleveSecondeClient)).find(
-			(f) => f.assignment_id === assignmentId
+			(f) => f.assignment_id === assignmentSeconde
 		);
 		expect(fiche?.class_id).toBe(classeSeconde);
 		expect(fiche?.class_name).toBe(NOM_SECONDE);
@@ -212,30 +220,37 @@ describe('affectation visant une seconde classe', () => {
 
 	it('l’élève de la première classe n’est pas affecté par la correction', async () => {
 		const fiches = await fichesDe(elevePremiereId, elevePremiereClient, classePremiere);
-		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentId);
+		expect(fiches.map((f) => f.assignment_id)).toContain(assignmentPremiere);
 	});
 
-	it('le suivi du professeur inclut les élèves de la seconde classe', async () => {
+	it('le suivi de la distribution de la seconde classe inclut ses élèves', async () => {
 		// Le périmètre était bâti sur la colonne : le professeur lisait l'avancement
 		// d'une partie de ses élèves en croyant les voir tous.
 		const data = (await chargerSuivi({
 			locals: buildLocals(profId, profClient),
-			params: { id: worksheetId, assignmentId }
+			params: { id: worksheetId, assignmentId: assignmentSeconde }
 		} as never)) as { students: { studentId: string }[]; className: string | null };
 
 		const ids = data.students.map((s) => s.studentId);
 		expect(ids).toContain(eleveSecondeId);
-		expect(ids).toContain(elevePremiereId);
+		// Le périmètre est celui de SA classe : l'élève de la première n'y figure pas.
+		expect(ids).not.toContain(elevePremiereId);
 	});
 
-	it('le suivi nomme les DEUX classes visées', async () => {
-		// « 1re A » seul laissait croire que l'affectation ne visait qu'une classe.
-		const data = (await chargerSuivi({
+	it('le suivi nomme la classe visée par SA distribution, et elle seule', async () => {
+		const suiviSeconde = (await chargerSuivi({
 			locals: buildLocals(profId, profClient),
-			params: { id: worksheetId, assignmentId }
+			params: { id: worksheetId, assignmentId: assignmentSeconde }
 		} as never)) as { className: string | null };
+		expect(suiviSeconde.className).toContain(NOM_SECONDE);
+		expect(suiviSeconde.className).not.toContain('1re A seconde-classe ZZ');
 
-		expect(data.className).toContain('1re A seconde-classe ZZ');
-		expect(data.className).toContain(NOM_SECONDE);
+		const suiviPremiere = (await chargerSuivi({
+			locals: buildLocals(profId, profClient),
+			params: { id: worksheetId, assignmentId: assignmentPremiere }
+		} as never)) as { students: { studentId: string }[]; className: string | null };
+		expect(suiviPremiere.className).toContain('1re A seconde-classe ZZ');
+		expect(suiviPremiere.className).not.toContain(NOM_SECONDE);
+		expect(suiviPremiere.students.map((s) => s.studentId)).toContain(elevePremiereId);
 	});
 });

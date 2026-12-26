@@ -1,0 +1,68 @@
+{
+	"id": "b894f003-3e48-40e1-99ae-9a47b01d3021",
+	"title": "Relecture — automatismes, fonctions et représentations (2de), 10 modèles publiés complétés",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 2de auxquels le chantier automatismes-lycee-fonctions a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Déterminer graphiquement des images",
+			"templateId": "cc88ebd3-411a-4a86-80f9-084b9840f863",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Coordonnées d'un point de la courbe",
+			"templateId": "ddc60d24-ddce-473b-8e23-58af62ec8b78",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Relier courbe et tableau de variations",
+			"templateId": "3810a06c-a433-41f6-9fbc-533c2acfaf4f",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation f(x) < g(x)",
+			"templateId": "7efd2e76-f27c-4b9c-b8f0-71dfa86265e2",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Lire la pente d'une droite sur un graphique",
+			"templateId": "f381c646-80fa-4cd2-86c0-0c3d9ad934be",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Pente d'une droite passant par deux points",
+			"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Lire l'équation réduite d'une droite sur un graphique",
+			"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+			"quantity": 1,
+			"delay": 40
+		},
+		{
+			"modele": "Équation d'une droite passant par deux points",
+			"templateId": "6e074f0e-0c3a-41b8-b70a-82cb402494b3",
+			"quantity": 1,
+			"delay": 120
+		},
+		{
+			"modele": "Tracer une droite donnée par son équation réduite",
+			"templateId": "8d4bd94d-73f7-4589-8b3f-67c84edcf778",
+			"quantity": 1,
+			"delay": 120
+		},
+		{
+			"modele": "Tableau de signes d'un produit",
+			"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+			"quantity": 1,
+			"delay": 180
+		}
+	]
+}

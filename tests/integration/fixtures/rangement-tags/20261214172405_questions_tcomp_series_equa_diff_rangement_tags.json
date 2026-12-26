@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261214172405_questions_tcomp_series_equa_diff_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ef817d24-8b34-4c11-9f9b-6222dd66a5a0",
+			"title": "Carte : primitive d'une fonction",
+			"fichier": "W1-cours-carte-primitive.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-246"]
+		},
+		{
+			"id": "08c6f887-d584-4b75-b918-7e87eb944ec2",
+			"title": "Carte : solutions de y′ = ay + b",
+			"fichier": "W10-cours-carte-solutions-y-prime-egal-ay-plus-b.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TCOMP-248"]
+		},
+		{
+			"id": "91ec014d-7be8-410e-8973-d73c99b5692f",
+			"title": "Méthode : résoudre y′ = ay + b avec une condition initiale, étapes",
+			"fichier": "W11-methode-resoudre-y-prime-egal-ay-plus-b-etapes.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TCOMP-255"]
+		},
+		{
+			"id": "325e984a-44e9-4f5d-866b-162f07877b83",
+			"title": "Méthode : quel type d'équation différentielle, quelle démarche ?",
+			"fichier": "W12-methode-quel-type-d-equation-differentielle.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TCOMP-248"]
+		},
+		{
+			"id": "a422a3b9-3c85-4d84-ab7b-e44cb5261496",
+			"title": "Méthode d'Euler à la main : deux pas",
+			"fichier": "W13-methode-euler-a-la-main-deux-pas.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "méthode d'Euler",
+			"points": ["TCOMP-258"]
+		},
+		{
+			"id": "2595443d-7449-4dd3-984f-ce4b94c187c1",
+			"title": "Problème : modéliser une évolution par une équation différentielle",
+			"fichier": "W14-probleme-modeliser-une-evolution.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + b",
+			"sousNotion": null,
+			"points": ["TCOMP-255"]
+		},
+		{
+			"id": "2a4f9a7d-c490-4d87-bcd1-6cc51bbe5f23",
+			"title": "Cours : primitives, vrai ou faux",
+			"fichier": "W2-cours-primitives-vrai-ou-faux.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives : notion",
+			"points": ["TCOMP-247"]
+		},
+		{
+			"id": "1ba6d957-a48f-4f78-8592-6609f0d00bee",
+			"title": "Carte : primitives des fonctions de référence",
+			"fichier": "W3-cours-carte-primitives-de-reference.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TCOMP-251"]
+		},
+		{
+			"id": "28a3d016-c2a3-4766-a807-3d1f1fac8aac",
+			"title": "Carte : primitives des formes 2uu′, u′eᵘ, u′/u",
+			"fichier": "W4-cours-carte-formes-2uu-ueu-u-sur-u.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-252"]
+		},
+		{
+			"id": "9a165e2a-e0e5-447a-9983-98cef0961d71",
+			"title": "Méthode : quelle forme reconnaître pour une primitive ?",
+			"fichier": "W5-methode-quelle-forme-pour-une-primitive.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TCOMP-350"]
+		},
+		{
+			"id": "7acb2bab-15f3-4fbe-b97c-c6042c880a8b",
+			"title": "Carte : équation différentielle et solution",
+			"fichier": "W6-cours-carte-equation-differentielle.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "notion de solution",
+			"points": ["TCOMP-245"]
+		},
+		{
+			"id": "233f68c0-f822-4f7b-879f-a9ccb0618ae2",
+			"title": "Vérifier qu'une fonction est solution : trouver le paramètre",
+			"fichier": "W7-application-trouver-le-parametre-solution.json",
+			"branche": "Équations différentielles",
+			"notion": "Généralités",
+			"sousNotion": "notion de solution",
+			"points": ["TCOMP-250"]
+		},
+		{
+			"id": "d8e0a5e0-d35f-4f65-a73e-27c90b8fd581",
+			"title": "Carte : solutions de y′ = ay",
+			"fichier": "W8-cours-carte-solutions-y-prime-egal-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TCOMP-253"]
+		},
+		{
+			"id": "25638771-3557-4a38-b033-d86bf4cca814",
+			"title": "Cours : les solutions de y′ = ay",
+			"fichier": "W9-cours-solutions-y-prime-egal-ay.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay",
+			"sousNotion": null,
+			"points": ["TCOMP-253"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -14,7 +14,8 @@ import {
 	login,
 	sql,
 	TEACHER,
-	ADMIN
+	ADMIN,
+	withFirstVersion
 } from './helpers/carnet';
 import {
 	assignWorksheet,
@@ -76,8 +77,11 @@ async function exercice(
 	variables?: { name: string; expression: string }[]
 ): Promise<{ id: string; title: string }> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, $4, '{}', 'Verifs7', $2, 'automatisme', $3::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
+			{ variations: '$3::jsonb' }
+		),
 		[
 			titre,
 			TEACHER_ID,
@@ -609,7 +613,7 @@ test.describe('#2577 — listes déroulantes', () => {
 	test('#2577 — catalogue Automaths : le filtre de niveau s’ouvre, choisit, se referme, et son nom ARIA annonce le niveau', async ({
 		page
 	}) => {
-		await gotoSettled(page, '/automaths');
+		await gotoSettled(page, '/automaths/catalogue');
 		const liste = page.getByRole('combobox', { name: /^Niveau :/ });
 		const choix = await choisirAutreOption(page, liste);
 		// Le nom ARIA du déclencheur est « Niveau : <niveau choisi> »
@@ -669,7 +673,8 @@ test.describe('#2577 — listes déroulantes', () => {
 		const forme = boite.getByRole('combobox', { name: /^Forme/ });
 		await expect(forme).toContainText('Flash-cards');
 		const choix = await choisirAutreOption(page, forme);
-		expect(choix).toBe('Contrôle blanc');
+		// Trois formes depuis 70c4a1823c (2026-12-01) : Flash-cards, Saisie, Contrôle blanc ; la première autre est Saisie
+		expect(choix).toBe('Saisie');
 		// Rien n'est enregistré : la boîte est fermée sans « Ajouter »
 		await boite.getByRole('button', { name: 'Annuler' }).click();
 	});
@@ -729,7 +734,8 @@ async function creerEleveAConsentement(): Promise<{
 		[c.id, u.id]
 	);
 	await sql(
-		`insert into public.parental_consents (student_id, parent_email, status, email_count) values ($1, $2, 'pending', 0)`,
+		`insert into public.parental_consents (student_id, parent_email, status, email_count, consent_token_hash)
+		 values ($1, $2, 'pending', 0, encode(extensions.digest(gen_random_uuid()::text, 'sha256'), 'hex'))`,
 		[u.id, parent]
 	);
 	return { classe, eleveId: u.id, parent, nom };
@@ -772,7 +778,7 @@ test.describe('#2586 — compteur d’envois du consentement', () => {
 			)
 		)[0].email_count;
 
-	test('#2586 — « Envoyer » à un parent : courriel reçu, compteur de l’élève + 1 ; double-clic rapide : un seul courriel (et la ligne dit un second clic « Un envoi est déjà en cours… »)', async ({
+	test('#2586 — « Envoyer » à un parent : courriel reçu, compteur de l’élève + 1 ; double-clic rapide : un seul courriel, le bouton se désactive, pas de message (E71, tranché le 2026-11-24)', async ({
 		page
 	}) => {
 		const decor = await creerEleveAConsentement();
@@ -799,9 +805,6 @@ test.describe('#2586 — compteur d’envois du consentement', () => {
 		expect(envois, 'requêtes d’envoi partantes').toEqual(['200']);
 		await expect(page.getByText(/Un envoi est déjà en cours/)).toHaveCount(0);
 		await page.screenshot({ path: `${SHOTS}/2586-${projectName()}.png` });
-		// ÉCART avec la ligne : « le second clic affiche « Un envoi est déjà en cours… » »
-		test.fail();
-		await expect(page.getByText(/Un envoi est déjà en cours/)).toBeVisible({ timeout: 2000 });
 	});
 
 	test('#2586 — deux requêtes qui se croisent (deux clics dans le même instant) : un seul courriel part, la seconde affiche « Un envoi est déjà en cours… », le compteur ne monte que d’un', async ({
@@ -869,7 +872,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 	test.skip(() => projectName() !== 'ordi-chrome', 'PDF : même fichier quel que soit l’écran');
 	test.afterAll(effacerFiches);
 
-	test('#2581, #2582 — « English » dans « Langue d’impression » : l’aperçu passe en anglais, l’avertissement des exercices non traduits apparaît, « Telecharger » propose Titre_EN.pdf ; la fiche reste en français pour ses élèves', async ({
+	test('#2581, #2582 — « English » dans « Langue d’impression » : l’aperçu passe en anglais, l’avertissement des exercices non traduits apparaît, « Télécharger » propose Titre_EN.pdf ; la fiche reste en français pour ses élèves', async ({
 		page
 	}) => {
 		const fiche = await ficheEnPartieTraduite();
@@ -878,7 +881,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		// En français d'abord : pas d'avertissement, le PDF porte le nom du titre
 		await expect(page.getByText(/sortira? en français/)).toHaveCount(0);
-		const francais = await savePdf(page, 'Telecharger', 'pages7-fiche-fr.pdf');
+		const francais = await savePdf(page, 'Télécharger', 'pages7-fiche-fr.pdf');
 		expect(suggestedNames.get(francais)).toBe(`${fiche.fichier}.pdf`);
 		const textFr = pdfText(francais).join('\n');
 		const valeurFr = /double de (\d{3})/.exec(textFr)?.[1];
@@ -893,14 +896,14 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await expect(page.getByText('1 exercice sortira en français').locator('..')).toContainText(
 			`${workerPrefix()} exercice B`
 		);
-		await expect(page.getByRole('button', { name: 'Telecharger' })).toBeEnabled({
+		await expect(page.getByRole('button', { name: 'Télécharger', exact: true })).toBeEnabled({
 			timeout: 90_000
 		});
 		const apres = await page
 			.locator('svg')
 			.evaluateAll((els) => els.map((e) => e.outerHTML.length).join());
 		expect(apres, 'l’aperçu a été refait').not.toBe(avant);
-		const anglais = await savePdf(page, 'Telecharger', 'pages7-fiche-en.pdf');
+		const anglais = await savePdf(page, 'Télécharger', 'pages7-fiche-en.pdf');
 		expect(suggestedNames.get(anglais), 'nom du PDF anglais').toBe(`${fiche.fichier}_EN.pdf`);
 		const textEn = pdfText(anglais).join('\n');
 		expect(textEn).toContain('Find the double of');
@@ -931,7 +934,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await login(page, TEACHER.email, TEACHER.password);
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
-		await expect(page.getByRole('button', { name: 'Telecharger' })).toBeEnabled({
+		await expect(page.getByRole('button', { name: 'Télécharger', exact: true })).toBeEnabled({
 			timeout: 90_000
 		});
 		const telechargement = page.waitForEvent('download', { timeout: 360_000 });
@@ -1008,8 +1011,8 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		await page.getByRole('tab', { name: 'Lot' }).click();
-		await expect(page.getByText('2 eleves', { exact: true })).toBeVisible();
-		await expect(page.getByText('Aucun eleve disponible')).toHaveCount(0);
+		await expect(page.getByText('2 élèves', { exact: true })).toBeVisible();
+		await expect(page.getByText('Aucun élève disponible')).toHaveCount(0);
 		const langue = page.getByRole('combobox', { name: "Langue d'impression du lot", exact: true });
 		await expect(langue).toBeVisible();
 		await langue.click();
@@ -1018,7 +1021,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 			page.getByRole('tabpanel', { name: 'Lot' }).getByText('1 exercice sortira en français')
 		).toBeVisible();
 
-		const lot = page.getByRole('button', { name: 'Generer pour tous les eleves' });
+		const lot = page.getByRole('button', { name: 'Générer pour tous les élèves' });
 		await expect(lot).toBeEnabled({ timeout: 90_000 });
 		const telechargement = page.waitForEvent('download', { timeout: 240_000 });
 		await lot.click();
@@ -1037,7 +1040,7 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		expect(pdfText(cible).join('\n')).toMatch(/double of \d{3}/);
 	});
 
-	test('#2581 — onglet « Lot » d’une fiche affectée à personne : « Aucun eleve disponible »', async ({
+	test('#2581 — onglet « Lot » d’une fiche affectée à personne : « Aucun élève disponible »', async ({
 		page
 	}) => {
 		const fiche = await ficheEnPartieTraduite();
@@ -1045,6 +1048,6 @@ test.describe('#2581, #2582 — aperçu PDF d’une fiche (langue d’impression
 		await gotoSettled(page, `/dashboard/teacher/contenu/worksheets/${fiche.id}`);
 		await page.getByRole('tab', { name: 'PDF' }).click();
 		await page.getByRole('tab', { name: 'Lot' }).click();
-		await expect(page.getByText('Aucun eleve disponible')).toBeVisible();
+		await expect(page.getByText('Aucun élève disponible')).toBeVisible();
 	});
 });

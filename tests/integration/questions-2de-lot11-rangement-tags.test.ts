@@ -5,7 +5,7 @@
  * Migration `20261106050048_questions_2de_lot11_rangement_tags` : les 15 brouillons des lots 11 A
  * (variables et instructions) et 11 B (fonctions), créés les 2026-11-05 et 2026-11-06 par
  * scripts/create-questions.ts (sans nœud ni tag), vont sur leur nœud et reçoivent leur point, un seul
- * (ADR 0020). Journal docs/wip/questions-2de-progress.md § 87.
+ * (ADR 0020). Journal docs/archive/wip/questions-2de-progress.md § 87.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la migration

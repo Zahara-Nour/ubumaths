@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { assertLocalServerEnv, login, sql, TEACHER, withFirstVersion } from './helpers/carnet';
 import {
 	chooseOption,
 	createWorksheet,
@@ -98,8 +98,11 @@ async function createExercise2(
 	answers?: string
 ): Promise<FicheExercise> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, 'verifs2', '{}', 'Verifs2', $2, 'automatisme', $3::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, 'verifs2', $2, 'technique') returning id`,
+			{ variations: '$3::jsonb' }
+		),
 		[
 			title,
 			TEACHER_ID,
@@ -335,16 +338,16 @@ test('#1461 — côté prof, « Taille du texte » Grande : fiche et corrigé en
 	expect(isLandscape(normal), 'Normale : fiche en portrait').toBe(false);
 
 	await teacherTextSize(page, 'Grande');
-	const sheet = await savePdf(page, 'Telecharger', 'p-grande-fiche.pdf');
+	const sheet = await savePdf(page, 'Télécharger', 'p-grande-fiche.pdf');
 	expect(isLandscape(sheet), 'Grande : fiche en paysage').toBe(true);
 	expect(hasCenterRule(sheet), 'Grande : fiche à deux colonnes').toBe(true);
 
 	await chooseOption(page, 'PDF à générer', 'Corrigé');
-	const key = await savePdf(page, 'Telecharger', 'p-grande-corrige.pdf');
+	const key = await savePdf(page, 'Télécharger', 'p-grande-corrige.pdf');
 	expect(isLandscape(key), 'Grande : corrigé en paysage').toBe(true);
 
 	await chooseOption(page, 'PDF à générer', 'Réponses');
-	const answers = await savePdf(page, 'Telecharger', 'p-grande-reponses.pdf');
+	const answers = await savePdf(page, 'Télécharger', 'p-grande-reponses.pdf');
 	expect(isLandscape(answers), 'Grande : Réponses en portrait').toBe(false);
 });
 
@@ -524,13 +527,15 @@ test('numérotation 1) a) i) — à l’écran, élève et prof : 1) puis a) pui
 	await student.goto(`/dashboard/student/worksheets/${decor.assignment}`);
 	await student.waitForLoadState('networkidle');
 	await student.getByRole('button', { name: /^Ouvrir la Corvée 1/ }).click();
-	await expect(student.getByText('Verifs2 première question').first()).toBeVisible();
+	await expect(
+		student.getByText('Verifs2 première question').locator('visible=true').first()
+	).toBeVisible();
 	expectRepeated(await displayedNumbers(student, 'body'), nested);
 	await student.screenshot({ path: `${SHOTS}/numerotation-eleve.png`, fullPage: true });
 	await student.goto(`/dashboard/student/worksheets/${decor.assignment}`);
 	await student.waitForLoadState('networkidle');
 	await student.getByRole('button', { name: /^Ouvrir la Corvée 2/ }).click();
-	await expect(student.getByText('Verifs2 plat un').first()).toBeVisible();
+	await expect(student.getByText('Verifs2 plat un').locator('visible=true').first()).toBeVisible();
 	expectRepeated(await displayedNumbers(student, 'body'), flat);
 	await student.context().close();
 
@@ -540,12 +545,14 @@ test('numérotation 1) a) i) — à l’écran, élève et prof : 1) puis a) pui
 	await page.goto(preview);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: /Corvée 1/ }).click();
-	await expect(page.getByText('Verifs2 première question').first()).toBeVisible();
+	await expect(
+		page.getByText('Verifs2 première question').locator('visible=true').first()
+	).toBeVisible();
 	await page.screenshot({ path: `${SHOTS}/numerotation-prof.png`, fullPage: true });
 	expectRepeated(await displayedNumbers(page, 'body'), nested);
 	await page.goto(preview);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: /Corvée 2/ }).click();
-	await expect(page.getByText('Verifs2 plat un').first()).toBeVisible();
+	await expect(page.getByText('Verifs2 plat un').locator('visible=true').first()).toBeVisible();
 	expectRepeated(await displayedNumbers(page, 'body'), flat);
 });

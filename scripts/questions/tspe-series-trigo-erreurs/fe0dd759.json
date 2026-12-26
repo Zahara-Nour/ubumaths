@@ -1,0 +1,488 @@
+{
+	"id": "fe0dd759-e471-42a3-a25b-69201ce36882",
+	"title": "Fonction tangente : propriétés, dérivée, tangente",
+	"description": "Définition donnée : parité et périodicité (case choix), dérivée par le quotient (case), nombre dérivé en π/6, π/4 ou π/3 (case), tangente en π/4 (deux cases), variations sur ]−π/2 ; π/2[ (case choix)",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction **tangente** est définie par $\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}$ pour tout réel $x$ tel que $\\cos(x)\\neq 0$, c'est-à-dire $x\\neq\\dfrac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$.\n\nQuelle phrase est vraie ?\n\n```choix\n- La fonction tangente est impaire et $\\pi$-périodique\n- La fonction tangente est paire et $\\pi$-périodique\n- La fonction tangente est définie sur $\\mathbb{R}$ et impaire\n- La fonction tangente est bornée et $\\pi$-périodique\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\tan(-x)=\\dfrac{\\sin(-x)}{\\cos(-x)}=\\dfrac{-\\sin(x)}{\\cos(x)}=-\\tan(x)$ : elle est impaire.",
+					"$\\sin(x+\\pi)=-\\sin(x)$ et $\\cos(x+\\pi)=-\\cos(x)$, donc $\\tan(x+\\pi)=\\tan(x)$.",
+					"Elle n'est ni définie sur $\\mathbb{R}$ ni bornée (limites infinies en $\\dfrac{\\pi}{2}$) : $\\textcolor{{{color:primary.0}}}{\\text{impaire et }\\pi\\text{-périodique}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "\\cos^2(x)-\\sin^2(x)",
+							"message": "La dérivée de $\\cos$ est $-\\sin$ : le numérateur $u'v-uv'$ devient $\\cos^2 x+\\sin^2 x$.",
+							"label": "Dérivée de cos sans signe"
+						},
+						{
+							"answer": "\\sin^2(x)-\\cos^2(x)",
+							"message": "Garde l'ordre de la formule $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$ et la dérivée de $\\cos$, qui est $-\\sin$.",
+							"label": "Ordre et signe"
+						},
+						{
+							"answer": "-1",
+							"message": "Garde l'ordre de la formule : le numérateur est $u'v-uv'$, pas $uv'-u'v$.",
+							"label": "Ordre inversé"
+						}
+					]
+				}
+			],
+			"statement": "La fonction **tangente** est définie par $\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}$ pour tout réel $x$ tel que $\\cos(x)\\neq 0$, c'est-à-dire $x\\neq\\dfrac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$.\n\nOn dérive $\\tan$ comme un quotient. Complète.\n\n$\\tan'(x)=\\dfrac{?}{\\cos^2(x)}$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\tan'(x)=\\dfrac{\\cos(x)\\times\\cos(x)-\\sin(x)\\times(-\\sin(x))}{\\cos^2(x)}=\\dfrac{\\cos^2(x)+\\sin^2(x)}{\\cos^2(x)}$.",
+					"Or $\\cos^2(x)+\\sin^2(x)=1$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\tan'(x)=\\dfrac{1}{\\cos^2(x)}}=1+\\tan^2(x)$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:r==0|\\frac{4}{3}|{{if:r==1|2|4}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:r==0|\\frac{3}{4}|{{if:r==1|\\frac{1}{2}|\\frac{1}{4}}}}}",
+							"message": "Tu as calculé $\\cos^2$ : le nombre dérivé est son inverse, $\\frac{1}{\\cos^2}$.",
+							"label": "cos² au lieu de 1/cos²"
+						},
+						{
+							"answer": "{{if:r==0|\\frac{2}{\\sqrt{3}}|{{if:r==1|\\sqrt{2}|2}}}}",
+							"message": "N'oublie pas le carré : c'est $\\frac{1}{\\cos^2}$, pas $\\frac{1}{\\cos}$.",
+							"label": "1/cos"
+						},
+						{
+							"answer": "{{if:r==0|\\frac{1}{\\sqrt{3}}|{{if:r==1|1|\\sqrt{3}}}}}",
+							"message": "Tu as calculé la valeur de $\\tan$ : on demande celle de sa dérivée, $\\frac{1}{\\cos^2}$.",
+							"label": "tan au lieu de tan'"
+						}
+					]
+				}
+			],
+			"statement": "La fonction **tangente** est définie par $\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}$ pour tout réel $x$ tel que $\\cos(x)\\neq 0$, c'est-à-dire $x\\neq\\dfrac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$. On admet que $\\tan'(x)=\\dfrac{1}{\\cos^2(x)}$.\n\nCalcule le nombre dérivé suivant.\n\n$\\tan'\\left({{if:r==0|\\dfrac{\\pi}{6}|{{if:r==1|\\dfrac{\\pi}{4}|\\dfrac{\\pi}{3}}}}}\\right)=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "0..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos\\left({{if:r==0|\\dfrac{\\pi}{6}|{{if:r==1|\\dfrac{\\pi}{4}|\\dfrac{\\pi}{3}}}}}\\right)={{if:r==0|\\dfrac{\\sqrt{3}}{2}|{{if:r==1|\\dfrac{\\sqrt{2}}{2}|\\dfrac{1}{2}}}}}$, donc $\\cos^2\\left({{if:r==0|\\dfrac{\\pi}{6}|{{if:r==1|\\dfrac{\\pi}{4}|\\dfrac{\\pi}{3}}}}}\\right)={{if:r==0|\\dfrac{3}{4}|{{if:r==1|\\dfrac{1}{2}|\\dfrac{1}{4}}}}}$.",
+					"$\\tan'\\left({{if:r==0|\\dfrac{\\pi}{6}|{{if:r==1|\\dfrac{\\pi}{4}|\\dfrac{\\pi}{3}}}}}\\right)=\\dfrac{1}{{{if:r==0|\\dfrac{3}{4}|{{if:r==1|\\dfrac{1}{2}|\\dfrac{1}{4}}}}}}$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\tan'\\left({{if:r==0|\\dfrac{\\pi}{6}|{{if:r==1|\\dfrac{\\pi}{4}|\\dfrac{\\pi}{3}}}}}\\right)={{if:r==0|\\frac{4}{3}|{{if:r==1|2|4}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Le coefficient directeur est le nombre dérivé $\\tan'\\left(\\frac{\\pi}{4}\\right)$, pas $\\tan\\left(\\frac{\\pi}{4}\\right)$.",
+							"label": "tan au lieu de tan'"
+						},
+						{
+							"answer": "\\frac{1}{2}",
+							"message": "Tu as calculé $\\cos^2\\left(\\frac{\\pi}{4}\\right)$ : le coefficient directeur est son inverse.",
+							"label": "cos² au lieu de 1/cos²"
+						},
+						{
+							"answer": "\\sqrt{2}",
+							"message": "N'oublie pas le carré : $\\tan'=\\frac{1}{\\cos^2}$.",
+							"label": "1/cos"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1-\\frac{\\pi}{2}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "La tangente est $y=f'(a)(x-a)+f(a)$ : en développant, $-f'(a)\\times a$ s'ajoute à $f(a)$.",
+							"label": "Terme −f'(a)a oublié"
+						},
+						{
+							"answer": "1+\\frac{\\pi}{2}",
+							"message": "Attention au signe : $f'(a)(x-a)$ donne $-f'(a)\\times a$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "1-\\frac{\\pi}{4}",
+							"message": "En développant $f'(a)(x-a)$, le terme constant est $-f'(a)\\times a$ : n'oublie pas $f'(a)$.",
+							"label": "f'(a) oublié dans la constante"
+						}
+					]
+				}
+			],
+			"statement": "La fonction **tangente** est définie par $\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}$ pour tout réel $x$ tel que $\\cos(x)\\neq 0$, c'est-à-dire $x\\neq\\dfrac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$. On admet que $\\tan'(x)=\\dfrac{1}{\\cos^2(x)}$.\n\nDonne l'équation de la tangente à la courbe de $\\tan$ au point d'abscisse $\\dfrac{\\pi}{4}$.\n\n$y=?x+?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\tan\\left(\\dfrac{\\pi}{4}\\right)=1$ et $\\tan'\\left(\\dfrac{\\pi}{4}\\right)=\\dfrac{1}{\\left(\\frac{\\sqrt{2}}{2}\\right)^2}=2$.",
+					"La tangente a pour équation $y=2\\left(x-\\dfrac{\\pi}{4}\\right)+1$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{y=2x+1-\\dfrac{\\pi}{2}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction **tangente** est définie par $\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}$ pour tout réel $x$ tel que $\\cos(x)\\neq 0$, c'est-à-dire $x\\neq\\dfrac{\\pi}{2}+k\\pi$, $k\\in\\mathbb{Z}$.\n\nQuelle phrase décrit la fonction tangente sur $\\left]-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right[$ ?\n\n```choix\n- Elle est strictement croissante, de limite $+\\infty$ en $\\dfrac{\\pi}{2}$ à gauche\n- Elle est strictement décroissante, de limite $-\\infty$ en $\\dfrac{\\pi}{2}$ à gauche\n- Elle est strictement croissante, de limite $1$ en $\\dfrac{\\pi}{2}$ à gauche\n- Elle admet un maximum en $0$\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\tan'(x)=\\dfrac{1}{\\cos^2(x)}>0$ : la fonction est strictement croissante.",
+					"Quand $x\\to\\dfrac{\\pi}{2}$ à gauche, $\\sin(x)\\to 1$ et $\\cos(x)\\to 0$ en restant positif : le quotient tend vers $+\\infty$.",
+					"Donc elle est $\\textcolor{{{color:primary.0}}}{\\text{strictement croissante, de limite }+\\infty}$ en $\\dfrac{\\pi}{2}$ à gauche."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "impaire, π-périodique",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : paire",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : définie sur R",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : bornée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\sin^2(x)-\\cos^2(x)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : sin² − cos²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "2"
+			},
+			"description": "tan′(π/3) = 4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "0"
+			},
+			"description": "tan′(π/6) = 4/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "2"
+			},
+			"description": "Erreur : cos² au lieu de 1/cos²",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "2"
+			},
+			"description": "Erreur : 1/cos",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2", "1-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "y = 2x + 1 − π/2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : ordonnée à l'origine 1",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1", "1-\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : pente 1",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "croissante, +∞",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : décroissante",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : limite 1",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : maximum en 0",
+			"variationIndex": 4
+		},
+		{
+			"description": "v1 : erreur prévue « Dérivée de cos sans signe »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\cos^2(x)-\\sin^2(x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos$ est $-\\sin$ : le numérateur $u' v - u v'$ devient $\\cos^2 x+\\sin^2 x$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Ordre et signe »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sin^2(x)-\\cos^2(x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde l'ordre de la formule $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$ et la dérivée de $\\cos$, qui est $-\\sin$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Ordre inversé »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde l'ordre de la formule : le numérateur est $u' v - u v'$, pas $u v' - u' v$."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « cos² au lieu de 1/cos² » ({'r': 0})",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\cos^2$ : le nombre dérivé est son inverse, $\\frac{1}{\\cos^2}$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « 1/cos » ({'r': 0})",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["\\frac{2}{\\sqrt{3}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le carré : c'est $\\frac{1}{\\cos^2}$, pas $\\frac{1}{\\cos}$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « tan au lieu de tan' » ({'r': 0})",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["\\frac{1}{\\sqrt{3}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur de $\\tan$ : on demande celle de sa dérivée, $\\frac{1}{\\cos^2}$."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"r": "0"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « tan au lieu de tan' »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est le nombre dérivé $\\tan'\\left(\\frac{\\pi}{4}\\right)$, pas $\\tan\\left(\\frac{\\pi}{4}\\right)$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « cos² au lieu de 1/cos² »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{2}", "1-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\cos^2\\left(\\frac{\\pi}{4}\\right)$ : le coefficient directeur est son inverse."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « 1/cos »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{2}", "1-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le carré : $\\tan'=\\frac{1}{\\cos^2}$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Terme −f'(a)a oublié »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$ : en développant, $-f'(a)\\times a$ s'ajoute à $f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Signe »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1+\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : $f'\\left( a \\right) \\left( x - a \\right)$ donne $-f'(a)\\times a$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « f'(a) oublié dans la constante »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1-\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant $f'\\left( a \\right) \\left( x - a \\right)$, le terme constant est $-f'(a)\\times a$ : n'oublie pas $f'\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "v3 : réponse juste sous les variables des erreurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1-\\frac{\\pi}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

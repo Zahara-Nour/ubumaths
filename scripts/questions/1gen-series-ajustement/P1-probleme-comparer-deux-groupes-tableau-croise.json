@@ -1,0 +1,534 @@
+{
+	"id": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés",
+		"point": "1GEN-001"
+	},
+	"title": "Problème : comparer deux groupes avec un tableau croisé",
+	"description": "Tableau croisé de deux groupes d'effectifs différents (vaccination et maladie, diplôme et emploi, âge et vélo) : la part dans chaque groupe en %, puis la conclusion ; en v1 et v3, l'effectif dit le contraire de la proportion",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lors d'une épidémie, on a relevé dans une ville qui est tombé malade, selon la vaccination.\n\n```tableau-croise\nlignes: Vaccinés ; Non vaccinés\ncolonnes: Malades ; Non malades\nVaccinés = {{a}} ; {{eval:nA-a}}\nNon vaccinés = {{b}} ; {{eval:nB-b}}\n```\n\nComplète : parmi les vaccinés, il y a eu $?\\,\\%$ ; parmi les non vaccinés, $?\\,\\%$.\n\nQuel groupe est tombé malade le plus souvent ?\n\n```choix\n- les vaccinés\n- les non vaccinés\n```",
+			"variables": [
+				{
+					"name": "nA",
+					"expression": "600|700|800"
+				},
+				{
+					"name": "nB",
+					"expression": "eval:1000-nA"
+				},
+				{
+					"name": "qa",
+					"expression": "1..6"
+				},
+				{
+					"name": "qb",
+					"expression": "2..12"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:5*qa"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:5*qb"
+				},
+				{
+					"name": "a",
+					"expression": "eval:nA*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:nB*pb/100"
+				}
+			],
+			"conditions": [
+				"qa != qb",
+				"a != b",
+				"a+b != 100",
+				"a+b != nA",
+				"a+b != nB",
+				"pa < pb",
+				"a > b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{pa}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*a/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*a/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{pb}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*b/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*b/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:pa>pb|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les vaccinés : $\\dfrac{ {{a}} }{ {{nA}} }={{eval:a/nA}}$, soit $\\textcolor{{{color:primary.0}}}{{{pa}}\\,\\%}$ de malades.",
+					"Parmi les non vaccinés : $\\dfrac{ {{b}} }{ {{nB}} }={{eval:b/nB}}$, soit $\\textcolor{{{color:primary.0}}}{{{pb}}\\,\\%}$.",
+					"Il y a plus de malades vaccinés (${{a}}$ contre ${{b}}$), parce que les vaccinés sont bien plus nombreux. En proportion, ce sont les $\\textcolor{{{color:primary.0}}}{\\text{non vaccinés}}$ qui sont tombés malades le plus souvent."
+				]
+			},
+			"hint": "Calcule une part dans chaque groupe : l'effectif de la case divisé par le total de sa ligne."
+		},
+		{
+			"statement": "Six mois après la fin de leurs études, on a demandé à des jeunes s'ils avaient un emploi.\n\n```tableau-croise\nlignes: Diplômés ; Non diplômés\ncolonnes: En emploi ; Sans emploi\nDiplômés = {{a}} ; {{eval:nA-a}}\nNon diplômés = {{b}} ; {{eval:nB-b}}\n```\n\nComplète : parmi les diplômés, $?\\,\\%$ ; parmi les non-diplômés, $?\\,\\%$.\n\nQuel groupe a le plus souvent un emploi ?\n\n```choix\n- les diplômés\n- les non-diplômés\n```",
+			"variables": [
+				{
+					"name": "nA",
+					"expression": "600|700|800"
+				},
+				{
+					"name": "nB",
+					"expression": "eval:1000-nA"
+				},
+				{
+					"name": "qa",
+					"expression": "12..18"
+				},
+				{
+					"name": "qb",
+					"expression": "6..14"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:5*qa"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:5*qb"
+				},
+				{
+					"name": "a",
+					"expression": "eval:nA*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:nB*pb/100"
+				}
+			],
+			"conditions": ["qa != qb", "a != b", "a+b != 100", "a+b != nA", "a+b != nB", "pa > pb"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{pa}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*a/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*a/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{pb}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*b/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*b/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:pa>pb|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les diplômés : $\\dfrac{ {{a}} }{ {{nA}} }={{eval:a/nA}}$, soit $\\textcolor{{{color:primary.0}}}{{{pa}}\\,\\%}$ en emploi.",
+					"Parmi les non-diplômés : $\\dfrac{ {{b}} }{ {{nB}} }={{eval:b/nB}}$, soit $\\textcolor{{{color:primary.0}}}{{{pb}}\\,\\%}$.",
+					"En proportion, ce sont les $\\textcolor{{{color:primary.0}}}{\\text{diplômés}}$ qui ont le plus souvent un emploi. Les effectifs (${{a}}$ et ${{b}}$) ne suffisent pas à le dire : les diplômés sont plus nombreux."
+				]
+			},
+			"hint": "Calcule une part dans chaque groupe : l'effectif de la case divisé par le total de sa ligne."
+		},
+		{
+			"statement": "Dans une ville, on a demandé à des habitants s'ils se déplacent à vélo, selon leur âge.\n\n```tableau-croise\nlignes: Moins de 30 ans ; 30 ans et plus\ncolonnes: Vélo ; Autre\nMoins de 30 ans = {{a}} ; {{eval:nA-a}}\n30 ans et plus = {{b}} ; {{eval:nB-b}}\n```\n\nComplète : parmi les moins de $30$ ans, $?\\,\\%$ ; parmi les $30$ ans et plus, $?\\,\\%$.\n\nQuel groupe se déplace le plus souvent à vélo ?\n\n```choix\n- les moins de 30 ans\n- les 30 ans et plus\n```",
+			"variables": [
+				{
+					"name": "nA",
+					"expression": "600|700|800"
+				},
+				{
+					"name": "nB",
+					"expression": "eval:1000-nA"
+				},
+				{
+					"name": "qa",
+					"expression": "1..12"
+				},
+				{
+					"name": "qb",
+					"expression": "1..12"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:5*qa"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:5*qb"
+				},
+				{
+					"name": "a",
+					"expression": "eval:nA*pa/100"
+				},
+				{
+					"name": "b",
+					"expression": "eval:nB*pb/100"
+				}
+			],
+			"conditions": [
+				"qa != qb",
+				"a != b",
+				"a+b != 100",
+				"a+b != nA",
+				"a+b != nB",
+				"(a-b)*(pa-pb) < 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{pa}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*a/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*a/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{pb}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*b/(nA+nB)}}",
+							"message": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:100*b/(a+b)}}",
+							"message": "Tu as calculé la part de ce groupe parmi ceux qui ont la modalité : divise par l'effectif du groupe.",
+							"label": "Conditionnement inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:pa>pb|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les moins de $30$ ans : $\\dfrac{ {{a}} }{ {{nA}} }={{eval:a/nA}}$, soit $\\textcolor{{{color:primary.0}}}{{{pa}}\\,\\%}$ à vélo.",
+					"Parmi les $30$ ans et plus : $\\dfrac{ {{b}} }{ {{nB}} }={{eval:b/nB}}$, soit $\\textcolor{{{color:primary.0}}}{{{pb}}\\,\\%}$.",
+					"En proportion, ce sont les {{if:pa>pb|moins de $30$ ans|$30$ ans et plus}} qui se déplacent le plus souvent à vélo, alors que les effectifs (${{a}}$ et ${{b}}$) disent le contraire."
+				]
+			},
+			"hint": "Calcule une part dans chaque groupe : l'effectif de la case divisé par le total de sa ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "30", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "30", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif",
+			"variationIndex": 0,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["80", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "15",
+				"qb": "10",
+				"pa": "75",
+				"pb": "50",
+				"a": "600",
+				"b": "100"
+			},
+			"answers": ["75", "50", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "15",
+				"qb": "10",
+				"pa": "75",
+				"pb": "50",
+				"a": "600",
+				"b": "100"
+			},
+			"answers": ["75", "50", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif",
+			"variationIndex": 1,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "15",
+				"qb": "10",
+				"pa": "75",
+				"pb": "50",
+				"a": "600",
+				"b": "100"
+			},
+			"answers": ["600", "50", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "15",
+				"qb": "10",
+				"pa": "75",
+				"pb": "50",
+				"a": "600",
+				"b": "100"
+			},
+			"answers": ["75", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "30", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "30", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif",
+			"variationIndex": 2,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["80", "30", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'effectif : divise-le par l'effectif du groupe pour avoir un pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total",
+			"variationIndex": 2,
+			"variables": {
+				"nA": "800",
+				"nB": "200",
+				"qa": "2",
+				"qb": "6",
+				"pa": "10",
+				"pb": "30",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["10", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : la part se calcule dans le groupe seulement."
+			}
+		}
+	]
+}

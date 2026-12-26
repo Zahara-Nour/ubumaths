@@ -11,7 +11,7 @@
 	élève ; le professeur le voit.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import type { ActionData } from './$types';
@@ -32,8 +32,10 @@
 <svelte:head>
 	<title>Carnet de liaison — confirmer votre adresse</title>
 	<meta name="robots" content="noindex, nofollow" />
-	<!-- Le jeton est dans l'adresse : aucun Referer, même vers le site lui-même -->
-	<meta name="referrer" content="no-referrer" />
+	<!-- Le jeton est dans l'adresse : le Referer ne porte que l'origine du site, jamais le
+	     chemin. Pas `no-referrer` : un formulaire envoyé avant le JavaScript partirait avec
+	     `Origin: null`, refusé par csrfHandle (écart E98). -->
+	<meta name="referrer" content="strict-origin" />
 </svelte:head>
 
 <div class="mx-auto w-full max-w-xl p-4">

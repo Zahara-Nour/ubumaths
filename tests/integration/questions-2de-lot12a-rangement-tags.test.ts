@@ -5,7 +5,7 @@
  * Migration `20261103225125_questions_2de_lot12a_rangement_tags` : les 14 brouillons du lot 12 a
  * (inégalités, comparaisons, algèbre), créés le 2026-11-03 par scripts/create-questions.ts (sans nœud ni
  * tag), vont sur leur sous-notion et reçoivent leur point, un seul (ADR 0020) ; le point est sur ce nœud,
- * ou sur sa notion (2-275, 2-278, 2-489). Journal docs/wip/questions-2de-progress.md § 71.
+ * ou sur sa notion (2-275, 2-278, 2-489). Journal docs/archive/wip/questions-2de-progress.md § 71.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la
@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
@@ -173,11 +174,18 @@ describe('Questions 2de, lot 12 a : nœud et tag des modèles neufs (migration d
 		pg = await getPostgresClient();
 
 		await pg.query('begin');
-		await poserEtatProd(pg, prof.id);
-		await pg.query(readFileSync(MIGRATION, 'utf-8'));
-		apres = await lireEtat(pg);
-		await pg.query(extractRollback(MIGRATION));
-		annule = await lireEtat(pg);
+		try {
+			await treeOfItsTime(pg, MIGRATION);
+			await poserEtatProd(pg, prof.id);
+			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			apres = await lireEtat(pg);
+			await pg.query(extractRollback(MIGRATION));
+			annule = await lireEtat(pg);
+		} catch (erreur) {
+			// un échec referme la transaction (afterAll la retrouverait ouverte)
+			await pg.query('rollback');
+			throw erreur;
+		}
 	}, 60_000);
 
 	afterAll(async () => {
@@ -226,6 +234,7 @@ describe('Questions 2de, lot 12 a : les branches d’échec de la migration', ()
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
 		try {
+			await treeOfItsTime(pg, MIGRATION);
 			await corps();
 		} finally {
 			await pg.query('rollback');

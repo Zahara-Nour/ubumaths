@@ -130,7 +130,8 @@ describe('vérification cercle : lecture de l’en-tête', () => {
 
 	it('refuse de mêler un cercle à d’autres vérifications', () => {
 		const source = figure(
-			['cercle c = cercle_circonscrit(A, B, C)', 'droite m = mediatrice(A, B)'],
+			// Avec une droite à construire : une figure composée (outil n° 99) ; une mesure, non
+			['cercle c = cercle_circonscrit(A, B, C)', 'mesure AB'],
 			BODY
 		);
 		expect(readConstructionHeader(source).errors[0]?.message).toMatch(/ne se mêle pas/);

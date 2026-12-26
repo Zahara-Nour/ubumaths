@@ -1,4 +1,11 @@
-# Skills et commandes — mode d'emploi
+---
+rubrique: claude
+couvre:
+  - '.claude/skills/**'
+verifie: 2026-12-08
+---
+
+# Les marches à suivre de Claude (skills)
 
 Ce que tu peux taper dans Claude Code sur ce projet, et quand. Les fichiers eux-mêmes sont des
 consignes pour l'agent : `.claude/skills/<nom>/SKILL.md` pour les skills du projet (versionnés),
@@ -6,6 +13,60 @@ consignes pour l'agent : `.claude/skills/<nom>/SKILL.md` pour les skills du proj
 projets, voir [en bas](#skills-personnels-hors-dépôt)).
 
 Un skill ajouté ou modifié n'est vu qu'**au démarrage d'une session** : `/clear` ou nouvelle session.
+
+## En clair
+
+### Ce que ça fait
+
+Un **skill** est une marche à suivre écrite pour Claude : quand David tape `/<nom>` ou dit une
+phrase qui y correspond, Claude charge ces consignes et suit la démarche du projet au lieu
+d'improviser. Le projet en a 16 (dans le dépôt, donc partagés par toutes les sessions), et David
+en a un personnel, `llm-council`, valable dans tous ses projets. Cette doc dit, pour chacun, ce
+qu'il fait et quand le taper.
+
+Exemple : après un `/clear`, David tape `/reprendre doc-en-clair`. Claude ne relit pas tout le
+journal du chantier, seulement son bloc « Reprendre ici », vérifie qu'il dit vrai (worktrees,
+PR), résume en cinq lignes l'état et la prochaine action, puis enchaîne si rien n'attend David.
+
+### Comment s'en servir
+
+**David** :
+
+- tape le skill qui va avec ce qu'il veut faire : `/prendre-lot` pour les écarts, `/reprendre`
+  et `/relancer` autour d'un `/clear`, `/couvrir-niveau`, `/series-chapitre`, `/automatismes`…
+  pour le contenu ; les familles de skills sont décrites plus bas ;
+- dit « note-le dans le skill » quand un goût ou un refus revient (le Shtam, par exemple) ;
+- lance lui-même toute écriture en production que prépare un skill (`--publier`, SQL dans
+  Supabase).
+
+**Claude** :
+
+- suit un skill dès que la demande y correspond, même sans la commande tapée ;
+- met cette doc à jour dans la même PR qu'un skill ajouté ou changé ;
+- sait qu'un skill modifié ne sera vu qu'à la session suivante.
+
+### Les décisions et pourquoi
+
+- **Des skills plutôt que des commandes** : les quatorze anciennes commandes ont été retirées le
+  2026-10-10 ; aucune n'avait servi en 60 jours, et plusieurs prescrivaient des gestes devenus
+  faux.
+- **Une seule porte par sorte de travail** : `/prendre-lot` pour tous les écarts (depuis le
+  2026-12-04), `/prendre-outil` pour les outils manquants ; deux sessions ne prennent pas le même
+  travail.
+- **Les skills légers tournent sur un modèle moins cher** (`relancer`,
+  `menage-contexte` en Sonnet, `exporter-session` en Haiku). Pas `reprendre` : elle enchaîne sur
+  le travail, qui se ferait alors sur ce modèle.
+- **La production reste à David** : aucun skill n'y écrit seul, sauf `db:migrate` aux 4 conditions
+  de `CLAUDE.md` ; `trier-nuit`, lancé par une
+  tâche planifiée, ne merge jamais.
+
+### Ce qu'on pourrait améliorer
+
+- **Les dix premières décisions d'architecture** (ADR 0001 à 0010) ont été reconstruites de
+  mémoire le 2026-09-28 : une date ou une nuance peut être fausse, et rien ne dit qu'elles ont
+  été vérifiées depuis.
+- **Le skill personnel `llm-council`** n'est pas dans le dépôt : il n'existe que sur le Mac de
+  David, et une autre machine ne l'aurait pas.
 
 ---
 
@@ -59,7 +120,7 @@ parce que… ») ; c'est toi qui rouvres ou non.
 
 - `CONTEXT.md` : c'est **ton** glossaire. Une définition fausse → le dire, tu fais foi.
 - Les fiches de `docs/adr/` : les dix premières (0001 à 0010) ont été reconstruites à partir des
-  mémoires de Claude le 2026-09-28 — une date ou une nuance peut être à corriger.
+  mémoires de Claude le 2026-09-28 — une date ou une nuance peut être à corriger (non vérifié le 2026-12-08).
 
 ---
 
@@ -126,15 +187,46 @@ réservés eux aussi), la relecture dans `/dev/modeles` et la publication.
   `ensembles-2de`, appliquée à n'importe quel niveau.
 - Jamais le nom de la plateforme dans un commit (le hook le refuse), une branche ou une PR.
 
+## `automatismes` — un bloc des automatismes du lycée
+
+`/automatismes` seul : la session te liste les blocs des automatismes du lycée (libres, pris, publiés) et
+te demande lequel prendre (`/automatismes proportions` le prend directement). Elle le mène ensuite comme
+le bloc « calcul numérique et algébrique » : 2de, 1re et Tle d'un coup, relevé ligne du BO par ligne,
+questions de structure et phase 0 avec toi, points ⚙ et renvois, un gros lot, relecture dans
+`/dev/modeles`, publication. Elle ne s'arrête que là où il te faut trancher ou écrire en prod.
+
+## `chapitres-niveau` — les modèles de chapitre d'une année
+
+`/chapitres-niveau <niveau>` (ou « crée les modèles de chapitre de la 1re spé ») : la session refait pour un
+autre niveau ce qui a été fait pour la Terminale spécialité. Elle relève les modèles de chapitre et les points
+du programme en prod, puis te soumet deux choses à valider : le découpage de l'année (ordre, titres, durées,
+renommages) et la répartition des points entre les chapitres (la rubrique du BO, plus des exceptions). Elle
+écrit le SQL qui crée les modèles, que tu passes toi-même dans Supabase, puis la migration qui relie les points
+aux modèles. Elle finit par le journal d'année, où `/series-chapitre` prend ensuite les chapitres dans l'ordre.
+
+## `series-chapitre` — le bloc « Je vérifie que j'ai compris » d'un chapitre
+
+`/series-chapitre <niveau> <chapitre>` (ou « fais les séries du chapitre X ») : la session refait pour un
+autre chapitre ce qui a été fait pour « Quantifier le hasard » en 1re spé. Elle te soumet quatre choses à
+valider : le découpage (parties, groupes, types), la composition de chaque série (page à cocher), la
+phase 0 des modèles qui manquent (surtout Cours et Méthodes) et leur relecture. Elle génère ensuite le
+fichier des séries (dans `scripts/series/chapitres/`), le simule contre la prod et l'essaie en local. C'est toi qui
+lances l'écriture en prod (`creer-series-chapitre.ts --publier`), qui enregistre les séries, les rattache
+au modèle de chapitre et les publie dans les chapitres de classe qui lui sont liés.
+
+Les pièges rencontrés sont à part, dans [series-chapitre-pieges.md](series-chapitre-pieges.md), rangés par étape :
+la session lit la section au début de l'étape, et y ajoute ses leçons en fin de chapitre (2026-12-22).
+
 ## `reprendre` — repartir d'un chantier après un `/clear`
 
 `/reprendre <sujet>` (ou « reprends », « on en était où ? ») : la session retrouve le journal
 `docs/wip/<sujet>-progress.md` (d'après l'argument, sinon le worktree ou la branche, sinon elle te
 liste les chantiers actifs) et n'en lit **que le bloc « Reprendre ici »**, puis te dit en 5 lignes
 l'état, la prochaine action et ce qui t'attend. Un journal sans bloc en reçoit un au passage.
-Elle tourne en **Sonnet** (`model: sonnet` dans son en-tête) : le changement ne vaut que pour
-ce tour, ton message suivant repart sur le modèle de la session. C'est pourquoi elle attend
-toujours ton go au lieu d'enchaîner sur la prochaine action.
+Si rien ne t'attend et que le bloc dit vrai, elle enchaîne sur la prochaine action sans demander
+ton go ; sinon elle pose la question et s'arrête. Elle tourne sur le modèle de la session : un
+`model: sonnet` dans son en-tête vaudrait jusqu'à ton message suivant, donc aussi pour le travail
+enchaîné (décision du 2026-12-22).
 
 Le but est d'économiser des tokens : une session qui s'étire sur plusieurs PR relit tout son
 historique à chaque message. Après chaque merge, la session met le bloc à jour et te propose
@@ -147,8 +239,56 @@ compte survit au `/clear` : travail du chantier commité et poussé (worktree et
 sans pousser les commits d'une autre session), PR et CI notées, serveurs de la session arrêtés,
 bloc « Reprendre ici » relu et réécrit s'il ment (un seul titre, numéros de PR vérifiés), journal
 commité. Puis elle te donne les deux lignes à taper, `/clear` et `/reprendre <sujet>` : Claude ne
-peut pas lancer lui-même ces commandes de l'interface. En **Sonnet**, comme `reprendre`.
+peut pas lancer lui-même ces commandes de l'interface. En **Sonnet**.
 Créée le 2026-10-29.
+
+---
+
+## `prendre-lot` — la seule porte pour traiter les écarts
+
+`/prendre-lot` (ou « prends un lot », « traite les écarts ») dans une session neuve, pour **tous**
+les écarts du registre, E des vérifications à l'écran compris. Elle lit
+[`docs/wip/ecarts-lots.md`](../wip/ecarts-lots.md), où chaque écart ouvert est à une seule place ;
+elle **range** d'abord les écarts neufs (ouverts au registre, absents du fichier), puis prend le
+premier lot libre, le **réserve** par un commit poussé avant tout travail et ouvre son chantier
+(`ecarts-<lot>` : worktree, branche, journal). `/prendre-lot <nom>` pour choisir toi-même. Elle
+refuse de prendre un lot quand six sont déjà en cours, ou un deuxième lot mathAST. À la fin du
+lot elle l'écrit « fait » et te propose `/clear` puis `/prendre-lot` pour le suivant ; un lot
+interrompu se reprend par `/reprendre ecarts-<lot>`. Créée le 2026-11-28, seule porte depuis le
+2026-12-04.
+
+## `trier-nuit` — le tri du matin
+
+Ouverte par la tâche de nuit, en fin de nuit, quand il y a des tests rouges ou des preuves
+d'écarts cassées nouveaux (au plus 15) : session `trier-nuit-<date>`, tmux, Remote Control. Elle
+lit `pnpm nuit`, rejoue chaque rouge seul (jamais WebKit), le classe (défaut du test, vrai défaut,
+rouge de charge, question), corrige les tests sans changer l'attendu, inscrit les vrais défauts au
+registre, écrit la section de la nuit dans `docs/wip/trier-nuit-progress.md`, ouvre la PR et te
+prévient. **Elle ne merge jamais** (tâche planifiée). `/trier-nuit` à la main trie la dernière nuit.
+Créée le 2026-12-06 ; doc : [tache-de-nuit.md](tache-de-nuit.md) § « Tri du matin ».
+
+## `prendre-outil` — un lot d'outils manquants
+
+`/prendre-outil <lot>` (ou « prends un lot d'outils » ; `pnpm outils lancer` ouvre la session d'elle-même) :
+comme `prendre-lot`, mais pour les outils « À faire » de [`docs/wip/outils-manquants.md`](../wip/outils-manquants.md).
+Elle lit [`outils-lots.md`](../wip/outils-lots.md), réserve le lot s'il ne l'est pas (`pnpm outils reserver <lot>`,
+réservation poussée avant tout travail), ouvre le chantier `outil-<lot>` (worktree, branche `feat/outil-<lot>`,
+journal) et mène les outils un par un : phase 0, tests, PR.
+
+## `classiques-chapitre` — les grands classiques d'un chapitre
+
+`/classiques-chapitre <lot>` (ou `pnpm classiques lancer`, trois sessions à la fois) : écrit les fiches « Grands
+classiques » et « Pour aller plus loin » d'un chapitre du lycée. Elle lit [`classiques-lots.md`](../wip/classiques-lots.md),
+réserve le chapitre, part de la liste du niveau **que tu as validée**, fait rédiger et vérifie, puis ouvre la PR ;
+l'écriture en prod (`pnpm classiques:creer <dossier> --publier`) reste à toi. Créée le 2026-12-24.
+
+## `exporter-session` — la conversation en Markdown
+
+`/exporter-session` (ou « exporte la session ») : relit la transcription de la session en cours
+(`~/.claude/projects/<dossier>/<session>.jsonl`) et en écrit une version Markdown lisible dans
+un dossier `session-transcripts` sous `docs` : tes messages et les réponses de Claude, sans sorties de commandes ni
+rapports d'agents. Elle tourne en **Haiku** et prend l'identifiant de la session en cours, jamais « la
+transcription la plus récente » (une autre session parallèle l'emporterait).
 
 ---
 
@@ -173,7 +313,7 @@ devait revenir.
 projets marqués clos, les chemins cités qui ont disparu, puis lit les deux fichiers et te propose
 une liste numérotée : archiver, fusionner, raccourcir, déplacer. **Elle ne touche à rien avant ta
 réponse**, ne supprime jamais une mémoire sans ton « oui » sur ce fichier, et ne retire jamais une
-règle de `CLAUDE.md` (elle en déplace seulement le détail ou le pourquoi). Comme `reprendre`, elle
+règle de `CLAUDE.md` (elle en déplace seulement le détail ou le pourquoi). Elle
 tourne en **Sonnet** pour ce tour ; l'application se fait au tour suivant.
 
 ---
@@ -202,4 +342,4 @@ Installé le 2026-10-21 depuis [aiwithremy/claude-skills-llm-council](https://gi
 
 ---
 
-Vérifié contre le code le 2026-10-22.
+Revérifiée en entier le 2026-12-08 (`verifie:`).

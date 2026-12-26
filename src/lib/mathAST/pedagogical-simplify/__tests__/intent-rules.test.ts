@@ -19,7 +19,7 @@ import {
 	trigSimplifyRules
 } from '../../pattern/rule-sets';
 import { categorizeRule, selectRulesForIntent } from '../intent-rules';
-import type { SimplifyIntent } from '../types';
+import type { RewriteToward } from '../types';
 
 /**
  * Default V1 flag combination — trig + log/exp + abs ON, hyperbolic OFF.
@@ -38,7 +38,7 @@ const ruleNamesOf = (rules: { readonly name: string }[]): Set<string> =>
 
 describe('selectRulesForIntent — factoriser', () => {
 	it('includes algebraic factoring rules and excludes expansion rules', () => {
-		const { rules } = selectRulesForIntent('factoriser', DEFAULT_V1_FLAGS);
+		const { rules } = selectRulesForIntent('factored', DEFAULT_V1_FLAGS);
 		const names = ruleNamesOf([...rules]);
 		// factoring rules included
 		expect(names.has('diff-squares-symbolic')).toBe(true);
@@ -53,29 +53,29 @@ describe('selectRulesForIntent — factoriser', () => {
 
 describe('selectRulesForIntent — developper', () => {
 	it('aucune règle : le pipeline répond par expand (normalize-usages)', () => {
-		expect(selectRulesForIntent('developper', DEFAULT_V1_FLAGS).rules).toEqual([]);
+		expect(selectRulesForIntent('expanded', DEFAULT_V1_FLAGS).rules).toEqual([]);
 	});
 });
 
 describe('selectRulesForIntent — reduire', () => {
 	it('excludes both factoring and expansion rules, and finishes with tidy, not normalize', () => {
-		const { rules } = selectRulesForIntent('reduire', DEFAULT_V1_FLAGS);
+		const { rules } = selectRulesForIntent('reduced', DEFAULT_V1_FLAGS);
 		const names = ruleNamesOf([...rules]);
 		expect(names.has('diff-squares-symbolic')).toBe(false);
 		expect(names.has('expand-sum-squared')).toBe(false);
 	});
 
 	it('includes pythagorean (always-true identity) when trig enabled', () => {
-		const { rules } = selectRulesForIntent('reduire', DEFAULT_V1_FLAGS);
+		const { rules } = selectRulesForIntent('reduced', DEFAULT_V1_FLAGS);
 		expect(ruleNamesOf([...rules]).has('pythagorean')).toBe(true);
 	});
 });
 
 describe('selectRulesForIntent — auto', () => {
 	it('has the rules of reduire : no factoring at all, no expansion rule, no normalize', () => {
-		const { rules } = selectRulesForIntent('auto', DEFAULT_V1_FLAGS);
+		const { rules } = selectRulesForIntent('cleanest', DEFAULT_V1_FLAGS);
 		const names = ruleNamesOf([...rules]);
-		// `auto` ne factorise jamais (ADR 0007) : les identités symboliques
+		// `cleanest` ne factorise jamais (ADR 0007) : les identités symboliques
 		// faisaient l'aller-retour `x²+2x+1 → (x+1)² → x²+2x+1` à l'écran
 		for (const name of [
 			'diff-squares-numeric',
@@ -93,14 +93,14 @@ describe('selectRulesForIntent — auto', () => {
 		// But pythagorean (unambiguous identity) is included
 		expect(names.has('pythagorean')).toBe(true);
 		expect(names).toEqual(
-			ruleNamesOf([...selectRulesForIntent('reduire', DEFAULT_V1_FLAGS).rules])
+			ruleNamesOf([...selectRulesForIntent('reduced', DEFAULT_V1_FLAGS).rules])
 		);
 	});
 });
 
 describe('selectRulesForIntent — flag toggles', () => {
-	// `developper` n'a plus de règles (normalize-usages)
-	const intents: SimplifyIntent[] = ['factoriser', 'reduire', 'auto'];
+	// `expanded` n'a plus de règles (normalize-usages)
+	const intents: RewriteToward[] = ['factored', 'reduced', 'cleanest'];
 
 	it.each(intents)('enableTrig=false excludes all trig identity rules (intent=%s)', (intent) => {
 		const { rules } = selectRulesForIntent(intent, { ...DEFAULT_V1_FLAGS, enableTrig: false });

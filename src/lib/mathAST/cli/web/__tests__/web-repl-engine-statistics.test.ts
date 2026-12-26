@@ -4,7 +4,9 @@
  * Chantier outils statistiques, lot 1 (2026-10-01) : le moteur ne calcule plus
  * lui-même, il délègue à `src/lib/statistics/`. Lot 5 (Q38) : sa sortie passe
  * en français ; `statistics-commands.golden.json` a été RECAPTURÉ après ce
- * changement voulu, il fige désormais la sortie française.
+ * changement voulu, il fige désormais la sortie française. ADR 0046 (2026-11-29) :
+ * `output` est au point (langue interne du registre), `typedOutput` est le texte à
+ * la virgule que la porte rend à l'élève.
  *
  * Écarts voulus, figés ci-dessous :
  * - `.stats 0.1, 0.1, 0.1` affichait un écart type de `1.38778e-17` (moyenne
@@ -18,6 +20,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { writeTyped } from '../../core/door';
 import * as describeModule from '../../../../statistics/describe';
 import * as bivariateModule from '../../../../statistics/bivariate';
 import { Fraction } from '../../../../statistics/fraction';
@@ -44,6 +47,14 @@ describe('sortie inchangée par le rebranchement', () => {
 		expect(result.success).toBe(success);
 		expect(result.output).toBe(output);
 		expect(result.latex ?? null).toBe(latex);
+	});
+
+	// ADR 0046 : le registre écrit au point, la porte rend à l'élève le texte à la
+	// virgule qu'il lisait avant (`typedOutput`, capturé AVANT le passage au point)
+	it.each(golden)('$command : inchangé pour l’élève', ({ command, typedOutput }) => {
+		const result = new WebReplEngine().execute(command);
+
+		expect(writeTyped(result).output).toBe(typedOutput);
 	});
 });
 
@@ -113,11 +124,12 @@ describe('`.stats` en français', () => {
 		expect(output.join('\n')).not.toMatch(/mean|stdev|Mediane\b/);
 	});
 
-	it('avec « ; », la virgule est décimale', () => {
-		const output = lines('.stats 12,5 ; 3');
+	// Langue interne (ADR 0046) : le décimal s'écrit au point, la porte traduit `12,5 ; 3`
+	it('avec « ; », le décimal s’écrit au point', () => {
+		const output = lines('.stats 12.5 ; 3');
 
 		expect(output).toContain('Effectif : 2');
-		expect(output).toContain('Moyenne = 7,75');
+		expect(output).toContain('Moyenne = 7.75');
 	});
 
 	it('la forme avec virgules reste acceptée', () => {
@@ -138,11 +150,17 @@ describe('`.stats` en français', () => {
 		expect(new WebReplEngine().execute(command).success).toBe(false);
 	});
 
-	// `3,4` après « : » était lu 3 et 4 alors que la virgule est décimale à gauche
+	// `3,4` après « : » était lu 3 et 4 alors que « ; » sépare à gauche
 	it('un « ; » fixe la convention pour tout l’argument, effectifs compris', () => {
-		expect(lines('.stats 1 ; 2 : 3,5 ; 4')).toContain('Effectif : 7,5');
-		// 3,4 est UN effectif (décimal) : un seul pour deux valeurs, refusé
+		// 3.5 est UN effectif, refusé parce qu'il n'est pas entier (V186)
+		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3.5 ; 4').output).toBe(
+			"Un effectif est un nombre entier : 3.5 n'en est pas un."
+		);
+		// 3.4 est UN effectif (décimal) : un seul pour deux valeurs, refusé
+		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3.4').success).toBe(false);
+		// Avec « ; », une virgule n'est plus lue : ni décimale (la porte), ni séparatrice
 		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3,4').success).toBe(false);
+		expect(new WebReplEngine().execute('.stats 12,5 ; 3').success).toBe(false);
 	});
 
 	it('le message d’usage montre « ; » et les effectifs', () => {
@@ -164,9 +182,9 @@ describe('`.ajustement` en français', () => {
 		const result = new WebReplEngine().execute('.linreg 1,2,3,4,5 : 1,3,2,4,5');
 
 		expect(result.output).toContain('Ajustement affine');
-		expect(result.output).toContain('Coefficient directeur a = 0,9');
-		expect(result.output).toContain('Ordonnée à l’origine b = 0,3');
-		expect(result.output).toContain('r = 0,9');
+		expect(result.output).toContain('Coefficient directeur a = 0.9');
+		expect(result.output).toContain('Ordonnée à l’origine b = 0.3');
+		expect(result.output).toContain('r = 0.9');
 		expect(result.output).not.toMatch(/Regression|Ordonnee|R²/);
 	});
 
@@ -183,45 +201,45 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 	const lines = (command: string) => new WebReplEngine().execute(command).output.split('\n');
 	const SERIES = '.linreg 1,2,3,4,5,6 : 12,15,19,22,27,30';
 	// Valeurs décimales : « ; » entre les valeurs (2026-10-08, la virgule est décimale)
-	const EXPONENTIAL = '.linreg 0 ; 1 ; 2 ; 3 ; 4 ; 5 : 2,1 ; 3 ; 4,6 ; 6,9 ; 10,2 ; 15,4';
+	const EXPONENTIAL = '.linreg 0 ; 1 ; 2 ; 3 ; 4 ; 5 : 2.1 ; 3 ; 4.6 ; 6.9 ; 10.2 ; 15.4';
 
 	it('point moyen, droite arrondie au millième, r (plus de R²)', () => {
 		const output = lines(SERIES);
 
-		expect(output).toContain('  Point moyen : G(3,5 ; 20,833)');
-		expect(output).toContain('  y = 3,686x + 7,933');
-		expect(output).toContain('  Coefficient directeur a ≈ 3,686');
-		expect(output).toContain('  Ordonnée à l’origine b ≈ 7,933');
-		expect(output).toContain('  Coefficient de corrélation : r ≈ 0,998');
+		expect(output).toContain('  Point moyen : G(3.5 ; 20.833)');
+		expect(output).toContain('  y = 3.686x + 7.933');
+		expect(output).toContain('  Coefficient directeur a ≈ 3.686');
+		expect(output).toContain('  Ordonnée à l’origine b ≈ 7.933');
+		expect(output).toContain('  Coefficient de corrélation : r ≈ 0.998');
 		expect(output.join('\n')).not.toContain('R²');
 	});
 
 	it('r exact quand r² est un carré (r = 0,9)', () => {
 		expect(lines('.linreg 1,2,3,4,5 : 1,3,2,4,5')).toContain(
-			'  Coefficient de corrélation : r = 0,9'
+			'  Coefficient de corrélation : r = 0.9'
 		);
 	});
 
 	it('prévision en x : extrapolation', () => {
-		expect(lines(`${SERIES} ; x = 8`)).toContain('  Pour x = 8 : y ≈ 37,419 (extrapolation)');
+		expect(lines(`${SERIES} ; x = 8`)).toContain('  Pour x = 8 : y ≈ 37.419 (extrapolation)');
 	});
 
 	it('prévision en x : interpolation, et prévision en y', () => {
 		const output = lines(`${SERIES} ; x = 4,5 ; y = 25`);
 
-		expect(output).toContain('  Pour x = 4,5 : y ≈ 24,519 (interpolation)');
-		expect(output).toContain('  Pour y = 25 : x ≈ 4,630 (interpolation)');
+		expect(output).toContain('  Pour x = 4.5 : y ≈ 24.519 (interpolation)');
+		expect(output).toContain('  Pour y = 25 : x ≈ 4.630 (interpolation)');
 	});
 
 	it('changement de variable z = ln(y) : droite en z, relation, prévision', () => {
 		const output = lines(`${EXPONENTIAL} ; z = ln(y) ; x = 7`);
 
-		expect(output).toContain('  z = 0,401x + 0,723');
+		expect(output).toContain('  z = 0.401x + 0.723');
 		expect(output).toContain(
-			'  Relation entre x et y : y = e^(0,723) × e^(0,401x) ≈ 2,061 × e^(0,401x)'
+			'  Relation entre x et y : y = e^(0.723) × e^(0.401x) ≈ 2.061 × e^(0.401x)'
 		);
-		expect(output).toContain('  Pour x = 7 : y ≈ 34,152 (extrapolation)');
-		expect(output).toContain('  Point moyen du nuage (x ; z) : G(2,5 ; 1,726)');
+		expect(output).toContain('  Pour x = 7 : y ≈ 34.152 (extrapolation)');
+		expect(output).toContain('  Point moyen du nuage (x ; z) : G(2.5 ; 1.726)');
 	});
 
 	it('le LaTeX donne la droite ajustée (z en fonction de x)', () => {
@@ -233,20 +251,20 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 	it('changement de variable sur x : t = ln(x)', () => {
 		const output = lines('.linreg 1,2,3,4 : 1,2,3,4 ; t = ln(x)');
 
-		expect(output).toContain('  y = 2,105t + 0,828');
-		expect(output).toContain('  Coefficient directeur a ≈ 2,105');
-		expect(output).toContain('  Ordonnée à l’origine b ≈ 0,828');
-		expect(output).toContain('  Relation entre x et y : y = 2,105 ln(x) + 0,828');
-		expect(output).toContain('  Point moyen du nuage (t ; y) : G(0,795 ; 2,5)');
-		expect(output).toContain('  Coefficient de corrélation : r ≈ 0,980');
+		expect(output).toContain('  y = 2.105t + 0.828');
+		expect(output).toContain('  Coefficient directeur a ≈ 2.105');
+		expect(output).toContain('  Ordonnée à l’origine b ≈ 0.828');
+		expect(output).toContain('  Relation entre x et y : y = 2.105 ln(x) + 0.828');
+		expect(output).toContain('  Point moyen du nuage (t ; y) : G(0.795 ; 2.5)');
+		expect(output).toContain('  Coefficient de corrélation : r ≈ 0.980');
 	});
 
-	it('forme inconnue : la liste des huit formes', () => {
+	it('forme inconnue : la liste des douze formes', () => {
 		const result = new WebReplEngine().execute(`${SERIES} ; z = exp(y)`);
 
 		expect(result.success).toBe(false);
-		expect(result.output).toContain('z = ln(y), z = y², z = √y, z = 1/y');
-		expect(result.output).toContain('t = ln(x), t = x², t = √x, t = 1/x');
+		expect(result.output).toContain('z = ln(y), z = log(y), z = y², z = √y, z = 1/y, z = 1/√y');
+		expect(result.output).toContain('t = ln(x), t = log(x), t = x², t = √x, t = 1/x, t = 1/√x');
 	});
 
 	it('hors du domaine : le point fautif', () => {
@@ -291,7 +309,7 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 		const result = new WebReplEngine().execute(`${SERIES} ; x = 8 ;`);
 
 		expect(result.success).toBe(true);
-		expect(result.output).toContain('  Pour x = 8 : y ≈ 37,419 (extrapolation)');
+		expect(result.output).toContain('  Pour x = 8 : y ≈ 37.419 (extrapolation)');
 	});
 
 	// Les huit fonctions sont injectives sur leur domaine : t constant ⇔ x constant

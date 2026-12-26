@@ -1,0 +1,174 @@
+{
+	"id": "053391dc-f050-4e0a-afe0-9e5f8071035e",
+	"title": "Utiliser la distributivité",
+	"description": "Factorisation pour obtenir un facteur égal à $10$",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "digits:1.1"
+			},
+			{
+				"name": "b",
+				"expression": "2..8"
+			}
+		],
+		"conditions": ["mod(10*a, 10) != 0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{b}}*{{a}}+{{eval:10-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + {{eval:10-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{a}}*{{b}}+{{eval:10-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}} + {{eval:10-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{b}}*{{a}}+{{a}}*{{eval:10-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:10-b}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{a}}*{{b}}+{{a}}*{{eval:10-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}  \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}}+ \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:10-b}} \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times \\left( {{b}} + {{eval:10-b}} \\right)\\\\  \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times 10 \\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["58"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5.8",
+				"b": "8"
+			},
+			"description": "v0 5,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.3",
+				"b": "2"
+			},
+			"description": "v1 0,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["99"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9.9",
+				"b": "5"
+			},
+			"description": "v2 9,9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1.2",
+				"b": "7"
+			},
+			"description": "v3 1,2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5.8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5.8",
+				"b": "8"
+			},
+			"description": "oubli du 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.2",
+				"b": "7"
+			},
+			"description": "×100",
+			"variationIndex": 3
+		}
+	]
+}

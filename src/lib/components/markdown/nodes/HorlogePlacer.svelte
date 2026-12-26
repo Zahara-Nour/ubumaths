@@ -3,7 +3,7 @@
 	=========================================================
 
 	L'élève pose les DEUX aiguilles d'un cadran (CP-047, CE1-060, CE2-058,
-	CM1-093 ; chantier `docs/wip/reponses-a-placer-progress.md` § 13, 14).
+	CM1-093 ; chantier `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14).
 
 	- Aiguilles indépendantes (pas de remontoir), chacune sur l'un des 60 crans.
 	- Au départ, les deux aiguilles attendent sur le 12, grisées en pointillés :
@@ -20,7 +20,7 @@
 	  la phrase de `handsMistakes` et le cadran juste à côté.
 	- Sans `answer` (aperçu du prof, cours) : le même geste, rien de jugé.
 	- Heure à secondes (`placer: 9 h 25 min 40 s`, chantier
-	  `docs/wip/cercle-trotteuse-progress.md`) : une troisième aiguille, la
+	  `docs/archive/wip/cercle-trotteuse-progress.md`) : une troisième aiguille, la
 	  trotteuse, et une troisième étiquette ; réponse `"47 25 40"`.
 
 	@module components/markdown/nodes/HorlogePlacer

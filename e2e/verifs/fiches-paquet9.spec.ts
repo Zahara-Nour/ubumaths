@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { assertLocalServerEnv, login, sql, TEACHER, withFirstVersion } from './helpers/carnet';
 import {
 	createWorksheet,
 	FICHES_TMP,
@@ -98,8 +98,8 @@ async function copyOf(title: string, tag: string, type?: string): Promise<string
 		[src[0].id, id]
 	);
 	await sql(
-		`insert into worksheet_exercises (worksheet_id, exercise_id, position)
-		 select $2, exercise_id, row_number() over (order by position) from worksheet_exercises
+		`insert into worksheet_exercises (worksheet_id, exercise_id, exercise_version_id, position)
+		 select $2, exercise_id, exercise_version_id, row_number() over (order by position) from worksheet_exercises
 		 where worksheet_id = $1 order by position limit 2`,
 		[src[0].id, id]
 	);
@@ -185,7 +185,7 @@ async function teacherPdf(page: Page, worksheetId: string, options: { saveAs: st
 		await expect(kind).toBeVisible({ timeout: 8_000 });
 	}).toPass({ timeout: 90_000 });
 	await pick(page, /^PDF à générer/, /^Fiche\s*(✓)?$/);
-	return savePdf(page, 'Telecharger', options.saveAs);
+	return savePdf(page, 'Télécharger', options.saveAs);
 }
 
 async function openEditor(page: Page, id: string): Promise<void> {
@@ -202,6 +202,9 @@ test.afterAll(async () => {
 	await wipe();
 });
 
+/** Les fiches reprises sont toutes antérieures à cette date (la première fiche écrite après est du 2026-12-02) */
+const FIN_DE_LA_REPRISE = '2026-12-02T00:00:00Z';
+
 test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, titres libres inchangés, « Evaluation : Produit scalaire » est une évaluation', async ({
 	page
 }) => {
@@ -209,7 +212,8 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 	await login(page, TEACHER.email, TEACHER.password);
 	const tree = await treeOf();
 
-	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise
+	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise (nuit du
+	// 2026-12-05 : « Essai déclinaisons », créée à la main le 2026-12-04, comptait en plus)
 	const all = await sql<{
 		id: string;
 		title: string;
@@ -220,8 +224,12 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 		`select id, title, type, category, custom_title from worksheets
 		 where created_by = $1
 		   and (description is null or (description not like $2 and description not like 'Verifs%'))
-		   and title not like 'Verifs%'`,
-		[TEACHER_ID, `${PREFIX}%`]
+		   and title not like 'Verifs%'
+		   -- Les fiches reprises gardent leur date d'origine : les 50 sont toutes d'avant le 2026-12-02.
+		   -- La base locale est une copie de la prod du jour, qui compte des fiches écrites depuis
+		   -- (6 au 2026-12-15 : 4 le 2026-12-02, 2 le 2026-12-07) : elles ne sont pas de la reprise
+		   and created_at < $3::timestamptz`,
+		[TEACHER_ID, `${PREFIX}%`, FIN_DE_LA_REPRISE]
 	);
 	expect(all.length).toBe(50);
 
@@ -517,8 +525,11 @@ async function createExercise9(
 	answers: string
 ): Promise<string> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, 'verifs9', '{}', 'Verifs9', $2, 'automatisme', $3::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, 'verifs9', $2, 'technique') returning id`,
+			{ variations: '$3::jsonb' }
+		),
 		[
 			title,
 			TEACHER_ID,
@@ -876,7 +887,7 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 		const easy = page.getByRole('checkbox', { name: 'Lecture facilitée' });
 		await expect(easy).not.toBeChecked();
 		await easy.check();
-		const pdf = await savePdf(page, 'Telecharger', `p9-prof-easy-${test.info().project.name}.pdf`);
+		const pdf = await savePdf(page, 'Télécharger', `p9-prof-easy-${test.info().project.name}.pdf`);
 		expect(fontNames(pdf).filter((f) => !/^Luciole/i.test(f))).toEqual([]);
 		expect(fontNames(pdf).some((f) => /Luciole.*Math/i.test(f))).toBe(true);
 		// Rien n'est enregistré pour personne : le réglage de l'élève reste éteint
@@ -1025,9 +1036,19 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 			`insert into chapter_worksheets (chapter_id, worksheet_id, published_at) values ($1, $2, now() - interval '1 minute')`,
 			[chapter, id]
 		);
+		// Une distribution vise UNE classe OU des élèves choisis (ADR 0054) : la classe a la sienne,
+		// l'élève nommé garde celle de plus haut.
+		const classAssignment = (
+			await sql<{ id: string }>(
+				`insert into worksheet_assignments
+				   (worksheet_id, title, individualized, status, created_by, show_corrections, correction_release_mode)
+				 values ($1, 'Verifs9 affectation reprise (classe)', false, 'active', $2, true, 'immediate') returning id`,
+				[id, TEACHER_ID]
+			)
+		)[0].id;
 		await sql(
 			`insert into worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)`,
-			[assignment, classId]
+			[classAssignment, classId]
 		);
 		const existing = await sql<{ token: string }>(
 			`select token from class_course_share_tokens where class_id = $1 and is_active and (expires_at is null or expires_at > now()) limit 1`,

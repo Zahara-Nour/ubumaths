@@ -223,6 +223,8 @@ describe('détacher un chapitre', () => {
 			'chapter_worksheets',
 			'chapter_series',
 			'chapter_series',
+			'chapter_blockly_exercises',
+			'chapter_blockly_exercises',
 			'chapter_sections',
 			'chapter_template_instantiations'
 		]);

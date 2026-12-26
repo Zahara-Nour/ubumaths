@@ -145,10 +145,10 @@ async function seedExercise(createdBy: string, isPublic: boolean): Promise<strin
 	return exercise.id;
 }
 
-async function seedClassification(exerciseId: string, nodeId: string, isPrimary = false) {
+async function seedClassification(exerciseId: string, nodeId: string) {
 	const { error } = await service
 		.from('exercise_classifications')
-		.insert({ exercise_id: exerciseId, node_id: nodeId, is_primary: isPrimary });
+		.insert({ exercise_id: exerciseId, node_id: nodeId });
 	if (error) throw new Error(`décor : rangement refusé : ${error.message}`);
 }
 
@@ -592,29 +592,17 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 		it('le prof auteur range son exercice (ligne rendue), dans une notion puis une sous-notion', async () => {
 			const primary = await teacherClient
 				.from('exercise_classifications')
-				.insert({ exercise_id: teacherExercise, node_id: notion.id, is_primary: true })
-				.select('exercise_id, node_id, is_primary');
+				.insert({ exercise_id: teacherExercise, node_id: notion.id })
+				.select('exercise_id, node_id');
 			expect(primary.error).toBeNull();
-			expect(primary.data).toEqual([
-				{ exercise_id: teacherExercise, node_id: notion.id, is_primary: true }
-			]);
+			expect(primary.data).toEqual([{ exercise_id: teacherExercise, node_id: notion.id }]);
 
 			const secondary = await teacherClient
 				.from('exercise_classifications')
 				.insert({ exercise_id: teacherExercise, node_id: subnotion.id, position: 1 })
-				.select('node_id, is_primary, position');
+				.select('node_id, position');
 			expect(secondary.error).toBeNull();
-			expect(secondary.data).toEqual([{ node_id: subnotion.id, is_primary: false, position: 1 }]);
-		});
-
-		it('deux rangements principaux pour un même exercice : refusé (23505)', async () => {
-			const { error } = await teacherClient
-				.from('exercise_classifications')
-				.update({ is_primary: true })
-				.eq('exercise_id', teacherExercise)
-				.eq('node_id', subnotion.id)
-				.select('is_primary');
-			expect(error?.code).toBe('23505');
+			expect(secondary.data).toEqual([{ node_id: subnotion.id, position: 1 }]);
 		});
 
 		it('ranger dans une branche : refusé (23514)', async () => {
@@ -647,7 +635,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 		});
 
 		it("le prof ne retire pas le rangement d'un exercice dont il n'est pas l'auteur (ligne intacte)", async () => {
-			await seedClassification(adminExercise, notion.id, true);
+			await seedClassification(adminExercise, notion.id);
 			const { data, error } = await teacherClient
 				.from('exercise_classifications')
 				.delete()
@@ -663,7 +651,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 			expect(still.data).toEqual([{ node_id: notion.id }]);
 		});
 
-		// S'appuie sur le rangement (exercice de l'admin → notion, principal) posé
+		// S'appuie sur le rangement (exercice de l'admin → notion) posé
 		// par le test précédent.
 		it.each([
 			['prof', () => teacherClient],
@@ -671,13 +659,13 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 		])(
 			"%s ne modifie pas le rangement d'un exercice dont il n'est pas l'auteur (ligne intacte)",
 			async (_who, getClient) => {
-				const unprimary = await getClient()
+				const reordered = await getClient()
 					.from('exercise_classifications')
-					.update({ is_primary: false })
+					.update({ position: 5 })
 					.eq('exercise_id', adminExercise)
 					.select('node_id');
-				expect(unprimary.error).toBeNull();
-				expect(unprimary.data).toEqual([]);
+				expect(reordered.error).toBeNull();
+				expect(reordered.data).toEqual([]);
 
 				const moved = await getClient()
 					.from('exercise_classifications')
@@ -689,9 +677,9 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 				const still = await service
 					.from('exercise_classifications')
-					.select('node_id, is_primary')
+					.select('node_id, position')
 					.eq('exercise_id', adminExercise);
-				expect(still.data).toEqual([{ node_id: notion.id, is_primary: true }]);
+				expect(still.data).toEqual([{ node_id: notion.id, position: 0 }]);
 			}
 		);
 
@@ -704,7 +692,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 			"%s voit le rangement d'un exercice public mais ne le modifie pas (ligne intacte)",
 			async (_who, getClient) => {
 				const exerciseId = await seedExercise(teacherId, true);
-				await seedClassification(exerciseId, notion.id, true);
+				await seedClassification(exerciseId, notion.id);
 
 				const seen = await getClient()
 					.from('exercise_classifications')
@@ -714,7 +702,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 				const upd = await getClient()
 					.from('exercise_classifications')
-					.update({ is_primary: false, node_id: subnotion.id })
+					.update({ position: 5, node_id: subnotion.id })
 					.eq('exercise_id', exerciseId)
 					.select('node_id');
 				expect(upd.error).toBeNull();
@@ -722,9 +710,9 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 				const still = await service
 					.from('exercise_classifications')
-					.select('node_id, is_primary')
+					.select('node_id, position')
 					.eq('exercise_id', exerciseId);
-				expect(still.data).toEqual([{ node_id: notion.id, is_primary: true }]);
+				expect(still.data).toEqual([{ node_id: notion.id, position: 0 }]);
 			}
 		);
 
@@ -754,7 +742,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 			const upd = await anon
 				.from('exercise_classifications')
-				.update({ is_primary: false })
+				.update({ position: 5 })
 				.eq('exercise_id', adminExercise);
 			expect(upd.error?.code).toBe('42501');
 
@@ -766,9 +754,9 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 			const still = await service
 				.from('exercise_classifications')
-				.select('node_id, is_primary')
+				.select('node_id, position')
 				.eq('exercise_id', adminExercise);
-			expect(still.data).toEqual([{ node_id: notion.id, is_primary: true }]);
+			expect(still.data).toEqual([{ node_id: notion.id, position: 0 }]);
 		});
 
 		it("anon ne voit pas le rangement d'un exercice privé (l'auteur, si)", async () => {
@@ -787,7 +775,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 		});
 
 		it("l'élève ne voit pas le rangement d'un exercice qu'il ne voit pas, mais voit celui d'un exercice public", async () => {
-			await seedClassification(publicExercise, subnotion.id, true);
+			await seedClassification(publicExercise, subnotion.id);
 
 			const hidden = await studentClient
 				.from('exercise_classifications')
@@ -807,10 +795,10 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 			for (const client of [studentClient, anon]) {
 				const visible = await client
 					.from('exercise_classifications')
-					.select('node_id, is_primary')
+					.select('node_id, position')
 					.eq('exercise_id', publicExercise);
 				expect(visible.error).toBeNull();
-				expect(visible.data).toEqual([{ node_id: subnotion.id, is_primary: true }]);
+				expect(visible.data).toEqual([{ node_id: subnotion.id, position: 0 }]);
 			}
 		});
 
@@ -846,7 +834,7 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 			expect(still.data).toEqual([{ node_id: notion.id }]);
 		});
 
-		it('nœud archivé après rangement : le rangement reste et is_primary se modifie', async () => {
+		it('nœud archivé après rangement : le rangement reste et sa position se modifie', async () => {
 			const leaf = await seedNode({
 				kind: 'subnotion',
 				name: name('C archivée après'),
@@ -868,11 +856,11 @@ describe('Arbre des notions (classification_nodes, source_types, rangements)', (
 
 			const upd = await teacherClient
 				.from('exercise_classifications')
-				.update({ is_primary: true })
+				.update({ position: 2 })
 				.eq('exercise_id', exerciseId)
-				.select('node_id, is_primary');
+				.select('node_id, position');
 			expect(upd.error).toBeNull();
-			expect(upd.data).toEqual([{ node_id: leaf.id, is_primary: true }]);
+			expect(upd.data).toEqual([{ node_id: leaf.id, position: 2 }]);
 
 			// Même valeur réécrite (le trigger `UPDATE OF node_id` se déclenche) : passe aussi.
 			const same = await teacherClient

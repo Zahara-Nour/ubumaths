@@ -103,7 +103,14 @@ export const statChartEntry: BlockCatalogEntry = {
 					values: '0 à 20, de 2 en 2 (ou 0 à 15 : de 1 en 1) ; à choisir',
 					defaultValue: 'calculé sur les données',
 					description:
-						'Axe vertical fixé : il part de 0, son haut est un multiple du pas, au plus 40 graduations. Une barre plus haute que l’axe est refusée. « à choisir » (avec placer: toutes) : 10 graduations sans nombres, l’élève choisit ce que vaut une graduation (1, 2, 5 ou 10) ; juste = la plus petite échelle où tout rentre ; une case pour l’échelle avant celles des barres ; données jusqu’à 100. Sur le PDF, l’enfant écrit l’échelle.'
+						'Axe vertical fixé : il part de 0, son haut est un multiple du pas, au plus 40 graduations. Une barre plus haute que l’axe est refusée. « à choisir » (avec placer: toutes) : 10 graduations sans nombres, l’élève choisit ce que vaut une graduation (1, 2, 5 ou 10 ; une donnée au-delà de 100 : 10, 20, 25, 50 ou 100) ; juste = la plus petite échelle où tout rentre ; une case pour l’échelle avant celles des barres ; données jusqu’à 1000. Sur les échelles 20, 25, 50, 100, les barres montent de 2, 5, 5, 10 : chaque donnée est un multiple du pas de l’échelle juste. Sur le PDF, l’enfant écrit l’échelle.'
+				},
+				{
+					key: 'couches',
+					values: 'les couches de chaque barre, de bas en haut : Loyer ; Courses ; Loisirs',
+					defaultValue: 'aucune',
+					description:
+						'Barres empilées : chaque ligne donne une valeur par couche (2021 = 600 ; 300 ; 100), chaque barre fait leur total. De 2 à 4 couches, chacune sa couleur et son motif (lisible en noir et blanc), légende sous le dessin ; couleur: donne celle de la couche du bas. Avec des pourcentages, chaque barre fait 100 %. valeurs: oui écrit chaque morceau, jamais le total. Refusé avec placer:, données:, indicateurs: et afficher:.'
 				}
 			]
 		},
@@ -115,7 +122,7 @@ export const statChartEntry: BlockCatalogEntry = {
 					values: 'les barres à construire : Natation ; Danse, ou toutes',
 					defaultValue: 'aucune',
 					description:
-						'L’élève monte ces barres (toucher la colonne, glisser, boutons ▲ ▼), d’unité en unité, même sur un axe gradué de 2 en 2 ; les autres sont dessinées. Une case par barre (note partielle) ; jamais d’effectif attendu écrit à l’écran. Exige axe: (calculé, il trahirait la plus grande barre) ou axe: à choisir, jusqu’à 100 au plus ; refusé avec valeurs: oui, indicateurs: (la barre se déduirait), des pourcentages ou deux séries. Avec données:, l’élève compte puis construit (série: affichée montre la série). Sur le PDF, les barres à construire sont absentes : l’enfant les dessine.'
+						'L’élève monte ces barres (toucher la colonne, glisser, boutons ▲ ▼), d’unité en unité, même sur un axe gradué de 2 en 2 (échelles 20 à 100 à choisir : de 2, 5 ou 10) ; les autres sont dessinées. Une case par barre (note partielle) ; jamais d’effectif attendu écrit à l’écran. Exige axe: (calculé, il trahirait la plus grande barre), jusqu’à 100 au plus, ou axe: à choisir (jusqu’à 1000) ; refusé avec valeurs: oui, indicateurs: (la barre se déduirait), des pourcentages ou deux séries. Avec données:, l’élève compte puis construit (série: affichée montre la série). Sur le PDF, les barres à construire sont absentes : l’enfant les dessine.'
 				}
 			]
 		},
@@ -130,9 +137,17 @@ export const statChartEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'étiquettes',
-					values: 'pourcentages | effectifs | angles | aucune',
+					values: 'pourcentages | effectifs | angles | fractions | aucune',
 					defaultValue: 'pourcentages',
-					description: 'Ce qui est écrit dans la légende.'
+					description:
+						'Ce qui est écrit dans la légende. fractions : la part simplifiée, en étage (2 sur 10 → 1/5).'
+				},
+				{
+					key: 'forme',
+					values: 'disque | demi-disque',
+					defaultValue: 'disque',
+					description:
+						'demi-disque : diagramme semi-circulaire, diamètre en bas ; chaque secteur fait sa part de 180°.'
 				}
 			]
 		},
@@ -260,7 +275,8 @@ export const statChartEntry: BlockCatalogEntry = {
 					key: 'X ~ B(n ; p)',
 					values: 'loi binomiale à la place de X = / P =',
 					defaultValue: 'aucune',
-					description: 'Les probabilités sont calculées. Aussi X ~ G(p) et X ~ U(a ; b).'
+					description:
+						'Les probabilités sont calculées, n jusqu’à 1 000 000. Aussi X ~ G(p), U(a ; b), P(λ), U([a ; b]), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b), H(N ; K ; n).'
 				},
 				{
 					key: 'indicateurs',
@@ -278,7 +294,8 @@ export const statChartEntry: BlockCatalogEntry = {
 					key: 'probabilités',
 					values: 'P(X = 3) ; P(X ⩽ 4) ; P(2 ⩽ X ⩽ 5)',
 					defaultValue: 'aucune',
-					description: 'Loi binomiale : probabilités calculées sous le tableau.'
+					description:
+						'Probabilités calculées sous le tableau : lois nommées, et loi donnée par X = / P = (somme exacte).'
 				},
 				{
 					key: 'diagramme, arrondi',
@@ -376,7 +393,7 @@ export const statChartEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'ajustement',
-					values: 'affine, ou un changement de variable (z = ln(y)…)',
+					values: 'affine, ou un changement de variable (z = ln(y), z = log(y), t = 1/√x…)',
 					defaultValue: 'aucun',
 					description: 'Trace la droite d’ajustement.'
 				},
@@ -426,6 +443,20 @@ export const statChartEntry: BlockCatalogEntry = {
 			explanation: 'Le bloc compte les valeurs lui-même et calcule les indicateurs.'
 		},
 		{
+			title: 'Barres empilées',
+			source: fence(
+				'barres',
+				'titre: Dépenses de la famille (en €)',
+				'axes: Année ; Montant (€)',
+				'couches: Loyer ; Courses ; Loisirs',
+				'2021 = 600 ; 300 ; 100',
+				'2022 = 620 ; 280 ; 150',
+				'2023 = 650 ; 320 ; 80'
+			),
+			explanation:
+				'Chaque barre est faite de trois morceaux posés l’un sur l’autre, le loyer en bas. Pour lire une couche qui ne part pas de l’axe, l’élève lit son bas et son haut : en 2023, les loisirs vont de 970 à 1050, soit 80 €.'
+		},
+		{
 			title: 'Construire des barres (question)',
 			source: fence(
 				'barres',
@@ -454,6 +485,21 @@ export const statChartEntry: BlockCatalogEntry = {
 				'L’axe a 10 graduations sans nombres : l’élève choisit ce que vaut une graduation (1, 2, 5 ou 10), puis monte toutes les barres. Juste : la plus petite échelle où tout rentre (ici 5). Une case pour l’échelle, puis une par barre.'
 		},
 		{
+			title: 'Choisir une grande échelle (question, CM1, CM2)',
+			source: fence(
+				'barres',
+				'axes: Jour ; Repas servis',
+				'axe: à choisir',
+				'lundi = 340',
+				'mardi = 520',
+				'jeudi = 760',
+				'vendredi = 410',
+				'placer: toutes'
+			),
+			explanation:
+				'Une donnée dépasse 100 : l’élève choisit parmi 10, 20, 25, 50 ou 100 (ici 100), et les barres montent de 10 en 10. Chaque donnée doit être un multiple du pas de l’échelle juste (20 : de 2 en 2 ; 25 et 50 : de 5 en 5 ; 100 : de 10 en 10).'
+		},
+		{
 			title: 'Diagramme circulaire',
 			source: fence(
 				'circulaire',
@@ -464,6 +510,31 @@ export const statChartEntry: BlockCatalogEntry = {
 				'étiquettes: angles'
 			),
 			explanation: 'Les secteurs sont calculés ; la légende donne les angles.'
+		},
+		{
+			title: 'Diagramme semi-circulaire',
+			source: fence(
+				'circulaire',
+				'forme: demi-disque',
+				'Bus = 14',
+				'Vélo = 6',
+				'Marche = 10',
+				'étiquettes: angles'
+			),
+			explanation: 'Un demi-disque : les angles se partagent 180°.'
+		},
+		{
+			title: 'Diagramme circulaire en fractions',
+			source: fence(
+				'circulaire',
+				'titre: Cocktail',
+				'Orange = 2',
+				'Ananas = 3',
+				'Citron = 4',
+				'Grenadine = 1',
+				'étiquettes: fractions'
+			),
+			explanation: 'La légende écrit la part de chaque ingrédient, simplifiée : 2 sur 10 → 1/5.'
 		},
 		{
 			title: 'Histogramme',

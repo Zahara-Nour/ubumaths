@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * Les réglages du tracé d'une fonction ou d'une suite : couleur, épaisseur
 	 * et style du trait (`setDisplay`, `setSequenceDisplay`). Une courbe jamais
@@ -46,7 +47,7 @@
 	};
 
 	const name = $derived(displayName(object.name));
-	const display = $derived(object.display);
+	const display = $derived(pouchOf(object).display);
 
 	/** Couleur et trait s'écrivent dans l'atelier, chacun avec son réglage. */
 	type StylePatch = Partial<Pick<CurveDisplay, 'color' | 'lineWidth' | 'lineStyle'>>;

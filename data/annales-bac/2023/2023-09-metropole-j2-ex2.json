@@ -1,0 +1,27 @@
+{
+	"title": "La fonction (2 − ln x)ln x et la courbe de sa dérivée",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "convexite", "limites-fonctions"],
+	"points": [
+		"TSPE-588",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-446",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"TCOMP-230",
+		"TCOMP-238",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Le rappel sur la courbe C′, écrit dans un cadre à l'intérieur du graphique, est placé sous la figure (illisible sur un téléphone sinon).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (limites par opérations)."
+	]
+}

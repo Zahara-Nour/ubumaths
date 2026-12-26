@@ -1,0 +1,88 @@
+{
+	"migration": "supabase/migrations/20261219102339_questions_4_series_translation_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c3c1afa8-4b0d-494e-b6aa-d4f4946212cf",
+			"title": "Carte : la translation, faire glisser une figure",
+			"fichier": "01-C1-carte-translation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-030"]
+		},
+		{
+			"id": "7fef154e-7a78-491f-9114-02e28f203a0a",
+			"title": "Cours : effet d'une translation, vrai ou faux",
+			"fichier": "02-C2-vrai-faux-effet.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-030"]
+		},
+		{
+			"id": "5cc5aa3b-18a0-4ecb-8af1-31c0cd85b129",
+			"title": "Méthode : reconnaître une translation",
+			"fichier": "03-M1-methode-reconnaitre.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-030"]
+		},
+		{
+			"id": "3c8ac986-70f7-4c4b-b92c-1396a9ce8769",
+			"title": "Carte : ce que conserve une translation",
+			"fichier": "04-C3-carte-conservation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-032"]
+		},
+		{
+			"id": "57aa8a27-a355-46b6-9965-72a871d6e714",
+			"title": "Cours : ce que conserve une translation, vrai ou faux",
+			"fichier": "05-C4-vrai-faux-conservation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-032"]
+		},
+		{
+			"id": "115afed6-1e8d-4827-903e-a22e5f33bdfe",
+			"title": "Méthode : une longueur ou un angle par translation",
+			"fichier": "06-M2-methode-conservation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-032"]
+		},
+		{
+			"id": "8b30506f-59b5-4113-9863-879b8f18d678",
+			"title": "Angle image par une translation",
+			"fichier": "07-A1-angle-image.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-031"]
+		},
+		{
+			"id": "c06a09ce-30ed-489d-80ba-2ef973e6486f",
+			"title": "Rayon, périmètre et aire de l'image par une translation",
+			"fichier": "08-A2-rayon-perimetre-aire.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["4-032"]
+		},
+		{
+			"id": "a32c8fee-ff8c-4f6d-a1bf-16d88067c283",
+			"title": "Translater un tracé de la tortue",
+			"fichier": "09-T1-translater-un-trace.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["4-069"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,99 @@
+{
+	"id": "fa5d969f-a952-480d-bf82-66f224bee32e",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-356"
+	},
+	"title": "Méthode : les étapes du calcul d'une distance par le projeté orthogonal",
+	"description": "Étapes à ranger : distance d'un point à une droite (point et vecteur directeur), à un plan (point et vecteur normal), par le projeté orthogonal",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on connaît un point $M$ et la droite $d$ passant par $A$ de vecteur directeur $\\vec{u}$. On veut la distance de $M$ à $d$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire que $H$ est sur $d$ : $\\overrightarrow{AH}=t\\,\\vec{u}$ pour un réel $t$.\n- Traduire que $\\overrightarrow{MH}$ est orthogonal à $d$ : $\\overrightarrow{MH}\\cdot\\vec{u}=0$.\n- Résoudre cette équation d'inconnue $t$.\n- En déduire les coordonnées du projeté $H$.\n- Calculer la distance $MH$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On cherche le projeté orthogonal $H$ de $M$ sur $d$ : d'abord sa forme ($H$ est sur $d$), puis la condition d'orthogonalité, qui donne $t$.",
+					"Avec $H$ connu, la distance de $M$ à $d$ est $MH$."
+				]
+			},
+			"hint": "Commence par écrire que $H$ est sur la droite ; finis par la distance."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on connaît un point $M$ et le plan $\\mathcal{P}$ passant par $A$ de vecteur normal $\\vec{n}$. On veut la distance de $M$ à $\\mathcal{P}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire que $\\overrightarrow{MH}$ est normal au plan : $\\overrightarrow{MH}=t\\,\\vec{n}$ pour un réel $t$.\n- Traduire que $H$ est dans le plan : $\\overrightarrow{AH}\\cdot\\vec{n}=0$.\n- Résoudre cette équation d'inconnue $t$.\n- En déduire les coordonnées du projeté $H$.\n- Calculer la distance $MH=|t|\\times\\|\\vec{n}\\|$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le projeté $H$ de $M$ est sur la droite passant par $M$ de vecteur directeur $\\vec{n}$ : $\\overrightarrow{MH}=t\\,\\vec{n}$. La condition $H\\in\\mathcal{P}$ donne $t$.",
+					"La distance cherchée est $MH=\\|t\\,\\vec{n}\\|=|t|\\times\\|\\vec{n}\\|$."
+				]
+			},
+			"hint": "Commence par la direction de $(MH)$ ; finis par la distance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

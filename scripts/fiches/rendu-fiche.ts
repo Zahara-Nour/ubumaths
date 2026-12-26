@@ -19,13 +19,14 @@
  * en local est signalée.
  *
  * Signale aussi, dans le Typst produit, les erreurs de formule rendues en texte
- * (« Unexpected… ») et les mots découpés lettre par lettre (`c o s`).
+ * (« Unexpected… ») et les mots découpés lettre par lettre (`a i r e`).
  *
  * Usage : pnpm tsx scripts/fiches/rendu-fiche.ts <dossier> [titre de la fiche]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { copierImagesLocales } from './images-locales';
+import { motsDecoupes } from './mots-decoupes';
 import { WorksheetGenerator } from '#lib/typst/generators/worksheet-generator.ts';
 import { STUDENT_STYLE_TEMPLATE } from '#lib/typst/templates/default-templates.ts';
 import type {
@@ -39,7 +40,14 @@ type Plan = {
 	sections: { id: string; title: string; position: number; en: string }[];
 	exercises: { key: string; section: string; title: string; en_title: string }[];
 };
-type Exercice = { title: string; statement: string; solution: string; section_id?: string };
+type Exercice = {
+	title: string;
+	statement: string;
+	solution: string;
+	section_id?: string;
+	/** Lettres déclarées comme fonctions (`generic.txt`), comme `exercises.generic_functions` */
+	generic_functions?: string[];
+};
 
 const DOCUMENTS = [
 	{ nom: 'fiche', mode: 'worksheet', langue: 'fr' },
@@ -55,6 +63,25 @@ if (!dossier) {
 }
 const titreFiche = process.argv[3] ?? 'Fiche en rédaction';
 const lire = (p: string) => readFileSync(p, 'utf8');
+
+/** `generic.txt` (facultatif) : lignes « CLÉ: A,B » → lettres déclarées comme fonctions */
+function fonctionsDeclarees(): Map<string, string[]> {
+	const fichier = join(dossier, 'generic.txt');
+	const lettres = new Map<string, string[]>();
+	if (!existsSync(fichier)) return lettres;
+	for (const ligne of lire(fichier).split('\n')) {
+		const [cle, liste] = ligne.split(':');
+		if (!cle?.trim() || !liste?.trim()) continue;
+		lettres.set(
+			cle.trim(),
+			liste
+				.split(',')
+				.map((l) => l.trim())
+				.filter(Boolean)
+		);
+	}
+	return lettres;
+}
 
 /** Exercices du dossier, dans la langue voulue (titres FR, sauf `en_title` du plan). */
 function exercices(langue: 'fr' | 'en'): { liste: Exercice[]; sections?: Plan['sections'] } {
@@ -74,6 +101,7 @@ function exercices(langue: 'fr' | 'en'): { liste: Exercice[]; sections?: Plan['s
 		};
 	}
 	const plan = JSON.parse(lire(join(dossier, 'plan.json'))) as Plan;
+	const fonctions = fonctionsDeclarees();
 	const liste: Exercice[] = [];
 	for (const e of plan.exercises) {
 		for (const variante of ['guided', 'autonomous']) {
@@ -83,7 +111,8 @@ function exercices(langue: 'fr' | 'en'): { liste: Exercice[]; sections?: Plan['s
 				title: `${langue === 'en' ? e.en_title : e.title} [${variante}]`,
 				statement: lire(join(dossier, enonces, f)),
 				solution: lire(join(dossier, corriges, f)),
-				section_id: e.section
+				section_id: e.section,
+				...(fonctions.has(e.key) && { generic_functions: fonctions.get(e.key) })
 			});
 		}
 	}
@@ -129,6 +158,7 @@ for (const doc of DOCUMENTS) {
 			position: i + 1,
 			parameters: {},
 			section_id: e.section_id,
+			generic_functions: e.generic_functions ?? null,
 			statement: e.statement,
 			solution: e.solution
 		})),
@@ -149,7 +179,7 @@ for (const doc of DOCUMENTS) {
 	writeFileSync(sortie, typst);
 
 	const erreurs = typst.match(/Unexpected|Expected|Unknown command|Could not parse/g) ?? [];
-	const decoupes = [...new Set(typst.match(/\b([a-z] ){3,}[a-z]\b/g) ?? [])];
+	const decoupes = motsDecoupes(typst);
 	alertes += erreurs.length + decoupes.length;
 	console.log(
 		`${doc.nom}.typ : ${liste.length} exercices` +

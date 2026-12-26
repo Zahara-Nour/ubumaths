@@ -1,0 +1,347 @@
+{
+	"id": "593cb70b-4e39-4a9a-a971-35cc010f5f14",
+	"title": "Lire un diagramme circulaire",
+	"description": "Lire la part d'une catégorie sur un diagramme circulaire sans étiquettes, en quarts ou en huitièmes (quelle part des élèves vient à vélo ?)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{p}}}{4}"
+				}
+			],
+			"statement": "Voici comment viennent au collège les élèves d'une classe.\n\n```circulaire\ntitre: Moyen de transport des élèves\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nétiquettes: aucune\n```\n\nQuelle fraction des élèves vient {{if:k==1|à pied|{{if:k==2|à vélo|en bus}}}} ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:4-a-b"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:k==1|{{a}}|{{if:k==2|{{b}}|{{c}}}}}}"
+				}
+			],
+			"conditions": ["c >= 1"],
+			"correction": {
+				"steps": [
+					"Le disque est partagé en $4$ quarts ; on compte les quarts du secteur « {{if:k==1|À pied|{{if:k==2|Vélo|Bus}}}} ».",
+					"Il en occupe ${{p}}$ sur $4$ : {{if:gcd(p,4)!=1|$\\dfrac{{{p}}}{4} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(p)/gcd(p,4)}}}{{{eval:4/gcd(p,4)}}}}$|$\\textcolor{{{color:primary.0}}}{\\dfrac{{{p}}}{4}}$}} des élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{p}}}{8}"
+				}
+			],
+			"statement": "Voici comment viennent au collège les élèves d'une classe.\n\n```circulaire\ntitre: Moyen de transport des élèves\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: aucune\n```\n\nQuelle fraction des élèves vient {{if:k==1|à pied|{{if:k==2|à vélo|{{if:k==3|en bus|en voiture}}}}}} ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:8-a-b-c"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:k==1|{{a}}|{{if:k==2|{{b}}|{{if:k==3|{{c}}|{{d}}}}}}}}"
+				}
+			],
+			"conditions": ["d >= 1", "d <= 4"],
+			"correction": {
+				"steps": [
+					"Le disque se partage en $8$ parts égales (la moitié de la moitié de la moitié) ; on compte les huitièmes du secteur « {{if:k==1|À pied|{{if:k==2|Vélo|{{if:k==3|Bus|Voiture}}}}}} ».",
+					"Il en occupe ${{p}}$ sur $8$ : {{if:gcd(p,8)!=1|$\\dfrac{{{p}}}{8} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:(p)/gcd(p,8)}}}{{{eval:8/gcd(p,8)}}}}$|$\\textcolor{{{color:primary.0}}}{\\dfrac{{{p}}}{8}}$}} des élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"message": "Tu as pris l'angle pour un pourcentage. Le disque entier, $360 °$, représente $100\\,\\%$.",
+							"label": "L'angle pris pour le pourcentage"
+						},
+						{
+							"answer": "{{P2}}",
+							"message": "Tu as divisé par $180$. Le disque entier fait $360 °$, pas $180 °$.",
+							"label": "Divisé par 180 au lieu de 360"
+						},
+						{
+							"answer": "{{PC}}",
+							"message": "Tu as donné la proportion en écriture décimale. Elle est demandée en pourcentage.",
+							"label": "Proportion décimale au lieu du pourcentage"
+						}
+					]
+				}
+			],
+			"statement": "Le diagramme circulaire donne la composition (en masse) d'un alliage.\n\n```circulaire\ntitre: Composition de l'alliage\nCuivre = {{eval:5*a}}\nZinc = {{eval:5*b}}\nÉtain = {{eval:5*c}}\nNickel = {{eval:5*d}}\nétiquettes: angles\n```\n\nLe secteur « {{if:k==0|Cuivre|{{if:k==1|Zinc|{{if:k==2|Étain|Nickel}}}}}} » mesure ${{t}}°$. Quel pourcentage de l'alliage représente {{if:k==0|le cuivre|{{if:k==1|le zinc|{{if:k==2|l'étain|le nickel}}}}}} ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20-b-c-d"
+				},
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*((a)*(1-min(abs(k-0),1))+(b)*(1-min(abs(k-1),1))+(c)*(1-min(abs(k-2),1))+(d)*(1-min(abs(k-3),1)))"
+				},
+				{
+					"name": "t",
+					"expression": "eval:3.6*p"
+				},
+				{
+					"name": "P2",
+					"expression": "eval:2*p"
+				},
+				{
+					"name": "PC",
+					"expression": "eval:p/100"
+				}
+			],
+			"conditions": ["a >= 6"],
+			"correction": {
+				"steps": [
+					"Le disque entier, $360°$, représente $100\\,\\%$ de l'alliage : $1\\,\\%$ correspond à $\\dfrac{360}{100} = 3{,}6°$.",
+					"$$\\dfrac{{{t}}}{3{,}6} = \\textcolor{{{color:primary.0}}}{{{p}}}$$",
+					"{{if:k==0|Le cuivre|{{if:k==1|Le zinc|{{if:k==2|L'étain|Le nickel}}}}}} représente $\\textcolor{{{color:primary.0}}}{{{p}}\\,\\%}$ de l'alliage."
+				]
+			},
+			"hint": "Le disque entier fait $360°$ et représente $100\\,\\%$ : combien de degrés pour $1\\,\\%$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"k": "2",
+				"p": "1"
+			},
+			"description": "Vélo : 1/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"k": "1",
+				"p": "2"
+			},
+			"description": "À pied : 2/4 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"k": "1",
+				"p": "2"
+			},
+			"description": "À pied : 1/2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"k": "2",
+				"p": "1"
+			},
+			"description": "Erreur : 25 (pourcentage)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "3",
+				"p": "3"
+			},
+			"description": "Bus : 3/8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"d": "2",
+				"k": "3",
+				"p": "3"
+			},
+			"description": "Erreur : 3/4 (parts mal comptées)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Étain, 54° : 15 %",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "Erreur : 54 (l'angle)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'angle pour un pourcentage. Le disque entier, $360 °$, représente $100\\,\\%$."
+			},
+			"answers": ["54"]
+		},
+		{
+			"description": "Erreur : 30 (÷ 180)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $180$. Le disque entier fait $360 °$, pas $180 °$."
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Erreur : 0,15",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la proportion en écriture décimale. Elle est demandée en pourcentage."
+			},
+			"answers": ["0,15"]
+		},
+		{
+			"description": "Cuivre, 216° : 60 %",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Nickel, 18° : 5 %",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "3",
+				"d": "1",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5"]
+		}
+	]
+}

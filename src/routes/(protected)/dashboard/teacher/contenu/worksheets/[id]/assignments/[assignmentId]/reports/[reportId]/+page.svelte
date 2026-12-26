@@ -37,14 +37,14 @@
 	import { assignmentPreviewHref } from '#lib/navigation/return-links.ts';
 	import type { ExerciseVariation } from '#lib/exercises/types.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
-	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
+	import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 
 	// Types
 	interface ReportData {
 		id: string;
 		assignment_id: string;
 		worksheet_exercise_id: string;
-		exercise_position: number;
+		exercise_position: string | null;
 		student_id: string;
 		student_first_name: string | null;
 		student_last_name: string | null;
@@ -63,13 +63,13 @@
 		variations: ExerciseVariation[];
 		shared: unknown;
 		generic_functions: string[] | null;
-		topic?: string | null;
+		capital_pairs?: CapitalPairs;
 	}
 
 	interface ContextData {
 		worksheet_title: string;
 		student_name: string;
-		exercise_position: number;
+		exercise_position: string | null;
 		/** Encore destinataire de l'affectation ? null : inconnu */
 		student_is_recipient: boolean | null;
 	}
@@ -84,14 +84,14 @@
 	// Cast for type safety
 	const report = initialData.report as ReportData;
 	const exercise = initialData.exercise as ExerciseData;
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(exercise.topic));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exercise.capital_pairs ?? 'length');
 	const context = initialData.context as ContextData;
 	const nextPendingReportId = initialData.nextPendingReportId as string | null;
 
 	// Numéro de l'exercice dans LA COPIE de l'élève (D6), servi par l'API ;
-	// 0 : inconnu (fiche illisible) — un tiret plutôt qu'un numéro faux.
-	const exerciseNumber = context.exercise_position > 0 ? String(context.exercise_position) : '—';
+	// null : inconnu (fiche illisible) — un tiret plutôt qu'un numéro faux.
+	const exerciseNumber = context.exercise_position ?? '—';
 	const studentFirstName = report.student_first_name ?? context.student_name;
 	// La copie de l'élève : aperçu « vue élève » présélectionné, ancré sur l'exercice signalé
 	// (l'aperçu revient ici : `?depuis=signalement`)

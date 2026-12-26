@@ -18,7 +18,11 @@ import { getChapterWithContent, toggleChecklistItem } from '#lib/server/chapters
 import { buildChapterPlan, type WorksheetPlacement } from '#lib/server/chapter-plan.ts';
 import { toggleChecklistSchema } from '#lib/server/validation/chapters.ts';
 import { listChapterSeries } from '#lib/server/chapter-series.ts';
+import { listStudentChapterBlockly } from '#lib/server/chapter-blockly.ts';
+import { buildCheckBlock, splitCheckSeries } from '#lib/server/chapter-check-block.ts';
 import { summarizeChapterDecks, type ChapterDeckSummary } from '#lib/server/srs/chapter-deck.ts';
+import { readStudentMastery, seriesMastery } from '#lib/server/series-mastery.ts';
+import type { ChapterSeries, SeriesMastery } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/student/cours/[chapterId]/+page.server');
@@ -39,6 +43,24 @@ async function loadRevisionDeck(
 		logger.error(`Paquet de révision illisible pour le chapitre ${chapterId} :`, err);
 		return null;
 	}
+}
+
+/**
+ * Maîtrise de l'élève sur chaque série du bloc (PR 3), par rattachement ;
+ * `'unavailable'` si ses réponses ne se lisent pas (M5).
+ */
+async function loadCheckMastery(
+	supabase: App.Locals['supabase'],
+	userId: string,
+	checkSeries: readonly ChapterSeries[]
+): Promise<Record<string, SeriesMastery> | 'unavailable'> {
+	const mastery = await readStudentMastery(
+		supabase,
+		userId,
+		checkSeries.flatMap((s) => s.templateIds)
+	);
+	if (!mastery) return 'unavailable';
+	return Object.fromEntries(checkSeries.map((s) => [s.id, seriesMastery(s.templateIds, mastery)]));
 }
 
 // `fetch` vient de l'événement, jamais du global : une URL relative ferait
@@ -139,28 +161,32 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 	// tous types. Les deux lectures passent par `locals.supabase`, donc aux
 	// droits de l'élève — une section d'un chapitre qui n'est pas le sien, ou
 	// une fiche non distribuée, ne remontent pas.
-	const [sectionsResult, placementsResult, seriesResult, revisionDeck] = await Promise.all([
-		locals.supabase
-			.from('chapter_sections')
-			.select('*')
-			.eq('chapter_id', chapter.id)
-			.order('display_order'),
-		locals.supabase
-			.from('chapter_worksheets')
-			.select('worksheet_id, section_id, section_order')
-			.eq('chapter_id', chapter.id),
-		// Les séries du chapitre : la RLS ne rend que les rattachements PUBLIÉS
-		// d'un chapitre visible de la classe de l'élève (Q123).
-		listChapterSeries(chapter.id, locals.supabase),
-		// Le paquet de révision calculé du chapitre (Q167 a)
-		loadRevisionDeck(locals.supabase, user.id, chapter.id)
-	]);
+	const [sectionsResult, placementsResult, seriesResult, revisionDeck, blocklyResult] =
+		await Promise.all([
+			locals.supabase
+				.from('chapter_sections')
+				.select('*')
+				.eq('chapter_id', chapter.id)
+				.order('display_order'),
+			locals.supabase
+				.from('chapter_worksheets')
+				.select('worksheet_id, section_id, section_order')
+				.eq('chapter_id', chapter.id),
+			// Les séries du chapitre : la RLS ne rend que les rattachements PUBLIÉS
+			// d'un chapitre visible de la classe de l'élève (Q123).
+			listChapterSeries(chapter.id, locals.supabase),
+			// Le paquet de révision calculé du chapitre (Q167 a)
+			loadRevisionDeck(locals.supabase, user.id, chapter.id),
+			// Les exercices Blocs publiés qu'il peut ouvrir (mon-travail PR 5), avec « Réussi »
+			listStudentChapterBlockly(locals.supabase, chapter.id, user.id)
+		]);
 
 	// Même règle que pour les fiches : une panne ne se lit pas « aucune série ».
 	if (seriesResult.error) {
 		logger.error(`Séries du chapitre illisibles pour ${chapter.id} :`, seriesResult.error);
 	}
 	const seriesUnavailable = seriesResult.error !== null;
+	const blocklyUnavailable = blocklyResult.error !== null;
 
 	// Une panne de rangement ne doit pas se lire « chapitre vide » : le plan
 	// retombe alors sur « Non classé », qui montre TOUT plutôt que rien.
@@ -179,7 +205,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 		};
 	}
 
-	const plan = buildChapterPlan({
+	const fullPlan = buildChapterPlan({
 		sections: (sectionsResult.data ?? []).map((s) => ({
 			id: s.id,
 			chapterId,
@@ -196,18 +222,26 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 		worksheets: worksheetsData.worksheets || [],
 		exerciseTitles: exerciseDetails,
 		worksheetPlacements,
-		series: seriesResult.data ?? []
+		series: seriesResult.data ?? [],
+		blockly: blocklyResult.data
 	});
+	// Les séries typées quittent leur section pour le bloc « Je vérifie que j'ai
+	// compris », en bas du chapitre (chantier `bilan-chapitre`).
+	const { plan, checkSeries } = splitCheckSeries(fullPlan);
+	const checkBlock = buildCheckBlock(checkSeries);
+	const checkMastery = await loadCheckMastery(locals.supabase, user.id, checkSeries);
 
 	return {
 		chapter,
 		plan,
+		checkBlock,
+		checkMastery,
 		className: classInfo?.name || 'Classe',
 		exerciseDetails,
 		worksheets: worksheetsData.worksheets || [],
 		revisionDeck,
 		// Une seule bannière « partie du chapitre non chargée » couvre les deux.
-		worksheetsUnavailable: worksheetsUnavailable || seriesUnavailable
+		worksheetsUnavailable: worksheetsUnavailable || seriesUnavailable || blocklyUnavailable
 	};
 };
 

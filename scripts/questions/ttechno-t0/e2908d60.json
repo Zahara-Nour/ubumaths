@@ -235,5 +235,8 @@
 			"description": "Erreur : deuxième et troisième étapes échangées",
 			"variationIndex": 3
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

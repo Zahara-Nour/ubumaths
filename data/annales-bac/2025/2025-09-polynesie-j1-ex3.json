@@ -1,0 +1,24 @@
+{
+	"title": "Une suite, un logarithme et deux programmes Python",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme", "continuite-tvi"],
+	"points": [
+		"1SPE-239",
+		"1SPE-209",
+		"1SPE-231",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-432"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"A.2 : liste affichée par suite(9) écrite avec une valeur par ligne pour tenir sur un téléphone ; valeurs inchangées.",
+		"Programme suite : espaces ajoutées autour du signe égal."
+	]
+}

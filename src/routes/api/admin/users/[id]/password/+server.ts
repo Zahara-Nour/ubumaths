@@ -10,7 +10,8 @@
  * connexion suivante (`passwordChangeHandle`).
  *
  * Security: Teacher OR Admin role, target must be a student (`verifyTeacherStudent` :
- * jamais un prof, un admin ni soi-même).
+ * jamais un prof, un admin ni soi-même), au statut `approved` (L212 : le bouton n'apparaît
+ * que pour un élève approuvé, la route le garantit aussi contre l'appel direct).
  *
  * @module api/admin/users/[id]/password
  */
@@ -39,6 +40,24 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 
 	if (!(await verifyTeacherStudent(user.id, studentId, locals.supabase))) {
 		throw error(403, 'Réinitialisation réservée aux comptes d’élèves');
+	}
+
+	// L212 : un compte en attente ou refusé ne reçoit pas de mot de passe. Lu avec le client
+	// de l'appelant : une ligne que la RLS masque rend `null` (refus), jamais un succès.
+	const { data: target, error: statusError } = await locals.supabase
+		.from('profiles')
+		.select('status')
+		.eq('id', studentId)
+		.maybeSingle();
+	if (statusError) {
+		logger.error('Student status lookup failed', statusError);
+		throw error(500, 'Le mot de passe n’a pas pu être réinitialisé. Réessayer.');
+	}
+	if (!target) {
+		throw error(403, 'Réinitialisation réservée aux comptes d’élèves');
+	}
+	if (target.status !== 'approved') {
+		throw error(409, 'Ce compte n’est pas validé : son mot de passe ne peut pas être réinitialisé');
 	}
 
 	const result = await setProvisionalPassword(createServiceRoleClient(), studentId);

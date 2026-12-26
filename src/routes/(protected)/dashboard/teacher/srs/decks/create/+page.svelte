@@ -21,6 +21,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import CustomCardEditor from '#lib/components/srs/CustomCardEditor.svelte';
 	import TemplateSelector from '#lib/components/srs/TemplateSelector.svelte';
@@ -50,6 +51,11 @@
 				type: 'custom';
 				data: CustomCardData;
 		  };
+
+	const DECK_TYPE_ITEMS = [
+		{ value: 'official', label: 'Officiel' },
+		{ value: 'personal', label: 'Personnel' }
+	];
 
 	// State
 	let deckName = $state('');
@@ -249,15 +255,14 @@
 
 					<!-- Deck Type -->
 					<div class="space-y-2">
-						<Label for="deck-type">Type de deck</Label>
-						<select
-							id="deck-type"
-							bind:value={deckType}
-							class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-						>
-							<option value="official">Officiel</option>
-							<option value="personal">Personnel</option>
-						</select>
+						<Label>Type de deck</Label>
+						<MySelect
+							type="single"
+							value={deckType}
+							items={DECK_TYPE_ITEMS}
+							onValueChange={(value) => (deckType = value === 'personal' ? 'personal' : 'official')}
+							triggerAriaLabel="Type de deck : {deckType === 'personal' ? 'Personnel' : 'Officiel'}"
+						/>
 					</div>
 				</Card.Content>
 			</Card.Root>

@@ -89,13 +89,25 @@ export interface CourbePoint {
 	line: number;
 }
 
-/** Couleur de la courbe de données (une seule série, Q3 de `relier-points`) */
+/** Couleur par défaut de la courbe de données (`données:`) */
 export const COURBE_DATA_COLOR: CourbeColor = 'bleu';
+
+/** Couleur par défaut de la série de droite (`données droite:`, outil 115) */
+export const COURBE_RIGHT_DATA_COLOR: CourbeColor = 'rouge';
 
 /** Courbe de données (`données:`) : points donnés, reliés dans l'ordre des abscisses */
 export interface CourbeData {
 	/** Triés par abscisse croissante, abscisses distinctes, 2 à `COURBE_LIMITS.dataPoints` */
 	points: { x: number; y: number }[];
+	line: number;
+	/** Couleur écrite en fin de ligne ; absente : `COURBE_DATA_COLOR` (gauche), `COURBE_RIGHT_DATA_COLOR` (droite) */
+	color?: CourbeColor;
+}
+
+/** Fenêtre de l'axe de droite (`droite: 0 ; 1000`, outil 115) : la série de droite s'y lit */
+export interface CourbeRightAxis {
+	min: number;
+	max: number;
 	line: number;
 }
 
@@ -108,6 +120,10 @@ export interface CourbeAsymptote {
 
 export interface CourbeArea {
 	functionName: string;
+	/** Seconde courbe : l'aire est entre les deux, sinon entre la courbe et l'axe des abscisses */
+	secondName?: string;
+	/** Hachures et contour au lieu d'un fond uni (`hachures` en fin de ligne) */
+	hatched?: boolean;
 	from: number;
 	to: number;
 	line: number;
@@ -132,6 +148,11 @@ export interface CourbeStaircase {
 	 * grapheur (`createRecurrenceFunctionEvaluator` l'évalue en x).
 	 */
 	relation: MathNode;
+	/**
+	 * Escalier à construire (`construire N`) : seul u₀ est dessiné (terme marqué sur
+	 * l'axe), l'élève construit la suite
+	 */
+	build?: true;
 }
 
 /**
@@ -158,6 +179,27 @@ export interface CourbeSequence {
 	staircase: CourbeStaircase | null;
 	color: CourbeColor;
 	label: CourbeLabel | null;
+	line: number;
+}
+
+/**
+ * Escalier à construire par l'élève (`construire N` sur la ligne d'une suite
+ * récurrente, une question, outil 48) : la suite dessinée ne garde que son premier
+ * terme (u₀ marqué sur l'axe) ; les termes suivants sont les RÉPONSES, jamais
+ * dessinés ni écrits dans le DOM avant la correction.
+ */
+export interface CourbeStaircaseToBuild {
+	sequenceName: string;
+	/** Rang du premier terme (u₀ : 0) */
+	firstIndex: number;
+	/** Valeur du premier terme, donnée */
+	start: number;
+	/** Les N vrais termes suivants, dans l'ordre : les réponses attendues */
+	terms: number[];
+	/** f écrite en x (syntaxe maison mathAST), lue par le juge : `sqrt(2*(x)+3)` */
+	relation: string;
+	/** Écart toléré : 3 % de la largeur de la fenêtre */
+	margin: number;
 	line: number;
 }
 
@@ -199,13 +241,16 @@ export interface CourbeTarget {
  * question) : ses coordonnées (multiples du pas de la grille, vecteur non nul),
  * `null` dans l'énoncé masqué d'une évaluation notée ; nom facultatif (une
  * minuscule, '' sans nom) ; origine imposée `from` (un point de `points:`), dont
- * `origin` donne les coordonnées. Jamais dessiné avant la correction.
+ * `origin` donne les coordonnées ; ou extrémité imposée `to` (`… vers B`, outil 93),
+ * dont `end` donne les coordonnées, jamais les deux. Jamais dessiné avant la correction.
  */
 export interface CourbeVectorToTrace {
 	name: string;
 	coords: { x: number; y: number } | null;
 	from?: string;
 	origin?: { x: number; y: number };
+	to?: string;
+	end?: { x: number; y: number };
 	/**
 	 * Combinaison écrite (`tracer: vecteur 2u - AC`, chantier `somme-vecteurs`) :
 	 * ses termes, dans l'ordre écrit ; `coords` en est la somme. Absent quand le
@@ -253,10 +298,29 @@ export interface CourbeLineToTrace {
 	line: number;
 }
 
+/**
+ * Courbe à tracer point par point par l'élève (`tracer: courbe y = x^2 - 1 sur
+ * [-3 ; 3]`, une question, outil 60) : l'expression en x (syntaxe maison, `²`
+ * converti), l'intervalle (la fenêtre en x sans `sur`) et le nombre de points
+ * minimal (`avec N points`, sinon les nœuds de la courbe d'abscisse entière).
+ * Jamais dessinée avant la correction : c'est la réponse attendue.
+ */
+export interface CourbeCurveToTrace {
+	/** Nom de la fonction (`tracer: courbe f(x) = …`), '' pour `y = …` */
+	name: string;
+	expression: string;
+	from: number;
+	to: number;
+	minPoints: number;
+	line: number;
+}
+
 /** Titres des axes (`axes: x = Durée (min) ; y = Température (°C)`), null : pas de titre */
 export interface CourbeAxisTitles {
 	x: string | null;
 	y: string | null;
+	/** Axe de droite (`droite = …`, seulement avec `droite:`) ; absent sans titre */
+	droite?: string | null;
 }
 
 /** Figure complète, valide : tout ce qu'il faut pour construire la scène. */
@@ -272,6 +336,8 @@ export interface CourbeSpec {
 	/** Absent dans une spécification antérieure aux tangentes */
 	tangents?: CourbeTangent[];
 	size: CourbeSize;
+	/** `repere: orthonormé` : le cadre prend la forme de la fenêtre ; absent = cadre 4:3 */
+	orthonormal?: true;
 	description: string | null;
 	/**
 	 * Points à placer (`placer:`, 1 à 6), dans l'ordre écrit : les RÉPONSES
@@ -289,12 +355,32 @@ export interface CourbeSpec {
 	 * attendue, jamais dessinée ni écrite dans le DOM avant la correction
 	 */
 	vecteur?: CourbeVectorToTrace;
+	/**
+	 * Courbe à tracer point par point (`tracer: courbe …`, jamais avec `placer:`) :
+	 * la RÉPONSE attendue, jamais dessinée avant la correction
+	 */
+	courbeTracee?: CourbeCurveToTrace;
+	/**
+	 * Escalier à construire (`construire N`, jamais avec `placer:`, `tracer:` ni
+	 * `données:`) : ses termes sont les RÉPONSES attendues
+	 */
+	construire?: CourbeStaircaseToBuild;
 	/** Vecteurs donnés (`vecteurs:`), dessinés en flèches ; absent sans la clé */
 	vecteurs?: CourbeGivenVector[];
 	/** Titres des axes (`axes:`) ; absent sans la clé */
 	axisTitles?: CourbeAxisTitles;
 	/** Courbe de données (`données:`, jamais avec `placer:` ni `tracer:`) ; absente sans la clé */
 	donnees?: CourbeData;
+	/** Fenêtre de l'axe de droite (`droite:`, toujours avec `données droite:`) ; absente sans la clé */
+	droite?: CourbeRightAxis;
+	/** Série de droite (`données droite:`), lue sur l'axe de droite ; absente sans la clé */
+	donneesDroite?: CourbeData;
+	/**
+	 * `solution: oui` (avec `placer:` ou `tracer:`, sans `case:`) : la réponse
+	 * attendue est dessinée en vert, à l'écran comme au PDF ; rien à faire pour
+	 * l'élève (corrigé imprimé d'une série d'automatismes, V108)
+	 */
+	solution?: true;
 }
 
 // ============================================================================
@@ -330,7 +416,8 @@ export interface CourbeNode extends BaseNode {
 	/**
 	 * Repère à points à placer dans une question : première case (`case: N`,
 	 * posée par le générateur) ; le point k a la case N + k. Droite à tracer :
-	 * une seule case, N
+	 * une seule case, N. Escalier à construire : le terme k (1 pour u₁) a la case
+	 * N + k − 1
 	 */
 	caseIndex?: number;
 }
@@ -369,6 +456,8 @@ export const COURBE_LIMITS = {
 	coefficient: 3,
 	/** Points à placer par l'élève (`placer:`) */
 	targets: 6,
+	/** Termes d'un escalier à construire (`construire N`) */
+	buildTerms: 6,
 	/** Longueur de l'équation d'une droite à tracer (`tracer:`) */
 	equation: 80,
 	/** Longueur d'un titre d'axe (`axes:`) */

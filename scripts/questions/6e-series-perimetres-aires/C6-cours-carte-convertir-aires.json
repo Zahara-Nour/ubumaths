@@ -1,0 +1,34 @@
+{
+	"id": "c2949f9a-bd9d-420f-b23f-c5b901f58800",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "6-150"
+	},
+	"title": "Cours : convertir des aires",
+	"description": "Carte de cours : 1 m² = 100 dm², 1 dm² = 100 cm², 1 cm² = 0,01 dm², 1 dm² = 0,01 m² ; × 100 ou ÷ 100 d'une unité à la suivante ; tableau à deux colonnes par unité",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Combien de $\\unit{cm^2}$ dans $1~\\unit{dm^2}$ ? Comment passe-t-on d'une unité d'aire à l'unité voisine ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un carré de $1~\\unit{dm}$ de côté mesure $10~\\unit{cm}$ de côté : il contient $10\\times10$ carrés de $1~\\unit{cm^2}$. Donc $1~\\unit{dm^2}=\\textcolor{{{color:primary.0}}}{100~\\unit{cm^2}}$, et de même $1~\\unit{m^2}=100~\\unit{dm^2}$.",
+					"Dans l'autre sens : $1~\\unit{cm^2}=0.01~\\unit{dm^2}$ et $1~\\unit{dm^2}=0.01~\\unit{m^2}$.",
+					"D'une unité d'aire à l'unité voisine plus petite, on **multiplie par $100$** ; vers l'unité voisine plus grande, on **divise par $100$**.",
+					"Dans un tableau de conversion d'aires, chaque unité a **deux colonnes** : $3~\\unit{m^2}$ s'écrit $3$ sous les $\\unit{m^2}$ et $3~\\unit{m^2}=300~\\unit{dm^2}=30\\,000~\\unit{cm^2}$.\n\n| | $\\unit{m^2}$ | | $\\unit{dm^2}$ | | $\\unit{cm^2}$ |\n|---|---|---|---|---|---|\n| | $3$ | $0$ | $0$ | $0$ | $0$ |"
+				]
+			},
+			"hint": "Dessine un carré de $1~\\unit{dm}$ de côté découpé en carrés de $1~\\unit{cm}$ de côté."
+		}
+	],
+	"testSpecs": []
+}

@@ -180,8 +180,7 @@ describe('triangle par un côté et deux angles : lecture de l’en-tête', () =
 		);
 	});
 
-	it('refuse un angle en C, un angle hors 1..179, deux angles au même sommet', () => {
-		expect(errorOf(figure('triangle ABC : ACB = 40 ; ABC = 65'))).toMatch(/pour sommet A ou B/);
+	it('refuse un angle hors 1..179, deux angles au même sommet', () => {
 		expect(errorOf(figure('triangle ABC : CAB = 0 ; ABC = 65'))).toMatch(/de 1 à 179/);
 		expect(errorOf(figure('triangle ABC : CAB = 180 ; ABC = 65'))).toMatch(/de 1 à 179/);
 		expect(errorOf(figure('triangle ABC : CAB = 40 ; BAC = 65'))).toMatch(
@@ -639,6 +638,7 @@ describe('triangle par les angles : correction', () => {
 describe('aide à l’écriture : les exemples du lot 7 se construisent', () => {
 	it.each([
 		'Construire un triangle par un côté et deux angles (rapporteur)',
+		'Construire un triangle dont un angle donné n’est pas sur [AB]',
 		'Construire un triangle par deux côtés et l’angle compris'
 	])('%s', async (title) => {
 		const { figureACompleterEntry } = await import('#lib/block-catalog/figure-a-completer.ts');

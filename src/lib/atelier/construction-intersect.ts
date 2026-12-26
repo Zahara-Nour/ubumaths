@@ -205,8 +205,8 @@ type Solutions =
 	| { readonly kind: 'infinite' };
 
 const NONE_FOR_GRAPHS = {
-	circle: 'L’intersection d’une fonction et d’un cercle n’est pas encore dans l’atelier.',
-	conic: 'L’intersection d’une fonction et d’une conique n’est pas encore dans l’atelier.'
+	circle: 'L’intersection d’une fonction et d’un cercle ne se calcule pas encore.',
+	conic: 'L’intersection d’une fonction et d’une conique ne se calcule pas encore.'
 } as const;
 
 function lineLine(a: Support & { type: 'line' }, b: Support & { type: 'line' }): Solutions {
@@ -564,7 +564,7 @@ export function pointOn(
 		}
 		case 'conic':
 			throw new GeometryFailure(
-				`point_sur d’une courbe du second degré n’est pas encore dans l’atelier : pose le point sur une droite, un cercle ou une fonction.`,
+				`point_sur d’une courbe du second degré ne se fait pas encore : pose le point sur une droite, un cercle ou une fonction.`,
 				'unsupported'
 			);
 	}

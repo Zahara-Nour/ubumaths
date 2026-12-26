@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261215163225_questions_6_series_durees_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cd620343-4bc1-4acd-b008-3ddb1ba178fd",
+			"title": "Cours : les unités de durée",
+			"fichier": "A-C1-cours-carte-unites-de-duree.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "76ef2399-3cbb-4f90-b4a3-f6a0826e7d58",
+			"title": "Vrai ou faux : les unités de durée",
+			"fichier": "A-C2-vrai-faux-unites-de-duree.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-156"]
+		},
+		{
+			"id": "7d89a700-a847-4c52-b45e-8956af08453a",
+			"title": "Méthode : changer d'unité de durée",
+			"fichier": "B-M1-methode-changer-d-unite-de-duree.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "156e00d4-f673-4b7d-b300-dfe7adeec7eb",
+			"title": "Méthode : convertir des minutes en heures et minutes",
+			"fichier": "B-M2-methode-minutes-en-heures-et-minutes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "8438fff1-c811-459b-8b48-93adf507e672",
+			"title": "Cours : durées et nombres décimaux",
+			"fichier": "C-C3-cours-carte-durees-et-nombres-decimaux.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "b326de1f-ad55-4ca0-a346-75f07a931307",
+			"title": "Vrai ou faux : durées et nombres décimaux",
+			"fichier": "C-C4-vrai-faux-durees-et-nombres-decimaux.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "43104e72-32db-4838-9b7d-ab2501a89895",
+			"title": "Méthode : convertir des heures décimales en heures et minutes",
+			"fichier": "C-M3-methode-heures-decimales-en-heures-et-minutes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "7c812cf4-8fb5-43bf-8676-d228944350ec",
+			"title": "Méthode : écrire une durée en heures décimales",
+			"fichier": "C-M4-methode-ecrire-en-heures-decimales.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "conversions",
+			"points": ["6-159"]
+		},
+		{
+			"id": "43215609-b469-4556-99d7-c76ea705a1ad",
+			"title": "Soustraire deux durées",
+			"fichier": "D-A1-soustraire-deux-durees.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-206"]
+		},
+		{
+			"id": "bf1fdf99-6982-434b-917f-8b6fece31f3e",
+			"title": "Cours : ajouter et soustraire des durées",
+			"fichier": "D-C5-cours-carte-ajouter-soustraire-durees.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-206"]
+		},
+		{
+			"id": "42295733-7222-46fa-995a-52eee5e80f6f",
+			"title": "Vrai ou faux : calculer avec des durées",
+			"fichier": "D-C6-vrai-faux-calculer-avec-des-durees.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-206"]
+		},
+		{
+			"id": "e2c484d0-2b44-44dd-bfae-d2e9529971b2",
+			"title": "Méthode : plus de 60 minutes dans un résultat",
+			"fichier": "D-M5-methode-plus-de-60-minutes.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-206"]
+		},
+		{
+			"id": "44cb1d5b-42dc-4d7b-8c73-3ca0c0b25d1e",
+			"title": "Méthode : soustraire quand les minutes ne suffisent pas",
+			"fichier": "D-M6-methode-soustraire-echanger-une-heure.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-206"]
+		},
+		{
+			"id": "161459c7-2ddd-4f5d-8534-0e9b245f6285",
+			"title": "Cours : horaire et durée",
+			"fichier": "E-C7-cours-carte-horaire-et-duree.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-157"]
+		},
+		{
+			"id": "b81aab0e-20dc-4c86-b949-b531c2e329cb",
+			"title": "Vrai ou faux : horaires et durées",
+			"fichier": "E-C8-vrai-faux-horaires-et-durees.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-157"]
+		},
+		{
+			"id": "7f09991f-5544-41c5-bfc3-54e3061ceab8",
+			"title": "Méthode : horaire ou durée, que calculer ?",
+			"fichier": "E-M7-methode-horaire-ou-duree-que-calculer.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-157"]
+		},
+		{
+			"id": "549c2fd2-3a33-4cdd-ace3-fabc87a79074",
+			"title": "Méthode : calculer une durée par bonds",
+			"fichier": "E-M8-methode-duree-par-bonds.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-157"]
+		},
+		{
+			"id": "c1c9fa73-8450-441a-af81-827cc2406f32",
+			"title": "Problème : le train et sa correspondance",
+			"fichier": "F-P1-probleme-train-et-correspondance.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-158"]
+		},
+		{
+			"id": "1b702628-5094-46d9-acb2-152ca78ebd54",
+			"title": "Problème : la nuit de sommeil",
+			"fichier": "F-P2-probleme-nuit-de-sommeil.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-158"]
+		},
+		{
+			"id": "9de63787-5de8-45c3-b981-3d72aaa0952e",
+			"title": "Problème : la matinée de cours",
+			"fichier": "F-P3-probleme-matinee-de-cours.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-158"]
+		},
+		{
+			"id": "f1a25046-dc82-460a-966d-d84924748f58",
+			"title": "Problème : le gâteau pour le goûter",
+			"fichier": "F-P4-probleme-gateau-pour-le-gouter.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Durées",
+			"sousNotion": "calcul de durées",
+			"points": ["6-158"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

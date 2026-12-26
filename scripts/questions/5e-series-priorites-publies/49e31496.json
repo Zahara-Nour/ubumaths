@@ -1,0 +1,83 @@
+{
+	"id": "49e31496-47be-4f0c-b462-3b65a8f26f42",
+	"title": "Calculer un quotient",
+	"description": "Deux nombres décimaux",
+	"grades": ["5"],
+	"level": 7,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "0.1|0.01"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b*c;d}}:{{eval:a*c;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:a*b*c;d}} \\div {{eval:a*c;d}} \t\t\t\t\t\t\t\t&= {{eval:a*b;d}} \\div {{eval:a;d}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "0.01"
+			},
+			"description": "0,63 : 0,07 = 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "0.01"
+			},
+			"description": "0,9 : décalage",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "0.1"
+			},
+			"description": "2,4 : 0,4 = 6",
+			"variationIndex": 0
+		}
+	]
+}

@@ -2,7 +2,7 @@
 scripts/questions/2de-approfondissements-7/.
 
 Phase 0 validée par David le 2026-11-09 (« je suis tes recos », D5 du journal
-« docs/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle :
+« docs/archive/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle :
 
 | # | Point | Titre                                                  | Sous-notion (prod), niveau                    |
 | 1 | 2-258 | Développement décimal illimité d'un réel               | Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ, 7        |

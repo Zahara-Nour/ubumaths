@@ -1,0 +1,175 @@
+{
+	"id": "6a0a7937-9feb-40ed-b269-becfdb4ba0f4",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	},
+	"title": "Longueurs dans un rectangle ou un losange",
+	"description": "Saisie sur figure : OB dans un rectangle connaissant AC (erreurs : c, 2c, c ÷ 4) ; côté d'un losange connaissant son périmètre (erreurs : p ÷ 2, 4p)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un rectangle de centre $O$, et $AC = {{c}}$ cm.\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 4.5\ngrille: non\ndescription: Un rectangle ABCD, un angle droit codé, et ses diagonales [AC] et [BD], qui se coupent en O. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(6, 3.5, etiquette=\"haut-droite\")\nD = point(0, 3.5, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nangle(B, A, D, marque=\"carre\")\nsegment(A, C)\nsegment(B, D)\nO = point(3, 1.75, etiquette=\"bas\")\n```\n\n$OB = ?$ cm",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "6..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "Tu as donné la longueur d'une diagonale entière : $O$ est le milieu de $[BD]$, $OB$ est la moitié de $BD$.",
+							"label": "diagonale entière"
+						},
+						{
+							"answer": "{{eval:2*c}}",
+							"message": "Tu as doublé $AC$ : $OB$ est la moitié d'une diagonale, pas son double.",
+							"label": "2c"
+						},
+						{
+							"answer": "{{eval:c/4}}",
+							"message": "Tu as divisé par 4 : les diagonales d'un rectangle ont la même longueur, donc $BD = AC$, et $OB$ en est la moitié.",
+							"label": "c ÷ 4"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diagonales d'un rectangle ont la même longueur : $BD = AC = {{c}}$ cm.",
+					"Elles se coupent en leur milieu $O$ : $OB = {{c}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{eval:c/2;d}}}$ cm."
+				]
+			},
+			"hint": "Que sait-on des deux diagonales d'un rectangle ?"
+		},
+		{
+			"statement": "$ABCD$ est un losange de périmètre ${{p}}$ cm.\n\n```figure\nfenetre: -1 ; 6 ; -2.6 ; 2.6\ngrille: non\ndescription: Un losange ABCD : ses quatre côtés sont codés de même longueur.\n---\nA = point(0, 0, etiquette=\"gauche\")\nB = point(2.5, -1.6, etiquette=\"bas\")\nC = point(5, 0, etiquette=\"droite\")\nD = point(2.5, 1.6, etiquette=\"haut\")\npolygone(A, B, C, D)\nmarque_segment(A, B)\nmarque_segment(B, C)\nmarque_segment(C, D)\nmarque_segment(D, A)\n```\n\n$AB = ?$ cm",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12..40"
+				}
+			],
+			"conditions": ["mod(p,2)==0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p/4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/2}}",
+							"message": "Tu as divisé le périmètre par 2 : un losange a quatre côtés de même longueur, il faut diviser par 4.",
+							"label": "p ÷ 2"
+						},
+						{
+							"answer": "{{eval:4*p}}",
+							"message": "Tu as multiplié par 4 : le périmètre est déjà la somme des quatre côtés, il faut le diviser par 4.",
+							"label": "4p"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quatre côtés d'un losange ont la même longueur : le périmètre vaut $4 \\times AB$.",
+					"$AB = {{p}} \\div 4 = \\textcolor{{{color:primary.0}}}{{{eval:p/4;d}}}$ cm."
+				]
+			},
+			"hint": "Combien de côtés de même longueur a un losange ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 5.5",
+			"variationIndex": 0,
+			"variables": {
+				"c": "11"
+			},
+			"answers": ["5.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (diagonale entière) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur d'une diagonale entière : $O$ est le milieu de $\\left[ BD \\right]$, $OB$ est la moitié de $BD$."
+			}
+		},
+		{
+			"description": "Erreur prévue (2c) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé $AC$ : $OB$ est la moitié d'une diagonale, pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue (c ÷ 4) : 1.5",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4 : les diagonales d'un rectangle ont la même longueur, donc $BD = AC$, et $OB$ en est la moitié."
+			}
+		},
+		{
+			"description": "Réponse juste : 6.5",
+			"variationIndex": 1,
+			"variables": {
+				"p": "26"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (p ÷ 2) : 6",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le périmètre par 2 : un losange a quatre côtés de même longueur, il faut diviser par 4."
+			}
+		},
+		{
+			"description": "Erreur prévue (4p) : 48",
+			"variationIndex": 1,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 4 : le périmètre est déjà la somme des quatre côtés, il faut le diviser par 4."
+			}
+		}
+	]
+}

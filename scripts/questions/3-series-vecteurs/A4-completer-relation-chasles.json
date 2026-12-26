@@ -1,0 +1,194 @@
+{
+	"id": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Compléter une relation de Chasles",
+	"description": "Compléter une relation de Chasles (lettre manquante, lettres tirées) : AM + M… = AC ; …B + BC = AC ; AB + BC + C… = AD",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle lettre faut-il écrire à la place de $\\square$ ?\n\n$$\\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}} + \\overrightarrow{{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}\\square} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}$$\n\n```choix\n- ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$\n- ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$, on passe par ${{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}$ et l'on doit arriver en ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}$.",
+					"$\\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}} + \\overrightarrow{{{if:j==0|M|}}{{if:j==1|K|}}{{if:j==2|N|}}{{if:j==3|P|}}\\textcolor{{{color:primary.0}}}{{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}$."
+				]
+			},
+			"hint": "Dans la relation de Chasles, l'extrémité d'un vecteur est l'origine du suivant."
+		},
+		{
+			"statement": "Quelle lettre faut-il écrire à la place de $\\square$ ?\n\n$$\\overrightarrow{\\square{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}} + \\overrightarrow{{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}$$\n\n```choix\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$\n- ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}$\n- ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le résultat part de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$ : le premier vecteur doit partir de ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$.",
+					"$\\overrightarrow{\\textcolor{{{color:primary.0}}}{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}} + \\overrightarrow{{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}$."
+				]
+			},
+			"hint": "Dans la relation de Chasles, l'extrémité d'un vecteur est l'origine du suivant."
+		},
+		{
+			"statement": "Quelle lettre faut-il écrire à la place de $\\square$ ?\n\n$$\\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}} + \\overrightarrow{{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}} + \\overrightarrow{{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}\\square} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==3|L|}}}$$\n\n```choix\n- ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==3|L|}}$\n- ${{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}$\n- ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}$\n- ${{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}} + \\overrightarrow{{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}}$ ; il faut ensuite aller de ${{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}$ à ${{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==3|L|}}$.",
+					"$\\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}} + \\overrightarrow{{{if:j==0|B|}}{{if:j==1|F|}}{{if:j==2|S|}}{{if:j==3|J|}}{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}} + \\overrightarrow{{{if:j==0|C|}}{{if:j==1|G|}}{{if:j==2|T|}}{{if:j==3|K|}}\\textcolor{{{color:primary.0}}}{{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==3|L|}}}} = \\overrightarrow{{{if:j==0|A|}}{{if:j==1|E|}}{{if:j==2|R|}}{{if:j==3|I|}}{{if:j==0|D|}}{{if:j==1|H|}}{{if:j==2|U|}}{{if:j==3|L|}}}$."
+				]
+			},
+			"hint": "Dans la relation de Chasles, l'extrémité d'un vecteur est l'origine du suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A, l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : M, recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "A",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : B, recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "D",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C, recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : B",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261213001602_questions_1spe_series_trigonometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "25d63f52-b74c-4ab6-bfa7-903ea17052fc",
+			"title": "Cours : le radian",
+			"fichier": "A1-cours-le-radian.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "9e5300fe-6beb-470b-b404-ea08d06a0abe",
+			"title": "Carte : cercle trigonométrique, radian, longueur d'arc",
+			"fichier": "A2-carte-cercle-trigonometrique-et-radian.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-303"]
+		},
+		{
+			"id": "3d760445-d81e-4245-a9b2-4af2015153f8",
+			"title": "Méthode : convertir entre degrés et radians",
+			"fichier": "B1-methode-convertir-degres-et-radians.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "70d5c443-415e-4f93-8e4a-b8f1dea108d3",
+			"title": "Méthode : longueur d'un arc dont l'angle est en degrés",
+			"fichier": "B2-methode-longueur-d-un-arc.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "99c7a066-5877-41c6-80d8-5f5cf8162d98",
+			"title": "Cours : image d'un réel sur le cercle",
+			"fichier": "C1-cours-image-d-un-reel.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "126aa951-5989-4a73-bdc8-79f016c988cd",
+			"title": "Carte : enroulement et image d'un réel",
+			"fichier": "C2-carte-enroulement-et-image-d-un-reel.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "09f75312-b670-4157-a915-e57926a097c4",
+			"title": "Méthode : placer l'image d'un réel sur le cercle",
+			"fichier": "D1-methode-placer-l-image-d-un-reel.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-306"]
+		},
+		{
+			"id": "523dd21b-6410-4b47-832b-05cbf36522e7",
+			"title": "Méthode : deux réels ont-ils la même image ?",
+			"fichier": "D2-methode-meme-image-sur-le-cercle.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-304"]
+		},
+		{
+			"id": "8841143f-83e3-4f86-ad2a-cda4b6be3102",
+			"title": "Cours : cosinus et sinus d'un réel",
+			"fichier": "E1-cours-cosinus-et-sinus-d-un-reel.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "c86a9989-459b-4ab7-901d-c81396dd89f2",
+			"title": "Cours : cosinus, sinus et triangle rectangle",
+			"fichier": "E2-cours-lien-avec-le-triangle-rectangle.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "2985f0c7-3b70-44af-b349-cd781fb108d0",
+			"title": "Cours : signes du cosinus et du sinus",
+			"fichier": "E3-cours-signes-du-cosinus-et-du-sinus.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		},
+		{
+			"id": "782472cf-b3b7-42d5-8b02-14bcaf3fc714",
+			"title": "Carte : cosinus, sinus et valeurs remarquables",
+			"fichier": "E4-carte-cosinus-sinus-valeurs-remarquables.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "9e1f0575-389f-4a2a-a8cb-cc0f90f84f2e",
+			"title": "Cosinus et sinus des multiples de π/2",
+			"fichier": "F1-cosinus-et-sinus-des-reels-sur-les-axes.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-410"]
+		},
+		{
+			"id": "b4dd83ff-6705-47f3-9c6f-b84874d9b669",
+			"title": "Cours : angles associés et symétries du cercle",
+			"fichier": "G1-cours-symetries-et-angles-associes.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "392889bd-abe1-4698-833c-85543d52d303",
+			"title": "Carte : angles associés sur le cercle",
+			"fichier": "G2-carte-angles-associes.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "14e2512c-10be-449d-a312-df201a670de6",
+			"title": "Méthode : quel réel remarquable, quelle symétrie ?",
+			"fichier": "H1-methode-quel-angle-associe.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "84885d6f-ee4c-43c0-91e7-a5ce78d05ec4",
+			"title": "Méthode : cosinus et sinus d'un angle associé",
+			"fichier": "H2-methode-cosinus-et-sinus-d-un-angle-associe.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "angles associés",
+			"points": ["1SPE-307"]
+		},
+		{
+			"id": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+			"title": "Problème : la roue de vélo",
+			"fichier": "J1-probleme-roue-de-velo.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-408"]
+		},
+		{
+			"id": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+			"title": "Problème : distance le long d'un méridien",
+			"fichier": "J2-probleme-le-long-d-un-meridien.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "34e9cd14-6a71-4723-853d-a36e3e031e90",
+			"title": "Problème : les aiguilles d'une horloge",
+			"fichier": "J3-probleme-aiguilles-d-une-horloge.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cercle et radians",
+			"points": ["1SPE-409"]
+		},
+		{
+			"id": "1fd789e2-ce84-454d-81ee-8744c66662d5",
+			"title": "Problème : la hauteur d'une nacelle de grande roue",
+			"fichier": "J4-probleme-grande-roue.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "cosinus et sinus d'un réel",
+			"points": ["1SPE-305"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

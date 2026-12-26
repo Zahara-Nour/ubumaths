@@ -1,0 +1,95 @@
+{
+	"id": "e2c484d0-2b44-44dd-bfae-d2e9529971b2",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-206"
+	},
+	"title": "Méthode : plus de 60 minutes dans un résultat",
+	"description": "Choix de la démarche : a h m min (m > 60) → retirer 60 min, ajouter 1 h (pièges : rien, 100, l'heure oubliée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En ajoutant deux durées, on trouve ${{a}}~\\unit{h}~{{m}}~\\unit{min}$. Que fait-on ?\n\n```choix\n- On retire $60~\\unit{min}$ et on ajoute $1~\\unit{h}$.\n- Rien : le calcul est fini.\n- On retire $100~\\unit{min}$ et on ajoute $1~\\unit{h}$.\n- On retire $60~\\unit{min}$, sans changer les heures.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "61..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}~\\unit{min}$, c'est plus d'une heure : $60~\\unit{min}$ font $1~\\unit{h}$.",
+					"${{a}}~\\unit{h}~{{m}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:a+1}}~\\unit{h}~{{eval:m-60}}~\\unit{min}}$."
+				]
+			},
+			"hint": "Combien de minutes font une heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "retirer 60 min, ajouter 1 h",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "75"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "75"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer 100 min",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "75"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer 60 min sans ajouter d'heure",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "75"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -97,39 +97,6 @@ export const listPythonFilesQuerySchema = z.object({
 		.transform((v) => v === 'true')
 });
 
-/**
- * Schema for listing student files query parameters (for teachers)
- */
-export const studentFilesQuerySchema = z.object({
-	page: z.coerce.number().int().min(1).default(1),
-	limit: z.coerce.number().int().min(1).max(100).default(20),
-	class_id: z.string().uuid('Identifiant de classe invalide').optional(),
-	student_id: z.string().uuid('Identifiant d’élève invalide').optional()
-});
-
-// =============================================================================
-// ASSIGNMENT SCHEMAS
-// =============================================================================
-
-/**
- * Schema for assigning a file to classes
- */
-export const assignPythonFileSchema = z.object({
-	class_ids: z
-		.array(z.string().uuid('Identifiant de classe invalide'))
-		.min(1, 'Au moins une classe est requise')
-		.max(50, '50 classes au maximum par affectation'),
-	instructions: z
-		.string()
-		.max(
-			MAX_INSTRUCTIONS_LENGTH,
-			`Les instructions ne doivent pas dépasser ${MAX_INSTRUCTIONS_LENGTH} caractères`
-		)
-		.optional()
-		.nullable(),
-	due_date: z.string().datetime({ message: 'Format de date invalide' }).optional().nullable()
-});
-
 // =============================================================================
 // PARAMETER SCHEMAS
 // =============================================================================
@@ -146,5 +113,3 @@ export const uuidParamSchema = z.string().uuid('Identifiant invalide');
 export type CreatePythonFileInput = z.infer<typeof createPythonFileSchema>;
 export type UpdatePythonFileInput = z.infer<typeof updatePythonFileSchema>;
 export type ListPythonFilesQuery = z.infer<typeof listPythonFilesQuerySchema>;
-export type StudentFilesQuery = z.infer<typeof studentFilesQuerySchema>;
-export type AssignPythonFileInput = z.infer<typeof assignPythonFileSchema>;

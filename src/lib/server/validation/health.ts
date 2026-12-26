@@ -17,7 +17,7 @@ export const healthStatusSchema = z.enum(['ok', 'degraded', 'down']);
 /**
  * Background job status
  */
-export const jobStatusSchema = z.enum(['running', 'success', 'failed', 'timeout']);
+export const jobStatusSchema = z.enum(['running', 'success', 'partial', 'failed', 'timeout']);
 
 // ============================================================================
 // ERROR STATISTICS

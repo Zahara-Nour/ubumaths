@@ -7,20 +7,39 @@
  * choisies et variations « en QCM », chantier `idees-format` idées 2 et 4),
  * gardées dans le navigateur (localStorage).
  *
+ * Une ligne peut rester à 0 répétition (demande de David, 2026-12-09) : elle
+ * garde sa place et ses réglages, mais n'entre ni dans un test, ni dans un
+ * lien, ni dans une série enregistrée (`activeItems`). Seule la corbeille la
+ * retire.
+ *
  * Un panier enregistré AVANT l'ADR 0035 porte des catégories (thème, domaine…) :
  * ces lignes ne sont plus relues. Au chargement elles sont retirées, le panier
  * est réécrit et un message le dit.
  */
 
+import { z } from 'zod';
 import { toaster } from '#lib/stores/toaster.svelte.ts';
-import { MAX_ITEM_QUANTITY, seriesItemSchema, type SeriesItem } from '#lib/validation/series.ts';
+import {
+	MAX_ITEM_QUANTITY,
+	MAX_QUESTION_DELAY_SECONDS,
+	seriesItemSchema,
+	type SeriesItem
+} from '#lib/validation/series.ts';
+
+// Types
+
+/** Ligne du panier : celle d'une série, mais 0 répétition y est permis (ligne mise de côté) */
+const cartItemSchema = seriesItemSchema.extend({
+	quantity: z.number().int().min(0).max(MAX_ITEM_QUANTITY)
+});
 
 // Constantes
 
 /** Durée par question d'une ligne ajoutée sans durée (secondes) */
 const DEFAULT_DELAY = 20;
 const MIN_DELAY = 5;
-const MAX_DELAY = 300;
+/** Celle de la série enregistrée (écart L92 : à 300, une série à 10 min perdait 5 min) */
+const MAX_DELAY = MAX_QUESTION_DELAY_SECONDS;
 
 /** Numéros distincts, dans l'ordre */
 function sortedUnique(indexes: readonly number[]): number[] {
@@ -61,7 +80,7 @@ export class QuestionCartStore {
 					raw && typeof raw === 'object' && !('delay' in raw)
 						? { ...raw, delay: DEFAULT_DELAY }
 						: raw;
-				const line = seriesItemSchema.safeParse(withDelay);
+				const line = cartItemSchema.safeParse(withDelay);
 				if (line.success) items.push(line.data);
 			}
 			this.items = items;
@@ -93,6 +112,11 @@ export class QuestionCartStore {
 	/** Lignes du panier (réactif) */
 	get allItems(): SeriesItem[] {
 		return this.items;
+	}
+
+	/** Lignes qui comptent (au moins une répétition) : celles du test, du lien, de la série */
+	get activeItems(): SeriesItem[] {
+		return this.items.filter((item) => item.quantity > 0);
 	}
 
 	/** Nombre de lignes */
@@ -178,15 +202,11 @@ export class QuestionCartStore {
 		this.saveToStorage();
 	}
 
-	/** Nouvelle quantité (1 à 99) ; 0 ou moins retire la ligne */
+	/** Nouvelle quantité (0 à 99) ; à 0 la ligne reste, mise de côté */
 	updateQuantity(templateId: string, quantity: number) {
 		const item = this.find(templateId);
 		if (!item) return;
-		if (quantity <= 0) {
-			this.removeFromCart(templateId);
-			return;
-		}
-		item.quantity = Math.max(1, Math.min(MAX_ITEM_QUANTITY, quantity));
+		item.quantity = Math.max(0, Math.min(MAX_ITEM_QUANTITY, quantity));
 		this.saveToStorage();
 	}
 
@@ -198,19 +218,16 @@ export class QuestionCartStore {
 		}
 	}
 
-	/** Une question de moins ; la dernière retire la ligne */
+	/** Une question de moins ; à 0 la ligne reste (seule la corbeille la retire) */
 	decrementQuantity(templateId: string) {
 		const item = this.find(templateId);
-		if (!item) return;
-		if (item.quantity <= 1) {
-			this.removeFromCart(templateId);
-		} else {
+		if (item && item.quantity > 0) {
 			item.quantity -= 1;
 			this.saveToStorage();
 		}
 	}
 
-	/** Durée par question, bornée à 5..300 s */
+	/** Durée par question, bornée à 5..600 s */
 	updateDelay(templateId: string, delay: number) {
 		const item = this.find(templateId);
 		if (item) {

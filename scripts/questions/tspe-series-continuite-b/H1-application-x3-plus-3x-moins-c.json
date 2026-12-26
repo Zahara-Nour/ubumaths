@@ -1,0 +1,381 @@
+{
+	"id": "8edbace3-1b39-4464-a079-42cab3fb710e",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
+	"description": "Signe de la dérivée, valeurs aux bornes, nombre de solutions de f(x) = 0 sur un intervalle (corollaire du TVI).",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^3+3x-{{c}}$. On étudie l'équation $f(x)=0$ sur l'intervalle $\\left[{{a}}\\,;{{b}}\\right]$.\n\nQuel est le signe de $f'(x)$ ?\n\n```choix\n- $f'(x)>0$ pour tout réel $x$\n- $f'(x)<0$ pour tout réel $x$\n- $f'(x)$ change de signe sur l'intervalle\n```\n\n$f({{a}})=?$\n\n$f({{b}})=?$\n\nCombien de solutions l'équation $f(x)=0$ admet-elle dans $\\left[{{a}}\\,;{{b}}\\right]$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..40"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}"
+				},
+				{
+					"name": "fa",
+					"expression": "{{eval:a^3+3*a-c}}"
+				},
+				{
+					"name": "fb",
+					"expression": "{{eval:b^3+3*b-c}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:(1-sign(fa*fb))/2}}"
+				}
+			],
+			"conditions": ["fa != 0", "fb != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{fa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3+3*a}}",
+							"message": "N'oublie pas le terme constant de $f$.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:a^3+3*a+c}}",
+							"message": "Le terme constant de $f$ est retranché : attention à son signe.",
+							"label": "Signe du terme constant"
+						},
+						{
+							"answer": "{{eval:3*a+3*a-c}}",
+							"message": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple.",
+							"label": "Cube pris pour le triple"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{fb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^3+3*b}}",
+							"message": "N'oublie pas le terme constant de $f$.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:b^3+3*b+c}}",
+							"message": "Le terme constant de $f$ est retranché : attention à son signe.",
+							"label": "Signe du terme constant"
+						},
+						{
+							"answer": "{{eval:3*b+3*b-c}}",
+							"message": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple.",
+							"label": "Cube pris pour le triple"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"message": "Compare les signes de $f$ aux deux bornes : $f$ est continue et strictement croissante.",
+							"label": "Signes aux bornes mal lus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2+3$ : un carré est positif, donc $f'(x)\\geqslant3>0$. $f$ est strictement croissante sur $\\mathbb{R}$, et continue (c'est un polynôme).",
+					"$f({{a}})=({{a}})^3+3\\times({{a}})-{{c}}={{fa}}$ et $f({{b}})={{b}}^3+3\\times{{b}}-{{c}}={{fb}}$.",
+					"{{if:n==1|$f({{a}})$ et $f({{b}})$ sont de signes contraires : $0$ est compris entre eux. $f$ étant continue et strictement croissante, l'équation $f(x)=0$ admet $\\textcolor{{{color:primary.0}}}{\\text{exactement une solution}}$ dans $\\left[{{a}}\\,;{{b}}\\right]$.|$f({{a}})$ et $f({{b}})$ sont de même signe : $f$ étant strictement croissante, ses valeurs sur $\\left[{{a}}\\,;{{b}}\\right]$ restent entre $f({{a}})$ et $f({{b}})$, et $0$ n'est pas atteint : $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$.}}"
+				]
+			},
+			"hint": "Calcule $f'(x)$ pour le sens de variation, puis regarde les signes de $f$ aux deux bornes."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^3+3x-{{c}}$. On étudie l'équation $f(x)=0$ sur l'intervalle $\\left[{{a}}\\,;{{b}}\\right]$.\n\nQuel est le signe de $f'(x)$ ?\n\n```choix\n- $f'(x)>0$ pour tout réel $x$\n- $f'(x)<0$ pour tout réel $x$\n- $f'(x)$ change de signe sur l'intervalle\n```\n\n$f({{a}})=?$\n\n$f({{b}})=?$\n\nCombien de solutions l'équation $f(x)=0$ admet-elle dans $\\left[{{a}}\\,;{{b}}\\right]$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "{{eval:-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:1}}"
+				},
+				{
+					"name": "fa",
+					"expression": "{{eval:a^3+3*a-c}}"
+				},
+				{
+					"name": "fb",
+					"expression": "{{eval:b^3+3*b-c}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:(1-sign(fa*fb))/2}}"
+				}
+			],
+			"conditions": ["fa != 0", "fb != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{fa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3+3*a}}",
+							"message": "N'oublie pas le terme constant de $f$.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:a^3+3*a+c}}",
+							"message": "Le terme constant de $f$ est retranché : attention à son signe.",
+							"label": "Signe du terme constant"
+						},
+						{
+							"answer": "{{eval:3*a+3*a-c}}",
+							"message": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple.",
+							"label": "Cube pris pour le triple"
+						},
+						{
+							"answer": "{{eval:-(a^3)+3*a-c}}",
+							"message": "Le cube d'un nombre négatif est négatif.",
+							"label": "Cube d'un négatif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{fb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^3+3*b}}",
+							"message": "N'oublie pas le terme constant de $f$.",
+							"label": "Terme constant oublié"
+						},
+						{
+							"answer": "{{eval:b^3+3*b+c}}",
+							"message": "Le terme constant de $f$ est retranché : attention à son signe.",
+							"label": "Signe du terme constant"
+						},
+						{
+							"answer": "{{eval:3*b+3*b-c}}",
+							"message": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple.",
+							"label": "Cube pris pour le triple"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"message": "Compare les signes de $f$ aux deux bornes : $f$ est continue et strictement croissante.",
+							"label": "Signes aux bornes mal lus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2+3$ : un carré est positif, donc $f'(x)\\geqslant3>0$. $f$ est strictement croissante sur $\\mathbb{R}$, et continue (c'est un polynôme).",
+					"$f({{a}})=({{a}})^3+3\\times({{a}})-{{c}}={{fa}}$ et $f({{b}})={{b}}^3+3\\times{{b}}-{{c}}={{fb}}$.",
+					"{{if:n==1|$f({{a}})$ et $f({{b}})$ sont de signes contraires : $0$ est compris entre eux. $f$ étant continue et strictement croissante, l'équation $f(x)=0$ admet $\\textcolor{{{color:primary.0}}}{\\text{exactement une solution}}$ dans $\\left[{{a}}\\,;{{b}}\\right]$.|$f({{a}})$ et $f({{b}})$ sont de même signe : $f$ étant strictement croissante, ses valeurs sur $\\left[{{a}}\\,;{{b}}\\right]$ restent entre $f({{a}})$ et $f({{b}})$, et $0$ n'est pas atteint : $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$.}}"
+				]
+			},
+			"hint": "Calcule $f'(x)$ pour le sens de variation, puis regarde les signes de $f$ aux deux bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a = 1, c = 10 : une solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["0", "-6", "4", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de f' faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["1", "-6", "4", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["0", "4", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme constant de $f$."
+			}
+		},
+		{
+			"description": "Erreur : signe du terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["0", "14", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant de $f$ est retranché : attention à son signe."
+			}
+		},
+		{
+			"description": "Erreur : cube pris pour le triple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["0", "-4", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple."
+			}
+		},
+		{
+			"description": "Erreur : aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "10"
+			},
+			"answers": ["0", "-6", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les signes de $f$ aux deux bornes : $f$ est continue et strictement croissante."
+			}
+		},
+		{
+			"description": "a = 2, c = 10 : aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "10"
+			},
+			"answers": ["0", "4", "26", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "10"
+			},
+			"answers": ["0", "4", "26", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les signes de $f$ aux deux bornes : $f$ est continue et strictement croissante."
+			}
+		},
+		{
+			"description": "Erreur : f(3) constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "10"
+			},
+			"answers": ["0", "4", "36", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme constant de $f$."
+			}
+		},
+		{
+			"description": "[−1 ; 1], c = 3 : une solution",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "-7", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cube d'un négatif",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "-5", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre négatif est négatif."
+			}
+		},
+		{
+			"description": "Erreur : aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "-7", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les signes de $f$ aux deux bornes : $f$ est continue et strictement croissante."
+			}
+		},
+		{
+			"description": "Erreur : f(1) cube pris pour le triple",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "-7", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cube d'un nombre, c'est ce nombre multiplié trois fois par lui-même, pas son triple."
+			}
+		},
+		{
+			"description": "[−1 ; 1], c = 6 : aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["0", "-10", "-2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

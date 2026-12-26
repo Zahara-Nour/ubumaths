@@ -20,6 +20,11 @@
  * - `produire: oui | non` (défaut `non`) : une question, l'élève compose le code. Il faut
  *   alors un code de 15 instructions et 4 virages au plus jusqu'à l'arrivée (BO du CE1) ;
  *   sinon le bloc est en erreur (le générateur refait le tirage).
+ * - `executer: <code>` (outil n° 104) : le code que suit le robot (même notation qu'une réponse
+ *   de `produire:`) ; une question, l'élève touche la case où il s'arrête. Le robot ne doit ni
+ *   sortir ni buter sur une case grise ; ni `produire:` ni `arrivée:` avec (la case verte
+ *   donnerait la réponse).
+ * - `couleurs: rouge 2, 3 ; bleu 4, 1` : cases colorées (rouge, bleu, jaune, orange, violet).
  * - `case: N` : posée par le générateur (question seulement).
  *
  * @module ubumark/parser/robot-parser
@@ -27,16 +32,19 @@
 
 import { unnestedLine } from './nested-line';
 import { specialBlockEnd } from './unclosed-block';
-import { plusCourtCode } from '../utils/robot-moteur';
+import { lireCode, plusCourtCode, simuler } from '../utils/robot-moteur';
 import {
 	CODAGES,
+	COULEURS,
 	ROBOT_MAX_COTE,
 	ROBOT_MAX_INSTRUCTIONS,
 	ROBOT_MAX_VIRAGES,
 	ROBOT_MIN_COTE,
 	SENS,
 	type Case,
+	type CaseColoree,
 	type Codage,
+	type Instruction,
 	type RobotBlockRange,
 	type RobotIssue,
 	type RobotNode,
@@ -55,8 +63,19 @@ const KEY_LINE_REGEX = /^([A-Za-zÀ-ÿ]+)\s*:\s*(.*)$/;
 
 /** `produire: oui`, la ligne qui fait d'un bloc une question */
 const PRODUIRE_OUI = /^produire\s*:\s*oui\s*$/i;
+/** `executer:` (outil n° 104), l'autre ligne qui fait d'un bloc une question */
+const EXECUTER_LINE = /^ex[ée]cuter\s*:/i;
 
-type Key = 'quadrillage' | 'codage' | 'départ' | 'arrivée' | 'interdites' | 'produire' | 'case';
+type Key =
+	| 'quadrillage'
+	| 'codage'
+	| 'départ'
+	| 'arrivée'
+	| 'interdites'
+	| 'produire'
+	| 'executer'
+	| 'couleurs'
+	| 'case';
 
 const KEY_NAMES: Key[] = [
 	'quadrillage',
@@ -65,12 +84,14 @@ const KEY_NAMES: Key[] = [
 	'arrivée',
 	'interdites',
 	'produire',
+	'executer',
+	'couleurs',
 	'case'
 ];
 
 /** Les clés du bloc, sans accent comprises : une ligne qui commence par l'une d'elles n'est
  * jamais du texte (Q66) */
-const BLOCK_KEYS: readonly string[] = [...KEY_NAMES, 'depart', 'arrivee'];
+const BLOCK_KEYS: readonly string[] = [...KEY_NAMES, 'depart', 'arrivee', 'exécuter'];
 
 const ENTIER = /^\d+$/;
 
@@ -106,7 +127,8 @@ export function findRobotBlocks(lines: string[]): RobotBlockRange[] {
 }
 
 /**
- * Les blocs ```robot à produire d'un énoncé (`produire: oui`, une case chacun), délimités
+ * Les blocs ```robot à produire (`produire: oui`) ou à exécuter (`executer:`) d'un énoncé (une
+ * case chacun), délimités
  * comme le parseur : corps sans clôtures, fermeture, et `nested` pour un bloc en retrait ou
  * cité (l'élève ne pourrait pas y répondre : sa case n'est pas créée)
  */
@@ -129,7 +151,7 @@ export function findRobotsToProduce(markdown: string): {
 				BLOCK_KEYS
 			);
 			const body = plain.slice(i + 1, closed ? endIndex : endIndex + 1);
-			if (body.some((line) => PRODUIRE_OUI.test(line.trim()))) {
+			if (body.some((line) => PRODUIRE_OUI.test(line.trim()) || EXECUTER_LINE.test(line.trim()))) {
 				found.push({ startIndex: i, body, closed, nested: lines[i] !== plain[i] });
 			}
 			i = endIndex;
@@ -155,6 +177,7 @@ function normalizeKey(raw: string): Key | null {
 	const lower = raw.toLowerCase();
 	if (lower === 'depart') return 'départ';
 	if (lower === 'arrivee') return 'arrivée';
+	if (lower === 'exécuter') return 'executer';
 	return KEY_NAMES.find((k) => k === lower) ?? null;
 }
 
@@ -174,6 +197,26 @@ function lireCodage(value: string): Codage {
 		throw new LineError(`codage « ${value} » : choisis ${CODAGES.join(' ou ')}`);
 	}
 	return found;
+}
+
+/** `couleurs: rouge 2, 3 ; bleu 4, 1` */
+function lireCouleurs(value: string): CaseColoree[] {
+	return value
+		.split(';')
+		.filter((morceau) => morceau.trim() !== '')
+		.map((morceau) => {
+			const m = /^([A-Za-zÀ-ÿ]+)\s+(.+)$/.exec(morceau.trim());
+			if (!m) {
+				throw new LineError(
+					`couleurs « ${morceau.trim()} » : écris couleur colonne, ligne (ex. rouge 2, 3)`
+				);
+			}
+			const couleur = COULEURS.find((c) => c === m[1].toLowerCase());
+			if (couleur === undefined) {
+				throw new LineError(`couleur « ${m[1]} » inconnue (${COULEURS.join(', ')})`);
+			}
+			return { ...lireCase(m[2], 'couleurs'), couleur };
+		});
 }
 
 const caseTexte = (c: Case) => `${c.col}, ${c.ligne}`;
@@ -197,6 +240,8 @@ export function parseRobotContent(source: string): RobotNode {
 	let arrivee = null as Case | null;
 	let interdites: Case[] = [];
 	let produire = false as boolean;
+	let executerTexte: string | null = null;
+	let couleurs: CaseColoree[] = [];
 	let caseIndex: number | undefined;
 	const seen = new Map<Key, number>();
 
@@ -217,7 +262,7 @@ export function parseRobotContent(source: string): RobotNode {
 		if (key === null) {
 			fail(
 				lineNo,
-				`clé « ${match[1]} » inconnue (clés possibles : quadrillage, codage, départ, arrivée, interdites, produire)`
+				`clé « ${match[1]} » inconnue (clés possibles : quadrillage, codage, départ, arrivée, interdites, produire, executer, couleurs)`
 			);
 			return;
 		}
@@ -267,6 +312,12 @@ export function parseRobotContent(source: string): RobotNode {
 					produire = v === 'oui';
 					break;
 				}
+				case 'executer':
+					executerTexte = value;
+					break;
+				case 'couleurs':
+					couleurs = lireCouleurs(value);
+					break;
 				case 'case':
 					if (!ENTIER.test(value)) throw new LineError(`case « ${value} » : numéro de case entier`);
 					caseIndex = Number(value);
@@ -312,8 +363,26 @@ export function parseRobotContent(source: string): RobotNode {
 	if (produire && !seen.has('arrivée')) {
 		fail(seen.get('produire') ?? 1, 'produire: oui demande une arrivée: (la case verte)');
 	}
-	if (!produire && caseIndex !== undefined) {
-		fail(seen.get('case') ?? 1, 'case: seulement avec produire: oui');
+	if (executerTexte !== null && seen.has('produire')) {
+		fail(seen.get('executer') ?? 1, 'executer: et produire: ensemble : choisis l’un des deux');
+	}
+	if (executerTexte !== null && seen.has('arrivée')) {
+		fail(
+			seen.get('arrivée') ?? 1,
+			'executer: sans arrivée: (la case verte donnerait la réponse à l’élève)'
+		);
+	}
+	// Le code à exécuter, lu après le codage
+	let executer: Instruction[] | null = null;
+	if (executerTexte !== null) {
+		const ligne = seen.get('executer') ?? 1;
+		const lu = lireCode(executerTexte, codage);
+		if (!lu.ok) fail(ligne, `executer : ${lu.message}`);
+		else if (lu.instructions.length === 0) fail(ligne, 'executer: vide (écris le code du robot)');
+		else executer = lu.instructions;
+	}
+	if (!produire && executerTexte === null && caseIndex !== undefined) {
+		fail(seen.get('case') ?? 1, 'case: seulement avec produire: oui ou executer:');
 	}
 
 	const withCase = caseIndex === undefined ? {} : { caseIndex };
@@ -326,7 +395,8 @@ export function parseRobotContent(source: string): RobotNode {
 	const placees: [Case, Key, string][] = [
 		[depart, 'départ', 'départ'],
 		...(arrivee ? [[arrivee, 'arrivée', 'arrivée'] as [Case, Key, string]] : []),
-		...interdites.map((c) => [c, 'interdites', 'case grise'] as [Case, Key, string])
+		...interdites.map((c) => [c, 'interdites', 'case grise'] as [Case, Key, string]),
+		...couleurs.map((c) => [c, 'couleurs', `case ${c.couleur}`] as [Case, Key, string])
 	];
 	for (const [c, key, nom] of placees) {
 		if (!dedans(c)) {
@@ -342,9 +412,23 @@ export function parseRobotContent(source: string): RobotNode {
 		fail(seen.get('interdites') ?? 1, 'l’arrivée est sur une case grise');
 	if (arrivee && memeCase(arrivee, depart))
 		fail(seen.get('arrivée') ?? 1, 'l’arrivée est le départ');
+	couleurs.forEach((c, k) => {
+		const ligne = seen.get('couleurs') ?? 1;
+		if (sur(c)) fail(ligne, `case ${c.couleur} (${caseTexte(c)}) sur une case grise`);
+		if (couleurs.slice(0, k).some((autre) => memeCase(autre, c))) {
+			fail(ligne, `case (${caseTexte(c)}) colorée deux fois`);
+		}
+	});
 	if (errors.length > 0) return { type: 'robot', source, spec: null, errors, ...withCase };
 
 	const scene = { colonnes, lignes, codage, depart, sens, arrivee, interdites };
+	if (executer !== null) {
+		const trajet = simuler(scene, executer);
+		const ligne = seen.get('executer') ?? 1;
+		if (trajet.fin === 'sortie') fail(ligne, 'avec ce code, le robot sort du quadrillage');
+		if (trajet.fin === 'interdite') fail(ligne, 'avec ce code, le robot bute sur une case grise');
+		if (errors.length > 0) return { type: 'robot', source, spec: null, errors, ...withCase };
+	}
 	let solution = null;
 	if (produire) {
 		solution = plusCourtCode(scene);
@@ -356,7 +440,13 @@ export function parseRobotContent(source: string): RobotNode {
 			return { type: 'robot', source, spec: null, errors, ...withCase };
 		}
 	}
-	return { type: 'robot', source, spec: { ...scene, produire, solution }, errors, ...withCase };
+	return {
+		type: 'robot',
+		source,
+		spec: { ...scene, produire, solution, executer, couleurs },
+		errors,
+		...withCase
+	};
 }
 
 /**

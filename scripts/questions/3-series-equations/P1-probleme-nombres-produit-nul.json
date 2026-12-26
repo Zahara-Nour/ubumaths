@@ -1,0 +1,225 @@
+{
+	"id": "380089fb-5e22-4a6b-a0a2-d158d8011982",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "3-015"
+	},
+	"title": "Problème : trouver des nombres par un produit nul",
+	"description": "Mettre en équation un problème de nombres (x² = kx ; x(x + a) = bx), factoriser, produit nul ; erreurs : 0 perdu en divisant par x, signe, membre de droite oublié",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Je pense à un nombre. Son carré est égal à ${{k}}$ fois ce nombre.\n\nQuels nombres peuvent convenir ? Écris l'ensemble de ces nombres.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; {{k}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}} \\}",
+							"message": "Il manque une solution : diviser par $x$ fait perdre $0$. Factorise par $x$ à la place.",
+							"label": "Division par x"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-k}} \\}",
+							"message": "Erreur de signe : $x - {{k}} = 0$ donne $x = {{k}}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\{ {{eval:-k}} \\}",
+							"message": "Il manque une solution, et l'autre a le mauvais signe : factorise, puis résous chaque facteur.",
+							"label": "Solution perdue et signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre : $x^2={{k}}x$.",
+					"$x^2-{{k}}x=0 \\iff x(x-{{k}})=0 \\iff x=0 \\text{ ou } x={{k}}$.",
+					"Les nombres qui conviennent : $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{k}} \\}}$."
+				]
+			},
+			"hint": "Mets le problème en équation, passe tout dans un membre, puis factorise : la règle du produit nul donne toutes les solutions."
+		},
+		{
+			"statement": "Je pense à un nombre. Je lui ajoute ${{a}}$, puis je multiplie le résultat par le nombre de départ. J'obtiens ${{b}}$ fois le nombre de départ.\n\nQuels nombres de départ peuvent convenir ? Écris l'ensemble de ces nombres.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["b != a"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; {{eval:b-a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b-a}} \\}",
+							"message": "Il manque une solution : diviser par $x$ fait perdre $0$. Factorise par $x$ à la place.",
+							"label": "Division par x"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-a}} \\}",
+							"message": "Tu as oublié le membre de droite : passe d'abord tout dans un membre.",
+							"label": "Membre de droite oublié"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:a-b}} \\}",
+							"message": "Erreur de signe dans le second facteur : vérifie en remplaçant $x$ par ta valeur.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre : $x(x+{{a}})={{b}}x$.",
+					"$x(x+{{a}})-{{b}}x=0 \\iff x(x+{{a}}-{{b}})=0 \\iff x(x{{eval:a-b;+}})=0$.",
+					"$x=0$ ou $x={{eval:b-a}}$ : $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:b-a}} \\}}$."
+				]
+			},
+			"hint": "Mets le problème en équation, passe tout dans un membre, puis factorise : la règle du produit nul donne toutes les solutions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{0;7\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : juste, autre ordre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{7;0\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : division par x",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : diviser par $x$ fait perdre $0$. Factorise par $x$ à la place."
+			}
+		},
+		{
+			"description": "v0 : signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{0;-7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe : $x - 7 = 0$ donne $x = 7$."
+			}
+		},
+		{
+			"description": "v0 : solution perdue et signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{-7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution, et l'autre a le mauvais signe : factorise, puis résous chaque facteur."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["\\{0;6\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : division par x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["\\{6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : diviser par $x$ fait perdre $0$. Factorise par $x$ à la place."
+			}
+		},
+		{
+			"description": "v1 : membre de droite oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["\\{0;-3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le membre de droite : passe d'abord tout dans un membre."
+			}
+		},
+		{
+			"description": "v1 : signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "9"
+			},
+			"answers": ["\\{0;-6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe dans le second facteur : vérifie en remplaçant $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "v1 : juste, solution négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "9",
+				"b": "5"
+			},
+			"answers": ["\\{0;-4\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

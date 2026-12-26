@@ -1,0 +1,793 @@
+{
+	"migration": "supabase/migrations/20261219180256_questions_6_fractions_telephone_contenu.sql",
+	"modeles": [
+		{
+			"id": "0a21fe2f-add6-4503-82e4-464732d2f662",
+			"title": "Placer une fraction sur une demi-droite graduée en 1/d",
+			"fichier": "0a21fe2f.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Compte les intervalles dans une unité.",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{d}}\nmajor: {{d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..10"
+							},
+							{
+								"name": "u",
+								"expression": "eval:min(3,floor(30/d))"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:d-1}}"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{d}}}$.",
+								"$\\frac{{{a}}}{{{d}}}$, c'est ${{a}}$ petits intervalles à partir de $0$."
+							]
+						}
+					},
+					{
+						"hint": "Compte les intervalles dans une unité : combien d'unités entières y a-t-il dans $\\frac{{{a}}}{{{d}}}$ ?",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{d}}\nmajor: {{d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..10"
+							},
+							{
+								"name": "u",
+								"expression": "3"
+							},
+							{
+								"name": "a",
+								"expression": "{{eval:d+1}}..{{eval:3*d-1}}"
+							}
+						],
+						"conditions": ["mod(a,d)!=0"],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{d}}}$.",
+								"$\\frac{{{a}}}{{{d}}}$, c'est ${{a}}$ petits intervalles à partir de $0$ : ${{eval:floor(a/d)}}$ unité{{if:a>=2*d|s|}} entière{{if:a>=2*d|s|}} (${{eval:d*floor(a/d)}}$ intervalles), et encore ${{eval:mod(a,d)}}$."
+							]
+						}
+					},
+					{
+						"hint": "Compte les intervalles dans une unité : chacun ne vaut pas $\\frac{1}{{{d}}}$.",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{eval:2*d}}\nmajor: {{eval:2*d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "u",
+								"expression": "3"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:3*d-1}}"
+							}
+						],
+						"conditions": ["mod(a,d)!=0"],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{eval:2*d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{eval:2*d}}}$, pas $\\frac{1}{{{d}}}$.",
+								"**Fraction égale.** $\\frac{{{a}}}{{{d}}} = \\frac{{{a}} \\times 2}{{{d}} \\times 2} = \\frac{{{eval:2*a}}}{{{eval:2*d}}}$ : c'est ${{eval:2*a}}$ petits intervalles à partir de $0$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0.75"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 3/4 placé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 3 (unités comptées)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 1/4 de trop (1)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.7"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "7",
+							"d": "10",
+							"u": "3"
+						},
+						"description": "A : 7/10 placé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{7}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "7",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "B : 7/3 placé",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{8}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "7",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "B : 7 intervalles comptés depuis 1 (8/3)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{2}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "C : 2/3 placé (4/6)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["\\frac{1}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "C : petits intervalles lus 1/3 (2/6)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["1.25"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "5",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "C : 5/4 placé (10/8)",
+						"variationIndex": 2
+					}
+				],
+				"description": "Placer a/d sur une demi-droite graduée de 0 à 3 dont l'unité est partagée en d parts (d de 2 à 10) : fraction plus petite que 1, entre 1 et 3, ou graduation en 1/2d (passer par une fraction égale)"
+			},
+			"apres": {
+				"variations": [
+					{
+						"hint": "Compte les intervalles dans une unité.",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{d}}\nmajor: {{d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..10"
+							},
+							{
+								"name": "u",
+								"expression": "{{if:d<=4|3|{{if:d==5|2|1}}}}"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:d-1}}"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{d}}}$.",
+								"$\\frac{{{a}}}{{{d}}}$, c'est ${{a}}$ petits intervalles à partir de $0$."
+							]
+						}
+					},
+					{
+						"hint": "Compte les intervalles dans une unité : combien d'unités entières y a-t-il dans $\\frac{{{a}}}{{{d}}}$ ?",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{d}}\nmajor: {{d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "u",
+								"expression": "{{if:d<=4|3|2}}"
+							},
+							{
+								"name": "a",
+								"expression": "{{eval:d+1}}..{{eval:u*d-1}}"
+							}
+						],
+						"conditions": ["mod(a,d)!=0"],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{d}}}$.",
+								"$\\frac{{{a}}}{{{d}}}$, c'est ${{a}}$ petits intervalles à partir de $0$ : ${{eval:floor(a/d)}}$ unité{{if:a>=2*d|s|}} entière{{if:a>=2*d|s|}} (${{eval:d*floor(a/d)}}$ intervalles), et encore ${{eval:mod(a,d)}}$."
+							]
+						}
+					},
+					{
+						"hint": "Compte les intervalles dans une unité : chacun ne vaut pas $\\frac{1}{{{d}}}$.",
+						"statement": "Place le nombre $\\frac{{{a}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{eval:2*d}}\nmajor: {{eval:2*d}}\nplacer: {{a}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "u",
+								"expression": "{{if:d==2|3|1}}"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:u*d-1}}"
+							}
+						],
+						"conditions": ["mod(a,d)!=0"],
+						"correction": {
+							"steps": [
+								"**L'unité.** De $0$ à $1$, l'unité est partagée en ${{eval:2*d}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{eval:2*d}}}$, pas $\\frac{1}{{{d}}}$.",
+								"**Fraction égale.** $\\frac{{{a}}}{{{d}}} = \\frac{{{a}} \\times 2}{{{d}} \\times 2} = \\frac{{{eval:2*a}}}{{{eval:2*d}}}$ : c'est ${{eval:2*a}}$ petits intervalles à partir de $0$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0.75"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 3/4 placé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 3 (unités comptées)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"d": "4",
+							"u": "3"
+						},
+						"description": "A : 1/4 de trop (1)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.7"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "7",
+							"d": "10",
+							"u": "1"
+						},
+						"description": "A : 7/10 placé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{7}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "7",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "B : 7/3 placé",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{8}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "7",
+							"d": "3",
+							"u": "3"
+						},
+						"description": "B : 7 intervalles comptés depuis 1 (8/3)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{2}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"d": "3",
+							"u": "1"
+						},
+						"description": "C : 2/3 placé (4/6)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["\\frac{1}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"d": "3",
+							"u": "1"
+						},
+						"description": "C : petits intervalles lus 1/3 (2/6)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["2.5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "5",
+							"d": "2",
+							"u": "3"
+						},
+						"description": "C : 5/2 placé (10/4)",
+						"variationIndex": 2
+					}
+				],
+				"description": "Placer a/d sur une demi-droite graduée dont l'unité est partagée en d parts (d de 2 à 10 ; droite de 0 à 3, 2 ou 1 selon d, graduations assez larges pour le doigt) : fraction plus petite que 1, plus grande que 1, ou graduation en 1/2d (passer par une fraction égale)"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3],
+				"specs": true,
+				"description": true,
+				"options": false
+			}
+		},
+		{
+			"id": "5f9ba34d-e78b-46ba-b05f-1bc3eaaa1074",
+			"title": "Placer une fraction en passant par une fraction égale",
+			"fichier": "5f9ba34d.json",
+			"avant": {
+				"variations": [
+					{
+						"statement": "Place le nombre $\\frac{{{n}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{D}}\nmajor: {{D}}\nplacer: {{n}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..6"
+							},
+							{
+								"name": "k",
+								"expression": "2..{{eval:floor(12/d)}}"
+							},
+							{
+								"name": "D",
+								"expression": "eval:k*d"
+							},
+							{
+								"name": "u",
+								"expression": "eval:min(3,floor(16/D))"
+							},
+							{
+								"name": "n",
+								"expression": "1..{{eval:u*d-1}}"
+							}
+						],
+						"conditions": ["gcd(n,d)==1"],
+						"correction": {
+							"steps": [
+								"**Ce que vaut un petit intervalle.** De $0$ à $1$, l'unité est partagée en ${{D}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{D}}}$.",
+								"**Une fraction égale.** $\\frac{{{n}}}{{{d}}} = \\frac{{{n}} \\times {{k}}}{{{d}} \\times {{k}}} = \\textcolor{{{color:primary.0}}}{\\frac{{{eval:n*k}}}{{{D}}}}$ : on compte ${{eval:n*k}}$ petits intervalles à partir de $0$."
+							]
+						}
+					},
+					{
+						"statement": "Place les points $A\\left(\\frac{{{a}}}{{{D}}}\\right)$ et $B\\left(\\frac{{{n}}}{{{d}}}\\right)$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{D}}\nmajor: {{D}}\nplacer: A={{a}}/{{D}} ; B={{n}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..6"
+							},
+							{
+								"name": "k",
+								"expression": "2..{{eval:floor(12/d)}}"
+							},
+							{
+								"name": "D",
+								"expression": "eval:k*d"
+							},
+							{
+								"name": "u",
+								"expression": "eval:min(3,floor(16/D))"
+							},
+							{
+								"name": "n",
+								"expression": "1..{{eval:u*d-1}}"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:u*D-1}}"
+							}
+						],
+						"conditions": ["gcd(n,d)==1", "mod(a,D)!=0", "abs(a-n*k)>=2"],
+						"correction": {
+							"steps": [
+								"**Ce que vaut un petit intervalle.** De $0$ à $1$, l'unité est partagée en ${{D}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{D}}}$.",
+								"$A$ : ${{a}}$ petits intervalles à partir de $0$.",
+								"$B$ : $\\frac{{{n}}}{{{d}}} = \\frac{{{n}} \\times {{k}}}{{{d}} \\times {{k}}} = \\textcolor{{{color:primary.0}}}{\\frac{{{eval:n*k}}}{{{D}}}}$ : on compte ${{eval:n*k}}$ petits intervalles à partir de $0$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["\\frac{2}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "6",
+							"d": "3",
+							"k": "2",
+							"n": "2",
+							"u": "2"
+						},
+						"description": "2/3 sur une droite en sixièmes",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{1}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "6",
+							"d": "3",
+							"k": "2",
+							"n": "2",
+							"u": "2"
+						},
+						"description": "Erreur : 2/6 (numérateur gardé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "10",
+							"d": "2",
+							"k": "5",
+							"n": "1",
+							"u": "1"
+						},
+						"description": "1/2 sur une droite en dixièmes",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "10",
+							"d": "2",
+							"k": "5",
+							"n": "1",
+							"u": "1"
+						},
+						"description": "Erreur : 1/10 (numérateur gardé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1.25"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "8",
+							"d": "4",
+							"k": "2",
+							"n": "5",
+							"u": "2"
+						},
+						"description": "5/4 sur une droite en huitièmes",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{5}{12}", "0.75"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "12",
+							"a": "5",
+							"d": "4",
+							"k": "3",
+							"n": "3",
+							"u": "1"
+						},
+						"description": "Deux points : A 5/12, B 3/4 (9/12)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{5}{12}", "0.25"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "12",
+							"a": "5",
+							"d": "4",
+							"k": "3",
+							"n": "3",
+							"u": "1"
+						},
+						"description": "Erreur : B à 3/12",
+						"variationIndex": 1
+					}
+				],
+				"description": "Placer une fraction sur une demi-droite graduée dans un autre dénominateur (2/3 sur une droite en sixièmes) : passer par la fraction égale ; puis deux points sur la même droite"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "Place le nombre $\\frac{{{n}}}{{{d}}}$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{D}}\nmajor: {{D}}\nplacer: {{n}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "k",
+								"expression": "2..{{eval:floor(11/d)}}"
+							},
+							{
+								"name": "D",
+								"expression": "eval:k*d"
+							},
+							{
+								"name": "u",
+								"expression": "{{if:D<=4|3|1}}"
+							},
+							{
+								"name": "n",
+								"expression": "1..{{eval:u*d-1}}"
+							}
+						],
+						"conditions": ["gcd(n,d)==1"],
+						"correction": {
+							"steps": [
+								"**Ce que vaut un petit intervalle.** De $0$ à $1$, l'unité est partagée en ${{D}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{D}}}$.",
+								"**Une fraction égale.** $\\frac{{{n}}}{{{d}}} = \\frac{{{n}} \\times {{k}}}{{{d}} \\times {{k}}} = \\textcolor{{{color:primary.0}}}{\\frac{{{eval:n*k}}}{{{D}}}}$ : on compte ${{eval:n*k}}$ petits intervalles à partir de $0$."
+							]
+						}
+					},
+					{
+						"statement": "Place les points $A\\left(\\frac{{{a}}}{{{D}}}\\right)$ et $B\\left(\\frac{{{n}}}{{{d}}}\\right)$ sur la demi-droite graduée.\n\n```line\nstart: 0\nend: {{u}}\nstep: 1/{{D}}\nmajor: {{D}}\nplacer: A={{a}}/{{D}} ; B={{n}}/{{d}}\n```",
+						"variables": [
+							{
+								"name": "d",
+								"expression": "2..5"
+							},
+							{
+								"name": "k",
+								"expression": "2..{{eval:floor(11/d)}}"
+							},
+							{
+								"name": "D",
+								"expression": "eval:k*d"
+							},
+							{
+								"name": "u",
+								"expression": "{{if:D<=4|3|1}}"
+							},
+							{
+								"name": "n",
+								"expression": "1..{{eval:u*d-1}}"
+							},
+							{
+								"name": "a",
+								"expression": "1..{{eval:u*D-1}}"
+							}
+						],
+						"conditions": ["gcd(n,d)==1", "mod(a,D)!=0", "abs(a-n*k)>=2"],
+						"correction": {
+							"steps": [
+								"**Ce que vaut un petit intervalle.** De $0$ à $1$, l'unité est partagée en ${{D}}$ parts égales : chaque petit intervalle vaut $\\frac{1}{{{D}}}$.",
+								"$A$ : ${{a}}$ petits intervalles à partir de $0$.",
+								"$B$ : $\\frac{{{n}}}{{{d}}} = \\frac{{{n}} \\times {{k}}}{{{d}} \\times {{k}}} = \\textcolor{{{color:primary.0}}}{\\frac{{{eval:n*k}}}{{{D}}}}$ : on compte ${{eval:n*k}}$ petits intervalles à partir de $0$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["\\frac{2}{3}"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "6",
+							"d": "3",
+							"k": "2",
+							"n": "2",
+							"u": "1"
+						},
+						"description": "2/3 sur une droite en sixièmes",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{1}{3}"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "6",
+							"d": "3",
+							"k": "2",
+							"n": "2",
+							"u": "1"
+						},
+						"description": "Erreur : 2/6 (numérateur gardé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "10",
+							"d": "2",
+							"k": "5",
+							"n": "1",
+							"u": "1"
+						},
+						"description": "1/2 sur une droite en dixièmes",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["0.1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "10",
+							"d": "2",
+							"k": "5",
+							"n": "1",
+							"u": "1"
+						},
+						"description": "Erreur : 1/10 (numérateur gardé)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1.5"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "4",
+							"d": "2",
+							"k": "2",
+							"n": "3",
+							"u": "3"
+						},
+						"description": "3/2 sur une droite en quarts",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["\\frac{1}{8}", "0.75"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "8",
+							"a": "1",
+							"d": "4",
+							"k": "2",
+							"n": "3",
+							"u": "1"
+						},
+						"description": "Deux points : A 1/8, B 3/4 (6/8)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["\\frac{1}{8}", "0.375"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "8",
+							"a": "1",
+							"d": "4",
+							"k": "2",
+							"n": "3",
+							"u": "1"
+						},
+						"description": "Erreur : B à 3/8",
+						"variationIndex": 1
+					}
+				],
+				"description": "Placer une fraction sur une demi-droite graduée dans un autre dénominateur (2/3 sur une droite en sixièmes) : passer par la fraction égale ; puis deux points sur la même droite"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}

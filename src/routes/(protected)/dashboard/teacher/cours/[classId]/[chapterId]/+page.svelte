@@ -26,7 +26,7 @@
 	 * copie ce contenu dans le chapitre, après confirmation.
 	 */
 
-	import { applyAction, enhance } from '$app/forms';
+	import { applyAction, enhance } from '#lib/utils/enhance.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { navigating } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -39,6 +39,7 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import {
 		ChapterAddDialogs,
+		ChapterCheckTable,
 		ChapterSectionsEditor,
 		StudentProgressTable
 	} from '#lib/components/cours/teacher/index.ts';
@@ -86,7 +87,8 @@
 			checklistItems: checklistCount,
 			exercises: exerciseCount,
 			worksheets: worksheetCount,
-			series: data.chapterSeries.length
+			series: data.chapterSeries.length,
+			blockly: data.chapterBlockly.length
 		})
 	);
 
@@ -252,12 +254,30 @@
 			checklistItems={data.checklistItems}
 			worksheets={data.worksheets}
 			chapterSeries={data.chapterSeries}
+			chapterBlockly={data.chapterBlockly}
 			exerciseDetails={data.exerciseDetails}
 			distributedWorksheetIds={data.distributedWorksheetIds}
 			onAdd={(kind, sectionId) => addDialogs?.ouvrirAjout(kind, sectionId)}
 			onEditChecklistItem={(item) => addDialogs?.modifierObjectif(item)}
 		/>
 	</section>
+
+	<!--
+		Tableau du bloc « Je vérifie que j'ai compris » (bilan-chapitre, PR 4) :
+		élèves × séries publiées du bloc. Absent sans série publiée (L1).
+	-->
+	{#if data.checkTable}
+		<section class="mb-8 space-y-3">
+			<div>
+				<h2 class="text-xl font-semibold">Je vérifie que j'ai compris</h2>
+				<p class="text-sm text-muted-foreground">
+					Où en est chacun sur les séries du bloc : vert quand tous les modèles de la série sont
+					réussis.
+				</p>
+			</div>
+			<ChapterCheckTable table={data.checkTable} />
+		</section>
+	{/if}
 
 	<!--
 		La progression n'est pas une ressource du chapitre : elle ne se range dans
@@ -364,6 +384,8 @@
 	takenExerciseIds={data.exercises.map((e) => e.exerciseId)}
 	takenWorksheetIds={data.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.chapterSeries.map((cs) => cs.seriesId)}
+	availableBlockly={data.availableBlockly}
+	takenBlocklyIds={data.chapterBlockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
 

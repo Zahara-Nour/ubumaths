@@ -14,6 +14,7 @@
  */
 
 import type { CalloutKind, DetailKind } from '../utils/detail-kinds';
+import type { ActivityKind } from '../utils/activity-kinds';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 
 // ============================================================================
@@ -93,6 +94,8 @@ export interface MathInlineNode extends BaseNode {
 	detail?: DetailKind;
 	/** Formule dans un texte coloré `[…]{.orange}` (ADR 0042) */
 	color?: NamedColor;
+	/** Formule dans du gras `**…**` : en gras elle aussi (V401) */
+	bold?: boolean;
 }
 
 /**
@@ -204,12 +207,14 @@ export type InternalLinkReferenceType =
 	| 'document'
 	| 'exercise'
 	| 'assessment'
+	| 'series'
 	| 'question'
 	| 'worksheet'
 	| 'worksheet_exercise'
 	| 'python_exercise'
 	| 'python_notebook'
-	| 'construction';
+	| 'construction'
+	| 'blockly_exercise';
 
 /**
  * Internal link node - references internal resources
@@ -246,6 +251,20 @@ export interface InternalLinkNode extends BaseNode {
 }
 
 /**
+ * Pastille de point du programme : `[[point:<uuid>|<intitulé>]]`
+ *
+ * Écrite par le prof dans une séance du cahier de texte pour dire qu'un point
+ * du programme y a été travaillé. Ce n'est PAS un lien : elle ne s'affiche que
+ * dans l'éditeur du prof ; partout ailleurs (élève, lien public, aperçus) elle
+ * ne rend rien. `label` n'est qu'un repère : l'identifiant fait foi.
+ */
+export interface CurriculumPointNode extends BaseNode {
+	type: 'curriculum-point';
+	uuid: string;
+	label: string;
+}
+
+/**
  * Union of inline nodes (can appear within paragraphs, headings, etc.)
  */
 export type InlineNode =
@@ -257,7 +276,8 @@ export type InlineNode =
 	| HashtagNode
 	| MentionNode
 	| HintReferenceNode
-	| InternalLinkNode;
+	| InternalLinkNode
+	| CurriculumPointNode;
 
 // ============================================================================
 // BLOCK NODES
@@ -537,6 +557,8 @@ export interface BlockquoteNode extends BaseNode {
 	children: BlockNode[]; // Can contain paragraphs, lists, nested blockquotes
 	/** Encadré typé `> [!méthode]` (ADR 0017) ; absent pour une citation ordinaire */
 	callout?: CalloutKind;
+	/** Encadré d'activité du cahier `> [!cours]` (option `activityCallouts`) */
+	activity?: ActivityKind;
 }
 
 /**
@@ -570,12 +592,21 @@ export type { CourbeNode } from './courbe';
 export type { FigureNode } from './figure';
 export type { StatChartNode } from './stat-chart';
 export type { QrNode } from './qr';
+export type { EngrenagesNode } from './engrenages';
+export type { TriNode } from './tri';
 export type { ScratchNode } from './scratch';
 export type { HorlogeNode } from './horloge';
 export type { TortueNode } from './tortue';
 export type { CalculNode } from './calcul';
 export type { RobotNode } from './robot';
 export type { LabyrintheNode } from './labyrinthe';
+export type { RayerNode } from './rayer';
+export type { TraverserNode } from './traverser';
+export type { YohakuNode } from './yohaku';
+export type { TableurNode } from './tableur';
+export type { EchiquierNode } from './echiquier';
+export type { MotifNode } from './motif';
+export type { PythonAEcrireNode } from './python-a-ecrire';
 export type { PartageNode } from './partage';
 export type { EspaceNode } from './espace';
 export type { OperationNode } from './operation';
@@ -596,12 +627,21 @@ import type { CourbeNode } from './courbe';
 import type { FigureNode } from './figure';
 import type { StatChartNode } from './stat-chart';
 import type { QrNode } from './qr';
+import type { EngrenagesNode } from './engrenages';
+import type { TriNode } from './tri';
 import type { ScratchNode } from './scratch';
 import type { HorlogeNode } from './horloge';
 import type { TortueNode } from './tortue';
 import type { CalculNode } from './calcul';
 import type { RobotNode } from './robot';
 import type { LabyrintheNode } from './labyrinthe';
+import type { RayerNode } from './rayer';
+import type { TraverserNode } from './traverser';
+import type { YohakuNode } from './yohaku';
+import type { TableurNode } from './tableur';
+import type { EchiquierNode } from './echiquier';
+import type { MotifNode } from './motif';
+import type { PythonAEcrireNode } from './python-a-ecrire';
 import type { PartageNode } from './partage';
 import type { EspaceNode } from './espace';
 import type { OperationNode } from './operation';
@@ -635,12 +675,21 @@ export type BlockNode =
 	| FigureNode
 	| StatChartNode
 	| QrNode
+	| EngrenagesNode
+	| TriNode
 	| ScratchNode
 	| HorlogeNode
 	| TortueNode
 	| CalculNode
 	| RobotNode
 	| LabyrintheNode
+	| RayerNode
+	| TraverserNode
+	| YohakuNode
+	| TableurNode
+	| EchiquierNode
+	| MotifNode
+	| PythonAEcrireNode
 	| PartageNode
 	| EspaceNode
 	| OperationNode

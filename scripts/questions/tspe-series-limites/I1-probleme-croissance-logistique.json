@@ -1,0 +1,218 @@
+{
+	"id": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Limite en contexte : croissance logistique",
+	"description": "Limite en +∞ d'un modèle logistique (population, rumeur) et ce qu'elle signifie",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On introduit des poissons dans un lac. Leur nombre, en milliers, au bout de $t$ années est modélisé par $N(t)=\\dfrac{ {{a}} }{1+{{b}}\\,\\mathrm{e}^{-{{eval:k/10;d}}t}}$.\n\nDétermine la limite de $N$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}N(t)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- À long terme, la population se stabilise vers ${{a}}$ milliers de poissons : le lac ne peut pas en nourrir davantage.\n- La population finit par disparaître.\n- La population grandit sans limite.\n- La population reste égale à sa valeur de départ.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "4|9|19"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(1+b)}}",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "0",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, donc le dénominateur tend vers $1$ : la limite n'est pas $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le dénominateur tend vers $1$ : la quantité se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $t\\to+\\infty$, $-{{eval:k/10;d}}t\\to-\\infty$, donc $\\mathrm{e}^{-{{eval:k/10;d}}t}\\to0$ et le dénominateur tend vers $1$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}N(t)=\\textcolor{{{color:primary.0}}}{ {{a}} }$ : la population se stabilise vers ${{a}}$ milliers de poissons."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-kt}$ quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Une rumeur se répand dans un lycée. La proportion d'élèves qui la connaissent au bout de $t$ heures est $p(t)=\\dfrac{1}{1+{{b}}\\,\\mathrm{e}^{-{{eval:k/10;d}}t}}$.\n\nDétermine la limite de $p$ en $+\\infty$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}p(t)=?$\n\nQue signifie ce résultat ?\n\n```choix\n- À long terme, presque tous les élèves connaissent la rumeur.\n- À long terme, plus personne ne connaît la rumeur.\n- La proportion d'élèves qui la connaissent dépasse $1$.\n- La proportion reste égale à sa valeur de départ.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "9|19|49|99"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(1+b)}}",
+							"message": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand.",
+							"label": "Valeur au départ"
+						},
+						{
+							"answer": "0",
+							"message": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, donc le dénominateur tend vers $1$ : la limite n'est pas $0$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "Le dénominateur tend vers $1$ : la quantité se stabilise, elle ne grandit pas sans fin.",
+							"label": "Limite +∞"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $t\\to+\\infty$, $\\mathrm{e}^{-{{eval:k/10;d}}t}\\to0$, donc le dénominateur tend vers $1$.",
+					"$\\displaystyle\\lim_{t\\to+\\infty}p(t)=\\textcolor{{{color:primary.0}}}{1}$ : à long terme, presque tous les élèves connaissent la rumeur."
+				]
+			},
+			"hint": "Que devient $\\mathrm{e}^{-kt}$ quand $t$ devient très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = 20 → 20",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur au départ",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand."
+			}
+		},
+		{
+			"description": "Erreur : limite 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $\\mathrm{e}^{-kt}$ tend vers $0$, donc le dénominateur tend vers $1$ : la limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Erreur : sens faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : → 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"k": "5"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur au départ",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"k": "5"
+			},
+			"answers": ["0,1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, pour $t = 0$ ; la question porte sur $t$ très grand."
+			}
+		},
+		{
+			"description": "Erreur : limite +∞",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"k": "5"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers $1$ : la quantité se stabilise, elle ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Erreur : sens faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "9",
+				"k": "5"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261212165012_questions_tcomp_9_statistique_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "71a12f45-f20a-483d-ae57-539128f5e4d9",
+			"title": "Couples, triplets, n-uplets",
+			"fichier": "01-couples-triplets-n-uplets.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "produit cartésien",
+			"points": ["TCOMP-201"]
+		},
+		{
+			"id": "337d4c9f-9774-4101-ba24-451e4a5cdc6a",
+			"title": "Déterminer les déciles D1 et D9",
+			"fichier": "02-deciles.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-202"]
+		},
+		{
+			"id": "d0970fef-774d-4727-8f32-e118b732d9da",
+			"title": "Le rapport interdécile D9 / D1",
+			"fichier": "03-rapport-interdecile.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "déciles et rapport interdécile",
+			"points": ["TCOMP-331"]
+		},
+		{
+			"id": "e65efb64-9fc9-4d2c-8e3b-8585bd52130a",
+			"title": "Déterminer une droite de régression",
+			"fichier": "04-droite-de-regression.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["TCOMP-327"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

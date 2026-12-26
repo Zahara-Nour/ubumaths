@@ -1,0 +1,163 @@
+{
+	"id": "88202a40-9bce-48f8-8c2c-6e1266e92a26",
+	"title": "Loi exponentielle : absence de mémoire",
+	"description": "P(X > s + t | X > s) = P(X > t) = e^(−λt) (piège : mémoire non utilisée)",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "e^{-{{eval:k*t/10;d}}}",
+					"expectedErrors": [
+						{
+							"answer": "e^{-{{eval:k*(s+t)/10;d}} }",
+							"message": "La loi exponentielle est sans mémoire : sachant X > s, la probabilité de durer t de plus est P(X > t), pas P(X > s + t).",
+							"label": "Sans mémoire oublié"
+						},
+						{
+							"answer": "1-e^{-{{eval:k*t/10;d}} }",
+							"message": "Tu as calculé la probabilité de tomber en panne pendant les t ans : on veut qu'il fonctionne encore, P(X > t).",
+							"label": "Complémentaire"
+						},
+						{
+							"answer": "{{if:s!=t|e^{-{{eval:k*s/10;d}} } |{{eval:k/10;d}}e^{-{{eval:k*t/10;d}} } }}",
+							"message": "{{if:s!=t|Tu as calculé la probabilité de durer s ans : la probabilité cherchée porte sur les t ans de plus, c'est P(X > t).|Tu as multiplié par λ, comme pour la densité : une probabilité de la forme P(X > t) vaut l'exponentielle de −λt, sans facteur λ.}}",
+							"label": "P(X > s) / Densité"
+						}
+					]
+				}
+			],
+			"statement": "La durée de vie $X$, en années, d'un composant suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$. Le composant fonctionne encore après ${{s}}$ ans.\n\nDonne la valeur exacte de la probabilité qu'il fonctionne encore ${{t}}$ ans de plus.\n\n$P_{(X>{{s}})}(X>{{eval:s+t}})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "2..10"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi exponentielle est **sans mémoire** : $P_{(X>s)}(X>s+t)=P(X>t)=e^{-\\lambda t}$ (l'âge déjà atteint ne compte pas).",
+					"$P_{(X>{{s}})}(X>{{eval:s+t}})=P(X>{{t}})=\\textcolor{{{color:primary.0}}}{e^{-{{eval:k*t/10;d}}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["e^{-0,6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"s": "5",
+				"t": "3"
+			},
+			"description": "v0 : λ = 0,2, s = 5, t = 3 → e^(−0,6)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["e^{-1,6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "5",
+				"t": "3"
+			},
+			"description": "v0 : sans mémoire oubliée e^(−1,6)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1-e^{-0,6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"s": "5",
+				"t": "3"
+			},
+			"description": "v0 : 1 − e^(−0,6)",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : La loi exponentielle est sans mémoire : sachant X > s, la probabilité de durer t de plus est P(X > t), pas P(X > s + t).",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"s": "2",
+				"t": "1"
+			},
+			"answers": ["e^{-0,3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La loi exponentielle est sans mémoire : sachant X > s, la probabilité de durer t de plus est P(X > t), pas P(X > s + t)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité de tomber en panne pendant les t ans : on veut qu'il fonctionne encore, P(X > t).",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"s": "2",
+				"t": "1"
+			},
+			"answers": ["1-e^{-0,1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de tomber en panne pendant les t ans : on veut qu'il fonctionne encore, P(X > t)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité de durer s ans : la probabilité cherchée porte sur les t ans de plus, c'est P(X > t).",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"s": "2",
+				"t": "1"
+			},
+			"answers": ["e^{-0,2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de durer s ans : la probabilité cherchée porte sur les t ans de plus, c'est P(X > t)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par λ, comme pour la densité : une probabilité de la forme P(X > t) vaut l'exponentielle de −λt, sans facteur λ.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"s": "2",
+				"t": "2"
+			},
+			"answers": ["0,1e^{-0,2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par λ, comme pour la densité : une probabilité de la forme P(X > t) vaut l'exponentielle de −λt, sans facteur λ."
+			}
+		}
+	]
+}

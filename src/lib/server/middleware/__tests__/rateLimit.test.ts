@@ -12,10 +12,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { isHttpError } from '@sveltejs/kit';
 
-vi.mock('#lib/server/rateLimiter.ts', () => ({ checkEndpointRateLimit: vi.fn() }));
+vi.mock('#lib/server/rateLimiter.ts', () => ({
+	checkEndpointRateLimit: vi.fn(),
+	clearEndpointRateLimit: vi.fn()
+}));
 
-const { checkEndpointRateLimit } = await import('#lib/server/rateLimiter.ts');
-const { rateLimit } = await import('../rateLimit');
+const { checkEndpointRateLimit, clearEndpointRateLimit } =
+	await import('#lib/server/rateLimiter.ts');
+const { rateLimit, releaseRateLimit } = await import('../rateLimit');
 
 beforeEach(() => {
 	vi.mocked(checkEndpointRateLimit).mockReset();
@@ -55,4 +59,9 @@ describe('rateLimit, limiteur en base', () => {
 		expect(outcome.status).toBe(429);
 		expect(outcome.body.message).toBe('Trop de requêtes. Réessayer dans 42 secondes.');
 	});
+});
+
+it('releaseRateLimit rend le quota de la clé (écart L256)', async () => {
+	await releaseRateLimit('account_export:eleve-1');
+	expect(clearEndpointRateLimit).toHaveBeenCalledWith('account_export:eleve-1');
 });

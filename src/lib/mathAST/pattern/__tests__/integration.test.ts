@@ -20,6 +20,7 @@ import {
 	allPatternRules
 } from '../rule-sets';
 import { applyRules } from '../rule';
+import { parseCustom } from '../../parser/custom';
 import { match, nodesEqual } from '../match';
 import { getBindingNode } from '../types';
 import type { BindingValue, Pattern, Rule } from '../types';
@@ -717,6 +718,13 @@ describe('Pattern Matching Integration', () => {
 				expect(
 					nodesEqual(result, func('sqrt', [multiply(variable('x'), variable('y'), 'implicit')]))
 				).toBe(true);
+			});
+
+			it('ne fusionne pas une racine élevée à une puissance (L70)', () => {
+				// `sqrt^2(x)` : la puissance vit dans le nœud racine, √x² · √y ≠ √(xy)
+				const node = parseCustom('sqrt^2(x)*sqrt(3y)');
+				const result = applyRules([...sqrtRules], node);
+				expect(nodesEqual(result, node)).toBe(true);
 			});
 
 			it('simplifies sqrt(x/y) to sqrt(x)/sqrt(y)', () => {

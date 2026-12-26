@@ -845,6 +845,9 @@ export const UNIT_ALIASES: ReadonlyMap<string, string> = new Map([
 	['jours', 'j'],
 	['semaines', 'semaine'],
 	['ans', 'an'],
+	// Écritures du pluriel affiché (outil 110) : elles doivent se relire
+	['minutes', 'min'],
+	['secondes', 's'],
 
 	// Base units (French names)
 	['metre', 'm'],

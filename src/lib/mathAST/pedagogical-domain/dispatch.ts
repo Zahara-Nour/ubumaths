@@ -21,6 +21,7 @@ import { compile } from '../eval/compile';
 import { findNodes } from '../transforms';
 import type { Domain, DomainRule, EnhancedDomainStep } from '../domain';
 import { LYCEE_FORBIDDEN_RULES } from '../domain/mvp-rules';
+import { singlePeriodicFamily } from '../domain/periodic-families';
 import {
 	PedagogicalDomainNotImplemented,
 	V1_MVP_RULES,
@@ -192,10 +193,14 @@ function near(a: number, b: number): boolean {
 function sameSet(a: Domain, b: Domain): boolean {
 	if (a.kind === 'periodic_exclusion' || b.kind === 'periodic_exclusion') {
 		if (a.kind !== 'periodic_exclusion' || b.kind !== 'periodic_exclusion') return false;
-		const pa = numberOf(a.period);
-		const pb = numberOf(b.period);
-		const ba = numberOf(a.basePoint);
-		const bb = numberOf(b.basePoint);
+		// Une seule famille chacune ; plusieurs bases ou des points isolés : refus (ADR 0047)
+		const fa = singlePeriodicFamily(a);
+		const fb = singlePeriodicFamily(b);
+		if (fa === null || fb === null) return false;
+		const pa = numberOf(fa.period);
+		const pb = numberOf(fb.period);
+		const ba = numberOf(fa.basePoint);
+		const bb = numberOf(fb.basePoint);
 		if (pa === null || pb === null || ba === null || bb === null || !near(pa, pb)) return false;
 		const shift = (ba - bb) / pa;
 		return near(shift, Math.round(shift));
@@ -288,7 +293,7 @@ function hasApproximateValue(domain: Domain): boolean {
 		for (const i of domain.intervals) nodes.push(i.lower.value, i.upper.value);
 		for (const p of domain.excludedPoints) nodes.push(p.value);
 	} else if (domain.kind === 'periodic_exclusion') {
-		nodes.push(domain.basePoint, domain.period);
+		nodes.push(...domain.basePoints, domain.period, ...domain.isolatedPoints);
 	}
 	return nodes.some(
 		(node) => findNodes(node, (n) => n.type === 'number' && /\.\d{7,}/.test(n.value)).length > 0

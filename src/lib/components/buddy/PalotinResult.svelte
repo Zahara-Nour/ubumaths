@@ -57,10 +57,10 @@
 <div class="flex flex-col items-center gap-6 px-4" in:fade={{ duration: 200 }}>
 	{#if !showConfirm}
 		<h2 class="text-center text-lg font-semibold md:text-xl">
-			On te suggere <span class="text-primary">{PALOTIN_INFO[suggested].name}</span> !
+			On te suggère <span class="text-primary">{PALOTIN_INFO[suggested].name}</span> !
 		</h2>
 		<p class="text-center text-sm text-muted-foreground">
-			Mais tu peux choisir celui que tu preferes.
+			Mais tu peux choisir celui que tu préfères.
 		</p>
 
 		<div class="grid w-full max-w-lg gap-4 md:grid-cols-3">
@@ -77,7 +77,7 @@
 							<div
 								class="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground"
 							>
-								Suggere
+								Suggéré
 							</div>
 						{/if}
 						<Card.Content class="flex flex-col items-center gap-3 pt-6 pb-4">

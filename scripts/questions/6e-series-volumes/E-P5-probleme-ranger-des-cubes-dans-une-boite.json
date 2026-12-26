@@ -1,0 +1,121 @@
+{
+	"id": "ca63e4af-788d-491a-a0a9-c9d3554877a5",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes",
+		"point": "6-155"
+	},
+	"title": "Problème : ranger des cubes dans une boîte",
+	"description": "Problème : volume d'une boîte L × l × h remplie de cubes de 1 cm (erreurs prévues : somme des dimensions, un étage, face de devant)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boîte en forme de pavé mesure ${{L}}~\\unit{cm}$ de long, ${{l}}~\\unit{cm}$ de large et ${{h}}~\\unit{cm}$ de haut. On la remplit exactement de cubes de $1~\\unit{cm}$ d'arête.\n\nLe volume de la boîte est $?~\\unit{cm^3}$.",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "4..8"
+				},
+				{
+					"name": "l",
+					"expression": "2..6"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["L>l", "l!=h", "L!=h", "L+l+h!=L*l", "L+l+h!=L*h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:L+l+h}}",
+							"message": "Tu as additionné les trois dimensions. Le volume compte les cubes : ceux d'un étage, puis le nombre d'étages.",
+							"label": "somme des dimensions"
+						},
+						{
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as compté un seul étage. La boîte a ${{h}}$ étages de cubes.",
+							"label": "un seul étage"
+						},
+						{
+							"answer": "{{eval:L*h}}",
+							"message": "Tu as compté les cubes de la face de devant. Il y a ${{l}}$ rangées pareilles, de l'avant à l'arrière.",
+							"label": "face de devant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au fond de la boîte, un étage : ${{l}}$ rangées de ${{L}}$ cubes, ${{L}} \\times {{l}} = {{eval:L*l}}$ cubes.",
+					"${{h}}$ étages : ${{eval:L*l}} \\times {{h}} = {{eval:L*l*h}}$ cubes.",
+					"Chaque cube fait $1~\\unit{cm^3}$ : le volume est $\\textcolor{{{color:primary.0}}}{{{eval:L*l*h}}}~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Combien de cubes tiennent au fond de la boîte ? Combien d'étages ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 36",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"h": "2"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as additionné les trois dimensions. Le volume compte les cubes : ceux d'un étage, puis le nombre d'étages.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"h": "2"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les trois dimensions. Le volume compte les cubes : ceux d'un étage, puis le nombre d'étages."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté un seul étage. La boîte a $2$ étages de cubes.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"h": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un seul étage. La boîte a $2$ étages de cubes."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté les cubes de la face de devant. Il y a $3$ rangées pareilles, de l'avant à l'arrière.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "6",
+				"l": "3",
+				"h": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cubes de la face de devant. Il y a $3$ rangées pareilles, de l'avant à l'arrière."
+			}
+		}
+	]
+}

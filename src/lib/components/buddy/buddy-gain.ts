@@ -17,7 +17,8 @@ import { z } from 'zod';
 import { lore } from '#lib/config/lore.ts';
 import type { PalotinType } from '#lib/config/buddy-messages.ts';
 import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
-import { toBuddyState, type BuddyExpression, type BuddyState } from '#lib/types/buddy.ts';
+import type { BuddyExpression, BuddyState } from '#lib/types/buddy.ts';
+import { fetchStudentBuddy } from '#lib/utils/student-buddy-fetch.ts';
 import { buddyMessageEngine } from './buddy-message-engine';
 import { notifyBuddyActivity } from './palotin-presence';
 
@@ -60,28 +61,6 @@ const buddyXpSchema = z.object({
 	constanceDaysThisWeek: z.number().int().min(0).max(7).optional(),
 	// Mal formé : la fête manque, jamais le gain
 	longStruggleWon: z.boolean().optional().catch(undefined)
-});
-
-/** `GET /api/student/buddy` : `{ buddy }` (ligne `student_buddies` ou `null`). */
-const buddyRowSchema = z.object({
-	buddy: z
-		.object({
-			student_id: z.string(),
-			palotin_type: z.string(),
-			xp: z.number(),
-			level: z.number(),
-			current_streak: z.number(),
-			longest_streak: z.number(),
-			last_activity_date: z.string().nullable(),
-			xp_earned_today: z.number(),
-			last_xp_date: z.string().nullable(),
-			themes_explored: z.array(z.string()),
-			change_count: z.number(),
-			equipped_skin_id: z.string().nullable(),
-			constance_week_start: z.iso.date().nullable(),
-			constance_days_this_week: z.number().int().min(0).max(7)
-		})
-		.nullable()
 });
 
 const PALOTIN_NAMES: Record<PalotinType, string> = {
@@ -212,15 +191,7 @@ async function applyBuddyGain(payload: unknown): Promise<BuddyGainView | null> {
 	return toBuddyGainView(gain, fresh.palotin_type);
 }
 
-/** Palotin de l'élève depuis le serveur (`null` en cas d'échec). */
+/** Palotin de l'élève depuis le serveur (`null` en cas d'échec ou sans Palotin). */
 async function fetchBuddy(): Promise<BuddyState | null> {
-	try {
-		const response = await fetch('/api/student/buddy');
-		if (!response.ok) return null;
-		const body: unknown = await response.json();
-		const parsed = buddyRowSchema.safeParse(body);
-		return parsed.success && parsed.data.buddy ? toBuddyState(parsed.data.buddy) : null;
-	} catch {
-		return null;
-	}
+	return (await fetchStudentBuddy()) ?? null;
 }

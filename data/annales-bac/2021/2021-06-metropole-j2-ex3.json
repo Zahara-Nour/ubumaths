@@ -1,0 +1,10 @@
+{
+	"title": "Le quotient 4/uₙ : conjecture au tableur, puis preuve",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["TSPE-386", "1SPE-219", "TSPE-385", "1SPE-224", "TSPE-577"],
+	"tags": ["tableur"],
+	"official": "21-MATJ2ME2",
+	"notes": ["Question 1 : copie d'écran « ci-contre » devenue « ci-dessous », refaite en tableau."]
+}

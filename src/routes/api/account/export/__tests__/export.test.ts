@@ -6,7 +6,7 @@
  *
  * Tests cover:
  * - Authentication requirement
- * - Rate limiting (1 per hour)
+ * - Rate limiting (un export réussi par heure, cinq essais)
  * - Data structure validation
  * - All data categories included
  * - Sensitive data exclusion
@@ -24,7 +24,11 @@ const TEST_USER = { id: 'user-123', email: 'test@example.com' };
 // Mock Supabase client
 let mockSupabase: {
 	from: ReturnType<typeof vi.fn>;
+	rpc: ReturnType<typeof vi.fn>;
+	storage: { from: ReturnType<typeof vi.fn> };
 };
+/** Signature du lien d'une capture (client de l'élève) */
+const createSignedUrl = vi.fn();
 
 // Mock rate limiter
 let mockRateLimitFn: ReturnType<typeof vi.fn>;
@@ -55,7 +59,8 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 
 // Mock rate limiter
 vi.mock('#lib/server/middleware/rateLimit.ts', () => ({
-	rateLimit: vi.fn()
+	rateLimit: vi.fn(),
+	releaseRateLimit: vi.fn()
 }));
 
 import * as rateLimit from '#lib/server/middleware/rateLimit.ts';
@@ -140,6 +145,12 @@ const mockAvatars = [
 	{ avatar_key: 'bonnet_ubu', price_paid: 15, purchased_at: '2026-11-12T10:00:00Z' }
 ];
 
+// Les Comptes de Mère Ubu (2026-12-19) : Comptes du jour réussis
+const mockComptesDuJour = [{ played_on: '2026-12-19', created_at: '2026-12-19T10:00:00Z' }];
+
+// Épures d'Achras (phase 0 du 2026-12-24) : épures du jour gagnées
+const mockEpuresDuJour = [{ played_on: '2026-12-24', created_at: '2026-12-24T10:00:00Z' }];
+
 // La Descente de la Vistule (étape 2, 2026-11-18) : Bêtes et coups gagnés de l'élève
 const mockBeasts = [
 	{
@@ -164,6 +175,22 @@ const mockCombatMoves = [
 		announced_at: null
 	}
 ];
+
+// Signalements « Un souci ? » (écart T58)
+const mockBugReport = {
+	id: 'report-1',
+	category: 'content',
+	title: 'Erreur dans l’exercice : Doubles',
+	description: 'La réponse est bonne',
+	status: 'resolved',
+	resolution_notes: 'Corrigé, merci',
+	screenshot_path: 'user-123/report-1/image.webp',
+	session_context: {
+		capturedAt: '2026-12-23T08:00:00Z',
+		work: [{ kind: 'question', id: 'modele-1', answer: ['14'] }]
+	},
+	created_at: '2026-12-23T08:00:00Z'
+};
 
 // Palotin de l'élève (une ligne par élève)
 const mockBuddy = {
@@ -236,7 +263,15 @@ function setupMockSupabase() {
 		}
 	});
 
+	createSignedUrl.mockResolvedValue({
+		data: { signedUrl: 'https://exemple.test/signe' },
+		error: null
+	});
+
 	const build = () => ({
+		// Titres des séries données : `series` est fermée à l'élève
+		rpc: vi.fn().mockResolvedValue({ data: [{ id: 'don-1', title: 'Tables de 7' }], error: null }),
+		storage: { from: vi.fn(() => ({ createSignedUrl })) },
 		from: vi.fn((table: string) => {
 			// Determine the data for this table
 			const getData = () => {
@@ -255,10 +290,16 @@ function setupMockSupabase() {
 						return mockMathouDecorations;
 					case 'student_avatars':
 						return mockAvatars;
+					case 'comptes_daily_wins':
+						return mockComptesDuJour;
+					case 'epures_daily_wins':
+						return mockEpuresDuJour;
 					case 'student_beasts':
 						return mockBeasts;
 					case 'student_combat_moves':
 						return mockCombatMoves;
+					case 'bug_reports':
+						return [mockBugReport];
 					case 'student_buddies':
 						return mockBuddy;
 					case 'student_last_visits':
@@ -288,8 +329,6 @@ function setupMockSupabase() {
 			});
 			const singleFn = vi.fn().mockReturnValue(terminalResult);
 			const maybeSingleFn = vi.fn().mockReturnValue(terminalResult);
-			const orFn = vi.fn().mockReturnValue(terminalResult);
-
 			// order() returns something with limit() or range() (lecture par pages) ;
 			// order() peut s'enchaîner (second critère de tri)
 			const rangeFn = vi.fn((from: number) => {
@@ -302,6 +341,8 @@ function setupMockSupabase() {
 				order: orderFn,
 				...terminalResult
 			}));
+
+			const orFn = vi.fn().mockReturnValue({ order: orderFn, ...terminalResult });
 
 			// contains() (array filter, e.g. notifications.target_user_ids) → order/limit
 			const containsFn = vi.fn().mockReturnValue({
@@ -379,6 +420,37 @@ describe('GET /api/account/export', () => {
 			await expect(GET(event as never)).rejects.toMatchObject({
 				status: 429
 			});
+			// Refusé d'emblée : le quota de l'export réussi n'est pas rendu
+			expect(rateLimit.releaseRateLimit).not.toHaveBeenCalled();
+		});
+
+		// Écart L256 : un export en échec ne consomme pas l'export de l'heure
+		test('L256 — export réussi : le quota reste consommé', async () => {
+			await GET(createMockEvent() as never);
+			expect(rateLimit.releaseRateLimit).not.toHaveBeenCalled();
+		});
+
+		test('L256 — export en échec : le quota est rendu, l’essai reste compté', async () => {
+			failingTables.add('messages');
+			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledTimes(1);
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledWith(`account_export:${TEST_USER.id}`);
+			expect(mockRateLimitFn).toHaveBeenCalledWith(
+				`account_export_attempts:${TEST_USER.id}`,
+				5,
+				60 * 60 * 1000
+			);
+		});
+
+		test('L256 — plus de cinq essais dans l’heure : 429, sans rien lire', async () => {
+			mockRateLimitFn.mockImplementation((key: string) => {
+				if (key.startsWith('account_export_attempts:')) {
+					throw Object.assign(new Error('Rate limited'), { status: 429 });
+				}
+			});
+			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 429 });
+			expect(mockSupabase.from).not.toHaveBeenCalled();
+			expect(rateLimit.releaseRateLimit).toHaveBeenCalledWith(`account_export:${TEST_USER.id}`);
 		});
 	});
 
@@ -562,6 +634,23 @@ describe('GET /api/account/export', () => {
 			]);
 		});
 
+		// Les Comptes de Mère Ubu (2026-12-19) : les Comptes du jour réussis de l'appelant
+		test('contient les Comptes du jour réussis de l’appelant (catégorie gaming)', async () => {
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.gaming.comptes_du_jour).toEqual(mockComptesDuJour);
+			expect(data.gaming.epures_du_jour).toEqual(mockEpuresDuJour);
+			const appel = mockSupabase.from.mock.calls.findIndex(
+				(c: unknown[]) => c[0] === 'comptes_daily_wins'
+			);
+			expect(appel).toBeGreaterThanOrEqual(0);
+			const chaine = mockSupabase.from.mock.results[appel].value;
+			expect(chaine.select.mock.calls[0][0]).toBe('played_on, created_at');
+			const eq = chaine.select.mock.results[0].value.eq;
+			expect(eq).toHaveBeenCalledWith('student_id', TEST_USER.id);
+		});
+
 		// Boutique d'avatars (2026-11-06, comportement 17) : collection et avatar porté
 		test('contient la collection d’avatars de l’appelant (catégorie gaming)', async () => {
 			const response = await GET(createMockEvent() as never);
@@ -587,6 +676,62 @@ describe('GET /api/account/export', () => {
 			expect(data.profile.google_avatar_url).toBe('https://lh3.googleusercontent.com/a/photo');
 		});
 
+		// Signalements « Un souci ? » (écart T58) : sa phrase, sa réponse en cours, son image
+		test('contient les signalements de l’appelant, réponse en cours et image comprises', async () => {
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data._metadata.categories).toContain('signalements');
+			expect(data.signalements.envoyes).toEqual([
+				{ ...mockBugReport, screenshot_url: 'https://exemple.test/signe' }
+			]);
+			// Lien d'un jour : le temps d'ouvrir le fichier téléchargé
+			expect(createSignedUrl).toHaveBeenCalledWith(mockBugReport.screenshot_path, 24 * 60 * 60);
+			const appel = mockSupabase.from.mock.calls.findIndex(
+				(c: unknown[]) => c[0] === 'bug_reports'
+			);
+			expect(appel).toBeGreaterThanOrEqual(0);
+			const chaine = mockSupabase.from.mock.results[appel].value;
+			const eq = chaine.select.mock.results[0].value.eq;
+			expect(eq).toHaveBeenCalledWith('user_id', TEST_USER.id);
+			// L'identité de l'admin qui a traité le signalement n'est pas une donnée de l'élève
+			expect(chaine.select.mock.calls[0][0]).not.toMatch(/resolved_by|\*/);
+		});
+
+		// Vieux signalements : copie du journal d'erreurs, réservé à l'admin (2026-10-13)
+		test('signalement ancien : la copie du journal d’erreurs ne sort pas', async () => {
+			pagesByTable.set('bug_reports', [
+				[
+					{
+						...mockBugReport,
+						session_context: {
+							...mockBugReport.session_context,
+							recentErrors: [{ message: 'réservé' }],
+							slowRequests: [{ url: '/reserve' }]
+						}
+					}
+				]
+			]);
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.signalements.envoyes[0].session_context).toEqual(mockBugReport.session_context);
+		});
+
+		test('signalement sans contexte ni image, ou image illisible : exporté quand même', async () => {
+			createSignedUrl.mockResolvedValue({ data: null, error: { message: 'absent' } });
+			pagesByTable.set('bug_reports', [
+				[mockBugReport, { ...mockBugReport, screenshot_path: null, session_context: null }]
+			]);
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+
+			expect(data.signalements.envoyes).toEqual([
+				{ ...mockBugReport, screenshot_url: null },
+				{ ...mockBugReport, screenshot_path: null, session_context: null, screenshot_url: null }
+			]);
+		});
+
 		// Palotin de l'élève (décision de David, 2026-10-18)
 		test('contient le Palotin de l’appelant (catégorie gaming)', async () => {
 			const response = await GET(createMockEvent() as never);
@@ -599,7 +744,14 @@ describe('GET /api/account/export', () => {
 			expect(appel).toBeGreaterThanOrEqual(0);
 			const chaine = mockSupabase.from.mock.results[appel].value;
 			const colonnes = chaine.select.mock.calls[0][0] as string;
-			for (const colonne of ['palotin_type', 'xp', 'themes_explored', 'constance_days_this_week']) {
+			for (const colonne of [
+				'palotin_type',
+				'xp',
+				'themes_explored',
+				'constance_days_this_week',
+				'chosen_at',
+				'choice_reminder_dismissed_at'
+			]) {
 				expect(colonnes).toContain(colonne);
 			}
 			const eq = chaine.select.mock.results[0].value.eq;
@@ -706,6 +858,112 @@ describe('GET /api/account/export', () => {
 			expect(data.communications.notifications).toBeDefined();
 		});
 
+		// Écart T44 : la RLS cache les messages d'une conversation quittée ou supprimés
+		test('T44 — messages de chat lus au client service, filtrés sur la session, par pages', async () => {
+			const message = (n: number) => ({ id: `m${n}`, plain_text: 'zz', deleted_at: null });
+			const first = Array.from({ length: 1000 }, (_, n) => message(n));
+			pagesByTable.set('messages', [first, [message(1000)]]);
+
+			const response = await GET(createMockEvent() as never);
+			const data = await response.json();
+			expect(data.communications.messages_sent).toHaveLength(1001);
+
+			const service = serviceClient.current as typeof mockSupabase;
+			const index = service.from.mock.calls.findIndex((call) => call[0] === 'messages');
+			expect(index).toBeGreaterThanOrEqual(0);
+			const select = service.from.mock.results[index].value.select;
+			expect(select.mock.results[0].value.eq).toHaveBeenCalledWith('sender_id', TEST_USER.id);
+			expect(select.mock.calls[0][0]).toMatch(/\bdeleted_at\b/);
+			// Ce que la modération sait du message n'est pas exporté sans décision
+			expect(select.mock.calls[0][0]).not.toMatch(/flag|report/);
+			expect(mockSupabase.from.mock.calls.map((call) => call[0])).not.toContain('messages');
+		});
+
+		// Écart T61 : messages privés coupés à 500, et les autres listes à 200 ou 1 000, sans le dire
+		type Exported = Record<string, Record<string, unknown[]>>;
+		test.each<[string, (data: Exported) => unknown[]]>([
+			['private_messages', (d) => d.communications.private_messages_sent],
+			['notifications', (d) => d.communications.notifications],
+			['reward_events', (d) => d.rewards.events],
+			['skill_attempts', (d) => d.evaluation.tentatives],
+			['student_point_state', (d) => d.evaluation.connaissances],
+			['student_competence_level', (d) => d.evaluation.competences],
+			['student_observable_state', (d) => d.evaluation.observables],
+			['exercise_completions', (d) => d.activite.completions],
+			['student_exercise_mastery', (d) => d.activite.mastery],
+			['srs_decks', (d) => d.activite.flashcard_decks],
+			['test_sessions', (d) => d.activite.automaths_sessions],
+			// Sans le titre, ajouté à la ligne (test « séries données » plus bas)
+			[
+				'series_assignments',
+				(d) =>
+					d.activite.series_donnees.map((row: unknown) => {
+						const { title: _title, ...line } = row as Record<string, unknown>;
+						return line;
+					})
+			],
+			['series_assignment_runs', (d) => d.activite.series_passages],
+			['friendships', (d) => d.social.friendships],
+			['tutor_conversations', (d) => d.tuteur.conversations],
+			['class_members', (d) => d.classes.memberships],
+			['student_mathoux', (d) => d.gaming.mathoux],
+			['student_mathou_decorations', (d) => d.gaming.mathou_decorations],
+			['student_avatars', (d) => d.gaming.avatars],
+			['comptes_daily_wins', (d) => d.gaming.comptes_du_jour],
+			['epures_daily_wins', (d) => d.gaming.epures_du_jour]
+		])('T61 — %s : lu page après page, sans coupure', async (table, rowsOf) => {
+			const row = (n: number) => ({ rang: n });
+			pagesByTable.set(table, [Array.from({ length: 1000 }, (_, n) => row(n)), [row(1000)]]);
+
+			const response = await GET(createMockEvent() as never);
+			const rows = rowsOf(await response.json());
+
+			expect(rows).toHaveLength(1001);
+			expect(rows[1000]).toEqual(row(1000));
+		});
+
+		// Sans dernière clé unique, une ligne à cheval sur deux pages manque ou se répète
+		test.each([
+			['private_messages', 'eq', ['sent_at', 'id']],
+			['notifications', 'contains', ['created_at', 'id']],
+			['reward_events', 'eq', ['created_at', 'id']],
+			['skill_attempts', 'eq', ['created_at', 'id']],
+			['exercise_completions', 'eq', ['created_at', 'id']],
+			['test_sessions', 'eq', ['created_at', 'id']],
+			['series_assignments', 'eq', ['created_at', 'id']],
+			['series_assignment_runs', 'eq', ['created_at', 'id']],
+			['tutor_conversations', 'eq', ['created_at', 'id']],
+			['friendships', 'or', ['id']],
+			['srs_decks', 'eq', ['id']],
+			['student_point_state', 'eq', ['point_id']],
+			['student_competence_level', 'eq', ['math_competence_id']],
+			['student_observable_state', 'eq', ['observable_id']],
+			['student_exercise_mastery', 'eq', ['exercise_id']],
+			['class_members', 'eq', ['class_id']],
+			['student_mathoux', 'eq', ['notion_id']],
+			['student_mathou_decorations', 'eq', ['decoration']],
+			['student_avatars', 'eq', ['avatar_key']],
+			['comptes_daily_wins', 'eq', ['played_on']],
+			['epures_daily_wins', 'eq', ['played_on']]
+		])('T61 — %s : pages triées sur une clé unique', async (table, filter, keys) => {
+			await GET(createMockEvent() as never);
+			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === table);
+			const filtered =
+				mockSupabase.from.mock.results[index].value.select.mock.results[0].value[filter];
+			// Le filtre porte toujours sur l'identité de la session
+			expect(JSON.stringify(filtered.mock.calls[0])).toContain(TEST_USER.id);
+			const { order } = filtered.mock.results[0].value;
+			expect(order.mock.calls.map((c: unknown[]) => c[0])).toEqual(keys);
+		});
+
+		test('T61 — un message privé dit s’il a été retiré des envoyés', async () => {
+			await GET(createMockEvent() as never);
+			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === 'private_messages');
+			const { select } = mockSupabase.from.mock.results[index].value;
+			expect(select.mock.calls[0][0]).toMatch(/\bdeleted_by_sender\b/);
+			expect(select.mock.results[0].value.eq).toHaveBeenCalledWith('sender_id', TEST_USER.id);
+		});
+
 		test('rewards section has correct structure', async () => {
 			const event = createMockEvent();
 
@@ -729,14 +987,64 @@ describe('GET /api/account/export', () => {
 			'student_mathoux',
 			'student_mathou_decorations',
 			'student_avatars',
+			'comptes_daily_wins',
+			'epures_daily_wins',
 			'student_beasts',
 			'student_combat_moves',
 			'student_buddies',
-			'student_last_visits'
+			'bug_reports',
+			'student_last_visits',
+			'messages',
+			'private_messages',
+			'profiles',
+			'student_point_state',
+			'student_competence_level',
+			'skill_attempts',
+			'student_observable_state',
+			'exercise_completions',
+			'student_exercise_mastery',
+			'srs_decks',
+			'friendships',
+			'notifications',
+			'game_players',
+			'reward_events',
+			'class_members',
+			'test_sessions',
+			'series_assignments',
+			'series_assignment_runs',
+			'tutor_conversations'
 		])('%s illisible → 500', async (table) => {
 			failingTables.add(table);
 			await expect(GET(createMockEvent() as never)).rejects.toMatchObject({ status: 500 });
 		});
+	});
+
+	test('séries données : le titre, que l’élève ne peut pas lire dans `series`', async () => {
+		const client = mockSupabase;
+		const from = client.from.getMockImplementation() as (table: string) => unknown;
+		client.from.mockImplementation((table: string) =>
+			table === 'series_assignments'
+				? {
+						select: () => ({
+							eq: () => ({
+								order: () => ({
+									order: () => ({
+										range: async () => ({
+											data: [{ id: 'don-1', series_id: 's-1' }],
+											error: null
+										})
+									})
+								})
+							})
+						})
+					}
+				: from(table)
+		);
+		const response = await GET(createMockEvent() as never);
+		const data = await response.json();
+		expect(data.activite.series_donnees).toEqual([
+			{ id: 'don-1', series_id: 's-1', title: 'Tables de 7' }
+		]);
 	});
 
 	describe('Security', () => {
@@ -789,7 +1097,6 @@ describe('GET /api/account/export', () => {
 			expect(fromCalls).toContain('exercise_completions');
 			expect(fromCalls).toContain('student_exercise_mastery');
 			expect(fromCalls).toContain('srs_decks');
-			expect(fromCalls).toContain('messages');
 			expect(fromCalls).toContain('friendships');
 			expect(fromCalls).toContain('notifications');
 		});

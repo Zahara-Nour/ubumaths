@@ -1,0 +1,60 @@
+{
+	"id": "4ef1f870-7da7-4b8f-91ae-fd184df25707",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-319"
+	},
+	"title": "Méthode : mesurer un angle à partir des coordonnées",
+	"description": "Étapes à ranger : produit scalaire AB·AC, longueurs AB et AC, cosinus, angle à la calculatrice.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, $A(1\\,;1)$, $B(4\\,;1)$ et $C(2\\,;3)$. On veut mesurer l'angle $\\widehat{BAC}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Coordonnées : $\\overrightarrow{AB}\\begin{pmatrix}3\\\\0\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\2\\end{pmatrix}$, puis $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3\\times1+0\\times2=3$\n- Longueurs : $AB=3$ et $AC=\\sqrt{1^2+2^2}=\\sqrt{5}$\n- Cosinus : $\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\times AC}=\\dfrac{3}{3\\sqrt{5}}=\\dfrac{1}{\\sqrt{5}}$\n- Angle, à la calculatrice : $\\widehat{BAC}\\approx63{,}4^\\circ$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La formule $\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\times AC}$ demande le produit scalaire et les deux longueurs : on les calcule d'abord.",
+					"On en déduit le cosinus, puis l'angle."
+				]
+			},
+			"hint": "Quelle formule donne $\\cos\\widehat{BAC}$ ? Que faut-il calculer avant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

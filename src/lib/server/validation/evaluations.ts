@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { gradeSchema, uuidSchema } from './common';
 import { savedSeriesItemsSchema } from '#lib/validation/series.ts';
+import { placementNameSchema, seriesTypeSchema } from '#lib/validation/series-type.ts';
 import {
 	MAX_ANSWER_LENGTH,
 	MAX_ANSWER_PARTS,
@@ -38,12 +39,23 @@ const seriesDescriptionSchema = z
 	// Absente : on ne touche pas à la description ; vide : effacée
 	.transform((value) => (value === undefined ? undefined : value || null));
 
+/**
+ * Notion (nœud de l'arbre), type de série, nom de groupe et partie, facultatifs
+ * (chantier `bilan-chapitre`) : absents, on n'y touche pas ; `null`, on les efface.
+ */
+const seriesNotionSchema = uuidSchema.nullable().optional();
+const seriesTypeFieldSchema = seriesTypeSchema.nullable().optional();
+
 /** Enregistrer le panier comme série (B11) */
 export const createSeriesSchema = z.object({
 	title: seriesTitleSchema,
 	grade: gradeSchema,
 	description: seriesDescriptionSchema,
-	items: savedSeriesItemsSchema
+	items: savedSeriesItemsSchema,
+	notion_node_id: seriesNotionSchema,
+	series_type: seriesTypeFieldSchema,
+	group_name: placementNameSchema,
+	part_name: placementNameSchema
 });
 
 export type CreateSeriesInput = z.infer<typeof createSeriesSchema>;
@@ -54,10 +66,21 @@ export const updateSeriesSchema = z
 		title: seriesTitleSchema.optional(),
 		grade: gradeSchema.optional(),
 		description: seriesDescriptionSchema,
-		items: savedSeriesItemsSchema.optional()
+		items: savedSeriesItemsSchema.optional(),
+		notion_node_id: seriesNotionSchema,
+		series_type: seriesTypeFieldSchema,
+		group_name: placementNameSchema,
+		part_name: placementNameSchema
 	})
 	.refine(
-		(data) => data.title !== undefined || data.grade !== undefined || data.items !== undefined,
+		(data) =>
+			data.title !== undefined ||
+			data.grade !== undefined ||
+			data.items !== undefined ||
+			data.notion_node_id !== undefined ||
+			data.series_type !== undefined ||
+			data.group_name !== undefined ||
+			data.part_name !== undefined,
 		{ message: 'Rien à modifier' }
 	);
 
@@ -180,20 +203,39 @@ export const assignEvaluationSchema = z
 		{ message: 'Choisir au moins une classe ou un élève' }
 	);
 
-/** Liste d'identifiants de classes sérialisée par le formulaire d'assignation */
-export const classIdsFieldSchema = z
-	.string({ error: 'Aucune classe sélectionnée' })
-	.min(1, 'Aucune classe sélectionnée')
-	.max(5000)
-	.transform((str, ctx) => {
-		try {
-			return JSON.parse(str) as unknown;
-		} catch {
-			ctx.addIssue({ code: 'custom', message: 'Classes illisibles' });
-			return z.NEVER;
-		}
+/** Liste d'identifiants sérialisée en JSON par un formulaire ; champ absent ou vide = aucune */
+function serializedIdList(unreadable: string) {
+	return z
+		.string()
+		.max(20_000)
+		.nullish()
+		.transform((str, ctx) => {
+			if (!str) return [];
+			try {
+				return JSON.parse(str) as unknown;
+			} catch {
+				ctx.addIssue({ code: 'custom', message: unreadable });
+				return z.NEVER;
+			}
+		});
+}
+
+/**
+ * Formulaire d'assignation d'un contrôle : classes ET/OU élèves (écart D23),
+ * au moins un destinataire.
+ */
+export const assignTargetsFieldSchema = z
+	.object({
+		class_ids: serializedIdList('Classes illisibles').pipe(
+			z.array(uuidSchema).max(50, 'Trop de classes')
+		),
+		student_ids: serializedIdList('Élèves illisibles').pipe(
+			z.array(uuidSchema).max(200, "Trop d'élèves")
+		)
 	})
-	.pipe(z.array(uuidSchema).min(1, 'Aucune classe sélectionnée').max(50, 'Trop de classes'));
+	.refine((data) => data.class_ids.length + data.student_ids.length > 0, {
+		message: 'Choisir au moins une classe ou un élève'
+	});
 
 // ============================================================================
 // ENVOI D'UNE TENTATIVE (chantier 5, C10)

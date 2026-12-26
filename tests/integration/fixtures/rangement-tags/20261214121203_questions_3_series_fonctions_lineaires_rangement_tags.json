@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261214121203_questions_3_series_fonctions_lineaires_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "10d707b8-186c-4d0f-80f3-d42504c48444",
+			"title": "Lire le coefficient d'une fonction linéaire sur sa droite",
+			"fichier": "A1-lire-le-coefficient-d-une-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "43430df7-8af6-4ef3-b414-af6b541382ac",
+			"title": "Cours : la fonction linéaire",
+			"fichier": "C1-cours-carte-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "e80c3182-accb-4459-9210-7ff4a9f41a3c",
+			"title": "Cours : vrai ou faux sur les fonctions linéaires",
+			"fichier": "C2-cours-vrai-faux-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "3e820908-5055-4220-be10-67ea70f73338",
+			"title": "Cours : vrai ou faux sur la droite d'une fonction linéaire",
+			"fichier": "C3-cours-vrai-faux-droite-d-une-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "e15a2da1-8761-49c5-b84d-464bb0c05f9a",
+			"title": "Cours : augmenter ou diminuer de t %",
+			"fichier": "C4-cours-carte-augmenter-diminuer-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "2338ae38-8e47-46c9-9412-a1cf50e4bdcf",
+			"title": "Cours : vrai ou faux sur le coefficient multiplicateur (3e)",
+			"fichier": "C5-cours-vrai-faux-coefficient-multiplicateur.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-063"]
+		},
+		{
+			"id": "cd5c813a-dc5d-4bf6-8dec-79a07efa9d9a",
+			"title": "Problème : la méthode de fausse position",
+			"fichier": "F1-probleme-fausse-position.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "65774413-4d91-4b33-8d36-6cecf7e985a3",
+			"title": "Méthode : trouver le coefficient d'une fonction linéaire",
+			"fichier": "M1-methode-trouver-le-coefficient.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "f1d532d5-d40f-4a59-8b74-57097035db53",
+			"title": "Méthode : antécédent par une fonction linéaire",
+			"fichier": "M2-methode-antecedent-par-une-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "98c4172a-db95-45ae-84fd-fa7568119fab",
+			"title": "Méthode : quels points pour tracer la droite d'une fonction linéaire ?",
+			"fichier": "M3-methode-points-pour-tracer.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		},
+		{
+			"id": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+			"title": "Méthode : résoudre graphiquement avec une fonction linéaire",
+			"fichier": "M4-methode-resoudre-graphiquement.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-042"]
+		},
+		{
+			"id": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
+			"title": "Méthode : évolution en pourcentage, quel calcul ? (3e)",
+			"fichier": "M5-methode-pourcentage-quel-calcul.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["3-036"]
+		},
+		{
+			"id": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
+			"title": "Problème : une grandeur proportionnelle, image et antécédent",
+			"fichier": "P1-probleme-grandeur-proportionnelle.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-043"]
+		},
+		{
+			"id": "aa186981-fe41-4e3d-84a9-b578c71ec350",
+			"title": "Tracer la droite d'une fonction linéaire",
+			"fichier": "T1-tracer-la-droite-d-une-fonction-lineaire.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "fonction linéaire",
+			"points": ["3-041"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

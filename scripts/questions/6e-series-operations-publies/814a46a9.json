@@ -1,0 +1,125 @@
+{
+	"id": "814a46a9-2f73-4b2d-91e4-2052fc425b53",
+	"title": "Calculer un produit",
+	"description": "Un des facteurs est un entier",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b1",
+				"expression": "1..9"
+			},
+			{
+				"name": "b2",
+				"expression": "1..9"
+			},
+			{
+				"name": "b",
+				"expression": "{{eval:b1+b2/10;d}}"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Décomposer un facteur.** On décompose ${{b}}$ selon ses rangs, ${{b}} = \\textcolor{{{color:primary.0}}}{{{eval:floor(b)}}} + \\textcolor{{{color:primary.0}}}{{{eval:round(((b)-floor(b))*10)/10;d}}}$, puis on multiplie chaque morceau par ${{a}}$ et on ajoute les résultats.",
+					"$$\\begin{align} {{a}} \\times {{b}} &= {{a}} \\times \\textcolor{{{color:primary.0}}}{{{eval:floor(b)}}} + {{a}} \\times \\textcolor{{{color:primary.0}}}{{{eval:round(((b)-floor(b))*10)/10;d}}} \\\\ &= \\textcolor{{{color:primary.1}}}{{{eval:(a)*(floor(b));d}}} + \\textcolor{{{color:primary.1}}}{{{eval:(a)*(round(((b)-floor(b))*10)/10);d}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "b*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Décomposer un facteur.** On décompose ${{b}}$ selon ses rangs, ${{b}} = \\textcolor{{{color:primary.0}}}{{{eval:floor(b)}}} + \\textcolor{{{color:primary.0}}}{{{eval:round(((b)-floor(b))*10)/10;d}}}$, puis on multiplie chaque morceau par ${{a}}$ et on ajoute les résultats.",
+					"$$\\begin{align} {{b}} \\times {{a}} &= \\textcolor{{{color:primary.0}}}{{{eval:floor(b)}}} \\times {{a}} + \\textcolor{{{color:primary.0}}}{{{eval:round(((b)-floor(b))*10)/10;d}}} \\times {{a}} \\\\ &= \\textcolor{{{color:primary.1}}}{{{eval:(a)*(floor(b));d}}} + \\textcolor{{{color:primary.1}}}{{{eval:(a)*(round(((b)-floor(b))*10)/10);d}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["25{,}2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b1": "3",
+				"b2": "6"
+			},
+			"description": "7 × 3,6 = 25,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25.2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b1": "3",
+				"b2": "6"
+			},
+			"description": "25.2 au point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25{,}2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b1": "3",
+				"b2": "6"
+			},
+			"description": "3,6 × 7 = 25,2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["21{,}42"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b1": "3",
+				"b2": "6"
+			},
+			"description": "retenue oubliée : 21,42",
+			"variationIndex": 0
+		}
+	]
+}

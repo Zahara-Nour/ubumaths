@@ -22,6 +22,12 @@ import {
 	isIsoDate
 } from '#lib/types/worksheets.ts';
 
+/**
+ * Longueur d'un numéro affiché (« 12 », « 3+++ », ADR 0050) : large, une suite d'exercices en plus
+ * après le même exercice principal ajoute un « + » chacun ; une réponse refusée serait une 500
+ */
+const MAX_DISPLAY_LABEL = 1000;
+
 // ============================================================================
 // ENUM SCHEMAS
 // ============================================================================
@@ -218,8 +224,7 @@ export const variantConfigSchema = z
 			.positive('La taille de groupe doit être positive')
 			.max(100, '100 élèves au maximum par groupe')
 			.optional(),
-		seed_base: z.number().int().optional(),
-		parameter_overrides: z.record(z.string(), z.unknown()).optional()
+		seed_base: z.number().int().optional()
 	})
 	.optional()
 	.default({});
@@ -412,6 +417,12 @@ export const updateWorksheetExerciseSchema = createWorksheetExerciseSchema
 	})
 	// Une clé inconnue (mal orthographiée) : 400, pas un 200 qui n'écrit rien
 	.strict();
+
+/**
+ * Version d'une ligne de fiche (PUT /api/worksheets/[id]/exercises/[exerciseId]/version,
+ * ADR 0044 point 6)
+ */
+export const setLineVersionSchema = z.object({ exercise_version_id: uuidSchema }).strict();
 
 /**
  * Schema for reordering exercises (PUT /api/worksheets/[id]/exercises)
@@ -764,6 +775,10 @@ export const worksheetResponseSchema = z.object({
 export const worksheetSectionResponseSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_id: z.string().uuid(),
+	/** Version de la fiche qui la porte, et référence fixe d'une version à l'autre (ADR 0050) ;
+	 * sans ces clés, le schéma les retire et la copie perd sa graine */
+	worksheet_version_id: z.string().uuid(),
+	line_id: z.string().uuid(),
 	title: z.string(),
 	instructions: z.string().nullable(),
 	position: z.number().int(),
@@ -779,6 +794,10 @@ export const worksheetSectionResponseSchema = z.object({
 export const worksheetExerciseResponseSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_id: z.string().uuid(),
+	/** Version de la fiche qui la porte, et référence fixe d'une version à l'autre (ADR 0050) ;
+	 * sans ces clés, le schéma les retire et la copie perd sa graine */
+	worksheet_version_id: z.string().uuid(),
+	line_id: z.string().uuid(),
 	exercise_id: z.string().uuid(),
 	/** Version de l'exercice choisie par la fiche (ADR 0044) ; sans la clé, le schéma la retire */
 	exercise_version_id: z.string().uuid().optional(),
@@ -807,15 +826,16 @@ export const worksheetExerciseWithDataResponseSchema = worksheetExerciseResponse
 		.object({
 			id: z.string().uuid(),
 			title: z.string().nullable(),
-			variables: z.unknown().nullable(),
 			shared: z.unknown().nullable(),
 			variations: z.array(z.unknown()).nullable(),
 			// Lettres déclarées comme fonctions : sans cette clé, le schéma la
 			// retire en silence et le PDF imprime `C'(x)` en erreur.
 			generic_functions: z.array(z.string()).nullable().optional(),
-			// Thème : décide du sens de `AB` dans le PDF (Q-J). Même piège que
+			// Sens de `AB` dans le PDF, d'après les thèmes (Q-J). Même piège que
 			// ci-dessus : sans la clé, le schéma la retire en silence.
-			topic: z.string().nullable().optional(),
+			capital_pairs: capitalPairsSchema.optional(),
+			// Hors programme (ADR 0058) : sans la clé, l'avertissement d'une évaluation se tait
+			off_programme: z.boolean().optional(),
 			// Titre traduit : sans la clé, le PDF anglais imprime le titre français
 			translations: storedTranslationsSchema
 		})
@@ -861,6 +881,15 @@ export const worksheetClassificationViewSchema = z.object({
  */
 export const worksheetDetailResponseSchema = z.object({
 	worksheet: worksheetResponseSchema.extend({
+		// La version affichée par l'éditeur (ADR 0050)
+		edited_version: z
+			.object({
+				id: z.string().uuid(),
+				number: z.number().int().min(1),
+				status: z.enum(['preparing', 'ready']),
+				total_points: z.number().nullable()
+			})
+			.optional(),
 		sections: z.array(worksheetSectionResponseSchema).optional(),
 		exercises: z.array(worksheetExerciseWithDataResponseSchema).optional(),
 		// Notions de la fiche avec leur nom, dans l'ordre d'impression (ADR 0041)
@@ -1122,12 +1151,19 @@ export const studentExerciseViewSchema = z.object({
 	answers: z.string().nullable().optional(),
 	/** Section ID if exercise belongs to a section */
 	section_id: z.string().uuid().nullable(),
+	/**
+	 * Numéro dans la déclinaison de l'affectation (« 3+ », ADR 0050) ; sans la clé, le schéma le
+	 * retire en silence et la copie se numérote par son rang
+	 */
+	display_label: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable().optional(),
 	/** Hints from selected variation (for guided exercises) */
 	hints: z.array(exerciseHintSchema).optional(),
 	/** Supplementary resources (videos, PDFs, links) */
 	resources: z.array(exerciseResourceSchema).optional(),
 	/** Exercise tags for categorization */
 	tags: z.array(z.string()).optional(),
+	/** Tag « grand classique » ; sans cette clé, le schéma la retire en silence */
+	great_classic: z.boolean().optional(),
 	/** Indicates if this exercise is essential/priority */
 	is_essential: z.boolean().optional(),
 	/**
@@ -1249,7 +1285,17 @@ export const correctionSettingsResponseSchema = z.object({
 			worksheet_exercise_id: z.string().uuid(),
 			show_correction: z.boolean()
 		})
-	)
+	),
+	// Les lignes de la copie (version et déclinaison de l'affectation), dans l'ordre de la fiche,
+	// avec leur numéro (« 3+ », ADR 0050 point 10)
+	track_lines: z
+		.array(
+			z.object({
+				worksheet_exercise_id: z.string().uuid(),
+				label: z.string().min(1).max(MAX_DISPLAY_LABEL)
+			})
+		)
+		.max(500)
 });
 
 /**
@@ -1446,7 +1492,7 @@ export const studentErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),
@@ -1461,7 +1507,7 @@ export const teacherErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	assignment_id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
-	exercise_position: z.number().int().nonnegative(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	student_id: z.string().uuid(),
 	student_first_name: z.string().nullable(),
 	student_last_name: z.string().nullable(),
@@ -1545,13 +1591,13 @@ export const getErrorReportDetailResponseSchema = z.object({
 		variations: z.array(exerciseVariationSchema),
 		shared: z.unknown().nullable(),
 		generic_functions: z.array(z.string()).nullable(),
-		// Thème : décide du sens de `AB` (Q-J) ; sans la clé, le schéma la retire en silence
-		topic: z.string().nullable().optional()
+		// Sens de `AB`, d'après les thèmes (Q-J) ; sans la clé, le schéma la retire en silence
+		capital_pairs: capitalPairsSchema.optional()
 	}),
 	context: z.object({
 		worksheet_title: z.string(),
 		student_name: z.string(),
-		exercise_position: z.number().int().nonnegative(),
+		exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 		// L'auteur est-il encore destinataire ? null : inconnu (lecture en panne)
 		student_is_recipient: z.boolean().nullable()
 	}),
@@ -1659,7 +1705,7 @@ export const studentErrorReportWithDisplaySchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),

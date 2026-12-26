@@ -41,15 +41,19 @@ function wordRow(label: string, text: string): PropertyRow {
 
 /** Un ensemble écrit par `intervalText` (`ℝ \ {0}`, `[0 ; +∞[`), en LaTeX. */
 function setLatex(text: string): string {
-	return text
-		.replace(/\\/g, '\\setminus ')
-		.replace(/\{/g, '\\{')
-		.replace(/\}/g, '\\}')
-		.replace(/ℝ/g, '\\mathbb{R}')
-		.replace(/∪/g, '\\cup ')
-		.replace(/∞/g, '\\infty ')
-		.replace(/−/g, '-')
-		.replace(/;/g, '\\,;\\,');
+	return (
+		text
+			.replace(/\\/g, '\\setminus ')
+			.replace(/\{/g, '\\{')
+			.replace(/\}/g, '\\}')
+			.replace(/ℝ/g, '\\mathbb{R}')
+			.replace(/∪/g, '\\cup ')
+			.replace(/∞/g, '\\infty ')
+			.replace(/−/g, '-')
+			// La virgule décimale d'`intervalText` (`1,5`) : nue, le LaTeX l'espacerait (« 1, 5 »)
+			.replace(/(\d),(\d)/g, '$1{,}$2')
+			.replace(/;/g, '\\,;\\,')
+	);
 }
 
 /**
@@ -74,7 +78,9 @@ function valueRows(atelier: Atelier, object: ValueObject): PropertyRow[] {
 	if (answer !== null && answer.decimalLatex !== undefined) {
 		// Un décimal exact (`3,4`, que le calcul tient pour 17/5) se dit en décimal
 		const decimal = answer.decimalLatex;
-		rows.push(mathRow('Valeur', decimal, decimal.replace(/\{,\}/g, ',')));
+		// Chiffres groupés (`12\,345{,}5`, V341) : l'espace fine insécable du texte
+		const text = decimal.replace(/\{,\}/g, ',').replace(/(?<=\d)\\,(?=\d)/g, '\u202f');
+		rows.push(mathRow('Valeur', decimal, text));
 	} else if (answer !== null) {
 		const text = plainUnit(answer.ast === undefined ? answer.text : plainText(answer.ast));
 		rows.push({
@@ -92,7 +98,7 @@ function valueRows(atelier: Atelier, object: ValueObject): PropertyRow[] {
  */
 function definitionSetOf(atelier: Atelier, object: FunctionObject): string | null {
 	const chosen = intervalDomainOf(object);
-	const substituted = substitutedAstOf(atelier, object.name);
+	const substituted = substitutedAstOf(atelier.memory, object.name);
 	if (!substituted.ok) return chosen === null ? null : intervalText(chosen);
 	const computed = computeDomain(substituted.ast, INTERNAL_LETTER);
 	if (computed.unresolved !== undefined && computed.unresolved.length > 0) {
@@ -115,7 +121,7 @@ function sequenceRows(object: SequenceObject): PropertyRow[] {
 		wordRow('Définition', recurrence ? 'par récurrence' : 'explicite'),
 		mathRow('Premier rang', String(object.firstIndex), String(object.firstIndex))
 	];
-	// Le premier terme est TAPÉ (un nombre, le nom d'une valeur) : son LaTeX est
+	// Le premier terme est TAPÉ (un nombre, un calcul, le nom d'une valeur) : son LaTeX est
 	// régénéré depuis sa lecture, jamais recopié
 	const first = recurrence ? astOf(object.firstTerm, 'text') : null;
 	if (first !== null) {

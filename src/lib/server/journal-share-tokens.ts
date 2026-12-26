@@ -13,11 +13,14 @@
  * @module server/journal-share-tokens
  */
 
+import { forVisitor } from '#lib/server/worksheets/shared-worksheet.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { generateShareTokenString } from '#lib/server/exercise-share-tokens.ts';
+import { classSchoolYearExpiry } from '#lib/server/school-year.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
 
 const logger = createServerLogger('server/journal-share-tokens');
 
@@ -97,6 +100,11 @@ export interface PublicWorksheet {
 		style_id: string | null;
 		template_content: string;
 	} | null;
+	/**
+	 * Vrai pour un sujet d'évaluation passée : énoncé ET correction (décision
+	 * 10 du cahier de texte). Calculé en base ; faux pour toute autre fiche.
+	 */
+	correction_visible?: boolean;
 }
 
 export interface JournalShareToken {
@@ -111,23 +119,10 @@ export interface JournalShareToken {
 }
 
 /**
- * Fin de l'année scolaire suivante : le 31 août à venir.
- *
- * Un lien d'année scolaire doit mourir de lui-même à la rentrée plutôt que de
- * survivre indéfiniment chez d'anciennes familles.
- */
-export function endOfSchoolYear(now: Date = new Date()): Date {
-	// Septembre (mois 8) et après → 31 août de l'année suivante ; sinon celui de
-	// l'année en cours.
-	const year = now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
-	return new Date(Date.UTC(year, 7, 31, 23, 59, 59));
-}
-
-/**
  * Le jeton actif ET NON EXPIRÉ d'une classe, s'il en existe un.
  *
  * Filtrer l'expiration ici n'est pas cosmétique : sans ça, la page prof
- * afficherait après le 31 août un lien que la RPC refuse déjà, et les familles
+ * afficherait après la fin de l'année scolaire un lien que la RPC refuse déjà, et les familles
  * recevraient un 404 sans explication. Un lien qui « ne marche plus sans raison
  * visible » pousse au contournement — rediffuser le code d'inscription, envoyer
  * le contenu par un autre canal.
@@ -166,6 +161,15 @@ export async function rotateShareToken(
 	classId: string,
 	userId: string
 ): Promise<{ token: JournalShareToken | null; error: string | null }> {
+	// Avant la révocation : une fin d'année illisible ne doit pas laisser la
+	// classe sans lien.
+	let expiresAt: Date;
+	try {
+		expiresAt = await classSchoolYearExpiry(supabase, classId);
+	} catch {
+		return { token: null, error: 'Impossible de créer le lien de partage' };
+	}
+
 	const { error: revokeError } = await revokeShareToken(supabase, classId);
 	if (revokeError) return { token: null, error: revokeError };
 
@@ -177,7 +181,7 @@ export async function rotateShareToken(
 			// suffisent à retrouver l'état du générateur (finding H8, audit d'août).
 			token: generateShareTokenString(),
 			created_by: userId,
-			expires_at: endOfSchoolYear().toISOString()
+			expires_at: expiresAt.toISOString()
 		})
 		.select(
 			'id, class_id, token, is_active, expires_at, access_count, last_accessed_at, created_at'
@@ -216,6 +220,26 @@ export async function revokeShareToken(
 		return { error: 'Impossible de révoquer le lien' };
 	}
 
+	// Zéro ligne mise à jour est la réponse normale quand aucun lien n'était
+	// actif : seul compte ce qui RESTE actif, relu (L161). La table n'a qu'une
+	// policy `for all` (prof/admin) : un appelant refusé à l'écriture l'est aussi
+	// à la lecture, la relecture ne le voit pas — `requireRole` de la route le
+	// garde. Elle voit un lien recréé entre-temps, ou une lecture en échec.
+	const { data: restants, error: relectureError } = await supabase
+		.from('class_journal_share_tokens')
+		.select('id')
+		.eq('class_id', classId)
+		.eq('is_active', true)
+		.limit(1);
+
+	if (relectureError || (restants ?? []).length > 0) {
+		logger.error(
+			'[journal-share] révocation non appliquée:',
+			relectureError?.message ?? 'lien encore actif (droits ?)'
+		);
+		return { error: 'Impossible de révoquer le lien' };
+	}
+
 	return { error: null };
 }
 
@@ -238,7 +262,18 @@ export async function resolveShareToken(
 		return null;
 	}
 
-	return (data as PublicJournal | null) ?? null;
+	const journal = (data as PublicJournal | null) ?? null;
+	if (!journal) return null;
+	// Pastilles de points retirées de ce que sert l'appli (la page du lien) ;
+	// la fonction SQL appelée directement par un porteur du jeton les rend encore.
+	return {
+		...journal,
+		entries: journal.entries.map((entry) => ({
+			...entry,
+			lesson_content: contentForReader(entry.lesson_content),
+			homework: homeworkForReader(entry.homework)
+		}))
+	};
 }
 
 /**
@@ -265,7 +300,9 @@ export async function resolveWorksheetByShareToken(
 		return null;
 	}
 
-	const worksheet = (data as PublicWorksheet | null) ?? null;
+	const payload = (data as PublicWorksheet | null) ?? null;
+	// Sans correction, sauf sujet d'évaluation passée
+	const worksheet = payload && (await forVisitor(payload));
 	// Branche des notions, pour le titre imprimé (ADR 0041) : lue dans l'arbre, public
 	if (!worksheet?.classifications) return worksheet;
 	return { ...worksheet, classifications: await withBranches(supabase, worksheet.classifications) };

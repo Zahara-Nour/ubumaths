@@ -1,0 +1,539 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Voir dans l'espace : cubes et volumes",
+		"id": "b613d126-0b5b-45e2-9dd9-9eed42becbf1"
+	},
+	"grade": "6",
+	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "53dc4db8-6894-4dce-97f4-29a858203ee5",
+			"title": "6e · Compter les cubes · Cours",
+			"series_type": "course",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Compter les cubes",
+			"part_name": "Voir dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : compter les cubes d'un assemblage",
+					"templateId": "cb29202a-fdc1-4998-899a-b644bf780c49",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : compter les cubes d'un assemblage",
+					"templateId": "e2317b17-2130-427a-8462-0bf5f89e0489",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a584f832-2ca3-4996-ac0b-5a7dc1aa6a0b",
+			"title": "6e · Compter les cubes · Méthodes",
+			"series_type": "methods",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Compter les cubes",
+			"part_name": "Voir dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compter les cubes d'un assemblage",
+					"templateId": "7ee67c81-4345-4310-9a1b-154b20b30308",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compléter un assemblage en grand cube",
+					"templateId": "0d845c87-5c91-4ef5-9599-b1171495ae5b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f88877d9-9469-4c62-ba9b-21ede3e391c5",
+			"title": "6e · Compter les cubes · Applications",
+			"series_type": "applications",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Compter les cubes",
+			"part_name": "Voir dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compter les cubes d'un assemblage",
+					"templateId": "ce3c4e11-d2ac-4b56-bf45-58211f085be9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "58e8a6b8-d2c5-45c0-96c2-9e50509fee0a",
+			"title": "6e · Les vues d'un assemblage · Cours",
+			"series_type": "course",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Les vues d'un assemblage",
+			"part_name": "Voir dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les vues d'un assemblage de cubes",
+					"templateId": "1f82ac03-641c-49fd-b055-05c382f01d7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : les vues d'un assemblage de cubes",
+					"templateId": "a6420311-18d1-4157-818c-3d05ad639cfc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "44d10728-dfdb-461f-8765-c5378c85b7a4",
+			"title": "6e · Les vues d'un assemblage · Méthodes",
+			"series_type": "methods",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Les vues d'un assemblage",
+			"part_name": "Voir dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle vue regarder ?",
+					"templateId": "f1b16f95-4ddc-46f6-80a7-68e9aa95105c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : retrouver un assemblage d'après deux vues",
+					"templateId": "97dbd4bb-5732-4910-ab7a-a98fe610b122",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3902f5d3-b409-4a7c-bb3e-9904bc137b1e",
+			"title": "6e · Les vues d'un assemblage · Applications",
+			"series_type": "applications",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Les vues d'un assemblage",
+			"part_name": "Voir dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dessiner une vue d'un assemblage de cubes",
+					"templateId": "763d1183-65e9-497f-9cd6-84ccadf32802",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver un assemblage de cubes d'après ses vues",
+					"templateId": "37c6852c-1408-45d1-95b5-5e2e31530de3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6de95897-76f6-4270-b1e8-49f3b44d1f30",
+			"title": "6e · Problèmes d'assemblages · Problèmes",
+			"series_type": "problems",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": "Problèmes d'assemblages",
+			"part_name": "Voir dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compter les cubes d'un assemblage",
+					"templateId": "ce3c4e11-d2ac-4b56-bf45-58211f085be9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : au plus combien de cubes ?",
+					"templateId": "37f5ce57-6636-45c5-9258-fbfac7af6102",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : au moins combien de cubes ?",
+					"templateId": "074f8a7e-3330-439c-9311-c6447bd3021b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le grand cube peint",
+					"templateId": "05a6ced1-d3a8-447b-be4a-8b7f922f1ba8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'escalier de cubes",
+					"templateId": "cfa73455-6b3d-4100-91e8-5608dd14846b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "99b7dbc9-f8d5-4837-a529-3db852375343",
+			"title": "6e · Voir dans l'espace · Bilan",
+			"series_type": "review",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": null,
+			"part_name": "Voir dans l'espace",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Compter les cubes d'un assemblage",
+					"templateId": "ce3c4e11-d2ac-4b56-bf45-58211f085be9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Dessiner une vue d'un assemblage de cubes",
+					"templateId": "763d1183-65e9-497f-9cd6-84ccadf32802",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver un assemblage de cubes d'après ses vues",
+					"templateId": "37c6852c-1408-45d1-95b5-5e2e31530de3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Vrai ou faux : compter les cubes d'un assemblage",
+					"templateId": "e2317b17-2130-427a-8462-0bf5f89e0489",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compter les cubes d'un assemblage",
+					"templateId": "7ee67c81-4345-4310-9a1b-154b20b30308",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compléter un assemblage en grand cube",
+					"templateId": "0d845c87-5c91-4ef5-9599-b1171495ae5b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : les vues d'un assemblage de cubes",
+					"templateId": "a6420311-18d1-4157-818c-3d05ad639cfc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle vue regarder ?",
+					"templateId": "f1b16f95-4ddc-46f6-80a7-68e9aa95105c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : retrouver un assemblage d'après deux vues",
+					"templateId": "97dbd4bb-5732-4910-ab7a-a98fe610b122",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : au plus combien de cubes ?",
+					"templateId": "37f5ce57-6636-45c5-9258-fbfac7af6102",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : au moins combien de cubes ?",
+					"templateId": "074f8a7e-3330-439c-9311-c6447bd3021b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le grand cube peint",
+					"templateId": "05a6ced1-d3a8-447b-be4a-8b7f922f1ba8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : l'escalier de cubes",
+					"templateId": "cfa73455-6b3d-4100-91e8-5608dd14846b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1f4a4bef-2f7d-47d8-86e7-e664c5314442",
+			"title": "6e · Le centimètre cube · Cours",
+			"series_type": "course",
+			"notion": "conversions",
+			"notion_node_id": "84d96a67-04c3-4bcf-b637-d0f0e090d9fa",
+			"group_name": "Le centimètre cube",
+			"part_name": "Mesurer des volumes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Connaître le centimètre cube",
+					"templateId": "5db370fc-6573-4398-aaee-7014947e25b9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Cours : le centimètre cube",
+					"templateId": "2bbf37c8-15cc-4c7b-910c-a8f000ce3c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : le centimètre cube",
+					"templateId": "bd5e779b-3d25-481f-b70c-20ee03fd49c6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2c218af6-44cf-43b8-98f5-bf2f449e1e67",
+			"title": "6e · Déterminer un volume · Méthodes",
+			"series_type": "methods",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Déterminer un volume",
+			"part_name": "Mesurer des volumes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le volume d'un assemblage de cubes",
+					"templateId": "96e8030e-4c8f-4d87-a3de-858859310d6f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fecdb569-9bdb-42e2-928f-8c51c61a023b",
+			"title": "6e · Déterminer un volume · Applications",
+			"series_type": "applications",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Déterminer un volume",
+			"part_name": "Mesurer des volumes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Connaître le centimètre cube",
+					"templateId": "5db370fc-6573-4398-aaee-7014947e25b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Volume d'un assemblage de cubes",
+					"templateId": "650dcfc6-19f5-40a5-a9a1-13d3e657d60f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "658419dc-e8ba-4ba8-bb7d-75a54371d4a3",
+			"title": "6e · Déterminer un volume · Problèmes",
+			"series_type": "problems",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Déterminer un volume",
+			"part_name": "Mesurer des volumes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : ranger des cubes dans une boîte",
+					"templateId": "ca63e4af-788d-491a-a0a9-c9d3554877a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la boîte de sucres",
+					"templateId": "00322414-3a39-4fcb-ab6a-41e349f01e0c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "01206594-656d-4a37-b353-1c26bdcaab8f",
+			"title": "6e · Comparer des volumes · Cours",
+			"series_type": "course",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Comparer des volumes",
+			"part_name": "Mesurer des volumes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : comparer des volumes",
+					"templateId": "f3dea9f3-51a2-46e3-8afa-008deb48c366",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "29673868-f91d-48af-b6db-5e43d3ca59bb",
+			"title": "6e · Comparer des volumes · Méthodes",
+			"series_type": "methods",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Comparer des volumes",
+			"part_name": "Mesurer des volumes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer les volumes de deux assemblages",
+					"templateId": "51fbc503-cc1b-4ea8-ac98-40d575691de8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f561dd14-b133-4b09-8117-a7871a87c6a7",
+			"title": "6e · Comparer des volumes · Applications",
+			"series_type": "applications",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": "Comparer des volumes",
+			"part_name": "Mesurer des volumes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer les volumes de deux assemblages de cubes",
+					"templateId": "0464c3f6-3b73-49fb-8af2-576574fcaa87",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f6998e1a-a37b-41b5-8ce2-3a10fbe34062",
+			"title": "6e · Mesurer des volumes · Bilan",
+			"series_type": "review",
+			"notion": "Volumes",
+			"notion_node_id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"group_name": null,
+			"part_name": "Mesurer des volumes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Connaître le centimètre cube",
+					"templateId": "5db370fc-6573-4398-aaee-7014947e25b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Volume d'un assemblage de cubes",
+					"templateId": "650dcfc6-19f5-40a5-a9a1-13d3e657d60f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer les volumes de deux assemblages de cubes",
+					"templateId": "0464c3f6-3b73-49fb-8af2-576574fcaa87",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : le centimètre cube",
+					"templateId": "bd5e779b-3d25-481f-b70c-20ee03fd49c6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le volume d'un assemblage de cubes",
+					"templateId": "96e8030e-4c8f-4d87-a3de-858859310d6f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ranger des cubes dans une boîte",
+					"templateId": "ca63e4af-788d-491a-a0a9-c9d3554877a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la boîte de sucres",
+					"templateId": "00322414-3a39-4fcb-ab6a-41e349f01e0c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer des volumes",
+					"templateId": "f3dea9f3-51a2-46e3-8afa-008deb48c366",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer les volumes de deux assemblages",
+					"templateId": "51fbc503-cc1b-4ea8-ac98-40d575691de8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fafdb109-73c3-48ad-942a-bbff2e8d2873",
+			"title": "6e · Préparation · Les solides et les assemblages de cubes au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Nommer un solide, prisme droit compris",
+					"templateId": "b80d1619-1738-4a0e-ba1a-4d13fc9f2507",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Le portrait d'un solide",
+					"templateId": "af2d7e03-048a-4540-aa28-3e0a1baf3812",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Les faces d'un cube et d'un pavé : mesures",
+					"templateId": "281ad02d-63ea-440e-a27b-7dcc382536ea",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Combien de petits cubes ?",
+					"templateId": "08337d34-d1fe-4c28-984e-ff71d9833b9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}

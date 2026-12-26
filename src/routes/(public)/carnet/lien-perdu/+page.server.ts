@@ -15,6 +15,7 @@ import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { Actions, PageServerLoad } from './$types';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { runAfterResponse } from '#lib/server/after-response.ts';
 import { hashParentEmail, parentEmailSchema, resendLostLinks } from '#lib/server/carnet/envois.ts';
 
@@ -36,7 +37,11 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 
 export const actions: Actions = {
 	default: async ({ request, getClientAddress }) => {
-		await rateLimit(`carnet-lost:${getClientAddress()}`, MAX_PER_IP, IP_WINDOW_MS);
+		await rateLimit(
+			`carnet-lost:${rateLimitSubject(getClientAddress())}`,
+			MAX_PER_IP,
+			IP_WINDOW_MS
+		);
 
 		const form = formSchema.safeParse(Object.fromEntries(await request.formData()));
 		const email = form.success ? parentEmailSchema.safeParse(form.data.email) : null;

@@ -1,0 +1,233 @@
+{
+	"id": "e3212625-405c-488e-9d6a-493e381e08e1",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Méthode : alignement, point d'un plan, parallélisme : quelle démarche",
+	"description": "Choisir la démarche : alignement, point d'un plan, droite parallèle à un plan, droites parallèles (pièges : base, absence de point commun)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer que trois points $A$, $B$, $C$ de l'espace sont alignés, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires.\n- montrer que $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires.\n- montrer que $\\overrightarrow{AB}=\\overrightarrow{AC}$.\n- montrer que $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{BC}$ forment une base.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$, $B$, $C$ alignés $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires.",
+					"On cherche donc un réel $k$ tel que $\\overrightarrow{AC}=k\\,\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Traduis d'abord le but par une propriété des vecteurs."
+		},
+		{
+			"statement": "$A$, $B$, $C$ ne sont pas alignés. Pour montrer que le point $D$ appartient au plan $(ABC)$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- trouver deux réels $a$ et $b$ tels que $\\overrightarrow{AD}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$.\n- montrer que $\\overrightarrow{AD}$ est colinéaire à $\\overrightarrow{AB}$.\n- montrer que $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$ forment une base de l'espace.\n- montrer que $D$ est le milieu de $[BC]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D\\in(ABC)$ $\\iff$ $\\overrightarrow{AD}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.",
+					"Une base de l'espace dirait au contraire que $D$ n'est **pas** dans le plan."
+				]
+			},
+			"hint": "Traduis d'abord le but par une propriété des vecteurs."
+		},
+		{
+			"statement": "Pour montrer qu'une droite $(d)$ est parallèle au plan $(ABC)$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer qu'un vecteur directeur de $(d)$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.\n- trouver un point de $(d)$ qui est dans le plan $(ABC)$.\n- montrer qu'un vecteur directeur de $(d)$, $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ forment une base.\n- montrer que $(d)$ coupe la droite $(AB)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(d)$ est parallèle au plan $(ABC)$ si sa direction est dans celle du plan.",
+					"C'est le cas quand un vecteur directeur de $(d)$ s'écrit avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+				]
+			},
+			"hint": "Traduis d'abord le but par une propriété des vecteurs."
+		},
+		{
+			"statement": "Pour montrer que les droites $(AB)$ et $(CD)$ sont parallèles, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ sont colinéaires.\n- montrer que $(AB)$ et $(CD)$ n'ont aucun point commun.\n- montrer que $AB=CD$.\n- montrer que $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$ forment une base.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont parallèles $\\iff$ leurs vecteurs directeurs sont colinéaires.",
+					"Ne pas avoir de point commun ne suffit pas dans l'espace : les droites peuvent être **non coplanaires**."
+				]
+			},
+			"hint": "Traduis d'abord le but par une propriété des vecteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : base",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "combinaison",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : colinéaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : base",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "combinaison",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : point commun",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : base",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coupe (AB)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun point commun",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : base",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

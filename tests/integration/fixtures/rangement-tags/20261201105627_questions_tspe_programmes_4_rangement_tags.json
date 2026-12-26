@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261201105627_questions_tspe_programmes_4_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "36248788-9da3-4e7a-a769-5fd56dadeb7d",
+			"title": "Programmer la planche de Galton en Python",
+			"fichier": "01-galton.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-513"]
+		},
+		{
+			"id": "5035383b-bd7c-4bea-9600-eda334444f18",
+			"title": "Programmer le problème de la surréservation en Python",
+			"fichier": "02-surreservation.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-514"]
+		},
+		{
+			"id": "c1e35c06-bcf1-4764-9f3e-bb201d3fcdd7",
+			"title": "Programmer la simulation d'un échantillon en Python",
+			"fichier": "03-echantillon.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-515"]
+		},
+		{
+			"id": "49c9884c-45bc-436b-8573-4f2895079ff6",
+			"title": "Programmer la probabilité d'un écart à np en Python",
+			"fichier": "04-ecart.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-534"]
+		},
+		{
+			"id": "198aa4d1-51d6-4ffe-ba63-fd77ec1feb15",
+			"title": "Programmer la comparaison avec Bienaymé-Tchebychev en Python",
+			"fichier": "05-bienayme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-624"]
+		},
+		{
+			"id": "8319bfce-9e94-425e-8de4-781cc42c68f1",
+			"title": "Programmer une marche aléatoire en Python",
+			"fichier": "06-marche.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-535"]
+		},
+		{
+			"id": "2575597d-0a7b-4c3a-bd50-21f8b27aa66b",
+			"title": "Programmer les moyennes d'échantillons et leur écart type en Python",
+			"fichier": "07-moyennes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-536"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

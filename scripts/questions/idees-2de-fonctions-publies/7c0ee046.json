@@ -1,0 +1,620 @@
+{
+	"id": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+	"title": "Déterminer le sens de variation d'une fonction affine",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr1}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "-1|1"
+				},
+				{
+					"name": "d",
+					"expression": "b*(c)"
+				},
+				{
+					"name": "expr1",
+					"expression": "f(x)={{a}}x{{eval:d;+}}"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car ${{a}}$ est positif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr2}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "-1|1"
+				},
+				{
+					"name": "d",
+					"expression": "b*(c)"
+				},
+				{
+					"name": "expr2",
+					"expression": "f(x)=-{{a}}x{{eval:d;+}}"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car $-{{a}}$ est négatif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr3}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "-1|1"
+				},
+				{
+					"name": "d",
+					"expression": "b*(c)"
+				},
+				{
+					"name": "expr3",
+					"expression": "f(x)={{eval:d}}+{{a}}x"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car ${{a}}$ est positif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr4}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!a"
+				},
+				{
+					"name": "c",
+					"expression": "-1|1"
+				},
+				{
+					"name": "d",
+					"expression": "b*(c)"
+				},
+				{
+					"name": "expr4",
+					"expression": "f(x)={{eval:d}}-{{a}}x"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car $-{{a}}$ est négatif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr5}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "a/b"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "2..9!cd(d)"
+				},
+				{
+					"name": "g",
+					"expression": "-1|1"
+				},
+				{
+					"name": "h",
+					"expression": "g*d/f"
+				},
+				{
+					"name": "expr5",
+					"expression": "f(x)={{{c}}}x{{eval:h;+}}"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car ${{c}}$ est positif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr6}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "a/b"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "2..9!cd(d)"
+				},
+				{
+					"name": "g",
+					"expression": "-1|1"
+				},
+				{
+					"name": "h",
+					"expression": "g*d/f"
+				},
+				{
+					"name": "expr6",
+					"expression": "f(x)={-{{c}}}x{{eval:h;+}}"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car $-{{c}}$ est négatif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr7}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "a/b"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "2..9!cd(d)"
+				},
+				{
+					"name": "g",
+					"expression": "-1|1"
+				},
+				{
+					"name": "h",
+					"expression": "g*d/f"
+				},
+				{
+					"name": "expr7",
+					"expression": "f(x)={{eval:h}}+{{{c}}}x"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car ${{c}}$ est positif."]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Quel est le sens de variation de cette fonction ?\n\n$${{expr8}}$$\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "a/b"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "2..9!cd(d)"
+				},
+				{
+					"name": "g",
+					"expression": "-1|1"
+				},
+				{
+					"name": "h",
+					"expression": "g*d/f"
+				},
+				{
+					"name": "expr8",
+					"expression": "f(x)={{eval:h}}-{{{c}}}x"
+				}
+			],
+			"correction": {
+				"steps": ["La fonction $f$ est {{solution:html}} car $-{{c}}$ est négatif."]
+			}
+		},
+		{
+			"statement": "On considère la fonction $f$ définie sur $\\left[{{c}}\\,;{{d}}\\right]$ par $f(x)={{if:a==1|x|}}{{if:a==-1|-x|}}{{if:a*a>1|{{a}}x|}}{{b;+}}$.\n\nComplète son tableau de variations : la flèche et les images des deux bornes.\n\n```variation\nvariable: x\ndomain: {{c}}, {{d}}\n\nvariation: f(x)\n  {{c}}: ?{{fc}}, {{if:a>0|bottom|top}}\n  {{d}}: ?{{fd}}, {{if:a>0|top|bottom}}\n  {{c}},{{d}}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "fc",
+					"expression": "eval:a*c+b"
+				},
+				{
+					"name": "fd",
+					"expression": "eval:a*d+b"
+				}
+			],
+			"conditions": ["fd != c", "fc != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{fd}}",
+							"message": "Tu as échangé les deux images : sous chaque borne, écris son image par $f$.",
+							"label": "Images échangées"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Tu as recopié une valeur de $x$ : sur la ligne de $f$, écris son image.",
+							"label": "Borne recopiée au lieu de son image"
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{fc}}",
+							"message": "Tu as échangé les deux images : sous chaque borne, écris son image par $f$.",
+							"label": "Images échangées"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu as recopié une valeur de $x$ : sur la ligne de $f$, écris son image.",
+							"label": "Borne recopiée au lieu de son image"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est affine de coefficient directeur ${{a}}$, {{if:a>0|positif : $f$ est **croissante**|négatif : $f$ est **décroissante**}} sur $\\left[{{c}}\\,;{{d}}\\right]$ (flèche {{if:a>0|montante|descendante}}).",
+					"Images des bornes : $f({{c}})={{a}}\\times{{eval:c;()}}{{b;+}}=\\textcolor{{{color:primary.0}}}{{{fc}}}$ et $f({{d}})={{a}}\\times{{d}}{{b;+}}=\\textcolor{{{color:primary.0}}}{{{fd}}}$.",
+					"```variation\nvariable: x\ndomain: {{c}}, {{d}}\n\nvariation: f(x)\n  {{c}}: {{fc}}, {{if:a>0|bottom|top}}\n  {{d}}: {{fd}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Le signe du coefficient directeur donne le sens de la flèche ; calcule ensuite les images des deux bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1"
+			},
+			"description": "v0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1"
+			},
+			"description": "v1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1"
+			},
+			"description": "v2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1"
+			},
+			"description": "v3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "6",
+				"f": "7",
+				"g": "1"
+			},
+			"description": "v4",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "6",
+				"f": "7",
+				"g": "1"
+			},
+			"description": "v5",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "6",
+				"f": "7",
+				"g": "1"
+			},
+			"description": "v6",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "6",
+				"f": "7",
+				"g": "1"
+			},
+			"description": "v7",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "1"
+			},
+			"description": "v1 croissante refusé",
+			"variationIndex": 1
+		},
+		{
+			"description": "−2x + 3 sur [−1 ; 4] : 5, ↘, −5",
+			"variationIndex": 8,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"fc": "5",
+				"fd": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5", "↘", "-5"]
+		},
+		{
+			"description": "Erreur : flèche montante pour a < 0",
+			"variationIndex": 8,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"fc": "5",
+				"fd": "-5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5", "↗", "-5"]
+		},
+		{
+			"description": "Erreur : images échangées",
+			"variationIndex": 8,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"fc": "5",
+				"fd": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux images : sous chaque borne, écris son image par $f$."
+			},
+			"answers": ["-5", "↘", "5"]
+		},
+		{
+			"description": "Erreur : bornes recopiées",
+			"variationIndex": 8,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-1",
+				"d": "4",
+				"fc": "5",
+				"fd": "-5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une valeur de $x$ : sur la ligne de $f$, écris son image."
+			},
+			"answers": ["-1", "↘", "4"]
+		},
+		{
+			"description": "3x − 1 sur [−2 ; 2] : −7, ↗, 5",
+			"variationIndex": 8,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"c": "-2",
+				"d": "2",
+				"fc": "-7",
+				"fd": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-7", "↗", "5"]
+		},
+		{
+			"description": "Erreur : flèche descendante pour a > 0",
+			"variationIndex": 8,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"c": "-2",
+				"d": "2",
+				"fc": "-7",
+				"fd": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-7", "↘", "5"]
+		}
+	]
+}

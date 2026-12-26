@@ -1,0 +1,232 @@
+{
+	"id": "aa8e1716-c6e1-4247-8d7e-4c77ff910b5c",
+	"title": "Démontrer que la courbe est au-dessus de ses tangentes quand f″ est positive",
+	"description": "Démonstration à trous : f′ croissante (choix), g(a) = 0 (case), conclusion g ⩾ 0 (choix) ; étapes à ranger",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $f$ une fonction deux fois dérivable sur un intervalle $I$, telle que $f''(x)\\geqslant 0$ pour tout $x$ de $I$, et $a$ un réel de $I$. On démontre que la courbe de $f$ est au-dessus de sa tangente au point d'abscisse $a$, d'équation $y=f'(a)(x-a)+f(a)$.\n\nOn étudie la fonction $g$ définie sur $I$ par $g(x)=f(x)-f'(a)(x-a)-f(a)$ : elle est dérivable et $g'(x)=f'(x)-f'(a)$.\n\nPourquoi $g'(x)\\leqslant 0$ pour $x\\leqslant a$ et $g'(x)\\geqslant 0$ pour $x\\geqslant a$ ?\n\n```choix\n- Car $f''\\geqslant 0$ sur $I$, donc $f'$ est croissante sur $I$.\n- Car $f''\\geqslant 0$, donc $g'(x)\\geqslant 0$ pour tout $x$ de $I$.\n- Car $f$ est croissante sur $I$.\n- Car $g(a)=0$.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f''$ est la dérivée de $f'$ : comme $f''\\geqslant 0$, $f'$ est croissante sur $I$.",
+					"Pour $x\\leqslant a$, $f'(x)\\leqslant f'(a)$ ; pour $x\\geqslant a$, $f'(x)\\geqslant f'(a)$ : c'est le signe de $\\textcolor{{{color:primary.0}}}{g'(x)=f'(x)-f'(a)}$.",
+					"C'est $f'$ qui est croissante, pas forcément $f$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Remplace $x$ par $a$ dans $g(x)=f(x)-f'(a)(x-a)-f(a)$ : le terme $(x-a)$ devient nul.",
+							"label": "Un"
+						},
+						{
+							"answer": "f(a)",
+							"message": "On retranche aussi $f(a)$ : $g(a)=f(a)-0-f(a)$.",
+							"label": "f(a) oublié"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ une fonction deux fois dérivable sur un intervalle $I$, telle que $f''(x)\\geqslant 0$ pour tout $x$ de $I$, et $a$ un réel de $I$. On démontre que la courbe de $f$ est au-dessus de sa tangente au point d'abscisse $a$, d'équation $y=f'(a)(x-a)+f(a)$.\n\nOn étudie la fonction $g$ définie sur $I$ par $g(x)=f(x)-f'(a)(x-a)-f(a)$ : elle est dérivable et $g'(x)=f'(x)-f'(a)$.\n\n$g$ est décroissante pour $x\\leqslant a$ et croissante pour $x\\geqslant a$ : elle atteint son minimum en $a$. Complète.\n\n$g(a)=?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$g(a)=f(a)-f'(a)(a-a)-f(a)$.",
+					"Or $a-a=0$, donc $g(a)=f(a)-f(a)=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $f$ une fonction deux fois dérivable sur un intervalle $I$, telle que $f''(x)\\geqslant 0$ pour tout $x$ de $I$, et $a$ un réel de $I$. On démontre que la courbe de $f$ est au-dessus de sa tangente au point d'abscisse $a$, d'équation $y=f'(a)(x-a)+f(a)$.\n\nOn étudie la fonction $g$ définie sur $I$ par $g(x)=f(x)-f'(a)(x-a)-f(a)$ : elle est dérivable et $g'(x)=f'(x)-f'(a)$.\n\n$g$ a pour minimum $g(a)=0$ sur $I$. Que peut-on conclure ?\n\n```choix\n- Pour tout $x$ de $I$, $g(x)\\geqslant 0$, donc $f(x)\\geqslant f'(a)(x-a)+f(a)$ : la courbe est au-dessus de la tangente.\n- Pour tout $x$ de $I$, $g(x)=0$ : la courbe est confondue avec la tangente.\n- Pour tout $x$ de $I$, $g(x)\\leqslant 0$ : la courbe est au-dessous de la tangente.\n- On ne peut rien conclure sans connaître $f$.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le minimum de $g$ sur $I$ est $0$, donc $g(x)\\geqslant 0$ pour tout $x$ de $I$.",
+					"$g(x)$ est l'écart entre la courbe et la tangente : $\\textcolor{{{color:primary.0}}}{f(x)\\geqslant f'(a)(x-a)+f(a)}$.",
+					"Un minimum égal à $0$ ne veut pas dire que $g$ est nulle : seulement que $g$ ne descend pas sous $0$."
+				]
+			}
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur un intervalle $I$, telle que $f''\\geqslant 0$ sur $I$, et $a$ un réel de $I$. On démontre que la courbe de $f$ est au-dessus de sa tangente au point d'abscisse $a$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On pose $g(x)=f(x)-f'(a)(x-a)-f(a)$ sur $I$ ; $g'(x)=f'(x)-f'(a)$.\n- Comme $f''\\geqslant 0$, $f'$ est croissante : $g'\\leqslant 0$ pour $x\\leqslant a$ et $g'\\geqslant 0$ pour $x\\geqslant a$.\n- $g$ a donc pour minimum $g(a)=0$ sur $I$.\n- Pour tout $x$ de $I$, $g(x)\\geqslant 0$ : $f(x)\\geqslant f'(a)(x-a)+f(a)$.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On étudie le signe de l'écart $g$ entre la courbe et la tangente.",
+					"Conclusion : la courbe de $f$ est $\\textcolor{{{color:primary.0}}}{\\text{au-dessus}}$ de chacune de ses tangentes."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "f′ croissante",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : g′ ⩾ 0 partout",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : f croissante",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : g(a) = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["a"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "g ⩾ 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : g = 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : g ⩽ 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : rien",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Étapes dans l’ordre",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 3
+		},
+		{
+			"description": "v1 : erreur prévue « Un »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $a$ dans $g\\left( x \\right) = f\\left( x \\right) - f'\\left( a \\right) \\left( x - a \\right) - f\\left( a \\right)$ : le terme $\\left( x - a \\right)$ devient nul."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « f(a) oublié »",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["f(a)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche aussi $f\\left( a \\right)$ : $g\\left( a \\right) = f\\left( a \\right) - 0 - f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	],
+	"options": {
+		"intent": "proof"
+	}
+}

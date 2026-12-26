@@ -1,0 +1,106 @@
+{
+	"migration": "supabase/migrations/20261213144842_questions_2_series_calcul_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9408c663-7a6a-4b82-9b81-2a15c4334d6e",
+			"title": "Cours : racines carrées, les règles de calcul",
+			"fichier": "C1-cours-carte-racines-carrees.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "propriétés",
+			"points": ["2-261"]
+		},
+		{
+			"id": "5aeb9eb4-8e64-4488-b45e-de69dfc1bdcd",
+			"title": "Cours : les identités remarquables, (a + b + c)² et (a + b)³",
+			"fichier": "C2-cours-carte-identites-remarquables.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["2-284"]
+		},
+		{
+			"id": "2aa118c4-51f6-4ec6-a74b-1886bbb1feef",
+			"title": "Cours : vrai ou faux sur les identités et les puissances d'une expression",
+			"fichier": "C3-cours-vrai-faux-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "3614ae45-eb16-4c52-8188-cb21a4e58b94",
+			"title": "Cours : calculer avec des quotients",
+			"fichier": "C4-cours-carte-calculer-avec-des-quotients.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "expressions fractionnaires",
+			"points": ["2-272"]
+		},
+		{
+			"id": "29b31405-0ec6-4ca4-b6a6-31415d032ce9",
+			"title": "Cours : vrai ou faux sur les calculs avec des quotients",
+			"fichier": "C5-cours-vrai-faux-quotients.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "expressions fractionnaires",
+			"points": ["2-272"]
+		},
+		{
+			"id": "206df04e-0c24-4938-be2a-079889e04cf5",
+			"title": "Méthode : changer de base, factoriser une puissance",
+			"fichier": "M1-methode-puissances-changer-de-base.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": null,
+			"points": ["2-270"]
+		},
+		{
+			"id": "674a756e-8bdf-426f-b354-758f3a28b1ba",
+			"title": "Méthode : réduire une racine, l'ôter du dénominateur",
+			"fichier": "M2-methode-racines-carrees.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["2-271"]
+		},
+		{
+			"id": "1ea30a49-f068-42fd-b34b-ed556cc691ea",
+			"title": "Méthode : facteur commun ou identité remarquable pour factoriser",
+			"fichier": "M3-methode-choisir-comment-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "d7064d62-6e2e-4012-8e9b-c53f71d4c4ca",
+			"title": "Méthode : écrire une expression en un seul quotient, par quoi commencer",
+			"fichier": "M4-methode-ecrire-en-un-seul-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "expressions fractionnaires",
+			"points": ["2-272"]
+		},
+		{
+			"id": "0b4fdef6-e457-43b5-98f7-41fe84d2820c",
+			"title": "Méthode : isoler une grandeur dans une formule, quelles opérations",
+			"fichier": "M5-methode-isoler-une-grandeur.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "isoler une variable",
+			"points": ["2-273"]
+		},
+		{
+			"id": "6f01d6c8-15f7-4dd0-b023-387a6d998643",
+			"title": "Méthode : forme développée ou factorisée, laquelle choisir",
+			"fichier": "M6-methode-choisir-la-forme.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-275"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

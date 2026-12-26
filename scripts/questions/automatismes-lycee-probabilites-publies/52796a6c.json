@@ -1,0 +1,1652 @@
+{
+	"id": "52796a6c-7be5-49f7-a01b-489c646db95e",
+	"title": "Urne numérotée : dénombrer, retrouver un effectif",
+	"description": "En équiprobabilité, P(A) = Card(A)/Card(Ω) : urne numérotée (nombre premier, nombre qui contient un chiffre), puis retrouver un effectif depuis une probabilité.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 180,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"hint": "{{if:j<=7|Un nombre premier a exactement deux diviseurs, $1$ et lui-même. Écris la liste de ceux qui vont jusqu'à ${{n}}$.|Pense aux numéros dont ${{c}}$ est le chiffre des unités, et à ceux dont c'est le chiffre des dizaines.}}",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:nf/n}}",
+					"expectedErrors": [
+						{
+							"label": "1 compté comme premier, ou chiffre des unités seulement",
+							"answer": "{{eval:e1/n}}",
+							"message": "{{if:j<=7|$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur.|Tu as compté les nombres dont le chiffre des unités est ${{c}}$ : ceux de ${{eval:10*c}}$ à ${{eval:10*c+9}}$ contiennent aussi le chiffre ${{c}}$.}}"
+						},
+						{
+							"label": "2 oublié, ou chiffre des dizaines seulement",
+							"answer": "{{eval:e2/n}}",
+							"message": "{{if:j<=7|$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$.|Tu as oublié des nombres dont le chiffre des unités est ${{c}}$, comme ${{eval:c+20}}$.}}"
+						},
+						{
+							"label": "Nombres impairs, ou cc compté deux fois",
+							"answer": "{{eval:e3/n}}",
+							"message": "{{if:j<=7|Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier.|Tu as compté ${{eval:11*c}}$ deux fois : il contient le chiffre ${{c}}$ deux fois, mais c'est une seule boule.}}"
+						}
+					]
+				}
+			],
+			"statement": "Une urne contient ${{n}}$ boules numérotées de $1$ à ${{n}}$, indiscernables au toucher. On tire une boule au hasard.\n\nQuelle est la probabilité que le numéro tiré {{if:j<=7|soit un nombre premier|contienne le chiffre ${{c}}$}} ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..14"
+				},
+				{
+					"name": "n",
+					"expression": "eval:{{if:j==1|20|{{if:j==2|25|{{if:j==3|30|{{if:j==4|36|{{if:j==5|40|{{if:j==6|45|{{if:j==7|50|{{if:j==8|25|{{if:j==9|25|{{if:j==10|36|{{if:j==11|40|{{if:j==12|45|{{if:j==13|50|50}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "c",
+					"expression": "eval:{{if:j==1|0|{{if:j==2|0|{{if:j==3|0|{{if:j==4|0|{{if:j==5|0|{{if:j==6|0|{{if:j==7|0|{{if:j==8|1|{{if:j==9|2|{{if:j==10|3|{{if:j==11|2|{{if:j==12|4|{{if:j==13|3|4}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nf",
+					"expression": "eval:{{if:j==1|8|{{if:j==2|9|{{if:j==3|10|{{if:j==4|11|{{if:j==5|12|{{if:j==6|14|{{if:j==7|15|{{if:j==8|12|{{if:j==9|8|{{if:j==10|10|{{if:j==11|13|{{if:j==12|10|{{if:j==13|14|14}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e1",
+					"expression": "eval:{{if:j==1|9|{{if:j==2|10|{{if:j==3|11|{{if:j==4|12|{{if:j==5|13|{{if:j==6|15|{{if:j==7|16|{{if:j==8|3|{{if:j==9|3|{{if:j==10|4|{{if:j==11|4|{{if:j==12|5|{{if:j==13|5|5}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e2",
+					"expression": "eval:{{if:j==1|7|{{if:j==2|8|{{if:j==3|9|{{if:j==4|10|{{if:j==5|11|{{if:j==6|13|{{if:j==7|14|{{if:j==8|11|{{if:j==9|7|{{if:j==10|8|{{if:j==11|11|{{if:j==12|7|{{if:j==13|11|11}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "e3",
+					"expression": "eval:{{if:j==1|10|{{if:j==2|13|{{if:j==3|15|{{if:j==4|18|{{if:j==5|20|{{if:j==6|23|{{if:j==7|25|{{if:j==8|13|{{if:j==9|9|{{if:j==10|11|{{if:j==11|14|{{if:j==12|11|{{if:j==13|15|15}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les ${{n}}$ boules ont la même chance d'être tirées : $P=\\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre d'issues}}$.",
+					"{{if:j<=7|Les nombres premiers de $1$ à ${{n}}$|Les numéros qui contiennent le chiffre ${{c}}$}} sont : {{if:j==1|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$|{{if:j==2|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$|{{if:j==3|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$|{{if:j==4|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$|{{if:j==5|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$|{{if:j==6|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$ ; $41$ ; $43$|{{if:j==7|$2$ ; $3$ ; $5$ ; $7$ ; $11$ ; $13$ ; $17$ ; $19$ ; $23$ ; $29$ ; $31$ ; $37$ ; $41$ ; $43$ ; $47$|{{if:j==8|$1$ ; $10$ ; $11$ ; $12$ ; $13$ ; $14$ ; $15$ ; $16$ ; $17$ ; $18$ ; $19$ ; $21$|{{if:j==9|$2$ ; $12$ ; $20$ ; $21$ ; $22$ ; $23$ ; $24$ ; $25$|{{if:j==10|$3$ ; $13$ ; $23$ ; $30$ ; $31$ ; $32$ ; $33$ ; $34$ ; $35$ ; $36$|{{if:j==11|$2$ ; $12$ ; $20$ ; $21$ ; $22$ ; $23$ ; $24$ ; $25$ ; $26$ ; $27$ ; $28$ ; $29$ ; $32$|{{if:j==12|$4$ ; $14$ ; $24$ ; $34$ ; $40$ ; $41$ ; $42$ ; $43$ ; $44$ ; $45$|{{if:j==13|$3$ ; $13$ ; $23$ ; $30$ ; $31$ ; $32$ ; $33$ ; $34$ ; $35$ ; $36$ ; $37$ ; $38$ ; $39$ ; $43$|$4$ ; $14$ ; $24$ ; $34$ ; $40$ ; $41$ ; $42$ ; $43$ ; $44$ ; $45$ ; $46$ ; $47$ ; $48$ ; $49$}}}}}}}}}}}}}}}}}}}}}}}}}}. Il y en a ${{nf}}$.",
+					"$P=\\dfrac{ {{nf}} }{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Cherche d'abord le nombre total de boules : les ${{eval:k*p}}$ vertes en représentent $\\dfrac{ {{p}} }{ {{q}} }$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(q-p)}}",
+					"expectedErrors": [
+						{
+							"label": "Nombre total de boules",
+							"answer": "{{eval:k*q}}",
+							"message": "Tu as donné le nombre total de boules : retire les ${{eval:k*p}}$ vertes pour avoir les bleues."
+						},
+						{
+							"label": "Fraction lue comme des effectifs",
+							"answer": "{{eval:q-p}}",
+							"message": "La fraction $\\dfrac{ {{p}} }{ {{q}} }$ ne donne pas le nombre de boules : l'urne a ${{eval:k*p}}$ vertes, pas ${{p}}$."
+						},
+						{
+							"label": "Dénominateur donné",
+							"answer": "{{q}}",
+							"message": "${{q}}$ n'est pas le nombre de boules : la fraction $\\dfrac{ {{p}} }{ {{q}} }$ est simplifiée. L'urne a ${{eval:k*p}}$ vertes."
+						}
+					]
+				}
+			],
+			"statement": "Une urne contient des boules vertes et des boules bleues, indiscernables au toucher. On tire une boule au hasard : la probabilité qu'elle soit verte est $\\dfrac{ {{p}} }{ {{q}} }$.\n\nL'urne contient ${{eval:k*p}}$ boules vertes. Combien contient-elle de boules bleues ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..10"
+				},
+				{
+					"name": "p",
+					"expression": "eval:{{if:f==1|1|{{if:f==2|2|{{if:f==3|3|{{if:f==4|3|{{if:f==5|2|{{if:f==6|1|{{if:f==7|3|{{if:f==8|4|{{if:f==9|5|2}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "eval:{{if:f==1|3|{{if:f==2|5|{{if:f==3|7|{{if:f==4|8|{{if:f==5|9|{{if:f==6|4|{{if:f==7|5|{{if:f==8|7|{{if:f==9|8|7}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$P(\\text{verte})=\\dfrac{\\text{nombre de vertes}}{\\text{nombre de boules}}$, donc $\\dfrac{ {{eval:k*p}} }{\\text{nombre de boules}}=\\dfrac{ {{p}} }{ {{q}} }$.",
+					"${{eval:k*p}} = {{k}} \\times {{p}}$ : le nombre de boules est ${{k}} \\times {{q}} = {{eval:k*q}}$.",
+					"Il y a donc ${{eval:k*q}} - {{eval:k*p}} = \\textcolor{{{color:primary.0}}}{ {{solution}} }$ boules bleues."
+				]
+			}
+		},
+		{
+			"statement": "Deux urnes contiennent des boules indiscernables au toucher, chacune portant un numéro.\n\nL'urne $E$ contient ${{nE}}$ boules, numérotées : {{if:t==0|$3 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 11 \\; ; \\; 15 \\; ; \\; 20$|{{if:t==1|$5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 17 \\; ; \\; 18 \\; ; \\; 20$|{{if:t==2|$6 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 18$|{{if:t==3|$3 \\; ; \\; 6 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 17$|{{if:t==4|$1 \\; ; \\; 2 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 14 \\; ; \\; 17 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==5|$1 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 18$|{{if:t==6|$2 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 13 \\; ; \\; 15$|{{if:t==7|$1 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 17 \\; ; \\; 18$|{{if:t==8|$1 \\; ; \\; 3 \\; ; \\; 12 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 20$|{{if:t==9|$7 \\; ; \\; 8 \\; ; \\; 11 \\; ; \\; 16 \\; ; \\; 19$|{{if:t==10|$1 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 18 \\; ; \\; 19$|{{if:t==11|$1 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 11 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 18$|{{if:t==12|$6 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 12 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 19$|{{if:t==13|$1 \\; ; \\; 6 \\; ; \\; 10 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==14|$1 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 18 \\; ; \\; 20$|{{if:t==15|$2 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16$|{{if:t==16|$2 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 17$|{{if:t==17|$3 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==18|$2 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 18 \\; ; \\; 19$|{{if:t==19|$1 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 11 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 17 \\; ; \\; 18 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==20|$1 \\; ; \\; 2 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 12 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==21|$2 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 13 \\; ; \\; 20$|{{if:t==22|$1 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 19 \\; ; \\; 20$|$4 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 19 \\; ; \\; 20$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}.\n\nL'urne $F$ contient ${{nF}}$ boules, numérotées : {{if:t==0|$1 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 18$|{{if:t==1|$2 \\; ; \\; 9 \\; ; \\; 14 \\; ; \\; 18 \\; ; \\; 19$|{{if:t==2|$1 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 18$|{{if:t==3|$1 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 14 \\; ; \\; 17 \\; ; \\; 20$|{{if:t==4|$3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==5|$1 \\; ; \\; 3 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==6|$3 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 18 \\; ; \\; 19$|{{if:t==7|$3 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 13 \\; ; \\; 15 \\; ; \\; 16$|{{if:t==8|$2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 18 \\; ; \\; 20$|{{if:t==9|$1 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 18 \\; ; \\; 20$|{{if:t==10|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 19$|{{if:t==11|$1 \\; ; \\; 2 \\; ; \\; 9 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 19$|{{if:t==12|$3 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 18 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==13|$4 \\; ; \\; 5 \\; ; \\; 8 \\; ; \\; 15 \\; ; \\; 18$|{{if:t==14|$4 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 18$|{{if:t==15|$3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 12 \\; ; \\; 14 \\; ; \\; 17 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==16|$3 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==17|$3 \\; ; \\; 4 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 16 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==18|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 12 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==19|$2 \\; ; \\; 4 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 11$|{{if:t==20|$1 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 14 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 20$|{{if:t==21|$1 \\; ; \\; 4 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12 \\; ; \\; 13 \\; ; \\; 15 \\; ; \\; 17 \\; ; \\; 18$|{{if:t==22|$1 \\; ; \\; 2 \\; ; \\; 7 \\; ; \\; 12 \\; ; \\; 15$|$1 \\; ; \\; 5 \\; ; \\; 13 \\; ; \\; 15 \\; ; \\; 19 \\; ; \\; 20$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}.\n\nOn tire une boule au hasard dans chaque urne. Dans quelle urne est-il le plus probable que le numéro tiré soit {{if:c==0|supérieur ou égal à ${{s}}$|{{if:c==1|impair|{{if:c==2|un multiple de $3$|un nombre premier}}}}}} ?\n\n```choix\n- {{if:w==0|dans l'urne $E$|{{if:w==1|dans l'urne $F$|autant dans l'une que dans l'autre}}}}\n- {{if:w==0|dans l'urne $F$|dans l'urne $E$}}\n- {{if:w==2|dans l'urne $F$|autant dans l'une que dans l'autre}}\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..23"
+				},
+				{
+					"name": "c",
+					"expression": "{{if:t==0|0|{{if:t==1|0|{{if:t==2|0|{{if:t==3|0|{{if:t==4|0|{{if:t==5|0|{{if:t==6|1|{{if:t==7|1|{{if:t==8|1|{{if:t==9|1|{{if:t==10|1|{{if:t==11|1|{{if:t==12|2|{{if:t==13|2|{{if:t==14|2|{{if:t==15|2|{{if:t==16|2|{{if:t==17|2|{{if:t==18|3|{{if:t==19|3|{{if:t==20|3|{{if:t==21|3|{{if:t==22|3|3}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:t==0|12|{{if:t==1|9|{{if:t==2|15|{{if:t==3|13|{{if:t==4|14|{{if:t==5|10|{{if:t==6|0|{{if:t==7|0|{{if:t==8|0|{{if:t==9|0|{{if:t==10|0|{{if:t==11|0|{{if:t==12|0|{{if:t==13|0|{{if:t==14|0|{{if:t==15|0|{{if:t==16|0|{{if:t==17|0|{{if:t==18|0|{{if:t==19|0|{{if:t==20|0|{{if:t==21|0|{{if:t==22|0|0}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:t==0|0|{{if:t==1|1|{{if:t==2|2|{{if:t==3|0|{{if:t==4|1|{{if:t==5|0|{{if:t==6|0|{{if:t==7|1|{{if:t==8|2|{{if:t==9|0|{{if:t==10|1|{{if:t==11|1|{{if:t==12|0|{{if:t==13|1|{{if:t==14|2|{{if:t==15|0|{{if:t==16|1|{{if:t==17|0|{{if:t==18|0|{{if:t==19|1|{{if:t==20|2|{{if:t==21|0|{{if:t==22|1|1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nE",
+					"expression": "{{if:t==0|6|{{if:t==1|10|{{if:t==2|6|{{if:t==3|5|{{if:t==4|11|{{if:t==5|11|{{if:t==6|6|{{if:t==7|9|{{if:t==8|6|{{if:t==9|5|{{if:t==10|10|{{if:t==11|8|{{if:t==12|7|{{if:t==13|8|{{if:t==14|12|{{if:t==15|7|{{if:t==16|11|{{if:t==17|7|{{if:t==18|5|{{if:t==19|12|{{if:t==20|9|{{if:t==21|6|{{if:t==22|9|10}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "fE",
+					"expression": "{{if:t==0|2|{{if:t==1|7|{{if:t==2|2|{{if:t==3|2|{{if:t==4|4|{{if:t==5|5|{{if:t==6|4|{{if:t==7|5|{{if:t==8|3|{{if:t==9|3|{{if:t==10|6|{{if:t==11|4|{{if:t==12|3|{{if:t==13|3|{{if:t==14|4|{{if:t==15|2|{{if:t==16|3|{{if:t==17|3|{{if:t==18|2|{{if:t==19|6|{{if:t==20|3|{{if:t==21|2|{{if:t==22|3|3}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nF",
+					"expression": "{{if:t==0|10|{{if:t==1|5|{{if:t==2|12|{{if:t==3|9|{{if:t==4|8|{{if:t==5|6|{{if:t==6|12|{{if:t==7|6|{{if:t==8|10|{{if:t==9|11|{{if:t==10|8|{{if:t==11|6|{{if:t==12|12|{{if:t==13|5|{{if:t==14|9|{{if:t==15|12|{{if:t==16|7|{{if:t==17|12|{{if:t==18|11|{{if:t==19|5|{{if:t==20|12|{{if:t==21|11|{{if:t==22|5|6}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "fF",
+					"expression": "{{if:t==0|3|{{if:t==1|4|{{if:t==2|4|{{if:t==3|3|{{if:t==4|3|{{if:t==5|2|{{if:t==6|5|{{if:t==7|4|{{if:t==8|5|{{if:t==9|4|{{if:t==10|5|{{if:t==11|4|{{if:t==12|4|{{if:t==13|2|{{if:t==14|3|{{if:t==15|3|{{if:t==16|2|{{if:t==17|3|{{if:t==18|3|{{if:t==19|3|{{if:t==20|4|{{if:t==21|3|{{if:t==22|2|3}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux urnes n'ont pas le même nombre de boules : on compare des **probabilités** $\\dfrac{\\text{boules qui conviennent}}{\\text{boules de l'urne}}$, pas des nombres de boules qui conviennent.",
+					"Urne $E$ : les numéros qui conviennent sont {{if:t==0|$15 \\; ; \\; 20$|{{if:t==1|$9 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 17 \\; ; \\; 18 \\; ; \\; 20$|{{if:t==2|$16 \\; ; \\; 18$|{{if:t==3|$13 \\; ; \\; 17$|{{if:t==4|$14 \\; ; \\; 17 \\; ; \\; 19 \\; ; \\; 20$|{{if:t==5|$12 \\; ; \\; 13 \\; ; \\; 14 \\; ; \\; 15 \\; ; \\; 18$|{{if:t==6|$5 \\; ; \\; 7 \\; ; \\; 13 \\; ; \\; 15$|{{if:t==7|$1 \\; ; \\; 5 \\; ; \\; 9 \\; ; \\; 15 \\; ; \\; 17$|{{if:t==8|$1 \\; ; \\; 3 \\; ; \\; 17$|{{if:t==9|$7 \\; ; \\; 11 \\; ; \\; 19$|{{if:t==10|$1 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 15 \\; ; \\; 19$|{{if:t==11|$1 \\; ; \\; 5 \\; ; \\; 11 \\; ; \\; 15$|{{if:t==12|$6 \\; ; \\; 12 \\; ; \\; 15$|{{if:t==13|$6 \\; ; \\; 12 \\; ; \\; 15$|{{if:t==14|$6 \\; ; \\; 12 \\; ; \\; 15 \\; ; \\; 18$|{{if:t==15|$6 \\; ; \\; 15$|{{if:t==16|$6 \\; ; \\; 9 \\; ; \\; 15$|{{if:t==17|$3 \\; ; \\; 6 \\; ; \\; 9$|{{if:t==18|$2 \\; ; \\; 19$|{{if:t==19|$5 \\; ; \\; 7 \\; ; \\; 11 \\; ; \\; 13 \\; ; \\; 17 \\; ; \\; 19$|{{if:t==20|$2 \\; ; \\; 5 \\; ; \\; 7$|{{if:t==21|$2 \\; ; \\; 13$|{{if:t==22|$5 \\; ; \\; 17 \\; ; \\; 19$|$11 \\; ; \\; 13 \\; ; \\; 19$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}, soit ${{fE}}$ boules sur ${{nE}}$ : $P_E=\\dfrac{ {{fE}} }{ {{nE}} }$. Urne $F$ : {{if:t==0|$14 \\; ; \\; 16 \\; ; \\; 18$|{{if:t==1|$9 \\; ; \\; 14 \\; ; \\; 18 \\; ; \\; 19$|{{if:t==2|$15 \\; ; \\; 16 \\; ; \\; 17 \\; ; \\; 18$|{{if:t==3|$14 \\; ; \\; 17 \\; ; \\; 20$|{{if:t==4|$14 \\; ; \\; 16 \\; ; \\; 20$|{{if:t==5|$10 \\; ; \\; 12$|{{if:t==6|$3 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 15 \\; ; \\; 19$|{{if:t==7|$3 \\; ; \\; 9 \\; ; \\; 13 \\; ; \\; 15$|{{if:t==8|$3 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 11 \\; ; \\; 13$|{{if:t==9|$1 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 13$|{{if:t==10|$1 \\; ; \\; 3 \\; ; \\; 9 \\; ; \\; 17 \\; ; \\; 19$|{{if:t==11|$1 \\; ; \\; 9 \\; ; \\; 13 \\; ; \\; 19$|{{if:t==12|$3 \\; ; \\; 6 \\; ; \\; 12 \\; ; \\; 18$|{{if:t==13|$15 \\; ; \\; 18$|{{if:t==14|$9 \\; ; \\; 15 \\; ; \\; 18$|{{if:t==15|$3 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==16|$3 \\; ; \\; 12$|{{if:t==17|$3 \\; ; \\; 9 \\; ; \\; 15$|{{if:t==18|$2 \\; ; \\; 3 \\; ; \\; 5$|{{if:t==19|$2 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==20|$5 \\; ; \\; 7 \\; ; \\; 11 \\; ; \\; 17$|{{if:t==21|$11 \\; ; \\; 13 \\; ; \\; 17$|{{if:t==22|$2 \\; ; \\; 7$|$5 \\; ; \\; 13 \\; ; \\; 19$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}, soit ${{fF}}$ boules sur ${{nF}}$ : $P_F=\\dfrac{ {{fF}} }{ {{nF}} }$.",
+					"Au même dénominateur ${{eval:nE*nF}}$ : $P_E=\\dfrac{ {{eval:fE*nF}} }{ {{eval:nE*nF}} }$ et $P_F=\\dfrac{ {{eval:fF*nE}} }{ {{eval:nE*nF}} }$. {{if:w==0|La probabilité est plus grande dans l'urne $E$.|{{if:w==1|La probabilité est plus grande dans l'urne $F$.|Les deux probabilités sont égales : c'est autant dans l'une que dans l'autre.}}}}"
+				]
+			},
+			"hint": "Les deux urnes n'ont pas la même taille : écris, pour chacune, la probabilité de l'évènement (une fraction), puis compare ces deux fractions."
+		},
+		{
+			"statement": "Une urne contient ${{N}}$ cartes numérotées de $1$ à ${{N}}$, indiscernables au toucher. On tire une carte au hasard.\n\nOn note $A$ l'évènement « le numéro tiré est {{if:d==2|pair|un multiple de $3$}} » et $B$ l'évènement « le numéro tiré est {{if:b==0|supérieur ou égal à ${{s}}$|strictement inférieur à ${{s}}$}} ».\n\nQuelle est la probabilité de l'évènement « {{if:op==0|$A$ ou $B$|$A$ et $B$}} » ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "13..20"
+				},
+				{
+					"name": "d",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "4..13"
+				},
+				{
+					"name": "op",
+					"expression": "0|1"
+				},
+				{
+					"name": "cA",
+					"expression": "eval:floor(N/d)"
+				},
+				{
+					"name": "cB",
+					"expression": "{{if:b==0|{{eval:N-s+1}}|{{eval:s-1}}}}"
+				},
+				{
+					"name": "cI",
+					"expression": "{{if:b==0|{{eval:floor(N/d)-floor((s-1)/d)}}|{{eval:floor((s-1)/d)}}}}"
+				},
+				{
+					"name": "cU",
+					"expression": "eval:cA+cB-cI"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:op==0|{{cU}}|{{cI}}}}"
+				},
+				{
+					"name": "E1",
+					"expression": "eval:cA+cB"
+				},
+				{
+					"name": "E2",
+					"expression": "{{if:op==0|{{cI}}|{{cU}}}}"
+				},
+				{
+					"name": "E3",
+					"expression": "eval:cB"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(R,N)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:R/g"
+				},
+				{
+					"name": "Nd",
+					"expression": "eval:N/g"
+				}
+			],
+			"conditions": [
+				"s <= N - 3",
+				"cI >= 1",
+				"R <= N - 2",
+				"R != E1",
+				"R != E2",
+				"R != E3",
+				"E1 != E2",
+				"E1 != E3",
+				"E2 != E3"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Nd}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{E1}} }{ {{N}} }",
+							"message": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois.",
+							"label": "Cartes de A et de B additionnées"
+						},
+						{
+							"answer": "\\frac{ {{E2}} }{ {{N}} }",
+							"message": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes.",
+							"label": "Ou et et confondus"
+						},
+						{
+							"answer": "\\frac{ {{E3}} }{ {{N}} }",
+							"message": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A.",
+							"label": "Cartes de B seules"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{N}}$ cartes équiprobables : $P=\\dfrac{\\text{nombre de cartes qui conviennent}}{ {{N}} }$.",
+					"$A$ : les {{if:d==2|nombres pairs|multiples de $3$}} de $1$ à ${{N}}$, il y en a ${{cA}}$. $B$ : {{if:b==0|les numéros de ${{s}}$ à ${{N}}$|les numéros de $1$ à ${{eval:s-1}}$}}, soit ${{cB}}$ {{if:cB==1|carte|cartes}}. Les cartes qui sont dans $A$ et dans $B$ à la fois : ${{cI}}$.",
+					"{{if:op==0|« $A$ ou $B$ » : une carte qui est dans les deux ne compte qu'une fois, donc ${{cA}}+{{cB}}-{{cI}}={{cU}}$ {{if:cU==1|carte|cartes}}.|« $A$ et $B$ » : les cartes qui sont dans les deux, soit ${{cI}}$ {{if:cI==1|carte|cartes}}.}}",
+					"$P=\\dfrac{ {{R}} }{ {{N}} }{{if:g>1|=\\dfrac{ {{Rn}} }{ {{Nd}} } }}$, soit $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Nd}} } }$."
+				]
+			},
+			"hint": "Écris les numéros de $A$, ceux de $B$, puis ceux qui sont dans les deux listes. Relis ensuite si la question demande « ou » ou « et »."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "1"
+			},
+			"description": "Urne de 1 à 20, premier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{8}{20}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"j": "1"
+			},
+			"description": "Urne de 1 à 20, premier : non réduite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"variables": {
+				"j": "1"
+			},
+			"description": "Urne de 1 à 20, premier : erreur 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$."
+			},
+			"variables": {
+				"j": "1"
+			},
+			"description": "Urne de 1 à 20, premier : erreur 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier."
+			},
+			"variables": {
+				"j": "1"
+			},
+			"description": "Urne de 1 à 20, premier : erreur 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{36}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "4"
+			},
+			"description": "Urne de 1 à 36, premier",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1$ n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"variables": {
+				"j": "4"
+			},
+			"description": "Urne de 1 à 36, premier : erreur 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{5}{18}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est un nombre premier : ses seuls diviseurs sont $1$ et $2$."
+			},
+			"variables": {
+				"j": "4"
+			},
+			"description": "Urne de 1 à 36, premier : erreur 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre impair n'est pas forcément premier : $9 = 3 \\times 3$. Et $2$, pair, est premier."
+			},
+			"variables": {
+				"j": "4"
+			},
+			"description": "Urne de 1 à 36, premier : erreur 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{12}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "8"
+			},
+			"description": "Urne de 1 à 25, chiffre 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres dont le chiffre des unités est $1$ : ceux de $10$ à $19$ contiennent aussi le chiffre $1$."
+			},
+			"variables": {
+				"j": "8"
+			},
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié des nombres dont le chiffre des unités est $1$, comme $21$."
+			},
+			"variables": {
+				"j": "8"
+			},
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{13}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $11$ deux fois : il contient le chiffre $1$ deux fois, mais c'est une seule boule."
+			},
+			"variables": {
+				"j": "8"
+			},
+			"description": "Urne de 1 à 25, chiffre 1 : erreur 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "13"
+			},
+			"description": "Urne de 1 à 50, chiffre 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{14}{50}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"j": "13"
+			},
+			"description": "Urne de 1 à 50, chiffre 3 : non réduite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres dont le chiffre des unités est $3$ : ceux de $30$ à $39$ contiennent aussi le chiffre $3$."
+			},
+			"variables": {
+				"j": "13"
+			},
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié des nombres dont le chiffre des unités est $3$, comme $23$."
+			},
+			"variables": {
+				"j": "13"
+			},
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté $33$ deux fois : il contient le chiffre $3$ deux fois, mais c'est une seule boule."
+			},
+			"variables": {
+				"j": "13"
+			},
+			"description": "Urne de 1 à 50, chiffre 3 : erreur 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"description": "Bleues, P(verte) = 3/7, 12 vertes",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de boules : retire les $12$ vertes pour avoir les bleues."
+			},
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : total",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction $\\dfrac{3}{7}$ ne donne pas le nombre de boules : l'urne a $12$ vertes, pas $3$."
+			},
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : sans k",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$7$ n'est pas le nombre de boules : la fraction $\\dfrac{3}{7}$ est simplifiée. L'urne a $12$ vertes."
+			},
+			"variables": {
+				"f": "3",
+				"k": "4"
+			},
+			"description": "Bleues, P(verte) = 3/7, 12 vertes : dénominateur",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"description": "Bleues, P(verte) = 3/8, 6 vertes",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre total de boules : retire les $6$ vertes pour avoir les bleues."
+			},
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : total",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fraction $\\dfrac{3}{8}$ ne donne pas le nombre de boules : l'urne a $6$ vertes, pas $3$."
+			},
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : sans k",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8$ n'est pas le nombre de boules : la fraction $\\dfrac{3}{8}$ est simplifiée. L'urne a $6$ vertes."
+			},
+			"variables": {
+				"f": "4",
+				"k": "2"
+			},
+			"description": "Bleues, P(verte) = 3/8, 6 vertes : dénominateur",
+			"variationIndex": 1
+		},
+		{
+			"description": "Choix d'urne, urnes 0 (évènement 0, sens 0) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 0 (évènement 0, sens 0) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 0 (évènement 0, sens 0) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 1 (évènement 0, sens 1) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 1 (évènement 0, sens 1) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 1 (évènement 0, sens 1) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 2 (évènement 0, sens 2) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 2 (évènement 0, sens 2) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 2 (évènement 0, sens 2) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 4 (évènement 0, sens 1) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 4 (évènement 0, sens 1) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 4 (évènement 0, sens 1) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 6 (évènement 1, sens 0) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 6 (évènement 1, sens 0) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 6 (évènement 1, sens 0) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 8 (évènement 1, sens 2) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 8 (évènement 1, sens 2) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 8 (évènement 1, sens 2) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 9 (évènement 1, sens 0) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 9 (évènement 1, sens 0) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 9 (évènement 1, sens 0) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 12 (évènement 2, sens 0) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 12 (évènement 2, sens 0) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 12 (évènement 2, sens 0) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 14 (évènement 2, sens 2) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "14"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 14 (évènement 2, sens 2) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "14"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 14 (évènement 2, sens 2) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "14"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 16 (évènement 2, sens 1) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 16 (évènement 2, sens 1) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 16 (évènement 2, sens 1) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 18 (évènement 3, sens 0) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 18 (évènement 3, sens 0) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 18 (évènement 3, sens 0) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 20 (évènement 3, sens 2) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 20 (évènement 3, sens 2) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "20"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 20 (évènement 3, sens 2) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "20"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Choix d'urne, urnes 22 (évènement 3, sens 1) : le bon",
+			"variationIndex": 2,
+			"variables": {
+				"t": "22"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Choix d'urne, urnes 22 (évènement 3, sens 1) : une autre réponse (1)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "22"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Choix d'urne, urnes 22 (évènement 3, sens 1) : une autre réponse (2)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "22"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Cartes, 13 cartes, pair, ≥ 9, ou : 9/13",
+			"variationIndex": 3,
+			"variables": {
+				"N": "13",
+				"d": "2",
+				"b": "0",
+				"s": "9",
+				"op": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{13}"]
+		},
+		{
+			"description": "Cartes, 13 cartes, pair, ≥ 9, ou : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "13",
+				"d": "2",
+				"b": "0",
+				"s": "9",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{11}{13}"]
+		},
+		{
+			"description": "Cartes, 13 cartes, pair, ≥ 9, ou : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "13",
+				"d": "2",
+				"b": "0",
+				"s": "9",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{2}{13}"]
+		},
+		{
+			"description": "Cartes, 13 cartes, pair, ≥ 9, ou : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "13",
+				"d": "2",
+				"b": "0",
+				"s": "9",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{5}{13}"]
+		},
+		{
+			"description": "Cartes, 14 cartes, multiple de 3, < 8, ou : 9/14",
+			"variationIndex": 3,
+			"variables": {
+				"N": "14",
+				"d": "3",
+				"b": "1",
+				"s": "8",
+				"op": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{14}"]
+		},
+		{
+			"description": "Cartes, 14 cartes, multiple de 3, < 8, ou : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "14",
+				"d": "3",
+				"b": "1",
+				"s": "8",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{11}{14}"]
+		},
+		{
+			"description": "Cartes, 14 cartes, multiple de 3, < 8, ou : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "14",
+				"d": "3",
+				"b": "1",
+				"s": "8",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{2}{14}"]
+		},
+		{
+			"description": "Cartes, 14 cartes, multiple de 3, < 8, ou : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "14",
+				"d": "3",
+				"b": "1",
+				"s": "8",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{7}{14}"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : 1/4",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : écriture décimale 0.25",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.25"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{4}{16}"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{17}{16}"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{13}{16}"]
+		},
+		{
+			"description": "Cartes, 16 cartes, pair, < 10, et : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "16",
+				"d": "2",
+				"b": "1",
+				"s": "10",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{9}{16}"]
+		},
+		{
+			"description": "Cartes, 17 cartes, multiple de 3, ≥ 11, et : 2/17",
+			"variationIndex": 3,
+			"variables": {
+				"N": "17",
+				"d": "3",
+				"b": "0",
+				"s": "11",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{17}"]
+		},
+		{
+			"description": "Cartes, 17 cartes, multiple de 3, ≥ 11, et : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "17",
+				"d": "3",
+				"b": "0",
+				"s": "11",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{12}{17}"]
+		},
+		{
+			"description": "Cartes, 17 cartes, multiple de 3, ≥ 11, et : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "17",
+				"d": "3",
+				"b": "0",
+				"s": "11",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{10}{17}"]
+		},
+		{
+			"description": "Cartes, 17 cartes, multiple de 3, ≥ 11, et : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "17",
+				"d": "3",
+				"b": "0",
+				"s": "11",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{7}{17}"]
+		},
+		{
+			"description": "Cartes, 18 cartes, pair, ≥ 12, ou : 2/3",
+			"variationIndex": 3,
+			"variables": {
+				"N": "18",
+				"d": "2",
+				"b": "0",
+				"s": "12",
+				"op": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{3}"]
+		},
+		{
+			"description": "Cartes, 18 cartes, pair, ≥ 12, ou : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"N": "18",
+				"d": "2",
+				"b": "0",
+				"s": "12",
+				"op": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{12}{18}"]
+		},
+		{
+			"description": "Cartes, 18 cartes, pair, ≥ 12, ou : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "18",
+				"d": "2",
+				"b": "0",
+				"s": "12",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{16}{18}"]
+		},
+		{
+			"description": "Cartes, 18 cartes, pair, ≥ 12, ou : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "18",
+				"d": "2",
+				"b": "0",
+				"s": "12",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{4}{18}"]
+		},
+		{
+			"description": "Cartes, 18 cartes, pair, ≥ 12, ou : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "18",
+				"d": "2",
+				"b": "0",
+				"s": "12",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{7}{18}"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : 1/10",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{10}"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : écriture décimale 0.1",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.1"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{20}"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{12}{20}"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{10}{20}"]
+		},
+		{
+			"description": "Cartes, 20 cartes, multiple de 3, < 7, et : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "20",
+				"d": "3",
+				"b": "1",
+				"s": "7",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{6}{20}"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : 4/5",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : écriture décimale 0.8",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.8"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{12}{15}"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{16}{15}"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{4}{15}"]
+		},
+		{
+			"description": "Cartes, 15 cartes, multiple de 3, ≥ 5, ou : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "15",
+				"d": "3",
+				"b": "0",
+				"s": "5",
+				"op": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{11}{15}"]
+		},
+		{
+			"description": "Cartes, 19 cartes, pair, < 6, et : 2/19",
+			"variationIndex": 3,
+			"variables": {
+				"N": "19",
+				"d": "2",
+				"b": "1",
+				"s": "6",
+				"op": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{19}"]
+		},
+		{
+			"description": "Cartes, 19 cartes, pair, < 6, et : erreur A + B additionnés",
+			"variationIndex": 3,
+			"variables": {
+				"N": "19",
+				"d": "2",
+				"b": "1",
+				"s": "6",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le nombre de cartes de A et celui de B : relis la question, et compte chaque carte concernée une seule fois."
+			},
+			"answers": ["\\frac{14}{19}"]
+		},
+		{
+			"description": "Cartes, 19 cartes, pair, < 6, et : erreur ou et et confondus",
+			"variationIndex": 3,
+			"variables": {
+				"N": "19",
+				"d": "2",
+				"b": "1",
+				"s": "6",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as répondu à l'autre question : « ou » (au moins une des deux conditions) et « et » (les deux conditions à la fois) ne comptent pas les mêmes cartes."
+			},
+			"answers": ["\\frac{12}{19}"]
+		},
+		{
+			"description": "Cartes, 19 cartes, pair, < 6, et : erreur B seul",
+			"variationIndex": 3,
+			"variables": {
+				"N": "19",
+				"d": "2",
+				"b": "1",
+				"s": "6",
+				"op": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les cartes de B : l'évènement fait aussi intervenir A."
+			},
+			"answers": ["\\frac{5}{19}"]
+		}
+	]
+}

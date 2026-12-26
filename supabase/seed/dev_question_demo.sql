@@ -7,18 +7,20 @@
 -- l'écran de tagging (`/dashboard/admin/questions/[id]/edit`) n'a donc rien à
 -- montrer sur une base fraîche.
 --
--- Elle est délibérément liée à TROIS points du programme de seconde, un par
--- sous-question. C'est le cas qui compte : une question ne valide pas un point,
--- elle en mobilise plusieurs, et c'est ce qui interdit de déduire l'acquisition
--- d'un point du seul score global de la question.
+-- Elle est liée à UN point du programme de seconde :
 --
---   2-089  Expression des coordonnées de AB en fonction de celles de A et B
---   2-096  Calculer la distance entre deux points
---   2-097  Calculer les coordonnées du milieu d'un segment
+--   2-301  Calculer la distance entre deux points
 --
--- Les points sont retrouvés par leur `code`, seul identifiant à la fois stable
--- d'un environnement à l'autre et lisible ici : les UUID sont régénérés à
--- chaque amorçage.
+-- Un modèle porte au plus un point par programme, pris sur son nœud ou sa
+-- notion (trigger `question_template_points_check_rules`) : les deux autres
+-- sous-questions (coordonnées de AB : 2-294, nœud « coordonnées » ; milieu :
+-- 2-302) ne sont pas taguées.
+--
+-- Le point est retrouvé par son `code`, identique d'un environnement à l'autre
+-- et lisible ici (les UUID sont régénérés à chaque amorçage). Un code peut
+-- changer quand le programme est renuméroté (2-096 devenu 2-301, écart L196) :
+-- la garde exige TOUS les points, pour que la prochaine renumérotation se voie
+-- au lieu de créer en silence une question sans point.
 --
 -- Trois variations, toutes construites sur un déplacement (dx ; dy) dont dx et
 -- dy sont pairs et forment un triplet pythagoricien : la distance tombe juste
@@ -30,7 +32,7 @@
 do $demo_question$
 DECLARE
     v_template constant uuid := '55555555-5555-4555-8555-555555555555';
-    v_codes constant text[] := ARRAY['2-089', '2-096', '2-097'];
+    v_codes constant text[] := ARRAY['2-301'];
     v_author uuid;
     v_owner uuid;
     v_tagged int;
@@ -39,8 +41,9 @@ BEGIN
     -- Le référentiel de seconde est amorcé par une migration, donc avant ce
     -- seed. Si la garde saute, c'est que l'ordre a changé : on le dit plutôt
     -- que d'échouer sur une contrainte de clé étrangère.
-    IF NOT EXISTS (SELECT 1 FROM public.curriculum_points WHERE code = ANY(v_codes)) THEN
-        RAISE WARNING 'Programme de seconde absent : question de démonstration non créée.';
+    IF (SELECT count(*) FROM public.curriculum_points WHERE code = ANY(v_codes))
+       <> cardinality(v_codes) THEN
+        RAISE WARNING 'Points du programme de seconde % introuvables (codes renumérotés ?) : question de démonstration non créée.', v_codes;
         RETURN;
     END IF;
 

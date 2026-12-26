@@ -5,11 +5,11 @@
  * `expected-errors.test.ts` couvre le calcul ordinaire. Ici : intervalles,
  * équation, vecteur, matrice. Chaque erreur prévue est comparée par le juge de
  * son type (valeur, écritures MathLive), de bout en bout : modèle → instance →
- * `buildExpectedResult`.
+ * `buildSimpleCorrection`.
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, type ExpectedResult } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '../types';
 
@@ -33,7 +33,7 @@ function generate(t: QuestionTemplate): QuestionInstance {
 }
 
 const answer = (value: string) => ({ values: [value], latex: [value] });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 /** Le même scénario pour chaque type : message, erreur prévue, bonne réponse, autre faute */
@@ -43,7 +43,7 @@ function scenario(
 	cases: { prevue: string; juste: string; autre: string }
 ) {
 	it('nominal : la réponse fausse prévue reçoit son message, la note ne change pas', () => {
-		const r = buildExpectedResult(instance, answer(cases.prevue));
+		const r = buildSimpleCorrection(instance, answer(cases.prevue));
 		expect(r.status).toBe('incorrect');
 		// Le message en tête ; le juge du type peut garder sa propre remarque derrière
 		expect(remarks(r)[0]).toBe(message);
@@ -51,19 +51,19 @@ function scenario(
 	});
 
 	it('une autre réponse fausse ne reçoit pas le message', () => {
-		const r = buildExpectedResult(instance, answer(cases.autre));
+		const r = buildSimpleCorrection(instance, answer(cases.autre));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).not.toContain(message);
 	});
 
 	it('la bonne réponse ne reçoit rien', () => {
-		const r = buildExpectedResult(instance, answer(cases.juste));
+		const r = buildSimpleCorrection(instance, answer(cases.juste));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
 
 	it('une case vide ne reçoit pas le message', () => {
-		expect(remarks(buildExpectedResult(instance, answer('')))).not.toContain(message);
+		expect(remarks(buildSimpleCorrection(instance, answer('')))).not.toContain(message);
 	});
 }
 
@@ -87,7 +87,7 @@ describe('erreur prévue : case intervalles', () => {
 	});
 
 	it('même valeur, autre écriture : « S = » devant l’intervalle', () => {
-		expect(remarks(buildExpectedResult(instance, answer('S=[2;+\\infty[')))[0]).toBe(MESSAGE);
+		expect(remarks(buildSimpleCorrection(instance, answer('S=[2;+\\infty[')))[0]).toBe(MESSAGE);
 	});
 });
 
@@ -107,7 +107,7 @@ describe('erreur prévue : case équation', () => {
 	});
 
 	it('la prévue écrite telle quelle reçoit aussi son message', () => {
-		expect(remarks(buildExpectedResult(instance, answer('y=2x-1')))).toEqual([MESSAGE]);
+		expect(remarks(buildSimpleCorrection(instance, answer('y=2x-1')))).toEqual([MESSAGE]);
 	});
 });
 
@@ -127,11 +127,11 @@ describe('erreur prévue : case vecteur', () => {
 	});
 
 	it('la prévue en coordonnées reçoit son message', () => {
-		expect(remarks(buildExpectedResult(instance, answer('(-2;3)')))).toEqual([MESSAGE]);
+		expect(remarks(buildSimpleCorrection(instance, answer('(-2;3)')))).toEqual([MESSAGE]);
 	});
 
 	it('la bonne réponse en coordonnées ne reçoit rien', () => {
-		const r = buildExpectedResult(instance, answer('(2;-3)'));
+		const r = buildSimpleCorrection(instance, answer('(2;-3)'));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -154,7 +154,7 @@ describe('erreur prévue : case matrice', () => {
 
 	it('mauvaise dimension : pas de message prévu', () => {
 		expect(
-			remarks(buildExpectedResult(instance, answer('\\begin{pmatrix}2&0\\end{pmatrix}')))
+			remarks(buildSimpleCorrection(instance, answer('\\begin{pmatrix}2&0\\end{pmatrix}')))
 		).not.toContain(MESSAGE);
 	});
 });

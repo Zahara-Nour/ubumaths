@@ -27,6 +27,12 @@
  *   ses vues (la vue de dessus, toujours donnée, sert de grille de saisie).
  *   Les deux gestes s'excluent, et excluent `vue:`. `case: N` y est posée par le
  *   générateur de questions (chantier `solides`, § 7).
+ * - `solution: oui` (avec un geste, sans `case:`, outil 112) : la réponse dessinée, sans
+ *   geste ni case — corrigé d'une série imprimée.
+ * - `tourner: oui` (`non` par défaut, chantier `solides-3d`, lot 6) : l'élève peut
+ *   faire tourner la perspective à l'écran. Valeur mal écrite, vue à plat
+ *   (`vue: face`…) ou geste (`dessiner:`, `retrouver:`) : le bloc n'est PAS en
+ *   erreur, phrase pour l'auteur (`rotationErrors`), dessin fixe.
  * - Une clé inconnue ou répétée est une erreur située. Dans un modèle de
  *   question, `{{a}}` est résolu AVANT : le bloc ne lit que des nombres.
  *
@@ -43,7 +49,7 @@ import { unnestedLine } from './nested-line';
 import { MASKED_VALUE } from '../utils/masked-value';
 import { specialBlockEnd } from './unclosed-block';
 import { parseSolideContent } from './solide-parser';
-import { parsePatronContent } from './patron-parser';
+import { parsePatronContent, readSolution } from './patron-parser';
 import {
 	CUBES_DRAWN_VIEWS,
 	CUBES_KEYS,
@@ -94,6 +100,9 @@ const PATRON_TASK_LINE_REGEX = /^(d[eé]signer|compl[eé]ter)\s*:/i;
 
 /** Une ligne de geste d'un solide (`tracer:`, chantier `solide-vecteur`, lot 2) */
 const SOLIDE_TASK_LINE_REGEX = /^tracer\s*:/i;
+
+/** `solution: oui` : la réponse est dessinée, pas de geste (solide, outil 24 ; cubes, patron, outil 112) */
+const SOLVED_LINE_REGEX = /^solution\s*:\s*oui$/i;
 
 // ============================================================================
 // DÉTECTION
@@ -171,7 +180,10 @@ function findEspaceToBuild(markdown: string, genre: EspaceKind): EspaceToBuild[]
 				{ cubes: CUBES_KEYS, patron: PATRON_KEYS, solide: SOLIDE_KEYS }[genre]
 			);
 			const body = plainLines.slice(i + 1, closed ? endIndex : endIndex + 1);
-			if (body.some((line) => taskLine.test(line.trim()))) {
+			// Un bloc résolu (`solution: oui`, outils 24 et 112) n'est pas à construire : sa
+			// réponse est dessinée
+			const solved = body.some((line) => SOLVED_LINE_REGEX.test(line.trim()));
+			if (body.some((line) => taskLine.test(line.trim())) && !solved) {
 				found.push({ startIndex: i, body, closed, nested: lines[i] !== plainLines[i] });
 			}
 			i = endIndex;
@@ -250,13 +262,14 @@ export function trimHeights(heights: number[][]): number[][] {
  */
 export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'): EspaceNode {
 	if (genre === 'solide') {
-		const { spec, errors, caseIndex } = parseSolideContent(source);
+		const { spec, errors, caseIndex, rotationErrors } = parseSolideContent(source);
 		return {
 			type: 'espace',
 			genre,
 			source,
 			spec,
 			errors,
+			...(rotationErrors !== undefined && { rotationErrors }),
 			...(caseIndex !== undefined && { caseIndex })
 		};
 	}
@@ -280,7 +293,11 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 	let task: CubesTask | undefined;
 	let caseIndex: number | undefined;
 	let givenViews: Partial<Record<CubesSideView, number[]>> | undefined;
+	/** `solution: oui` telle qu'elle est écrite (outil 112) */
+	let solutionLine: { value: string; line: number } | undefined;
 	const seen = new Map<string, number>();
+	/** La ligne `tourner:` telle qu'elle est écrite */
+	let turn: { value: string; line: number } | undefined;
 	/** Les lignes sans clé qui suivent `hauteurs:` sont des rangées */
 	let inHeights = false;
 
@@ -333,9 +350,13 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 			const views = readSideViews(value);
 			if (typeof views === 'string') fail(lineNo, views);
 			else task = { kind: 'retrouver', views };
+		} else if (key === 'tourner') {
+			turn = { value, line: lineNo };
 		} else if (key === 'case') {
 			if (/^\d+$/.test(value)) caseIndex = Number(value);
 			else fail(lineNo, `case « ${value} » : numéro de case entier`);
+		} else if (key === 'solution') {
+			solutionLine = { value, line: lineNo };
 		} else if (key === 'vues') {
 			const views = readGivenViews(value);
 			if (typeof views === 'string') fail(lineNo, views);
@@ -420,6 +441,11 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 	if (caseLine !== undefined && taskLine === undefined) {
 		fail(caseLine, 'case: sans objet sans dessiner: ni retrouver:');
 	}
+	// Corrigé (`solution: oui`, outil 112) : la réponse dessinée ; seulement sur un geste, sans case
+	const solved = readSolution(solutionLine, taskLine !== undefined, caseLine !== undefined, {
+		task: 'dessiner: ni retrouver:',
+		fail
+	});
 
 	// Énoncé masqué : `?` et `vues:` vont ensemble, avec retrouver: et ses vues
 	const vuesLine = seen.get('vues');
@@ -443,6 +469,30 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 	if (errors.length > 0 || heights.length === 0) {
 		return { type: 'espace', genre, source, spec: null, errors, ...withCase };
 	}
+
+	// Rotation : une ligne `tourner:` qu'on ne peut pas suivre laisse le dessin fixe, sans
+	// mettre le bloc en erreur
+	let rotate = false;
+	let rotationErrors: string[] | undefined;
+	if (turn !== undefined) {
+		const wanted = plain(turn.value);
+		const { line } = turn;
+		const refuse = (message: string) => {
+			rotationErrors = [`Ligne ${line} : ${message}`];
+		};
+		if (wanted !== 'oui' && wanted !== 'non') refuse(`tourner « ${turn.value} » : oui ou non`);
+		else if (wanted === 'oui') {
+			if (task?.kind === 'retrouver') {
+				refuse('tourner: oui ne va pas avec retrouver: (la perspective est cachée)');
+			} else if (task?.kind === 'dessiner') {
+				refuse(
+					'tourner: oui ne va pas avec dessiner: (en tournant la perspective, l’élève recopierait la vue)'
+				);
+			} else if (view !== 'perspective') {
+				refuse(`tourner: oui ne va pas avec vue: ${view} (un dessin à plat ne tourne pas)`);
+			} else rotate = true;
+		}
+	}
 	return {
 		type: 'espace',
 		genre,
@@ -452,9 +502,12 @@ export function parseEspaceContent(source: string, genre: EspaceKind = 'cubes'):
 			heights,
 			view,
 			...(task && { task }),
-			...(givenViews && masked && { givenViews })
+			...(solved && { solution: true as const }),
+			...(givenViews && masked && { givenViews }),
+			...(rotate && { rotate: true as const })
 		},
 		errors,
+		...(rotationErrors !== undefined && { rotationErrors }),
 		...withCase
 	};
 }

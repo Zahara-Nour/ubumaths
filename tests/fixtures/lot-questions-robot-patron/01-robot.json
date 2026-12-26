@@ -1,0 +1,16 @@
+{
+	"title": "Robot à produire, robot à exécuter",
+	"description": "Fixture de la page à cocher : un robot dont l'élève écrit le code, un robot dont il touche la case d'arrivée",
+	"grades": ["CE1"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Écris le code qui mène le robot à la case verte.\n\n```robot\nquadrillage: 6 x 4\ndépart: 1, 1\narrivée: 4, 3\nproduire: oui\n```"
+		},
+		{
+			"statement": "Touche la case où le robot s'arrête.\n\n```robot\nquadrillage: 5 x 5\ndépart: 1, 1\nexecuter: → → ↑\n```"
+		}
+	]
+}

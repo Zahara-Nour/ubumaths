@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { extractRollback } from '../helpers/database/migration-rollback';
 
 // ============================================================================
@@ -37,6 +38,13 @@ const EXEMPLES: Record<string, string> = {
 	'Géométrie > Théorème de Pythagore': "Pythagoras' theorem",
 	Arithmétique: 'Number theory'
 };
+/**
+ * Nœuds créés APRÈS cette migration, avec leur nom anglais posé par leur propre migration : le
+ * rejeu de celle-ci (tous les noms anglais retirés d'abord) les laisse sans nom, c'est attendu.
+ */
+const CREES_APRES = new Set([
+	'Géométrie > Agrandissement et réduction' // 20261127110709
+]);
 const CHEMINS_ACTIFS = `with recursive p as (
 	select id, name::text as chemin from public.classification_nodes
 	 where parent_id is null and archived_at is null
@@ -90,12 +98,19 @@ describe('Noms anglais des nœuds : le lot de traductions (migration de données
 	beforeAll(async () => {
 		pg = await getPostgresClient();
 		await pg.query('begin');
-		await poserEtatProd(pg);
-		await pg.query(readFileSync(MIGRATION, 'utf-8'));
-		apres = await lireNoms(pg);
-		actifs = await lireCheminsActifs(pg);
-		await pg.query(extractRollback(MIGRATION));
-		annule = await lireNoms(pg);
+		try {
+			await treeOfItsTime(pg, MIGRATION);
+			await poserEtatProd(pg);
+			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			apres = await lireNoms(pg);
+			actifs = await lireCheminsActifs(pg);
+			await pg.query(extractRollback(MIGRATION));
+			annule = await lireNoms(pg);
+		} catch (erreur) {
+			// un échec referme la transaction (afterAll la retrouverait ouverte)
+			await pg.query('rollback');
+			throw erreur;
+		}
 	}, 60_000);
 
 	afterAll(async () => {
@@ -107,7 +122,7 @@ describe('Noms anglais des nœuds : le lot de traductions (migration de données
 	});
 
 	it('tous les nœuds actifs ont un nom anglais', () => {
-		expect(actifs.filter((chemin) => !apres.has(chemin))).toEqual([]);
+		expect(actifs.filter((chemin) => !apres.has(chemin) && !CREES_APRES.has(chemin))).toEqual([]);
 	});
 
 	it('les exemples lus à l’œil sont sur le bon nœud', () => {
@@ -133,6 +148,7 @@ describe('Noms anglais des nœuds : la migration n’efface rien et refuse un ar
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
 		try {
+			await treeOfItsTime(pg, MIGRATION);
 			await corps();
 		} finally {
 			await pg.query('rollback');

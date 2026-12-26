@@ -117,7 +117,12 @@ export async function autoSelectRiddleOfTheDay(
 				fallbackQuery = fallbackQuery.not('id', 'in', `(${recentRiddleIds.join(',')})`);
 			}
 
-			const { data: fallbackRiddles } = await fallbackQuery;
+			const { data: fallbackRiddles, error: fallbackError } = await fallbackQuery;
+
+			if (fallbackError) {
+				logger.error('Error fetching fallback riddles:', fallbackError);
+				return { success: false, error: 'Erreur lors de la récupération des énigmes' };
+			}
 
 			if (!fallbackRiddles || fallbackRiddles.length === 0) {
 				return { success: false, error: 'Aucune énigme éligible disponible' };

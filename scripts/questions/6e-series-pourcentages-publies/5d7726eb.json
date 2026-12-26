@@ -1,0 +1,151 @@
+{
+	"id": "5d7726eb-edd4-4ae0-891a-3069d4694d06",
+	"title": "Définition d'un pourcentage",
+	"description": "Convertir un pourcentage en une fraction simplifiée.",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Écris ce pourcentage sous forme de fraction simplifiée.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10|20|30|40|50|60|70|80|90|100|25|75"
+				},
+				{
+					"name": "b",
+					"expression": "eval:gcd(a, 100)"
+				},
+				{
+					"name": "expression1",
+					"expression": "a%"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}}\\% &= \\dfrac{{{a}}}{100} \\\\ &= \\dfrac{{{a}} \\textcolor{{{color:primary.0}}}{\\div {{b}}}}{100 \\textcolor{{{color:primary.0}}}{\\div {{b}}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "25",
+				"b": "25"
+			},
+			"description": "25 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "10"
+			},
+			"description": "10 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "75",
+				"b": "25"
+			},
+			"description": "75 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"b": "50"
+			},
+			"description": "50 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "100",
+				"b": "100"
+			},
+			"description": "100 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{25}{100}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "25",
+				"b": "25"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "25",
+				"b": "25"
+			},
+			"description": "décimal",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "25",
+				"b": "25"
+			},
+			"description": "pourcentage recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "25",
+				"b": "25"
+			},
+			"description": "inverse",
+			"variationIndex": 0
+		}
+	]
+}

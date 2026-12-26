@@ -19,6 +19,7 @@ import {
 	Sparkles,
 	Bug,
 	MessageCircle,
+	Mail,
 	BookOpen,
 	FileText,
 	Book,
@@ -42,7 +43,8 @@ import {
 	DatabaseCheck,
 	Cat,
 	NotebookText,
-	UserPlus
+	UserPlus,
+	Puzzle
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 import { lore } from '#lib/config/lore.ts';
@@ -52,6 +54,8 @@ export type DashboardNavLink = {
 	label: string;
 	icon: LucideIcon;
 	badge?: number;
+	/** Ce que compte la pastille, lu par les lecteurs d'écran (« 3 messages non lus »). */
+	badgeLabel?: string;
 	/** Marks footer items (Mon profil, Déconnexion) rendered after a separator. */
 	footer?: boolean;
 	/** When true, the link triggers logout instead of navigation. */
@@ -76,13 +80,27 @@ const footerLinks: DashboardNavLink[] = [
 	{ href: '/auth/logout', label: lore.nav.logout, icon: LogOut, footer: true, logout: true }
 ];
 
+/** Lien « Messages » : la pastille compte les messages privés non lus (V104). */
+function messagesLink(unreadMessagesCount: number): DashboardNavLink {
+	const link: DashboardNavLink = { href: '/messages', label: 'Messages', icon: Mail };
+	if (unreadMessagesCount > 0) {
+		link.badge = unreadMessagesCount;
+		link.badgeLabel =
+			unreadMessagesCount === 1 ? '1 message non lu' : `${unreadMessagesCount} messages non lus`;
+	}
+	return link;
+}
+
 export function getNavLinks(
 	role: DashboardRole | string,
 	pendingVipRequestsCount: number = 0,
-	marketplaceEnabled: boolean = false
+	marketplaceEnabled: boolean = false,
+	unreadMessagesCount: number = 0
 ): DashboardNavLink[] {
+	// « Mon Cabinet » est le nom de l'élève (lore) ; prof et admin ont un « Accueil » (V303).
+	const homeLabel = role === 'teacher' || role === 'admin' ? 'Accueil' : lore.nav.dashboard;
 	const common: DashboardNavLink[] = [
-		{ href: '/dashboard', label: lore.nav.dashboard, icon: LayoutDashboard }
+		{ href: '/dashboard', label: homeLabel, icon: LayoutDashboard }
 	];
 
 	if (role === 'student') {
@@ -95,11 +113,13 @@ export function getNavLinks(
 			{ href: '/dashboard/student/work', label: 'Mon travail', icon: ListTodo },
 			{
 				href: '/dashboard/student/cahier-texte',
-				label: 'Cahier de textes',
+				label: 'Cahier de texte',
 				icon: BookOpen
 			},
 			// Ce que voient ses parents (ADR 0040, Q3) : toujours visible, même carnet fermé
 			{ href: '/dashboard/student/carnet', label: 'Carnet de liaison', icon: NotebookText },
+			// Messagerie privée élève ↔ prof (V104) : avant les amis et le chat
+			messagesLink(unreadMessagesCount),
 			{ href: '/dashboard/friends', label: lore.entities.friends, icon: Users },
 			{ href: '/dashboard/chat', label: 'Chat', icon: MessageCircle }
 		];
@@ -129,12 +149,15 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/cours', label: 'Mes cours', icon: Book },
 			{
 				href: '/dashboard/teacher/cahier-texte',
-				label: 'Cahier de textes',
+				label: 'Cahier de texte',
 				icon: BookOpen
 			},
 			{ href: '/dashboard/teacher/programme', label: 'Programme', icon: ListTodo },
 			{ href: '/dashboard/teacher/avancement', label: 'Avancement', icon: Gauge },
 			{ href: '/dashboard/teacher/contenu', label: 'Mes contenus', icon: Layers },
+			// Aide pour écrire les modèles (blocs, outils de la figure à compléter) : prof seul,
+			// comme la garde de l'espace (`reservedAreasHandle`) ; demandé par David le 2026-11-30
+			{ href: '/aide-ecriture', label: 'Aide à l’écriture', icon: LibraryBig },
 			{ href: '/dashboard/teacher/recherche', label: 'Recherche', icon: Search },
 			{
 				href: '/dashboard/teacher/evaluation-tasks',
@@ -149,14 +172,20 @@ export function getNavLinks(
 			{ href: '/dashboard/teacher/series', label: 'Séries', icon: ListOrdered },
 			{ href: '/dashboard/teacher/assessments', label: 'Contrôles en ligne', icon: FileCheck },
 			{ href: '/python-exercises/mine', label: 'Mes exercices Python', icon: Code },
+			{ href: '/blocs/exercices/mes-exercices', label: 'Mes exercices Blocs', icon: Puzzle },
 			{ href: '/dashboard/teacher/figures', label: 'Figures', icon: Shapes },
 			{
 				href: '/dashboard/teacher/gamification',
 				label: 'Récompenses',
 				icon: Gift,
-				badge: pendingVipRequestsCount > 0 ? pendingVipRequestsCount : undefined
+				badge: pendingVipRequestsCount > 0 ? pendingVipRequestsCount : undefined,
+				badgeLabel:
+					pendingVipRequestsCount > 0
+						? `${pendingVipRequestsCount} ${pendingVipRequestsCount === 1 ? 'demande' : 'demandes'} en attente`
+						: undefined
 			},
 			{ href: '/dashboard/teacher/moderation', label: 'Modération', icon: ShieldAlert },
+			messagesLink(unreadMessagesCount),
 			{ href: '/dashboard/friends', label: lore.entities.friends, icon: Users },
 			{ href: '/dashboard/chat', label: 'Chat', icon: MessageCircle },
 			// Entry point to the admin section. Visible to teachers (who step up via
@@ -171,20 +200,19 @@ export function getNavLinks(
 		return [
 			...common,
 			{ href: '/dashboard/admin', label: 'Administration', icon: ShieldCheck },
-			{ href: '/dashboard/admin/schools', label: 'Schools', icon: School },
+			{ href: '/dashboard/admin/schools', label: 'Écoles', icon: School },
 			{ href: '/dashboard/admin/cours-particuliers', label: 'Cours particuliers', icon: UserPlus },
-			{ href: '/dashboard/admin/users', label: 'Users', icon: Users },
+			{ href: '/dashboard/admin/users', label: 'Utilisateurs', icon: Users },
 			{ href: '/dashboard/admin/classes', label: 'Classes', icon: GraduationCap },
 			{ href: '/dashboard/admin/questions', label: 'Questions', icon: BookOpen },
-			{ href: '/dashboard/admin/dictionnaire', label: 'Dictionnaire', icon: LibraryBig },
-			{ href: '/dashboard/admin/vip-cards', label: 'VIP Cards', icon: Sparkles },
-			{ href: '/dashboard/admin/bug-reports', label: 'Bug Reports', icon: Bug },
+			{ href: '/dashboard/admin/vip-cards', label: 'Cartes VIP', icon: Sparkles },
+			{ href: '/dashboard/admin/bug-reports', label: 'Signalements de bugs', icon: Bug },
 			// Personal kanban board(s) for tracking site-wide work (features,
 			// bugs, roadmap). RLS already lets admins own + manage their own
 			// boards out of the box; this link is the only thing they were
 			// missing to reach it without typing the URL.
 			{ href: '/organisation/kanban', label: 'Suivi du site', icon: Kanban },
-			{ href: '/dashboard/admin/cron', label: 'CRON Jobs', icon: Clock },
+			{ href: '/dashboard/admin/cron', label: 'Tâches planifiées', icon: Clock },
 			{ href: '/dashboard/admin/docs', label: 'Documentation', icon: FileText },
 			{
 				href: '/dashboard/admin/integrite-donnees',
@@ -192,8 +220,8 @@ export function getNavLinks(
 				icon: DatabaseCheck
 			},
 			// Espace des pages de dev, hors du tableau de bord (chantier demo-debug).
-			{ href: '/dev', label: 'Debug', icon: Settings },
-			{ href: '/dashboard/admin/settings', label: 'Settings', icon: Settings },
+			{ href: '/dev', label: 'Débogage', icon: Settings },
+			{ href: '/dashboard/admin/settings', label: 'Réglages', icon: Settings },
 			...footerLinks
 		];
 	}
@@ -205,7 +233,8 @@ export function getNavLinks(
  * Liens de la barre latérale qui restent surlignés au-delà de leur propre adresse,
  * avec les débuts d'adresse qui les allument. Une rubrique l'est sur ses sous-pages ;
  * « Mon travail » l'est aussi sur les listes complètes de fiches et de contrôles,
- * qui s'ouvrent depuis lui et y reviennent (#1121).
+ * qui s'ouvrent depuis lui et y reviennent (#1121), et sur « Mes révisions », qui
+ * n'a pas d'entrée au menu (D54).
  */
 const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/admin/docs': ['/dashboard/admin/docs'],
@@ -217,9 +246,12 @@ const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/student/work': [
 		'/dashboard/student/work',
 		'/dashboard/student/worksheets',
-		'/dashboard/student/assessments'
+		'/dashboard/student/assessments',
+		'/dashboard/revisions'
 	],
-	'/dashboard/bug-reports': ['/dashboard/bug-reports']
+	'/dashboard/bug-reports': ['/dashboard/bug-reports'],
+	// `/messages` renvoie à `/messages/inbox` : toute la messagerie surligne le lien
+	'/messages': ['/messages']
 };
 
 /** Le lien `href` de la barre latérale est-il celui de la page `pathname` ? */

@@ -28,6 +28,7 @@
 		Newspaper,
 		Printer,
 		Repeat,
+		Scale,
 		Terminal,
 		Trophy
 	} from '@lucide/svelte';
@@ -67,7 +68,8 @@
 		rewards: Trophy,
 		steps: ListOrdered,
 		words: MousePointerClick,
-		printable: Printer
+		printable: Printer,
+		averages: Scale
 	};
 
 	// Variables

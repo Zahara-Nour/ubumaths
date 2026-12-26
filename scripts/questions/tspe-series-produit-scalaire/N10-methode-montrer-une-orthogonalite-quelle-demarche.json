@@ -1,0 +1,233 @@
+{
+	"id": "6d817132-33b8-4d9d-97a3-93b0a857cdbd",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-352"
+	},
+	"title": "Méthode : montrer une orthogonalité dans l'espace : quelle démarche ?",
+	"description": "Choisir la démarche : droites orthogonales, droite orthogonale à un plan, droite orthogonale à une droite du plan, triangle rectangle (pièges : un seul vecteur, vecteurs colinéaires, point au lieu d'un vecteur)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer que les droites $(AB)$ et $(CD)$ sont orthogonales, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$.\n- montrer que $(AB)$ et $(CD)$ sont sécantes.\n- montrer que $\\overrightarrow{AB}\\cdot\\overrightarrow{OC}=0$, avec les coordonnées du point $C$.\n- montrer que $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites sont orthogonales quand leurs vecteurs directeurs le sont : $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$.",
+					"Pas besoin qu'elles se coupent ; et il faut un **vecteur** de $(CD)$, pas les coordonnées d'un point."
+				]
+			},
+			"hint": "Traduis l'orthogonalité par des produits scalaires nuls entre des vecteurs."
+		},
+		{
+			"statement": "Pour montrer qu'une droite $(d)$ de vecteur directeur $\\vec{u}$ est orthogonale au plan $(ABC)$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $\\vec{u}\\cdot\\overrightarrow{AB}=0$ et $\\vec{u}\\cdot\\overrightarrow{AC}=0$.\n- montrer que $\\vec{u}\\cdot\\overrightarrow{AB}=0$.\n- montrer que $\\vec{u}\\cdot\\overrightarrow{AB}=0$ et $\\vec{u}\\cdot\\overrightarrow{BA}=0$.\n- montrer que $\\vec{u}\\cdot\\overrightarrow{OA}=0$, avec les coordonnées du point $A$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires ($A$, $B$, $C$ ne sont pas alignés) : $\\vec{u}$ orthogonal aux deux suffit.",
+					"Un seul vecteur du plan ne suffit pas, ni deux vecteurs colinéaires comme $\\overrightarrow{AB}$ et $\\overrightarrow{BA}$."
+				]
+			},
+			"hint": "Traduis l'orthogonalité par des produits scalaires nuls entre des vecteurs."
+		},
+		{
+			"statement": "$P$ est un plan, $(\\Delta)$ une droite de $P$ dont on ne connaît pas de vecteur directeur. Pour montrer qu'une droite $(d)$ est orthogonale à $(\\Delta)$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $(d)$ est orthogonale au plan $P$.\n- montrer que $(d)$ coupe le plan $P$.\n- montrer que $(d)$ est orthogonale à une autre droite de $P$.\n- montrer que $(d)$ et $(\\Delta)$ sont sécantes.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une droite orthogonale à un plan est orthogonale à **toutes** les droites de ce plan, donc à $(\\Delta)$.",
+					"On montre donc que $(d)$ est orthogonale à deux droites sécantes de $P$."
+				]
+			},
+			"hint": "Traduis l'orthogonalité par des produits scalaires nuls entre des vecteurs."
+		},
+		{
+			"statement": "Pour montrer que le triangle $ABC$ est rectangle en $A$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- montrer que $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$.\n- montrer que $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$.\n- montrer que $\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=0$, avec les coordonnées des points $B$ et $C$.\n- montrer que $AB=AC$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rectangle en $A$ : les côtés **issus de $A$** sont perpendiculaires, donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=0$ dirait « rectangle en $B$ »."
+				]
+			},
+			"hint": "Traduis l'orthogonalité par des produits scalaires nuls entre des vecteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "AB·CD = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point C",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : = 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux vecteurs non colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "orthogonale au plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coupe P",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une autre droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB·AC = 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rectangle en B",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : points",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : isocèle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -22,6 +22,7 @@ import {
 import { createInpTracker, type InteractionEntry } from '#lib/utils/inp-tracker.ts';
 import {
 	createClsTracker,
+	createNavigationTimer,
 	createSampleCollector,
 	WEB_VITALS_ENDPOINT,
 	type SampleCollector,
@@ -547,12 +548,10 @@ export function flushErrors(): Promise<void> {
  * Web Vitals thresholds (based on Google's recommendations)
  * @see https://web.dev/vitals/
  */
+// Seuils des seules mesures envoyées au journal : TTFB, FCP et LCP n'y vont plus (L213)
 const WEB_VITALS_THRESHOLDS = {
-	LCP: { good: 2500, needsImprovement: 4000 }, // Largest Contentful Paint (ms)
 	FID: { good: 100, needsImprovement: 300 }, // First Input Delay (ms)
 	CLS: { good: 0.1, needsImprovement: 0.25 }, // Cumulative Layout Shift (score)
-	FCP: { good: 1800, needsImprovement: 3000 }, // First Contentful Paint (ms)
-	TTFB: { good: 800, needsImprovement: 1800 }, // Time to First Byte (ms)
 	INP: { good: 200, needsImprovement: 500 } // Interaction to Next Paint (ms)
 };
 
@@ -565,6 +564,8 @@ const webVitalsObservers: PerformanceObserver[] = [];
 let currentRouteId: string | null = null;
 /** Mesures de la visite à remettre à notre serveur ; `null` hors collecte */
 let sampleCollector: SampleCollector | null = null;
+/** Changement de page en cours (`noteNavigationStart` → `noteNavigationEnd`) */
+const navigationTimer = createNavigationTimer();
 
 /**
  * Sanitize URL by removing sensitive query parameters
@@ -663,6 +664,52 @@ export function noteWebVitalsRoute(routeId: string | null): void {
 }
 
 /**
+ * Début d'un changement de page dans le site (`beforeNavigate` du layout racine) :
+ * le chronomètre de `NAV` part. Rien si la page va être quittée (lien vers un autre
+ * site, rechargement) ou si seule l'adresse change, pas la page (`?onglet=…`, `#ancre`).
+ * Les chemins ne servent qu'à cette comparaison : ils ne sont jamais envoyés.
+ */
+export function noteNavigationStart(
+	fromPath: string | null,
+	toPath: string | null,
+	willUnload: boolean
+): void {
+	if (!sampleCollector) return;
+	if (willUnload || !toPath || toPath === fromPath) {
+		navigationTimer.clear();
+		return;
+	}
+	navigationTimer.start(performance.now());
+}
+
+/**
+ * Fin d'un changement de page (`afterNavigate` du layout racine) : la page visée est
+ * montée avec ses données du serveur ; le temps compte jusqu'au rendu suivant
+ * (décision du 2026-12-20 : ce que la page charge ensuite elle-même n'est pas compté).
+ * Onglet passé en arrière-plan entre-temps : la visite est déjà envoyée, la mesure
+ * est ignorée par le collecteur.
+ */
+export function noteNavigationEnd(
+	routeId: string | null,
+	fromPath: string | null,
+	toPath: string | null
+): void {
+	const collector = sampleCollector;
+	if (!collector) return;
+	const mountedAt = performance.now();
+	// Le chronomètre s'arrête toujours ; seule l'adresse a changé (ou redirection vers la
+	// page de départ) : rien n'est compté
+	const untilMounted = navigationTimer.end(mountedAt);
+	if (untilMounted === null || !toPath || toPath === fromPath) return;
+	// Rendu suivant : la frame qui peint la page, puis la fin de cette frame
+	requestAnimationFrame(() => {
+		setTimeout(() => {
+			collector.recordNavigation(routeId, untilMounted + (performance.now() - mountedAt));
+		}, 0);
+	});
+}
+
+/**
  * Envoie les mesures à notre serveur, sans attendre de réponse : la page est en train
  * d'être quittée. Un envoi raté est perdu, sans nouvel essai.
  */
@@ -694,9 +741,12 @@ function supportsEntryType(type: string): boolean {
  * Initialize Web Vitals collection using PerformanceObserver
  * Captures LCP, FID, CLS, FCP, TTFB, INP metrics
  *
- * Deux destinations : les mauvaises mesures vont dans le journal des erreurs
- * (`reportWebVital`) ; toutes, bonnes comprises, vont à notre table des mesures
- * (`sendSamples`), sauf en développement.
+ * Deux destinations : toutes les mesures, bonnes comprises, vont à notre table des
+ * mesures (`sendSamples`), sauf en développement. Les mauvaises FID, CLS et INP vont
+ * aussi au journal des erreurs (`reportWebVital`), avec leur détail (cible du clic,
+ * nombre de décalages). Les mesures de chargement (TTFB, FCP, LCP) n'y vont plus
+ * (écart L213) : une base lente les rendait toutes mauvaises à la fois, et chaque
+ * élève ajoutait une écriture au journal, ce qui chargeait encore la base.
  *
  * @param options.sendSamples - Remise des mesures (par défaut : envoi à notre serveur)
  * @see https://web.dev/vitals/
@@ -745,7 +795,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const lastEntry = entries[entries.length - 1] as PerformanceEntry & { startTime: number };
 			if (lastEntry && !isPaintAfterHidden(lastEntry.startTime, hiddenTime)) {
-				reportWebVital('LCP', lastEntry.startTime);
 				collector.recordLoad('LCP', lastEntry.startTime);
 			}
 		});
@@ -798,7 +847,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const fcpEntry = entries.find((e) => e.name === 'first-contentful-paint');
 			if (fcpEntry && !isPaintAfterHidden(fcpEntry.startTime, hiddenTime)) {
-				reportWebVital('FCP', fcpEntry.startTime);
 				collector.recordLoad('FCP', fcpEntry.startTime);
 			}
 		});
@@ -814,8 +862,6 @@ export function initWebVitals(
 			const entries = entryList.getEntries();
 			const navEntry = entries[0] as PerformanceNavigationTiming;
 			if (navEntry && navEntry.responseStart > 0) {
-				const ttfb = navEntry.responseStart - navEntry.requestStart;
-				reportWebVital('TTFB', ttfb);
 				// Table des mesures : TTFB au sens de Google, depuis le début de la navigation
 				collector.recordLoad('TTFB', navEntry.responseStart);
 			}

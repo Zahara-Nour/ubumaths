@@ -1,0 +1,105 @@
+{
+	"id": "f4e3c18f-54ec-489a-8712-182c5ed53637",
+	"title": "Calculer un produit",
+	"description": "Pas de simplification",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b}}}{{{eval:c*d}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "d",
+					"expression": "2..9!cd(b),cd(a)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}*{b/d}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} \\times \\dfrac{{{b}}}{{{d}}} &= \\dfrac{{{a}} \\times {{b}}}{{{c}} \\times {{d}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{24}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{81}{64}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8",
+				"d": "8"
+			},
+			"description": "bornes hautes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{20}{30}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "produit en croix",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{48}{50}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "5",
+				"d": "5"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		}
+	]
+}

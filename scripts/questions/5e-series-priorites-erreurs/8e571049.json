@@ -1,0 +1,254 @@
+{
+	"id": "8e571049-5485-4812-bdbd-3ae0b2b0942b",
+	"title": "Enchaîner des opérations",
+	"description": "Calculer en respectant les priorités, sur des entiers : multiplication avant addition (5 + 3 × 4), parenthèses d'abord (10 − (1 + 6))",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)*c}}",
+							"message": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.",
+							"label": "Calcul de gauche à droite"
+						},
+						{
+							"answer": "{{if:((b*c)-(a+b*c))*((b*c)-((a+b)*c))!=0|{{eval:b*c}}|{{eval:(a+b)*c}}}}",
+							"message": "{{if:((b*c)-(a+b*c))*((b*c)-((a+b)*c))!=0|Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}",
+							"label": "Premier terme oublié"
+						},
+						{
+							"answer": "{{if:((a+b+c)-(a+b*c))*((a+b+c)-((a+b)*c))*((a+b+c)-(b*c))!=0|{{eval:a+b+c}}|{{if:((a*b*c)-(a+b*c))*((a*b*c)-((a+b)*c))*((a*b*c)-(b*c))!=0|{{eval:a*b*c}}|{{eval:(a+b)*c}}}}}}",
+							"message": "{{if:((a+b+c)-(a+b*c))*((a+b+c)-((a+b)*c))*((a+b+c)-(b*c))!=0|Tu as lu la multiplication comme une addition : elle se fait avant l'addition.|{{if:((a*b*c)-(a+b*c))*((a*b*c)-((a+b)*c))*((a*b*c)-(b*c))!=0|Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{a}} + {{b}} \\times {{c}} = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Priorité.** La multiplication se calcule **avant** l'addition et la soustraction.",
+					"$${{a}} + \\textcolor{{{color:primary.1}}}{{{b}} \\times {{c}}} = {{a}} + \\textcolor{{{color:primary.1}}}{{{eval:b*c}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b+c}}",
+							"message": "Tu as oublié la parenthèse : son résultat se retire en entier.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{if:((a-b)-(a-b-c))*((a-b)-(a-b+c))!=0|{{eval:a-b}}|{{eval:a-b+c}}}}",
+							"message": "{{if:((a-b)-(a-b-c))*((a-b)-(a-b+c))!=0|Tu n'as retiré qu'un seul nombre de la parenthèse : il faut retirer la somme des deux.|Tu as oublié la parenthèse : son résultat se retire en entier.}}",
+							"label": "Un seul terme retiré"
+						},
+						{
+							"answer": "{{if:((a+b+c)-(a-b-c))*((a+b+c)-(a-b+c))*((a+b+c)-(a-b))!=0|{{eval:a+b+c}}|{{eval:a-b+c}}}}",
+							"message": "{{if:((a+b+c)-(a-b-c))*((a+b+c)-(a-b+c))*((a+b+c)-(a-b))!=0|Tu as ajouté la parenthèse. Le signe moins demande de retirer son résultat.|Tu as oublié la parenthèse : son résultat se retire en entier.}}",
+							"label": "Parenthèse additionnée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{a}} - ({{b}} + {{c}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a>b+c"],
+			"correction": {
+				"steps": [
+					"**Priorité.** On calcule d'abord **entre les parenthèses**.",
+					"$${{a}} - \\textcolor{{{color:primary.1}}}{({{b}} + {{c}})} = {{a}} - \\textcolor{{{color:primary.1}}}{{{eval:b+c}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "5 + 3 × 4 = 17",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "Erreur : calcul de gauche à droite (32)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "1",
+				"c": "6"
+			},
+			"description": "10 − (1 + 6) = 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "10",
+				"b": "1",
+				"c": "6"
+			},
+			"description": "Erreur : parenthèses ignorées (10 − 1 + 6 = 15)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue (Calcul de gauche à droite) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Premier terme oublié) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 7",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la multiplication comme une addition : elle se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Addition lue comme une multiplication) : 16",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses oubliées) : 10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "1",
+				"c": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la parenthèse : son résultat se retire en entier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul terme retiré) : 9",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "1",
+				"c": "1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'un seul nombre de la parenthèse : il faut retirer la somme des deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèse additionnée) : 12",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"b": "1",
+				"c": "1"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la parenthèse. Le signe moins demande de retirer son résultat."
+			}
+		}
+	]
+}

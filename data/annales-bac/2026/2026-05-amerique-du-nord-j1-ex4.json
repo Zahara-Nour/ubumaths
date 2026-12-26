@@ -1,0 +1,22 @@
+{
+	"title": "La fonction 5 ln(x² + 1) − 3x et sa tangente en A",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "convexite"],
+	"points": [
+		"TSPE-419",
+		"TSPE-581",
+		"TSPE-580",
+		"TSPE-444",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420",
+		"1SPE-272",
+		"TSPE-417"
+	],
+	"tags": [],
+	"official": "26-MATJ1AN1",
+	"notes": [
+		"Figure : le haut du cadre reste sous 6,47 = f(−1), comme sur le sujet. Un cadre plus haut montrerait le point d'inflexion d'abscisse −1 et changerait la conjecture attendue."
+	]
+}

@@ -5,7 +5,8 @@
  * Tire chaque modèle du dossier N fois (graines 1 à N) et passe chaque bloc ```figure de l'énoncé
  * et du corrigé au moteur de figures (`parseFigure` puis `buildFigureScene`, comme l'appli) : un
  * tirage qui échoue, une erreur ou un avertissement de la scène (objet inconnu, construction
- * impossible, texte refusé…) est signalé une fois par modèle, avec sa graine.
+ * impossible, texte refusé…) est signalé une fois par modèle, avec sa graine. Les figures posées
+ * dans un élément de ````choix ou d'````associer sont sondées aussi (`lignesASonder`, outil 87).
  * À lancer avant la page à cocher d'un lot qui dessine des figures : 0 problème exigé.
  * `--montre` affiche une variation (énoncé, réponses attendues, corrigé) pour comprendre un défaut.
  * Démarche : docs/pratiques/couvrir-un-niveau.md § 5 (calquée sur sonde-courbes.ts).
@@ -24,6 +25,7 @@ import { buildFigureScene } from '../../src/lib/ubumark/utils/figure-scene';
 import type { QuestionTemplate } from '../../src/lib/questions/types';
 import { readTemplateFile } from '../lib/template-file';
 import { valeurArgument } from '../lib/lot-questions';
+import { lignesASonder } from '../lib/lignes-a-sonder';
 
 function lireModele(chemin: string): QuestionTemplate {
 	const nom = basename(chemin);
@@ -65,7 +67,7 @@ function sonder(dossier: string, tirages: number): number {
 				...(r.instance.correction?.steps ?? []).map(String)
 			];
 			for (const texte of textes) {
-				const lignes = texte.split('\n');
+				const lignes = lignesASonder(texte);
 				for (const b of findFigureBlocks(lignes)) {
 					blocs++;
 					const bloc = buildFigureScene(parseFigure(lignes, b.startIndex, b.endIndex));

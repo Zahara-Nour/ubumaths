@@ -1,0 +1,17 @@
+{
+  "fiche": "Suites · Pour aller plus loin",
+  "fiche_en": "Sequences · Going further",
+  "sections": [
+    { "id": "S1", "title": "Vers le supérieur", "position": 1, "en": "Towards higher education" }
+  ],
+  "exercises": [
+    {
+      "key": "P01", "section": "S1", "title": "Les chaînes de Markov", "en_title": "Markov chains",
+      "category": "recherche",
+      "noeuds": ["markov", "graphe", "transition", "distribution", "stable", "auxiliaire"],
+      "themes": ["Chaînes de Markov", "Suites", "Probabilités conditionnelles"],
+      "points": ["TEXP-329", "TEXP-331", "TEXP-333", "TEXP-334", "TEXP-337", "TEXP-343", "TEXP-344"],
+      "explique": "états, graphe pondéré, matrice de transition, produit d'une ligne par une matrice, distribution invariante"
+    }
+  ]
+}

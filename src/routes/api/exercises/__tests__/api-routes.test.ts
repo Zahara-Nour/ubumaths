@@ -5,10 +5,9 @@
  * Tests for all exercise assignment API endpoints.
  * Focuses on authentication, authorization, request validation, and responses.
  *
- * Tests 8 key endpoints:
+ * Tests 7 key endpoints:
  * - POST /api/exercises/[id]/assign - Create assignments
  * - GET /api/exercises/[id]/assign - List assignments
- * - GET /api/exercises/assigned - Student's exercises
  * - POST /api/exercises/[id]/view - Track views
  * - POST /api/exercises/[id]/complete - Mark complete
  * - DELETE /api/exercises/[id]/complete - Mark incomplete
@@ -21,12 +20,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { describe, it, expect, vi } from 'vitest';
-import {
-	createMockSupabase,
-	createMockLocals,
-	createMockRequest,
-	createMockURL
-} from '#tests/helpers/index.ts';
+import { createMockSupabase, createMockLocals, createMockRequest } from '#tests/helpers/index.ts';
 
 // ============================================================================
 // MOCK SETUP
@@ -104,13 +98,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-		// Mock profile query returning student role (consumed by requireRole -> requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
-
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 		const request = createMockRequest({
 			assigned_to_type: 'student',
 			student_id: '550e8400-e29b-41d4-a716-446655440005'
@@ -134,13 +122,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -184,13 +166,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -234,13 +210,7 @@ describe('POST /api/exercises/[id]/assign', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise owned by different teacher
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -261,130 +231,51 @@ describe('POST /api/exercises/[id]/assign', () => {
 			} as any)
 		).rejects.toThrow();
 	});
-});
 
-// ============================================================================
-// GET /api/exercises/assigned - STUDENT'S EXERCISES
-// ============================================================================
+	it.each([[null], [['a']], ['texte']])(
+		'répond 400 à un corps qui n’est pas un objet : %j',
+		async (body) => {
+			const { POST } = await import('../[id]/assign/+server');
 
-describe('GET /api/exercises/assigned', () => {
-	it('should reject unauthenticated requests', async () => {
-		const { GET } = await import('../assigned/+server');
+			const mockSupabase = createMockSupabase();
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-		const locals = createMockLocals(); // No user
-		const url = createMockURL();
+			const request = createMockRequest(body);
 
-		try {
-			await GET({
-				url,
-				locals
-			} as any);
-			expect.fail('Should have thrown');
-		} catch (err: unknown) {
-			const error = err as { status: number; body: { message: string } };
-			expect(error.status).toBe(401);
-			expect(error.body.message).toBe('Non autorisé - Authentification requise');
+			await expect(
+				POST({ request, params: { id: mockExerciseId }, locals } as any)
+			).rejects.toMatchObject({ status: 400 });
+			expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
 		}
-	});
+	);
 
-	it('should return student exercises with filters', async () => {
-		const { GET } = await import('../assigned/+server');
+	it('refuse une affectation « public » envoyée seule (400, rien d’écrit)', async () => {
+		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const request = createMockRequest({ assigned_to_type: 'public' });
 
-		// Mock RPC call for student exercises
-
-		(locals.supabase.rpc as any).mockResolvedValueOnce({
-			data: ['ex-1', 'ex-2', 'ex-3'],
-			error: null
-		});
-
-		// Mock exercises query
-		mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-			return Promise.resolve(
-				onFulfilled({
-					data: [
-						{ id: 'ex-1', title: 'Exercise 1' },
-						{ id: 'ex-2', title: 'Exercise 2' },
-						{ id: 'ex-3', title: 'Exercise 3' }
-					],
-					error: null
-				})
-			);
-		});
-
-		// Mock assignment queries (for each exercise)
-		for (let i = 0; i < 3; i++) {
-			mockSupabase._mockChain.then.mockImplementationOnce((onFulfilled) => {
-				return Promise.resolve(
-					onFulfilled({
-						data: [],
-						error: null
-					})
-				);
-			});
-			mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
-				data: null,
-				error: null
-			});
-		}
-
-		const url = createMockURL({
-			completed: 'false',
-			assigned_only: 'true'
-		});
-
-		const response = await GET({
-			url,
-			locals
-		} as any);
-
-		const data = await response.json();
-		expect(response.status).toBe(200);
-		expect(Array.isArray(data)).toBe(true);
+		await expect(
+			POST({ request, params: { id: mockExerciseId }, locals } as any)
+		).rejects.toMatchObject({ status: 400 });
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercises');
 	});
 
-	it('should parse filter parameters correctly', async () => {
-		const { GET } = await import('../assigned/+server');
+	it('refuse « make_public » seul : ce n’est plus une cible d’affectation', async () => {
+		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const request = createMockRequest({ make_public: true });
 
-		// Mock empty result
-
-		(locals.supabase.rpc as any).mockResolvedValueOnce({
-			data: [],
-			error: null
-		});
-
-		const url = createMockURL({
-			completed: 'true',
-			has_deadline: 'true',
-			search: 'algebra'
-		});
-
-		const response = await GET({
-			url,
-			locals
-		} as any);
-
-		expect(response.status).toBe(200);
-		expect(locals.supabase.rpc).toHaveBeenCalledWith('get_student_exercises', {
-			p_student_id: mockStudent.id
-		});
+		await expect(
+			POST({ request, params: { id: mockExerciseId }, locals } as any)
+		).rejects.toMatchObject({ status: 400 });
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
 	});
 });
 
@@ -417,13 +308,7 @@ describe('POST /api/exercises/[id]/view', () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock no existing completion
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -463,13 +348,7 @@ describe('POST /api/exercises/[id]/view', () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock existing completion update
 		const existingCompletion = {
@@ -538,13 +417,7 @@ describe('POST /api/exercises/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock existing completion (not yet completed)
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -589,13 +462,7 @@ describe('POST /api/exercises/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock no existing completion
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -662,13 +529,7 @@ describe('DELETE /api/exercises/[id]/complete', () => {
 		const { DELETE } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock update to clear completed_at
 		const now = new Date().toISOString();
@@ -703,13 +564,7 @@ describe('DELETE /api/exercises/[id]/complete', () => {
 		const { DELETE } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth; consent_required=false so requireConsent passes)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student', consent_required: false },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock database error for the actual update query
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -760,13 +615,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC call returning true
 
@@ -796,13 +645,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC call returning false
 
@@ -828,13 +671,7 @@ describe('GET /api/exercises/[id]/access', () => {
 		const { GET } = await import('../[id]/access/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock RPC error
 
@@ -866,14 +703,9 @@ describe('Request validation', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock teacher check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
-
 		// Mock ownership check
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
 			data: { created_by: mockTeacher.id },
@@ -899,14 +731,9 @@ describe('Request validation', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock teacher check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
-
 		const request = {
 			method: 'POST',
 			json: vi.fn(async () => {
@@ -931,51 +758,11 @@ describe('Request validation', () => {
 // ============================================================================
 
 describe('Error handling', () => {
-	it('should handle database connection errors gracefully', async () => {
-		const { GET } = await import('../assigned/+server');
-
-		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
-
-		// Mock RPC call for getting student assignments with error
-		// Note: getAssignmentsForStudent handles errors gracefully by returning empty data
-		locals.supabase.rpc = vi.fn().mockResolvedValueOnce({
-			data: null,
-			error: { message: 'Connection failed' }
-		});
-
-		const url = createMockURL();
-
-		const response = await GET({
-			url,
-			locals
-		} as any);
-
-		const data = await response.json();
-		// Function handles errors gracefully and returns empty paginated response with 200 status
-		// Note: The route has a bug - it destructures {data, error} from PaginatedResponse
-		// which doesn't have an error field, so it returns the empty response array
-		expect(response.status).toBe(200);
-		expect(Array.isArray(data) || data === undefined).toBe(true);
-	});
-
 	it('should handle missing parameters gracefully', async () => {
 		const { POST } = await import('../[id]/view/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock profile fetch (consumed by requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { id: mockStudent.id, role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		// Mock view tracking with missing assignment_id (should work)
 		mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
@@ -1015,13 +802,7 @@ describe('Authorization edge cases', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockStudent.id, mockSupabase);
-
-		// Mock student profile check (consumed by requireRole -> requireAuth)
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(mockStudent.id, mockSupabase, 'student');
 
 		const request = createMockRequest({
 			assigned_to_type: 'public'
@@ -1045,13 +826,7 @@ describe('Authorization edge cases', () => {
 		const { POST } = await import('../[id]/assign/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock exercise owned by different teacher
 		mockSupabase._mockChain.single.mockResolvedValueOnce({
@@ -1071,5 +846,59 @@ describe('Authorization edge cases', () => {
 				locals
 			} as any)
 		).rejects.toThrow();
+	});
+});
+
+// ============================================================================
+// PATCH / DELETE /api/exercises/assignments/[assignmentId] - ENTRÉES
+// ============================================================================
+
+describe('PATCH et DELETE /api/exercises/assignments/[assignmentId] : entrées refusées', () => {
+	function teacherLocals() {
+		const mockSupabase = createMockSupabase();
+		// Profil du professeur : `locals.profile`, comme le pose le hook en prod
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
+		return { mockSupabase, locals };
+	}
+
+	it('PATCH répond 400 à un corps illisible, sans rien lire ni écrire des affectations', async () => {
+		const { PATCH } = await import('../assignments/[assignmentId]/+server');
+		const { mockSupabase, locals } = teacherLocals();
+
+		const request = new Request('http://localhost/api/exercises/assignments/x', {
+			method: 'PATCH',
+			body: '{pas du json'
+		});
+
+		await expect(
+			PATCH({ request, params: { assignmentId: mockAssignmentId }, locals } as any)
+		).rejects.toMatchObject({ status: 400 });
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
+	});
+
+	it('PATCH répond 400 à un identifiant qui n’est pas un UUID', async () => {
+		const { PATCH } = await import('../assignments/[assignmentId]/+server');
+		const { mockSupabase, locals } = teacherLocals();
+
+		const request = createMockRequest({ notes: 'x' });
+
+		await expect(
+			PATCH({ request, params: { assignmentId: 'pas-un-uuid' }, locals } as any)
+		).rejects.toMatchObject({ status: 400 });
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
+	});
+
+	it('DELETE répond 400 à un identifiant qui n’est pas un UUID', async () => {
+		const { DELETE } = await import('../assignments/[assignmentId]/+server');
+		const { mockSupabase, locals } = teacherLocals();
+
+		await expect(
+			DELETE({
+				params: { assignmentId: 'pas-un-uuid' },
+				url: new URL('http://localhost/api/exercises/assignments/pas-un-uuid'),
+				locals
+			} as any)
+		).rejects.toMatchObject({ status: 400 });
+		expect(mockSupabase.from).not.toHaveBeenCalledWith('exercise_assignments');
 	});
 });

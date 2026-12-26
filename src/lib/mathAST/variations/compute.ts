@@ -28,18 +28,28 @@ import type {
 	ExtremumInfo,
 	BoundaryLimit
 } from './types';
-import { DEFAULT_VARIATION_OPTIONS, VariationError } from './types';
+import {
+	DEFAULT_VARIATION_OPTIONS,
+	DerivativeFailureError,
+	VariationError,
+	VariationUnsupportedError
+} from './types';
 import { differentiate } from '../differentiation';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { tidyTerms } from '../tidy/terms';
 import { computeDomain, normalizeExcludedPoints } from '../domain/compute';
 import { formatCondition } from '../domain/format';
+import { singlePeriodicFamily } from '../domain/periodic-families';
 import { containsValue, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { assertDomainResolved, DomainUnresolvedError } from '../domain/errors';
 import { analyzeSign } from '../sign';
+import { absoluteValueStudy } from './absolute-value';
+import { displayedDerivatives } from './display';
+import { isDivision, isMultiplication, isOpposite } from '../guards';
 import { findCriticalPointsWithStatus, sortCriticalPoints } from './critical-points';
 import {
 	buildMonotonicIntervals,
+	type PeriodicCuts,
 	cutAtPeriodicExclusions,
 	mergeMonotonicIntervals
 } from './monotonicity';
@@ -47,6 +57,7 @@ import { findExtrema, classifyGlobalExtrema } from './extrema';
 import { computeBoundaryLimits } from './boundary-limits';
 import { compile } from '../eval/compile';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
+import type { Interval } from '#lib/math/intervals/types.ts';
 import { interval, openEndpoint } from '#lib/math/intervals/factory.ts';
 import { toCustom } from '../custom-generator';
 import { shouldIncludeStep } from '../common/verbosity';
@@ -196,10 +207,14 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 			opts.verbosity
 		);
 	} catch (err) {
-		throw new VariationError(
-			'Cannot compute derivative',
+		// |u| : la fonction s'étudie morceau par morceau, là où u garde un signe
+		// (V194). Une étape qui ne se sait pas : le refus d'avant.
+		if (periodicCuts === undefined && !naturalDomainUndetermined) {
+			const study = absoluteValueStudy(rawExpr, variable, domain, opts, computeVariations);
+			if (study !== null) return study;
+		}
+		throw new DerivativeFailureError(
 			expr,
-			'derivative',
 			err instanceof Error ? err.message : 'Differentiation failed'
 		);
 	}
@@ -240,12 +255,19 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 		const signDomain = naturalDomainUndetermined
 			? withinDerivativeDomain(domain, derivative, variable)
 			: domain;
-		derivativeSign = analyzeSign(derivative, {
+		const signOptions = {
 			variable,
 			domain: undefinedAt.length > 0 ? excludePoints(signDomain, undefinedAt) : signDomain,
 			numericFallback: opts.numericFallback,
 			verbosity: opts.verbosity
-		});
+		};
+		derivativeSign = analyzeSign(derivative, signOptions);
+		// f′ lue « nulle » sur tout un intervalle : une somme minuscule (V164) ;
+		// la forme factorisée de l'affichage se lit facteur par facteur
+		if (zeroOnAnInterval(derivativeSign.signedIntervals)) {
+			const factored = factoredForSign(derivative, expr);
+			if (factored !== derivative) derivativeSign = analyzeSign(factored, signOptions);
+		}
 		stepId = recordStep(
 			steps,
 			stepId,
@@ -290,7 +312,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 	const cut =
 		periodicCuts === undefined
 			? { intervals: merged, truncated: false }
-			: cutAtPeriodicExclusions(merged, periodicCuts);
+			: cutAtPeriodicExclusions(merged, singleCuts(periodicCuts, expr));
 	const monotonicIntervals = naturalDomainUndetermined
 		? withoutClaimsWhereUndefined(cut.intervals, expr, variable)
 		: cut.intervals;
@@ -651,6 +673,23 @@ function recordStep(
 }
 
 /**
+ * Les coupures d'UNE famille de valeurs interdites. Plusieurs bases ou des
+ * points isolés : refus explicite (ADR 0047), plutôt qu'un tableau qui ne
+ * couperait qu'à la première famille.
+ */
+function singleCuts(periodic: PeriodicExclusion, expr: MathNode): PeriodicCuts {
+	const family = singlePeriodicFamily(periodic);
+	if (family === null) {
+		throw new VariationUnsupportedError(
+			'Je ne sais pas encore étudier les variations de cette fonction : ses valeurs interdites ne se réduisent pas à une seule famille périodique.',
+			expr,
+			'derivative'
+		);
+	}
+	return family;
+}
+
+/**
  * Format a domain for display.
  */
 function formatDomain(domain: Domain): string {
@@ -673,8 +712,15 @@ function formatDomain(domain: Domain): string {
 		}
 		case 'condition_domain':
 			return 'domaine conditionnel';
-		case 'periodic_exclusion':
-			return `R \\ {${toCustom(domain.basePoint)} + k*${toCustom(domain.period)}, k entier}`;
+		case 'periodic_exclusion': {
+			// Une écriture par point de base, puis les points isolés (ADR 0047)
+			const period = toCustom(domain.period);
+			const members = [
+				...domain.basePoints.map((basePoint) => `${toCustom(basePoint)} + k*${period}`),
+				...domain.isolatedPoints.map((point) => toCustom(point))
+			];
+			return `R \\ {${members.join(', ')}, k entier}`;
+		}
 	}
 }
 
@@ -790,4 +836,35 @@ function formatLimitValue(
 	if (value === 'negative_infinity') return '-infini';
 	if (value === 'indeterminate') return 'indéterminé';
 	return toCustom(value);
+}
+
+/** Un signe « nul » sur un intervalle qui n'est pas réduit à un point. */
+function zeroOnAnInterval(
+	signed: readonly { readonly sign: string; readonly interval: Interval }[]
+): boolean {
+	return signed.some((si) => {
+		if (si.sign !== 'zero') return false;
+		const lower = endpointToNumber(si.interval.lower.value);
+		const upper = endpointToNumber(si.interval.upper.value);
+		return lower === null || upper === null || lower !== upper;
+	});
+}
+
+/**
+ * f′ sous la forme où se lit son signe : la forme FACTORISÉE de l'affichage
+ * quand c'en est un produit ou un quotient, f′ calculée sinon. Seulement quand
+ * f′ calculée est lue « nulle » sur un intervalle : partout ailleurs, la forme
+ * factorisée changeait le tableau des fonctions périodiques (cos(x°), ln(sin x)).
+ *
+ * ⚠️ f′ calculée est développée : pour (x − 60)·e^{−x}, e^{−x} + (x − 60)·(−e^{−x}),
+ * une somme de termes de signes contraires, sans règle ; échantillonnée sur
+ * ]61 ; +∞[ (≈ 10⁻²⁵), elle était lue « nulle » — f « constante », aucun
+ * maximum (V164, 2026-12-06). Factorisée, (61 − x)e^{−x} se lit facteur par
+ * facteur, comme dans le tableau.
+ */
+function factoredForSign(derivative: MathNode, f: MathNode): MathNode {
+	const { factored } = displayedDerivatives(derivative, f);
+	return isMultiplication(factored) || isDivision(factored) || isOpposite(factored)
+		? factored
+		: derivative;
 }

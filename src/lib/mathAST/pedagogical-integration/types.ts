@@ -99,6 +99,7 @@ export type PedagogicalIntegrationRule =
 	| 'choose-u-dv'
 	| 'apply-parts-formula'
 	| 'apply-cyclic-ipp' // V1.1 — ∫e^(αx)·sin(βx)·dx via algebraic resolution after 2 IPPs
+	| 'apply-trig-parity' // V222 — cos(−u) = cos(u), sin(−u) = −sin(u), avant l'IPP cyclique
 	// ---- Partial fractions (V2, lycée Tle spé option + supérieur) ----
 	| 'decompose-rational' // P/Q = A/(x-r₁) + B/(x-r₂)
 	| 'apply-partial-fractions' // ∫(A/(x-r₁) + B/(x-r₂)) dx = A·ln|x-r₁| + B·ln|x-r₂|
@@ -148,6 +149,8 @@ export type PedagogicalIntegrationRule =
  * - `identify-parts`                : `{ u, dv }`
  * - `choose-u-dv`                   : `{ u, dv, du, v }`
  * - `apply-parts-formula`           : `{ u, v, du }`
+ * - `apply-trig-parity`             : `{ typed, rewritten }` — `typed` = cos(−2x) tel que tapé,
+ *                                     `rewritten` = cos(2x) ou −sin(2x) ; `after` = l'intégrande réécrite
  * - `add-constant`                  : `{}`
  * - `simplify-result`               : `{}`
  *

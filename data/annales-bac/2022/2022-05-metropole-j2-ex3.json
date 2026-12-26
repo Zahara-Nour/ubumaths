@@ -1,0 +1,15 @@
+{
+	"title": "Le tétraèdre EFGK d'un cube et les milieux de ses arêtes",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-563", "TSPE-352", "TSPE-367", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": "22-MATJ2ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 9 : le PDF agrandi nomme L le milieu de [EG] (tétraèdre FLMN), alors que L est déjà le projeté orthogonal de F ; on garde P et FPMN, comme dans la source.",
+		"Question 2 : coordonnées de n écrites en ligne, et non en colonne.",
+		"Figure : traits comme dans le PDF ([EG], [GK], [FK] pleins, [EK] en tirets) ; la source ne trace pas [FK] et met EGK en pointillés."
+	]
+}

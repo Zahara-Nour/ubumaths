@@ -42,11 +42,13 @@ const TEMPLATE = /[*<>{}[\]|]|\.\.\./;
 /** Commandes pnpm natives, qui ne sont pas des scripts de package.json. */
 const PNPM_BUILTINS = new Set([
 	'add',
+	'audit',
 	'dlx',
 	'exec',
 	'i',
 	'install',
 	'outdated',
+	'patch',
 	'remove',
 	'run',
 	'store',
@@ -95,7 +97,9 @@ function main(): void {
 	const strict = process.argv.includes('--strict');
 	const files = execFileSync('git', ['ls-files', '-z', '--', ...SCANNED, ...ROOT_FILES], {
 		cwd: root,
-		encoding: 'utf-8'
+		encoding: 'utf-8',
+		// Tampon par défaut : 1 Mio, ENOBUFS au-delà (écart L236)
+		maxBuffer: 64 * 1024 * 1024
 	})
 		.split('\0')
 		.filter((f) => f.endsWith('.md'));

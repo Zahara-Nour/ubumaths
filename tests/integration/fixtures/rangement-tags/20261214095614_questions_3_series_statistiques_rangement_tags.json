@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261214095614_questions_3_series_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2eef19dd-4d22-4153-840e-eb4e9949cf59",
+			"title": "Cours : la médiane d'une série (carte)",
+			"fichier": "C1-cours-carte-la-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "f9145921-605d-4da9-af55-b2e22e753a90",
+			"title": "Cours : vrai ou faux sur la médiane",
+			"fichier": "C2-cours-vrai-faux-la-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "afacba84-9203-4a6c-99a2-aae77914dd8e",
+			"title": "Cours : les quartiles d'une série (carte)",
+			"fichier": "C3-cours-carte-les-quartiles.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "476e70f2-c358-428e-9fcb-6a123588cb91",
+			"title": "Cours : vrai ou faux sur les quartiles",
+			"fichier": "C4-cours-vrai-faux-les-quartiles.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "db441365-b5e1-462a-b351-08688b7f34bd",
+			"title": "Cours : la boîte à moustaches (carte)",
+			"fichier": "C5-cours-carte-la-boite-a-moustaches.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-030"]
+		},
+		{
+			"id": "ed230d35-5b45-42cf-a713-d72fe6c6a23a",
+			"title": "Cours : vrai ou faux sur une boîte à moustaches",
+			"fichier": "C6-cours-vrai-faux-lire-une-boite.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		},
+		{
+			"id": "e647533a-93c7-4bc8-94e4-b6278dd3cd7a",
+			"title": "Méthode : trouver la médiane d'un tableau d'effectifs, les étapes",
+			"fichier": "M1-methode-trouver-la-mediane-etapes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+			"title": "Méthode : le rang de la médiane",
+			"fichier": "M2-methode-rang-de-la-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+			"title": "Méthode : le rang d'un quartile",
+			"fichier": "M3-methode-rang-d-un-quartile.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "quartiles",
+			"points": ["3-029"]
+		},
+		{
+			"id": "c2dec3b3-1150-40fe-8b78-f598a8c1f77f",
+			"title": "Méthode : construire une boîte à moustaches, les étapes",
+			"fichier": "M4-methode-construire-une-boite-etapes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-030"]
+		},
+		{
+			"id": "2461c13c-bf06-4cbe-9b3c-ab5b49b3033b",
+			"title": "Problème : la note médiane de deux classes",
+			"fichier": "P1-probleme-mediane-de-deux-classes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["3-056"]
+		},
+		{
+			"id": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+			"title": "Problème : une sélection par le premier quartile",
+			"fichier": "P2-probleme-selection-par-le-premier-quartile.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "boîte à moustaches",
+			"points": ["3-062"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

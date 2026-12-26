@@ -1,13 +1,15 @@
 ---
+rubrique: claude
 couvre:
   - 'src/lib/mathAST/units/**'
   - src/lib/mathAST/parser/custom/unit-writing.ts
   - 'src/lib/questions/units/{feedback,keyboard-units,student-input}.ts'
+verifie: 2026-12-08
 ---
 
-# Notation des unités (grandeurs)
+# Écrire une grandeur avec son unité
 
-> Référence de la notation d'une **grandeur** (un nombre et son unité) dans les énoncés, les corrigés, les questions et l'atelier. Chaque comportement ci-dessous a été mesuré sur le code le 2026-09-24 ; les tests qui le verrouillent sont listés en fin de page.
+> Référence de la notation d'une **grandeur** (un nombre et son unité) dans les énoncés, les corrigés, les questions et l'atelier. Chaque comportement ci-dessous a été confronté au code (revérifiée en entier le 2026-12-08, `verifie:`) ; les tests qui le verrouillent sont listés en fin de page.
 
 ## En une ligne
 
@@ -18,7 +20,78 @@ $3~\unit{m.s^-1}$  LaTeX : la commande \unit, précédée de ~
 
 S'affiche « 3 m·s⁻¹ » : à l'écran, dans l'export `.tex` et dans le PDF. `kg/(m.s)` s'affiche « kg/(m·s) », parenthèses comprises.
 
+_Vérifié le 2026-12-08._
+
 ---
+
+## En clair
+
+### Ce que ça fait
+
+Cette doc dit comment écrire une **grandeur** (un nombre avec son unité : 3 cm, 90 km/h,
+2 h 30 min) dans un énoncé, une correction, un modèle de question ou l'Atelier, pour que Chiphre
+la comprenne : il peut alors la calculer, la convertir, l'afficher proprement à l'écran comme
+dans le PDF, et corriger la réponse d'un élève qui la tape.
+
+La règle de base : l'unité se met **entre crochets, collée au nombre**, `3[cm]`. Sans crochets,
+`12 km` serait lu comme 12 fois k fois m. Une seule exception, l'Atelier, où taper « 5 km »
+avec une espace suffit.
+
+Exemple : dans un modèle, `{{eval:10[km]/1[h]}}` s'affiche « 10 km/h » ; `5[m]+3[s]` est refusé
+avec « On ne peut pas ajouter une longueur et une durée. »
+
+### Comment s'en servir
+
+**David** (en écrivant un énoncé, une fiche, une valeur de l'Atelier) :
+
+- met l'unité entre crochets après le nombre ; dans l'Atelier, une espace suffit ;
+- écrit le singulier sans s'inquiéter : `6[semaine]` s'affiche « 6 semaines » ;
+- lit le message quand une écriture est refusée : il dit presque toujours comment la réécrire
+  (par exemple `kg/(m.s)` au lieu de `kg/m.s`).
+
+**Claude** (en écrivant des modèles de questions) :
+
+- suit les mêmes règles, et vérifie l'affichage écran et PDF d'une grandeur neuve ;
+- dans un blanc qui attend une unité, laisse l'élève taper comme il le fait au clavier
+  (« 5 km », « 90 km/h ») : la correction le comprend, et le clavier virtuel propose les unités
+  de la grandeur attendue.
+
+L'élève, lui, n'a rien à apprendre : il tape le nombre puis l'unité.
+
+### Les décisions et pourquoi
+
+- **Une unité se déclare, elle ne se devine pas** : deviner ferait de chaque lettre collée à un
+  nombre une unité possible (`5m` : 5 mètres ou 5 fois m ?).
+- **Pas d'espace dans une unité** (2026-09-24) : `m s` devenait `ms`, la milliseconde, sans un
+  mot d'erreur. Il faut écrire `m.s^-1`. Pour la même raison, un élève qui tape « 5 m s » obtient
+  5 millisecondes et un message, jamais une réinterprétation silencieuse.
+- **`kg/m.s` est refusé** : l'usage le lit kg/(m·s), l'ancienne règle le lisait autrement.
+  Plutôt que choisir en silence, Chiphre demande les parenthèses.
+- **`3[m]^2` est refusé** : on y lisait 9 m² quand l'auteur voulait presque toujours 3 m².
+- **L'unité porte sur tout le nombre qui la précède** (2026-10-20) : `1/2[m]` est un demi-mètre,
+  plus « 1 divisé par 2 mètres ».
+- **Toute espace entre deux chiffres est ignorée** (David, 2026-10-20) : `12 500[m]` vaut
+  12 500 m, mais `2 1/2` vaut 21/2, jamais un nombre mixte.
+- **Le signe fait partie de la température** (David, 2026-10-20) : −20 °C − 5 °C est un écart ;
+  additionner deux températures est refusé.
+- **Dans l'Atelier, « 5 km » est une grandeur** (David, 2026-10-11) : c'est l'écriture naturelle
+  d'un élève ou d'un prof qui explore ; collé (`5km`), c'est un produit, et une aide le signale.
+- **« Ko » accepté pour le kilo-octet** (2026-10-18) : c'est l'écriture courante des élèves.
+- **Un nom d'unité écrit en entier s'accorde** (2026-12-01) : « 3 ans », « 1 an » ; les symboles
+  (`h`, `min`) ne bougent jamais.
+- **L'écriture interne est traduite juste avant l'affichage** : ni l'écran ni le PDF ne
+  connaissent la commande d'unité de LaTeX ; le PDF a sa propre traduction, sinon `km/h` y
+  deviendrait une fraction.
+
+### Ce qu'on pourrait améliorer
+
+- **La page de démonstration du champ de saisie** (`/dev/champ-math`) affiche les unités à sa
+  façon (fond vert, autre police), pas comme le reste du site.
+- **`3[s^(-1)]` n'est pas refusé** alors que l'exposant entre parenthèses l'est partout
+  ailleurs : il est lu comme un calcul (3 fois s puissance −1), sans message.
+- **« année » ne s'écrit pas en unité** : la lettre accentuée est refusée ; il faut écrire `an`.
+- **Deux crochets qui se suivent (`[[`) ouvrent toujours une matrice** : il faut une espace
+  entre eux pour un crochet de calcul dans un autre.
 
 ## 1. Où écrire l'unité
 
@@ -74,6 +147,8 @@ Depuis le 2026-09-24, `[…]` sert aussi de crochet de calcul. La règle ne chan
 
 Une faute de frappe dans une unité reste donc une erreur, jamais un produit silencieux. Affichage : `\left[ … \right]` (écran, PDF), relu par le parseur LaTeX. Limite : `[[` ouvre toujours une matrice — écrire `[ [x-1]^2+1]` avec une espace.
 
+_Vérifié le 2026-12-08._
+
 ## 2. L'écriture de l'unité
 
 ### Symboles
@@ -97,6 +172,10 @@ Information (2026-10-13) : multiples décimaux `ko` = 1 000 o et binaires `Kio` 
 vaut 1/8 d'octet ; aucun sous-multiple (`mo` n'est pas une unité). `Ko`, l'écriture courante des
 élèves, est accepté pour le `ko` (2026-10-18) ; la réponse garde l'écriture tapée. Liste complète :
 `src/lib/mathAST/units/definitions.ts`. `%` n'est **pas** une unité.
+
+Euro dans un `{{eval:…}}` (2026-11-26) : un prix à une décimale s'écrit avec deux (`(37/10)[€]` →
+3,70 €), un prix entier reste entier (12 €) ; un réglage `;aN`, `;pN`, `;dN` l'emporte. Détail et
+autres arrondis : [ubumark.md](../systeme/ubumark.md) (« Décimales et arrondis »).
 
 ### Opérateurs
 
@@ -144,13 +223,15 @@ Le parseur LaTeX **ignore** les commandes d'espacement, qui n'ont aucun sens mat
 
 ### Températures
 
-`°C` et `°F` ne se composent pas : `°C` seul, sans exposant (`[°C/s]` est refusé).
+`°C` et `°F` ne se composent pas : `°C` seul, sans exposant (`3[°C/s]` est refusé).
 
 Le signe fait partie de la température (décisions de David du 2026-10-20) : `-20[°C]` est −20 °C, donc
 `-20[°C]-5[°C]` est un écart (−25 K) et `-20[°C]+30[°C]` une somme de deux températures, refusée ;
 `-(20[°C])+30[°C]` reste l'écart de 10 K. Une température dont la valeur est un **produit sans parenthèses**
 (`2*20[°C]`) ne se calcule pas (« ne se multiplie pas ») et reste opaque dans `tidy` et `normalize`
 (`isMultipliedTemperature`, `src/lib/mathAST/units/conversion.ts`) ; `(2*20)[°C]` = 40 °C, `1/2[°C]` = 1/2 °C.
+
+_Vérifié le 2026-12-08._
 
 ## Calculer avec des grandeurs
 
@@ -162,23 +243,25 @@ a le moins de chiffres, à égalité la plus petite ; règle détaillée dans
 `docs/archive/wip/grandeurs-phase0.md`, lot A). L'ancien `evaluateWithUnits` est retiré : il écrivait l'unité
 sans son coefficient (`10[km]/1[h]` → « 10 m/s »).
 
-| Calcul              | Réponse                                                           |
-| ------------------- | ----------------------------------------------------------------- |
-| `10[km]/1[h]`       | `10 km/h`                                                         |
-| `3[h]+20[min]`      | `3 h 20 min` (`{{eval}}` : `{3[h]}{20[min]}`)                     |
-| `5[km]+3[m]`        | `5003 m` (4 chiffres partout : la plus petite unité)              |
-| `3[h]/1[min]`       | `180` (même dimension : un nombre)                                |
-| `10[km]/3`          | `10/3 km` (exact)                                                 |
-| `9.81[m/s^2]*2[kg]` | `19.62 m.kg/s^2 = 19.62 N` (Calcul : l'unité dérivée nommée suit) |
-| `5[m]+3[s]`         | « On ne peut pas ajouter une longueur et une durée. »             |
+| Calcul              | Réponse                                                                  |
+| ------------------- | ------------------------------------------------------------------------ |
+| `10[km]/1[h]`       | `10 km/h`                                                                |
+| `3[h]+20[min]`      | `3 h 20 min` (`{{eval}}` : `200[min]`, ou `{3[h]}{20[min]}` avec `;hms`) |
+| `5[km]+3[m]`        | `5003 m` (4 chiffres partout : la plus petite unité)                     |
+| `3[h]/1[min]`       | `180` (même dimension : un nombre)                                       |
+| `10[km]/3`          | `10/3 km` (exact)                                                        |
+| `9.81[m/s^2]*2[kg]` | `19.62 m.kg/s^2 = 19.62 N` (Calcul : l'unité dérivée nommée suit)        |
+| `5[m]+3[s]`         | « On ne peut pas ajouter une longueur et une durée. »                    |
 
 Calcul ajoute l'unité dérivée nommée à côté (`3[kW]*2[h]` → `6 kW.h = 21600000 J`) ; ce que `tidy` ne réduit pas (racine, valeur absolue, fonction d'un angle,
 comparaison) passe par un repli exact, unités ramenées à leurs unités de base
 (`sqrt(9[km^2])` → `3 km`, `sin(30[°])` → `1/2`).
 
 `.convertir` (Calcul) exprime la dernière grandeur dans l'unité donnée, exactement :
-`12,3 km = 12300 m`. La réponse est un arbre qui garde son unité, affiché par `displayUnitsInLatex`
+`12.3 km = 12300 m`. La réponse est un arbre qui garde son unité, affiché par `displayUnitsInLatex`
 comme un énoncé.
+
+_Vérifié le 2026-12-08._
 
 ## 3. Comment c'est affiché
 
@@ -191,8 +274,12 @@ Le générateur LaTeX de mathAST écrit une grandeur `3~\unit{m.s^-1}`. C'est la
 
 Règles communes : symboles en romain, espace avant l'unité, exposant entier (le `1` de `s^-1` monte avec le `−`), barre jamais transformée en fraction.
 
+**Pluriel** (outil 110, 2026-12-01) : un nom écrit en entier s'accorde avec le nombre seul qui le précède, au moment où mathAST écrit `\unit{…}` (`agreeUnitWriting`, `units/plural.ts`). `6[semaine]` s'affiche « 6 semaines », `3[an]` « 3 ans », `1[ans]` « 1 an », `1.5[an]` « 1,5 an » (pluriel dès 2) ; de même `jour`, `heure`, `minute`, `seconde` écrits en entier. Jamais les symboles (`j`, `h`, `min`, `s`) ; `mois` est invariable ; `x[an]`, `5/2[an]` gardent l'écriture de l'auteur. L'auteur peut donc écrire le singulier partout. `année` ne s'écrit pas en unité (lettre accentuée refusée par le parseur).
+
 - ⚠️ **Ne jamais traduire avant Typst** : le PDF reçoit le LaTeX brut (`expressionToRawLatex`). En Typst, une barre nue fait une fraction : `\mathrm{km}/\mathrm{h}` y deviendrait km sur h.
 - ⚠️ **Ne jamais relire la forme traduite** : `\mathrm{m}\cdot\mathrm{s}^{-1}` se relit comme un produit de variables, plus comme une grandeur.
+
+_Vérifié le 2026-12-08._
 
 ## 3 bis. Ce que l'élève tape (réponses)
 
@@ -210,13 +297,17 @@ L'élève ne tape jamais `\unit` : dans un blanc **à unité** (`blank.unit.expe
 
 - Dans un blanc **sans** unité, rien ne change : `5km` reste le produit 5·k·m.
 - Une grandeur incompatible est refusée avec un message (« Cette unité ne mesure pas la bonne grandeur… ») : c'est le garde-fou de `m s` / `ms`. Messages : `src/lib/questions/units/feedback.ts`.
-- **Clavier virtuel** : onglet « Unités » (touches de la grandeur attendue, `src/lib/questions/units/keyboard-units.ts`) ; une touche insère la forme affichée (`\mathrm{km}`), relue par la même normalisation — pas de macro `\unit`. Les touches se déduisent de la réponse attendue, aussi écrite en syntaxe maison (`66[min]`, `28[mm]`, durée `{1[h]}{6[min]}` : `houseQuantityToLatex`), donc une durée propose `s`, `min`, `h`.
+- **Clavier virtuel** : onglet « Unités » (touches de la grandeur attendue, `src/lib/questions/units/keyboard-units.ts`) ; une touche insère la forme affichée (`\mathrm{km}`), relue par la même normalisation — pas de macro `\unit`. Les touches se déduisent de la réponse attendue, aussi écrite en syntaxe maison (`66[min]`, `28[mm]`, durée `{1[h]}{6[min]}` : `houseQuantityToLatex`), donc une durée propose `s`, `min`, `h`. Un attendu qui écrit des jours ou des semaines (`{2[j]}{5[h]}`) ajoute `j` et `semaine` ; des mois ou des années (`{3[an]}{5[mois]}`), `mois` et `an` (`longDurationKeys`, outil 69, 2026-11-30). Durées composées en jours, semaines, mois, années : [grandeurs.md](../systeme/grandeurs.md).
 - **Nombre mal écrit devant l'unité** (`36, mm`, `,036 m`) : le nombre est relu (`malformedNumberQuantity`, lecture seule) pour juger la valeur. Valeur juste → message de forme (`bad_form`) ; valeur fausse → faux, comme la même saisie bien écrite ; unité illisible (`36, xyz`) → « Unité inconnue ».
 - La correction lit les unités avec la même règle que ce document (`parseUnitExpression` délègue à mathAST) ; exposants Unicode (`m²`) admis en réponse.
+
+_Vérifié le 2026-12-08._
 
 ## 4. Défauts connus, non corrigés
 
 - La page `/dev/champ-math` déclare sa propre macro `\unit` (fond vert, police sans empattement), pour son champ de saisie uniquement. Elle ne suit pas les règles d'affichage ci-dessus.
+
+_Vérifié le 2026-12-08._
 
 ## 5. Code et tests
 
@@ -236,4 +327,4 @@ Tests :
 - `src/lib/mathAST/parser/custom/__tests__/unite-terme.test.ts` : l'unité multiplie le terme, refus E7 et `[m]`, espaces entre chiffres, `π`, températures, rendu inchangé.
 - `src/lib/mathAST/parser/custom/__tests__/multiplication-symbols.test.ts` : `×`, `·`, `⋅` lus `*`, et `·`/`⋅` lus `.` dans une unité.
 
-Vérifié contre le code le 2026-10-20 ; calcul avec des grandeurs le 2026-11-03.
+_Vérifié le 2026-12-08._

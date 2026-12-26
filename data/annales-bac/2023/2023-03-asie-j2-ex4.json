@@ -1,0 +1,21 @@
+{
+	"title": "Cinq questions sur la liste des nombres 7, 10, …, 2023",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["probabilites-conditionnelles", "suites", "probabilites-simples"],
+	"points": [
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-505",
+		"TSPE-507",
+		"1SPE-224",
+		"TCOMP-302",
+		"TCOMP-303"
+	],
+	"tags": [],
+	"official": "23-MATJ2JA1",
+	"notes": [
+		"Réponses A à D du sujet affichées a) à d).",
+		"« Événement » écrit « évènement », comme dans les autres annales."
+	]
+}

@@ -7,7 +7,8 @@
  * l'appelant en fait un message, jamais une fiche « sans point ».
  */
 
-import { getQuestionType, isCourseQuestion, QUESTION_TYPE_LABELS } from '#lib/questions/types.ts';
+import { getQuestionType, QUESTION_TYPE_LABELS } from '#lib/questions/types.ts';
+import { readIntent, TEMPLATE_INTENT_LABELS } from '#lib/questions/template-intent.ts';
 import {
 	describeValidationSettings,
 	gradeLabel,
@@ -86,7 +87,7 @@ export function buildTemplateFactSheet(
 		statusLabel: STATUS_LABELS[row.status] ?? row.status,
 		published: row.status === 'published',
 		typeLabel: QUESTION_TYPE_LABELS[type],
-		courseQuestion: isCourseQuestion({ options: row.options }),
+		intentLabel: readIntentLabel(row.options),
 		grades: (row.grades ?? []).map(gradeLabel),
 		path: row.classification_node_id === null ? null : nodePath(row.classification_node_id, nodes),
 		points: factSheetPoints(row, tags),
@@ -106,4 +107,10 @@ export async function loadTemplateFactSheet(
 		loadTemplateProgrammeTags(supabase, row)
 	]);
 	return buildTemplateFactSheet(row, nodes, tags);
+}
+
+/** Intention du modèle en clair, `null` pour une application. */
+function readIntentLabel(options: unknown): string | null {
+	const intent = readIntent({ options });
+	return intent ? TEMPLATE_INTENT_LABELS[intent] : null;
 }

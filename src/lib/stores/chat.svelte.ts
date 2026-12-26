@@ -213,10 +213,11 @@ class ChatStore {
 	 */
 	private reconnectAttempts = new Map<string, number>();
 	/**
-	 * Vrai si le dernier `sendMessage` a été refusé par la garde « lecture seule » de la
-	 * base : le toast explicite est déjà affiché, l'appelant n'ajoute pas le sien.
+	 * Vrai si le dernier `sendMessage` a été refusé pour une raison que le store a déjà
+	 * dite dans un toast explicite (garde « lecture seule », message trop long) :
+	 * l'appelant n'ajoute pas le sien.
 	 */
-	lastSendRefusedForConsent = false;
+	lastSendRefusalShown = false;
 
 	/**
 	 * Maximum reconnection attempts before giving up
@@ -493,9 +494,8 @@ class ChatStore {
 		const channelName = `chat-${conversationId}`;
 
 		try {
-			await supabaseRealtimeManager.unsubscribeChannel(channelName);
-
-			// Clear reconnection state for this conversation
+			// État de reconnexion effacé AVANT l'attente : après, il pourrait déjà
+			// appartenir à un nouvel abonnement à la même conversation.
 			const reconnectTimer = this.reconnectTimers.get(conversationId);
 			if (reconnectTimer) {
 				clearTimeout(reconnectTimer);
@@ -503,6 +503,8 @@ class ChatStore {
 			}
 			this.reconnectAttempts.delete(conversationId);
 			this.isReconnecting.delete(conversationId);
+
+			await supabaseRealtimeManager.unsubscribeChannel(channelName);
 
 			logger.info(`Unsubscribed from conversation: ${conversationId}`);
 		} catch (error) {
@@ -772,7 +774,7 @@ class ChatStore {
 			public_url: string;
 		}>
 	): Promise<Message | null> {
-		this.lastSendRefusedForConsent = false;
+		this.lastSendRefusalShown = false;
 		if (!browser || !this.supabase || !this.userId) {
 			logger.warn('Cannot send message: not initialized');
 			return null;
@@ -890,12 +892,15 @@ class ChatStore {
 				logger.error('Failed to insert message to DB:', insertError);
 				// Refus de la garde « lecture seule » de la base (trigger guard_read_only_author) :
 				// reconnu à son texte, car la RLS rend aussi 42501 (élève rendu muet, par exemple).
-				this.lastSendRefusedForConsent =
-					insertError.message?.includes('Consentement parental requis') ?? false;
-				if (this.lastSendRefusedForConsent) {
+				if (insertError.message?.includes('Consentement parental requis')) {
+					this.lastSendRefusalShown = true;
 					toaster.error(
 						'Consentement parental requis pour envoyer des messages. Voir avec l’enseignant.'
 					);
+				} else if (insertError.code === '22001') {
+					// Borne de taille de la base (trigger guard_message_taille, écart L124)
+					this.lastSendRefusalShown = true;
+					toaster.error('Message trop long : raccourcissez-le, ou envoyez-le en plusieurs fois.');
 				}
 				// Remove optimistic message on failure
 				const currentMessages = this.messages.get(conversationId) || [];
@@ -1050,42 +1055,78 @@ class ChatStore {
 	}
 
 	/**
-	 * Handle incoming postgres_changes message (300ms, source of truth with JOINs)
+	 * Le personnel, par identifiant — pour combler ce que la RLS masque, et pour
+	 * savoir quels messages le prof peut supprimer (`staffIds`).
 	 *
-	 * @param newMessage - The raw message row from postgres_changes
+	 * Mis en cache : l'annuaire tient en deux lignes et ne change pas tant que
+	 * le chat est ouvert. Le relire à chaque message en temps réel serait un appel
+	 * réseau par message reçu. `null` : pas encore lu, ou illisible.
 	 */
-	/**
-	 * Le personnel, par identifiant — pour combler ce que la RLS masque.
-	 *
-	 * Mis en cache : l'annuaire tient en deux lignes et ne change pas pendant
-	 * une session. Le relire à chaque message en temps réel serait un appel
-	 * réseau par message reçu.
-	 */
-	private annuairePersonnel: Map<
+	private annuairePersonnel = $state.raw<ReadonlyMap<
 		string,
 		{ id: string; firstname: string | null; lastname: string | null; avatar_url: string | null }
-	> | null = null;
+	> | null>(null);
 
-	private async staffMember(id: string | null) {
-		if (!id || !this.supabase) return null;
+	/** Lecture de l'annuaire en cours, partagée par les appels simultanés. */
+	private lectureAnnuaire: Promise<void> | null = null;
 
-		if (!this.annuairePersonnel) {
-			const { data, error } = await this.supabase.rpc('get_staff_directory');
-			if (error) {
+	/**
+	 * Identifiants du personnel (prof, admin). `null` : inconnus — ne pas en
+	 * conclure qu'un auteur est un élève.
+	 */
+	readonly staffIds = $derived<ReadonlySet<string> | null>(
+		this.annuairePersonnel ? new Set(this.annuairePersonnel.keys()) : null
+	);
+
+	/**
+	 * Lit l'annuaire du personnel s'il ne l'est pas déjà. Ne lève jamais : en cas
+	 * d'échec, il reste inconnu et la demande suivante le relit.
+	 */
+	async loadStaffDirectory(): Promise<void> {
+		if (this.annuairePersonnel || !this.supabase) return;
+
+		if (!this.lectureAnnuaire) {
+			const lecture = this.fetchStaffDirectory(this.supabase).finally(() => {
+				// Chat rouvert entre-temps : ne pas effacer la lecture suivante.
+				if (this.lectureAnnuaire === lecture) this.lectureAnnuaire = null;
+			});
+			this.lectureAnnuaire = lecture;
+		}
+		await this.lectureAnnuaire;
+	}
+
+	private async fetchStaffDirectory(supabase: SupabaseClient<Database>): Promise<void> {
+		try {
+			const { data, error } = await supabase.rpc('get_staff_directory');
+			// Chat fermé pendant la lecture : `cleanup()` a tout remis à zéro.
+			if (this.supabase !== supabase) return;
+			// Il y a toujours un prof : un annuaire vide est une lecture manquée.
+			if (error || !data || data.length === 0) {
 				logger.warn('Annuaire du personnel illisible :', error);
-				return null;
+				return;
 			}
 			this.annuairePersonnel = new Map(
-				(data ?? []).map((m) => [
+				data.map((m) => [
 					m.id,
 					{ id: m.id, firstname: m.firstname, lastname: m.lastname, avatar_url: m.avatar_url }
 				])
 			);
+		} catch (error) {
+			logger.warn('Annuaire du personnel illisible :', error);
 		}
-
-		return this.annuairePersonnel.get(id) ?? null;
 	}
 
+	private async staffMember(id: string | null) {
+		if (!id) return null;
+		await this.loadStaffDirectory();
+		return this.annuairePersonnel?.get(id) ?? null;
+	}
+
+	/**
+	 * Handle incoming postgres_changes message (300ms, source of truth with JOINs)
+	 *
+	 * @param newMessage - The raw message row from postgres_changes
+	 */
 	private async handlePostgresMessage(
 		newMessage: Database['public']['Tables']['messages']['Row']
 	): Promise<void> {
@@ -1862,16 +1903,14 @@ class ChatStore {
 
 		logger.info('Chat store cleanup starting');
 
-		// Unsubscribe from all active conversations
-		for (const conversationId of this.messages.keys()) {
-			try {
-				await this.unsubscribeFromConversation(conversationId);
-			} catch (error) {
-				logger.error('Error unsubscribing during cleanup', { conversationId, error });
-			}
-		}
+		// Tout l'état est remis à zéro AVANT d'attendre la fermeture des canaux :
+		// une fenêtre de chat remontée aussitôt (retour arrière) peut ainsi
+		// réinitialiser le store sans que cette fin de nettoyage ne l'efface.
+		// Conversations chargées ET conversation active (abonnée avant que son
+		// historique ne soit arrivé).
+		const conversationIds = new Set(this.messages.keys());
+		if (this.activeConversationId) conversationIds.add(this.activeConversationId);
 
-		// Clear all state
 		this.messages.clear();
 		this.conversationsMap.clear();
 		this.hasMore.clear();
@@ -1896,6 +1935,17 @@ class ChatStore {
 		this.supabase = null;
 		this.userId = null;
 		this.currentUser = null;
+		this.annuairePersonnel = null;
+		this.lectureAnnuaire = null;
+
+		// Unsubscribe from all active conversations
+		for (const conversationId of conversationIds) {
+			try {
+				await this.unsubscribeFromConversation(conversationId);
+			} catch (error) {
+				logger.error('Error unsubscribing during cleanup', { conversationId, error });
+			}
+		}
 
 		logger.info('Chat store cleanup complete');
 	}

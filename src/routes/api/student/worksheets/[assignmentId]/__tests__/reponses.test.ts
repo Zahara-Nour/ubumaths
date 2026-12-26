@@ -21,6 +21,20 @@ import {
 
 const visibility = vi.hoisted(() => ({ visible: true }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/serviceRoleClient.ts', async () =>
+	(await import('#lib/server/worksheets/__tests__/table-mock.ts')).serviceClientMock()
+);
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: '550e8400-e29b-41d4-a716-446655440021' } })
 }));
@@ -107,6 +121,7 @@ function supabase(): TableMock {
 }
 
 interface StudentView {
+	show_corrections: boolean;
 	exercises: Array<{ correction: string | null; answers?: string | null }>;
 }
 
@@ -138,5 +153,18 @@ describe('API élève : les réponses suivent la visibilité de la correction', 
 		expect(view.exercises[0].correction).toBeNull();
 		expect(view.exercises[0].answers ?? null).toBeNull();
 		expect(JSON.stringify(view)).not.toContain('Réponse :');
+	});
+});
+
+describe('API élève : « Corrections disponibles » suit les corrections servies (L239)', () => {
+	// L'affectation du décor a toujours `show_corrections` vrai : seul le reste change
+	it('au moins une correction visible : annoncées', async () => {
+		visibility.visible = true;
+		expect((await fetchCopy()).show_corrections).toBe(true);
+	});
+
+	it('aucune correction visible (pas publiées, ou toutes masquées) : pas annoncées', async () => {
+		visibility.visible = false;
+		expect((await fetchCopy()).show_corrections).toBe(false);
 	});
 });

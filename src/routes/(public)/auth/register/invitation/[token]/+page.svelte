@@ -6,7 +6,7 @@
   Le jeton est dans l'adresse : aucun referer ne part de cette page (N3, audit de la PR 2).
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -43,7 +43,10 @@
 
 <svelte:head>
 	<title>Créer l'espace de votre enfant — Chiphre</title>
-	<meta name="referrer" content="no-referrer" />
+	<!-- Le jeton est dans l'adresse : le Referer ne porte que l'origine du site, jamais le
+	     chemin. Pas `no-referrer` : un formulaire envoyé avant le JavaScript partirait avec
+	     `Origin: null`, refusé par csrfHandle (écart E98). -->
+	<meta name="referrer" content="strict-origin" />
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

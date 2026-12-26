@@ -128,7 +128,7 @@
 						class="w-full px-6 py-4 text-left"
 						onclick={() => handleNotificationClick(notification)}
 					>
-						<div class="flex items-start gap-4">
+						<div class="flex flex-wrap items-start gap-4 sm:flex-nowrap">
 							<!-- Type icon -->
 							<div class="flex-shrink-0">
 								<span class="text-3xl" aria-hidden="true">
@@ -137,7 +137,7 @@
 							</div>
 
 							<!-- Content -->
-							<div class="flex-1 space-y-2">
+							<div class="min-w-0 flex-1 space-y-2">
 								<!-- Header: Creator, Type, Priority, Time -->
 								<div class="flex flex-wrap items-center gap-2">
 									<span class="font-semibold {getPriorityColors(notification).text}">
@@ -196,12 +196,12 @@
 								{/if}
 							</div>
 
-							<!-- Mark as read button -->
-							<div class="flex-shrink-0">
+							<!-- Marquer comme lue : sous le texte au téléphone ; à droite et au survol sinon -->
+							<div class="w-full flex-shrink-0 sm:w-auto">
 								<Button
 									variant="outline"
 									size="sm"
-									class="opacity-0 transition-opacity group-hover:opacity-100"
+									class="transition-opacity group-hover:opacity-100 sm:[@media(hover:hover)]:opacity-0"
 									onclick={(e) => {
 										e.stopPropagation();
 										handleMarkAsRead(notification.id);

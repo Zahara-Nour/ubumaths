@@ -1,0 +1,22 @@
+{
+	"title": "La fonction x ln(x) − x − 2 et son zéro par balayage",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "convexite", "limites-fonctions", "continuite-tvi"],
+	"points": [
+		"TSPE-414",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-580",
+		"TSPE-583",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ2NC1",
+	"notes": [
+		"Programme mis en forme (espaces autour des opérateurs).",
+		"Question 5 : Python affiche 4.319999999999999 (arrondi des flottants) ; la correction répond 4,32, avec une remarque."
+	]
+}

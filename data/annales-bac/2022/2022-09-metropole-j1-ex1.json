@@ -1,0 +1,20 @@
+{
+	"title": "Six questions : asymptote, courbe de f″, suites, primitive",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": [
+		"limites-fonctions",
+		"convexite",
+		"suites",
+		"limites-suites",
+		"primitives",
+		"exponentielle"
+	],
+	"points": ["TSPE-404", "TSPE-590", "TSPE-591", "TSPE-578", "TSPE-413", "1SPE-216", "1SPE-294"],
+	"tags": [],
+	"official": "22-MATJ1ME3",
+	"notes": [
+		"Question 2 : le texte et le graphique, côte à côte dans le tableau du sujet, sont placés l'un sous l'autre (« ci-contre » devient « ci-dessous »).",
+		"La courbe de f″ est tracée avec (x + 1)(x − 2)exp(x), qui redonne la courbe du sujet (zéros en −1 et 2, minimum proche de −5,9)."
+	]
+}

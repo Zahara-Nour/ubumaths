@@ -20,7 +20,7 @@
  * `--toutes` : toutes les fiches en base. Par défaut : les trois PDF, les deux langues.
  * `--variante <label>` : une seule variante par exercice (ex. `guided`), titre sans étiquette,
  * comme le PDF de l'application ; sans elle, toutes les variantes, étiquetées.
- * En anglais, titres de la fiche et des sections traduits (`translations.en.title`).
+ * En anglais, titres de la fiche, des sections et des exercices traduits (`translations.en.title`).
  * `--modele-de-la-fiche` : le modèle de la fiche (comme en production) au lieu du
  * modèle « fiche élève » ; une fiche en échec de lecture est signalée, pas bloquante.
  */
@@ -36,6 +36,7 @@ import {
 	getDefaultTemplate
 } from '#lib/typst/templates/default-templates.ts';
 import { urlToVirtualPath } from '#lib/typst/image-loader.ts';
+import { localizedExerciseTitle } from '#lib/worksheets/worksheet-copy.ts';
 import type { Database } from '#lib/types/database.ts';
 import type {
 	InstanceData,
@@ -188,7 +189,9 @@ async function ecrireFiche(supabase: ReturnType<typeof createClient<Database>>, 
 		const { data: lignes, error: e3 } = await supabase
 			.from('worksheet_exercises')
 			// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-			.select(`exercise_id, section_id, position, exercises(title), ${WORKSHEET_LINE_VERSION}`)
+			.select(
+				`exercise_id, section_id, position, exercises(title, translations), ${WORKSHEET_LINE_VERSION}`
+			)
 			.eq('worksheet_id', id);
 		const erreur = e1 ?? e2 ?? e3;
 		if (erreur || !w) throw new Error(`Fiche ${prefixe} : ${erreur?.message ?? 'introuvable'}`);
@@ -203,7 +206,7 @@ async function ecrireFiche(supabase: ReturnType<typeof createClient<Database>>, 
 			for (const mode of modes) {
 				const exercises = ordonnees.flatMap((ligne, i) => {
 					const ex = {
-						title: ligne.exercises.title,
+						title: localizedExerciseTitle(ligne.exercises, langue) ?? '',
 						variations: ligne.version.variations,
 						generic_functions: ligne.version.generic_functions
 					} as unknown as Exercice;

@@ -4,16 +4,14 @@
  * @module server/exercises
  */
 
+import type { ExerciseFilterState } from '#lib/exercises/filters.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { Exercise, DistributionMode, InstanceGenerationResult } from '#lib/exercises/types.ts';
-import type { GradeCode } from '#lib/types/grades.ts';
-import type { Variable } from '#lib/ubumark/index.ts';
 import {
 	generateExerciseInstance,
 	generateStudentSeed,
-	generateGroupSeed,
-	isParameterized
+	generateGroupSeed
 } from '#lib/exercises/generator/instance-generator.ts';
 import { generateExerciseSlug } from '#lib/exercises/slug-generator.ts';
 import {
@@ -21,51 +19,38 @@ import {
 	consistentSearchIndexed
 } from '#lib/server/exercise-search-indexed.ts';
 import {
-	fetchResourceIdsByAnyTag,
 	fetchResourceTagNames,
 	fetchTagNamesForResources,
 	syncResourceTags
 } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchExerciseLevel, fetchExerciseLevels } from '#lib/server/exercise-levels.ts';
+import { fetchExerciseThemeRefs } from '#lib/server/exercise-themes.ts';
+import { saveOffProgrammeNote } from '#lib/server/exercise-off-programme.ts';
 import {
 	createFirstVersion,
+	saveExerciseWithVersion,
 	splitVersionContent,
 	withLatestVersion,
 	withLatestVersions,
-	writeVersionContent
+	withVersionContent,
+	type ExerciseVersionContent
 } from '#lib/server/exercise-versions.ts';
 
 const logger = createServerLogger('server/exercises');
 
 type _Exercise = Database['public']['Tables']['exercises']['Row'];
-type ExerciseInsert = Database['public']['Tables']['exercises']['Insert'];
-type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'];
+// Écriture d'un exercice : sa fiche d'identité (`exercises`) et le contenu de sa version (ADR 0044).
+type ExerciseInsert = Database['public']['Tables']['exercises']['Insert'] &
+	Partial<ExerciseVersionContent>;
+type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'] &
+	Partial<ExerciseVersionContent>;
 
 /**
- * Exercise category type
+ * Filtres de la banque d'exercices (ADR 0058 point 9) : ceux de l'adresse, lus par
+ * `parseExerciseFilters`. Le tri se fait en base (`search_exercise_bank`).
  */
-type ExerciseCategory =
-	| 'automatisme'
-	| 'application'
-	| 'adaptation'
-	| 'recherche'
-	| 'tache_complexe'
-	| 'situation_probleme'
-	| 'challenge'
-	| 'mission'
-	| 'synthese';
-
-/**
- * Filters for listing exercises
- */
-export interface ExerciseFilters {
-	category?: ExerciseCategory;
-	tags?: string[];
-	topic?: string;
-	grades?: GradeCode[];
-	search?: string; // Full-text search on title and source
-	parameterized?: boolean; // Filter for exercises with/without variables
-}
+export type ExerciseFilters = Partial<ExerciseFilterState>;
 
 /**
  * Pagination options
@@ -73,7 +58,7 @@ export interface ExerciseFilters {
 export interface PaginationOptions {
 	page?: number; // Default: 1
 	limit?: number; // Default: 50, max: 100
-	sortBy?: 'title' | 'updated_at'; // Default: 'updated_at'
+	sortBy?: 'title' | 'updated_at' | 'created_at'; // Default: 'updated_at'
 	sortOrder?: 'asc' | 'desc'; // Default: 'desc' (most recent first)
 }
 
@@ -91,44 +76,78 @@ function isValidDistributionMode(mode: unknown): mode is DistributionMode {
 	return mode === 'on_demand' || mode === 'per_student' || mode === 'per_group';
 }
 
-/**
- * Validate and serialize variables for database insert
- *
- * @param variables - Variables to validate
- * @returns Validated variables or error
- */
-function validateVariables(
-	variables: unknown
-): { valid: true; variables: Variable[] } | { valid: false; error: string } {
-	// If undefined or null, return empty array (static exercise)
-	if (variables === undefined || variables === null) {
-		return { valid: true, variables: [] };
-	}
-
-	// Must be an array
-	if (!Array.isArray(variables)) {
-		return { valid: false, error: 'Variables must be an array' };
-	}
-
-	// Validate each variable has required fields
-	for (const variable of variables) {
-		if (!variable || typeof variable !== 'object') {
-			return { valid: false, error: 'Each variable must be an object' };
-		}
-		if (!variable.name || typeof variable.name !== 'string') {
-			return { valid: false, error: 'Each variable must have a name (string)' };
-		}
-		if (!variable.expression || typeof variable.expression !== 'string') {
-			return { valid: false, error: 'Each variable must have an expression (string)' };
-		}
-	}
-
-	return { valid: true, variables: variables as Variable[] };
-}
-
 // ============================================================================
 // QUERY OPERATIONS
 // ============================================================================
+
+/** Page de résultats d'une recherche filtrée. */
+interface ExerciseSearchPage {
+	ids: string[];
+	count: number;
+}
+
+/**
+ * Identifiants de la page et total, triés en base par `search_exercise_bank` (ADR 0058 point 9) :
+ * la fonction tourne sous la RLS de l'appelant, elle ne rend que ce qu'il peut lire.
+ */
+export async function searchExerciseIds(
+	supabase: SupabaseClient<Database>,
+	filters: ExerciseFilters,
+	options: { onlyMine: boolean; limit: number; offset: number; sortBy: string; ascending: boolean }
+): Promise<{ data: ExerciseSearchPage; error: null } | { data: null; error: Error }> {
+	const args = {
+		p_only_mine: options.onlyMine,
+		p_search: filters.search?.trim() || undefined,
+		p_category: filters.category ?? undefined,
+		p_format: filters.format ?? undefined,
+		p_tags: filters.tags?.length ? filters.tags : undefined,
+		p_node_ids: filters.nodeIds?.length ? filters.nodeIds : undefined,
+		p_theme_ids: filters.themeIds?.length ? filters.themeIds : undefined,
+		p_level: filters.level ?? undefined,
+		p_new_only: filters.newOnly ?? false,
+		p_source_type: filters.sourceType ?? undefined,
+		p_year: filters.year ?? undefined,
+		p_centre: filters.centre?.trim() || undefined,
+		p_correction: filters.correction ?? undefined,
+		p_unranked: filters.unranked ?? false,
+		p_not_given_to: filters.notGivenTo ?? undefined,
+		p_sort: options.sortBy,
+		p_ascending: options.ascending
+	};
+	const { data, error } = await supabase.rpc('search_exercise_bank', {
+		...args,
+		p_limit: options.limit,
+		p_offset: options.offset
+	});
+	if (error) {
+		logger.error('Recherche filtrée des exercices impossible', { message: error.message });
+		return { data: null, error: new Error(error.message) };
+	}
+	const rows = data ?? [];
+	if (rows.length > 0 || options.offset === 0) {
+		return {
+			data: { ids: rows.map((row) => row.exercise_id), count: Number(rows[0]?.total_count ?? 0) },
+			error: null
+		};
+	}
+	// Page au-delà de la fin (dernier exercice de la page supprimé, adresse périmée) : le total
+	// se relit sur la première ligne, sinon la liste dirait « aucun résultat » et perdrait sa pagination.
+	const first = await supabase.rpc('search_exercise_bank', { ...args, p_limit: 1, p_offset: 0 });
+	if (first.error) {
+		logger.error('Recherche filtrée des exercices impossible', { message: first.error.message });
+		return { data: null, error: new Error(first.error.message) };
+	}
+	return { data: { ids: [], count: Number(first.data?.[0]?.total_count ?? 0) }, error: null };
+}
+
+/** Remet les lignes dans l'ordre des identifiants (celui de la recherche). */
+function inSearchOrder<T extends { id: string }>(rows: T[], ids: string[]): T[] {
+	const byId = new Map(rows.map((row) => [row.id, row]));
+	return ids.flatMap((id) => {
+		const row = byId.get(id);
+		return row ? [row] : [];
+	});
+}
 
 /**
  * Get exercises with filters and pagination
@@ -147,64 +166,26 @@ export async function getExercises(
 	const limit = Math.min(100, Math.max(1, pagination.limit || 50));
 	const offset = (page - 1) * limit;
 
+	const search = await searchExerciseIds(supabase, filters, {
+		onlyMine: false,
+		limit,
+		offset,
+		sortBy: pagination.sortBy || 'created_at',
+		ascending: pagination.sortOrder === 'asc'
+	});
+	if (search.error) {
+		return { data: null, error: search.error, count: 0 };
+	}
+	const { ids, count } = search.data;
+	if (ids.length === 0) {
+		return { data: [], error: null, count, page, limit, totalPages: Math.ceil(count / limit) };
+	}
+
 	// Les tags sont lus séparément, en une requête groupée (voir plus bas).
 	// `exercise_tags` n'existe plus, et une jointure PostgREST vers une table
 	// supprimée est une CHAÎNE : ni le typecheck ni le compilateur ne peuvent la
 	// valider. C'est ce qui a fait passer ce bug jusqu'en production.
-	let query = supabase
-		.from('exercises')
-		.select('*', { count: 'exact' })
-		.order('created_at', { ascending: false });
-
-	// Apply filters
-	if (filters.category) {
-		query = query.eq('category', filters.category);
-	}
-
-	if (filters.tags && filters.tags.length > 0) {
-		// Filtrage via `resource_tags` (remplace le .contains sur l'ancienne colonne).
-		const ids = await fetchResourceIdsByAnyTag(supabase, 'exercise', filters.tags);
-		if (ids.length === 0) {
-			return { data: [], error: null, count: 0, page, limit, totalPages: 0 };
-		}
-		query = query.in('id', ids);
-	}
-
-	if (filters.topic) {
-		query = query.eq('topic', filters.topic);
-	}
-
-	if (filters.grades && filters.grades.length > 0) {
-		query = query.overlaps('grades', filters.grades);
-	}
-
-	if (filters.search) {
-		// Full-text search on title and source
-		query = query.textSearch(
-			"to_tsvector(coalesce(title, '') || ' ' || coalesce(source, ''))",
-			filters.search,
-			{
-				type: 'websearch',
-				config: 'french'
-			}
-		);
-	}
-
-	if (filters.parameterized !== undefined) {
-		// Filter for parameterized exercises (have variables)
-		if (filters.parameterized) {
-			// Has variables (array not empty)
-			query = query.not('variables', 'is', null).neq('variables', '[]');
-		} else {
-			// No variables (null or empty array)
-			query = query.or('variables.is.null,variables.eq.[]');
-		}
-	}
-
-	// Apply pagination
-	query = query.range(offset, offset + limit - 1);
-
-	const { data, error, count } = await query;
+	const { data, error } = await supabase.from('exercises').select('*').in('id', ids);
 
 	if (error) {
 		logger.error('Error fetching exercises:', error);
@@ -212,26 +193,29 @@ export async function getExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const [tagsByExercise, levels, themes] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
+	]);
 
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, data ?? []);
+	const withContent = await withLatestVersions(supabase, inSearchOrder(data ?? [], ids));
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {
 		data: enriched,
 		error: null,
-		count: count || 0,
+		count,
 		page,
 		limit,
-		totalPages: count ? Math.ceil(count / limit) : 0
+		totalPages: Math.ceil(count / limit)
 	};
 }
 
@@ -249,10 +233,36 @@ export async function getExercise(supabase: SupabaseClient<Database>, id: string
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', id).catch(() => []);
+	const [tags, level, themes] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, id),
+		fetchExerciseThemeRefs(supabase, [id])
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return { data: { ...withContent, tags, level, themes: themes.get(id) ?? [] }, error: null };
+}
+
+/**
+ * L'adresse (slug ou identifiant) désigne-t-elle un exercice privé que ce compte peut lire ?
+ *
+ * À demander avant `getExerciseBySlug` : l'élève qui n'a l'exercice que par une fiche lit sa ligne,
+ * pas sa version, et charger le contenu échouerait.
+ */
+export async function isPrivateExercise(
+	supabase: SupabaseClient<Database>,
+	slugOrId: string,
+	column: 'slug' | 'id'
+): Promise<boolean> {
+	const { data, error } = await supabase
+		.from('exercises')
+		.select('id')
+		.eq(column, slugOrId)
+		.eq('is_public', false)
+		.limit(1);
+	if (error) throw new Error(`Exercice illisible : ${error.message}`);
+	return data.length > 0;
 }
 
 /**
@@ -269,17 +279,25 @@ export async function getExerciseBySlug(supabase: SupabaseClient<Database>, slug
 		return { data: null, error };
 	}
 
-	const tags = await fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []);
+	const [tags, level, themes] = await Promise.all([
+		fetchResourceTagNames(supabase, 'exercise', data.id).catch(() => []),
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevel(supabase, data.id),
+		fetchExerciseThemeRefs(supabase, [data.id])
+	]);
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044).
 	const withContent = await withLatestVersion(supabase, data);
-	return { data: { ...withContent, tags }, error: null };
+	return {
+		data: { ...withContent, tags, level, themes: themes.get(data.id) ?? [] },
+		error: null
+	};
 }
 
 /**
  * Create a new exercise
  * Only teachers can create exercises
  *
- * Supports both legacy format (statement_md, solution_md, variables) and
+ * Supports both legacy format (statement_md, solution_md) and
  * variations format (variations array with optional shared defaults).
  */
 export async function createExercise(
@@ -304,29 +322,22 @@ export async function createExercise(
 		return { data: null, error: new SearchIndexedRequiresPublicError() };
 	}
 
-	// Validate legacy variables (if provided) - backward compatibility
-	// Note: The legacy 'variables' field is separate from variations.variables
-	const variablesValidation = validateVariables(exercise.variables);
-	if (!variablesValidation.valid) {
-		return {
-			data: null,
-			error: new Error(`Invalid variables: ${variablesValidation.error}`)
-		};
-	}
-
 	// Generate slug if not provided
-	const slug =
-		(exercise as { slug?: string }).slug ||
-		generateExerciseSlug((exercise as { topic?: string }).topic);
+	const slug = (exercise as { slug?: string }).slug || generateExerciseSlug(exercise.title);
 
 	// Tags are stored in `resource_tags`, not on the row.
 	// Strip them from the row insert; we'll attach them via the junction below.
 	const exerciseTags = (exercise as { tags?: unknown }).tags;
 	const tagNames: string[] = Array.isArray(exerciseTags) ? (exerciseTags as string[]) : [];
-	const { tags: _droppedTags, ...exerciseWithoutTags } = exercise as Omit<
-		ExerciseInsert,
-		'created_by'
-	> & { tags?: string[] };
+	// La note du prof non plus n'est pas une colonne : elle est écrite à part (ADR 0058).
+	const {
+		tags: _droppedTags,
+		off_programme_note: offProgrammeNote,
+		...exerciseWithoutTags
+	} = exercise as Omit<ExerciseInsert, 'created_by'> & {
+		tags?: string[];
+		off_programme_note?: string | null;
+	};
 
 	// Le contenu (variations, shared, generic_functions) va dans la version 1 (ADR 0044) ;
 	// la ligne d'`exercises` ne garde que la fiche d'identité. Contenu validé par Zod à l'API.
@@ -334,10 +345,6 @@ export async function createExercise(
 	const insertData = {
 		...identity,
 		slug,
-		variables:
-			variablesValidation.variables.length > 0
-				? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-				: undefined,
 		distribution_mode: distributionMode,
 		created_by: userId,
 		// Jamais coché implicitement : seule une demande explicite sur un exercice public.
@@ -356,7 +363,7 @@ export async function createExercise(
 	}
 
 	// Version 1. En cas d'échec, l'exercice sans version est retiré : il ne se lirait pas.
-	let data: typeof created;
+	let data: typeof created & ExerciseVersionContent;
 	try {
 		const v1 = await createFirstVersion(supabase, created.id, content, userId);
 		data = {
@@ -390,6 +397,19 @@ export async function createExercise(
 		}
 	}
 
+	if (exerciseWithoutTags.off_programme && offProgrammeNote) {
+		try {
+			await saveOffProgrammeNote(supabase, data.id, offProgrammeNote);
+		} catch (e) {
+			logger.error('Failed to save the off-programme note — rolling back:', e);
+			await supabase.from('exercises').delete().eq('id', data.id).select('id');
+			return {
+				data: null,
+				error: e instanceof Error ? e : new Error('Failed to save the off-programme note')
+			};
+		}
+	}
+
 	return { data: data ? { ...data, tags: tagNames } : data, error: null };
 }
 
@@ -403,7 +423,9 @@ export async function updateExercise(
 	supabase: SupabaseClient<Database>,
 	id: string,
 	updates: Omit<ExerciseUpdate, 'id' | 'created_by' | 'created_at'>,
-	userId: string
+	userId: string,
+	/** Version à modifier (une version de CET exercice) ; la dernière par défaut */
+	versionId?: string
 ) {
 	// First check if exercise exists and user owns it
 	const { data: existing, error: fetchError } = await getExercise(supabase, id);
@@ -440,70 +462,64 @@ export async function updateExercise(
 		}
 	}
 
-	// Validate legacy variables if provided
-	if (updates.variables !== undefined) {
-		const variablesValidation = validateVariables(updates.variables);
-		if (!variablesValidation.valid) {
-			return {
-				data: null,
-				error: new Error(`Invalid variables: ${variablesValidation.error}`)
-			};
-		}
-		// Replace with validated variables
-		updates = {
-			...updates,
-			variables:
-				variablesValidation.variables.length > 0
-					? (variablesValidation.variables as unknown as Database['public']['Tables']['exercises']['Row']['variables'])
-					: undefined
-		};
-	}
-
 	// Tags are stored in the junction table; strip them from the row update.
 	const tagsUpdate: string[] | undefined = Array.isArray((updates as { tags?: unknown }).tags)
 		? ((updates as { tags: string[] }).tags ?? undefined)
 		: undefined;
-	const { tags: _droppedTags, ...updatesWithoutTags } = updates as Omit<
-		ExerciseUpdate,
-		'id' | 'created_by' | 'created_at'
-	> & { tags?: string[] };
+	// La note du prof vit dans sa table ; décocher « Hors programme » la retire (ADR 0058).
+	const {
+		tags: _droppedTags,
+		off_programme_note: noteUpdate,
+		...updatesWithoutTags
+	} = updates as Omit<ExerciseUpdate, 'id' | 'created_by' | 'created_at'> & {
+		tags?: string[];
+		off_programme_note?: string | null;
+	};
+	const offProgrammeNote = updatesWithoutTags.off_programme === false ? null : noteUpdate;
 
-	// Le contenu (validé par Zod à l'API) va dans la DERNIÈRE version, modifiée sur place
-	// (ADR 0044 point 3) ; la fiche d'identité reste sur `exercises`. `updated_at` est toujours
-	// écrit : la ligne n'est jamais mise à jour à vide, et la liste du prof la date.
+	// Le contenu (validé par Zod à l'API) va dans la version demandée, la DERNIÈRE par défaut,
+	// modifiée sur place (ADR 0044 point 3) ; la fiche d'identité reste sur `exercises`. Les deux
+	// sont écrites ensemble par la base : tout ou rien.
 	const { identity, content } = splitVersionContent(updatesWithoutTags);
-	const updateData = { ...identity, updated_at: new Date().toISOString() };
 
-	// Update the exercise
-	const { data: updated, error } = await supabase
-		.from('exercises')
-		.update(updateData)
-		.eq('id', id)
-		.eq('created_by', userId) // Double-check ownership via RLS
-		.select()
-		.single();
-
-	if (error) {
-		logger.error('Error updating exercise:', error);
-		return { data: null, error };
-	}
-
-	let data: typeof updated;
+	let data: Awaited<ReturnType<typeof getExercise>>['data'];
 	try {
-		const version =
-			Object.keys(content).length > 0 ? await writeVersionContent(supabase, id, content) : existing;
+		const version = await saveExerciseWithVersion(supabase, id, identity, content, versionId);
+		const { data: row, error: rowError } = await supabase
+			.from('exercises')
+			.select('*')
+			.eq('id', id)
+			.single();
+		if (rowError) throw rowError;
+		// « Possible aussi en… » peut avoir changé : niveau relu (ADR 0058)
+		const level = await fetchExerciseLevel(supabase, id);
 		data = {
-			...updated,
-			variations: version.variations,
-			shared: version.shared,
-			generic_functions: version.generic_functions
+			...withVersionContent(row, version),
+			tags: existing.tags ?? [],
+			level,
+			themes: existing.themes
 		};
 	} catch (e) {
-		logger.error('Failed to update exercise version:', e);
-		return {
-			data: null,
-			error: e instanceof Error ? e : new Error('Failed to update exercise version')
-		};
+		logger.error('Error updating exercise:', e);
+		// Erreur PostgREST : un objet, pas une `Error` ; son `code` est gardé (23514, P0002…)
+		const err =
+			e instanceof Error
+				? e
+				: Object.assign(new Error(String((e as { message?: unknown }).message ?? e)), e);
+		return { data: null, error: err as Error & { code?: string } };
+	}
+
+	if (offProgrammeNote !== undefined && data) {
+		try {
+			// Pas de note sur un exercice au programme
+			await saveOffProgrammeNote(supabase, id, data.off_programme ? offProgrammeNote : null);
+		} catch (e) {
+			logger.error('Failed to save the off-programme note:', e);
+			return {
+				data: null,
+				error: e instanceof Error ? e : new Error('Failed to save the off-programme note')
+			};
+		}
 	}
 
 	// Sync tags via the junction if the caller supplied any.
@@ -527,6 +543,120 @@ export async function updateExercise(
 
 /** Message d'erreur de `deleteExercise` quand la base n'a supprimé aucune ligne. */
 export const EXERCISE_NOT_DELETED = 'Exercise not deleted';
+
+/**
+ * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
+ * l'exercice (L144, VF014). `worksheetTitles` : les fiches de l'auteur de
+ * l'exercice que l'appelant peut lire (vide si aucune).
+ */
+export class ExerciseInWorksheetError extends Error {
+	constructor(readonly worksheetTitles: string[]) {
+		super('Exercise cited by a ready worksheet version');
+	}
+}
+
+/**
+ * Message du refus `ExerciseInWorksheetError`, pour le professeur. La version
+ * prête peut être celle d'une fiche archivée ou jamais distribuée : le message
+ * ne parle pas des copies des élèves.
+ */
+export function exerciseInWorksheetMessage(titles: string[]): string {
+	const where =
+		titles.length === 0
+			? 'd’une version prête d’une fiche'
+			: titles.length === 1
+				? `d’une version prête de la fiche « ${titles[0]} »`
+				: `de versions prêtes des fiches ${titles.map((t) => `« ${t} »`).join(', ')}`;
+	return `Cet exercice fait partie ${where} : il ne peut plus être supprimé.`;
+}
+
+/** Refus de la base : exercice cité par une version prête (L144) */
+const CITED_BY_READY_VERSION = 'VF014';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Titres des fiches dont la base a rendu les identifiants (détail du refus VF014) */
+async function citingWorksheetTitles(
+	supabase: SupabaseClient<Database>,
+	details: string | undefined
+): Promise<string[]> {
+	const ids = (details ?? '')
+		.split(',')
+		.map((id) => id.trim())
+		.filter((id) => UUID_PATTERN.test(id))
+		.slice(0, 20);
+	if (ids.length === 0) return [];
+	const { data, error } = await supabase
+		.from('worksheets')
+		.select('title')
+		.in('id', ids)
+		.order('title');
+	if (error) {
+		logger.error('Fiches citant l’exercice illisibles :', error);
+		return [];
+	}
+	return (data ?? []).map((w) => w.title);
+}
+
+/** Fiches qui perdront l'exercice supprimé (L198), par titre */
+export interface WorksheetsLosingExercise {
+	/** Fiches au brouillon */
+	drafts: string[];
+	/** Fiches publiées dont une version en préparation contient l'exercice */
+	preparing: string[];
+}
+
+/**
+ * Fiches de l'appelant (RLS) qui perdront l'exercice s'il est supprimé : la base laisse
+ * passer la cascade pour une fiche au brouillon ou une version en préparation (VF014 ne
+ * refuse que la version prête d'une fiche publiée, et son refus nomme déjà la fiche).
+ */
+export async function worksheetsLosingExercise(
+	supabase: SupabaseClient<Database>,
+	exerciseId: string
+): Promise<{ data: WorksheetsLosingExercise | null; error: Error | null }> {
+	const { data, error } = await supabase
+		.from('worksheet_exercises')
+		.select(
+			'worksheets!worksheet_exercises_worksheet_id_fkey(title, status), worksheet_versions!worksheet_exercises_version_fkey(status)'
+		)
+		.eq('exercise_id', exerciseId)
+		.limit(500);
+	if (error) {
+		logger.error('Fiches contenant l’exercice illisibles :', error);
+		return { data: null, error };
+	}
+	const drafts = new Set<string>();
+	const preparing = new Set<string>();
+	for (const row of data ?? []) {
+		const worksheet = row.worksheets;
+		if (!worksheet) continue;
+		if (worksheet.status === 'draft') drafts.add(worksheet.title);
+		else if (row.worksheet_versions?.status === 'preparing') preparing.add(worksheet.title);
+	}
+	const sorted = (titles: Set<string>) => [...titles].sort((a, b) => a.localeCompare(b, 'fr'));
+	return { data: { drafts: sorted(drafts), preparing: sorted(preparing) }, error: null };
+}
+
+/**
+ * Phrase de la confirmation de suppression (L198) : les fiches qui perdront l'exercice.
+ * Vide si aucune.
+ */
+export function worksheetsLosingExerciseMessage({
+	drafts,
+	preparing
+}: WorksheetsLosingExercise): string {
+	const quote = (titles: string[]) => titles.map((t) => `« ${t} »`).join(', ');
+	const parts: string[] = [];
+	if (drafts.length === 1) parts.push(`de la fiche au brouillon ${quote(drafts)}`);
+	else if (drafts.length > 1) parts.push(`des fiches au brouillon ${quote(drafts)}`);
+	if (preparing.length === 1)
+		parts.push(`de la version en préparation de la fiche ${quote(preparing)}`);
+	else if (preparing.length > 1)
+		parts.push(`des versions en préparation des fiches ${quote(preparing)}`);
+	if (parts.length === 0) return '';
+	return `Elle sera aussi retirée ${parts.join(' et ')}.`;
+}
 
 /**
  * Delete an exercise
@@ -557,6 +687,12 @@ export async function deleteExercise(
 		.eq('created_by', userId)
 		.select('id');
 
+	if (error?.code === CITED_BY_READY_VERSION) {
+		return {
+			error: new ExerciseInWorksheetError(await citingWorksheetTitles(supabase, error.details))
+		};
+	}
+
 	if (error) {
 		logger.error('Error deleting exercise:', error);
 		return { error };
@@ -585,61 +721,29 @@ export async function getTeacherExercises(
 	const sortBy = pagination.sortBy || 'updated_at';
 	const sortOrder = pagination.sortOrder || 'desc';
 
-	// Idem : lecture groupée des tags après la requête principale.
-	let query = supabase
+	// « Les miens » : la fonction lit `auth.uid()`, qui est `teacherId` (session du prof).
+	const search = await searchExerciseIds(supabase, filters, {
+		onlyMine: true,
+		limit,
+		offset,
+		sortBy,
+		ascending: sortOrder === 'asc'
+	});
+	if (search.error) {
+		return { data: null, error: search.error, count: 0 };
+	}
+	const { ids, count } = search.data;
+	const totalPages = Math.ceil(count / limit);
+	if (ids.length === 0) {
+		return { data: [], error: null, count, page, limit, totalPages, sortBy, sortOrder };
+	}
+
+	// Rangements lus avec la ligne : la liste marque les exercices non rangés (D41).
+	const { data, error } = await supabase
 		.from('exercises')
-		.select('*', { count: 'exact' })
+		.select('*, exercise_classifications(node_id)')
 		.eq('created_by', teacherId)
-		.order(sortBy, { ascending: sortOrder === 'asc' });
-
-	// Apply filters (same as getExercises)
-	if (filters.category) {
-		query = query.eq('category', filters.category);
-	}
-
-	if (filters.tags && filters.tags.length > 0) {
-		// Filtrage via `resource_tags` (remplace le .contains sur l'ancienne colonne).
-		const ids = await fetchResourceIdsByAnyTag(supabase, 'exercise', filters.tags);
-		if (ids.length === 0) {
-			return { data: [], error: null, count: 0, page, limit, totalPages: 0 };
-		}
-		query = query.in('id', ids);
-	}
-
-	if (filters.topic) {
-		query = query.eq('topic', filters.topic);
-	}
-
-	if (filters.grades && filters.grades.length > 0) {
-		query = query.overlaps('grades', filters.grades);
-	}
-
-	if (filters.search) {
-		query = query.textSearch(
-			"to_tsvector(coalesce(title, '') || ' ' || coalesce(source, ''))",
-			filters.search,
-			{
-				type: 'websearch',
-				config: 'french'
-			}
-		);
-	}
-
-	if (filters.parameterized !== undefined) {
-		// Filter for parameterized exercises (have variables)
-		if (filters.parameterized) {
-			// Has variables (array not empty)
-			query = query.not('variables', 'is', null).neq('variables', '[]');
-		} else {
-			// No variables (null or empty array)
-			query = query.or('variables.is.null,variables.eq.[]');
-		}
-	}
-
-	// Apply pagination
-	query = query.range(offset, offset + limit - 1);
-
-	const { data, error, count } = await query;
+		.in('id', ids);
 
 	if (error) {
 		logger.error('Error fetching teacher exercises:', error);
@@ -647,26 +751,34 @@ export async function getTeacherExercises(
 	}
 
 	// Lecture groupée : une requête pour toute la page, pas une par ligne.
-	const tagsByExercise = await fetchTagNamesForResources(
-		supabase,
-		'exercise',
-		(data ?? []).map((row) => (row as { id: string }).id)
-	);
+	const [tagsByExercise, levels, themes] = await Promise.all([
+		fetchTagNamesForResources(supabase, 'exercise', ids),
+		// Niveau calculé (ADR 0058) : les badges le lisent.
+		fetchExerciseLevels(supabase, ids),
+		fetchExerciseThemeRefs(supabase, ids)
+	]);
 
+	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
+	const rows = (data ?? []).map(({ exercise_classifications: placements, ...row }) => ({
+		...row,
+		ranked: placements.length > 0
+	}));
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, data ?? []);
+	const withContent = await withLatestVersions(supabase, inSearchOrder(rows, ids));
 	const enriched = withContent.map((row) => ({
 		...row,
-		tags: tagsByExercise.get(row.id) ?? []
+		tags: tagsByExercise.get(row.id) ?? [],
+		level: levels.get(row.id) ?? null,
+		themes: themes.get(row.id) ?? []
 	}));
 
 	return {
 		data: enriched,
 		error: null,
-		count: count || 0,
+		count,
 		page,
 		limit,
-		totalPages: count ? Math.ceil(count / limit) : 0,
+		totalPages,
 		sortBy,
 		sortOrder
 	};
@@ -803,38 +915,4 @@ export async function generateExerciseInstanceServer(
 		parseAST: options?.parseAST ?? false,
 		variationIndex: options?.variationIndex
 	});
-}
-
-/**
- * Check if an exercise has variables (is parameterized)
- *
- * Uses the database helper function `is_exercise_parameterized` to check
- * if an exercise has variables defined.
- *
- * @param supabase - Supabase client
- * @param exerciseId - Exercise to check
- * @returns True if exercise has variables
- *
- * @example
- * ```typescript
- * const hasVariables = await isExerciseParameterized(supabase, 'ex-123');
- * if (hasVariables) {
- *   console.log('Exercise is parameterized');
- * }
- * ```
- */
-export async function isExerciseParameterizedServer(
-	supabase: SupabaseClient<Database>,
-	exerciseId: string
-): Promise<boolean> {
-	// Use the client-side utility function with fetched exercise
-	const { data: exercise, error } = await getExercise(supabase, exerciseId);
-
-	if (error || !exercise) {
-		return false;
-	}
-
-	// Cast to Exercise type and use utility
-	const exerciseTemplate = exercise as unknown as Exercise;
-	return isParameterized(exerciseTemplate);
 }

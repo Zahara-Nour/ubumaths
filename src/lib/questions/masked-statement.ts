@@ -10,11 +10,17 @@
  * noms, le nombre de points ou de barres, la forme. La correction ne change pas :
  * le serveur juge sur l'instance complète.
  *
- * Masqué : ```tortue (`attendu:`, la figure seule en `figure:`), ```calcul (`attendu:`), ```line, ```courbe et ```trig (`placer:`), ```courbe (`tracer:` : l'équation
- * de la droite devient `tracer: ?`), ```horloge (`placer:`), ```collection et
+ * Masqué : ```tortue (`attendu:`, la figure seule en `figure:`), ```calcul (`attendu:`), ```line, ```courbe et ```trig (`placer:`), ```line (`representer:`, `graduer:`), ```courbe (`tracer:` : l'équation
+ * de la droite devient `tracer: ?` ; `tracer: courbe …` reste : l'expression est la tâche), ```horloge (`placer:`), ```collection et
  * ```monnaie (`construire:`, avec sa réserve par défaut écrite : `maskMonnaie`), ```partage (`colorier:`), ```barres (effectifs des
  * barres de `placer:`, `axe: à choisir` compris : l'échelle ne se déduit plus),
- * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`).
+ * ```boite-a-moustaches (les cinq valeurs des boîtes de `placer:`, ou `données:`),
+ * ```schema-barres (chaque nombre caché `?12` devient `??`),
+ * ```echiquier (`lignes:`, `colonnes:`, `cases:` et les `autres` deviennent `choix lignes:`,
+ * `choix colonnes:` et `données:`, triés : le tableau attendu ne part pas),
+ * ```yohaku (chaque case à remplir devient `[?]`, les totaux sont écrits en `totaux:` : ils
+ * ne se calculent plus sans la solution), ```tableur (`attendu B2: ?`, une ligne par cellule `?`), ```motif (la dernière étape devient `etape: ? 3x5`,
+ * la taille de sa boîte : la grille vide de l'élève ne change pas, son dessin ne part pas).
  * Lot 2, des lignes réécrites (David, journal § 7) :
  * - ```cubes `retrouver:` : `hauteurs: ? ? / 0 ?` (l'empreinte est la vue de dessus,
  *   donnée) et `vues: face 2 1 ; droite 1 2` (tout assemblage qui a ces vues est juste :
@@ -53,6 +59,27 @@ import {
 	parseTortueContent
 } from '#lib/ubumark/parser/tortue-parser.ts';
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
+import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import {
+	findSchemasBarresACompleter,
+	maskSchemaBarresLine
+} from '#lib/ubumark/parser/schema-barres-parser.ts';
+import {
+	findYohakusARemplir,
+	parseYohakuContent,
+	YOHAKU_MASQUEE
+} from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import {
+	choixEcrits,
+	findEchiquiersAConstruire,
+	parseEchiquierContent
+} from '#lib/ubumark/parser/echiquier-parser.ts';
+import {
+	findMotifsAConstruire,
+	MOTIF_MASQUEE,
+	parseMotifContent
+} from '#lib/ubumark/parser/motif-parser.ts';
 import {
 	findHorlogesToPlace,
 	isMaskedPlacerValue,
@@ -76,6 +103,7 @@ import {
 	parseEspaceContent
 } from '#lib/ubumark/parser/espace-parser.ts';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
+import { measureText, triangleMeasuresOf } from '#lib/ubumark/types/construction.ts';
 import {
 	constructionPositions,
 	constructionShapes,
@@ -87,12 +115,13 @@ import {
 	withImplicitEndpoints,
 	type VariationToFill
 } from '#lib/ubumark/parser/variation-table-parser.ts';
-import type { VariationTableNode } from '#lib/ubumark/types/variation-table.ts';
+import type { VariationTableNode, VariationValue } from '#lib/ubumark/types/variation-table.ts';
 import { unnestedLine } from '#lib/ubumark/parser/nested-line.ts';
 import {
 	isMaskedVectorValue,
 	isCombinationVectorValue,
 	isVectorValue,
+	isCurveTraceValue,
 	MASKED_VALUE,
 	maskVectorValue
 } from '#lib/ubumark/utils/masked-value.ts';
@@ -114,10 +143,21 @@ type MaskLine = (line: string, rank: number) => string | string[] | null;
 // Constantes
 const PLACER_LINE = /^(placer\s*:)(.*)$/i;
 const REPRESENTER_LINE = /^(representer\s*:)(.*)$/i;
+const GRADUER_LINE = /^(graduer\s*:)(.*)$/i;
 const TRACER_LINE = /^(tracer\s*:)(.*)$/i;
 const BUILD_LINE = /^(construire\s*:)(.*)$/i;
+/** Ligne d'une grille yohaku : `ligne: [x+2] | x+3` */
+const YOHAKU_LIGNE = /^(ligne\s*:)(.*)$/i;
+/** Case d'une grille yohaku entre crochets, masquée ou non */
+const YOHAKU_CASE_A_REMPLIR = /^\[(.*)\]$/;
+/** Ligne `etape:` d'un motif (accent compris) */
+const MOTIF_ETAPE = /^[ée]tape\s*:\s*(.*)$/i;
+/** Toute ligne `clé:` d'un motif (le dessin n'en a jamais) */
+const MOTIF_KEY = /^[A-Za-zÀ-ÿ]+\s*:/;
 const COLORIER_LINE = /^(colorier\s*:)(.*)$/i;
 const ATTENDU_LINE = /^(attendu\s*:)(.*)$/i;
+/** Formule de l'auteur d'une cellule de tableur : `attendu B2: =A2*2` */
+const ATTENDU_CELLULE_LINE = /^(attendu\s+\$?[A-Za-z]+\$?\d+\s*:)(.*)$/i;
 const RESERVE_LINE = /^réserve\s*:/i;
 /** `A=3` sur une droite : le nom avant `=` */
 const NAMED_TARGET = /^([^=\s]+)\s*=/;
@@ -218,6 +258,105 @@ function maskTortue(block: FoundBlock): MaskLine {
 		if (masked === null || modele === null) return masked;
 		return `${masked}\nfigure: ${figureText(modele)}`;
 	};
+}
+
+/**
+ * Grille yohaku : chaque case entre crochets devient `[?]` ; après la dernière ligne, les
+ * totaux calculés depuis la solution (`totaux: L1 ; L2 | C1 ; C2`). Bloc illisible : laissé
+ * tel quel (le générateur le refuse).
+ */
+function maskYohaku(block: FoundBlock): MaskLine {
+	const spec = parseYohakuContent(block.body.join('\n')).spec;
+	if (spec === null) return () => null;
+	const rangs = block.body.flatMap((line, rank) => (YOHAKU_LIGNE.test(line.trim()) ? [rank] : []));
+	const derniere = rangs[rangs.length - 1];
+	const cases = keyLine(YOHAKU_LIGNE, (value) =>
+		value
+			.split('|')
+			.map((c) => (YOHAKU_CASE_A_REMPLIR.test(c.trim()) ? `[${YOHAKU_MASQUEE}]` : c.trim()))
+			.join(' | ')
+	);
+	return (line, rank) => {
+		const masked = cases(line, rank);
+		if (masked === null || typeof masked !== 'string' || rank !== derniere) return masked;
+		return [masked, `totaux: ${spec.totaux}`];
+	};
+}
+
+/**
+ * Motif à continuer : la dernière étape devient `etape: ? 3x5` (la taille de sa boîte), son
+ * dessin est retiré. Bloc illisible : laissé tel quel (le générateur le refuse).
+ */
+function maskMotif(block: FoundBlock): MaskLine {
+	const spec = parseMotifContent(block.body.join('\n')).spec;
+	if (spec === null || spec.attendue === null) return () => null;
+	const { rows, cols } = spec.boite;
+	const last = lastStepRank(block.body);
+	let inLast = false;
+	return (line, rank) => {
+		if (rank === last) {
+			inLast = true;
+			return `etape: ${MOTIF_MASQUEE} ${rows}x${cols}`;
+		}
+		if (!inLast) return null;
+		if (MOTIF_KEY.test(line.trim())) {
+			inLast = false;
+			return null;
+		}
+		return [];
+	};
+}
+
+/** Rang de la dernière ligne `etape:` d'un motif ; -1 sans étape */
+function lastStepRank(body: readonly string[]): number {
+	return body.reduce((last, line, rank) => (MOTIF_ETAPE.test(line.trim()) ? rank : last), -1);
+}
+
+/** Un motif dont la dernière étape est `etape: ?`, sans dessin dessous */
+function motifMasked(block: FoundBlock): boolean {
+	const last = lastStepRank(block.body);
+	if (last === -1) return true;
+	const value = MOTIF_ETAPE.exec(block.body[last].trim())![1].trim();
+	if (!value.startsWith(MOTIF_MASQUEE)) return false;
+	const after = block.body.slice(last + 1);
+	const end = after.findIndex((line) => MOTIF_KEY.test(line.trim()));
+	return (end === -1 ? after : after.slice(0, end)).every((line) => line.trim() === '');
+}
+
+/** Lignes du tableau attendu d'un échiquier : retirées de l'énoncé masqué (`griser:` aussi,
+ * sauf sa forme masquée `griser: ?`) */
+const ECHIQUIER_ATTENDU =
+	/^(?:(?:lignes|colonnes|cases|autres\s+lignes|autres\s+colonnes)\s*:|griser\s*:(?!\s*\?\s*$))/i;
+
+/**
+ * Échiquier à construire : les lignes du tableau attendu retirées, les choix triés écrits à
+ * la place de la première (`choix lignes:`, `choix colonnes:`, `données:`, et `griser: ?`
+ * quand l'élève grise). Bloc illisible :
+ * laissé tel quel (le générateur le refuse).
+ */
+function maskEchiquier(block: FoundBlock): MaskLine {
+	const spec = parseEchiquierContent(block.body.join('\n')).spec;
+	if (spec === null || spec.masque) return () => null;
+	const premiere = block.body.findIndex((line) => ECHIQUIER_ATTENDU.test(line.trim()));
+	return (line, rank) => {
+		if (!ECHIQUIER_ATTENDU.test(line.trim())) return null;
+		return rank === premiere ? choixEcrits(spec) : [];
+	};
+}
+
+/** Un échiquier sans aucune ligne du tableau attendu */
+function echiquierMasked(block: FoundBlock): boolean {
+	return !block.body.some((line) => ECHIQUIER_ATTENDU.test(line.trim()));
+}
+
+/** Une grille yohaku dont toutes les cases à remplir sont `[?]` */
+function yohakuMasked(block: FoundBlock): boolean {
+	return valuesOf(block.body, ['ligne']).every((value) =>
+		value.split('|').every((c) => {
+			const m = YOHAKU_CASE_A_REMPLIR.exec(c.trim());
+			return m === null || m[1].trim() === YOHAKU_MASQUEE;
+		})
+	);
 }
 
 function maskMonnaie(block: FoundBlock): MaskLine {
@@ -367,6 +506,14 @@ function findFiguresACompleter(lines: string[]): FoundBlock[] {
  */
 const MEASURE_CHECK =
 	/^mesure\s+(?:[A-Z]{3}(?:\s*,\s*rapporteur\s+pos[ée])?|[A-Z]{2}(?:\s+en\s+(?:cm|mm))?)$/;
+/**
+ * Triangle puis mesures, masqué (outil n° 97) : `? · mesure MC · mesure ACB` ; le
+ * triangle (comment construire C) est caché, les cases restent
+ */
+function isMaskedTriangleMeasures(value: string): boolean {
+	const [first, ...rest] = value.split('·').map((part) => part.trim());
+	return first === MASKED_VALUE && rest.length > 0 && rest.every((v) => MEASURE_CHECK.test(v));
+}
 /** Définition d'un point nommé : `B = <expression>` */
 const POINT_DEFINITION = /^\s*([A-Za-z][A-Za-z0-9_']*)\s*=\s*(.+)$/;
 /** Une expression qui peut porter la mesure d'un angle (garde de l'énoncé masqué) */
@@ -416,10 +563,19 @@ function maskMeasureFigure(block: FoundBlock): MaskLine {
 function maskFigure(block: FoundBlock): MaskLine {
 	const header = readConstructionHeader(block.body.join('\n'));
 	if (header.spec.masked || header.spec.checks.length === 0) return () => null;
+	// Triangle puis mesures (outil n° 97) : `verifier: ? · mesure MC`, la palette écrite ;
+	// C n'est pas dans la figure, rien d'autre à réécrire
+	const triangleMeasures = triangleMeasuresOf(header.spec);
+	const maskedValue = triangleMeasures
+		? [MASKED_VALUE, ...triangleMeasures.measures.map(measureText)].join(' · ')
+		: MASKED_VALUE;
 	// Angle à mesurer (lot 6) : `verifier: mesure AOB` reste (l'écran en tire la case) ; les
 	// points calculés sont écrits en coordonnées (`B = rotation(A, angle=50, …)` dirait la réponse)
 	// Segment à mesurer (n° 26) : de même, `mesure AB` reste ; `B = milieu(A, C)` dirait la longueur
-	if (header.spec.checks.some((c) => c.kind === 'mesure' || c.kind === 'mesure_segment')) {
+	if (
+		!triangleMeasures &&
+		header.spec.checks.some((c) => c.kind === 'mesure' || c.kind === 'mesure_segment')
+	) {
 		return maskMeasureFigure(block);
 	}
 	const separator = block.body.findIndex((line) => FIGURE_SEPARATOR.test(line.trim()));
@@ -429,12 +585,14 @@ function maskFigure(block: FoundBlock): MaskLine {
 	const tools = header.spec.tools.join(', ');
 	let first = true;
 	return (line, rank) => {
+		// Épure : ni le budget, ni la solution de l'auteur, ni les noms de ses points
+		if (rank < headerEnd && /^(gestes|tracer|nommer)$/.test(keyOf(line) ?? '')) return [];
 		if (rank >= headerEnd || !/^(verifier|vérifier)$/.test(keyOf(line) ?? '')) return null;
 		if (!first) return [];
 		first = false;
 		return toolsWritten
-			? `verifier: ${MASKED_VALUE}`
-			: [`outils: ${tools}`, `verifier: ${MASKED_VALUE}`];
+			? `verifier: ${maskedValue}`
+			: [`outils: ${tools}`, `verifier: ${maskedValue}`];
 	};
 }
 
@@ -540,10 +698,12 @@ function maskVariation(block: VariationToFill): MaskLine {
 			inVariationRow &&
 			isPoint &&
 			VARIATION_LINE_MARKERS.includes(parts[0]) &&
-			parts.slice(1).some((part) => part.startsWith('?'));
+			(parts.slice(1).some((part) => part.startsWith('?')) ||
+				(arrows?.centered.has(plainKey) ?? false));
 		if (limitsLine) {
-			// Limites cachées autour d'une marque : `?` à leur place, hauteurs écrites (la
-			// forme courte `||, ?-inf, +inf` les déduirait de la limite)
+			// Limites autour d'une marque (cachées, ou touchées par une flèche cachée) : `?`
+			// à la place d'une limite cachée, hauteurs écrites (la forme courte
+			// `||, ?-inf, +inf` les déduirait de la limite), au milieu du côté d'une flèche cachée
 			shownValue = maskedLimits(block, ranks[rank], plainKey, parts) ?? MASKED_VALUE;
 		} else if (inVariationRow && isPoint && parts.length === 2) {
 			// Valeur d'une ligne variation: (cachée ou non) : hauteur gardée, sauf à côté
@@ -573,8 +733,10 @@ function maskedLimits(
 	key: string,
 	parts: readonly string[]
 ): string | null {
-	const row = block.node?.rows[rowIndex];
-	const value = row?.type === 'variation' ? row.values.get(key) : undefined;
+	const node = block.node;
+	if (node?.rows[rowIndex]?.type !== 'variation') return null;
+	// Telle que dessinée : la limite qui touche une flèche cachée est au milieu
+	const value = variationRowForDisplay(node, rowIndex).values.get(key);
 	if (!value?.marker) return null;
 	const hiddenSides = new Set(
 		(block.node?.cases ?? [])
@@ -588,7 +750,8 @@ function maskedLimits(
 		return `${parts[0]}, ${shown(left, 'left')}, ${shown(right, 'right')}`;
 	}
 	if (value.limitSide) {
-		return `${parts[0]}, ${value.limitSide}, ${MASKED_VALUE}, ${value.position}`;
+		const expression = hiddenSides.has(value.limitSide) ? MASKED_VALUE : value.expression;
+		return `${parts[0]}, ${value.limitSide}, ${expression}, ${value.position}`;
 	}
 	return null;
 }
@@ -610,11 +773,23 @@ function variationMasked(node: ReturnType<typeof findVariationsToFill>[number]['
 		const row = cell.row === 'domain' ? undefined : node.rows[cell.row];
 		if (cell.kind !== 'fleche' || row?.type !== 'variation') return true;
 		const filled = withImplicitEndpoints(row, node.domain);
-		return cell.key.split(',').every((point) => {
-			const value = filled.values.get(point);
-			return value === undefined || value.position === 'center';
-		});
+		const [from, to] = cell.key.split(',');
+		// La flèche repart du côté droit de son départ, arrive du côté gauche de son arrivée
+		return (
+			heightShown(filled.values.get(from), 'right') && heightShown(filled.values.get(to), 'left')
+		);
 	});
+}
+
+/**
+ * La valeur ne dit pas la hauteur d'une flèche qui la touche du côté `side` : absente ou
+ * au milieu ; pour une double barre, la limite de ce côté (s'il y en a une)
+ */
+function heightShown(value: VariationValue | undefined, side: 'left' | 'right'): boolean {
+	if (value === undefined) return true;
+	if (!value.marker) return value.position === 'center';
+	if (value.limits) return value.limits[side === 'left' ? 0 : 1].position === 'center';
+	return value.limitSide !== side || value.position === 'center';
 }
 
 /** `A=? ; B=?`, `?` : chaque cible de la ligne est masquée */
@@ -674,14 +849,18 @@ export function findUnmaskedAnswers(statement: string): string[] {
 	const keyMasked = (keys: string[]) => (block: FoundBlock) =>
 		valuesOf(block.body, keys).every(allMasked);
 	return [
-		...leaks('line', findLinesToPlace(statement), keyMasked(['placer', 'representer'])),
+		...leaks('line', findLinesToPlace(statement), keyMasked(['placer', 'representer', 'graduer'])),
 		...leaks(
 			'courbe',
 			findCourbesToPlace(statement),
 			(block) =>
 				valuesOf(block.body, ['placer']).every(allMasked) &&
 				valuesOf(block.body, ['tracer']).every((v) =>
-					isVectorValue(v) ? isMaskedVectorValue(v) || isCombinationVectorValue(v) : allMasked(v)
+					isCurveTraceValue(v)
+						? true
+						: isVectorValue(v)
+							? isMaskedVectorValue(v) || isCombinationVectorValue(v)
+							: allMasked(v)
 				)
 		),
 		...leaks('trig', findTrigCirclesToPlace(statement), keyMasked(['placer'])),
@@ -697,6 +876,26 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		),
 		// Texte à trous : l'énoncé d'instance n'a que des trous vides (`[]`), même avec sa réserve écrite
 		...leaks('trous', own(findTrousToPlace(statement)), (block) => !trousHasFilledHole(block.body)),
+		// Grille yohaku : la solution de l'auteur est la réponse, où qu'il soit
+		...leaks('yohaku', findYohakusARemplir(statement), yohakuMasked),
+		// Formule de tableur : chaque `attendu B2:` est la réponse d'une case, où qu'il soit
+		...leaks('tableur', findTableursARemplir(statement), (block) =>
+			block.body.every((line) => {
+				const m = ATTENDU_CELLULE_LINE.exec(line.trim());
+				return m === null || m[2].trim() === MASKED_VALUE;
+			})
+		),
+		// Échiquier : le tableau de l'auteur est la réponse, où qu'il soit
+		...leaks('echiquier', findEchiquiersAConstruire(statement), echiquierMasked),
+		// Motif à continuer : la dernière étape est la réponse
+		...leaks('motif', own(findMotifsAConstruire(statement)), motifMasked),
+		// Programme Python : jamais masqué, la solution de l'auteur juge dans le navigateur ; le
+		// bloc n'entre pas dans une évaluation (Q1), cette garde l'écarte s'il y arrivait
+		...leaks('python', findPythonsAEcrire(statement), () => false),
+		// Schéma à compléter : chaque nombre caché devient `??`
+		...leaks('schema-barres', findSchemasBarresACompleter(statement), (block) =>
+			block.body.every((line) => maskSchemaBarresLine(line) === null)
+		),
 		...leaks('collection', findBuildCollections(statement), keyMasked(['construire'])),
 		...leaks('monnaie', findBuildMonnaies(statement), keyMasked(['construire'])),
 		...leaks('partage', findPartagesToColorier(statement), keyMasked(['colorier'])),
@@ -710,9 +909,17 @@ export function findUnmaskedAnswers(statement: string): string[] {
 		// Angle à mesurer (lot 6) : `mesure AOB` ne dit rien que la figure ne montre ; une
 		// rotation ou un `angle=` restés dans sa figure, si
 		...leaks('figure-a-completer', findFiguresACompleter(lines), (block) => {
+			// Épure : la solution de l'auteur
+			if (valuesOf(block.body, ['gestes', 'tracer', 'nommer']).length > 0) return false;
 			const values = valuesOf(block.body, ['verifier']);
 			if (values.every(allMasked)) return true;
-			if (!values.every((v) => allMasked(v) || MEASURE_CHECK.test(v.trim()))) return false;
+			if (
+				!values.every(
+					(v) => allMasked(v) || MEASURE_CHECK.test(v.trim()) || isMaskedTriangleMeasures(v)
+				)
+			) {
+				return false;
+			}
 			const separator = block.body.findIndex((line) => FIGURE_SEPARATOR.test(line.trim()));
 			return block.body.slice(separator + 1).every((line) => !ANGLE_IN_FIGURE.test(line));
 		}),
@@ -741,14 +948,21 @@ export function maskGestureAnswers(statement: string): string {
 		);
 	const placer = keyLine(PLACER_LINE, maskLineTargets);
 	const representer = keyLine(REPRESENTER_LINE, maskRepresenter);
+	// Droite à graduer : le nombre de parts (le geste reste : − / +)
+	const graduer = keyLine(GRADUER_LINE, () => MASKED_VALUE);
 	maskBlocks(
 		findLinesToPlace(statement),
-		() => (line, rank) => placer(line, rank) ?? representer(line, rank)
+		() => (line, rank) => placer(line, rank) ?? representer(line, rank) ?? graduer(line, rank)
 	);
 	const courbePoints = keyLine(PLACER_LINE, maskCourbeTargets);
-	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés)
+	// Droite : l'équation entière ; vecteur : ses coordonnées seules (nom, origine gardés) ;
+	// courbe point par point : rien (l'expression est la tâche)
 	const courbeLine = keyLine(TRACER_LINE, (value) =>
-		isVectorValue(value) ? maskVectorValue(value) : MASKED_VALUE
+		isCurveTraceValue(value)
+			? value.trim()
+			: isVectorValue(value)
+				? maskVectorValue(value)
+				: MASKED_VALUE
 	);
 	maskBlocks(
 		findCourbesToPlace(statement),
@@ -761,6 +975,17 @@ export function maskGestureAnswers(statement: string): string {
 	// ne dit la réponse)
 	maskBlocks(findCalculsToProgram(statement), () => keyLine(ATTENDU_LINE, () => MASKED_VALUE));
 	maskBlocks(findHorlogesToPlace(statement), () => keyLine(PLACER_LINE, maskedPlacerValue));
+	maskBlocks(findYohakusARemplir(statement), maskYohaku);
+	// Formule de tableur : `attendu B2: ?` ; la grille reste (elle ne dit pas la formule)
+	maskBlocks(findTableursARemplir(statement), () =>
+		keyLine(ATTENDU_CELLULE_LINE, () => MASKED_VALUE)
+	);
+	maskBlocks(findSchemasBarresACompleter(statement), () => (line) => maskSchemaBarresLine(line));
+	maskBlocks(findEchiquiersAConstruire(statement), maskEchiquier);
+	maskBlocks(
+		findMotifsAConstruire(statement).filter((b) => !b.nested),
+		maskMotif
+	);
 	const build = keyLine(BUILD_LINE, () => MASKED_VALUE);
 	maskBlocks(findBuildCollections(statement), () => build);
 	maskBlocks(findBuildMonnaies(statement), maskMonnaie);

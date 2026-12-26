@@ -20,6 +20,50 @@ export const ASSOCIER_MAX_ITEMS = 8;
 export const ASSOCIER_MIN_LABELS = 3;
 export const ASSOCIER_MAX_LABELS = 10;
 
+/**
+ * Blocs admis dans un élément : ceux qui montrent une image (outil 27, David,
+ * 2026-11-30) ; pas les blocs de programme ni de jeu, pas les blocs à cases
+ */
+export const ASSOCIER_ITEM_BLOCKS = [
+	'figure',
+	'courbe',
+	'variation',
+	'line',
+	'barres',
+	'circulaire',
+	'histogramme',
+	'frequences-cumulees',
+	'nuage',
+	'boite-a-moustaches',
+	'effectifs',
+	'tableau-croise',
+	'loi',
+	'solide',
+	'cubes',
+	'patron',
+	'horloge',
+	'trig',
+	'probtree',
+	'partage',
+	'collection',
+	'monnaie',
+	'schema-barres'
+] as const;
+
+/** Blocs larges : 300 px à l'écran, 7 cm au PDF (les autres : 180 px, 4,5 cm) */
+export const ASSOCIER_WIDE_ITEM_BLOCKS: readonly string[] = [
+	'variation',
+	'line',
+	'probtree',
+	'schema-barres',
+	'effectifs',
+	'tableau-croise',
+	'loi'
+];
+
+/** Ouverture d'un bloc nommé dans un élément (ligne qui commence par ```nom) */
+const ITEM_BLOCK_OPEN_REGEX = /^`{3,}(\S+)\s*$/gm;
+
 // Functions
 
 /**
@@ -44,4 +88,16 @@ export function associerPlacedOf(value: string, count: number): number | null {
 	if (!/^\d{1,2}$/.test(value.trim())) return null;
 	const position = Number(value.trim());
 	return position < count ? position : null;
+}
+
+/** Les langages des blocs ouverts dans un élément, dans l'ordre */
+export function associerItemBlockLanguages(item: string): string[] {
+	return [...item.matchAll(ITEM_BLOCK_OPEN_REGEX)].map((match) => match[1]);
+}
+
+/** L'élément contient-il un bloc large (tableau de variation, droite graduée…) ? */
+export function associerItemIsWide(item: string): boolean {
+	return associerItemBlockLanguages(item).some((language) =>
+		ASSOCIER_WIDE_ITEM_BLOCKS.includes(language)
+	);
 }

@@ -1,0 +1,612 @@
+{
+	"id": "b2908d52-9b12-478e-a0d9-acebce7b013f",
+	"title": "Déterminer la médiane",
+	"description": "Déterminer la médiane d'une série de petit effectif donnée en données brutes, rangée ou non (3, 7, 8, 12, 15 → 8) ; effectif pair : toute valeur entre les deux valeurs centrales",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v2}}",
+							"message": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle.",
+							"label": "Valeur voisine (avant)"
+						},
+						{
+							"answer": "{{v4}}",
+							"message": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle.",
+							"label": "Valeur voisine (après)"
+						},
+						{
+							"answer": "3",
+							"message": "Tu as donné le rang de la médiane : on demande la valeur qui se trouve à ce rang.",
+							"label": "Le rang au lieu de la valeur"
+						}
+					]
+				}
+			],
+			"statement": "Voici les temps de trajet (en minutes) de cinq élèves pour venir au collège, rangés dans l'ordre croissant :\n\n$${{v1}} ; {{v2}} ; {{v3}} ; {{v4}} ; {{v5}}$$\n\nQuelle est la médiane de cette série ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "v1",
+					"expression": "3..10"
+				},
+				{
+					"name": "dv2",
+					"expression": "1..6"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:v1+dv2"
+				},
+				{
+					"name": "dv3",
+					"expression": "1..6"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:v2+dv3"
+				},
+				{
+					"name": "dv4",
+					"expression": "1..6"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:v3+dv4"
+				},
+				{
+					"name": "dv5",
+					"expression": "1..6"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:v4+dv5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Médiane.** On range les valeurs dans l'ordre croissant : la médiane partage la série en deux parties de même effectif.",
+					"Il y a $5$ valeurs : la médiane est la $3^\\text{e}$, avec deux valeurs avant et deux après.",
+					"$$\\text{médiane} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{v4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|{{v5}}|{{if:s==1|{{v1}}|{{v6}}}}}}",
+							"message": "Les valeurs ne sont pas rangées : il faut d'abord les mettre dans l'ordre croissant.",
+							"label": "Milieu de la liste non rangée"
+						},
+						{
+							"answer": "{{v3}}",
+							"message": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle.",
+							"label": "Valeur voisine (avant)"
+						},
+						{
+							"answer": "{{v5}}",
+							"message": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle.",
+							"label": "Valeur voisine (après)"
+						}
+					]
+				}
+			],
+			"statement": "Voici le nombre de livres lus cette année par sept élèves :\n\n$${{if:s==0|{{v3}} ; {{v6}} ; {{v1}} ; {{v5}} ; {{v7}} ; {{v2}} ; {{v4}}|{{if:s==1|{{v5}} ; {{v2}} ; {{v7}} ; {{v1}} ; {{v4}} ; {{v6}} ; {{v3}}|{{v7}} ; {{v4}} ; {{v2}} ; {{v6}} ; {{v1}} ; {{v3}} ; {{v5}}}}}}$$\n\nQuelle est la médiane de cette série ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "v1",
+					"expression": "0..4"
+				},
+				{
+					"name": "dv2",
+					"expression": "1..3"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:v1+dv2"
+				},
+				{
+					"name": "dv3",
+					"expression": "1..3"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:v2+dv3"
+				},
+				{
+					"name": "dv4",
+					"expression": "1..3"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:v3+dv4"
+				},
+				{
+					"name": "dv5",
+					"expression": "1..3"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:v4+dv5"
+				},
+				{
+					"name": "dv6",
+					"expression": "1..3"
+				},
+				{
+					"name": "v6",
+					"expression": "eval:v5+dv6"
+				},
+				{
+					"name": "dv7",
+					"expression": "1..3"
+				},
+				{
+					"name": "v7",
+					"expression": "eval:v6+dv7"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Médiane.** On range les valeurs dans l'ordre croissant : la médiane partage la série en deux parties de même effectif.",
+					"Série rangée : ${{v1}} \\leqslant {{v2}} \\leqslant {{v3}} \\leqslant {{v4}} \\leqslant {{v5}} \\leqslant {{v6}} \\leqslant {{v7}}$.",
+					"Il y a $7$ valeurs : la médiane est la $4^\\text{e}$, avec trois valeurs avant et trois après.",
+					"$$\\text{médiane} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"rulesSuffice": true,
+					"expectedAnswer": "{{eval:(v4+v5)/2;d}}",
+					"validationRules": [
+						{
+							"max": "{{v5}}",
+							"min": "{{v4}}",
+							"type": "range",
+							"inclusive": true
+						}
+					]
+				}
+			],
+			"statement": "Voici les tailles (en cm) de huit plants de tomates :\n\n$${{if:s==0|{{v6}} ; {{v3}} ; {{v8}} ; {{v1}} ; {{v7}} ; {{v4}} ; {{v2}} ; {{v5}}|{{if:s==1|{{v2}} ; {{v7}} ; {{v4}} ; {{v8}} ; {{v5}} ; {{v1}} ; {{v6}} ; {{v3}}|{{v8}} ; {{v5}} ; {{v1}} ; {{v6}} ; {{v3}} ; {{v7}} ; {{v4}} ; {{v2}}}}}}$$\n\nDonne une médiane de cette série.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "v1",
+					"expression": "20..30"
+				},
+				{
+					"name": "dv2",
+					"expression": "1..5"
+				},
+				{
+					"name": "v2",
+					"expression": "eval:v1+dv2"
+				},
+				{
+					"name": "dv3",
+					"expression": "1..5"
+				},
+				{
+					"name": "v3",
+					"expression": "eval:v2+dv3"
+				},
+				{
+					"name": "dv4",
+					"expression": "1..5"
+				},
+				{
+					"name": "v4",
+					"expression": "eval:v3+dv4"
+				},
+				{
+					"name": "dv5",
+					"expression": "1..5"
+				},
+				{
+					"name": "v5",
+					"expression": "eval:v4+dv5"
+				},
+				{
+					"name": "dv6",
+					"expression": "1..5"
+				},
+				{
+					"name": "v6",
+					"expression": "eval:v5+dv6"
+				},
+				{
+					"name": "dv7",
+					"expression": "1..5"
+				},
+				{
+					"name": "v7",
+					"expression": "eval:v6+dv7"
+				},
+				{
+					"name": "dv8",
+					"expression": "1..5"
+				},
+				{
+					"name": "v8",
+					"expression": "eval:v7+dv8"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Médiane.** On range les valeurs dans l'ordre croissant : la médiane partage la série en deux parties de même effectif.",
+					"Série rangée : ${{v1}} \\leqslant {{v2}} \\leqslant {{v3}} \\leqslant {{v4}} \\leqslant {{v5}} \\leqslant {{v6}} \\leqslant {{v7}} \\leqslant {{v8}}$.",
+					"Il y a $8$ valeurs : les deux valeurs centrales sont la $4^\\text{e}$ (${{v4}}$) et la $5^\\text{e}$ (${{v5}}$). Toute valeur comprise entre ${{v4}}$ et ${{v5}}$ partage la série en deux parties de $4$ valeurs : c'est une médiane.",
+					"Par exemple, $$\\text{médiane} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"v1": "3",
+				"v2": "7",
+				"v3": "8",
+				"v4": "12",
+				"v5": "15",
+				"dv2": "4",
+				"dv3": "1",
+				"dv4": "4",
+				"dv5": "3"
+			},
+			"description": "3, 7, 8, 12, 15 : 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"v1": "3",
+				"v2": "7",
+				"v3": "8",
+				"v4": "12",
+				"v5": "15",
+				"dv2": "4",
+				"dv3": "1",
+				"dv4": "4",
+				"dv5": "3"
+			},
+			"description": "Erreur : moyenne 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "1",
+				"v2": "2",
+				"v3": "4",
+				"v4": "5",
+				"v5": "8",
+				"v6": "9",
+				"v7": "11",
+				"dv2": "1",
+				"dv3": "2",
+				"dv4": "1",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "2"
+			},
+			"description": "Sept valeurs non rangées : 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "1",
+				"v2": "2",
+				"v3": "4",
+				"v4": "5",
+				"v5": "8",
+				"v6": "9",
+				"v7": "11",
+				"dv2": "1",
+				"dv3": "2",
+				"dv4": "1",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "2"
+			},
+			"description": "Erreur : valeur du milieu de la liste non rangée (8)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["27,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Huit valeurs : 27,5 (milieu des valeurs centrales)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Huit valeurs : 26 (valeur centrale, borne comprise)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["29"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Huit valeurs : 29 (valeur centrale, borne comprise)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Huit valeurs : 28 (entre les deux)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Erreur : 30, hors des valeurs centrales",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "0",
+				"v1": "21",
+				"v2": "23",
+				"v3": "24",
+				"v4": "26",
+				"v5": "29",
+				"v6": "30",
+				"v7": "34",
+				"v8": "35",
+				"dv2": "2",
+				"dv3": "1",
+				"dv4": "2",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "4",
+				"dv8": "1"
+			},
+			"description": "Erreur : 25, hors des valeurs centrales",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 valeur d'avant",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "3",
+				"dv2": "4",
+				"dv3": "1",
+				"dv4": "4",
+				"dv5": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 valeur d'après",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "3",
+				"dv2": "4",
+				"dv3": "1",
+				"dv4": "4",
+				"dv5": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 rang 3",
+			"variationIndex": 0,
+			"variables": {
+				"v1": "3",
+				"dv2": "4",
+				"dv3": "1",
+				"dv4": "4",
+				"dv5": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le rang de la médiane : on demande la valeur qui se trouve à ce rang."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 milieu de la liste non rangée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"v1": "1",
+				"dv2": "1",
+				"dv3": "2",
+				"dv4": "1",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs ne sont pas rangées : il faut d'abord les mettre dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 valeur d'avant",
+			"variationIndex": 1,
+			"variables": {
+				"s": "0",
+				"v1": "1",
+				"dv2": "1",
+				"dv3": "2",
+				"dv4": "1",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 valeur d'après",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"v1": "1",
+				"dv2": "1",
+				"dv3": "2",
+				"dv4": "1",
+				"dv5": "3",
+				"dv6": "1",
+				"dv7": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une valeur voisine : la médiane laisse autant de valeurs avant elle qu'après elle."
+			}
+		}
+	]
+}

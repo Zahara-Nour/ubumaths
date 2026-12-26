@@ -17,7 +17,8 @@ import type {
 	EquationRootRule,
 	EquivalenceRule,
 	PredicateRule,
-	CustomExpressionRule
+	CustomExpressionRule,
+	EnsembleRule
 } from './types';
 import { evaluateExpression, areEquivalent, type AnswerAssumptions } from '#lib/math/index.ts';
 import { numberToLatexSafe } from '#lib/mathAST/common/numeric.ts';
@@ -25,6 +26,7 @@ import { evalResultToNumber } from '#lib/mathAST/eval/index.ts';
 import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/index.ts';
 import { numbersAreClose } from '#lib/mathAST/common/constants.ts';
 import { isStudentFacingRuleDescription } from './rules-suffice';
+import { isAnswerInEnsemble, readEnsemble } from './ensemble-rule';
 
 // ============================================================================
 // TYPES
@@ -46,6 +48,11 @@ export interface EvaluationContext {
 	genericFunctions?: GenericFunctionConfig;
 	/** Sens de `AB` (longueur ou produit) de l'instance ; absent : produit, comme avant */
 	capitalPairs?: CapitalPairs;
+	/**
+	 * Valeur de chaque case de la question (`case1` = indice 0), pour une règle `custom`
+	 * qui lit les autres cases (outil 80) ; case vide ou illisible : `undefined`
+	 */
+	blankAnswers?: readonly (number | undefined)[];
 }
 
 /**
@@ -116,6 +123,9 @@ const RULE_MESSAGES = {
 	rootUnevaluable: "Impossible de vérifier ta réponse dans l'équation.",
 	notEquivalent: "Ta réponse n'est pas égale à la valeur attendue.",
 	customFailed: 'Ta réponse ne satisfait pas les critères demandés.',
+	// Neutre : les bornes de l'ensemble donneraient la réponse
+	notInEnsemble: 'Cette valeur ne convient pas.',
+	ensembleUnreadable: 'Impossible de vérifier ta réponse.',
 	customUnevaluable: 'Impossible de vérifier ta réponse.'
 } as const;
 
@@ -176,6 +186,8 @@ export function evaluateRule(rule: ValidationRule, context: EvaluationContext): 
 			return evaluatePredicateRule(rule, context);
 		case 'custom':
 			return evaluateCustomRule(rule, context);
+		case 'ensemble':
+			return evaluateEnsembleRule(rule, context);
 	}
 }
 
@@ -457,6 +469,31 @@ function evaluatePredicateRule(rule: PredicateRule, ctx: EvaluationContext): Eva
 }
 
 /**
+ * Règle `ensemble` (outil 90) : la réponse appartient à l'ensemble écrit par le
+ * modèle. Message neutre (jamais les bornes), ou la description de l'auteur.
+ */
+function evaluateEnsembleRule(rule: EnsembleRule, ctx: EvaluationContext): EvaluationResult {
+	const numericAnswer = ctx.numericAnswer ?? parseFloat(ctx.answer);
+	if (!Number.isFinite(numericAnswer)) {
+		return { valid: false, reason: RULE_MESSAGES.notANumber };
+	}
+	const read = readEnsemble(rule.ensemble, ctx.variables);
+	if (!read.ok) {
+		return { valid: false, reason: RULE_MESSAGES.ensembleUnreadable, debug: { error: read.error } };
+	}
+	const inside = isAnswerInEnsemble(ctx.answer, numericAnswer, read.domain);
+	if (inside === undefined) return { valid: false, reason: RULE_MESSAGES.notANumber };
+	return {
+		valid: inside,
+		reason: inside
+			? undefined
+			: isStudentFacingRuleDescription(rule.description)
+				? rule.description
+				: RULE_MESSAGES.notInEnsemble
+	};
+}
+
+/**
  * Evaluate custom expression rule (legacy fallback)
  *
  * Supports common patterns:
@@ -477,6 +514,7 @@ function evaluateCustomRule(rule: CustomExpressionRule, ctx: EvaluationContext):
 	}
 
 	try {
+		expression = substituteBlankAnswers(expression, ctx.blankAnswers);
 		const result = evaluateCustomExpression(expression);
 		return {
 			valid: result,
@@ -564,6 +602,25 @@ function resolveVariablesInExpression(
 	}
 
 	return resolved;
+}
+
+/** `case1`, `case2`… d'une règle `custom` : la réponse de la case de ce numéro */
+const BLANK_ANSWER_REFERENCE = /\bcase(\d+)\b/g;
+
+/**
+ * Remplace `caseN` par la valeur de la case N (outil 80). Lève une erreur (règle non
+ * évaluable, case fausse) quand la case n'existe pas, est vide ou illisible.
+ */
+function substituteBlankAnswers(
+	expr: string,
+	blankAnswers: readonly (number | undefined)[] | undefined
+): string {
+	return expr.replace(BLANK_ANSWER_REFERENCE, (reference, digits: string) => {
+		const value = blankAnswers?.[Number(digits) - 1];
+		if (value === undefined) throw new Error(`${reference} : case absente, vide ou illisible`);
+		const written = numberToLatexSafe(value);
+		return value < 0 ? `(${written})` : written;
+	});
 }
 
 /**

@@ -42,6 +42,8 @@ export const mathouNewsSchema = z.object({
 });
 
 export const mathouxSummarySchema = z.object({
+	/** Élève de la session qui a calculé : l'onglet ne garde l'annonce que pour lui. */
+	studentId: z.string().min(1).max(100).optional(),
 	born: z.number().int().min(0),
 	napping: z.number().int().min(0),
 	toDiscover: z.number().int().min(0),

@@ -63,7 +63,6 @@ const RELATIONS_FERMEES = [
 	'daily_summaries',
 	'evaluation_task_perimeter',
 	'evaluation_tasks',
-	'exercise_curriculum_points',
 	'exercise_favorites',
 	'exercise_templates',
 	'game_2048_scores',
@@ -75,7 +74,6 @@ const RELATIONS_FERMEES = [
 	'google_classroom_materials',
 	'google_classroom_topics',
 	'google_integrations',
-	'journal_entry_activities',
 	'journal_entry_points',
 	'kanban_boards',
 	'kanban_card_assignees',
@@ -94,8 +92,6 @@ const RELATIONS_FERMEES = [
 	'math_competence_subdimensions',
 	'math_competences',
 	'mathemo_scores',
-	'message_template_versions',
-	'message_templates',
 	'migration_images',
 	'minesweeper_multiplayer_game_state',
 	'minesweeper_multiplayer_matches',
@@ -129,12 +125,9 @@ const RELATIONS_FERMEES = [
 	'student_observable_state',
 	'student_point_state',
 	'student_warnings',
-	'template_audit_log',
-	'template_usage_stats',
 	'terms_acceptances',
 	'tutor_conversations',
 	'tutor_messages',
-	'user_favorite_templates',
 	'user_preferences',
 	'user_whiteboard_template_favorites',
 	'vip_card_config',
@@ -180,7 +173,6 @@ const RELATIONS_FERMEES = [
 const FONCTIONS_REVOQUEES = [
 	'public.add_student_to_class_chat()',
 	'public.audit_trigger_func()',
-	'public.auto_log_template_changes()',
 	'public.award_gidouilles_on_victory()',
 	'public.calculate_3bv(jsonb)',
 	'public.calculate_elo_change(integer,integer)',
@@ -204,8 +196,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.enforce_kanban_tags_per_board_cap()',
 	'public.enforce_single_teacher()',
 	'public.ensure_single_active_deck()',
-	'public.exercise_has_multiple_variations(uuid)',
-	'public.exercise_variation_count(uuid)',
 	'public.exercises_search_vector(text,text,text,text[])',
 	'public.extract_plain_text_from_tiptap(jsonb)',
 	'public.friendships_freeze_parties()',
@@ -226,7 +216,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.increment_stats_change_counter()',
 	'public.increment_template_instantiation_count()',
 	'public.increment_tutor_message_count()',
-	'public.is_exercise_parameterized(uuid)',
 	'public.is_valid_grade_array(text[])',
 	'public.log_achievements_to_events()',
 	'public.log_bonus_history_to_events()',
@@ -246,7 +235,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.purge_pending_student_on_activation()',
 	'public.rag_hybrid_search(text,vector,text[],text[],integer,double precision,double precision)',
 	'public.rate_limit_submissions()',
-	'public.save_template_version()',
 	'public.set_checklist_completed_at_insert()',
 	'public.set_checklist_completed_at()',
 	'public.set_class_member_left_at()',
@@ -278,7 +266,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.update_google_integrations_updated_at()',
 	'public.update_message_drafts_updated_at()',
 	'public.update_message_search_index()',
-	'public.update_message_template_updated_at()',
 	'public.update_parental_consents_updated_at()',
 	'public.update_parody_evaluations_updated_at()',
 	'public.update_pem_updated_at()',
@@ -326,7 +313,9 @@ const TABLES_LUES_PAR_ANON = [
 	// copie des BO, documents publics — lecture anonyme voulue.
 	'curriculum_points',
 	'curriculum_point_automatismes',
-	'grade_predecessors'
+	'grade_predecessors',
+	// Niveau calculé (ADR 0058, 2026-12-21) : points et niveau des exercices lisibles
+	'exercise_curriculum_points'
 ] as const;
 
 /** Échantillon : authenticated et service_role doivent garder ces droits. */
@@ -374,11 +363,21 @@ describe('(a) anon n’a plus aucun droit sur les objets fermés', () => {
 	// → 132 relations, 133 fonctions.
 	// 2026-11-03 (M11, ecarts-a-trier) : `class_google_classroom_links` supprimée
 	// → 131 relations, 133 fonctions.
-	it('l’inventaire compte 131 relations et 133 fonctions', () => {
-		expect(RELATIONS_FERMEES).toHaveLength(131);
-		expect(new Set(RELATIONS_FERMEES).size).toBe(131);
-		expect(FONCTIONS_REVOQUEES).toHaveLength(133);
-		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(133);
+	// 2026-11-26 (versions-exercices, PR 4) : `exercise_has_multiple_variations(uuid)` et
+	// `exercise_variation_count(uuid)` supprimées → 131 relations, 131 fonctions.
+	// 2026-11-26 (M60, modèles de message supprimés) : `message_templates`,
+	// `message_template_versions`, `template_audit_log`, `template_usage_stats`,
+	// `user_favorite_templates` et leurs 3 fonctions de trigger supprimées
+	// → 126 relations, 128 fonctions.
+	// 2026-12-09 (cahier-de-texte) : `journal_entry_activities` supprimée → 125 relations, 128 fonctions.
+	// 2026-12-21 (annales-bac, PR 4, ADR 0058) : `exercise_curriculum_points` rouverte en lecture à
+	// anon (points des exercices publics, question d'accès validée par David) → 124 relations.
+	// 2026-12-25 (écart L247) : `is_exercise_parameterized` supprimée → 127 fonctions.
+	it('l’inventaire compte 124 relations et 127 fonctions', () => {
+		expect(RELATIONS_FERMEES).toHaveLength(124);
+		expect(new Set(RELATIONS_FERMEES).size).toBe(124);
+		expect(FONCTIONS_REVOQUEES).toHaveLength(127);
+		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(127);
 	});
 
 	it.each(RELATIONS_FERMEES)('table/vue %s : aucun droit pour anon', async (rel) => {
@@ -459,6 +458,11 @@ describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 		expect(error).toBeNull();
 	});
 
+	it('anon lit la vue exercise_levels sans erreur', async () => {
+		const { error } = await anonClient().from('exercise_levels').select('*').limit(1);
+		expect(error).toBeNull();
+	});
+
 	it('get_consent_info : exécutable et appelable par anon', async () => {
 		expect(
 			await scalar(`select has_function_privilege('anon', $1, 'EXECUTE') as ok`, [
@@ -496,13 +500,13 @@ describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 		expect(error).toBeNull();
 	});
 
-	it('get_exercise_by_share_token : exécutable et appelable par anon', async () => {
+	it('get_shared_exercise : exécutable et appelable par anon', async () => {
 		expect(
 			await scalar(`select has_function_privilege('anon', $1, 'EXECUTE') as ok`, [
-				'public.get_exercise_by_share_token(text)'
+				'public.get_shared_exercise(text)'
 			])
 		).toBe(true);
-		const { error } = await anonClient().rpc('get_exercise_by_share_token', {
+		const { error } = await anonClient().rpc('get_shared_exercise', {
 			p_token: 'jeton-inexistant'
 		});
 		expect(error).toBeNull();

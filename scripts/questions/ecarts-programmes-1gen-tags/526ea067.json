@@ -1,0 +1,177 @@
+{
+	"id": "526ea067-42c0-4eae-82a6-678a503374ca",
+	"title": "Cours : définition de la probabilité conditionnelle",
+	"description": "Question de cours : formule de P_A(B), condition P(A) ≠ 0, lecture de la notation",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Dans $P_A(B)$, l'évènement écrit en indice est celui que l'on sait réalisé. On divise par la probabilité de cet évènement.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. La probabilité de $B$ sachant $A$ est :\n\n```choix\n- $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$\n- $P_A(B)=\\dfrac{P(A\\cap B)}{P(B)}$\n- $P_A(B)=P(A)\\times P(B)$\n- $P_A(B)=\\dfrac{P(A)}{P(A\\cap B)}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On se place parmi les issues de $A$ : on divise la probabilité de $A\\cap B$ par celle de $A$, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$."
+				]
+			}
+		},
+		{
+			"hint": "Regarde le dénominateur de la formule qui définit $P_A(B)$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La probabilité conditionnelle $P_A(B)$ n'est définie que si :\n\n```choix\n- $P(A)\\neq0$\n- $P(B)\\neq0$\n- $A$ et $B$ sont indépendants\n- $P(A\\cap B)\\neq0$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dans $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on divise par $P(A)$ : il faut $P(A)\\neq0$."
+				]
+			}
+		},
+		{
+			"hint": "Lis la notation à voix haute : « probabilité de … sachant … ».",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans la notation $P_A(B)$, l'évènement que l'on sait réalisé est :\n\n```choix\n- $A$\n- $B$\n- $A\\cap B$\n- $\\overline{A}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$P_A(B)$ se lit « probabilité de $B$ sachant $A$ » : $A$ est réalisé, on cherche la probabilité de $B$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "quotient par P(A)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : quotient par P(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : produit",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : quotient à l'envers",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "P(A) non nulle",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : P(B) non nulle",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : indépendance",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : intersection",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "A",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : B",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : intersection",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : contraire",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["1_GEN"],
+		"pointsAjoutes": ["1GEN-065"]
+	}
+}

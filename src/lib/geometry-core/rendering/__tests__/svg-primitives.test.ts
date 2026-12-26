@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
-import { pointToSVG, segmentToSVG, lineToSVG, rayToSVG, circleToSVG } from '../svg-primitives';
+import {
+	pointToSVG,
+	segmentToSVG,
+	lineToSVG,
+	rayToSVG,
+	circleToSVG,
+	implicitCurveToSVG
+} from '../svg-primitives';
+import { runDsl } from '../../dsl/index';
 import { Figure } from '../../graph/figure';
 import { createTransformer } from '../../viewport/viewport';
 import { exact } from '../../types/geo-value';
@@ -202,5 +210,22 @@ describe('circleToSVG', () => {
 		const c = new Figure();
 		const a = c.createFreePoint(point(0, 0));
 		expect(circleToSVG(a, c, transformer)).toBeNull();
+	});
+});
+
+// =============================================================================
+// implicitCurveToSVG — V259 : le nom se pose sur la courbe
+// =============================================================================
+
+describe('implicitCurveToSVG', () => {
+	it('pose le nom sur la courbe, pas au centre de la toile', () => {
+		// Cercle de centre (5, 5) et de rayon 2 : le centre de la toile (0, 0) en est loin.
+		const { figure } = runDsl('c = courbe("(x - 5)^2 + (y - 5)^2 = 4")');
+		const curve = figure.getAllElements().find((e) => e.type === 'implicitCurve');
+		if (!curve) throw new Error('courbe implicite absente');
+		const svg = implicitCurveToSVG(curve.id, figure, transformer, { width: 800, height: 600 });
+		if (!svg) throw new Error('aucun tracé');
+		const m = transformer.svgToMath(svg.labelPos.x, svg.labelPos.y);
+		expect(Math.hypot(m.x - 5, m.y - 5)).toBeCloseTo(2, 0);
 	});
 });

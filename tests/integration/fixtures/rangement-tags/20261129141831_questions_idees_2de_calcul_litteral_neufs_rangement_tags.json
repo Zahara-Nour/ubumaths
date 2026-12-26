@@ -1,0 +1,79 @@
+{
+	"migration": "supabase/migrations/20261129141831_questions_idees_2de_calcul_litteral_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a1f649aa-265e-4dfa-8cc4-f88b978c4140",
+			"title": "Développer avec une identité remarquable : coefficients négatifs ou fractions",
+			"fichier": "n1-developper-identites-coefficients-negatifs-fractions.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+			"title": "Développer et réduire une somme de produits et de carrés",
+			"fichier": "n2-developper-reduire-somme-carres-produits.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "f3665dda-3b8e-498f-a46d-2c2e60b97450",
+			"title": "Écrire une expression en un seul quotient",
+			"fichier": "n3-ecrire-en-un-seul-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "3c235b93-5ef5-43fd-aedb-01dd6445bc6d",
+			"title": "Calculer une expression pour une valeur donnée",
+			"fichier": "n4-calculer-expression-valeur-donnee.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": null,
+			"points": ["2-262"]
+		},
+		{
+			"id": "7560468d-36cf-44bc-83b0-925ef8153a26",
+			"title": "Ces nombres sont-ils solutions ?",
+			"fichier": "n5-ces-nombres-sont-ils-solutions.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "206a24c4-d39e-4257-9569-b3423527178b",
+			"title": "Trouver l'erreur dans une résolution",
+			"fichier": "n6-trouver-l-erreur-dans-une-resolution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "2a98fb0b-f1c1-4d5f-923d-90a59e953924",
+			"title": "Position relative de deux droites",
+			"fichier": "n7-position-relative-de-deux-droites.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
+			"title": "Résoudre un problème par une équation",
+			"fichier": "n8-resoudre-un-probleme-par-une-equation.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -268,5 +268,8 @@
 				"status": "incorrect"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

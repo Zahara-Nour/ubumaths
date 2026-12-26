@@ -10,18 +10,16 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { syncEngine, expressionOf } from '../engine';
+import { calculationContextOf, expressionOf } from '../engine';
 
-describe('report des objets vers le moteur', () => {
+describe('le contexte de calcul donne les objets au moteur', () => {
 	it('rend une fonction du panneau évaluable au clavier', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
 
-		syncEngine(atelier, engine);
-
 		// LE point du lot : l'élève ne redéclare rien pour évaluer ce qu'il a nommé
-		expect(engine.execute('f(2)').output).toBe('-1');
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('-1');
 	});
 
 	it('rend une valeur du panneau utilisable dans un calcul', () => {
@@ -29,35 +27,31 @@ describe('report des objets vers le moteur', () => {
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'a', definition: '3' });
 
-		syncEngine(atelier, engine);
-
-		expect(engine.execute('a + 1').output).toBe('4');
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).toBe('4');
 	});
 
 	it('suit la définition quand elle change', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' });
-		syncEngine(atelier, engine);
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('4');
 
 		atelier.update('f', 'x^3');
-		syncEngine(atelier, engine);
 
-		expect(engine.execute('f(2)').output).toBe('8');
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('8');
 	});
 
 	it('oublie un objet supprimé', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'a', definition: '3' });
-		syncEngine(atelier, engine);
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).toBe('4');
 
 		atelier.remove('a');
-		syncEngine(atelier, engine);
 
 		// `a` ne doit plus valoir 3 : un nom supprimé qui continue de répondre est
 		// pire qu'une erreur, l'élève croit avoir effacé
-		expect(engine.execute('a + 1').output).not.toBe('4');
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).not.toBe('4');
 	});
 
 	// Un objet qui ne peut rien produire ne doit pas entrer dans le moteur : le
@@ -70,45 +64,38 @@ describe('report des objets vers le moteur', () => {
 	// c'est que le moteur ne connaisse pas le nom du tout.
 	it('ne pousse pas un objet en erreur', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^^2' });
 
-		syncEngine(atelier, engine);
-
-		expect(engine.getFunctions().map((f) => f.name)).not.toContain('f');
+		expect(Object.keys(calculationContextOf(atelier.memory).functions)).not.toContain('f');
 	});
 
 	it('ne pousse pas un objet en attente d’un nom inconnu', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'a*x' });
 		expect(atelier.get('f')?.status).toBe('pending');
 
-		syncEngine(atelier, engine);
-
-		expect(engine.getFunctions().map((f) => f.name)).not.toContain('f');
+		expect(Object.keys(calculationContextOf(atelier.memory).functions)).not.toContain('f');
 	});
 
 	it('ne pousse pas une valeur en attente', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'b', definition: 'c + 1' });
 
-		syncEngine(atelier, engine);
-
-		expect([...engine.getState().bindings.keys()]).not.toContain('b');
+		expect([...calculationContextOf(atelier.memory).values.keys()]).not.toContain('b');
 	});
 
-	// Même raison qu'au lot 2 : l'effet qui appellera cette fonction la rejoue
-	it('est idempotente', () => {
+	// Refabriqué seulement quand la mémoire change : chaque ligne le demande
+	it('rend le même contexte tant que rien ne change, un autre ensuite', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' });
 
-		syncEngine(atelier, engine);
-		syncEngine(atelier, engine);
+		const first = calculationContextOf(atelier.memory);
+		expect(calculationContextOf(atelier.memory)).toBe(first);
+		expect(engine.execute('f(3)', first).output).toBe('9');
 
-		expect(engine.execute('f(3)').output).toBe('9');
+		atelier.create({ kind: 'value', name: 'a', definition: '2' });
+		expect(calculationContextOf(atelier.memory)).not.toBe(first);
 	});
 });
 
@@ -125,7 +112,7 @@ describe('substitution avant d’appeler une commande', () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
 
-		const result = expressionOf(atelier, 'f');
+		const result = expressionOf(atelier.memory, 'f');
 
 		expect(result.ok).toBe(true);
 		expect(result.ok && result.expression).toBe('x^2-3x+1');
@@ -136,7 +123,7 @@ describe('substitution avant d’appeler une commande', () => {
 		atelier.create({ kind: 'function', name: 'g', definition: 'x^2' });
 		atelier.create({ kind: 'function', name: 'f', definition: 'g(x) + 1' });
 
-		const result = expressionOf(atelier, 'f');
+		const result = expressionOf(atelier.memory, 'f');
 
 		// Sans la récursion, `g(x)` repart au défaut du §6 bis un étage plus bas
 		expect(result.ok).toBe(true);
@@ -148,7 +135,7 @@ describe('substitution avant d’appeler une commande', () => {
 		atelier.create({ kind: 'value', name: 'a', definition: '3' });
 		atelier.create({ kind: 'function', name: 'f', definition: 'a*x' });
 
-		const result = expressionOf(atelier, 'f');
+		const result = expressionOf(atelier.memory, 'f');
 
 		expect(result.ok).toBe(true);
 		expect(result.ok && result.expression).not.toMatch(/\ba\b/);
@@ -158,7 +145,7 @@ describe('substitution avant d’appeler une commande', () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition: 'g(x) + 1' });
 
-		const result = expressionOf(atelier, 'f');
+		const result = expressionOf(atelier.memory, 'f');
 
 		expect(result.ok).toBe(false);
 		// Le message est celui du panneau, pas un second message qui divergerait
@@ -174,14 +161,14 @@ describe('substitution avant d’appeler une commande', () => {
 		atelier.create({ kind: 'function', name: 'f', definition: 'zzz(x) + 1' });
 
 		expect(atelier.get('f')?.status).toBe('error');
-		expect(expressionOf(atelier, 'f').ok).toBe(false);
+		expect(expressionOf(atelier.memory, 'f').ok).toBe(false);
 	});
 
 	it('refuse un objet en erreur', () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^^2' });
 
-		expect(expressionOf(atelier, 'f').ok).toBe(false);
+		expect(expressionOf(atelier.memory, 'f').ok).toBe(false);
 	});
 
 	it('nomme une définition circulaire sans boucler', () => {
@@ -190,7 +177,7 @@ describe('substitution avant d’appeler une commande', () => {
 		atelier.create({ kind: 'function', name: 'g', definition: 'f(x) + 1' });
 		atelier.update('f', 'g(x) - 1');
 
-		const result = expressionOf(atelier, 'f');
+		const result = expressionOf(atelier.memory, 'f');
 
 		expect(result.ok).toBe(false);
 	});
@@ -198,30 +185,29 @@ describe('substitution avant d’appeler une commande', () => {
 	it('refuse un nom que l’atelier ne connaît pas', () => {
 		const atelier = new Atelier();
 
-		expect(expressionOf(atelier, 'f').ok).toBe(false);
+		expect(expressionOf(atelier.memory, 'f').ok).toBe(false);
 	});
 });
 
 /**
- * La preuve que la substitution sert à quelque chose : le même appel, avec le
- * nom puis avec l'expression, sur le moteur réel.
+ * Le même appel, avec le nom puis avec l'expression, sur le moteur réel : le
+ * registre déplie lui-même une fonction de la session.
  */
-describe('ce que la substitution répare, sur le moteur réel', () => {
-	it('donne un tableau de variations qui parle de la fonction', () => {
+describe('le nom et la formule, sur le moteur réel', () => {
+	it('donnent le même tableau de variations', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
-		syncEngine(atelier, engine);
-
-		const cite = engine.execute('.variations f(x)').output;
-		const result = expressionOf(atelier, 'f');
+		const cite = engine.execute('.variations f(x)', calculationContextOf(atelier.memory)).output;
+		const result = expressionOf(atelier.memory, 'f');
 		const substitue = engine.execute(`.variations ${result.ok ? result.expression : ''}`).output;
 
-		// Citer le nom : le moteur ne sait pas dériver `f(x)`, donc ne résout pas
-		// f'(x) = 0. Il annonçait « Points critiques : aucun » — faux ; il dit
-		// désormais qu'il n'a pas pu conclure. Dans les deux cas, pas de 3/2.
-		expect(cite).toContain('non déterminés');
-		expect(cite).not.toContain('3/2');
+		// Citer le nom : le moteur ne savait pas dériver `f(x)` et disait « Points
+		// critiques : non déterminés ». Depuis que le registre lit lui-même les
+		// fonctions de la session (registre-reference, 2026-11-30), il répond
+		// comme sur la formule
+		expect(cite).toContain('3/2');
+		expect(cite).not.toContain('non déterminés');
 		// Substituer : le point critique apparaît
 		expect(substitue).toContain('3/2');
 	});

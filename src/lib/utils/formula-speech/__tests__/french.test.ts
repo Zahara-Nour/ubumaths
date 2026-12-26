@@ -106,6 +106,10 @@ const cas: [latex: string, lecture: string][] = [
 	['\\text{si } x\\geq 0', 'si x supérieur ou égal à 0'],
 	['12\\,\\mathrm{cm}^2', '12 cm au carré'],
 	['\\textcolor{red}{x}+1', 'x plus 1'],
+	// Décor (V279) : la solution encadrée se lit par son contenu, sans marqueur ni cale
+	['= \\class{cadre-mesure}{\\hspace{6px}-2\\hspace{6px}}', 'égale moins 2'],
+	['\\htmlStyle{color:red}{x}+1', 'x plus 1'],
+	['\\cssId{a}{x}\\mkern3mu\\kern2pt+1', 'x plus 1'],
 	['\\placeholder[a]{}', 'case à compléter'],
 	['\\begin{aligned}a&=b\\\\&=c\\end{aligned}', 'a égale b, puis, égale c'],
 	['\\text{<b>}x', 'b x'],

@@ -64,7 +64,7 @@ afterEach(() => {
 
 /**
  * La figure de l'élève : celle qui porte la case de la mesure (la réponse
- * attendue, `expected-result`, recopie la figure, rapporteur posé compris)
+ * attendue, `simple-correction`, recopie la figure, rapporteur posé compris)
  */
 function own(container: HTMLElement): HTMLElement {
 	const input = container.querySelector('[data-testid="mesure-angle"]');

@@ -60,6 +60,8 @@ function apiRows(language: ContentLocale, translations: unknown) {
 			exercises: [
 				{
 					id: '00000000-0000-4000-8000-000000000005',
+					line_id: '00000000-0000-4000-8000-000000000005',
+					worksheet_version_id: '00000000-0000-4000-8000-0000000000aa',
 					worksheet_id: WORKSHEET_ID,
 					exercise_id: EXERCISE_ID,
 					section_id: null,

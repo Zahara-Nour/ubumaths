@@ -1,0 +1,271 @@
+{
+	"id": "f656b992-36d1-4440-ba77-dc6aade06548",
+	"title": "Carré de côté donné, avec le moins de traits possible",
+	"description": "Épure : construire un carré dont un côté est tracé, à la règle et au compas, avec quatre cercles de même rayon et une droite ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
+	"grades": ["5"],
+	"level": 9,
+	"delay": 420,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un carré de côté $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 4 sur A ; B\ngestes: 8\nnommer: P, Q, K, C, D\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: c3 = cercle(Q, passant=A)\ntracer: K = intersection(m, c3, 1)\ntracer: c4 = cercle(K, passant=Q)\ntracer: D = intersection(c1, c4, 1)\ntracer: C = intersection(c2, c4, 2)\ntracer: s1 = segment(B, C)\ntracer: s2 = segment(C, D)\ntracer: s3 = segment(D, A)\n---\nA = point({{eval:3.42+p/10;d}}, 3.07, etiquette=\"bas\")\nH = point({{eval:5.82+p/10;d}}, 3.07, visible=faux)\nB = rotation(H, angle={{f}}, centre=A, etiquette=\"bas\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "3..14"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La médiatrice.** On trace le cercle de centre $A$ qui passe par $B$, le cercle de centre $B$ qui passe par $A$, puis la droite $(PQ)$ qui joint leurs croisements : c’est la médiatrice de $[AB]$.",
+					"**Deux cercles de même rayon.** Le cercle de centre $Q$ qui passe par $A$ coupe la médiatrice en $K$, entre $P$ et $Q$. Le cercle de centre $K$ qui passe par $Q$ recoupe les deux premiers cercles en $D$ et $C$. On trace les côtés $[BC]$, $[CD]$ et $[DA]$.",
+					"**Pourquoi l’angle est droit.** Les quatre cercles ont pour rayon $AB$, donc $AQ = QK = KD = DA$ : $AQKD$ est un losange, et $(AD)$ est parallèle à $(QK)$, la médiatrice de $[AB]$. Donc $(AD)$ est perpendiculaire à $(AB)$. De même avec le losange $BQKC$ pour $(BC)$.",
+					"**Un carré.** $(AD)$ et $(BC)$ sont parallèles, du même côté de $(AB)$, et $AD = BC = AB$ : $ABCD$ est un parallélogramme, avec un angle droit et deux côtés consécutifs égaux. C’est un carré."
+				]
+			},
+			"hint": "Garde toujours le même écartement de compas, la longueur $AB$ : un quadrilatère dont les quatre côtés sont égaux est un losange, et ses côtés opposés sont parallèles."
+		},
+		{
+			"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un carré de côté $[AB]$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 4 sur A ; B\ngestes: 8\nnommer: P, Q, K, C, D\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: c3 = cercle(Q, passant=A)\ntracer: K = intersection(m, c3, 1)\ntracer: c4 = cercle(K, passant=Q)\ntracer: D = intersection(c1, c4, 1)\ntracer: C = intersection(c2, c4, 2)\ntracer: s1 = segment(B, C)\ntracer: s2 = segment(C, D)\ntracer: s3 = segment(D, A)\n---\nA = point({{eval:3.52+p/10;d}}, 2.83, etiquette=\"gauche\")\nH = point({{eval:5.92+p/10;d}}, 2.83, visible=faux)\nB = rotation(H, angle={{f}}, centre=A, etiquette=\"bas\")\ns = segment(A, B)\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "25..40"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La médiatrice.** On trace le cercle de centre $A$ qui passe par $B$, le cercle de centre $B$ qui passe par $A$, puis la droite $(PQ)$ qui joint leurs croisements : c’est la médiatrice de $[AB]$.",
+					"**Deux cercles de même rayon.** Le cercle de centre $Q$ qui passe par $A$ coupe la médiatrice en $K$, entre $P$ et $Q$. Le cercle de centre $K$ qui passe par $Q$ recoupe les deux premiers cercles en $D$ et $C$. On trace les côtés $[BC]$, $[CD]$ et $[DA]$.",
+					"**Pourquoi l’angle est droit.** Les quatre cercles ont pour rayon $AB$, donc $AQ = QK = KD = DA$ : $AQKD$ est un losange, et $(AD)$ est parallèle à $(QK)$, la médiatrice de $[AB]$. Donc $(AD)$ est perpendiculaire à $(AB)$. De même avec le losange $BQKC$ pour $(BC)$.",
+					"**Un carré.** $(AD)$ et $(BC)$ sont parallèles, du même côté de $(AB)$, et $AD = BC = AB$ : $ABCD$ est un parallélogramme, avec un angle droit et deux côtés consécutifs égaux. C’est un carré."
+				]
+			},
+			"hint": "Garde toujours le même écartement de compas, la longueur $AB$ : un quadrilatère dont les quatre côtés sont égaux est un losange, et ses côtés opposés sont parallèles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Presque horizontal : quatre cercles et la médiatrice",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|droite(4.68008307890872;5.31059302359328;5.33036893851961;1.20484969250327)|cercle(5.33036893851961;1.20484969250327;3.82;3.07)|cercle(4.95492622242306;3.5753017099316;5.33036893851961;1.20484969250327)|segment(6.19045201742833;3.44544271609655;5.81500930133178;5.81589473352488)|segment(5.81500930133178;5.81589473352488;3.44455728390345;5.44045201742833)|segment(3.44455728390345;5.44045201742833;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Presque horizontal : de l’autre côté de [AB]",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|droite(4.68008307890872;5.31059302359328;5.33036893851961;1.20484969250327)|cercle(4.68008307890872;5.31059302359328;3.82;3.07)|cercle(5.05552579500528;2.94014100616495;4.68008307890872;5.31059302359328)|segment(6.19045201742833;3.44544271609655;6.56589473352488;1.07499069866822)|segment(6.56589473352488;1.07499069866822;4.19544271609655;0.69954798257167)|segment(4.19544271609655;0.69954798257167;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Presque horizontal : perpendiculaire en A puis reports, plus long, juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(1.44954798257167;2.69455728390345;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;1.44954798257167;2.69455728390345)|droite(3.16971414038911;7.17574333109002;4.47028585961089;-1.03574333109002)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|cercle(3.44455728390345;5.44045201742833;3.82;3.07)|segment(6.19045201742833;3.44544271609655;5.81500930133178;5.81589473352488)|segment(5.81500930133178;5.81589473352488;3.44455728390345;5.44045201742833)|segment(3.44455728390345;5.44045201742833;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Presque horizontal : les côtés tracés en droites",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|droite(4.68008307890872;5.31059302359328;5.33036893851961;1.20484969250327)|cercle(5.33036893851961;1.20484969250327;3.82;3.07)|cercle(4.95492622242306;3.5753017099316;5.33036893851961;1.20484969250327)|droite(6.19045201742833;3.44544271609655;5.81500930133178;5.81589473352488)|droite(5.81500930133178;5.81589473352488;3.44455728390345;5.44045201742833)|droite(3.44455728390345;5.44045201742833;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Presque horizontal : un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|droite(4.68008307890872;5.31059302359328;5.33036893851961;1.20484969250327)|cercle(5.33036893851961;1.20484969250327;3.82;3.07)|cercle(4.95492622242306;3.5753017099316;5.33036893851961;1.20484969250327)|segment(6.19045201742833;3.44544271609655;5.81500930133178;5.81589473352488)|segment(5.81500930133178;5.81589473352488;3.44455728390345;5.44045201742833)"
+			]
+		},
+		{
+			"description": "Presque horizontal : carré bien placé, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(6.19045201742833;3.44544271609655;5.81500930133178;5.81589473352488)|segment(5.81500930133178;5.81589473352488;3.44455728390345;5.44045201742833)|segment(3.44455728390345;5.44045201742833;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Presque horizontal : un losange, sans angle droit",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(3.82;3.07;6.19045201742833;3.44544271609655)|cercle(6.19045201742833;3.44544271609655;3.82;3.07)|cercle(4.68008307890872;5.31059302359328;3.82;3.07)|segment(6.19045201742833;3.44544271609655;7.05053509633705;5.68603573968984)|segment(7.05053509633705;5.68603573968984;4.68008307890872;5.31059302359328)|segment(4.68008307890872;5.31059302359328;3.82;3.07)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"f": "9"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Oblique : quatre cercles et la médiatrice",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|droite(3.89439370501693;5.22671088341098;6.15841565805208;1.74042280062509)|cercle(6.15841565805208;1.74042280062509;4.02;2.83)|cercle(4.85128197401602;3.75323216369411;6.15841565805208;1.74042280062509)|segment(6.03280936306902;4.13713368403607;4.72567567903295;6.14994304710508)|segment(4.72567567903295;6.14994304710508;2.71286631596393;4.84280936306902)|segment(2.71286631596393;4.84280936306902;4.02;2.83)"
+			]
+		},
+		{
+			"description": "Oblique : de l’autre côté de [AB]",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|droite(3.89439370501693;5.22671088341098;6.15841565805208;1.74042280062509)|cercle(3.89439370501693;5.22671088341098;4.02;2.83)|cercle(5.201527389053;3.21390152034196;3.89439370501693;5.22671088341098)|segment(6.03280936306902;4.13713368403607;7.33994304710508;2.12432432096705)|segment(7.33994304710508;2.12432432096705;5.32713368403607;0.81719063693098)|segment(5.32713368403607;0.81719063693098;4.02;2.83)"
+			]
+		},
+		{
+			"description": "Oblique : perpendiculaire en A puis reports, plus long, juste quand même",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(2.00719063693098;1.52286631596394;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;2.00719063693098;1.52286631596394)|droite(1.75597804696485;6.31628808278589;6.28402195303515;-0.65628808278589)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|cercle(2.71286631596393;4.84280936306902;4.02;2.83)|segment(6.03280936306902;4.13713368403607;4.72567567903295;6.14994304710508)|segment(4.72567567903295;6.14994304710508;2.71286631596393;4.84280936306902)|segment(2.71286631596393;4.84280936306902;4.02;2.83)"
+			]
+		},
+		{
+			"description": "Oblique : les côtés tracés en droites",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|droite(3.89439370501693;5.22671088341098;6.15841565805208;1.74042280062509)|cercle(6.15841565805208;1.74042280062509;4.02;2.83)|cercle(4.85128197401602;3.75323216369411;6.15841565805208;1.74042280062509)|droite(6.03280936306902;4.13713368403607;4.72567567903295;6.14994304710508)|droite(4.72567567903295;6.14994304710508;2.71286631596393;4.84280936306902)|droite(2.71286631596393;4.84280936306902;4.02;2.83)"
+			]
+		},
+		{
+			"description": "Oblique : un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|droite(3.89439370501693;5.22671088341098;6.15841565805208;1.74042280062509)|cercle(6.15841565805208;1.74042280062509;4.02;2.83)|cercle(4.85128197401602;3.75323216369411;6.15841565805208;1.74042280062509)|segment(6.03280936306902;4.13713368403607;4.72567567903295;6.14994304710508)|segment(4.72567567903295;6.14994304710508;2.71286631596393;4.84280936306902)"
+			]
+		},
+		{
+			"description": "Oblique : carré bien placé, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(6.03280936306902;4.13713368403607;4.72567567903295;6.14994304710508)|segment(4.72567567903295;6.14994304710508;2.71286631596393;4.84280936306902)|segment(2.71286631596393;4.84280936306902;4.02;2.83)"
+			]
+		},
+		{
+			"description": "Oblique : un losange, sans angle droit",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"f": "33"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4.02;2.83;6.03280936306902;4.13713368403607)|cercle(6.03280936306902;4.13713368403607;4.02;2.83)|cercle(3.89439370501693;5.22671088341098;4.02;2.83)|segment(6.03280936306902;4.13713368403607;5.90720306808595;6.53384456744704)|segment(5.90720306808595;6.53384456744704;3.89439370501693;5.22671088341098)|segment(3.89439370501693;5.22671088341098;4.02;2.83)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	}
+}

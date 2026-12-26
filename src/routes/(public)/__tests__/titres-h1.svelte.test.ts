@@ -16,11 +16,13 @@ import ParentResetPassword from '../auth/reset-password/parent/+page.svelte';
 import PendingApproval from '../auth/pending-approval/+page.svelte';
 import Game2048 from '../games/2048/+page.svelte';
 import Mathemo from '../games/mathemo/+page.svelte';
+import CacheCache from '../games/cache-cache/+page.svelte';
 
-// La connexion lit `?error=` dans l'URL (`page` de `$app/state`)
+// La connexion lit `?error=` dans l'URL (`page` de `$app/state`) ; Cache-cache
+// lit `page.data.profile` (vide : un visiteur)
 vi.mock('$app/state', async (importOriginal) => ({
 	...(await importOriginal<typeof import('$app/state')>()),
-	page: { url: new URL('http://localhost/auth/login') }
+	page: { url: new URL('http://localhost/auth/login'), data: {} }
 }));
 
 const gameData = {
@@ -41,7 +43,8 @@ const PAGES: [string, RenderPage, RegExp][] = [
 	['connexion', async () => await render(Login, { props: { form: null } }), /Connexion/],
 	[
 		'inscription',
-		async () => await render(Register, { props: { form: null } }),
+		async () =>
+			await render(Register, { props: { data: { classLink: null }, form: null } as never }),
 		/Créer ton compte/
 	],
 	[
@@ -79,7 +82,8 @@ const PAGES: [string, RenderPage, RegExp][] = [
 				props: { data: { ...gameData, words: [{ term: 'carré', grade: '6' }] } } as never
 			}),
 		/Mathémo/
-	]
+	],
+	['Cache-cache', async () => await render(CacheCache), /Cache-cache/]
 ];
 
 describe('titre de niveau 1 des pages publiques', () => {

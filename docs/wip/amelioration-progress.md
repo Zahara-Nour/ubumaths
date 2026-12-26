@@ -2,14 +2,80 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-22, après #2982._
+_Mis à jour le 2026-12-20, premier relevé sur nos mesures._
 
-- **État** : mesures de performance chez nous, découpage en 3 PR (phase 0 validée, en fin de journal) ; PR 1 et PR 2 **en prod** depuis la 0.100.0 (2026-11-22) : des lignes arrivent dans `web_vital_samples` ; **PR 3 (le relevé) mergée (#2982)**, pas encore en prod : route `GET /api/web-vitals/releve` à jeton dédié, script et workflow réécrits ; docs `auth.md` et `serveur.md` à jour ; workflow `web-vitals.yml` encore désactivé ; worktree supprimé
-- **Prochaine action** (après les gestes de David ci-dessous) : `gh workflow enable web-vitals.yml` puis un premier relevé à la main (`gh workflow run web-vitals.yml`) et lire l'issue produite
-- **En attente de David** (écritures en prod) : créer le jeton (`openssl rand -hex 32`), le poser en variable `WEB_VITALS_RELEVE_TOKEN` de production sur Vercel et en secret du dépôt GitHub, puis `pnpm deploy:prod` ; ouvrir le site dans Safari et dans Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
+- **État** : PR 1, 2 et 3 en prod ; workflow `web-vitals.yml` réactivé le 2026-12-20, premier relevé #4362 (3 409 mesures, 28 j) : LCP p75 3,1 s, FCP 2,3 s, INP 104 ms, CLS 0,026, TTFB 274 ms ; #2094 (Speed Insights) fermée par le relevé
+- **`NAV`** (temps des changements de page) : #4366 mergée le 2026-12-20, migration appliquée en prod ; en prod au prochain `deploy:prod` (suite : journal `web-vitals-nav-progress.md`)
+- **Prochaine action** : choisir avec David les pages à traiter dans #4362 : `/cours/[token]` (262 mesures, FCP 3,1 s), `/automaths/test` (134, LCP 4,1 s), `/grand-prix/[id]` (LCP 6,0 s), `/dashboard` (LCP 4,8 s), fiche du prof `worksheets/[id]` (INP 852 ms), INP de `/auth/login` et `/auth/register` (~400-500 ms)
+- **En attente de David** : ouvrir le site dans Safari et Firefox pour voir si des lignes arrivent (la table n'enregistre pas le navigateur)
+- **Lié** : écart L213 (Web Vitals par `POST /api/errors/log`, ~5 appels à la base par envoi), lot `erreurs-charge`, autre session
 - **Tranché** : ne rien payer à Vercel ; table anonyme chez nous, lecture admin seul, 90 jours, Q1 à Q4 validées ; une ligne par visite et par indicateur, envoyée au premier passage en arrière-plan (David, 2026-11-21) ; le reste inchangé, cf. sections ci-dessous
 - **Pièges en cours** : pour lire la table en PR 3 : l'accueil est `/(public)`, pas `/` ; lire sans ordre d'arrivée ; TTFB et CLS suivent la définition de Google (pas celle du journal des erreurs) ; pas de CLS sous Safari ; le CLS est rattaché à la page affichée à l'envoi ; pages d'admin et `/dev` absentes ; page de moins de 10 mesures = « peu fiable » ; le serveur ne peut insérer que `route`, `metric`, `value`, `device_type` ; le projet Vercel s'appelle `chiphre` (`.vercel/project.json` garde l'ancien nom)
 - **Worktree / branche** : aucun (le reste se fait depuis `main`)
+
+## Temps des changements de page (`NAV`) : phase 0 (2026-12-20, validée)
+
+**Validé par David le 2026-12-20** (« je te suis », en réponse à « Valides-tu Q2 (b), Q3 1 s / 3 s et Q4 (a) ? ») : Q2 (b), **une seule mesure `NAV` par visite, tirée au hasard** parmi les changements de page de la visite (pas de parcours reconstituable, cf. registre : « ni identifiant de visite ») ; Q1 sans objet ; Q3 bon ≤ 1 s, mauvais > 3 s ; Q4 (a), fin = page montée avec ses données du serveur. Chantier : worktree `web-vitals-nav`, journal `docs/wip/web-vitals-nav-progress.md`.
+
+**Constat** (vérifié dans `web-vitals-mesures.ts` et `+layout.svelte`) : LCP, FCP et TTFB ne
+mesurent que la page d'arrivée d'une visite ; une page ouverte par un clic dans le site n'est
+jamais chronométrée. INP couvre les clics, mais une seule valeur (la pire) par visite ; le CLS
+est rattaché à la page affichée à l'envoi.
+
+**Proposition** : un indicateur à nous, `NAV`, dans la même table : le temps entre le début d'un
+changement de page interne (`beforeNavigate`) et l'affichage de la nouvelle page (`afterNavigate`
+puis le rendu suivant), rattaché à la page d'arrivée. Ce n'est pas un indicateur de Google.
+
+### Comportements
+
+- **Nominal** : un élève sur son tableau de bord clique « Mon travail » ; la page s'affiche
+  1,2 s plus tard → une mesure `NAV` = 1 200 ms sur la route de « Mon travail », envoyée avec
+  les autres au premier passage de l'onglet en arrière-plan.
+- **Préchargement au survol** (`data-sveltekit-preload-data="hover"`) : données déjà là, `NAV`
+  très court ; on le garde, c'est ce que vit l'élève.
+- **Limites** :
+  - navigation annulée (rechargement après une mise à jour du site, `cancel()`) : rien ;
+  - deux clics rapides : seule la dernière navigation compte, depuis son propre début ;
+  - seule l'adresse change, pas la page (`?onglet=…`, `#ancre`) : rien (même route et même
+    chemin) ; même route avec un autre identifiant (`/grand-prix/A` → `/grand-prix/B`) : compté ;
+  - onglet passé en arrière-plan pendant la navigation : écarté (comme le LCP) ;
+  - pages d'admin et `/dev` : non comptées ; plus de 10 minutes : écarté ;
+  - page qui affiche un squelette puis charge ses données elle-même (`onMount`) : `NAV` s'arrête
+    au squelette (cf. Q4).
+- **Erreur** : arrivée sur une page d'erreur (route inconnue) : rien ; envoi refusé ou perdu :
+  perdu, pas de nouvel essai (comme aujourd'hui).
+
+### Questions pour David
+
+- **Q1, combien de mesures par visite ?** Un élève qui fait 15 changements de page en 20 min.
+  (a) toutes, dans la limite de 20 par envoi ; (b) une par page, la première (s'il ouvre trois
+  fois « Mon travail », une seule mesure) ; (c) seulement la plus lente de la visite.
+  Recommandation : (b), qui ne surpondère pas l'élève qui fait des allers-retours.
+- **Q2, question d'accès : qui pourra lire quoi, qu'il ne pouvait pas lire avant ?** L'admin
+  seul, comme aujourd'hui. Mais les mesures d'une même visite partent ensemble : l'admin pourrait
+  reconstituer « une visite anonyme, entre 10 h et 11 h, est passée par le tableau de bord, puis
+  Mon travail, puis le Grand Prix ». Aujourd'hui, il ne voit au plus que la page d'arrivée et
+  celle du pire clic. Dans une petite classe, à l'heure près, ce parcours peut désigner un
+  élève. (a) on l'accepte (admin seul, 90 jours) ; (b) on ne garde qu'une mesure `NAV` par
+  visite, tirée au hasard (pas de parcours, mais moins de mesures) ; (c) chaque mesure part seule,
+  au moment de la navigation (pas de parcours dans un même envoi, mais beaucoup plus d'appels au
+  serveur, cf. écart L213).
+- **Q3, nos seuils**, puisque Google n'en donne pas : proposition « bon » ≤ 1 s, « mauvais »
+  \> 3 s (au-delà d'une seconde, l'élève sent qu'il attend). Exemple : 1,2 s = 🟠.
+- **Q4, quand la page est-elle « affichée » ?** (a) quand la nouvelle page est montée avec ses
+  données du serveur (simple, et fiable sur toutes les pages) ; (b) quand son contenu final est là,
+  données chargées après coup comprises (il faudrait qu'une page sur deux signale elle-même
+  « j'ai fini »). Recommandation : (a), avec la limite écrite dans le relevé.
+
+### Découpage proposé (une PR)
+
+Migration additive (`NAV` ajouté à `web_vital_samples_metric_check`, rollback en commentaire) ;
+`db:types` ; collecte (`web-vitals-mesures.ts`, `+layout.svelte`) ; réception (Zod, bornes) ;
+relevé (colonne `NAV`, seuils de Q3) ; doc `core-web-vitals.md` (y compris la limite
+« page d'arrivée seule » des indicateurs de Google). Tests d'abord : collecteur (nominal, limites
+ci-dessus), réception (`NAV` accepté, bornes), intégration (insertion refusée sans la migration).
+Agents : implémentation dans la session (Sonnet pour la revue), puis `code-reviewer` +
+`security-auditor` (Opus) : données d'élèves et API.
 
 ## N° 26 — mesurer un segment en posant la règle : phase 0 (2026-11-12, validée)
 

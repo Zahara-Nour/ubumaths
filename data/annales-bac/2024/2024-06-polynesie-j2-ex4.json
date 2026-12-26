@@ -1,0 +1,10 @@
+{
+	"title": "Un spectacle de drones lumineux",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-339", "TSPE-352", "TSPE-563", "TSPE-367", "TSPE-366", "TSPE-567", "TSPE-562"],
+	"tags": [],
+	"official": "24-MATJ2PO1",
+	"notes": ["3.a : « vecteur directeur de droite d » corrigé en « de la droite d »."]
+}

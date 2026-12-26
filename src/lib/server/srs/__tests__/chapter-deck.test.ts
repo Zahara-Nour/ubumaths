@@ -18,10 +18,12 @@ import {
 	CHAPTER_SESSION_NEW_LIMIT,
 	MAX_DECK_TEMPLATES,
 	loadChapterDecks,
+	loadDeckStats,
 	resolveDeckTemplateIds,
 	selectChapterSession,
 	type DeckTemplateRow
 } from '../chapter-deck';
+import { IN_CHUNK_SIZE } from '#lib/server/utils/chunked-in.ts';
 
 // Types
 type Call = { table: string; method: string; args: unknown[] };
@@ -48,19 +50,36 @@ function template(id: string, status: string = 'published'): DeckTemplateRow {
 	return { id, status };
 }
 
-/** Faux client : rend les lignes de chaque table et enregistre chaque appel. */
+/** Identifiant de modèle fictif n° `i`. */
+function uuid(i: number): string {
+	return `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`;
+}
+
+/**
+ * Faux client : rend les lignes de chaque table et enregistre chaque appel.
+ * Un `.in(colonne, liste)` filtre les lignes rendues, comme PostgREST : une
+ * lecture par lots rend chaque ligne une fois, pas une fois par lot.
+ */
 function fakeClient(tables: Record<string, unknown[]>, calls: Call[]) {
 	return {
 		from(table: string) {
 			const builder: Record<string, unknown> = {};
+			const inFilters: [string, unknown[]][] = [];
 			for (const method of ['select', 'eq', 'in', 'not', 'lte', 'order', 'is', 'or', 'limit']) {
 				builder[method] = (...args: unknown[]) => {
 					calls.push({ table, method, args });
+					if (method === 'in') inFilters.push([args[0] as string, args[1] as unknown[]]);
 					return builder;
 				};
 			}
-			builder.then = (resolve: (value: unknown) => unknown) =>
-				resolve({ data: tables[table] ?? [], error: null });
+			builder.then = (resolve: (value: unknown) => unknown) => {
+				const rows = (tables[table] ?? []).filter((row) =>
+					inFilters.every(([column, values]) =>
+						values.includes((row as Record<string, unknown>)[column])
+					)
+				);
+				return resolve({ data: rows, error: null });
+			};
 			return builder;
 		}
 	} as unknown as SupabaseClient<Database>;
@@ -222,6 +241,20 @@ describe('loadChapterDecks — filtre et plafond', () => {
 		question_templates: templates
 	});
 
+	/** Un chapitre dont les séries (10 modèles chacune) portent tous ces modèles publiés. */
+	function bigDecor(ids: string[]) {
+		const series = [];
+		for (let i = 0; i < ids.length; i += 10) {
+			series.push({ id: `s${i}`, items: ids.slice(i, i + 10).map((id) => item(id)) });
+		}
+		return {
+			class_chapters: [{ id: 'c1', title: 'Fonctions' }],
+			chapter_series: series.map((s) => ({ chapter_id: 'c1', series_id: s.id })),
+			series,
+			question_templates: ids.map((id) => template(id))
+		};
+	}
+
 	it('lit les modèles par leurs identifiants (in), sans filtre de catégorie', async () => {
 		const calls: Call[] = [];
 		await loadChapterDecks(fakeClient(decor([template(A1)], [item(A1), item(B1)]), calls), {
@@ -239,11 +272,44 @@ describe('loadChapterDecks — filtre et plafond', () => {
 	});
 
 	it('plafond atteint → erreur explicite, jamais une troncature silencieuse', async () => {
-		const many = Array.from({ length: MAX_DECK_TEMPLATES }, (_, i) =>
-			template(`00000000-0000-4000-8000-${String(i).padStart(12, '0')}`)
-		);
-		await expect(loadChapterDecks(fakeClient(decor(many), []), { now: NOW })).rejects.toThrow(
+		const ids = Array.from({ length: MAX_DECK_TEMPLATES }, (_, i) => uuid(i));
+		await expect(loadChapterDecks(fakeClient(bigDecor(ids), []), { now: NOW })).rejects.toThrow(
 			/plafond/
 		);
+	});
+
+	// V296 : 339 modèles en un seul .in() → « URI too long », page vide
+	it('V296 : beaucoup de modèles → lus par lots courts, aucun perdu ni doublé', async () => {
+		const ids = Array.from({ length: 339 }, (_, i) => uuid(i));
+		const calls: Call[] = [];
+		const decks = await loadChapterDecks(fakeClient(bigDecor(ids), calls), { now: NOW });
+
+		const inCalls = calls.filter((c) => c.table === 'question_templates' && c.method === 'in');
+		expect(inCalls.length).toBeGreaterThan(1);
+		for (const c of inCalls)
+			expect((c.args[1] as string[]).length).toBeLessThanOrEqual(IN_CHUNK_SIZE);
+		expect(decks[0].templateIds).toEqual(ids);
+	});
+});
+
+describe('loadDeckStats — fiches de mémoire de l’élève', () => {
+	// V296 : même .in() sur tous les modèles du paquet
+	it('V296 : beaucoup de modèles → lus par lots courts, aucune fiche perdue ni doublée', async () => {
+		const ids = Array.from({ length: 339 }, (_, i) => uuid(i));
+		const rows = ids.map((id) => ({ card_reference_id: id, next_review: PAST }));
+		const calls: Call[] = [];
+		const stats = await loadDeckStats(fakeClient({ srs_card_stats: rows }, calls), 'u1', ids);
+
+		const inCalls = calls.filter((c) => c.table === 'srs_card_stats' && c.method === 'in');
+		expect(inCalls.length).toBeGreaterThan(1);
+		for (const c of inCalls)
+			expect((c.args[1] as string[]).length).toBeLessThanOrEqual(IN_CHUNK_SIZE);
+		expect(stats.map((s) => s.card_reference_id)).toEqual(ids);
+	});
+
+	it('aucun modèle → aucune lecture', async () => {
+		const calls: Call[] = [];
+		expect(await loadDeckStats(fakeClient({}, calls), 'u1', [])).toEqual([]);
+		expect(calls).toEqual([]);
 	});
 });

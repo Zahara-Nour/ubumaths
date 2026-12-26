@@ -59,7 +59,7 @@ describe('garde-commandes — refusé, avec la raison', () => {
 	});
 
 	it('pnpm dev sans port fixe, sur le port de David, ou avec un « -- » qui perd le port', () => {
-		refuse('pnpm dev', /--port 5175 --strictPort/);
+		refuse('pnpm dev', /--port <port> --strictPort/);
 		refuse('pnpm dev -- --port 5175 --strictPort', /« -- »/);
 		refuse('pnpm dev --port 5173 --strictPort', /5173/);
 		refuse('pnpm dev --port 5175', /--strictPort/);

@@ -193,10 +193,12 @@ class SupabaseRealtimeManager {
 			return;
 		}
 
-		// Remove channel from Supabase
-		await this.supabase.removeChannel(channel);
+		// Retiré du registre AVANT l'attente : un createChannel du même nom pendant
+		// la fermeture (fenêtre de chat remontée aussitôt) crée un canal neuf au lieu
+		// de reprendre celui qui se ferme, et ce départ tardif ne l'efface pas.
 		this.channels.delete(channelName);
 		this.channelPrivacy.delete(channelName);
+		await this.supabase.removeChannel(channel);
 
 		logger.info(`Unsubscribed from channel "${channelName}"`);
 

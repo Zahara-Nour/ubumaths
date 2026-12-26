@@ -89,7 +89,11 @@ describe('la vitrine', () => {
 	});
 
 	it('les professeurs l’ont en 3ᵉ bouton d’appel', () => {
-		expect(TEACHER_VIEW.calls.map((c) => c.href)).toEqual(['/automaths', '/atelier', '/demo']);
+		expect(TEACHER_VIEW.calls.map((c) => c.href)).toEqual([
+			'/automaths/catalogue',
+			'/atelier',
+			'/demo'
+		]);
 	});
 });
 

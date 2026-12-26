@@ -81,7 +81,7 @@ function programmeClient(
 				return {
 					data: taggedPointIds.map((point_id) => ({ point_id, template_id: `t-${point_id}` }))
 				};
-			case 'srs_card_stats':
+			case 'rpc:my_point_badges':
 				return { data: [] };
 			case 'curriculum_point_automatismes':
 				return { data: automatismes };

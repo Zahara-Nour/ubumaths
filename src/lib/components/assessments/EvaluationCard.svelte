@@ -5,13 +5,16 @@
 	- evaluation : évaluation avec sa série
 	- variant : 'teacher' | 'student'
 	- assignmentData : tentatives de l'élève (vue élève)
-	- onEdit, onPublish, onAssign, onViewResults (prof) ; onStart, onViewResults (élève)
+	- onEdit, onPublish, onAssign, onViewResults, onArchive, onUnarchive (prof) ;
+	  onStart, onViewResults (élève). Archivé (D22) : le prof garde « Résultats » ;
+	  l'élève garde sa note, sans rien à commencer.
 -->
 
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import AddAssessmentToJournalDialog from '#lib/components/journal/AddAssessmentToJournalDialog.svelte';
 	import {
 		FileEdit,
 		Users,
@@ -22,7 +25,9 @@
 		AlertCircle,
 		Calendar,
 		Send,
-		Timer
+		Timer,
+		Archive,
+		ArchiveRestore
 	} from '@lucide/svelte';
 	import type { AssignmentWithDetails, EvaluationWithSeries } from '#lib/types/evaluation.ts';
 	import {
@@ -44,6 +49,8 @@
 		onAssign?: () => void;
 		onViewResults?: () => void;
 		onStart?: () => void;
+		onArchive?: () => void;
+		onUnarchive?: () => void;
 	}
 
 	let {
@@ -54,8 +61,15 @@
 		onPublish,
 		onAssign,
 		onViewResults,
-		onStart
+		onStart,
+		onArchive,
+		onUnarchive
 	}: Props = $props();
+
+	/** Vu par l'élève : contrôle archivé jamais composé (plus rien à commencer) */
+	let archivedUnanswered = $derived(
+		evaluation.status === 'archived' && assignmentData?.status === 'expired'
+	);
 
 	let questionsCount = $derived(countSeriesQuestions(evaluation.series.items));
 
@@ -66,8 +80,16 @@
 	);
 
 	let deadlineFormatted = $derived(formatDeadline(evaluation.deadline));
-	let statusColor = $derived(assignmentData ? getStatusColor(assignmentData.status) : '');
-	let statusLabel = $derived(assignmentData ? getStatusLabel(assignmentData.status) : '');
+	let statusColor = $derived(
+		archivedUnanswered
+			? getStatusColor('not_started')
+			: assignmentData
+				? getStatusColor(assignmentData.status)
+				: ''
+	);
+	let statusLabel = $derived(
+		archivedUnanswered ? 'Archivé' : assignmentData ? getStatusLabel(assignmentData.status) : ''
+	);
 
 	/** « Course aux nombres · 7 min » ou « Entraînement » */
 	let formText = $derived(
@@ -190,10 +212,32 @@
 						Assigner
 					</Button>
 				{/if}
+				<!-- Le travail de la classe passe par le cahier de texte (ADR 0053, mon-travail PR 6) -->
+				<AddAssessmentToJournalDialog assessmentId={evaluation.id} />
 				{#if onViewResults}
 					<Button variant="outline" size="sm" onclick={onViewResults}>
 						<BarChart3 class="mr-2 h-4 w-4" />
 						Résultats
+					</Button>
+				{/if}
+				{#if onArchive}
+					<Button variant="ghost" size="sm" onclick={onArchive}>
+						<Archive class="mr-2 h-4 w-4" />
+						Archiver
+					</Button>
+				{/if}
+			{/if}
+			{#if evaluation.status === 'archived'}
+				{#if onViewResults}
+					<Button variant="outline" size="sm" onclick={onViewResults}>
+						<BarChart3 class="mr-2 h-4 w-4" />
+						Résultats
+					</Button>
+				{/if}
+				{#if onUnarchive}
+					<Button variant="ghost" size="sm" onclick={onUnarchive}>
+						<ArchiveRestore class="mr-2 h-4 w-4" />
+						Désarchiver
 					</Button>
 				{/if}
 			{/if}
@@ -224,7 +268,7 @@
 			{:else if assignmentData.status === 'expired'}
 				<Button disabled class="w-full">
 					<AlertCircle class="mr-2 h-4 w-4" />
-					Expiré
+					{archivedUnanswered ? 'Archivé' : 'Expiré'}
 				</Button>
 			{/if}
 		{/if}

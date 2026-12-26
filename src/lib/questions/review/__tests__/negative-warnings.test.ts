@@ -34,8 +34,9 @@ function qcm(
 	} as unknown as QuestionTemplate;
 }
 
+/** Sans l'avertissement « aucune erreur prévue » (autre sujet, testé à part) */
 const warningsOf = (template: QuestionTemplate) =>
-	checkTemplate(template, { instances: 20 }).warnings;
+	checkTemplate(template, { instances: 20 }).warnings.filter((w) => !w.includes('erreur prévue'));
 
 describe('avertissement « valeur négative sans parenthèses » — cas signalés', () => {
 	it.each([

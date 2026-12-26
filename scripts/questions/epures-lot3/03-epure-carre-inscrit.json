@@ -1,0 +1,243 @@
+{
+	"id": "d452031a-2fa9-4833-9e75-7bd7fdcc8647",
+	"title": "Carré dans un cercle, avec le moins de traits possible",
+	"description": "Épure : construire le carré inscrit dans un cercle de centre donné, un sommet étant donné, à la règle et au compas ; le nombre de traits, côtés compris, est comparé à celui de la construction la plus courte connue",
+	"grades": ["5"],
+	"level": 8,
+	"delay": 360,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis le carré inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 4 dans O ; A\ngestes: 8\nnommer: P, Q, B, C, D\ntracer: d = droite(O, A)\ntracer: C = intersection(d, c, 1)\ntracer: c1 = cercle(A, passant=C)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: B = intersection(m, c, 1)\ntracer: D = intersection(m, c, 2)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, D)\ntracer: s4 = segment(D, A)\n---\nO = point({{eval:4.63+o/10;d}}, 4.03, etiquette=\"bas\")\nH = point({{eval:6.68+o/10;d}}, 4.03, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"droite\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "8..28"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Une diagonale.** On trace la droite $(OA)$ : elle recoupe le cercle en $C$, et $[AC]$ est un diamètre.",
+					"**L’autre diagonale.** On trace le cercle de centre $A$ qui passe par $C$, le cercle de centre $C$ qui passe par $A$, puis la droite $(PQ)$ qui joint leurs croisements : c’est la médiatrice de $[AC]$. Elle passe par $O$ et coupe le cercle en $B$ et $D$.",
+					"**Les côtés.** On trace les quatre côtés de $ABCD$.",
+					"**Pourquoi c’est un carré.** $[AC]$ et $[BD]$ sont deux diamètres : ils ont le même milieu $O$ et la même longueur, donc $ABCD$ est un rectangle. Ils sont perpendiculaires, donc $ABCD$ est aussi un losange : c’est un carré."
+				]
+			},
+			"hint": "Les diagonales d’un carré ont le même milieu, la même longueur, et sont perpendiculaires. Ici, ce sont deux diamètres du cercle."
+		},
+		{
+			"statement": "Le cercle a pour centre $O$. À la règle et au compas, construis le carré inscrit dans ce cercle, dont $A$ est un sommet, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: regulier 4 dans O ; A\ngestes: 8\nnommer: P, Q, B, C, D\ntracer: d = droite(O, A)\ntracer: C = intersection(d, c, 1)\ntracer: c1 = cercle(A, passant=C)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: m = droite(P, Q)\ntracer: B = intersection(m, c, 1)\ntracer: D = intersection(m, c, 2)\ntracer: s1 = segment(A, B)\ntracer: s2 = segment(B, C)\ntracer: s3 = segment(C, D)\ntracer: s4 = segment(D, A)\n---\nO = point({{eval:4.67+o/10;d}}, 3.96, etiquette=\"bas\")\nH = point({{eval:6.72+o/10;d}}, 3.96, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"haut\")\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..9"
+				},
+				{
+					"name": "f",
+					"expression": "112..128"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Une diagonale.** On trace la droite $(OA)$ : elle recoupe le cercle en $C$, et $[AC]$ est un diamètre.",
+					"**L’autre diagonale.** On trace le cercle de centre $A$ qui passe par $C$, le cercle de centre $C$ qui passe par $A$, puis la droite $(PQ)$ qui joint leurs croisements : c’est la médiatrice de $[AC]$. Elle passe par $O$ et coupe le cercle en $B$ et $D$.",
+					"**Les côtés.** On trace les quatre côtés de $ABCD$.",
+					"**Pourquoi c’est un carré.** $[AC]$ et $[BD]$ sont deux diamètres : ils ont le même milieu $O$ et la même longueur, donc $ABCD$ est un rectangle. Ils sont perpendiculaires, donc $ABCD$ est aussi un losange : c’est un carré."
+				]
+			},
+			"hint": "Les diagonales d’un carré ont le même milieu, la même longueur, et sont perpendiculaires. Ici, ce sont deux diamètres du cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A à droite : un diamètre et sa médiatrice",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;3.06957525027578;3.43063800531839)|cercle(3.06957525027578;3.43063800531839;6.99042474972422;4.62936199468161)|droite(6.06812542691438;0.63444472906215;3.99187457308562;7.42555527093785)|segment(6.99042474972422;4.62936199468161;4.43063800531839;5.99042474972422)|segment(4.43063800531839;5.99042474972422;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;5.62936199468161;2.06957525027578)|segment(5.62936199468161;2.06957525027578;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : compas ouvert au hasard, le même deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;9.89042474972422;4.62936199468161)|cercle(3.06957525027578;3.43063800531839;5.96957525027578;3.43063800531839)|droite(5.62971843955087;2.06840937164181;4.43028156044913;5.99159062835819)|segment(6.99042474972422;4.62936199468161;4.43063800531839;5.99042474972422)|segment(4.43063800531839;5.99042474972422;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;5.62936199468161;2.06957525027578)|segment(5.62936199468161;2.06957525027578;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : les côtés tracés en droites",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;3.06957525027578;3.43063800531839)|cercle(3.06957525027578;3.43063800531839;6.99042474972422;4.62936199468161)|droite(6.06812542691438;0.63444472906215;3.99187457308562;7.42555527093785)|droite(6.99042474972422;4.62936199468161;4.43063800531839;5.99042474972422)|droite(4.43063800531839;5.99042474972422;3.06957525027578;3.43063800531839)|droite(3.06957525027578;3.43063800531839;5.62936199468161;2.06957525027578)|droite(5.62936199468161;2.06957525027578;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un côté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;3.06957525027578;3.43063800531839)|cercle(3.06957525027578;3.43063800531839;6.99042474972422;4.62936199468161)|droite(6.06812542691438;0.63444472906215;3.99187457308562;7.42555527093785)|segment(6.99042474972422;4.62936199468161;4.43063800531839;5.99042474972422)|segment(4.43063800531839;5.99042474972422;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;5.62936199468161;2.06957525027578)"
+			]
+		},
+		{
+			"description": "A à droite : sommets bien placés, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(6.99042474972422;4.62936199468161;4.43063800531839;5.99042474972422)|segment(4.43063800531839;5.99042474972422;3.06957525027578;3.43063800531839)|segment(3.06957525027578;3.43063800531839;5.62936199468161;2.06957525027578)|segment(5.62936199468161;2.06957525027578;6.99042474972422;4.62936199468161)"
+			]
+		},
+		{
+			"description": "A à droite : un rectangle inscrit",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.03;4.03;6.99042474972422;4.62936199468161)|cercle(6.99042474972422;4.62936199468161;5.03;4.03)|cercle(3.06957525027578;3.43063800531839;5.03;4.03)|segment(5.49114966140492;6.02745863280973;3.5307249116807;5.42809663812812)|segment(3.5307249116807;5.42809663812812;4.56885033859508;2.03254136719027)|segment(4.56885033859508;2.03254136719027;6.5292750883193;2.63190336187188)|segment(6.5292750883193;2.63190336187188;5.49114966140492;6.02745863280973)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"o": "4",
+				"f": "17"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A en haut : un diamètre et sa médiatrice",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;6.22582805356561;2.20280703356067)|cercle(6.22582805356561;2.20280703356067;4.11417194643439;5.71719296643933)|droite(8.21354749657559;5.78874783283219;2.12645250342441;2.13125216716781)|segment(4.11417194643439;5.71719296643933;3.41280703356067;2.90417194643439)|segment(3.41280703356067;2.90417194643439;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;6.92719296643933;5.01582805356561)|segment(6.92719296643933;5.01582805356561;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : compas ouvert au hasard, le même deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;7.01417194643439;5.71719296643933)|cercle(6.22582805356561;2.20280703356067;9.12582805356561;2.20280703356067)|droite(6.92823798167677;5.01645596206807;3.41176201832323;2.90354403793193)|segment(4.11417194643439;5.71719296643933;3.41280703356067;2.90417194643439)|segment(3.41280703356067;2.90417194643439;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;6.92719296643933;5.01582805356561)|segment(6.92719296643933;5.01582805356561;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : les côtés tracés en droites",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;6.22582805356561;2.20280703356067)|cercle(6.22582805356561;2.20280703356067;4.11417194643439;5.71719296643933)|droite(8.21354749657559;5.78874783283219;2.12645250342441;2.13125216716781)|droite(4.11417194643439;5.71719296643933;3.41280703356067;2.90417194643439)|droite(3.41280703356067;2.90417194643439;6.22582805356561;2.20280703356067)|droite(6.22582805356561;2.20280703356067;6.92719296643933;5.01582805356561)|droite(6.92719296643933;5.01582805356561;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un côté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;6.22582805356561;2.20280703356067)|cercle(6.22582805356561;2.20280703356067;4.11417194643439;5.71719296643933)|droite(8.21354749657559;5.78874783283219;2.12645250342441;2.13125216716781)|segment(4.11417194643439;5.71719296643933;3.41280703356067;2.90417194643439)|segment(3.41280703356067;2.90417194643439;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;6.92719296643933;5.01582805356561)"
+			]
+		},
+		{
+			"description": "A en haut : sommets bien placés, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"segment(4.11417194643439;5.71719296643933;3.41280703356067;2.90417194643439)|segment(3.41280703356067;2.90417194643439;6.22582805356561;2.20280703356067)|segment(6.22582805356561;2.20280703356067;6.92719296643933;5.01582805356561)|segment(6.92719296643933;5.01582805356561;4.11417194643439;5.71719296643933)"
+			]
+		},
+		{
+			"description": "A en haut : un rectangle inscrit",
+			"variationIndex": 1,
+			"variables": {
+				"o": "5",
+				"f": "121"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"droite(5.17;3.96;4.11417194643439;5.71719296643933)|cercle(4.11417194643439;5.71719296643933;5.17;3.96)|cercle(6.22582805356561;2.20280703356067;5.17;3.96)|segment(3.1203122249294;3.92422256680357;4.17614027849501;2.16702960036424)|segment(4.17614027849501;2.16702960036424;7.2196877750706;3.99577743319643)|segment(7.2196877750706;3.99577743319643;6.16385972150499;5.75297039963576)|segment(6.16385972150499;5.75297039963576;3.1203122249294;3.92422256680357)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-072"
+	}
+}

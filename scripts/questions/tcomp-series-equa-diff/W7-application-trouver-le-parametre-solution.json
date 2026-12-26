@@ -1,0 +1,243 @@
+{
+	"id": "233f68c0-f822-4f7b-879f-a9ccb0618ae2",
+	"rangement": {
+		"noeud": "Équations différentielles > Généralités > notion de solution",
+		"point": "TCOMP-250"
+	},
+	"title": "Vérifier qu'une fonction est solution : trouver le paramètre",
+	"description": "Trouver le paramètre : 3e^(2x) + k solution de y′ = 2y − 6 ; C e^(−2x) + 3 avec f(0) = 5 ; x² + kx solution de y′ = 2x + 3",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle $(E) : y'=2y-6$ et la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=3e^{2x}+k$, où $k$ est un réel.\n\nPour quelle valeur de $k$ la fonction $f$ est-elle solution de $(E)$ ?\n\n$k=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Tu as oublié le $-6$ du second membre : en comparant les deux membres, il faut $2k-6=0$.",
+							"label": "Second membre oublié"
+						},
+						{
+							"answer": "-3",
+							"message": "Vérifie le signe : $2k-6=0$ donne $k=3$. La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\frac{3}{2}",
+							"message": "Dérive bien l'exponentielle : la dérivée de l'exponentielle de $2x$ est $2$ fois l'exponentielle de $2x$, pas l'exponentielle elle-même.",
+							"label": "Dérivée de l'exponentielle"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3\\times2e^{2x}=6e^{2x}$ et $2f(x)-6=6e^{2x}+2k-6$.",
+					"$f$ est solution si $6e^{2x}=6e^{2x}+2k-6$ pour tout $x$, c'est-à-dire $2k-6=0$.",
+					"Donc $k=\\textcolor{{{color:primary.0}}}{3}$ : la constante $3$ est la solution constante $-\\dfrac{-6}{2}$."
+				]
+			},
+			"hint": "Calcule $f'(x)$, remplace dans l'équation, puis écris que l'égalité est vraie pour tout $x$."
+		},
+		{
+			"statement": "Pour tout réel $C$, la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=Ce^{-2x}+3$ est solution de l'équation différentielle $y'=-2y+6$.\n\nPour quelle valeur de $C$ a-t-on $f(0)=5$ ?\n\n$C=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "$f(0)=C+3$ : il faut retirer la constante $3$ avant de trouver $C$.",
+							"label": "C = f(0)"
+						},
+						{
+							"answer": "8",
+							"message": "$C+3=5$ donne $C=5-3$ : vérifie le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\frac{2}{e}",
+							"message": "L'exponentielle de $0$ vaut $1$, pas le nombre e : on a simplement $f(0)=C+3$.",
+							"label": "Exponentielle de 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=Ce^{0}+3=C+3$, car $e^{0}=1$.",
+					"$C+3=5$ donne $C=\\textcolor{{{color:primary.0}}}{2}$ : $f(x)=2e^{-2x}+3$."
+				]
+			},
+			"hint": "Remplace $x$ par $0$ : que vaut $e^{0}$ ?"
+		},
+		{
+			"statement": "On considère l'équation différentielle $(E) : y'=2x+3$ et la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=x^2+kx$, où $k$ est un réel.\n\nPour quelle valeur de $k$ la fonction $f$ est-elle solution de $(E)$ ?\n\n$k=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "Tu as remplacé $y'$ par $f(x)$. Il faut **dériver** : $f'(x)=2x+k$, puis comparer avec $2x+3$.",
+							"label": "y au lieu de y′"
+						},
+						{
+							"answer": "-3",
+							"message": "$2x+k=2x+3$ pour tout $x$ donne $k=3$ : vérifie le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "4",
+							"message": "Tu as comparé $f(1)$ et non $f'(1)$ : c'est la **dérivée** qui doit valoir $2x+3$.",
+							"label": "f(1) au lieu de f′(1)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=2x+k$.",
+					"$f$ est solution si $2x+k=2x+3$ pour tout $x$, donc $k=\\textcolor{{{color:primary.0}}}{3}$.",
+					"$f$ est alors une primitive de $x\\mapsto2x+3$."
+				]
+			},
+			"hint": "Calcule $f'(x)$, remplace dans l'équation, puis écris que l'égalité est vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second membre oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $-6$ du second membre : en comparant les deux membres, il faut $2 k - 6 = 0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $2 k - 6 = 0$ donne $k = 3$. La solution constante de $y'=ay+b$ est $-\\dfrac{b}{a}$."
+			}
+		},
+		{
+			"description": "Dérivée de l'exponentielle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive bien l'exponentielle : la dérivée de l'exponentielle de $2 x$ est $2$ fois l'exponentielle de $2 x$, pas l'exponentielle elle-même."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "C = f(0)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( 0 \\right) = C + 3$ : il faut retirer la constante $3$ avant de trouver $C$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C + 3 = 5$ donne $C = 5 - 3$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "Exponentielle de 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2}{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle de $0$ vaut $1$, pas le nombre e : on a simplement $f\\left( 0 \\right) = C + 3$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "y au lieu de y′",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé $y'$ par $f\\left( x \\right)$. Il faut **dériver** : $f'\\left( x \\right) = 2 x + k$, puis comparer avec $2 x + 3$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2 x + k = 2 x + 3$ pour tout $x$ donne $k = 3$ : vérifie le signe."
+			}
+		},
+		{
+			"description": "f(1) au lieu de f′(1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé $f\\left( 1 \\right)$ et non $f'\\left( 1 \\right)$ : c'est la **dérivée** qui doit valoir $2 x + 3$."
+			}
+		}
+	]
+}

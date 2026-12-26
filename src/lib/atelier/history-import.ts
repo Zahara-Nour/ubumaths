@@ -33,7 +33,7 @@ const MAX_INPUT_LENGTH = 500;
 /** Ce que l'écran montrait : relu seulement pour vérifier, mais borné aussi. */
 const MAX_TEXT_LENGTH = 20_000;
 
-const NOT_A_HISTORY = 'Ce fichier n’est pas un historique de Calcul.';
+const NOT_A_HISTORY = 'Ce fichier n’est pas un historique de la console.';
 const TOO_RECENT = 'Cet historique vient d’une version plus récente de Chiphre.';
 const TOO_BIG = 'Cet historique est trop long pour être rejoué.';
 

@@ -1,0 +1,125 @@
+{
+	"id": "f2570479-5b1a-451c-b588-e2f94d8d92e0",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Longueurs",
+		"point": "6-149"
+	},
+	"title": "Problème : la distance parcourue par une roue",
+	"description": "Problème : distance parcourue par une roue de diamètre D en n tours, π ≈ 3,14, réponse en m (valeurs tirées ; erreurs prévues : n oublié, π × R, 2 × π × D)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La roue d'un vélo a un diamètre de ${{D}}~\\unit{cm}$. Elle fait ${{n}}$ tours sans glisser. On prend $\\pi \\approx 3{,}14$.\n\nQuelle distance le vélo a-t-il parcourue, en mètres ?\n\n$$?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "4..7"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "D",
+					"expression": "eval:10*j"
+				},
+				{
+					"name": "n",
+					"expression": "eval:100*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:314*j*k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:314*j/1000;d}}",
+							"message": "Tu as trouvé la distance pour un seul tour de roue : il faut encore la multiplier par le nombre de tours.",
+							"label": "Nombre de tours oublié"
+						},
+						{
+							"answer": "{{eval:157*j*k/10;d}}",
+							"message": "Tu as multiplié le rayon par 3,14 : pour un tour de roue, c'est le diamètre qu'on multiplie par 3,14.",
+							"label": "π × R au lieu de π × D"
+						},
+						{
+							"answer": "{{eval:628*j*k/10;d}}",
+							"message": "Tu as multiplié le diamètre par deux fois 3,14 : un tour de roue mesure 3,14 fois le diamètre, sans doubler.",
+							"label": "2 × π × D"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Un tour de roue** : le périmètre de la roue, $3{,}14 \\times {{D}} = {{eval:314*j/10;d}}~\\unit{cm}$.",
+					"**${{n}}$ tours** : ${{eval:314*j/10;d}} \\times {{n}} = {{eval:314*j*k*10;d}}~\\unit{cm}$.",
+					"**En mètres** ($1~\\unit{m} = 100~\\unit{cm}$) : ${{eval:314*j*k*10;d}} \\div 100 = \\textcolor{{{color:primary.0}}}{{{eval:314*j*k/10;d}}~\\unit{m}}$."
+				]
+			},
+			"hint": "Quand la roue fait un tour, quelle longueur parcourt-elle ? Pense ensuite au nombre de tours, puis à l'unité demandée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 314",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"k": "2"
+			},
+			"answers": ["314"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as trouvé la distance pour un seul tour de roue : il faut encore la multiplier par le nombre de tours.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"k": "2"
+			},
+			"answers": ["1{,}57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la distance pour un seul tour de roue : il faut encore la multiplier par le nombre de tours."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié le rayon par 3,14 : pour un tour de roue, c'est le diamètre qu'on multiplie par 3,14.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"k": "2"
+			},
+			"answers": ["157"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le rayon par 3,14 : pour un tour de roue, c'est le diamètre qu'on multiplie par 3,14."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié le diamètre par deux fois 3,14 : un tour de roue mesure 3,14 fois le diamètre, sans doubler.",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"k": "2"
+			},
+			"answers": ["628"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le diamètre par deux fois 3,14 : un tour de roue mesure 3,14 fois le diamètre, sans doubler."
+			}
+		}
+	]
+}

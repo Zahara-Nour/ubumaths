@@ -216,7 +216,7 @@ function extractBoundFromComparison(
 	return null;
 }
 
-function isXVariable(node: MathNode): boolean {
+export function isXVariable(node: MathNode): boolean {
 	return isVariable(node) && node.name === 'x';
 }
 

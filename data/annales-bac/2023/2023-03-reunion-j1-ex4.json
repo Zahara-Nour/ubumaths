@@ -1,0 +1,18 @@
+{
+	"title": "Une petite fraction du cube : le tétraèdre FNKM",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-352",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "23-MATJ1LR1",
+	"notes": ["Comparé à la version officielle en caractères agrandis (la seule trouvée)."]
+}

@@ -1,0 +1,45 @@
+{
+	"id": "a5446ab7-20ba-4181-82e0-326f30011bdf",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > fonction réciproque",
+		"point": "TCOMP-223"
+	},
+	"title": "Cours : la fonction réciproque et sa courbe",
+	"description": "Carte de cours : réciproque d'une fonction continue strictement monotone, symétrie par rapport à y = x, carré et racine carrée, exp et ln",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la fonction réciproque d'une fonction continue et strictement monotone ? Que dire des deux courbes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f$ est **continue et strictement monotone** sur un intervalle $I$, chaque réel $y$ de $f(I)$ a un seul antécédent $x$ dans $I$. On définit la **fonction réciproque** $g$ : $g(y)=x\\iff f(x)=y$.",
+					"Les courbes de $f$ et de $g$ sont **symétriques par rapport à la droite $y=x$** : le point $(a\\,;b)$ est sur la courbe de $f$ si et seulement si $(b\\,;a)$ est sur celle de $g$.",
+					"Exemples : la fonction carré sur $\\left[0\\,;+\\infty\\right[$ a pour réciproque la racine carrée ; la fonction exponentielle a pour réciproque la fonction logarithme népérien $\\ln$."
+				]
+			},
+			"hint": "g fait le chemin inverse de f."
+		},
+		{
+			"statement": "Quelle est la fonction réciproque de $x\\mapsto x^2$ sur $\\left[0\\,;+\\infty\\right[$ ? Et celle de la fonction exponentielle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f$ est **continue et strictement monotone** sur un intervalle $I$, chaque réel $y$ de $f(I)$ a un seul antécédent $x$ dans $I$. On définit la **fonction réciproque** $g$ : $g(y)=x\\iff f(x)=y$.",
+					"Les courbes de $f$ et de $g$ sont **symétriques par rapport à la droite $y=x$** : le point $(a\\,;b)$ est sur la courbe de $f$ si et seulement si $(b\\,;a)$ est sur celle de $g$.",
+					"Exemples : la fonction carré sur $\\left[0\\,;+\\infty\\right[$ a pour réciproque la racine carrée ; la fonction exponentielle a pour réciproque la fonction logarithme népérien $\\ln$."
+				]
+			},
+			"hint": "Cherche $x$ tel que $x^2=y$, puis tel que $\\mathrm{e}^{x}=y$."
+		}
+	],
+	"testSpecs": []
+}

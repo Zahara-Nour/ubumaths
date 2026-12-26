@@ -25,6 +25,23 @@ import type {
 const corps = (typst: string) => typst.split('// ubumark: fin de l’en-tête')[1] ?? typst;
 
 describe('escapeTypst', () => {
+	it('case à cocher ☐ : une vraie case dessinée, pas le caractère (trop petit sur papier)', () => {
+		const typst = escapeTypst('☐ Oui');
+		expect(typst).not.toContain('☐');
+		expect(typst).toMatch(/^#box\(width: 0\.85em, height: 0\.85em, stroke: 0\.6pt[^)]*\) Oui$/);
+		// Sans crochets : le corrigé repasse par un échappement des crochets
+		expect(typst).not.toMatch(/[[\]]/);
+	});
+
+	it('case cochée ☑ : la même case, avec une coche', () => {
+		const typst = escapeTypst('☑ Non');
+		expect(typst).not.toContain('☑');
+		expect(typst).toContain('#box(width: 0.85em, height: 0.85em, stroke: 0.6pt');
+		expect(typst).toContain('✓');
+		expect(typst.endsWith(')) Non')).toBe(true);
+		expect(typst).not.toMatch(/[[\]]/);
+	});
+
 	it('should escape hash character', () => {
 		expect(escapeTypst('#')).toBe('\\#');
 	});
@@ -3407,7 +3424,7 @@ describe('align* : ligne qui commence par \\left', () => {
 			'$$\\begin{align*}&\\left(a+b\\right)^2\\\\&=a^2+2ab+b^2\\end{align*}$$',
 			{ includeSetup: false }
 		);
-		expect(typst).not.toContain('<=');
+		expect(corps(typst)).not.toContain('<=');
 		expect(typst).not.toMatch(/\bft\(/);
 	});
 
@@ -3423,6 +3440,19 @@ describe('align* : ligne qui commence par \\left', () => {
 			includeSetup: false
 		});
 		expect(typst).toContain('[$<=$]');
+	});
+});
+
+describe('convertLatexToTypstMath - Majuscules puis minuscule', () => {
+	// 2026-12-01 : `\\widehat{AOy}` donnait `hat(A Oy)` — `Oy` variable inconnue, le PDF d'une
+	// série d'automatismes (angle à construire) en échec
+	it.each([
+		['\\widehat{AOy}', 'hat(A O y)'],
+		['AOy', 'A O y'],
+		['ABCx', 'A B C x'],
+		['AB', 'A B']
+	])('%s → %s', (latex, typst) => {
+		expect(convertLatexToTypstMath(latex)).toBe(typst);
 	});
 });
 

@@ -100,10 +100,10 @@
 		);
 
 		if (result.success) {
-			toaster.success('PDF telecharge !');
+			toaster.success('PDF téléchargé !');
 			if (result.fallbackError) toaster.warning(fallbackWarning(result.fallbackError));
 		} else {
-			toaster.error(result.error || 'Erreur lors de la generation du PDF');
+			toaster.error(result.error || 'Erreur lors de la génération du PDF');
 		}
 
 		isPdfLoading = false;

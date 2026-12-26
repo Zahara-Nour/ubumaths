@@ -1,0 +1,169 @@
+{
+	"id": "4dcbae71-f935-4792-93fe-0357b18e3511",
+	"title": "Coefficients binomiaux particuliers",
+	"description": "C(n, 0) = C(n, n) = 1 et C(n, 1) = n, sans formule",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès.",
+							"label": "Aucun succès pris pour aucun chemin"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as compté les chemins à un seul succès : ici, on n'en veut aucun.",
+							"label": "Confusion avec k = 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves.",
+							"label": "Un seul chemin compté"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"message": "Tu as compté les chemins à un seul succès : ici, toutes les épreuves sont des succès.",
+							"label": "Confusion avec k = 1"
+						},
+						{
+							"answer": "0",
+							"message": "Tu as confondu « que des succès » et « aucun chemin » : compte les chemins où toutes les épreuves sont des succès.",
+							"label": "Que des succès pris pour aucun chemin"
+						}
+					]
+				}
+			],
+			"statement": "Donne les coefficients binomiaux suivants.\n\n$\\binom{ {{n}} }{0}=?$ ; $\\binom{ {{n}} }{1}=?$ ; $\\binom{ {{n}} }{ {{n}} }=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..40"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\binom{ {{n}} }{0}=\\textcolor{{{color:primary.0}}}{1}$ : un seul chemin sans succès (que des échecs).",
+					"$\\binom{ {{n}} }{1}=\\textcolor{{{color:primary.0}}}{{{n}}}$ : le succès unique peut être à l'une des ${{n}}$ épreuves.",
+					"$\\binom{ {{n}} }{ {{n}} }=\\textcolor{{{color:primary.0}}}{1}$ : un seul chemin où tout est succès."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1", "12", "1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "v0 : n = 12 → 1 ; 12 ; 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "12", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "v0 : C(n, 0) = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "12", "12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "v0 : C(n, n) = n",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0", "12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu « aucun succès » et « aucun chemin » : compte les chemins sans aucun succès."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les chemins à un seul succès : ici, on n'en veut aucun.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["12", "12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les chemins à un seul succès : ici, on n'en veut aucun."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un chemin : le succès peut arriver à n'importe laquelle des épreuves."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les chemins à un seul succès : ici, toutes les épreuves sont des succès.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1", "12", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les chemins à un seul succès : ici, toutes les épreuves sont des succès."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as confondu « que des succès » et « aucun chemin » : compte les chemins où toutes les épreuves sont des succès.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1", "12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu « que des succès » et « aucun chemin » : compte les chemins où toutes les épreuves sont des succès."
+			}
+		}
+	]
+}

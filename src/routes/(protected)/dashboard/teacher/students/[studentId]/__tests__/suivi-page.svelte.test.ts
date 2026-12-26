@@ -54,9 +54,35 @@ const POINTS = [
 ];
 
 const EVALUATIONS = [
-	{ evaluation_id: 'e1', title: 'Contrôle fractions', best_grade: 14.5, status: 'completed' },
-	{ evaluation_id: 'e2', title: 'Course aux nombres', best_grade: null, status: 'not_started' },
-	{ evaluation_id: 'e3', title: 'Contrôle triangles', best_grade: null, status: 'expired' }
+	{
+		evaluation_id: 'e1',
+		title: 'Contrôle fractions',
+		best_grade: 14.5,
+		status: 'completed',
+		archived: false
+	},
+	{
+		evaluation_id: 'e2',
+		title: 'Course aux nombres',
+		best_grade: null,
+		status: 'not_started',
+		archived: false
+	},
+	{
+		evaluation_id: 'e3',
+		title: 'Contrôle triangles',
+		best_grade: null,
+		status: 'expired',
+		archived: false
+	},
+	// Archivé sans copie (D22) : pas « date limite passée »
+	{
+		evaluation_id: 'e4',
+		title: 'Contrôle angles',
+		best_grade: null,
+		status: 'expired',
+		archived: true
+	}
 ];
 
 const REGULARITY = {
@@ -174,7 +200,7 @@ describe('Suivi d’un élève, vue du prof', () => {
 	it('lecture en échec : le bloc le dit, la page reste', async () => {
 		await renderPage({ points: [], pointsError: true });
 		await expect
-			.element(page.getByText(/Les points du programme n’ont pas pu être lus/))
+			.element(page.getByText(/Les points du programme n’ont pas pu être lus\. Réessayez/))
 			.toBeVisible();
 		expect(page.getByText('Pas encore de point travaillé.').elements()).toHaveLength(0);
 		await expect
@@ -197,6 +223,7 @@ describe('Suivi d’un élève, vue du prof', () => {
 		await expect.element(page.getByText('14,5/20')).toBeVisible();
 		await expect.element(page.getByText('Pas commencé')).toBeVisible();
 		await expect.element(page.getByText('Non rendu, date limite passée')).toBeVisible();
+		await expect.element(page.getByText('Non rendu, contrôle archivé')).toBeVisible();
 		await expect
 			.element(page.getByRole('link', { name: 'Contrôle fractions' }))
 			.toHaveAttribute('href', '/dashboard/teacher/assessments/e1/results?depuis=suivi&eleve=s1');
@@ -209,7 +236,9 @@ describe('Suivi d’un élève, vue du prof', () => {
 
 	it('contrôles en échec : le bloc le dit, les autres restent', async () => {
 		await renderPage({ evaluations: [], evaluationsError: true });
-		await expect.element(page.getByText(/Les contrôles n’ont pas pu être lus/)).toBeVisible();
+		await expect
+			.element(page.getByText(/Les contrôles n’ont pas pu être lus\. Réessayez/))
+			.toBeVisible();
 		await expect.element(page.getByText('Chercher')).toBeVisible();
 	});
 
@@ -226,7 +255,9 @@ describe('Suivi d’un élève, vue du prof', () => {
 
 	it('régularité en échec : le bloc le dit', async () => {
 		await renderPage({ regularity: null });
-		await expect.element(page.getByText(/La régularité n’a pas pu être lue/)).toBeVisible();
+		await expect
+			.element(page.getByText(/La régularité n’a pas pu être lue\. Réessayez/))
+			.toBeVisible();
 		expect(page.getByRole('table', { name: 'Régularité' }).elements()).toHaveLength(0);
 	});
 
@@ -239,6 +270,24 @@ describe('Suivi d’un élève, vue du prof', () => {
 
 	it('compétences en échec : le bloc le dit', async () => {
 		await renderPage({ competences: [], competencesError: true });
+		await expect
+			.element(page.getByText(/Les compétences n’ont pas pu être lues\. Réessayez/))
+			.toBeVisible();
+	});
+
+	it('V299 : vouvoiement et « le Galopin », jamais « l’Galopin » ni « Réessaie »', async () => {
+		const { container } = await renderPage({
+			points: [],
+			pointsError: true,
+			evaluations: [],
+			evaluationsError: true,
+			competences: [],
+			competencesError: true,
+			regularity: null
+		});
 		await expect.element(page.getByText(/Les compétences n’ont pas pu être lues/)).toBeVisible();
+		const text = container.textContent ?? '';
+		expect(text).not.toMatch(/Réessaie\b|l'Galopin|l’Galopin/);
+		expect(text).toMatch(/Un jour est actif quand le Galopin donne/);
 	});
 });

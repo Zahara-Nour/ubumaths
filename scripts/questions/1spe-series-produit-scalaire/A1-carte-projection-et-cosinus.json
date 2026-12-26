@@ -1,0 +1,33 @@
+{
+	"id": "0ebecd18-cb12-4c00-a855-7f834fc1a254",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-310"
+	},
+	"title": "Carte : produit scalaire par la projection et par le cosinus",
+	"description": "Carte : AB·AC = AB·AH (H projeté de C sur (AB)), ± AB × AH selon le sens ; u·v = ‖u‖ × ‖v‖ × cos(u, v).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ par la projection orthogonale ? $\\vec{u}\\cdot\\vec{v}$ par le cosinus ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Projection** : si $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$, alors $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$.",
+					"Donc $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\times AH$ si $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de même sens, et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-AB\\times AH$ s'ils sont de sens contraires.",
+					"**Cosinus** : pour deux vecteurs non nuls, $\\vec{u}\\cdot\\vec{v}=\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$."
+				]
+			},
+			"hint": "Une projection sur une droite, ou deux longueurs et un angle."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	}
+}

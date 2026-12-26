@@ -39,10 +39,10 @@ describe('GET /api/teacher/classes — garde', () => {
 		});
 	});
 
-	it('panne de lecture du profil : 500, pas 403', async () => {
+	it('panne de lecture du profil : 503 « réessaie », pas 403', async () => {
 		await expect(
 			GET({ locals: faireLocals({ id: 'u1' }, null, '57014') } as never)
-		).rejects.toMatchObject({ status: 500 });
+		).rejects.toMatchObject({ status: 503 });
 	});
 
 	it('élève : 403', async () => {

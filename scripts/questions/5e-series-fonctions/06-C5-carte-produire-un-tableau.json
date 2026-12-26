@@ -1,0 +1,35 @@
+{
+	"id": "ebc74060-1ef3-450f-84d9-ba88004ae254",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-093"
+	},
+	"title": "Cours : produire un tableau de valeurs (carte)",
+	"description": "Carte de cours : produire un tableau de valeurs à partir d'une formule ou d'un programme ; p = 3n + 2",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment **produire** un tableau de valeurs à partir d'une formule ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On choisit des valeurs de départ et on les écrit sur la première ligne.",
+					"Pour chacune, on la met à la place de la lettre dans la formule, on calcule en respectant les priorités, et on écrit le résultat **en dessous**.",
+					"Exemple : $p = 3n + 2$. Pour $n = 4$ : $p = 3 \\times 4 + 2 = 14$.",
+					"| $n$ | $0$ | $1$ | $2$ | $5$ |\n|---|---|---|---|---|\n| $p$ | $2$ | $5$ | $8$ | $17$ |",
+					"Avec un programme de calcul, on fait de même : on applique le programme à chaque nombre de départ."
+				]
+			},
+			"hint": "Pour $n = 4$, que devient la formule $p = 3n + 2$ ?"
+		}
+	],
+	"testSpecs": []
+}

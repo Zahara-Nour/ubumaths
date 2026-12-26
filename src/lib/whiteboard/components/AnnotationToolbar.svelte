@@ -308,7 +308,7 @@
 				size="sm"
 				class="toolbar-btn"
 				onclick={() => selectTool('annotation-marker')}
-				title="Marqueur (M)"
+				title="Feutre (M)"
 			>
 				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
 					<path

@@ -49,6 +49,7 @@
 	import { notificationStore } from '#lib/stores/notifications.svelte.ts';
 	import { notificationsRealtimeManager } from '#lib/stores/notificationsRealtime.svelte.ts';
 	import { activityStore } from '#lib/stores/activity.svelte.ts';
+	import { privateMessages } from '#lib/stores/privateMessages.svelte.ts';
 	import gidouille from '#lib/assets/images/gidouille.png';
 	import AlmanachHeaderDate from '#lib/components/almanach/AlmanachHeaderDate.svelte';
 	import NotificationBanner from '#lib/components/notifications/NotificationBanner.svelte';
@@ -60,9 +61,9 @@
 	import { getSkeletonType } from '#lib/utils/skeleton-detector.ts';
 	import TestModeToggle from '#lib/components/teacher/TestModeToggle.svelte';
 	import MobileNavDrawer, { type NavItem } from '#lib/components/navigation/MobileNavDrawer.svelte';
-	import BugReportFAB from '#lib/components/bug-reports/BugReportFAB.svelte';
-	import BugReportDialog from '#lib/components/bug-reports/BugReportDialog.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import FreezeReportPrompt from '#lib/components/bug-reports/FreezeReportPrompt.svelte';
+	import AchievementNotifications from '#lib/components/achievements/AchievementNotifications.svelte';
 	import {
 		setFreezePromptCallback,
 		setAutoReportCallback,
@@ -70,6 +71,7 @@
 	} from '#lib/utils/freezeDetection.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
 
 	import type { Snippet } from 'svelte';
 
@@ -88,7 +90,6 @@
 	let mobileMenuOpen = $state(false);
 
 	// Bug report dialog state
-	let bugReportDialogOpen = $state(false);
 
 	// Freeze prompt state
 	let freezePromptOpen = $state(false);
@@ -107,7 +108,12 @@
 
 	// Navigation links — extracted to #lib/config/dashboard-nav.ts for testability
 	let allLinks = $derived(
-		getNavLinks(navRole, data.pendingVipRequestsCount, data.marketplaceEnabled)
+		getNavLinks(
+			navRole,
+			data.pendingVipRequestsCount,
+			data.marketplaceEnabled,
+			privateMessages.unreadCount
+		)
 	);
 	let mainLinks = $derived(allLinks.filter((l) => !l.footer));
 	let footerLinks = $derived(allLinks.filter((l) => l.footer));
@@ -175,9 +181,6 @@
 		// Fetch initial activity counts (notifications + messages)
 		// No automatic polling - counters update on user actions only
 		activityStore.refresh();
-
-		// Load bug reports configuration
-		bugReportsConfigStore.load();
 
 		// Start real-time notifications
 		if (data.supabase && data.user) {
@@ -323,9 +326,11 @@
 			<!-- Test Mode Toggle (teachers only) - hidden on mobile -->
 			{#if data.profile.role === 'teacher'}
 				<div class="hidden md:block">
-					<TestModeToggle currentUserIsTest={data.profile.is_test} />
+					<TestModeToggle currentUserIsTest={data.profile.is_test} enabled={data.teacherTestMode} />
 				</div>
 			{/if}
+
+			<ReportProblemButton place="header" />
 
 			<!-- Right side: Avatar links directly to /dashboard/profile (Mon profil).
 				 Dropdown was removed in Phase 3; logout / GDPR / preferences now live
@@ -419,10 +424,10 @@
 				<span class="text-center text-xs leading-tight font-medium">{link.label}</span>
 				{#if link.badge && link.badge > 0}
 					<span
-						class="absolute top-1 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white ring-2 ring-background dark:bg-amber-600"
-						aria-label="{link.badge} demandes en attente"
+						class="absolute top-1 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white ring-2 ring-background dark:bg-amber-600"
 					>
-						{link.badge}
+						<span aria-hidden="true">{link.badge > 99 ? '99+' : link.badge}</span>
+						<span class="sr-only">{link.badgeLabel}</span>
 					</span>
 				{/if}
 			{/snippet}
@@ -484,6 +489,7 @@
 			id="contenu-principal"
 			tabindex="-1"
 			class="dashboard-content min-h-0 flex-1 overflow-y-auto bg-background focus:outline-none"
+			{@attach barreAuBord}
 		>
 			<!-- Notification Banner (sticky at top) -->
 			{#if !isFullWidthRoute}
@@ -529,16 +535,10 @@
 	/>
 </div>
 
-<!-- Bug Report FAB (visible on all dashboard pages, if enabled) -->
-{#if bugReportsConfigStore.fabEnabled}
-	<BugReportFAB onclick={() => (bugReportDialogOpen = true)} />
+<!-- Succès débloqués en direct (élèves) : toast « Succès débloqué » (écart M61) -->
+{#if data.profile.role === 'student' && data.supabase && data.user}
+	<AchievementNotifications supabase={data.supabase} userId={data.user.id} />
 {/if}
-
-<!-- Bug Report Dialog -->
-<BugReportDialog
-	bind:open={bugReportDialogOpen}
-	onOpenChange={(open) => (bugReportDialogOpen = open)}
-/>
 
 <!-- Freeze Report Prompt -->
 <FreezeReportPrompt

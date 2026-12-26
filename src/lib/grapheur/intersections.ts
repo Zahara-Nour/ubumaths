@@ -1,10 +1,12 @@
 /**
  * Intersections between plotted curves.
  *
- * The search itself is `findRoots` from mathAST — exact symbolic solving first,
- * numeric bisection as a fallback. This module only holds the grapheur's glue:
- * pairing the visible curves, keeping what falls inside the viewport, and
- * merging points that land on top of each other.
+ * La recherche est une question au registre des commandes (PR C10b-1 de
+ * `registre-reference`) : `.solve f = g dans ]xMin ; xMax[`, la même ligne
+ * qu'un élève, dont les points rangés donnent abscisse et ordonnée, exactes
+ * quand elles existent (`registry-questions.ts`). Ce module ne garde que la
+ * colle du grapheur : les paires de courbes visibles, ce qui tombe dans la
+ * fenêtre, les points qui se superposent.
  *
  * It used to carry its own sweep-and-bisect implementation. That one could only
  * see a sign change, so a tangency was found by luck — when its abscissa
@@ -14,21 +16,31 @@
  */
 
 import type { Point, Viewport } from './types';
-import type { AnalysisASTInfo, AnalysisInput } from './analysis';
+import type { AnalysisInput } from './analysis';
 import { isInsideRestriction } from './restriction';
-import { subtract } from '#lib/mathAST/factory.ts';
-import { compile } from '#lib/mathAST/eval/compile.ts';
-import { findRoots } from '#lib/mathAST/analysis/roots.ts';
+import { solvedPoints } from './registry-questions';
 import type { MathNode } from '#lib/mathAST/types.ts';
 
 // =============================================================================
 // Types
 // =============================================================================
 
+/** Un point de croisement, avec ses coordonnées exactes quand le registre les a. */
+export interface IntersectionPoint extends Point {
+	/** L'abscisse exacte (`\sqrt{2}`) ; absente quand elle n'est qu'approchée. */
+	readonly exactX?: MathNode;
+	/** L'ordonnée exacte ; absente quand elle n'est qu'approchée. */
+	readonly exactY?: MathNode;
+}
+
 /** One intersection point, and the two curves that meet there. */
 export interface IntersectionResult {
 	readonly point: Point;
 	readonly functionIds: readonly [string, string];
+	/** L'abscisse exacte, quand le registre l'a trouvée exactement. */
+	readonly exactX?: MathNode;
+	/** L'ordonnée exacte, quand le registre l'a trouvée exactement. */
+	readonly exactY?: MathNode;
 }
 
 // =============================================================================
@@ -58,7 +70,10 @@ const MAX_WINDOWS_PER_PAIR = 200;
  * un nœud distinct par jeu de valeurs (même raisonnement que `analyzeCached`).
  * La restriction de chaque courbe est appliquée APRÈS, par l'appelant.
  */
-const intersectionCache = new WeakMap<MathNode, WeakMap<MathNode, Map<string, readonly Point[]>>>();
+const intersectionCache = new WeakMap<
+	MathNode,
+	WeakMap<MathNode, Map<string, readonly IntersectionPoint[]>>
+>();
 
 function viewportKey(viewport: Viewport): string {
 	return `${viewport.xMin},${viewport.xMax},${viewport.yMin},${viewport.yMax}`;
@@ -71,8 +86,8 @@ function viewportKey(viewport: Viewport): string {
 /**
  * Find where two curves meet inside the viewport.
  *
- * Solves `f₁(x) − f₂(x) = 0`. A curve whose expression could not be compiled
- * carries no AST and yields no intersection.
+ * Asks the registry `f₁(x) = f₂(x)` on the window. A curve whose expression
+ * could not be compiled carries no AST and yields no intersection.
  *
  * @param f1 - First curve
  * @param f2 - Second curve
@@ -83,7 +98,7 @@ export function findIntersections(
 	f1: AnalysisInput,
 	f2: AnalysisInput,
 	viewport: Viewport
-): readonly Point[] {
+): readonly IntersectionPoint[] {
 	if (!f1.ast || !f2.ast) return [];
 
 	const first = f1.ast.expression;
@@ -108,37 +123,20 @@ export function findIntersections(
 	// plutôt que de laisser la carte enfler sans fin.
 	if (byWindow.size >= MAX_WINDOWS_PER_PAIR) byWindow.clear();
 
-	const points = computeIntersections(f1.ast, second, viewport);
+	const points = computeIntersections(first, second, viewport);
 	byWindow.set(key, points);
 	return points;
 }
 
-/** Le calcul lui-même, sans cache : racines de `f₁ − f₂` dans la fenêtre. */
+/** Le calcul lui-même, sans cache : la question au registre, dans la fenêtre. */
 function computeIntersections(
-	ast1: AnalysisASTInfo,
+	first: MathNode,
 	second: MathNode,
 	viewport: Viewport
-): readonly Point[] {
-	const difference = subtract(ast1.expression, second);
-
-	let compiledDifference;
-	try {
-		compiledDifference = compile(difference);
-	} catch {
-		return [];
-	}
-
-	const points: Point[] = [];
-
-	for (const root of findRoots(difference, compiledDifference, 'x', viewport.xMin, viewport.xMax)) {
-		const y = ast1.compiledFn({ x: root.x });
-		if (!Number.isFinite(y)) continue;
-		if (y < viewport.yMin || y > viewport.yMax) continue;
-
-		points.push({ x: root.x, y });
-	}
-
-	return points;
+): readonly IntersectionPoint[] {
+	return solvedPoints(first, second, viewport).filter(
+		(point) => Number.isFinite(point.y) && point.y >= viewport.yMin && point.y <= viewport.yMax
+	);
 }
 
 /**
@@ -163,7 +161,12 @@ export function findAllIntersections(
 				// Un croisement hors de l'ensemble d'une des courbes n'est pas tracé.
 				if (!isInsideRestriction(f1.restriction, point.x)) continue;
 				if (!isInsideRestriction(f2.restriction, point.x)) continue;
-				results.push({ point, functionIds: [f1.id, f2.id] as const });
+				results.push({
+					point: { x: point.x, y: point.y },
+					functionIds: [f1.id, f2.id] as const,
+					...(point.exactX && { exactX: point.exactX }),
+					...(point.exactY && { exactY: point.exactY })
+				});
 			}
 		}
 	}

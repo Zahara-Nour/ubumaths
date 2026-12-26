@@ -1,0 +1,180 @@
+{
+	"id": "9f4ddef8-eac7-4aba-8789-0365acb0c435",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : que simule ce programme ?",
+	"description": "Lire un programme Scratch avec « nombre aléatoire entre » : un dé, une pièce, la somme de deux dés (piège : un dé à douze faces)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre (1) et (6))\ndire (résultat) pendant (2) secondes\n```\n\nCe programme simule :\n\n```choix\n- le lancer d'un dé équilibré à six faces\n- le lancer d'une pièce\n- le lancer de deux dés et leur somme\n- le lancer de six pièces\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« nombre aléatoire entre $1$ et $6$ » donne $1$, $2$, $3$, $4$, $5$ ou $6$, avec la même chance.",
+					"C'est $\\textcolor{{{color:primary.0}}}{\\text{le lancer d'un dé à six faces}}$."
+				]
+			},
+			"hint": "Regarde entre quels nombres le programme tire au hasard, et combien de fois."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [résultat v] à (nombre aléatoire entre (1) et (2))\nsi <(résultat) = [1]> alors\ndire [Pile] pendant (2) secondes\nsinon\ndire [Face] pendant (2) secondes\nfin\n```\n\nCe programme simule :\n\n```choix\n- le lancer d'une pièce équilibrée\n- le lancer d'un dé équilibré à six faces\n- le lancer de deux pièces\n- un jeu où l'on gagne une fois sur trois\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme tire $1$ ou $2$, avec la même chance, et dit Pile pour $1$, Face pour $2$.",
+					"C'est $\\textcolor{{{color:primary.0}}}{\\text{le lancer d'une pièce}}$."
+				]
+			},
+			"hint": "Regarde entre quels nombres le programme tire au hasard, et combien de fois."
+		},
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [a v] à (nombre aléatoire entre (1) et (6))\nmettre [b v] à (nombre aléatoire entre (1) et (6))\ndire ((a) + (b)) pendant (2) secondes\n```\n\nCe programme simule :\n\n```choix\n- le lancer de deux dés à six faces, et la somme des deux nombres\n- le lancer d'un dé à douze faces\n- le lancer d'un dé à six faces\n- le lancer de deux pièces\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le programme tire deux nombres entre $1$ et $6$, l'un après l'autre : ce sont deux dés, et il dit leur somme.",
+					"Ce n'est pas un dé à douze faces : la somme va de $2$ à $12$, et les sommes n'ont pas toutes la même chance ($7$ sort plus souvent que $2$)."
+				]
+			},
+			"hint": "Regarde entre quels nombres le programme tire au hasard, et combien de fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "un dé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pièce",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux dés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : six pièces",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "une pièce",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux pièces",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un sur trois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme de deux dés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dé à 12 faces",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un dé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux pièces",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

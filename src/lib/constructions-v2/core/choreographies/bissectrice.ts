@@ -30,6 +30,7 @@ import type { Figure } from '#lib/geometry-core/graph/figure.ts';
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { de, droite, en, labelAux, nom, role } from './names';
 import { PROTRACTOR_RADIUS } from '../../constants';
+import { formatDeg } from './graduations';
 
 const SEGMENT_TRACE_LENGTH_DEFAULT = 15;
 /** Distance V → repère `@mesure` : juste hors du bord du rapporteur. */
@@ -907,14 +908,6 @@ function buildArcMilieu(ctx: Parameters<ChoreographyFn>[0]): ChoreographyResult 
 	};
 }
 
-/** « 74 » · « 37,5 » : degrés écrits à la française, sans zéro inutile. */
-function formatDeg(value: number): string {
-	return value
-		.toFixed(1)
-		.replace(/\.?0+$/, '')
-		.replace('.', ',');
-}
-
 /**
  * Le côté [VX) est-il tracé ? Segment [VX] (dans un sens ou l'autre),
  * demi-droite d'origine V passant par X, ou droite (VX), visibles.
@@ -1049,7 +1042,7 @@ function buildRapporteur(ctx: Parameters<ChoreographyFn>[0]): ChoreographyResult
 			: `l’angle : ${formatDeg(read)}°`;
 	const subSteps: SubStep[] = [
 		{
-			kind: 'compass-measure',
+			kind: 'instrument-move',
 			instrument: 'protractor',
 			instrumentTarget: { x: V.x, y: V.y, rotation },
 			compassRadius: 0,
@@ -1060,7 +1053,7 @@ function buildRapporteur(ctx: Parameters<ChoreographyFn>[0]): ChoreographyResult
 			instruction: `On place le centre du rapporteur sur ${nom(nV)}, le 0 sur ${side}, et on lit ${reading}`
 		},
 		{
-			kind: 'compass-measure',
+			kind: 'instrument-move',
 			instrument: 'pencil',
 			secondaryInstrument: 'protractor',
 			instrumentTarget: {

@@ -3,16 +3,24 @@ import {
 	assignmentPreviewHref,
 	assignmentPreviewReturn,
 	automathsQuitLink,
+	practiceReturn,
 	notionHref,
 	notionReturn,
 	studentFollowUpHref,
 	studentFollowUpReturn,
 	evaluationResultsHref,
 	evaluationResultsReturn,
+	studentExerciseHref,
+	studentExerciseReturnHref,
 	studentJournalHref,
 	studentJournalReturn,
 	studySessionHref,
-	studySessionReturnHref
+	studySessionReturnHref,
+	chapterRevisionHref,
+	reviewModeOf,
+	templatePreviewHref,
+	templatePreviewReturn,
+	fromTemplatePreview
 } from '../return-links';
 
 const params = (query: string) => new URLSearchParams(query);
@@ -156,6 +164,39 @@ describe('session de révision', () => {
 			'/dashboard/revisions/decks/d1'
 		);
 	});
+
+	it('lancée en mode saisie : l’adresse le dit ; en flash-cards, rien de plus', () => {
+		expect(studySessionHref('d1', { mode: 'typing' })).toBe(
+			'/dashboard/revisions/decks/d1/study?mode=saisie'
+		);
+		expect(studySessionHref('d1', { mode: 'flash' })).toBe('/dashboard/revisions/decks/d1/study');
+		expect(
+			studySessionHref('d1', { states: 'relearning', from: 'programme', mode: 'typing' })
+		).toBe('/dashboard/revisions/decks/d1/study?states=relearning&depuis=programme&mode=saisie');
+	});
+
+	it('révision d’un chapitre : même paramètre', () => {
+		expect(chapterRevisionHref('c1', 'flash')).toBe('/dashboard/revisions/chapitres/c1');
+		expect(chapterRevisionHref('c1', 'typing')).toBe(
+			'/dashboard/revisions/chapitres/c1?mode=saisie'
+		);
+	});
+
+	it('mode lu dans l’adresse : « saisie » seul donne la saisie, tout le reste les flash-cards', () => {
+		expect(reviewModeOf(params('mode=saisie'))).toBe('typing');
+		expect(reviewModeOf(params(''))).toBe('flash');
+		expect(reviewModeOf(params('mode=autre'))).toBe('flash');
+		expect(reviewModeOf(params('mode=SAISIE'))).toBe('flash');
+	});
+
+	it('séance en QCM (chantier `revision-qcm`) : `mode=qcm`, aller et retour', () => {
+		expect(studySessionHref('d1', { mode: 'choice' })).toBe(
+			'/dashboard/revisions/decks/d1/study?mode=qcm'
+		);
+		expect(chapterRevisionHref('c1', 'choice')).toBe('/dashboard/revisions/chapitres/c1?mode=qcm');
+		expect(reviewModeOf(params('mode=qcm'))).toBe('choice');
+		expect(reviewModeOf(params('mode=QCM'))).toBe('flash');
+	});
 });
 
 describe('« Quitter » un test d’automatismes', () => {
@@ -178,6 +219,39 @@ describe('« Quitter » un test d’automatismes', () => {
 			href: '/dashboard/student/assessments',
 			confirmLeave: undefined
 		});
+	});
+
+	it('entraînement lancé par le travail libre : retour à /automaths, pas au panier', () => {
+		const from = practiceReturn(params('mode=typing&depuis=travail-libre'));
+		expect(from).toEqual({ href: '/automaths', label: 'Choisir un autre thème' });
+		expect(
+			automathsQuitLink({
+				inEvaluation: false,
+				attemptOpen: false,
+				timed: false,
+				practiceHref: from.href
+			}).href
+		).toBe('/automaths');
+	});
+
+	it('série lancée depuis « Mes séries » : retour à « Mes séries »', () => {
+		expect(practiceReturn(params('mode=display&depuis=series'))).toEqual({
+			href: '/dashboard/teacher/series',
+			label: 'Retour à mes séries'
+		});
+	});
+
+	it('automatismes du jour lancés depuis « Mon travail » : retour à « Mon travail »', () => {
+		expect(practiceReturn(params('mode=typing&depuis=mon-travail'))).toEqual({
+			href: '/dashboard/student/work',
+			label: 'Retour à Mon travail'
+		});
+	});
+
+	it('sans origine, ou origine inconnue : le panier, « Retour à ma série »', () => {
+		const cart = { href: '/automaths/panier', label: 'Retour à ma série' };
+		expect(practiceReturn(params('mode=typing'))).toEqual(cart);
+		expect(practiceReturn(params('depuis=ailleurs'))).toEqual(cart);
 	});
 
 	it('contrôle sans chrono : confirmation, sans parler du temps', () => {
@@ -221,5 +295,57 @@ describe('aperçu « vue élève » d’une affectation (D6)', () => {
 		expect(assignmentPreviewReturn(W, A, params('depuis=signalement&signalement=../../x'))).toEqual(
 			fiche
 		);
+	});
+});
+
+describe('exercice hors fiche (élève)', () => {
+	const chapterId = '11111111-2222-4333-8444-555555555555';
+
+	it('ouvert depuis « Mon travail » : on y revient', () => {
+		expect(studentExerciseHref('e1')).toBe('/dashboard/student/exercises/e1');
+		expect(studentExerciseReturnHref(params(''))).toBe('/dashboard/student/work');
+	});
+
+	it('ouvert depuis un chapitre de cours : retour au chapitre', () => {
+		expect(studentExerciseHref('e1', chapterId)).toBe(
+			`/dashboard/student/exercises/e1?depuis=cours&chapitre=${chapterId}`
+		);
+		expect(studentExerciseReturnHref(params(`depuis=cours&chapitre=${chapterId}`))).toBe(
+			`/dashboard/student/cours/${chapterId}`
+		);
+	});
+
+	it('chapitre absent ou mal formé : retour à « Mon travail »', () => {
+		expect(studentExerciseReturnHref(params('depuis=cours'))).toBe('/dashboard/student/work');
+		expect(studentExerciseReturnHref(params('depuis=cours&chapitre=../../admin'))).toBe(
+			'/dashboard/student/work'
+		);
+	});
+});
+
+describe('aperçu d’un modèle de chapitre (prof)', () => {
+	const T = '11111111-2222-4333-8444-555555555555';
+	const apercu = {
+		href: `/dashboard/teacher/contenu/templates/${T}/apercu`,
+		label: 'Retour à l’aperçu'
+	};
+
+	it('l’adresse de l’aperçu', () => {
+		expect(templatePreviewHref(T)).toBe(`/dashboard/teacher/contenu/templates/${T}/apercu`);
+	});
+
+	it('une page de ressource ouverte depuis l’aperçu y revient', () => {
+		expect(fromTemplatePreview('/dashboard/teacher/series/s1/edit', T)).toBe(
+			`/dashboard/teacher/series/s1/edit?depuis=apercu-modele&modele=${T}`
+		);
+		expect(templatePreviewReturn(params(`depuis=apercu-modele&modele=${T}`))).toEqual(apercu);
+	});
+
+	it('sans origine, ou avec un modèle mal formé : pas de retour à l’aperçu', () => {
+		expect(templatePreviewReturn(params(''))).toBeNull();
+		expect(templatePreviewReturn(params(`modele=${T}`))).toBeNull();
+		expect(templatePreviewReturn(params('depuis=apercu-modele'))).toBeNull();
+		expect(templatePreviewReturn(params('depuis=apercu-modele&modele=../../admin'))).toBeNull();
+		expect(templatePreviewReturn(params(`depuis=ailleurs&modele=${T}`))).toBeNull();
 	});
 });

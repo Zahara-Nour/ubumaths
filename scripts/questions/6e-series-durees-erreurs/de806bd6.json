@@ -1,0 +1,219 @@
+{
+	"id": "de806bd6-d768-497c-81ad-c620a8d60aca",
+	"title": "Ajouter des durées",
+	"description": "en HMS",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b+c>=60|{{a}}|{{eval:a+1}}}}",
+							"message": "{{if:b+c>=60|Plus de $60$ min : n'oublie pas l'heure de retenue.|Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.}}",
+							"label": "Plus de 60 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b+c>=60|{{eval:b+c}}|{{if:b>c|{{eval:b-c}}|{{eval:c-b}}}}}}",
+							"message": "{{if:b+c>=60|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.|{{if:b>c|Tu as soustrait les minutes : on ajoute les deux durées.|Tu as soustrait les minutes : on ajoute les deux durées.}}}}",
+							"label": "Plus de 60 min"
+						},
+						{
+							"answer": "{{if:b+c>=100|{{eval:b+c-100}}|{{if:b+c>=60|{{eval:b+c}}|{{if:b>c|{{eval:b-c}}|{{eval:c-b}}}}}}}}",
+							"message": "{{if:b+c>=100|Une heure fait $60$ min, pas $100$.|{{if:b+c>=60|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.|{{if:b>c|Tu as soustrait les minutes : on ajoute les deux durées.|Tu as soustrait les minutes : on ajoute les deux durées.}}}}}}",
+							"label": "Une heure fait 60 min, pas 100"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..59"
+				},
+				{
+					"name": "c",
+					"expression": "1..59"
+				},
+				{
+					"name": "q",
+					"expression": "eval:a+floor(((b)+(c))/60)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(b)+(c)-60*floor(((b)+(c))/60)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:b+c>=60|$$\\begin{align}{{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} &= {{a}}~\\unit{h} + {{eval:b+c}}~\\unit{min}\\\\ &= {{a}}~\\unit{h} + 60~\\unit{min} + {{r}}~\\unit{min}\\\\ &= {{a}}~\\unit{h} + 1~\\unit{h} + {{r}}~\\unit{min}\\\\ &= {{q}}~\\unit{h}~{{r}}~\\unit{min}\\end{align}$$|${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} = {{a}}~\\unit{h}~{{eval:b+c}}~\\unit{min}$}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4", "55"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "56",
+				"c": "59"
+			},
+			"description": "3 h 56 min + 59 min = 4 h 55 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "115"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "56",
+				"c": "59"
+			},
+			"description": "115 min non convertis",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "55"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "56",
+				"c": "59"
+			},
+			"description": "heure de retenue oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "37"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "5",
+				"c": "32"
+			},
+			"description": "sans retenue : 1 h 37 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "30",
+				"c": "30"
+			},
+			"description": "pile 60 min : 2 h 0 min",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait les minutes : on ajoute les deux durées.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes : on ajoute les deux durées."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : n'oublie pas l'heure de retenue.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "59"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : n'oublie pas l'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "59"
+			},
+			"answers": ["2", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait les minutes : on ajoute les deux durées.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes : on ajoute les deux durées."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "41",
+				"c": "59"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		}
+	]
+}

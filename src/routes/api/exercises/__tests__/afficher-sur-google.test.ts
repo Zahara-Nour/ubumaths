@@ -80,7 +80,7 @@ describe('POST /api/exercises — privé + Google', () => {
 		const result = await failure(() =>
 			(POST as unknown as Handler)(
 				event({
-					category: 'automatisme',
+					category: 'technique',
 					variations: VARIATIONS,
 					is_public: false,
 					search_indexed: true
@@ -97,7 +97,7 @@ describe('POST /api/exercises — privé + Google', () => {
 		const result = await failure(() =>
 			(POST as unknown as Handler)(
 				event({
-					category: 'automatisme',
+					category: 'technique',
 					variations: VARIATIONS,
 					is_public: true,
 					search_indexed: true
@@ -135,7 +135,8 @@ describe('PUT /api/exercises/[id] — privé + Google', () => {
 			undefined, // locals.supabase : sans objet ici, `updateExercise` est simulé
 			EXERCISE_ID,
 			expect.objectContaining({ search_indexed: true }),
-			TEACHER_ID
+			TEACHER_ID,
+			undefined // sans `version_id` : la dernière version (ADR 0044)
 		);
 	});
 

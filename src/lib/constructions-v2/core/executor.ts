@@ -20,7 +20,9 @@ import {
 	isPointElement,
 	isLine,
 	isSegment,
-	isRay
+	isRay,
+	isPolygon,
+	isVectorByPoints
 } from '#lib/geometry-core/types/elements.ts';
 import { SymbolTable } from '#lib/geometry-core/dsl/symbol-table.ts';
 import type { ResolvedArgs, ResolvedValue } from '#lib/geometry-core/dsl/builtins.ts';
@@ -38,12 +40,14 @@ import type {
 	ChoreographyCtx,
 	ChoreographyResult,
 	ChoreographyProduced,
+	NamedArgRef,
 	SubStep
 } from './choreographies/types';
 import { ChoreographyError } from './choreographies/types';
 import { CHOREOGRAPHED_BUILTINS } from './choreographies/registry';
 import { applyFinalVisibility } from './choreographies/visibility';
 import { createAuxLabeler, createNameTaken, shownName } from './choreographies/names';
+import { buildPolygonSideTraces, polygonSides } from './choreographies/polygon-sides';
 
 /**
  * A single entry in the timeline plan.
@@ -66,11 +70,27 @@ interface PlanEntry {
 	readonly voie: Voie | null;
 	/** Sub-step metadata (null for non-decorated statements). */
 	readonly subStep: SubStep | null;
+	/**
+	 * Polygone sans chorégraphie tracé côté par côté à la règle (D28) : les
+	 * sous-étapes viennent de `buildImplicitTrace`, pas d'une voie.
+	 */
+	readonly implicitTrace?: boolean;
 }
+
+/**
+ * Visibilité finale du tracé d'un polygone sans chorégraphie : le polygone
+ * visible, les segments d'appui (`hiddenSupport`) cachés.
+ */
+const IMPLICIT_TRACE_TRIPLE: DecoratorTriple = {
+	contrainte: 'direct',
+	methode: null,
+	visibilite: 'squelette'
+};
 import {
 	DEFAULT_STEP_DURATION,
 	DEFAULT_PAUSE_DURATION,
 	MIN_STEP_DURATION,
+	MIN_MOVE_DURATION,
 	MAX_STEP_DURATION,
 	MS_PER_PIXEL,
 	MS_PER_DEGREE,
@@ -80,7 +100,8 @@ import {
 	INSTRUMENT_RAMP_MS,
 	INSTRUMENT_MOVE_SPEED_FACTOR,
 	COMPASS_RAISE_MS,
-	COMPASS_LOWER_MS
+	COMPASS_LOWER_MS,
+	PIXELS_PER_UNIT
 } from '../constants';
 
 /** French instrument name to InstrumentType mapping. */
@@ -166,6 +187,28 @@ function expandSegmentArgument(
 }
 
 /**
+ * Arguments nommés de l'appel pour les chorégraphies (`longueur=distance(B, C)`,
+ * `direction=D`) : ids des noms qu'ils citent. Null s'il n'y en a aucun.
+ */
+function namedArgRefs(
+	callExpr: DslFunctionCallExpr,
+	stepper: DslStepper
+): ReadonlyMap<string, NamedArgRef> | null {
+	if (callExpr.namedArgs.size === 0) return null;
+	const refs = new Map<string, NamedArgRef>();
+	for (const [key, expr] of callExpr.namedArgs) {
+		refs.set(key, {
+			id: symbolFigureId(expr, stepper),
+			call:
+				expr.kind === 'call'
+					? { name: expr.name, ids: expr.args.map((arg) => symbolFigureId(arg, stepper)) }
+					: null
+		});
+	}
+	return refs;
+}
+
+/**
  * Pause après une sous-étape chorégraphiée : le temps de lire sa consigne
  * (`READING_MS_PER_CHAR` par caractère), entre la pause par défaut et
  * `MAX_READING_PAUSE`. Sans consigne : la pause par défaut.
@@ -173,6 +216,26 @@ function expandSegmentArgument(
 export function readingPauseMs(instruction: string | undefined): number {
 	const reading = (instruction?.length ?? 0) * READING_MS_PER_CHAR;
 	return Math.min(MAX_READING_PAUSE, Math.max(AUTO_PAUSE_BETWEEN_STEPS, reading));
+}
+
+/**
+ * Plancher de durée suivant `@vitesse(f)` (L186) : les durées minimales
+ * (tracé, déplacement de l'instrument, compas levé puis reposé) se divisent
+ * aussi par une vitesse > 1, sinon `@vitesse(5)` ne raccourcit presque pas un arc.
+ * Une vitesse < 1 ne les allonge pas (revue : `@vitesse(0.1)` aurait dépassé le
+ * plafond `MAX_STEP_DURATION`). La pause de lecture, elle, ne change pas.
+ */
+export function speedScaledMs(ms: number, speedFactor: number): number {
+	return Math.min(ms, Math.round(ms / speedFactor));
+}
+
+/** Instruction `masque(…)` ou `montre(…)` seule sur sa ligne (sans affectation). */
+function isVisibilityCall(stmt: DslStatement): boolean {
+	return (
+		stmt.kind === 'exprStatement' &&
+		stmt.expr.kind === 'call' &&
+		(stmt.expr.name === 'masque' || stmt.expr.name === 'montre')
+	);
 }
 
 /**
@@ -290,6 +353,10 @@ export class ConstructionExecutor {
 	 * indexing.
 	 */
 	private _plan: PlanEntry[] = [];
+	/** Vrai quand un `seekTo` a été interrompu par une erreur (cf. `seekTo`). */
+	private _seekNeedsReset = false;
+	/** Éléments de la figure à la fin du dernier `seekTo` (cf. `figureChangedSinceSeek`). */
+	private _seekElements: readonly GeoElement[] = [];
 	/** Current position in `_plan` (-1 before first step). */
 	private _timelineIndex = -1;
 	/**
@@ -408,6 +475,8 @@ export class ConstructionExecutor {
 					entry.decoratorTriple,
 					this.stepper
 				);
+			} else if (entry.implicitTrace) {
+				this._lastChoreographyResult = this.buildImplicitTrace(this.stepper.figure, sizeBefore);
 			} else {
 				this._lastChoreographyResult = null;
 			}
@@ -441,14 +510,16 @@ export class ConstructionExecutor {
 		// when this is the LAST sub-step of a chorégraphié statement. The
 		// visibility is intentionally not applied here — it would interfere
 		// with elements currently being animated.
+		const finalTriple =
+			entry.decoratorTriple ?? (entry.implicitTrace ? IMPLICIT_TRACE_TRIPLE : null);
 		if (
 			entry.isLastEntryOfStatement &&
-			entry.decoratorTriple !== null &&
+			finalTriple !== null &&
 			this._lastChoreographyResult !== null
 		) {
 			this._pendingVisibility = {
 				produced: this._lastChoreographyResult.produced,
-				triple: entry.decoratorTriple
+				triple: finalTriple
 			};
 		}
 		return true;
@@ -555,7 +626,7 @@ export class ConstructionExecutor {
 			if (subStep.secondaryInstrument === 'pencil' && subStep.animateDrawableIds.length > 0) {
 				const segId = subStep.animateDrawableIds[0];
 				const seg = this.stepper.figure.getElementById(segId);
-				if (seg && seg.type === 'segment') {
+				if (seg && (isSegment(seg) || isVectorByPoints(seg))) {
 					const startPos = this.stepper.figure.getPosition(seg.startId);
 					if (startPos) {
 						secondary.x = geoToNumber(startPos.x);
@@ -596,7 +667,8 @@ export class ConstructionExecutor {
 			stepper
 		);
 		if (!resolved) return null;
-		const args = lineName ? { ...resolved, lineName } : resolved;
+		const named = namedArgRefs(callExpr, stepper);
+		const args = { ...resolved, ...(lineName ? { lineName } : {}), ...(named ? { named } : {}) };
 		const auxLabel = createAuxLabeler(
 			stepper.figure,
 			this._scriptNames,
@@ -735,15 +807,47 @@ export class ConstructionExecutor {
 		this._moveDurationMs = 0;
 		this._lastCompassRadius = 0;
 		this._compassCurRadius = 0;
-		this._stepPhases = [];
-		this._plan = [];
+		// Frise, phases et durées viennent de la pré-simulation de `load()` :
+		// elles ne dépendent que du script, on les garde.
 		this._timelineIndex = -1;
 		this._currentSubStep = null;
 		this._pendingVisibility = null;
 		this._currentDecoratorTriple = null;
 		this._currentVoie = null;
 		this._lastChoreographyResult = null;
-		this._stepDurations = this.calculateStepDurations();
+		this._seekNeedsReset = false;
+	}
+
+	/**
+	 * Amène la lecture au pas `stepIndex` de la frise. En avant, ne joue que
+	 * les pas qui manquent ; en arrière (ou sur place), repart du début. Repart
+	 * aussi du début quand la figure a changé hors de `step()` (point déplacé à
+	 * la souris en mode `interactive`) : les pas suivants sont pré-simulés sur
+	 * la figure d'origine. Un pas qui lève une erreur laisse l'état à moitié
+	 * avancé : le déplacement suivant repart alors du début.
+	 */
+	seekTo(stepIndex: number): void {
+		if (this._seekNeedsReset || stepIndex <= this._timelineIndex || this.figureChangedSinceSeek()) {
+			this.reset();
+		}
+		this._seekNeedsReset = true;
+		while (this._timelineIndex < stepIndex && this.step()) {
+			// continue
+		}
+		this._seekNeedsReset = false;
+		this._seekElements = this.figure.getAllElements();
+	}
+
+	/**
+	 * La figure remplace l'objet d'un élément à chaque modification : un objet
+	 * différent de ceux laissés par le dernier `seekTo` = figure touchée ailleurs.
+	 */
+	private figureChangedSinceSeek(): boolean {
+		const current = this.figure.getAllElements();
+		return (
+			current.length !== this._seekElements.length ||
+			current.some((el, i) => el !== this._seekElements[i])
+		);
 	}
 
 	// ─── Accessors ───────────────────────────────────────────
@@ -960,7 +1064,7 @@ export class ConstructionExecutor {
 		this._instrumentEndPoses.clear();
 
 		for (const el of newElements) {
-			if (el.type === 'segment') {
+			if (isSegment(el) || isVectorByPoints(el)) {
 				const p1 = fig.getPosition(el.startId);
 				const p2 = fig.getPosition(el.endId);
 				if (!p1 || !p2) continue;
@@ -1085,10 +1189,6 @@ export class ConstructionExecutor {
 		return 0; // circleByRadius starts at angle 0
 	}
 
-	/** Compute the ending angle (in degrees) after compass finishes drawing.
-	 *  For circles: startAngle + 360 (full circle, same as start).
-	 *  For arcByAngles: end angle from element.
-	 *  For arcByPoints: angle from center to end point. */
 	/** Compute start angle from a list of new elements (for pre-simulation). */
 	private computeStartAngleForStep(elements: GeoElement[], fig: Figure): number {
 		for (const el of elements) {
@@ -1109,6 +1209,10 @@ export class ConstructionExecutor {
 		return 0;
 	}
 
+	/** Compute the ending angle (in degrees) after compass finishes drawing.
+	 *  For circles: startAngle + 360 (full circle, same as start).
+	 *  For arcByAngles: end angle from element.
+	 *  For arcByPoints: angle from center to end point. */
 	private computeCompassEndAngle(el: GeoElement, fig: Figure): number {
 		if (isCircleByRadius(el)) {
 			return 0; // full circle ends where it started
@@ -1217,11 +1321,57 @@ export class ConstructionExecutor {
 	}
 
 	/**
+	 * Tracé d'un polygone sans chorégraphie (D28) : l'instruction a créé un
+	 * seul polygone visible, sans autre objet à tracer (segment, cercle,
+	 * droite…). Ses côtés sont tracés à la règle un par un, ceux déjà tracés
+	 * par un segment visible sautés. Null si l'instruction ne s'y prête pas
+	 * ou si tous les côtés sont déjà tracés (le polygone apparaît alors d'un
+	 * coup, comme avant). Mêmes appels, donc mêmes ids, à la pré-passe et à
+	 * l'exécution.
+	 */
+	private buildImplicitTrace(fig: Figure, sizeBefore: number): ChoreographyResult | null {
+		const created = fig
+			.getAllElements()
+			.slice(sizeBefore)
+			.filter((el) => el.visible !== false);
+		const polygons = created.filter(isPolygon);
+		if (polygons.length !== 1) return null;
+		const others = created.some(
+			(el) => DRAWABLE_TYPES.has(el.type) || el.type === 'line' || el.type === 'ray'
+		);
+		if (others) return null;
+		const polygonId = polygons[0].id;
+		const { subSteps, segmentIds } = buildPolygonSideTraces(
+			fig,
+			polygonId,
+			polygonSides(fig, polygonId)
+		);
+		if (subSteps.length === 0) return null;
+		// Le reste de ce qui est créé avec le polygone (marque d'angle droit d'un
+		// `carre`…) attend, comme lui, la fin du dernier côté.
+		const extras = created
+			.filter((el) => el.id !== polygonId && !isPointElement(el))
+			.map((el) => el.id);
+		if (extras.length > 0) {
+			for (const id of extras) fig.hideElement(id);
+			const last = subSteps[subSteps.length - 1];
+			subSteps[subSteps.length - 1] = {
+				...last,
+				animateDrawableIds: [...last.animateDrawableIds, ...extras]
+			};
+		}
+		return {
+			subSteps,
+			produced: { principal: polygonId, charnieres: [], traces: [], hiddenSupport: segmentIds }
+		};
+	}
+
+	/**
 	 * Pose du crayon au bout d'un segment tracé : à l'extrémité, incliné de
 	 * 45° sur le trait comme pendant le tracé (`pencilRotation` de la toile).
 	 */
 	private pencilEndPose(el: GeoElement, fig: Figure): InstrumentPose | null {
-		if (!isSegment(el)) return null;
+		if (!isSegment(el) && !isVectorByPoints(el)) return null;
 		const p1 = fig.getPosition(el.startId);
 		const p2 = fig.getPosition(el.endId);
 		if (!p1 || !p2) return null;
@@ -1384,6 +1534,35 @@ export class ConstructionExecutor {
 					// legacy timing path so the script still progresses.
 				}
 
+				// ─── Polygone sans chorégraphie : un pas par côté, à la règle (D28) ───
+				const implicit = triple ? null : this.buildImplicitTrace(fig, sizeBefore);
+				if (implicit) {
+					applyFinalVisibility(fig, implicit.produced, IMPLICIT_TRACE_TRIPLE);
+					const subSteps = implicit.subSteps;
+					for (let j = 0; j < subSteps.length; j++) {
+						const timing = this.computeSubStepTiming(subSteps[j], speedFactor, instrumentPos);
+						durations.push(timing.totalDuration);
+						this._stepPhases.push(timing.phases);
+						this._plan.push({
+							statement: stmt,
+							isStatementBoundary: j === 0,
+							isLastEntryOfStatement: j === subSteps.length - 1,
+							decoratorTriple: null,
+							voie: null,
+							subStep: subSteps[j],
+							implicitTrace: true
+						});
+						if (timing.newInstrumentPos) {
+							instrumentPos[timing.newInstrumentPos.type] = {
+								x: timing.newInstrumentPos.x,
+								y: timing.newInstrumentPos.y,
+								rotation: timing.newInstrumentPos.rotation
+							};
+						}
+					}
+					continue;
+				}
+
 				// ─── Legacy non-chorégraphié timing ───
 				// `voie` may still be non-null when a decorated statement's
 				// choreography returns no sub-steps (stub) — keep it so the
@@ -1450,7 +1629,7 @@ export class ConstructionExecutor {
 		};
 		newInstrumentPos: { type: InstrumentType; x: number; y: number; rotation: number } | null;
 	} {
-		const PPU = 40;
+		const PPU = PIXELS_PER_UNIT;
 
 		// Fade-in sub-steps (no instrument, no progressive trace) : short fade,
 		// then the reading pause. The fade ends at `drawPhaseEnd` ; the canvas
@@ -1472,14 +1651,17 @@ export class ConstructionExecutor {
 			};
 		}
 
-		// Draw duration from explicit geometric distance. For `compass-measure`,
-		// no arc is drawn — the step is purely a move + pause to visualize
-		// the compass taking a measure between two points.
-		const isMeasure = subStep.kind === 'compass-measure';
+		// Draw duration from explicit geometric distance. For `compass-measure`
+		// and `instrument-move`, nothing is drawn — the step is purely a move +
+		// pause (the compass takes a measure, or another instrument is placed).
+		const isMeasure = subStep.kind === 'compass-measure' || subStep.kind === 'instrument-move';
 		const rawDraw = isMeasure ? 0 : Math.round(subStep.geometricDistance * PPU * MS_PER_PIXEL);
 		const drawDuration = isMeasure
 			? 0
-			: Math.max(MIN_STEP_DURATION, Math.min(MAX_STEP_DURATION, Math.round(rawDraw / speedFactor)));
+			: Math.max(
+					speedScaledMs(MIN_STEP_DURATION, speedFactor),
+					Math.min(MAX_STEP_DURATION, Math.round(rawDraw / speedFactor))
+				);
 
 		// Move duration from instrument position delta.
 		let moveDuration = 0;
@@ -1505,7 +1687,7 @@ export class ConstructionExecutor {
 			);
 			const totalCruiseMs = Math.max(cruiseMs, rotMs);
 			moveDuration = Math.max(
-				600,
+				speedScaledMs(MIN_MOVE_DURATION, speedFactor),
 				totalCruiseMs <= INSTRUMENT_RAMP_MS ? totalCruiseMs : totalCruiseMs + INSTRUMENT_RAMP_MS
 			);
 
@@ -1530,8 +1712,8 @@ export class ConstructionExecutor {
 		}
 
 		const isCompassDraw = subStep.kind === 'compass-draw';
-		const raiseDuration = isCompassDraw ? COMPASS_RAISE_MS : 0;
-		const lowerDuration = isCompassDraw ? COMPASS_LOWER_MS : 0;
+		const raiseDuration = isCompassDraw ? speedScaledMs(COMPASS_RAISE_MS, speedFactor) : 0;
+		const lowerDuration = isCompassDraw ? speedScaledMs(COMPASS_LOWER_MS, speedFactor) : 0;
 
 		const totalDuration =
 			moveDuration +
@@ -1573,7 +1755,7 @@ export class ConstructionExecutor {
 		instrumentPos: Record<string, { x: number; y: number; rotation: number }>,
 		durations: number[]
 	): void {
-		const PPU = 40;
+		const PPU = PIXELS_PER_UNIT;
 		const newElements = fig.getAllElements().slice(sizeBefore);
 
 		const hasDrawable = newElements.some(
@@ -1586,9 +1768,14 @@ export class ConstructionExecutor {
 		if (!hasDrawable) {
 			const adjusted = Math.round(DEFAULT_STEP_DURATION / speedFactor);
 			const needsPause = hasPoint || hasFadeInLine;
-			const stepDur = needsPause
-				? Math.max(100, Math.min(MAX_STEP_DURATION, adjusted)) + AUTO_PAUSE_BETWEEN_STEPS
-				: Math.max(100, Math.min(MAX_STEP_DURATION, adjusted));
+			// `masque(…)` / `montre(…)` qui ne crée rien : instantané, comme une
+			// directive ; des effacements à la suite tombent au même instant (V76).
+			const instantaneous = newElements.length === 0 && isVisibilityCall(stmt);
+			const stepDur = instantaneous
+				? 0
+				: needsPause
+					? Math.max(100, Math.min(MAX_STEP_DURATION, adjusted)) + AUTO_PAUSE_BETWEEN_STEPS
+					: Math.max(100, Math.min(MAX_STEP_DURATION, adjusted));
 			durations.push(stepDur);
 			this._stepPhases.push({
 				movePhaseEnd: 0,
@@ -1615,7 +1802,7 @@ export class ConstructionExecutor {
 		for (const el of newElements) {
 			if (!DRAWABLE_TYPES.has(el.type)) continue;
 
-			if (el.type === 'segment') {
+			if (isSegment(el) || isVectorByPoints(el)) {
 				const p1 = fig.getPosition(el.startId);
 				const p2 = fig.getPosition(el.endId);
 				if (p1 && p2) {
@@ -1683,7 +1870,7 @@ export class ConstructionExecutor {
 		}
 
 		drawDuration = Math.max(
-			MIN_STEP_DURATION,
+			speedScaledMs(MIN_STEP_DURATION, speedFactor),
 			Math.min(MAX_STEP_DURATION, Math.round(drawDuration / speedFactor))
 		);
 
@@ -1707,7 +1894,7 @@ export class ConstructionExecutor {
 
 			const totalCruiseMs = Math.max(cruiseMs, rotMs);
 			moveDuration = Math.max(
-				600,
+				speedScaledMs(MIN_MOVE_DURATION, speedFactor),
 				totalCruiseMs <= INSTRUMENT_RAMP_MS ? totalCruiseMs : totalCruiseMs + INSTRUMENT_RAMP_MS
 			);
 
@@ -1720,8 +1907,8 @@ export class ConstructionExecutor {
 		}
 
 		const isCompass = instrumentTarget?.type === 'compass';
-		const raiseDuration = isCompass ? COMPASS_RAISE_MS : 0;
-		const lowerDuration = isCompass ? COMPASS_LOWER_MS : 0;
+		const raiseDuration = isCompass ? speedScaledMs(COMPASS_RAISE_MS, speedFactor) : 0;
+		const lowerDuration = isCompass ? speedScaledMs(COMPASS_LOWER_MS, speedFactor) : 0;
 
 		const totalDuration =
 			moveDuration + raiseDuration + drawDuration + lowerDuration + AUTO_PAUSE_BETWEEN_STEPS;

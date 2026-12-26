@@ -1,0 +1,199 @@
+{
+	"id": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-035"
+	},
+	"title": "Se servir d'une probabilité estimée par une fréquence",
+	"description": "Estimer une probabilité par une fréquence (dé truqué), s'en servir pour prévoir un nombre de succès (punaise)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a lancé une punaise $1\\,000$ fois : elle est tombée ${{eval:10*m}}$ fois pointe en haut. On la lance encore ${{eval:100*j}}$ fois.\n\nOn peut s'attendre à la voir pointe en haut environ $?$ fois.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "25..45"
+				},
+				{
+					"name": "j",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["m-5*floor(m/5)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:j*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m}}",
+							"message": "Tu as recopié le nombre de « pointe en haut » sur $1\\,000$ lancers : sur ${{eval:100*j}}$ lancers, on multiplie ${{eval:100*j}}$ par la fréquence $0{,}{{m}}$.",
+							"label": "Effectif recopié"
+						},
+						{
+							"answer": "{{eval:50*j}}",
+							"message": "Les deux issues n'ont pas la même chance : utilise la fréquence $0{,}{{m}}$, pas $\\dfrac{1}{2}$.",
+							"label": "Une chance sur deux"
+						},
+						{
+							"answer": "{{eval:j*(100-m)}}",
+							"message": "Tu as compté les « pointe en bas » : la fréquence de « pointe en haut » est $0{,}{{m}}$.",
+							"label": "Pointe en bas"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $1\\,000$ lancers, la fréquence de « pointe en haut » est $\\dfrac{ {{eval:10*m}} }{1\\,000}=0{,}{{m}}$ : c'est une estimation de la probabilité.",
+					"Sur ${{eval:100*j}}$ lancers : ${{eval:100*j}}\\times0{,}{{m}}=\\textcolor{{{color:primary.0}}}{ {{eval:j*m}} }$ fois environ."
+				]
+			},
+			"hint": "Calcule d'abord la fréquence de « pointe en haut » sur les $1\\,000$ lancers."
+		},
+		{
+			"statement": "On soupçonne un dé d'être truqué. Sur $1\\,000$ lancers, le $6$ est sorti ${{eval:10*m}}$ fois.\n\nUne estimation de la probabilité d'obtenir $6$ avec ce dé est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "21..40"
+				}
+			],
+			"conditions": ["m-10*floor(m/10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m/100}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{6}",
+							"message": "Le dé est truqué : la probabilité n'est pas $\\dfrac{1}{6}$. On l'estime par la fréquence observée.",
+							"label": "Dé équilibré"
+						},
+						{
+							"answer": "{{eval:10*m}}",
+							"message": "C'est le nombre de fois où le $6$ est sorti : divise-le par le nombre de lancers.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Une probabilité est comprise entre $0$ et $1$ : divise par le nombre de lancers, $1\\,000$, pas par $10$.",
+							"label": "Pourcentage sans %"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur un grand nombre de lancers, la fréquence observée estime la probabilité.",
+					"Fréquence du $6$ : $\\dfrac{ {{eval:10*m}} }{1\\,000}=\\textcolor{{{color:primary.0}}}{0{,}{{m}} }$. Le dé semble truqué : un dé équilibré donnerait environ $0{,}17$."
+				]
+			},
+			"hint": "Une fréquence, c'est un nombre de fois divisé par un nombre de lancers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 500 × 0,38",
+			"variationIndex": 0,
+			"variables": {
+				"m": "38",
+				"j": "5"
+			},
+			"answers": ["190"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "38",
+				"j": "5"
+			},
+			"answers": ["380"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de « pointe en haut » sur $1\\,000$ lancers : sur $500$ lancers, on multiplie $500$ par la fréquence $0{,}38$."
+			}
+		},
+		{
+			"description": "Erreur : une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"m": "38",
+				"j": "5"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux issues n'ont pas la même chance : utilise la fréquence $0{,}38$, pas $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : pointe en bas",
+			"variationIndex": 0,
+			"variables": {
+				"m": "38",
+				"j": "5"
+			},
+			"answers": ["310"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les « pointe en bas » : la fréquence de « pointe en haut » est $0{,}38$."
+			}
+		},
+		{
+			"description": "v1 : 0,27",
+			"variationIndex": 1,
+			"variables": {
+				"m": "27"
+			},
+			"answers": ["0{,}27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/6",
+			"variationIndex": 1,
+			"variables": {
+				"m": "27"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est truqué : la probabilité n'est pas $\\dfrac{1}{6}$. On l'estime par la fréquence observée."
+			}
+		},
+		{
+			"description": "Erreur : effectif",
+			"variationIndex": 1,
+			"variables": {
+				"m": "27"
+			},
+			"answers": ["270"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de fois où le $6$ est sorti : divise-le par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Erreur : pourcentage sans %",
+			"variationIndex": 1,
+			"variables": {
+				"m": "27"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est comprise entre $0$ et $1$ : divise par le nombre de lancers, $1\\,000$, pas par $10$."
+			}
+		}
+	]
+}

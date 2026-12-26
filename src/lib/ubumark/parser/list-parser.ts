@@ -13,7 +13,7 @@
  * @module ubumark/parser/list-parser
  */
 
-import type { ListNode, ListItemNode } from '../types';
+import type { ListNode, ListItemNode, ParagraphNode } from '../types';
 
 // ============================================================================
 // TYPES
@@ -25,12 +25,16 @@ import type { ListNode, ListItemNode } from '../types';
 interface RawListItem {
 	content: string; // Text content (without marker)
 	indent: number; // Indentation level (0, 1, 2, ...)
+	column: number; // Espaces écrits avant le marqueur
 	ordered: boolean; // true for numbered lists
 	startNumber?: number; // Starting number for ordered lists
 	marker: string; // Original marker (e.g., '1.', '-', 'a)')
 	continuations: string[]; // Additional paragraphs for this item (loose list support)
 	hasBlankBeforeNested: boolean; // true if there's a blank line before nested content
 	lateContinations: string[]; // Continuations that come AFTER nested items
+	// Pour chaque entrée de `lateContinations` : le dernier item écrit avant elle ; le
+	// paragraphe se place juste après lui, entre deux sous-listes (écart V315)
+	lateAfter: (RawListItem | undefined)[];
 	columnsBefore?: number; // `:colonnes N` placé juste avant cet item (ouvre une sous-liste)
 }
 
@@ -62,6 +66,15 @@ const LIST_ITEM_REGEX = /^(\s*)(?:(\d+|[a-z])[.)]|([-*+]))(?:\s+(.*))?$/;
  * Un ```x``` en ligne ou un `~~~ texte` n'en sont pas : rien qu'un nom de langue après.
  */
 const FENCE_OPENING_REGEX = /^(`{3,}|~{3,})[\w-]*\s*$/;
+
+/** Ouverture ou fermeture d'un bloc de code ; un ```x``` en ligne n'en est pas une */
+const FENCE_MARKER_REGEX = /^( {0,3})(`{3,}(?!.*`)|~{3,})/;
+
+/** Ligne finie par un saut de ligne dur : `\` ou deux espaces */
+const HARD_BREAK_REGEX = /(?:\\| {2})$/;
+
+/** Texte dont la dernière ligne est une ligne de tableau (`| … |`) */
+const TABLE_LINE_REGEX = /(?:^|\n) {0,3}\|[^\n]*\|\s*$/;
 
 /**
  * Marqueur `:colonnes N` (N de 1 à 4) sur sa propre ligne, avant une liste.
@@ -152,12 +165,14 @@ function parseListItemLine(line: string): RawListItem | null {
 			// Only trim leading whitespace - trailing spaces may be significant for hardbreaks
 			content: content?.trimStart() ?? '',
 			indent,
+			column: spaces.length,
 			ordered: true,
 			startNumber,
 			marker: `${marker}.`,
 			continuations: [],
 			hasBlankBeforeNested: false,
-			lateContinations: []
+			lateContinations: [],
+			lateAfter: []
 		};
 	}
 
@@ -172,11 +187,13 @@ function parseListItemLine(line: string): RawListItem | null {
 			// Only trim leading whitespace - trailing spaces may be significant for hardbreaks
 			content: content?.trimStart() ?? '',
 			indent,
+			column: spaces.length,
 			ordered: false,
 			marker,
 			continuations: [],
 			hasBlankBeforeNested: false,
-			lateContinations: []
+			lateContinations: [],
+			lateAfter: []
 		};
 	}
 
@@ -186,6 +203,12 @@ function parseListItemLine(line: string): RawListItem | null {
 // ============================================================================
 // LIST PARSING
 // ============================================================================
+
+/** Paragraphe écrit après des sous-items : retient le dernier item écrit avant lui */
+function pushLate(item: RawListItem, content: string, rawItems: readonly RawListItem[]): void {
+	item.lateContinations.push(content);
+	item.lateAfter.push(rawItems[rawItems.length - 1]);
+}
 
 /**
  * Parse consecutive list items into a list structure
@@ -227,9 +250,12 @@ export function parseList(lines: string[]): ListNode[] {
 	// Track code fence state to handle blank lines inside code blocks
 	let inCodeFence = false;
 	let codeFenceChar = '';
+	let codeFenceIndent = 0; // Retrait de l'ouverture
 
 	// Track if we're in "late continuation mode" (content after nested items at parent level)
 	let inLateContination = false;
+	// Aucune ligne vide depuis le dernier paragraphe de ce mode : il peut encore s'allonger
+	let lateParagraphOpen = false;
 
 	// `:colonnes N` en retrait consommé : index de l'item qui ouvre sa sous-liste
 	let columnsForItemAt: { index: number; columns: number } | null = null;
@@ -273,7 +299,7 @@ export function parseList(lines: string[]): ListNode[] {
 			// First, save any pending continuation to the previous item
 			if (currentItem && pendingContinuation.length > 0) {
 				if (inLateContination) {
-					currentItem.lateContinations.push(pendingContinuation.join('\n').trim());
+					pushLate(currentItem, pendingContinuation.join('\n').trim(), rawItems);
 				} else {
 					currentItem.continuations.push(pendingContinuation.join('\n').trim());
 				}
@@ -284,6 +310,7 @@ export function parseList(lines: string[]): ListNode[] {
 			// Reset code fence and late continuation state for new item
 			inCodeFence = false;
 			codeFenceChar = '';
+			codeFenceIndent = 0;
 			inLateContination = false;
 			// Bloc ouvert sur la ligne même de l'item (`- ```cubes`) : l'ouverture rejoint
 			// son corps dans la continuation, sinon les deux finissent dans deux
@@ -294,6 +321,12 @@ export function parseList(lines: string[]): ListNode[] {
 				parsed.content = '';
 				inCodeFence = true;
 				codeFenceChar = openingFence[1][0];
+				// Marge réelle du contenu, moins celle que retire la lecture des lignes suivantes
+				const contentColumn = parsed.column + parsed.marker.length + 1;
+				codeFenceIndent = Math.max(
+					0,
+					contentColumn - (parsed.indent + 1) * (parsed.ordered ? 3 : 2)
+				);
 			}
 		} else if (currentItem && !isBlank) {
 			// This is a continuation line (indented content after a list item)
@@ -309,7 +342,18 @@ export function parseList(lines: string[]): ListNode[] {
 
 			// If the line's indent is LESS than expected, it might belong to a parent level
 			// In that case, find the appropriate parent item to attach to
-			if (actualIndent < continuationIndentSize && currentItem.indent > 0 && !inLateContination) {
+			// `continuationIndentSize` suppose tous les parents du même type : une puce sous
+			// « 1. / a. » y attend 6 espaces, la marge de la sous-question. Une ligne qui ne
+			// dépasse pas le marqueur n'est donc jamais dans l'item (écart V388)
+			// — sauf après un saut de ligne dur, qui promet la suite du même paragraphe
+			const previousLine: string = pendingContinuation.at(-1) ?? currentItem.content;
+			const notPastMarker: boolean =
+				!inCodeFence && actualIndent <= currentItem.column && !HARD_BREAK_REGEX.test(previousLine);
+			if (
+				(actualIndent < continuationIndentSize || notPastMarker) &&
+				currentItem.indent > 0 &&
+				!inLateContination
+			) {
 				// Find the parent-level item in rawItems (last item at a lower indent)
 				let parentItem: RawListItem | null = null;
 				for (let idx = rawItems.length - 1; idx >= 0; idx--) {
@@ -327,6 +371,7 @@ export function parseList(lines: string[]): ListNode[] {
 						}
 						currentItem = parentItem;
 						inLateContination = true; // Enter late continuation mode
+						lateParagraphOpen = false;
 						break;
 					}
 				}
@@ -349,13 +394,13 @@ export function parseList(lines: string[]): ListNode[] {
 					? pendingContinuation[pendingContinuation.length - 1]
 					: currentItem.content;
 
-			if (lastContent.endsWith('\\') || / {2}$/.test(lastContent)) {
+			if (HARD_BREAK_REGEX.test(lastContent)) {
 				// Hardbreak continuation - append to the same paragraph
 				if (inLateContination) {
 					if (currentItem.lateContinations.length > 0) {
 						currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n' + trimmed;
 					} else {
-						currentItem.lateContinations.push(trimmed);
+						pushLate(currentItem, trimmed, rawItems);
 					}
 				} else if (pendingContinuation.length > 0) {
 					pendingContinuation[pendingContinuation.length - 1] += '\n' + trimmed;
@@ -365,11 +410,14 @@ export function parseList(lines: string[]): ListNode[] {
 			} else {
 				// Normal continuation - add to pending or late
 				if (inLateContination) {
-					// When in a code fence, append to the last entry to keep the block together
-					if (inCodeFence && currentItem.lateContinations.length > 0) {
+					// Bloc de code et lignes d'un même tableau restent ensemble ; tout autre voisin
+					// (image, formule, texte) garde son propre paragraphe
+					const sameTable = TABLE_LINE_REGEX.test(trimmed) && TABLE_LINE_REGEX.test(lastContent);
+					if (lateParagraphOpen && (inCodeFence || sameTable)) {
 						currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n' + trimmed;
 					} else {
-						currentItem.lateContinations.push(trimmed);
+						pushLate(currentItem, trimmed, rawItems);
+						lateParagraphOpen = true;
 					}
 				} else {
 					pendingContinuation.push(trimmed);
@@ -377,14 +425,17 @@ export function parseList(lines: string[]): ListNode[] {
 			}
 
 			// Check for code fence markers (``` or ~~~)
-			const fenceMatch = trimmed.match(/^(`{3,}|~{3,})/);
+			// Retrait toléré : sous « 1. / a. », le contenu d'une puce garde 2 espaces ici
+			const fenceMatch = trimmed.match(FENCE_MARKER_REGEX);
 			if (fenceMatch) {
-				const fenceType = fenceMatch[1][0]; // Get the fence character (` or ~)
+				const fenceType = fenceMatch[2][0]; // Get the fence character (` or ~)
 				if (!inCodeFence) {
 					// Opening fence
 					inCodeFence = true;
 					codeFenceChar = fenceType;
-				} else if (fenceType === codeFenceChar) {
+					codeFenceIndent = fenceMatch[1].length;
+				} else if (fenceType === codeFenceChar && fenceMatch[1].length <= codeFenceIndent) {
+					// Plus en retrait que l'ouverture : bloc intérieur (courbe dans un ````associer)
 					// Closing fence (must match opening type)
 					// For late continuations, append the closing fence to complete the block
 					if (inLateContination && currentItem.lateContinations.length > 0) {
@@ -407,7 +458,11 @@ export function parseList(lines: string[]): ListNode[] {
 					pendingContinuation = [];
 				}
 			}
+		} else if (isBlank && currentItem && inCodeFence && lateParagraphOpen) {
+			// Ligne vide d'un bloc de code écrit après des sous-items : elle en fait partie
+			currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n';
 		} else if (isBlank && currentItem && pendingContinuation.length === 0) {
+			lateParagraphOpen = false;
 			// Blank line with no pending continuation - this indicates a loose list
 			// Mark the current item as having a blank line before its next nested/sibling content
 			currentItem.hasBlankBeforeNested = true;
@@ -417,7 +472,7 @@ export function parseList(lines: string[]): ListNode[] {
 	// Don't forget to save the last pending continuation
 	if (currentItem && pendingContinuation.length > 0) {
 		if (inLateContination) {
-			currentItem.lateContinations.push(pendingContinuation.join('\n').trim());
+			pushLate(currentItem, pendingContinuation.join('\n').trim(), rawItems);
 		} else {
 			currentItem.continuations.push(pendingContinuation.join('\n').trim());
 		}
@@ -522,29 +577,40 @@ function buildListHierarchy(items: RawListItem[], baseIndent: number = 0): ListN
 			j++;
 		}
 
-		// Recursively parse nested items
-		if (nestedItems.length > 0) {
-			const nestedLists = buildListHierarchy(nestedItems, item.indent + 1);
-			listItem.children.push(...nestedLists);
-			i = j; // Skip the nested items we just processed
-		} else {
-			i++;
-		}
-
-		// Add late continuation paragraphs (content that comes AFTER nested items)
-		for (const lateCont of item.lateContinations) {
-			if (lateCont) {
-				listItem.children.push({
-					type: 'paragraph',
-					children: [
-						{
-							type: 'text',
-							content: lateCont
-						}
-					]
-				});
+		// Sous-listes et paragraphes écrits après elles, dans l'ordre du texte : un
+		// paragraphe entre deux sous-listes reste entre elles (écart V315)
+		let start = 0;
+		const paragraph = (content: string): ParagraphNode => ({
+			type: 'paragraph',
+			children: [{ type: 'text', content }]
+		});
+		// Paragraphes qu'on ne sait pas placer entre deux sous-listes : à la fin, comme avant
+		const atEnd: string[] = [];
+		item.lateContinations.forEach((lateCont, index) => {
+			if (!lateCont) return;
+			const after = item.lateAfter[index];
+			const cut = after === undefined ? -1 : nestedItems.indexOf(after) + 1;
+			const next = nestedItems[cut];
+			// Coupe seulement devant un enfant direct (sinon ses sous-items seraient perdus)
+			const placeable =
+				cut > 0 && cut >= start && (next === undefined || next.indent === item.indent + 1);
+			if (!placeable || atEnd.length > 0) {
+				atEnd.push(lateCont);
+				return;
 			}
+			if (cut > start) {
+				listItem.children.push(
+					...buildListHierarchy(nestedItems.slice(start, cut), item.indent + 1)
+				);
+				start = cut;
+			}
+			listItem.children.push(paragraph(lateCont));
+		});
+		if (start < nestedItems.length) {
+			listItem.children.push(...buildListHierarchy(nestedItems.slice(start), item.indent + 1));
 		}
+		listItem.children.push(...atEnd.map(paragraph));
+		i = nestedItems.length > 0 ? j : i + 1;
 
 		currentList.items.push(listItem);
 	}

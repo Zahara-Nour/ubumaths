@@ -41,6 +41,8 @@
 				name: string;
 				description?: string;
 				deckType: 'official' | 'personal';
+				/** Attributions déjà faites (L200) */
+				assignmentCount: number;
 			};
 			cards: DeckCard[];
 		};
@@ -194,6 +196,11 @@
 
 		<h1 class="mb-2 text-3xl font-bold">Éditer le deck</h1>
 		<p class="text-muted-foreground">Modifiez les informations et le contenu du deck</p>
+		{#if data.deck.assignmentCount > 0}
+			<p class="mt-2 text-sm text-muted-foreground">
+				Les {lore.entities.student}s qui l'ont déjà reçu gardent l'ancienne version.
+			</p>
+		{/if}
 	</div>
 
 	<!-- Deck Configuration -->

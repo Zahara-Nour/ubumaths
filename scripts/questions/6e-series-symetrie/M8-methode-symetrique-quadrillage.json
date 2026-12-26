@@ -1,0 +1,153 @@
+{
+	"id": "cbe9702a-ffb5-4582-8f14-846914d53a87",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-179"
+	},
+	"title": "Méthode : placer un symétrique sur quadrillage",
+	"description": "Choix : placer un symétrique sur quadrillage en suivant la perpendiculaire à l'axe, axe vertical ou diagonal (nombre tiré ; pièges : 2n, autre ligne, autre direction)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur ce quadrillage, où faut-il placer le symétrique $A'$ du point $A$ par rapport à la droite $d$ ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 8\ngrille: 1\ndescription: Un quadrillage, une droite d verticale et un point A à gauche de d, à {{n}} carreaux de d.\n---\nD1 = point(6, 0, visible=faux)\nD2 = point(6, 8, visible=faux)\nd = droite(D1, D2, couleur=\"bleu\", epaisseur=2)\ntexte(6.3, 7.6, \"d\")\nA = point({{eval:6-n}}, 4, etiquette=\"haut\")\n```\n\n```choix\n- Sur la même ligne que $A$, à ${{n}}$ carreaux à droite de $d$\n- À ${{eval:2*n}}$ carreaux à droite de $d$, sur la même ligne que $A$\n- À ${{n}}$ carreaux à droite de $d$, une ligne plus haut que $A$\n- À ${{n}}$ carreaux au-dessus de $A$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AA')$ est perpendiculaire à $d$ : comme $d$ est verticale, $A'$ est sur la même **ligne horizontale** que $A$.",
+					"$d$ est au milieu de $[AA']$ : $A$ est à ${{n}}$ carreaux de $d$, donc $A'$ est $\\textcolor{{{color:primary.0}}}{\\text{à } {{n}} \\text{ carreaux de l'autre côté}}$."
+				]
+			},
+			"hint": "On compte les carreaux entre $A$ et $d$, pas entre $A$ et le bord."
+		},
+		{
+			"statement": "Sur ce quadrillage, la droite $d$ suit les diagonales des carreaux. Où faut-il placer le symétrique $A'$ du point $A$ par rapport à $d$ ?\n\n```figure\nfenetre: 0 ; 9 ; 0 ; 9\ngrille: 1\ndescription: Un quadrillage, une droite d qui suit les diagonales des carreaux et un point A au-dessus de d, à {{n}} diagonales de carreau de d.\n---\nD1 = point(0, 0, visible=faux)\nD2 = point(9, 9, visible=faux)\nd = droite(D1, D2, couleur=\"bleu\", epaisseur=2)\ntexte(8.2, 8.7, \"d\")\nA = point({{eval:4-n}}, {{eval:4+n}}, etiquette=\"haut\")\n```\n\n```choix\n- À ${{n}}$ diagonales de carreau de l'autre côté de $d$, en partant de $A$ vers $d$ en diagonale\n- Sur la même ligne horizontale que $A$, de l'autre côté de $d$\n- À ${{eval:2*n}}$ diagonales de carreau de l'autre côté de $d$\n- Sur la même colonne que $A$, de l'autre côté de $d$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AA')$ est perpendiculaire à $d$ : comme $d$ suit les diagonales des carreaux, on va de $A$ vers $d$ **en diagonale**, dans l'autre sens des diagonales.",
+					"$A$ est à ${{n}}$ diagonales de carreau de $d$ : on en compte $\\textcolor{{{color:primary.0}}}{{{n}}}$ de plus de l'autre côté. Une ligne ou une colonne ne serait pas perpendiculaire à $d$."
+				]
+			},
+			"hint": "Quelle ligne du quadrillage est perpendiculaire à $d$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même ligne, n carreaux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une ligne plus haut",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "en diagonale, n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même ligne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même colonne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

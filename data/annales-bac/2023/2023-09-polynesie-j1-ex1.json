@@ -1,0 +1,27 @@
+{
+	"title": "Clients d'une concession : électrique ou thermique",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"« plate- forme » corrigé en « plate-forme ».",
+		"Question 2 : « 17 clients en moyenne » ne donne pas un nombre fixe d'épreuves ; énoncé gardé, signalé dans la correction.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

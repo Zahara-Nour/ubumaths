@@ -43,6 +43,23 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		throw error(500, 'La recherche a échoué');
 	}
 
+	// `search_users_unaccent` ne rend pas le statut ; la fiche en a besoin : « Réinitialiser le
+	// mot de passe » n'apparaît que pour un élève approuvé (V320). Lu à part plutôt que de
+	// changer le type de retour de la fonction SQL (une migration pour une colonne).
+	const ids = (users ?? []).map((user: { id: string }) => user.id);
+	const statusById = new Map<string, string>();
+	if (ids.length > 0) {
+		const { data: statuses, error: statusError } = await supabase
+			.from('profiles')
+			.select('id, status')
+			.in('id', ids);
+		if (statusError) {
+			logger.error('Status lookup error:', statusError);
+			throw error(500, 'La recherche a échoué');
+		}
+		for (const row of statuses ?? []) statusById.set(row.id, row.status);
+	}
+
 	// Transform the result to match expected format
 	// RPC returns school_name directly, map it to schools object for consistency
 	const usersWithSchools = users?.map(
@@ -61,6 +78,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			class_ids: string[];
 		}) => ({
 			...user,
+			status: statusById.get(user.id) ?? null,
 			schools: user.school_name ? { name: user.school_name } : null
 		})
 	);

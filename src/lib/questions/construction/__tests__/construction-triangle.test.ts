@@ -171,11 +171,13 @@ describe('vérification triangle : lecture de l’en-tête', () => {
 		expect(readConstructionHeader(source).errors[0]?.message).toMatch(/papier uni/);
 	});
 
+	// Outil n° 98 : avec une étape de figure composée (droite, cercle…), un programme de
+	// construction ; un angle à construire ne s'y mêle pas
 	it('refuse de mêler un triangle à d’autres vérifications', () => {
 		const source = [
 			'fenetre: 0 ; 12 ; 0 ; 9',
 			'verifier: triangle ABC : AC = u ; BC = v',
-			'verifier: droite_par A ; B',
+			'verifier: angle ABy = 50',
 			'---',
 			...BODY
 		].join('\n');

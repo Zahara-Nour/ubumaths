@@ -52,7 +52,7 @@ export function loadLexiconRuntime(now: number = Date.now()): Promise<void> {
 	return loading;
 }
 
-/** Recharger tout de suite (l'admin vient d'enregistrer une entrée). */
+/** Recharger tout de suite (le prof vient d'enregistrer une entrée). */
 export function refreshLexiconRuntime(): Promise<void> {
 	loadedAt = 0;
 	loading = null;

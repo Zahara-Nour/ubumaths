@@ -1,7 +1,8 @@
 <script lang="ts">
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
@@ -518,32 +519,26 @@
 										name="join_code"
 										id="join_code"
 										bind:value={formData.join_code}
-										placeholder="Ex: MATH6A"
+										placeholder="Ex : 1SPE-A26"
 										maxlength="10"
 										class="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
 										required={!autoGenerateCode}
 									/>
 									<p class="mt-1 text-xs text-muted-foreground">
-										Le code doit être unique (6-10 caractères recommandés)
+										Le code doit être unique, de 8 à 10 caractères (un code plus ancien et plus
+										court reste valable tant qu'il ne change pas)
 									</p>
 								{/if}
 							</div>
 
 							<!-- Active Status (only for editing) -->
 							{#if editingClass}
-								<div class="flex items-center gap-2">
-									<input
-										type="checkbox"
-										name="is_active"
-										id="is_active"
-										value="true"
-										bind:checked={formData.is_active}
-										class="h-4 w-4 rounded border-input"
-									/>
-									<label for="is_active" class="text-sm text-foreground">
-										Le {lore.entities.class} est actif
-									</label>
-								</div>
+								<MyCheckbox
+									name="is_active"
+									value="true"
+									bind:checked={formData.is_active}
+									label="Le {lore.entities.class} est actif"
+								/>
 							{/if}
 						</div>
 					</div>

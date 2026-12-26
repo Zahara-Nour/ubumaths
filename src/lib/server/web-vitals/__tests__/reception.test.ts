@@ -10,7 +10,6 @@ import {
 	KNOWN_ROUTES,
 	keepValidSamples,
 	rateLimitKey,
-	rateLimitSubject,
 	routeIdFromPageFile,
 	webVitalsBatchSchema
 } from '../reception.ts';
@@ -38,7 +37,7 @@ describe('routeIdFromPageFile', () => {
 describe('KNOWN_ROUTES', () => {
 	it('contient les pages du site, sous leur identifiant de route', () => {
 		expect(KNOWN_ROUTES.has('/(public)')).toBe(true); // l'accueil
-		expect(KNOWN_ROUTES.has('/(public)/automaths')).toBe(true);
+		expect(KNOWN_ROUTES.has('/(public)/automaths/catalogue')).toBe(true);
 		expect(KNOWN_ROUTES.size).toBeGreaterThan(300);
 	});
 
@@ -77,6 +76,40 @@ describe('keepValidSamples', () => {
 		expect(kept).toEqual([{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 }]);
 	});
 
+	it('garde le temps d’un changement de page (NAV)', () => {
+		expect(
+			keepValidSamples([{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 }], ROUTES)
+		).toEqual([{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 }]);
+	});
+
+	it('une mesure par indicateur et par envoi : un second NAV est écarté', () => {
+		expect(
+			keepValidSamples(
+				[
+					{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 },
+					{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 },
+					{ route: '/', metric: 'NAV', value: 400 }
+				],
+				ROUTES
+			)
+		).toEqual([
+			{ route: '/(public)/cours/[token]', metric: 'NAV', value: 850 },
+			{ route: '/(public)/cours/[token]', metric: 'LCP', value: 1200 }
+		]);
+	});
+
+	it('une mesure écartée ne prend pas la place de l’indicateur', () => {
+		expect(
+			keepValidSamples(
+				[
+					{ route: '/(protected)/dashboard/admin/errors', metric: 'NAV', value: 850 },
+					{ route: '/', metric: 'NAV', value: 400 }
+				],
+				ROUTES
+			)
+		).toEqual([{ route: '/', metric: 'NAV', value: 400 }]);
+	});
+
 	it('écarte une adresse réelle, même de la forme d’une route', () => {
 		// Un jeton en minuscules passe le filtre de la table : la liste l'arrête
 		expect(
@@ -96,6 +129,7 @@ describe('keepValidSamples', () => {
 	it.each([
 		['valeur absurde', { route: '/', metric: 'LCP', value: 5_648_992 }],
 		['valeur négative', { route: '/', metric: 'TTFB', value: -1 }],
+		['changement de page de plus de dix minutes', { route: '/', metric: 'NAV', value: 600_001 }],
 		['CLS au-delà de 100', { route: '/', metric: 'CLS', value: 101 }],
 		['valeur en texte', { route: '/', metric: 'LCP', value: '1200' }],
 		['valeur nulle (NaN sérialisé)', { route: '/', metric: 'LCP', value: null }],
@@ -120,19 +154,6 @@ describe('keepValidSamples', () => {
 			{ route: '/', metric: 'TTFB', value: 90 },
 			{ route: '/', metric: 'CLS', value: 0 }
 		]);
-	});
-});
-
-describe('rateLimitSubject', () => {
-	it('garde une adresse IPv4 entière, même sous sa forme IPv6', () => {
-		expect(rateLimitSubject('203.0.113.7')).toBe('203.0.113.7');
-		expect(rateLimitSubject('::ffff:203.0.113.7')).toBe('203.0.113.7');
-	});
-
-	it('réduit une adresse IPv6 à son préfixe /64, quelle que soit son écriture', () => {
-		expect(rateLimitSubject('2001:db8:12:34:aaaa:bbbb:cccc:dddd')).toBe('2001:db8:12:34');
-		expect(rateLimitSubject('2001:0DB8:0012:0034::1')).toBe('2001:db8:12:34');
-		expect(rateLimitSubject('2001:db8::1')).toBe('2001:db8:0:0');
 	});
 });
 

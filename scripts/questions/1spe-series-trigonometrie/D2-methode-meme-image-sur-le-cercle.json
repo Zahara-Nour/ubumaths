@@ -1,0 +1,176 @@
+{
+	"id": "523dd21b-6410-4b47-832b-05cbf36522e7",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-304"
+	},
+	"title": "Méthode : deux réels ont-ils la même image ?",
+	"description": "Choix de la démarche : la différence est-elle un multiple de 2π ? Pièges : numérateurs, multiple de π.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si les réels $\\dfrac{29\\pi}{6}$ et $\\dfrac{5\\pi}{6}$ sont associés au même point du cercle trigonométrique, on :\n\n```choix\n- calcule leur différence et on regarde si c'est un multiple de $2\\pi$\n- compare leurs numérateurs\n- regarde si leur différence est un multiple de $\\pi$\n- compare leurs dénominateurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux réels ont la même image quand ils diffèrent d'un nombre entier de tours, c'est-à-dire d'un multiple de $2\\pi$.",
+					"Ici, $\\dfrac{29\\pi}{6}-\\dfrac{5\\pi}{6}=\\dfrac{24\\pi}{6}=4\\pi=2\\times2\\pi$ : même image."
+				]
+			},
+			"hint": "Qu'est-ce qui ramène au même point du cercle ?"
+		},
+		{
+			"statement": "$\\dfrac{29\\pi}{6}-\\dfrac{5\\pi}{6}=4\\pi$. On en déduit que ces deux réels :\n\n```choix\n- sont associés au même point, car $4\\pi=2\\times2\\pi$\n- sont associés à deux points diamétralement opposés\n- ne sont pas associés au même point, car $4\\pi\\neq2\\pi$\n- sont associés à deux points symétriques par rapport à l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$4\\pi$ fait deux tours complets : les deux réels ont la même image."]
+			},
+			"hint": "Combien de tours complets représente $4\\pi$ ?"
+		},
+		{
+			"statement": "$\\dfrac{19\\pi}{4}-\\dfrac{7\\pi}{4}=3\\pi$. On en déduit que ces deux réels :\n\n```choix\n- ne sont pas associés au même point, car $3\\pi$ n'est pas un multiple de $2\\pi$\n- sont associés au même point, car $3\\pi$ est un multiple de $\\pi$\n- sont associés au même point, car leurs dénominateurs sont égaux\n- sont associés au même point, car leur différence est positive\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3\\pi=2\\pi+\\pi$ : un tour et un demi-tour. Les deux points sont diamétralement opposés, pas confondus."
+				]
+			},
+			"hint": "$3\\pi$, est-ce un nombre entier de tours ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

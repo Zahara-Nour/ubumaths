@@ -1,0 +1,286 @@
+{
+	"id": "37669651-8ef1-44d0-948c-e7b05558f98a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > x² = k, x² < k",
+		"point": "2-463"
+	},
+	"title": "Méthode : x² = k ou x² < k, que faire ?",
+	"description": "Choisir la démarche, sans calculer : x² = k (k > 0, deux solutions opposées ; k < 0, aucune), x² < k (entre −√k et √k), x² ⩾ k (en dehors), résolution graphique (droite y = k, abscisses) (pièges : √k seul, ]−∞ ; √k[ pour x² < k, x² = 2x)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $x^2=7$, que faire ?\n\n```choix\n- chercher les deux nombres opposés de carré $7$ : $S=\\{-\\sqrt{7}\\,;\\sqrt{7}\\}$\n- prendre la racine carrée de $7$ : $S=\\{\\sqrt{7}\\}$\n- diviser $7$ par $2$ : $S=\\{3{,}5\\}$\n- conclure qu'il n'y a pas de solution, car $7$ n'est pas un carré parfait\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres opposés ont le même carré : $(-\\sqrt{7})^2=(\\sqrt{7})^2=7$. L'équation a $\\textcolor{{{color:primary.0}}}{\\text{deux solutions opposées}}$.",
+					"Garder $\\sqrt{7}$ seul oublie la solution négative ; $x^2$ n'est pas $2x$ ; et $\\sqrt{7}$ est un nombre réel, même s'il n'est pas entier."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif, et deux nombres opposés ont le même carré."
+		},
+		{
+			"statement": "Pour résoudre l'équation $x^2=-9$, que faire ?\n\n```choix\n- conclure qu'il n'y a aucune solution : un carré n'est jamais négatif\n- chercher les nombres de carré $9$ : $S=\\{-3\\,;3\\}$\n- $S=\\{-3\\}$, car $(-3)^2=-9$\n- diviser $-9$ par $2$ : $S=\\{-4{,}5\\}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $x^2\\geqslant 0$ : il ne peut pas valoir $-9$. $\\textcolor{{{color:primary.0}}}{S=\\varnothing}$.",
+					"$-3$ et $3$ ont pour carré $9$, pas $-9$ : $(-3)^2=(-3)\\times(-3)=9$. Et $x^2$ n'est pas $2x$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif, et deux nombres opposés ont le même carré."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $x^2<16$, que faire ?\n\n```choix\n- garder les nombres situés strictement entre $-4$ et $4$ : $S=\\left]-4\\,;4\\right[$\n- garder les nombres plus petits que $4$ : $S=\\left]-\\infty\\,;4\\right[$\n- garder les nombres en dehors de $-4$ et $4$ : $S=\\left]-\\infty\\,;-4\\right[\\cup\\left]4\\,;+\\infty\\right[$\n- garder les nombres positifs plus petits que $4$ : $S=\\left[0\\,;4\\right[$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la parabole, $x^2<16$ quand le point est sous la droite $y=16$ : $\\textcolor{{{color:primary.0}}}{\\text{entre}}$ les abscisses $-4$ et $4$, qui ont pour carré $16$.",
+					"$\\left]-\\infty\\,;4\\right[$ garde $-5$, dont le carré $25$ dépasse $16$ ; $\\left[0\\,;4\\right[$ oublie $-1$, dont le carré $1$ est plus petit que $16$ ; en dehors de $-4$ et $4$, c'est $x^2>16$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif, et deux nombres opposés ont le même carré."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $x^2\\geqslant 25$, que faire ?\n\n```choix\n- garder les nombres situés avant $-5$ ou après $5$, bornes comprises : $S=\\left]-\\infty\\,;-5\\right]\\cup\\left[5\\,;+\\infty\\right[$\n- garder les nombres plus grands que $5$ : $S=\\left[5\\,;+\\infty\\right[$\n- garder les nombres entre $-5$ et $5$ : $S=\\left[-5\\,;5\\right]$\n- diviser $25$ par $2$ : $S=\\left[12{,}5\\,;+\\infty\\right[$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la parabole, $x^2\\geqslant 25$ quand le point est sur ou au-dessus de la droite $y=25$ : $\\textcolor{{{color:primary.0}}}{\\text{en dehors}}$ des abscisses $-5$ et $5$, bornes comprises.",
+					"$\\left[5\\,;+\\infty\\right[$ oublie $-6$, dont le carré $36$ dépasse $25$ ; entre $-5$ et $5$, c'est $x^2\\leqslant 25$ ; et $x^2$ n'est pas $2x$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif, et deux nombres opposés ont le même carré."
+		},
+		{
+			"statement": "Pour résoudre graphiquement l'équation $x^2=k$ avec la parabole de la fonction carré, que faire ?\n\n```choix\n- tracer la droite horizontale $y=k$ et lire les abscisses des points où elle coupe la parabole\n- tracer la droite verticale $x=k$ et lire l'ordonnée du point où elle coupe la parabole\n- tracer la droite horizontale $y=k$ et lire les ordonnées des points où elle coupe la parabole\n- lire les abscisses des points où la parabole coupe l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les nombres $x$ dont l'image vaut $k$ : les points de la parabole d'ordonnée $k$, sur la droite $y=k$. On lit leurs $\\textcolor{{{color:primary.0}}}{\\text{abscisses}}$.",
+					"La droite $x=k$ donne l'image de $k$, c'est-à-dire $k^2$ ; les ordonnées des points d'intersection valent toutes $k$ ; l'axe des abscisses donne les solutions de $x^2=0$."
+				]
+			},
+			"hint": "Un carré n'est jamais négatif, et deux nombres opposés ont le même carré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "deux solutions opposées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √7 seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : divisé par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de solution",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune solution",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : {−3 ; 3}",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (−3)² = −9",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : divisé par 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "entre −4 et 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ]−∞ ; 4[",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : en dehors",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [0 ; 4[",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "en dehors de −5 et 5",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [5 ; +∞[",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre −5 et 5",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : divisé par 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "droite y = k, abscisses",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : droite x = k",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnées lues",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

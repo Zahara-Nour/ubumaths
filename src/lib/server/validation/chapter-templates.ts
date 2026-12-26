@@ -150,3 +150,14 @@ export const listTemplatesQuerySchema = paginationSchema.extend({
 });
 
 export type ListTemplatesQuery = z.infer<typeof listTemplatesQuerySchema>;
+
+// ============================================================================
+// POINTS DU PROGRAMME D'UN MODÈLE (ADR 0055)
+// ============================================================================
+
+/** Corps de POST et requête de DELETE : le point à relier ou à retirer. */
+export const templatePointSchema = z.object({
+	point_id: uuidSchema
+});
+
+export type TemplatePointInput = z.infer<typeof templatePointSchema>;

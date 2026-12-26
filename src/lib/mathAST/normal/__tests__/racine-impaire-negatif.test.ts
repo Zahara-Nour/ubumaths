@@ -18,13 +18,13 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../../simplify/simplify';
+import { canonicalForm } from '../canonical-form';
 import { areEquivalent } from '../../equivalence';
 import { evaluateLimit } from '../../limits/evaluate';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
 
-const simplified = (latex: string) => toLatex(simplify(parseLatex(latex)).result);
+const simplified = (latex: string) => toLatex(canonicalForm(parseLatex(latex)));
 
 describe('racine d’indice impair d’un entier négatif', () => {
 	it.each([
@@ -34,7 +34,7 @@ describe('racine d’indice impair d’un entier négatif', () => {
 		['\\sqrt[3]{-1}', '-1'],
 		['\\sqrt[3]{-(-8)}', '2'],
 		['2\\sqrt[3]{-8}', '-4']
-	])('simplify(%s) = %s', (input, expected) => {
+	])('forme canonique de %s = %s', (input, expected) => {
 		expect(simplified(input)).toBe(expected);
 	});
 

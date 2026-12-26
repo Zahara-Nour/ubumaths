@@ -76,13 +76,12 @@ interface AtelierObjectBase {
 	 */
 	readonly message?: string;
 	/**
-	 * L'objet est-il affiché dans la vue Graphe ?
-	 *
-	 * C'est un état d'AFFICHAGE, pas une propriété mathématique : il vit sur
-	 * l'objet parce que l'atelier détient l'état (décision figée n° 1), et la
-	 * vue n'en est qu'une projection.
+	 * La pochette (ADR 0049) : l'affichage que l'outil attache à l'objet — tracé
+	 * ou non, couleur, bornes du curseur… La mémoire des objets la transporte
+	 * (renommer, redéfinir, photographier, restaurer) sans jamais la lire ; seul
+	 * l'outil l'ouvre (`pouchOf`, `#lib/atelier/pouch.ts`). Absente : rien de réglé.
 	 */
-	readonly plotted?: boolean;
+	readonly pouch?: Pouch;
 	/**
 	 * Ce qui manque, pour `pending` seulement.
 	 *
@@ -101,24 +100,36 @@ interface AtelierObjectBase {
 	readonly provenance?: Provenance;
 }
 
+declare const pouchBrand: unique symbol;
+
+/**
+ * La pochette d'un objet, vue de la mémoire des objets : une boîte fermée. Son
+ * contenu n'a pas de type ici, exprès — la mémoire ne peut pas en lire un champ.
+ * L'outil la remplit et l'ouvre par ses propres fonctions (Atelier : `toPouch`
+ * et `pouchOf`, `#lib/atelier/pouch.ts`).
+ */
+export interface Pouch {
+	readonly [pouchBrand]: true;
+}
+
 export interface ValueObject extends AtelierObjectBase {
 	readonly kind: 'value';
 	/** Unité, quand la valeur est une grandeur. Décision D4 : pas de curseur. */
 	readonly unit?: string;
-	readonly slider?: Slider;
 	/**
-	 * Curseur affiché depuis le menu de la carte alors que la valeur n'est pas un
-	 * paramètre (lot 4a de la refonte). Retenu avec l'atelier, comme la couleur
-	 * d'une courbe (décision de David du 2026-10-18). Absent quand il est caché.
+	 * La valeur peut être pilotée (par un curseur, dans l'Atelier) : ni grandeur à
+	 * unité (D4), ni mesure qui suit ses points. Un fait de calcul, tenu à jour
+	 * par la mémoire des objets ; les bornes du curseur, elles, sont de
+	 * l'affichage et vivent dans la pochette (tranché par David, 2026-12-01).
 	 */
-	readonly sliderShown?: true;
+	readonly steerable?: true;
 }
 
 /**
  * Comment une fonction est dessinée — repris du panneau du grapheur.
  *
- * ⚠️ Vit SUR l'objet, et pas dans le grapheur : c'est l'atelier qui détient
- * l'état (décision figée n° 1). Le grapheur n'en reçoit qu'une copie
+ * ⚠️ Vit dans la pochette de l'objet, et pas dans le grapheur : c'est l'atelier
+ * qui détient l'état (décision figée n° 1). Le grapheur n'en reçoit qu'une copie
  * (`plot-sync`) ; un réglage qu'il garderait seul serait écrasé à la
  * synchronisation suivante. Phase 0 `/grapheur` §1, S1 à S4.
  *
@@ -146,11 +157,6 @@ export interface CurveDisplay {
 
 export interface FunctionObject extends AtelierObjectBase {
 	readonly kind: 'function';
-	/**
-	 * 𝒞f est-elle affichée dans la vue Géométrie ? (géométrie v2, K1) — un état
-	 * d'affichage, comme `plotted`, rangé avec l'objet. Absent = non affichée.
-	 */
-	readonly inFigure?: boolean;
 	/** Décision D2 : `x` seulement en v1 — `createEvaluator` la code en dur. */
 	readonly variable: 'x';
 	/**
@@ -175,6 +181,13 @@ export interface FunctionObject extends AtelierObjectBase {
 	 */
 	readonly inheritedInterval?: Domain;
 	/**
+	 * L'ensemble `interval` LU avec les valeurs du moment quand ses bornes citent
+	 * des valeurs (`[k;5]` avec k = 2 → [2 ; 5], chantier fonctions-morceaux) :
+	 * recalculé à chaque passage, jamais sauvegardé. Absent sans paramètre, ou
+	 * quand une valeur manque (la fonction attend).
+	 */
+	readonly parameterInterval?: Domain;
+	/**
 	 * Les conditions des composées qui ont donné `inheritedInterval`
 	 * (`g(x) = f(2x)` → « 2x doit être dans [0 ; +∞[ », chantier composees,
 	 * Q2), dites par `.domaine g`. Recalculées avec lui, jamais sauvegardées.
@@ -187,11 +200,6 @@ export interface FunctionObject extends AtelierObjectBase {
 	 * recalculé avec la formule (`reciprocal.ts`), jamais rangé.
 	 */
 	readonly reciprocalOn?: string;
-	/**
-	 * Réglages d'affichage. Absents tant que la fonction n'a jamais été tracée :
-	 * ils naissent au premier tracé, puis survivent au retrait (§1 L1).
-	 */
-	readonly display?: CurveDisplay;
 }
 
 /** Explicite `u(n) = f(n)`, ou récurrence d'ordre 1 `u(n+1) = f(u(n))`. */
@@ -209,16 +217,11 @@ export interface SequenceObject extends AtelierObjectBase {
 	/** Le rang du premier terme (n₀), entier positif ou nul. */
 	readonly firstIndex: number;
 	/**
-	 * Le premier terme d'une récurrence : un NOMBRE, ou le NOM d'une valeur de
-	 * l'atelier — dont le curseur fait alors varier u₀ (décision S1). Ignoré
-	 * pour une suite explicite.
+	 * Le premier terme d'une récurrence : toute expression qui a une valeur
+	 * (`3`, `3/2`, `a + 1` — Q-C5-1, David, 2026-12-02). Quand il cite une valeur
+	 * de l'atelier, son curseur fait varier u₀. Ignoré pour une suite explicite.
 	 */
 	readonly firstTerm: string;
-	/**
-	 * Réglages du tracé, nés au premier tracé (lot 5b, U2) : nuage des rangs ou
-	 * escalier, comme le panneau du grapheur.
-	 */
-	readonly display?: SequenceDisplay;
 }
 
 /** Comment une suite est dessinée — repris du panneau du grapheur (U2). */
@@ -268,15 +271,6 @@ export interface ListObject extends AtelierObjectBase {
 	 * `definition`, une par ligne (`grid.ts`).
 	 */
 	readonly column: number;
-	/**
-	 * Le nom de la liste qui sert d'ORDONNÉES quand celle-ci est tracée.
-	 *
-	 * ⚠️ État d'affichage, comme `plotted`, et il vit ici pour la même raison :
-	 * c'est l'atelier qui détient l'état. Sans lui, la synchronisation
-	 * recalculerait « la suivante du panneau » et ignorerait le choix que
-	 * l'élève vient de faire en cliquant « Nuage avec N ».
-	 */
-	readonly plottedWith?: string;
 	/** Les valeurs analysées. Les entrées non numériques sont écartées (§4 E1). */
 	readonly values: readonly number[];
 	/** Nombre d'entrées écartées, pour pouvoir le signaler (§4 E1). */
@@ -312,8 +306,6 @@ export interface ListObject extends AtelierObjectBase {
  */
 export interface PointObject extends AtelierObjectBase {
 	readonly kind: 'point';
-	/** Couleur, taille, étiquette (lot 4b). Absent : le dessin par défaut de la figure. */
-	readonly display?: PointDisplay;
 }
 
 /**
@@ -325,8 +317,6 @@ export interface PointObject extends AtelierObjectBase {
  */
 export interface CurveObject extends AtelierObjectBase {
 	readonly kind: 'curve';
-	/** Couleur et trait (lot 4b). Absent : le dessin par défaut de la figure. */
-	readonly display?: StrokeDisplay;
 }
 
 export type AtelierObject =
@@ -353,7 +343,7 @@ export const MAX_LISTS = 8;
 export const MAX_DEFINITION_LENGTH = 4000;
 
 /** Longueur d'un ensemble écrit après « sur » (`interval.ts`) : saisie, sauvegarde, lien. */
-export const MAX_INTERVAL_LENGTH = 200;
+export { MAX_WRITTEN_SET_LENGTH as MAX_INTERVAL_LENGTH } from '#lib/mathAST/cli/core/written-set.ts';
 
 /**
  * Plafond des objets de la figure, points et courbes réunis (M2, Q3 du
@@ -410,17 +400,42 @@ export function isQualitative(
 // =============================================================================
 
 /**
+ * Une fonction ou une suite explicite qui attend une FONCTION : `missing` en
+ * `as: 'function'`, ou un nom inconnu écrit comme un appel de sa propre lettre —
+ * `p(x) = q(x) + 1` sans q. La grammaire y lit le produit q·x (q n'est pas
+ * encore une fonction) ; l'élève, lui, a écrit l'image de x par q. Refusée
+ * partout tant que q n'existe pas (Q-C4-1, David, 2026-12-02) : `p(2)` répondait
+ * `2q + 1`. Un produit reste un produit : `f(x) = a(x+1)` est à paramètre a.
+ */
+export function awaitsFunction(object: AtelierObject): boolean {
+	if (object.status !== 'pending') return false;
+	if (object.kind !== 'function' && object.kind !== 'sequence') return false;
+	const missing = object.missing ?? [];
+	if (missing.some((m) => m.as !== 'value')) return true;
+	const letters =
+		object.kind === 'function'
+			? ['x', ...(object.letter === undefined ? [] : [object.letter])]
+			: ['n'];
+	return missing.some((m) =>
+		letters.some((letter) =>
+			// `q(x)`, et l'écriture du champ : `q\\left(x\\right)`
+			new RegExp(
+				`(?<![A-Za-z_\\\\])${m.name}\\s*(?:\\\\left)?\\(\\s*${letter}\\s*(?:\\\\right)?\\)`
+			).test(object.definition)
+		)
+	);
+}
+
+/**
  * Les paramètres d'une fonction « à paramètre » : en attente de VALEURS
  * seulement (`f(x) = a x`, `a` non posé → `['a']`). `null` pour tout autre
- * objet — une fonction prête, ou en attente d'une FONCTION (`missing` en
- * `as: 'function'`), dont l'expression ne vaut rien sans elle (V56).
- * ⚠️ `p(x) = q(x)+1`, q inconnu, n'en est PAS : l'atelier lit `q(x)` comme
- * le produit q·x, et q comme une valeur — p est donc à paramètre q.
+ * objet — une fonction prête, ou en attente d'une FONCTION (`awaitsFunction`),
+ * dont l'expression ne vaut rien sans elle (V56).
  */
 export function parametersOf(object: AtelierObject): readonly string[] | null {
 	if (object.kind !== 'function' || object.status !== 'pending') return null;
 	const missing = object.missing ?? [];
-	if (missing.length === 0 || missing.some((m) => m.as !== 'value')) return null;
+	if (missing.length === 0 || awaitsFunction(object)) return null;
 	return missing.map((m) => m.name);
 }
 

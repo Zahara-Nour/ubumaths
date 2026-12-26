@@ -1,0 +1,133 @@
+{
+	"id": "6379fa20-672c-4771-9d48-6d167a7a922e",
+	"title": "Encadrer un nombre décimal au centième près",
+	"grades": ["CM2"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*0.1+c*0.01;d}}"
+				},
+				{
+					"expectedAnswer": "{{eval:a+b*0.1+(c+1)*0.01;d}}"
+				}
+			],
+			"statement": "Encadre ce nombre décimal au centième près.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "0..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "f",
+					"expression": "eval:a+b*0.1+c*0.01+d*0.001;d"
+				},
+				{
+					"name": "expression1",
+					"expression": "?<f<?"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Encadrer.** On garde les chiffres jusqu’au rang demandé (on supprime les suivants) : c’est la borne inférieure ; on ajoute $1$ à ce rang : c’est la borne supérieure.",
+					"On garde les chiffres de $\\textcolor{{{color:primary.0}}}{{{f}}}$ jusqu’aux centièmes, puis on ajoute $\\textcolor{{{color:primary.1}}}{0.01}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{f}}} - {{eval:d*0.001;d}} &= {{eval:a+b*0.1+c*0.01;d}} \\end{align}$$",
+					"$$\\begin{align} {{eval:a+b*0.1+c*0.01;d}} + \\textcolor{{{color:primary.1}}}{0.01} &= {{eval:a+b*0.1+(c+1)*0.01;d}} \\end{align}$$",
+					"Donc ${{eval:a+b*0.1+c*0.01;d}} < {{f}} < {{eval:a+b*0.1+(c+1)*0.01;d}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7{,}99", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "7,99 < 7,996 < 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7.99", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Tapé avec un point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}99", "8{,}00"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "8,00 accepté (zéros libres)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}995", "7{,}997"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Encadrement au millième : refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "7{,}99"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "6"
+			},
+			"description": "Bornes inversées : refusé",
+			"variationIndex": 0
+		}
+	]
+}

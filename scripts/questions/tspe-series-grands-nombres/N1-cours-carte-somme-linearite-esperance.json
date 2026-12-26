@@ -1,0 +1,47 @@
+{
+	"id": "4b044bbb-062c-408a-842c-54129b8c5300",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-519"
+	},
+	"title": "Cours : somme de variables aléatoires et linéarité de l'espérance (carte)",
+	"description": "Carte de cours : variable X + Y, E(X + Y) = E(X) + E(Y), E(aX) = aE(X), sans hypothèse d'indépendance, exemple de deux dés",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la variable $X+Y$ ? Que valent $E(X+Y)$ et $E(aX)$ ? Faut-il une hypothèse sur $X$ et $Y$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ et $Y$ sont deux variables aléatoires sur le même univers, $X+Y$ est la variable qui, à chaque issue, associe la somme des valeurs de $X$ et de $Y$.",
+					"**Linéarité de l'espérance** : $E(X+Y)=E(X)+E(Y)$ et, pour tout réel $a$, $E(aX)=aE(X)$.",
+					"Ces égalités sont vraies **toujours**, même si $X$ et $Y$ ne sont pas indépendantes.",
+					"Exemple : on lance deux dés équilibrés, $X$ et $Y$ sont leurs numéros ; $E(X+Y)=3{,}5+3{,}5=7$, sans écrire la loi de la somme."
+				]
+			},
+			"hint": "Pense à la linéarité."
+		},
+		{
+			"statement": "On lance deux dés équilibrés. Comment obtenir l'espérance de la somme des numéros sans écrire sa loi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ et $Y$ sont deux variables aléatoires sur le même univers, $X+Y$ est la variable qui, à chaque issue, associe la somme des valeurs de $X$ et de $Y$.",
+					"**Linéarité de l'espérance** : $E(X+Y)=E(X)+E(Y)$ et, pour tout réel $a$, $E(aX)=aE(X)$.",
+					"Ces égalités sont vraies **toujours**, même si $X$ et $Y$ ne sont pas indépendantes.",
+					"Exemple : on lance deux dés équilibrés, $X$ et $Y$ sont leurs numéros ; $E(X+Y)=3{,}5+3{,}5=7$, sans écrire la loi de la somme."
+				]
+			},
+			"hint": "L'espérance d'une somme est la somme des espérances."
+		}
+	],
+	"testSpecs": []
+}

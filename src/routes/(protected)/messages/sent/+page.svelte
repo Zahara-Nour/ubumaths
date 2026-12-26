@@ -171,7 +171,7 @@
 										{#if message.has_attachments}
 											<span>• 📎</span>
 										{/if}
-										{#if message.thread_root_id || message.parent_message_id}
+										{#if message.in_conversation}
 											<span class="flex items-center gap-1">
 												• <MessageSquare class="h-3 w-3" /> Conversation
 											</span>

@@ -66,12 +66,27 @@ describe.each(CUSTOM_PARSERS)('parseur maison %s : exposant signé', (_, parse) 
 		expect(astOf('2^(-x-1)')).toEqual(astOf('2^{-x-1}'));
 	});
 
-	it('2^-x y est refusé comme 2^x y, avec le même code et le même message', () => {
-		const signed = parse('2^-x y');
-		const unsigned = parse('2^x y');
-		expect(signed.errors.length).toBeGreaterThan(0);
-		expect(signed.errors[0].code).toBe(unsigned.errors[0].code);
-		expect(signed.errors[0].message).toBe(unsigned.errors[0].message);
+	// V161 (2026-12-04) : une espace après la lettre de l'exposant ferme l'exposant,
+	// `2^x y` est un produit (il était refusé, `2^-x y` aussi)
+	it('2^-x y se lit comme 2^x y : un produit, l’exposant s’arrête à l’espace', () => {
+		expect(parse('2^-x y').errors).toEqual([]);
+		expect(parse('2^x y').errors).toEqual([]);
+		expect(parse('2^-x y').ast).toEqual(parse('2^{-x} y').ast);
+		expect(parse('2^x y').ast).toEqual(parse('2^{x} y').ast);
+	});
+
+	// V211 (2026-12-04) : après une espace, un nombre qui porte son exposant est un facteur
+	it('(-1)^n 2^n se lit comme (-1)^n * 2^n ; x 2 et 2^n 3 restent refusés', () => {
+		expect(parse('(-1)^n 2^n').errors).toEqual([]);
+		expect(parse('(-1)^n 2^n').ast?.type).toBe('multiplication');
+		expect(parse('3[m] 2^2').errors[0]?.code).toBe('MISSING_OPERATOR');
+		expect(parse('x 2').errors[0]?.code).toBe('MISSING_OPERATOR');
+		expect(parse('2^n 3').errors[0]?.code).toBe('MISSING_OPERATOR');
+	});
+
+	it('2^xy reste refusé : deux lettres collées dans l’exposant', () => {
+		expect(parse('2^xy').errors[0]?.code).toBe('INVALID_SUPERSCRIPT');
+		expect(parse('2^-xy').errors[0]?.code).toBe('INVALID_SUPERSCRIPT');
 	});
 
 	it.each(['2^-sin(x)', '2^-(x+1)', '2^-{3}'])(

@@ -191,5 +191,8 @@
 			"description": "Erreur : ajout après la multiplication",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

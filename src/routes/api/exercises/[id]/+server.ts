@@ -6,12 +6,15 @@
  */
 
 import { error } from '@sveltejs/kit';
+import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import {
 	getExercise,
 	updateExercise,
 	deleteExercise,
-	EXERCISE_NOT_DELETED
+	EXERCISE_NOT_DELETED,
+	ExerciseInWorksheetError,
+	exerciseInWorksheetMessage
 } from '#lib/server/exercises.ts';
 import type { Database } from '#lib/types/database.ts';
 import { validateUpdateExercise } from '#lib/server/validation/index.ts';
@@ -21,9 +24,14 @@ import {
 	SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE,
 	isSearchIndexedViolation
 } from '#lib/server/exercise-search-indexed.ts';
+import { examPaperWriteRefusal } from '#lib/server/exam-papers.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/exercises/[id]/+server');
+
+/** La version à modifier, seule clé lue ici ; les autres sont validées par l'exercice */
+const versionTargetSchema = z.object({ version_id: z.string().uuid().optional() });
 
 type ExerciseUpdate = Database['public']['Tables']['exercises']['Update'];
 type ZodIssue = { path: (string | number)[]; message: string };
@@ -58,8 +66,12 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 	const { id } = params;
 
-	// Parse and validate update data
-	const body = await request.json();
+	// Parse and validate update data. `version_id` (facultatif) : la version modifiée sur place,
+	// la dernière par défaut (ADR 0044) ; le reste est l'exercice.
+	const rawBody: unknown = await request.json();
+	const versionParse = versionTargetSchema.safeParse(rawBody);
+	if (!versionParse.success) throw error(400, 'Version invalide');
+	const { version_id: _versionId, ...body } = rawBody as Record<string, unknown>;
 	const validation = validateUpdateExercise(body);
 
 	if (!validation.success) {
@@ -76,7 +88,13 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	const data = validation.data as Omit<ExerciseUpdate, 'id' | 'created_by' | 'created_at'>;
 
 	// Update exercise
-	const result = await updateExercise(locals.supabase, id, data, user.id);
+	const result = await updateExercise(
+		locals.supabase,
+		id,
+		data,
+		user.id,
+		versionParse.data.version_id
+	);
 
 	if (result.error) {
 		if (result.error.message === 'Unauthorized') {
@@ -85,6 +103,17 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		if (result.error.message === 'Exercise not found') {
 			throw error(404, 'Exercice introuvable');
 		}
+		// `save_exercise_with_version` : version absente ou d'un autre exercice (P0002), écriture de
+		// l'exercice refusée par la RLS (42501)
+		const code = (result.error as { code?: string }).code;
+		if (code === 'P0002') throw error(404, 'Version introuvable');
+		if (code === '42501') throw error(403, 'Seul l’auteur de l’exercice peut le modifier');
+		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
+		const examRefusal = examPaperWriteRefusal(result.error as { code?: string; message: string });
+		if (examRefusal) throw error(examRefusal.status, examRefusal.message);
+		// Hors programme (ADR 0058) : sans niveau, ou avec des points du programme
+		const offProgrammeRefusal = offProgrammeWriteRefusal(result.error);
+		if (offProgrammeRefusal) throw error(400, offProgrammeRefusal);
 		// « Privé + Google » : refus métier ou contrainte de la base (23514)
 		if (isSearchIndexedViolation(result.error)) {
 			throw error(400, SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE);
@@ -114,6 +143,10 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 		}
 		if (result.error.message === 'Exercise not found') {
 			throw error(404, 'Exercice introuvable');
+		}
+		// Cité par une version prête d'une fiche publiée (L144) : refus nommé
+		if (result.error instanceof ExerciseInWorksheetError) {
+			throw error(409, exerciseInWorksheetMessage(result.error.worksheetTitles));
 		}
 		// La base n'a supprimé aucune ligne (refus RLS silencieux) : jamais un succès.
 		if (result.error.message === EXERCISE_NOT_DELETED) {

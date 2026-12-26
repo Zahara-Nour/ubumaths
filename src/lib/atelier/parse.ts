@@ -20,6 +20,8 @@ import { hideIndexedNames, indexedNameOf } from '#lib/mathAST/common/indexed-nam
 import { format as formatUnit } from '#lib/mathAST/units/index.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import type { ReadingMode } from '#lib/mathAST/cli/core/interval-words.ts';
+import type { ParseResult } from '#lib/mathAST/parser/types.ts';
 import {
 	MAX_CATEGORIES,
 	MAX_CATEGORY_LENGTH,
@@ -29,10 +31,22 @@ import {
 import type { MissingReference, ObjectKind } from './types';
 import { readListValue, readNumber } from '#lib/statistics/read-value.ts';
 import { hasObjectNameShape } from './names';
-import { argumentSemicolonsLatex, coupleOrSetRefusal, decimalCommaInput } from './decimal-comma';
+import {
+	argumentSemicolonsLatex,
+	coupleOrSetRefusal,
+	decimalCommaInput
+} from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { objectKindOf, partsOf, specOf } from './construction-spec';
 import { hasMeasureCall, measureShapeRefusal, withoutMeasureCalls } from './measures-read';
 import { perfSwitches } from './perf-switches';
+import {
+	piecesOf,
+	piecewiseNodeOf,
+	PIECEWISE_ONLY_FUNCTIONS,
+	SEQUENCE_PIECES,
+	WRITE_WITH_POUR,
+	type WrittenPieces
+} from './piecewise';
 import { strayDegreeRefusal, withDegreeUnits } from '#lib/mathAST/cli/core/degrees.ts';
 import { withPiCommand } from '#lib/mathAST/cli/core/typed-line.ts';
 import {
@@ -76,8 +90,8 @@ export type Provenance =
 	| 'url'
 	| 'command';
 
-/** Comment lire une définition venue de là. */
-export type ReadingMode = 'latex' | 'detect';
+/** Comment lire une définition venue de là (le type du registre, un seul). */
+export type { ReadingMode };
 
 /**
  * Un champ de maths produit du LaTeX — ses raccourcis intégrés convertissent
@@ -209,7 +223,7 @@ function parseByProvenance(
 	const known = READ_CACHE.get(key);
 	if (known !== undefined) return known;
 	const read = readByProvenance(rawDefinition, provenance, functionNames);
-	if (import.meta.env.DEV) deepFreeze(read);
+	if (import.meta.env?.DEV) deepFreeze(read);
 	if (READ_CACHE.size >= READ_CACHE_MAX) READ_CACHE.clear();
 	READ_CACHE.set(key, read);
 	return read;
@@ -227,6 +241,20 @@ function readByProvenance(
 	provenance: Provenance,
 	functionNames?: readonly string[]
 ) {
+	// `x pour x < 2, x^2 pour x ≥ 2` : un nœud par morceaux, chaque formule et
+	// chaque comparaison lues seules (`piecewise.ts`)
+	const pieces = piecesOf(rawDefinition, readingMode(provenance));
+	if (pieces !== null) {
+		const node = pieces.ok
+			? piecewiseNodeOf(
+					pieces,
+					readingMode(provenance),
+					(text) => readByProvenance(text, provenance, functionNames).ast ?? null
+				)
+			: null;
+		const result: ParseResult = { ast: node?.ok === true ? node.ast : null, errors: [] };
+		return result;
+	}
 	// `60°`, `60^{\circ}`, `60\degree` (MathLive) : l'unité degré (`degrees.ts`)
 	const typed = withPiCommand(
 		withDegreeUnits(
@@ -531,6 +559,10 @@ export function parseDefinition(
 	if (kind === 'point') return parsePoint(definition, provenance, functionNames);
 	if (kind === 'curve') return parseCurve(definition, provenance, functionNames);
 
+	// `f(x) = x pour x < 2, x^2 pour x ≥ 2` : chaque morceau lu comme une formule
+	const pieces = piecesOf(definition, readingMode(provenance));
+	if (pieces !== null) return parsePiecewise(kind, pieces, definition, provenance, functionNames);
+
 	// Une mesure (`aire(A, B, C)`, lot 2, L4) se lit comme un nombre : sa forme
 	// ici, sa valeur avec l'atelier (`measures.ts`)
 	if (
@@ -569,6 +601,10 @@ export function parseDefinition(
 		};
 	}
 
+	// `\begin{cases}` (lu depuis le chantier fonctions-par-morceaux) : les morceaux
+	// s'écrivent avec « pour », seule écriture que l'atelier vérifie (`checkPieces`)
+	if (containsPiecewise(result.ast)) return { error: WRITE_WITH_POUR };
+
 	// G5 : `y` est la variable des équations de courbe. Ailleurs, aucun objet ne
 	// peut s'appeler ainsi : sans ce refus, `f(x) = x + y` attendait un `y` à jamais
 	if (variablesOf(result.ast, functionNames).has('y')) return { error: reservedYMessage(kind) };
@@ -580,6 +616,48 @@ export function parseDefinition(
 		if (symbol) return { unit: symbol };
 	}
 	return {};
+}
+
+/** L'arbre contient-il un nœud par morceaux ? */
+function containsPiecewise(node: unknown): boolean {
+	if (node === null || typeof node !== 'object') return false;
+	if (Array.isArray(node)) return node.some(containsPiecewise);
+	if ((node as MathNode).type === 'piecewise') return true;
+	return Object.values(node).some(containsPiecewise);
+}
+
+/**
+ * Une définition par morceaux : seule une fonction en a ; chaque formule a les
+ * refus d'une formule (`ln x` sans parenthèse, `y`), chaque condition se lit.
+ */
+function parsePiecewise(
+	kind: ObjectKind,
+	pieces: WrittenPieces,
+	definition: string,
+	provenance: Provenance,
+	functionNames: readonly string[] | undefined
+): ParsedDefinition {
+	if (kind === 'sequence') return { error: SEQUENCE_PIECES };
+	if (kind !== 'function') return { error: PIECEWISE_ONLY_FUNCTIONS };
+	if (!pieces.ok) return { error: pieces.message };
+	const bodies = [
+		...pieces.pieces.map((p) => p.body),
+		...(pieces.otherwise === null ? [] : [pieces.otherwise])
+	];
+	for (const body of bodies) {
+		const read = parseDefinition('function', body, provenance, functionNames);
+		if (read.error !== undefined) return read;
+	}
+	const node = piecewiseNodeOf(
+		pieces,
+		readingMode(provenance),
+		(text) => parseByProvenance(text, provenance, functionNames).ast ?? null
+	);
+	if (!node.ok) return { error: node.message };
+	if (variablesOf(node.ast, functionNames).has('y')) return { error: reservedYMessage(kind) };
+	return astOf(definition, provenance, functionNames) === null
+		? { error: invalidExpressionMessage(definition, undefined) }
+		: {};
 }
 
 /**
@@ -780,7 +858,10 @@ export function variablesOf(
  * Seuls les noms qu'un objet peut porter (`hasObjectNameShape` : ni `alpha_1`, ni
  * les marques `ω_1` de la grille), hors terme d'une suite (`indexedObjectName`).
  */
-function withIndexedNames(ast: MathNode, functionNames: readonly string[] | undefined): MathNode {
+export function withIndexedNames(
+	ast: MathNode,
+	functionNames: readonly string[] | undefined
+): MathNode {
 	return hideIndexedNames(
 		ast,
 		(name, node) => hasObjectNameShape(name) && indexedObjectName(node, functionNames) !== null

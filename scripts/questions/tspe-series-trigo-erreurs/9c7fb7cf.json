@@ -1,0 +1,555 @@
+{
+	"id": "9c7fb7cf-42b3-462e-9a8b-4c4cd8f37278",
+	"title": "Résoudre cos x ⩽ a ou sin x ⩾ a entre −π et π (bornes comprises)",
+	"description": "Inéquations cos x ⩽ a, cos x > a, sin x ⩾ a, sin x < a sur [−π ; π] (bornes −π et π comprises), valeurs remarquables ; réponse en intervalles (pièges : −π oublié, bornes ouvertes ou fermées, sens, cos et sin confondus, mesure hors intervalle)",
+	"grades": ["T_SPE"],
+	"level": 5,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "[-\\pi;-{{a}}]\\cup[{{a}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{a}};{{a}}]",
+							"message": "Ce sont les réels où $\\cos x$ est plus grand : les points d'abscisse plus petite sont du côté de $\\pi$.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "[-\\pi;-{{a}}[\\cup]{{a}};\\pi]",
+							"message": "L'inégalité est large : les bornes, où $\\cos x$ vaut exactement la valeur, sont solutions.",
+							"label": "Bornes ±α exclues"
+						},
+						{
+							"answer": "[{{a}};\\pi]",
+							"message": "L'arc passe par $\\pi$ : dans $\\left[-\\pi\\,;\\pi\\right]$, il donne aussi un intervalle qui part de $-\\pi$.",
+							"label": "Moitié positive seulement"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\cos x\\leqslant{{eval:cos(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{6}|\\frac{\\pi}{4}|\\frac{\\pi}{3}|\\frac{2\\pi}{3}|\\frac{3\\pi}{4}|\\frac{5\\pi}{6}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x={{eval:cos(n*\\pi/12)}}$ pour $x=-{{a}}$ et $x={{a}}$ ; $\\cos x$ est plus petit quand le point du cercle est plus à gauche.",
+					"```trig\npreset: custom\nangles: -{{n}}*pi/12, {{n}}*pi/12, pi\nequation: cos(x) <= cos({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"Sur $\\left[-\\pi\\,;\\pi\\right]$, bornes $-\\pi$ et $\\pi$ comprises : $S=\\textcolor{{{color:primary.0}}}{\\left[-\\pi\\,;-{{a}}\\right]\\cup\\left[{{a}}\\,;\\pi\\right]}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{a}};{{a}}[",
+					"expectedErrors": [
+						{
+							"answer": "[-{{a}};{{a}}]",
+							"message": "L'inégalité est stricte : les bornes, où $\\cos x$ vaut exactement la valeur, ne sont pas solutions.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "[-\\pi;-{{a}}[\\cup]{{a}};\\pi]",
+							"message": "Ce sont les réels où $\\cos x$ est plus petit : les points d'abscisse plus grande sont du côté de $I$, autour de $0$.",
+							"label": "Arc complémentaire"
+						},
+						{
+							"answer": "]0;{{a}}[",
+							"message": "L'arc solution est symétrique par rapport à l'axe des abscisses : il contient aussi des réels négatifs.",
+							"label": "Borne négative oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\cos x>{{eval:cos(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{6}|\\frac{\\pi}{4}|\\frac{\\pi}{3}|\\frac{2\\pi}{3}|\\frac{3\\pi}{4}|\\frac{5\\pi}{6}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x={{eval:cos(n*\\pi/12)}}$ pour $x=\\pm{{a}}$ ; l'inégalité stricte exclut ces deux bornes.",
+					"```trig\npreset: custom\nangles: -{{n}}*pi/12, {{n}}*pi/12\nequation: cos(x) > cos({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]-{{a}}\\,;{{a}}\\right[}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-{{a}};{{a}}]",
+							"message": "Tu as raisonné sur l'abscisse : le sinus est l'ordonnée du point.",
+							"label": "Confusion avec le cosinus"
+						},
+						{
+							"answer": "[{{a}};\\pi]",
+							"message": "Au-delà du second point de même sinus, $\\sin x$ repasse sous la valeur : l'arc ne va pas jusqu'à $\\pi$.",
+							"label": "π − α oublié"
+						},
+						{
+							"answer": "]{{a}};{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}[",
+							"message": "L'inégalité est large : les bornes, où $\\sin x$ vaut exactement la valeur, sont solutions.",
+							"label": "Bornes exclues"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\sin x\\geqslant{{eval:sin(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{6}|\\frac{\\pi}{4}|\\frac{\\pi}{3}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(12-n)/gcd(12-n,12)"
+				},
+				{
+					"name": "w",
+					"expression": "eval:12/gcd(12-n,12)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin x={{eval:sin(n*\\pi/12)}}$ pour $x={{a}}$ et $x=\\pi-{{a}}={{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}$ ; $\\sin x$ est plus grand quand le point du cercle est plus haut.",
+					"```trig\npreset: custom\nangles: {{n}}*pi/12, {{eval:12-n}}*pi/12\nequation: sin(x) >= sin({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[{{a}}\\,;{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}\\right]}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}};-{{a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:(12+n)*\\pi/12}};{{eval:(24-n)*\\pi/12}}[",
+							"message": "Ces réels dépassent $\\pi$ : retire un tour pour écrire l'intervalle dans $\\left[-\\pi\\,;\\pi\\right]$.",
+							"label": "Mesures hors de [−π ; π]"
+						},
+						{
+							"answer": "[-\\pi;-{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}[\\cup]-{{a}};\\pi]",
+							"message": "Ce sont les réels où $\\sin x$ est plus grand : cherche les points situés au-dessous de la droite horizontale.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "[-{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}};-{{a}}]",
+							"message": "L'inégalité est stricte : les bornes, où $\\sin x$ vaut exactement la valeur, ne sont pas solutions.",
+							"label": "Bornes incluses"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\sin x<{{eval:-sin(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{6}|\\frac{\\pi}{4}|\\frac{\\pi}{3}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(12-n)/gcd(12-n,12)"
+				},
+				{
+					"name": "w",
+					"expression": "eval:12/gcd(12-n,12)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin x={{eval:-sin(n*\\pi/12)}}$ pour $x=-{{a}}$ et $x=-\\pi+{{a}}=-{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}$ (mesures principales).",
+					"```trig\npreset: custom\nangles: -{{n}}*pi/12, -{{eval:12-n}}*pi/12\nequation: sin(x) < sin(-{{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left]-{{if:u==1|\\frac{\\pi}{ {{w}} }|\\frac{ {{u}}\\pi}{ {{w}} }}}\\,;-{{a}}\\right[}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}]\\cup[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v0 cos x ≤ 1/2 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\pi;-\\frac{\\pi}{3}]\\cup[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v0 −π exclu (]−π ; π] de 1re) → faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}[\\cup]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v0 bornes ±α exclues → faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v0 sens inversé [−α ; α] → faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v0 moitié positive seulement → faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\pi;-\\frac{3\\pi}{4}]\\cup[\\frac{3\\pi}{4};\\pi]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "v0 cos x ≤ −√2/2 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\frac{\\pi}{3};\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v1 cos x > 1/2 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "v1 bornes fermées à tort → faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-\\frac{2\\pi}{3};\\frac{2\\pi}{3}["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "v1 cos x > −1/2 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[\\frac{\\pi}{6};\\frac{5\\pi}{6}]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "v2 sin x ≥ 1/2 : juste",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{6};\\frac{\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "v2 confusion avec cos [−π/6 ; π/6] → faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["[\\frac{\\pi}{6};\\pi]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "v2 π − α oublié [π/6 ; π] → faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["]-\\frac{3\\pi}{4};-\\frac{\\pi}{4}["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "v3 sin x < −√2/2 : juste",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["]\\frac{5\\pi}{4};\\frac{7\\pi}{4}["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "v3 mesure hors intervalle (5π/4 ; 7π/4) → faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["[-\\pi;-\\frac{3\\pi}{4}[\\cup]-\\frac{\\pi}{4};\\pi]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "v3 sens inversé → faux",
+			"variationIndex": 3
+		},
+		{
+			"description": "v1 : erreur prévue « Sens inversé » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les réels où $\\cos x$ est plus grand : les points d'abscisse plus petite sont du côté de $\\pi$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Bornes ±α exclues » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}[\\cup]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : les bornes, où $\\cos x$ vaut exactement la valeur, sont solutions."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Moitié positive seulement » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arc passe par $\\pi$ : dans $\\left[-\\pi\\,;\\pi\\right]$, il donne aussi un intervalle qui part de $-\\pi$."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}]\\cup[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Bornes incluses » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les bornes, où $\\cos x$ vaut exactement la valeur, ne sont pas solutions."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Arc complémentaire » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}[\\cup]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les réels où $\\cos x$ est plus petit : les points d'abscisse plus grande sont du côté de $I$, autour de $0$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Borne négative oubliée » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["]0;\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arc solution est symétrique par rapport à l'axe des abscisses : il contient aussi des réels négatifs."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["]-\\frac{\\pi}{3};\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Confusion avec le cosinus » ({'a': '\\\\frac{\\\\pi}{6}'})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"answers": ["[-\\frac{\\pi}{6};\\frac{\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as raisonné sur l'abscisse : le sinus est l'ordonnée du point."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « π − α oublié » ({'a': '\\\\frac{\\\\pi}{6}'})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"answers": ["[\\frac{\\pi}{6};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au-delà du second point de même sinus, $\\sin x$ repasse sous la valeur : l'arc ne va pas jusqu'à $\\pi$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Bornes exclues » ({'a': '\\\\frac{\\\\pi}{6}'})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"answers": ["]\\frac{\\pi}{6};\\frac{5\\pi}{6}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : les bornes, où $\\sin x$ vaut exactement la valeur, sont solutions."
+			}
+		},
+		{
+			"description": "v3 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"answers": ["[\\frac{\\pi}{6};\\frac{5\\pi}{6}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « Mesures hors de [−π ; π] » ({'a': '\\\\frac{\\\\pi}{4}'})",
+			"variationIndex": 3,
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"answers": ["]\\frac{5\\pi}{4};\\frac{7\\pi}{4}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces réels dépassent $\\pi$ : retire un tour pour écrire l'intervalle dans $\\left[-\\pi\\,;\\pi\\right]$."
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « Sens inversé » ({'a': '\\\\frac{\\\\pi}{4}'})",
+			"variationIndex": 3,
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"answers": ["[-\\pi;-\\frac{3\\pi}{4}[\\cup]-\\frac{\\pi}{4};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les réels où $\\sin x$ est plus grand : cherche les points situés au-dessous de la droite horizontale."
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « Bornes incluses » ({'a': '\\\\frac{\\\\pi}{4}'})",
+			"variationIndex": 3,
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"answers": ["[-\\frac{3\\pi}{4};-\\frac{\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les bornes, où $\\sin x$ vaut exactement la valeur, ne sont pas solutions."
+			}
+		},
+		{
+			"description": "v4 : réponse juste sous les variables des erreurs",
+			"variationIndex": 3,
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"answers": ["]-\\frac{3\\pi}{4};-\\frac{\\pi}{4}["],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

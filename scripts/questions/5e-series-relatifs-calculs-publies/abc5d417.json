@@ -1,0 +1,159 @@
+{
+	"id": "abc5d417-7638-4048-b710-0394c4ccc42c",
+	"title": "Calculer une somme algébrique",
+	"description": "Avec écriture simplifiée",
+	"grades": ["5"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a}}{{eval:b;+}}{{eval:c;+}}{{eval:d;+}}"
+				}
+			],
+			"conditions": [
+				"abs(a)/(a)+abs(b)/(b)+abs(c)/(c)+abs(d)/(d)>-4 && abs(a)/(a)+abs(b)/(b)+abs(c)/(c)+abs(d)/(d)<4 "
+			],
+			"correction": {
+				"steps": [
+					"**Somme algébrique.** On regroupe les termes positifs d’un côté, les termes négatifs de l’autre : on additionne les uns, on additionne les distances à zéro des autres, puis on conclut avec la règle des signes contraires.",
+					"Termes positifs : leur somme vaut $\\textcolor{{{color:primary.1}}}{{{eval:(a+abs(a)+b+abs(b)+c+abs(c)+d+abs(d))/2}}}$. Termes négatifs : leurs distances à zéro ont pour somme $\\textcolor{{{color:primary.0}}}{{{eval:(abs(a)-a+abs(b)-b+abs(c)-c+abs(d)-d)/2}}}$.",
+					"$$\\begin{align} {{a}}{{eval:b;+}}{{eval:c;+}}{{eval:d;+}} &= \\textcolor{{{color:primary.1}}}{{{eval:(a+abs(a)+b+abs(b)+c+abs(c)+d+abs(d))/2}}} - \\textcolor{{{color:primary.0}}}{{{eval:(abs(a)-a+abs(b)-b+abs(c)-c+abs(d)-d)/2}}} \\\\ {{if:a+b+c+d<0|&= \\textcolor{{{color:primary.2}}}{-}\\left( \\textcolor{{{color:primary.0}}}{{{eval:(abs(a)-a+abs(b)-b+abs(c)-c+abs(d)-d)/2}}} - \\textcolor{{{color:primary.1}}}{{{eval:(a+abs(a)+b+abs(b)+c+abs(c)+d+abs(d))/2}}} \\right) \\\\ |}}&= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6",
+				"d": "2"
+			},
+			"description": "9-7-6+2 = -2"
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6",
+				"d": "2"
+			},
+			"description": "signe du résultat oublié"
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6",
+				"d": "2"
+			},
+			"description": "valeurs absolues additionnées (erreur typique)"
+		},
+		{
+			"answers": ["9-7-6+2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6",
+				"d": "2"
+			},
+			"description": "recopie de la somme refusée"
+		},
+		{
+			"answers": ["(-2)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "-6",
+				"d": "2"
+			},
+			"description": "parenthèses inutiles"
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-9",
+				"b": "9",
+				"c": "9",
+				"d": "-9"
+			},
+			"description": "bornes : -9+9+9-9 = 0"
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2",
+				"d": "-2"
+			},
+			"description": "bornes : 2+2+2-2 = 4"
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "4",
+				"d": "-6"
+			},
+			"description": "9+9+4-6 = 16"
+		}
+	]
+}

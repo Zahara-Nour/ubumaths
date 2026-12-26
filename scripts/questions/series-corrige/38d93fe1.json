@@ -1,0 +1,231 @@
+{
+	"id": "38d93fe1-2a10-48e8-9d1c-8fc7144fb78a",
+	"title": "Cours : produit de fractions, vrai ou faux",
+	"description": "Vrai ou faux : a/b × c/d = ac/bd ; pas de dénominateur commun ; dénominateur gardé (faux) ; signe d'un produit de deux négatifs",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que fait-on des numérateurs ? Et des dénominateurs ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "b!=d"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{{{a}} \\times {{c}}}{{{b}} \\times {{d}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Pense à $\\dfrac{1}{2} \\times \\dfrac{1}{3}$ : la moitié d'un tiers.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Pour multiplier deux fractions, on les met d'abord au même dénominateur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est pour **additionner** ou **soustraire** qu'il faut un dénominateur commun.",
+					"Pour multiplier, on multiplie directement les numérateurs et les dénominateurs."
+				]
+			}
+		},
+		{
+			"hint": "Que fait-on des dénominateurs dans un produit ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$$\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a*c}}}{{{b}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,b)==1"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les dénominateurs se multiplient aussi : $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{b}}} = \\dfrac{{{eval:a*c}}}{{{eval:b*b}}}$.",
+					"On garde le dénominateur pour une **somme**, pas pour un produit."
+				]
+			}
+		},
+		{
+			"hint": "Applique la règle des signes du produit.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\left(-\\dfrac{{{c}}}{{{d}}}\\right)$ est un nombre négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Deux facteurs négatifs : le produit est **positif**.",
+					"$\\left(-\\dfrac{{{a}}}{{{b}}}\\right) \\times \\left(-\\dfrac{{{c}}}{{{d}}}\\right) = \\dfrac{{{eval:a*c}}}{{{eval:b*d}}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"c": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

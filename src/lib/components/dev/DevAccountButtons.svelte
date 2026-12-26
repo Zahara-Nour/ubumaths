@@ -11,7 +11,8 @@
 	 * Cachés quand le serveur ne vise pas la base locale. Élève : `eleve01`, à
 	 * défaut `student` (base non remplie), comme `pnpm voir --compte eleve`.
 	 */
-	import { applyAction, deserialize } from '$app/forms';
+	import { deserialize } from '$app/forms';
+	import { applyAction } from '#lib/utils/enhance.ts';
 	import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { isLocalSupabaseUrl } from '#lib/dev/feedback.ts';

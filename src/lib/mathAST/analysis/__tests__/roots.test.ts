@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { findRoots, type RootResult } from '../roots';
+import { findNumericRoots, findRoots, type RootResult } from '../roots';
 import { parseCustom } from '../../parser/custom';
 import { compile } from '../../eval/compile';
 
@@ -207,4 +207,43 @@ describe('findRoots — invariant : un zéro annule la fonction', () => {
 			expect(faux).toEqual([]);
 		});
 	}
+});
+
+describe('findNumericRoots — racine près d’un bord du domaine (V223)', () => {
+	function numeric(expr: string, xMin: number, xMax: number): number[] {
+		return findNumericRoots(compile(parseCustom(expr)), 'x', xMin, xMax).map((r) => r.x);
+	}
+
+	it('ln(x) - x + 3 sur [-10 ; 10] : la racine entre 0 et 0,1 est vue', () => {
+		const r = numeric('ln(x) - x + 3', -10, 10);
+		expect(r).toHaveLength(2);
+		expect(r[0]).toBeCloseTo(0.0524691, 6);
+		expect(Math.log(r[0]) - r[0] + 3).toBeCloseTo(0, 9);
+		expect(r[1]).toBeCloseTo(4.5052415, 6);
+	});
+
+	it('ln(x) - x + 10 sur [-10 ; 10] : la racine collée au bord est vue', () => {
+		const r = numeric('ln(x) - x + 10', -10, 10);
+		expect(r).toHaveLength(1);
+		expect(Math.log(r[0]) - r[0] + 10).toBeCloseTo(0, 6);
+		expect(r[0]).toBeCloseTo(0.0000454, 7);
+	});
+
+	it('bord à droite : sqrt(1 - x) - 0,01 sur [0 ; 1,05]', () => {
+		const r = numeric('sqrt(1 - x) - 0.01', 0, 1.05);
+		expect(r).toHaveLength(1);
+		expect(r[0]).toBeCloseTo(0.9999, 8);
+	});
+
+	it('pas de fausse racine : ln(x) - x - 5, 1/x - 5 sur [-10 ; 0]', () => {
+		expect(numeric('ln(x) - x - 5', -10, 10)).toEqual([]);
+		expect(numeric('1/x - 5', -10, 0)).toEqual([]);
+	});
+
+	it('pas de fausse racine près d’un trou isolé en 0 (limites classiques)', () => {
+		const around = (expr: string) => numeric(expr, -10, 10).map((x) => Number(x.toFixed(4)));
+		expect(around('(exp(x)-1)/x - 0.9')).toEqual([-0.2146]);
+		expect(around('(1+x)^(1/x) - 2')).toEqual([1]);
+		expect(around('ln(1+x)/x - 0.9')).toEqual([0.2302]);
+	});
 });

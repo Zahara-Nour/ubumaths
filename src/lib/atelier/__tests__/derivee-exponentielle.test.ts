@@ -61,7 +61,7 @@ describe("g = f' (dérivée calculée par l'atelier)", () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition }, 'text');
 		atelier.create({ kind: 'function', name: 'g', definition: "f'" }, 'text');
-		const expression = expressionOf(atelier, 'g');
+		const expression = expressionOf(atelier.memory, 'g');
 		return expression.ok ? expression.expression : null;
 	};
 

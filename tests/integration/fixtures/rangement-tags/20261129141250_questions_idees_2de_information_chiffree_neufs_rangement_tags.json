@@ -1,0 +1,16 @@
+{
+	"migration": "supabase/migrations/20261129141250_questions_idees_2de_information_chiffree_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "60fbf773-c98e-4f82-bd47-62a8e175b0c5",
+			"title": "Calculer un taux d'évolution entre deux valeurs",
+			"fichier": "idees-2de-information-chiffree-neufs/n1-taux-evolution-deux-valeurs.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

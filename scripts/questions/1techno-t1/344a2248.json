@@ -147,5 +147,8 @@
 			"description": "Erreur : pas de 1",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

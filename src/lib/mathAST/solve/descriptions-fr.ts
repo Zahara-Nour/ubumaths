@@ -80,8 +80,6 @@ export type SolvingRule =
 	| 'common-factor'
 	| 'difference-of-squares'
 	| 'solve-factor'
-	// Trig recursive decomposition
-	| 'trig-recursive-decomposition'
 	// Exp/log recursive decomposition
 	| 'exp-log-recursive-decomposition'
 	| 'equal-exponentials'
@@ -89,6 +87,7 @@ export type SolvingRule =
 	| 'absolute-value'
 	| 'absolute-value-negative'
 	| 'equal-absolute-values'
+	| 'absolute-value-expression'
 	// Changement de variable (u = sin x, cos x, tan x, ln x, eˣ)
 	| 'change-of-variable'
 	| 'change-of-variable-back'
@@ -182,10 +181,6 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'common-factor': 'On factorise par le facteur commun à tous les termes',
 	'difference-of-squares': 'On factorise avec l’identité a² − b² = (a + b)(a − b)',
 
-	// Trig recursive decomposition
-	'trig-recursive-decomposition':
-		'On decompose en resolvant f(x) = u pour chaque u-valeur trigonometrique',
-
 	// Exp/log recursive decomposition
 	'exp-log-recursive-decomposition':
 		'On decompose en resolvant f(x) = u pour chaque u-valeur exponentielle/logarithmique',
@@ -196,6 +191,7 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'absolute-value-negative':
 		"Une valeur absolue est positive : |A| = c, avec c < 0, n'a pas de solution",
 	'equal-absolute-values': '|A| = |B| équivaut à A = B ou A = −B',
+	'absolute-value-expression': '|A| = B équivaut à A = B ou A = −B, avec B ≥ 0',
 
 	// Changement de variable
 	'change-of-variable': 'On pose u pour ramener a une equation polynomiale en u',

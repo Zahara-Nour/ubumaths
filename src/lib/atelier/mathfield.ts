@@ -27,9 +27,10 @@ import {
 	type Provenance
 } from './parse';
 import { INTERNAL_LETTER, renameVariable } from './letter';
-import { intervalFieldLatex } from './interval';
+import { conditionFieldLatex, intervalFieldLatex, intervalKeyword } from './interval';
+import { piecesOf, withPieceSeparator } from './piecewise';
 import { readNaturalQuantities } from './natural-quantities';
-import { argumentSeparatorsShown } from './decimal-comma';
+import { argumentSeparatorsShown } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readArguments, readConstruction } from './construction-read';
 import { argumentLatex, constructionLatex } from './construction';
 import { hasMeasureCall, measureCalls } from './measures-read';
@@ -44,6 +45,9 @@ import { normalizeStudentQuantity } from '#lib/questions/units/student-input.ts'
 
 /** Les unités d'une durée composée (`2 h 30 min`), de la plus grande à la plus petite. */
 const DURATION_UNITS: readonly string[] = ['h', 'min', 's'];
+
+/** Ce qui sépare deux morceaux dans le champ de la carte : le « ; » de tout l'Atelier. */
+const PIECE_SEPARATOR = ';';
 
 // =============================================================================
 // Fonctions
@@ -60,10 +64,12 @@ export function fieldLatexOf(
 	functionNames: readonly string[],
 	letter: string = INTERNAL_LETTER
 ): string {
-	// `f(x) = x^2 sur [0;+∞[` : l'ensemble suit la définition, « sur » écrit en mot
+	// `f(x) = x^2 sur [0;+∞[` : l'ensemble suit la définition, « sur » écrit en mot ;
+	// `f(x) = x pour x > 2` : la condition, après « pour » (ce qui a été tapé)
 	const expression = expressionFieldLatex(object, functionNames, letter);
 	const interval = intervalFieldLatex(object);
-	return interval === null ? expression : `${expression}\\text{ sur }${interval}`;
+	if (interval === null) return expression;
+	return `${expression}\\text{ ${intervalKeyword(interval)} }${interval}`;
 }
 
 /** La définition seule, sans l'ensemble. */
@@ -83,7 +89,31 @@ function expressionFieldLatex(
 		const composite = compositeDurationField(astOf(definition, provenance, functionNames));
 		if (composite !== null) return composite;
 	}
-	if (readingMode(provenance) === 'latex') return forMathlive(definition);
+	// Les morceaux séparés par « ; », même tapés avec des virgules (David, 2026-12-01)
+	if (readingMode(provenance) === 'latex') {
+		return forMathlive(
+			object.kind === 'function'
+				? withPieceSeparator(definition, 'latex', PIECE_SEPARATOR)
+				: definition
+		);
+	}
+	// `x pour x < 2, x^2 pour x ≥ 2` tapé dans Calcul : chaque morceau en LaTeX,
+	// « pour » et « sinon » en mots — jamais le `\begin{cases}` de `toLatex`
+	if (object.kind === 'function') {
+		const pieces = piecesOf(definition, readingMode(provenance));
+		if (pieces !== null && pieces.ok) {
+			const formula = (body: string) => {
+				const ast = astOf(body, provenance, functionNames);
+				return ast === null ? body : coordinateLatex(ast);
+			};
+			const written = pieces.pieces.map(
+				(piece) =>
+					`${formula(piece.body)}\\text{ pour }${conditionFieldLatex(piece.condition).replace(/(\d),(\d)/g, '$1{,}$2')}`
+			);
+			if (pieces.otherwise !== null) written.push(`${formula(pieces.otherwise)}\\text{ sinon}`);
+			return written.join(PIECE_SEPARATOR);
+		}
+	}
 	// Une construction tapée dans Calcul (`milieu(A, B)`, `(AB)`, lot 2) : en LaTeX
 	// que le champ montre et que la lecture des constructions relit
 	if (object.kind === 'point' || object.kind === 'curve') {
@@ -127,7 +157,7 @@ function expressionFieldLatex(
  * `2,5x`, pas le `2.5` de `toLatex` ; ses arguments séparés par « ; » :
  * `max(2,5 ; x)`, pas `2,5, x`.
  */
-function coordinateLatex(ast: MathNode): string {
+export function coordinateLatex(ast: MathNode): string {
 	return argumentSeparatorsShown(forMathlive(toLatex(ast))).replace(/(\d)\.(\d)/g, '$1{,}$2');
 }
 
@@ -250,6 +280,17 @@ function naturalQuantityLatex(latex: string): string | null {
 			.replace(/(\d),(\d)/g, '$1{,}$2')
 			.replace(/\s+/g, '')
 	);
+}
+
+/**
+ * `3,5` tapé dans une carte, quel que soit son type (V360) : le champ rend une
+ * virgule NUE, que la lecture LaTeX prend pour un séparateur (« « 3,5 » n'est
+ * pas une expression valide », signalé par David le 2026-11-29). Entre deux
+ * chiffres, elle devient la virgule décimale de MathLive (`{,}`), comme dans la
+ * console, où `max(1,2)` est refusé (« ; » sépare les valeurs).
+ */
+export function withDecimalCommas(latex: string): string {
+	return latex.replace(/(\d),(?=\d)/g, '$1{,}');
 }
 
 /**

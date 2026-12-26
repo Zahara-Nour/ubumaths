@@ -1,0 +1,66 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "continuite": {
+      "id": "923c4069-8aaf-4b21-addf-74599b601bdc",
+      "nom": "Continuité"
+    },
+    "enUnPoint": {
+      "id": "27cfa383-c6aa-4119-924f-da51d50bb236",
+      "nom": "continuité en un point"
+    },
+    "encadrement": {
+      "id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+      "nom": "encadrement d'une solution"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
+    },
+    "limitesFonctions": {
+      "id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+      "nom": "Limites de fonctions"
+    },
+    "pointFixe": {
+      "id": "ea5971b4-0faa-43ba-9275-762abc484fc8",
+      "nom": "point fixe"
+    },
+    "monotone": {
+      "id": "d86c81aa-42e8-40a7-9e89-1de80aff78a9",
+      "nom": "convergence monotone"
+    },
+    "raisonnement": {
+      "id": "13aae839-2131-4770-b3b3-9d3c938f9250",
+      "nom": "Raisonnement par récurrence"
+    },
+    "contreExemple": {
+      "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+      "nom": "contre-exemple"
+    },
+    "absurde": {
+      "id": "bae1ecd2-3289-476a-bb3b-2f583022f773",
+      "nom": "par l'absurde"
+    },
+    "reels": {
+      "id": "95c61310-b86d-49f4-a02e-0aab67893a76",
+      "nom": "ℕ, ℤ, 𝔻, ℚ, ℝ"
+    },
+    "lineaire": {
+      "id": "144df13a-2426-4590-a64f-d2d75bedf097",
+      "nom": "fonction linéaire"
+    }
+  },
+  "notions": [
+    "continuite"
+  ],
+  "deja_en_base": [
+    {
+      "id": "95703ab7-f2db-4e2c-91e9-e943106dfce5",
+      "titre": "La suite u(n+1) = √(2 + u(n))"
+    },
+    {
+      "id": "f0b8d4c6-bef5-4ec9-8c21-618e71a6b432",
+      "titre": "Une racine carrée, une suite et le nombre d'or"
+    }
+  ]
+}

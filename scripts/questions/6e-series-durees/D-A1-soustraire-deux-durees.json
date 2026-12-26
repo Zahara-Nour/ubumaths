@@ -1,0 +1,348 @@
+{
+	"id": "43215609-b469-4556-99d7-c76ea705a1ad",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-206"
+	},
+	"title": "Soustraire deux durées",
+	"description": "Soustraire deux durées en échangeant une heure : h min − min, h min − h min, h − h min (erreurs prévues : heure non retirée, minutes à l'envers ou recopiées, échange de 100)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "5..35"
+				},
+				{
+					"name": "c",
+					"expression": "40..59"
+				}
+			],
+			"conditions": ["c!=b+30", "c!=b+50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+							"label": "heure échangée non retirée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+60-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-b}}",
+							"message": "Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min.",
+							"label": "minutes à l'envers"
+						},
+						{
+							"answer": "{{eval:b+100-c}}",
+							"message": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+							"label": "échange de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas retirer ${{c}}~\\unit{min}$ de ${{b}}~\\unit{min}$ : on échange $1~\\unit{h}$ contre $60~\\unit{min}$.",
+					"$$\\begin{align} {{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{min} &= {{eval:a-1}}~\\unit{h}~{{eval:b+60}}~\\unit{min} - {{c}}~\\unit{min} \\\\ &= {{eval:a-1}}~\\unit{h}~{{eval:b+60-c}}~\\unit{min} \\end{align}$$"
+				]
+			},
+			"hint": "Les minutes suffisent-elles ? Sinon, échange une heure."
+		},
+		{
+			"statement": "$${{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5..35"
+				},
+				{
+					"name": "d",
+					"expression": "40..59"
+				}
+			],
+			"conditions": ["a-c>=2", "d!=b+30", "d!=b+50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-c}}",
+							"message": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+							"label": "heure échangée non retirée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+60-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-b}}",
+							"message": "Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min.",
+							"label": "minutes à l'envers"
+						},
+						{
+							"answer": "{{eval:b+100-d}}",
+							"message": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+							"label": "échange de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas retirer ${{d}}~\\unit{min}$ de ${{b}}~\\unit{min}$ : on échange $1~\\unit{h}$ contre $60~\\unit{min}$.",
+					"$$\\begin{align} {{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} &= {{eval:a-1}}~\\unit{h}~{{eval:b+60}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} \\\\ &= {{eval:a-c-1}}~\\unit{h}~{{eval:b+60-d}}~\\unit{min} \\end{align}$$"
+				]
+			},
+			"hint": "Les minutes suffisent-elles ? Sinon, échange une heure."
+		},
+		{
+			"statement": "$${{a}}~\\unit{h} - {{c}}~\\unit{h}~{{d}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "5..55"
+				}
+			],
+			"conditions": ["a-c>=2", "d!=30", "d!=50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-c}}",
+							"message": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+							"label": "heure échangée non retirée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:60-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"message": "Tu as recopié les minutes. Échange $1$ h contre $60$ min, puis retire les minutes de ces $60$ min.",
+							"label": "minutes recopiées"
+						},
+						{
+							"answer": "{{eval:100-d}}",
+							"message": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+							"label": "échange de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de minutes dans ${{a}}~\\unit{h}$ : on échange $1~\\unit{h}$ contre $60~\\unit{min}$.",
+					"$$\\begin{align} {{a}}~\\unit{h} - {{c}}~\\unit{h}~{{d}}~\\unit{min} &= {{eval:a-1}}~\\unit{h}~60~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} \\\\ &= {{eval:a-c-1}}~\\unit{h}~{{eval:60-d}}~\\unit{min} \\end{align}$$"
+				]
+			},
+			"hint": "Écris d'abord ${{a}}~\\unit{h}$ avec des minutes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 2, 35",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "15",
+				"c": "40"
+			},
+			"answers": ["2", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "15",
+				"c": "40"
+			},
+			"answers": ["3", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "15",
+				"c": "40"
+			},
+			"answers": ["2", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "15",
+				"c": "40"
+			},
+			"answers": ["2", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min."
+			}
+		},
+		{
+			"description": "Réponses justes : 2, 25",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "10",
+				"d": "45"
+			},
+			"answers": ["2", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "10",
+				"d": "45"
+			},
+			"answers": ["3", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "10",
+				"d": "45"
+			},
+			"answers": ["2", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes à l'envers. Les minutes ne suffisent pas : échange d'abord $1$ h contre $60$ min."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "2",
+				"b": "10",
+				"d": "45"
+			},
+			"answers": ["2", "65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min."
+			}
+		},
+		{
+			"description": "Réponses justes : 2, 40",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "1",
+				"d": "20"
+			},
+			"answers": ["2", "40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "1",
+				"d": "20"
+			},
+			"answers": ["3", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $1$ h contre $60$ min : retire-la aussi des heures."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as recopié les minutes. Échange $1$ h contre $60$ min, puis retire les minutes de ces $60$ min.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "1",
+				"d": "20"
+			},
+			"answers": ["2", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié les minutes. Échange $1$ h contre $60$ min, puis retire les minutes de ces $60$ min."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "1",
+				"d": "20"
+			},
+			"answers": ["2", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : en l'échangeant, ajoute $60$ min."
+			}
+		}
+	]
+}

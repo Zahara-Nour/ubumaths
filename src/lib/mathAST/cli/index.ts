@@ -5,13 +5,13 @@
  * - Types for command system
  * - Core infrastructure (detection, parsing, formatting)
  * - Commands (parse, tree, latex, custom, help)
- * - REPL entry point with mode toggle (LaTeX/custom/auto)
+ * Le terminal `pnpm math` vit dans `src/lib/math-terminal/` (registre-reference, étape B).
  *
  * @module mathAST/cli
  *
  * @example
  * ```typescript
- * import { parse, createDefaultRegistry, startRepl } from '#lib/mathAST/cli/index.ts';
+ * import { parse, createDefaultRegistry } from '#lib/mathAST/cli/index.ts';
  *
  * // Parse an expression (auto-detects LaTeX or custom syntax)
  * const result = parse('\\frac{a}{b}');
@@ -23,9 +23,6 @@
  *
  * // Force custom syntax input
  * const customResult = parse('a/b', { forceFormat: 'custom' });
- *
- * // Start REPL
- * startRepl();
  * ```
  */
 
@@ -75,9 +72,3 @@ export {
 } from './commands';
 
 export type { OptionDefinition } from './commands';
-
-// =============================================================================
-// REPL
-// =============================================================================
-
-export { startRepl } from './repl';

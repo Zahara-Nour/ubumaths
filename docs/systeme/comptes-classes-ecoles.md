@@ -1,31 +1,37 @@
 ---
+rubrique: eleves
 couvre:
-  - 'src/routes/api/admin/{add-to-class,annuaire,anti-fraud,class-composition-source,class-students,compose-class,dictionnaire,elevate,exercises,health-stats,remove-from-class,schools,search-users,users,vip-cards}/**'
+  - 'src/routes/api/admin/{add-to-class,annuaire,anti-fraud,class-composition-source,class-students,compose-class,elevate,exercises,health-stats,remove-from-class,schools,search-users,users,vip-cards}/**'
   - 'src/routes/api/{classes,students}/**'
   - 'src/routes/api/teacher/{classes,send-welcome-email}/**'
   - 'src/routes/api/student/{profile,age-declaration}/**'
   - 'src/routes/(protected)/dashboard/admin/{classes,schools,users,import-students,settings,backup,cours-particuliers}/**'
   - 'src/lib/server/private-lessons/**'
+  - 'src/lib/server/admin-user-classes.ts'
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
+  - src/lib/email-templates/private-lesson-layout.ts
+  - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups}.ts'
+  - 'src/lib/components/classes/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
   - 'src/lib/server/admin/**'
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
+verifie: 2026-12-11
 ---
 
-# Comptes, classes et écoles (admin et prof)
+# Comptes, classes et écoles
 
 > Ce que fait le code qui gère les comptes, les écoles, les classes et leurs élèves : écrans
 > d'administration, écrans du professeur, et les quelques routes que l'élève appelle pour son propre
@@ -39,19 +45,163 @@ couvre:
 > [CONTEXT.md](../../CONTEXT.md).
 >
 > Le `couvre:` déborde sur des sous-dossiers décrits ailleurs, cités ici sans détail :
-> `api/admin/dictionnaire` → [dictionnaire.md](dictionnaire.md) ; `api/admin/vip-cards`,
+> `api/admin/vip-cards`,
 > `api/classes/[classId]/gidouilles`, `api/students/[id]/vip-cards` →
 > [jeux-et-economie.md](jeux-et-economie.md) ; `api/admin/anti-fraud`,
 > `api/teacher/classes/[classId]/anti-fraud` → [srs.md](srs.md) ;
 > `api/teacher/classes/[classId]/analytics` et la page `analytics` → [analytique-prof.md](analytique-prof.md) ;
+> `api/teacher/classes/[classId]/class-game` → [grand-prix.md](grand-prix.md) ;
 > la page `classes/[classId]/carnet` et le bouton « Carnet de liaison » de la liste des classes →
 > [carnet-de-liaison.md](carnet-de-liaison.md) ;
 > `api/admin/elevate`, `api/admin/users/[id]/status`, `api/admin/users/[id]/password` → [auth.md](auth.md) ;
 > `dashboard/teacher/settings/google` → [outils-prof.md](outils-prof.md) ; `api/admin/health-stats`
 > et les widgets admin → [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).
 >
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`) ; mot de passe d'un élève (panneau
-> admin, profil) le 2026-10-21.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+## En clair
+
+### Ce que ça fait
+
+Chiphre a **un seul professeur**, **un admin** et des **élèves**. Le prof devient admin un moment
+en tapant le mot de passe de l'admin (l'« élévation ») ; le reste du temps, il travaille en prof.
+
+Les élèves sont rangés de deux façons qu'il ne faut pas confondre :
+
+- **L'école** est une frontière : un élève ne parle, ne joue et n'échange qu'avec les élèves de son
+  école. Elle porte aussi le calendrier : fuseau horaire, jours de classe, années scolaires,
+  trimestres, vacances, heures de cours.
+- **La classe** (« Bataillon » à l'écran) est un simple dossier pour s'organiser. Elle ne limite pas
+  ce que voit le prof : il voit tous les élèves, même ceux qui ne sont dans aucune classe (« Non
+  assignés »). Dans une classe, le prof peut faire des **groupes** (« Autonomes », « Besoin
+  d'aide »…) pour donner un travail différent à chacun ; un élève est dans un groupe au plus, et
+  aucun élève ne voit jamais le nom d'un groupe.
+
+Ce que ce morceau de l'appli permet :
+
+- **à l'admin** : créer les écoles et les classes, importer des élèves, composer les classes d'une
+  nouvelle année, chercher et modifier les comptes, inviter un élève de cours particulier, sauvegarder
+  les exercices ;
+- **au prof** : voir ses classes et leurs élèves, ouvrir ou fermer les inscriptions, distribuer le
+  code ou le lien d'inscription, tenir l'emploi du temps, faire les groupes, envoyer le courriel de
+  bienvenue, approuver les comptes en attente ;
+- **à l'élève de Seconde** : répondre une fois à « As-tu 15 ans ou plus ? », qui décide si l'accord
+  de ses parents est nécessaire.
+
+Un élève arrive de plusieurs façons : il s'inscrit seul avec le code de sa classe (son compte est
+approuvé d'office), un parent l'inscrit, l'admin l'importe, ou l'admin invite un parent pour un cours
+particulier. Les détails de l'inscription sont dans la doc de l'identification.
+
+<!-- capture: /dashboard/teacher/classes?classe=44444444-4444-4444-8444-444444444444 compte=prof zone="[role=tabpanel][data-state=active] > div:first-child" -->
+
+![L'en-tête d'une classe dans « Mes Bataillons » : code, inscriptions, boutons](images/classes-prof.webp)
+
+### Comment s'en servir
+
+**Le prof** — entrée « Classes » du menu, page « Mes Bataillons », un onglet par classe :
+
+1. **Code de la classe** : « Copier », « Copier le lien » (le lien d'inscription, qui montre le nom
+   de la classe et de l'école à qui l'ouvre), « QR code » du même lien, « Nouveau code » (après
+   confirmation : les liens et QR codes déjà donnés ne marchent plus, les élèves déjà inscrits ne
+   sont pas touchés).
+2. **« Ouvrir les inscriptions » / « Fermer les inscriptions »** : tant que c'est ouvert, un élève qui
+   a le code crée son compte seul et entre dans la classe.
+3. Boutons vers le **« Cahier de texte »**, l'**« Acquisition »** (ce que la classe sait) et le
+   **« Carnet de liaison »** de la classe.
+4. **« Emploi du Temps »** : un clic sur une case vide pose un créneau « Maths », un clic sur un
+   créneau l'ouvre pour le modifier ou le supprimer. Il faut que l'admin ait réglé les heures de
+   cours de l'école, sinon un bandeau « Attention » le rappelle.
+5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
+   récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
+   « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
+   « Lien au parent », vers la page des consentements parentaux.
+6. **« Groupes »** : créer un groupe, le renommer, le supprimer, cocher ses élèves. Cocher un élève
+   déjà dans un autre groupe le fait changer de groupe (« Léa passe de Besoin d'aide à
+   Autonomes »). Les groupes servent ensuite à différencier une fiche distribuée.
+7. En haut de la page : « Consentements parentaux ». En bas : « Non assignés », les élèves sans
+   classe.
+
+L'interrupteur **« Mode Test »**, en haut des pages du prof (sur ordinateur), montre soit les élèves de test, soit les vrais
+élèves, jamais les deux.
+
+**Les comptes en attente** (élève inscrit sans code valable) : page des utilisateurs, « En attente
+d'approbation », boutons « Approuver » ou « Refuser l'inscription » (avec un motif si on veut). Le
+prof n'approuve et ne modifie que des comptes d'élèves.
+
+**L'admin** :
+
+- **Écoles** : en créer une à la main, en remplir une depuis l'Annuaire de l'Éducation nationale, ou
+  en coller plusieurs depuis un tableur ; régler fuseau et semaine (« Configuration ») ; régler les
+  années, trimestres, vacances et heures de cours (« Organisation »). Supprimer une école demande de
+  taper son nom, et n'est possible que si elle n'a plus aucun compte.
+- **Classes** : créer (nom, niveau, école ; le code est tiré au sort si on le laisse vide), modifier,
+  désactiver, réactiver. Une nouvelle classe prend l'année en cours de son école.
+- **« Composer une classe »** pour une nouvelle année : choisir une classe de destination, cocher des
+  élèves des années précédentes, « Inscrire dans la classe ». Si des élèves viennent d'une autre
+  école, il faut cocher « Je comprends, déplacer ces élèves » : leur calendrier, leurs trimestres et
+  leur marché suivent la nouvelle école.
+- **Utilisateurs** : chercher un compte (3 lettres au moins), modifier prénom, nom, rôle, école,
+  « Compte test », ajouter à une classe ou retirer d'une classe (le retrait garde la trace de
+  l'inscription, une classe quittée n'apparaît plus) ; réinitialiser le mot de passe d'un élève.
+- **« Importer des Étudiants »** : choisir l'école, coller une ligne par élève (adresse, prénom, nom,
+  niveau, codes de classe). L'élève qui a déjà un compte entre aussitôt dans ses classes ; les
+  autres y entrent quand ils s'inscrivent avec la même adresse.
+- **« Cours particuliers »** : inviter un enfant de moins de 15 ans (prénom, adresse du parent,
+  niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
+  et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
+  plus), « Annuler ».
+- **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
+  leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
+  restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+
+**L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
+besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
+répond qu'une fois ; le prof peut annuler sa réponse depuis la page des consentements parentaux,
+pour la lui faire reposer.
+
+### Les décisions et pourquoi
+
+- **Un seul prof, une école comme frontière, la classe comme dossier** (décidé le 2026-06-17,
+  ADR 0002) : Chiphre est l'outil d'un seul professeur ; c'est l'école qui protège les élèves des
+  inconnus, pas la classe. La base refuse un deuxième prof.
+- **Changer un élève d'école se consent** : c'est lui changer de calendrier, de trimestres et de
+  marché ; l'écran dit combien d'élèves sont concernés et attend la case cochée. L'inscription et le
+  déplacement se font ensemble, jamais l'un sans l'autre.
+- **Retirer un élève d'une classe ne l'efface pas** : l'inscription est archivée ; le remettre la
+  réactive. Une classe quittée n'apparaît plus sur sa fiche (2026-12-01).
+- **Un code saisi à la main fait 8 à 10 caractères** (2026-12-08) : le lien d'inscription montre le
+  nom de la classe et de l'école, un code court se devinerait. Les anciens codes plus courts restent
+  valables.
+- **On ne demande jamais l'âge**, seulement la réponse à « 15 ans ou plus ? » et sa date, et
+  seulement en Seconde, la classe où certains élèves ont déjà 15 ans et d'autres pas encore :
+  15 ans est l'âge à partir duquel la loi ne demande plus l'accord des parents.
+- **Le prof ne touche qu'aux comptes d'élèves** (2026-12-13) : le compte du prof ou de l'admin est
+  l'affaire de l'admin seul.
+- **L'élève voit le nom et l'avatar du prof, jamais son adresse.**
+- **Le courriel de bienvenue part de l'adresse de Chiphre**, avec le prof en adresse de réponse : il
+  n'a pas à brancher sa propre messagerie.
+- **Cours particuliers** (2026-11-25 et 2026-12-02) : l'invitation crée un compte et une classe d'un
+  seul élève ; une invitation finie est effacée au bout de 30 jours ; un compte resté à moitié créé
+  (panne en route) est supprimé tout seul la nuit suivante. Le courriel présente Chiphre comme « la
+  plateforme éducative personnelle de M. Le Jolly » et ne nomme pas l'école.
+- **Groupes** (2026-12-11, ADR 0054) : un élève dans un groupe au plus ; une distribution part sans
+  groupe et le prof y recopie les groupes de la classe quand il veut différencier ; changer un
+  groupe ensuite ne change pas les distributions déjà faites.
+
+### Ce qu'on pourrait améliorer
+
+- L'**import d'élèves** ignore sans rien dire un code de classe inconnu : un élève peut se retrouver
+  sans classe sans que l'admin le voie.
+- Un **import d'écoles par tableur** n'enregistre jamais l'UAI : il faut le régler école par école.
+- La **page des écoles** de l'admin est encore en partie en anglais (« School Management »,
+  « Bulk Import »…).
+- **Supprimer un créneau** passe par une fenêtre du navigateur, pas par la fenêtre de confirmation
+  de Chiphre.
+- **Cours particuliers** : si le courriel d'un renvoi ne part pas, l'ancien lien ne marche déjà
+  plus ; l'admin voit « Courriel non parti » et doit renvoyer. Et une panne au mauvais moment peut
+  créer un second compte, supprimé seulement la nuit suivante.
+- Les **groupes** ne se font qu'à la main ; plus tard, des groupes créés d'après les résultats
+  (séries, contrôles) pourraient les remplir.
 
 ## À quoi ça sert
 
@@ -103,7 +253,10 @@ de 2nde de répondre une fois à la question d'âge.
 
 - Page `src/routes/(protected)/dashboard/admin/classes/+page.server.ts` : actions `create`,
   `update`, `deactivate`, `activate`. Le code d'inscription est saisi ou tiré par la fonction SQL
-  `generate_join_code`. À la création, la classe prend l'**année active de son école**
+  `generate_join_code`. Un code saisi à la main a **8 à 10 caractères** (`JOIN_CODE_MIN_LENGTH`,
+  `src/lib/server/validation/admin.ts`, décision du 2026-12-08) : la page du lien d'inscription
+  montre la classe d'un code ouvert, un code court se devinerait. `update` n'applique la longueur
+  minimale qu'à un code qui change : les codes existants plus courts restent valables. À la création, la classe prend l'**année active de son école**
   (`school_year_id`) ; une école sans année active donne une classe sans année et un avertissement
   à l'admin, une classe sans école reste sans année. `update` ne touche pas à l'année.
 - **Composer une classe** pour une nouvelle année : page
@@ -114,6 +267,12 @@ de 2nde de répondre une fois à la question d'âge.
 - Ajout ou retrait un par un : `src/routes/api/admin/add-to-class/+server.ts`,
   `src/routes/api/admin/remove-from-class/+server.ts`. Retirer **archive** l'adhésion
   (`status = 'archived'`), ne la supprime pas ; ajouter un élève archivé le réactive.
+- Les **classes d'un élève** montrées par l'admin (étiquettes de sa fiche, Admin › Utilisateurs)
+  sont ses inscriptions **actives** seulement : `activeClassIds`
+  (`src/lib/server/admin-user-classes.ts`) dans `add-to-class`, `remove-from-class`,
+  `users/[id]`, `class-students` et `search-users/pending`, et la jointure de la fonction SQL
+  `search_users_unaccent` (migration `20261201203257_recherche_admin_classes_actives`). Une classe
+  quittée n'y apparaît plus (décision de David du 2026-12-01) ; son inscription archivée reste en base.
 
 ### Admin : comptes et élèves
 
@@ -127,6 +286,12 @@ de 2nde de répondre une fois à la question d'âge.
   porte « Réinitialiser le mot de passe » (`src/lib/components/admin/StudentPasswordReset.svelte`
   → `src/routes/api/admin/users/[id]/password/+server.ts`) : mot de passe provisoire affiché une
   fois, à changer à la connexion suivante ([auth.md § Mots de passe des élèves](auth.md#mots-de-passe-des-élèves)).
+  La route refuse aussi elle-même un compte en attente ou refusé (409, L212), même par appel direct.
+  Le panneau lit le **statut** du profil (`pending`, `approved`, `rejected`) pour choisir entre ce
+  bouton et le bloc d'approbation : chaque source de la liste le rend donc. `search_users_unaccent`
+  ne le rend pas, `search-users` le lit à part dans `profiles` (une panne rend 500) ;
+  `class-students` le demande dans sa jointure. Sans lui, le bouton n'apparaissait jamais après une
+  recherche (V320, 2026-12-18).
 - **Supprimer définitivement un élève** (David, 2026-11-25) : pour l'admin seulement (vrai
   compte admin ou élévation, `canDeleteStudents` du `+page.server.ts`), un encadré rouge en bas
   de la fiche de tout élève (`src/lib/components/admin/StudentDeletion.svelte`). La fenêtre dit ce
@@ -157,7 +322,7 @@ de 2nde de répondre une fois à la question d'âge.
 
 ### Admin : cours particuliers
 
-Chantier `invitation-cours-particulier` ([journal](../wip/invitation-cours-particulier-progress.md)) :
+Chantier `invitation-cours-particulier` ([journal archivé](../archive/wip/invitation-cours-particulier-progress.md), clos le 2026-12-02) :
 l'admin invite un élève de moins de 15 ans sans code de classe ; le parent reçoit un lien qui crée
 le compte et la classe (page du lien : § « Page du parent » ci-dessous). Table et accès :
 [base-de-donnees.md § Cours particuliers](base-de-donnees.md).
@@ -193,7 +358,16 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   le quota de Brevo (300 courriels par jour) sert aussi aux consentements et au carnet.
 - Courriel : `src/lib/email-templates/private-lesson-invitation.ts` (« Créez l'espace de <prénom>
   sur Chiphre »), envoyé par `sendPrivateLessonInvitationEmail` (`src/lib/server/email/brevo.ts`).
-  Lien `https://www.chiph.re/auth/register/invitation/<jeton>`.
+  Lien `https://www.chiph.re/auth/register/invitation/<jeton>`. Le courriel ne nomme pas l'école ;
+  il présente Chiphre comme « la plateforme éducative personnelle de M. Le Jolly » (David, 2026-12-02).
+- **Habillage des deux courriels** (invitation et courriel final, maquette B choisie par David le
+  2026-12-02) : `src/lib/email-templates/private-lesson-layout.ts` (`wrapPrivateLessonEmail`) —
+  bandeau crème avec la spirale (`static/images/email/logo-chiphre.png`, fond transparent, servie
+  par le site : rien avant la mise en prod) et « Chiphre », titre à empattements, bouton orange,
+  signature « M. Le Jolly, Professeur de mathématiques ». Mise en page par tableaux et styles en
+  ligne ; image bloquée par la messagerie → texte et bouton restent lisibles. Orange cuivré
+  `#b85309` (texte blanc à 4,9 : 1, David, 2026-12-02) ; cadre de 600 px entre commentaires
+  conditionnels `<!--[if mso]>` pour Outlook de bureau, qui ignore `max-width`.
 - **Purge à 30 jours** (décision 8 de David, 2026-11-25) : `purgeEndedInvitations` efface les
   invitations utilisées, annulées ou expirées depuis plus de 30 jours (date d'utilisation,
   d'annulation, sinon d'expiration). Cron Vercel quotidien `src/routes/api/cron/invitations-cours-particulier/+server.ts`
@@ -225,8 +399,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
      pendant une réservation, mais une réservation périmée ne le retient plus) fait échouer la
      création.
   6. **Courriel final** au parent (`sendPrivateLessonWelcomeEmail`,
-     `src/lib/email-templates/private-lesson-welcome.ts`) : identifiant et adresse de connexion. Son
-     échec n'annule rien ; l'écran affiche l'identifiant dans tous les cas.
+     `src/lib/email-templates/private-lesson-welcome.ts`, objet « Chiphre : l'espace de <prénom> est
+     prêt ») : identifiant et adresse de connexion. Son échec n'annule rien ; l'écran affiche
+     l'identifiant dans tous les cas.
 
   Échec à une étape 2 à 5 : la classe puis le compte sont supprimés (le profil, l'adhésion, les CGU
   et le consentement partent avec le compte), la réservation est retirée, le lien reste valable
@@ -240,8 +415,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
     essai crée un second compte. L'orphelin est supprimé la nuit suivante (§ « Comptes
     orphelins », PR 4) ;
   - les journaux de requêtes de Vercel gardent le chemin, donc le jeton (comme `/carnet/[token]`) ;
-  - pas de repli sans JavaScript : avec `no-referrer`, un POST de formulaire natif part avec
-    `Origin: null` et la garde CSRF le refuse ; `use:enhance` envoie la vraie origine.
+  - le formulaire marche aussi sans JavaScript : la page porte `strict-origin` (Referer réduit à
+    l'origine, jamais le chemin) ; avec l'ancien `no-referrer`, un POST natif partait avec
+    `Origin: null`, refusé par la garde CSRF (écart E98).
 
 - **Comptes orphelins** (PR 4, décision de David du 2026-11-25 : suppression automatique) :
   `src/lib/server/private-lessons/orphans.ts`. À la création, `redeemInvitation` pose sur le
@@ -289,17 +465,57 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `src/lib/server/admin/exercise-backup.ts` (`getBackupStats`, `exportBackupJSON`,
   `exportBackupSQL`, `restoreFromBackup`). Format et bornes : `src/lib/server/validation/backup.ts`
   (`BACKUP_FORMAT = 'chiphre-backup'`, 50 Mo au plus, plafond par table dans `MAX_RECORDS`).
+  Accès (David, 2026-12-23, L238) : `requireBackupAdmin` (`src/lib/server/admin/backup-access.ts`)
+  passe la garde `requireAdmin`, puis rend le client **service**. Aucune policy n'ouvre à l'admin les
+  exercices privés du prof ni l'écriture d'un exercice : avec son client, le fichier était incomplet
+  sans erreur. Partout ailleurs, la RLS les lui cache toujours. Les lectures sont paginées par 1000 ;
+  un remplacement qui ne touche aucune ligne est compté en échec. L'hébergeur refuse
+  plus de 4,5 Mo par requête : le fichier part en flux, et la page découpe la restauration en envois
+  de 3 Mo (`src/lib/utils/backup-batches.ts`), donc un envoi refusé n'annule pas les précédents ;
+  relancer est sans danger. Un auteur restauré est prof ou admin, jamais élève ; un lien de partage
+  révoqué depuis la sauvegarde reste révoqué. Tests :
+  `tests/integration/sauvegarde-exercices-admin.test.ts`.
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
+  Rangement de l'exercice (L244, 2026-12-23 ; `src/lib/server/admin/exercise-backup-placement.ts`) :
+  ses notions, ses thèmes, ses points du programme, son sujet d'examen avec le numéro et son type de
+  source partent dans son enregistrement (`classifications`, `theme_ids`, `point_ids`,
+  `exam_paper_id`, `exam_exercise_number`, `source_type_id`), en JSON comme en SQL. « Remplacer »
+  remet le rangement exactement comme dans le fichier : ce qui a été ajouté depuis est retiré
+  (David, 2026-12-23). Un fichier antérieur, sans ces clés, laisse le rangement en place. Un élément
+  qui ne peut pas revenir (disparu, notion ou thème archivés et pas déjà posés, point hors des notions de l'exercice, numéro de
+  sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
+  le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
+  thèmes, points, sujets) ne sont pas sauvegardées. Une sauvegarde d'avant le 2026-12-24 peut porter le
+  thème libre (`topic`), les niveaux cochés (`grades`), la notion principale (`is_primary`) et l'ancien champ `variables` : elle est
+  acceptée, ces champs sont ignorés (ADR 0058). Test :
+  `tests/integration/sauvegarde-exercices-rangement.test.ts`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
-  à la colonne ne l'efface pas à la restauration. Les versions d'un exercice (ADR 0044) suivent
-  dans `versions` (export JSON et SQL) ; le contenu de premier niveau est celui de la dernière. À la
+  à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
+  (`exercises.extra_grades`, ADR 0058) : sauvegardé (JSON et SQL), restauré, gardé en place quand
+  la sauvegarde ne le porte pas ; et pour la case « Hors programme » avec la note du prof
+  (`off_programme`, `off_programme_note`), décochée avant les points du programme et recochée après
+  eux, que la base refuse ensemble. Les versions d'un exercice (ADR 0044) suivent
+  dans `versions` (export JSON et SQL) ; le contenu de premier niveau est celui de la dernière (il
+  ne s'écrit jamais sur la ligne d'`exercises`, qui n'a plus de colonnes de contenu). À la
   restauration, chaque version est écrite par numéro (une version plus récente que la sauvegarde
-  reste) ; une sauvegarde sans `versions` devient la version 1.
+  reste ; deux versions au même numéro → fichier refusé). Une sauvegarde sans `versions` devient la
+  version 1 d'un exercice qui n'en a pas ; sur un exercice qui en a déjà, elle devient une
+  **nouvelle** version (note « Restaurée depuis une sauvegarde antérieure aux versions »), jamais la
+  v1 qu'une fiche peut pointer, et rien si son contenu est déjà celui de la dernière. Un exercice
+  sans version (incohérence) est exporté sans contenu, avec `versions: []`, au lieu d'interrompre
+  l'export.
+  Catégorie et format ([ADR 0058](../adr/0058-classement-des-exercices.md)) : l'export garde la
+  catégorie telle qu'en base ; à la restauration JSON, l'ancienne `automatisme` (sauvegarde d'avant
+  le renommage des lignes) devient `technique` (`fromFormerCategory`), toute autre valeur passe
+  telle quelle (1 à 50 caractères ; la contrainte, réduite aux quatre catégories, refuse ligne par
+  ligne une valeur inconnue). Un vieux dump SQL en `automatisme`, rejoué tel quel, serait refusé. Le `format` est sauvegardé ; une sauvegarde antérieure à la colonne
+  laisse le format en place. _Vérifié le 2026-12-21._
   Ce n'est **pas** une sauvegarde de la base : voir
   [procedure-restauration.md](../pratiques/procedure-restauration.md).
 - Page `src/routes/(protected)/dashboard/admin/settings/+page.svelte` : version de l'application et
-  numérotation des listes (décrite dans [utilitaires-et-demos.md](utilitaires-et-demos.md)), plus la
-  carte de configuration des signalements de bugs.
+  carte de configuration des signalements de bugs. Le réglage de numérotation des listes, qui ne
+  valait que pour le navigateur de l'admin, est retiré (V120, 2026-11-28 ;
+  [utilitaires-et-demos.md](utilitaires-et-demos.md)).
 - `src/lib/components/admin/TypedConfirmDialog.svelte` : boîte de confirmation où l'on tape un mot
   (nom de l'école, `RESTAURER`…). Le serveur revérifie avec `assertTypedConfirmation`
   (`src/lib/server/confirmAction.ts`).
@@ -310,19 +526,40 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élèves (filtrés par le **mode test**), élèves « Non assignés », état du courriel de bienvenue,
   emploi du temps. Actions : `createScheduleEntry`, `updateScheduleEntry`, `deleteScheduleEntry`
   (schémas dans `src/lib/server/validation/classes.ts`), `associateCourse` (Google Classroom),
-  `regenerateJoinCode`, `toggleRegistration` (`classes.registration_open`).
+  `toggleRegistration` (`classes.registration_open`), `newJoinCode`. À côté du code : « Copier »,
+  « Copier le lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`), « QR code »
+  de ce lien et « Nouveau code » (`newJoinCode`, toujours après une fenêtre de confirmation ;
+  [auth.md § Inscription autonome](auth.md#inscription-autonome-authregister)).
+  `?classe=<id>` ouvre l'onglet de cette classe (`initialClassTab`,
+  `src/lib/utils/initial-class-tab.ts`) ; classe absente de la liste ou pas de paramètre : la
+  première. Sert aux captures de la doc, qui visent la classe fictive « Seconde Locale ».
+- **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
+  (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)
+  un groupe, cocher ses élèves ; un élève coché alors qu'il est dans un autre groupe en change
+  (« Léa passe de Besoin d'aide à Autonomes »), son groupe actuel est écrit à côté de son nom ; les
+  élèves sans groupe forment « le reste de la classe ». Actions `createGroup`, `renameGroup`,
+  `deleteGroup`, `setGroupMembers` (élèves en une chaîne `id,id`) ; schémas, lecture et refus
+  traduits dans `src/lib/server/class-groups.ts`. Les comptes masqués par le mode test restent dans
+  leur groupe quand le prof enregistre. Règles et accès :
+  [base-de-donnees.md § Établissement et personnes](base-de-donnees.md#établissement-et-personnes).
+  `GET /api/classes/[classId]/groups` (`src/routes/api/classes/[classId]/groups/+server.ts`,
+  professeur ou admin) rend ces groupes, élèves actifs seulement, au formulaire de distribution
+  qui les recopie ([fiches-et-pdf.md](fiches-et-pdf.md), « Différencier par groupes »).
+  _Vérifié le 2026-12-11._
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
-  `get_teacher_classes_with_students`), `getUnassignedStudents`. Toutes lisent la préférence de mode
+  `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,
+  écart L147), `getUnassignedStudents`. Toutes lisent la préférence de mode
   test par `getTeacherTestMode` (`src/lib/server/test-mode.ts`).
-- Routes JSON des classes : `src/routes/api/classes/+server.ts` et
-  `src/routes/api/teacher/classes/+server.ts` (mêmes données, voir Écarts),
+- Routes JSON des classes : `src/routes/api/teacher/classes/+server.ts` (les classes du prof,
+  avec leurs effectifs),
   `src/routes/api/classes/[classId]/students/+server.ts`,
   `src/routes/api/classes/[classId]/warnings/+server.ts`.
 - **Courriel de bienvenue** : page `src/routes/(protected)/dashboard/teacher/welcome-email/+page.server.ts`
   (aperçu), envoi par `src/routes/api/teacher/send-welcome-email/+server.ts` via Brevo
   (`sendWelcomeEmail` dans `src/lib/server/email/brevo.ts`). Texte unique :
-  `src/lib/email-templates/welcome.ts`. Chaque envoi est noté dans `welcome_emails_sent`.
+  `src/lib/email-templates/welcome.ts` (dans la version HTML, le prénom est échappé, écart L142).
+  Chaque envoi est noté dans `welcome_emails_sent`.
   **Enfant inscrit par son parent** (adresse fictive du domaine `CHILD_ACCOUNT_DOMAIN`) : jamais de
   courriel de bienvenue. Dans la liste des classes, `welcomeEmailState`
   (`src/lib/utils/welcome-email-state.ts`) affiche son identifiant et un bouton « Lien au parent »
@@ -336,12 +573,11 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
 - Journal d'un élève (récompenses) : `src/routes/(protected)/dashboard/teacher/students/[studentId]/journal/+page.server.ts`,
   ouvert par l'icône à côté du nom ou depuis le suivi (`?depuis=suivi`, retour vers le suivi).
 - Chatterie d'un élève (lecture seule) : `src/routes/(protected)/dashboard/teacher/students/[studentId]/chatterie/`,
-  même garde que le journal (`verifyTeacherStudentWithRole`) ; voir [mathoux.md](mathoux.md#vue-du-professeur).
+  prof seul (`requireRole(locals, 'teacher')`, le journal admet aussi l'admin) puis
+  `verifyTeacherStudentWithRole`, comme le journal ; voir [mathoux.md](mathoux.md#vue-du-professeur).
 
 ### Élève et tous les comptes
 
-- `src/routes/api/student/profile/+server.ts` : profil de l'élève connecté et ses classes actives
-  (lu par `src/lib/stores/studentDashboardCache.svelte.ts`).
 - **Question d'âge en 2nde** : `src/lib/components/AgeQuestionDialog.svelte` (monté dans
   `src/routes/(protected)/dashboard/student/+layout.svelte`), règles dans
   `src/lib/utils/age-declaration.ts`, écriture par `src/routes/api/student/age-declaration/+server.ts`.
@@ -350,10 +586,10 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élève lit le nom et l'avatar du prof.
 - Page « Mon profil » : `src/routes/(protected)/dashboard/profile/+page.svelte` (pour un élève, la
   boutique d'avatars, voir [jeux-et-economie.md](jeux-et-economie.md) ; préférences,
-  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données,
+  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données (un réussi par heure, cinq essais au plus),
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
   « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
-- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer), utilisé par
+- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par
   les pages de connexion, d'inscription, de nouveau mot de passe (dont celle du lien du parent) et d'élévation. Jauge de force :
   `src/lib/utils/passwordStrength.ts`, **indicative** ; la règle qui fait foi est côté serveur dans
   `src/lib/server/passwordPolicy.ts` (voir [auth.md](auth.md)).
@@ -369,7 +605,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   (`locals.adminSupabase`) si l'élévation est active, sinon le client de l'admin connecté, sinon 403.
 - **Prof ou admin** (`requireRoles`) : approbation des comptes, liste des comptes en attente,
   avertissements, journal d'un élève. **Prof seul** (`requireRole(locals, 'teacher')`) : courriel de
-  bienvenue, codes d'inscription, `api/classes`, suivi d'un élève.
+  bienvenue, codes d'inscription, `api/teacher/classes`, suivi d'un élève.
 - `verifyTeacherStudent` (`src/lib/server/middleware/student-access.ts`) vérifie seulement que
   l'appelant est prof ou admin et que la cible est un élève : la classe n'est pas une frontière.
 
@@ -380,6 +616,11 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `guard_profile_role_change` sur le changement de rôle).
 - `is_test` (élève de test) n'est modifiable que par l'admin : la base le refuse au prof, et
   `api/admin/users/[id]/status` renvoie un 403 clair au prof non élevé qui essaie.
+- Le prof n'approuve, ne refuse et ne modifie (statut, nom, école) que des comptes d'**élèves** :
+  le compte d'un prof ou de l'admin est l'affaire de l'admin seul (écart T40, décision de David
+  du 2026-12-13). La policy « Teachers and admins can update user status » exige
+  `role = 'student'` (`20261213092758`) ; `api/admin/users/[id]/status` répond 403 au prof non
+  élevé sur un autre compte, et 403 aussi quand la base n'a écrit aucune ligne.
 
 ### Écoles et classes
 
@@ -419,7 +660,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `Reply-To`. Aucun jeton Gmail du prof n'est nécessaire. 503 si Brevo n'est pas configuré.
 - **Import d'élèves** : réservé à l'admin. Les e-mails sont mis en minuscules ; les codes de classe
   inconnus sont ignorés sans message.
-- **Sauvegarde** : le fichier exporté contient des e-mails (auteurs des exercices, comptes qui ont
+- **Sauvegarde** : le fichier exporté contient les exercices privés du prof, ses liens de
+  partage (jetons) et des e-mails (auteurs des exercices, comptes qui ont
   mis un favori). La restauration exige de taper `RESTAURER`, refuse un fichier de plus de 50 Mo,
   valide tout le fichier par Zod, puis écrit table par table (`skip` ou `replace` en cas de conflit).
   Un enregistrement dont l'auteur n'existe plus est ignoré, ou rattaché à l'admin si
@@ -431,7 +673,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
 - Les routes JSON de la zone valident leurs entrées par Zod (`safeParse`, puis 400 avec le premier
   message). Les schémas des écrans admin sont dans `validation/admin.ts`, ceux des écoles dans
   `validation/schools.ts` et `validation/school-config.ts`, ceux des créneaux dans
-  `validation/classes.ts`. Exceptions : voir Écarts connus.
+  `validation/classes.ts`. Exceptions : voir Écarts connus, qui renvoie au registre.
 
 ## Comment étendre
 
@@ -473,9 +715,13 @@ Unitaires (mocks Supabase) :
   grâce, 409, 403 hors 2nde, écriture par le client service avec `.select()`.
 - `src/routes/(protected)/dashboard/teacher/classes/__tests__/schedule-write-verdict.test.ts` : une
   écriture de créneau qui ne touche aucune ligne n'annonce pas un succès ; même règle pour
-  `regenerateJoinCode` et `toggleRegistration` dans `class-write-verdict.test.ts` (même dossier).
+  `toggleRegistration` et `newJoinCode` dans `class-write-verdict.test.ts` (même dossier), qui
+  vérifie aussi que l'ancien `regenerateJoinCode` à un clic n'existe plus.
 - `src/routes/api/admin/remove-from-class/__tests__/write-verdict.test.ts` (404 sans inscription
-  archivée), `src/routes/(protected)/dashboard/admin/classes/__tests__/write-verdict.test.ts`
+  archivée ; la classe quittée sort des classes renvoyées),
+  `src/routes/api/admin/add-to-class/__tests__/classes-actives.test.ts`,
+  `tests/integration/admin-search-users-classes-actives.test.ts` (recherche : classes actives
+  seulement, élève sans classe active trouvé, prof refusé), `src/routes/(protected)/dashboard/admin/classes/__tests__/write-verdict.test.ts`
   (`update`, `deactivate`, `activate`) et
   `src/routes/(protected)/dashboard/admin/schools/__tests__/write-verdict.test.ts` (`delete`) :
   zéro ligne touchée n'annonce pas un succès.
@@ -506,7 +752,7 @@ Validation des entrées (400 avant toute requête, puis écriture normalisée) :
 Panne du serveur pendant l'import : `import-students/__tests__/panne-serveur.test.ts`.
 Panne de la recherche d'utilisateurs : `src/routes/api/admin/search-users/__tests__/panne.test.ts`.
 Aucun test trouvé pour : le reste de l'import d'élèves (profil existant, doublons), l'envoi du
-courriel de bienvenue, `add-to-class` et `remove-from-class`.
+courriel de bienvenue ; `add-to-class` et `remove-from-class` n'ont que les tests cités plus haut.
 
 ## Décisions
 
@@ -518,23 +764,10 @@ courriel de bienvenue, `add-to-class` et `remove-from-class`.
 
 ## Écarts connus
 
-Constatés le 2026-10-13, **non corrigés**.
+Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
-- **Code mort retiré le 2026-10-13** : fonctions, schémas, widget, action `update_profile` et
-  routes `api/students/[id]/warnings` et `api/admin/pending-users`, sans appelant. Reste
-  `restoreOptionsSchema`, utilisé seulement via `validateRestoreOptions`.
-- **Doublons** : `api/classes` et `api/teacher/classes` rendent les mêmes classes.
-- **Commentaires faux ou périmés** :
-  - `dashboard/teacher/classes/+page.server.ts` dit que `day_of_week` est borné à 0-4 ; le schéma
-    accepte 0-6.
-  - L'en-tête de `PATCH api/admin/users/[id]` liste `email` parmi les champs modifiables ; le schéma
-    ne l'accepte pas.
-  - `class-composition-source` annonce « les élèves des AUTRES années scolaires de la même école »,
-    puis dit que la portée franchit les écoles ; le code ne filtre pas sur l'école.
-  - `send-welcome-email` et la page `welcome-email` disent vérifier que le prof « enseigne » à
-    l'élève ; `verifyTeacherStudent` vérifie seulement les rôles.
-  - `dashboard/admin/users/+page.server.ts` dit que le prof ne voit que les comptes en attente
-    « à cause de la RLS » ; en mono-prof, il voit tous les élèves. À revérifier.
-- **`/api/classes/[classId]/students`** valide `classId` avec `getClassGidouillesSchema` (le schéma
-  d'une autre route).
-- **`bulk_create` des écoles** force `uai: ''` : un import en masse n'enregistre jamais d'UAI.
+### À savoir (voulu)
+
+- `restoreOptionsSchema` n'est utilisé que via `validateRestoreOptions` (schéma encapsulé par sa fonction).
+- **`bulk_create` des écoles** force `uai: ''` : un import en masse n'enregistre jamais d'UAI. Le
+  collage tableur n'a pas de colonne UAI, l'UAI se règle à l'unité (formulaire simple, Annuaire).

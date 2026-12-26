@@ -20,13 +20,17 @@
  * - une faute de frappe dans les options affiche l'usage, jamais le tableau ;
  * - un fichier de référence mal formé est refusé à la lecture ;
  * - la référence ne bouge que par `nouvelleReference` : au moins 5 mesures par
- *   phase, sinon l'ancienne valeur reste.
+ *   phase, sinon l'ancienne valeur reste ;
+ * - pendant la CI de la version (`pnpm deploy:prod`), un job EN COURS depuis plus de
+ *   3 fois sa référence est signalé (`jobsLents`) ; un job fini, pas commencé ou sans
+ *   référence ne l'est jamais.
  */
 
 import { describe, it, expect } from 'vitest';
 import {
 	comparer,
 	formaterDuree,
+	jobsLents,
 	lireArguments,
 	lireJournalLocal,
 	lireJournalProd,
@@ -482,6 +486,55 @@ describe('messageAlerte', () => {
 
 	it('ne rend rien quand rien n’est lent', () => {
 		expect(messageAlerte(comparer([], REFERENCE, MAINTENANT))).toBeNull();
+	});
+});
+
+describe('jobsLents', () => {
+	// Lint : référence 90 s, donc signalé au-delà de 270 s.
+	const DEBUT = '2026-11-24T04:50:00Z';
+	function enCours(name: string, extra: Partial<Job> = {}): Job {
+		return {
+			name,
+			conclusion: null,
+			started_at: DEBUT,
+			completed_at: null,
+			status: 'in_progress',
+			html_url: `https://github.test/job/${name}`,
+			...extra
+		};
+	}
+
+	it('signale un job en cours depuis plus de 3 fois sa référence, avec son lien', () => {
+		// 10 min écoulées (600 s) pour 90 s de référence.
+		expect(jobsLents([enCours('Lint')], REFERENCE, MAINTENANT)).toEqual([
+			{
+				nom: 'Lint',
+				message:
+					'⚠️  Lint tourne depuis 10 min, plus de 3 × sa référence (1 min 30) : anormal. https://github.test/job/Lint'
+			}
+		]);
+	});
+
+	it('se tait juste sous le seuil', () => {
+		const juste = new Date(Date.parse(DEBUT) + 270_000);
+		expect(jobsLents([enCours('Lint')], REFERENCE, juste)).toEqual([]);
+	});
+
+	it('se tait sur un job fini, même lent, pas encore commencé, ou sans référence', () => {
+		const jobs = [
+			enCours('Lint', { conclusion: 'success', completed_at: '2026-11-24T04:59:00Z' }),
+			enCours('Lint', { started_at: null }),
+			// En file d'attente (runner pas encore pris) : GitHub donne déjà started_at.
+			enCours('Lint', { status: 'queued' }),
+			enCours('Build')
+		];
+		expect(jobsLents(jobs, REFERENCE, MAINTENANT)).toEqual([]);
+	});
+
+	it('écrit le message sans lien quand GitHub n’en donne pas', () => {
+		expect(
+			jobsLents([enCours('Lint', { html_url: undefined })], REFERENCE, MAINTENANT)[0].message
+		).toBe('⚠️  Lint tourne depuis 10 min, plus de 3 × sa référence (1 min 30) : anormal.');
 	});
 });
 

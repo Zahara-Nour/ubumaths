@@ -22,7 +22,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
@@ -30,6 +30,12 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { resolveCourseWorksheetByShareToken } from '#lib/server/course-share-tokens.ts';
 import { resolveWorksheetByShareToken } from '#lib/server/journal-share-tokens.ts';
+
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
 
 // ============================================================================
 // CONSTANTES
@@ -289,14 +295,18 @@ afterAll(async () => {
 });
 
 describe('catégorie de la fiche', () => {
-	it.each(['technical_practice', 'applications', 'automatisms', 'review'])(
-		'le prof pose la catégorie %s sur sa fiche d’exercices',
-		async (category) => {
-			const id = await worksheet('worksheet');
-			expect(await setCategory(id, category)).toBeNull();
-			expect(await categoryInDb(id)).toBe(category);
-		}
-	);
+	it.each([
+		'technical_practice',
+		'applications',
+		'classics',
+		'automatisms',
+		'review',
+		'going_further'
+	])('le prof pose la catégorie %s sur sa fiche d’exercices', async (category) => {
+		const id = await worksheet('worksheet');
+		expect(await setCategory(id, category)).toBeNull();
+		expect(await categoryInDb(id)).toBe(category);
+	});
 
 	it('refuse une catégorie hors liste (23514)', async () => {
 		const id = await worksheet('worksheet', 'applications');

@@ -1,0 +1,140 @@
+{
+  "fiche": "Suites · Pour aller plus loin",
+  "fiche_en": "Sequences: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Une première récurrence",
+      "en_title": "A first proof by induction",
+      "category": "recherche",
+      "noeuds": [
+        "raisonnement"
+      ],
+      "themes": [
+        "Récurrence",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-304",
+        "TSPE-386"
+      ],
+      "explique": "le raisonnement par récurrence (initialisation, hérédité, conclusion)"
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La méthode de Héron",
+      "en_title": "Heron's method",
+      "category": "recherche",
+      "noeuds": [
+        "pointFixe",
+        "monotone"
+      ],
+      "themes": [
+        "Suites",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-571",
+        "TSPE-384"
+      ],
+      "explique": "suite minorée, suite convergente et théorème de la suite décroissante minorée, admis"
+    },
+    {
+      "key": "P03",
+      "section": "S1",
+      "title": "La série harmonique",
+      "en_title": "The harmonic series",
+      "category": "recherche",
+      "noeuds": [
+        "comparaison"
+      ],
+      "themes": [
+        "Suites",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-390"
+      ],
+      "explique": "somme qui finit par dépasser tout nombre, dit sans le vocabulaire des limites"
+    },
+    {
+      "key": "P04",
+      "section": "S1",
+      "title": "Archimède encadre π",
+      "en_title": "Archimedes traps π",
+      "category": "recherche",
+      "noeuds": [
+        "monotone"
+      ],
+      "themes": [
+        "Suites",
+        "Limites de suites"
+      ],
+      "points": [
+        "TSPE-394",
+        "TSPE-393"
+      ],
+      "explique": "suites adjacentes et leur limite commune, admises"
+    },
+    {
+      "key": "P05",
+      "section": "S2",
+      "title": "La formule de Binet",
+      "en_title": "Binet's formula",
+      "category": "recherche",
+      "noeuds": [
+        "ordre2"
+      ],
+      "themes": [
+        "Suites",
+        "Second degré"
+      ],
+      "note": "Formule de Binet : hors programme en 1re. En Terminale spé, les récurrences linéaires d’ordre 2 sont un approfondissement possible."
+    },
+    {
+      "key": "P06",
+      "section": "S2",
+      "title": "Récurrences linéaires d'ordre 2",
+      "en_title": "Second-order linear recurrences",
+      "category": "recherche",
+      "noeuds": [
+        "ordre2"
+      ],
+      "themes": [
+        "Suites",
+        "Second degré"
+      ],
+      "note": "Équation caractéristique : hors programme en 1re. En Terminale spé, « exemples » en approfondissement possible seulement."
+    },
+    {
+      "key": "P07",
+      "section": "S2",
+      "title": "Suites homographiques",
+      "en_title": "Homographic sequences",
+      "category": "recherche",
+      "noeuds": [
+        "pointFixe"
+      ],
+      "themes": [
+        "Suites"
+      ],
+      "note": "Suites homographiques : hors programme du lycée, classique des anciens sujets de bac avec suite auxiliaire donnée."
+    }
+  ]
+}

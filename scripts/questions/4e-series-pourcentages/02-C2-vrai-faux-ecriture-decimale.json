@@ -1,0 +1,209 @@
+{
+	"id": "f06e81fc-1fcd-41ba-ad7b-cd2b2098f194",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Cours : vrai ou faux sur l'écriture décimale d'un pourcentage",
+	"description": "Vrai ou faux : t % de N est 0,t × N, 5 % n'est pas 0,5, 150 % d'un nombre, échanger les deux nombres",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{t}}~\\%$ de ${{n}}$, c'est $0{,}{{t}} \\times {{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15|35|45|65|85"
+				},
+				{
+					"name": "n",
+					"expression": "40|60|80|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{t}}~\\% = \\dfrac{ {{t}} }{100} = 0{,}{{t}}$.",
+					"Prendre ${{t}}~\\%$ d'un nombre, c'est le multiplier par $0{,}{{t}}$."
+				]
+			},
+			"hint": "Quelle fraction de dénominateur $100$ est ${{t}}~\\%$ ?"
+		},
+		{
+			"statement": "${{t}}~\\% = 0{,}{{t}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{t}}~\\% = \\dfrac{ {{t}} }{100} = 0{,}0{{t}}$ : ce sont des **centièmes**.",
+					"$0{,}{{t}}$, c'est ${{t}}$ dixièmes, soit ${{t}}0~\\%$."
+				]
+			},
+			"hint": "Quel est le rang des centièmes après la virgule ?"
+		},
+		{
+			"statement": "$150~\\%$ de ${{n}}$ sont égaux à ${{eval:3*n/2}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40|60|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $150~\\% = 1{,}5$ : $1{,}5 \\times {{n}} = {{eval:3*n/2}}$.",
+					"Au-delà de $100~\\%$, on trouve plus que le nombre de départ : ici, ${{n}}$ et sa moitié."
+				]
+			},
+			"hint": "$150~\\%$, c'est $100~\\%$ et encore $50~\\%$."
+		},
+		{
+			"statement": "${{a}}~\\%$ de ${{b}}$ sont égaux à ${{b}}~\\%$ de ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12|16|20|24|32"
+				},
+				{
+					"name": "b",
+					"expression": "25|50|75"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{ {{a}} }{100} \\times {{b}} = \\dfrac{ {{a}} \\times {{b}} }{100} = \\dfrac{ {{b}} }{100} \\times {{a}}$.",
+					"L'ordre des facteurs ne change pas le produit : on choisit le calcul le plus facile."
+				]
+			},
+			"hint": "Écris chaque pourcentage comme une fraction, puis compare les deux produits."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"n": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "35",
+				"n": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "20",
+				"b": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "20",
+				"b": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

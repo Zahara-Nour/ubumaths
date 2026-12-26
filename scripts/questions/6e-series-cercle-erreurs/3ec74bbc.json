@@ -1,0 +1,252 @@
+{
+	"id": "3ec74bbc-fe33-4362-a3ad-184a6bac2649",
+	"title": "Milieu d'un segment",
+	"description": "Le milieu I de [AB] est le point du segment à égale distance de A et de B : calculer AI ou AB, puis dire si un point est le milieu (sur le segment ET à égale distance)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/5;d}}",
+							"message": "Tu as recopié la longueur AB : I est le milieu de [AB], donc AI est la moitié de AB.",
+							"label": "AB recopié"
+						},
+						{
+							"answer": "{{eval:2*h/5;d}}",
+							"message": "Tu as doublé AB : I est le milieu de [AB], donc AI est la moitié de AB, pas le double.",
+							"label": "AB doublé"
+						}
+					]
+				}
+			],
+			"statement": "Le point $I$ est le milieu du segment $[AB]$.\n\n```figure\nfenetre: -0.8 ; {{eval:h/5+0.8;d}} ; -1.8 ; 1.8\ndescription: Un segment [AB] de {{eval:h/5;d}} cm et son milieu I, codé par deux traits égaux.\n---\nA = point(0, 0, etiquette=\"haut\")\nI = point({{eval:h/10;d}}, 0, etiquette=\"haut\")\nB = point({{eval:h/5;d}}, 0, etiquette=\"haut\")\nsegment(A, B)\nmarque_segment(A, I)\nmarque_segment(I, B)\ntexte({{eval:h/10;d}}, -0.7, \"AB = {{eval:h/5;d}} cm\")\n```\n\nQuelle est la longueur $AI$ ?\n\n$AI = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "20..60"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le milieu.** $I$ est sur $[AB]$, à la même distance de $A$ et de $B$ : il coupe le segment en deux longueurs égales.",
+					"$AI = {{eval:h/5;d}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{eval:h/10;d}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10;d}}",
+							"message": "Tu as recopié la longueur AI : I est le milieu de [AB], donc AB est le double de AI.",
+							"label": "AI recopié"
+						},
+						{
+							"answer": "{{eval:a/20;d}}",
+							"message": "Tu as pris la moitié de AI : I est le milieu de [AB], donc AB est le double de AI.",
+							"label": "Moitié de AI"
+						}
+					]
+				}
+			],
+			"statement": "Le point $I$ est le milieu du segment $[AB]$.\n\n```figure\nfenetre: -0.8 ; {{eval:a/5+0.8;d}} ; -1.8 ; 1.8\ndescription: Un segment [AB] et son milieu I, codé par deux traits égaux ; AI = {{eval:a/10;d}} cm.\n---\nA = point(0, 0, etiquette=\"bas\")\nI = point({{eval:a/10;d}}, 0, etiquette=\"bas\")\nB = point({{eval:a/5;d}}, 0, etiquette=\"bas\")\nsegment(A, B)\nmarque_segment(A, I)\nmarque_segment(I, B)\ntexte({{eval:a/20;d}}, 0.5, \"{{eval:a/10;d}} cm\")\n```\n\nQuelle est la longueur $AB$ ?\n\n$AB = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..60"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le milieu.** $I$ est le milieu de $[AB]$ : $IB = AI = {{eval:a/10;d}}~\\unit{cm}$.",
+					"$AB = AI + IB = {{eval:a/10;d}} + {{eval:a/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:a/5;d}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Le point $I$ est-il le milieu du segment $[AB]$ ?\n\n```figure\nfenetre: -0.8 ; 8.8 ; -1 ; 3.3\ndescription: Un segment [AB] et un point I, avec ses longueurs ou ses codages.\n---\nA = point(0, 0, etiquette=\"bas\")\nB = point(8, 0, etiquette=\"bas\")\nI = point({{eval:(3)*(k-2)*(k-3)/(2)+(4)*(k-1)*(k-3)/(-1)+(4)*(k-1)*(k-2)/(2);d}}, {{eval:(2.5)*(k-1)*(k-3)/(-1);d}}, etiquette=\"haut\")\nsegment(A, B)\nsegment(A, I, visible={{if:k==2|vrai|faux}})\nsegment(I, B, visible={{if:k==2|vrai|faux}})\nmarque_segment(A, I, visible={{if:k==1|faux|vrai}})\nmarque_segment(I, B, visible={{if:k==1|faux|vrai}})\ntexte(1.5, -0.6, \"3 cm\", visible={{if:k==1|vrai|faux}})\ntexte(5.5, -0.6, \"5 cm\", visible={{if:k==1|vrai|faux}})\n```\n\n\n\n```choix\nmelanger: non\n- oui\n- non : $I$ n'est pas à la même distance de $A$ et de $B$\n- non : $I$ n'est pas sur le segment $[AB]$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "j",
+					"expression": "eval:(1)*(k-2)*(k-3)/(2)+(2)*(k-1)*(k-3)/(-1)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le milieu de $[AB]$** est le point **du segment** $[AB]$ qui est à **la même distance** de $A$ et de $B$ : il faut les deux.",
+					"{{if:k==1|$I$ est sur $[AB]$, mais $AI = 3~\\unit{cm}$ et $IB = 5~\\unit{cm}$ : $\\textcolor{{{color:primary.0}}}{\\text{non}}$, ce n'est pas le milieu.|{{if:k==2|$AI = IB$ (codage), mais $I$ n'est pas sur le segment $[AB]$ : $\\textcolor{{{color:primary.0}}}{\\text{non}}$, ce n'est pas le milieu.|$I$ est sur $[AB]$ et $AI = IB$ (codage) : $\\textcolor{{{color:primary.0}}}{\\text{oui}}$, c'est le milieu.}}}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "45"
+			},
+			"description": "AB = 9 : AI = 4,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "45"
+			},
+			"description": "Erreur : 9 (AB recopié)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "45"
+			},
+			"description": "Erreur : 18 (doublé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7,4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "37"
+			},
+			"description": "AI = 3,7 : AB = 7,4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1,85"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "37"
+			},
+			"description": "Erreur : 1,85 (divisé)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "1",
+				"k": "1"
+			},
+			"description": "Sur le segment, pas à égale distance",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "2",
+				"k": "2"
+			},
+			"description": "Erreur : oui pour I hors de [AB]",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "2",
+				"k": "2"
+			},
+			"description": "Hors du segment",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0",
+				"k": "3"
+			},
+			"description": "Vrai milieu",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié la longueur AB : I est le milieu de [AB], donc AI est la moitié de AB.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "28"
+			},
+			"answers": ["5{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la longueur AB : I est le milieu de [AB], donc AI est la moitié de AB."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as doublé AB : I est le milieu de [AB], donc AI est la moitié de AB, pas le double.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "28"
+			},
+			"answers": ["11{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé AB : I est le milieu de [AB], donc AI est la moitié de AB, pas le double."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié la longueur AI : I est le milieu de [AB], donc AB est le double de AI.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24"
+			},
+			"answers": ["2{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la longueur AI : I est le milieu de [AB], donc AB est le double de AI."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la moitié de AI : I est le milieu de [AB], donc AB est le double de AI.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "24"
+			},
+			"answers": ["1{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de AI : I est le milieu de [AB], donc AB est le double de AI."
+			}
+		}
+	]
+}

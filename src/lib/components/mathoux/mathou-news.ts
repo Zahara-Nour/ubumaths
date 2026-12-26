@@ -9,13 +9,18 @@
  *
  * Ne lève jamais : compte non élève (403), panne ou réponse inattendue → `null`,
  * les résultats de la séance restent affichés tels quels.
+ *
+ * Oublie l'annonce que le Palotin gardait (`chatterie-announcement.ts`) : après
+ * la séance, ses siestes ont pu finir.
  */
 
 import { mathouxSummarySchema } from '#lib/mathoux/summary.ts';
 import { hasNews, type MathouNews } from '#lib/mathoux/news.ts';
+import { forgetChatterieAnnouncement } from '#lib/components/buddy/chatterie-announcement.ts';
 
 /** Les nouveautés de ce calcul, ou `null` s'il n'y a rien à annoncer. */
 export async function fetchMathouNews(): Promise<MathouNews | null> {
+	forgetChatterieAnnouncement();
 	try {
 		const response = await fetch('/api/student/mathoux');
 		if (!response.ok) return null;

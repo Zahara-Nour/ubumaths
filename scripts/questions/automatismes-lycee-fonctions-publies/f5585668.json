@@ -1,0 +1,633 @@
+{
+	"id": "f5585668-2ec1-45d1-a279-d82f45903926",
+	"title": "Lire l'équation réduite d'une droite sur un graphique",
+	"description": "Ordonnée à l'origine et pente lues sur la droite tracée, pente entière ou fractionnaire",
+	"grades": ["1_SPE", "1_TECHNO", "2"],
+	"level": 9,
+	"delay": 40,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedAnswer": "y={{m}}x{{p;+}}"
+				}
+			],
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(1 ; {{eval:(m)+(p)}}), B(2 ; {{eval:2*(m)+(p)}})\ntaille: moyenne\ndescription: Droite d tracée dans un repère gradué de 1 en 1, passant par les points A et B.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": ["abs(2*(m)+(p)) <= 5", "abs((m)+(p)) <= 5"],
+			"correction": {
+				"steps": [
+					"L'équation réduite s'écrit $y=mx+p$.",
+					"L'ordonnée à l'origine $p$ se lit là où $d$ coupe l'axe des ordonnées : $p={{p}}$.",
+					"La pente $m$ se lit de $A$ à $B$ : en avançant de $1$, on {{if:m>0|monte|descend}} de ${{eval:abs(m)}}$, donc $m={{m}}$.",
+					"La droite $d$ a pour équation réduite $y={{if:m==1|x}}{{if:m==-1|-x}}{{if:abs(m)>1|{{m}}x}}{{if:p!=0|{{p;+}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedAnswer": "y={{if:n<0|-}}\\frac{ {{eval:abs(n)}} }{ {{q}} }x{{if:p!=0|{{p;+}}}}"
+				}
+			],
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{n}})/({{q}})*x+({{p}})   bleu   nom=d\npoints: A(-{{q}} ; {{eval:(p)-(n)}}), B({{q}} ; {{eval:(p)+(n)}})\ntaille: moyenne\ndescription: Droite d tracée dans un repère gradué de 1 en 1, passant par les points A et B.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "n",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "p",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["abs(n) < q"],
+			"correction": {
+				"steps": [
+					"L'équation réduite s'écrit $y=mx+p$.",
+					"L'ordonnée à l'origine $p$ se lit là où $d$ coupe l'axe des ordonnées : $p={{p}}$.",
+					"La pente $m$ se lit de $A$ à $B$ : en avançant de ${{eval:2*(q)}}$, on {{if:n>0|monte|descend}} de ${{eval:2*abs(n)}}$, donc $m={{if:n<0|-}}\\dfrac{ {{eval:2*abs(n)}} }{ {{eval:2*(q)}} }={{if:n<0|-}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }$.",
+					"La droite $d$ a pour équation réduite $y={{if:n<0|-}}\\frac{ {{eval:abs(n)}} }{ {{q}} }x{{if:p!=0|{{p;+}}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Compare les coordonnées de $A$ et de $B$ : laquelle ne change pas quand on se déplace sur la droite ?",
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedAnswer": "x={{a}}",
+					"expectedErrors": [
+						{
+							"label": "Horizontale au lieu de verticale",
+							"answer": "y={{a}}",
+							"message": "Tu as donné une droite horizontale : $d$ est verticale, tous ses points ont la même abscisse."
+						},
+						{
+							"label": "Ordonnée de A au lieu de l'abscisse",
+							"answer": "x={{ya}}",
+							"message": "Tu as écrit l'ordonnée d'un point : l'équation d'une droite verticale donne l'abscisse commune à tous ses points."
+						}
+					]
+				}
+			],
+			"statement": "La droite $d$ est tracée en pointillés dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nasymptotes: x={{a}}\npoints: A({{a}} ; {{ya}}), B({{a}} ; {{yb}})\ntaille: moyenne\ndescription: Droite verticale d tracée dans un repère gradué de 1 en 1, passant par les points A et B, qui ont la même abscisse.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yb",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["yb - ya >= 3", "ya != a", "ya != -(a)", "yb != a", "yb != -(a)"],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même abscisse, ${{a}}$ : la droite $d$ est **verticale**. Elle n'a pas de pente, son équation réduite n'est pas de la forme $y=mx+p$.",
+					"Tous les points de $d$, et eux seuls, ont pour abscisse ${{a}}$ : $d$ a pour équation réduite $\\textcolor{{{color:primary.0}}}{x={{a}}}$."
+				]
+			}
+		},
+		{
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{p}}   bleu   nom=d\npoints: A(-2 ; {{p}}), B(3 ; {{p}})\ntaille: moyenne\ndescription: Droite horizontale d tracée dans un repère gradué de 1 en 1, passant par les points A et B, qui ont la même ordonnée.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{p}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "x={{p}}",
+							"message": "Tu as écrit l'équation d'une droite verticale : $d$ est horizontale, tous ses points ont la même ordonnée.",
+							"label": "Verticale au lieu d'horizontale"
+						},
+						{
+							"answer": "y={{p}}x",
+							"message": "Tu as pris l'ordonnée commune pour une pente : une droite horizontale a une pente nulle, son équation ne contient pas $x$.",
+							"label": "Ordonnée prise pour la pente"
+						},
+						{
+							"answer": "y={{eval:-(p)}}",
+							"message": "Tu as mal lu le signe de l'ordonnée : regarde si la droite est au-dessus ou au-dessous de l'axe des abscisses.",
+							"label": "Signe de l'ordonnée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ ont la même **ordonnée**, ${{p}}$ : la droite $d$ est **horizontale**. Sa pente est nulle.",
+					"Tous les points de $d$, et eux seuls, ont pour ordonnée ${{p}}$ : $d$ a pour équation réduite $\\textcolor{{{color:primary.0}}}{y={{p}}}$ (forme $y=mx+p$ avec $m=0$)."
+				]
+			},
+			"hint": "Compare les ordonnées de $A$ et de $B$ : que remarques-tu ? Que devient alors la pente ?"
+		},
+		{
+			"statement": "La droite $d$ est tracée dans le repère ci-dessous ; elle passe par les points $A$ et $B$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{m}})*x+({{p}})   bleu   nom=d\npoints: A(1 ; {{eval:(m)+(p)}}), B(2 ; {{eval:2*(m)+(p)}})\ntaille: moyenne\ndescription: Droite d tracée dans un repère gradué de 1 en 1, passant par les points A et B.\n```\n\nDonne l'**équation réduite** de la droite $d$.\n\n$?$\n\nLe point $M$ de la droite $d$ d'abscisse ${{X}}$ est hors du dessin. Quelle est son ordonnée ?\n\n$y_M=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "X",
+					"expression": "50..100;±"
+				}
+			],
+			"conditions": ["m != 1", "m != p", "abs((m)+(p)) <= 5", "abs(2*(m)+(p)) <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{m}}x{{p;+}}",
+					"answerKind": "equation",
+					"requiredForm": "reduite",
+					"expectedErrors": [
+						{
+							"answer": "y={{p}}x{{m;+}}",
+							"message": "Tu as échangé la pente et l'ordonnée à l'origine : la pente est le déplacement vertical pour un déplacement horizontal de $1$, l'ordonnée à l'origine est là où la droite coupe l'axe des ordonnées.",
+							"label": "Pente et ordonnée à l'origine échangées"
+						},
+						{
+							"answer": "y={{m}}x{{eval:-(p);+}}",
+							"message": "Tu as mal lu le signe de l'ordonnée à l'origine : regarde où la droite coupe l'axe des ordonnées, au-dessus ou au-dessous de l'origine.",
+							"label": "Signe de l'ordonnée à l'origine"
+						},
+						{
+							"answer": "y={{eval:-(m)}}x{{p;+}}",
+							"message": "Tu as pris le signe contraire pour la pente : une droite qui monte a une pente positive, une droite qui descend une pente négative.",
+							"label": "Signe de la pente"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(m)*(X)+(p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m)*(X)}}",
+							"message": "Tu as multiplié la pente par l'abscisse mais tu as oublié l'ordonnée à l'origine : $y = m x + p$.",
+							"label": "Ordonnée à l'origine oubliée"
+						},
+						{
+							"answer": "{{eval:(m)*(X)-(p)}}",
+							"message": "Tu as retranché l'ordonnée à l'origine au lieu de l'ajouter : relis son signe sur le dessin.",
+							"label": "Ordonnée à l'origine retranchée"
+						},
+						{
+							"answer": "{{eval:(X)+(p)}}",
+							"message": "Tu as ajouté l'abscisse à l'ordonnée à l'origine : il faut multiplier l'abscisse par la pente.",
+							"label": "Abscisse ajoutée au lieu d'être multipliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation réduite s'écrit $y=mx+p$. L'ordonnée à l'origine se lit là où $d$ coupe l'axe des ordonnées : $p={{p}}$ ; la pente se lit de $A$ à $B$ : $m={{m}}$.",
+					"La droite $d$ a pour équation réduite $y={{if:m==1|x}}{{if:m==-1|-x}}{{if:abs(m)>1|{{m}}x}}{{p;+}}$.",
+					"Le point d'abscisse ${{X}}$ est hors du dessin : on remplace $x$ par ${{X}}$ dans l'équation (le dessin ne sert plus).",
+					"$y_M={{m}}\\times{{X;()}}{{p;+}}=\\textcolor{{{color:primary.0}}}{{{eval:(m)*(X)+(p)}}}$."
+				]
+			},
+			"hint": "Lis l'ordonnée à l'origine, puis la pente entre $A$ et $B$ ; pour un point hors du dessin, remplace $x$ dans l'équation au lieu de prolonger le tracé à l'œil."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y=2x-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "2",
+				"p": "-1"
+			},
+			"description": "Pente 2, ordonnée à l'origine −1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=-1+2x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "2",
+				"p": "-1"
+			},
+			"description": "Termes dans l'autre ordre (y = −1 + 2x)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2x-y-1=0"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"m": "2",
+				"p": "-1"
+			},
+			"description": "Forme cartésienne : pas l'équation réduite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=2x+1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "2",
+				"p": "-1"
+			},
+			"description": "Erreur : signe de p (y = 2x + 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=-x+2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "2",
+				"p": "-1"
+			},
+			"description": "Erreur : m et p échangés (y = −x + 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=-3x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "-3",
+				"p": "0"
+			},
+			"description": "Ordonnée à l'origine nulle : y = −3x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=x+4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "1",
+				"p": "4"
+			},
+			"description": "Pente 1 : y = x + 4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y=\\frac{2}{3}x+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"description": "Pente fractionnaire 2/3, p = 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=\\frac{2x}{3}+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"description": "Pente fractionnaire écrite 2x/3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=-0,5x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "-1",
+				"p": "0",
+				"q": "2"
+			},
+			"description": "Pente −1/2, p = 0 : y = −0,5x accepté",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["y=\\frac{3}{2}x+1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"description": "Erreur : pente renversée (3/2 au lieu de 2/3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x=3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"description": "Verticale par A(3 ; −2) et B(3 ; 4) : x = 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une droite horizontale : $d$ est verticale, tous ses points ont la même abscisse."
+			},
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"description": "Erreur : horizontale y = 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'ordonnée d'un point : l'équation d'une droite verticale donne l'abscisse commune à tous ses points."
+			},
+			"variables": {
+				"a": "3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"description": "Erreur : ordonnée de A, x = −2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x=-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"description": "Verticale par (−3 ; −2) et (−3 ; 4) : x = −3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["x=3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"ya": "-2",
+				"yb": "4"
+			},
+			"description": "Erreur : x = 3 sur la droite x = −3",
+			"variationIndex": 2
+		},
+		{
+			"description": "Horizontale y = 3",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=3"]
+		},
+		{
+			"description": "Horizontale y = −2",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-2"]
+		},
+		{
+			"description": "Erreur : x = 3 (verticale)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'équation d'une droite verticale : $d$ est horizontale, tous ses points ont la même ordonnée."
+			},
+			"answers": ["x=3"]
+		},
+		{
+			"description": "Erreur : y = 3x (ordonnée prise pour la pente)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'ordonnée commune pour une pente : une droite horizontale a une pente nulle, son équation ne contient pas $x$."
+			},
+			"answers": ["y=3x"]
+		},
+		{
+			"description": "Erreur : y = −3 (signe)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal lu le signe de l'ordonnée : regarde si la droite est au-dessus ou au-dessous de l'axe des abscisses."
+			},
+			"answers": ["y=-3"]
+		},
+		{
+			"description": "Erreur : y = 2 pour y = −2 (signe)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal lu le signe de l'ordonnée : regarde si la droite est au-dessus ou au-dessous de l'axe des abscisses."
+			},
+			"answers": ["y=2"]
+		},
+		{
+			"description": "y = 2x − 1 puis point d'abscisse 60 : 119",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=2x-1", "119"]
+		},
+		{
+			"description": "y = −3x + 2 puis point d'abscisse −70 : 212",
+			"variationIndex": 4,
+			"variables": {
+				"m": "-3",
+				"p": "2",
+				"X": "-70"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-3x+2", "212"]
+		},
+		{
+			"description": "y = 2x − 1 : termes dans l'autre ordre",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["y=-1+2x", "119"]
+		},
+		{
+			"description": "Erreur : m et p échangés (y = −x + 2)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la pente et l'ordonnée à l'origine : la pente est le déplacement vertical pour un déplacement horizontal de $1$, l'ordonnée à l'origine est là où la droite coupe l'axe des ordonnées."
+			},
+			"answers": ["y=-x+2", "119"]
+		},
+		{
+			"description": "Erreur : signe de p (y = 2x + 1)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mal lu le signe de l'ordonnée à l'origine : regarde où la droite coupe l'axe des ordonnées, au-dessus ou au-dessous de l'origine."
+			},
+			"answers": ["y=2x+1", "119"]
+		},
+		{
+			"description": "Erreur : signe de m (y = −2x − 1)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le signe contraire pour la pente : une droite qui monte a une pente positive, une droite qui descend une pente négative."
+			},
+			"answers": ["y=-2x-1", "119"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine oubliée (120)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la pente par l'abscisse mais tu as oublié l'ordonnée à l'origine : $y = m x + p$."
+			},
+			"answers": ["y=2x-1", "120"]
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine retranchée (121)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché l'ordonnée à l'origine au lieu de l'ajouter : relis son signe sur le dessin."
+			},
+			"answers": ["y=2x-1", "121"]
+		},
+		{
+			"description": "Erreur : abscisse ajoutée (59)",
+			"variationIndex": 4,
+			"variables": {
+				"m": "2",
+				"p": "-1",
+				"X": "60"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'abscisse à l'ordonnée à l'origine : il faut multiplier l'abscisse par la pente."
+			},
+			"answers": ["y=2x-1", "59"]
+		}
+	]
+}

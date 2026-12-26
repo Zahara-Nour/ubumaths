@@ -117,6 +117,18 @@ describe('robot → Typst', () => {
 					'',
 					bloc('quadrillage: 12 x 12', 'départ: 12, 12'),
 					'',
+					// Robot à exécuter (outil n° 104) : code au-dessus, cases colorées et leur lettre
+					bloc(
+						'quadrillage: 6 x 5',
+						'codage: avance-pivote',
+						'départ: 1, 1, droite',
+						'executer: avance de 3, pivote à gauche, avance de 2',
+						'couleurs: rouge 4, 3 ; bleu 2, 2 ; jaune 5, 5 ; orange 6, 1 ; violet 1, 5',
+						'case: 2'
+					),
+					'',
+					bloc('quadrillage: 4 x 4', 'départ: 1, 1', 'executer: → → ↑', 'case: 3'),
+					'',
 					// Le corrigé d'une série : le code juste en flèches, dans la police de la fiche
 					'Un code juste : **→ → → → ↑ ↑ ↑**'
 				].join('\n')

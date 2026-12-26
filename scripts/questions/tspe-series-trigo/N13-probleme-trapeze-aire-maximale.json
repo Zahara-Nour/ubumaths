@@ -1,0 +1,244 @@
+{
+	"id": "3633f315-c671-4648-8539-c8cfe32ed385",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Problème : trapèze d'aire maximale dans un demi-cercle",
+	"description": "Trapèze ABCD inscrit dans un demi-cercle de rayon 1 : factoriser A′(θ), angle et aire maximale (pièges : signes des facteurs, π/6 et π/3 confondus, facteur oublié)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère le demi-cercle de centre $O$, de rayon $1$, de diamètre $\\left[AB\\right]$ avec $A\\left(-1\\,;\\,0\\right)$ et $B\\left(1\\,;\\,0\\right)$, situé au-dessus de l'axe des abscisses.\n\nPour $\\theta\\in\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]$, on place sur ce demi-cercle les points $C\\left(\\cos\\theta\\,;\\,\\sin\\theta\\right)$ et $D\\left(-\\cos\\theta\\,;\\,\\sin\\theta\\right)$. Le quadrilatère $ABCD$ est un trapèze de bases $\\left[AB\\right]$ et $\\left[DC\\right]$, et de hauteur $\\sin\\theta$.\n\nSon aire est $\\mathcal{A}\\left(\\theta\\right)=\\left(1+\\cos\\theta\\right)\\sin\\theta$. On cherche l'angle $\\theta$ qui la rend maximale.\n\nOn admet que $\\mathcal{A}'\\left(\\theta\\right)=2\\cos^{2}\\theta+\\cos\\theta-1$. Factorise-la (pose $X=\\cos\\theta$) : $\\mathcal{A}'\\left(\\theta\\right)=?$\n\nSur $\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]$, l'aire est maximale pour $\\theta=?$\n\nL'aire maximale vaut $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+					"requiredForm": "product",
+					"expectedErrors": [
+						{
+							"answer": "\\left(2\\cos\\theta+1\\right)\\left(\\cos\\theta-1\\right)",
+							"message": "Développe ta réponse pour vérifier : les signes des deux facteurs sont échangés.",
+							"label": "Signes échangés"
+						},
+						{
+							"answer": "\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta-1\\right)",
+							"message": "Développe ta réponse pour vérifier : le terme en $\\cos\\theta$ doit valoir $+\\cos\\theta$.",
+							"label": "Mauvais signe"
+						},
+						{
+							"answer": "\\left(\\cos\\theta-\\frac{1}{2}\\right)\\left(\\cos\\theta+1\\right)",
+							"message": "Il manque le coefficient $2$ : $2X^{2}+X-1=2\\left(X-\\dfrac{1}{2}\\right)\\left(X+1\\right)$.",
+							"label": "Coefficient 2 oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"message": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$ : $\\dfrac{\\pi}{6}$ est le réel dont le sinus vaut $\\dfrac{1}{2}$.",
+							"label": "Sinus et cosinus confondus"
+						},
+						{
+							"answer": "\\frac{\\pi}{4}",
+							"message": "Le maximum est là où $A'$ s'annule en changeant de signe : $\\cos\\theta=\\dfrac{1}{2}$.",
+							"label": "π/4"
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"message": "En $\\dfrac{\\pi}{2}$, $\\sin\\theta$ est maximal, mais pas l'aire : regarde le signe de $A'$.",
+							"label": "Maximum de sin"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{3\\sqrt{3}}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{3\\sqrt{3}}{2}",
+							"message": "$A\\left(\\dfrac{\\pi}{3}\\right)=\\left(1+\\dfrac{1}{2}\\right)\\times\\dfrac{\\sqrt{3}}{2}$ : vérifie le produit.",
+							"label": "Produit mal calculé"
+						},
+						{
+							"answer": "\\frac{\\sqrt{3}}{2}",
+							"message": "N'oublie pas le facteur $1+\\cos\\theta$ : $A\\left(\\theta\\right)=\\left(1+\\cos\\theta\\right)\\sin\\theta$.",
+							"label": "Facteur oublié"
+						},
+						{
+							"answer": "\\frac{2+\\sqrt{3}}{4}",
+							"message": "C'est $A\\left(\\dfrac{\\pi}{6}\\right)$ : le maximum est en $\\dfrac{\\pi}{3}$.",
+							"label": "Valeur en π/6"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\cos\\theta$ : $2X^{2}+X-1$ a pour racines $-1$ et $\\dfrac{1}{2}$, donc $\\mathcal{A}'\\left(\\theta\\right)=\\textcolor{{{color:primary.0}}}{\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)}$.",
+					"Sur $\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]$, $\\cos\\theta+1>0$ : $\\mathcal{A}'\\left(\\theta\\right)$ a le signe de $2\\cos\\theta-1$, positif tant que $\\cos\\theta>\\dfrac{1}{2}$, c'est-à-dire pour $\\theta<\\dfrac{\\pi}{3}$.",
+					"$\\mathcal{A}$ croît sur $\\left[0\\,;\\,\\dfrac{\\pi}{3}\\right]$ puis décroît : maximum en $\\theta=\\textcolor{{{color:primary.0}}}{\\dfrac{\\pi}{3}}$.",
+					"$\\mathcal{A}\\left(\\dfrac{\\pi}{3}\\right)=\\left(1+\\dfrac{1}{2}\\right)\\times\\dfrac{\\sqrt{3}}{2}=\\textcolor{{{color:primary.0}}}{\\dfrac{3\\sqrt{3}}{4}}$ (environ $1{,}30$)."
+				]
+			},
+			"hint": "Le signe de $\\mathcal{A}'$ est celui de $2\\cos\\theta-1$ : lis-le sur le cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Signes échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta+1\\right)\\left(\\cos\\theta-1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse pour vérifier : les signes des deux facteurs sont échangés."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais signe (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta-1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe ta réponse pour vérifier : le terme en $\\cos\\theta$ doit valoir $+\\cos\\theta$."
+			}
+		},
+		{
+			"description": "Erreur : Coefficient 2 oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(\\cos\\theta-\\frac{1}{2}\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le coefficient $2$ : $2X^{2}+X-1=2\\left(X-\\dfrac{1}{2}\\right)\\left(X+1\\right)$."
+			}
+		},
+		{
+			"description": "Erreur : Sinus et cosinus confondus (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{6}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$ : $\\dfrac{\\pi}{6}$ est le réel dont le sinus vaut $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : π/4 (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{4}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum est là où $A'$ s'annule en changeant de signe : $\\cos\\theta=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Maximum de sin (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{2}",
+				"\\frac{3\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, $\\sin\\theta$ est maximal, mais pas l'aire : regarde le signe de $A'$."
+			}
+		},
+		{
+			"description": "Erreur : Produit mal calculé (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{3\\sqrt{3}}{2}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A\\left(\\dfrac{\\pi}{3}\\right)=\\left(1+\\dfrac{1}{2}\\right)\\times\\dfrac{\\sqrt{3}}{2}$ : vérifie le produit."
+			}
+		},
+		{
+			"description": "Erreur : Facteur oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{\\sqrt{3}}{2}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $1+\\cos\\theta$ : $A\\left(\\theta\\right)=\\left(1+\\cos\\theta\\right)\\sin\\theta$."
+			}
+		},
+		{
+			"description": "Erreur : Valeur en π/6 (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)",
+				"\\frac{\\pi}{3}",
+				"\\frac{2+\\sqrt{3}}{4}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $A\\left(\\dfrac{\\pi}{6}\\right)$ : le maximum est en $\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "Forme développée refusée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\cos^{2}\\theta+\\cos\\theta-1", "\\frac{\\pi}{3}", "\\frac{3\\sqrt{3}}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

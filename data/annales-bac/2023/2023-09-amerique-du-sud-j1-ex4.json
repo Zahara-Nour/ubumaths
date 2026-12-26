@@ -1,0 +1,15 @@
+{
+	"title": "Une population freinée selon le modèle de Verhulst",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-283", "TSPE-386", "TSPE-385", "TSPE-432", "TSPE-387", "1SPE-225", "TSPE-577"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"A.2 : « rentier naturel » (transcription) corrigé en « entier naturel ».",
+		"Partie B : le sujet dit b strictement positif, puis prend b = 0. Énoncé gardé, remarque dans la correction.",
+		"Points TCOMP non ajoutés : récurrence et convergence monotone absentes du programme de Terminale complémentaires."
+	]
+}

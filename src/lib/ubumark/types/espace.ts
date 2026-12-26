@@ -54,13 +54,25 @@ export type CubesSideView = (typeof CUBES_SIDE_VIEWS)[number];
 /**
  * Les clés du bloc ```cubes (`dessiner:`, `retrouver:` : gestes de l'élève ;
  * `case:` posée par le générateur de questions ; `vues:` écrite par le serveur dans
- * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce`)
+ * l'énoncé masqué d'une évaluation, jamais par un auteur — chantier `fuite-enonce` ;
+ * `solution: oui` : corrigé d'une série imprimée, outil 112)
  */
-export const CUBES_KEYS = ['hauteurs', 'vue', 'dessiner', 'retrouver', 'case', 'vues'] as const;
+export const CUBES_KEYS = [
+	'hauteurs',
+	'vue',
+	'dessiner',
+	'retrouver',
+	'tourner',
+	'case',
+	'vues',
+	'solution'
+] as const;
 
 /** Les clés du bloc ```solide */
 export const SOLIDE_KEYS = [
 	'forme',
+	'pose',
+	'etages',
 	'sommets',
 	'marquer',
 	'cotes',
@@ -68,7 +80,15 @@ export const SOLIDE_KEYS = [
 	'section',
 	'points',
 	'vecteurs',
+	'droites',
+	'segments',
+	'angles-droits',
+	'graduer',
+	'plans',
+	'repere',
 	'tracer',
+	'tourner',
+	'solution',
 	'case'
 ] as const;
 
@@ -76,30 +96,99 @@ export const SOLIDE_KEYS = [
 export const SOLIDE_MAX_POINTS = 8;
 export const SOLIDE_MAX_VECTORS = 8;
 
+/** Droites données (`droites:`) d'un ```solide : au plus (au-delà, on ne lit plus rien) */
+export const SOLIDE_MAX_DROITES = 4;
+
+/** Segments donnés (`segments:`) et angles droits codés (`angles-droits:`) d'un ```solide : au plus */
+export const SOLIDE_MAX_SEGMENTS = 6;
+export const SOLIDE_MAX_RIGHT_ANGLES = 3;
+
+/** Segments gradués (`graduer:`) d'un ```solide : au plus ; nombre de parts de chacun */
+export const SOLIDE_MAX_GRADUATIONS = 4;
+export const SOLIDE_MAX_PARTS = 10;
+
+/** Plans donnés (`plans:`) d'un ```solide : au plus (au-delà, on ne lit plus rien) */
+export const SOLIDE_MAX_PLANS = 2;
+
 /** Vecteurs de la combinaison de `tracer:` : au plus */
 export const SOLIDE_MAX_TERMS = 6;
 
 /**
- * Les formes d'un ```solide (mot de `forme:`, puis la base s'il y a lieu) et le
- * nombre de leurs dimensions.
+ * Les formes d'un ```solide (mot de `forme:`, puis la base s'il y a lieu, puis
+ * la pose d'un prisme quand elle n'est pas celle par défaut) et le nombre de
+ * leurs dimensions. Prisme triangulaire : couché sans `pose:` (`-debout` sinon) ;
+ * prisme à base de 5 à 8 côtés : debout sans `pose:` (`-couche` sinon) — outil
+ * n° 100 d'`outils-manquants.md`. Assemblage (outil n° 107) : un seul nombre
+ * sur `forme:` (le côté du bas), le reste vient de `etages:` (`dims` = profil,
+ * voir `SolideSpec.dims`). Repère sans solide (outil n° 73) : le nombre de
+ * graduations de chaque axe (abscisses, ordonnées, cotes).
  */
 export const SOLIDE_FORMS = {
 	cube: 1,
 	pave: 3,
 	'prisme-triangle': 3,
 	'prisme-triangle-rectangle': 3,
+	'prisme-triangle-debout': 3,
+	'prisme-triangle-rectangle-debout': 3,
+	'prisme-pentagone': 2,
+	'prisme-hexagone': 2,
+	'prisme-heptagone': 2,
+	'prisme-octogone': 2,
+	'prisme-pentagone-couche': 2,
+	'prisme-hexagone-couche': 2,
+	'prisme-heptagone-couche': 2,
+	'prisme-octogone-couche': 2,
 	'pyramide-carree': 2,
 	'pyramide-rectangle': 3,
 	'pyramide-triangle': 2,
+	'pyramide-pentagone': 2,
+	'pyramide-hexagone': 2,
+	'pyramide-heptagone': 2,
+	'pyramide-octogone': 2,
 	cylindre: 2,
 	cone: 2,
-	boule: 1
+	boule: 1,
+	'assemblage-triangle': 1,
+	'assemblage-carre': 1,
+	'assemblage-pentagone': 1,
+	'assemblage-hexagone': 1,
+	'assemblage-heptagone': 1,
+	'assemblage-octogone': 1,
+	repere: 3
 } as const;
 
 export type SolideForm = keyof typeof SOLIDE_FORMS;
 
+/** Bases régulières de 5 à 8 côtés d'un prisme ou d'une pyramide, et leur nombre de côtés */
+export const SOLIDE_POLYGON_SIDES = {
+	pentagone: 5,
+	hexagone: 6,
+	heptagone: 7,
+	octogone: 8
+} as const;
+
+export type SolidePolygon = keyof typeof SOLIDE_POLYGON_SIDES;
+
+/** Bases régulières d'un assemblage (outil n° 107), et leur nombre de côtés */
+export const SOLIDE_ASSEMBLAGE_SIDES = {
+	triangle: 3,
+	carre: 4,
+	...SOLIDE_POLYGON_SIDES
+} as const;
+
+/** Étages d'un assemblage (`etages:`) : au plus */
+export const SOLIDE_MAX_ETAGES = 3;
+
 /** Unités de `cotes:` (`''` : `cotes: oui`, nombres sans unité) */
 export const SOLIDE_UNITS = ['cm', 'mm', 'm'] as const;
+
+/**
+ * Repère de l'espace sans solide (`forme: repere 4 4 4`, outil n° 73) : ses
+ * quatre points, dans l'ordre des sommets (O, puis le point unité de chaque axe),
+ * et le plus grand nombre de graduations d'un axe
+ */
+export const SOLIDE_REPERE_NAMES = ['O', 'I', 'J', 'K'] as const;
+export const SOLIDE_REPERE_MAX = 10;
 
 /** Rapport le plus grand permis entre deux dimensions d'un solide */
 export const SOLIDE_MAX_RATIO = 10;
@@ -110,7 +199,8 @@ export const SOLIDE_MAX_DECIMALS = 3;
 
 /**
  * Les clés du bloc ```patron (`designer:`, `completer:` : gestes de l'élève,
- * lot 5 ; `case:` posée par le générateur de questions)
+ * lot 5 ; `case:` posée par le générateur de questions ; `solution: oui` : corrigé d'une
+ * série imprimée, outil 112)
  */
 export const PATRON_KEYS = [
 	'solide',
@@ -125,6 +215,7 @@ export const PATRON_KEYS = [
 	'cotes',
 	'designer',
 	'completer',
+	'solution',
 	'case'
 ] as const;
 
@@ -176,6 +267,16 @@ export interface CubesSpec {
 	/** Geste de l'élève (lot 2) ; absent : affichage seul */
 	task?: CubesTask;
 	/**
+	 * `solution: oui` avec `dessiner:` ou `retrouver:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
+	/**
+	 * `tourner: oui` : l'élève peut faire tourner l'assemblage à l'écran (chantier
+	 * `solides-3d`, lot 6) ; perspective sans geste seulement ; absent : dessin fixe
+	 */
+	rotate?: true;
+	/**
 	 * Énoncé masqué d'une évaluation (`hauteurs: ? 0 ?` + `vues:`, chantier
 	 * `fuite-enonce`) : les vues données, une hauteur par colonne de la vue
 	 * (`sideColumns`) ; `heights` ne vaut alors que par son empreinte (1 sur un
@@ -190,12 +291,17 @@ export interface CubesSpec {
  * Les sommets sont numérotés dans l'ordre documenté de `sommets:` (celui de
  * `solideTopology`) : cube, pavé ABCDEFGH (ABCD en bas, E sur A) ; prisme ABC
  * devant, DEF derrière ; pyramide S puis la base ; cône S, O ; cylindre O, O' ;
- * boule O.
+ * boule O ; repère sans solide (`forme: repere`) O, I, J, K.
  */
 export interface SolideSpec {
 	kind: 'solide';
 	form: SolideForm;
-	/** Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle) */
+	/**
+	 * Dans l'ordre de `forme:` (proportions : le dessin est mis à l'échelle).
+	 * Assemblage : le profil, du bas vers le haut — côté du niveau 0, puis pour
+	 * chaque étage sa hauteur et le côté de son niveau du haut (0 : une pointe),
+	 * ex. `[0, 2, 2, 3, 2, 2, 0]` pour `etages: pyramide 2, prisme 3, pyramide 2`
+	 */
 	dims: number[];
 	/** Nom de chaque sommet (`null` : sans nom, `-`) ; `null` : aucun nom */
 	names: (string | null)[] | null;
@@ -213,8 +319,49 @@ export interface SolideSpec {
 	points: SolidePoint[];
 	/** Vecteurs donnés (`vecteurs:`), dessinés en flèches */
 	vectors: SolideVector[];
+	/**
+	 * Droites données (`droites:`, chantier `solides-3d`, lot 7a), dessinées en
+	 * couleur ; absent : aucune (la figure reste celle d'avant)
+	 */
+	droites?: SolideDroite[];
+	/**
+	 * Segments donnés (`segments:`, outil n° 72 de `outils-manquants.md`), dessinés
+	 * en couleur d'un point à l'autre ; absent : aucun (la figure reste celle d'avant)
+	 */
+	segments?: SolideSegment[];
+	/**
+	 * Angles droits codés (`angles-droits: AEG`, outil n° 72) : un petit carré au
+	 * sommet du milieu ; absent : aucun (la figure reste celle d'avant)
+	 */
+	rightAngles?: SolideRightAngle[];
+	/**
+	 * Segments gradués (`graduer: AB 3`, outil n° 65) : un petit trait à chaque
+	 * graduation intérieure ; absent : aucun (la figure reste celle d'avant)
+	 */
+	graduations?: SolideGraduation[];
+	/**
+	 * Plans donnés (`plans:`, chantier `solides-3d`, lot 7b) : la partie du plan
+	 * dans le solide, teintée ; absent : aucun (la figure reste celle d'avant)
+	 */
+	plans?: SolidePlan[];
+	/**
+	 * Repère du solide (`repere: A ; AB, AD, AE`, chantier `solides-3d`, lot 7c) :
+	 * ses trois vecteurs sont dessinés depuis l'origine ; absent : aucun (la figure
+	 * reste celle d'avant)
+	 */
+	repere?: SolideRepere;
 	/** Geste de l'élève (`tracer:`, chantier `solide-vecteur`, lot 2) ; absent : affichage seul */
 	task?: SolideTask;
+	/**
+	 * `solution: oui` avec `tracer:` (outil 24, corrigé d'une série imprimée) : la flèche
+	 * juste dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
+	/**
+	 * `tourner: oui` : l'élève peut faire tourner la figure à l'écran (chantier
+	 * `solides-3d`, ADR 0045) ; absent : figure fixe. Le PDF n'en tient pas compte.
+	 */
+	rotate?: true;
 }
 
 /**
@@ -279,6 +426,11 @@ export interface PatronSpec {
 	cotes: { unit: '' | (typeof SOLIDE_UNITS)[number] } | null;
 	/** Geste de l'élève (lot 5) ; absent : affichage seul */
 	task?: PatronTask;
+	/**
+	 * `solution: oui` avec `designer:` ou `completer:` (outil 112, corrigé d'une série
+	 * imprimée) : la réponse dessinée, sans geste ni case ; absent : le geste
+	 */
+	solution?: true;
 }
 
 /**
@@ -334,12 +486,37 @@ export type SolideSection =
 /**
  * Un point déclaré d'un ```solide (`points: I milieu AE, O centre ABCD`) :
  * l'isobarycentre des points `of` (sommets, puis points déclarés avant lui) ;
- * `label` : sa lecture (« milieu de [AE] », « centre de ABCD », « centre du cube »)
+ * `label` : sa lecture (« milieu de [AE] », « centre de ABCD », « centre du cube »).
+ *
+ * Point donné par ses coordonnées (`M (1 ; 0,5 ; 1)`, lot 7c) : `of` est vide et
+ * `coords` porte le repère où elles se lisent ; `label` : « de coordonnées (1 ; 0,5 ; 1) ».
+ *
+ * Point d'intersection (`K intersection (IG) (BDE)`, lot 7e) : `of` est vide et
+ * `meet` porte la droite `line` (deux points) et ce qu'elle coupe, `other` : un plan
+ * (trois points) ou une autre droite (deux points) — indices des points : sommets,
+ * puis points déclarés avant lui ; `label` : « intersection de la droite (IG) et du plan (BDE) »
+ *
+ * Point placé sur un segment par une fraction (`M tel que AM = 1/3 AB`, outil n° 65) :
+ * `of` est vide et `along` porte les deux bouts (indices, comme `meet`) et la fraction
+ * réduite `[p, q]`, 0 < p/q < 1, comptée depuis `from` ; `label` : « tel que AM = un tiers de AB »
  */
 export interface SolidePoint {
 	name: string;
 	of: number[];
 	label: string;
+	coords?: SolideRepere & { values: [number, number, number] };
+	meet?: { line: [number, number]; other: number[] };
+	along?: { from: number; to: number; ratio: [number, number] };
+}
+
+/**
+ * Le repère d'un ```solide (`repere: A ; AB, AD, AE`) : l'origine et le bout de
+ * chacun des trois vecteurs, qui partent tous de l'origine (indices des points :
+ * sommets, puis points déclarés sans coordonnées) ; jamais dans un même plan
+ */
+export interface SolideRepere {
+	origin: number;
+	axes: [number, number, number];
 }
 
 /** Un vecteur donné (`vecteurs: AB, u = AE`) : indices des points (sommets, puis points déclarés) */
@@ -347,6 +524,48 @@ export interface SolideVector {
 	from: number;
 	to: number;
 	/** `u = AB` : u ; null : nommé par ses extrémités */
+	name: string | null;
+}
+
+/** Une droite donnée (`droites: (AG), d = (IJ)`) : indices de deux points (sommets, puis points déclarés) */
+export interface SolideDroite {
+	from: number;
+	to: number;
+	/** `d = (AG)` : d ; null : nommée par ses deux points */
+	name: string | null;
+}
+
+/** Un segment donné (`segments: [AG]`) : indices de ses deux bouts (sommets, puis points déclarés) */
+export interface SolideSegment {
+	from: number;
+	to: number;
+}
+
+/**
+ * Un segment gradué (`graduer: AB 3`) : indices de ses deux bouts (sommets, puis
+ * points déclarés) et le nombre de parts égales, de 2 à `SOLIDE_MAX_PARTS`
+ */
+export interface SolideGraduation {
+	from: number;
+	to: number;
+	parts: number;
+}
+
+/**
+ * Un angle droit codé (`angles-droits: AEG`) : `at`, le sommet de l'angle (la
+ * lettre du milieu), `from` et `to`, un point sur chacun de ses côtés (indices
+ * des points : sommets, puis points déclarés)
+ */
+export interface SolideRightAngle {
+	from: number;
+	at: number;
+	to: number;
+}
+
+/** Un plan donné (`plans: (BDE), P = (ACG)`) : indices de trois points non alignés (sommets, puis points déclarés) */
+export interface SolidePlan {
+	through: [number, number, number];
+	/** `P = (BDE)` : P ; null : nommé par ses trois points */
 	name: string | null;
 }
 
@@ -375,6 +594,12 @@ export interface EspaceNode extends BaseNode {
 	spec: EspaceSpec | null;
 	/** Phrases pour l'AUTEUR (jamais montrées à l'élève), « Ligne N : … » */
 	errors: string[];
+	/**
+	 * Phrases pour l'AUTEUR sur `tourner:` (valeur mal écrite ; assemblage de
+	 * cubes : vue à plat ou geste) : le bloc n'est PAS en erreur, la figure se
+	 * dessine, fixe (chantier `solides-3d`, lots 2 et 6)
+	 */
+	rotationErrors?: string[];
 	/** Geste dans une question : sa case, posée par le générateur (`case: N`) */
 	caseIndex?: number;
 }

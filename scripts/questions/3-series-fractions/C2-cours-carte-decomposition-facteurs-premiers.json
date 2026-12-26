@@ -1,0 +1,45 @@
+{
+	"id": "50d8ef8d-6dd3-457c-9b33-5a10727380aa",
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Cours : la décomposition en produit de facteurs premiers",
+	"description": "Carte de cours : existence et unicité de la décomposition en facteurs premiers, exemple de 60",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que dit-on de la décomposition d'un entier en produit de facteurs premiers ? Donne celle de $60$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tout entier supérieur ou égal à $2$ s'écrit comme un **produit de nombres premiers**, et cette écriture est **unique**, à l'ordre des facteurs près.",
+					"On l'appelle sa **décomposition en produit de facteurs premiers**. Les facteurs répétés s'écrivent avec des puissances : $60=2\\times2\\times3\\times5=2^2\\times3\\times5$.",
+					"Pour l'obtenir, on divise par le plus petit nombre premier possible, et on recommence avec le quotient, jusqu'à obtenir $1$."
+				]
+			},
+			"hint": "Existe-t-elle toujours ? Est-elle unique ?"
+		},
+		{
+			"statement": "Comment obtient-on la décomposition d'un entier en produit de facteurs premiers ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tout entier supérieur ou égal à $2$ s'écrit comme un **produit de nombres premiers**, et cette écriture est **unique**, à l'ordre des facteurs près.",
+					"On l'appelle sa **décomposition en produit de facteurs premiers**. Les facteurs répétés s'écrivent avec des puissances : $60=2\\times2\\times3\\times5=2^2\\times3\\times5$.",
+					"Pour l'obtenir, on divise par le plus petit nombre premier possible, et on recommence avec le quotient, jusqu'à obtenir $1$."
+				]
+			},
+			"hint": "On divise, puis on recommence avec le quotient."
+		}
+	],
+	"testSpecs": []
+}

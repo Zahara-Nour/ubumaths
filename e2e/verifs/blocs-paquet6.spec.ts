@@ -1,7 +1,14 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { assertLocalServerEnv, sql, TEACHER, login } from './helpers/carnet';
+import {
+	assertLocalServerEnv,
+	sql,
+	TEACHER,
+	login,
+	withFirstVersion,
+	LATEST_VERSION_OF
+} from './helpers/carnet';
 import {
 	assignWorksheet,
 	createWorksheet,
@@ -445,7 +452,7 @@ test('#2491 — courbe de données : ligne brisée bleue par les 8 points, un di
 				box: rect(e)
 			};
 		});
-		const ticks = [...root.querySelectorAll('.courbe-graduations text')].map((t) => {
+		const ticks = [...root.querySelectorAll('.courbe-nombres text')].map((t) => {
 			const e = t as SVGTextElement;
 			return {
 				text: (t.textContent ?? '').trim(),
@@ -502,6 +509,8 @@ test('#2491 — courbe de données : ligne brisée bleue par les 8 points, un di
 	const [axisX, axisY] = m.axes;
 	expect(Math.abs(axisY.a.x - xs[0]), 'axe des ordonnées au bord gauche').toBeLessThan(1);
 	expect(Math.abs(axisX.a.y - ys[0]), 'axe des abscisses au bord bas').toBeLessThan(1);
+	// 8 nombres sous l'axe des x (6 … 20), 6 à gauche de l'axe des y (0 … 25)
+	expect(m.ticks, 'nombres des axes').toHaveLength(14);
 	// 0 n'est pas dans la fenêtre en x : aucun « O » d'origine ni graduation 0 sur l'axe des x
 	expect(m.ticks.map((t) => t.text)).not.toContain('O');
 
@@ -577,12 +586,14 @@ test('#2427 — « Volume d’une pyramide », plusieurs tirages : la hauteur re
 	page
 }) => {
 	await login(page, 'admin@local.test', 'local-admin');
-	// Des tirages de la forme « pyramide » (le modèle a aussi une question de formule, sans dessin)
+	// Des tirages de la forme « pyramide » cotée (le modèle a aussi une question de formule, sans
+	// dessin, et une variation sans cotes, hauteur en mm, ajoutée le 2026-11-27 : rien à mesurer)
 	const seeds: Array<{ seed: number; instance: Instance }> = [];
 	const seen = new Set<string>();
 	for (let seed = 1; seed <= 400 && seeds.length < 6; seed++) {
 		const instance = await generate(page, PYRAMIDE_ID, seed);
 		if (!/forme: pyramide (carree|rectangle)/.test(instance.statement)) continue;
+		if (!/^cotes:/m.test(instance.statement)) continue;
 		const key = JSON.stringify(instance.vars);
 		if (seen.has(key)) continue;
 		seen.add(key);
@@ -710,7 +721,8 @@ const fichePrefix = (): string => `${workerPrefix()} fiche`;
 /** Source des exercices de CE worker, pour les retrouver sans toucher ceux d'un autre */
 const exerciseSource = (): string => `verifs6 ${projectName()} w${test.info().parallelIndex}`;
 const REPERE_ID = 'c9e0effd-8d91-4e9d-89b2-4e40de2026c1';
-const RATTRAPAGE_ID = 'f337aa82-b020-4348-bf05-f99f4782f99b';
+/** Titre de l'évaluation : la fiche a été recréée en prod (nouvel identifiant), le titre est resté */
+const RATTRAPAGE_TITRE = 'Évaluation de rattrapage : second degré';
 /** Les repères des figures des exercices à colonnes : (P, Q), (R, S) … un segment de coin à coin */
 const PAIRES = [
 	['P', 'Q'],
@@ -726,8 +738,11 @@ const PAIRES = [
 /** Une exercice « Verifs6 blocs … » du prof, énoncé et corrigé donnés */
 async function exerciseOf(title: string, statement: string, solution: string): Promise<string> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, $4, '{}', 'Verifs6', $2, 'automatisme', $3::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
+			{ variations: '$3::jsonb' }
+		),
 		[
 			title,
 			TEACHER_ID,
@@ -798,25 +813,33 @@ async function copyFiche(sourceId: string, title: string): Promise<string> {
 	}
 	const placed = await sql<{
 		exercise_id: string;
+		exercise_version_id: string;
 		section_id: string | null;
 		position: number;
 		points: number | null;
 		answer_frame_lines: unknown;
 	}>(
-		`select exercise_id, section_id, position, points, answer_frame_lines
+		`select exercise_id, exercise_version_id, section_id, position, points, answer_frame_lines
 		   from worksheet_exercises where worksheet_id = $1 order by position`,
 		[sourceId]
 	);
 	for (const row of placed) {
 		const copy = await sql<{ id: string }>(
-			`insert into exercises (title, source, grades, topic, created_by, category, variations, generic_functions, variables)
-			 select title, $3, grades, topic, $2, category, variations, generic_functions, variables
-			   from exercises where id = $1 returning id`,
-			[row.exercise_id, TEACHER_ID, source6]
+			withFirstVersion(
+				`insert into exercises (title, source, created_by, category)
+				 select title, $3, $2, category
+				   from exercises where id = $1 returning id`,
+				{
+					variations: '(select variations from exercise_versions where id = $4)',
+					shared: '(select shared from exercise_versions where id = $4)',
+					genericFunctions: '(select generic_functions from exercise_versions where id = $4)'
+				}
+			),
+			[row.exercise_id, TEACHER_ID, source6, row.exercise_version_id]
 		);
 		await sql(
-			`insert into worksheet_exercises (worksheet_id, exercise_id, section_id, position, points, answer_frame_lines)
-			 values ($1, $2, $3, $4, $5, $6::jsonb)`,
+			`insert into worksheet_exercises (worksheet_id, exercise_id, exercise_version_id, section_id, position, points, answer_frame_lines)
+			 values ($1, $2, ${LATEST_VERSION_OF('$2')}, $3, $4, $5, $6::jsonb)`,
 			[
 				worksheetId,
 				copy[0].id,
@@ -987,7 +1010,11 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 			exercises: placed
 		});
 		repereId = await copyFiche(REPERE_ID, `${fichePrefix()} repere`);
-		rattrapageId = await copyFiche(RATTRAPAGE_ID, `${fichePrefix()} rattrapage`);
+		const [rattrapage] = await sql<{ id: string }>(`select id from worksheets where title = $1`, [
+			RATTRAPAGE_TITRE
+		]);
+		expect(rattrapage, `fiche « ${RATTRAPAGE_TITRE} » dans la base locale`).toBeDefined();
+		rattrapageId = await copyFiche(rattrapage.id, `${fichePrefix()} rattrapage`);
 		colonnesId = await createWorksheet({
 			title: `${fichePrefix()} colonnes`,
 			styleId: STYLE_IDS.ficheEleve,
@@ -1037,6 +1064,8 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 		const dark = share(raster, (r, g, b) => gray(r, g, b) < 80);
 		expect(mid, 'surfaces des objets (gris moyens)').toBeGreaterThan(0.003);
 		expect(dark, 'traits foncés').toBeGreaterThan(0.003);
+		// Dossier des captures : un worktree neuf ne l'a pas encore (aucun `shot` avant ce test)
+		await mkdir(SHOTS, { recursive: true });
 		execFileSync('pdftoppm', [
 			'-gray',
 			'-png',

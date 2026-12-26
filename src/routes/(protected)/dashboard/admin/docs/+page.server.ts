@@ -1,29 +1,37 @@
 import type { PageServerLoad } from './$types';
+import { error } from '@sveltejs/kit';
+import { z } from 'zod';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
-import { scanDocumentation } from '#lib/server/docs-scanner.ts';
-import { parseMarkdown } from '#lib/server/markdown-parser.ts';
-import { readFile } from 'fs/promises';
-import { join } from 'path';
+import { docsToReverify, searchPublishedDocs } from '#lib/server/docs-scanner.ts';
 
+// Constantes
+
+const searchQuerySchema = z.string().trim().max(100);
+
+/**
+ * Accueil (chantier accueil-doc) : les rubriques et leurs docs (données du layout), le nombre de
+ * docs à revérifier ; la carte (`docs/README.md`) est jointe par un lien. Avec `?q=`, les docs dont le titre, le chemin
+ * ou le texte contient la recherche, chacune avec la phrase trouvée (Q3 du 2026-12-08).
+ */
 export const load: PageServerLoad = async ({ locals, url }) => {
-	// Admin gate (admin login OR step-up elevation)
 	await requireAdmin(locals);
 
-	// Scan all documentation
-	const categories = await scanDocumentation();
+	const parsed = searchQuerySchema.safeParse(url.searchParams.get('q') ?? '');
+	if (!parsed.success) error(400, 'Recherche trop longue (100 caractères au plus)');
+	const searchQuery = parsed.data;
 
-	// Get search query if present
-	const searchQuery = url.searchParams.get('q');
-
-	// Load main README as default content
-	const readmePath = join(process.cwd(), 'docs', 'README.md');
-	const readmeContent = await readFile(readmePath, 'utf-8');
-	const parsedReadme = await parseMarkdown(readmeContent, 'README.md');
+	if (searchQuery) {
+		return {
+			kind: 'recherche' as const,
+			searchQuery,
+			search: await searchPublishedDocs(searchQuery)
+		};
+	}
 
 	return {
-		categories,
-		searchQuery,
-		defaultDoc: parsedReadme,
-		currentPath: null
+		kind: 'accueil' as const,
+		searchQuery: '',
+		/** Nombre de docs à revérifier ; `null` : liste indisponible. */
+		toReverify: docsToReverify()?.docs.length ?? null
 	};
 };

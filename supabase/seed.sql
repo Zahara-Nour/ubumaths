@@ -344,7 +344,7 @@ INSERT INTO "public"."vip_card_templates" ("id", "name", "description", "image_p
 --
 
 INSERT INTO "storage"."buckets" ("id", "name", "owner", "created_at", "updated_at", "public", "avif_autodetection", "file_size_limit", "allowed_mime_types", "owner_id", "type") VALUES
-	('chat-attachments', 'chat-attachments', NULL, '2025-10-14 21:17:54.061284+00', '2025-10-14 21:17:54.061284+00', true, false, NULL, NULL, NULL, 'STANDARD'),
+	('chat-attachments', 'chat-attachments', NULL, '2025-10-14 21:17:54.061284+00', '2025-10-14 21:17:54.061284+00', false, false, NULL, NULL, NULL, 'STANDARD'),
 	('exercise-images', 'exercise-images', NULL, '2025-10-26 10:22:11.202631+00', '2025-10-26 10:22:11.202631+00', true, false, NULL, NULL, NULL, 'STANDARD'),
 	('vip-card-images', 'vip-card-images', NULL, '2025-11-04 12:50:45.05456+00', '2025-11-04 12:50:45.05456+00', true, false, 5242880, '{image/jpeg,image/png,image/webp,image/gif,image/svg+xml}', NULL, 'STANDARD'),
 	('question-images', 'question-images', NULL, '2025-11-27 06:44:27.522315+00', '2025-11-27 06:44:27.522315+00', true, false, 5242880, NULL, NULL, 'STANDARD'),

@@ -1,0 +1,180 @@
+{
+	"id": "f213edb3-7b35-4a9e-b1e9-ee6bbf3f26e9",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1GEN-012"
+	},
+	"title": "Méthode : utiliser l'indépendance de deux évènements",
+	"description": "A et B indépendants, quel calcul, sans le faire : P(A ∩ B) = P(A) × P(B) ; P_A(B) = P(B) ; P(A ∪ B) = P(A) + P(B) − P(A) × P(B) (pièges : somme, 0, P(A ∩ B))",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux évènements indépendants. Pour obtenir $P(A\\cap B)$, on calcule :\n\n```choix\n- $P(A)\\times P(B)$\n- $P(A)+P(B)$\n- $0$\n- $P(A)+P(B)-1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est la définition de l'indépendance : $\\textcolor{{{color:primary.0}}}{P(A\\cap B)=P(A)\\times P(B)}$.",
+					"$P(A\\cap B)=0$ quand $A$ et $B$ sont incompatibles, pas indépendants."
+				]
+			},
+			"hint": "A et B indépendants : P(A ∩ B) = P(A) × P(B)."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux évènements indépendants, avec $P(A)\\neq0$. Pour obtenir $P_A(B)$, on prend :\n\n```choix\n- $P(B)$\n- $P(A\\cap B)$\n- $P(A)$\n- $P(A)\\times P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Indépendants : savoir que $A$ est réalisé ne change pas la probabilité de $B$, donc $\\textcolor{{{color:primary.0}}}{P_A(B)=P(B)}$.",
+					"On le retrouve : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}=\\dfrac{P(A)\\times P(B)}{P(A)}=P(B)$."
+				]
+			},
+			"hint": "A et B indépendants : P(A ∩ B) = P(A) × P(B)."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux évènements indépendants. Pour obtenir $P(A\\cup B)$, on calcule :\n\n```choix\n- $P(A)+P(B)-P(A)\\times P(B)$\n- $P(A)+P(B)$\n- $P(A)\\times P(B)$\n- $1-P(A)\\times P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$, et l'indépendance donne $P(A\\cap B)=P(A)\\times P(B)$ : $\\textcolor{{{color:primary.0}}}{P(A\\cup B)=P(A)+P(B)-P(A)\\times P(B)}$.",
+					"$P(A)+P(B)$ compte deux fois $A\\cap B$ ; $P(A)\\times P(B)$ est $P(A\\cap B)$."
+				]
+			},
+			"hint": "A et B indépendants : P(A ∩ B) = P(A) × P(B)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(A ∩ B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Somme moins le produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

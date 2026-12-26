@@ -8,7 +8,10 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { findUnawaitedRender } from '../check-await-render';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { findUnawaitedRender, testFiles } from '../check-await-render';
 
 const IMPORT = "import { render } from 'vitest-browser-svelte';\n";
 
@@ -68,5 +71,15 @@ describe('findUnawaitedRender — pas de fausse accusation', () => {
 	it('ignore un fichier sans vitest-browser-svelte, même avec un unmount', () => {
 		const src = `import { mount, unmount } from 'svelte';\nconst app = mount(C, { target });\nunmount(app);`;
 		expect(findUnawaitedRender(src)).toEqual([]);
+	});
+});
+
+describe('testFiles — fichiers lus par la garde', () => {
+	it('écarte un dossier au nom de test (capture d’échec de vitest, `__screenshots__/`)', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'garde-await-'));
+		writeFileSync(join(dir, 'A.svelte.test.ts'), '');
+		mkdirSync(join(dir, '__screenshots__', 'A.svelte.test.ts'), { recursive: true });
+		writeFileSync(join(dir, '__screenshots__', 'A.svelte.test.ts', 'echec-1.png'), '');
+		expect(testFiles(dir)).toEqual([join(dir, 'A.svelte.test.ts')]);
 	});
 });

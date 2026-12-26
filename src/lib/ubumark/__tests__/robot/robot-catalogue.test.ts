@@ -28,4 +28,15 @@ describe('catalogue du robot : les codes cités', () => {
 			true
 		);
 	});
+
+	it('à exécuter : le robot s’arrête sur la case rouge, il passe par la bleue', () => {
+		const exemple = robotEntry.examples.find((e) => e.title === 'Où s’arrête le robot ?');
+		const node = parseRobotContent(exemple!.source.split('\n').slice(1, -1).join('\n'));
+		if (node.spec === null) throw new Error(node.errors.map((e) => e.message).join(' ; '));
+		const attendue = expectedRobotAnswer(node.spec);
+		const rouge = node.spec.couleurs.find((c) => c.couleur === 'rouge')!;
+		const bleu = node.spec.couleurs.find((c) => c.couleur === 'bleu')!;
+		expect(robotAnswerVerdict(`${rouge.col},${rouge.ligne}`, attendue).juste).toBe(true);
+		expect(robotAnswerVerdict(`${bleu.col},${bleu.ligne}`, attendue).message).toMatch(/continue/);
+	});
 });

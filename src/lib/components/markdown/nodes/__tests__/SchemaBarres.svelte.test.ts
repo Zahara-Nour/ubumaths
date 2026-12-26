@@ -5,6 +5,7 @@
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */
 import { describe, it, expect, afterEach } from 'vitest';
+import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 import SchemaBarres from '../SchemaBarres.svelte';
 import MarkdownRenderer from '../../MarkdownRenderer.svelte';
@@ -178,5 +179,59 @@ describe('SchemaBarres — colonne étroite (case choix sur téléphone, n° 34)
 		const svg = await inColumn(1100);
 		expect(svg.getBoundingClientRect().width).toBeLessThan(1100);
 		expect(renderedFontPx(svg)).toBeGreaterThan(13);
+	});
+});
+
+describe('SchemaBarres — nombres à écrire (outil n° 32)', () => {
+	const LEA = ['Tom : ?', 'Léa : ? ; ?12', 'total : ?84 €'];
+	const texts = (container: Element) =>
+		[...container.querySelectorAll('text')].map((t) => t.textContent);
+
+	it('sans case de saisie : un cadre vide par nombre caché, jamais le nombre', async () => {
+		const screen = await render(SchemaBarres, {
+			target: mainElement(),
+			props: { node: node(...LEA) }
+		});
+		expect(screen.container.querySelectorAll('rect.schema-barres-case')).toHaveLength(2);
+		expect(texts(screen.container)).not.toContain('12');
+		expect(texts(screen.container)).toContain('€');
+	});
+
+	it('`solution: oui` ou `fill` : les nombres écrits, teintés selon leur verdict', async () => {
+		const solution = await render(SchemaBarres, {
+			target: mainElement(),
+			props: { node: node(...LEA, 'solution: oui') }
+		});
+		expect(texts(solution.container)).toEqual(expect.arrayContaining(['12', '84 €']));
+		const answers = await render(SchemaBarres, {
+			target: mainElement(),
+			props: { node: node(...LEA), fill: ['12', '80'], verdicts: [true, false] }
+		});
+		const written = [...answers.container.querySelectorAll('text')];
+		expect(written.find((t) => t.textContent === '12')?.classList).toContain('schema-barres-juste');
+		expect(written.find((t) => t.textContent === '80 €')?.classList).toContain(
+			'schema-barres-faux'
+		);
+	});
+
+	it('case de saisie : posée sur chaque cadre, dans le dessin', async () => {
+		const cell = createRawSnippet((rank: () => number) => ({
+			render: () => `<input data-rang="${rank()}" />`
+		}));
+		const screen = await render(SchemaBarres, {
+			target: mainElement(),
+			props: { node: node(...LEA), cell }
+		});
+		const inputs = [...screen.container.querySelectorAll('input')];
+		expect(inputs.map((i) => i.dataset.rang)).toEqual(['0', '1']);
+		expect(screen.container.querySelectorAll('rect.schema-barres-case')).toHaveLength(0);
+		const frame = screen.container.querySelector('.schema-barres-cadre')?.getBoundingClientRect();
+		const box = screen.container.querySelector('.schema-barres-saisie')?.getBoundingClientRect();
+		expect(box).toBeDefined();
+		if (!box) return;
+		expect(frame).toBeDefined();
+		if (!frame) return;
+		expect(box.left).toBeGreaterThanOrEqual(frame.left);
+		expect(box.right).toBeLessThanOrEqual(frame.right);
 	});
 });

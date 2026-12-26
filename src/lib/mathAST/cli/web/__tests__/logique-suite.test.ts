@@ -2,17 +2,18 @@
  * Suite des opérateurs logiques de la console (2026-10-12, « corrige les défauts ») :
  * - `not 2 > 1` se lisait (non 2) > 1 : un « non » sans parenthèses porte sur la comparaison ;
  * - `| 2 || 3 |` lisait un « ou » dans une valeur absolue (message en anglais) ;
- * - `.def f(x) = x == 2` avertissait en anglais (« Could not auto-compute derivative »).
+ * - `.def f(x) = x == 2` (aujourd'hui `f(x) = x == 2`) avertissait en anglais (« Could not auto-compute derivative »).
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from './console-session';
 import { WebReplEngine } from '../web-repl-engine';
+import { NO_CONTEXT } from '../../core/calculation-context';
+import { parse } from '../../core/pipeline';
 
+/** La dernière ligne, les autres passées avant sur la mémoire des objets (PR C9b). */
 function run(...inputs: string[]) {
-	const engine = new WebReplEngine();
-	let last = engine.execute(inputs[0]);
-	for (const input of inputs.slice(1)) last = engine.execute(input);
-	return last;
+	return consoleSession(...inputs.slice(0, -1)).run(inputs[inputs.length - 1]);
 }
 
 describe('un « non » sans parenthèses porte sur toute la comparaison', () => {
@@ -31,7 +32,7 @@ describe('un « non » sans parenthèses porte sur toute la comparaison', () => 
 	});
 
 	it('une variable « non » reste lue comme avant', () => {
-		expect(run('non := 2', 'non > 1').output).toContain('variables: n, o');
+		expect(run('non > 1').output).toContain('variables: n, o');
 	});
 
 	it('la factorielle reste une factorielle', () => {
@@ -67,8 +68,8 @@ describe('des variables booléennes', () => {
 		['b && !c', 'true'],
 		['!(b) && c', 'false'],
 		['b && c || b', 'true']
-	])('b := 2 > 1, c := 1 > 2 : %s = %s', (input, output) => {
-		expect(run('b := 2 > 1', 'c := 1 > 2', input).output).toBe(output);
+	])('b = 2 > 1, c = 1 > 2 : %s = %s', (input, output) => {
+		expect(run('b = 2 > 1', 'c = 1 > 2', input).output).toBe(output);
 	});
 });
 
@@ -85,14 +86,24 @@ describe('les « non » collés ou doublés', () => {
 });
 
 describe('une définition booléenne', () => {
-	it('.def f(x) = x == 2 : sans avertissement anglais', () => {
-		const output = run('.def f(x) = x == 2').output;
+	it('f(x) = x == 2 : sans avertissement anglais', () => {
+		const output = run('f(x) = x == 2').output;
 
 		expect(output).not.toMatch(/Could not|Warning|Cannot/);
 	});
 
+	// La mémoire des objets la range en erreur (comme l'Atelier) ; donnée par un contexte,
+	// le registre l'évalue (avant C9b : rangée dans le sac par `.def`)
 	it('elle s’évalue', () => {
-		expect(run('.def f(x) = x == 2', 'f(2)').output).toBe('true');
+		const expression = parse('x == 2').ast;
+		if (expression === undefined) throw new Error('x == 2 ne se lit pas');
+		const f = { expression, parameters: ['x'] };
+		const context = {
+			...NO_CONTEXT,
+			functions: { f },
+			names: new Map([['f', 'function' as const]])
+		};
+		expect(new WebReplEngine().execute('f(2)', context).output).toBe('true');
 	});
 });
 

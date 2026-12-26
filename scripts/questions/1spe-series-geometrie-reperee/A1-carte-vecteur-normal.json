@@ -1,0 +1,34 @@
+{
+	"id": "53fbdece-5b28-419f-99d8-40d2765b42e0",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur normal et équation de droite",
+		"point": "1SPE-327"
+	},
+	"title": "Carte : vecteur normal à une droite",
+	"description": "Carte : vecteur normal (non nul, orthogonal à un vecteur directeur) ; n(a ; b) normal à ax + by + c = 0, et réciproquement.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vecteur normal à une droite : définition ? Lien avec une équation cartésienne ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur normal** à une droite $d$ est un vecteur **non nul** orthogonal à un vecteur directeur de $d$.",
+					"Dans un repère orthonormé, la droite d'équation $ax+by+c=0$ admet pour vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\end{pmatrix}$ (et pour vecteur directeur $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$).",
+					"Réciproquement, une droite de vecteur normal $\\vec{n}\\begin{pmatrix}a\\\\b\\end{pmatrix}$ a une équation de la forme $ax+by+c=0$.",
+					"Tout vecteur non nul colinéaire à un vecteur normal est encore normal à $d$."
+				]
+			},
+			"hint": "Orthogonal à la direction de la droite."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	}
+}

@@ -13,6 +13,7 @@
 
 import { z } from 'zod';
 import type { QuestionInstance } from '#lib/questions/types.ts';
+import { isAnsweredAsChoice } from '#lib/questions/choice-from-errors.ts';
 import { templateMarkdown, type TemplateMarkdown } from '#lib/ubumark/types/template.ts';
 
 // Types
@@ -78,15 +79,21 @@ const chapterCardSchema = z.object({
 
 // Functions
 
-/** Adresse des questions dues de la séance. */
-export function dueUrl(source: ReviewSource): string {
+/**
+ * Adresse des questions dues de la séance. `asChoice` : séance en QCM
+ * (chantier `revision-qcm`), le serveur tire les questions en QCM quand elles
+ * le peuvent.
+ */
+export function dueUrl(source: ReviewSource, asChoice = false): string {
 	if (source.kind === 'chapter') {
-		return `/api/srs/chapters/${encodeURIComponent(source.chapterId)}/due`;
+		const base = `/api/srs/chapters/${encodeURIComponent(source.chapterId)}/due`;
+		return asChoice ? `${base}?mode=qcm` : base;
 	}
 	const params = new URLSearchParams({ deck_id: source.deckId });
 	if (source.states) params.set('states', source.states);
 	// Seul `'true'` active la révision forcée côté serveur
 	if (source.all) params.set('all', 'true');
+	if (asChoice) params.set('mode', 'qcm');
 	return `/api/srs/review/due?${params.toString()}`;
 }
 
@@ -101,15 +108,18 @@ export function submitRequest(
 	withHelp = false
 ): { url: string; body: Record<string, unknown> } {
 	const help = withHelp ? { withHelp: true } : {};
+	// Question posée en QCM (chantier `revision-qcm`) : le serveur ramène « Réussi » à « Difficile »
+	const choice =
+		card.kind === 'template' && isAnsweredAsChoice(card.instance) ? { answeredAsChoice: true } : {};
 	if (source.kind === 'chapter') {
 		return {
 			url: `/api/srs/chapters/${encodeURIComponent(source.chapterId)}/submit`,
-			body: { templateId: card.key, grade, timeSpent, ...help }
+			body: { templateId: card.key, grade, timeSpent, ...help, ...choice }
 		};
 	}
 	return {
 		url: '/api/srs/review/submit',
-		body: { cardId: card.key, deckId: source.deckId, grade, timeSpent, ...help }
+		body: { cardId: card.key, deckId: source.deckId, grade, timeSpent, ...help, ...choice }
 	};
 }
 

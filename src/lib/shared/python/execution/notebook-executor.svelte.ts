@@ -78,14 +78,6 @@ export class NotebookExecutor extends BasePythonExecutor {
 	}
 
 	/**
-	 * Whether this executor uses persistent context.
-	 * Notebook mode persists state across cell executions.
-	 */
-	isPersistentContext(): boolean {
-		return true;
-	}
-
-	/**
 	 * Hook called when execution completes successfully.
 	 * Notebook can use this to track cell execution completion.
 	 *

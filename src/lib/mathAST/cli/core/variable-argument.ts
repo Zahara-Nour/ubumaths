@@ -201,6 +201,10 @@ export function splitVariableArgument(input: string): {
 		else if (char === ')' || char === ']' || char === '}') depth--;
 		else if (char === ';' && depth === 0) lastSeparator = index;
 	}
+	// Un intervalle à la française (`[0 ; +∞[`, `]0 ; 1]`) laisse les crochets
+	// déséquilibrés : le dernier point-virgule de la saisie, s'il précède un nom
+	// (`… dans [0 ; +∞[ ; x`, ligne du bouton « Variations », PR C10b-3)
+	if (depth !== 0) lastSeparator = trimmed.lastIndexOf(';');
 	if (lastSeparator === -1) return { expression: trimmed, variable: null };
 
 	const expression = trimmed.slice(0, lastSeparator).trim();
@@ -493,7 +497,16 @@ function gluedFunction(
 
 /** Les commandes dont l'argument se lit avec des mots-clés. */
 export type KeywordCommand =
-	'diff' | 'integrate' | 'solve' | 'eval' | 'equiv' | 'taylor' | 'variations' | 'domain';
+	| 'diff'
+	| 'integrate'
+	| 'solve'
+	| 'eval'
+	| 'equiv'
+	| 'taylor'
+	| 'variations'
+	| 'domain'
+	| 'tangent'
+	| 'asymptotes';
 
 /** Un mot-clé, écrit sans accent (`à` se lit `a`). */
 type Keyword = 'pour' | 'de' | 'en' | 'ordre' | 'dans' | 'et';
@@ -507,7 +520,9 @@ const COMMAND_KEYWORDS: Readonly<Record<KeywordCommand, readonly Keyword[]>> = {
 	equiv: ['et'],
 	taylor: ['ordre', 'en', 'pour'],
 	variations: ['pour', 'dans'],
-	domain: ['pour']
+	domain: ['pour'],
+	tangent: ['en', 'pour'],
+	asymptotes: ['pour', 'dans']
 };
 
 /** Le nom français d'une commande, pour les exemples des messages. */
@@ -519,7 +534,9 @@ const COMMAND_LABELS: Readonly<Record<KeywordCommand, string>> = {
 	equiv: '.équivalent',
 	taylor: '.taylor',
 	variations: '.variations',
-	domain: '.domaine'
+	domain: '.domaine',
+	tangent: '.tangente',
+	asymptotes: '.asymptotes'
 };
 
 /** `x=3`, `x = 3`, `x_1=2` : une affectation de `.évaluer`. */
@@ -541,13 +558,8 @@ const TRAILING_ASSIGNMENT =
 /** L'ordre de `.taylor` : un entier. */
 const ORDER = /^\d+$/;
 
-/** Le point de `.taylor` : un nombre, virgule ou point décimal, ou une fraction `p/q`. */
-const CENTER = /^[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:\/\d+)?$/;
-
-/** La virgule décimale (#880) d'une valeur ou d'une borne : `1,5` → `1.5`. */
-function decimalPoint(text: string): string {
-	return text.replace(/(\d),(\d)/g, '$1.$2');
-}
+/** Le point de `.taylor` : un nombre au point décimal (langue interne, ADR 0046), ou `p/q`. */
+const CENTER = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/\d+)?$/;
 
 /** L'argument d'une commande à mots-clés, lu. */
 export interface CommandArguments {
@@ -558,8 +570,14 @@ export interface CommandArguments {
 	readonly bounds: { readonly lower: string; readonly upper: string } | null;
 	/** `ordre N` (`.taylor`) */
 	readonly order: number | null;
-	/** `en A` (`.taylor`), 0 par défaut */
+	/** `en A` (`.taylor`, `.tangente`) ; `.taylor` : 0 par défaut */
 	readonly center: number | null;
+	/**
+	 * `en A` tel que tapé (`1/3`, `-1`, `0.5`, `\pi/4`, `sqrt(2)`) : `.tangente`
+	 * en garde la valeur EXACTE, que `center` (un flottant) perd pour 1/3 ; un
+	 * point qui n'est pas un nombre (V207) n'a que lui, `center` est `null`.
+	 */
+	readonly centerText?: string;
 	/**
 	 * `en x=3` / `pour x=3` (`.évaluer`) ; plusieurs lettres séparées par
 	 * « ; », `en a=1,5 ; b=2` (E6), dans l'ordre tapé. Vide : aucune.
@@ -689,7 +707,7 @@ export function readCommandArguments(
 					message: `Une borne s'écrit d'un seul bloc, sans espace (« 1/2 », « \\pi », « a ») : « ${trimmed.slice(words[index + 3].start, words[next].end)} » ?`
 				};
 			}
-			result.bounds = { lower: decimalPoint(lower), upper: decimalPoint(upper) };
+			result.bounds = { lower, upper };
 			index = next;
 			continue;
 		}
@@ -756,7 +774,7 @@ function applyKeyword(
 			if (assignments.some((known) => known.name === assignment[1])) {
 				return `La valeur de ${assignment[1]} est donnée deux fois.`;
 			}
-			assignments.push({ name: assignment[1], value: decimalPoint(assignment[2].trim()) });
+			assignments.push({ name: assignment[1], value: assignment[2].trim() });
 		}
 		result.assignments = assignments;
 		return null;
@@ -775,15 +793,25 @@ function applyKeyword(
 			result.order = parseInt(value, 10);
 			return null;
 		case 'en': {
+			// `.tangente` : un point EXACT, nombre ou expression sans variable
+			// (`\pi/4`, `2\pi/3`, `e`, `sqrt(2)`, `ln(2)`), lu par la commande —
+			// V207, validé par David le 2026-12-04. `center` reste `null` hors
+			// nombre : `.taylor` seul s'en sert, et le veut décimal
+			if (command === 'tangent' && !CENTER.test(value)) {
+				if (value === '') return 'Écris le point après « en ».';
+				result.centerText = value;
+				return null;
+			}
 			if (/\\pi|π/.test(value)) {
 				return 'Le point doit être un nombre décimal ou une fraction (en 1, en 1/2) : π n’est pas pris en charge.';
 			}
 			if (!CENTER.test(value)) {
 				return `Le point doit être un nombre décimal ou une fraction (en 1, en 1/2), pas « ${value} ».`;
 			}
-			const [numerator, denominator] = value.replace(',', '.').split('/');
+			const [numerator, denominator] = value.split('/');
 			result.center =
 				parseFloat(numerator) / (denominator === undefined ? 1 : parseFloat(denominator));
+			result.centerText = value;
 			return null;
 		}
 		case 'dans': {
@@ -791,10 +819,10 @@ function applyKeyword(
 			// restait dans l'intervalle (revue du lot 2 de l'intervalle)
 			const swallowed = /^(.*\S)\s+pour\s+(\S+)$/s.exec(value);
 			if (swallowed !== null) {
-				result.interval = decimalPoint(swallowed[1]);
+				result.interval = swallowed[1];
 				return applyKeyword(command, 'pour', swallowed[2], result);
 			}
-			result.interval = decimalPoint(value);
+			result.interval = value;
 			return null;
 		}
 		case 'et':
@@ -850,7 +878,10 @@ function readLegacy(
 		case 'eval': {
 			const { expression, variable } = splitVariableArgument(withTail);
 			const trailing = TRAILING_ASSIGNMENT.exec(expression);
-			if (variable === null && trailing !== null) {
+			// `en x=2` sans expression (`en x=2 ; y=1` compris, V251) : la commande
+			// reprend la dernière et lit les valeurs avec elle (V249)
+			const keywordOnly = /^(?:en|pour)\s/i.test(withTail.trim());
+			if (variable === null && trailing !== null && !keywordOnly) {
 				return {
 					ok: false,
 					message: `Pour remplacer ${trailing[2]} par ${trailing[3]}, écris : ${label} ${trailing[1].replace(/\s*;$/, '')} en ${trailing[2]}=${trailing[3]}`
@@ -872,11 +903,37 @@ function readLegacy(
  * relit. L'atelier s'en sert après avoir remplacé ses noms par leurs
  * expressions, partie par partie (`a` est aussi le mot-clé `à`).
  */
+/**
+ * Les parties d'un argument à mots-clés qui sont des EXPRESSIONS — l'expression,
+ * les bornes, les valeurs après `en`, l'intervalle, la seconde expression —
+ * passées une à une par `change` ; jamais la variable ni la lettre nommée.
+ */
+export function mapCommandArguments(
+	args: CommandArguments,
+	change: (part: string) => string
+): CommandArguments {
+	return {
+		...args,
+		expression: change(args.expression),
+		bounds:
+			args.bounds === null
+				? null
+				: { lower: change(args.bounds.lower), upper: change(args.bounds.upper) },
+		assignments: args.assignments.map((assignment) => ({
+			...assignment,
+			value: change(assignment.value)
+		})),
+		interval: args.interval === null ? null : change(args.interval),
+		other: args.other === null ? null : change(args.other)
+	};
+}
+
 export function writeCommandArguments(args: CommandArguments): string {
 	const parts = [args.expression];
 	if (args.bounds !== null) parts.push(`de ${args.bounds.lower} à ${args.bounds.upper}`);
 	if (args.order !== null) parts.push(`ordre ${args.order}`);
-	if (args.center !== null) parts.push(`en ${args.center}`);
+	const center = args.centerText ?? (args.center === null ? null : String(args.center));
+	if (center !== null) parts.push(`en ${center}`);
 	if (args.assignments.length > 0) {
 		parts.push(`en ${args.assignments.map(({ name, value }) => `${name}=${value}`).join(' ; ')}`);
 	}

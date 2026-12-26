@@ -1,0 +1,95 @@
+{
+	"id": "b7c8fddc-876c-49ff-bc70-9140260f065f",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-202"
+	},
+	"title": "Méthode : trouver un décile (étapes)",
+	"description": "Ranger les étapes : D₁ d'une série (ranger, n/10, entier au-dessus, lire) ; D₉ sur les fréquences cumulées (polygone, 0,9, abscisse)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut le premier décile $D_1$ d'une série de $n=45$ valeurs. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Ranger les valeurs dans l'ordre croissant.\n- Calculer $\\dfrac{n}{10}=4{,}5$.\n- Prendre l'entier égal ou juste au-dessus : le rang $5$.\n- Lire la valeur de rang $5$ : c'est $D_1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On range, on calcule $\\dfrac{45}{10}=4{,}5$, on prend le rang $5$ : $D_1$ est la $5^{\\text{e}}$ valeur."
+				]
+			},
+			"hint": "Pour un décile, on travaille toujours sur des valeurs **rangées**."
+		},
+		{
+			"statement": "Les salaires d'une entreprise sont donnés par classes. On veut le neuvième décile $D_9$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer les fréquences cumulées croissantes.\n- Tracer le polygone des fréquences cumulées croissantes.\n- Repérer la fréquence cumulée $0{,}9$ sur l'axe des ordonnées.\n- Lire l'abscisse du point du polygone d'ordonnée $0{,}9$ : c'est $D_9$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Fréquences cumulées, polygone, puis lecture de l'abscisse en face de $0{,}9$."]
+			},
+			"hint": "$D_9$ : $90\\,\\%$ des salaires lui sont inférieurs ou égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

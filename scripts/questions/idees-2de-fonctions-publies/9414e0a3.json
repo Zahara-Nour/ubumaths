@@ -1,0 +1,944 @@
+{
+	"id": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+	"title": "Lire les coefficients d'une fonction affine sur son expression",
+	"description": "Coefficient directeur et ordonnée à l'origine lus sur b + ax, ax, b, x/c + b, c(ax + b) à développer, ax + b + cx à réduire (pièges : a et b inversés, signe oublié, lecture sans développer, c pour 1/c)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Écris d'abord $f(x)$ sous la forme $ax+b$ : $a$ est le nombre qui multiplie $x$, $b$ le terme sans $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "{{b}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						},
+						{
+							"label": "Signe de a oublié (b − ax)",
+							"answer": "{{eval:abs(a)}}",
+							"message": "Le signe placé devant $x$ fait partie du coefficient directeur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "{{a}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						},
+						{
+							"label": "Signe de b oublié",
+							"answer": "{{eval:abs(b)}}",
+							"message": "Le signe placé devant le terme sans $x$ fait partie de l'ordonnée à l'origine."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{b}}{{a;+}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["abs(a)!=abs(b)"],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"L'ordre des termes ne change rien : $f(x)={{b}}{{a;+}}x={{a}}x{{b;+}}$, donc $a=\\textcolor{{{color:primary.0}}}{{{a}}}$ et $b=\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris d'abord $f(x)$ sous la forme $ax+b$ : $a$ est le nombre qui multiplie $x$, $b$ le terme sans $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "0",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "{{a}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{a}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"$f(x)={{a}}x={{a}}x+0$ : $a=\\textcolor{{{color:primary.0}}}{{{a}}}$ et $b=\\textcolor{{{color:primary.0}}}{0}$ (la fonction est linéaire)."
+				]
+			}
+		},
+		{
+			"hint": "Écris $f(x)$ sous la forme $ax+b$ : combien de fois $x$ y a-t-il dans l'expression ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "{{b}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "0",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{b}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"$f(x)={{b}}=0x{{b;+}}$ : $a=\\textcolor{{{color:primary.0}}}{0}$ et $b=\\textcolor{{{color:primary.0}}}{{{b}}}$ (la fonction est constante)."
+				]
+			}
+		},
+		{
+			"hint": "Diviser $x$ par un nombre, c'est le multiplier par l'inverse de ce nombre.",
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "\\frac{1}{ {{c}} }",
+					"expectedErrors": [
+						{
+							"label": "c pour 1/c",
+							"answer": "{{c}}",
+							"message": "Diviser $x$ par un nombre, c'est le multiplier par l'inverse de ce nombre."
+						},
+						{
+							"label": "a et b inversés",
+							"answer": "{{b}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "\\frac{1}{ {{c}} }",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)=\\dfrac{x}{ {{c}} }{{b;+}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["b!=c"],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"Diviser par ${{c}}$, c'est multiplier par $\\dfrac{1}{ {{c}} }$ : $f(x)=\\dfrac{1}{ {{c}} }x{{b;+}}$, donc $a=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{ {{c}} }}$ et $b=\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris d'abord $f(x)$ sous la forme $ax+b$ : $a$ est le nombre qui multiplie $x$, $b$ le terme sans $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*a}}",
+					"expectedErrors": [
+						{
+							"label": "Lu sans développer",
+							"answer": "{{a}}",
+							"message": "Développe d'abord l'expression : le nombre devant la parenthèse multiplie chacun de ses termes."
+						},
+						{
+							"label": "a et b inversés",
+							"answer": "{{eval:c*b}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*b}}",
+					"expectedErrors": [
+						{
+							"label": "Lu sans développer",
+							"answer": "{{b}}",
+							"message": "Développe d'abord l'expression : le nombre devant la parenthèse multiplie chacun de ses termes."
+						},
+						{
+							"label": "a et b inversés",
+							"answer": "{{eval:c*a}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{c}}({{a}}x{{b;+}})$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a!=c*b", "b!=c*a", "a!=b"],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"On développe : $f(x)={{c}}\\times{{eval:a;()}}x{{c;+}}\\times{{eval:b;()}}={{eval:c*a}}x{{eval:c*b;+}}$.",
+					"Donc $a=\\textcolor{{{color:primary.0}}}{{{eval:c*a}}}$ et $b=\\textcolor{{{color:primary.0}}}{{{eval:c*b}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris d'abord $f(x)$ sous la forme $ax+b$ : $a$ est le nombre qui multiplie $x$, $b$ le terme sans $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+c}}",
+					"expectedErrors": [
+						{
+							"label": "Terme cx oublié",
+							"answer": "{{a}}",
+							"message": "Réduis d'abord l'expression : elle contient deux termes en $x$."
+						},
+						{
+							"label": "a et b inversés",
+							"answer": "{{b}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a et b inversés",
+							"answer": "{{eval:a+c}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{a}}x{{b;+}}{{c;+}}x$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a+c!=0", "abs(a+c)!=1", "a!=b", "b!=a+c"],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"On réduit : $f(x)={{a}}x{{c;+}}x{{b;+}}={{eval:a+c}}x{{b;+}}$.",
+					"Donc $a=\\textcolor{{{color:primary.0}}}{{{eval:a+c}}}$ et $b=\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			}
+		},
+		{
+			"statement": "On considère la fonction affine $f$ définie par $f(x)={{a}}x{{b;+}}{{c;+}}$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b+c != 0", "a != b+c", "a != b", "a != c", "abs(b) != abs(c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+c}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$.",
+							"label": "a et b inversés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Réduis d'abord l'expression : elle contient deux termes sans $x$.",
+							"label": "Terme c oublié"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "Réduis d'abord l'expression : elle contient deux termes sans $x$.",
+							"label": "Terme b oublié"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$.",
+							"label": "a et b inversés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"On réduit les termes sans $x$ : $f(x)={{a}}x{{b;+}}{{c;+}}={{a}}x{{eval:b+c;+}}$.",
+					"Donc $a=\\textcolor{{{color:primary.0}}}{{{a}}}$ et $b=\\textcolor{{{color:primary.0}}}{{{eval:b+c}}}$."
+				]
+			},
+			"hint": "Réduis d'abord l'expression : regroupe les termes sans $x$."
+		},
+		{
+			"statement": "On considère la fonction affine $f$ définie par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{c}} }$.\n\nSon coefficient directeur est $a=?$ et son ordonnée à l'origine est $b=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "a*c != b", "b*c != a", "gcd(abs(a), c) < c", "gcd(abs(b), c) < c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/c}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Le dénominateur divise tous les termes du numérateur : divise aussi le coefficient de $x$.",
+							"label": "a non divisé par c"
+						},
+						{
+							"answer": "{{eval:b/c}}",
+							"message": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$.",
+							"label": "a et b inversés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b/c}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Le dénominateur divise tous les termes du numérateur : divise aussi le terme sans $x$.",
+							"label": "b non divisé par c"
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$.",
+							"label": "a et b inversés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une fonction affine s'écrit $f(x)=ax+b$ : le **coefficient directeur** $a$ est le nombre qui multiplie $x$, l'**ordonnée à l'origine** $b$ est le terme sans $x$.",
+					"Diviser une somme par ${{c}}$, c'est diviser chacun de ses termes par ${{c}}$ : $f(x)=\\dfrac{ {{a}} }{ {{c}} }x{{if:b<0|-|+}}\\dfrac{ {{eval:abs(b)}} }{ {{c}} }={{eval:a/c}}x{{eval:b/c;+}}$.",
+					"Donc $a=\\textcolor{{{color:primary.0}}}{{{eval:a/c}}}$ et $b=\\textcolor{{{color:primary.0}}}{{{eval:b/c}}}$."
+				]
+			},
+			"hint": "Diviser une somme par un nombre, c'est diviser chacun de ses termes par ce nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-3", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"description": "v0 : f(x) = 5 − 3x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"description": "v0 : les deux faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"description": "v0 : a et b inversés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe placé devant $x$ fait partie du coefficient directeur."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"description": "v0 : signe de a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"description": "v0 : a et b inversés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4", "-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-7"
+			},
+			"description": "v0 : f(x) = −7 + 4x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe placé devant le terme sans $x$ fait partie de l'ordonnée à l'origine."
+			},
+			"variables": {
+				"a": "4",
+				"b": "-7"
+			},
+			"description": "v0 : signe de b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-6", "0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-6"
+			},
+			"description": "v1 : f(x) = −6x",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"a": "-6"
+			},
+			"description": "v1 : inversés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"a": "-6"
+			},
+			"description": "v1 : inversés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "8"
+			},
+			"description": "v2 : f(x) = 8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"b": "8"
+			},
+			"description": "v2 : inversés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"b": "8"
+			},
+			"description": "v2 : inversés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{1}{4}", "-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "-3",
+				"c": "4"
+			},
+			"description": "v3 : f(x) = x/4 − 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}25", "-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "-3",
+				"c": "4"
+			},
+			"description": "v3 : 0,25 accepté",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser $x$ par un nombre, c'est le multiplier par l'inverse de ce nombre."
+			},
+			"variables": {
+				"b": "-3",
+				"c": "4"
+			},
+			"description": "v3 : c pour 1/c",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"b": "-3",
+				"c": "4"
+			},
+			"description": "v3 : inversés",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"b": "-3",
+				"c": "4"
+			},
+			"description": "v3 : inversés",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-6", "10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2"
+			},
+			"description": "v4 : f(x) = −2(3x − 5)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe d'abord l'expression : le nombre devant la parenthèse multiplie chacun de ses termes."
+			},
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2"
+			},
+			"description": "v4 : sans développer",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["10", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2"
+			},
+			"description": "v4 : inversés",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-6", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe d'abord l'expression : le nombre devant la parenthèse multiplie chacun de ses termes."
+			},
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2"
+			},
+			"description": "v4 : sans développer",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"c": "-2"
+			},
+			"description": "v4 : inversés",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9", "-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-3",
+				"c": "5"
+			},
+			"description": "v5 : f(x) = 4x − 3 + 5x",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Réduis d'abord l'expression : elle contient deux termes en $x$."
+			},
+			"variables": {
+				"a": "4",
+				"b": "-3",
+				"c": "5"
+			},
+			"description": "v5 : cx oublié",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"variables": {
+				"a": "4",
+				"b": "-3",
+				"c": "5"
+			},
+			"description": "v5 : inversés",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"variables": {
+				"a": "4",
+				"b": "-3",
+				"c": "5"
+			},
+			"description": "v5 : inversés",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-4", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-7",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "v5 : f(x) = −7x + 2 + 3x",
+			"variationIndex": 5
+		},
+		{
+			"description": "f(x) = −4x + 5 − 2 : a = −4, b = 3",
+			"variationIndex": 6,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4", "3"]
+		},
+		{
+			"description": "Erreur : terme −2 oublié (b = 5)",
+			"variationIndex": 6,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Réduis d'abord l'expression : elle contient deux termes sans $x$."
+			},
+			"answers": ["-4", "5"]
+		},
+		{
+			"description": "Erreur : b = −2 (dernier terme)",
+			"variationIndex": 6,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Réduis d'abord l'expression : elle contient deux termes sans $x$."
+			},
+			"answers": ["-4", "-2"]
+		},
+		{
+			"description": "Erreur : a et b inversés (a = 3)",
+			"variationIndex": 6,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"answers": ["3", "3"]
+		},
+		{
+			"description": "Erreur : b = a",
+			"variationIndex": 6,
+			"variables": {
+				"a": "-4",
+				"b": "5",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient directeur : l'ordonnée à l'origine est le terme sans $x$."
+			},
+			"answers": ["-4", "-4"]
+		},
+		{
+			"description": "f(x) = 7x − 3 − 6 : a = 7, b = −9",
+			"variationIndex": 6,
+			"variables": {
+				"a": "7",
+				"b": "-3",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["7", "-9"]
+		},
+		{
+			"description": "(6x − 3)/4 : a = 3/2, b = −3/4",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{2}", "-\\frac{3}{4}"]
+		},
+		{
+			"description": "En décimaux : 1,5 et −0,75",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1{,}5", "-0{,}75"]
+		},
+		{
+			"description": "Fraction non simplifiée 6/4 : perfectible",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{6}{4}", "-\\frac{3}{4}"]
+		},
+		{
+			"description": "Erreur : a non divisé (6)",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur divise tous les termes du numérateur : divise aussi le coefficient de $x$."
+			},
+			"answers": ["6", "-\\frac{3}{4}"]
+		},
+		{
+			"description": "Erreur : b non divisé (−3)",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur divise tous les termes du numérateur : divise aussi le terme sans $x$."
+			},
+			"answers": ["\\frac{3}{2}", "-3"]
+		},
+		{
+			"description": "Erreur : a et b inversés",
+			"variationIndex": 7,
+			"variables": {
+				"c": "4",
+				"a": "6",
+				"b": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée à l'origine : le coefficient directeur est le nombre qui multiplie $x$."
+			},
+			"answers": ["-\\frac{3}{4}", "\\frac{3}{2}"]
+		}
+	]
+}

@@ -1,0 +1,250 @@
+{
+	"migration": "supabase/migrations/20261212202939_questions_1spe_series_second_degre_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d5d54cf5-fd61-4d2b-be7a-04dc96a9f21c",
+			"title": "Cours : les trois formes d'une fonction du second degré",
+			"fichier": "A1-cours-les-trois-formes-d-un-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-246"]
+		},
+		{
+			"id": "8b6ea8d6-e484-4c3b-a130-fb6b74ce2aef",
+			"title": "Carte : les trois formes d'une fonction du second degré",
+			"fichier": "A2-carte-trois-formes-d-un-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-254"]
+		},
+		{
+			"id": "b280b04b-a216-4ee7-b757-02db1592698d",
+			"title": "Méthode : quelle forme d'un trinôme utiliser ?",
+			"fichier": "B1-methode-quelle-forme-utiliser.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-254"]
+		},
+		{
+			"id": "4bbc0109-23e0-4c43-995e-67d8ab0b8b06",
+			"title": "Méthode : forme canonique par complétion du carré, étapes",
+			"fichier": "B2-methode-forme-canonique-par-completion-du-carre.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-246"]
+		},
+		{
+			"id": "52633514-0387-4a39-8545-d3e3cda25d00",
+			"title": "Cours : racines et forme factorisée",
+			"fichier": "C1-cours-racines-et-forme-factorisee.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": null,
+			"points": ["1SPE-244"]
+		},
+		{
+			"id": "3a30c7e2-210f-4393-8496-ad033b52dafc",
+			"title": "Cours : somme et produit des racines",
+			"fichier": "C2-cours-somme-et-produit-des-racines.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "somme et produit des racines",
+			"points": ["1SPE-245"]
+		},
+		{
+			"id": "8cd7d55d-1762-4e02-a436-7f86f2b225fe",
+			"title": "Carte : racines, forme factorisée, somme et produit",
+			"fichier": "C3-carte-racines-factorisation-somme-produit.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": null,
+			"points": ["1SPE-244"]
+		},
+		{
+			"id": "34833ca9-0206-4a51-9bad-e0c13ae161c3",
+			"title": "Méthode : quelle stratégie pour factoriser un trinôme ?",
+			"fichier": "D1-methode-quelle-strategie-pour-factoriser.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": null,
+			"points": ["1SPE-253"]
+		},
+		{
+			"id": "a408fd96-d376-47bd-ae76-9adf26b0e343",
+			"title": "Méthode : trouver l'autre racine par le produit, étapes",
+			"fichier": "D2-methode-autre-racine-par-le-produit.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "somme et produit des racines",
+			"points": ["1SPE-383"]
+		},
+		{
+			"id": "e1fece38-37ff-4bc2-aed8-cd6b824e52c2",
+			"title": "Cours : sommet et axe de symétrie de la parabole",
+			"fichier": "E1-cours-sommet-et-axe-de-la-parabole.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1SPE-247"]
+		},
+		{
+			"id": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+			"title": "Vrai ou faux : orientation de la parabole et extremum",
+			"fichier": "E2-vrai-faux-orientation-et-extremum.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1SPE-247"]
+		},
+		{
+			"id": "c6480426-1570-4216-b236-6589a55f438f",
+			"title": "Carte : parabole, sommet, axe, orientation",
+			"fichier": "E3-carte-parabole-sommet-axe-orientation.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1SPE-384"]
+		},
+		{
+			"id": "1f18a1b9-76db-416b-887b-b2d2e9ce3ddd",
+			"title": "Cours : discriminant et solutions de l'équation",
+			"fichier": "F1-cours-discriminant-et-solutions.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-386"]
+		},
+		{
+			"id": "043bcf7b-b2a0-458c-a32a-ce19bbf61ba0",
+			"title": "Vrai ou faux : signe du discriminant et solutions",
+			"fichier": "F2-vrai-faux-discriminant.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-248"]
+		},
+		{
+			"id": "d8643f66-3c91-4db6-af32-781d2697a55e",
+			"title": "Carte : discriminant et les trois cas",
+			"fichier": "F3-carte-discriminant-les-trois-cas.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-248"]
+		},
+		{
+			"id": "a08d33ab-0444-446f-936a-dff2cbf0d235",
+			"title": "Méthode : résoudre sans discriminant ou avec ?",
+			"fichier": "G1-methode-resoudre-sans-discriminant-ou-avec.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-386"]
+		},
+		{
+			"id": "d91a0f77-64e0-4d8d-b528-51b1044f9e7f",
+			"title": "Méthode : se ramener à un membre nul, étapes",
+			"fichier": "G2-methode-se-ramener-a-un-membre-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-386"]
+		},
+		{
+			"id": "bcb8a4ce-b510-4fdb-abec-3051648c21f0",
+			"title": "Méthode : résoudre avec le discriminant, étapes",
+			"fichier": "G3-methode-resoudre-avec-le-discriminant.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-386"]
+		},
+		{
+			"id": "40851736-3cd6-43e3-8c50-88a16d4cba33",
+			"title": "Méthode : contraposée de « si Δ < 0, pas de solution »",
+			"fichier": "G4-methode-contraposee-et-discriminant.json",
+			"branche": "Logique",
+			"notion": "Raisonnements",
+			"sousNotion": "par contraposée",
+			"points": ["1SPE-205"]
+		},
+		{
+			"id": "38085177-4a1f-486b-b3b8-bb5d9b933ccf",
+			"title": "Cours : signe d'une fonction du second degré",
+			"fichier": "H1-cours-signe-d-un-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1SPE-249"]
+		},
+		{
+			"id": "4925f0a6-e569-49d4-a7c5-9c6f93ecd7e3",
+			"title": "Carte : signe d'une fonction du second degré",
+			"fichier": "H2-carte-signe-d-un-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1SPE-249"]
+		},
+		{
+			"id": "4392675d-df1e-4529-b6a8-2009997bf357",
+			"title": "Méthode : résoudre une inéquation du second degré, étapes",
+			"fichier": "I1-methode-resoudre-une-inequation-du-second-degre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : second degré",
+			"sousNotion": null,
+			"points": ["1SPE-250"]
+		},
+		{
+			"id": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+			"title": "Méthode : solutions entre les racines ou à l'extérieur ?",
+			"fichier": "I2-methode-entre-les-racines-ou-a-l-exterieur.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : second degré",
+			"sousNotion": null,
+			"points": ["1SPE-250"]
+		},
+		{
+			"id": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+			"title": "Problème : aire maximale d'un enclos",
+			"fichier": "J1-probleme-aire-maximale-d-un-enclos.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-254"]
+		},
+		{
+			"id": "32a83509-5f36-4f61-a4f3-38b31e2d241d",
+			"title": "Problème : quand le bénéfice est-il positif ?",
+			"fichier": "J2-probleme-quand-le-benefice-est-il-positif.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : second degré",
+			"sousNotion": null,
+			"points": ["1SPE-250"]
+		},
+		{
+			"id": "5ca0aac5-b087-4988-8ec0-90eddb7f5802",
+			"title": "Problème : hauteur d'une balle lancée",
+			"fichier": "J3-probleme-hauteur-d-une-balle.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "formes",
+			"points": ["1SPE-254"]
+		},
+		{
+			"id": "345fb23d-5efb-4d83-8542-456017985f50",
+			"title": "Problème : quelle longueur pour une aire donnée ?",
+			"fichier": "J4-probleme-longueur-pour-une-aire-donnee.json",
+			"branche": "Algèbre",
+			"notion": "Équations : second degré",
+			"sousNotion": "discriminant",
+			"points": ["1SPE-386"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

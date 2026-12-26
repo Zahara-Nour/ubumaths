@@ -1,0 +1,166 @@
+{
+	"id": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Problème : une sélection par le premier quartile",
+	"description": "Boîte à moustaches des temps de N nageurs : au moins combien ont un temps inférieur ou égal à Q1 ? (N = 40 → 10, N = 30 → 8 ; erreurs : 75 %, la moitié, arrondi au-dessous, valeur de Q1)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un club de natation a chronométré ses $40$ nageurs sur $1$ km. La boîte à moustaches résume leurs temps, en minutes.\n\n```boite-a-moustaches\naxe: 10 à 40, de 2 en 2\ntitre: Temps pour 1 km (min)\nNageurs = 16 ; 22 ; 25 ; 29 ; 36\n```\n\nLe club sélectionne les nageurs dont le temps est inférieur ou égal au premier quartile.\n\nAu moins combien de nageurs sont sélectionnés ?\n\n$?$ nageurs",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "30",
+							"message": "C'est au moins 75 % des nageurs qui ont un temps inférieur ou égal à $Q_3$, pas à $Q_1$.",
+							"label": "75 % de l'effectif"
+						},
+						{
+							"answer": "20",
+							"message": "La moitié des nageurs, c'est pour la médiane : ici, on s'arrête au premier quartile.",
+							"label": "La moitié"
+						},
+						{
+							"answer": "22",
+							"message": "Tu as donné le temps $Q_1$, en minutes : on demande un nombre de nageurs.",
+							"label": "Valeur de Q1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la boîte, $Q_1=22$ min.",
+					"Au moins 25 % des nageurs ont un temps inférieur ou égal à $Q_1$ : $\\dfrac{40}{4}=10$.",
+					"Au moins $\\textcolor{{{color:primary.0}}}{10}$ nageurs sont sélectionnés."
+				]
+			},
+			"hint": "$Q_1$ : au moins 25 % des valeurs lui sont inférieures ou égales. Calcule 25 % de l'effectif ; un nombre de nageurs est entier."
+		},
+		{
+			"statement": "Un club de natation a chronométré ses $30$ nageurs sur $1$ km. La boîte à moustaches résume leurs temps, en minutes.\n\n```boite-a-moustaches\naxe: 10 à 40, de 2 en 2\ntitre: Temps pour 1 km (min)\nNageurs = 15 ; 21 ; 24 ; 28 ; 34\n```\n\nLe club sélectionne les nageurs dont le temps est inférieur ou égal au premier quartile.\n\nAu moins combien de nageurs sont sélectionnés ?\n\n$?$ nageurs",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "7",
+							"message": "Un quart de l'effectif n'est pas entier : « au moins » demande l'entier supérieur.",
+							"label": "Arrondi au-dessous"
+						},
+						{
+							"answer": "15",
+							"message": "La moitié des nageurs, c'est pour la médiane : ici, on s'arrête au premier quartile.",
+							"label": "La moitié"
+						},
+						{
+							"answer": "21",
+							"message": "Tu as donné le temps $Q_1$, en minutes : on demande un nombre de nageurs.",
+							"label": "Valeur de Q1"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la boîte, $Q_1=21$ min.",
+					"Au moins 25 % des nageurs ont un temps inférieur ou égal à $Q_1$ : $\\dfrac{30}{4}=7{,}5$, arrondi à l'entier supérieur.",
+					"Au moins $\\textcolor{{{color:primary.0}}}{8}$ nageurs sont sélectionnés."
+				]
+			},
+			"hint": "$Q_1$ : au moins 25 % des valeurs lui sont inférieures ou égales. Calcule 25 % de l'effectif ; un nombre de nageurs est entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 75 % de l'effectif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est au moins 75 % des nageurs qui ont un temps inférieur ou égal à $Q_3$, pas à $Q_1$."
+			}
+		},
+		{
+			"description": "Erreur : La moitié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des nageurs, c'est pour la médiane : ici, on s'arrête au premier quartile."
+			}
+		},
+		{
+			"description": "Erreur : Valeur de Q1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le temps $Q_1$, en minutes : on demande un nombre de nageurs."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Arrondi au-dessous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un quart de l'effectif n'est pas entier : « au moins » demande l'entier supérieur."
+			}
+		},
+		{
+			"description": "Erreur : La moitié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié des nageurs, c'est pour la médiane : ici, on s'arrête au premier quartile."
+			}
+		},
+		{
+			"description": "Erreur : Valeur de Q1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le temps $Q_1$, en minutes : on demande un nombre de nageurs."
+			}
+		}
+	]
+}

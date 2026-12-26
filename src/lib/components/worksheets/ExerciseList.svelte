@@ -37,6 +37,7 @@
 	```
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import type { Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -72,6 +73,14 @@
 	} from '#lib/worksheets/worksheet-outline.ts';
 	import { estOmbre } from '#lib/components/cours/teacher/section-dnd.ts';
 	import AnswerFrameLinesEditor from './AnswerFrameLinesEditor.svelte';
+	import LineVersionControl from './LineVersionControl.svelte';
+	import LineTracksControl from './LineTracksControl.svelte';
+	import {
+		editorLineLabel,
+		hasNamedTracks,
+		type WorksheetTracksView
+	} from '#lib/worksheets/worksheet-tracks.ts';
+	import type { WorksheetVersionChoices } from '#lib/worksheets/line-version.ts';
 	import type {
 		AnswerFrameLines,
 		AnswerFrameMode,
@@ -84,6 +93,8 @@
 	// Types
 	interface Props {
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		exercises?: WorksheetExerciseWithExercise[];
 		sections: WorksheetSectionRow[];
 		readonly?: boolean;
@@ -100,6 +111,17 @@
 		language?: ContentLocale;
 		/** Délai avant sauvegarde des cadres (tests : 0) */
 		frameSaveDelayMs?: number;
+		/** Versions des exercices de la fiche (ADR 0044 point 6) ; absent : aucun menu */
+		versionChoices?: WorksheetVersionChoices;
+		/** Fiche archivée : la version se lit, ne se change pas (hors `readonly`, une fiche
+		 *  publiée change de version) */
+		versionsLocked?: boolean;
+		/** Après un changement de version (ou un refus) : recharger la fiche */
+		onVersionChange?: () => void | Promise<void>;
+		/** Déclinaisons de la fiche (ADR 0050, Q25) ; absentes ou sans nommée : ni pastille, ni « 2+ » */
+		tracks?: WorksheetTracksView | null;
+		/** Après un changement des déclinaisons d'un exercice (ou un refus) : recharger la fiche */
+		onTracksChange?: () => void | Promise<void>;
 	}
 
 	/** Ce que manipule une zone de dépose : un identifiant, rien d'autre. */
@@ -115,6 +137,7 @@
 	// Props
 	let {
 		worksheetId,
+		worksheetVersionId = null,
 		exercises = $bindable([]),
 		sections = $bindable([]),
 		readonly = false,
@@ -125,7 +148,12 @@
 		answersOnSheet = false,
 		answerFrameMode = 'question',
 		language = 'fr',
-		frameSaveDelayMs
+		frameSaveDelayMs,
+		versionChoices,
+		versionsLocked = false,
+		onVersionChange,
+		tracks = null,
+		onTracksChange
 	}: Props = $props();
 
 	const isEnglishWorksheet = $derived(language === 'en');
@@ -138,6 +166,8 @@
 	let numberById = $derived(
 		new Map(outline.flatMap((z) => z.exercises.map((x) => [x.exercise.id, x.number] as const)))
 	);
+	// Avec une déclinaison nommée : les numéros de la base (« 2+ », ADR 0050 Q21, Q27)
+	let trackView = $derived(hasNamedTracks(tracks) ? tracks : null);
 
 	// Glisser-déposer : les zones touchées par le geste en cours (sinon `null`)
 	let zonesEnGlisser = $state<Record<string, ZoneItem[]> | null>(null);
@@ -256,11 +286,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ exercises: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/exercises`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ exercises: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -272,6 +305,7 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -301,11 +335,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ sections: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ sections: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -317,7 +354,16 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
+	}
+
+	/**
+	 * Avec une déclinaison nommée, les numéros (« 2+ ») viennent de la base : après un rangement
+	 * ou une suppression (refus compris, un refus pouvant laisser une partie écrite), relire.
+	 */
+	function refreshTrackNumbers() {
+		if (trackView) void onTracksChange?.();
 	}
 
 	// ===== État partagé avec la page =====
@@ -358,15 +404,18 @@
 			const nextPosition =
 				sections.length > 0 ? Math.max(...sections.map((s) => s.position)) + 1 : 1;
 
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: newSectionTitle.trim(),
-					instructions: newSectionInstructions.trim() || null,
-					position: nextPosition
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: newSectionTitle.trim(),
+						instructions: newSectionInstructions.trim() || null,
+						position: nextPosition
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -427,15 +476,18 @@
 		isSavingEdit = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: editTitle.trim(),
-					instructions: editInstructions.trim() || null,
-					translations: sectionTranslations()
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: editTitle.trim(),
+						instructions: editInstructions.trim() || null,
+						translations: sectionTranslations()
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -467,9 +519,12 @@
 		isDeletingSection = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'DELETE'
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'DELETE'
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -490,6 +545,7 @@
 			isDeletingSection = false;
 			deletingSectionId = null;
 			deleteSectionOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -507,7 +563,10 @@
 
 		try {
 			const response = await fetch(
-				`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+					worksheetVersionId
+				),
 				{
 					method: 'DELETE'
 				}
@@ -529,6 +588,7 @@
 			isDeleting = false;
 			deletingExerciseId = null;
 			deleteConfirmOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -554,11 +614,17 @@
 		onExercisesChange?.(exercises);
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${exercise.id}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ is_essential: newValue })
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${exercise.id}`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ is_essential: newValue })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -582,7 +648,14 @@
 </script>
 
 {#snippet exerciseRow(exercise: WorksheetExerciseWithExercise)}
-	<div class="group flex items-center gap-2 rounded-md border bg-card p-2 hover:bg-muted/50">
+	<!--
+		E91 : au téléphone, la ligne passe à la ligne (le titre et le choix de version gardent
+		leur largeur) et les boutons « au survol » restent visibles : un doigt ne survole pas, et
+		un bouton invisible mais touchable serait touché à la place du choix de version.
+	-->
+	<div
+		class="group flex flex-wrap items-center gap-2 rounded-md border bg-card p-2 hover:bg-muted/50"
+	>
 		{#if !readonly}
 			<div class="cursor-grab text-muted-foreground">
 				<GripVertical class="h-4 w-4" />
@@ -594,17 +667,39 @@
 			<Star class="h-4 w-4 shrink-0 fill-amber-500 text-amber-500" />
 		{/if}
 
-		<!-- Numéro continu, celui de la fiche imprimée -->
+		<!-- Numéro continu, celui de la fiche imprimée ; avec des déclinaisons, celui de la base -->
 		<div
-			class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+			class="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-xs font-medium"
 		>
-			{numberById.get(exercise.id)}
+			{(trackView && editorLineLabel(trackView, exercise.id)) ?? numberById.get(exercise.id)}
 		</div>
 
-		<div class="min-w-0 flex-1">
-			<span class="truncate font-medium">
+		<div class="min-w-0 flex-1 basis-48">
+			<span class="block truncate font-medium">
 				{exercise.exercise?.title || '(Sans titre)'}
 			</span>
+			{#if versionChoices?.lines[exercise.id]}
+				<LineVersionControl
+					{worksheetId}
+					{worksheetVersionId}
+					lineId={exercise.id}
+					exerciseNumber={numberById.get(exercise.id)}
+					choice={versionChoices.lines[exercise.id]}
+					activeAssignments={versionChoices.active_assignments}
+					disabled={versionsLocked}
+					onchanged={onVersionChange}
+				/>
+			{/if}
+			{#if trackView}
+				<LineTracksControl
+					{worksheetId}
+					{worksheetVersionId}
+					lineId={exercise.id}
+					view={trackView}
+					disabled={readonly}
+					onchanged={onTracksChange}
+				/>
+			{/if}
 		</div>
 
 		<div class="shrink-0 text-sm text-muted-foreground">
@@ -616,7 +711,7 @@
 		<Button
 			variant="ghost"
 			size="icon"
-			class="h-7 w-7 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+			class="h-7 w-7 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
 			href={exerciseEditHref(exercise.exercise_id, worksheetId)}
 			aria-label="Modifier la {CORVEE}"
 			title="Modifier la {CORVEE}"
@@ -631,14 +726,16 @@
 				size="icon"
 				class="h-7 w-7 transition-opacity {exercise.is_essential
 					? 'text-amber-500 opacity-100 hover:bg-amber-50 hover:text-amber-600'
-					: 'text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-amber-500'}"
+					: 'text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-amber-500 [@media(hover:none)]:opacity-100'}"
 				onclick={() => toggleEssential(exercise)}
 				disabled={togglingEssentialIds.has(exercise.id)}
 				aria-label={exercise.is_essential ? 'Retirer indispensable' : 'Marquer indispensable'}
 			>
 				<Star class="h-3.5 w-3.5 {exercise.is_essential ? 'fill-current' : ''}" />
 			</Button>
-			<div class="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+			<div
+				class="flex items-center gap-1 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+			>
 				<Button
 					variant="ghost"
 					size="icon"
@@ -663,6 +760,7 @@
 	{#if answersOnSheet}
 		<AnswerFrameLinesEditor
 			{worksheetId}
+			{worksheetVersionId}
 			{exercise}
 			mode={answerFrameMode}
 			{language}

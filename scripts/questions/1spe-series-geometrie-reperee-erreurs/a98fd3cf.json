@@ -1,0 +1,442 @@
+{
+	"id": "a98fd3cf-9e7e-4761-be91-c66ea087c34d",
+	"title": "Intersection d'un cercle et d'une droite parallèle à un axe",
+	"description": "Cercle (x − p)² + (y − q)² = r² : plus grande abscisse des points communs avec y = k, plus petite ordonnée avec x = k, nombre de points communs",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+sqrt(25-d^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-sqrt(25-d^2)}}",
+							"message": "Tu as donné la plus petite abscisse : la question demande la plus grande.",
+							"label": "La plus petite"
+						},
+						{
+							"answer": "{{eval:p+25-d^2}}",
+							"message": "Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé.",
+							"label": "Sans racine"
+						},
+						{
+							"answer": "{{eval:p+d}}",
+							"message": "Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous.",
+							"label": "p + d"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x{{eval:-p;+}})^2+(y{{eval:-q;+}})^2=25$.\n\nLa droite d'équation $y={{eval:q+d}}$ coupe $\\mathcal{C}$ en deux points. Quelle est la plus grande de leurs abscisses ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..5"
+				},
+				{
+					"name": "q",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "-4|-3|3|4"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "q + d != 0"],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par ${{eval:q+d}}$ : $(x{{eval:-p;+}})^2+{{eval:d;()}}^2=25$, soit $(x{{eval:-p;+}})^2={{eval:25-d^2}}$.",
+					"Donc $x{{eval:-p;+}}={{eval:sqrt(25-d^2)}}$ ou $x{{eval:-p;+}}=-{{eval:sqrt(25-d^2)}}$, soit $x={{eval:p+sqrt(25-d^2)}}$ ou $x={{eval:p-sqrt(25-d^2)}}$.",
+					"La plus grande abscisse est $\\textcolor{{{color:primary.0}}}{{{eval:p+sqrt(25-d^2)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q-sqrt(25-d^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+sqrt(25-d^2)}}",
+							"message": "Tu as donné la plus grande ordonnée : la question demande la plus petite.",
+							"label": "La plus grande"
+						},
+						{
+							"answer": "{{eval:q-(25-d^2)}}",
+							"message": "Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé.",
+							"label": "Sans racine"
+						},
+						{
+							"answer": "{{eval:q+d}}",
+							"message": "Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous.",
+							"label": "q + d"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x{{eval:-p;+}})^2+(y{{eval:-q;+}})^2=25$.\n\nLa droite d'équation $x={{eval:p+d}}$ coupe $\\mathcal{C}$ en deux points. Quelle est la plus petite de leurs ordonnées ?\n\n$y=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..5"
+				},
+				{
+					"name": "q",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "-4|-3|3|4"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p + d != 0"],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{eval:p+d}}$ : ${{eval:d;()}}^2+(y{{eval:-q;+}})^2=25$, soit $(y{{eval:-q;+}})^2={{eval:25-d^2}}$.",
+					"Donc $y={{eval:q+sqrt(25-d^2)}}$ ou $y={{eval:q-sqrt(25-d^2)}}$.",
+					"La plus petite ordonnée est $\\textcolor{{{color:primary.0}}}{{{eval:q-sqrt(25-d^2)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+sign(r^2-t^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-sign(r^2-t^2)}}",
+							"message": "Tu as inversé les cas : la droite coupe le cercle en deux points quand sa distance au centre est plus petite que le rayon.",
+							"label": "Cas inversés"
+						},
+						{
+							"answer": "1",
+							"message": "Un seul point, c'est le cas d'une droite tangente : compare la distance du centre à la droite avec le rayon.",
+							"label": "Un seul point"
+						},
+						{
+							"answer": "{{eval:1+sign(r^2-t^2)+(1-abs(sign(r^2-t^2)))}}",
+							"message": "Tu as compté deux points : compare précisément la distance du centre à la droite avec le rayon.",
+							"label": "Deux points quand tangente"
+						},
+						{
+							"answer": "{{eval:1+sign(r^2-t^2)-(1-abs(sign(r^2-t^2)))}}",
+							"message": "Tu n'as trouvé aucun point : compare précisément la distance du centre à la droite avec le rayon.",
+							"label": "Aucun point quand tangente"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère orthonormé, on considère le cercle $\\mathcal{C}$ d'équation $(x{{eval:-p;+}})^2+(y{{eval:-q;+}})^2={{eval:r^2}}$.\n\nCombien la droite d'équation $y={{eval:q+t}}$ a-t-elle de points communs avec $\\mathcal{C}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..5"
+				},
+				{
+					"name": "q",
+					"expression": "-5..5"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "-7..7"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "q + t != 0", "abs(t) >= r - 1", "abs(t) <= r + 1"],
+			"correction": {
+				"steps": [
+					"On remplace $y$ par ${{eval:q+t}}$ : $(x{{eval:-p;+}})^2+{{eval:t;()}}^2={{eval:r^2}}$, soit $(x{{eval:-p;+}})^2={{eval:r^2-t^2}}$.",
+					"Un carré est positif ou nul : deux solutions si le second membre est strictement positif, une s'il est nul, aucune s'il est négatif.",
+					"Nombre de points communs de la droite et de $\\mathcal{C}$ : $\\textcolor{{{color:primary.0}}}{{{eval:1+sign(r^2-t^2)}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "3",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "3",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "Erreur : −2 (la plus petite)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "3",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "Erreur : 4 (sans le centre)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "-4",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "−4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "-4",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "Erreur : 2 (la plus grande)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "-4",
+				"p": "2",
+				"q": "-1"
+			},
+			"description": "Erreur : −3 (sans le centre)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "2"
+			},
+			"description": "2 points",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "-3"
+			},
+			"description": "1 point (tangente)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "0 point",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "4"
+			},
+			"description": "Erreur : 2 au lieu de 0",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la plus petite abscisse : la question demande la plus grande.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la plus petite abscisse : la question demande la plus grande."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la plus grande ordonnée : la question demande la plus petite.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la plus grande ordonnée : la question demande la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "-4"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la racine carrée : l'écart au centre est la racine du nombre trouvé."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous.",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "-1",
+				"d": "-4"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as reporté l'écart entre la droite et le centre : remplace dans l'équation du cercle et résous."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as inversé les cas : la droite coupe le cercle en deux points quand sa distance au centre est plus petite que le rayon.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les cas : la droite coupe le cercle en deux points quand sa distance au centre est plus petite que le rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un seul point, c'est le cas d'une droite tangente : compare la distance du centre à la droite avec le rayon.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul point, c'est le cas d'une droite tangente : compare la distance du centre à la droite avec le rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté deux points : compare précisément la distance du centre à la droite avec le rayon.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux points : compare précisément la distance du centre à la droite avec le rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as trouvé aucun point : compare précisément la distance du centre à la droite avec le rayon.",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"q": "1",
+				"r": "3",
+				"t": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as trouvé aucun point : compare précisément la distance du centre à la droite avec le rayon."
+			}
+		}
+	]
+}

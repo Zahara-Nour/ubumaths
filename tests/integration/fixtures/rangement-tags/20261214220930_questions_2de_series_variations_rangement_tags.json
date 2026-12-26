@@ -1,0 +1,151 @@
+{
+	"migration": "supabase/migrations/20261214220930_questions_2de_series_variations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "69330e26-526e-4c7a-9aee-9eb937506e46",
+			"title": "Conjecturer les variations avec la calculatrice",
+			"fichier": "A1-conjecturer-les-variations-avec-la-calculatrice.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-351"]
+		},
+		{
+			"id": "ddb2bf4e-114c-4e84-9f46-4ac275755a38",
+			"title": "Coefficient directeur et taux d'accroissement",
+			"fichier": "A2-coefficient-directeur-et-taux-d-accroissement.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "7dfd22d7-d253-4ad1-b152-e7d39b98e1b8",
+			"title": "Cours : sens de variation d'une fonction",
+			"fichier": "C1-cours-carte-sens-de-variation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-345"]
+		},
+		{
+			"id": "6fa04745-58c9-4755-bf4e-ffb7e75beb51",
+			"title": "Cours : sens de variation, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-sens-de-variation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-473"]
+		},
+		{
+			"id": "068042c2-dc8b-4887-ac0b-17a42730b57b",
+			"title": "Cours : maximum et minimum d'une fonction",
+			"fichier": "C3-cours-carte-maximum-et-minimum.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "738121bb-6e52-4f20-805e-32bb088ca70a",
+			"title": "Cours : maximum et minimum, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-maximum-et-minimum.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-346"]
+		},
+		{
+			"id": "3d2b0f2b-bc86-43e3-ad35-e19d846d4ce6",
+			"title": "Cours : fonction affine, coefficient directeur et ordonnée à l'origine",
+			"fichier": "C5-cours-carte-fonction-affine-m-et-p.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "84509189-a3be-40d0-9790-3b0658c9ccb6",
+			"title": "Cours : coefficient directeur et ordonnée à l'origine, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-coefficient-directeur-et-ordonnee.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-474"]
+		},
+		{
+			"id": "a29a6928-3a0a-4bcc-b6cf-c27b49bf6750",
+			"title": "Cours : variations et signe d'une fonction affine",
+			"fichier": "C7-cours-carte-variations-et-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-348"]
+		},
+		{
+			"id": "eacf071e-24d8-4e47-b122-fe7add7a09d0",
+			"title": "Cours : variations et signe d'une fonction affine, vrai ou faux",
+			"fichier": "C8-cours-vrai-faux-variations-et-signe-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-352"]
+		},
+		{
+			"id": "b14cc8c5-3303-4879-bbb8-d91526cd380b",
+			"title": "Méthode : comment décrire les variations ?",
+			"fichier": "M1-methode-decrire-les-variations.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-349"]
+		},
+		{
+			"id": "92214a6b-a611-4287-947a-51441984b81e",
+			"title": "Méthode : dresser un tableau de variations, ranger les étapes",
+			"fichier": "M2-methode-tableau-de-variations-ranger-les-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-349"]
+		},
+		{
+			"id": "cbc8cae2-4511-4084-9b2f-4eb4003ffe57",
+			"title": "Méthode : où chercher le maximum ?",
+			"fichier": "M3-methode-ou-chercher-le-maximum.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-350"]
+		},
+		{
+			"id": "912d267f-4bbf-4f33-9812-1da3f077f3b4",
+			"title": "Méthode : comment trouver m ou p ?",
+			"fichier": "M4-methode-trouver-m-ou-p.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-347"]
+		},
+		{
+			"id": "0046a051-fdd4-480d-bed2-38a0fb0b09ca",
+			"title": "Méthode : fonction affine, que regarder pour le sens et le signe ?",
+			"fichier": "M5-methode-affine-que-regarder.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "variations et signe",
+			"points": ["2-352"]
+		},
+		{
+			"id": "1f0e009d-4859-4bd5-87f2-d3dbd51c6721",
+			"title": "Problème d'optimisation : lire un maximum",
+			"fichier": "P1-probleme-optimisation-lire-un-maximum.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "extremums",
+			"points": ["2-353"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

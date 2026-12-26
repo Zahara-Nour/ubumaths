@@ -9,6 +9,7 @@
  * x: -4 ; 6
  * y: -8 ; 12
  * grille: 1 ; 2
+ * repere: orthonormé
  * f(x) = -(x+2)*(x-4)   bleu   nom=C_f
  * g(x) = 2*x+1 sur [-1 ; 4]   rouge pointillé
  * u(n) = 2*n+1 pour n de 0 à 8   bleu   nom=u
@@ -16,6 +17,7 @@
  * points: A(-2;0), B(4;0), M(2 ; f(2))
  * asymptotes: x=2 ; y=1
  * aire: f ; -2 ; 4
+ * aire: f ; g ; 0 ; 3 hachures
  * taille: moyenne
  * description: Parabole tournée vers le bas.
  * ```
@@ -34,6 +36,19 @@
  * coordonnées multiples du pas de la grille, vecteur non nul qui tient dans la
  * fenêtre.
  *
+ * Courbe à tracer point par point (une question, outil 60) :
+ * `tracer: courbe y = x^2 - 1 sur [-3 ; 3]`, nommée `tracer: courbe f(x) = …`,
+ * `… avec 5 points` ; sans `sur`, la fenêtre en x. Les bornes de l'intervalle sont
+ * des nœuds de la courbe ; par défaut, l'élève pose tous les nœuds d'abscisse
+ * entière (au moins 3).
+ *
+ * Escalier à construire (une question) : `construire N` (1 à 6) à la place
+ * d'`escalier` sur la ligne d'une suite récurrente (`u(0) = 0 ; u(n+1) =
+ * sqrt(2*u(n)+3) pour n de 0 à 3 construire 3`) ; les rangs partent du premier
+ * terme et couvrent N termes, chaque coin (u_{k−1} ; u_k) est dans la fenêtre, deux
+ * termes consécutifs sont séparés d'au moins deux marges ; jamais avec `placer:`,
+ * `tracer:` ni `données:`.
+ *
  * Les variables de template (`{{a}}`) sont remplacées AVANT l'analyse : une
  * valeur négative produit donc `x--2` ou `+-3`, normalisés ici.
  *
@@ -51,6 +66,7 @@ import type {
 	CourbeAxisTitles,
 	CourbeBlockRange,
 	CourbeData,
+	CourbeRightAxis,
 	CourbeColor,
 	CourbeDomain,
 	CourbeFunction,
@@ -61,16 +77,26 @@ import type {
 	CourbeLabel,
 	CourbeLineToTrace,
 	CourbeVectorToTrace,
+	CourbeCurveToTrace,
 	CourbeGivenVector,
 	CourbeNode,
 	CourbePoint,
 	CourbeSize,
 	CourbeSpec,
+	CourbeStaircaseToBuild,
 	CourbeTangent,
 	CourbeTarget,
 	CourbeWindow
 } from '../types/courbe';
-import { COURBE_LIMITS, COURBE_SIZES, courbeRangeProblem } from '../types/courbe';
+import {
+	COURBE_DATA_COLOR,
+	COURBE_LIMITS,
+	COURBE_RIGHT_DATA_COLOR,
+	COURBE_SIZES,
+	courbeRangeProblem
+} from '../types/courbe';
+import { rightAxisProblem } from '../utils/courbe-scene';
+import { orthonormalProblem } from '../utils/courbe-frame';
 import { resolveNamedColor } from '#lib/theme/named-colors.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
@@ -79,9 +105,23 @@ import { transformAST } from '#lib/mathAST/visitor.ts';
 import { variable } from '#lib/mathAST/factory.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { computeSequenceTerms, PREV_TERM_VARIABLE } from '#lib/grapheur/sequence.ts';
-import { isGridNode, isInWindow, courbeGridSteps } from '../utils/courbe-placer';
+import {
+	isGridNode,
+	isInWindow,
+	courbeGridSteps,
+	type CourbeGridSpec,
+	type CourbePlacedPoint
+} from '../utils/courbe-placer';
 import { lineCoefficients, lineNodes } from '../utils/courbe-tracer';
 import { vectorProblem } from '../utils/courbe-vecteur';
+import {
+	curveEvaluator,
+	curveExpressionText,
+	curveNodes,
+	curveProblem,
+	integerCurveNodes
+} from '../utils/courbe-tracee';
+import { buildMargin, termName, twoDecimals } from '../utils/courbe-construire';
 import {
 	combinationCoords,
 	isCombinationText,
@@ -131,17 +171,27 @@ const KNOWN_KEYS = [
 	'aire',
 	'tangente',
 	'taille',
+	'repere',
 	'description',
 	'placer',
 	'tracer',
 	'axes',
 	'case',
 	'vecteurs',
-	'données'
+	'données',
+	'données droite',
+	'droite',
+	'solution'
 ] as const;
 
-/** Clé écrite sans accent, lue comme la clé accentuée */
-const KEY_ALIASES: Record<string, string> = { donnees: 'données' };
+/** Autre orthographe d'une clé (accent en moins ou en plus) */
+const KEY_ALIASES: Record<string, string> = { donnees: 'données', repère: 'repere' };
+
+/** Seule valeur de `repere:`, avec ou sans accent */
+const ORTHONORMAL_REGEX = /^orthonorm[ée]$/i;
+
+/** `données droite: (…) ; (…)` : série lue sur l'axe de droite (outil 115), clé de deux mots */
+const RIGHT_DATA_LINE_REGEX = /^(donn[ée]es\s+droite)\s*:\s*(.*)$/i;
 
 /** `A=(2 ; 3)`, ou `(2 ; 3)` pour un point seul : nom éventuel, coordonnées */
 const TARGET_REGEX = /^(?:([^=\s()]+)\s*=\s*)?\((.*)\)$/;
@@ -169,6 +219,9 @@ const STAIRCASE_WORD = 'escalier';
 /** Option de l'escalier : rappels et étiquettes u_0, u_1… sur l'axe des abscisses */
 const TERMS_WORD = 'termes';
 
+/** Option d'une suite récurrente, suivie d'un nombre : l'élève construit l'escalier (question) */
+const BUILD_WORD = 'construire';
+
 // ============================================================================
 // DÉTECTION
 // ============================================================================
@@ -182,11 +235,17 @@ export function isCourbeBlockStart(line: string): boolean {
 function looksLikeCourbeLine(line: string): boolean {
 	const trimmed = line.trim();
 	if (FUNCTION_LINE_REGEX.test(trimmed) || SEQUENCE_TERM_LINE_REGEX.test(trimmed)) return true;
+	const right = RIGHT_DATA_LINE_REGEX.exec(trimmed);
+	if (right !== null) return right[2].trim().startsWith('(');
 	const kv = KEY_LINE_REGEX.exec(trimmed);
 	if (kv === null) return false;
 	const key = canonicalKey(kv[1]);
 	// « Données : voir le tableau » est de la prose : la clé n'est reconnue que suivie d'un point
 	if (key === 'données') return kv[2].trim().startsWith('(');
+	// « Droite : voir la figure » est de la prose : `droite: 0 ; 1000` a toujours un point-virgule
+	if (key === 'droite') return kv[2].includes(';');
+	// « Repère : voir le livre » est de la prose
+	if (key === 'repere') return ORTHONORMAL_REGEX.test(kv[2].trim());
 	return (KNOWN_KEYS as readonly string[]).includes(key);
 }
 
@@ -234,12 +293,19 @@ export function findCourbeBlocks(lines: string[]): CourbeBlockRange[] {
 /** Ligne du geste d'un bloc : `placer:` (points) ou `tracer:` (droite) */
 const GESTURE_LINE_REGEX = /^\s*(?:placer|tracer)\s*:/i;
 
+/** Ligne d'une suite à escalier à construire (`… construire 3`) */
+const BUILD_LINE_REGEX = /^\s*[A-Za-z][A-Za-z0-9]*\s*\(.*\)\s*=.*\sconstruire(?:\s|$)/i;
+
+/** `solution: oui` : la réponse est dessinée, l'élève n'a rien à faire (pas de case) */
+const SOLVED_LINE_REGEX = /^\s*solution\s*:\s*oui\s*$/i;
+
 /**
  * Les repères à points à placer (`placer:`) ou à droite à tracer (`tracer:`)
  * d'un énoncé, délimités comme le
  * parseur : corps sans clôtures, fermeture, et `nested` pour un bloc en
  * retrait, cité ou ouvert sur la ligne d'un item (l'élève ne pourrait pas y
- * répondre : sa case n'est pas créée)
+ * répondre : sa case n'est pas créée). Un repère `solution: oui` n'en est pas un :
+ * sa réponse est dessinée.
  */
 export function findCourbesToPlace(markdown: string): {
 	startIndex: number;
@@ -260,7 +326,11 @@ export function findCourbesToPlace(markdown: string): {
 				nested: lines[block.startIndex] !== plain[block.startIndex]
 			};
 		})
-		.filter((block) => block.body.some((line) => GESTURE_LINE_REGEX.test(line)));
+		.filter(
+			(block) =>
+				block.body.some((line) => GESTURE_LINE_REGEX.test(line) || BUILD_LINE_REGEX.test(line)) &&
+				!block.body.some((line) => SOLVED_LINE_REGEX.test(line))
+		);
 }
 
 /** L'énoncé a-t-il un repère à points à placer ou à droite à tracer ? */
@@ -431,14 +501,15 @@ function splitTopLevel(text: string, separator: string): string[] {
 }
 
 function parsePair(value: string, what: string): [number, number] {
-	const parts = splitTopLevel(value, ';');
+	// Le point-virgule sépare les bornes : la virgule y est décimale (`x: -2,5 ; 3`, D40)
+	const parts = splitTopLevel(decimalPoint(value), ';');
 	if (parts.length !== 2 || parts.some((p) => p === '')) {
 		throw new LineError(`${what} attend deux valeurs séparées par « ; » (ex. -4 ; 6)`);
 	}
 	return [evaluateConstant(parts[0]), evaluateConstant(parts[1])];
 }
 
-/** Virgule décimale (`1,5`) lue comme un point (`1.5`) : `grille:` et `placer:` */
+/** Virgule décimale (`1,5`) lue comme un point (`1.5`) : `x:`, `y:`, `grille:` et `placer:` */
 function decimalPoint(raw: string): string {
 	return raw.replace(/(\d),(\d)/g, '$1.$2');
 }
@@ -493,6 +564,8 @@ interface LineOptions {
 	label: CourbeLabel | null;
 	staircase: boolean;
 	terms: boolean;
+	/** `construire N` : nombre de termes à construire, null sans le mot */
+	build: number | null;
 }
 
 /** Les options sont les derniers mots de la ligne : on les retire par la droite. */
@@ -503,7 +576,22 @@ function splitOptions(rest: string): LineOptions {
 	let label: CourbeLabel | null = null;
 	let staircase = false;
 	let terms = false;
-	while (tokens.length > 1 && isOption(tokens[tokens.length - 1])) {
+	let build: number | null = null;
+	while (tokens.length > 1) {
+		const last = tokens[tokens.length - 1];
+		// `construire N` : deux mots, le nombre en dernier
+		if (tokens.length > 2 && tokens[tokens.length - 2].toLowerCase() === BUILD_WORD) {
+			if (build !== null) throw new LineError(`« ${BUILD_WORD} » écrit deux fois`);
+			tokens.splice(-2);
+			build = parseBuildCount(last);
+			continue;
+		}
+		if (last.toLowerCase() === BUILD_WORD) {
+			throw new LineError(
+				`${BUILD_WORD} attend le nombre de termes à construire (ex. ${BUILD_WORD} 4)`
+			);
+		}
+		if (!isOption(last)) break;
 		const token = tokens.pop() as string;
 		const lower = token.toLowerCase();
 		if (token.startsWith('nom=')) label = parseLabel(token.slice(4));
@@ -512,7 +600,19 @@ function splitOptions(rest: string): LineOptions {
 		else if (lower === TERMS_WORD) terms = true;
 		else color = resolveNamedColor(lower) ?? color;
 	}
-	return { body: tokens.join(' '), color, dashed, label, staircase, terms };
+	return { body: tokens.join(' '), color, dashed, label, staircase, terms, build };
+}
+
+/** `construire N` : N entier de 1 à `COURBE_LIMITS.buildTerms` */
+function parseBuildCount(raw: string): number {
+	const max = COURBE_LIMITS.buildTerms;
+	const count = /^\d+$/.test(raw) ? Number(raw) : Number.NaN;
+	if (!(count >= 1 && count <= max)) {
+		throw new LineError(
+			`${BUILD_WORD} ${raw} : un nombre entier de termes à construire, de 1 à ${max}`
+		);
+	}
+	return count;
 }
 
 function parseFunctionLine(
@@ -527,10 +627,11 @@ function parseFunctionLine(
 	if (name === 'x' || name === 'y')
 		throw new LineError(`« ${name} » ne peut pas nommer une fonction`);
 
-	const { body: withDomain, color, dashed, label, staircase, terms } = splitOptions(rest);
-	if (staircase || terms) {
+	const { body: withDomain, color, dashed, label, staircase, terms, build } = splitOptions(rest);
+	if (staircase || terms || build !== null) {
+		const word = build !== null ? BUILD_WORD : staircase ? STAIRCASE_WORD : TERMS_WORD;
 		throw new LineError(
-			`« ${staircase ? STAIRCASE_WORD : TERMS_WORD} » s'emploie avec une suite récurrente, pas avec la fonction ${name}`
+			`« ${word} » s'emploie avec une suite récurrente, pas avec la fonction ${name}`
 		);
 	}
 	let body = withDomain;
@@ -596,18 +697,19 @@ function canonicalKey(raw: string): string {
  * `données: (6 ; 8) ; (8 ; 11) ; …` : 2 à `COURBE_LIMITS.dataPoints` points, abscisses
  * distinctes, rendus triés par abscisse (une courbe de données se lit de gauche à droite).
  */
-function parseData(value: string, line: number): CourbeData {
+function parseData(raw: string, line: number, key = 'données'): CourbeData {
+	const { body: value, color } = splitDataColor(raw, key);
 	const items = splitTopLevel(decimalPoint(value), ';').filter((item) => item !== '');
 	if (items.length > COURBE_LIMITS.dataPoints) {
-		throw new LineError(`données : au plus ${COURBE_LIMITS.dataPoints} points`);
+		throw new LineError(`${key} : au plus ${COURBE_LIMITS.dataPoints} points`);
 	}
 	const points = items.map((item) => {
 		if (!item.startsWith('(') || !item.endsWith(')')) {
-			throw new LineError(`données : point « ${item} » mal écrit (ex. (6 ; 8))`);
+			throw new LineError(`${key} : point « ${item} » mal écrit (ex. (6 ; 8))`);
 		}
 		const coords = splitTopLevel(item.slice(1, -1), ';');
 		if (coords.length !== 2 || coords.some((c) => c === '')) {
-			throw new LineError(`données : point « ${item} » : deux coordonnées séparées par « ; »`);
+			throw new LineError(`${key} : point « ${item} » : deux coordonnées séparées par « ; »`);
 		}
 		// Arrondi à 12 chiffres : `0,1+0,2` et `0,3` sont la même abscisse
 		return {
@@ -616,17 +718,30 @@ function parseData(value: string, line: number): CourbeData {
 		};
 	});
 	if (points.length < 2) {
-		throw new LineError('données : au moins deux points à relier (ex. (6 ; 8) ; (8 ; 11))');
+		throw new LineError(`${key} : au moins deux points à relier (ex. (6 ; 8) ; (8 ; 11))`);
 	}
 	points.sort((a, b) => a.x - b.x);
 	for (let i = 1; i < points.length; i++) {
 		if (points[i].x === points[i - 1].x) {
 			throw new LineError(
-				`données : deux points de même abscisse (${formatPlain(points[i].x)}) : une courbe de données n'en a qu'un par abscisse`
+				`${key} : deux points de même abscisse (${formatPlain(points[i].x)}) : une courbe de données n'en a qu'un par abscisse`
 			);
 		}
 	}
-	return { points, line };
+	return { points, line, ...(color !== undefined && { color }) };
+}
+
+/** Couleur en fin de ligne de données (`… ; (2024 ; 45)   rouge`), seul mot permis après les points */
+function splitDataColor(value: string, key: string): { body: string; color?: CourbeColor } {
+	const match = /^(.*\))\s+([^\s()]+)$/.exec(value.trim());
+	if (match === null) return { body: value };
+	const color = resolveNamedColor(match[2]);
+	if (color === null) {
+		throw new LineError(
+			`${key} : « ${match[2]} » n'est pas une couleur (bleu, rouge, vert…), seul mot permis après les points`
+		);
+	}
+	return { body: match[1], color };
 }
 
 function parseAsymptotes(value: string, line: number): CourbeAsymptote[] {
@@ -643,17 +758,38 @@ function parseAsymptotes(value: string, line: number): CourbeAsymptote[] {
 		});
 }
 
+/** `aire: … hachures` : motif hachuré au lieu du fond uni */
+const AREA_HATCH_REGEX = /\s+hachures$/;
+
 function parseArea(value: string, functionNames: Set<string>, line: number): CourbeArea {
-	const parts = splitTopLevel(value, ';');
-	if (parts.length !== 3) throw new LineError('aire attend « fonction ; a ; b » (ex. f ; 0 ; 2)');
-	const [functionName, a, b] = parts;
-	if (!functionNames.has(functionName)) {
-		throw new LineError(`aire : fonction « ${functionName} » inconnue`);
+	const body = value.replace(AREA_HATCH_REGEX, '');
+	const parts = splitTopLevel(body, ';');
+	if (parts.length !== 3 && parts.length !== 4) {
+		throw new LineError(
+			'aire attend « fonction ; a ; b » (ex. f ; 0 ; 2) ou « fonction ; fonction ; a ; b »'
+		);
+	}
+	const names = parts.slice(0, -2);
+	const [a, b] = parts.slice(-2);
+	const unknown = names.find((name) => !functionNames.has(name));
+	if (unknown !== undefined) throw new LineError(`aire : fonction « ${unknown} » inconnue`);
+	const [functionName, secondName] = names;
+	if (secondName === functionName) {
+		throw new LineError(
+			`aire : deux courbes différentes attendues (« ${functionName} » deux fois)`
+		);
 	}
 	const from = evaluateConstant(a);
 	const to = evaluateConstant(b);
 	if (!(from < to)) throw new LineError(`aire : la borne a (${a}) doit être inférieure à b (${b})`);
-	return { functionName, from, to, line };
+	return {
+		functionName,
+		...(secondName === undefined ? {} : { secondName }),
+		...(body === value ? {} : { hatched: true }),
+		from,
+		to,
+		line
+	};
 }
 
 /**
@@ -794,8 +930,13 @@ function formatRanks(ranks: number[]): string {
 	return ranks.length > 3 ? `${shown}…` : shown;
 }
 
+/** Escalier à construire lu sur la ligne d'une suite, avant la fenêtre (marge) */
+type ParsedBuild = Omit<CourbeStaircaseToBuild, 'margin'>;
+
 interface ParsedSequence {
 	sequence: CourbeSequence;
+	/** `construire N` */
+	build: ParsedBuild | null;
 	/** Termes calculés, imputés au budget de la figure */
 	computed: number;
 	warnings: string[];
@@ -831,6 +972,17 @@ function parseSequenceLine(
 	if (options.staircase && !recurrence) {
 		throw new LineError(
 			`suite ${name} : l'escalier demande une suite récurrente (${name}(0) = … ; ${name}(n+1) = …)`
+		);
+	}
+	const build = options.build;
+	if (build !== null && options.staircase) {
+		throw new LineError(
+			`suite ${name} : « ${BUILD_WORD} » et « ${STAIRCASE_WORD} » ne vont pas ensemble (avec ${BUILD_WORD}, l'élève fait l'escalier lui-même)`
+		);
+	}
+	if (build !== null && !recurrence) {
+		throw new LineError(
+			`suite ${name} : ${BUILD_WORD} demande une suite récurrente (${name}(0) = … ; ${name}(n+1) = …)`
 		);
 	}
 
@@ -875,6 +1027,19 @@ function parseSequenceLine(
 			`le premier terme ${name}(${firstTerm.n}) vient après le premier rang dessiné (${ranks.from})`
 		);
 	}
+	if (build !== null && firstTerm) {
+		const wanted = `pour n de ${firstTerm.n} à ${firstTerm.n + build}`;
+		if (ranks.from !== firstTerm.n) {
+			throw new LineError(
+				`suite ${name} : ${BUILD_WORD} part du premier terme ${name}(${firstTerm.n}) : écrire « ${wanted} »`
+			);
+		}
+		if (ranks.to - ranks.from < build) {
+			throw new LineError(
+				`suite ${name} : ${BUILD_WORD} ${build} demande ${build} termes après ${name}(${firstTerm.n}) : écrire « ${wanted} »`
+			);
+		}
+	}
 	const count = ranks.to - start + 1;
 	if (count > COURBE_LIMITS.sequenceTerms) {
 		throw new LineError(
@@ -886,7 +1051,7 @@ function parseSequenceLine(
 	}
 
 	const ast = parseSequenceExpression(expressionText, name, recurrence);
-	if (options.staircase && collectVariables(ast, new Set()).has('n')) {
+	if ((options.staircase || build !== null) && collectVariables(ast, new Set()).has('n')) {
 		throw new LineError(
 			`suite ${name} : l'escalier demande une relation ${name}(n+1) = f(${name}(n)) sans n`
 		);
@@ -923,23 +1088,60 @@ function parseSequenceLine(
 		);
 	}
 
+	const expression = normalizeCourbeExpression(expressionText);
+	let parsedBuild: ParsedBuild | null = null;
+	if (build !== null && firstTerm) {
+		if (terms.length < build + 1) {
+			throw new LineError(
+				`suite ${name} : ${name}(${firstTerm.n + terms.length}) ne se calcule pas, impossible de construire ${build} termes`
+			);
+		}
+		parsedBuild = {
+			sequenceName: name,
+			firstIndex: firstTerm.n,
+			start: firstTerm.value,
+			terms: terms.slice(1, build + 1).map((t) => t.value),
+			relation: relationInX(expression, name),
+			line
+		};
+	}
+
 	return {
+		build: parsedBuild,
 		sequence: {
 			name,
 			kind: recurrence ? 'recurrence' : 'explicite',
-			expression: normalizeCourbeExpression(expressionText),
+			expression,
 			firstIndex: ranks.from,
-			lastIndex: ranks.to,
+			lastIndex: build !== null ? ranks.from : ranks.to,
 			firstTerm,
-			terms: terms.filter((t) => t.n >= ranks.from),
-			staircase: options.staircase ? { showTerms: options.terms, relation: ast } : null,
+			// Escalier à construire : le premier terme seul, les suivants sont les réponses
+			terms: build !== null ? terms.slice(0, 1) : terms.filter((t) => t.n >= ranks.from),
+			staircase:
+				options.staircase || build !== null
+					? {
+							showTerms: options.terms || build !== null,
+							relation: ast,
+							...(build !== null && { build: true as const })
+						}
+					: null,
 			color: options.color,
 			label: options.label,
 			line
 		},
 		computed: count,
-		warnings
+		// Escalier à construire : les termes calculés ne sont pas dessinés, rien à signaler
+		warnings: build !== null ? [] : warnings
 	};
+}
+
+/**
+ * La relation écrite en x, pour le juge : `sqrt(2*u(n)+3)` → `sqrt(2*(x)+3)` (même
+ * réécriture que `parseSequenceExpression`, la relation est déjà vérifiée sans n)
+ */
+function relationInX(expression: string, name: string): string {
+	const call = new RegExp(`(?<![A-Za-z0-9_\\\\])${name}\\s*\\(\\s*n\\s*\\)`, 'g');
+	return expression.replace(call, '(x)');
 }
 
 // ============================================================================
@@ -1009,7 +1211,7 @@ function parseTargets(value: string, functions: FunctionTable, line: number): Co
 function targetProblem(
 	target: CourbeTarget,
 	points: CourbePoint[],
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>
+	spec: CourbeGridSpec
 ): string | null {
 	const french = (value: number) => formatPlain(value).replace('.', ',');
 	const label = target.name === '' ? 'le point' : target.name;
@@ -1061,18 +1263,29 @@ function spacedEquation(equation: string): string {
 		);
 }
 
-/** `tracer: vecteur u = (3 ; -2) depuis A` ; coordonnées `?` dans l'énoncé masqué */
+/**
+ * `tracer: vecteur u = (3 ; -2) depuis A` (origine imposée) ou `… vers B`
+ * (extrémité imposée, outil 93) ; coordonnées `?` dans l'énoncé masqué
+ */
 const VECTOR_REGEX =
-	/^vecteur\s*(?:([a-z])\s*=\s*)?(?:\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)|(\?))(?:\s+depuis\s+([A-Z]))?$/;
+	/^vecteur\s*(?:([a-z])\s*=\s*)?(?:\(\s*(-?\d+(?:[.,]\d+)?)\s*;\s*(-?\d+(?:[.,]\d+)?)\s*\)|(\?))(?:\s+(depuis|vers)\s+([A-Z]))?$/;
 
 /** Le tracer: est-il celui d'un vecteur ? */
 function isVectorLine(value: string): boolean {
 	return /^vecteur\b/i.test(value);
 }
 
-/** `vecteur u + v depuis A` → ce qui suit « vecteur », et l'origine imposée */
+/**
+ * `vecteur u + v depuis A` → ce qui suit « vecteur », et l'origine imposée ;
+ * `depuis` et `vers` ensemble : refusés (il ne resterait rien à poser)
+ */
 function splitVectorLine(value: string): { text: string; from?: string } {
 	const body = value.replace(/^vecteur\b/i, '').trim();
+	if (/\sdepuis\s/.test(` ${body} `) && /\svers\s/.test(` ${body} `)) {
+		throw new LineError(
+			'tracer : depuis et vers ne vont pas ensemble : l’élève n’aurait rien à poser (garder l’un des deux)'
+		);
+	}
 	const depuis = /\s+depuis\s+([A-Za-z][A-Za-z0-9']*)$/.exec(body);
 	if (depuis === null) return { text: body };
 	return { text: body.slice(0, depuis.index).trim(), from: depuis[1] };
@@ -1083,20 +1296,94 @@ function parseVectorToTrace(value: string, line: number): CourbeVectorToTrace {
 	const match = VECTOR_REGEX.exec(value);
 	if (!match) {
 		throw new LineError(
-			`tracer : vecteur « ${value} » illisible (ex. tracer: vecteur (3 ; -2), tracer: vecteur u = (3 ; -2) depuis A ; des nombres seulement)`
+			`tracer : vecteur « ${value} » illisible (ex. tracer: vecteur (3 ; -2), tracer: vecteur u = (3 ; -2) depuis A, tracer: vecteur u = (3 ; -2) vers B ; des nombres seulement)`
 		);
 	}
-	const [, name = '', x, y, masked, from] = match;
+	const [, name = '', x, y, masked, side, point] = match;
 	const coords =
 		masked !== undefined ? null : { x: Number(decimalPoint(x)), y: Number(decimalPoint(y)) };
-	return { name, coords, ...(from !== undefined && { from }), line };
+	const imposed = point === undefined ? {} : side === 'vers' ? { to: point } : { from: point };
+	return { name, coords, ...imposed, line };
+}
+
+/** `tracer: courbe y = x^2 - 1 sur [-3 ; 3] avec 5 points` */
+const CURVE_REGEX =
+	/^courbe\s+(?:y|([a-z])\s*\(\s*x\s*\))\s*=\s*(.+?)(?:\s+sur\s+\[\s*([^;\]]+?)\s*;\s*([^;\]]+?)\s*\])?(?:\s*,?\s+avec\s+(\d+)\s+points?)?$/;
+
+/** Le tracer: est-il celui d'une courbe point par point ? */
+function isCurveLine(value: string): boolean {
+	return /^courbe\b/i.test(value);
+}
+
+/** Courbe lue, avant la fenêtre : intervalle et nombre de points peuvent manquer */
+interface ParsedCurve {
+	name: string;
+	expression: string;
+	from?: number;
+	to?: number;
+	minPoints?: number;
+	line: number;
+}
+
+/** `tracer: courbe …` : nom, expression en x, intervalle et nombre de points écrits */
+function parseCurveToTrace(value: string, line: number): ParsedCurve {
+	const match = CURVE_REGEX.exec(value.replace(/^courbe\b/i, 'courbe'));
+	if (!match) {
+		throw new LineError(
+			`tracer : courbe « ${value} » illisible (ex. tracer: courbe y = x^2 - 1 sur [-3 ; 3], tracer: courbe f(x) = 2x + 1 avec 5 points)`
+		);
+	}
+	const [, name = '', body, a, b, count] = match;
+	if (name === 'x' || name === 'y')
+		throw new LineError(`« ${name} » ne peut pas nommer une fonction`);
+	const expression = normalizeCourbeExpression(curveExpressionText(body));
+	const ast = parseExpression(expression);
+	const others = [...collectVariables(ast, new Set())].filter((v) => v !== 'x');
+	if (others.length > 0) {
+		throw new LineError(
+			`tracer : la courbe doit être écrite en x seulement (« ${others.join(', ')} » inconnu)`
+		);
+	}
+	if (curveEvaluator(expression) === null) {
+		throw new LineError(`tracer : expression de la courbe illisible « ${expression} »`);
+	}
+	const parsed: ParsedCurve = { name, expression, line };
+	if (a !== undefined && b !== undefined) {
+		const from = evaluateConstant(a);
+		const to = evaluateConstant(b);
+		if (!(from < to)) {
+			throw new LineError('tracer : intervalle vide : la borne de gauche doit être la plus petite');
+		}
+		parsed.from = from;
+		parsed.to = to;
+	}
+	if (count !== undefined) parsed.minPoints = Number(count);
+	return parsed;
+}
+
+/**
+ * La fonction dessinée qui passe par tous les nœuds de la courbe à tracer : elle
+ * montrerait la réponse (même expression ou expression équivalente)
+ */
+function drawnCurveAnswer(
+	functions: CourbeFunction[],
+	table: FunctionTable,
+	nodes: CourbePlacedPoint[]
+): CourbeFunction | undefined {
+	if (nodes.length === 0) return undefined;
+	return functions.find((fn) => {
+		const entry = table.get(fn.name);
+		if (entry === undefined) return false;
+		return nodes.every((p) => {
+			if (!inDomain(p.x, entry.domain)) return false;
+			const y = entry.evaluate(p.x);
+			return Number.isFinite(y) && Math.abs(y - p.y) <= 1e-9 * Math.max(1, Math.abs(p.y));
+		});
+	});
 }
 
 /** Ce qui empêche l'élève de tracer la droite : moins de deux nœuds dans la fenêtre */
-function traceProblem(
-	tracer: CourbeLineToTrace,
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>
-): string | null {
+function traceProblem(tracer: CourbeLineToTrace, spec: CourbeGridSpec): string | null {
 	if (tracer.equation === MASKED_EQUATION) return null;
 	const coefficients = lineCoefficients(tracer.equation);
 	if (typeof coefficients === 'string') return coefficients;
@@ -1104,16 +1391,46 @@ function traceProblem(
 	return `la droite ${tracer.equation} passe par moins de deux nœuds de la grille dans la fenêtre : l'élève ne peut pas la tracer (régler x:, y: ou grille:)`;
 }
 
+/**
+ * Ce qui empêche l'élève de construire l'escalier (message sans « construire : ») :
+ * un coin (u_{k−1} ; u_k) hors de la fenêtre, deux termes consécutifs à moins de deux
+ * marges (indiscernables au toucher) ; null s'il peut le construire
+ */
+function buildProblem(build: ParsedBuild, w: CourbeWindow, margin: number): string | null {
+	const french = (value: number) => formatPlain(value).replace('.', ',');
+	const where = `x de ${french(w.xMin)} à ${french(w.xMax)}, y de ${french(w.yMin)} à ${french(w.yMax)}`;
+	const name = (k: number) => termName(build.sequenceName, build.firstIndex + k);
+	const inX = (v: number) => v >= w.xMin && v <= w.xMax;
+	const inY = (v: number) => v >= w.yMin && v <= w.yMax;
+	if (!inX(build.start)) {
+		return `${name(0)} (${french(build.start)}) est hors de la fenêtre (${where}) : régler x:`;
+	}
+	const values = [build.start, ...build.terms];
+	for (let k = 1; k < values.length; k++) {
+		const v = values[k];
+		if (!inX(v) || !inY(v)) {
+			return `${name(k)} (≈ ${twoDecimals(v)}) est hors de la fenêtre (${where}) : régler x: ou y:`;
+		}
+	}
+	for (let k = 1; k < values.length; k++) {
+		const gap = Math.abs(values[k] - values[k - 1]);
+		if (gap < 2 * margin) {
+			return `${name(k - 1)} et ${name(k)} sont trop proches (écart ≈ ${twoDecimals(gap)}, moins de deux marges de ${french(margin)}) : l'élève ne peut pas les distinguer ; construire moins de termes ou resserrer x:`;
+		}
+	}
+	return null;
+}
+
 /** `axes: x = Durée (min) ; y = Température (°C)` : un titre par axe, un ou deux axes */
 function parseAxisTitles(value: string): CourbeAxisTitles {
 	const example = 'ex. axes: x = Durée (min) ; y = Température (°C)';
 	const titles: CourbeAxisTitles = { x: null, y: null };
 	const parts = splitTopLevel(value, ';');
-	if (value === '' || parts.length > 2) throw new LineError(`axes : un titre par axe (${example})`);
+	if (value === '' || parts.length > 3) throw new LineError(`axes : un titre par axe (${example})`);
 	for (const part of parts) {
 		const match = AXIS_TITLE_REGEX.exec(part);
 		const axis = match?.[1].toLowerCase();
-		if (!match || (axis !== 'x' && axis !== 'y')) {
+		if (!match || (axis !== 'x' && axis !== 'y' && axis !== 'droite')) {
 			throw new LineError(`axes : « ${part} » mal écrit (${example})`);
 		}
 		const title = match[2].trim();
@@ -1123,10 +1440,60 @@ function parseAxisTitles(value: string): CourbeAxisTitles {
 				`axes : titre de l'axe ${axis} trop long (${COURBE_LIMITS.axisTitle} caractères au plus)`
 			);
 		}
-		if (titles[axis] !== null) throw new LineError(`axes : axe ${axis} nommé deux fois`);
+		if ((titles[axis] ?? null) !== null) throw new LineError(`axes : axe ${axis} nommé deux fois`);
 		titles[axis] = title;
 	}
 	return titles;
+}
+
+/**
+ * Axe de droite incomplet (outil 115) : `droite:` sans sa série, la série sans
+ * `droite:` ou sans série à gauche, deux séries de la même couleur, titre de
+ * droite sans axe de droite. null : rien à redire.
+ */
+function rightAxisError(
+	droite: CourbeRightAxis | undefined,
+	right: CourbeData | undefined,
+	left: CourbeData | undefined,
+	titles: CourbeAxisTitles | undefined,
+	axesLine: number
+): { line: number; message: string } | null {
+	if (right !== undefined && droite === undefined) {
+		return {
+			line: right.line,
+			message:
+				"données droite: se lit sur l'axe de droite : ajoute sa fenêtre (ex. droite: 0 ; 1000)"
+		};
+	}
+	if (droite !== undefined && right === undefined) {
+		return {
+			line: droite.line,
+			message: 'droite: sans série à lire : ajoute données droite: (…) ; (…)'
+		};
+	}
+	if (right !== undefined && left === undefined) {
+		return {
+			line: right.line,
+			message: 'données droite: va avec une série lue à gauche (données: …)'
+		};
+	}
+	if (right !== undefined && left !== undefined) {
+		const leftColor = left.color ?? COURBE_DATA_COLOR;
+		const rightColor = right.color ?? COURBE_RIGHT_DATA_COLOR;
+		if (leftColor === rightColor) {
+			return {
+				line: right.line,
+				message: `les deux séries sont de la même couleur (${rightColor}) : chaque axe prend la couleur de sa série, choisis-en une autre`
+			};
+		}
+	}
+	if ((titles?.droite ?? null) !== null && droite === undefined) {
+		return {
+			line: axesLine,
+			message: 'axes : titre droite sans axe de droite (ajoute droite: et données droite:)'
+		};
+	}
+	return null;
 }
 
 // ============================================================================
@@ -1148,6 +1515,8 @@ export function parseCourbeContent(source: string): CourbeNode {
 	let windowLines: { x?: number; y?: number } = {};
 	let grid: CourbeGrid | null = null;
 	let size: CourbeSize = 'moyenne';
+	/** Ligne de `repere: orthonormé` ; 0 sans elle */
+	let orthonormalLine = 0;
 	let description: string | null = null;
 	const functions: CourbeFunction[] = [];
 	const functionTable: FunctionTable = new Map();
@@ -1163,13 +1532,24 @@ export function parseCourbeContent(source: string): CourbeNode {
 	let axisTitles: CourbeAxisTitles | undefined;
 	let tracer: CourbeLineToTrace | undefined;
 	let vecteur: CourbeVectorToTrace | undefined;
+	/** Courbe à tracer point par point, complétée une fois la fenêtre lue */
+	let curve: ParsedCurve | undefined;
 	/** Combinaison à tracer (`tracer: vecteur u + v`), lue après points: et vecteurs: */
 	let combination: string | undefined;
 	/** `vecteurs:`, lu après points: */
 	let givenLine: { value: string; line: number } | undefined;
 	let donnees: CourbeData | undefined;
+	/** Axe de droite (outil 115) : fenêtre et série, vérifiées ensemble une fois tout lu */
+	let droite: CourbeRightAxis | undefined;
+	let donneesDroite: CourbeData | undefined;
+	let axesLine = 0;
+	/** `construire N` : la marge se calcule une fois la fenêtre lue */
+	let build: ParsedBuild | undefined;
 	let caseIndex: number | undefined;
 	let caseLine = 0;
+	/** `solution: oui` : la réponse du geste dessinée (corrigé imprimé d'une série) */
+	let solution: boolean = false;
+	let solutionLine = 0;
 
 	const fail = (line: number, content: string, error: unknown) => {
 		const message = error instanceof Error ? error.message : String(error);
@@ -1191,6 +1571,12 @@ export function parseCourbeContent(source: string): CourbeNode {
 					throw new LineError(`au plus ${COURBE_LIMITS.sequences} suites par figure`);
 				}
 				const parsed = parseSequenceLine(name, arg, rest, line, sequenceTermsLeft);
+				if (parsed.build !== null && build !== undefined) {
+					throw new LineError(
+						`une seule suite à construire par repère (déjà ${build.sequenceName}, ligne ${build.line})`
+					);
+				}
+				if (parsed.build !== null) build = parsed.build;
 				sequences.push(parsed.sequence);
 				sequenceTermsLeft -= parsed.computed;
 				for (const message of parsed.warnings) {
@@ -1215,9 +1601,10 @@ export function parseCourbeContent(source: string): CourbeNode {
 				return;
 			}
 
-			const kv = KEY_LINE_REGEX.exec(content);
+			const rightData = RIGHT_DATA_LINE_REGEX.exec(content);
+			const kv = rightData ?? KEY_LINE_REGEX.exec(content);
 			if (!kv) throw new LineError(`ligne incomprise « ${content} »`);
-			const key = canonicalKey(kv[1]);
+			const key = rightData ? 'données droite' : canonicalKey(kv[1]);
 			const value = kv[2].trim();
 			if (!(KNOWN_KEYS as readonly string[]).includes(key)) {
 				throw new LineError(
@@ -1273,16 +1660,29 @@ export function parseCourbeContent(source: string): CourbeNode {
 					size = s as CourbeSize;
 					break;
 				}
+				case 'repere':
+					if (!ORTHONORMAL_REGEX.test(value)) {
+						throw new LineError(`repere « ${value} » inconnu (seule valeur possible : orthonormé)`);
+					}
+					orthonormalLine = line;
+					break;
 				case 'description':
 					description = value === '' ? null : value;
 					break;
 				case 'axes':
 					axisTitles = parseAxisTitles(value);
+					axesLine = line;
 					break;
 				case 'tracer':
-					if (isVectorLine(value)) {
+					if (isCurveLine(value)) curve = parseCurveToTrace(value, line);
+					else if (isVectorLine(value)) {
 						const written = splitVectorLine(value);
-						if (isCombinationText(written.text)) {
+						if (isCombinationText(written.text.replace(/\s+vers\s+\S+$/, ''))) {
+							if (/\s+vers\s+\S+$/.test(written.text)) {
+								throw new LineError(
+									'tracer : vers (extrémité imposée) seulement avec un vecteur donné par ses coordonnées, pas avec une combinaison (ex. tracer: vecteur u = (3 ; -2) vers B)'
+								);
+							}
 							combination = written.text;
 							vecteur = {
 								name: '',
@@ -1299,6 +1699,29 @@ export function parseCourbeContent(source: string): CourbeNode {
 				case 'données':
 					donnees = parseData(value, line);
 					break;
+				case 'données droite':
+					donneesDroite = parseData(value, line, 'données droite');
+					break;
+				case 'droite': {
+					const [min, max] = parsePair(value, 'droite');
+					if (!(min < max))
+						throw new LineError(
+							`droite : la borne du bas (${formatPlain(min)}) doit être inférieure à celle du haut (${formatPlain(max)})`
+						);
+					const problem = courbeRangeProblem(min, max);
+					if (problem) throw new LineError(`droite : ${problem}`);
+					droite = { min, max, line };
+					break;
+				}
+				case 'solution': {
+					const answer = value.toLowerCase();
+					if (answer !== 'oui' && answer !== 'non') {
+						throw new LineError(`solution « ${value} » : oui ou non`);
+					}
+					solution = answer === 'oui';
+					solutionLine = line;
+					break;
+				}
 				case 'case':
 					if (!/^\d+$/.test(value)) {
 						throw new LineError(`case « ${value} » : numéro de case entier`);
@@ -1370,6 +1793,25 @@ export function parseCourbeContent(source: string): CourbeNode {
 		errors.push({ message: 'Fenêtre manquante : ajouter une ligne « y: min ; max »' });
 	}
 
+	if (errors.length === 0 && orthonormalLine > 0) {
+		const problem = orthonormalProblem(window as CourbeWindow);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${orthonormalLine} : repere : ${problem}`,
+				line: orthonormalLine,
+				content: lines[orthonormalLine - 1].trim()
+			});
+		}
+	}
+
+	/** Le repère où se vérifient les réponses : les nœuds de la grille dépendent du cadre */
+	const gridSpec: CourbeGridSpec = {
+		window: window as CourbeWindow,
+		grid,
+		size,
+		...(orthonormalLine > 0 && { orthonormal: true as const })
+	};
+
 	if (errors.length === 0 && grid !== null) {
 		const g: CourbeGrid = grid;
 		const w = window as CourbeWindow;
@@ -1385,16 +1827,20 @@ export function parseCourbeContent(source: string): CourbeNode {
 		}
 	}
 
-	if (caseIndex !== undefined && !seenKeys.has('placer') && !seenKeys.has('tracer')) {
+	if (
+		caseIndex !== undefined &&
+		!seenKeys.has('placer') &&
+		!seenKeys.has('tracer') &&
+		build === undefined
+	) {
 		errors.push({
-			message: `Ligne ${caseLine} : case: sans objet sans placer: ni tracer:`,
+			message: `Ligne ${caseLine} : case: sans objet sans placer:, tracer: ni construire`,
 			line: caseLine,
 			content: lines[caseLine - 1].trim()
 		});
 	}
 	// Points à placer : noms libres, sur un nœud de la grille, dans la fenêtre
 	if (errors.length === 0 && placer !== undefined) {
-		const gridSpec = { window: window as CourbeWindow, grid, size };
 		for (const target of placer) {
 			if (maskedTargets.has(target)) continue;
 			const problem = targetProblem(target, points, gridSpec);
@@ -1413,13 +1859,47 @@ export function parseCourbeContent(source: string): CourbeNode {
 		const problem =
 			placer !== undefined
 				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
-				: traceProblem(tracer, { window: window as CourbeWindow, grid, size });
+				: traceProblem(tracer, gridSpec);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${tracer.line} : tracer : ${problem}`,
 				line: tracer.line,
 				content: lines[tracer.line - 1].trim()
 			});
+		}
+	}
+
+	// Courbe à tracer : seule sur son repère, bornes sur des nœuds, assez de nœuds
+	let courbeTracee: CourbeCurveToTrace | undefined;
+	if (errors.length === 0 && curve !== undefined) {
+		const from = curve.from ?? gridSpec.window.xMin;
+		const to = curve.to ?? gridSpec.window.xMax;
+		const f = curveEvaluator(curve.expression)!;
+		const named = curve.name;
+		const drawn = drawnCurveAnswer(functions, functionTable, curveNodes(gridSpec, f, from, to));
+		const problem =
+			placer !== undefined
+				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
+				: named !== '' && (functionTable.has(named) || sequences.some((q) => q.name === named))
+					? `nom ${named} déjà utilisé`
+					: drawn !== undefined
+						? `la fonction ${drawn.name} passe par les points de la courbe à tracer : elle dessinerait la réponse`
+						: curveProblem(gridSpec, f, from, to, curve.minPoints);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${curve.line} : tracer : ${problem}`,
+				line: curve.line,
+				content: lines[curve.line - 1].trim()
+			});
+		} else {
+			courbeTracee = {
+				name: curve.name,
+				expression: curve.expression,
+				from,
+				to,
+				minPoints: curve.minPoints ?? integerCurveNodes(gridSpec, f, from, to).length,
+				line: curve.line
+			};
 		}
 	}
 
@@ -1431,6 +1911,33 @@ export function parseCourbeContent(source: string): CourbeNode {
 				message: `Ligne ${donnees.line} : données: et ${gesture} ne vont pas ensemble : la courbe de données se lit, elle ne se construit pas`,
 				line: donnees.line,
 				content: lines[donnees.line - 1].trim()
+			});
+		}
+	}
+
+	// Axe de droite (outil 115) : la fenêtre, sa série et une série à gauche vont ensemble
+	if (errors.length === 0) {
+		const problem = rightAxisError(droite, donneesDroite, donnees, axisTitles, axesLine);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${problem.line} : ${problem.message}`,
+				line: problem.line,
+				content: lines[problem.line - 1].trim()
+			});
+		}
+	}
+	if (
+		errors.length === 0 &&
+		droite !== undefined &&
+		window.xMin !== undefined &&
+		window.yMin !== undefined
+	) {
+		const message = rightAxisProblem({ ...gridSpec, droite });
+		if (message !== null) {
+			errors.push({
+				message: `Ligne ${droite.line} : droite : ${message}`,
+				line: droite.line,
+				content: lines[droite.line - 1].trim()
 			});
 		}
 	}
@@ -1456,24 +1963,85 @@ export function parseCourbeContent(source: string): CourbeNode {
 		}
 	}
 
-	// Vecteur à tracer : seul sur son repère, origine imposée prise dans points:
+	// Vecteur à tracer : seul sur son repère, origine ou extrémité imposée prise dans points:
 	if (errors.length === 0 && vecteur !== undefined) {
 		const origin =
 			vecteur.from === undefined ? undefined : points.find((p) => p.name === vecteur!.from);
 		if (origin !== undefined) vecteur = { ...vecteur, origin: { x: origin.x, y: origin.y } };
+		const end = vecteur.to === undefined ? undefined : points.find((p) => p.name === vecteur!.to);
+		if (end !== undefined) vecteur = { ...vecteur, end: { x: end.x, y: end.y } };
 		const problem =
 			placer !== undefined
 				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
 				: vecteur.from !== undefined && origin === undefined
 					? `origine ${vecteur.from} absente : la donner dans points: (ex. points: ${vecteur.from}(1;2))`
-					: vecteur.coords === null
-						? null
-						: vectorProblem({ window: window as CourbeWindow, grid, size }, vecteur.coords, origin);
+					: vecteur.to !== undefined && end === undefined
+						? `extrémité ${vecteur.to} absente : la donner dans points: (ex. points: ${vecteur.to}(1;2))`
+						: vecteur.coords === null
+							? null
+							: vectorProblem(gridSpec, vecteur.coords, origin, end);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${vecteur.line} : tracer : ${problem}`,
 				line: vecteur.line,
 				content: lines[vecteur.line - 1].trim()
+			});
+		}
+	}
+
+	// Escalier à construire : aucune autre suite en escalier, elle dessinerait la réponse
+	const drawnStaircase =
+		build === undefined ? undefined : sequences.find((q) => q.staircase && !q.staircase.build);
+	if (errors.length === 0 && drawnStaircase !== undefined) {
+		errors.push({
+			message: `Ligne ${drawnStaircase.line} : suite ${drawnStaircase.name} : pas d'${STAIRCASE_WORD} (ni de ${TERMS_WORD}) dans un repère où l'élève doit ${BUILD_WORD} un escalier : il dessinerait la réponse`,
+			line: drawnStaircase.line,
+			content: lines[drawnStaircase.line - 1].trim()
+		});
+	}
+
+	// Escalier à construire : seul geste du repère, coins visibles, termes discernables
+	let construire: CourbeStaircaseToBuild | undefined;
+	if (errors.length === 0 && build !== undefined) {
+		const gesture =
+			placer !== undefined
+				? 'placer:'
+				: seenKeys.has('tracer')
+					? 'tracer:'
+					: donnees !== undefined
+						? 'données:'
+						: null;
+		const margin = buildMargin(window as CourbeWindow);
+		const problem =
+			gesture !== null
+				? `pas avec ${gesture} (un seul geste par repère)`
+				: buildProblem(build, window as CourbeWindow, margin);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${build.line} : ${BUILD_WORD} : ${problem}`,
+				line: build.line,
+				content: lines[build.line - 1].trim()
+			});
+		} else construire = { ...build, margin };
+	}
+
+	// `solution: oui` : il faut une réponse à dessiner, et pas de case (c'est un corrigé)
+	if (solution) {
+		const problem =
+			placer === undefined &&
+			tracer === undefined &&
+			vecteur === undefined &&
+			curve === undefined &&
+			build === undefined
+				? 's’emploie avec placer:, tracer: ou construire'
+				: caseIndex !== undefined
+					? 'pas avec case: (le corrigé ne se remplit pas)'
+					: null;
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${solutionLine} : solution : ${problem}`,
+				line: solutionLine,
+				content: lines[solutionLine - 1].trim()
 			});
 		}
 	}
@@ -1490,13 +2058,19 @@ export function parseCourbeContent(source: string): CourbeNode {
 					areas,
 					tangents,
 					size,
+					...(orthonormalLine > 0 && { orthonormal: true as const }),
 					description,
 					...(placer !== undefined && { placer }),
 					...(tracer !== undefined && { tracer }),
 					...(vecteur !== undefined && { vecteur }),
+					...(courbeTracee !== undefined && { courbeTracee }),
 					...(vecteurs !== undefined && { vecteurs }),
+					...(construire !== undefined && { construire }),
 					...(axisTitles !== undefined && { axisTitles }),
-					...(donnees !== undefined && { donnees })
+					...(donnees !== undefined && { donnees }),
+					...(droite !== undefined && { droite }),
+					...(donneesDroite !== undefined && { donneesDroite }),
+					...(solution ? { solution: true as const } : {})
 				}
 			: null;
 

@@ -1,0 +1,366 @@
+{
+	"id": "ff9bb2fb-9104-43af-98a8-344df090f716",
+	"title": "Factoriser $a^2-b^2$",
+	"grades": ["3"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "b",
+				"expression": "1..9!a"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}+{{eval:bc}})({{a}}-{{eval:bc}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}-{{eval:bc}})^2",
+							"message": "Une différence de deux carrés n'est pas un carré : $a^2-b^2=(a+b)(a-b)$, un facteur avec « + », l'autre avec « − ».",
+							"label": "Pris pour (a − b)²"
+						},
+						{
+							"answer": "({{a}}+{{eval:bc}})^2",
+							"message": "Une différence de deux carrés n'est pas un carré : $a^2-b^2=(a+b)(a-b)$, un facteur avec « + », l'autre avec « − ».",
+							"label": "Deux fois le signe +"
+						},
+						{
+							"answer": "({{a}}+{{eval:b^2*c}})({{a}}-{{eval:b^2*c}})",
+							"message": "Dans $a^2-b^2=(a+b)(a-b)$, $a$ et $b$ sont les nombres dont les carrés sont dans l'expression : prends la racine du coefficient.",
+							"label": "Racine du coefficient oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:a^2}}-{{eval:(bc)^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a^2}}-{{eval:(bc)^2}}               &=  {{a}}^2-({{eval:bc}})^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "({{eval:bc}}+{{a}})({{eval:bc}}-{{a}})",
+					"expectedErrors": [
+						{
+							"answer": "({{eval:bc}}-{{a}})^2",
+							"message": "Une différence de deux carrés n'est pas un carré : $a^2-b^2=(a+b)(a-b)$, un facteur avec « + », l'autre avec « − ».",
+							"label": "Pris pour (a − b)²"
+						},
+						{
+							"answer": "({{eval:bc}}+{{a}})^2",
+							"message": "Une différence de deux carrés n'est pas un carré : $a^2-b^2=(a+b)(a-b)$, un facteur avec « + », l'autre avec « − ».",
+							"label": "Deux fois le signe +"
+						},
+						{
+							"answer": "({{eval:b^2*c}}+{{a}})({{eval:b^2*c}}-{{a}})",
+							"message": "Dans $a^2-b^2=(a+b)(a-b)$, $a$ et $b$ sont les nombres dont les carrés sont dans l'expression : prends la racine du coefficient.",
+							"label": "Racine du coefficient oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Factorise.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:(bc)^2}}-{{eval:a^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:(bc)^2}} - {{eval:a^2}}               &=  ({{eval:bc}})^2 - {{a}}^2 \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"hint": "Commence par mettre en facteur le nombre commun aux deux termes, puis regarde ce qui reste.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}({{c}}+{{a}})({{c}}-{{a}})",
+					"expectedErrors": [
+						{
+							"label": "Facteur k oublié",
+							"answer": "({{c}}+{{a}})({{c}}-{{a}})",
+							"message": "Tu as oublié le facteur commun ${{k}}$ : ton produit ne vaut pas l'expression."
+						},
+						{
+							"label": "Carré au lieu de a² − b²",
+							"answer": "{{k}}({{c}}-{{a}})^2",
+							"message": "Une différence de deux carrés se factorise en un produit d'une somme par une différence, pas en un carré."
+						}
+					]
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{k}}{{c}}^2-{{eval:k*a^2}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On met d'abord le facteur commun $\\textcolor{{{color:primary.0}}}{{{k}}}$ en facteur.",
+					"$$\\begin{align} {{k}}{{c}}^2-{{eval:k*a^2}} &= \\textcolor{{{color:primary.0}}}{{{k}}}({{c}}^2-{{eval:a^2}}) \\\\ &= \\textcolor{{{color:primary.0}}}{{{k}}}({{c}}^2-{{a}}^2) \\\\ &= {{solution}} \\end{align}$$",
+					"On a utilisé $a^2 - b^2 = (a + b)(a - b)$ : la factorisation est finie, il ne reste que des facteurs du premier degré et un nombre."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["(7+9z)(7-9z)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(9z+7)(9z-7)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(9z-7)(9z+7)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "facteurs permutés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["(3z+7)(3z-7)"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "racine du coefficient mal prise",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2(x+3)(x-3)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : 2x² − 18 = 2(x + 3)(x − 3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2(x-3)(x+3)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : ordre des facteurs",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2(x^2-9)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : 2(x² − 9) non fini",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(2x-6)(x+3)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : (2x − 6)(x + 3) non fini",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["(x-3)(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le facteur commun $2$ : ton produit ne vaut pas l'expression."
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : k oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2(x-3)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés se factorise en un produit d'une somme par une différence, pas en un carré."
+			},
+			"variables": {
+				"a": "3",
+				"c": "x|x",
+				"k": "2"
+			},
+			"description": "F7 : carré",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3(y+5)(y-5)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"c": "y|y",
+				"k": "3"
+			},
+			"description": "F7 : 3y² − 75 = 3(y + 5)(y − 5)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : (a − b)²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(7-9z)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas un carré : $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, un facteur avec « + », l'autre avec « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a + b)²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(7+9z)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas un carré : $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, un facteur avec « + », l'autre avec « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(7+81z)(7-81z)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, $a$ et $b$ sont les nombres dont les carrés sont dans l'expression : prends la racine du coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a − b)²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(9z-7)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas un carré : $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, un facteur avec « + », l'autre avec « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a + b)²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(9z+7)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de deux carrés n'est pas un carré : $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, un facteur avec « + », l'autre avec « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["(81z+7)(81z-7)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $a^2 - b^2 = \\left( a + b \\right) \\left( a - b \\right)$, $a$ et $b$ sont les nombres dont les carrés sont dans l'expression : prends la racine du coefficient."
+			}
+		}
+	]
+}

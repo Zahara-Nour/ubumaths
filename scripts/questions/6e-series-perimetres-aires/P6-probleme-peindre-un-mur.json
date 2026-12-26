@@ -1,0 +1,212 @@
+{
+	"id": "1218c9ff-bc62-41dd-8425-37c17a5bd18a",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-201"
+	},
+	"title": "Problème : peindre un mur",
+	"description": "Problème : aire d'un mur moins une porte, puis pots de 10 m² arrondis au-dessus (2 cases) ; erreurs prévues : porte pas retirée ou ajoutée, périmètre ; arrondi au-dessous, pas arrondi, porte comprise",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un mur rectangulaire mesure ${{L}}~\\unit{m}$ de long et ${{h}}~\\unit{m}$ de haut. Il a une porte de ${{a}}~\\unit{m}$ de large et ${{b}}~\\unit{m}$ de haut, qu'on ne peint pas. Un pot de peinture couvre $10~\\unit{m^2}$.\n\nAire à peindre : $?~\\unit{m^2}$\n\nNombre de pots à acheter : $?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "4..12"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..3"
+				},
+				{
+					"name": "S",
+					"expression": "eval:L*h-a*b"
+				}
+			],
+			"conditions": [
+				"b<h",
+				"mod(S,10)!=0",
+				"L*h!=2*(L+h)",
+				"L*h!=2*(L+h)-a*b",
+				"L*h+a*b!=2*(L+h)-a*b",
+				"ceil(S/10)!=ceil(L*h/10)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{S}}",
+					"expectedErrors": [
+						{
+							"label": "Porte pas retirée",
+							"answer": "{{eval:L*h}}",
+							"message": "Tu n'as pas retiré la porte : on ne la peint pas, enlève son aire de celle du mur."
+						},
+						{
+							"label": "Porte ajoutée",
+							"answer": "{{eval:L*h+a*b}}",
+							"message": "Tu as ajouté l'aire de la porte : on ne la peint pas, il faut l'enlever."
+						},
+						{
+							"label": "Périmètre au lieu de l'aire",
+							"answer": "{{eval:2*(L+h)-a*b}}",
+							"message": "Tu as utilisé le périmètre du mur : la peinture couvre toute sa surface, il faut son aire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ceil(S/10)}}",
+					"expectedErrors": [
+						{
+							"label": "Arrondi au-dessous",
+							"answer": "{{eval:floor(S/10)}}",
+							"message": "Tu as arrondi au-dessous : avec ce nombre de pots, il manquerait de la peinture. On achète un pot de plus."
+						},
+						{
+							"label": "Pas arrondi",
+							"answer": "{{eval:S/10;d}}",
+							"message": "On achète des pots entiers : arrondis au nombre entier de pots qui suffit."
+						},
+						{
+							"label": "Pots de la porte comprise",
+							"answer": "{{eval:ceil(L*h/10)}}",
+							"message": "Tu as compté les pots pour tout le mur, porte comprise : calcule-les avec l'aire à peindre, sans la porte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du mur : ${{L}}\\times{{h}}={{eval:L*h}}~\\unit{m^2}$ ; aire de la porte : ${{a}}\\times{{b}}={{eval:a*b}}~\\unit{m^2}$.",
+					"Aire à peindre : ${{eval:L*h}}-{{eval:a*b}}=\\textcolor{{{color:primary.0}}}{{{S}}~\\unit{m^2}}$.",
+					"${{S}}\\div10={{eval:S/10;d}}$ : ${{eval:floor(S/10)}}$ pots ne suffisent pas, il en faut $\\textcolor{{{color:primary.0}}}{{{eval:ceil(S/10)}}}$."
+				]
+			},
+			"hint": "Calcule l'aire du mur, puis enlève celle de la porte. Pour les pots, peut-on acheter un morceau de pot ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 19 ; 2",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["19", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as pas retiré la porte : on ne la peint pas, enlève son aire de celle du mur.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["21", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas retiré la porte : on ne la peint pas, enlève son aire de celle du mur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté l'aire de la porte : on ne la peint pas, il faut l'enlever.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["23", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'aire de la porte : on ne la peint pas, il faut l'enlever."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as utilisé le périmètre du mur : la peinture couvre toute sa surface, il faut son aire.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["18", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le périmètre du mur : la peinture couvre toute sa surface, il faut son aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as arrondi au-dessous : avec ce nombre de pots, il manquerait de la peinture. On achète un pot de plus.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["19", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi au-dessous : avec ce nombre de pots, il manquerait de la peinture. On achète un pot de plus."
+			}
+		},
+		{
+			"description": "Erreur prévue : On achète des pots entiers : arrondis au nombre entier de pots qui suffit.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["19", "1{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On achète des pots entiers : arrondis au nombre entier de pots qui suffit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les pots pour tout le mur, porte comprise : calcule-les avec l'aire à peindre, sans la porte.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "7",
+				"h": "3",
+				"a": "1",
+				"b": "2",
+				"S": "19"
+			},
+			"answers": ["19", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les pots pour tout le mur, porte comprise : calcule-les avec l'aire à peindre, sans la porte."
+			}
+		}
+	]
+}

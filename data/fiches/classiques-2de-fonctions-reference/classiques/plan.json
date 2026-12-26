@@ -1,0 +1,129 @@
+{
+	"fiche": "Fonctions · Grands classiques",
+	"fiche_en": "Functions · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Les fonctions de référence dans la nature",
+			"position": 1,
+			"en": "Standard functions in nature"
+		},
+		{
+			"id": "S2",
+			"title": "Relier deux courbes",
+			"position": 2,
+			"en": "Connecting two graphs"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Pourquoi les géants n'existent pas",
+			"en_title": "Why giants do not exist",
+			"category": "application",
+			"noeuds": [
+				"cube",
+				"cubeEquations",
+				"carreCourbe",
+				"inverseCourbe",
+				"inverseVariations",
+				"generalites",
+				"comparaison",
+				"puissances"
+			],
+			"themes": ["Fonctions de référence", "Calcul numérique"],
+			"points": ["2-495", "2-334", "2-470", "2-335", "2-360", "2-427", "2-428", "2-270"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "À quelle distance est l'horizon ?",
+			"en_title": "How far away is the horizon?",
+			"category": "application",
+			"noeuds": [
+				"racine",
+				"racineEquations",
+				"generalites",
+				"pythagore",
+				"racinesProprietes",
+				"racinesCalculs",
+				"contreExemple"
+			],
+			"themes": ["Fonctions de référence", "Géométrie : mesures"],
+			"points": ["2-495", "2-467", "2-469", "2-271", "2-261", "4-034", "2-212"]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "La chute des corps",
+			"en_title": "Falling bodies",
+			"category": "application",
+			"noeuds": [
+				"carre",
+				"carreVariations",
+				"carreEquations",
+				"carreCourbe",
+				"generalites",
+				"absurde"
+			],
+			"themes": ["Fonctions de référence", "Logique et raisonnement"],
+			"points": ["2-495", "2-334", "2-359", "2-461", "2-463", "2-217"]
+		},
+		{
+			"key": "C04",
+			"section": "S1",
+			"title": "La troisième loi de Kepler",
+			"en_title": "Kepler's third law",
+			"category": "application",
+			"noeuds": [
+				"racine",
+				"cube",
+				"cubeEquations",
+				"inverseVariations",
+				"generalites",
+				"racinesProprietes",
+				"racinesCalculs",
+				"comparaison"
+			],
+			"themes": ["Fonctions de référence", "Calcul numérique"],
+			"points": ["2-495", "2-470", "2-360", "2-261", "2-271", "2-427"]
+		},
+		{
+			"key": "C05",
+			"section": "S1",
+			"title": "La loi de Mariotte",
+			"en_title": "Boyle's law",
+			"category": "application",
+			"noeuds": [
+				"inverse",
+				"inverseCourbe",
+				"inverseVariations",
+				"inverseEquations",
+				"generalites",
+				"isoler"
+			],
+			"themes": ["Fonctions de référence", "Équations et inéquations"],
+			"points": ["2-495", "2-335", "2-360", "2-342", "2-464", "2-466", "2-273"]
+		},
+		{
+			"key": "C06",
+			"section": "S2",
+			"title": "Carré et racine carrée : deux courbes en miroir",
+			"en_title": "Square and square root: two mirror-image graphs",
+			"category": "application",
+			"noeuds": [
+				"racineCourbe",
+				"carreCourbe",
+				"inverseCourbe",
+				"cube",
+				"racinesProprietes",
+				"logique",
+				"disjonction",
+				"symetrie"
+			],
+			"themes": ["Fonctions de référence", "Logique et raisonnement"],
+			"points": ["2-363", "2-358", "2-334", "2-335", "2-423", "2-410", "2-216", "6-179"]
+		}
+	]
+}

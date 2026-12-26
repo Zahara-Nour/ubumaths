@@ -1,0 +1,470 @@
+{
+	"id": "ea48f760-341d-431b-89aa-49c1798de4d8",
+	"title": "Calculer avec des probabilités conditionnelles",
+	"description": "Arbre à deux épreuves dépendantes (P(A), P_A(B), P_Ā(B) donnés) : P(A ∩ B), P(Ā ∩ B̄), P(A ∩ B̄) par P(A) × P_A(B) ; branches à compléter (événement contraire) ; jamais P(B) (probabilités totales, TSPE-617)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"message": "C'est $P_A(B)$ : $P(A\\cap B)=P(A)\\times P_A(B)$.",
+							"label": "P_A(B) seul"
+						},
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"message": "La probabilité d'un chemin est le produit des probabilités de ses branches.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:a*c/100}}",
+							"message": "$P_{\\overline{A}}(B)$ est la branche qui suit $\\overline{A}$ : sur le chemin $A$ puis $B$, on prend $P_A(B)$.",
+							"label": "Mauvaise branche"
+						},
+						{
+							"answer": "{{eval:(a*b+(10-a)*c)/100}}",
+							"message": "C'est $P(B)$, la somme des deux chemins qui mènent à $B$. $P(A\\cap B)$ ne compte que le chemin $A$ puis $B$.",
+							"label": "P(B)"
+						}
+					]
+				}
+			],
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'événement « l'élève est demi-pensionnaire » et $B$ l'événement « l'élève vient au lycée en bus ». On sait que $P(A)={{eval:a/10;d}}$, $P_A(B)={{eval:b/10;d}}$ et $P_{\\overline{A}}(B)={{eval:c/10;d}}$. L'arbre pondéré ci-dessous représente la situation.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:c/10;d}}\n  \\overline{B}:{{eval:1-c/10;d}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c"],
+			"correction": {
+				"steps": [
+					"On suit le chemin $A$ puis $B$ : $P(A\\cap B)=P(A)\\times P_A(B)$ (la probabilité d'un chemin est le produit des probabilités de ses branches).",
+					"$P(A\\cap B)={{eval:a/10;d}}\\times{{eval:b/10;d}}=\\textcolor{{{color:primary.0}}}{{{eval:a*b/100;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a)*(10-c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)*(10-b)/100}}",
+							"message": "Sous $\\overline{A}$, la branche $\\overline{B}$ porte $P_{\\overline{A}}(\\overline{B})=1-P_{\\overline{A}}(B)$, pas $1-P_A(B)$.",
+							"label": "Branche sous A"
+						},
+						{
+							"answer": "{{eval:1-c/10}}",
+							"message": "C'est $P_{\\overline{A}}(\\overline{B})$ : multiplie par $P(\\overline{A})$.",
+							"label": "Branche seule"
+						},
+						{
+							"answer": "{{eval:(20-a-c)/10}}",
+							"message": "La probabilité d'un chemin est le produit des probabilités de ses branches.",
+							"label": "Somme"
+						}
+					]
+				}
+			],
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'événement « l'élève est demi-pensionnaire » et $B$ l'événement « l'élève vient au lycée en bus ». On sait que $P(A)={{eval:a/10;d}}$, $P_A(B)={{eval:b/10;d}}$ et $P_{\\overline{A}}(B)={{eval:c/10;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nProbabilité que l'élève ne soit pas demi-pensionnaire et ne vienne pas en bus : $P(\\overline{A}\\cap\\overline{B})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c"],
+			"correction": {
+				"steps": [
+					"On complète l'arbre : $P(\\overline{A})=1-{{eval:a/10;d}}={{eval:1-a/10;d}}$ et $P_{\\overline{A}}(\\overline{B})=1-{{eval:c/10;d}}={{eval:1-c/10;d}}$.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:c/10;d}}\n  \\overline{B}:{{eval:1-c/10;d}}\n```",
+					"$P(\\overline{A}\\cap\\overline{B})=P(\\overline{A})\\times P_{\\overline{A}}(\\overline{B})={{eval:1-a/10;d}}\\times{{eval:1-c/10;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(10-a)*(10-c)/100;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-b/10}}",
+							"message": "C'est $P_A(\\overline{B})$ : multiplie par $P(A)$.",
+							"label": "Branche seule"
+						},
+						{
+							"answer": "{{eval:a*(10-c)/100}}",
+							"message": "Sous $A$, la branche $\\overline{B}$ porte $P_A(\\overline{B})=1-P_A(B)$, pas $1-P_{\\overline{A}}(B)$.",
+							"label": "Branche sous Ā"
+						},
+						{
+							"answer": "{{eval:(a+10-b)/10}}",
+							"message": "La probabilité d'un chemin est le produit des probabilités de ses branches.",
+							"label": "Somme"
+						}
+					]
+				}
+			],
+			"statement": "On choisit au hasard un élève d'un lycée. On note $A$ l'événement « l'élève est demi-pensionnaire » et $B$ l'événement « l'élève vient au lycée en bus ». On sait que $P(A)={{eval:a/10;d}}$, $P_A(B)={{eval:b/10;d}}$ et $P_{\\overline{A}}(B)={{eval:c/10;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\nProbabilité que l'élève soit demi-pensionnaire et ne vienne pas en bus : $P(A\\cap\\overline{B})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c"],
+			"correction": {
+				"steps": [
+					"Sachant $A$, les événements $B$ et $\\overline{B}$ sont contraires : $P_A(\\overline{B})=1-P_A(B)=1-{{eval:b/10;d}}={{eval:1-b/10;d}}$.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:c/10;d}}\n  \\overline{B}:{{eval:1-c/10;d}}\n```",
+					"$P(A\\cap\\overline{B})=P(A)\\times P_A(\\overline{B})={{eval:a/10;d}}\\times{{eval:1-b/10;d}}=\\textcolor{{{color:primary.0}}}{{{eval:a*(10-b)/100;d}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "0,6 × 0,3 = 0,18",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "En fraction",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : P_A(B) seul",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : somme",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "0,4 × 0,3 = 0,12",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : P_Ā(B) au lieu du complément",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}82"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : 1 − P(A ∩ B)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}42"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "0,6 × 0,7 = 0,42",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : P(A ∩ B)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"description": "Erreur : P_A(B̄) seul",
+			"variationIndex": 2
+		},
+		{
+			"description": "v0 : erreur prévue « P_A(B) seul » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P_A \\left( B \\right)$ : $P(A\\cap B)=P(A)\\times P_A(B)$."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Somme » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un chemin est le produit des probabilités de ses branches."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Mauvaise branche » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P_{\\overline{A}}(B)$ est la branche qui suit $\\overline{A}$ : sur le chemin $A$ puis $B$, on prend $P_A \\left( B \\right)$."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « P(B) » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{23}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( B \\right)$, la somme des deux chemins qui mènent à $B$. $P(A\\cap B)$ ne compte que le chemin $A$ puis $B$."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Branche sous A » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{7}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sous $\\overline{A}$, la branche $\\overline{B}$ porte $P_{\\overline{A}}(\\overline{B})=1-P_{\\overline{A}}(B)$, pas $1 - P_A \\left( B \\right)$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Branche seule » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P_{\\overline{A}}(\\overline{B})$ : multiplie par $P(\\overline{A})$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Somme » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un chemin est le produit des probabilités de ses branches."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Branche seule » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P_A(\\overline{B})$ : multiplie par $P \\left( A \\right)$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Branche sous Ā » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sous $A$, la branche $\\overline{B}$ porte $P_A(\\overline{B})=1-P_A(B)$, pas $1-P_{\\overline{A}}(B)$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Somme » ({'a': 6, 'b': 3, 'c': 7})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{13}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un chemin est le produit des probabilités de ses branches."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

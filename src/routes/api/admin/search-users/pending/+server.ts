@@ -13,6 +13,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
+import { activeClassIds } from '#lib/server/admin-user-classes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/search-users/pending/+server');
@@ -31,7 +32,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 				`
 				*,
 				schools (name),
-				class_members (class_id)
+				class_members (class_id, status)
 			`
 			)
 			.eq('status', 'pending')
@@ -42,12 +43,10 @@ export const GET: RequestHandler = async ({ locals }) => {
 			throw error(500, 'Impossible de charger les comptes en attente');
 		}
 
-		// Transform to include class_ids array
+		// Classes d'aujourd'hui : une classe quittée garde son inscription, archivée
 		const usersWithClasses = (users || []).map((user) => ({
 			...user,
-			class_ids: Array.isArray(user.class_members)
-				? user.class_members.map((cm: { class_id: string }) => cm.class_id)
-				: []
+			class_ids: activeClassIds(user.class_members)
 		}));
 
 		return Response.json({ users: usersWithClasses });

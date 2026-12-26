@@ -1,0 +1,205 @@
+{
+	"id": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+	"title": "Tableau croisé : probabilité de A sachant B",
+	"description": "Calculer P_B(A) dans un tableau à double entrée d'effectifs, sans la confondre avec P_A(B)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+c)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+b)}}",
+							"message": "Tu as divisé par le total de la ligne de A : sachant B, on ne garde que la colonne de B.",
+							"label": "P_A(B) au lieu de P_B(A)"
+						},
+						{
+							"answer": "{{eval:a/(a+b+c+d)}}",
+							"message": "Tu as divisé par l'effectif total : sachant l'évènement donné, on ne garde que sa ligne ou sa colonne.",
+							"label": "Division par l'effectif total (P(A ∩ B))"
+						},
+						{
+							"answer": "{{eval:(a+b)/(a+b+c+d)}}",
+							"message": "Tu as calculé la probabilité de A sur tout l'effectif : sachant B, on ne garde que la colonne de B.",
+							"label": "P(A) sans condition"
+						}
+					]
+				}
+			],
+			"statement": "Dans une entreprise, on note $A$ l'événement « le salarié vient au travail en transports en commun » et $B$ l'événement « le salarié habite en ville ». Le tableau donne les effectifs.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| $\\overline{A}$ | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un salarié au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_B(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..60"
+				},
+				{
+					"name": "b",
+					"expression": "4..60"
+				},
+				{
+					"name": "c",
+					"expression": "4..60"
+				},
+				{
+					"name": "d",
+					"expression": "4..60"
+				}
+			],
+			"conditions": ["gcd(a,a+c) > 1", "b != c"],
+			"correction": {
+				"steps": [
+					"Sachant $B$, on ne regarde que la colonne $B$ : ${{eval:a+c}}$ salariés habitent en ville, dont ${{a}}$ viennent en transports en commun.",
+					"$P_B(A)=\\dfrac{ {{a}} }{ {{eval:a+c}} }=\\textcolor{{{color:primary.0}}}{{{eval:a/(a+c)}} }$.",
+					"Attention : $P_A(B)=\\dfrac{ {{a}} }{ {{eval:a+b}} }$ (total de la ligne $A$) est une autre probabilité."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : 12/30 → 2/5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : décimal 0,4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : P_A(B) = 12/40 pris pour P_B(A)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : P(A∩B) = 12/100 pris pour P_B(A)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : 40 % refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{12}{30}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "18",
+				"d": "42"
+			},
+			"description": "v0 : 12/30 non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par le total de la ligne de A : sachant B, on ne garde que la colonne de B.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne de A : sachant B, on ne garde que la colonne de B."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par l'effectif total : sachant l'évènement donné, on ne garde que sa ligne ou sa colonne.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : sachant l'évènement donné, on ne garde que sa ligne ou sa colonne."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité de A sur tout l'effectif : sachant B, on ne garde que la colonne de B.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{9}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de A sur tout l'effectif : sachant B, on ne garde que la colonne de B."
+			}
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+	"title": "Trois courbes à identifier, puis une courbe en S",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"exponentielle"
+	],
+	"points": [
+		"1SPE-270",
+		"TSPE-587",
+		"TSPE-413",
+		"TSPE-420",
+		"TSPE-581",
+		"TCOMP-353",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-265"
+	],
+	"tags": [],
+	"official": "23-MATJ2PO1",
+	"notes": [
+		"Figure : l'original distingue les courbes par le gris, le noir et des pointillés ; ici C1 noire, C2 bleue en pointillés, C3 rouge. Bloc figure à la place du bloc courbe, où le nom de C3 tombait sur un croisement ; axe des ordonnées comprimé (1 unité = 0,7), graduations écrites à la main.",
+		"Partie A, question 3 : abscisses calculées 3,24 ; 4 et 4,76, lues 3,2 ; 4 et 4,8.",
+		"Partie B : fenêtre du logiciel de calcul formel rendue par un tableau.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

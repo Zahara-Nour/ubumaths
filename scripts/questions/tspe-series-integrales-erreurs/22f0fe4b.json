@@ -1,0 +1,423 @@
+{
+	"id": "22f0fe4b-59dd-4750-ac1b-78417647246b",
+	"title": "Approcher une aire par deux suites adjacentes",
+	"description": "Aire sous x ↦ x² sur [0 ; a] par les sommes s_n et S_n : pourquoi s_n ≤ A ≤ S_n (case choix), S_n − s_n (case), rang pour une précision 10^{−p} (case), aire par la somme des carrés donnée (case)",
+	"grades": ["T_SPE"],
+	"level": 6,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On note $\\mathcal{A}$ l'aire du domaine compris entre la courbe de $f:x\\mapsto x^2$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{eval:a}}$. Pour $n\\geqslant 1$, on partage $[0;{{eval:a}}]$ en $n$ intervalles de longueur $\\dfrac{{{eval:a}}}{n}$ et l'on pose $s_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=0}^{n-1}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$ et $S_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=1}^{n}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$.\n\nPourquoi a-t-on $s_n\\leqslant\\mathcal{A}\\leqslant S_n$ pour tout $n\\geqslant 1$ ?\n\n```choix\n- $f$ est croissante sur $[0;{{eval:a}}]$ : sur chaque intervalle, le rectangle de hauteur la valeur à gauche est sous la courbe, celui de hauteur la valeur à droite au-dessus\n- $f$ est positive sur $[0;{{eval:a}}]$\n- $f$ est convexe sur $[0;{{eval:a}}]$\n- Les suites $(s_n)$ et $(S_n)$ ont la même limite\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$s_n$ est la somme des aires des rectangles de hauteur $f$ au bord gauche de chaque intervalle ; $S_n$, au bord droit.",
+					"$f$ est croissante sur $[0;{{eval:a}}]$ : sur chaque intervalle, $f$ est comprise entre sa valeur à gauche et sa valeur à droite.",
+					"Donc $\\textcolor{{{color:primary.0}}}{s_n\\leqslant\\mathcal{A}\\leqslant S_n}$. La positivité seule ne compare pas les rectangles à la courbe."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a^3}}}{n}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3}}",
+							"message": "Tu as oublié de diviser par n : chaque rectangle a pour largeur a sur n.",
+							"label": "Division par n oubliée"
+						},
+						{
+							"answer": "{{if:a!=1|\\frac{{{eval:a^2}}}{n}|{{eval:a^3}}}}",
+							"message": "Il manque un facteur a : les rectangles ont pour largeur a sur n, pas 1 sur n.",
+							"label": "Facteur a oublié"
+						},
+						{
+							"answer": "{{if:a!=1|\\frac{{{eval:a}}}{n}|{{eval:a^3}}}}",
+							"message": "Il manque l'image de a : la différence vaut la largeur des rectangles fois a au carré.",
+							"label": "Image de a oubliée"
+						}
+					]
+				}
+			],
+			"statement": "On note $\\mathcal{A}$ l'aire du domaine compris entre la courbe de $f:x\\mapsto x^2$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{eval:a}}$. Pour $n\\geqslant 1$, on partage $[0;{{eval:a}}]$ en $n$ intervalles de longueur $\\dfrac{{{eval:a}}}{n}$ et l'on pose $s_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=0}^{n-1}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$ et $S_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=1}^{n}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$.\n\nComplète, pour tout $n\\geqslant 1$.\n\n$S_n-s_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux sommes ont en commun les termes de $k=1$ à $k=n-1$ : $S_n-s_n=\\dfrac{{{eval:a}}}{n}\\left(f({{eval:a}})-f(0)\\right)$.",
+					"$f({{eval:a}})-f(0)={{eval:a^2}}$, donc $S_n-s_n=\\dfrac{{{eval:a}}}{n}\\times{{eval:a^2}}$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{S_n-s_n=\\dfrac{{{eval:a^3}}}{n}}$, qui tend vers $0$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3*10^p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3*10^(p-1)}}",
+							"message": "Pour que l'écart soit au plus 10 puissance moins p, n doit valoir au moins son numérateur fois 10 puissance p.",
+							"label": "Puissance de 10 décalée"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:10^p}}|{{eval:a^3*10^(p-1)}}}}",
+							"message": "Tu as oublié le numérateur de l'écart : multiplie 10 puissance p par lui.",
+							"label": "Numérateur oublié"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:a^2*10^p}}|{{eval:a^3*10^(p-1)}}}}",
+							"message": "L'écart vaut a au cube sur n, pas a au carré sur n.",
+							"label": "a au carré au lieu de a au cube"
+						}
+					]
+				}
+			],
+			"statement": "On note $\\mathcal{A}$ l'aire du domaine compris entre la courbe de $f:x\\mapsto x^2$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{eval:a}}$. Pour $n\\geqslant 1$, on partage $[0;{{eval:a}}]$ en $n$ intervalles de longueur $\\dfrac{{{eval:a}}}{n}$ et l'on pose $s_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=0}^{n-1}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$ et $S_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=1}^{n}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$. On a $S_n-s_n=\\dfrac{{{eval:a^3}}}{n}$.\n\nComplète : l'encadrement $s_n\\leqslant\\mathcal{A}\\leqslant S_n$ a une amplitude inférieure ou égale à $10^{-{{eval:p}}}$ si et seulement si\n\n$n\\geqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'amplitude de l'encadrement est $S_n-s_n=\\dfrac{{{eval:a^3}}}{n}$.",
+					"$\\dfrac{{{eval:a^3}}}{n}\\leqslant 10^{-{{eval:p}}}$ si et seulement si $n\\geqslant {{if:a==1||{{eval:a^3}}\\times }}10^{{{eval:p}}}$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{n\\geqslant {{eval:a^3*10^p}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3}}",
+							"message": "Tu as oublié de diviser par 3 : la limite de la somme est a au cube sur 3.",
+							"label": "Division par 3 oubliée"
+						},
+						{
+							"answer": "{{eval:a^3/2}}",
+							"message": "Le quotient de (n + 1)(2n + 1) par n au carré tend vers 2 : avec le 6, on divise a au cube par 3, pas par 2.",
+							"label": "Divisé par 2"
+						},
+						{
+							"answer": "{{if:a!=1|{{eval:a^2/3}}|{{eval:a^3}}}}",
+							"message": "La borne a se met au cube : une primitive de x au carré est x au cube sur 3.",
+							"label": "a au carré au lieu de a au cube"
+						}
+					]
+				}
+			],
+			"statement": "On note $\\mathcal{A}$ l'aire du domaine compris entre la courbe de $f:x\\mapsto x^2$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{eval:a}}$. Pour $n\\geqslant 1$, on partage $[0;{{eval:a}}]$ en $n$ intervalles de longueur $\\dfrac{{{eval:a}}}{n}$ et l'on pose $s_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=0}^{n-1}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$ et $S_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=1}^{n}f\\left(\\dfrac{{{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}k}{n}\\right)$.\n\nOn admet que $\\displaystyle\\sum_{k=1}^{n}k^2=\\dfrac{n(n+1)(2n+1)}{6}$ et que les suites $(s_n)$ et $(S_n)$ sont adjacentes.\n\nCalcule l'aire.\n\n$\\mathcal{A}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n=\\dfrac{{{eval:a}}}{n}\\displaystyle\\sum_{k=1}^{n}\\dfrac{{{if:a^2==1||{{if:a^2==-1|-|{{eval:a^2}}}}}}k^2}{n^2}=\\dfrac{{{eval:a^3}}}{n^3}\\times\\dfrac{n(n+1)(2n+1)}{6}=\\dfrac{{{eval:a^3}}}{6}\\times\\dfrac{(n+1)(2n+1)}{n^2}$.",
+					"$\\dfrac{(n+1)(2n+1)}{n^2}=\\left(1+\\dfrac{1}{n}\\right)\\left(2+\\dfrac{1}{n}\\right)$ tend vers $2$, donc $(S_n)$ tend vers $\\dfrac{{{eval:a^3}}}{3}$.",
+					"Les suites sont adjacentes : $(s_n)$ a la même limite, et $s_n\\leqslant\\mathcal{A}\\leqslant S_n$. Donc $\\textcolor{{{color:primary.0}}}{\\mathcal{A}={{eval:a^3/3}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "f croissante",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "Erreur : positive",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "Erreur : convexe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "Erreur : même limite",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{8}{n}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "8/n",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{4}{n}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "Erreur : a²/n",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{n}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "Erreur : a/n",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["800"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"description": "n ≥ 800",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"description": "Erreur : a³ seul",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"description": "Erreur : 10^p",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "A = 9",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "A = 1/3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Erreur : a³",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Erreur : a³/6",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par n : chaque rectangle a pour largeur a sur n.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par n : chaque rectangle a pour largeur a sur n."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque un facteur a : les rectangles ont pour largeur a sur n, pas 1 sur n.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{4}{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur a : les rectangles ont pour largeur a sur n, pas 1 sur n."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque l'image de a : la différence vaut la largeur des rectangles fois a au carré.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\frac{2}{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque l'image de a : la différence vaut la largeur des rectangles fois a au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pour que l'écart soit au plus 10 puissance moins p, n doit valoir au moins son numérateur fois 10 puissance p.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour que l'écart soit au plus 10 puissance moins p, n doit valoir au moins son numérateur fois 10 puissance p."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié le numérateur de l'écart : multiplie 10 puissance p par lui.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le numérateur de l'écart : multiplie 10 puissance p par lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : L'écart vaut a au cube sur n, pas a au carré sur n.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "2"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart vaut a au cube sur n, pas a au carré sur n."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 3 : la limite de la somme est a au cube sur 3.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 3 : la limite de la somme est a au cube sur 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le quotient de (n + 1)(2n + 1) par n au carré tend vers 2 : avec le 6, on divise a au cube par 3, pas par 2.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{27}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient de (n + 1)(2n + 1) par n au carré tend vers 2 : avec le 6, on divise a au cube par 3, pas par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : La borne a se met au cube : une primitive de x au carré est x au cube sur 3.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne a se met au cube : une primitive de x au carré est x au cube sur 3."
+			}
+		}
+	]
+}

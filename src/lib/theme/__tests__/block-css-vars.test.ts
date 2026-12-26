@@ -30,14 +30,20 @@ const HOOKS_WITH_FALLBACK = [
 	'--slide-padding',
 	'--slide-color',
 	'--primary-rgb',
-	// Couleurs du résultat attendu, posées par `ExpectedResultView` ; `ChoiceList` les reprend
+	// Couleurs du résultat attendu, posées par `SimpleCorrectionView` ; `ChoiceList` les reprend
 	// avec un repli `light-dark(…)` quand il s'affiche hors de lui
 	'--expected-correct',
 	'--expected-incorrect',
 	'--expected-unoptimal',
 	// Plafond de largeur d'un assemblage de cubes dans un choix, posé par `ChoiceList` et
 	// `MultipleChoiceInput` ; `Cubes.svelte` le lit avec un repli `100%`
-	'--espace-taille'
+	'--espace-taille',
+	// Agrandissement des noms d'une figure réduite (outil n° 37), posé par `FigureBlockView` ;
+	// `FigureACompleterView` et `FigureCodesView` le lisent avec un repli `1`
+	'--figure-zoom',
+	// Place du clavier de maths, posée par la page de séance (`/automaths/test`) sur son calque ;
+	// `QuestionCalculatorPanel` la lit avec un repli `0px` (E121)
+	'--keyboard-space'
 ];
 
 const COMPONENTS = [

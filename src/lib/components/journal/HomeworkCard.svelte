@@ -18,7 +18,6 @@
 
 <script lang="ts">
 	import { journalContentPreview } from '#lib/journal/content.ts';
-	import { lore } from '#lib/config/lore.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { ClipboardList, Calendar, Clock, AlertCircle } from '@lucide/svelte';
@@ -115,7 +114,7 @@
 			{:else}
 				<Badge variant="secondary" class="gap-1 text-xs">
 					<ClipboardList class="h-3 w-3" />
-					{lore.learning.homework}
+					Travail à faire
 				</Badge>
 			{/if}
 		</div>

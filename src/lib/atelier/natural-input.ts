@@ -57,14 +57,16 @@ export type CalcText = { ok: true; text: string } | { ok: false; message: string
 export const SMALL_WORDS: readonly string[] = 'de à en sur pour dans et ordre par'.split(' ');
 
 /** Les mots-clés qui séparent les cases d'un modèle (`atelier-syntaxe.md`). */
-const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set('de à en pour dans sur et ordre'.split(' '));
+const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set(
+	'de à en pour dans sur et ordre par'.split(' ')
+);
 
 /** Les formes conjuguées (décision 2) : « résous », « dérive ». */
 const CONJUGATIONS: ReadonlyMap<string, string> = new Map(
 	(
 		'simplifier simplifie, factoriser factorise, dériver dérive, résoudre résous, intégrer intègre, ' +
 		'évaluer évalue, développer développe, simuler simule, comparer compare, croiser croise, ' +
-		'filtrer filtre, convertir convertis, exporter exporte'
+		'filtrer filtre, convertir convertis, exporter exporte, diviser divise, décomposer décompose'
 	)
 		.split(', ')
 		.map((pair) => pair.split(' ') as [string, string])
@@ -229,21 +231,69 @@ function unitLine(line: LineKind): boolean {
 /**
  * Ce que devient un mot FINI (décision 4), ou `null` : rien ne change. Un mot
  * de commande seulement en tête ; un petit mot seulement dans une commande
- * (« sur » aussi après le `=` d'une fonction) ; une unité seulement après
+ * (« sur », « pour » aussi après le `=` d'une fonction) ; une unité seulement après
  * « nombre + espace », jamais dans une commande ni une définition de fonction.
  */
 export function finishedWordLatex(
 	found: WordAtCaret,
 	line: LineKind,
-	words: readonly CommandWord[]
+	words: readonly CommandWord[],
+	lineLatex = ''
 ): string | null {
 	const { word, place } = found;
 	const text = String.raw`\text{${word}}`;
 	if (place === 'start' && found.atoms > 1) return findCommand(words, word) ? text : null;
 	if (line === 'command') return isSmallWord(word) ? text : null;
-	if (line === 'function-definition') return normalized(word) === 'sur' ? text : null;
+	if (line === 'function-definition')
+		return definitionWord(normalized(word), lineLatex) ? text : null;
 	const unit = place === 'after-number' && unitLine(line) && (word === 'min' || isUnit(word));
 	return unit ? String.raw`\mathrm{${word}}` : null;
+}
+
+/**
+ * Les mots d'une définition de fonction : « sur », « pour » (chantier
+ * fonctions-domaines) ; « ou », « et » seulement après « pour », dans la
+ * condition — `f(t) = et` reste e·t.
+ */
+function definitionWord(word: string, lineLatex: string): boolean {
+	if (word === 'sur' || word === 'pour') return true;
+	return (word === 'ou' || word === 'et') && /\\text\{\s*pour\s*\}/.test(lineLatex);
+}
+
+/** Les mots d'une définition, le plus long d'abord : « pour » avant son « ou ». */
+const CARD_WORDS = ['pour', 'sur', 'ou', 'et'] as const;
+
+/**
+ * Dans la CARTE d'une fonction, le mot qui finit au curseur, à l'espace qui le
+ * suit : son LaTeX (`\text{ pour }`, l'écriture que la carte réaffiche) et le
+ * nombre de lettres qu'il remplace ; `null` sinon. La carte ignore l'espace :
+ * MathLive y colle le mot à ce qui précède (`xpour`, `x<0ou`), le mot est
+ * donc la FIN de la suite de lettres. « ou », « et » seulement après « pour »,
+ * comme dans la console (`definitionWord`) : `f(x) = e t` reste e·t.
+ */
+export function cardWordAtCaret(before: string): { latex: string; atoms: number } | null {
+	const sinon = sinonAtCaret(before);
+	if (sinon !== null) return sinon;
+	// Les lettres d'une commande (`\infty`) ne sont pas un mot
+	const run = new RegExp(`(?<![\\\\${LETTER}])[${LETTER}]+$`).exec(before)?.[0];
+	if (run === undefined) return null;
+	const word = CARD_WORDS.find((candidate) => run.endsWith(candidate));
+	if (word === undefined || !definitionWord(word, before)) return null;
+	// L'espace tapée juste avant (`x\,pour`, `mathModeSpace`) : le mot a déjà ses blancs
+	const spaced = run === word && before.slice(0, -word.length).endsWith('\\,');
+	return { latex: String.raw`\text{ ${word} }`, atoms: word.length + (spaced ? 1 : 0) };
+}
+
+/**
+ * « sinon » dans la carte : MathLive a fait de « sin » le sinus (`\sin on`,
+ * trois atomes : `\sin`, o, n). Le mot seulement après un « pour » — le
+ * dernier morceau d'une écriture par morceaux ; `f(x) = 2x sinon` seule reste
+ * un sinus.
+ */
+function sinonAtCaret(before: string): { latex: string; atoms: number } | null {
+	const found = /(\\,)?\\sin\s*o\s*n$/.exec(before);
+	if (found === null || !/\\text\{\s*pour\s*\}/.test(before)) return null;
+	return { latex: String.raw`\text{ sinon }`, atoms: 3 + (found[1] === undefined ? 0 : 1) };
 }
 
 /**
@@ -299,6 +349,53 @@ export function denominatorOf(fraction: string): string | null {
 }
 
 /**
+ * L'exposant de ce que MathLive range derrière une base (`^{20}`, `_1^2`,
+ * `\sin^{2}`), ou `null` : rien d'autre qu'un exposant en bout, et pas la borne
+ * d'une somme ou d'une intégrale (`\sum_{k=1}^{20}`), où l'on tape une expression.
+ */
+export function exponentOf(script: string): string | null {
+	if (/^\\(?:sum|prod|i{1,3}nt|oint|lim|big[a-z]+)(?![a-z])/.test(script)) return null;
+	const match =
+		/^(?:\\[A-Za-z]+)?(?:_(?:[^{\\]|\{(?:[^{}]|\{[^{}]*\})*\}))?\^(?:(\d)|\{((?:[^{}]|\{,\})*)\})$/.exec(
+			script
+		);
+	return match === null ? null : (match[1] ?? match[2]);
+}
+
+/** Un exposant fait d'un nombre seul : signe et virgule compris (`20`, `-3`, `0{,}5`). */
+const NUMBER_EXPONENT = /^[+-]?\d+(\{,\}|[.,])?\d*$/;
+
+/**
+ * La frappe `typed` fait-elle redescendre de cet exposant ? (V357, David,
+ * 2026-12-23) Un nombre reste en haut en entier — `2^20`, `2^-3`, `2^0,5` —,
+ * ce qui suit redescend (`x^2+1`). Un exposant avec une lettre se quitte par →.
+ */
+export function leavesExponent(exponent: string, typed: string): boolean {
+	const number = NUMBER_EXPONENT.exec(exponent);
+	if (number === null || /^\d$/.test(typed)) return false;
+	return number[1] !== undefined || !/^(?:\{,\}|[.,])$/.test(typed);
+}
+
+/**
+ * `1 000 000/4` tapé au clavier : le champ ne met en fraction que le dernier
+ * groupe (`1\,000\,\frac{000}{4}`). Le nombre entier passe au numérateur
+ * (V232, vu à l'écran le 2026-12-07). Groupes 1 et 2 : le nombre avant la
+ * fraction ; groupe 3 : le numérateur, un groupe de trois chiffres.
+ */
+const THOUSANDS_BEFORE_FRACTION =
+	/(?<![\d,}])(\d{1,3})((?:(?:\\,|\\ |~|\s)+\d{3})*)(?:\\,|\\ |~|\s)+\\frac\{(\d{3})\}/g;
+
+/**
+ * Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
+ * `2 \frac{360}{4}` reste 2 × 360/4 (revue).
+ */
+function thousandsInFraction(whole: string, head: string, groups: string, last: string): string {
+	return groups !== '' || last === '000'
+		? `\\frac{${head}${groups.replace(/\D/g, '')}${last}}`
+		: whole;
+}
+
+/**
  * Le texte que lit `runInput` (décision 10). Mesuré : sans le point, une
  * commande est lue comme un calcul (`résoudre x^2-4=0` → « false ») ; les
  * arguments en LaTeX passent tels quels ; une définition veut `f(x)`, pas
@@ -309,6 +406,7 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 		return { ok: false, message: 'Une case du modèle est encore vide (Tab pour y aller).' };
 	}
 	const text = latex
+		.replace(THOUSANDS_BEFORE_FRACTION, thousandsInFraction)
 		.replace(/\\text\{([^{}]*)\}/g, ' $1 ')
 		.replace(/\\operatorname\{\\mathrm\{([^{}]*)\}\}|\\mathrm\{([^{}]*)\}/g, '$1$2')
 		.replace(/\\(?:left|right)(?![A-Za-z])/g, '')
@@ -322,6 +420,9 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 		// Le ° tapé (`60\degree`, mesuré dans Chromium) : `60°`, comme en texte (`degrees.ts`)
 		.replace(/\\degree(?![A-Za-z])|(?:\{\})?\^\{\\circ\}/g, '°')
 		.replace(/\{,\}/g, ',')
+		// f′ du champ (`f^{\prime}`, `f^{\prime\prime}`, `f^{\doubleprime}`) : `f'`, `f''`
+		// comme en texte, que la conduite lit comme la dérivée (V218)
+		.replace(/\^\{((?:\\(?:double)?prime\s*)+)\}|\^\\(double)?prime(?![A-Za-z])/g, primes)
 		// Une fraction de nombres, comme la lecture des cartes (`mathfield.ts`) :
 		// `\frac12\,m` est un demi-mètre, `\frac14+\frac13` une somme
 		.replace(/\\d?frac\{(\d+)\}\{(\d+)\}|\\d?frac(\d)(\d)/g, '($1$3/$2$4)')
@@ -332,6 +433,14 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 	const [head, ...rest] = text.split(' ');
 	const command = findCommand(words, head ?? '');
 	return { ok: true, text: command === null ? text : [`.${command.french}`, ...rest].join(' ') };
+}
+
+/** Les apostrophes d'un `^{\prime\prime}` ou `^{\doubleprime}` de MathLive. */
+function primes(_: string, group: string | undefined, bareDouble: string | undefined): string {
+	if (group === undefined) return bareDouble === undefined ? "'" : "''";
+	const single = (group.match(/\\prime/g) ?? []).length;
+	const double = (group.match(/\\doubleprime/g) ?? []).length;
+	return "'".repeat(single + 2 * double);
 }
 
 /**

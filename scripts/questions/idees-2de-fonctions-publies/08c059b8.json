@@ -1,0 +1,318 @@
+{
+	"id": "08c059b8-2efc-483e-9a7d-cdb9d146c9f9",
+	"title": "Résoudre graphiquement une inéquation x² < k",
+	"description": "Inéquation x² < k lue sur la parabole de la fonction carré : k > 0 (entre −√k et √k, ou en dehors, les quatre sens), k < 0 (∅ ou ℝ)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==0|]-{{r}};{{r}}[|{{if:s==1|[-{{r}};{{r}}]|{{if:s==2|]-\\infty;-{{r}}[\\cup]{{r}};+\\infty[|]-\\infty;-{{r}}]\\cup[{{r}};+\\infty[}}}}}}"
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction carré $f : x\\mapsto x^2$.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'inéquation $x^2{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|4|9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:sqrt(k)"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ ; elle coupe la courbe en $A$ et $B$, d'abscisses $-{{r}}$ et ${{r}}$. On cherche les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} cette droite ; {{if:s==0|les abscisses des points d'intersection sont **exclues**|{{if:s==1|les abscisses des points d'intersection sont **comprises**|{{if:s==2|les abscisses des points d'intersection sont **exclues**|les abscisses des points d'intersection sont **comprises**}}}}}}.",
+					"```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0|h(x) = x^2 sur ]-{{r}} ; {{r}}[   vert|{{if:s==1|h(x) = x^2 sur [-{{r}} ; {{r}}]   vert|{{if:s==2|h(x) = x^2 sur [-10 ; -{{r}}[   vert|h(x) = x^2 sur [-10 ; -{{r}}]   vert}}}}}}\n{{if:s==0|j(x) = x^2 sur ]-{{r}} ; {{r}}[   vert|{{if:s==1|j(x) = x^2 sur [-{{r}} ; {{r}}]   vert|{{if:s==2|j(x) = x^2 sur ]{{r}} ; 10]   vert|j(x) = x^2 sur [{{r}} ; 10]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur ]-{{r}} ; {{r}}[   vert|{{if:s==1|t(x) = 0 sur [-{{r}} ; {{r}}]   vert|{{if:s==2|t(x) = 0 sur [-10 ; -{{r}}[   vert|t(x) = 0 sur [-10 ; -{{r}}]   vert}}}}}}\n{{if:s==0|u(x) = 0 sur ]-{{r}} ; {{r}}[   vert|{{if:s==1|u(x) = 0 sur [-{{r}} ; {{r}}]   vert|{{if:s==2|u(x) = 0 sur ]{{r}} ; 10]   vert|u(x) = 0 sur [{{r}} ; 10]   vert}}}}}}\npoints: A({{eval:-(r)}} ; {{k}}), B({{r}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = {{k}} en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left]-{{r}}\\,;{{r}}\\right[|{{if:s==1|\\left[-{{r}}\\,;{{r}}\\right]|{{if:s==2|\\left]-\\infty\\,;-{{r}}\\right[\\cup\\left]{{r}}\\,;+\\infty\\right[|\\left]-\\infty\\,;-{{r}}\\right]\\cup\\left[{{r}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==0|\\varnothing|{{if:s==1|\\varnothing|{{if:s==2|\\mathbb{R}|\\mathbb{R}}}}}}}"
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction carré $f : x\\mapsto x^2$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'inéquation $x^2{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : elle est entièrement **sous** la courbe, car un carré n'est jamais négatif.",
+					"```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0| |{{if:s==1| |{{if:s==2|t(x) = 0   vert|t(x) = 0   vert}}}}}}\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite y = {{k}}, sous la courbe.{{if:s==0||{{if:s==1||{{if:s==2| L'ensemble des solutions est repassé en vert sur l'axe des abscisses.| L'ensemble des solutions est repassé en vert sur l'axe des abscisses.}}}}}}\n```",
+					"{{if:s==0|Aucun point de la courbe n'est sous la droite. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==1|Aucun point de la courbe n'est sous la droite. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==2|Tous les points de la courbe sont au-dessus de la droite. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$.|Tous les points de la courbe sont au-dessus de la droite. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$.}}}}}}"
+				]
+			}
+		},
+		{
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction carré $f : x\\mapsto x^2$.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'inéquation $x^2{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$, puis écris les bornes en valeur exacte.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==0|]-\\sqrt{ {{k}} };\\sqrt{ {{k}} }[|{{if:s==1|[-\\sqrt{ {{k}} };\\sqrt{ {{k}} }]|{{if:s==2|]-\\infty;-\\sqrt{ {{k}} }[\\cup]\\sqrt{ {{k}} };+\\infty[|]-\\infty;-\\sqrt{ {{k}} }]\\cup[\\sqrt{ {{k}} };+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]-{{k}};{{k}}[|{{if:s==1|[-{{k}};{{k}}]|{{if:s==2|]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[|]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[}}}}}}",
+							"message": "Les bornes sont les abscisses de $A$ et $B$, les nombres dont le carré vaut ${{k}}$ : $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$.",
+							"label": "k au lieu de √k"
+						},
+						{
+							"answer": "{{if:s==0|]0;\\sqrt{ {{k}} }[|{{if:s==1|[0;\\sqrt{ {{k}} }]|{{if:s==2|]\\sqrt{ {{k}} };+\\infty[|[\\sqrt{ {{k}} };+\\infty[}}}}}}",
+							"message": "N'oublie pas les abscisses négatives : la courbe est symétrique par rapport à l'axe des ordonnées.",
+							"label": "Seulement les solutions positives"
+						},
+						{
+							"answer": "{{if:s==0|[-\\sqrt{ {{k}} };\\sqrt{ {{k}} }]|{{if:s==1|]-\\sqrt{ {{k}} };\\sqrt{ {{k}} }[|{{if:s==2|]-\\infty;-\\sqrt{ {{k}} }]\\cup[\\sqrt{ {{k}} };+\\infty[|]-\\infty;-\\sqrt{ {{k}} }[\\cup]\\sqrt{ {{k}} };+\\infty[}}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : les bornes sont exclues.|{{if:s==1|L'inégalité est large : les bornes sont comprises.|{{if:s==2|L'inégalité est stricte : les bornes sont exclues.|L'inégalité est large : les bornes sont comprises.}}}}}}",
+							"label": "Crochets inversés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ ; elle coupe la courbe en $A$ et $B$. Leurs abscisses ne tombent pas sur la grille : ce sont les deux nombres dont le carré vaut ${{k}}$, $-\\sqrt{ {{k}} }$ et $\\sqrt{ {{k}} }$ (environ $\\pm{{if:k==2|1{,}4|{{if:k==3|1{,}7|{{if:k==5|2{,}2|{{if:k==6|2{,}4|2{,}6}}}}}}}}$).",
+					"On cherche les abscisses des points de la courbe situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} cette droite ; les abscisses de $A$ et $B$ sont {{if:s==0|**exclues**|{{if:s==1|**comprises**|{{if:s==2|**exclues**|**comprises**}}}}}}.",
+					"```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0|h(x) = x^2 sur ]-sqrt({{k}}) ; sqrt({{k}})[   vert|{{if:s==1|h(x) = x^2 sur [-sqrt({{k}}) ; sqrt({{k}})]   vert|{{if:s==2|h(x) = x^2 sur [-10 ; -sqrt({{k}})[   vert|h(x) = x^2 sur [-10 ; -sqrt({{k}})]   vert}}}}}}\n{{if:s==0|j(x) = x^2 sur ]-sqrt({{k}}) ; sqrt({{k}})[   vert|{{if:s==1|j(x) = x^2 sur [-sqrt({{k}}) ; sqrt({{k}})]   vert|{{if:s==2|j(x) = x^2 sur ]sqrt({{k}}) ; 10]   vert|j(x) = x^2 sur [sqrt({{k}}) ; 10]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur ]-sqrt({{k}}) ; sqrt({{k}})[   vert|{{if:s==1|t(x) = 0 sur [-sqrt({{k}}) ; sqrt({{k}})]   vert|{{if:s==2|t(x) = 0 sur [-10 ; -sqrt({{k}})[   vert|t(x) = 0 sur [-10 ; -sqrt({{k}})]   vert}}}}}}\n{{if:s==0|u(x) = 0 sur ]-sqrt({{k}}) ; sqrt({{k}})[   vert|{{if:s==1|u(x) = 0 sur [-sqrt({{k}}) ; sqrt({{k}})]   vert|{{if:s==2|u(x) = 0 sur ]sqrt({{k}}) ; 10]   vert|u(x) = 0 sur [sqrt({{k}}) ; 10]   vert}}}}}}\npoints: A(-sqrt({{k}}) ; {{k}}), B(sqrt({{k}}) ; {{k}})\ntaille: moyenne\ndescription: Courbe de la fonction carré, droite y = {{k}} en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left]-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right[|{{if:s==1|\\left[-\\sqrt{ {{k}} }\\,;\\sqrt{ {{k}} }\\right]|{{if:s==2|\\left]-\\infty\\,;-\\sqrt{ {{k}} }\\right[\\cup\\left]\\sqrt{ {{k}} }\\,;+\\infty\\right[|\\left]-\\infty\\,;-\\sqrt{ {{k}} }\\right]\\cup\\left[\\sqrt{ {{k}} }\\,;+\\infty\\right[}}}}}}}$."
+				]
+			},
+			"hint": "Trace la droite $y={{k}}$ : où coupe-t-elle la courbe ? Quel nombre positif a pour carré ${{k}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "9",
+				"r": "3",
+				"s": "1"
+			},
+			"description": "x² ⩽ 9 : S = [−3 ; 3]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "9",
+				"r": "3",
+				"s": "1"
+			},
+			"description": "Erreur : ]−∞ ; 3] (solution négative oubliée)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "9",
+				"r": "3",
+				"s": "1"
+			},
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-1[\\cup]1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"r": "1",
+				"s": "2"
+			},
+			"description": "x² > 1 : S = ]−∞ ; −1[ ∪ ]1 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]1;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"r": "1",
+				"s": "2"
+			},
+			"description": "Erreur : ]1 ; +∞[ seulement",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "x² < −2 : S = ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "Erreur : ℝ",
+			"variationIndex": 1
+		},
+		{
+			"description": "x² < 3 : ]−√3 ; √3[",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\sqrt{3};\\sqrt{3}["]
+		},
+		{
+			"description": "Erreur : ]−3 ; 3[",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont les abscisses de $A$ et $B$, les nombres dont le carré vaut $3$ : $-\\sqrt{3}$ et $\\sqrt{3}$."
+			},
+			"answers": ["]-3;3["]
+		},
+		{
+			"description": "Erreur : ]0 ; √3[",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas les abscisses négatives : la courbe est symétrique par rapport à l'axe des ordonnées."
+			},
+			"answers": ["]0;\\sqrt{3}["]
+		},
+		{
+			"description": "Erreur : crochets fermés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les bornes sont exclues."
+			},
+			"answers": ["[-\\sqrt{3};\\sqrt{3}]"]
+		},
+		{
+			"description": "Erreur : valeurs approchées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-1{,}7;1{,}7["]
+		},
+		{
+			"description": "x² ⩾ 5 : ]−∞ ; −√5] ∪ [√5 ; +∞[",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"s": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-\\sqrt{5}]\\cup[\\sqrt{5};+\\infty["]
+		},
+		{
+			"description": "Erreur : [√5 ; +∞[ seulement",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas les abscisses négatives : la courbe est symétrique par rapport à l'axe des ordonnées."
+			},
+			"answers": ["[\\sqrt{5};+\\infty["]
+		},
+		{
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5",
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : les bornes sont comprises."
+			},
+			"answers": ["]-\\infty;-\\sqrt{5}[\\cup]\\sqrt{5};+\\infty["]
+		},
+		{
+			"description": "x² ⩽ 7 : [−√7 ; √7]",
+			"variationIndex": 2,
+			"variables": {
+				"k": "7",
+				"s": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["[-\\sqrt{7};\\sqrt{7}]"]
+		}
+	]
+}

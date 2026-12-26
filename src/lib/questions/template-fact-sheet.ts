@@ -39,7 +39,8 @@ export interface TemplateFactSheet {
 	statusLabel: string;
 	published: boolean;
 	typeLabel: string;
-	courseQuestion: boolean;
+	/** Intention en clair (« Méthode ») ; `null` : application (ADR 0057). */
+	intentLabel: string | null;
 	/** Classes du modèle, en clair. */
 	grades: string[];
 	/** De la branche au nœud du modèle ; `null` : modèle non rangé. */

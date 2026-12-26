@@ -5,15 +5,15 @@ non trivial :
 
 - Vue d'ensemble (carte du code, runtime, rendu, constructions, décisions) :
   [`docs/systeme/geometrie/README.md`](../../../docs/systeme/geometrie/README.md)
-- Référence du DSL (les 92 builtins, arguments communs) :
+- Référence du DSL (les 93 builtins, arguments communs) :
   [`docs/systeme/geometrie/dsl-builtins.md`](../../../docs/systeme/geometrie/dsl-builtins.md)
 
 ## Règles dures
 
 1. **Pas d'`eval` ni de `new Function`** : les expressions passent par `compile()` de
-   `$lib/mathAST/eval/compile`.
+   `#lib/mathAST/eval/compile`.
 2. **`graph/` n'importe jamais `dsl/` en valeur** (`import type` seulement). Un helper partagé va
-   dans `$lib/mathAST/analysis/` ou un dossier commun.
+   dans `#lib/mathAST/analysis/` ou un dossier commun.
 3. **Gardes de type** (`isXxx` de `types/elements.ts`) au lieu de `as GeoXxx`. Pas d'`any`.
 4. **Nouveau builtin** : `function handleX(ctx: BuiltinCtx)` + `HANDLERS.set('x', handleX)` dans
    `dsl/builtins.ts`, **et** `'x'` dans `BUILTIN_NAMES` (sinon l'interpréteur ne l'appelle pas).

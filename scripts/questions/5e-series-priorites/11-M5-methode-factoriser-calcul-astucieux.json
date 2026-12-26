@@ -1,0 +1,169 @@
+{
+	"id": "ad68d760-2c5d-44c6-a534-f85245172351",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : multiplication > distributivité",
+		"point": "5-008"
+	},
+	"title": "Méthode : factoriser pour calculer astucieusement",
+	"description": "Choix : factoriser a × b + a × c et a × b − a × c pour obtenir un facteur 10 ; pièges : produit de trois facteurs, (a + a) × (b + c), a × b + c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer astucieusement ${{a}} \\times {{b}} + {{a}} \\times {{eval:10-b}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} \\times {{eval:10-b}}$\n- $({{a}} + {{a}}) \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} + {{eval:10-b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["b!=5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est le facteur commun aux deux produits : on le met en facteur.",
+					"${{a}} \\times ({{b}} + {{eval:10-b}}) = {{a}} \\times 10$."
+				]
+			},
+			"hint": "Quel nombre se retrouve dans les deux produits ?"
+		},
+		{
+			"statement": "Pour calculer astucieusement ${{a}} \\times {{eval:b+10}} - {{a}} \\times {{b}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} \\times {{b}}$\n- $({{a}} - {{a}}) \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} - {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est le facteur commun aux deux produits : on le met en facteur.",
+					"${{a}} \\times ({{eval:b+10}} - {{b}}) = {{a}} \\times 10$."
+				]
+			},
+			"hint": "Quel nombre se retrouve dans les deux produits ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a × (b + c)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "37",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × b × c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "37",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a + a) × (b + c)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "37",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b + c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "37",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a × (b − c)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "37",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × b × c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "37",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a − a) × (b − c)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "37",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b − c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "37",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

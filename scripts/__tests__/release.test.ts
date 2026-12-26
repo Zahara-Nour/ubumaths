@@ -11,8 +11,8 @@
  * rougit, et on ne s'en aperçoit qu'en relisant le CHANGELOG.
  */
 
-import { describe, it, expect } from 'vitest';
-import { decideBump } from '../release';
+import { describe, it, expect, vi } from 'vitest';
+import { addReverifySnapshot, decideBump } from '../release';
 
 describe('decideBump', () => {
 	it('rend un mineur dès qu’une fonctionnalité est livrée', () => {
@@ -78,5 +78,37 @@ describe('decideBump', () => {
 
 	it('ignore les commits de fusion', () => {
 		expect(decideBump(['Merge pull request #303 from Zahara-Nour/feat/comblement'])).toBe('patch');
+	});
+});
+
+describe('addReverifySnapshot : la liste « À revérifier » dans le commit de version', () => {
+	it('écrite, indexée, et le commit emporte ce qui est indexé', () => {
+		const add = vi.fn();
+		expect(addReverifySnapshot({ hasStaged: () => false, write: () => 'liste.json', add })).toEqual(
+			['--commit-all']
+		);
+		expect(add).toHaveBeenCalledWith('liste.json');
+	});
+
+	it('des fichiers déjà indexés : rien d’écrit, rien de plus dans le commit', () => {
+		const write = vi.fn(() => 'liste.json');
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		expect(addReverifySnapshot({ hasStaged: () => true, write, add: vi.fn() })).toEqual([]);
+		expect(write).not.toHaveBeenCalled();
+		warn.mockRestore();
+	});
+
+	it('écriture impossible : la version part quand même, sans --commit-all', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		expect(
+			addReverifySnapshot({
+				hasStaged: () => false,
+				write: () => {
+					throw new Error('git log a échoué');
+				},
+				add: vi.fn()
+			})
+		).toEqual([]);
+		warn.mockRestore();
 	});
 });

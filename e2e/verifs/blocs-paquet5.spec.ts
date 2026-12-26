@@ -1,7 +1,14 @@
 import { mkdir } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { templateMarkdown } from '../../src/lib/ubumark/index';
-import { ADMIN, assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import {
+	ADMIN,
+	assertLocalServerEnv,
+	login,
+	sql,
+	TEACHER,
+	withFirstVersion
+} from './helpers/carnet';
 import {
 	createWorksheet,
 	pdfFonts,
@@ -331,6 +338,43 @@ async function measureLabels(drawing: Locator, ignore: string[] = []): Promise<M
 			}
 			return t0 <= t1;
 		};
+		// Cadre de l'encre des lettres, pas getBoundingClientRect : le Firefox de Playwright gonfle
+		// celui-ci aux petits corps (police de 0,37 unité agrandie par le viewBox : « I » large de
+		// 10,7 px au lieu de 3,7, haut de 21 au lieu de 16) ; vérifié aux pixels le 2026-11-27.
+		// Largeur : union des cases de caractères ; hauteur : encre mesurée par un canvas, posée
+		// sur le point d'ancrage du texte (ligne de base, ou milieu avec `dominant-baseline: central`).
+		// Suppose un texte d'un seul tenant (sans tspan décalé) et non tourné : c'est le cas des
+		// noms de sommets et des cotes de ces dessins.
+		const ctx = document.createElement('canvas').getContext('2d');
+		const inkBox = (text: SVGTextElement) => {
+			const m = text.getScreenCTM();
+			const n = text.getNumberOfChars();
+			if (!m || n === 0 || !ctx) return text.getBoundingClientRect();
+			const toScreenX = (x: number, y: number) => m.a * x + m.c * y + m.e;
+			const toScreenY = (x: number, y: number) => m.b * x + m.d * y + m.f;
+			let left = Infinity;
+			let right = -Infinity;
+			for (let i = 0; i < n; i++) {
+				const c = text.getExtentOfChar(i);
+				left = Math.min(left, toScreenX(c.x, c.y), toScreenX(c.x + c.width, c.y));
+				right = Math.max(right, toScreenX(c.x, c.y), toScreenX(c.x + c.width, c.y));
+			}
+			const scale = Math.hypot(m.a, m.b);
+			const style = getComputedStyle(text);
+			const px = parseFloat(style.fontSize) * scale;
+			ctx.font = `${style.fontStyle} ${style.fontWeight} ${px}px ${style.fontFamily}`;
+			// Même repère que le texte : `central` (milieu du cadratin) = `middle` du canvas
+			ctx.textBaseline = style.dominantBaseline === 'central' ? 'middle' : 'alphabetic';
+			const ink = ctx.measureText(text.textContent ?? '');
+			const start = text.getStartPositionOfChar(0);
+			const baseline = toScreenY(start.x, start.y);
+			return {
+				left,
+				right,
+				top: baseline - ink.actualBoundingBoxAscent,
+				bottom: baseline + ink.actualBoundingBoxDescent
+			};
+		};
 		const boxes: Array<{ label: string; l: number; t: number; rr: number; bb: number }> = [];
 		const onStrokes: string[] = [];
 		let minFontPx = Infinity;
@@ -338,12 +382,12 @@ async function measureLabels(drawing: Locator, ignore: string[] = []): Promise<M
 		for (const text of svg.querySelectorAll('text')) {
 			const label = (text.textContent ?? '').trim();
 			if (label === '') continue;
-			const box = text.getBoundingClientRect();
+			const box = inkBox(text);
 			const inner = {
 				l: box.left + 1.5,
-				t: box.top + 1.5,
+				t: box.top,
 				rr: box.right - 1.5,
-				bb: box.bottom - 1.5
+				bb: box.bottom
 			};
 			boxes.push({ label, ...inner });
 			if (!skip.includes(label) && segments.some(([a, b]) => hits(a, b, inner))) {
@@ -476,8 +520,14 @@ test('#2347 — combinaison en fractions : u, v, w dessinés et nommés sur le t
 	await expect(formulas.nth(1)).toContainText(
 		'\\frac{1}{3}\\vec{u}+\\frac{1}{3}\\vec{v}+\\frac{1}{3}\\vec{w}'
 	);
-	const box = await formulas.nth(1).boundingBox();
-	expect(box?.width ?? 0, 'formule dessinée').toBeGreaterThan(20);
+	// Dessinée quand MathLive est chargé : sous la charge de la nuit, après la
+	// première lecture (rouge du 2026-12-04, vert joué seul) → attendre
+	await expect
+		.poll(async () => (await formulas.nth(1).boundingBox())?.width ?? 0, {
+			message: 'formule dessinée',
+			timeout: 15_000
+		})
+		.toBeGreaterThan(20);
 	const html = await sentence.innerHTML();
 	console.log(
 		`#2347 ${projectName()} : phrase = « ${(await sentence.innerText()).replace(/\s+/g, ' ')} »`
@@ -1369,7 +1419,8 @@ test('#2306 — 2-298 « Représenter un vecteur » : origine libre (Origine pui
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.tracerVecteur,
-		(i) => !i.statement.includes('depuis A')
+		// Origine libre : ni « depuis A » (xa, ya) ni extrémité imposée « vers B » (xb, yb, outil 93)
+		(i) => !('xa' in i.vars) && !('xb' in i.vars)
 	);
 	const a = Number(instance.vars.a);
 	const b = Number(instance.vars.b);
@@ -1438,7 +1489,12 @@ test('#2296 — 2-316 droite d’équation réduite : deux points justes → ver
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.droiteReduite,
-		(i) => i.statement.includes('Trace la droite') && !i.statement.includes('dfrac')
+		// y = mx + p : les variations y = mx et y = p (2026-12-01) n'ont pas les deux variables
+		(i) =>
+			i.statement.includes('Trace la droite') &&
+			!i.statement.includes('dfrac') &&
+			'm' in i.vars &&
+			'p' in i.vars
 	);
 	const m = Number(instance.vars.m);
 	const p = Number(instance.vars.p);
@@ -1496,8 +1552,10 @@ test('#2296 — 2-445 équation cartésienne : pente fausse → l’équation de
 }) => {
 	await login(page, ADMIN.email, ADMIN.password);
 	for (const variation of ['m', 'a'] as const) {
+		// Variation « m » (pente entière) ou « a » (ax + by + c = 0, b ≠ 0) ; les variations
+		// ajoutées le 2026-11-29 (by + c = 0, ax + c = 0) n'ont pas les deux lettres
 		const { seed, instance } = await findSeed(page, MODELS.droiteCartesienne, (i) =>
-			variation === 'm' ? 'm' in i.vars : !('m' in i.vars)
+			variation === 'm' ? 'm' in i.vars : 'a' in i.vars && 'b' in i.vars
 		);
 		const b = Number(instance.vars.b);
 		const p = Number(instance.vars.p);
@@ -1624,8 +1682,11 @@ test.describe('PDF de fiche', () => {
 
 	async function exercise(title: string, statement: string, solution: string): Promise<string> {
 		const rows = await sql<{ id: string }>(
-			`insert into exercises (title, source, grades, topic, created_by, category, variations)
-			 values ($1, 'verifs5', '{}', 'Verifs5', $2, 'automatisme', $3::jsonb) returning id`,
+			withFirstVersion(
+				`insert into exercises (title, source, created_by, category)
+				 values ($1, 'verifs5', $2, 'technique') returning id`,
+				{ variations: '$3::jsonb' }
+			),
 			[
 				title,
 				TEACHER_ID,

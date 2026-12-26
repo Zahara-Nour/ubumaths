@@ -32,6 +32,7 @@ import {
 } from './student-input';
 import { readStudentCalculation, type StudentCalculation } from './student-calculation';
 import {
+	calendarExpectedIn,
 	readCompositeDuration,
 	singleExpectedDuration,
 	type DurationFormIssue
@@ -282,19 +283,19 @@ export function validateQuantityAnswer(
 	precision?: PrecisionType,
 	requiredUnit?: string
 ): ValidationResult {
-	const expectedLatex = houseQuantityToLatex(expectedAnswer);
-	const expectedQuantity = parseLatexQuantity(expectedLatex);
+	const houseExpectedLatex = houseQuantityToLatex(expectedAnswer);
+	const houseExpectedQuantity = parseLatexQuantity(houseExpectedLatex);
 
 	// Durée attendue : l'élève peut écrire une durée composée (« 2 h 15 min »),
 	// lue ici en valeur dans sa plus petite unité (`135\unit{min}`)
 	const duration =
-		expectedQuantity && isDuration(expectedQuantity.unit)
+		houseExpectedQuantity && isDuration(houseExpectedQuantity.unit)
 			? readCompositeDuration(userAnswer)
 			: null;
-	const expectedDisplay = expectedQuantity
+	const expectedDisplay = houseExpectedQuantity
 		? {
-				value: expectedQuantity.value,
-				unit: formatUnitForDisplay(expectedQuantity.unit.components)
+				value: houseExpectedQuantity.value,
+				unit: formatUnitForDisplay(houseExpectedQuantity.unit.components)
 			}
 		: null;
 	// « 2 h 15 kg » : un terme d'une autre grandeur
@@ -308,8 +309,9 @@ export function validateQuantityAnswer(
 			expected: expectedDisplay
 		};
 	}
-	// « 2,5 h 15 min » : refusé — le défaut est la virgule, pas l'unité
-	if (duration?.kind === 'decimal-inside') {
+	// « 2,5 h 15 min » : refusé — le défaut est la virgule, pas l'unité ;
+	// « 1 mois 3 j » : refusé — un mois n'a pas toujours le même nombre de jours
+	if (duration?.kind === 'decimal-inside' || duration?.kind === 'mixed-families') {
 		return {
 			isCorrect: false,
 			feedback: duration.feedback,
@@ -336,6 +338,12 @@ export function validateQuantityAnswer(
 	const normalizedUser =
 		duration?.kind === 'duration' ? duration.latex : normalizeStudentQuantity(userAnswer);
 	const userQuantity = parseLatexQuantity(normalizedUser);
+	// Années et mois des deux côtés : 1 an = 12 mois (l'analyseur compte 365 j et 30 j)
+	const expectedLatex = calendarExpectedIn(houseExpectedLatex, normalizedUser, requiredUnit);
+	const expectedQuantity =
+		expectedLatex === houseExpectedLatex
+			? houseExpectedQuantity
+			: parseLatexQuantity(expectedLatex);
 
 	// Check for parse failures
 	if (!userQuantity) {

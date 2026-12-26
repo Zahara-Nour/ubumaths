@@ -1,0 +1,175 @@
+{
+	"id": "ab257a42-2c02-4823-9ae8-f2bd2c79b82b",
+	"title": "Déterminer la forme décimale d'une fraction",
+	"description": "La forme décimale est un entier",
+	"grades": ["6"],
+	"level": 10,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"requiredForm": {
+			"pattern": "n:number"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le dénominateur : la fraction est le numérateur divisé par le dénominateur.",
+							"label": "Dénominateur recopié"
+						},
+						{
+							"answer": "{{eval:b*a-a}}",
+							"message": "Tu as soustrait : une fraction est une division.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:b*a*a}}",
+							"message": "Tu as multiplié : une fraction est une division.",
+							"label": "Produit"
+						}
+					]
+				}
+			],
+			"statement": "Écris la forme décimale de la fraction\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:b*a}}/{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{eval:b*a}}}{{{a}}} &= {{eval:b*a}} \\div {{a}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "cas courant",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"description": "borne basse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9"
+			},
+			"description": "borne haute",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "dénominateur rendu",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{12}{3}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "recopie de la fraction",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4.0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "zéro inutile",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le dénominateur : la fraction est le numérateur divisé par le dénominateur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le dénominateur : la fraction est le numérateur divisé par le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait : une fraction est une division.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : une fraction est une division."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié : une fraction est une division.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : une fraction est une division."
+			}
+		}
+	]
+}

@@ -1,0 +1,58 @@
+{
+  "grade": "T_COMP",
+  "noeuds": {
+    "binomiale": {
+      "id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+      "nom": "Loi binomiale"
+    },
+    "bernoulli": {
+      "id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
+      "nom": "schéma de Bernoulli"
+    },
+    "expression": {
+      "id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+      "nom": "expression de la loi"
+    },
+    "fluctuation": {
+      "id": "ebfc9230-6a59-4a79-8693-a7ce2dde2a96",
+      "nom": "intervalle de fluctuation"
+    },
+    "epreuves": {
+      "id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+      "nom": "épreuves indépendantes successives"
+    },
+    "totales": {
+      "id": "7cbc2d4e-0a64-44a6-a950-b7e7069fb433",
+      "nom": "probabilités totales"
+    },
+    "esperance": {
+      "id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+      "nom": "espérance et variance"
+    },
+    "conditionnelles": {
+      "id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+      "nom": "Probabilités conditionnelles"
+    },
+    "seuil": {
+      "id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+      "nom": "seuil"
+    },
+    "estimation": {
+      "id": "61acfd7a-5d80-462c-941b-45fc9c313a3c",
+      "nom": "estimation d'une proportion"
+    },
+    "simulation": {
+      "id": "cf1c1205-9b37-4732-b98e-bec326c137a3",
+      "nom": "simulation"
+    }
+  },
+  "notions": [
+    "binomiale"
+  ],
+  "deja_en_base": [
+    {
+      "id": "44ea008c-ac72-4632-aaa0-6507bb3a7f2b",
+      "titre": "Le dé est-il truqué ?"
+    }
+  ]
+}

@@ -1,10 +1,15 @@
 /**
  * Exercise slug generator
- * Format: topic-shortid (e.g., "algebre-k8m2n4p7")
+ * Format: titre-shortid (e.g., "connexions-stables-k8m2n4p7")
  */
+
+import { slugify } from '#lib/utils/string.ts';
 
 // URL-safe characters, excluding ambiguous ones (l, o, 0, 1, I, O)
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+/** Longueur du titre gardé dans l'adresse : coupé entre deux mots. */
+const MAX_TITLE_LENGTH = 60;
 
 /**
  * Generates a short random ID (URL-safe)
@@ -18,38 +23,27 @@ function generateShortId(length = 8): string {
 	return result;
 }
 
-/**
- * Converts a string to a URL-friendly slug
- */
-function slugify(text: string): string {
-	return text
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '') // Remove accents
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-') // Replace non-alphanum with dash
-		.replace(/^-|-$/g, '') // Trim dashes
-		.replace(/-{2,}/g, '-'); // Collapse multiple dashes
+/** Titre en minuscules et tirets, coupé à `MAX_TITLE_LENGTH` sur une fin de mot. */
+function titlePart(title: string): string {
+	const full = slugify(title);
+	if (full.length <= MAX_TITLE_LENGTH) return full;
+	const cut = full.slice(0, MAX_TITLE_LENGTH + 1);
+	const lastDash = cut.lastIndexOf('-');
+	return lastDash > 0 ? cut.slice(0, lastDash) : full.slice(0, MAX_TITLE_LENGTH);
 }
 
 /**
- * Generates a unique slug for an exercise
- * @param topic - Optional topic string (e.g., "Algèbre", "Géométrie plane")
- * @returns Slug in format "topic-shortid" or just "shortid" if no topic
+ * Adresse unique d'un exercice, d'après son titre (ADR 0058, 2026-12-24)
+ * @returns « titre-shortid », ou « shortid » sans titre
  *
  * @example
- * generateExerciseSlug("Algèbre") // "algebre-k8m2n4p7"
- * generateExerciseSlug("Géométrie plane") // "geometrie-plane-x3v9b2c5"
+ * generateExerciseSlug("Connexions stables") // "connexions-stables-k8m2n4p7"
  * generateExerciseSlug() // "k8m2n4p7"
- * generateExerciseSlug(null) // "k8m2n4p7"
  */
-export function generateExerciseSlug(topic?: string | null): string {
+export function generateExerciseSlug(title?: string | null): string {
 	const shortId = generateShortId();
-
-	if (!topic) return shortId;
-
-	const slugTopic = slugify(topic);
-
-	return slugTopic ? `${slugTopic}-${shortId}` : shortId;
+	const prefix = title ? titlePart(title) : '';
+	return prefix ? `${prefix}-${shortId}` : shortId;
 }
 
 /**

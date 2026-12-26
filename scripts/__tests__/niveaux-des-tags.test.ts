@@ -111,9 +111,8 @@ describe('separerExceptions', () => {
 			'23751c95',
 			'7f82d15a',
 			'95ee57c8',
-			'9852d62c',
-			'f5585668'
+			'9852d62c'
 		]);
-		expect(EXCEPTIONS_NIVEAUX.size).toBe(12);
+		expect(EXCEPTIONS_NIVEAUX.size).toBe(11);
 	});
 });

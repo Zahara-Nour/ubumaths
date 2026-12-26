@@ -15,7 +15,7 @@ import { expectNoHorizontalOverflow, gotoSettled } from './helpers/pages';
  *
  * Les modèles de la base locale portent les identifiants de la prod : on joue le VRAI modèle
  * publié par le lien de série public (`/automaths/test?…&mode=typing&graine=…`), variation et
- * graine fixées, jamais une copie. Le catalogue se lit par `/automaths?niveau=CM1&vue=notions&…`.
+ * graine fixées, jamais une copie. Le catalogue se lit par `/automaths/catalogue?niveau=CM1&vue=notions&…`.
  * Rien n'est écrit en base (une seule lecture SQL : le dénombrement de modèles de #2698).
  *
  * Captures à l'œil : `.captures/verifs/modeles-paquet8/`.
@@ -232,7 +232,7 @@ test.describe('#2726 #2729 — numération au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_ENTIERS}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_ENTIERS}`
 		);
 		const expected: Record<string, string[]> = {
 			// dénombrement
@@ -262,7 +262,7 @@ test.describe('#2726 #2729 — numération au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_DECIMAUX}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_DECIMAUX}`
 		);
 		// décomposition
 		expect(sections.get('717c9f23-fbde-4444-804c-6fb51394ae9a')).toContain(
@@ -490,7 +490,7 @@ test.describe('#2706 — problèmes au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_PROBLEMES}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_PROBLEMES}`
 		);
 		const expected: Record<string, string[]> = {
 			// parties-tout ×2
@@ -530,12 +530,14 @@ test.describe('#2706 — problèmes au CM1', () => {
 		await shot(page, '2706-problemes-cm1');
 	});
 
-	test('#2706 — « Problèmes parties-tout (jusqu’à 999 999) » : répondre faux montre le schéma en barres du corrigé, lisible, avec « ? » sur la partie cherchée', async ({
+	test('#2706 — « Problèmes parties-tout (jusqu’à 999 999) » : répondre faux puis ouvrir « Correction » montre le schéma en barres du corrigé, lisible, avec « ? » sur la partie cherchée', async ({
 		page
 	}) => {
 		const card = await openSeries(page, PARTIES_TOUT, 1, 0);
 		await typeInto(page, card.locator('.flip-card-front math-field').first(), '7');
 		expect(await validate(page, card)).toBe('Faux');
+		// Le verso montre d'abord la correction simple : le schéma est dans la correction écrite
+		await card.getByTestId('verso-toggle').click();
 		const figure = card.locator('svg.schema-barres-figure').first();
 		await figure.scrollIntoViewIfNeeded();
 		await expect(figure).toBeVisible();
@@ -582,7 +584,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 	}) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CM1&vue=notions&notion=${NOTION_PERIMETRES}`
+			`/automaths/catalogue?niveau=CM1&vue=notions&notion=${NOTION_PERIMETRES}`
 		);
 		const all = [...sections.values()].flat();
 		for (const title of [
@@ -599,7 +601,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 	test('#2698 — « Qu’est-ce que le périmètre ? » reste visible au CE2', async ({ page }) => {
 		const sections = await catalogueTitles(
 			page,
-			`/automaths?niveau=CE2&vue=notions&notion=${NOTION_PERIMETRES}`
+			`/automaths/catalogue?niveau=CE2&vue=notions&notion=${NOTION_PERIMETRES}`
 		);
 		expect([...sections.values()].flat()).toContain("Qu'est-ce que le périmètre ?");
 		await shot(page, '2698-perimetres-ce2');
@@ -619,7 +621,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 // #2764 — corrigé de « Maximum local », variation 3
 // ============================================================================
 
-test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », variation 3 : corrigé en 5 étapes ; la 2e « racines évidentes… f′(p) = … = 0 et f′(q) = … = 0 » sans « + − », la 3e « Donc f′(x) = 6(x − p)(x − q) » ; tableau et maximum présents', async ({
+test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », variation 3 : « Correction » ouverte, corrigé en 5 étapes ; la 2e « racines évidentes… f′(p) = … = 0 et f′(q) = … = 0 » sans « + − », la 3e « Donc f′(x) = 6(x − p)(x − q) » ; tableau et maximum présents', async ({
 	page
 }) => {
 	const card = await openSeries(page, MAXIMUM_LOCAL, 1, 2);
@@ -628,6 +630,8 @@ test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », vari
 	await typeInto(page, fields.nth(0), '9');
 	await typeInto(page, fields.nth(1), '9');
 	expect(await validate(page, card)).toBe('Faux');
+	// Le verso montre d'abord la correction simple : les étapes s'ouvrent par « Correction »
+	await card.getByTestId('verso-toggle').click();
 	const correction = card
 		.locator('[data-testid="correction-view"]:visible, .flip-card-back')
 		.first();

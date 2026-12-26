@@ -1,0 +1,45 @@
+{
+	"id": "125c539f-ca26-43ca-8231-a0fb86bfaa50",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-531"
+	},
+	"title": "Cours : l'inégalité de concentration (carte)",
+	"description": "Carte de cours : P(|Mₙ − μ| ⩾ δ) ⩽ V/(nδ²), Bienaymé-Tchebychev appliquée à Mₙ, taille d'échantillon n ⩾ V/(αδ²)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce l'inégalité de concentration pour la moyenne $M_n$ d'un échantillon. D'où vient-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M_n$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance $\\mu$ et de variance $V$. Pour tout réel $\\delta>0$ : $P\\big(|M_n-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{n\\delta^2}$.",
+					"C'est l'inégalité de Bienaymé-Tchebychev appliquée à $M_n$, dont la variance est $\\dfrac{V}{n}$.",
+					"**Taille d'échantillon** : pour que cette probabilité soit au plus $\\alpha$, il suffit que $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$, c'est-à-dire $n\\geqslant\\dfrac{V}{\\alpha\\delta^2}$."
+				]
+			},
+			"hint": "Bienaymé-Tchebychev, appliquée à la moyenne."
+		},
+		{
+			"statement": "Comment l'inégalité de concentration permet-elle de choisir la taille $n$ d'un échantillon ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M_n$ est la moyenne d'un échantillon de taille $n$ d'une loi d'espérance $\\mu$ et de variance $V$. Pour tout réel $\\delta>0$ : $P\\big(|M_n-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{n\\delta^2}$.",
+					"C'est l'inégalité de Bienaymé-Tchebychev appliquée à $M_n$, dont la variance est $\\dfrac{V}{n}$.",
+					"**Taille d'échantillon** : pour que cette probabilité soit au plus $\\alpha$, il suffit que $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$, c'est-à-dire $n\\geqslant\\dfrac{V}{\\alpha\\delta^2}$."
+				]
+			},
+			"hint": "Le majorant doit être au plus le risque $\\alpha$."
+		}
+	],
+	"testSpecs": []
+}

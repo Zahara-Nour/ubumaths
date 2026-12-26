@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de 1re spécialité : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : les limites restent intuitives, sans aucun calcul de limite de fonction. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de première spécialité
 
 Objectif : pour chaque point de programme actif de la spécialité de mathématiques de 1re (`grade` = `1_SPE`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 237 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).
@@ -68,6 +77,15 @@ d'algorithmes) et le 2026-11-09 par `questions-1spe-raisonnements` (points-comp�
     seulement ; faire tourner un programme (jamais un programme aléatoire), compléter une ligne (case choix),
     interpréter la valeur renvoyée. 239 et 380 dans « Seuil et algorithmes › Algorithmes » (après 378 et 369), les
     autres dans une catégorie « Algorithmes » par domaine.
+- **19 programmes Python à écrire** (206-210, 367 ; 236-239, 380 ; 279, 288, 298, 299 ; 359, 431, 344, 427) :
+  modèles de questions avec la case « programme Python » (#3318), chantier `questions-1spe-programmes`
+  (2026-11-29 → 2026-12-01, journal `docs/archive/wip/questions-1spe-programmes-progress.md`, scripts
+  `docs/archive/wip/questions-1spe-programmes/`). Un modèle par point, rangé sur le nœud du point, niveau
+  au-dessus du modèle « lire un programme » du même point ; 3 variations, début de fonction fourni, boucle exigée
+  (sauf la liste en compréhension, 207). Décimaux : `tolérance: 1e-9` (Newton, Euler, sécantes, probabilités).
+  Monte-Carlo (344, 427) : lignes du hasard données, même graine pour l'élève et la solution. 309 (π par
+  Archimède) et 360 (fréquence des lettres d'un texte) : exercices Python, pas des questions. Ces modèles
+  n'entrent ni en évaluation notée ni en combat.
   - Au BO, 300-302 sont des approfondissements (rubrique Fonction exponentielle sans « Démonstrations ») et
     240-242, 381 aussi (rubrique Suites), pas des démonstrations ni des algorithmes.
 - **Points-compétences relus par `questions-1spe-raisonnements`** (2026-11-09) : 205, 284, 436, 437 sont
@@ -489,6 +507,15 @@ d'algorithmes) et le 2026-11-09 par `questions-1spe-raisonnements` (points-comp�
   - Polynôme du second degré : extrémum. — _BO 1re spé p.8_ (BO)
 - **1SPE-403** — Étudier, en lien avec la dérivation, une fonction polynôme du second degré : allure selon le signe du coefficient de $x^2$
   - Polynôme du second degré : allure (parabole tournée vers le haut ou le bas) selon le signe du coefficient de x². — _BO 1re spé p.8_ (BO)
+
+### Automatismes > Calcul numérique et algébrique
+
+Point ajouté le 2026-11-30 (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`, chantier automatismes-lycee-calcul).
+
+- **1SPE-438** — Développer, factoriser, réduire une expression algébrique simple
+  - Au niveau de la 1re : développer une forme canonique a(x − α)² + β (a négatif ou fractionnaire) ; factoriser A² − B² où A et B sont des binômes ; factoriser quand le facteur commun n'apparaît pas (a − x = −(x − a), facteur caché par une identité) ; reconnaître la forme factorisée d'un trinôme en la développant. — _BO 1re spé p.5_ (BO)
+  - Coefficients que l'activité mentale permet (décision l1s-7). — _Décision de David, 2026-11-30_ (déduite)
+  - Les cas de Seconde (identités, ax² + bx, facteur commun apparent) restent portés par les renvois vers 3-013, 3-016, 3-058, 4-022, 4-070 et 2-262.
 
 ### Automatismes > Fonctions et représentations
 

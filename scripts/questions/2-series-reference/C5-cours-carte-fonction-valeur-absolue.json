@@ -1,0 +1,34 @@
+{
+	"id": "eb16edeb-51d6-429b-91c6-3b53175f6f0e",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > courbe",
+		"point": "2-333"
+	},
+	"title": "Cours : la fonction valeur absolue",
+	"description": "Carte de cours : |x| = x ou −x (distance à 0), courbe en V symétrique par rapport à l'axe des ordonnées, |x| ⩾ 0, variations et minimum 0 en 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment définit-on la valeur absolue $|x|$ d'un réel $x$ ? À quoi ressemble la courbe de la fonction valeur absolue ? Quels sont son signe et son sens de variation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$ : $\\textcolor{{{color:primary.0}}}{|x|=x}$ si $x\\geqslant 0$, et $\\textcolor{{{color:primary.0}}}{|x|=-x}$ si $x<0$. C'est la **distance** de $x$ à $0$ : $|-3|=3$, $|2|=2$.",
+					"Sa courbe est en **V**, de pointe l'origine, symétrique par rapport à l'axe des ordonnées, car $|-x|=|x|$ : c'est la droite $y=-x$ pour $x<0$ et la droite $y=x$ pour $x\\geqslant 0$.\n\n```courbe\nx: -4 ; 4\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = abs(x)   bleu\npoints: A(-2 ; 2), B(2 ; 2)\ntaille: petite\ndescription: Courbe en V, pointe à l'origine, symétrique par rapport à l'axe des ordonnées ; passe par (−2 ; 2) et (2 ; 2).\n```",
+					"**Signe** : pour tout réel $x$, $\\textcolor{{{color:primary.0}}}{|x|\\geqslant 0}$, et $|x|=0$ seulement pour $x=0$.",
+					"**Variations** : la fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$ ; son minimum est $\\textcolor{{{color:primary.0}}}{0}$, atteint en $0$."
+				]
+			},
+			"hint": "Calcule $|-2|$, $|-1|$, $|0|$, $|1|$ et $|2|$, puis place les points."
+		}
+	],
+	"testSpecs": []
+}

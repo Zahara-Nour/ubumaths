@@ -404,7 +404,7 @@ describe('simulation de N(μ ; σ²), mode tirages : histogramme sur μ ± 3σ',
 	it('mode moyenne : droite E(Y) = μ ; mode échantillons : histogramme des moyennes', () => {
 		const mean = sceneOf<MeanScene>('Y ~ N(10 ; 4)\nmode: moyenne\ntirages: 2000');
 		expect(mean.kind).toBe('moyenne-selon-n');
-		expect(mean.reference.value).toBe(10);
+		expect(mean.reference?.value).toBe(10);
 		const samples = sceneOf<HistogramScene>(
 			'Y ~ N(10 ; 4)\nmode: échantillons\néchantillons: 100\ntaille: 50'
 		);
@@ -437,7 +437,7 @@ describe('modes moyenne et échantillons pour les quatre lois', () => {
 	])('%s : moyenne selon n, droite E(X)', (law, expectation) => {
 		const scene = sceneOf<MeanScene>(`${law}\nmode: moyenne\ntirages: 2000`);
 		expect(scene.kind).toBe('moyenne-selon-n');
-		expect(scene.reference.value).toBe(expectation);
+		expect(scene.reference?.value).toBe(expectation);
 	});
 
 	it.each(['X ~ G(0,2)', 'X ~ U(1 ; 6)', 'X ~ U([0 ; 10])', 'X ~ E(0,5)'])(
@@ -503,7 +503,7 @@ describe('simulation des lois nommées — Typst', () => {
 describe('revue — U(a ; b) : le plafond de 30 valeurs est celui du TABLEAU', () => {
 	it('mode moyenne : U(1 ; 100) accepté, E(X) = 50,5', () => {
 		const scene = sceneOf<MeanScene>('X ~ U(1 ; 100)\nmode: moyenne\ntirages: 500');
-		expect(scene.reference.value).toBe(50.5);
+		expect(scene.reference?.value).toBe(50.5);
 	});
 
 	it('mode échantillons : U(1 ; 100) accepté', () => {

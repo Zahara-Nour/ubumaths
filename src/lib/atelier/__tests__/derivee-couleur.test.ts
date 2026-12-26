@@ -6,6 +6,7 @@
  * distinctes : `f′` en tirets, `f″` en pointillés, `f‴` en tiret-point.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { isFunction } from '../types';
@@ -28,7 +29,7 @@ function withPlottedF(): Atelier {
 /** Les réglages d'une fonction (les points et courbes ont les leurs, lot 4b). */
 function displayOf(atelier: Atelier, name: string) {
 	const object = atelier.get(name);
-	return object !== undefined && isFunction(object) ? object.display : undefined;
+	return object !== undefined && isFunction(object) ? pouchOf(object).display : undefined;
 }
 
 // =============================================================================

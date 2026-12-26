@@ -25,19 +25,27 @@
  */
 import { z } from 'zod';
 
-export type Vital = 'lcp_ms' | 'inp_ms' | 'cls' | 'fcp_ms' | 'ttfb_ms';
+export type Vital = 'lcp_ms' | 'inp_ms' | 'cls' | 'fcp_ms' | 'ttfb_ms' | 'nav_ms';
 export type Rating = 'good' | 'needs-improvement' | 'poor';
 
-/** Seuils de Google (p75) : « bon » jusqu'à `good`, « mauvais » au-delà de `poor`. */
-export const THRESHOLDS: Record<Vital, { good: number; poor: number; label: string }> = {
+/**
+ * Seuils (p75) : « bon » jusqu'à `good`, « mauvais » au-delà de `poor`. Ceux de Google,
+ * sauf `nav_ms` (indicateur à nous, `ours`) : seuils décidés le 2026-12-20, au-delà
+ * d'une seconde l'élève sent qu'il attend, au-delà de trois il reclique ou décroche.
+ */
+export const THRESHOLDS: Record<
+	Vital,
+	{ good: number; poor: number; label: string; ours?: boolean }
+> = {
 	lcp_ms: { good: 2500, poor: 4000, label: 'LCP' },
 	inp_ms: { good: 200, poor: 500, label: 'INP' },
 	cls: { good: 0.1, poor: 0.25, label: 'CLS' },
 	fcp_ms: { good: 1800, poor: 3000, label: 'FCP' },
-	ttfb_ms: { good: 800, poor: 1800, label: 'TTFB' }
+	ttfb_ms: { good: 800, poor: 1800, label: 'TTFB' },
+	nav_ms: { good: 1000, poor: 3000, label: 'NAV', ours: true }
 };
 
-export const VITALS: Vital[] = ['lcp_ms', 'inp_ms', 'cls', 'fcp_ms', 'ttfb_ms'];
+export const VITALS: Vital[] = ['lcp_ms', 'inp_ms', 'cls', 'fcp_ms', 'ttfb_ms', 'nav_ms'];
 
 /** En dessous, le p75 d'une page repose sur trop peu de visites pour conclure. */
 export const MIN_SAMPLE = 10;
@@ -106,14 +114,21 @@ export function renderReport(input: {
 		);
 	}
 	lines.push('');
-	lines.push('| Indicateur | p75 | Seuils Google (bon / mauvais) |');
+	lines.push('| Indicateur | p75 | Seuils (bon / mauvais) |');
 	lines.push('|---|---|---|');
 	for (const v of VITALS) {
 		const t = THRESHOLDS[v];
 		lines.push(
-			`| ${t.label} | ${cell(v, global[v])} | ≤ ${formatValue(v, t.good)} / > ${formatValue(v, t.poor)} |`
+			`| ${t.label} | ${cell(v, global[v])} | ≤ ${formatValue(v, t.good)} / > ${formatValue(v, t.poor)}${t.ours ? ' (à nous)' : ''} |`
 		);
 	}
+	lines.push('');
+	lines.push(
+		'LCP, FCP et TTFB ne mesurent que la page d’arrivée d’une visite (ouverte par un lien, ' +
+			'un favori, un rechargement). NAV, à nous : le temps d’un changement de page dans le ' +
+			'site, du clic à la page affichée avec ses données du serveur (une mesure par visite, ' +
+			'tirée au hasard ; ce qu’une page charge ensuite elle-même n’est pas compté).'
+	);
 	lines.push('');
 	const alerts = poorRoutes(routes);
 	if (alerts.length > 0) {
@@ -125,8 +140,8 @@ export function renderReport(input: {
 	lines.push('');
 	lines.push(`### Par page (les ${ROUTE_LIMIT} plus mesurées)`);
 	lines.push('');
-	lines.push('| Page | Mesures | LCP | INP | CLS | FCP | TTFB |');
-	lines.push('|---|---|---|---|---|---|---|');
+	lines.push('| Page | Mesures | LCP | INP | CLS | FCP | TTFB | NAV |');
+	lines.push('|---|---|---|---|---|---|---|---|');
 	for (const row of routes.slice(0, ROUTE_LIMIT)) {
 		const sample = row.count < MIN_SAMPLE ? `${row.count} ⚠️` : String(row.count);
 		const cells = VITALS.map((v) => cell(v, row.values[v])).join(' | ');
@@ -148,7 +163,8 @@ const METRIC_KEYS = {
 	INP: 'inp_ms',
 	CLS: 'cls',
 	FCP: 'fcp_ms',
-	TTFB: 'ttfb_ms'
+	TTFB: 'ttfb_ms',
+	NAV: 'nav_ms'
 } as const;
 
 /** Sous cinq mesures, le site ne rend que leur nombre */
@@ -165,7 +181,8 @@ const metricsSchema = z.object({
 	INP: summarySchema.optional(),
 	CLS: summarySchema.optional(),
 	FCP: summarySchema.optional(),
-	TTFB: summarySchema.optional()
+	TTFB: summarySchema.optional(),
+	NAV: summarySchema.optional()
 });
 
 /** Réponse de `GET /api/web-vitals/releve` */

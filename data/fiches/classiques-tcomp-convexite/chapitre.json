@@ -1,0 +1,53 @@
+{
+	"grade": "T_COMP",
+	"noeuds": {
+		"convexite": {
+			"id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"nom": "Convexité"
+		},
+		"caracterisations": {
+			"id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+			"nom": "caractérisations"
+		},
+		"seconde": {
+			"id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+			"nom": "dérivée seconde"
+		},
+		"inegalites": {
+			"id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+			"nom": "inégalités de convexité"
+		},
+		"extremums": {
+			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"nom": "variations et extremums"
+		},
+		"tvi": {
+			"id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+			"nom": "valeurs intermédiaires"
+		},
+		"encadrement": {
+			"id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+			"nom": "encadrement d'une solution"
+		},
+		"cumulees": {
+			"id": "765e86f9-ed84-4b45-b954-e0936e9077d2",
+			"nom": "fréquences cumulées"
+		},
+		"esperance": {
+			"id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+			"nom": "espérance"
+		},
+		"loi": {
+			"id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+			"nom": "loi d'une variable aléatoire"
+		},
+		"operations": {
+			"id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"nom": "opérations sur les dérivées"
+		}
+	},
+	"notions": [
+		"convexite"
+	],
+	"deja_en_base": []
+}

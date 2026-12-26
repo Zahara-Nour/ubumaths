@@ -9,8 +9,11 @@ import { Features } from 'lightningcss';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { baseTestConfig } from './vitest.base.config';
 import { moduleSideEffects } from './scripts/side-effect-modules';
+import { docsIndex } from './scripts/docs-index/plugin.ts';
 import { retoursDev } from './scripts/retours/plugin.ts';
 import { supabaseRelay } from './scripts/relais/plugin.ts';
+import { typstAssets } from './scripts/typst-assets/plugin.ts';
+import { creerSequenceur } from './scripts/lib/shards-equilibres.ts';
 
 // Read version from package.json at build time
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
@@ -67,6 +70,11 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 	const browserProvider = process.env.VITEST
 		? (await import('@vitest/browser-playwright')).playwright()
 		: undefined;
+	// Découpage des shards (`--shard` de la CI), chargé sous vitest seulement, pour la
+	// même raison.
+	const sequencer = process.env.VITEST
+		? creerSequenceur((await import('vitest/node')).BaseSequencer)
+		: undefined;
 
 	return {
 		plugins: [
@@ -75,6 +83,10 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			retoursDev(),
 			// Supabase local relayé sous /__dev/supabase : serveur de dev et base locale seulement
 			supabaseRelay(),
+			// Docs publiées de la page Documentation de l'admin (`virtual:docs-index`)
+			docsIndex(),
+			// Programme et wasm de Typst servis par Chiphre, depuis node_modules (D59)
+			typstAssets(),
 			tailwindcss(),
 			sveltekit({
 				// Consult https://svelte.dev/docs/kit/integrations
@@ -230,6 +242,9 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			// milliers de console.error attendus, qui noyaient la vraie cause d'un échec
 			// (11 301 lignes de log pour un job rouge le 2026-10-08).
 			silent: 'passed-only',
+			// `--shard` de la CI : les fichiers lourds sont répartis entre les shards au lieu
+			// de tomber ensemble dans le même (scripts/lib/shards-equilibres.ts).
+			sequence: { sequencer },
 			coverage: {
 				provider: 'v8',
 				reporter: ['text', 'html', 'lcov'],
@@ -254,6 +269,9 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 						// navigateur s'active par `browser.enabled` seul.
 						browser: {
 							enabled: true,
+							// Toujours sans fenêtre : le Mac mini n'a pas d'écran, Chromium à fenêtre
+							// s'y arrête au lancement (« Browser connection was closed », 2026-11-30)
+							headless: true,
 							provider: browserProvider,
 							instances: [{ browser: 'chromium' }]
 						},

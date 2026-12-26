@@ -1,0 +1,277 @@
+{
+	"migration": "supabase/migrations/20261215045012_questions_6e_perimetres_aires_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c88deb37-e151-459f-9c05-72875f2b3647",
+			"title": "Convertir des aires en sautant une unité",
+			"fichier": "A1-convertir-aires-sauter-une-unite.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "ddba1782-a78a-4fba-b8e3-2da9f800c57c",
+			"title": "Cours : le périmètre d'une figure, du carré et du rectangle",
+			"fichier": "C1-cours-carte-perimetre-carre-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "rectangle",
+			"points": ["6-199"]
+		},
+		{
+			"id": "0390c344-500d-4327-b3f4-124541bec370",
+			"title": "Cours : vrai ou faux sur le périmètre du carré et du rectangle",
+			"fichier": "C2-cours-vrai-faux-perimetre-carre-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "rectangle",
+			"points": ["6-199"]
+		},
+		{
+			"id": "8cf3a394-9d88-4170-83d3-f8f7a4ce1e4e",
+			"title": "Cours : le périmètre d'un disque",
+			"fichier": "C3-cours-carte-perimetre-disque.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "disque",
+			"points": ["6-146"]
+		},
+		{
+			"id": "143404e6-f1eb-465c-882e-b532a68ab610",
+			"title": "Cours : l'aire d'une surface et ses unités",
+			"fichier": "C4-cours-carte-aire-unites.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "579556df-319f-4fc4-bc83-975d49c81ad1",
+			"title": "Cours : vrai ou faux sur l'aire d'une surface",
+			"fichier": "C5-cours-vrai-faux-aire.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "c2949f9a-bd9d-420f-b23f-c5b901f58800",
+			"title": "Cours : convertir des aires",
+			"fichier": "C6-cours-carte-convertir-aires.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "2db887a1-c907-4617-9ff5-8d1f441f2640",
+			"title": "Cours : vrai ou faux sur les conversions d'aire",
+			"fichier": "C7-cours-vrai-faux-conversions-aires.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+			"title": "Cours : l'aire du carré et du rectangle",
+			"fichier": "C8-cours-carte-aire-carre-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-200"]
+		},
+		{
+			"id": "b1be1a3e-c10b-4f68-86b2-2080bc6b24f0",
+			"title": "Cours : vrai ou faux sur l'aire du carré et du rectangle",
+			"fichier": "C9-cours-vrai-faux-aire-carre-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-200"]
+		},
+		{
+			"id": "a0905ec0-1868-482e-8f13-baf054ce3829",
+			"title": "Méthode : la même unité avant le périmètre d'un rectangle",
+			"fichier": "M1-methode-meme-unite-perimetre-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "rectangle",
+			"points": ["6-199"]
+		},
+		{
+			"id": "8f25c7e9-1f67-49ad-8165-e881b62e5f1e",
+			"title": "Méthode : convertir des m² en cm²",
+			"fichier": "M10-methode-convertir-m2-en-cm2.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "ea8de235-3971-44f3-b5b7-bec876ed4f6d",
+			"title": "Méthode : aire ou périmètre ?",
+			"fichier": "M11-methode-aire-ou-perimetre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-201"]
+		},
+		{
+			"id": "bdf0ad7d-9e1a-4fe6-9d28-ef962a9f0ace",
+			"title": "Méthode : la même unité avant l'aire d'un rectangle",
+			"fichier": "M12-methode-meme-unite-aire-rectangle.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-201"]
+		},
+		{
+			"id": "97b3723b-8e87-4014-b5c7-e513bade8f21",
+			"title": "Méthode : un côté d'après l'aire",
+			"fichier": "M13-methode-cote-d-apres-aire.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-200"]
+		},
+		{
+			"id": "0bbfe33d-4abd-4b1b-975d-16d49fcb1b71",
+			"title": "Méthode : le côté d'un carré d'après son périmètre",
+			"fichier": "M2-methode-cote-carre-perimetre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "carré",
+			"points": ["6-144"]
+		},
+		{
+			"id": "05806bad-c688-4564-a458-70e2f9729de9",
+			"title": "Méthode : la largeur d'un rectangle d'après son périmètre",
+			"fichier": "M3-methode-largeur-rectangle-perimetre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "rectangle",
+			"points": ["6-199"]
+		},
+		{
+			"id": "a530a117-c7ba-45df-8b9b-6862ef81a799",
+			"title": "Méthode : le périmètre d'un disque d'après son rayon",
+			"fichier": "M4-methode-perimetre-disque-rayon.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "disque",
+			"points": ["6-147"]
+		},
+		{
+			"id": "f6d5bf5b-9e70-447b-87b1-8a67c9b8d44a",
+			"title": "Méthode : périmètre d'un disque, valeur exacte ou approchée",
+			"fichier": "M5-methode-perimetre-disque-exacte-approchee.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "disque",
+			"points": ["6-147"]
+		},
+		{
+			"id": "4857b9a2-17d5-4590-8b48-51c87448b2b2",
+			"title": "Méthode : périmètre d'un disque plus grand, sans π",
+			"fichier": "M6-methode-perimetre-disque-plus-grand.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": "disque",
+			"points": ["6-145"]
+		},
+		{
+			"id": "924985bb-8e98-45e0-9e3b-ce0a73f52429",
+			"title": "Méthode : quelles longueurs compter dans un périmètre",
+			"fichier": "M7-methode-longueurs-contour.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": null,
+			"points": ["6-148"]
+		},
+		{
+			"id": "23c84073-9596-4585-926d-e0754aa8c13b",
+			"title": "Méthode : le périmètre d'un demi-disque",
+			"fichier": "M8-methode-perimetre-demi-disque.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Périmètres",
+			"sousNotion": null,
+			"points": ["6-148"]
+		},
+		{
+			"id": "f8606374-44e4-4462-a242-95d567f53bc5",
+			"title": "Méthode : convertir des aires, multiplier ou diviser",
+			"fichier": "M9-methode-convertir-aires-multiplier-diviser.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "unités et conversions",
+			"points": ["6-150"]
+		},
+		{
+			"id": "a1c519d0-6857-4404-bfd3-df58d711a4ad",
+			"title": "Problème : une clôture avec un portail",
+			"fichier": "P1-probleme-cloture-portail.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Longueurs",
+			"sousNotion": null,
+			"points": ["6-149"]
+		},
+		{
+			"id": "f2570479-5b1a-451c-b588-e2f94d8d92e0",
+			"title": "Problème : la distance parcourue par une roue",
+			"fichier": "P2-probleme-distance-roue.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Longueurs",
+			"sousNotion": null,
+			"points": ["6-149"]
+		},
+		{
+			"id": "d40c5b3a-3d2f-4531-bb27-f32d1ec7aa4d",
+			"title": "Problème : le ruban d'une boîte ronde",
+			"fichier": "P3-probleme-ruban-boite-ronde.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Longueurs",
+			"sousNotion": null,
+			"points": ["6-149"]
+		},
+		{
+			"id": "e34c33ce-e4c9-4f68-bf2a-0bd37ac10823",
+			"title": "Problème : la bordure d'un cadre",
+			"fichier": "P4-probleme-bordure-cadre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Longueurs",
+			"sousNotion": null,
+			"points": ["6-149"]
+		},
+		{
+			"id": "1bd71084-43ac-49a7-b17d-8ad4329df352",
+			"title": "Problème : carreler une pièce",
+			"fichier": "P5-probleme-carreler-une-piece.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-201"]
+		},
+		{
+			"id": "1218c9ff-bc62-41dd-8425-37c17a5bd18a",
+			"title": "Problème : peindre un mur",
+			"fichier": "P6-probleme-peindre-un-mur.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-201"]
+		},
+		{
+			"id": "2d4dcd19-ab1e-4764-b5a0-3aab6a6c26b7",
+			"title": "Problème : le prix d'un terrain",
+			"fichier": "P7-probleme-prix-d-un-terrain.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "rectangle",
+			"points": ["6-201"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

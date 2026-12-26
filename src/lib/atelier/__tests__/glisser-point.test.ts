@@ -26,7 +26,7 @@ function atelierOf(entries: Entry[]): Atelier {
 /** Les coordonnées DESSINÉES du point `name` dans la vue Géométrie. */
 function at(atelier: Atelier, name: string): [number, number] {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	const id = target.elementOf(name);
 	const p = id === undefined ? undefined : target.figure.getPosition(id);
 	if (!p) throw new Error(`${name} pas dessiné`);

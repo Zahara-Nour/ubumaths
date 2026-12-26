@@ -1,0 +1,14 @@
+{
+	"title": "Une suite encadrée par n et n + 3",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-377", "1SPE-378", "TSPE-386", "TSPE-385", "TSPE-578"],
+	"tags": ["python"],
+	"official": "23-MATJ1LR1",
+	"notes": [
+		"Comparé à la version officielle en caractères agrandis (la seule trouvée).",
+		"Format : la partie A est un QCM, la partie B est rédigée ; classé « classic ».",
+		"A.3 : les lignes du programme sont numérotées de 1 à 5 dans le sujet ; ici sans numéros."
+	]
+}

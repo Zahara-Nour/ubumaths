@@ -5,17 +5,36 @@
  * and parsing pipeline but adapts output for HTML display.
  */
 
+import { NO_CONTEXT, type CalculationContext } from '../core/calculation-context';
+import { domainRefusalIn, valueRefusalOf } from '../core/value-refusal';
+import { dependsOnMessage } from '../core/parameter-refusal';
+import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
+import type { RenderedStep } from '../../common/step-renderer-base';
 import type { CommandContext, ErrorCode } from '../types';
-import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
+import type { Command } from '../core/command-registry';
+import { CommandRegistry, parse, createEvalState, bindingsToRecord } from '../core';
+import { assignmentRefusal } from '../core/assignment-refusal';
 import { hideIndexedNames } from '../../common/indexed-names';
-import { createFunctionBinding, getFunctionNames, getFunction } from '../core/eval-state';
 import type { EvalState } from '../core';
 import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
 import { readTypedLine } from '../core/typed-line';
+import { readCommandArguments } from '../core/variable-argument';
+import { readTyped, readTypedPart, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
-import type { ReplExecutionResult, WebFunctionInfo } from './types';
+import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
+import type {
+	AnswerAsymptote,
+	AnswerCoordinate,
+	AnswerPoint,
+	AnswerPrediction,
+	AnswerQuantity,
+	FrequencyRowQuantities,
+	ReplExecutionResult,
+	TabulationCell,
+	TabulationRow
+} from './types';
 import {
 	toCustom,
 	getVariables,
@@ -32,15 +51,23 @@ import { equivalenceForms } from '../../normal/normalize';
 import type { EvalValue, ComplexValueResult, EvalResult } from '../../eval/types';
 import {
 	computeQuantity,
+	fullDecimalWritingOf,
 	convertQuantity,
 	type QuantityAnswer,
 	type QuantityOutcome
 } from '../quantities';
 import { displayUnitsInLatex } from '../../units/display';
-import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
+import { isBoolean, isComplex, isLogical, isLogicalNot, isRelation, isUnit } from '../../guards';
 import { boolean, relation } from '../../factory';
-import { summarizeList, summarizeTable } from '../../../statistics/describe';
-import { formatSummary } from '../../../statistics/format';
+import {
+	summarizeList,
+	summarizeTable,
+	type FrequencyRow,
+	type Summary
+} from '../../../statistics/describe';
+import { exactSummary, type ExactSummary } from '../../../statistics/exact-summary';
+import { halvesQuartiles, modeOf, variationCoefficient } from '../../../statistics/more-indicators';
+import { formatApproxValue, formatStatNumber, formatSummary } from '../../../statistics/format';
 import {
 	bivariateFit,
 	invalidValueReason,
@@ -48,7 +75,7 @@ import {
 	toSafeNumber
 } from '../../../statistics/bivariate';
 import { roundFraction } from '../../../statistics/rounding';
-import type { Fraction } from '../../../statistics/fraction';
+import { Fraction } from '../../../statistics/fraction';
 import {
 	changeDomainProblem,
 	decimalFit,
@@ -70,6 +97,7 @@ import {
 	scatterEquation,
 	scatterNumber,
 	shortestDecimal,
+	type PredictionOutcome,
 	type ScatterPrediction
 } from '../../../ubumark/utils/scatter-lines';
 import { STAT_TEXT } from '../../../ubumark/utils/stat-chart-text';
@@ -85,18 +113,118 @@ import {
 import { rationalToNode } from '../../common/numeric';
 import { boundedComparison } from '../bounded-comparison';
 import { withFrenchErrors } from './french-errors';
+import { citesSessionDerivative, withSessionFunctions } from '../core/session-functions';
+import {
+	courseNotationName,
+	orderOneRefusal,
+	evaluatedTermLine,
+	sequenceNameRefusal,
+	rankedTermsAsCalls,
+	withCallNotation,
+	withRecurrenceTerms,
+	type TermsRead
+} from '../core/session-sequences';
 import {
 	approximateDigitsOf,
+	approximationRefusalOf,
+	fullPrecisionDigitsOf,
 	approximateLatexOf,
 	approximationLatex,
 	approximationNode,
 	approximationText,
+	isFloatWriting,
+	isScientificNotation,
 	isWrittenNumber,
 	type ApproximateDigits
 } from '../approximation';
 import { exactValueToShow } from '../../eval/exact-value';
 import { findNodes, mapNode } from '../../transforms';
 import { tidy } from '../../tidy';
+// ⚠️ Après `tidy` et les limites : importé en tête, ce module (dérivation, forme finale)
+// faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
+import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
+import { withContextArgument } from '../core/context-arguments';
+import { seriesWithLists } from '../core/context-lists';
+import { seriesWithValues, type ItemValue } from '../core/series-values';
+import {
+	declaredLawLine,
+	lawCommandOf,
+	lawDeclarationOf,
+	lawMomentOf,
+	lawQueriesOf
+} from '../core/law-lines';
+import { lawCommand, lawQuantities, lawQueries } from '../core/law-commands';
+import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
+import { pendingPiecewiseRefusal } from '../core/context-pieces';
+import {
+	citedReciprocalRefusal,
+	reciprocalExpressionRead,
+	reciprocalOfCallerFunction,
+	reciprocalsWrittenIn
+} from '../core/context-reciprocals';
+import { namedDerivative } from '../core/derivative-name';
+import {
+	TABULATION_MAX_ROWS,
+	boundRefusal,
+	missingImageText,
+	notAFunctionMessage,
+	readTabulation,
+	reciprocalTabulationMessage,
+	sequenceDefaults,
+	sequenceIntegerStartMessage,
+	sequenceStartMessage,
+	sequenceStepMessage,
+	tabulatedName,
+	tabulationDefaults,
+	tabulationFits,
+	tabulationRowCount,
+	tooManyRowsMessage,
+	unknownTabulationMessage
+} from '../core/tabulation';
+import {
+	SUM_MAX_TERMS,
+	findThreshold,
+	notASequenceMessage,
+	prepareCondition,
+	readSum,
+	readThreshold,
+	sequenceSum,
+	sumIntegerMessage,
+	sumOrderMessage,
+	sumStartMessage,
+	thresholdAnswer,
+	tooManyTermsMessage,
+	unknownSequenceMessage,
+	type ThresholdTerm
+} from '../core/threshold-sum';
+import { exactTermNode, scientificNode, sizeOf } from '../core/recurrence-exact';
+import { termNode } from '../core/session-sequences';
+import type { KnownKind } from '../core/definition-line';
+import type { LastAnswer } from '../core/calculation-context';
+import {
+	MODE_COMMANDS,
+	MODE_MESSAGES,
+	MODE_USAGE,
+	currentModeMessage,
+	requestedMode
+} from '../core/calculation-mode';
+import {
+	conditionsLeft,
+	hypothesisVerdict,
+	readHypotheses,
+	simplifyFurtherNote,
+	splitHypotheses,
+	type Hypotheses,
+	type HypothesesReading,
+	type HypothesisSplit
+} from '../../hypotheses';
+import { lineUnderSigns, outputWithTypedExpression } from '../../hypotheses/signed-line';
+import {
+	answerForConditions,
+	literalKeepingDomain,
+	restrictionSuffix,
+	type UnderCondition
+} from '../../pedagogical-simplify/under-condition';
 
 // =============================================================================
 // Constants
@@ -233,6 +361,54 @@ function withExpressionAnswer(result: ReplExecutionResult): ReplExecutionResult 
 export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
 
 /**
+ * Le refus d'une commande d'écriture sans expression, ou de `.équivalent` à un seul
+ * membre (PR C9a : les phrases de l'Atelier) ; `null` sinon.
+ */
+function unreadCommandRefusal(command: string, args: string): string | null {
+	if ((command === 'latex' || command === 'custom') && args === '') {
+		const french = command === 'custom' ? 'texte' : 'latex';
+		return `Écris l'expression après la commande : « .${french} x^2/2 ».`;
+	}
+	if (command === 'equiv' && args !== '' && !/===|"|\bet\b/.test(args)) {
+		return 'Écris « et » entre les deux expressions : .équivalent (x+1)^2 et x^2+2x+1';
+	}
+	return null;
+}
+
+/** Un refus en français, dit tel quel. */
+function refusedResult(message: string): ReplExecutionResult {
+	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
+}
+
+/** Le refus d'une commande, où l'expression lue redevient celle que l'élève a tapée. */
+function typedCited(result: ReplExecutionResult, read: string, typed: string): ReplExecutionResult {
+	if (read === typed || result.error === undefined) return result;
+	const written = (text: string) => text.replace(` ${read} en `, ` ${typed} en `);
+	return {
+		...result,
+		output: written(result.output),
+		error: { ...result.error, message: written(result.error.message) }
+	};
+}
+
+/** Une partie de l'argument cite un objet de l'appelant mais ne se lit pas. */
+const UNREADABLE_ARGUMENT = 'Je n’ai pas su lire cette commande.';
+
+/** « Le résultat dépend de a… » : une égalité ou une comparaison sur un objet en attente (PR C3). */
+function awaitedResult(awaited: readonly string[]): ReplExecutionResult {
+	const message = dependsOnMessage(awaited);
+	return { success: false, output: message, error: { code: VALUE_AWAITED, message } };
+}
+
+/** « Cette ligne définit f » : la lecture seule, que l'outil range ensuite (PR C2). */
+function definitionResult(line: DefinitionLine): ReplExecutionResult {
+	// Une récurrence : `u(n+1) = …`, pas `u(n) = …`
+	const parameter = line.recurrence === undefined ? line.parameter : `${line.parameter}+1`;
+	const head = parameter === undefined ? line.name : `${line.name}(${parameter})`;
+	return { success: true, output: `${head} = ${line.body.trim()}`, definition: line };
+}
+
+/**
  * Une égalité ou une comparaison tranchée (`2=2`, `1<2<3`) : `\text{vrai}` /
  * `\text{faux}` dans `answer` (décision C du lot 2). Le texte reste `true` / `false`
  * (une chaîne s'arrête au premier maillon qui n'est pas `true`).
@@ -242,13 +418,58 @@ function booleanResult(value: boolean): ReplExecutionResult {
 	return { success: true, output: String(value), ast: boolean(value), latex, answer: latex };
 }
 
-/** `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale. */
-function decimalFields(digits: ApproximateDigits | null): {
+/**
+ * La réponse d'un calcul où entre un terme de récurrence APPROCHÉ (V159) : elle
+ * se dit « ≈ », et ne propose plus de « valeur approchée » à côté — elle en est
+ * déjà une. Le terme seul garde ses 15 chiffres ; dès que le calcul en ferait
+ * une fraction de flottants (`u(3)+1/3`) ou un nombre de plus de 15 chiffres
+ * (`u(1)^2` : `3,0000000000000093…`, faux au-delà du 15ᵉ), on montre le décimal
+ * du mode décimal. Un test (`vrai` / `faux`) ou un refus restent tels quels.
+ */
+function saidApproximate(result: ReplExecutionResult): ReplExecutionResult {
+	if (!result.success || result.ast === undefined || result.decimal === undefined) return result;
+	const digits = isFloatWriting(result.ast) ? null : approximateDigitsOf(result.ast);
+	const shown = digits === null ? result.ast : approximationNode(digits);
+	const { approximateLatex: _redundant, ...kept } = result;
+	return {
+		...kept,
+		output: `≈ ${toCustom(shown)}`,
+		answer: `\\approx ${toLatex(shown)}`,
+		decimalExact: false,
+		approximateTerms: true,
+		...(kept.fullDecimal !== undefined && { fullDecimalExact: false })
+	};
+}
+
+/**
+ * `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale.
+ * Avec eux, sur demande (`full`, le drapeau `fullPrecision` du contexte), `fullDecimal` /
+ * `fullDecimalExact` : la même valeur à pleine précision (K0 du chantier calculatrice), lue
+ * sur le même arbre — `typed`, la ligne substituée, écarte une fonction à sauts d'un flottant.
+ */
+function decimalFields(
+	digits: ApproximateDigits | null,
+	full: { readonly node: MathNode; readonly typed: MathNode } | null
+): {
 	decimal?: string;
 	decimalExact?: boolean;
+	fullDecimal?: string;
+	fullDecimalExact?: boolean;
 } {
-	return digits === null ? {} : { decimal: approximationLatex(digits), decimalExact: digits.exact };
+	if (digits === null) return {};
+	const fullDigits = full === null ? null : fullPrecisionDigitsOf(full.node, full.typed);
+	return {
+		decimal: approximationLatex(digits),
+		decimalExact: digits.exact,
+		...(fullDigits !== null && {
+			fullDecimal: approximationLatex(fullDigits),
+			fullDecimalExact: fullDigits.exact
+		})
+	};
 }
+
+/** Les commandes qui calculent sur `ctx.ast` : les fonctions de la session y sont dépliées. */
+const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand']);
 
 /**
  * Les commandes qui ne lisent pas une expression : des valeurs (`.stats 1 ; 2`, `.linreg`) ou
@@ -256,6 +477,31 @@ function decimalFields(digits: ApproximateDigits | null): {
  * commande (`.help`).
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
+
+/**
+ * Un paramètre de loi seulement approché (`sqrt(2)`, `ln(2)/5`) : la loi l'écrirait comme
+ * exact (`E(X) = 7,07…`) ; dire d'écrire une valeur approchée (revue de C8b).
+ *
+ * @example
+ * approximateParameterRefusal('ln(2)/5', '0.138629436112')
+ * // « ln(2)/5 » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple 0,1386
+ */
+function approximateParameterRefusal(written: string, value: string): string {
+	const rounded = String(Number(Number(value).toPrecision(4))).replace('.', ',');
+	return `« ${written} » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple ${rounded}`;
+}
+
+/** « f est une fonction… », « v est une suite… » : ce qu'une série attend à la place du nom. */
+const SERIES_NAME_HINTS: Readonly<Record<string, (name: string) => string>> = {
+	function: (name) => `${name} est une fonction : écris une image, comme ${name}(2)`,
+	sequence: (name) => `${name} est une suite : écris un terme, comme ${name}(5)`
+};
+
+/** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
+const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
+
+/** Les commandes qui lisent `avec` / `dans` comme une hypothèse (étape H). */
+const HYPOTHESIS_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand', 'diff']);
 
 /** Les commandes d'écriture : elles montrent l'expression telle que tapée, sans la calculer. */
 const WRITING_COMMANDS: ReadonlySet<string> = new Set([
@@ -266,6 +512,29 @@ const WRITING_COMMANDS: ReadonlySet<string> = new Set([
 	'hash',
 	'normal'
 ]);
+
+/**
+ * `.diff … avec x > 0` : la dérivée sous hypothèse. La restriction effacée que
+ * l'hypothèse garantit n'est plus dite (`.diff ln(x) avec x > 0` → `1/x`) ;
+ * ce qu'elle ne garantit pas le reste (`.diff x/x avec x > -1` → `0, pour
+ * x ≠ 0`), sans phrase à côté : la mention dit déjà ce qui manque.
+ */
+function derivativeUnder(result: ReplExecutionResult, hypotheses: Hypotheses): ReplExecutionResult {
+	const restriction = result.restriction;
+	if (restriction === undefined) return result;
+	const left = conditionsLeft(restriction.conditions, hypotheses);
+	if (left.length === restriction.conditions.length) return result;
+	const { restriction: _said, ...rest } = result;
+	return {
+		...rest,
+		output: result.output.replace(
+			restrictionSuffix(restriction.conditions),
+			restrictionSuffix(left)
+		),
+		answer: answerForConditions(restriction.answer, left),
+		...(left.length > 0 && { restriction: { ...restriction, conditions: left } })
+	};
+}
 
 /**
  * Browser-safe REPL execution engine.
@@ -294,10 +563,30 @@ export class WebReplEngine {
 	private registry: CommandRegistry;
 	private lastAst: MathNode | undefined;
 	private evalState: EvalState;
+	/**
+	 * Le contexte de calcul de la ligne en cours ; sans contexte, le contexte vide
+	 * (PR C9b) : le registre ne retient rien d'un appel à l'autre.
+	 */
+	private context: CalculationContext = NO_CONTEXT;
+	/** Un appel de la ligne en cours a été remplacé d'après le contexte (`withContextCalls`). */
+	private contextCalls = false;
+	/**
+	 * L'appelant a déjà lu l'argument de la commande dans le contexte
+	 * (`withContextArgument`) : l'Atelier, le temps que ses autres remplacements —
+	 * rangs, « sur », degrés — descendent ici (PR C5, C6).
+	 */
+	private argumentRead = false;
 	/** La dernière grandeur calculée, exacte : celle que `.convert` reprend. */
 	private lastQuantity: MathNode | null = null;
 	/** Ce que l'élève a vu de `lastQuantity` (une durée composée), pour `.convert` */
 	private lastWritten: QuantityAnswer | undefined = undefined;
+	/**
+	 * L'unité des angles sans unité des LIGNES DE CALCUL, le temps d'un appel avec
+	 * contexte (K0 du chantier calculatrice) ; les commandes ne la lisent pas encore.
+	 */
+	private angleUnit: AngleUnit = 'rad';
+	/** `fullDecimal` demandé, le temps d'un appel avec contexte (K0 du chantier calculatrice). */
+	private fullPrecision = false;
 
 	constructor() {
 		this.registry = createDefaultRegistry();
@@ -314,14 +603,269 @@ export class WebReplEngine {
 	 * @param input - The input string to execute
 	 * @returns Execution result with output, AST, and metadata
 	 */
-	execute(input: string): ReplExecutionResult {
-		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
-		// anglais (« Unexpected token: EOF ») — 2026-10-12
-		return withFrenchErrors(this.executeInput(input));
+	execute(
+		input: string,
+		context: CalculationContext = NO_CONTEXT,
+		options?: { readonly argumentRead?: boolean }
+	): ReplExecutionResult {
+		return this.withContext(context, () => {
+			this.contextCalls = false;
+			const outer = this.argumentRead;
+			this.argumentRead = options?.argumentRead === true;
+			try {
+				// Les messages d'erreur en français, à la sortie : les parseurs et le moteur
+				// répondent en anglais (« Unexpected token: EOF ») — 2026-10-12
+				const result = withFrenchErrors(this.executeUnderHypotheses(input));
+				const marked: ReplExecutionResult =
+					this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+				return this.withAnswerState(marked, context);
+			} finally {
+				this.argumentRead = outer;
+			}
+		});
+	}
+
+	/**
+	 * Calculer avec le contexte de calcul de l'appelant (ADR 0048), et ne rien en
+	 * retenir : le temps de la ligne, les noms lus sont ceux du contexte, le mode
+	 * et la dernière réponse aussi (PR C9a), rendus par `withAnswerState`. Ensuite,
+	 * tout revient comme avant l'appel (PR C9b) : entre deux appels, le moteur ne
+	 * garde rien. Le contexte donné n'est pas modifié. Une ligne calculée en
+	 * passant (`quietLine`) s'y emboîte.
+	 */
+	private withContext<T>(context: CalculationContext, run: () => T): T {
+		const own = this.evalState;
+		const ownAngleUnit = this.angleUnit;
+		const ownFullPrecision = this.fullPrecision;
+		const ownAnswer = {
+			lastAst: this.lastAst,
+			lastQuantity: this.lastQuantity,
+			lastWritten: this.lastWritten
+		};
+		this.lastAst = context.previous?.expression;
+		this.lastQuantity = context.previous?.quantity ?? null;
+		this.lastWritten = context.previous?.written;
+		this.angleUnit = context.angleUnit ?? 'rad';
+		this.fullPrecision = context.fullPrecision === true;
+		const outer = this.context;
+		this.context = context;
+		this.evalState = {
+			bindings: new Map(context.values),
+			functions: { ...context.functions },
+			// Les fonctions en attente d'une valeur se LISENT comme des appels (`f(2)`), sans
+			// être liées : le calcul ne les évalue pas, `withContextCalls` les remplace (PR C3)
+			functionNames: new Set([
+				...Object.keys(context.functions),
+				...Object.keys(context.pending?.functions ?? {})
+			]),
+			mode: context.mode ?? 'exact',
+			// Les récurrences de l'appelant, et le premier rang de ses suites (PR C5)
+			recurrences: new Map(context.recurrences),
+			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks }),
+			// Les fonctions par morceaux : `.solve` les résout morceau par morceau (PR C6a)
+			...(context.piecewise !== undefined && { piecewise: context.piecewise })
+		};
+		try {
+			return run();
+		} finally {
+			this.evalState = own;
+			Object.assign(this, ownAnswer);
+			this.angleUnit = ownAngleUnit;
+			this.fullPrecision = ownFullPrecision;
+			this.context = outer;
+		}
+	}
+
+	/**
+	 * Ce que la ligne a changé, pour l'appelant qui le range (PR C9a) : le mode
+	 * réglé (`.mode décimal`), la dernière réponse quand elle n'est plus celle
+	 * du contexte. Appelé dans `withContext`, avant que l'état d'avant revienne.
+	 */
+	private withAnswerState(
+		result: ReplExecutionResult,
+		context: CalculationContext
+	): ReplExecutionResult {
+		const previous = context.previous;
+		const answerChanged =
+			this.lastAst !== previous?.expression ||
+			this.lastQuantity !== (previous?.quantity ?? null) ||
+			this.lastWritten !== previous?.written;
+		const modeChanged = this.evalState.mode !== (context.mode ?? 'exact');
+		if (!answerChanged && !modeChanged) return result;
+		const lastAnswer: LastAnswer = {
+			...(this.lastAst !== undefined && { expression: this.lastAst }),
+			...(this.lastQuantity !== null && { quantity: this.lastQuantity }),
+			...(this.lastWritten !== undefined && { written: this.lastWritten })
+		};
+		return {
+			...result,
+			...(modeChanged && { mode: this.evalState.mode }),
+			...(answerChanged && { lastAnswer })
+		};
+	}
+
+	/**
+	 * `.mode`, `.exact`, `.decimal` avec un contexte (PR C9a) : le mode demandé, posé
+	 * le temps de la ligne — `withAnswerState` le rend à l'appelant, qui le range.
+	 */
+	private executeModeCommand(cmdName: string, args: string): ReplExecutionResult {
+		const wanted = requestedMode(cmdName, args);
+		if (wanted === null) return refusedResult(MODE_USAGE);
+		if (wanted === '') return { success: true, output: currentModeMessage(this.evalState.mode) };
+		this.evalState.mode = wanted;
+		return { success: true, output: MODE_MESSAGES[wanted] };
+	}
+
+	/**
+	 * `avec CONDITION` / `dans ENSEMBLE` (étape H de `registre-reference`) :
+	 * l'hypothèse est coupée AVANT tout calcul, la ligne se calcule sans elle,
+	 * puis la lit — la simplification sous condition a lieu si l'hypothèse la
+	 * garantit, sinon la ligne garde l'écriture et la note dit pourquoi. Sans
+	 * hypothèse, la note dit qu'on peut simplifier davantage, et comment.
+	 */
+	private executeUnderHypotheses(input: string): ReplExecutionResult {
+		// Une ligne de loi s'écrit dans la langue du bloc ```loi : ni hypothèse, ni lecture
+		const law = this.executeLawLine(input.trim());
+		if (law !== null) return law;
+		const assumed = this.hypothesisOf(input.trim());
+		if (assumed === null) {
+			const result = this.executeInput(input);
+			const under = result.underCondition;
+			if (!result.success || under === undefined) return result;
+			return {
+				...result,
+				note: simplifyFurtherNote(under.conditions, under.narrows ? under.ast : undefined)
+			};
+		}
+		if (!assumed.reading.ok) {
+			return {
+				success: false,
+				output: assumed.reading.message,
+				error: { code: 'INPUT_REFUSED', message: assumed.reading.message }
+			};
+		}
+		// V151 : sous l'hypothèse, |u| vaut u ou −u quand le signe de u est connu
+		const signed = lineUnderSigns(
+			assumed.split.expression,
+			assumed.command,
+			assumed.reading.hypotheses,
+			(expression) => {
+				const read = readTypedLine(expression);
+				return read.ok ? (parse(read.text, this.parseOptions()).ast ?? null) : null;
+			}
+		);
+		const computed = this.executeInput(signed?.line ?? assumed.split.expression);
+		const result =
+			signed === null || !computed.success
+				? computed
+				: { ...computed, output: outputWithTypedExpression(computed.output, signed) };
+		if (!result.success) return result;
+		if (assumed.command === 'diff') return derivativeUnder(result, assumed.reading.hypotheses);
+		const verdict = hypothesisVerdict(
+			result.underCondition,
+			assumed.reading.hypotheses,
+			assumed.split.written
+		);
+		// L'hypothèse a déjà servi, au signe de |u| : « ne change rien » serait faux
+		if (signed !== null && verdict.kind === 'useless') return result;
+		if (verdict.kind !== 'applied') return { ...result, note: verdict.note };
+		const { underCondition: _used, ...rest } = result;
+		return {
+			...rest,
+			output: toCustom(verdict.under.ast),
+			ast: verdict.under.ast,
+			answer: verdict.under.answer
+		};
+	}
+
+	/**
+	 * L'hypothèse d'une ligne, lue ; `null` si la ligne n'en porte pas : pas de
+	 * mot-clé, une commande qui ne la lit pas (`.solve` a son propre `dans`),
+	 * une définition ou une équation.
+	 */
+	private hypothesisOf(line: string): {
+		readonly split: HypothesisSplit;
+		readonly reading: HypothesesReading;
+		/** La commande de la ligne (`diff`), absente pour une expression seule */
+		readonly command?: string;
+	} | null {
+		const split = splitHypotheses(line);
+		if (split === null) return null;
+		let expression = split.expression;
+		let name: string | undefined;
+		let variable: string | null = null;
+		const command = /^\.(\S+)\s*(.*)$/s.exec(expression);
+		if (command !== null) {
+			name = this.registry.get(command[1].toLowerCase())?.name;
+			if (name === undefined || !HYPOTHESIS_COMMANDS.has(name)) return null;
+			expression = command[2];
+			// `.diff ln(y) ; y dans ]0;+∞[` : la variable tapée n'est pas de l'expression,
+			// et `dans` vaut pour elle
+			const typed = name === 'diff' ? readCommandArguments('diff', expression) : null;
+			if (typed?.ok === true) ({ expression, variable } = typed.args);
+		} else if (expression.includes('=') || ASSIGNMENT_ARROW.test(expression)) {
+			return null;
+		}
+		const read = readTypedLine(expression);
+		const ast = read.ok ? parse(read.text, this.parseOptions()).ast : undefined;
+		const letters =
+			variable !== null
+				? new Set([variable])
+				: ast === undefined
+					? new Set<string>()
+					: getVariables(ast);
+		return {
+			split,
+			reading: readHypotheses(split, letters),
+			...(name !== undefined && { command: name })
+		};
+	}
+
+	/**
+	 * La porte du registre (ADR 0046) : la ligne telle que la tape un humain
+	 * (virgule décimale), la réponse telle qu'il la lit. `execute`, lui, reçoit
+	 * et rend la langue interne.
+	 *
+	 * @example
+	 * engine.executeTyped('.solve 2x = 0,6').answer  // S = {0{,}3}
+	 * engine.execute('.solve 2x = 0.6').answer       // S = {0.3}
+	 */
+	executeTyped(input: string, context?: CalculationContext): ReplExecutionResult {
+		const read = readTyped(input);
+		if (!read.ok) {
+			return {
+				success: false,
+				output: read.message,
+				error: { code: 'INPUT_REFUSED', message: read.message }
+			};
+		}
+		const result = writeTyped(this.execute(read.text, context));
+		if (result.definition === undefined) return result;
+		// Le membre de droite TEL QUE TAPÉ (`1,5`, pas `1.5`) : c'est ce que l'outil range
+		const written = context === undefined ? input : reciprocalsWrittenIn(input, context);
+		const typed = readDefinitionLine(withCallNotation(written.trim()), NO_NAMES);
+		return typed?.reads === 'definition'
+			? { ...result, definition: { ...result.definition, body: typed.line.body } }
+			: result;
+	}
+
+	/**
+	 * Un calcul DÉJÀ LU par l'outil qui le pose : la grille de l'Atelier lit sa
+	 * formule (cases, plages, fonctions du tableur), remplace les cases et les objets,
+	 * puis demande la valeur ici (PR C10c, Q-C10c-1 (a)) — par la même fonction que
+	 * la ligne tapée dans Calcul, après sa lecture : une seule réponse.
+	 *
+	 * @example
+	 * engine.calculateRead(sin((π/6)[rad]), context).answer // \dfrac{1}{2}
+	 */
+	calculateRead(ast: MathNode, context: CalculationContext): ReplExecutionResult {
+		return this.withContext(context, () => withFrenchErrors(this.calculation(ast, toCustom(ast))));
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
-		const trimmed = input.trim();
+		// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'appelant : écrits `f^{-1}`, la
+		// réciproque que lisent les parseurs (PR C6b)
+		const trimmed = reciprocalsWrittenIn(input.trim(), this.context);
 
 		if (!trimmed) {
 			return {
@@ -350,24 +894,45 @@ export class WebReplEngine {
 			return this.executeCommand(trimmedInput);
 		}
 
-		// Check for inline assignment syntax: "x := 5" or "x <- 5"
-		// Supports both := (CAS-style) and <- (R/algo-style)
-		const assignmentMatch = trimmedInput.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(:=|<-)\s*(.+)$/);
-		if (assignmentMatch) {
-			return this.executeInlineAssignment(assignmentMatch[1], assignmentMatch[3]);
+		// `f⁻¹(5)` : f sans réciproque, 5 hors de l'ensemble de départ de f⁻¹ ; `f⁻¹(x) = 2x`
+		// ne définit rien (PR C6b)
+		const inverse = citedReciprocalRefusal(trimmedInput, this.context, true);
+		if (inverse !== null) {
+			return { success: false, output: inverse.message, error: inverse };
+		}
+		// Une fonction par morceaux en attente d'une valeur : dit ce qu'elle attend (PR C6a)
+		if (this.context.piecewise !== undefined) {
+			const waiting = pendingPiecewiseRefusal(this.context, trimmedInput);
+			if (waiting !== null) return refusedResult(waiting);
+		}
+		// `f(5)` avec f sur [0 ; 2] : hors de l'ensemble de la fonction, pas d'image (PR C6a)
+		if (this.context.sets !== undefined) {
+			const outside = outsideSetRefusal(setLookupOf(this.context), trimmedInput);
+			if (outside !== null) return refusedResult(outside);
 		}
 
-		// Check for function definition syntax: "f(x) := x^2" or "f(x) <- x^2"
-		// Also handles multi-parameter: "f(x, y) := x + y"
-		const funcDefMatch = trimmedInput.match(
-			/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s*\)\s*(:=|<-)\s*(.+)$/
-		);
-		if (funcDefMatch) {
-			const funcName = funcDefMatch[1];
-			const params = funcDefMatch[2].split(',').map((p) => p.trim());
-			const bodyExpr = funcDefMatch[4];
-			return this.executeInlineFunctionDefinition(funcName, params, bodyExpr);
+		// `a := 2`, `b <- 5`, `f(x) := x^2` : une seule écriture définit, `a = 2` (V166) ;
+		// le sac qui les rangeait est retiré (PR C9b, Q-C9-2)
+		const assignment = assignmentRefusal(trimmedInput);
+		if (assignment !== null) return refusedResult(assignment);
+
+		// Une ligne qui définit est LUE, rien n'est rangé : « ceci définit f », et l'outil
+		// range dans sa mémoire (PR C2, ADR 0048)
+		const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context);
+		if (reading?.reads === 'refusal') return refusedResult(reading.message);
+		if (reading?.reads === 'definition') return definitionResult(reading.line);
+		// `u(0) = 3` d'une récurrence : son premier terme, que l'outil pose (PR C5)
+		if (reading?.reads === 'first-term') {
+			return {
+				success: true,
+				output: `${reading.name}(${reading.index}) = ${reading.term}`,
+				firstTerm: { name: reading.name, index: reading.index, term: reading.term }
+			};
 		}
+
+		// Les suites mal écrites : `u(n) = u(n-1)+2`, `f_n = 3` quand f est une fonction
+		const sequence = this.sequenceLineRefusal(trimmedInput);
+		if (sequence !== null) return refusedResult(sequence);
 
 		// Handle equality/equivalence syntax: expr1 = expr2
 		// Matches = not preceded by <, >, !, :, = and not followed by =, >
@@ -377,15 +942,6 @@ export class WebReplEngine {
 
 		// Handle regular expression
 		return withExpressionAnswer(this.executeExpression(trimmedInput));
-	}
-
-	/**
-	 * Get the current evaluation state.
-	 *
-	 * @returns Current evaluation state with bindings and mode
-	 */
-	getEvalState(): EvalState {
-		return this.evalState;
 	}
 
 	/**
@@ -405,59 +961,6 @@ export class WebReplEngine {
 		}));
 	}
 
-	/**
-	 * Get all user-defined functions for display in UI components.
-	 *
-	 * Returns function information including name, parameters, expression,
-	 * and optional derivative/inverse expressions as custom syntax strings.
-	 *
-	 * @returns Array of function information objects
-	 *
-	 * @example
-	 * ```typescript
-	 * const engine = new WebReplEngine();
-	 * engine.execute('.def f(x) = x^2');
-	 * engine.execute('.def-deriv f 2*x');
-	 *
-	 * const functions = engine.getFunctions();
-	 * // [{ name: 'f', parameters: ['x'], expression: 'x^2', derivative: '2*x' }]
-	 * ```
-	 */
-	getFunctions(): WebFunctionInfo[] {
-		const functionNames = getFunctionNames(this.evalState);
-		return functionNames.map((name) => {
-			const def = getFunction(this.evalState, name);
-			if (!def) {
-				// Should not happen, but handle gracefully
-				return {
-					name,
-					parameters: [],
-					expression: ''
-				};
-			}
-
-			return {
-				name,
-				parameters: def.parameters,
-				expression: toCustom(def.expression),
-				derivative: def.derivative ? toCustom(def.derivative) : undefined,
-				inverse: def.inverse ? toCustom(def.inverse) : undefined
-			};
-		});
-	}
-
-	/**
-	 * Get the current evaluation state.
-	 *
-	 * Provides direct access to the internal state for advanced use cases.
-	 * Use getFunctions() for a safer, formatted view of function definitions.
-	 *
-	 * @returns Current evaluation state with bindings, functions, and mode
-	 */
-	getState(): EvalState {
-		return this.evalState;
-	}
-
 	// ===========================================================================
 	// Private Execution Handlers
 	// ===========================================================================
@@ -470,36 +973,45 @@ export class WebReplEngine {
 		const cmdName = parts[0].toLowerCase();
 		const args = parts.slice(1).join(' ').trim();
 
-		// Evaluation mode shortcuts: .exact and .decimal
-		if (cmdName === 'exact') {
-			this.evalState.mode = 'exact';
-			return {
-				success: true,
-				output: 'Mode: exact'
-			};
-		}
-		if (cmdName === 'decimal') {
-			this.evalState.mode = 'decimal';
-			return {
-				success: true,
-				output: 'Mode: decimal'
-			};
-		}
+		// Le mode, réglage du contexte : le registre le lit et le dit (PR C9a)
+		if (MODE_COMMANDS.has(cmdName)) return this.executeModeCommand(cmdName, args);
 
 		// Handle .convert command
 		if (cmdName === 'convert') {
 			return this.executeConvertCommand(args);
 		}
 
-		// Handle .stats command
-		if (cmdName === 'stats') {
-			return this.executeStatsCommand(args);
+		// `.stats L`, `.linreg L : M` : les listes de l'appelant, lues dans le contexte et
+		// appariées ligne par ligne (PR C7a)
+		if (cmdName === 'stats' || cmdName === 'linreg') {
+			const series = seriesWithLists(args, this.context, cmdName);
+			if (!series.ok) return refusedResult(series.message);
+			// Ce qui a une valeur compte (`.stats a ; 3`, `en x = a`) — PR C8a
+			// Une fraction garde son écriture exacte : `.linreg` et `.stats` (PR C8a bis)
+			// calculent en fractions
+			const valued = seriesWithValues(cmdName, series.text, (item) =>
+				this.seriesItemValue(item, true)
+			);
+			if (!valued.ok) return refusedResult(valued.message);
+			const result =
+				cmdName === 'stats'
+					? this.executeStatsCommand(valued.text, valued.approximate)
+					: this.executeLinregCommand(valued.text);
+			if (series.note === null || !result.success) return result;
+			// La note sous la réponse, sauf pour l'outil qui l'affiche à part (`argumentRead`)
+			return {
+				...result,
+				output: this.argumentRead ? result.output : `${result.output}\n${series.note}`,
+				note: series.note
+			};
 		}
 
-		// Handle .linreg command
-		if (cmdName === 'linreg') {
-			return this.executeLinregCommand(args);
-		}
+		// `.tabulate f de 0 à 2 pas 0.5` : le tableau de valeurs (PR C8c)
+		if (cmdName === 'tabulate') return this.executeTabulate(args);
+
+		// `.threshold u(n) < 0.01`, `.sum u de 0 à 10` : seuil et somme d'une suite (K10b)
+		if (cmdName === 'threshold') return this.executeThreshold(args);
+		if (cmdName === 'sum') return this.executeSum(args);
 
 		// Look up command in registry
 		const command = this.registry.get(cmdName);
@@ -514,6 +1026,79 @@ export class WebReplEngine {
 			};
 		}
 
+		// Ce que l'Atelier refuse, dit ici pour tous (PR C9a, C9-N5) : `.latex` et `.texte`
+		// sans expression n'ont rien à écrire ; `.équivalent` compare DEUX expressions
+		const refusal = unreadCommandRefusal(command.name, args);
+		if (refusal !== null) return refusedResult(refusal);
+
+		// `.eval u en n=3` d'une récurrence : son terme, `u(3)` (Q-C5-2)
+		const term =
+			command.name === 'eval'
+				? evaluatedTermLine(args, (name) => this.evalState.recurrences.has(name))
+				: null;
+		if (term !== null) return this.executeUnderHypotheses(term);
+
+		// Les noms de l'appelant, remplacés dans l'argument d'après le contexte (PR C4)
+		const read = this.argumentRead ? null : withContextArgument(command.name, args, this.context);
+		if (read?.reads === 'refusal') {
+			return {
+				success: false,
+				output: read.message,
+				error: { code: read.code, message: read.message }
+			};
+		}
+		if (read?.reads === 'unreadable') return refusedResult(UNREADABLE_ARGUMENT);
+		if (read?.reads === 'answer') return { success: true, output: read.text };
+		// `.reciprocal f [sur I]` d'une fonction de l'appelant : sa réciproque, avec son
+		// ensemble, calculée par l'appelant ; l'outil pose la carte `f⁻¹` (PR C6b)
+		if (command.name === 'reciprocal') {
+			const named = reciprocalOfCallerFunction(args, this.context);
+			if (named?.ok === false) {
+				return { success: false, output: named.refusal.message, error: named.refusal };
+			}
+			if (named !== null) {
+				return {
+					success: true,
+					output: named.output,
+					answer: named.answer,
+					steps: named.steps,
+					reciprocal: named.reciprocal,
+					...(named.note !== undefined && { note: named.note })
+				};
+			}
+			// Une expression qui cite `f⁻¹` (`.reciprocal p⁻¹(x) + 1`) : sa formule d'abord
+			const expression = reciprocalExpressionRead(args, this.context);
+			if (!expression.ok) {
+				return {
+					success: false,
+					output: expression.refusal.message,
+					error: expression.refusal
+				};
+			}
+			return this.executeReadCommand(command, cmdName, expression.text);
+		}
+		if (read !== null) {
+			// `.domain f(x+1)` : le domaine, croisé avec l'ensemble des fonctions citées (Q-C6-2)
+			if (command.name === 'domain' && read.study !== null) {
+				this.evalState.studiedSet = read.study.domain;
+			}
+			const executed = this.executeReadCommand(command, cmdName, read.text);
+			// Un refus qui propose une commande la cite telle que tapée : `.évaluer f en …`,
+			// pas `.évaluer ax en …`
+			const result =
+				executed.success || read.args === null || read.typed === null
+					? executed
+					: typedCited(executed, read.args.expression, read.typed.expression);
+			const named = read.derivative === null ? result : namedDerivative(result, read.derivative);
+			return read.note === null || !named.success
+				? named
+				: { ...named, output: `${named.output}\n${read.note}`, note: read.note };
+		}
+		return this.executeReadCommand(command, cmdName, args);
+	}
+
+	/** Une commande du catalogue, son argument lu (les noms de l'appelant déjà remplacés). */
+	private executeReadCommand(command: Command, cmdName: string, args: string): ReplExecutionResult {
 		// Handle command with arguments
 		let ast = this.lastAst;
 		let cmdInput = args;
@@ -533,8 +1118,25 @@ export class WebReplEngine {
 				return this.commandResultToReplResult(result);
 			}
 
+			// `.évaluer en x=2` : rien à lire avant `en`, la commande reprend la dernière
+			// expression (V249) ; `en` tapé seul n'est pas le produit e×n (V250)
+			if (command.name === 'eval' && /^(?:en|pour)(?:\s|$)/i.test(args)) {
+				const ctx: CommandContext = {
+					ast: this.lastAst,
+					input: args,
+					format: 'latex',
+					options: {},
+					isRepl: true,
+					evalState: this.evalState
+				};
+				return this.commandResultToReplResult(command.execute(ctx), this.lastAst);
+			}
+
 			// For other commands, parse the argument as an expression
-			const parseResult = parse(args, this.parseOptions());
+			const parseResult = parse(args, {
+				...this.parseOptions(),
+				expandFunctions: EXPANDING_COMMANDS.has(command.name)
+			});
 
 			if (parseResult.ast) {
 				// La valeur remarquable d'un angle mesuré (`.simplify cos(420°)` → 1/2) : le moteur
@@ -587,81 +1189,25 @@ export class WebReplEngine {
 	}
 
 	/**
-	 * Execute inline variable assignment: "x := 5" or "x <- 5"
-	 * Parses the value and stores it in evalState.bindings.
+	 * Le refus d'une ligne de suite mal écrite, ou `null` : `u(n+2) = …` (ordre 1 seulement),
+	 * `f_n = 3` quand le nom est déjà pris par une fonction ou une valeur. Une ligne qui définit une suite est
+	 * lue plus haut (`readDefinitionLine`).
 	 */
-	private executeInlineAssignment(varName: string, valueExpr: string): ReplExecutionResult {
-		const parseResult = parse(valueExpr, this.parseOptions());
-
-		if (parseResult.errors.length > 0 || !parseResult.ast) {
-			const error = parseResult.errors[0];
-
-			return {
-				success: false,
-				output: error?.message || 'Failed to parse expression',
-				error: {
-					code: error?.code || 'PARSE_ERROR',
-					message: error?.message || 'Failed to parse expression',
-					position: error?.position
-				}
-			};
-		}
-
-		// Store the binding
-		setBinding(this.evalState, varName, parseResult.ast);
-		this.lastAst = parseResult.ast;
-
-		// Format output
-		const valueStr = toCustom(parseResult.ast);
-		const output = `${varName} = ${valueStr}`;
-
-		return {
-			success: true,
-			output,
-			ast: parseResult.ast
-		};
+	private sequenceLineRefusal(line: string): string | null {
+		const course = courseNotationName(line);
+		const taken = course === null ? null : sequenceNameRefusal(this.evalState, course);
+		if (taken !== null) return taken;
+		const written = withCallNotation(line);
+		return orderOneRefusal(written, this.evalState);
 	}
 
 	/**
-	 * Execute inline function definition: "f(x) := x^2" or "f(x) <- x^2"
-	 * Parses the body expression and stores it in evalState.functions.
+	 * Les termes des suites de la session dans une expression lue : `u_5` est
+	 * `u(5)` (`u_n` seul reste écrit), et le terme d'une récurrence vaut le
+	 * nombre qu'on itère.
 	 */
-	private executeInlineFunctionDefinition(
-		funcName: string,
-		parameters: string[],
-		bodyExpr: string
-	): ReplExecutionResult {
-		const parseResult = parse(bodyExpr, this.parseOptions());
-
-		if (parseResult.errors.length > 0 || !parseResult.ast) {
-			const error = parseResult.errors[0];
-
-			return {
-				success: false,
-				output: error?.message || 'Failed to parse expression',
-				error: {
-					code: error?.code || 'PARSE_ERROR',
-					message: error?.message || 'Failed to parse expression',
-					position: error?.position
-				}
-			};
-		}
-
-		// Par `createFunctionBinding` : le nom entre dans `functionNames`, et
-		// `k(x) := x+1` puis `k(1)` se calcule (revue)
-		createFunctionBinding(this.evalState, funcName, parameters, parseResult.ast);
-		this.lastAst = parseResult.ast;
-
-		// Format output
-		const paramsStr = parameters.join(', ');
-		const bodyStr = toCustom(parseResult.ast);
-		const output = `${funcName}(${paramsStr}) = ${bodyStr}`;
-
-		return {
-			success: true,
-			output,
-			ast: parseResult.ast
-		};
+	private withSequenceTerms(ast: MathNode, typed: string): TermsRead {
+		return withRecurrenceTerms(rankedTermsAsCalls(ast, this.evalState), this.evalState, typed);
 	}
 
 	/**
@@ -706,8 +1252,8 @@ export class WebReplEngine {
 		}
 
 		// Parse both expressions
-		const result1 = parse(expr1Str, this.parseOptions());
-		const result2 = parse(expr2Str, this.parseOptions());
+		const result1 = this.parseCalculation(expr1Str);
+		const result2 = this.parseCalculation(expr2Str);
 
 		if (!result1.ast) {
 			const error = result1.errors[0];
@@ -744,25 +1290,40 @@ export class WebReplEngine {
 
 		// La valeur remarquable d'un angle mesuré, comme une commande : sans elle,
 		// `cos(60°) = 1/2` répondait faux (revue de la PR 3 du lot 2)
-		const left = remarkableValuesInTrigonometry(result1.ast);
-		const right = remarkableValuesInTrigonometry(result2.ast);
+		// `u_5 = 11`, `u(3) = 24` : les termes des suites de la session
+		// Un membre qui cite un objet en attente d'une valeur : l'égalité dépend de la
+		// lettre attendue (`f(2) = 4` répondait `false`, vrai pour a = 2 — PR C3)
+		const leftCalled = this.inContext(result1.ast);
+		if (!leftCalled.ok) return leftCalled.result;
+		const rightCalled = this.inContext(result2.ast);
+		if (!rightCalled.ok) return rightCalled.result;
+		const awaited = [...new Set([...leftCalled.awaited, ...rightCalled.awaited])];
+		if (awaited.length > 0) return awaitedResult(awaited);
+
+		const leftTerms = this.withSequenceTerms(leftCalled.ast, expr1Str);
+		if (!leftTerms.ok) return refusedResult(leftTerms.message);
+		const rightTerms = this.withSequenceTerms(rightCalled.ast, expr2Str);
+		if (!rightTerms.ok) return refusedResult(rightTerms.message);
+		const left = remarkableValuesInTrigonometry(leftTerms.value);
+		const right = remarkableValuesInTrigonometry(rightTerms.value);
 
 		// Substitute bound variables before comparison
 		const bindings = bindingsToRecord(this.evalState.bindings);
 		let substituted1 = Object.keys(bindings).length > 0 ? substitute(left, bindings) : left;
 		let substituted2 = Object.keys(bindings).length > 0 ? substitute(right, bindings) : right;
 
+		// V214 : un morceau hors du domaine refuse l'égalité comme le calcul
+		// (`0·ln(0) = 0` répondait `true`, `ln(0) = 0` `false` ; revue)
+		const expanded1 = withFunctionsExpanded(substituted1, this.evalState.functions);
+		const expanded2 = withFunctionsExpanded(substituted2, this.evalState.functions);
+		const outOfDomain = domainRefusalIn(expanded1) ?? domainRefusalIn(expanded2);
+		if (outOfDomain !== null) return refusedResult(outOfDomain);
+
 		// Le plafond de calcul, membre par membre (`boundedComparison`) :
 		// `2^{30000000}/2^{29999999} = 2` prenait 3,5 s, et
 		// `(1+1/100000)^{100000}×(1+1/100000)^{-100000} = 1` plus de 300 s
 		try {
-			const bounded = boundedComparison(
-				relation(
-					'=',
-					withFunctionsExpanded(substituted1, this.evalState.functions),
-					withFunctionsExpanded(substituted2, this.evalState.functions)
-				)
-			);
+			const bounded = boundedComparison(relation('=', expanded1, expanded2));
 			if (bounded !== null && isBoolean(bounded)) return this.createEqualityResult(bounded.value);
 			if (bounded !== null && isRelation(bounded)) {
 				substituted1 = bounded.left;
@@ -807,8 +1368,13 @@ export class WebReplEngine {
 
 		// Comparaison algébrique par la forme d'équivalence (ADR 0006) : `normalize`
 		// seul ignore les identités lourdes (`sin²x + cos²x = 1` répondait `false`)
+		// … sur les membres où les fonctions de la session sont dépliées (V174 : `g(1/2)`
+		// restait un appel opaque, et `g(1/2) = 3/2` répondait `false`)
 		try {
-			const [form1, form2] = equivalenceForms(substituted1, substituted2);
+			const [form1, form2] = equivalenceForms(
+				withFunctionsExpanded(substituted1, this.evalState.functions),
+				withFunctionsExpanded(substituted2, this.evalState.functions)
+			);
 			const isEquivalent = normalFormsEquivalent(form1, form2);
 
 			return this.createEqualityResult(isEquivalent);
@@ -840,11 +1406,57 @@ export class WebReplEngine {
 	}
 
 	/**
+	 * Une ligne de calcul lue, dans l'unité d'angle du contexte : en degrés,
+	 * `cos(60)` se lit `cos(60°)` et `arccos(1/2)` répond `60` (`angle-unit.ts`).
+	 */
+	private parseCalculation(input: string): ReturnType<typeof parse> {
+		const result = parse(input, this.parseOptions());
+		if (this.angleUnit === 'rad' || result.ast === undefined) return result;
+		const known = new Set(this.evalState.bindings.keys());
+		return { ...result, ast: inAngleUnit(result.ast, this.angleUnit, known) };
+	}
+
+	/**
+	 * L'arbre d'une ligne de calcul, lu avec le contexte de l'appelant
+	 * (`withContextCalls`, PR C3).
+	 */
+	private inContext(
+		ast: MathNode
+	):
+		| { readonly ok: true; readonly ast: MathNode; readonly awaited: readonly string[] }
+		| { readonly ok: false; readonly result: ReplExecutionResult } {
+		const called = withContextCalls(ast, this.context);
+		if (called.reads === 'refusal') {
+			return {
+				ok: false,
+				result: {
+					success: false,
+					output: called.message,
+					error: { code: called.code, message: called.message }
+				}
+			};
+		}
+		if (called.reads === 'division-by-zero') {
+			const message = 'Division par zéro';
+			return {
+				ok: false,
+				result: {
+					success: false,
+					output: `Erreur de calcul : ${message}`,
+					error: { code: 'PARSE_ERROR', message }
+				}
+			};
+		}
+		if (called.replaced) this.contextCalls = true;
+		return { ok: true, ast: called.ast, awaited: called.awaited };
+	}
+
+	/**
 	 * Parse and display a mathematical expression.
 	 * If the expression contains variables and all are bound, auto-evaluates it.
 	 */
 	private executeExpression(input: string): ReplExecutionResult {
-		const result = parse(input, this.parseOptions());
+		const result = this.parseCalculation(input);
 
 		// Display any errors
 		if (result.errors.length > 0) {
@@ -876,32 +1488,64 @@ export class WebReplEngine {
 
 		// Update last AST
 		this.lastAst = result.ast;
+		return this.calculation(result.ast, input);
+	}
 
-		// Check if input is a single variable name that matches a defined function
-		if (isVariable(result.ast)) {
-			const funcDef = this.evalState.functions[result.ast.name];
-			if (funcDef) {
-				return this.createFunctionInfoResult(result.ast.name, funcDef);
-			}
-		}
+	/**
+	 * Le calcul d'une ligne lue : appels et noms du contexte, termes des suites,
+	 * puis la valeur — ou la forme rangée d'une expression à lettres libres.
+	 *
+	 * @param input - ce qui a été tapé, pour les refus qui le citent
+	 */
+	private calculation(ast: MathNode, input: string): ReplExecutionResult {
+		// Avec un contexte de calcul : `f'(2)`, l'appel d'un objet en attente d'une valeur
+		// (`f(2)` → `2a`), l'appel à lettre libre (`f(x+1)`), `f` seule — remplacés ici (PR C3)
+		const called = this.inContext(ast);
+		if (!called.ok) return called.result;
+
+		// `u_5`, `2u_3`, `u(5)` d'une récurrence : les termes des suites de la session
+		const terms = this.withSequenceTerms(called.ast, input);
+		if (!terms.ok) return refusedResult(terms.message);
+		const typed = terms.value;
+
+		// `f'(x)` tapée seule se calcule (`2x`), comme dans l'Atelier, et `f''(2)` aussi
+		// (le moteur ne connaît que la dérivée première) ; `f(x)` reste écrite
+		const read = citesSessionDerivative(typed, this.evalState)
+			? withSessionFunctions(typed, this.evalState)
+			: typed;
 
 		// Check if expression has variables and all are bound - auto-evaluate
 		const bindings = bindingsToRecord(this.evalState.bindings);
 		// `a_1` se nomme en entier, comme dans `getMissingBindings` (« variables: a_1 »)
-		const variables = getVariables(hideIndexedNames(result.ast).node);
+		const variables = getVariables(hideIndexedNames(typed).node);
 
 		// Auto-evaluate when:
 		// 1. All variables are bound (if any), OR
 		// 2. No variables and expression is evaluable (like sqrt(2))
-		const canAutoEvaluate = variables.size === 0 || hasAllBindings(result.ast, bindings);
+		const canAutoEvaluate = variables.size === 0 || hasAllBindings(typed, bindings);
+
+		// V160 : un terme trop grand pour un flottant, tapé seul (`u(12)`) : son
+		// écriture scientifique à 15 chiffres, telle quelle — le calcul exact la
+		// réécrirait en un entier de 1 234 chiffres, montré à 4 chiffres
+		if (terms.approximate && isScientificNotation(read)) {
+			this.lastAst = read;
+			return {
+				success: true,
+				output: `≈ ${toCustom(read)}`,
+				answer: `\\approx ${toLatex(read)}`,
+				ast: read,
+				approximateTerms: true
+			};
+		}
 
 		if (canAutoEvaluate) {
 			// Auto-evaluate since all variables are bound (or no variables)
-			return this.createAutoEvaluationResult(result.ast);
+			const evaluated = this.createAutoEvaluationResult(read);
+			return terms.approximate ? saidApproximate(evaluated) : evaluated;
 		}
 
 		// Expression has unbound variables - show simple output
-		return this.createExpressionDisplayResult(result.ast, variables);
+		return this.createExpressionDisplayResult(read, variables);
 	}
 
 	/**
@@ -915,7 +1559,14 @@ export class WebReplEngine {
 		ast: MathNode,
 		unboundVars: Set<string>
 	): ReplExecutionResult {
-		const shown = tidiedExpression(ast);
+		// Une grandeur est déjà mise au propre ; sinon l'écriture qui garde le
+		// domaine, et à côté la simplification qui le changerait (`x/x` : `1`, pour
+		// x ≠ 0), que `avec` / `dans` permettent — le calcul de l'Atelier (étape H)
+		const kept =
+			findNodes(ast, isUnit).length > 0
+				? { shown: tidiedExpression(ast) }
+				: literalKeepingDomain(ast, tidiedExpression(ast));
+		const shown = kept.shown;
 		const varList = [...unboundVars].sort().join(', ');
 
 		const output = `${toCustom(shown)}  (variables: ${varList})`;
@@ -924,7 +1575,8 @@ export class WebReplEngine {
 			success: true,
 			output,
 			ast,
-			answer: toLatex(shown)
+			answer: toLatex(shown),
+			...(kept.under !== undefined && { underCondition: kept.under })
 		};
 	}
 
@@ -977,6 +1629,10 @@ export class WebReplEngine {
 			// … prévu sur les fonctions de l'utilisateur DÉVELOPPÉES : `u(100000)` avec
 			// `u(n) = (1+1/n)^n` (la suite de limite e) échappait au garde-fou (revue)
 			const expanded = withFunctionsExpanded(substituted, this.evalState.functions);
+			// V214 : un morceau hors du domaine refuse tout le calcul, avant que le calcul
+			// exact ne le fasse disparaître (`0·ln(0)` → 0) ; V213 : `ln(i)` aussi
+			const outOfDomain = domainRefusalIn(expanded);
+			if (outOfDomain !== null) return refusedResult(outOfDomain);
 			const tooLongToCompute = isTooLongToCompute(expanded);
 			// … sauf un produit de puissances, calculé sur ses facteurs compensés
 			// (`10^{60000}/10^{59990}` = 10¹⁰ ; le moteur, puissance par puissance, mettait
@@ -1057,10 +1713,26 @@ export class WebReplEngine {
 			// exactes, il refuse honnêtement, et la valeur se lit sur le résultat exact
 			// … lue sur le résultat CALCULÉ, même gardé : `\sqrt{2}^{100000}` n'a pas de valeur
 			// approchée tapé tel quel (√2 y entre par son flottant, dont la puissance déborde)
-			const digits = approximateDigitsOf(
-				computed.status === 'value' ? computed.node : exactResult.node
-			);
+			const approximated = computed.status === 'value' ? computed.node : exactResult.node;
+			const digits = approximateDigitsOf(approximated);
+			// Une valeur qui ne se tranche pas sûrement (une partie entière pile sur un entier,
+			// un encadrement qui ne se resserre pas) : refusée, jamais devinée (phase 0 bis de
+			// la PR 2 de `ecarts-mathast-refus-valeurs`, points 4 et 5)
+			const unsure = digits === null ? approximationRefusalOf(approximated) : null;
+			if (unsure !== null) return refusedResult(unsure);
 			const currentMode = this.evalState.mode;
+			// V192 : un calcul hors du domaine (`ln(0)`, `sqrt(-1)`, `arcsin(2)`) n'a pas de
+			// valeur — refusé d'une phrase, celle de la grille (Q-C10c-2 (a)), au lieu de
+			// recopier l'écriture. Un résultat qui garde un `i` est un calcul de nombres
+			// complexes (`sqrt(-1)+i`, `sqrt(-1)*i`), pas un refus (revue de C10c)
+			if (
+				digits === null &&
+				decimalResult.status === 'unevaluable' &&
+				findNodes(exactResult.node, isComplex).length === 0
+			) {
+				const refusal = valueRefusalOf(decimalResult.reason);
+				if (refusal !== null) return refusedResult(refusal);
+			}
 			let decimal: { readonly str: string; readonly exact: boolean } | null = null;
 			if (digits !== null) {
 				decimal = { str: approximationText(digits), exact: digits.exact };
@@ -1112,7 +1784,10 @@ export class WebReplEngine {
 				// (décisions A et B du lot 2) ; une écriture gardée répond par elle-même,
 				// comme l'écran de l'Atelier (`(1+1/1000)^{1000}`, lot 2)
 				answer: toLatex(exactShown),
-				...decimalFields(digits)
+				...decimalFields(
+					digits,
+					this.fullPrecision ? { node: approximated, typed: expanded } : null
+				)
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unknown error during evaluation';
@@ -1133,6 +1808,20 @@ export class WebReplEngine {
 		return this.quantityResult(
 			convertQuantity(this.lastQuantity, targetUnitStr, mode, this.lastWritten)
 		);
+	}
+
+	/**
+	 * `fullDecimal` d'une grandeur seule, sur demande (`fullPrecision`) : présente avec
+	 * `decimal` seulement (pas pour une conversion ni une durée en h-min-s).
+	 */
+	private fullPrecisionFields(outcome: QuantityOutcome): {
+		fullDecimal?: string;
+		fullDecimalExact?: boolean;
+	} {
+		if (!this.fullPrecision || outcome.ok !== true) return {};
+		if (outcome.decimalWriting === undefined || outcome.quantity === null) return {};
+		const full = fullDecimalWritingOf(outcome.quantity);
+		return full === null ? {} : { fullDecimal: toLatex(full.node), fullDecimalExact: full.exact };
 	}
 
 	/** La réponse de la console pour un calcul ou une conversion de grandeurs. */
@@ -1175,7 +1864,8 @@ export class WebReplEngine {
 				outcome.decimalWriting !== undefined && {
 					decimal: toLatex(outcome.decimalWriting.node),
 					decimalExact: outcome.decimalWriting.exact
-				})
+				}),
+			...(typed && this.fullPrecisionFields(outcome))
 		};
 	}
 
@@ -1217,45 +1907,6 @@ export class WebReplEngine {
 			default:
 				return false;
 		}
-	}
-
-	/**
-	 * Create display result for a function lookup.
-	 * When user types just a function name, show its definition.
-	 */
-	private createFunctionInfoResult(
-		funcName: string,
-		funcDef: {
-			parameters: readonly string[];
-			expression: MathNode;
-			derivative?: MathNode;
-			inverse?: MathNode;
-		}
-	): ReplExecutionResult {
-		const paramsStr = funcDef.parameters.join(', ');
-		const bodyStr = toCustom(funcDef.expression);
-		const signature = `${funcName}(${paramsStr})`;
-
-		// Build output lines
-		const lines: string[] = [`Fonction: ${signature} = ${bodyStr}`];
-
-		if (funcDef.derivative) {
-			const derivStr = toCustom(funcDef.derivative);
-			lines.push(`Derivee: ${funcName}'(${paramsStr}) = ${derivStr}`);
-		}
-
-		if (funcDef.inverse) {
-			const invStr = toCustom(funcDef.inverse);
-			lines.push(`Inverse: ${funcName}^{-1}(${paramsStr}) = ${invStr}`);
-		}
-
-		const output = lines.join('\n');
-
-		return {
-			success: true,
-			output,
-			ast: funcDef.expression
-		};
 	}
 
 	// ===========================================================================
@@ -1317,6 +1968,17 @@ export class WebReplEngine {
 			latex?: string;
 			answer?: string;
 			approximateLatex?: string;
+			underCondition?: UnderCondition;
+			restriction?: UnderCondition;
+			note?: string;
+			onRanks?: true;
+			steps?: readonly RenderedStep[];
+			quantities?: readonly AnswerQuantity[];
+			points?: readonly AnswerPoint[];
+			approached?: true;
+			verticalTangent?: true;
+			integral?: AnswerCoordinate;
+			asymptotes?: readonly AnswerAsymptote[];
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -1332,7 +1994,8 @@ export class WebReplEngine {
 				error: {
 					code: errorCode,
 					message: errorMessage
-				}
+				},
+				...(cmdResult.onRanks === true && { onRanks: true as const })
 			};
 		}
 
@@ -1340,11 +2003,22 @@ export class WebReplEngine {
 			success: true,
 			output: cmdResult.output,
 			ast: cmdResult.ast || ast,
+			...(cmdResult.onRanks === true && { onRanks: true as const }),
 			...(cmdResult.latex !== undefined && { latex: cmdResult.latex }),
 			...(cmdResult.answer !== undefined && { answer: cmdResult.answer }),
 			...(cmdResult.approximateLatex !== undefined && {
 				approximateLatex: cmdResult.approximateLatex
-			})
+			}),
+			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition }),
+			...(cmdResult.restriction !== undefined && { restriction: cmdResult.restriction }),
+			...(cmdResult.note !== undefined && { note: cmdResult.note }),
+			...(cmdResult.steps !== undefined && { steps: cmdResult.steps }),
+			...(cmdResult.quantities !== undefined && { quantities: cmdResult.quantities }),
+			...(cmdResult.points !== undefined && { points: cmdResult.points }),
+			...(cmdResult.approached === true && { approached: true as const }),
+			...(cmdResult.verticalTangent === true && { verticalTangent: true as const }),
+			...(cmdResult.integral !== undefined && { integral: cmdResult.integral }),
+			...(cmdResult.asymptotes !== undefined && { asymptotes: cmdResult.asymptotes })
 		};
 	}
 
@@ -1358,7 +2032,13 @@ export class WebReplEngine {
 	 * Usage: .stats 1, 2, 3, 4, 5
 	 * Returns: mean, median, stdev, variance, min, max
 	 */
-	private executeStatsCommand(args: string): ReplExecutionResult {
+	private executeStatsCommand(
+		args: string,
+		approximate: { readonly values: readonly number[]; readonly counts: readonly number[] } = {
+			values: [],
+			counts: []
+		}
+	): ReplExecutionResult {
 		if (!args.trim()) {
 			return {
 				success: false,
@@ -1385,7 +2065,7 @@ export class WebReplEngine {
 				error: { code: 'PARSE_ERROR', message: 'Invalid numbers in input' }
 			};
 		}
-		const parsed = maybe as number[][];
+		const parsed = (maybe as StatsNumbers[]).map((side) => side.numbers);
 
 		// SECURITY: Limit number of values to prevent DoS
 		const MAX_STATS_VALUES = 1000;
@@ -1413,6 +2093,15 @@ export class WebReplEngine {
 		}
 
 		const [values, counts] = parsed;
+		// Un effectif compte des individus : `1,5` n'en est pas un (V186, David, 2026-12-04)
+		const fractional = counts?.findIndex((count) => !Number.isInteger(count)) ?? -1;
+		if (counts !== undefined && fractional !== -1) {
+			// Au point, comme tout le registre : la porte l'écrit à la virgule (ADR 0046).
+			// Une valeur calculée (`1/3`, `e - 1`) n'est pas montrée à 16 chiffres : son rang
+			const count = counts[fractional];
+			const shown = String(count).length <= 8 ? String(count) : `l'effectif n° ${fractional + 1}`;
+			return refusedResult(`Un effectif est un nombre entier : ${shown} n'en est pas un.`);
+		}
 		if (values.length === 0) {
 			return {
 				success: false,
@@ -1425,7 +2114,8 @@ export class WebReplEngine {
 		}
 
 		// ⚠️ Computed AND worded by `src/lib/statistics/` — the single source shared
-		// with the atelier and the ubumark blocks (French labels, Q38). Population
+		// with the atelier and the ubumark blocks (French labels, Q38), numbers at
+		// the point (`'internal'`, ADR 0046: the door writes the comma). Population
 		// variance (divided by `n`), decided by David on 2026-09-16.
 		const summarized =
 			counts === undefined
@@ -1442,11 +2132,458 @@ export class WebReplEngine {
 			);
 		}
 
-		const lines = formatSummary(summarized.value, 'fr');
+		const table = summarizeTable(values, counts ?? values.map(() => 1));
+		const rows = table !== null && table.ok ? table.value.rows : null;
+		const lines = withMoreIndicators(
+			withSampleDeviation(formatSummary(summarized.value, 'internal'), summarized.value),
+			summarized.value,
+			rows,
+			counts !== undefined
+		);
+		// Les valeurs pleines (PR C8a bis) : pas de fraction pour une valeur calculée
+		// seulement approchée (`sqrt(2)`) ; un effectif approché, ou un nombre trop
+		// long pour une fraction, et ce côté n'en a aucune
+		const [valueSide, countSide] = maybe as StatsNumbers[];
+		const exactValues = valueSide.exact?.map((fraction, index) =>
+			approximate.values.includes(index) ? null : fraction
+		);
+		const exactCounts =
+			countSide === undefined
+				? values.map(() => Fraction.ONE)
+				: approximate.counts.length > 0
+					? null
+					: countSide.exact;
+		const exact =
+			exactCounts === null
+				? null
+				: exactSummary(
+						values.map((value, index) => ({
+							value,
+							exact: exactValues?.[index] ?? null,
+							count: exactCounts[index]
+						}))
+					);
 		return {
 			success: true,
-			output: lines.join('\n')
+			output: lines.join('\n'),
+			quantities: summaryQuantities(summarized.value, exact),
+			...(table !== null &&
+				table.ok && { frequencyRows: frequencyRowQuantities(table.value.rows, exact) })
 		};
+	}
+
+	/**
+	 * La valeur d'un élément de série qui n'est pas un nombre écrit (PR C8a) : la
+	 * ligne de calcul qu'il ferait, tapé seul, à pleine précision — `a`, `2a`,
+	 * `f(2)`, `sqrt(2)`. Rien n'en reste : ni dernière expression, ni grandeur.
+	 */
+	private seriesItemValue(item: string, exactFraction: boolean): ItemValue {
+		const NAME = /^[A-Za-z](?:_\d+)?$/;
+		// Une définition, une affectation, une commande (`.stats .decimal ; 1`) ne sont pas
+		// des valeurs (revue de C8a)
+		if (item.includes('<-') || item.includes('=') || item.startsWith('.')) {
+			return { valued: false, unvalued: false };
+		}
+		// `.stats f ; 3`, `.stats v` : une fonction, une suite — dire quoi écrire
+		if (NAME.test(item)) {
+			const kind = this.kindOfName(item);
+			const hint = kind === undefined ? undefined : SERIES_NAME_HINTS[kind];
+			if (hint !== undefined) return { valued: false, unvalued: true, refusal: hint(item) };
+		}
+		const result = this.quietLine(item);
+		const decimal = result.success ? (result.fullDecimal ?? result.decimal) : undefined;
+		// Aucune écriture décimale : des lettres. Un nom seul, libre : la phrase qui le dit
+		if (decimal === undefined) {
+			const list = this.context.lists?.().has(item) === true;
+			return { valued: false, unvalued: NAME.test(item) && !list && result.success };
+		}
+		// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
+		const exact = result.output.trim();
+		if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
+			return { valued: true, text: exact, exact: true };
+		}
+		// Un nombre seul, écrit avec ou sans puissance de dix ; une grandeur (`3~\unit{cm}`)
+		// n'en est pas un. 12 chiffres : `.linreg` n'en lit pas plus de 15
+		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
+		const number = read === null ? null : Number(`${read[1]}e${read[2] ?? '0'}`);
+		const written = number === null ? null : plainDecimal(number, 12);
+		if (written === null) return { valued: false, unvalued: false };
+		// Exacte : un décimal exact que les 12 chiffres n'ont pas arrondi (revue de C8b)
+		const exactDecimal =
+			(result.fullDecimal === undefined ? result.decimalExact : result.fullDecimalExact) === true;
+		return { valued: true, text: written, exact: exactDecimal && Number(written) === number };
+	}
+
+	/**
+	 * Une ligne de loi (PR C8b), ou `null` : une commande de loi (`.binomial X 10 0,3`),
+	 * `X suit B(10 ; 0,5)` recopié, `P(X ⩽ 3)` tapé seul. Le registre ne retient pas la
+	 * loi : il rend sa ligne de tête (`law`), et relit celle de l'appelant (`lawOf`).
+	 */
+	private executeLawLine(line: string): ReplExecutionResult | null {
+		const name = lawCommandOf(line);
+		if (name !== null) {
+			const outcome = lawCommand(
+				name,
+				line.replace(/^\s*\.[a-z]+/i, ''),
+				(written) => {
+					// La ligne de loi garde la virgule décimale (`1-0,7`, `2,5a`) : la lire
+					// avant de calculer, comme une série (revue de C8b)
+					const typed = readTypedPart(written, written);
+					if (!typed.ok) return { refusal: typed.message };
+					// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
+					const value = this.seriesItemValue(typed.text, true);
+					if (!value.valued) return null;
+					// `sqrt(2)`, `ln(2)/5`, π : le bloc l'écrirait comme exacte (`E(X) = 7,07…`)
+					if (value.exact === false)
+						return { refusal: approximateParameterRefusal(written, value.text) };
+					return value.text.replace('.', ',');
+				},
+				// `.approcher X par N` (L1d) relit les lois retenues de l'appelant
+				(variable) => this.context.lawOf?.(variable)
+			);
+			if (!outcome.ok) {
+				return {
+					success: false,
+					output: outcome.message,
+					error: { code: 'INVALID_OPTIONS', message: outcome.message }
+				};
+			}
+			return {
+				success: true,
+				output: [outcome.text, ...outcome.chart.indicators].join('\n'),
+				chart: outcome.chart,
+				law: { variable: outcome.variable, head: outcome.head, sentence: outcome.text },
+				quantities: lawQuantities(
+					outcome.chart.indicators,
+					outcome.chart.kind === 'loi' ? outcome.chart.indicatorValues : undefined
+				)
+			};
+		}
+		if (line.startsWith('.')) return null;
+		// `X ~ B(10 ; 0,5)` : l'écriture du cours, lue comme `.binomial X 10 0,5` (outil 117)
+		const declared = lawDeclarationOf(line, (name) => this.context.names.has(name) === true);
+		if (declared !== null) {
+			if ('refusal' in declared) return refusedResult(declared.refusal);
+			return this.executeLawLine(declaredLawLine(declared));
+		}
+		const pieces = lawQueriesOf(line);
+		if (pieces === null) return null;
+		// `E(X)` avec une fonction `E` de l'appelant : c'est la sienne (V187). Mêlée à
+		// d'autres questions, la ligne a sauté la lecture de la porte (virgule
+		// décimale) : la refuser plutôt que la calculer de travers (revue)
+		const owned = pieces
+			.map((piece) => lawMomentOf(piece)?.letter)
+			.find((letter) => letter !== undefined && this.context.names.has(letter) === true);
+		if (owned !== undefined) {
+			if (pieces.length === 1) return null;
+			return refusedResult(
+				`${owned} est une de tes fonctions : écris ${owned}(…) sur sa propre ligne`
+			);
+		}
+		const outcome = lawQueries((variable) => this.context.lawOf?.(variable), line);
+		return outcome.ok
+			? {
+					success: true,
+					output: outcome.text,
+					quantities: lawQuantities(outcome.text.split('\n'), outcome.values)
+				}
+			: refusedResult(outcome.message);
+	}
+
+	/** Le genre d'un nom, d'après le contexte. */
+	private kindOfName(name: string): KnownKind | undefined {
+		return this.context.names.get(name);
+	}
+
+	/** Le premier rang d'une suite : sa récurrence, le réglage de sa carte, sinon 0. */
+	private firstRankOf(name: string): number {
+		return (
+			this.context.recurrences?.get(name)?.firstIndex ?? this.context.firstRanks?.get(name) ?? 0
+		);
+	}
+
+	/** Pourquoi un objet prêt à lire ne se calcule pas encore (en attente, en erreur). */
+	private notReadyMessage(name: string): string | null {
+		const context = this.context;
+		const refused = context.refused?.get(name);
+		if (refused !== undefined) return refused;
+		const awaited = context.pending?.awaited.get(name);
+		if (awaited !== undefined && awaited.length > 0) return dependsOnMessage(awaited);
+		return context.recurrences?.get(name)?.waiting ?? context.piecewise?.get(name)?.waiting ?? null;
+	}
+
+	/**
+	 * Une ligne calculée comme tapée seule (`f(0.5)`, `0+3*(1/3)`) : sa réponse, sans
+	 * rien laisser derrière (dernière expression, mode).
+	 */
+	private quietLine(line: string): ReplExecutionResult {
+		const contextCalls = this.contextCalls;
+		try {
+			// Le même contexte, la valeur sans arrondi (`fullDecimal`) pour les lignes rangées ;
+			// `withContext` remet ensuite la ligne en cours telle quelle (PR C9b)
+			return this.withContext({ ...this.context, fullPrecision: true }, () =>
+				withFrenchErrors(this.executeUnderHypotheses(line))
+			);
+		} finally {
+			this.contextCalls = contextCalls;
+		}
+	}
+
+	/** La case d'un tableau : l'écriture de la ligne tapée seule, sa valeur, l'arrondi. */
+	private tabulationCell(result: ReplExecutionResult): TabulationCell | null {
+		const decimal = result.fullDecimal ?? result.decimal;
+		if (!result.success || decimal === undefined) return null;
+		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
+		if (read === null) return null;
+		const value = Number(`${read[1]}e${read[2] ?? '0'}`);
+		// `\pi/4` : l'écriture de la sortie ; le tableau se lit, π
+		const text = result.output.trim().replaceAll('\\pi', 'π');
+		// Un décimal ou une fraction se lit tel quel (`f(1/3) = 1/9`, Q-C8c-1) ; `sin(1)`,
+		// `sqrt(2)` reçoivent leur arrondi
+		const exactDecimal = /^-?\d+(?:\.\d+)?$/.test(text) || /^-?\d+\/\d+$/.test(text);
+		const approximate = result.decimal ?? decimal;
+		// La valeur exacte en LaTeX (`\\dfrac{1}{9}`, `\\sin(1)`), comme `answer` d'une ligne
+		// tapée seule : la calculatrice la rend avec MathLive (demande de « calc »)
+		const latex = /^-?\d+(?:\.\d+)?$/.test(text) ? undefined : (result.answer ?? result.latex);
+		const withLatex = latex === undefined ? {} : { latex };
+		const rounded = approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1');
+		// Sans écriture exacte (`≈ 1.4142135623731`, un terme de récurrence) : l'arrondi seul
+		if (text.startsWith('≈'))
+			return { text: rounded, value, approximate: rounded, approximateOnly: true };
+		return exactDecimal
+			? { text, value, ...withLatex }
+			: {
+					text,
+					value,
+					...withLatex,
+					approximate: rounded
+				};
+	}
+
+	/**
+	 * `.tabulate NOM [de A à B [pas S]]` (PR C8c) : le tableau de valeurs d'une
+	 * fonction ou d'une suite de l'appelant, une ligne par abscisse, chaque image
+	 * écrite comme la ligne `f(0.5)` tapée seule. Bornes et pas comptent ce qui a
+	 * une valeur (Q-C8c-4) ; sans pas, 1 (Q-C8c-2).
+	 */
+	private executeTabulate(args: string): ReplExecutionResult {
+		const taken = [...this.context.names.keys()];
+		// La lecture de la ligne écrit `π` en `\pi ` (avec une espace) : le remettre
+		// (`\pi /4`), sans confondre cette espace avec celle d'avant `pas`
+		const typed = args.replace(/\\pi\s+(?=[/*^)+-])/g, 'π').replaceAll('\\pi', 'π');
+		const reading = readTabulation(typed, taken);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { argument } = reading;
+		// `f⁻¹` : la grille ne sait pas l'appeler, et une réciproque se lit à l'envers
+		const reciprocal = /^(.+)\^-1$/.exec(argument.name);
+		const base = reciprocal?.[1] ?? argument.name.replace(/'+$/, '');
+		const kind = this.kindOfName(base);
+		if (kind === undefined) return refusedResult(unknownTabulationMessage(base));
+		if (kind !== 'function' && kind !== 'sequence') {
+			return refusedResult(notAFunctionMessage(argument.name));
+		}
+		if (reciprocal !== null) {
+			return refusedResult(
+				kind === 'function' ? reciprocalTabulationMessage(base) : notAFunctionMessage(argument.name)
+			);
+		}
+		// `u'` : une suite n'a pas de dérivée
+		if (kind === 'sequence' && base !== argument.name) {
+			return refusedResult(notAFunctionMessage(argument.name));
+		}
+		const waiting = this.notReadyMessage(base);
+		if (waiting !== null) return refusedResult(waiting);
+
+		const sequence = kind === 'sequence';
+		const firstRank = sequence ? this.firstRankOf(base) : 0;
+		const bounds =
+			argument.from === null || argument.to === null
+				? sequence
+					? sequenceDefaults(firstRank)
+					: tabulationDefaults(this.context.sets?.get(base)?.domain)
+				: { from: argument.from, to: argument.to, step: argument.step ?? '1' };
+
+		const values: number[] = [];
+		for (const text of [bounds.from, bounds.to, bounds.step]) {
+			// Une définition, une affectation, une commande ne sont pas des bornes (revue de C8c)
+			if (/=|<-/.test(text) || text.startsWith('.')) return refusedResult(boundRefusal(text));
+			const cell = this.tabulationCell(this.quietLine(text));
+			if (cell === null) return refusedResult(boundRefusal(text));
+			values.push(cell.value);
+		}
+		const [from, to, step] = values;
+		if (step <= 0) return refusedResult('Le pas doit être positif.');
+		if (to < from) return refusedResult('La fin doit être après le début.');
+		if (sequence) {
+			if (!Number.isInteger(step)) return refusedResult(sequenceStepMessage());
+			if (!Number.isInteger(from)) return refusedResult(sequenceIntegerStartMessage());
+			if (from < firstRank) return refusedResult(sequenceStartMessage(base, firstRank));
+		}
+		const count = tabulationRowCount(from, to, step);
+		if (!Number.isFinite(count) || count > TABULATION_MAX_ROWS) {
+			const message = tooManyRowsMessage(count);
+			return { success: false, output: message, error: { code: 'TOO_MANY_ROWS', message } };
+		}
+
+		const letter = sequence ? 'n' : (this.context.letters?.get(base) ?? 'x');
+		const shown = tabulatedName(argument.name);
+		const rows: TabulationRow[] = [];
+		const lines: string[] = [];
+		for (let k = 0; k < count; k++) {
+			const abscissa = k === 0 ? bounds.from : `(${bounds.from})+${k}*(${bounds.step})`;
+			const x = this.tabulationCell(this.quietLine(abscissa));
+			if (x === null) return refusedResult(boundRefusal(bounds.from));
+			const image = this.quietLine(`${argument.name}(${x.text})`);
+			const cell = this.tabulationCell(image);
+			const call = `${shown}(${x.text})`;
+			if (cell === null) {
+				const reason = image.success ? 'pas un nombre' : (image.error?.message ?? image.output);
+				const missing = missingImageText(reason);
+				rows.push({ x, image: null, missing });
+				lines.push(`${call} : ${missing}`);
+				continue;
+			}
+			rows.push({ x, image: cell });
+			lines.push(
+				cell.approximateOnly === true
+					? `${call} ≈ ${cell.approximate}`
+					: cell.approximate === undefined
+						? `${call} = ${cell.text}`
+						: `${call} = ${cell.text} ≈ ${cell.approximate}`
+			);
+		}
+		const fits = tabulationFits(from, to, step, count);
+		const said = (text: string) => text.replaceAll('\\pi', 'π');
+		const head = `Tableau de ${shown}, de ${said(bounds.from)} à ${said(bounds.to)} pas ${said(bounds.step)} (${count} ligne${count > 1 ? 's' : ''})`;
+		const last = rows[rows.length - 1].x.text;
+		// La note de l'Atelier : la dernière abscisse telle qu'écrite
+		const note = fits
+			? []
+			: [`Le pas ne tombe pas juste sur ${said(bounds.to)} : le tableau s’arrête à ${last}.`];
+		return {
+			success: true,
+			output: [head, ...lines, ...note].join('\n'),
+			tabulation: {
+				name: argument.name,
+				kind: sequence ? 'sequence' : 'function',
+				letter,
+				from: said(bounds.from),
+				to: said(bounds.to),
+				step: said(bounds.step),
+				shortOf: fits ? null : said(bounds.to),
+				rows
+			}
+		};
+	}
+
+	/**
+	 * `.threshold CONDITION` (K10b, Q-K10-5 (a)) : le premier rang n où la
+	 * condition sur les termes de rang n est vraie, et dessous les termes qui
+	 * l'encadrent (« u(6) = 0.015625 et u(7) = 0.0078125. »).
+	 */
+	private executeThreshold(args: string): ReplExecutionResult {
+		const reading = readThreshold(args);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { left, comparator, right } = reading.value;
+		const sides: MathNode[] = [];
+		for (const text of [left, right]) {
+			const parsed = this.parseCalculation(text);
+			if (parsed.ast === undefined) return refusedResult(`« ${text} » ne se lit pas.`);
+			sides.push(parsed.ast);
+		}
+		const prepared = prepareCondition(
+			{ left: sides[0], right: sides[1] },
+			comparator,
+			this.evalState
+		);
+		if (!prepared.ok) return refusedResult(prepared.message);
+		for (const name of prepared.value.names) {
+			const waiting = this.notReadyMessage(name);
+			if (waiting !== null) return refusedResult(waiting);
+		}
+		const found = findThreshold(this.evalState, prepared.value);
+		if (!found.ok) return refusedResult(found.message);
+		const { rank, previous, found: terms } = found.value;
+		const note = `${[previous, terms]
+			.filter((group) => group.length > 0)
+			.map((group) => group.map((term) => this.thresholdTermText(term)).join(', '))
+			.join(' et ')}.`;
+		const answer = thresholdAnswer(rank);
+		return {
+			success: true,
+			output: this.argumentRead ? answer : `${answer}\n${note}`,
+			latex: answer,
+			answer,
+			note
+		};
+	}
+
+	/** `u(7) = 0.0078125`, `u(3) = 1/9 ≈ 0.1111`, `w(4) ≈ 1.9616` : un terme sous le seuil. */
+	private thresholdTermText({ name, term, decimalWritten }: ThresholdTerm): string {
+		const call = `${name}(${term.rank})`;
+		if (term.exact === null && Number.isNaN(term.value)) return `${call} n'a pas de valeur`;
+		if (term.exact !== null && sizeOf(term.exact) <= MAX_EXACT_CHARACTERS) {
+			const result = this.quietLine(toCustom(exactTermNode(term.exact, decimalWritten)));
+			const cell = this.tabulationCell(result);
+			if (cell !== null) {
+				// Une fraction se lit mal à côté d'un seuil décimal : son arrondi aussi
+				const approximate =
+					cell.approximate ?? (cell.text.includes('/') ? result.decimal : undefined);
+				return approximate === undefined
+					? `${call} = ${cell.text}`
+					: `${call} = ${cell.text} ≈ ${approximate}`;
+			}
+		}
+		if (term.exact !== null && !Number.isFinite(term.value)) {
+			return `${call} ≈ ${toCustom(scientificNode(term.exact))}`;
+		}
+		const cell = this.tabulationCell(this.quietLine(String(Number(term.value.toPrecision(15)))));
+		return `${call} ≈ ${cell?.approximate ?? Number(term.value.toPrecision(7))}`;
+	}
+
+	/**
+	 * `.sum NOM de A à B` (K10b, Q-K10-6 (a)) : la somme des termes de rang A à B,
+	 * répondue comme un calcul — exacte si tous les termes le sont, approchée
+	 * sinon. Bornes valuées comme `.tabulate` (`a`).
+	 */
+	private executeSum(args: string): ReplExecutionResult {
+		const reading = readSum(args);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { name } = reading.value;
+		const kind = this.kindOfName(name);
+		if (kind === undefined) return refusedResult(unknownSequenceMessage(name));
+		if (kind !== 'sequence') return refusedResult(notASequenceMessage(name));
+		const waiting = this.notReadyMessage(name);
+		if (waiting !== null) return refusedResult(waiting);
+
+		const bounds: number[] = [];
+		for (const text of [reading.value.from, reading.value.to]) {
+			if (/=|<-/.test(text) || text.startsWith('.')) return refusedResult(boundRefusal(text));
+			const cell = this.tabulationCell(this.quietLine(text));
+			if (cell === null) return refusedResult(boundRefusal(text));
+			bounds.push(cell.value);
+		}
+		const [from, to] = bounds;
+		if (!Number.isInteger(from) || !Number.isInteger(to)) {
+			return refusedResult(sumIntegerMessage());
+		}
+		const firstRank = this.firstRankOf(name);
+		if (from < firstRank) return refusedResult(sumStartMessage(name, firstRank));
+		if (to < from) return refusedResult(sumOrderMessage());
+		const count = to - from + 1;
+		if (count > SUM_MAX_TERMS) return refusedResult(tooManyTermsMessage(count));
+
+		const sum = sequenceSum(this.evalState, name, from, to);
+		if (!sum.ok) return refusedResult(sum.message);
+		const { exact, value, decimalWritten } = sum.value;
+		if (exact !== null)
+			return this.createAutoEvaluationResult(exactTermNode(exact, decimalWritten));
+		if (!Number.isFinite(value)) {
+			return refusedResult('Cette somme est trop grande pour être calculée.');
+		}
+		return saidApproximate(
+			this.createAutoEvaluationResult(termNode(Number(value.toPrecision(15))))
+		);
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */
@@ -1500,7 +2637,11 @@ export class WebReplEngine {
 
 		// Exact values, read like the block (`readExactValue`): `Infinity`, `3abc`,
 		// 16 digits or more are refused instead of being half read by `parseFloat`
-		const unreadable = [...xRaw, ...yRaw].find((text) => readExactValue(text) === null);
+		// Langue interne (ADR 0046) : `readExactValue`, partagé avec le bloc, lit aussi
+		// la virgule décimale ; le registre ne la lit pas
+		const unreadable = [...xRaw, ...yRaw].find(
+			(text) => text.includes(',') || readExactValue(text) === null
+		);
 		if (unreadable !== undefined) {
 			const reason = invalidValueReason(unreadable);
 			return {
@@ -1579,13 +2720,13 @@ export class WebReplEngine {
 				output: 'Erreur: les valeurs X sont toutes identiques (regression impossible)',
 				error: {
 					code: 'MATH_ERROR',
-					message: 'X values are constant'
+					message: 'les valeurs X sont toutes identiques (regression impossible)'
 				}
 			};
 		}
 
-		// French wording (Q38): « ajustement affine », decimal comma. The LaTeX of
-		// the equation (`latex` below) keeps the dot, it is rendered, not read.
+		// French wording (Q38): « ajustement affine ». Langue interne (ADR 0046) :
+		// decimal POINT in the text as in the LaTeX, the door writes the comma.
 		const header =
 			change === null
 				? `Ajustement affine (n = ${xs.length}) :`
@@ -1595,7 +2736,12 @@ export class WebReplEngine {
 		return {
 			success: true,
 			output: lines.join('\n'),
-			latex: fitted.latex
+			latex: fitted.latex,
+			quantities: fitted.quantities,
+			...(fitted.predictions.length > 0 && { predictions: fitted.predictions }),
+			// Le nuage qu'on déplace (lois-post-bac, L3e) : sans changement de variable,
+			// les valeurs lues ; l'Atelier seul le dessine
+			...(change === null && { cloud: { xs: xRaw, ys: yRaw, predictions } })
 		};
 	}
 
@@ -1604,23 +2750,63 @@ export class WebReplEngine {
 		xs: Fraction[],
 		ys: Fraction[],
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string } | null {
+	): LinregLines | null {
 		const fit = bivariateFit(xs, ys);
 		if (fit === null) return null;
 		const text = STAT_TEXT.fr.scatter;
-		const round = (value: Fraction) => scatterNumber(value, LINREG_PLACES, 'fr');
+		const round = (value: Fraction) => scatterNumber(value, LINREG_PLACES, 'internal');
 		const lines = [
-			scatterEquation(fit, LINREG_PLACES, 'fr'),
+			scatterEquation(fit, LINREG_PLACES, 'internal'),
 			`Coefficient directeur a ${related(round(fit.slope))}`,
 			`Ordonnée à l’origine b ${related(round(fit.intercept))}`,
 			text.meanLine(text.meanPoint(round(fit.meanX).text, round(fit.meanY).text))
 		];
 		// r n'existe pas si les ordonnées sont toutes égales
 		if (fit.correlation !== null) {
-			lines.push(text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'fr')));
+			lines.push(
+				text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
+			);
 		}
-		lines.push(...exactPredictionLines(fit, predictions, LINREG_PLACES, 'fr').lines);
-		return { lines, latex: linregLatex('y', 'x', fit.slope, fit.intercept) };
+		// Après r, `.ajustement` seulement (lois-post-bac, L3a ; D8, Q-L3-3)
+		lines.push(`Covariance cov(x ; y) ${related(round(fit.covariance))} (division par n)`);
+		const forecast = exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal');
+		lines.push(...forecast.lines);
+		const exact = (id: string, label: string, value: Fraction): AnswerQuantity => ({
+			id,
+			label,
+			value: value.toNumber(),
+			...round(value),
+			fraction: value.toString()
+		});
+		const quantities = [
+			exact('slope', 'Coefficient directeur a', fit.slope),
+			exact('intercept', 'Ordonnée à l’origine b', fit.intercept),
+			exact('meanX', 'Abscisse du point moyen G', fit.meanX),
+			exact('meanY', 'Ordonnée du point moyen G', fit.meanY)
+		];
+		if (fit.correlation !== null) {
+			const r = fit.correlation;
+			quantities.push(
+				r.exact !== null
+					? exact('correlation', 'Coefficient de corrélation r', r.exact)
+					: {
+							id: 'correlation',
+							label: 'Coefficient de corrélation r',
+							value: r.value,
+							...scatterDecimal(r.value, LINREG_PLACES, 'internal')
+						}
+			);
+		}
+		return {
+			lines,
+			latex: linregLatex('y', 'x', fit.slope, fit.intercept),
+			quantities,
+			predictions: forecast.outcomes.map((outcome) =>
+				answerPrediction(outcome, (id, label, value) =>
+					value instanceof Fraction ? exact(id, label, value) : null
+				)
+			)
+		};
 	}
 
 	/** `.ajustement` with a change of variable: line in z (or t), relation, predictions. */
@@ -1629,7 +2815,7 @@ export class WebReplEngine {
 		yValues: Fraction[],
 		change: VariableChange,
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string } | null {
+	): LinregLines | null {
 		const xs = xValues.map(toSafeNumber);
 		const ys = yValues.map(toSafeNumber);
 		// The domain was checked above
@@ -1644,8 +2830,14 @@ export class WebReplEngine {
 		const sign = 'sign' in squared ? squared.sign : 1;
 
 		const text = STAT_TEXT.fr.scatter;
-		const round = (value: number) => scatterDecimal(value, LINREG_PLACES, 'fr');
-		const { lineEquation, relationText } = changedEquations(change, fit, sign, LINREG_PLACES, 'fr');
+		const round = (value: number) => scatterDecimal(value, LINREG_PLACES, 'internal');
+		const { lineEquation, relationText } = changedEquations(
+			change,
+			fit,
+			sign,
+			LINREG_PLACES,
+			'internal'
+		);
 		const pair = change.on === 'y' ? 'x ; z' : 't ; y';
 		const lines = [
 			lineEquation,
@@ -1655,18 +2847,315 @@ export class WebReplEngine {
 			text.meanLineOf(pair, text.meanPoint(round(fit.meanX).text, round(fit.meanY).text))
 		];
 		if (fit.correlation !== null) {
-			lines.push(text.correlation(decimalCorrelationText(fit.correlation, LINREG_PLACES, 'fr')));
+			lines.push(
+				text.correlation(decimalCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
+			);
 		}
-		lines.push(
-			...changedPredictionLines(change, fit, sign, predictions, LINREG_PLACES, 'fr').lines
+		const forecast = changedPredictionLines(
+			change,
+			fit,
+			sign,
+			predictions,
+			LINREG_PLACES,
+			'internal'
 		);
+		lines.push(...forecast.lines);
 		const left = change.on === 'y' ? change.variable : 'y';
 		const term = change.on === 'x' ? change.variable : 'x';
+		// V188 : les noms disent la droite (en z ou en t) et le nuage transformé
+		const line = `${left} = a${term} + b`;
+		const cloud = `du nuage (${pair})`;
+		const decimalQuantity = (id: string, label: string, value: number): AnswerQuantity => ({
+			id,
+			label,
+			value,
+			...round(value)
+		});
+		const quantities = [
+			decimalQuantity('slope', `Coefficient directeur a de ${line}`, fit.slope),
+			decimalQuantity('intercept', `Ordonnée à l’origine b de ${line}`, fit.intercept),
+			decimalQuantity('meanX', `Abscisse du point moyen G ${cloud}`, fit.meanX),
+			decimalQuantity('meanY', `Ordonnée du point moyen G ${cloud}`, fit.meanY)
+		];
+		if (fit.correlation !== null) {
+			quantities.push(
+				decimalQuantity('correlation', `Coefficient de corrélation r ${cloud}`, fit.correlation)
+			);
+		}
 		return {
 			lines,
-			latex: linregLatex(left, term, shortestDecimal(fit.slope), shortestDecimal(fit.intercept))
+			latex: linregLatex(left, term, shortestDecimal(fit.slope), shortestDecimal(fit.intercept)),
+			quantities,
+			predictions: forecast.outcomes.map((outcome) =>
+				answerPrediction(outcome, (id, label, value) =>
+					typeof value === 'number' ? decimalQuantity(id, label, value) : null
+				)
+			)
 		};
 	}
+}
+
+/**
+ * Un nombre écrit sans puissance de dix, arrondi à `digits` chiffres significatifs
+ * (`1e-9` → `0.000000001`) ; null au-delà de 10²¹, que rien n'écrit ainsi.
+ */
+function plainDecimal(value: number, digits: number): string | null {
+	const rounded = Number(value.toPrecision(digits));
+	if (!Number.isFinite(rounded) || Math.abs(rounded) >= 1e21) return null;
+	const text = String(rounded);
+	if (!text.includes('e')) return text;
+	return rounded.toFixed(30).replace(/\.?0+$/, '');
+}
+
+/**
+ * Une grandeur de `.stats` : son écriture dans la réponse (`= 1.7`, `≈ 11.86`), et
+ * sa fraction quand la valeur exacte existe (PR C8a bis) — `value` en est alors le
+ * flottant le plus proche (2/3, pas 0.6666666666665 d'un `1/3` lu à 12 chiffres).
+ */
+function statQuantity(
+	id: string,
+	label: string,
+	value: number,
+	exact: Fraction | null | undefined
+): AnswerQuantity {
+	const written = formatApproxValue(value, 'internal');
+	const kept = keptFraction(exact, value);
+	return {
+		id,
+		label,
+		value: kept === null ? value : kept.toNumber(),
+		text: written.slice(2),
+		exact: written.startsWith('='),
+		...(kept !== null && { fraction: kept.toString() })
+	};
+}
+
+/** Au-delà, une fraction n'est plus une écriture lisible (revue de C8a bis). */
+const MAX_FRACTION_LENGTH = 40;
+
+/**
+ * La fraction qu'on range, ou null (revue de C8a bis) : trop longue, sans flottant
+ * fini (`Number(bigint)` déborde au-delà de 308 chiffres), ou loin du flottant de
+ * `describe` — qui choisit médiane et quantiles avec une tolérance (effectifs
+ * décimaux `1 ; 0,99999999999999 ; 2`) : le texte et la fraction diraient deux
+ * valeurs différentes.
+ */
+function keptFraction(exact: Fraction | null | undefined, value: number): Fraction | null {
+	if (exact == null) return null;
+	if (exact.toString().length > MAX_FRACTION_LENGTH) return null;
+	const float = exact.toNumber();
+	if (!Number.isFinite(float)) return null;
+	return Math.abs(float - value) <= 1e-9 * Math.max(1, Math.abs(value)) ? exact : null;
+}
+
+/** Un effectif : écrit tel quel (`10`, `2.5` pour un effectif décimal). */
+function countQuantity(
+	id: string,
+	label: string,
+	value: number,
+	exact: Fraction | undefined
+): AnswerQuantity {
+	const kept = keptFraction(exact, value);
+	return {
+		id,
+		label,
+		value: kept === null ? value : kept.toNumber(),
+		text: formatStatNumber(value, 'internal'),
+		exact: true,
+		...(kept !== null && { fraction: kept.toString() })
+	};
+}
+
+/**
+ * σ puis s dans `.stats` (lois-post-bac, L2b ; phase 0 du lot 2 § 7, Q-L2-8 (a)) :
+ * la ligne de l'écart type devient « Écart type σ ≈ … (division par n) », suivie
+ * de l'écart type d'échantillon s (division par n − 1), celui de Student. Rien
+ * ailleurs : la vue Données et les blocs gardent σ seul (`formatSummary`).
+ * Un effectif total de 1 : pas de s. Tiré de la variance (σ² · n/(n − 1)), pas de
+ * `sampleSummary` (`statistics/sample.ts`) : la série peut porter des effectifs.
+ */
+function withSampleDeviation(lines: string[], summary: Summary): string[] {
+	const head = lines.slice(0, -1);
+	const sigma = `Écart type σ ${formatApproxValue(summary.deviation, 'internal')} (division par n)`;
+	if (summary.count < 2) return [...head, sigma];
+	const s = Math.sqrt((summary.variance * summary.count) / (summary.count - 1));
+	return [
+		...head,
+		sigma,
+		`Écart type d’échantillon s ${formatApproxValue(s, 'internal')} (division par n − 1)`
+	];
+}
+
+/** Au plus, les valeurs ex aequo nommées une à une dans la ligne du mode */
+const MAX_NAMED_MODES = 5;
+
+/** « 9 », « 9 et 15 », « 9 ; 12 et 15 » : le point-virgule, la virgule étant décimale */
+function frenchList(items: readonly string[]): string {
+	if (items.length === 1) return items[0];
+	return `${items.slice(0, -1).join(' ; ')} et ${items[items.length - 1]}`;
+}
+
+/**
+ * La ligne du mode (lois-post-bac, L3a ; phase 0 du lot 3 § 1) : « Mode : 15 (3 fois) »,
+ * « Modes : 9 et 15 (2 fois chacune) », au-delà de 5 ex aequo leur nombre seul ;
+ * toutes différentes, « aucune valeur ne revient ». Écrite avec des effectifs, la
+ * série dit « effectif 8 » plutôt que « 8 fois ».
+ */
+function modeLine(rows: readonly FrequencyRow[], withCounts: boolean): string {
+	const { values, count } = modeOf(rows);
+	if (count === 1 && !withCounts) return 'Mode : aucune valeur ne revient';
+	const times = withCounts
+		? `effectif ${formatStatNumber(count, 'internal')}`
+		: `${formatStatNumber(count, 'internal')} fois`;
+	if (values.length === 1) return `Mode : ${formatStatNumber(values[0], 'internal')} (${times})`;
+	if (values.length > MAX_NAMED_MODES) {
+		return withCounts
+			? `Modes : ${values.length} valeurs ont l’effectif ${formatStatNumber(count, 'internal')}`
+			: `Modes : ${values.length} valeurs reviennent ${times}`;
+	}
+	const named = frenchList(values.map((value) => formatStatNumber(value, 'internal')));
+	return `Modes : ${named} (${times} chacune)`;
+}
+
+/** Deux quartiles égaux, à l'arrondi des flottants près */
+function sameQuartile(a: number, b: number): boolean {
+	return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+}
+
+/**
+ * Le mode après la médiane, les quartiles des deux moitiés après Q3 quand ils
+ * diffèrent de ceux du programme, le coefficient de variation après les écarts
+ * types (lois-post-bac, L3a ; D8 ; phase 0 du lot 3 § 1, Q-L3-2). Dans `.stats`
+ * seulement, comme s : la vue Données et les blocs gardent `formatSummary`.
+ */
+function withMoreIndicators(
+	lines: string[],
+	summary: Summary,
+	rows: readonly FrequencyRow[] | null,
+	withCounts: boolean
+): string[] {
+	const result: string[] = [];
+	const halves = rows === null ? null : halvesQuartiles(rows);
+	for (const line of lines) {
+		result.push(line);
+		if (line.startsWith('Médiane ') && rows !== null) result.push(modeLine(rows, withCounts));
+		if (
+			line.startsWith('Q3 ') &&
+			halves !== null &&
+			!(sameQuartile(halves.q1, summary.q1) && sameQuartile(halves.q3, summary.q3))
+		) {
+			const v = (value: number) => formatApproxValue(value, 'internal');
+			result.push(
+				`(méthode des deux moitiés, celle de certaines calculatrices : Q1 ${v(halves.q1)} ; Q3 ${v(halves.q3)})`
+			);
+		}
+	}
+	const coefficient = variationCoefficient(
+		summary.deviation,
+		summary.mean,
+		Math.max(Math.abs(summary.min), Math.abs(summary.max))
+	);
+	if (coefficient !== null) {
+		result.push(
+			// L'espace insécable garde « % » avec son nombre (vu sur la capture du téléphone)
+			`Coefficient de variation ${formatApproxValue(coefficient, 'internal')}\u00a0% (σ / moyenne)`
+		);
+	}
+	return result;
+}
+
+/** Les indicateurs de `.stats`, rangés : la valeur, son écriture, sa fraction. */
+function summaryQuantities(summary: Summary, exact: ExactSummary | null): AnswerQuantity[] {
+	const ids = [
+		['mean', 'Moyenne'],
+		['median', 'Médiane'],
+		['q1', 'Q1'],
+		['q3', 'Q3'],
+		['iqr', 'Écart interquartile'],
+		['d1', 'D1'],
+		['d9', 'D9'],
+		['min', 'Minimum'],
+		['max', 'Maximum'],
+		['range', 'Étendue'],
+		['variance', 'Variance'],
+		['deviation', 'Écart type']
+	] as const;
+	return [
+		countQuantity('count', 'Effectif', summary.count, exact?.count),
+		...ids.map(([id, label]) => statQuantity(id, label, summary[id], exact?.[id]))
+	];
+}
+
+/**
+ * Le tableau de `.stats` (PR C8a bis) : les lignes de `describe` (triées, valeurs
+ * égales réunies), et leurs fractions — même tri, même regroupement. La fréquence
+ * s'écrit en pourcentage à deux décimales (`33.33 %`), sa fraction est la proportion.
+ */
+function frequencyRowQuantities(
+	rows: readonly FrequencyRow[],
+	exact: ExactSummary | null
+): FrequencyRowQuantities[] {
+	return rows.map((row, index) => {
+		const fractions = exact?.rows[index];
+		const percent = formatApproxValue(row.frequency * 100, 'internal');
+		const frequency = keptFraction(fractions?.frequency, row.frequency);
+		return {
+			value: statQuantity('value', 'Valeur', row.value, fractions?.value),
+			count: countQuantity('count', 'Effectif', row.count, fractions?.count),
+			frequency: {
+				id: 'frequency',
+				label: 'Fréquence',
+				value: frequency === null ? row.frequency : frequency.toNumber(),
+				text: `${percent.slice(2)} %`,
+				exact: percent.startsWith('='),
+				...(frequency !== null && { fraction: frequency.toString() })
+			},
+			cumulativeCount: countQuantity(
+				'cumulativeCount',
+				'Effectif cumulé',
+				row.cumulativeCount,
+				fractions?.cumulativeCount
+			)
+		};
+	});
+}
+
+/** Ce que rend un ajustement : ses lignes, son LaTeX, ses grandeurs et ses prévisions rangées. */
+interface LinregLines {
+	lines: string[];
+	latex: string;
+	quantities: AnswerQuantity[];
+	predictions: AnswerPrediction[];
+}
+
+/**
+ * Une prévision de `.ajustement`, rangée (V188) : la valeur prévue en grandeur
+ * (`predictedY` « y pour x = 8 », `predictedX` « x pour y = 40 ») par `quantity`,
+ * qui l'écrit comme les autres grandeurs de l'ajustement ; sans valeur, la phrase seule.
+ */
+function answerPrediction(
+	outcome: PredictionOutcome,
+	quantity: (id: string, label: string, value: Fraction | number) => AnswerQuantity | null
+): AnswerPrediction {
+	const { axis, value: given } = outcome.prediction;
+	const other = axis === 'x' ? 'y' : 'x';
+	const id = axis === 'x' ? 'predictedY' : 'predictedX';
+	return {
+		axis,
+		given,
+		interpolation: outcome.interpolation,
+		sentence: outcome.line,
+		result:
+			outcome.value === null
+				? null
+				: quantity(id, `${other} pour ${axis} = ${given}`, outcome.value)
+	};
+}
+
+/** Un côté de `.stats` : ses nombres, et leurs fractions si toutes en ont une (PR C8a bis). */
+interface StatsNumbers {
+	readonly numbers: number[];
+	readonly exact: Fraction[] | null;
 }
 
 /**
@@ -1678,13 +3167,22 @@ export class WebReplEngine {
  * ⚠️ Strict on purpose: `parseFloat` read `1.2,3` as 1.2, `3abc` as 3, and
  * `12 15 9` as 12 — wrong statistics, displayed as a success.
  */
-function parseStatsNumbers(part: string, decimalComma: boolean): number[] | null {
+function parseStatsNumbers(part: string, decimalComma: boolean): StatsNumbers | null {
 	const tokens = (decimalComma ? part.split(';') : part.split(','))
 		.map((s) => s.trim())
 		.filter((s) => s.length > 0);
-	const plain = decimalComma ? /^-?\d+(?:[.,]\d+)?$/ : /^-?\d+(?:\.\d+)?$/;
+	// Une fraction, écrite par la valeur d'un nom (`a` vaut 1/3) ou tapée (PR C8a bis) :
+	// seulement à la forme « ; », lue par `seriesItemValue` qui borne son dénominateur ;
+	// l'ancienne forme à virgules ne lit que des décimaux (revue de C8a bis)
+	const plain = decimalComma ? /^-?\d+(?:\.\d+)?$|^-?\d+\/\d+$/ : /^-?\d+(?:\.\d+)?$/;
 	if (!tokens.every((token) => plain.test(token))) return null;
-	return tokens.map((token) => Number(token.replace(',', '.')));
+	const exact = tokens.map((token) => Fraction.parse(token));
+	// `1/0`, ou une fraction trop longue : pas un nombre lu, le refus d'avant
+	if (tokens.some((token, index) => token.includes('/') && exact[index] === null)) return null;
+	return {
+		numbers: tokens.map((token, index) => exact[index]?.toNumber() ?? Number(token)),
+		exact: exact.every((fraction) => fraction !== null) ? (exact as Fraction[]) : null
+	};
 }
 
 /** A coefficient of `.ajustement` for its LaTeX: rounded once, dot, ASCII minus. */

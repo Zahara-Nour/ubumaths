@@ -11,15 +11,20 @@
 
 import { describe, it, expect } from 'vitest';
 import { tidy } from '../index';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { parseCustom } from '../../parser/custom';
 import { toCustom } from '../../custom-generator';
 import { areEquivalent } from '../../equivalence';
 import { withUnit, number } from '../../factory';
 import { dimensionless } from '../../units/factory';
 
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
+
 const t = (s: string) => toCustom(tidy(parseCustom(s), { unitChoice: 'school' }));
-const simp = (s: string) => toCustom(simplify(parseCustom(s)).result);
+const simp = (s: string) => toCustom(shown(parseCustom(s)));
 
 describe('grandeurs numériques — l’unité adaptée, en décimal', () => {
 	it.each([
@@ -48,7 +53,7 @@ describe('grandeurs numériques — l’unité adaptée, en décimal', () => {
 		}
 	});
 
-	it('simplify garde une unité tapée (règle commune, 2026-11-02)', () => {
+	it('la forme montrée garde une unité tapée (règle commune, 2026-11-02)', () => {
 		expect(simp('12[km]+500[m]')).toBe('12.5[km]');
 		expect(simp('12000[m]')).toBe('12000[m]');
 	});
@@ -111,7 +116,7 @@ describe('B1 — unités scolaires seulement, valeur ≥ 1 préférée', () => {
 		expect(t(input)).toBe(expected);
 	});
 
-	it('simplify garde une unité tapée (règle commune, 2026-11-02)', () => {
+	it('la forme montrée garde une unité tapée (règle commune, 2026-11-02)', () => {
 		expect(simp('5[m]')).toBe('5[m]');
 		expect(simp('0.3[kg]')).toBe('0.3[kg]');
 	});
@@ -128,12 +133,12 @@ describe('I2 — volumes et aires : leurs familles', () => {
 		expect(t(input)).toBe(expected);
 	});
 
-	it('simplify ne retombe pas en unité de base, garde l’unité tapée', () => {
+	it('la forme montrée ne retombe pas en unité de base, garde l’unité tapée', () => {
 		expect(simp('2500[mL]')).toBe('2500[mL]');
 	});
 });
 
-describe('I3 — simplify garde l’unité écrite d’une température', () => {
+describe('I3 — la forme montrée garde l’unité écrite d’une température', () => {
 	it('20[°C] reste 20[°C]', () => {
 		expect(simp('20[°C]')).toBe('20[°C]');
 	});
@@ -167,10 +172,10 @@ describe('I5 — une somme garde une seule unité par dimension', () => {
 });
 
 describe('I1 — une unité sans composant ne fait pas lever', () => {
-	it('tidy et simplify rendent quelque chose', () => {
+	it('tidy et la forme montrée rendent quelque chose', () => {
 		const node = withUnit(number('5'), dimensionless());
 		expect(() => tidy(node)).not.toThrow();
-		expect(() => simplify(node)).not.toThrow();
+		expect(() => shown(node)).not.toThrow();
 	});
 });
 
@@ -186,10 +191,10 @@ describe('F1/F2 — signes autour d’une température : la valeur est conservé
 		'2*(-20[°C])',
 		'(-20[°C])*2',
 		'-(30[°C]-20[°C])'
-	])('tidy et simplify conservent la valeur de %s', (input) => {
+	])('tidy et la forme montrée conservent la valeur de %s', (input) => {
 		const node = parseCustom(input);
 		expect(areEquivalent(tidy(node), node)).toBe(true);
-		expect(areEquivalent(simplify(node).result, node)).toBe(true);
+		expect(areEquivalent(shown(node), node)).toBe(true);
 	});
 
 	it('-(-20[°C]) → 20[°C]', () => {
@@ -216,7 +221,7 @@ describe('§D.2 dans tidy — l’arithmétique affine bien formée', () => {
 	});
 });
 
-describe('F3 — simplify ne développe jamais une forme qui porte une température', () => {
+describe('F3 — la forme montrée ne développe jamais une forme qui porte une température', () => {
 	it.each(['(x+2)*(x-2)+20[°C]', '5*(x+1)-5x+20[°C]', 'x^2-1+7[°C]', '20[°C]'])(
 		'%s : pas de kelvin qui fuit',
 		(input) => {

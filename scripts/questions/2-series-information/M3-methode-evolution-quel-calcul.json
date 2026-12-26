@@ -1,0 +1,231 @@
+{
+	"id": "2132870c-a228-455f-9eb3-931d84a05865",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-377"
+	},
+	"title": "Méthode : évolution en pourcentage, quel calcul",
+	"description": "Choisir le calcul : V₁ × (1 + t), V₂ ÷ (1 − t), (V₂ − V₁)/V₁, doubler = + 100 % (pièges : ajouter t, multiplier au lieu de diviser, diviser par V₂)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un prix $V_1$ augmente de $t\\,\\%$. Pour obtenir le nouveau prix $V_2$, quel calcul fait-on ?\n\n```choix\n- $V_1\\times\\left(1+\\dfrac{t}{100}\\right)$\n- $V_1+t$\n- $V_1\\times\\dfrac{t}{100}$\n- $V_1\\div\\left(1+\\dfrac{t}{100}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de $t\\,\\%$, c'est multiplier par le coefficient $1+\\dfrac{t}{100}$ : $\\textcolor{{{color:primary.0}}}{V_2=V_1\\times\\left(1+\\dfrac{t}{100}\\right)}$."
+				]
+			},
+			"hint": "Que connaît-on : la valeur de départ, la valeur d'arrivée, le taux ? Que cherche-t-on ?"
+		},
+		{
+			"statement": "Après une baisse de $t\\,\\%$, un article coûte $V_2$. Pour retrouver son prix de départ $V_1$, quel calcul fait-on ?\n\n```choix\n- $V_2\\div\\left(1-\\dfrac{t}{100}\\right)$\n- $V_2\\times\\left(1+\\dfrac{t}{100}\\right)$\n- $V_2\\times\\left(1-\\dfrac{t}{100}\\right)$\n- $V_2+t$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V_2=V_1\\times\\left(1-\\dfrac{t}{100}\\right)$ : on divise par le coefficient, $\\textcolor{{{color:primary.0}}}{V_1=V_2\\div\\left(1-\\dfrac{t}{100}\\right)}$.",
+					"Ajouter $t\\,\\%$ au prix d'arrivée ne ramène pas au départ : les $t\\,\\%$ portaient sur $V_1$, pas sur $V_2$."
+				]
+			},
+			"hint": "Que connaît-on : la valeur de départ, la valeur d'arrivée, le taux ? Que cherche-t-on ?"
+		},
+		{
+			"statement": "Un prix passe de $V_1$ à $V_2$. Pour obtenir son taux d'évolution, quel calcul fait-on ?\n\n```choix\n- $\\dfrac{V_2-V_1}{V_1}$\n- $V_2-V_1$\n- $\\dfrac{V_2-V_1}{V_2}$\n- $\\dfrac{V_2}{V_1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux est la variation absolue rapportée à la valeur **de départ** : $\\textcolor{{{color:primary.0}}}{t=\\dfrac{V_2-V_1}{V_1}}$.",
+					"$V_2-V_1$ est la variation absolue, $\\dfrac{V_2}{V_1}$ le coefficient multiplicateur."
+				]
+			},
+			"hint": "Que connaît-on : la valeur de départ, la valeur d'arrivée, le taux ? Que cherche-t-on ?"
+		},
+		{
+			"statement": "Le prix d'un article a doublé. Quel est son taux d'évolution ?\n\n```choix\n- $+100\\,\\%$\n- $+200\\,\\%$\n- $+2\\,\\%$\n- $+50\\,\\%$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Doubler, c'est multiplier par $2$ : $t=c-1=2-1=1$, soit $\\textcolor{{{color:primary.0}}}{+100\\,\\%}$."
+				]
+			},
+			"hint": "Que connaît-on : la valeur de départ, la valeur d'arrivée, le taux ? Que cherche-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× (1 + t/100)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : + t",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la hausse seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par le coefficient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter t %",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(V₂ − V₁)/V₁",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : variation absolue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par V₂",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "+ 100 %",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : + 200 %",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + 2 %",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + 50 %",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

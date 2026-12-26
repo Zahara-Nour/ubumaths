@@ -1,0 +1,484 @@
+{
+	"id": "72351dea-4c77-403a-999a-7646a45e66ab",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-382"
+	},
+	"title": "Problème : choisir en comparant deux séries",
+	"description": "Deux archers (σ à la calculatrice, le plus régulier), deux machines (laquelle régler, σ inchangé par le réglage), deux lignes de bus (boîtes à moustaches, écart interquartile, la plus régulière)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un club doit sélectionner l'un de ses deux archers pour une compétition. Il veut le plus régulier. Voici les scores, sur $10$, des six dernières flèches de l'archer A :\n\n${{eval:m+1+p*(2)}}$ ; ${{eval:m+-4+p*(-1)}}$ ; ${{eval:m+2+p*(-1)}}$ ; ${{eval:m+1+p*(2)}}$ ; ${{eval:m+-1+p*(-2)}}$ ; ${{eval:m+1+p*(0)}}$\n\nPour l'archer B, la calculatrice donne une moyenne de ${{eval:m+0.5;d}}$ et un écart type de ${{eval:s-0.9+1.7*q;d}}$.\n\nCalcule, avec la calculatrice, l'écart type $\\sigma$ des scores de l'archer A.\n\n$\\sigma=?$\n\nQuel archer le club doit-il sélectionner ?\n\n```choix\nmelanger: non\n- l'archer A\n- l'archer B\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5|7"
+				},
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "q",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2+p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s^2}}",
+							"message": "Tu as donné la variance, la moyenne des carrés des écarts : l'écart type en est la racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:6+2*p}}",
+							"message": "Tu as calculé l'étendue, la plus grande valeur moins la plus petite : l'écart type mesure les écarts à la moyenne.",
+							"label": "Étendue"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "C'est la moyenne des scores ; on demande l'écart type, qui mesure leur dispersion.",
+							"label": "Moyenne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-q}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne des scores de A est ${{m}}$ ; les écarts à la moyenne sont ${{eval:1+p*(2)}}$ ; ${{eval:-4+p*(-1)}}$ ; ${{eval:2+p*(-1)}}$ ; ${{eval:1+p*(2)}}$ ; ${{eval:-1+p*(-2)}}$ ; ${{eval:1+p*(0)}}$.",
+					"$\\sigma=\\sqrt{\\dfrac{ {{eval:6*s^2}} }{6}}=\\sqrt{ {{eval:s^2}} }=\\textcolor{{{color:primary.0}}}{ {{s}} }$ (la calculatrice l'affiche sous le nom $\\sigma x$).",
+					"Le plus régulier a le plus petit écart type : ${{s}}$ pour A, ${{eval:s-0.9+1.7*q;d}}$ pour B. Le club sélectionne $\\textcolor{{{color:primary.0}}}{\\text{{{if:q==1|l'archer A|l'archer B}}}}$, même si sa moyenne n'est pas la plus grande."
+				]
+			},
+			"hint": "Entre les scores dans une liste de la calculatrice, puis lis $\\sigma x$ dans les statistiques à une variable. Le plus régulier a les scores les moins dispersés."
+		},
+		{
+			"statement": "Deux machines remplissent des paquets de riz qui doivent peser $500$ g. On a pesé un grand nombre de paquets de chaque machine.\n\n| | Moyenne (g) | Écart type (g) |\n|---|---|---|\n| Machine A | ${{eval:500+dd*(1-w)}}$ | ${{eval:sd*(1-w)+ss*w}}$ |\n| Machine B | ${{eval:500+dd*w}}$ | ${{eval:sd*w+ss*(1-w)}}$ |\n\nRégler une machine ajoute ou retire la même masse à chaque paquet. Quelle machine suffit-il de régler pour obtenir des paquets de $500$ g en moyenne, aux masses bien regroupées ?\n\n```choix\nmelanger: non\n- la machine A\n- la machine B\n```\n\nOn règle cette machine pour qu'elle mette ${{dd}}$ g de moins dans chaque paquet. Quel est alors l'écart type de ses masses ?\n\n$?$ g",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "dd",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "sd",
+					"expression": "2|3"
+				},
+				{
+					"name": "ss",
+					"expression": "8|10|12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}"
+				},
+				{
+					"expectedAnswer": "{{sd}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sd-dd}}",
+							"message": "Le réglage décale toutes les masses de la même quantité : les écarts entre les paquets ne changent pas, l'écart type non plus.",
+							"label": "Décalage retiré à l'écart type"
+						},
+						{
+							"answer": "500",
+							"message": "C'est la nouvelle moyenne des masses ; on demande l'écart type, qui mesure leur dispersion.",
+							"label": "Nouvelle moyenne"
+						},
+						{
+							"answer": "{{ss}}",
+							"message": "C'est l'écart type de l'autre machine ; on demande celui de la machine réglée.",
+							"label": "Écart type de l'autre machine"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La machine {{if:w==0|A|B}} a un petit écart type, ${{sd}}$ g : ses paquets sont réguliers, mais trop lourds de ${{dd}}$ g en moyenne. La machine {{if:w==0|B|A}} a la bonne moyenne, mais un écart type de ${{ss}}$ g : ses paquets sont très dispersés.",
+					"Un réglage décale toutes les masses : il corrige la moyenne, pas la dispersion. On règle $\\textcolor{{{color:primary.0}}}{\\text{la machine {{if:w==0|A|B}}}}$.",
+					"Retirer ${{dd}}$ g à chaque paquet fait passer la moyenne à $500$ g et ne change pas les écarts à la moyenne : l'écart type reste $\\textcolor{{{color:primary.0}}}{{{sd}}}$ g."
+				]
+			},
+			"hint": "Un réglage déplace toutes les masses de la même quantité : que change-t-il à la moyenne, et aux écarts entre les paquets ?"
+		},
+		{
+			"statement": "On a relevé pendant un mois les retards, en minutes, des bus de deux lignes. Voici leurs boîtes à moustaches.\n\n```boite-a-moustaches\naxe: 0 à 30, de 2 en 2\ntitre: Retard (min)\nLigne 1 = {{eval:(aR)*(1-w)+(0)*w}} ; {{eval:(2*qR)*(1-w)+(2*qD)*w}} ; {{eval:(2*qR+2*gR)*(1-w)+(2*qD+2*gD)*w}} ; {{eval:(2*qR+2*gR+2*hR)*(1-w)+(2*qD+2*gD+2*hD)*w}} ; {{eval:(2*qR+2*gR+2*hR+2*kR)*(1-w)+(2*qD+2*gD+2*hD+2*kD)*w}}\nLigne 2 = {{eval:(aR)*w+(0)*(1-w)}} ; {{eval:(2*qR)*w+(2*qD)*(1-w)}} ; {{eval:(2*qR+2*gR)*w+(2*qD+2*gD)*(1-w)}} ; {{eval:(2*qR+2*gR+2*hR)*w+(2*qD+2*gD+2*hD)*(1-w)}} ; {{eval:(2*qR+2*gR+2*hR+2*kR)*w+(2*qD+2*gD+2*hD+2*kD)*(1-w)}}\n```\n\nQuel est l'écart interquartile des retards de la ligne 1 ?\n\n$?$ min\n\nQuelle ligne a les retards les plus réguliers ?\n\n```choix\nmelanger: non\n- la ligne 1\n- la ligne 2\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "aR",
+					"expression": "0|2"
+				},
+				{
+					"name": "qR",
+					"expression": "2|3"
+				},
+				{
+					"name": "gR",
+					"expression": "1|2"
+				},
+				{
+					"name": "hR",
+					"expression": "3|4"
+				},
+				{
+					"name": "kR",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "qD",
+					"expression": "1|2"
+				},
+				{
+					"name": "gD",
+					"expression": "2|3"
+				},
+				{
+					"name": "hD",
+					"expression": "5|6"
+				},
+				{
+					"name": "kD",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(2*gR+2*hR)*(1-w)+(2*gD+2*hD)*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*hR*(1-w)+2*hD*w}}",
+							"message": "Tu as calculé $Q_3$ moins la médiane : l'écart interquartile va du premier au troisième quartile, toute la largeur de la boîte.",
+							"label": "Q3 moins la médiane"
+						},
+						{
+							"answer": "{{eval:2*gR*(1-w)+2*gD*w}}",
+							"message": "Tu as calculé la médiane moins $Q_1$ : l'écart interquartile va du premier au troisième quartile, toute la largeur de la boîte.",
+							"label": "Médiane moins Q1"
+						},
+						{
+							"answer": "{{eval:((2*qR+2*gR+2*hR+2*kR)*(1-w)+(2*qD+2*gD+2*hD+2*kD)*w)-((aR)*(1-w)+(0)*w)}}",
+							"message": "Tu as calculé l'étendue, d'une moustache à l'autre : l'écart interquartile est la largeur de la boîte, $Q_3 - Q_1$.",
+							"label": "Étendue"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{w}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ligne 1 : $Q_1={{eval:(2*qR)*(1-w)+(2*qD)*w}}$ et $Q_3={{eval:(2*qR+2*gR+2*hR)*(1-w)+(2*qD+2*gD+2*hD)*w}}$, donc $Q_3-Q_1=\\textcolor{{{color:primary.0}}}{ {{eval:((2*qR+2*gR+2*hR)*(1-w)+(2*qD+2*gD+2*hD)*w)-((2*qR)*(1-w)+(2*qD)*w)}} }$ min.",
+					"Ligne 2 : $Q_3-Q_1={{eval:(2*qR+2*gR+2*hR)*w+(2*qD+2*gD+2*hD)*(1-w)}}-{{eval:(2*qR)*w+(2*qD)*(1-w)}}={{eval:((2*qR+2*gR+2*hR)*w+(2*qD+2*gD+2*hD)*(1-w))-((2*qR)*w+(2*qD)*(1-w))}}$ min.",
+					"La boîte la plus étroite a les retards les moins dispersés : $\\textcolor{{{color:primary.0}}}{\\text{la ligne {{if:w==0|1|2}}}}$ est la plus régulière."
+				]
+			},
+			"hint": "L'écart interquartile est la largeur de la boîte : de $Q_1$, son bord gauche, à $Q_3$, son bord droit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "m 5, p 0, q 1 : σ = 2, archer A",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "0",
+				"q": "1"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Archer B choisi (plus grande moyenne)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "0",
+				"q": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "0",
+				"q": "1"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance, la moyenne des carrés des écarts : l'écart type en est la racine carrée."
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "0",
+				"q": "1"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue, la plus grande valeur moins la plus petite : l'écart type mesure les écarts à la moyenne."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "0",
+				"q": "1"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des scores ; on demande l'écart type, qui mesure leur dispersion."
+			}
+		},
+		{
+			"description": "m 7, p 1, q 0 : σ = 3, archer B",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"p": "1",
+				"q": "0"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "w 0, dd 4, sd 2, ss 10 : machine A, σ = 2",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"dd": "4",
+				"sd": "2",
+				"ss": "10"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Machine B choisie",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"dd": "4",
+				"sd": "2",
+				"ss": "10"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Décalage retiré à l'écart type",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"dd": "4",
+				"sd": "2",
+				"ss": "10"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le réglage décale toutes les masses de la même quantité : les écarts entre les paquets ne changent pas, l'écart type non plus."
+			}
+		},
+		{
+			"description": "Nouvelle moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"dd": "4",
+				"sd": "2",
+				"ss": "10"
+			},
+			"answers": ["0", "500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la nouvelle moyenne des masses ; on demande l'écart type, qui mesure leur dispersion."
+			}
+		},
+		{
+			"description": "Écart type de l'autre machine",
+			"variationIndex": 1,
+			"variables": {
+				"w": "0",
+				"dd": "4",
+				"sd": "2",
+				"ss": "10"
+			},
+			"answers": ["0", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type de l'autre machine ; on demande celui de la machine réglée."
+			}
+		},
+		{
+			"description": "w 0 : écart interquartile 8, ligne 1",
+			"variationIndex": 2,
+			"variables": {
+				"w": "0",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ligne 2 choisie",
+			"variationIndex": 2,
+			"variables": {
+				"w": "0",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["8", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Q3 moins la médiane",
+			"variationIndex": 2,
+			"variables": {
+				"w": "0",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $Q_3$ moins la médiane : l'écart interquartile va du premier au troisième quartile, toute la largeur de la boîte."
+			}
+		},
+		{
+			"description": "Médiane moins Q1",
+			"variationIndex": 2,
+			"variables": {
+				"w": "0",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la médiane moins $Q_1$ : l'écart interquartile va du premier au troisième quartile, toute la largeur de la boîte."
+			}
+		},
+		{
+			"description": "Étendue",
+			"variationIndex": 2,
+			"variables": {
+				"w": "0",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["18", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'étendue, d'une moustache à l'autre : l'écart interquartile est la largeur de la boîte, $Q_3 - Q_1$."
+			}
+		},
+		{
+			"description": "w 1 : écart interquartile de la ligne 1 (dispersée) 14, ligne 2",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"aR": "2",
+				"qR": "2",
+				"gR": "1",
+				"hR": "3",
+				"kR": "4",
+				"qD": "1",
+				"gD": "2",
+				"hD": "5",
+				"kD": "2"
+			},
+			"answers": ["14", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

@@ -1,0 +1,342 @@
+{
+	"id": "9c4f6b4f-5ad7-4f63-9c6c-de8cb229d8ce",
+	"title": "Résoudre graphiquement une équation x² = k",
+	"description": "Équation x² = k lue sur la parabole de la fonction carré : k carré parfait, k = 0, k < 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"message": "Il y a deux points de la courbe d'ordonnée ${{k}}$ : la courbe est symétrique, $-{{r}}$ convient aussi.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "{{if:k==1|\\{ {{r}} \\}|\\{ {{k}} \\}}}",
+							"message": "Tu as donné ${{k}}$, l'ordonnée : les solutions sont les abscisses des points de la courbe d'ordonnée ${{k}}$.",
+							"label": "Ordonnée au lieu des abscisses"
+						},
+						{
+							"answer": "{{if:k==1|\\{ {{r}} \\}|\\{ -{{k}} ; {{k}} \\}}}",
+							"message": "Les solutions sont des abscisses : descends des deux points de la courbe d'ordonnée ${{k}}$ jusqu'à l'axe horizontal.",
+							"label": "±k au lieu de ±√k"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction carré $f : x\\mapsto x^2$.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'équation $x^2={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|4|9"
+				},
+				{
+					"name": "r",
+					"expression": "eval:sqrt(k)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les solutions sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{eval:-(r)}} ; {{k}}), B({{r}} ; {{k}}), A'({{eval:-(r)}} ; 0), B'({{r}} ; 0)\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite y = {{k}}, qui la coupe en A et B. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe la courbe en deux points, d'abscisses $-{{r}}$ et ${{r}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ -{{r}} ; {{r}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\{ 0 \\}|\\varnothing}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ 0 \\}}}",
+							"message": "{{if:t==0|La droite d'équation $y=0$ touche la courbe en un point : $x=0$ est solution.|Aucun point de la courbe n'a une ordonnée négative : la droite d'équation $y={{k}}$ ne la coupe pas.}}",
+							"label": "∅ et {0} échangés"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ {{k}} \\}}}",
+							"message": "Tu as donné ${{k}}$, l'ordonnée : aucun point de la courbe n'a une ordonnée négative, la droite d'équation $y={{k}}$ ne la coupe pas.",
+							"label": "Ordonnée au lieu des abscisses"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ -\\sqrt{ {{u}} } ; \\sqrt{ {{u}} } \\}}}",
+							"message": "Tu as résolu $x^2={{u}}$ : ici $x^2={{k}}$, et un carré n'est jamais négatif.",
+							"label": "Signe de k oublié"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction carré $f : x\\mapsto x^2$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction carré.\n```\n\nRésous graphiquement l'équation $x^2={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:0-(t)*(u)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$.",
+					"```courbe\nx: -4 ; 4\ny: -5 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: {{if:t==0|O(0 ; 0)| }}\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite y = {{k}}.\n```",
+					"{{if:t==0|La droite $y=0$ (l'axe des abscisses) touche la courbe en un seul point, l'origine. $S=\\textcolor{{{color:primary.0}}}{\\{ 0 \\}}$.|La droite est sous la courbe et ne la coupe pas : un carré n'est jamais négatif. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"description": "x² = 4 : S = {−2 ; 2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"description": "Erreur : solution négative oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{16\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"description": "Erreur : image de 4 lue ({16})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-4;4\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"description": "Erreur : k recopié ({−4 ; 4})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"t": "0",
+				"u": "3"
+			},
+			"description": "x² = 0 : S = {0}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-3",
+				"t": "1",
+				"u": "3"
+			},
+			"description": "x² = −3 : S = ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-3;3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-3",
+				"t": "1",
+				"u": "3"
+			},
+			"description": "Erreur : {−3 ; 3}",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"answers": ["\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux points de la courbe d'ordonnée $4$ : la courbe est symétrique, $-2$ convient aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu des abscisses",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"r": "2"
+			},
+			"answers": ["\\{ 4 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $4$, l'ordonnée : les solutions sont les abscisses des points de la courbe d'ordonnée $4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu des abscisses (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"r": "1"
+			},
+			"answers": ["\\{ 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux points de la courbe d'ordonnée $1$ : la courbe est symétrique, $-1$ convient aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : ±k au lieu de ±√k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "9",
+				"r": "3"
+			},
+			"answers": ["\\{ -9 ; 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les solutions sont des abscisses : descends des deux points de la courbe d'ordonnée $9$ jusqu'à l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur prévue : ±k au lieu de ±√k (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"r": "1"
+			},
+			"answers": ["\\{ 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux points de la courbe d'ordonnée $1$ : la courbe est symétrique, $-1$ convient aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et {0} échangés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "1",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite d'équation $y = 0$ touche la courbe en un point : $x = 0$ est solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et {0} échangés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "3",
+				"k": "-3"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun point de la courbe n'a une ordonnée négative : la droite d'équation $y = -3$ ne la coupe pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu des abscisses",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "2",
+				"k": "-2"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $-2$, l'ordonnée : aucun point de la courbe n'a une ordonnée négative, la droite d'équation $y = -2$ ne la coupe pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu des abscisses (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "2",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite d'équation $y = 0$ touche la courbe en un point : $x = 0$ est solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : Signe de k oublié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "4",
+				"k": "-4"
+			},
+			"answers": ["\\{ -\\sqrt{ 4 } ; \\sqrt{ 4 } \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as résolu $x^2 = 4$ : ici $x^2 = -4$, et un carré n'est jamais négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Signe de k oublié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "4",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La droite d'équation $y = 0$ touche la courbe en un point : $x = 0$ est solution."
+			}
+		}
+	]
+}

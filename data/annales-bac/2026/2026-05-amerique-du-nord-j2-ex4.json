@@ -1,0 +1,28 @@
+{
+	"title": "La fonction x(ln x)² et son intégrale entre a et 1",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"limites-fonctions",
+		"derivation",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-580",
+		"TSPE-444",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-475",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": "26-MATJ2AN1",
+	"notes": [
+		"5.b : le sujet imprime l'intégrale de x ln x « de 1 à a », ce qui rend l'égalité fausse et contredit le c). Bornes remises dans l'ordre (de a à 1), remarque dans la correction."
+	]
+}

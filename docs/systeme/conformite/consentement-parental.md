@@ -1,4 +1,5 @@
 ---
+rubrique: rgpd
 couvre:
   - src/lib/utils/consent.ts
   - src/lib/stores/consent.svelte.ts
@@ -12,16 +13,20 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/consent/**'
   - 'src/routes/api/consent/**'
   - 'supabase/migrations/*consentement*.sql'
+verifie: 2026-12-08
 ---
 
-# Parental Consent System - Progress Document
+# L'accord des parents
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`) contre le code et les migrations. Les phases
+> ci-dessous gardent le plan de janvier 2026 ; chaque ligne y dit l'état actuel.
 
 > ⚠️ **Règle actuelle des niveaux** : tout niveau sauf 1re/Tle (base, 2026-10-01 ; code aligné le
 > 2026-10-10) — voir [`README.md`](README.md) §4. Ce document cite encore « grades 6-2 ».
 
 > ⚠️ **DOCUMENT DATÉ (2026-01-16).** Drifts actuels : période de grâce **= 30 jours glissants** (la date
-> fixe 2026-06-30 a disparu) ; emails via **Brevo** (et non Gmail) ; **19** endpoints protégés (et non ~12). Voir
-> [`README.md`](README.md) §4.
+> fixe 2026-06-30 a disparu) ; emails via **Brevo** (et non Gmail) ; **22** routes API protégées par
+> `requireConsent` (liste en phase 3). Voir [`README.md`](README.md) §4.
 
 > **Invitation de cours particulier (2026-11-25)** : le consentement d'un élève invité par l'admin
 > est recueilli sur la page du lien d'invitation (`/auth/register/invitation/[token]`), dans le même
@@ -40,10 +45,49 @@ couvre:
 > n'est jamais réécrite vers une autre adresse : son lien, peut-être déjà reçu à l'ancienne,
 > l'accorderait à la nouvelle sans confirmation. `closePendingConsentRequest`
 > (`src/lib/server/parental-consent-requests.ts`) la ferme (`expired` **et** `expires_at` =
-> maintenant : `grant_parental_consent` ne regarde que l'échéance) et une nouvelle demande, à
+> maintenant : `grant_parental_consent` refuse l'un ou l'autre) et une nouvelle demande, à
 > jeton neuf, est créée — par `updateParentEmail` comme par le renvoi `/api/consent/send-email`
-> (`consentRequestPlan` : même adresse → même lien, autre adresse → `replace`). Preuve :
+> (`consentRequestPlan` : même adresse → même demande, autre adresse → `replace`). Preuve :
 > `tests/integration/consentement-changement-adresse.test.ts`.
+>
+> **Le lien n'est gardé qu'en empreinte** (T52, 2026-12-21) : le serveur fabrique le code du lien
+> (`newConsentLink`) et la base n'en garde que l'empreinte SHA-256 (`consent_token_hash`), comme
+> le carnet et les invitations ; `get_consent_info` et `grant_parental_consent` cherchent la
+> demande par l'empreinte du code reçu. Chaque envoi, renvoi compris, fabrique donc un lien neuf :
+> le lien du courriel précédent cesse de marcher, sauf si l'envoi échoue (l'ancienne empreinte est
+> remise). Seul le serveur change l'empreinte d'une demande (client service) : la garde Q76 la
+> refuse aux rôles de l'API, sinon un lien reçu pour un élève pourrait être déplacé sur la demande
+> d'un autre. Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
+> encore. L'ancienne colonne en clair `consent_token` est retirée (migration
+> `20261221204718_consentement_jeton_retrait_clair`). Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
+>
+> **Demande créée par le serveur seul** (T53, 2026-12-21) : qui crée la demande choisit
+> l'empreinte, donc connaîtrait le lien qui l'accorde. Le serveur crée la demande par le client
+> service, après avoir vérifié l'accès à l'élève (`updateParentEmail` de la page prof,
+> `/api/consent/send-email`, `createParentRequest`) ; la garde Q76 refuse la création aux rôles de
+> l'API (prof, admin, anonyme). Limite : le prof choisit toujours l'adresse du
+> parent ; en mettant la sienne, il recevrait le lien. T53 protège donc la **preuve** (l'accord
+> forgé laisse une trace : envoi Brevo, adresse enregistrée), pas l'issue : le prof peut de toute
+> façon écrire `profiles.consent_granted_at` ou dispenser l'élève. Après l'accord, `send-email`
+> refuse toute nouvelle demande (409), comme `updateParentEmail`. Preuve :
+> `tests/integration/consentement-creation-serveur.test.ts`,
+> `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`.
+>
+> **Demande modifiée par le serveur** (T55, 2026-12-22) : fermeture, changement d'adresse,
+> compteur et date d'envoi s'écrivent par le client service, après la même vérification d'accès.
+> La page du prof liste les élèves hors classe dans la rubrique « Non assignés »
+> (`getUnassignedStudents`), et l'adresse de leur parent s'y corrige, ce que la policy UPDATE (liée
+> à `class_members`) refusait. Un accord sur n'importe quelle demande de l'élève, pas seulement la
+> dernière, bloque le changement d'adresse (409). Un envoi ne part que sur une demande encore en
+> attente.
+>
+> **Aucune modification ni suppression directe** (T54, migration `20261222151115_consentement_modification_serveur`) :
+> les rôles de l'API n'ont plus les droits `UPDATE` et `DELETE` sur la table, et la garde Q76 refuse
+> aussi toute modification. L'admin ne peut donc plus effacer la preuve d'un accord ; seul le droit
+> retiré l'en empêche, sa policy `ALL` reste. Le prof et l'admin ne peuvent plus non plus, hors de la page, réécrire l'adresse d'une
+> demande accordée ni rouvrir une demande fermée. `grant_parental_consent` verrouille la demande et
+> refuse une demande fermée, même si le parent clique pendant la fermeture. Preuve :
+> `tests/integration/consentement-modification-serveur.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -67,20 +111,133 @@ couvre:
 > **Started**: 2026-01-15
 > **Status**: COMPLETED
 
+_Vérifié le 2026-12-08._
+
 ---
+
+## En clair
+
+### Ce que ça fait
+
+La loi (article 8 du RGPD) demande l'**accord d'un parent** avant qu'un enfant de moins de 15 ans
+utilise un service en ligne. Chiphre le recueille par courriel : le prof envoie un lien au parent,
+le parent clique, l'élève a accès à tout.
+
+**Qui est concerné** : tout élève qui n'est pas en 1re ou en terminale, du CP à la Seconde, et
+aussi un élève dont le niveau est inconnu (par prudence). En **Seconde**, l'âge varie : l'élève voit
+une seule fois la question « As-tu 15 ans ou plus ? ». S'il répond oui, il est dispensé ; s'il
+répond non, il est concerné comme les autres. Chiphre ne demande jamais de date de naissance.
+
+**Le délai de 30 jours** : un élève concerné a d'abord un accès complet pendant 30 jours, comptés
+depuis la création de son compte, son passage dans un niveau concerné, ou le retour en classe d'un
+ancien compte. Un bandeau orange « Période de grâce » lui dit combien de jours il lui reste.
+L'enfant inscrit **par son parent** (« J'inscris mon enfant ») n'a pas ce délai : son accès est
+limité dès la création, tant que le parent n'a pas cliqué le lien qu'il a reçu.
+
+**Sans accord à l'échéance**, l'accès est limité (bandeau rouge « Accès limité ») : l'élève peut
+encore lire ses cours et ses devoirs, mais il ne peut plus répondre aux exercices, envoyer de
+messages, jouer, rien acheter (avatars, cartes, marché). Il peut encore retirer ce qu'il a déjà
+fait : supprimer ou signaler un de ses messages, annuler une de ses annonces du marché. Ses annonces
+sont cachées aux autres élèves, et les récompenses de la semaine le sautent (le prof peut toujours
+lui en donner à la main). Dès que le parent a donné son accord, tout se débloque.
+
+**Le parcours du lien** :
+
+1. Le prof tape l'adresse du parent et clique « Envoyer ». Le courriel « Consentement parental
+   requis » part ; son lien vaut **7 jours**. Cinq envois au plus par élève.
+2. Le parent ouvre la page : le prénom et le niveau de l'enfant, le nom du prof, ce que l'accord
+   permet. Il coche « Je suis le parent ou le responsable légal… » et clique « J'autorise
+   l'accès ».
+3. Chiphre garde la preuve : la date, l'adresse internet et le navigateur du clic. Le parent voit
+   une page de remerciement.
+
+<!-- capture: /consent/c0e5e000-0000-4000-8000-0000000000a1 format=telephone -->
+
+![Le haut de la page que le parent ouvre depuis le courriel, au téléphone : informations de l'élève (ici un compte sans prénom, d'où « votre enfant »), niveau, prof, puis l'explication de l'article 8 ; la case et le bouton « J'autorise l'accès » sont plus bas](images/consentement-page-du-parent.webp)
+
+**Ce que l'adresse du parent sert ensuite** : une fois l'accord donné, elle ne change plus. C'est là
+qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un identifiant, et elle
+devient une adresse du carnet de liaison quand le prof l'active pour la classe.
+
+**Les cours particuliers** : quand l'admin invite un parent, l'accord se donne dans le même
+formulaire que la création du compte (une case à cocher, toujours exigée). Aucun courriel de plus.
+
+### Comment s'en servir
+
+**Le prof** : page « Consentements parentaux » (bouton en haut de « Mes classes »).
+
+- En haut, quatre compteurs : élèves concernés, accords donnés, élèves dans leur délai, élèves en
+  attente.
+- Un onglet par classe. Pour chaque élève : son état (« Accordé », « Période de grâce », « En
+  attente », « Expiré » si le lien n'a pas été cliqué à temps), l'adresse du parent à taper ou à
+  corriger, « Envoyer » puis « Renvoyer », et le nombre d'envois déjà faits (sur 5).
+- Pour un élève de Seconde : sa réponse à la question d'âge, avec « Annuler la déclaration » si elle
+  est fausse. La question lui est reposée, et un nouveau délai de 30 jours s'ouvre.
+- Changer l'adresse d'une demande pas encore acceptée envoie un **nouveau** lien : l'ancien ne
+  marche plus, pour qu'un lien parti à une mauvaise adresse ne donne pas l'accord à la place du
+  parent. Une adresse déjà acceptée ne se change plus.
+- L'import d'élèves ne lit aucune adresse de parent : elles se tapent une à une.
+
+<!-- capture: /dashboard/teacher/consent compte=prof format=ordi zone="main .grid" -->
+
+![Les quatre compteurs de la page « Consentements parentaux » du prof : Galopins (élèves) concernés, consentements accordés, en période de grâce, en attente](images/consentement-compteurs-du-prof.webp)
+
+**L'élève** : il voit le bandeau orange pendant son délai, puis le bandeau rouge, qui lui dit de
+demander à son prof d'écrire à ses parents. Les boutons qu'il ne peut plus utiliser sont grisés,
+avec une bulle qui explique pourquoi. En Seconde, il répond une fois à la question d'âge.
+
+**Le parent** : il n'a pas de compte. Il reçoit le courriel, ouvre le lien, coche, clique. S'il
+n'a rien demandé, il peut fermer la page.
+
+**L'admin** : ne peut pas envoyer le courriel (c'est le geste du prof de l'élève).
+
+### Les décisions et pourquoi
+
+- **Tout sauf la 1re et la terminale** (2026-10-10) : la règle d'avant (« de la 6e à la Seconde »)
+  oubliait le primaire. La base fait foi, et un test vérifie que le site applique la même règle.
+- **Une question d'âge en Seconde seulement**, sans date de naissance : c'est le seul niveau où
+  l'âge change la règle, et on ne garde pas une donnée dont on n'a pas besoin.
+- **30 jours glissants** (confirmé le 2026-11-03) : chaque élève a ses 30 jours, au lieu d'une date
+  fixe pour tous (le 30 juin 2026) qui ne laissait presque rien aux élèves arrivés tard.
+- **Le délai ne repart qu'au changement de catégorie** (2026-10-01) : passer de 6e en 5e ne redonne
+  pas 30 jours. Sinon, un élève dont les parents n'ont jamais répondu regagnait un mois à chaque
+  rentrée.
+- **Accès limité plutôt que bloqué** : l'élève garde ses cours et ses devoirs ; il perd seulement ce
+  qui écrit ou échange avec d'autres.
+- **« Retirer oui, agir non »** (2026-10-10) : un élève à l'accès limité peut défaire ce qu'il a
+  fait (supprimer un message, annuler une annonce), pas faire du nouveau.
+- **Le blocage est aussi dans la base** (2026-10-10) : le site seul ne suffisait pas, un élève à
+  l'accès limité pouvait encore écrire dans le chat ou le marché en passant par-dessous.
+- **L'envoi est un geste du prof**, élève par élève : rien ne part sans qu'il l'ait voulu.
+- **Une adresse acceptée est figée** (2026-10-21) : elle reçoit les liens « Mot de passe oublié » de
+  l'enfant ; la changer sans nouvelle confirmation les enverrait à quelqu'un d'autre.
+- **Les courriels partent par un prestataire français** ; l'ancien envoi par Gmail a été retiré le
+  2026-12-18.
+
+### Ce qu'on pourrait améliorer
+
+- **La dispense par le prof n'a pas de bouton** : la base sait qu'un prof peut dispenser un élève
+  (un accord donné sur papier, par exemple), mais aucun écran ne le permet. À ajouter, ou à
+  abandonner (D60).
+- **Aucune relance automatique** : un lien expiré au bout de 7 jours attend que le prof clique
+  « Renvoyer ».
+- **Le sous-titre de la page du prof** parle des « élèves de moins de 15 ans », alors que la page
+  liste tous les élèves concernés par niveau.
 
 ## Decisions Confirmed
 
-| Decision                 | Value                                        |
-| ------------------------ | -------------------------------------------- |
-| Grades requiring consent | `'6'`, `'5'`, `'4'`, `'3'`, `'2'`            |
-| Unknown grade            | Consent required (safe default)              |
-| Existing students        | Retroactive consent with 30-day grace period |
-| Access before consent    | Read-only (view only, no actions)            |
-| Email trigger            | Manual by teacher                            |
-| Parent email collection  | Both bulk CSV and individual edit            |
-| Token expiry             | 7 days                                       |
-| Max emails per student   | 5                                            |
+| Decision                 | Value                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Grades requiring consent | Tout niveau sauf 1re/Tle (`GRADES_EXEMPT_FROM_CONSENT`)                                                                |
+| Unknown grade            | Consent required (safe default)                                                                                        |
+| Existing students        | Comptes anciens soumis à leur retour en classe, 30 jours de grâce (`consent_rule_pending`, migration `20261015090100`) |
+| Access before consent    | Read-only (view only, no actions)                                                                                      |
+| Email trigger            | Manual by teacher                                                                                                      |
+| Parent email collection  | Saisie une à une (page du prof) ; l'import CSV ne lit aucune adresse de parent                                         |
+| Token expiry             | 7 days                                                                                                                 |
+| Max emails per student   | 5                                                                                                                      |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -104,11 +261,14 @@ couvre:
 
    - Added `parent_email` column with email format constraint
 
-4. `src/lib/types/database.ts`
-   - Added `consent_status` enum
-   - Added `parental_consents` table types
-   - Added consent fields to `profiles`
-   - Added `parent_email` to `pending_students`
+4. `src/lib/types/database.ts` (généré : `pnpm db:types`)
+   - `consent_status` enum, `parental_consents`, consent fields of `profiles`, `parent_email` of
+     `pending_students`
+
+RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit
+les demandes de ses élèves, l'admin les lit toutes. La modification et la suppression par l'API
+sont refusées à tous (T54) ; la suppression d'un compte emporte ses demandes par cascade. La création par l'API est refusée
+à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema
 
@@ -124,7 +284,7 @@ parental_consents (new)
 ├── parent_email: TEXT (required, validated)
 ├── parent_name: TEXT (optional)
 ├── status: consent_status (pending/granted/expired)
-├── consent_token: UUID (unique, for verification link)
+├── consent_token_hash: TEXT (empreinte SHA-256 du code du lien ; le code n'est pas gardé, T52)
 ├── expires_at: TIMESTAMPTZ (default NOW + 7 days)
 ├── consent_given_at: TIMESTAMPTZ
 ├── consent_ip: INET
@@ -133,8 +293,15 @@ parental_consents (new)
 └── last_email_sent_at: TIMESTAMPTZ
 
 pending_students (modified)
-└── parent_email: TEXT (optional, validated)
+└── parent_email: TEXT (optional, validated) — aucun code ne la lit ni ne l'écrit
 ```
+
+Colonnes ajoutées depuis à `profiles` : `age_declaration`, `age_declared_at` (question d'âge en
+2nde, `20261001190000`), `consent_rule_pending` (`20261015090100`). Les champs de consentement ne
+sont modifiables que par le serveur, les fonctions `SECURITY DEFINER`, le professeur et l'admin
+(trigger `guard_profile_consent_fields_trg`, `20261001160000`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -144,7 +311,7 @@ pending_students (modified)
 
 1. `src/lib/utils/consent.ts`
 
-   - `GRADES_REQUIRING_CONSENT` constant
+   - `GRADES_EXEMPT_FROM_CONSENT` constant (niveaux dispensés : 1re et terminale)
    - `requiresParentalConsent(grade)` - check if grade needs consent
    - `hasValidConsent(profile)` - check if student has valid consent
    - `isInGracePeriod(profile)` - check if in grace period
@@ -157,10 +324,9 @@ pending_students (modified)
    - `requireConsent(profile, action)` - throw 403 if unauthorized
    - `hasConsentFields(profile)` - type guard
 
-3. `src/lib/utils/__tests__/consent.test.ts`
-   - 73 comprehensive unit tests
-   - All edge cases covered
-   - Integration scenarios validated
+3. `src/lib/utils/__tests__/consent.test.ts` : tests unitaires de ces fonctions
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -202,9 +368,12 @@ Migration `20261014110000_lecture_seule_garde_base` :
   `src/lib/server/marketplace/hidden-creators.ts` (client service). Masquage pour les **élèves** ;
   le prof et l'admin voient toujours ces annonces (surveillance). Un élève ne peut lister par
   `creator_id` que ses propres annonces (sinon le paramètre contournait le masquage).
-- **Hors périmètre, décidé** : les récompenses. Seules les tâches automatiques sauteront ces élèves
-  (filtre dans la tâche, avec E19) ; le prof peut toujours en donner à la main.
+- **Hors périmètre, décidé** : les récompenses. Seules les tâches automatiques sautent ces élèves
+  (`run_weekly_rewards` et `award_weekly_best_bonuses` filtrent par `has_full_access`, migration
+  `20261014120000_gidouilles_history_e19`) ; le prof peut toujours en donner à la main.
 - `requireConsent` reste dans les routes (message clair, 403 avant tout travail).
+
+_Vérifié le 2026-12-08._
 
 ## Phase 3: Access Control Integration - COMPLETED
 
@@ -215,32 +384,38 @@ Migration `20261014110000_lecture_seule_garde_base` :
    - Added consent status to layout return data
    - Passes `consentStatus` object to child routes for UI display
 
-2. **15+ API Endpoints Modified** (added `requireConsent()` checks):
+2. **22 API Endpoints** appellent `requireConsent()` (état du 2026-12-08) :
 
    - `/api/exercises/[id]/complete` - submit_exercise
-   - `/api/student/chapters/[id]/quiz/submit` - submit_exercise
    - `/api/python-exercises/[id]/submit` - submit_exercise
    - `/api/riddles/[id]/submit` - submit_exercise
    - `/api/srs/review/submit` - submit_exercise
+   - `/api/srs/chapters/[chapterId]/submit` - submit_exercise
    - `/api/chat` - send_message
    - `/api/messages/send` - send_message
+   - `/api/messages/[id]/attachments` - send_message
    - `/api/games/2048/scores` - play_games
+   - `/api/games/mathemo/scores` - play_games
    - `/api/games/minesweeper/start` - play_games
-   - `/api/vip-cards/choose` - earn_rewards
+   - `/api/games/2048/use-power` - purchase_items
+   - `/api/games/mathemo/use-power` - purchase_items
+   - `/api/vip-cards/choose` - purchase_items
    - `/api/vip-cards/purchase` - purchase_items
    - `/api/vip-cards/request-activation` - purchase_items
-   - `/api/vip-cards/use-consumable` - purchase_items
+   - `/api/vip-cards/sell` - purchase_items
+   - `/api/vip-cards/use-card` - purchase_items
+   - `/api/student/avatars/buy` - purchase_items
+   - `/api/student/mathoux/decorations/buy` - purchase_items
    - `/api/rewards/draw-vip-cards` - earn_rewards
    - `/api/marketplace/trades` - purchase_items
 
-3. **Security Audit (Opus)** - Passed
-   - Validated consent checking logic
-   - Identified need for SECURITY DEFINER function (Phase 4)
-   - No critical vulnerabilities found
+3. **Security Audit (Opus)** - Passed (janvier 2026, non vérifié le 2026-12-08)
+
+_Vérifié le 2026-12-08._
 
 ---
 
-## Phase 4: Parent Consent Flow - IN PROGRESS
+## Phase 4: Parent Consent Flow - COMPLETED
 
 ### Files Created
 
@@ -253,14 +428,18 @@ Migration `20261014110000_lecture_seule_garde_base` :
 
 2. `supabase/migrations_archive/20260115141821_add_consent_verification_function.sql`
 
-   - `grant_parental_consent(token, ip, user_agent)` - SECURITY DEFINER function
-   - `get_consent_info(token)` - returns student info for consent page
-   - Anonymous access granted for parents without authentication
+   - `grant_parental_consent(token, ip, user_agent)` - SECURITY DEFINER function, exécutable par
+     `service_role` **seul** depuis `20261001150000` : la page l'appelle avec le client service et
+     l'IP et le navigateur de la requête
+   - `get_consent_info(token)` - returns student info for consent page (prénom, nom, niveau,
+     professeur, école) ; exécutable par `anon`
+   - les deux cherchent la demande par l'empreinte du code reçu (`consent_token_hash`, migration
+     `20261221163158_consentement_jeton_empreinte`)
 
 3. `src/routes/(public)/consent/[token]/+page.server.ts`
 
    - Load function calls `get_consent_info()` RPC
-   - Form action calls `grant_parental_consent()` RPC
+   - Form action calls `grant_parental_consent()` RPC (client service)
    - Handles token validation, expiry, already-granted cases
 
 4. `src/routes/(public)/consent/[token]/+page.svelte`
@@ -285,22 +464,22 @@ Migration `20261014110000_lecture_seule_garde_base` :
 
 6. `src/routes/api/consent/send-email/+server.ts`
 
-   - Teacher-only endpoint
-   - Creates/updates parental_consents record
-   - Sends email via Gmail API
-   - Respects 5 email limit per student
+   - Teacher-only endpoint (`requireRole(locals, 'teacher')` : l'admin est refusé ; élève vérifié par
+     `verifyTeacherStudent`)
+   - Creates/updates parental_consents record (`consentRequestPlan`)
+   - Sends email via **Brevo** (`sendConsentEmail` de `src/lib/server/email/brevo.ts`)
+   - Respects 5 email limit per student (somme des `email_count` de toutes ses demandes)
 
-7. `src/lib/server/google/gmail.ts`
-
-   - Added `sendConsentEmail()` function
+7. L'ancien envoi par Gmail (module `gmail.ts` de `google/`) a été retiré le 2026-12-18 (M73)
 
 8. `src/lib/types/database.ts`
    - Added `get_consent_info` function type
    - Added `grant_parental_consent` function type
 
-### Remaining for Phase 4
+Tests : `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`,
+`tests/integration/consentement-changement-adresse.test.ts`.
 
-- [ ] Write tests for consent flow
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -321,6 +500,9 @@ Migration `20261014110000_lecture_seule_garde_base` :
    - Status badges with color coding
    - Inline parent email editing
    - Send/resend consent email buttons
+   - Élève dispensé (`not_required`, par exemple un élève de 2nde qui a répondu « 15 ans ou plus ») :
+     étiquette « Dispensé », pas de bouton « Envoyer » (il n'y a pas d'accord à demander) ;
+     l'adresse du parent reste modifiable
    - Email count tracking (n/5)
    - RGPD compliance help section
 
@@ -329,6 +511,11 @@ Migration `20261014110000_lecture_seule_garde_base` :
 - Added `verifyTeacherStudent()` check in updateParentEmail action
 - Fixed cumulative email limit check across all consent records
 - Email normalization (lowercase, trim)
+
+L'action `resetAgeDeclaration` annule la réponse d'âge d'un élève de 2nde (la question lui est
+reposée, 30 jours de grâce rouverts).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -359,7 +546,7 @@ Migration `20261014110000_lecture_seule_garde_base` :
 1. `src/routes/(protected)/dashboard/student/+layout.svelte`
 
    - Added ConsentBanner integration
-   - Hydrates consent store on mount
+   - Remplit aussi le magasin après la réponse à la question d'âge
 
    Depuis le 2026-11-25 (E67), le magasin est rempli par `src/routes/(protected)/+layout.svelte`, pour **toutes** les pages protégées et à chaque rechargement des données : « Mon profil » (`/dashboard/profile`, hors de l'espace élève) grise donc aussi « Acheter » un avatar. Le bandeau reste dans le layout de l'espace élève.
 
@@ -383,6 +570,10 @@ Migration `20261014110000_lecture_seule_garde_base` :
 6. `src/lib/components/student/worksheets/ExerciseModal.svelte`
    - Mastery status buttons (desktop + mobile) use ConsentButton
 
+7. `src/lib/components/avatars/AvatarShopSection.svelte` : achat d'un avatar par ConsentButton
+
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Phase 7: Retroactive Migration - COMPLETED
@@ -394,26 +585,20 @@ Migration `20261014110000_lecture_seule_garde_base` :
    - Grants 30-day grace period for consent collection
    - One-time migration for existing students
 
+Aujourd'hui, la règle par niveau s'applique à la création du profil et au changement de catégorie
+de niveau (`20261001190000`, `20261001210000`) ; les comptes anciens jamais soumis le sont à leur
+retour en classe (`20261015090100`).
+
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Phase 8: Quality Checks - COMPLETED
 
-### Checks Performed
+Typecheck, lint et tests unitaires passés en janvier 2026 (récit retiré ; non vérifié le
+2026-12-08).
 
-1. **TypeScript Check** (pnpm check:fast, supprimé le 2026-10-10 — aujourd'hui `pnpm check:incremental`)
-
-   - Fixed `gracePeriodEnds` type to `string | null` (SvelteKit serialization)
-   - Fixed consent tests to expect ISO strings
-   - Fixed Supabase array typing in teacher consent page
-   - Fixed missing consent fields in test mocks
-
-2. **ESLint**
-
-   - Removed unused `AlertTriangle` import
-   - All staged files pass lint
-
-3. **Unit Tests** (`pnpm test:server`)
-   - 73 consent tests pass
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -432,7 +617,6 @@ Migration `20261014110000_lecture_seule_garde_base` :
 | `src/routes/(protected)/+layout.server.ts`                   | Modified |
 | `src/routes/api/.../+server.ts` (15+ files)                  | Modified |
 | `src/lib/email-templates/parental-consent.ts`                | Created  |
-| `src/lib/server/google/gmail.ts`                             | Modified |
 | `src/routes/(public)/consent/[token]/*`                      | Created  |
 | `src/routes/(public)/consent/success/*`                      | Created  |
 | `src/routes/api/consent/send-email/*`                        | Created  |
@@ -448,26 +632,24 @@ Migration `20261014110000_lecture_seule_garde_base` :
 | `src/routes/(protected)/dashboard/student/marketplace/*`     | Modified |
 | `supabase/migrations_archive/20260115144849_*.sql`           | Created  |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Verification Checklist
 
-- [x] Database migrations created and tested
-- [x] Consent utilities with 73 unit tests
-- [x] Access control middleware integrated
-- [x] Parent consent flow (email, page, API)
-- [x] Teacher dashboard for consent management
-- [x] UI read-only mode with ConsentButton
-- [x] Retroactive migration for existing students
-- [x] TypeScript errors fixed
-- [x] ESLint passes
-- [x] All consent tests pass
+Liste de janvier 2026, cochée alors (non vérifié le 2026-12-08) ; l'état actuel est dans les
+phases ci-dessus.
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## Next Steps (For Deployment)
 
-1. Run `pnpm db:migrate` to apply new migrations
-2. Teachers need to collect parent emails
-3. Monitor grace period expirations (30 days from migration)
-4. Update RGPD documentation (`docs/systeme/conformite/rgpd.md`)
+Faits (migrations archivées, appliquées avant le baseline). Restent des gestes humains :
+
+1. Teachers need to collect parent emails (non vérifié le 2026-12-08)
+2. Update RGPD documentation (`docs/systeme/conformite/rgpd.md`)
+
+_Vérifié le 2026-12-08._

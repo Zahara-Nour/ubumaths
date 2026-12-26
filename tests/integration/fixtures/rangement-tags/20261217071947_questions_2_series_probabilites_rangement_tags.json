@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261217071947_questions_2_series_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f30fa7bf-5554-4945-92b5-894506aae50e",
+			"title": "Cours : le modèle probabiliste, vrai ou faux",
+			"fichier": "C1-cours-le-modele-probabiliste-vrai-ou-faux.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["2-497"]
+		},
+		{
+			"id": "478b0a73-a902-448f-b976-35054adcd6d8",
+			"title": "Cours : la loi des grands nombres, vrai ou faux",
+			"fichier": "C2-cours-la-loi-des-grands-nombres-vrai-ou-faux.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["2-389"]
+		},
+		{
+			"id": "ab4176f4-7728-42e9-aef3-0e201b65f7e1",
+			"title": "Cours : l'arbre pondéré",
+			"fichier": "C3-cours-carte-l-arbre-pondere.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-398"]
+		},
+		{
+			"id": "da536dc1-7358-4964-aea5-b85597894a8f",
+			"title": "Cours : le vocabulaire d'un test de dépistage",
+			"fichier": "C4-cours-carte-le-vocabulaire-d-un-test-de-depistage.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "f571d3a5-7b32-45fc-b08b-d8c4a40f3267",
+			"title": "Cours : sensibilité, spécificité, faux positifs",
+			"fichier": "C5-cours-sensibilite-specificite-faux-positifs.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "9e85acd7-52e3-4074-936e-11d0a7b8bc81",
+			"title": "Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes",
+			"fichier": "M1-methode-d-un-test-de-depistage-a-pt-m-par-10-000-personnes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		},
+		{
+			"id": "6e1f606a-7f79-4200-86d5-caa895d95589",
+			"title": "Problème : un test de dépistage sur 10 000 personnes",
+			"fichier": "P1-probleme-un-test-de-depistage-sur-10-000-personnes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "inversion du conditionnement",
+			"points": ["2-400"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

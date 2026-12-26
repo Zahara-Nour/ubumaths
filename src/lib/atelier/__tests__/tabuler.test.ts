@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { tabulationDefaults } from '../tabulate';
 import { commandCatalog } from '../commands';
 
@@ -306,7 +306,7 @@ describe('§2 la commande .tabuler', () => {
 		const s = session();
 
 		expect(outputOf(runInput(s, '.tabuler h'))).toBe(
-			'refus : « h » n’existe pas dans l’atelier : définis-la d’abord, par exemple h(x) = x^2.'
+			'refus : « h » n’existe pas : définis-la d’abord, par exemple h(x) = x^2.'
 		);
 	});
 

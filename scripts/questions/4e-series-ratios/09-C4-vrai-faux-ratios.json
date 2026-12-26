@@ -1,0 +1,227 @@
+{
+	"id": "b37659eb-c536-4a2e-9583-fb78fbbebfad",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-053"
+	},
+	"title": "Cours : vrai ou faux sur les ratios",
+	"description": "Vrai ou faux : le rapport est un quotient, l'ordre d'un ratio compte, un ratio se simplifie, 2 : 3 ne fait pas les 2/3 du total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le rapport de ${{eval:a*b}}$ à ${{b}}$ est ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{ {{eval:a*b}} }{ {{b}} } = {{a}}$ : ${{eval:a*b}}$ est ${{a}}$ fois plus grand que ${{b}}$.",
+					"Le rapport de $a$ à $b$ est le quotient $\\dfrac{a}{b}$."
+				]
+			},
+			"hint": "Le rapport de $a$ à $b$ est-il une différence ou un quotient ?"
+		},
+		{
+			"statement": "Les ratios ${{a}} : {{b}}$ et ${{b}} : {{a}}$ disent la même chose.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'**ordre** compte : ${{a}} : {{b}}$, c'est ${{a}}$ parts de la première quantité pour ${{b}}$ de la seconde ; ${{b}} : {{a}}$ dit l'inverse.",
+					"Un sirop à ${{a}} : {{b}}$ (sirop : eau) n'a pas le même goût qu'à ${{b}} : {{a}}$."
+				]
+			},
+			"hint": "Dans un sirop, « $1$ part de sirop pour $4$ parts d'eau » et « $4$ parts de sirop pour $1$ part d'eau » ont-ils le même goût ?"
+		},
+		{
+			"statement": "${{eval:a*m}} : {{eval:b*m}} = {{a}} : {{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a<b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On a divisé les deux nombres par ${{m}}$ : ${{eval:a*m}} \\div {{m}} = {{a}}$ et ${{eval:b*m}} \\div {{m}} = {{b}}$.",
+					"Un ratio se simplifie comme une fraction."
+				]
+			},
+			"hint": "Par quel nombre peut-on diviser les deux nombres du ratio ?"
+		},
+		{
+			"statement": "Dans une classe, filles et garçons sont dans le ratio ${{a}} : {{b}}$. Les filles sont donc les $\\dfrac{ {{a}} }{ {{b}} }$ de la classe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["a<b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts en tout : les filles sont les $\\dfrac{ {{a}} }{ {{eval:a+b}} }$ de la classe.",
+					"$\\dfrac{ {{a}} }{ {{b}} }$ est le rapport du nombre de filles au nombre de **garçons**, pas à toute la classe."
+				]
+			},
+			"hint": "Combien de parts y a-t-il en tout dans la classe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

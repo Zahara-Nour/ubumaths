@@ -1,0 +1,33 @@
+{
+	"id": "cd7ce400-9342-4e43-9858-6ba97cbf40b4",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	},
+	"title": "Cours : la propriété de la médiatrice",
+	"description": "Carte de cours : sur la médiatrice de [AB] équivaut à la même distance de A et de B",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sait-on d'un point de la médiatrice de $[AB]$ ? Et d'un point à la même distance de $A$ et de $B$ ?\n\n```figure\nfenetre: -1 ; 7 ; -1.2 ; 4.6\ngrille: non\ndescription: Un segment [AB], sa médiatrice d et un point M de d ; les segments [MA] et [MB] sont codés de même longueur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nI = point(3, 0, visible=faux)\nM = point(3, 3.5, etiquette=\"droite\")\nsegment(A, B)\nd = mediatrice(A, B, couleur=\"bleu\")\ntexte(3.3, 4.2, \"d\")\nmarque_segment(A, I)\nmarque_segment(I, B)\nsegment(M, A, trait=\"tirets\")\nsegment(M, B, trait=\"tirets\")\nmarque_segment(M, A, traits=2)\nmarque_segment(M, B, traits=2)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si un point est **sur la médiatrice** de $[AB]$, alors il est **à la même distance** de $A$ et de $B$ : ici $\\textcolor{{{color:primary.0}}}{MA=MB}$.",
+					"Si un point est **à la même distance** de $A$ et de $B$, alors il est **sur la médiatrice** de $[AB]$.",
+					"La médiatrice de $[AB]$ est formée de **tous** les points à la même distance de $A$ et de $B$."
+				]
+			},
+			"hint": "Pense au compas : il reporte une même distance."
+		}
+	],
+	"testSpecs": []
+}

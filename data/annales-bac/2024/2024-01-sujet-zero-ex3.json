@@ -1,0 +1,28 @@
+{
+	"title": "La note à un examen en deux exercices",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"variables-aleatoires",
+		"loi-binomiale",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-357",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-622",
+		"TSPE-530"
+	],
+	"tags": [],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image."
+	],
+	"official": null
+}

@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261212115847_questions_tcomp_6_bernoulli_geometrique_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c9413261-fa4f-4ab0-89b6-71443901ea3c",
+			"title": "Cours : qu'est-ce qu'un schéma de Bernoulli ?",
+			"fichier": "01-schema-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-287"]
+		},
+		{
+			"id": "4d0ee639-65e2-4253-b958-1807e1f05889",
+			"title": "L'arbre d'un schéma de Bernoulli",
+			"fichier": "02-arbre-d-un-schema-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-360"]
+		},
+		{
+			"id": "592249c4-79c8-46aa-8d72-f69815a73e34",
+			"title": "Cours : la loi géométrique, rang du premier succès",
+			"fichier": "03-loi-geometrique-definition.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-293"]
+		},
+		{
+			"id": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+			"title": "L'expression de P(X = k) pour une loi géométrique",
+			"fichier": "04-loi-geometrique-expression.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-364"]
+		},
+		{
+			"id": "162adccd-5ef0-437d-aca9-68581f178dfd",
+			"title": "Le diagramme en bâtons d'une loi géométrique",
+			"fichier": "05-loi-geometrique-diagramme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-366"]
+		},
+		{
+			"id": "c8e91340-5779-444a-9b16-4f795e9f46d0",
+			"title": "Cours : la loi géométrique est sans mémoire",
+			"fichier": "06-loi-geometrique-sans-memoire.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-294"]
+		},
+		{
+			"id": "fea56448-9589-40c5-8953-1e70b5ac229d",
+			"title": "Utiliser l'espérance d'une loi dans un problème",
+			"fichier": "07-esperance-dans-un-probleme.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

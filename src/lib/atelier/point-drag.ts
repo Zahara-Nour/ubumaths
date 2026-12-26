@@ -51,12 +51,12 @@ export function dragHoldOf(atelier: Atelier, name: string): DragHold {
 		return { kind: 'refused', message: `« ${shown} » ne se glisse pas : on déplace ses points.` };
 	}
 	if (isConstruction(object)) {
-		if (positionSliderFor(atelier, name) !== null) return { kind: 'position' };
+		if (positionSliderFor(atelier.memory, name) !== null) return { kind: 'position' };
 		if (object.definition.trim().startsWith('point_sur')) {
 			return {
 				kind: 'refused',
 				message:
-					positionTextOf(atelier, name) === null
+					positionTextOf(atelier.memory, name) === null
 						? `« ${shown} » n’a pas de position écrite : écris-en une (point_sur(… ; 0,5)) pour le glisser.`
 						: `La position de « ${shown} » cite une valeur : glisse son curseur.`
 			};

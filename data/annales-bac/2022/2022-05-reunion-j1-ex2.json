@@ -1,0 +1,24 @@
+{
+	"title": "Sept questions : eau qui s'évapore, suite et logarithme",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["suites", "logarithme", "limites-fonctions", "derivation", "convexite"],
+	"points": [
+		"1SPE-379",
+		"TSPE-392",
+		"1SPE-377",
+		"TSPE-444",
+		"TSPE-404",
+		"TSPE-580",
+		"TSPE-446",
+		"1SPE-272",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": "22-MATJ1LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"La question sur la suite (u_n), placée en 7 dans la source, est en 2 dans le PDF : ordre du PDF suivi.",
+		"Question 5 : intervalle fermé [1/e ; 2] dans le PDF, ouvert en 1/e dans la source ; PDF suivi, même réponse."
+	]
+}

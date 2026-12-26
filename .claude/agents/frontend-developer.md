@@ -33,7 +33,7 @@ Pas pour : sémantique des runes (`svelte-expert`) ; audit a11y (`accessibility-
 
 ## Vérifier
 
-États chargement / erreur / vide traités, retour par toaster ; `pnpm test:client <fichier>.svelte.test.ts` si un test existe ou s'impose ; `pnpm check:incremental` (0 erreur). Voir dans le navigateur : `pnpm dev --port 5175 --strictPort` (5173 = David).
+États chargement / erreur / vide traités, retour par toaster ; `pnpm test:client <fichier>.svelte.test.ts` si un test existe ou s'impose ; `pnpm check:incremental` (0 erreur). Voir dans le navigateur : `pnpm dev --port 5176 --strictPort`, dans un worktree (port libre à partir de 5176) (5173 = David).
 
 ## Rapport
 

@@ -1,0 +1,286 @@
+{
+	"id": "6543f7c7-c513-472a-9a92-4425488371fd",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-386"
+	},
+	"title": "Méthode : compléter un tableau croisé, quel calcul ?",
+	"description": "Choisir le calcul, sans le faire : case d'une ligne (total moins les autres cases), total d'une colonne (somme), deux cases cachées sur une ligne (passer par la colonne), total général (somme des totaux des lignes), vérifier (sommes des marges égales) (pièges : total plus les cases, mauvaise ligne, total ligne + total colonne)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans ce tableau croisé, une case est cachée.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 42 ; 35 ; 18\nGarçons = 38 ; 40 ; 27\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne\n```\n\nPour trouver le nombre de filles internes, on calcule :\n\n```choix\n- $95-42-35$ : le total des filles moins les autres cases de leur ligne\n- $95+42+35$ : le total des filles plus les autres cases de leur ligne\n- $105-38-40$ : le total des garçons moins les autres cases de leur ligne\n- $200-95$ : le total général moins le total des filles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total d'une ligne est la $\\textcolor{{{color:primary.0}}}{\\text{somme de ses cases}}$ : la case cachée est le total moins les autres cases, $95-42-35=\\textcolor{{{color:primary.0}}}{18}$.",
+					"Ajouter les cases au total le dépasse ; la ligne des garçons donne les garçons internes ; $200-95$ est le nombre de garçons."
+				]
+			},
+			"hint": "Repère une ligne ou une colonne où il ne manque qu'un nombre : son total en est la somme."
+		},
+		{
+			"statement": "Dans ce tableau croisé, une case est cachée.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 42 ; 35 ; 18\nGarçons = 38 ; 40 ; 27\ncoin: Sexe \\ Régime\nmasquer: Total/Externe\n```\n\nPour trouver le nombre total d'externes, on calcule :\n\n```choix\n- $42+38$ : la somme des cases de la colonne Externe\n- $42+35+18$ : la somme des cases de la ligne des filles\n- $200-42-38$ : le total général moins les cases de la colonne\n- $95+105$ : la somme des totaux des lignes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total d'une colonne est la $\\textcolor{{{color:primary.0}}}{\\text{somme de ses cases}}$ : $42+38=\\textcolor{{{color:primary.0}}}{80}$ externes.",
+					"La ligne des filles donne le nombre de filles ; $200-42-38$ compte les élèves qui ne sont pas externes ; $95+105$ est le total général."
+				]
+			},
+			"hint": "Repère une ligne ou une colonne où il ne manque qu'un nombre : son total en est la somme."
+		},
+		{
+			"statement": "Dans ce tableau croisé, deux cases sont cachées.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 42 ; 35 ; 18\nGarçons = 38 ; 40 ; 27\ncoin: Sexe \\ Régime\nmasquer: Filles/Externe ; Filles/Demi-pensionnaire\n```\n\nPour trouver le nombre de filles externes, on calcule :\n\n```choix\n- $80-38$ : le total des externes moins les garçons externes\n- $95-18$ : le total des filles moins les filles internes\n- $80+38$ : le total des externes plus les garçons externes\n- rien : il manque deux cases sur la ligne des filles, on ne peut pas la trouver\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la ligne des filles, il manque deux cases : on passe par la $\\textcolor{{{color:primary.0}}}{\\text{colonne}}$ Externe, où il ne manque qu'une case : $80-38=\\textcolor{{{color:primary.0}}}{42}$.",
+					"$95-18$ compte les filles externes et demi-pensionnaires ensemble ; ajouter les garçons au total le dépasse."
+				]
+			},
+			"hint": "Repère une ligne ou une colonne où il ne manque qu'un nombre : son total en est la somme."
+		},
+		{
+			"statement": "Dans ce tableau croisé, une case est cachée.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 42 ; 35 ; 18\nGarçons = 38 ; 40 ; 27\ncoin: Sexe \\ Régime\nmasquer: Total/Total\n```\n\nPour trouver l'effectif total, on calcule :\n\n```choix\n- $95+105$ : la somme des totaux des lignes\n- $95+80$ : le total d'une ligne plus le total d'une colonne\n- $80+75+45+95+105$ : la somme de tous les totaux\n- $42+38$ : la somme de la première colonne\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $\\textcolor{{{color:primary.0}}}{\\text{total général}}$ est la somme des totaux des lignes, $95+105=\\textcolor{{{color:primary.0}}}{200}$, ou celle des totaux des colonnes, $80+75+45=200$.",
+					"Additionner un total de ligne et un total de colonne compte deux fois les filles externes ; additionner tous les totaux compte chaque élève deux fois."
+				]
+			},
+			"hint": "Repère une ligne ou une colonne où il ne manque qu'un nombre : son total en est la somme."
+		},
+		{
+			"statement": "On a complété toutes les cases d'un tableau croisé et ses totaux. Pour vérifier ses calculs, on contrôle que :\n\n```choix\n- la somme des totaux des lignes est égale à celle des totaux des colonnes, et au total général\n- le total général est égal au total d'une ligne plus le total d'une colonne\n- toutes les lignes ont le même total\n- chaque case est plus petite que le total général\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux sommes comptent chacune une fois tous les individus : $\\textcolor{{{color:primary.0}}}{\\text{elles sont égales}}$ au total général. Sinon, une case ou un total est faux.",
+					"Deux lignes ont rarement le même total ; une case plus petite que le total général ne prouve rien."
+				]
+			},
+			"hint": "Repère une ligne ou une colonne où il ne manque qu'un nombre : son total en est la somme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "total de la ligne moins les autres cases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : total plus les cases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise ligne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total général moins un total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme de la colonne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme d'une ligne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total général moins la colonne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total général",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "passer par la colonne",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux cases ensemble",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total plus une case",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme des totaux des lignes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne plus colonne",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les totaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une colonne",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sommes des marges égales",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne plus colonne",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lignes égales",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cases plus petites",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,9 +1,9 @@
 /**
- * `factoriser` sort un facteur commun NON polynomial : eˣ, (x+1), sin x…
+ * `factored` sort un facteur commun NON polynomial : eˣ, (x+1), sin x…
  *
  * ## Le manque, mesuré sur `main` à `20103a554` (lycée)
  *
- * | entrée | `factoriser` rendait | attendu |
+ * | entrée | `factored` rendait | attendu |
  * | --- | --- | --- |
  * | `xe^x - e^x` | inchangée | `(x−1)eˣ` |
  * | `x²eˣ − 2xeˣ + 2eˣ` | inchangée | `(x²−2x+2)eˣ` |
@@ -22,13 +22,13 @@ import { describe, it, expect } from 'vitest';
 import { toLatex } from '../../index';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { PedagogicalSimplifyRenderer } from '../renderer';
 
 function factoriser(source: string) {
 	const input = parseLatex(source);
-	const { result, steps } = generatePedagogicalSimplifySteps(input, {
-		intent: 'factoriser',
+	const { result, steps } = rewrite(input, {
+		toward: 'factored',
 		schoolLevel: 'lycee'
 	});
 	return { input, result, steps, latex: toLatex(result) };

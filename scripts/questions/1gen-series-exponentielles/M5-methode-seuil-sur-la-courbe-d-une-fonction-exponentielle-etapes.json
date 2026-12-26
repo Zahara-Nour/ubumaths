@@ -1,0 +1,99 @@
+{
+	"id": "34a48107-64c2-49a5-9880-dd4030852c54",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-060"
+	},
+	"title": "Méthode : seuil sur la courbe d'une fonction exponentielle (étapes)",
+	"description": "Étapes à ranger, croissance (capital) et décroissance (médicament) : tracer la droite y = S, repérer l'intersection avec la courbe, lire son abscisse, conclure",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La courbe de $f(x)=1000\\times1{,}04^x$ donne la valeur d'un capital, en euros, au bout de $x$ années. On cherche sur le graphique à partir de quand il dépasse $1500$ €.\n\nRange les étapes de la démarche dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la droite d'équation $y=1500$.\n- Repérer le point d'intersection de cette droite avec la courbe.\n- Lire l'abscisse de ce point.\n- Conclure : le capital dépasse $1500$ € à partir de cette durée.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le seuil $1500$ est une **ordonnée** : on trace la droite $y=1500$, puis on lit l'**abscisse** du point où la courbe la $\\textcolor{{{color:primary.0}}}{\\text{coupe}}$.",
+					"La fonction est croissante : au-delà de cette abscisse, le capital dépasse $1500$ €."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la réponse est une abscisse."
+		},
+		{
+			"statement": "La courbe de $f(x)=200\\times0{,}8^x$ donne la quantité d'un médicament dans le sang, en mg, au bout de $x$ heures. On cherche sur le graphique quand elle passe sous $50$ mg.\n\nRange les étapes de la démarche dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la droite d'équation $y=50$.\n- Repérer le point d'intersection de cette droite avec la courbe.\n- Lire l'abscisse de ce point.\n- Conclure : la quantité passe sous $50$ mg au bout de cette durée.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le seuil $50$ est une **ordonnée** : on trace la droite $y=50$, puis on lit l'**abscisse** du point où la courbe la $\\textcolor{{{color:primary.0}}}{\\text{coupe}}$.",
+					"La fonction est décroissante : au-delà de cette abscisse, la quantité est sous $50$ mg."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la réponse est une abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

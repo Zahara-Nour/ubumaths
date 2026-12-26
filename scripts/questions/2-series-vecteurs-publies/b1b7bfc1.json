@@ -1,0 +1,200 @@
+{
+	"id": "b1b7bfc1-af33-44c8-93dd-e7f18acf405d",
+	"title": "Démontrer que les hauteurs d'un triangle sont concourantes",
+	"description": "Démonstration par le triangle PQR dont ABC est le triangle des milieux : vecteurs d'un parallélogramme (case choix), AR = −AQ (case), hauteur = médiatrice de [QR] (case choix) ; étapes à ranger",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $ABC$ un triangle. Par $A$, on trace la parallèle à $(BC)$ ; par $B$, la parallèle à $(AC)$ ; par $C$, la parallèle à $(AB)$. Elles forment un triangle $PQR$ tel que $ABCQ$, $ACBR$ et $ABPC$ sont des parallélogrammes. On démontre que les trois hauteurs de $ABC$ sont concourantes.\n\n$ABCQ$ est un parallélogramme. Quelle égalité de vecteurs en déduit-on ?\n\n```choix\n- $\\overrightarrow{AQ}=\\overrightarrow{BC}$\n- $\\overrightarrow{AQ}=\\overrightarrow{CB}$\n- $\\overrightarrow{AB}=\\overrightarrow{CQ}$\n- $\\overrightarrow{AC}=\\overrightarrow{BQ}$\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$ABCQ$ parallélogramme : ses côtés opposés $[AQ]$ et $[BC]$ donnent $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AQ}=\\overrightarrow{BC}}$, et aussi $\\overrightarrow{AB}=\\overrightarrow{QC}$.",
+					"$[AC]$ et $[BQ]$ sont les diagonales : elles ont le même milieu, mais $\\overrightarrow{AC}\\neq\\overrightarrow{BQ}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "$\\overrightarrow{BC}$ et $\\overrightarrow{CB}$ sont de sens contraires : le coefficient est négatif.",
+							"label": "Sens oublié"
+						},
+						{
+							"answer": "2",
+							"message": "$\\overrightarrow{AR}$ et $\\overrightarrow{AQ}$ ont la même longueur, celle de $BC$.",
+							"label": "Deux"
+						}
+					]
+				}
+			],
+			"statement": "Soit $ABC$ un triangle. Par $A$, on trace la parallèle à $(BC)$ ; par $B$, la parallèle à $(AC)$ ; par $C$, la parallèle à $(AB)$. Elles forment un triangle $PQR$ tel que $ABCQ$, $ACBR$ et $ABPC$ sont des parallélogrammes. On démontre que les trois hauteurs de $ABC$ sont concourantes.\n\nOn a $\\overrightarrow{AQ}=\\overrightarrow{BC}$ (parallélogramme $ABCQ$) et $\\overrightarrow{AR}=\\overrightarrow{CB}$ (parallélogramme $ACBR$). Complète.\n\n$\\overrightarrow{AR}=?\\,\\overrightarrow{AQ}$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CB}=-\\overrightarrow{BC}$, donc $\\overrightarrow{AR}=\\textcolor{{{color:primary.0}}}{-1}\\,\\overrightarrow{AQ}$.",
+					"$\\overrightarrow{AR}=-\\overrightarrow{AQ}$ : $A$ est le milieu de $[QR]$. De même, $B$ est le milieu de $[PR]$ et $C$ celui de $[PQ]$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $ABC$ un triangle. Par $A$, on trace la parallèle à $(BC)$ ; par $B$, la parallèle à $(AC)$ ; par $C$, la parallèle à $(AB)$. Elles forment un triangle $PQR$ tel que $ABCQ$, $ACBR$ et $ABPC$ sont des parallélogrammes. On démontre que les trois hauteurs de $ABC$ sont concourantes.\n\n$A$ est le milieu de $[QR]$ et $(QR)$ est parallèle à $(BC)$. Pourquoi la hauteur de $ABC$ issue de $A$ est-elle la médiatrice de $[QR]$ ?\n\n```choix\n- Elle passe par $A$, milieu de $[QR]$, et elle est perpendiculaire à $(BC)$, donc à $(QR)$.\n- Car elle passe par $A$, milieu de $[QR]$.\n- Car elle est perpendiculaire à $(BC)$.\n- Car $ABC$ et $PQR$ sont des triangles.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La médiatrice de $[QR]$ est **la perpendiculaire à $(QR)$ passant par son milieu** : il faut les deux conditions.",
+					"La hauteur issue de $A$ passe par $A$ et est perpendiculaire à $(BC)$, donc à sa parallèle $(QR)$ : c'est **la médiatrice de $[QR]$**."
+				]
+			}
+		},
+		{
+			"statement": "Soit $ABC$ un triangle. Par $A$, on trace la parallèle à $(BC)$ ; par $B$, la parallèle à $(AC)$ ; par $C$, la parallèle à $(AB)$. Elles forment un triangle $PQR$ tel que $ABCQ$, $ACBR$ et $ABPC$ sont des parallélogrammes. On démontre que les trois hauteurs de $ABC$ sont concourantes.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- Avec les parallélogrammes $ABCQ$ et $ACBR$ : $\\overrightarrow{AQ}=\\overrightarrow{BC}$ et $\\overrightarrow{AR}=\\overrightarrow{CB}$.\n- Donc $\\overrightarrow{AR}=-\\overrightarrow{AQ}$ : $A$ est le milieu de $[QR]$ ; de même, $B$ est le milieu de $[PR]$ et $C$ celui de $[PQ]$.\n- La hauteur issue de $A$ est perpendiculaire à $(BC)$, donc à $(QR)$, et passe par $A$ : c'est la médiatrice de $[QR]$ ; de même pour les deux autres hauteurs.\n- Les médiatrices du triangle $PQR$ sont concourantes, donc les hauteurs de $ABC$ aussi.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les hauteurs de $ABC$ sont les médiatrices du grand triangle $PQR$.",
+					"Les médiatrices d'un triangle sont concourantes (centre du cercle circonscrit) : **les trois hauteurs de $ABC$ sont concourantes**."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "AQ = BC",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : AQ = CB",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : AB = CQ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : diagonales",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "−1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "milieu et perpendiculaire",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : milieu seul",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : perpendiculaire seule",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : triangles",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Étapes dans l’ordre",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BC}$ et $\\overrightarrow{CB}$ sont de sens contraires : le coefficient est négatif."
+			}
+		},
+		{
+			"description": "Erreur prévue : 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AR}$ et $\\overrightarrow{AQ}$ ont la même longueur, celle de $BC$."
+			}
+		}
+	]
+}

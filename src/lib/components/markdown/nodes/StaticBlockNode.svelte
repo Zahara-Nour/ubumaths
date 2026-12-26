@@ -29,6 +29,8 @@
 	import StatChart from './StatChart.svelte';
 	import FigureBlock from './FigureBlock.svelte';
 	import QrBlock from './QrBlock.svelte';
+	import Engrenages from './Engrenages.svelte';
+	import Tri from './Tri.svelte';
 	import ScratchBlock from './ScratchBlock.svelte';
 	import Horloge from './Horloge.svelte';
 	import Partage from './Partage.svelte';
@@ -44,6 +46,13 @@
 	import TortueProgramme from './TortueProgramme.svelte';
 	import RobotCode from './RobotCode.svelte';
 	import Labyrinthe from './Labyrinthe.svelte';
+	import Rayer from './Rayer.svelte';
+	import Traverser from './Traverser.svelte';
+	import Yohaku from './Yohaku.svelte';
+	import Tableur from './Tableur.svelte';
+	import Echiquier from './Echiquier.svelte';
+	import Motif from './Motif.svelte';
+	import PythonAEcrire from './PythonAEcrire.svelte';
 	import CalculProgramme from './CalculProgramme.svelte';
 
 	interface Props {
@@ -99,6 +108,10 @@
 	<StatChart {node} />
 {:else if node.type === 'qr'}
 	<QrBlock {node} />
+{:else if node.type === 'engrenages'}
+	<Engrenages {node} />
+{:else if node.type === 'tri'}
+	<Tri {node} />
 {:else if node.type === 'scratch'}
 	<ScratchBlock {node} />
 {:else if node.type === 'horloge'}
@@ -131,4 +144,18 @@
 	<RobotCode {node} />
 {:else if node.type === 'labyrinthe'}
 	<Labyrinthe {node} />
+{:else if node.type === 'rayer'}
+	<Rayer {node} />
+{:else if node.type === 'traverser'}
+	<Traverser {node} />
+{:else if node.type === 'yohaku'}
+	<Yohaku {node} />
+{:else if node.type === 'tableur'}
+	<Tableur {node} />
+{:else if node.type === 'echiquier'}
+	<Echiquier {node} />
+{:else if node.type === 'motif'}
+	<Motif {node} />
+{:else if node.type === 'python-a-ecrire'}
+	<PythonAEcrire {node} />
 {/if}

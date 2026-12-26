@@ -1,0 +1,22 @@
+{
+	"title": "Volume d'un tétraèdre dont un sommet sort du cube",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-355",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Figure : dans la source, D et H sont décalés (ABCD n'y est pas un parallélogramme) ; placés ici pour que la perspective soit exacte.",
+		"La figure de la correction (question 2) est la nôtre."
+	]
+}

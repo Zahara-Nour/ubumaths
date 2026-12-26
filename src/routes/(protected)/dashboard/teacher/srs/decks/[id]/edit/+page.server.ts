@@ -8,6 +8,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { countDeckAssignments } from '#lib/server/srs/deck-assignments.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/srs/decks/[id]/edit/+page.server');
 
@@ -54,6 +55,9 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, safeGet
 			throw error(403, 'Un deck déjà affecté ne se modifie plus');
 		}
 
+		// Attributions déjà faites (L200) : les copies des élèves ne suivront pas la modification
+		const assignmentCounts = await countDeckAssignments(supabase, [deck.id]);
+
 		// Map deck to camelCase
 		const mappedDeck = {
 			id: deck.id,
@@ -62,6 +66,7 @@ export const load: PageServerLoad = async ({ params, locals: { supabase, safeGet
 			ownerId: deck.owner_id,
 			deckType: deck.deck_type,
 			isAssigned: deck.is_assigned,
+			assignmentCount: assignmentCounts.get(deck.id) ?? 0,
 			createdAt: deck.created_at,
 			updatedAt: deck.updated_at
 		};

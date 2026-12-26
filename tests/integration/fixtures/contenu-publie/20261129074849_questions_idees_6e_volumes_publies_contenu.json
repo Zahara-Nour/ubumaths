@@ -1,0 +1,1952 @@
+{
+	"migration": "supabase/migrations/20261129074849_questions_idees_6e_volumes_publies_contenu.sql",
+	"modeles": [
+		{
+			"id": "0464c3f6-3b73-49fb-8af2-576574fcaa87",
+			"title": "Comparer les volumes de deux assemblages de cubes",
+			"fichier": "0464c3f6.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:a+b+c+d+f+g>m+n+p+q+r+s|0|1}}"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{m}} {{n}} {{p}} / {{q}} {{r}} {{s}}\n```\n\nLequel a le plus grand volume ?\n\n```choix\nmelanger: non\n- L'assemblage A\n- L'assemblage B\n- Ils ont le même volume.\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "m",
+								"expression": "1..3"
+							},
+							{
+								"name": "n",
+								"expression": "1..3"
+							},
+							{
+								"name": "p",
+								"expression": "1..3"
+							},
+							{
+								"name": "q",
+								"expression": "1..{{m}}"
+							},
+							{
+								"name": "r",
+								"expression": "1..{{n}}"
+							},
+							{
+								"name": "s",
+								"expression": "1..{{p}}"
+							}
+						],
+						"conditions": ["a+b+c+d+f+g!=m+n+p+q+r+s"],
+						"correction": {
+							"steps": [
+								"**Les cubes sont identiques** : l'assemblage qui a le plus de cubes a le plus grand volume, quelle que soit sa forme.",
+								"A : ${{a}} + {{b}} + {{c}} + {{d}} + {{f}} + {{g}} = {{eval:a+b+c+d+f+g}}$ cubes.",
+								"B : ${{m}} + {{n}} + {{p}} + {{q}} + {{r}} + {{s}} = {{eval:m+n+p+q+r+s}}$ cubes.",
+								"{{if:a+b+c+d+f+g>m+n+p+q+r+s|$\\textcolor{{{color:primary.0}}}{A}$ a le plus grand volume.|$\\textcolor{{{color:primary.0}}}{B}$ a le plus grand volume.}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "2"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{A}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{B}}\n```\n\nLequel a le plus grand volume ?\n\n```choix\nmelanger: non\n- L'assemblage A\n- L'assemblage B\n- Ils ont le même volume.\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..6"
+							},
+							{
+								"name": "j",
+								"expression": "0..1"
+							},
+							{
+								"name": "N",
+								"expression": "{{if:k==1|12|{{if:k==2|11|{{if:k==3|8|{{if:k==4|10|{{if:k==5|9|11}}}}}}}}}}"
+							},
+							{
+								"name": "A",
+								"expression": "{{if:j==0|{{if:k==1|3 3 / 3 3|{{if:k==2|3 3 / 3 2|{{if:k==3|2 2 / 2 2|{{if:k==4|2 3 / 2 3|{{if:k==5|2 3 / 2 2|3 3 / 2 3}}}}}}}}}}|{{if:k==1|1 1 1 1 / 1 1 1 1 / 1 1 1 1|{{if:k==2|1 1 1 1 / 1 1 1 1 / 1 1 1 0|{{if:k==3|1 1 1 1 / 1 1 1 1|{{if:k==4|1 1 1 1 / 1 1 1 1 / 1 1 0 0|{{if:k==5|1 1 1 1 / 1 1 1 1 / 1 0 0 0|1 1 1 1 / 1 1 1 1 / 1 1 1 0}}}}}}}}}}}}"
+							},
+							{
+								"name": "B",
+								"expression": "{{if:j==0|{{if:k==1|1 1 1 1 / 1 1 1 1 / 1 1 1 1|{{if:k==2|1 1 1 1 / 1 1 1 1 / 1 1 1 0|{{if:k==3|1 1 1 1 / 1 1 1 1|{{if:k==4|1 1 1 1 / 1 1 1 1 / 1 1 0 0|{{if:k==5|1 1 1 1 / 1 1 1 1 / 1 0 0 0|1 1 1 1 / 1 1 1 1 / 1 1 1 0}}}}}}}}}}|{{if:k==1|3 3 / 3 3|{{if:k==2|3 3 / 3 2|{{if:k==3|2 2 / 2 2|{{if:k==4|2 3 / 2 3|{{if:k==5|2 3 / 2 2|3 3 / 2 3}}}}}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Les cubes sont identiques** : l'assemblage qui a le plus de cubes a le plus grand volume, quelle que soit sa forme.",
+								"A et B ont chacun ${{N}}$ cubes : ils ont $\\textcolor{{{color:primary.0}}}{\\text{le même volume}}$, même si l'un est plus haut que l'autre."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(m+n+p+q+r+s)-(a+b+c+d+f+g)}}"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{m}} {{n}} {{p}} / {{q}} {{r}} {{s}}\n```\n\nCombien de cubes faut-il ajouter à l'assemblage A pour qu'il ait le même volume que l'assemblage B ?\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "m",
+								"expression": "1..3"
+							},
+							{
+								"name": "n",
+								"expression": "1..3"
+							},
+							{
+								"name": "p",
+								"expression": "1..3"
+							},
+							{
+								"name": "q",
+								"expression": "1..{{m}}"
+							},
+							{
+								"name": "r",
+								"expression": "1..{{n}}"
+							},
+							{
+								"name": "s",
+								"expression": "1..{{p}}"
+							}
+						],
+						"conditions": ["m+n+p+q+r+s>a+b+c+d+f+g"],
+						"correction": {
+							"steps": [
+								"A : ${{a}} + {{b}} + {{c}} + {{d}} + {{f}} + {{g}} = {{eval:a+b+c+d+f+g}}$ cubes.",
+								"B : ${{m}} + {{n}} + {{p}} + {{q}} + {{r}} + {{s}} = {{eval:m+n+p+q+r+s}}$ cubes.",
+								"${{eval:m+n+p+q+r+s}} - {{eval:a+b+c+d+f+g}} = \\textcolor{{{color:primary.0}}}{{{eval:(m+n+p+q+r+s)-(a+b+c+d+f+g)}}}$ {{if:(m+n+p+q+r+s)-(a+b+c+d+f+g)==1|cube|cubes}} à ajouter."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "A (11) plus grand que B (9)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "Erreur : B",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "Erreur : même volume",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"A": "3 3 / 3 3",
+							"B": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"N": "12",
+							"j": "0",
+							"k": "1"
+						},
+						"description": "Même volume, haut d'abord",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"A": "3 3 / 3 3",
+							"B": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"N": "12",
+							"j": "0",
+							"k": "1"
+						},
+						"description": "Erreur : le plus haut (A)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"A": "1 1 1 1 / 1 1 1 1 / 1 1 1 0",
+							"B": "3 3 / 3 2",
+							"N": "11",
+							"j": "1",
+							"k": "2"
+						},
+						"description": "Même volume, étalé d'abord",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"A": "1 1 1 1 / 1 1 1 1 / 1 1 1 0",
+							"B": "3 3 / 3 2",
+							"N": "11",
+							"j": "1",
+							"k": "2"
+						},
+						"description": "Erreur : le plus étalé (A)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "3",
+							"n": "2",
+							"p": "2",
+							"q": "1",
+							"r": "2",
+							"s": "1"
+						},
+						"description": "À ajouter : 11 - 9 = 2",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "3",
+							"n": "2",
+							"p": "2",
+							"q": "1",
+							"r": "2",
+							"s": "1"
+						},
+						"description": "Erreur : 11 (le volume de B)",
+						"variationIndex": 2
+					}
+				],
+				"description": "Comparer les volumes de deux assemblages de cubes identiques en comptant les cubes : des nombres différents, le même volume sous deux formes (l'un haut, l'autre étalé), le nombre de cubes à ajouter"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:a+b+c+d+f+g>m+n+p+q+r+s|0|1}}"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{m}} {{n}} {{p}} / {{q}} {{r}} {{s}}\n```\n\nLequel a le plus grand volume ?\n\n```choix\nmelanger: non\n- L'assemblage A\n- L'assemblage B\n- Ils ont le même volume.\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "m",
+								"expression": "1..3"
+							},
+							{
+								"name": "n",
+								"expression": "1..3"
+							},
+							{
+								"name": "p",
+								"expression": "1..3"
+							},
+							{
+								"name": "q",
+								"expression": "1..{{m}}"
+							},
+							{
+								"name": "r",
+								"expression": "1..{{n}}"
+							},
+							{
+								"name": "s",
+								"expression": "1..{{p}}"
+							}
+						],
+						"conditions": ["a+b+c+d+f+g!=m+n+p+q+r+s"],
+						"correction": {
+							"steps": [
+								"**Les cubes sont identiques** : l'assemblage qui a le plus de cubes a le plus grand volume, quelle que soit sa forme.",
+								"A : ${{a}} + {{b}} + {{c}} + {{d}} + {{f}} + {{g}} = {{eval:a+b+c+d+f+g}}$ cubes.",
+								"B : ${{m}} + {{n}} + {{p}} + {{q}} + {{r}} + {{s}} = {{eval:m+n+p+q+r+s}}$ cubes.",
+								"{{if:a+b+c+d+f+g>m+n+p+q+r+s|$\\textcolor{{{color:primary.0}}}{A}$ a le plus grand volume.|$\\textcolor{{{color:primary.0}}}{B}$ a le plus grand volume.}}"
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "2"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{A}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{B}}\n```\n\nLequel a le plus grand volume ?\n\n```choix\nmelanger: non\n- L'assemblage A\n- L'assemblage B\n- Ils ont le même volume.\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "1..6"
+							},
+							{
+								"name": "j",
+								"expression": "0..1"
+							},
+							{
+								"name": "N",
+								"expression": "{{if:k==1|12|{{if:k==2|11|{{if:k==3|8|{{if:k==4|10|{{if:k==5|9|11}}}}}}}}}}"
+							},
+							{
+								"name": "A",
+								"expression": "{{if:j==0|{{if:k==1|3 3 / 3 3|{{if:k==2|3 3 / 3 2|{{if:k==3|2 2 / 2 2|{{if:k==4|2 3 / 2 3|{{if:k==5|2 3 / 2 2|3 3 / 2 3}}}}}}}}}}|{{if:k==1|1 1 1 1 / 1 1 1 1 / 1 1 1 1|{{if:k==2|1 1 1 1 / 1 1 1 1 / 1 1 1 0|{{if:k==3|1 1 1 1 / 1 1 1 1|{{if:k==4|1 1 1 1 / 1 1 1 1 / 1 1 0 0|{{if:k==5|1 1 1 1 / 1 1 1 1 / 1 0 0 0|1 1 1 1 / 1 1 1 1 / 1 1 1 0}}}}}}}}}}}}"
+							},
+							{
+								"name": "B",
+								"expression": "{{if:j==0|{{if:k==1|1 1 1 1 / 1 1 1 1 / 1 1 1 1|{{if:k==2|1 1 1 1 / 1 1 1 1 / 1 1 1 0|{{if:k==3|1 1 1 1 / 1 1 1 1|{{if:k==4|1 1 1 1 / 1 1 1 1 / 1 1 0 0|{{if:k==5|1 1 1 1 / 1 1 1 1 / 1 0 0 0|1 1 1 1 / 1 1 1 1 / 1 1 1 0}}}}}}}}}}|{{if:k==1|3 3 / 3 3|{{if:k==2|3 3 / 3 2|{{if:k==3|2 2 / 2 2|{{if:k==4|2 3 / 2 3|{{if:k==5|2 3 / 2 2|3 3 / 2 3}}}}}}}}}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Les cubes sont identiques** : l'assemblage qui a le plus de cubes a le plus grand volume, quelle que soit sa forme.",
+								"A et B ont chacun ${{N}}$ cubes : ils ont $\\textcolor{{{color:primary.0}}}{\\text{le même volume}}$, même si l'un est plus haut que l'autre."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:(m+n+p+q+r+s)-(a+b+c+d+f+g)}}"
+							}
+						],
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{m}} {{n}} {{p}} / {{q}} {{r}} {{s}}\n```\n\nCombien de cubes faut-il ajouter à l'assemblage A pour qu'il ait le même volume que l'assemblage B ?\n\n$$?$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "m",
+								"expression": "1..3"
+							},
+							{
+								"name": "n",
+								"expression": "1..3"
+							},
+							{
+								"name": "p",
+								"expression": "1..3"
+							},
+							{
+								"name": "q",
+								"expression": "1..{{m}}"
+							},
+							{
+								"name": "r",
+								"expression": "1..{{n}}"
+							},
+							{
+								"name": "s",
+								"expression": "1..{{p}}"
+							}
+						],
+						"conditions": ["m+n+p+q+r+s>a+b+c+d+f+g"],
+						"correction": {
+							"steps": [
+								"A : ${{a}} + {{b}} + {{c}} + {{d}} + {{f}} + {{g}} = {{eval:a+b+c+d+f+g}}$ cubes.",
+								"B : ${{m}} + {{n}} + {{p}} + {{q}} + {{r}} + {{s}} = {{eval:m+n+p+q+r+s}}$ cubes.",
+								"${{eval:m+n+p+q+r+s}} - {{eval:a+b+c+d+f+g}} = \\textcolor{{{color:primary.0}}}{{{eval:(m+n+p+q+r+s)-(a+b+c+d+f+g)}}}$ {{if:(m+n+p+q+r+s)-(a+b+c+d+f+g)==1|cube|cubes}} à ajouter."
+							]
+						}
+					},
+					{
+						"statement": "Les cubes sont tous identiques.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B** (un pavé droit)\n\n```cubes\nhauteurs: {{H}}\n```\n\nLequel a le plus **petit** volume ?\n\n```choix\nmelanger: non\n- L'assemblage A\n- L'assemblage B\n- Ils ont le même volume.\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							},
+							{
+								"name": "l",
+								"expression": "2..4"
+							},
+							{
+								"name": "h",
+								"expression": "1..3"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:l==2|{{h}} {{h}} / {{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}} / {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} / {{h}} {{h}} {{h}} {{h}}}}}}"
+							}
+						],
+						"conditions": ["a+b+c+d+f+g-2*l*h<=2", "2*l*h-(a+b+c+d+f+g)<=2"],
+						"blanks": [
+							{
+								"expectedAnswer": "{{if:a+b+c+d+f+g<2*l*h|0|{{if:a+b+c+d+f+g>2*l*h|1|2}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Les cubes sont identiques** : celui qui a le moins de cubes a le plus petit volume, quelle que soit sa forme.",
+								"A, pile par pile : ${{a}} + {{b}} + {{c}} + {{d}} + {{f}} + {{g}} = {{eval:a+b+c+d+f+g}}$ cubes.",
+								"B, étage par étage : un étage a $2$ rangées de ${{l}}$ cubes, soit ${{eval:2*l}}$ cubes ; {{if:h==1|un seul étage : ${{eval:2*l}}$ cubes.|${{h}}$ étages : ${{eval:2*l}} \\times {{h}} = {{eval:2*l*h}}$ cubes.}}",
+								"{{if:a+b+c+d+f+g<2*l*h|$\\textcolor{{{color:primary.0}}}{\\text{A}}$ a le plus petit volume.|{{if:a+b+c+d+f+g>2*l*h|$\\textcolor{{{color:primary.0}}}{\\text{B}}$ a le plus petit volume.|$\\textcolor{{{color:primary.0}}}{\\text{Ils ont le même volume}}$, même si leurs formes sont différentes.}}}}"
+							]
+						},
+						"hint": "Compte les cubes de chaque assemblage : A pile par pile, B étage par étage."
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "A (11) plus grand que B (9)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["1"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "Erreur : B",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1",
+							"m": "2",
+							"n": "2",
+							"p": "1",
+							"q": "2",
+							"r": "1",
+							"s": "1"
+						},
+						"description": "Erreur : même volume",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"A": "3 3 / 3 3",
+							"B": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"N": "12",
+							"j": "0",
+							"k": "1"
+						},
+						"description": "Même volume, haut d'abord",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"A": "3 3 / 3 3",
+							"B": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"N": "12",
+							"j": "0",
+							"k": "1"
+						},
+						"description": "Erreur : le plus haut (A)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"A": "1 1 1 1 / 1 1 1 1 / 1 1 1 0",
+							"B": "3 3 / 3 2",
+							"N": "11",
+							"j": "1",
+							"k": "2"
+						},
+						"description": "Même volume, étalé d'abord",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"A": "1 1 1 1 / 1 1 1 1 / 1 1 1 0",
+							"B": "3 3 / 3 2",
+							"N": "11",
+							"j": "1",
+							"k": "2"
+						},
+						"description": "Erreur : le plus étalé (A)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "2",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "3",
+							"n": "2",
+							"p": "2",
+							"q": "1",
+							"r": "2",
+							"s": "1"
+						},
+						"description": "À ajouter : 11 - 9 = 2",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "2",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"m": "3",
+							"n": "2",
+							"p": "2",
+							"q": "1",
+							"r": "2",
+							"s": "1"
+						},
+						"description": "Erreur : 11 (le volume de B)",
+						"variationIndex": 2
+					},
+					{
+						"description": "A (10) plus petit que le pavé 3 × 2 × 2 (12)",
+						"variationIndex": 3,
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"l": "3",
+							"h": "2",
+							"H": "2 2 2 / 2 2 2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Erreur : B, plus gros à l'œil",
+						"variationIndex": 3,
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"l": "3",
+							"h": "2",
+							"H": "2 2 2 / 2 2 2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Le pavé 2 × 2 × 3 (12) plus petit que A (13)",
+						"variationIndex": 3,
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"l": "2",
+							"h": "3",
+							"H": "3 3 / 3 3"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["1"]
+					},
+					{
+						"description": "Erreur : A, plus bas",
+						"variationIndex": 3,
+						"variables": {
+							"a": "3",
+							"b": "3",
+							"c": "2",
+							"d": "2",
+							"f": "2",
+							"g": "1",
+							"l": "2",
+							"h": "3",
+							"H": "3 3 / 3 3"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					},
+					{
+						"description": "Même volume : A 8, pavé 4 × 2 × 1",
+						"variationIndex": 3,
+						"variables": {
+							"a": "2",
+							"b": "1",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"l": "4",
+							"h": "1",
+							"H": "1 1 1 1 / 1 1 1 1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["2"]
+					},
+					{
+						"description": "Erreur : même volume, B plus large",
+						"variationIndex": 3,
+						"variables": {
+							"a": "2",
+							"b": "1",
+							"c": "1",
+							"d": "2",
+							"f": "1",
+							"g": "1",
+							"l": "4",
+							"h": "1",
+							"H": "1 1 1 1 / 1 1 1 1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["0"]
+					}
+				],
+				"description": "Comparer les volumes de deux assemblages de cubes identiques en comptant les cubes : des nombres différents, le même volume sous deux formes (l'un haut, l'autre étalé), le nombre de cubes à ajouter"
+			},
+			"changements": {
+				"ajoutees": [4],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "5db370fc-6573-4398-aaee-7014947e25b9",
+			"title": "Connaître le centimètre cube",
+			"fichier": "5db370fc.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Quel est le volume d'un cube de $1~\\unit{cm}$ d'arête ?\n\n```choix\n- $1~\\unit{cm^3}$\n- $1~\\unit{cm}$\n- $1~\\unit{cm^2}$\n- $1~\\unit{dm^3}$\n```",
+						"variables": [],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Son volume est $\\textcolor{{{color:primary.0}}}{1~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{n}}"
+							}
+						],
+						"statement": "Un {{if:c==0|pavé|{{if:c==1|bloc|mur}}}} est formé de ${{n}}$ cubes de $1~\\unit{cm}$ d'arête, sans trou.\n\nQuel est son volume ?\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "c",
+								"expression": "0..2"
+							},
+							{
+								"name": "n",
+								"expression": "8..60"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Chaque cube a un volume de $1~\\unit{cm^3}$ : ${{n}}$ cubes font $\\textcolor{{{color:primary.0}}}{{{n}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Quelle unité choisir pour exprimer le volume {{if:c==0|d'une boîte à chaussures|{{if:c==1|d'un dé à jouer|d'une brique de lait}}}} ?\n\n```choix\n- $\\unit{cm^3}$\n- $\\unit{cm}$\n- $\\unit{cm^2}$\n```",
+						"variables": [
+							{
+								"name": "c",
+								"expression": "0..2"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Un volume s'exprime en $\\textcolor{{{color:primary.0}}}{\\unit{cm^3}}$ ; $\\unit{cm}$ mesure une longueur, $\\unit{cm^2}$ une aire."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Cube de 1 cm : 1 cm³",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Erreur : 1 cm²",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["24"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0",
+							"n": "24"
+						},
+						"description": "24 cubes : 24 cm³",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0",
+							"n": "24"
+						},
+						"description": "Erreur : 6 (arête comptée)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Volume d'une boîte : cm³",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Erreur : cm²",
+						"variationIndex": 2
+					}
+				],
+				"description": "Savoir qu'un cube de 1 cm d'arête a un volume de 1 cm³, compter les cubes d'un pavé pour trouver son volume, distinguer cm, cm² et cm³"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Quel est le volume d'un cube de $1~\\unit{cm}$ d'arête ?\n\n```choix\n- $1~\\unit{cm^3}$\n- $1~\\unit{cm}$\n- $1~\\unit{cm^2}$\n- $1~\\unit{dm^3}$\n```",
+						"variables": [],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Son volume est $\\textcolor{{{color:primary.0}}}{1~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{n}}"
+							}
+						],
+						"statement": "Un {{if:c==0|pavé|{{if:c==1|bloc|mur}}}} est formé de ${{n}}$ cubes de $1~\\unit{cm}$ d'arête, sans trou.\n\nQuel est son volume ?\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "c",
+								"expression": "0..2"
+							},
+							{
+								"name": "n",
+								"expression": "8..60"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Chaque cube a un volume de $1~\\unit{cm^3}$ : ${{n}}$ cubes font $\\textcolor{{{color:primary.0}}}{{{n}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "0"
+							}
+						],
+						"statement": "Quelle unité choisir pour exprimer le volume {{if:c==0|d'une boîte à chaussures|{{if:c==1|d'un dé à jouer|d'une brique de lait}}}} ?\n\n```choix\n- $\\unit{cm^3}$\n- $\\unit{cm}$\n- $\\unit{cm^2}$\n```",
+						"variables": [
+							{
+								"name": "c",
+								"expression": "0..2"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"Un volume s'exprime en $\\textcolor{{{color:primary.0}}}{\\unit{cm^3}}$ ; $\\unit{cm}$ mesure une longueur, $\\unit{cm^2}$ une aire."
+							]
+						}
+					},
+					{
+						"statement": "Complète la définition avec les étiquettes.\n\n```trous\n{{if:k==0|$1~\\unit{cm^3}$ est [le volume] d'un [cube] de [$1~\\unit{cm}$] d'arête.|Le volume d'un [cube] de $1~\\unit{cm}$ d'arête est [$1~\\unit{cm^3}$].}}\n{{if:k==0|intrus: l'aire ; le périmètre ; carré ; pavé ; $1~\\unit{mm}$|intrus: carré ; pavé ; $1~\\unit{cm}$ ; $1~\\unit{cm^2}$}}\n```",
+						"variables": [
+							{
+								"name": "k",
+								"expression": "0..1"
+							}
+						],
+						"blanks": [],
+						"correction": {
+							"steps": [
+								"**Centimètre cube.** Un cube de $1~\\unit{cm}$ d'arête a un volume de $1~\\unit{cm^3}$ (un centimètre cube). Un volume se mesure en unités « cube » : $\\unit{cm^3}$.",
+								"{{if:k==0|$1~\\unit{cm^3}$ est $\\textcolor{{{color:primary.0}}}{\\text{le volume}}$ d'un $\\textcolor{{{color:primary.0}}}{\\text{cube}}$ de $\\textcolor{{{color:primary.0}}}{1~\\unit{cm}}$ d'arête : pas une aire (c'est le $\\unit{cm^2}$, pour un carré), pas une longueur.|Le volume d'un $\\textcolor{{{color:primary.0}}}{\\text{cube}}$ de $1~\\unit{cm}$ d'arête est $\\textcolor{{{color:primary.0}}}{1~\\unit{cm^3}}$ : le $\\unit{cm^2}$ mesure l'aire d'un carré, le $\\unit{cm}$ une longueur.}}"
+							]
+						},
+						"hint": "Un volume se mesure avec des unités « cube », et on remplit l'espace avec des cubes, pas avec des carrés."
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Cube de 1 cm : 1 cm³",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Erreur : 1 cm²",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["24"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0",
+							"n": "24"
+						},
+						"description": "24 cubes : 24 cm³",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0",
+							"n": "24"
+						},
+						"description": "Erreur : 6 (arête comptée)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["0"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Volume d'une boîte : cm³",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["2"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"c": "0"
+						},
+						"description": "Erreur : cm²",
+						"variationIndex": 2
+					},
+					{
+						"description": "Définition : le volume, cube, 1 cm",
+						"variationIndex": 3,
+						"variables": {
+							"k": "0"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["7", "6", "4"]
+					},
+					{
+						"description": "Erreur : l'aire",
+						"variationIndex": 3,
+						"variables": {
+							"k": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1", "6", "4"]
+					},
+					{
+						"description": "Erreur : un carré",
+						"variationIndex": 3,
+						"variables": {
+							"k": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["7", "0", "4"]
+					},
+					{
+						"description": "Erreur : 1 mm",
+						"variationIndex": 3,
+						"variables": {
+							"k": "0"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["7", "6", "5"]
+					},
+					{
+						"description": "Le volume d'un cube : 1 cm³",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["5", "4"]
+					},
+					{
+						"description": "Erreur : un carré",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["1", "4"]
+					},
+					{
+						"description": "Erreur : une longueur ou une aire",
+						"variationIndex": 3,
+						"variables": {
+							"k": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["5", "3"]
+					}
+				],
+				"description": "Savoir qu'un cube de 1 cm d'arête a un volume de 1 cm³, compter les cubes d'un pavé pour trouver son volume, distinguer cm, cm² et cm³"
+			},
+			"changements": {
+				"ajoutees": [4],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "650dcfc6-19f5-40a5-a9a1-13d3e657d60f",
+			"title": "Volume d'un assemblage de cubes",
+			"fichier": "650dcfc6.json",
+			"avant": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+f+g}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"Rangée du fond : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$. Rangée de devant : ${{d}} + {{f}} + {{g}} = {{eval:d+f+g}}$.",
+								"En tout ${{eval:a+b+c}} + {{eval:d+f+g}} = {{eval:a+b+c+d+f+g}}$ cubes. Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$.",
+								"Le volume de l'assemblage est $\\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+f+g}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:l*p*h}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "l",
+								"expression": "2..4"
+							},
+							{
+								"name": "p",
+								"expression": "2..3"
+							},
+							{
+								"name": "h",
+								"expression": "1..3"
+							},
+							{
+								"name": "R",
+								"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:p==2|{{R}} / {{R}}|{{R}} / {{R}} / {{R}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Étage par étage.** Un étage a ${{p}}$ rangées de ${{l}}$ cubes : ${{l}} \\times {{p}} = {{eval:l*p}}$ cubes.",
+								"{{if:h==1|Il n'y a qu'un étage : ${{eval:l*p}}$ cubes.|Il y a ${{h}}$ étages : ${{eval:l*p}} \\times {{h}} = {{eval:l*p*h}}$ cubes.}}",
+								"Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$. Le volume est $\\textcolor{{{color:primary.0}}}{{{eval:l*p*h}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:l*p*h-M}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "l",
+								"expression": "3..4"
+							},
+							{
+								"name": "p",
+								"expression": "2..3"
+							},
+							{
+								"name": "h",
+								"expression": "2..3"
+							},
+							{
+								"name": "t",
+								"expression": "0..1"
+							},
+							{
+								"name": "R",
+								"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+							},
+							{
+								"name": "D",
+								"expression": "{{if:t==0|{{if:l==2|{{eval:h-1}} {{eval:h-1}}|{{if:l==3|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}}|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}} {{eval:h-1}}}}}}|{{if:l==3|{{h}} {{h}} 0|{{h}} {{h}} {{h}} 0}}}}"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:p==2|{{R}} / {{D}}|{{R}} / {{R}} / {{D}}}}"
+							},
+							{
+								"name": "M",
+								"expression": "{{if:t==0|{{l}}|{{h}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Le pavé complet.** Il aurait ${{l}} \\times {{p}} \\times {{h}} = {{eval:l*p*h}}$ cubes.",
+								"{{if:t==0|Il manque, devant en haut, une rangée de ${{l}}$ cubes|Il manque la pile de devant à droite, de ${{h}}$ cubes}} : ${{eval:l*p*h}} - {{M}} = {{eval:l*p*h-M}}$ cubes.",
+								"Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$. Le volume est $\\textcolor{{{color:primary.0}}}{{{eval:l*p*h-M}}~\\unit{cm^3}}$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Deux rangées : 11 cm³",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 6 (les piles seulement)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["12"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Pavé 3 × 2 × 2 : 12 cm³",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["7"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Erreur : 7 (3 + 2 + 2)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Erreur : 6 (un étage)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["12"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"R": "1 1 1 1",
+							"h": "1",
+							"l": "4",
+							"p": "3"
+						},
+						"description": "Pavé 4 × 3 × 1 : 12",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["20"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "2 2 2 2",
+							"H": "3 3 3 3 / 2 2 2 2",
+							"M": "4",
+							"R": "3 3 3 3",
+							"h": "3",
+							"l": "4",
+							"p": "2",
+							"t": "0"
+						},
+						"description": "Marche : 4 × 2 × 3 - 4 = 20",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["24"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "2 2 2 2",
+							"H": "3 3 3 3 / 2 2 2 2",
+							"M": "4",
+							"R": "3 3 3 3",
+							"h": "3",
+							"l": "4",
+							"p": "2",
+							"t": "0"
+						},
+						"description": "Erreur : 24 (le pavé complet)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["16"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "2 2 0",
+							"H": "2 2 2 / 2 2 2 / 2 2 0",
+							"M": "2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "3",
+							"t": "1"
+						},
+						"description": "Coin : 3 × 3 × 2 - 2 = 16",
+						"variationIndex": 2
+					}
+				],
+				"description": "Volume en cm³ d'un assemblage de cubes d'arête 1 cm : compter les cubes, un pavé plein compté étage par étage, un pavé auquel il manque une marche ou un coin"
+			},
+			"apres": {
+				"variations": [
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:a+b+c+d+f+g}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..3"
+							},
+							{
+								"name": "b",
+								"expression": "1..3"
+							},
+							{
+								"name": "c",
+								"expression": "1..3"
+							},
+							{
+								"name": "d",
+								"expression": "1..{{a}}"
+							},
+							{
+								"name": "f",
+								"expression": "1..{{b}}"
+							},
+							{
+								"name": "g",
+								"expression": "1..{{c}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**On compte pile par pile.** Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a tous les cubes de la pile, même ceux qu'on ne voit pas.",
+								"Rangée du fond : ${{a}} + {{b}} + {{c}} = {{eval:a+b+c}}$. Rangée de devant : ${{d}} + {{f}} + {{g}} = {{eval:d+f+g}}$.",
+								"En tout ${{eval:a+b+c}} + {{eval:d+f+g}} = {{eval:a+b+c+d+f+g}}$ cubes. Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$.",
+								"Le volume de l'assemblage est $\\textcolor{{{color:primary.0}}}{{{eval:a+b+c+d+f+g}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:l*p*h}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "l",
+								"expression": "2..4"
+							},
+							{
+								"name": "p",
+								"expression": "2..3"
+							},
+							{
+								"name": "h",
+								"expression": "1..3"
+							},
+							{
+								"name": "R",
+								"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:p==2|{{R}} / {{R}}|{{R}} / {{R}} / {{R}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Étage par étage.** Un étage a ${{p}}$ rangées de ${{l}}$ cubes : ${{l}} \\times {{p}} = {{eval:l*p}}$ cubes.",
+								"{{if:h==1|Il n'y a qu'un étage : ${{eval:l*p}}$ cubes.|Il y a ${{h}}$ étages : ${{eval:l*p}} \\times {{h}} = {{eval:l*p*h}}$ cubes.}}",
+								"Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$. Le volume est $\\textcolor{{{color:primary.0}}}{{{eval:l*p*h}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:l*p*h-M}}"
+							}
+						],
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Quel est le volume de cet assemblage ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "l",
+								"expression": "3..4"
+							},
+							{
+								"name": "p",
+								"expression": "2..3"
+							},
+							{
+								"name": "h",
+								"expression": "2..3"
+							},
+							{
+								"name": "t",
+								"expression": "0..1"
+							},
+							{
+								"name": "R",
+								"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+							},
+							{
+								"name": "D",
+								"expression": "{{if:t==0|{{if:l==2|{{eval:h-1}} {{eval:h-1}}|{{if:l==3|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}}|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}} {{eval:h-1}}}}}}|{{if:l==3|{{h}} {{h}} 0|{{h}} {{h}} {{h}} 0}}}}"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:p==2|{{R}} / {{D}}|{{R}} / {{R}} / {{D}}}}"
+							},
+							{
+								"name": "M",
+								"expression": "{{if:t==0|{{l}}|{{h}}}}"
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Le pavé complet.** Il aurait ${{l}} \\times {{p}} \\times {{h}} = {{eval:l*p*h}}$ cubes.",
+								"{{if:t==0|Il manque, devant en haut, une rangée de ${{l}}$ cubes|Il manque la pile de devant à droite, de ${{h}}$ cubes}} : ${{eval:l*p*h}} - {{M}} = {{eval:l*p*h-M}}$ cubes.",
+								"Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$. Le volume est $\\textcolor{{{color:primary.0}}}{{{eval:l*p*h-M}}~\\unit{cm^3}}$."
+							]
+						}
+					},
+					{
+						"statement": "Chaque cube a une arête de $1~\\unit{cm}$. Ce pavé droit est plein. Quel est son volume ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n$$?~\\text{cm}^3$$",
+						"variables": [
+							{
+								"name": "l",
+								"expression": "4..6"
+							},
+							{
+								"name": "p",
+								"expression": "3..5"
+							},
+							{
+								"name": "h",
+								"expression": "3..5"
+							},
+							{
+								"name": "H",
+								"expression": "{{if:p==3|{{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}}|{{if:p==4|{{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}}|{{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}} / {{if:l==4|{{h}} {{h}} {{h}} {{h}}|{{if:l==5|{{h}} {{h}} {{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}} {{h}} {{h}}}}}}}}}}"
+							}
+						],
+						"blanks": [
+							{
+								"expectedAnswer": "{{eval:l*p*h}}",
+								"expectedErrors": [
+									{
+										"answer": "{{eval:l*p*h-(l-1)*(p-1)*(h-1)}}",
+										"message": "Tu as compté seulement les cubes que tu vois : il y en a aussi, cachés, derrière et dessous.",
+										"label": "Cubes visibles seulement"
+									},
+									{
+										"answer": "{{eval:l+p+h}}",
+										"message": "Tu as additionné les trois dimensions : il faut compter les cubes d'un étage, puis multiplier par le nombre d'étages.",
+										"label": "Somme des trois dimensions"
+									},
+									{
+										"answer": "{{eval:l*p}}",
+										"message": "Tu as compté un seul étage : il y en a ${{h}}$ empilés.",
+										"label": "Un seul étage"
+									}
+								]
+							}
+						],
+						"correction": {
+							"steps": [
+								"**Étage par étage.** Beaucoup de cubes sont cachés : on ne les compte pas un par un.",
+								"Un étage a ${{p}}$ rangées de ${{l}}$ cubes : ${{l}} \\times {{p}} = {{eval:l*p}}$ cubes.",
+								"Il y a ${{h}}$ étages : ${{eval:l*p}} \\times {{h}} = {{eval:l*p*h}}$ cubes.",
+								"Un cube d'arête $1~\\unit{cm}$ a un volume de $1~\\unit{cm^3}$. Le volume est $\\textcolor{{{color:primary.0}}}{{{eval:l*p*h}}~\\unit{cm^3}}$."
+							]
+						},
+						"hint": "Compte les cubes d'un étage (le nombre de rangées et de cubes par rangée), puis le nombre d'étages."
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["11"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Deux rangées : 11 cm³",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"c": "2",
+							"d": "1",
+							"f": "2",
+							"g": "1"
+						},
+						"description": "Erreur : 6 (les piles seulement)",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["12"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Pavé 3 × 2 × 2 : 12 cm³",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["7"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Erreur : 7 (3 + 2 + 2)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["6"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"H": "2 2 2 / 2 2 2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "2"
+						},
+						"description": "Erreur : 6 (un étage)",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["12"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"H": "1 1 1 1 / 1 1 1 1 / 1 1 1 1",
+							"R": "1 1 1 1",
+							"h": "1",
+							"l": "4",
+							"p": "3"
+						},
+						"description": "Pavé 4 × 3 × 1 : 12",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["20"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "2 2 2 2",
+							"H": "3 3 3 3 / 2 2 2 2",
+							"M": "4",
+							"R": "3 3 3 3",
+							"h": "3",
+							"l": "4",
+							"p": "2",
+							"t": "0"
+						},
+						"description": "Marche : 4 × 2 × 3 - 4 = 20",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["24"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"D": "2 2 2 2",
+							"H": "3 3 3 3 / 2 2 2 2",
+							"M": "4",
+							"R": "3 3 3 3",
+							"h": "3",
+							"l": "4",
+							"p": "2",
+							"t": "0"
+						},
+						"description": "Erreur : 24 (le pavé complet)",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["16"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"D": "2 2 0",
+							"H": "2 2 2 / 2 2 2 / 2 2 0",
+							"M": "2",
+							"R": "2 2 2",
+							"h": "2",
+							"l": "3",
+							"p": "3",
+							"t": "1"
+						},
+						"description": "Coin : 3 × 3 × 2 - 2 = 16",
+						"variationIndex": 2
+					},
+					{
+						"description": "Pavé 5 × 4 × 3 : 60 cm³",
+						"variationIndex": 3,
+						"variables": {
+							"l": "5",
+							"p": "4",
+							"h": "3",
+							"H": "3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["60"]
+					},
+					{
+						"description": "Erreur : cubes visibles (60 − 24 = 36)",
+						"variationIndex": 3,
+						"variables": {
+							"l": "5",
+							"p": "4",
+							"h": "3",
+							"H": "3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3"
+						},
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté seulement les cubes que tu vois : il y en a aussi, cachés, derrière et dessous."
+						},
+						"answers": ["36"]
+					},
+					{
+						"description": "Erreur : 5 + 4 + 3 = 12",
+						"variationIndex": 3,
+						"variables": {
+							"l": "5",
+							"p": "4",
+							"h": "3",
+							"H": "3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3"
+						},
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as additionné les trois dimensions : il faut compter les cubes d'un étage, puis multiplier par le nombre d'étages."
+						},
+						"answers": ["12"]
+					},
+					{
+						"description": "Erreur : un étage, 20",
+						"variationIndex": 3,
+						"variables": {
+							"l": "5",
+							"p": "4",
+							"h": "3",
+							"H": "3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3 / 3 3 3 3 3"
+						},
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as compté un seul étage : il y en a $3$ empilés."
+						},
+						"answers": ["20"]
+					},
+					{
+						"description": "Le plus grand : 6 × 5 × 5 = 150",
+						"variationIndex": 3,
+						"variables": {
+							"l": "6",
+							"p": "5",
+							"h": "5",
+							"H": "5 5 5 5 5 5 / 5 5 5 5 5 5 / 5 5 5 5 5 5 / 5 5 5 5 5 5 / 5 5 5 5 5 5"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["150"]
+					}
+				],
+				"description": "Volume en cm³ d'un assemblage de cubes d'arête 1 cm : compter les cubes, un pavé plein compté étage par étage, un pavé auquel il manque une marche ou un coin"
+			},
+			"changements": {
+				"ajoutees": [4],
+				"corrigees": [],
+				"specs": true,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}

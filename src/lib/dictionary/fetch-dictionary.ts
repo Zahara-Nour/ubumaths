@@ -2,7 +2,7 @@
  * Chargement du dictionnaire dans le navigateur (ADR 0022)
  * ========================================================
  *
- * `/api/dictionnaire` est gardé en cache jusqu'à 5 minutes. L'admin qui vient
+ * `/api/dictionnaire` est gardé en cache jusqu'à 5 minutes. Le prof qui vient
  * d'enregistrer une entrée note l'heure (`markDictionaryEdited`) : pendant
  * 5 minutes, ses lectures demandent une version fraîche, sous une adresse qui
  * change à chaque modification (le CDN a pu garder une réponse publique pour
@@ -19,14 +19,14 @@ import type { MathTerm } from './model';
 
 const EDITED_KEY = 'chiphre:dictionnaire-modifie';
 
-/** Au-delà, tout le monde (l'admin compris) lit la version publique, à jour. */
+/** Au-delà, tout le monde (le prof compris) lit la version publique, à jour. */
 const FRESH_WINDOW_MS = 5 * 60 * 1000;
 
 // ---------------------------------------------------------------------------
 // Functions
 // ---------------------------------------------------------------------------
 
-/** L'admin vient d'enregistrer : ses prochaines lectures sont fraîches. */
+/** Le prof vient d'enregistrer : ses prochaines lectures sont fraîches. */
 export function markDictionaryEdited(now: number = Date.now()): void {
 	try {
 		localStorage.setItem(EDITED_KEY, String(now));
@@ -35,7 +35,7 @@ export function markDictionaryEdited(now: number = Date.now()): void {
 	}
 }
 
-/** Adresse du dictionnaire : fraîche si l'admin a enregistré il y a moins de 5 minutes. */
+/** Adresse du dictionnaire : fraîche si le prof a enregistré il y a moins de 5 minutes. */
 export function dictionaryUrl(now: number = Date.now()): string {
 	let edited = NaN;
 	try {

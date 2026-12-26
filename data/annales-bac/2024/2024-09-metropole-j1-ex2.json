@@ -1,0 +1,12 @@
+{
+	"title": "Des bonbons au chocolat en forme de montagne",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["calcul-integral", "logarithme", "derivation", "limites-fonctions", "continuite-tvi"],
+	"points": ["TSPE-488", "TSPE-581", "TSPE-413", "TSPE-416", "TSPE-596", "TSPE-430", "TSPE-431"],
+	"tags": [],
+	"official": "24-MATJ1ME3",
+	"notes": [
+		"Figure 1 : la face de côté, à texture granuleuse dans le sujet, est en gris uni."
+	]
+}

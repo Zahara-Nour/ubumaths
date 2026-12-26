@@ -1,0 +1,127 @@
+{
+	"id": "3b107d4d-297e-432a-81be-af9e0690a2af",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-044"
+	},
+	"title": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+	"description": "Choisir deux points de la droite de 2x − 1, de −x/2 + 3 sans tracer (pièges : a pris pour b, b oublié, signe de a)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tracer la droite qui représente la fonction $f(x)=2x-1$, quels points placer ?\n\n```choix\n- $(0\\,;\\,-1)$ et $(1\\,;\\,1)$\n- $(0\\,;\\,2)$ et $(1\\,;\\,1)$\n- $(-1\\,;\\,0)$ et $(2\\,;\\,0)$\n- $(0\\,;\\,-1)$ et $(1\\,;\\,2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=-1$ : le point $(0\\,;\\,-1)$ est sur l'axe des ordonnées. $f(1)=2-1=1$ : le point $(1\\,;\\,1)$. Deux points suffisent.",
+					"Pièges : $(0\\,;\\,2)$ prend $a$ pour l'ordonnée à l'origine ; $(1\\,;\\,2)$ oublie le $-1$ ; $(-1\\,;\\,0)$ et $(2\\,;\\,0)$ ne sont pas sur la droite."
+				]
+			},
+			"hint": "Calcule l'image de nombres bien choisis : le point $(x\\,;\\,f(x))$ est sur la droite."
+		},
+		{
+			"statement": "Pour tracer la droite qui représente la fonction $f(x)=-\\dfrac{x}{2}+3$, quels points placer ?\n\n```choix\n- $(0\\,;\\,3)$ et $(2\\,;\\,2)$\n- $(0\\,;\\,-\\dfrac{1}{2})$ et $(2\\,;\\,3)$\n- $(3\\,;\\,0)$ et $(0\\,;\\,2)$\n- $(0\\,;\\,3)$ et $(2\\,;\\,4)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=3$ : le point $(0\\,;\\,3)$. On choisit $x=2$ pour une image entière : $f(2)=-1+3=2$, d'où le point $(2\\,;\\,2)$.",
+					"Pièges : $\\left(0\\,;\\,-\\dfrac{1}{2}\\right)$ prend $a$ pour l'ordonnée à l'origine ; $(2\\,;\\,4)$ oublie le signe de $a$."
+				]
+			},
+			"hint": "Calcule l'image de nombres bien choisis : le point $(x\\,;\\,f(x))$ est sur la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(0 ; −1) et (1 ; 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (0 ; 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (−1 ; 0) et (2 ; 0)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 ; 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(0 ; 3) et (2 ; 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (0 ; −1/2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (3 ; 0) et (0 ; 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (2 ; 4)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

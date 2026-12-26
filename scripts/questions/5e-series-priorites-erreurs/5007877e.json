@@ -1,0 +1,293 @@
+{
+	"id": "5007877e-3abe-4cbf-ba69-0d48e78b31b3",
+	"title": "Enchaîner des opérations",
+	"description": "Calculer en respectant les priorités, avec des décimaux : 5,5 + 6 × 2,4 ; 12 − (5,3 + 3,8)",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(X+c*Y)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((X+10*c)*Y)/100;d}}",
+							"message": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.",
+							"label": "Calcul de gauche à droite"
+						},
+						{
+							"answer": "{{if:((10*c*Y)-(10*(X+c*Y)))*((10*c*Y)-((X+10*c)*Y))!=0|{{eval:(10*c*Y)/100;d}}|{{eval:((X+10*c)*Y)/100;d}}}}",
+							"message": "{{if:((10*c*Y)-(10*(X+c*Y)))*((10*c*Y)-((X+10*c)*Y))!=0|Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}",
+							"label": "Premier terme oublié"
+						},
+						{
+							"answer": "{{if:((10*(X+Y+10*c))-(10*(X+c*Y)))*((10*(X+Y+10*c))-((X+10*c)*Y))*((10*(X+Y+10*c))-(10*c*Y))!=0|{{eval:(10*(X+Y+10*c))/100;d}}|{{if:((X*c*Y)-(10*(X+c*Y)))*((X*c*Y)-((X+10*c)*Y))*((X*c*Y)-(10*c*Y))!=0|{{eval:(X*c*Y)/100;d}}|{{eval:((X+10*c)*Y)/100;d}}}}}}",
+							"message": "{{if:((10*(X+Y+10*c))-(10*(X+c*Y)))*((10*(X+Y+10*c))-((X+10*c)*Y))*((10*(X+Y+10*c))-(10*c*Y))!=0|Tu as lu la multiplication comme une addition : elle se fait avant l'addition.|{{if:((X*c*Y)-(10*(X+c*Y)))*((X*c*Y)-((X+10*c)*Y))*((X*c*Y)-(10*c*Y))!=0|Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{x}} + {{c}} \\times {{y}} = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "11..99"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "Y",
+					"expression": "11..99"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				}
+			],
+			"conditions": ["mod(X,10)!=0", "mod(Y,10)!=0"],
+			"correction": {
+				"steps": [
+					"**Priorité.** La multiplication se calcule **avant** l'addition et la soustraction.",
+					"$${{x}} + \\textcolor{{{color:primary.1}}}{{{c}} \\times {{y}}} = {{x}} + \\textcolor{{{color:primary.1}}}{{{eval:c*Y/10;d}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10*a-Y-Z)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a-Y+Z)/10;d}}",
+							"message": "Tu as oublié la parenthèse : son résultat se retire en entier.",
+							"label": "Parenthèses oubliées"
+						},
+						{
+							"answer": "{{if:((10*a-Y)-(10*a-Y-Z))*((10*a-Y)-(10*a-Y+Z))!=0|{{eval:(10*a-Y)/10;d}}|{{eval:(10*a-Y+Z)/10;d}}}}",
+							"message": "{{if:((10*a-Y)-(10*a-Y-Z))*((10*a-Y)-(10*a-Y+Z))!=0|Tu n'as retiré qu'un seul nombre de la parenthèse : il faut retirer la somme des deux.|Tu as oublié la parenthèse : son résultat se retire en entier.}}",
+							"label": "Un seul terme retiré"
+						},
+						{
+							"answer": "{{if:((10*a+Y+Z)-(10*a-Y-Z))*((10*a+Y+Z)-(10*a-Y+Z))*((10*a+Y+Z)-(10*a-Y))!=0|{{eval:(10*a+Y+Z)/10;d}}|{{eval:(10*a-Y+Z)/10;d}}}}",
+							"message": "{{if:((10*a+Y+Z)-(10*a-Y-Z))*((10*a+Y+Z)-(10*a-Y+Z))*((10*a+Y+Z)-(10*a-Y))!=0|Tu as ajouté la parenthèse. Le signe moins demande de retirer son résultat.|Tu as oublié la parenthèse : son résultat se retire en entier.}}",
+							"label": "Parenthèse additionnée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{a}} - ({{y}} + {{z}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "Y",
+					"expression": "11..99"
+				},
+				{
+					"name": "Z",
+					"expression": "11..99"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "z",
+					"expression": "eval:Z/10;d"
+				}
+			],
+			"conditions": ["mod(Y,10)!=0", "mod(Z,10)!=0", "10*a>Y+Z"],
+			"correction": {
+				"steps": [
+					"**Priorité.** On calcule d'abord **entre les parenthèses**.",
+					"$${{a}} - \\textcolor{{{color:primary.1}}}{({{y}} + {{z}})} = {{a}} - \\textcolor{{{color:primary.1}}}{{{eval:(Y+Z)/10;d}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["19,9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "55",
+				"Y": "24",
+				"c": "6",
+				"x": "5.5",
+				"y": "2.4"
+			},
+			"description": "5,5 + 6 × 2,4 = 19,9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["27,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "55",
+				"Y": "24",
+				"c": "6",
+				"x": "5.5",
+				"y": "2.4"
+			},
+			"description": "Erreur : de gauche à droite (11,5 × 2,4 = 27,6)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"Y": "53",
+				"Z": "38",
+				"a": "12",
+				"y": "5.3",
+				"z": "3.8"
+			},
+			"description": "12 − (5,3 + 3,8) = 2,9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"Y": "53",
+				"Z": "38",
+				"a": "12",
+				"y": "5.3",
+				"z": "3.8"
+			},
+			"description": "Erreur : parenthèses ignorées (12 − 5,3 + 3,8 = 10,5)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue (Calcul de gauche à droite) : 3{,}41",
+			"variationIndex": 0,
+			"variables": {
+				"X": "11",
+				"c": "2",
+				"Y": "11",
+				"x": "1.1",
+				"y": "1.1"
+			},
+			"answers": ["3{,}41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Premier terme oublié) : 2{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"X": "11",
+				"c": "2",
+				"Y": "11",
+				"x": "1.1",
+				"y": "1.1"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 4{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"X": "11",
+				"c": "2",
+				"Y": "11",
+				"x": "1.1",
+				"y": "1.1"
+			},
+			"answers": ["4{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la multiplication comme une addition : elle se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Addition lue comme une multiplication) : 6{,}82",
+			"variationIndex": 0,
+			"variables": {
+				"X": "11",
+				"c": "2",
+				"Y": "31",
+				"x": "1.1",
+				"y": "3.1"
+			},
+			"answers": ["6{,}82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèses oubliées) : 10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"Y": "11",
+				"Z": "11",
+				"y": "1.1",
+				"z": "1.1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la parenthèse : son résultat se retire en entier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul terme retiré) : 8{,}9",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"Y": "11",
+				"Z": "11",
+				"y": "1.1",
+				"z": "1.1"
+			},
+			"answers": ["8{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'un seul nombre de la parenthèse : il faut retirer la somme des deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Parenthèse additionnée) : 12{,}2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "10",
+				"Y": "11",
+				"Z": "11",
+				"y": "1.1",
+				"z": "1.1"
+			},
+			"answers": ["12{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la parenthèse. Le signe moins demande de retirer son résultat."
+			}
+		}
+	]
+}

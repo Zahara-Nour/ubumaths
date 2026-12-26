@@ -15,11 +15,9 @@ vi.mock('../../pedagogical-simplify/pipeline', async (importOriginal) => {
 	const original = await importOriginal<typeof import('../../pedagogical-simplify/pipeline')>();
 	return {
 		...original,
-		generatePedagogicalSimplifySteps: (
-			...args: Parameters<typeof original.generatePedagogicalSimplifySteps>
-		) => {
+		rewrite: (...args: Parameters<typeof original.rewrite>) => {
 			if (failure.error) throw failure.error;
-			return original.generatePedagogicalSimplifySteps(...args);
+			return original.rewrite(...args);
 		}
 	};
 });

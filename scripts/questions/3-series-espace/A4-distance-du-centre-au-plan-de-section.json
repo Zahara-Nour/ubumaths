@@ -1,0 +1,117 @@
+{
+	"id": "48e489f0-3f06-4ea5-8517-fd9b2c79d403",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Distance du centre au plan d'une section de boule",
+	"description": "Distance du centre d'une boule au plan de section, connaissant les deux rayons (Pythagore)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ et de rayon ${{R}}~\\unit{cm}$ est coupée par un plan : la section est un disque de rayon ${{r}}~\\unit{cm}$.\n\n```solide\nforme: boule {{R}}\nsommets: O\nsection: {{d}}\n```\n\nLa distance du centre $O$ au plan est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..7"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:t==0|5|}}{{if:t==1|5|}}{{if:t==2|10|}}{{if:t==3|10|}}{{if:t==4|13|}}{{if:t==5|13|}}{{if:t==6|17|}}{{if:t==7|17|}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:t==0|4|}}{{if:t==1|3|}}{{if:t==2|8|}}{{if:t==3|6|}}{{if:t==4|12|}}{{if:t==5|5|}}{{if:t==6|15|}}{{if:t==7|8|}}"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:t==0|3|}}{{if:t==1|4|}}{{if:t==2|6|}}{{if:t==3|8|}}{{if:t==4|5|}}{{if:t==5|12|}}{{if:t==6|8|}}{{if:t==7|15|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R-r}}",
+							"message": "On ne soustrait pas les longueurs : le rayon de la boule est l'hypoténuse, utilise Pythagore.",
+							"label": "Rayons soustraits"
+						},
+						{
+							"answer": "{{eval:R^2-r^2}}",
+							"message": "C'est le carré de la distance : prends sa racine carrée.",
+							"label": "Sans racine"
+						},
+						{
+							"answer": "{{eval:round(10*sqrt(R^2+r^2))/10;d}}",
+							"message": "Le rayon de la boule est l'hypoténuse : on soustrait les carrés, $d^2 = R^2 - r^2$.",
+							"label": "Carrés ajoutés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$H$ centre de la section, $M$ sur son bord : $OHM$ est rectangle en $H$, d'hypoténuse $OM = {{R}}$.",
+					"Pythagore : $OH^2 = {{R}}^2 - {{r}}^2 = {{eval:R^2-r^2}}$.",
+					"$OH = \\textcolor{{{color:primary.0}}}{ {{d}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "Le centre de la boule, le centre de la section et un point du bord forment un triangle rectangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rayons soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : le rayon de la boule est l'hypoténuse, utilise Pythagore."
+			}
+		},
+		{
+			"description": "Erreur : sans racine",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : prends sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["17{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon de la boule est l'hypoténuse : on soustrait les carrés, $d^2 = R^2 - r^2$."
+			}
+		}
+	]
+}

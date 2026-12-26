@@ -11,7 +11,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { promote, runInput, type CalcResult, type CalcSession } from '../calcul';
+import { promote, runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { curveNatureOf } from '../curve-nature';
 import { figureFullMessage } from '../geometry';
 import { MAX_FIGURE_OBJECTS } from '../types';
@@ -171,11 +172,11 @@ describe('L2 : une construction nommée crée un objet de la figure', () => {
 	it('L3 : un autre mot du DSL est refusé avec sa raison, rien n’est créé', () => {
 		const s = plane();
 		expect(refusal(runInput(s, 'm = médiatrice(A, B)'))).toBe(
-			'« médiatrice » n’est pas encore dans l’atelier.'
+			'« médiatrice » ne se construit pas encore.'
 		);
 		// `aire` est devenue une mesure (PR 2, L4) : l'exemple hors catalogue est `bissectrice`
 		expect(refusal(runInput(s, 'bissectrice(A, B, C)'))).toBe(
-			'« bissectrice » n’est pas encore dans l’atelier.'
+			'« bissectrice » ne se construit pas encore.'
 		);
 		expect(s.atelier.get('m')).toBeUndefined();
 	});

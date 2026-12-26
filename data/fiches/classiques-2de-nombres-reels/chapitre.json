@@ -1,0 +1,83 @@
+{
+	"grade": "2",
+	"noeuds": {
+		"ensembles": {
+			"id": "0c77615b-8e29-4928-892b-670c55da2d7a",
+			"nom": "Ensembles de nombres"
+		},
+		"irrationnels": {
+			"id": "8a06f704-d530-481f-b480-fa4ae6bf2edf",
+			"nom": "nombres irrationnels"
+		},
+		"nzdqr": {
+			"id": "95c61310-b86d-49f4-a02e-0aab67893a76",
+			"nom": "ℕ, ℤ, 𝔻, ℚ, ℝ"
+		},
+		"absurde": {
+			"id": "bae1ecd2-3289-476a-bb3b-2f583022f773",
+			"nom": "par l'absurde"
+		},
+		"simplification": {
+			"id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+			"nom": "simplification"
+		},
+		"multiples": {
+			"id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"nom": "multiples et diviseurs"
+		},
+		"formeDecimale": {
+			"id": "7f7ee0a5-60a6-4cf5-ba27-7d1937be225c",
+			"nom": "forme décimale"
+		},
+		"distance": {
+			"id": "57c3b791-3675-4303-9513-d2a7c4b89a33",
+			"nom": "définition et distance"
+		},
+		"carre": {
+			"id": "56e495a5-ffa7-4a4e-a950-b59d7acbfb15",
+			"nom": "x² = a"
+		},
+		"arrondis": {
+			"id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"nom": "arrondis et ordres de grandeur"
+		},
+		"agrandissement": {
+			"id": "a1255fcf-a19e-481e-bb38-7eb2935d96cc",
+			"nom": "Agrandissement et réduction"
+		},
+		"racines": {
+			"id": "3a66f13e-8bcd-4388-9eca-3a9fb794c7e1",
+			"nom": "techniques de calcul"
+		},
+		"pythagore": {
+			"id": "8e87ba03-9ea5-4fba-b274-bb4a23d2db8d",
+			"nom": "calcul de longueurs"
+		},
+		"while": {
+			"id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+			"nom": "boucle non bornée"
+		},
+		"constructions": {
+			"id": "68548051-5211-4709-8f2b-736aa40a1fde",
+			"nom": "constructions"
+		},
+		"encadrement": {
+			"id": "da9d04e7-1292-40c6-baf5-c1c3ca81becc",
+			"nom": "encadrement"
+		},
+		"fractionnaires": {
+			"id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"nom": "expressions fractionnaires"
+		},
+		"pair": {
+			"id": "1a3ed5f7-33e6-4cb5-8dcc-f334f2a99287",
+			"nom": "pair ou impair"
+		},
+		"contreExemple": {
+			"id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+			"nom": "contre-exemple"
+		}
+	},
+	"notions": ["ensembles"],
+	"deja_en_base": []
+}

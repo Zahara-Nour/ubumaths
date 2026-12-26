@@ -1,0 +1,49 @@
+{
+	"id": "74a9a876-0edb-41ae-99a0-d4bec159245a",
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TCOMP-268"
+	},
+	"title": "Cours : la valeur moyenne, formule et sens (carte)",
+	"description": "Carte de cours : μ = 1/(b − a) × intégrale ; hauteur du rectangle de même aire ; m ⩽ f ⩽ M → m ⩽ μ ⩽ M ; exemple x² sur [0 ; 3]",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la valeur moyenne d'une fonction $f$ continue sur $[a;b]$ ? Que représente-t-elle sur un dessin ? Entre quels nombres se trouve-t-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur $[a;b]$, avec $a<b$. Sa **valeur moyenne** sur $[a;b]$ est $\\mu=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$.",
+					"Sens, pour $f$ positive : $\\mu$ est la hauteur du rectangle de base $[a;b]$ qui a la **même aire** que le domaine sous la courbe, $\\mu\\times(b-a)=\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$.",
+					"Si $m\\leqslant f(x)\\leqslant M$ pour tout $x$ de $[a;b]$, alors $m\\leqslant\\mu\\leqslant M$.",
+					"Ce n'est en général pas la moyenne de $f(a)$ et $f(b)$, ni la valeur au milieu de l'intervalle.",
+					"Exemple : $f(x)=x^2$ sur $[0;3]$ : $\\displaystyle\\int_0^3 x^2\\,\\mathrm{d}x=9$, donc $\\mu=\\dfrac{9}{3}=3$, alors que $\\dfrac{f(0)+f(3)}{2}=4{,}5$."
+				]
+			},
+			"hint": "Pense à un rectangle de même aire que le domaine sous la courbe."
+		},
+		{
+			"statement": "Quelle est la valeur moyenne de $f(x)=x^2$ sur $[0;3]$ ? Est-ce la moyenne de $f(0)$ et de $f(3)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur $[a;b]$, avec $a<b$. Sa **valeur moyenne** sur $[a;b]$ est $\\mu=\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$.",
+					"Sens, pour $f$ positive : $\\mu$ est la hauteur du rectangle de base $[a;b]$ qui a la **même aire** que le domaine sous la courbe, $\\mu\\times(b-a)=\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$.",
+					"Si $m\\leqslant f(x)\\leqslant M$ pour tout $x$ de $[a;b]$, alors $m\\leqslant\\mu\\leqslant M$.",
+					"Ce n'est en général pas la moyenne de $f(a)$ et $f(b)$, ni la valeur au milieu de l'intervalle.",
+					"Exemple : $f(x)=x^2$ sur $[0;3]$ : $\\displaystyle\\int_0^3 x^2\\,\\mathrm{d}x=9$, donc $\\mu=\\dfrac{9}{3}=3$, alors que $\\dfrac{f(0)+f(3)}{2}=4{,}5$."
+				]
+			},
+			"hint": "Calcule l'intégrale, puis divise par la longueur de l'intervalle."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,4 +1,5 @@
 ---
+rubrique: outils
 couvre:
   - 'src/lib/geometry-core/**'
   - 'src/lib/constructions-v2/**'
@@ -7,6 +8,7 @@ couvre:
   - 'src/lib/ubumark/utils/figure-*.ts'
   - 'src/lib/ubumark/generators/figure-typst*.ts'
   - 'src/routes/(protected)/constructions/**'
+  - 'src/routes/(public)/constructions/**'
   - 'src/routes/(public)/demo/constructions/**'
   - 'src/routes/(protected)/aide-ecriture/geometrie/**'
   - 'src/routes/api/constructions/**'
@@ -17,15 +19,98 @@ couvre:
   - 'src/lib/utils/stored-figure-header.ts'
   - 'src/routes/(protected)/dashboard/teacher/figures/**'
   - 'src/routes/(public)/figures/**'
+verifie: 2026-12-08
 ---
 
-# Géométrie : `geometry-core` et `constructions-v2`
+## En clair
+
+### Ce que ça fait
+
+Le **moteur de géométrie** de Chiphre dessine les figures à partir d'un petit **langage de
+figures en français**. On écrit, une ligne par objet :
+
+```
+A = point(0, 0)
+B = point(4, 1)
+c = cercle(A, passant=B)
+d = mediatrice(A, B)
+```
+
+et Chiphre dessine les points, le cercle et la médiatrice. Le langage connaît plus de 90
+instructions : points, droites, cercles, polygones, transformations (symétrie, rotation…),
+vecteurs, courbes de fonctions, tangentes, aires sous une courbe, curseurs.
+
+Le même texte sert partout :
+
+- **Dans un contenu** (énoncé, correction, cours, fiche) : le bloc `figure` d'ubumark donne une
+  figure fixe à l'écran et la même dans le PDF.
+- **Les figures dynamiques** : on attrape un point et la figure suit ; un curseur fait varier un
+  nombre.
+- **Les constructions animées** (`/constructions`, ouvertes à tous) : la règle, le compas,
+  l'équerre et le rapporteur construisent la figure sous les yeux de l'élève, pas à pas (voir
+  [Constructions animées](constructions.md)).
+- **La bibliothèque de figures du prof** : il enregistre une figure, la garde pour lui ou la
+  rend publique : elle a alors sa page, lisible même sans compte.
+- **La vue Géométrie de l'Atelier** s'appuie sur le même moteur.
+
+Le moteur calcule en **valeur exacte** quand il le peut (un point en (√2 ; 1/3) reste exact),
+grâce au moteur de calcul [mathAST](../mathast/README.md), et en valeur approchée pendant
+qu'on déplace un point.
+
+<!-- capture: /demo/geometrie format=ordi -->
+
+![La vitrine « Figures de géométrie » : la droite d'Euler d'un triangle dont on déplace les sommets, un segment et un cercle avec leurs images par une rotation et deux symétries ; « Voir le script » montre le texte de chaque figure](../images/geometrie-vitrine.webp)
+
+### Comment s'en servir
+
+**L'élève** voit les figures des énoncés et des cours, déplace les points d'une figure
+dynamique, regarde une construction animée (lecture, pause, vitesse). Il n'écrit pas le
+langage.
+
+**Le prof** :
+
+- écrit une figure dans un énoncé ou un cours (bloc `figure`) ; la page « Aide à l'écriture »,
+  rubrique géométrie (une vingtaine de pages), montre les instructions sur des exemples, avec
+  une figure qu'on peut manipuler ;
+- enregistre ses figures dans « Figures » (menu du prof), avec un aperçu qui se redessine pendant qu'il
+  tape, et règle l'affichage (fenêtre, axes, grille, figure déplaçable ou non) ;
+- crée ou modifie une construction animée, la range dans la bibliothèque par niveau, et
+  l'ajoute au cahier de texte.
+
+**David** : rien à faire au quotidien.
+
+### Les décisions et pourquoi
+
+- **Un langage écrit plutôt qu'un logiciel de dessin** : une figure se relit, se corrige, se
+  copie d'un exercice à l'autre, et Claude sait l'écrire. Le même texte donne l'écran, le PDF et
+  l'animation.
+- **Le dessin en SVG** : une figure de classe a moins de 500 objets ; le SVG s'exporte et
+  s'imprime simplement.
+- **Exact d'abord, approché ensuite** : les coordonnées définies par le script restent exactes ;
+  le calcul approché ne sert qu'aux mouvements et aux courbes.
+- **L'animation à part du moteur** : le moteur ne connaît pas le temps ; les constructions
+  animées le pilotent pas à pas.
+- **Les figures enregistrées ont leur propre bibliothèque** (ADR 0027, 2026-10-13) : une figure
+  publique se lit par tous, même sans compte ; une privée, par son auteur seul.
+- **Le PDF par Typst** (ADR 0004) : la figure imprimée vient du même texte que celle de l'écran.
+
+### Ce qu'on pourrait améliorer
+
+- **Pas de création d'objet à la souris** dans l'éditeur de figures : on écrit le script (jamais
+  fait ; seule la vue Géométrie de l'Atelier a sa barre d'outils).
+- **Aucune vérification de figure branchée sur les exercices** dans ce moteur : les figures
+  faites par l'élève sont jugées par les questions (case « figure »).
+- **Deux fichiers énormes** (la figure, environ 5 000 lignes, et les instructions du langage,
+  plus de 7 000) : difficiles à relire et à modifier.
+- **Aucun écart ouvert** au registre pour la géométrie au 2026-12-20.
+
+# Le moteur de géométrie
 
 Vue d'ensemble du moteur de géométrie de Chiphre. Référence du langage :
 [dsl-builtins.md](dsl-builtins.md). Règles courtes pour un agent qui code dans le module :
 [`src/lib/geometry-core/CLAUDE.md`](../../../src/lib/geometry-core/CLAUDE.md).
 
-> Vérifié contre le code le 2026-10-10 (vue Figure de l'atelier et `curve-nature.ts` : 2026-10-18 ; `intersectLQExact`, `pointDrag` et `canvasTool` : 2026-10-19 ; domaine `sur` : 2026-10-21 ; `neutralLabels` : 2026-10-23 ; registre `@mesure` : 2026-10-23). Chaque fichier, fonction et builtin cité existe à cette
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque fichier, fonction et builtin cité existe à cette
 > date (`git ls-files`, `git grep -w`). Ce qui n'est pas dans cette page ni dans
 > `dsl-builtins.md` n'est pas garanti : lire le code.
 
@@ -46,32 +131,33 @@ I = integrale(f, 0, \pi)
 
 Le même script sert à quatre usages :
 
-| Usage                                         | Où                                                                                                                               | Interactif ? |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| Figure dans un contenu (énoncé, cours, chat)  | bloc ubumark ` ```figure ` → écran (SVG) + PDF (Typst)                                                                           | non          |
-| Figure dynamique (démos, éditeur)             | `GeometryCanvas.svelte` : glisser les points, curseurs                                                                           | oui          |
-| Construction animée (règle, compas, équerre…) | `constructions-v2` : lecteur pas à pas, routes `/constructions/*`                                                                | lecture      |
-| Pages de démonstration                        | `/aide-ecriture/geometrie/*` (30 pages, prof), `/constructions/essais` (prof), vitrines `/demo/geometrie`, `/demo/constructions` | oui          |
+| Usage                                         | Où                                                                                                                                                                   | Interactif ? |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Figure dans un contenu (énoncé, cours, chat)  | bloc ubumark ` ```figure ` → écran (SVG) + PDF (Typst)                                                                                                               | non          |
+| Figure dynamique (démos, éditeur)             | `GeometryCanvas.svelte` : glisser les points, curseurs                                                                                                               | oui          |
+| Construction animée (règle, compas, équerre…) | `constructions-v2` : lecteur pas à pas, routes `/constructions/*` ; bibliothèque `/constructions` rangée par niveau, groupe, rang (`src/lib/constructions-library/`) | lecture      |
+| Pages de démonstration                        | `/aide-ecriture/geometrie/*` (30 pages, prof), `/constructions/essais` (prof), vitrines `/demo/geometrie`, `/demo/constructions`                                     | oui          |
 
 Le moteur calcule en **exact** quand il peut (coordonnées `MathNode` de mathAST) et en flottant
 sinon (déplacement à la souris, transcendantes, échantillonnage), avec des solveurs numériques
 (Newton, Simpson, marching squares) pour les courbes.
 
+_Vérifié le 2026-12-08._
+
 ## 2. Carte du code
 
-### `src/lib/geometry-core/` (~36 000 lignes hors tests)
+### `src/lib/geometry-core/` (~37 000 lignes hors tests)
 
-| Dossier        | Rôle                                                          | Fichiers clés                                                                                                                                                                                 |
-| -------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dsl/`         | Lire et exécuter un script                                    | `tokenizer.ts`, `parser.ts`, `interpreter.ts`, `builtins.ts` (7 400 lignes, les 92 builtins), `transform-apply.ts`, `serializer.ts`, `errors.ts`                                              |
-| `graph/`       | La figure : objets, dépendances, recalcul, solveurs           | `figure.ts` (classe `Figure`, ~5 000 lignes), `dependency-graph.ts`, `compute-position.ts`, `compute-locus.ts`, `parametric-*.ts`, `undo-redo.ts`                                             |
-| `types/`       | Les ~90 types `Geo*` et leurs gardes `isXxx`                  | `elements.ts`, `geo-value.ts` (`GeoValue` exact/numérique), `primitives.ts`, `schemas.ts` (Zod)                                                                                               |
-| `compute/`     | Arithmétique sur `GeoValue`                                   | `geo-arithmetic.ts`, `to-number.ts` (`geoToNumber`), `compare.ts`                                                                                                                             |
-| `geometry/`    | Formules analytiques                                          | `intersections.ts`, `transformations.ts`, `affine-transform.ts`, `conic-classify.ts`, `conic-properties.ts`, `circumcircle.ts`, `curve-nature.ts`                                             |
-| `rendering/`   | Dessin et exports                                             | `svg-primitives.ts`, `export-svg.ts`, `export-typst.ts`, `export-tikz.ts`, `marching-squares.ts`, `bezier.ts`, `rough-geometry.ts`, `colors.ts`, `label-placement.ts`, `viewport-clipping.ts` |
-| `viewport/`    | Repère écran ↔ maths, grille, échantillonnage                 | `viewport.ts` (`panViewport`, `zoomViewport`), `grid.ts` (`computeGridStep`), `sampler.ts`                                                                                                    |
-| `interaction/` | Souris                                                        | `hit-testing.ts` (`findPointNear`, `findElementNear`, `findElementsNear` : tous les éléments proches, le plus proche d’abord), `snap.ts` (`snapToGrid`)                                       |
-| `validation/`  | Prédicats de vérification (`checkParallel`, `checkDistance`…) | `checks.ts` — **aucun appelant hors du module** aujourd'hui                                                                                                                                   |
+| Dossier        | Rôle                                                | Fichiers clés                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dsl/`         | Lire et exécuter un script                          | `tokenizer.ts`, `parser.ts`, `interpreter.ts`, `builtins.ts` (7 700 lignes, les 93 builtins), `transform-apply.ts`, `serializer.ts`, `errors.ts`                                              |
+| `graph/`       | La figure : objets, dépendances, recalcul, solveurs | `figure.ts` (classe `Figure`, ~5 100 lignes), `dependency-graph.ts`, `compute-position.ts`, `compute-locus.ts`, `parametric-*.ts`, `undo-redo.ts`                                             |
+| `types/`       | Les ~90 types `Geo*` et leurs gardes `isXxx`        | `elements.ts`, `geo-value.ts` (`GeoValue` exact/numérique), `primitives.ts`, `schemas.ts` (Zod)                                                                                               |
+| `compute/`     | Arithmétique sur `GeoValue`                         | `geo-arithmetic.ts`, `to-number.ts` (`geoToNumber`), `compare.ts`                                                                                                                             |
+| `geometry/`    | Formules analytiques                                | `intersections.ts`, `transformations.ts`, `affine-transform.ts`, `conic-classify.ts`, `conic-properties.ts`, `circumcircle.ts`, `curve-nature.ts`                                             |
+| `rendering/`   | Dessin et exports                                   | `svg-primitives.ts`, `export-svg.ts`, `export-typst.ts`, `export-tikz.ts`, `marching-squares.ts`, `bezier.ts`, `rough-geometry.ts`, `colors.ts`, `label-placement.ts`, `viewport-clipping.ts` |
+| `viewport/`    | Repère écran ↔ maths, grille, échantillonnage       | `viewport.ts` (`panViewport`, `zoomViewport`), `grid.ts` (`computeGridStep`), `sampler.ts`                                                                                                    |
+| `interaction/` | Souris                                              | `hit-testing.ts` (`findPointNear`, `findElementNear`, `findElementsNear` : tous les éléments proches, le plus proche d’abord), `snap.ts` (`snapToGrid`)                                       |
 
 Point d'entrée : `index.ts` (barrel). API du DSL : `dsl/index.ts` → `parseDsl`, `interpretDsl`,
 `runDsl`, `serializeDsl`, `createStepper`.
@@ -88,27 +174,26 @@ Doc détaillée : [constructions.md](constructions.md) (parcours, directives, ch
 | `core/animator.ts`, `core/render-helpers.ts` | Tracé partiel (`partialSegment`, `partialArc`, `partialSegmentSVG`…)                                                             |
 | `instruments/`                               | `Ruler`, `Compass`, `CompassRaised`, `Protractor`, `SetSquare`, `Pencil` (.svelte) + `positioning.ts`                            |
 | `components/`                                | `ConstructionPlayer`, `ConstructionCanvas` (sur `GeometryCanvas`), `ScriptEditor`, contrôles                                     |
-| `converter.ts`                               | `convertXmlToDsl` : import des fichiers XML InstrumenPoche                                                                       |
 | `constants.ts`                               | Durées (`MS_PER_PIXEL`, `MS_PER_DEGREE`, `DEFAULT_PAUSE_DURATION`…)                                                              |
 
 Les scripts sont stockés en base dans `constructions.dsl_script`. Routes :
-`src/routes/(protected)/constructions/` (liste, `[id]`, `[id]/edit`, `new`, `conversion`, `essais`) et
-la vitrine `src/routes/(public)/demo/constructions/`.
+`src/routes/(public)/constructions/` (liste et `[id]`, ouvertes sans compte aux constructions
+publiées depuis le 2026-12-09), `src/routes/(protected)/constructions/` (`[id]/edit`, `new`,
+`essais`, prof) et la vitrine `src/routes/(public)/demo/constructions/`.
 
-⚠️ L'ancien module `src/lib/constructions/` (XML, avant le DSL) vit encore : utilisé par
-`whiteboard/components/InstrumentLayer.svelte`, `QuestionTemplateForm.svelte` et
-`routes/api/constructions/convert`. Il ne fait pas partie de ce système.
+L'ancien module src/lib/constructions (sans « -v2 ») (JSON, avant le DSL) est retiré ; ses instruments vivent dans `src/lib/whiteboard/components/instruments/`.
 
 ### Composants et consommateurs
 
-| Fichier                                                                     | Rôle                                                                                           |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `src/lib/components/geometry/GeometryCanvas.svelte`                         | Toile interactive : SVG, rough.js (main levée), MathLive (`mtexte`), drag, curseurs            |
-| `src/lib/components/geometry/ElementPopover.svelte`, `SliderControl.svelte` | Panneau d'un objet, curseur                                                                    |
-| `src/lib/ubumark/utils/figure-scene.ts`                                     | Bloc ` ```figure ` : interprète, refuse ce que le PDF ne sait pas dessiner, budget             |
-| `src/lib/ubumark/utils/figure-svg.ts`                                       | Bloc ` ```figure ` à l'écran : SVG statique (`figureToSvg`), sans `GeometryCanvas`             |
-| `src/lib/ubumark/generators/figure-typst.ts`                                | Bloc ` ```figure ` au PDF : `exportToTypst` ; `mesure AB` : à 1 cm si ça tient (`atRealScale`) |
-| `src/lib/components/markdown/nodes/FigureBlock*.svelte`                     | Composants du bloc (chargement à la demande)                                                   |
+| Fichier                                                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/components/geometry/GeometryCanvas.svelte`                         | Toile interactive : SVG, rough.js (main levée), MathLive (`mtexte`), drag, curseurs                                                                                                                                                                                                                                                                                                                           |
+| `src/lib/components/geometry/ElementPopover.svelte`, `SliderControl.svelte` | Panneau d'un objet, curseur                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/lib/ubumark/utils/figure-scene.ts`                                     | Bloc ` ```figure ` : interprète, refuse ce que le PDF ne sait pas dessiner, budget                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/ubumark/utils/figure-svg.ts`                                       | Bloc ` ```figure ` à l'écran : SVG statique (`figureToSvg`), sans `GeometryCanvas` ; noms et textes à 13 px, graduations à 10 px à l'écran même figure réduite (outil n° 37 : `figureLabelScale`, `--figure-zoom` de `FigureBlockView`, au plus × 2,5 ; marge des axes et écarts à l'axe agrandis d'autant, repère recalculé par `withScreenScale` : un nombre sur deux, ou moins, quand ils se toucheraient) |
+| `src/lib/ubumark/utils/figure-moves.ts`                                     | Bloc ` ```figure ` : `deplacer(…)` (outil n° 70) réécrit en deux polygones (départ en tirets, pièce à l'arrivée) avant l'exécution ; `resolveMoves` (translation + rotation), `moveTransform` rejoue le déplacement à l'écran (`FigureBlockView`)                                                                                                                                                             |
+| `src/lib/ubumark/generators/figure-typst.ts`                                | Bloc ` ```figure ` au PDF : `exportToTypst` ; `mesure AB` : à 1 cm si ça tient (`atRealScale`) ; `outils: noms` (outil n° 86) : noms des points cachés (`hidePointLabels`) ; `verifier: codes` sans `noms` : noms hors des coins (`withCodesNames`)                                                                                                                                                           |
+| `src/lib/components/markdown/nodes/FigureBlock*.svelte`                     | Composants du bloc (chargement à la demande)                                                                                                                                                                                                                                                                                                                                                                  |
 
 ### La vue Géométrie de l'atelier
 
@@ -124,7 +209,11 @@ valeurs courantes des curseurs par une nouvelle fermeture à chaque recalcul : l
 nouveau type : les quatre surfaces de rendu lisent les mêmes champs. À l'écran, une couleur de
 courbe du grapheur (`curve-1`…`curve-4`) posée en `style.color` se peint de son jeton
 `var(--color-curve-N)` (`screenColor` de `svg-primitives.ts`) : 𝒞f de l'atelier prend ainsi la
-couleur de sa carte (K4) ; les exports TikZ et Typst ne la connaissent pas (couleur par défaut),
+couleur de sa carte (K4). Une fonction par morceaux (`functionToSVG`) : coupures lues sur l'arbre
+(`extractPiecewiseCuts`, `x = a` et `x ≠ a` compris, curseurs par leurs valeurs), tracé coupé là où
+il saute et jamais échantillonné pile sur une coupure (`avoidingCuts`), ronds de `cutMarkers`
+(mathAST, règle commune avec le Graphe : plein là où la valeur est prise, vide sinon, point plein
+isolé) ; le détecteur de sauts à 5 % de la hauteur reste en secours. Les exports TikZ et Typst ne la connaissent pas (couleur par défaut),
 l'atelier n'exporte pas ses figures. Les **constructions** de l'atelier (lot 2 : `milieu(A, B)`,
 `(AB)`, `[AB]`, `[AB)`, `parallele(P, d)`, `cercle(O, r)`…) sont **calculées par l'atelier**
 (`atelier/construction.ts`, fonctions pures et exactes de `compute/geo-arithmetic.ts` et
@@ -161,7 +250,11 @@ Le **grapheur** (`src/lib/grapheur/`, `components/grapheur/`) et le bloc ` ```co
 des briques de `geometry-core` : `viewport/` (repère, grille, `sampler.ts`), `rendering/bezier.ts`,
 `rendering/colors.ts` (`CURVE_COLORS`, 4 couleurs × 2 styles de trait) et
 `graph/parametric-calculus.ts`. Toucher à ces fichiers, c'est toucher au grapheur : lancer aussi
-`src/lib/grapheur/__tests__/`.
+`src/lib/grapheur/__tests__/`. En sens inverse, `extrema(f)` du DSL et les extremums de la vue
+Graphe partagent une méthode de mathAST (`extremaBetween` / `.variations f dans I`, PR C10b-2 de
+`registre-reference`).
+
+_Vérifié le 2026-12-08._
 
 ## 3. Le DSL
 
@@ -184,9 +277,8 @@ Chaîne : `tokenizer.ts` → `parser.ts` (AST `DslProgram`, types dans `dsl/type
 - **Directives et décorateurs** : `@pause(500)` est une instruction (`DslDirective`, transmise au
   `onDirective` de l'appelant) ; `@euclide` après une affectation est un décorateur
   (`parseTrailingDecorators`), lu par `constructions-v2`. Hors construction, ils sont ignorés
-  (et refusés par le bloc ` ```figure `).
-- **Virgule décimale des chaînes** : le parseur maison ne lit plus que le point décimal depuis le
-  2026-10-21 (lecture-grandeurs, PR 6) ; le DSL, langue d'auteur, garde la lecture d'avant dans ses
+  (les directives sont refusées par le bloc ` ```figure `, les décorateurs y sont ignorés).
+- **Virgule décimale des chaînes** : le parseur maison ne lit que le point décimal ; le DSL, langue d'auteur, garde la lecture d'avant dans ses
   chaînes en les passant par `legacyDecimalCommas` (`mathAST/parser/custom/legacy-decimal-commas.ts`) :
   équations de `courbe` (cartésienne, paramétrique, polaire, `builtins.ts`), morceaux
   (`piecewise-parser.ts`), bornes de `sur` et `avec` (`domain-parser.ts`, `parseBound`) —
@@ -197,6 +289,12 @@ Chaîne : `tokenizer.ts` → `parser.ts` (AST `DslProgram`, types dans `dsl/type
   `InterpretOptions.maxSteps`, `Figure.setElementLimit` (bloc ` ```figure `).
 
 Liste complète des builtins, arguments communs, angles, intégrales : [dsl-builtins.md](dsl-builtins.md).
+
+**Nom d'un appel imbriqué** : dans `p = perpendiculaire(A, droite(O, A))`, l'étiquette `p` est posée sur la
+droite extérieure ET sur l'intérieure. Pour retrouver l'objet que vaut un nom, lire la table des symboles
+(`FigureScene.elementIdOf` d'une scène ` ```figure `), pas l'étiquette.
+
+_Vérifié le 2026-12-08._
 
 ## 4. Le runtime réactif
 
@@ -255,6 +353,8 @@ possible.
   (`rendering/viewport-clipping.ts`, coordonnées maths, pour TikZ et Typst) ; la variante pixels de
   `svg-primitives.ts` (`extendLineToBounds`) reste séparée.
 
+_Vérifié le 2026-12-08._
+
 ## 5. Le rendu
 
 | Surface            | Code                                                     | Utilisé par                                   |
@@ -266,34 +366,55 @@ possible.
 
 - **Courbes** : échantillonnage (`viewport/sampler.ts`, `computeParametricCurveSampling`) puis
   lissage (`bezier.ts`) ; courbes implicites par `marchingSquares`.
+- **Ordre et remplissages au PDF** (V393, 2026-12-25) : cercles, arcs et polygones sont dessinés en
+  une seule passe, dans l'ordre du script, comme dans `figure-svg.ts` ; `remplissage=` et
+  `opacite_fond=` valent pour les cercles comme pour les polygones (`fillExpr`).
 - **PDF découpé** : `exportToTypst({ clipToViewport: true, underlay })` met traits et remplissages
   dans une boîte découpée à la fenêtre ; noms et textes restent au-dessus, jamais coupés.
   `overlay` : lignes cetz dessinées après tout (rapporteur posé d'une figure à compléter,
-  `ubumark/generators/protractor-typst.ts`).
+  `ubumark/generators/protractor-typst.ts`). `clippedOverlay` : au-dessus des objets mais
+  découpées avec eux, textes entiers (corrigé d'une figure à compléter, outil 112,
+  `ubumark/generators/figure-correction-typst.ts`).
 - **Noms de points** : `etiquette=` → `rendering/label-placement.ts` (bloc ` ```figure `, écran et
   PDF) ; `GeometryCanvas` et les exports SVG/TikZ écrivent toujours en haut à droite. Le nom
   masqué (`etiquette="aucune"`, `labelHidden`, `Figure.setLabelHidden`) est respecté pour les
-  POINTS sur les quatre surfaces (écran, SVG, TikZ, Typst — croix comprise, depuis le
-  2026-10-19) ; droites, segments et cercles l'ignorent encore à l'écran.
+  POINTS sur les quatre surfaces (écran, SVG, TikZ, Typst — croix comprise) ; droites, segments et cercles l'ignorent encore à l'écran.
+  Un point dont le nom commence par `_` (`_p4 = point(3, 0)`) est créé nom masqué
+  (`hideUnderscoreLabel` de `dsl/interpreter.ts`, écart V139) ; un `etiquette=` explicite l'emporte.
+  Figure à coder (`verifier: codes`, sans l'outil Noms) : un nom sans `etiquette=` prend le côté du
+  plus grand vide entre les côtés du sommet (`codesNamePositions` de `questions/construction/codes.ts`,
+  posé par `withLabelPositions` de `ubumark/utils/figure-scene.ts` ; écran par la prop
+  `labelPositions` de `FigureBlockView`, PDF par `figure-typst.ts`), chantier `etiquettes-codes`.
 - **Noms sans chevauchement (écran, constructions seulement)** : `rendering/label-avoidance.ts`
   `placeLabels(figure, transformer, dims)` choisit pour chaque nom de point, segment, demi-droite et
   droite la première place libre parmi quelques candidates (la place habituelle d'abord) : pas sur
   un autre nom, un point, un codage d'angle ou de longueur, un arc, ni hors du cadre. Points
   d'abord, puis segments et demi-droites, puis droites ; un `labelOffset` ne bouge pas. Activé par
   la prop `avoidLabelOverlap` de `GeometryCanvas` (défaut false), que seule `ConstructionCanvas`
-  passe ; les exports SVG/TikZ/Typst gardent les places habituelles (E4, 2026-11-24).
+  passe ; les exports SVG/TikZ/Typst gardent les places habituelles (E4).
+- **Primes** (`M'`, `d''`, `A″`) : le nom s'écrit avec l'apostrophe droite, que KaTeX_Main dessine
+  comme une apostrophe. À l'écran (`GeometryCanvas`, `ConstructionCanvas`) et dans l'export SVG,
+  les primes de **fin** de nom deviennent de vrais « ′ », 0,8 em, remontés de 35 %
+  (`rendering/label-primes.ts` `splitPrimes`, `components/geometry/PrimedLabel.svelte`) ; apostrophe
+  au milieu du nom, nom fait de primes seules ou plus de 4 primes : inchangé. TikZ et Typst
+  inchangés. Le nom stocké ne change pas (2026-12-10).
+
+_Vérifié le 2026-12-10._
 
 ### Thème clair / sombre
 
 - **Couleurs d'auteur** : un NOM (`couleur="rouge"`, 12 noms, synonymes anglais) est gardé tel quel
   jusqu'au rendu (`resolveColorName` → `#lib/theme/named-colors.ts`), puis devient
-  `var(--color-fig-<nom>)` à l'écran (défini en `light-dark()` dans `src/app.css`) et sa variante
+  `var(--color-fig-<nom>)` à l'écran (`noir` et `blanc` : `var(--color-foreground)` et
+  `var(--color-background)`) (défini en `light-dark()` dans `src/app.css`) et sa variante
   claire au PDF (`NAMED_COLOR_PRINT`, `colorForPrint`). Un hexadécimal reste fixe.
 - **Habillage** de `GeometryCanvas` (fond, grille, halos, survol) : tokens `var(--color-*)`
   (`docs/pratiques/css-color-tokens.md`). Couverture :
   `components/geometry/__tests__/GeometryCanvas.theme.svelte.test.ts` (y compris les traits noirs
   des instruments).
 - **Grapheur** : couleurs par identité (`curve-1`…`curve-4`, `rendering/colors.ts`), pas par nom.
+
+_Vérifié le 2026-12-08._
 
 ## 6. Instruments et animations de construction
 
@@ -305,26 +426,40 @@ d = mediatrice(A, B) @euclide @arcs_egaux @complet -arcs
 ```
 
 - **Directives** (`ConstructionExecutor.handleDirective`) : `@instrument(nom, x=, y=, rotation=)`,
-  `@montrer(nom)`, `@cacher([nom])`, `@instruction("texte")`, `@vitesse(facteur)`, `@pause([ms])`.
+  `@montrer(nom)`, `@cacher([nom])`, `@instruction("texte")`, `@vitesse(facteur)`, `@pause([ms])`, `@repere` (grille, axes et
+  projections sur la page de lecture, absents sans elle).
   Noms d'instruments : `regle`, `compas`, `rapporteur`, `equerre`, `crayon`.
 - **Sans décorateur** (mode `direct`), l'exécuteur déduit l'animation des objets créés : règle pour
   un segment, compas pour un cercle ou un arc, durées proportionnelles
   (`MS_PER_PIXEL`, `MS_PER_DEGREE`, bornées par `MIN_STEP_DURATION` / `MAX_STEP_DURATION`).
+  Un polygone se trace côté par côté à la règle (côté déjà tracé sauté), un vecteur comme un
+  segment, pointe à l'arrivée (`buildImplicitTrace` de `executor.ts`, `polygon-sides.ts`).
 - **Chorégraphies** : un décorateur choisit `contrainte` (`direct`, `euclide`, `equerre`, `mesure`),
   `methode` (une « voie » du registre) et `visibilite` (`epure`, `squelette` par défaut, `complet`) ;
   `+arcs` / `-arcs`, `traces`, `marqueurs`, `points_aux` ajustent ce qui reste visible (le dernier
   l'emporte). Validation stricte : `resolveDecorators` lève `DecoratorResolveError` avec indice.
 - **Registre** (`core/choreographies/registry.ts`) :
 
-| Builtin              | `@euclide`                                  | `@equerre`                               | `@mesure`       |
-| -------------------- | ------------------------------------------- | ---------------------------------------- | --------------- |
-| `mediatrice`         | `arcs_egaux`, `cercles_rayon_ab`            | —                                        | `regle_equerre` |
-| `bissectrice`        | `arcs_egaux`, `arc_milieu`                  | —                                        | `rapporteur`    |
-| `perpendiculaire`    | `rayon_libre`, `arcs_egaux`                 | `pose_equerre`                           | —               |
-| `parallele`          | `parallelogramme`, `double_perpendiculaire` | `pose_equerre`, `double_perpendiculaire` | —               |
-| `cercle_circonscrit` | `mediatrices`                               | —                                        | —               |
-| `transporte`         | `compas_report`                             | —                                        | —               |
-| `milieu`             | —                                           | —                                        | `regle_graduee` |
+| Builtin                | `@euclide`                                  | `@equerre`                               | `@mesure`       |
+| ---------------------- | ------------------------------------------- | ---------------------------------------- | --------------- |
+| `mediatrice`           | `arcs_egaux`, `cercles_rayon_ab`            | —                                        | `regle_equerre` |
+| `bissectrice`          | `arcs_egaux`, `arc_milieu`                  | —                                        | `rapporteur`    |
+| `perpendiculaire`      | `rayon_libre`, `arcs_egaux`                 | `pose_equerre`                           | —               |
+| `parallele`            | `parallelogramme`, `double_perpendiculaire` | `pose_equerre`, `double_perpendiculaire` | —               |
+| `cercle_circonscrit`   | `mediatrices`                               | —                                        | —               |
+| `transporte`           | `compas_report`                             | —                                        | —               |
+| `milieu`               | —                                           | —                                        | `regle_graduee` |
+| `triangle_equilateral` | `deux_arcs`                                 | —                                        | —               |
+| `point`                | `report_compas`                             | —                                        | `regle_graduee` |
+| `segment`              | —                                           | —                                        | `regle_graduee` |
+| `cercle`, `arc`        | —                                           | —                                        | `compas_regle`  |
+| `demidroite`           | —                                           | —                                        | `rapporteur`    |
+
+Ces cinq voies ne jouent que sur la forme qui les porte : `point(A, longueur=…, direction=…)`
+(`@mesure`, ou `longueur=distance(B, C)` en `@euclide`), `segment(A, longueur=…, …)`, `cercle(O, rayon=r)` /
+`arc(O, rayon=r, …)` à rayon numérique, `demidroite(O, A, angle=a)`. Une autre forme du même builtin
+se trace comme sans décorateur, sans erreur (`noChoreography` de `regle-graduee.ts`). Lectures au
+millimètre et au degré : `graduations.ts`. Détail : [constructions.md](constructions.md).
 
 - **Erreurs** : `ConstructionExecutor.load()` ne lève que les erreurs de syntaxe ; une erreur
   d'exécution est rangée dans `executor.loadError` (le lecteur garde la figure partielle et affiche
@@ -332,6 +467,8 @@ d = mediatrice(A, B) @euclide @arcs_egaux @complet -arcs
   `ConstructionPlayer` lit `loadError` après `load()`.
 - **Rendu animé** : `ConstructionCanvas` masque dans `GeometryCanvas` les objets en cours de tracé et
   les dessine partiellement (`render-helpers.ts`) sous l'instrument.
+
+_Vérifié le 2026-12-08._
 
 ## 7. Figures stockées (ADR 0027)
 
@@ -343,18 +480,19 @@ description (≤ 2 000, facultative), script (1-100 000 caractères : le flocon 
 
 **Qui fait quoi** (tenu par la RLS, pas par les pages) : une figure publique se lit par tous, même
 sans compte ; une privée, par son auteur seul ; seuls prof et admin créent ; chacun ne modifie et
-ne supprime que SES figures. Une écriture refusée rend zéro ligne : chaque écriture relit ses
-lignes et tient « zéro ligne » pour un 404, jamais pour un succès.
+ne supprime que SES figures. Une écriture refusée rend zéro ligne : modification et suppression
+relisent leurs lignes et tiennent « zéro ligne » pour un 404, jamais pour un succès ; une création
+refusée rend 403, une création sans ligne relue rend 500.
 
 | Fichier                                                  | Rôle                                                                                                                                                                                                                                                                                                                     |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/lib/server/validation/geometry-figures.ts`          | Zod : `figureInputSchema` (bornes de la table, niveaux par `gradeCodeSchema`, 20 tags au plus), `parseFigureFormData`, `parseFigureListFilters` (`?grade=&tag=&tag=&q=&scope=mine\|public`)                                                                                                                              |
-| `src/lib/server/geometry-figures.ts`                     | `listGeometryFigures` (filtres combinés en ET, tags « au moins un », texte `ilike` échappé sur titre et description, récentes d'abord, 200 au plus, sans le script), `getOwnGeometryFigure`, `getPublicGeometryFigure`, `create/update/deleteGeometryFigure`                                                             |
+| `src/lib/server/geometry-figures.ts`                     | `listGeometryFigures` (filtres combinés en ET, tags « au moins un », texte `ilike` échappé sur titre et description, les plus récemment modifiées d'abord, 200 au plus, sans le script), `getOwnGeometryFigure`, `getPublicGeometryFigure`, `create/update/deleteGeometryFigure`                                         |
 | `src/lib/utils/geometry-figure-script.ts`                | `evaluateFigureScript` : exécute le script sans jamais lever ; une erreur rend son message « Ligne N… » et sa ligne ; budget de 200 000 pas (boucles imbriquées démesurées). `evaluateStoredFigure` : texte complet (en-tête éventuel + script), erreur d'en-tête ou de script, lignes comptées depuis le début du texte |
 | `src/lib/utils/stored-figure-header.ts`                  | Lecture et écriture de la valeur brute d'une clé de l'en-tête, ligne par ligne (les champs du formulaire) ; le reste du texte est rendu tel quel                                                                                                                                                                         |
 | `src/lib/components/geometry/StoredFigureForm.svelte`    | Formulaire : champs, champs « Affichage » liés à l'en-tête, texte à gauche, aperçu à droite redessiné 400 ms après la frappe, bouton « Prendre le cadrage actuel » ; un texte en erreur ne s'enregistre pas (bouton désactivé, réexécution à l'envoi) ; suppression avec confirmation                                    |
 | `src/lib/components/geometry/StoredFigurePreview.svelte` | `GeometryCanvas` (curseurs compris) réglée par l'en-tête, ou l'erreur                                                                                                                                                                                                                                                    |
-| `src/lib/components/geometry/FigureFrameLayer.svelte`    | Repère de l'en-tête (grille, axes fléchés, graduations) sous les objets, recalculé sur la vue courante (`buildFigureFrame` + `frameToSvg` du bloc ```figure) ; disparaît au-delà de 200 lignes par axe                                                                                                                   |
+| `src/lib/components/geometry/FigureFrameLayer.svelte`    | Repère de l'en-tête (grille, ou points du papier pointé, triangulaire ou hexagonal, axes fléchés, graduations) sous les objets, recalculé sur la vue courante (`buildFigureFrame` + `frameToSvg` du bloc ```figure) ; disparaît au-delà de 200 lignes par axe (40 points par axe pour un papier pointé)                  |
 | `src/lib/ubumark/utils/figure-view.ts`                   | `figureViewFromWindow` (fenêtre + taille → centre, px par unité, taille de toile, marge des axes ; bornée par le conteneur) et `windowFromCanvasView` (vue courante → fenêtre arrondie à 3 chiffres significatifs)                                                                                                       |
 
 **Réglages d'affichage.** Le texte enregistré (`dsl_script`) est exactement le contenu d'un bloc
@@ -366,7 +504,7 @@ l'en-tête qui garde cet affichage (`withBareScriptHeader` : `fenetre: -6.5 ; 6.
 { interactive: true })` (le parseur du bloc, sans doublon) lit `fenetre:` (facultative ici : sans
 elle, origine au centre et 40 px par unité), `taille:`, `axes:`, `grille:`, `graduations:`,
 `description:`, et les deux clés des figures interactives (admises aussi dans un bloc ```figure
-d'un texte depuis le 2026-10-29, cf. [ubumark](../ubumark.md)) : `deplacable: oui|non`
+d'un texte, cf. [ubumark](../ubumark.md)) : `deplacable: oui|non`
 (défaut non : points, vecteurs, textes et étiquettes figés, double-clic coupé ; les curseurs, le
 zoom et le déplacement de la vue restent actifs — prop `objectsMovable` de `GeometryCanvas` ; la
 prop `pointDrag` (`components/geometry/point-drag.ts`, vue Géométrie de l'atelier) passe avant :
@@ -408,6 +546,8 @@ pas encore lue par la toile (son `aria-label` reste générique). La garde du la
 (`dashboard/teacher/+layout.server.ts`) n'admet que le rôle `teacher` : un admin n'atteint pas
 ces pages. La citation d'une figure dans le cahier et le cours est le lot 2.
 
+_Vérifié le 2026-12-08._
+
 ## 8. Comment étendre
 
 ### Nouveau builtin
@@ -433,16 +573,18 @@ Interface + garde `isXxx` + union `GeoElement` dans `types/elements.ts` · branc
 doit faire l'aller-retour · `interaction/` s'il se manipule · `DRAWABLE_TYPES` de `figure-scene.ts`
 s'il doit passer au bloc ` ```figure `.
 
+_Vérifié le 2026-12-08._
+
 ## 9. Tests
 
-| Où                                        | Fichiers                                               | Cas (`it`/`test`)  |
-| ----------------------------------------- | ------------------------------------------------------ | ------------------ |
-| `src/lib/geometry-core/**/__tests__/`     | 168                                                    | ~3 480             |
-| `src/lib/constructions-v2/**/__tests__/`  | 10                                                     | ~200               |
-| `components/geometry/__tests__/` (client) | 1 + harnais `InstrumentHarness.svelte`                 | thème, instruments |
-| `ubumark/__tests__/figure/`               | bloc ` ```figure ` (parseur, scène, Typst, étiquettes) |                    |
+| Où                                        | Fichiers                                               | Cas (`it`/`test`)                                            |
+| ----------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| `src/lib/geometry-core/**/__tests__/`     | 174                                                    | ~3 560                                                       |
+| `src/lib/constructions-v2/**/__tests__/`  | 29                                                     | ~470                                                         |
+| `components/geometry/__tests__/` (client) | 3 + harnais `InstrumentHarness.svelte`                 | thème, instruments, aperçu de figure stockée, flocon de Koch |
+| `ubumark/__tests__/figure/`               | bloc ` ```figure ` (parseur, scène, Typst, étiquettes) |                                                              |
 
-`dsl/__tests__/` porte plus de la moitié des fichiers (95). Lancer un fichier ciblé :
+`dsl/__tests__/` porte plus de la moitié des fichiers (98). Lancer un fichier ciblé :
 
 ```bash
 pnpm test:server src/lib/geometry-core/graph/__tests__/parametric-newton.test.ts
@@ -450,7 +592,10 @@ pnpm test:client src/lib/components/geometry/__tests__/GeometryCanvas.theme.svel
 ```
 
 Angles morts connus : `compute-position.ts` n'est testé qu'à travers le DSL ; `rendering/bezier.ts`
-n'a qu'un test (`bezier-monotone.test.ts`) ; `validation/checks.ts` n'a pas d'appelant.
+n'a qu'un fichier de test dans le module (`bezier-monotone.test.ts`), plus le bloc `bezier` de
+`src/lib/grapheur/__tests__/evaluator.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## 10. Décisions
 
@@ -475,29 +620,22 @@ Pas d'ADR propre à la géométrie ; le PDF suit [ADR 0004](../../adr/0004-pdf-t
   moteur a été dépassée : `constructions-v2` est construit SUR le DSL.)
 
 Abandonné ou jamais fait : machine à états d'outils (création d'objets à la souris), index spatial
-RBush, `validation/` branché sur des exercices. Les figures faites par l'élève sont jugées
-ailleurs, sans `checks.ts` : case « figure » des questions, `src/lib/questions/construction/`
+RBush, prédicats de vérification branchés sur des exercices (le module `validation/`, sans
+appelant, a été retiré, M70). Les figures faites par l'élève sont jugées ailleurs : case « figure » des questions, `src/lib/questions/construction/`
 ([questions](../questions.md)).
+
+_Vérifié le 2026-12-08._
 
 ## 11. Points ouverts
 
 - `src/lib/utils/game/challenge-variables.ts` évalue encore par `new Function` une expression
-  venue de `game_challenges` (hors module ; à remplacer par `compile()`). Depuis T5
-  (2026-10-13), seule l'arithmétique y arrive (liste blanche `ARITHMETIC_ONLY` : chiffres, `.`,
+  venue de `game_challenges` (hors module ; à remplacer par `compile()`). Seule l'arithmétique y arrive (liste blanche `ARITHMETIC_ONLY` : chiffres, `.`,
   `e`, opérateurs, parenthèses, `Math.sqrt`) ; tout autre texte rend `NaN`. En prod, aucun des
-  464 défis n'a de variable ou de réponse de type `expression`, et seul le prof peut écrire la
+  464 défis n'a de variable ou de réponse de type `expression` (non vérifié le 2026-12-08), et seul le prof peut écrire la
   table.
 - La CSP autorise `unsafe-eval` pour Typst (`src/hooks.server.ts`).
 - `figure.ts` (~5 000 lignes) et `builtins.ts` (~7 400 lignes) sont les deux plus gros fichiers.
-- Trois interfaces de configuration Newton divergentes : `NewtonConfig`, `IntersectionConfig`,
-  `IntersectionConfig1D`.
-- `courbe("x^2 + y^2 = a^2")` avec `a = slider(…)` rend une conique **dégénérée** : les
-  coefficients sont évalués sans le curseur (`a` y vaut 0) et ne le suivent pas (constaté le
-  2026-10-18). La vue Figure de l'atelier contourne par `parameterRecipe` ; le DSL ne s'en sert
-  pas encore.
-- `courbe("x^2 = 4")` est refusée (« la variable y est absente ») au lieu de deux droites ;
-  l'atelier, lui, la dessine (marching squares).
-- `GeometryCanvas` écrit l'étiquette d'une courbe implicite avec `svg.label`, que
-  `implicitCurveToSVG` ne rend pas : le nom ne s'affiche pas (et le `<text>` n'a pas de `y`).
+
+_Vérifié le 2026-12-08._
 
 Historique (audits de mai 2026, journaux de chantier) : `docs/archive/` — ne décrit pas le code actuel.

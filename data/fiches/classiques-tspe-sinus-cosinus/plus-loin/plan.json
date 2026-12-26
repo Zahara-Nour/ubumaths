@@ -1,0 +1,73 @@
+{
+  "fiche": "Fonctions trigonométriques · Pour aller plus loin",
+  "fiche_en": "Trigonometric functions · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La fonction tangente",
+      "en_title": "The tangent function",
+      "category": "recherche",
+      "noeuds": [
+        "trigo",
+        "derivees",
+        "parite",
+        "asymptotes"
+      ],
+      "themes": [
+        "Fonctions trigonométriques",
+        "Limites de fonctions",
+        "Convexité"
+      ],
+      "note": "Fonction tangente : approfondissement possible du programme de Terminale spécialité (TSPE-460), pas un attendu ; l'énoncé la définit et explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "L'arc-en-ciel de Descartes",
+      "en_title": "Descartes' rainbow",
+      "category": "recherche",
+      "noeuds": [
+        "derivees",
+        "extremums",
+        "composees"
+      ],
+      "themes": [
+        "Fonctions trigonométriques",
+        "Optimisation",
+        "Géométrie : mesures"
+      ],
+      "note": "Loi de la réfraction et angle de réfraction fonction de l'angle d'incidence (dérivabilité admise) : hors programme de mathématiques ; l'énoncé donne la loi et n'utilise que la dérivée d'une composée."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Un signal carré fait de sinus",
+      "en_title": "A square wave made of sines",
+      "category": "recherche",
+      "noeuds": [
+        "derivees",
+        "parite",
+        "addition"
+      ],
+      "themes": [
+        "Fonctions trigonométriques"
+      ],
+      "note": "Sommes de Fourier et formule d'addition du sinus : hors programme de la spécialité ; l'énoncé donne la formule et n'utilise aucune intégrale."
+    }
+  ]
+}

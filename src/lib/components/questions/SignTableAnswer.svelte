@@ -15,7 +15,7 @@
 	évaluation notée, l'énoncé est masqué (`??1`, `?` seul). Le statut n'est jamais
 	porté par la couleur seule : chaque cellule a son libellé en toutes lettres.
 
-	SÉCURITÉ : la réponse de l'élève arrive neutralisée (`expected-result`) ; un
+	SÉCURITÉ : la réponse de l'élève arrive neutralisée (`simple-correction`) ; un
 	jeton inconnu est rendu en nœud texte, jamais en markdown.
 
 	@module components/questions/SignTableAnswer
@@ -24,8 +24,8 @@
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import { parseVariationTableContent } from '#lib/ubumark/parser/variation-table-parser.ts';
 	import type { HiddenCell, HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
-	import type { ExpectedSignCell } from '#lib/questions/expected-result.ts';
-	import { EXPECTED_STATUS_LABEL } from '#lib/questions/expected-result-markdown.ts';
+	import type { ExpectedSignCell } from '#lib/questions/simple-correction.ts';
+	import { EXPECTED_STATUS_LABEL } from '#lib/questions/simple-correction-markdown.ts';
 
 	interface Props {
 		/** Texte du bloc ```variation, sans `case:` */
@@ -190,17 +190,17 @@
 		font-weight: 400;
 	}
 
-	/* Couleurs posées par ExpectedResultView ; repli sur les tokens hors de lui */
+	/* Couleurs posées par SimpleCorrectionView ; repli sur les tokens hors de lui */
 	.tone-correct,
 	.tone-solution {
-		color: var(--expected-correct, var(--color-green-700, #15803d));
+		color: var(--expected-correct, var(--color-answer-correct));
 	}
 
 	.tone-incorrect {
-		color: var(--expected-incorrect, var(--color-red-700, #b91c1c));
+		color: var(--expected-incorrect, var(--color-answer-incorrect));
 	}
 
 	.tone-unoptimal {
-		color: var(--expected-unoptimal, var(--color-amber-700, #b45309));
+		color: var(--expected-unoptimal, var(--color-answer-unoptimal));
 	}
 </style>

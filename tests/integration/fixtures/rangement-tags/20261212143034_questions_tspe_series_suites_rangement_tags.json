@@ -1,0 +1,223 @@
+{
+	"migration": "supabase/migrations/20261212143034_questions_tspe_series_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f90ca7ce-8a19-4829-a81e-27b4c67b3be9",
+			"title": "Cours : énoncer le principe de récurrence",
+			"fichier": "A1-cours-carte-principe-de-recurrence.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "9f7a0091-b38f-43ca-a1ab-73ccef4aed16",
+			"title": "Cours : initialiser une récurrence au bon rang",
+			"fichier": "A2-cours-initialiser-au-bon-rang.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "11afe257-e053-4c34-9aa2-410ddd788dc4",
+			"title": "Cours : vrai ou faux sur le principe de récurrence",
+			"fichier": "A3-cours-vrai-faux-principe-de-recurrence.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "495d24d5-c054-4848-9f5e-db86cdc1257b",
+			"title": "Méthode : récurrence ou calcul direct ?",
+			"fichier": "B1-methode-recurrence-ou-pas.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "15be2464-118d-46ee-be4b-fff205179c5d",
+			"title": "Méthode : rédiger une récurrence (étapes)",
+			"fichier": "B2-methode-rediger-une-recurrence-etapes.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "ff120ec5-e876-486f-b5cd-3f458288d225",
+			"title": "Méthode : hérédité d'une inégalité sur une suite récurrente",
+			"fichier": "B3-methode-heredite-d-une-inegalite.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "2e08ee45-65d0-4fe1-a4b5-d9e9bd0f1205",
+			"title": "Récurrence : hérédité d'une divisibilité",
+			"fichier": "C1-application-recurrence-divisibilite.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "c9a2bbec-c5d3-41b2-95df-2130c3b841db",
+			"title": "Récurrence : écrire la somme au rang k + 1",
+			"fichier": "C2-application-recurrence-somme.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "3352c46f-099b-4529-aff5-25092637dd9b",
+			"title": "Cours : énoncer la définition d'une suite qui tend vers l'infini",
+			"fichier": "D1-cours-carte-limite-infinie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["TSPE-378"]
+		},
+		{
+			"id": "ccd998ee-f709-40e0-8ffe-664b33034e6c",
+			"title": "Cours : énoncer la définition d'une suite convergente",
+			"fichier": "D2-cours-carte-limite-finie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["TSPE-380"]
+		},
+		{
+			"id": "a761613b-09c0-4960-9fcc-e1a54e362526",
+			"title": "Cours : reconnaître la définition d'une limite infinie",
+			"fichier": "D3-cours-reconnaitre-limite-infinie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["TSPE-378"]
+		},
+		{
+			"id": "510a040c-c3df-4d4d-ac0c-f804a50421c3",
+			"title": "Cours : reconnaître la définition d'une suite convergente",
+			"fichier": "D4-cours-reconnaitre-limite-finie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["TSPE-380"]
+		},
+		{
+			"id": "1117fe7a-1ebb-4701-b67a-87ff678d50e3",
+			"title": "Cours : nier la définition d'une limite de suite",
+			"fichier": "D5-cours-negation-definition-limite.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["TSPE-302"]
+		},
+		{
+			"id": "5359e896-4499-42f9-86fe-3b881bacec0b",
+			"title": "Cours : énoncer les formes indéterminées",
+			"fichier": "E1-cours-carte-formes-indeterminees.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "14b0dac7-9685-49b8-8aed-8fffc5b4b449",
+			"title": "Cours : énoncer la limite de qⁿ selon q",
+			"fichier": "F1-cours-carte-limite-de-q-puissance-n.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "77137730-6914-4644-a097-3726446302ac",
+			"title": "Cours : selon q, la suite qⁿ converge, tend vers 0 ou n'a pas de limite",
+			"fichier": "F2-cours-valeurs-de-q.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "2ed8e810-b514-45b4-8765-5a5adf129c4b",
+			"title": "Cours : énoncer les théorèmes de comparaison et des gendarmes",
+			"fichier": "G1-cours-carte-comparaison-et-gendarmes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-381"]
+		},
+		{
+			"id": "d1e0ea16-dbf5-41f7-89f4-f9ac80151f0c",
+			"title": "Cours : énoncer le théorème de convergence monotone",
+			"fichier": "H1-cours-carte-convergence-monotone.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "89832f0d-66de-4782-9c80-e4c5b7cd5e5c",
+			"title": "Convergence monotone : encadrer la limite",
+			"fichier": "I1-application-encadrer-la-limite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "bf6f2cb4-e52e-4c4a-ab97-4056ec04e5a5",
+			"title": "Méthode : choisir comment étudier la limite d'une suite",
+			"fichier": "J1-methode-quelle-methode-pour-une-limite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "ed95b1fe-a663-4c33-9c57-3ce3cada846f",
+			"title": "Méthode : montrer qu'une suite récurrente converge (étapes)",
+			"fichier": "J2-methode-convergence-suite-recurrente-etapes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "94ed5e96-9186-45e1-9677-c7da3aaa5cd6",
+			"title": "Méthode : montrer qu'une suite tend vers +∞",
+			"fichier": "J3-methode-montrer-une-limite-infinie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "2be2fa38-5adf-4cf9-bbb6-a73c62ec8f46",
+			"title": "Évolution d'une population : interpréter une limite",
+			"fichier": "K1-probleme-interpreter-une-limite.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "71cf9063-e0dc-40d1-a926-e9fe6b344848",
+			"title": "Somme géométrique en situation : limite de la somme",
+			"fichier": "K2-probleme-limite-d-une-somme-geometrique.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

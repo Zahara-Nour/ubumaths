@@ -4,11 +4,13 @@ import { expect, test, type Browser, type Locator, type Page } from '@playwright
 import { BLOCK_CATALOG } from '../../src/lib/block-catalog/index';
 import { OFFICIAL_PROGRAMMES } from '../../src/lib/programmes/official-programmes';
 import { ADMIN, assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { allowClipboard, readClipboard } from './helpers/atelier';
 import {
 	collectErrors,
 	expectNoHorizontalOverflow,
 	expectReadableFont,
 	gotoSettled,
+	isNavigationAbortNoise,
 	shoot,
 	shootThemes
 } from './helpers/pages';
@@ -254,14 +256,18 @@ test('#1680 — /dev/diaporama : « Plein écran » couvre la page, « Quitter l
 	browser
 }, testInfo) => {
 	await openAs(browser, ADMIN, page);
+	// Jamais `networkidle` : la vidéo YouTube du diaporama de démo charge sans fin sous Firefox
+	// (flaky depuis le 2026-12-11, rouge la nuit du 2026-12-16)
 	await page.goto('/dev/diaporama');
-	await page.waitForLoadState('networkidle');
 	const full = page.getByRole('button', { name: /^Plein écran/ }).first();
 	await expect(full).toBeVisible();
 	await shootThemes(page, '1680-dev-diaporama', testInfo.project.name);
-	await full.click();
 	const quit = page.getByRole('button', { name: /Quitter le plein écran/ }).first();
-	await expect(quit).toBeVisible();
+	// Recliqué tant que la page n'est pas hydratée (le clic d'avant ne faisait rien)
+	await expect(async () => {
+		if (await full.isVisible()) await full.click();
+		await expect(quit).toBeVisible({ timeout: 2000 });
+	}).toPass({ timeout: 20_000 });
 	await quit.click();
 	await expect(page.getByRole('button', { name: /^Plein écran/ }).first()).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Transitions' })).toBeVisible();
@@ -276,21 +282,21 @@ test('#1687 — /aide-ecriture : Géométrie et Cercle trigonométrique, retours
 	browser
 }, testInfo) => {
 	await openAs(browser, TEACHER, page);
-	await page.goto('/aide-ecriture');
+	await gotoSettled(page, '/aide-ecriture');
 	await expect(page.locator('main a[href="/aide-ecriture/geometrie"]')).toContainText('Géométrie');
 	await expect(page.locator('main a[href="/aide-ecriture/cercle-trigo"]')).toContainText(
 		'Cercle trigonométrique'
 	);
-	await page.goto('/aide-ecriture/geometrie');
+	await gotoSettled(page, '/aide-ecriture/geometrie');
 	await expect(page.getByRole('heading', { level: 1, name: 'Géométrie' })).toBeVisible();
 	await expect(page.getByRole('link', { name: /Retour à l’aide à l’écriture/ })).toHaveAttribute(
 		'href',
 		'/aide-ecriture'
 	);
-	await page.goto('/aide-ecriture/geometrie/sliders/koch');
+	await gotoSettled(page, '/aide-ecriture/geometrie/sliders/koch');
 	await page.waitForLoadState('networkidle');
 	await expect(page.getByRole('link', { name: /Retour aux sliders/ })).toBeVisible();
-	await page.goto('/aide-ecriture/cercle-trigo');
+	await gotoSettled(page, '/aide-ecriture/cercle-trigo');
 	await page.waitForLoadState('networkidle');
 	await expect(page.locator('svg.trig-circle-svg').first()).toBeVisible();
 	// #1695 (part prof) : l'exemple « Mode interactif » se dessine, plus de « figure non dessinée »
@@ -310,16 +316,12 @@ test('#1687 — /aide-ecriture : Géométrie et Cercle trigonométrique, retours
 test('#1764/#1767 — /aide-ecriture/blocs : les cartes du catalogue, chaque fiche (réglages, Copier, rendus, erreurs, Essayer)', async ({
 	page,
 	browser,
-	context,
 	isMobile
 }, testInfo) => {
 	test.setTimeout(480_000);
 	await openAs(browser, TEACHER, page);
-	// Le presse-papiers n'est lisible que sous Chromium
-	const canReadClipboard =
-		testInfo.project.name !== 'iphone' && !testInfo.project.name.includes('safari');
-	if (canReadClipboard) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-	await page.goto('/aide-ecriture/blocs');
+	await allowClipboard(page);
+	await gotoSettled(page, '/aide-ecriture/blocs');
 	const hrefs = await page
 		.locator('main ul a')
 		.evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
@@ -355,12 +357,7 @@ test('#1764/#1767 — /aide-ecriture/blocs : les cartes du catalogue, chaque fic
 		const source = (await first.locator('pre').first().textContent()) ?? '';
 		await first.getByRole('button', { name: 'Copier' }).click();
 		await expect(first.getByRole('button', { name: /Copié/ })).toBeVisible();
-		if (canReadClipboard) {
-			expect(
-				await page.evaluate(() => navigator.clipboard.readText()),
-				`${href} : presse-papiers`
-			).toBe(source);
-		}
+		expect(await readClipboard(page), `${href} : presse-papiers`).toBe(source);
 		// Erreurs fréquentes : leur message est situé (ligne dite)
 		const mistakes = page
 			.locator('section', { has: page.getByRole('heading', { name: 'Erreurs fréquentes' }) })
@@ -536,11 +533,12 @@ test('#1688 — BO (texte) 5e : le tableau « élection des délégués » ; CP 
 	browser
 }) => {
 	await openAs(browser, TEACHER, page);
-	await page.goto('/dashboard/teacher/programme?grade=5&vue=texte');
+	// La page réécrit son adresse en s'hydratant : sans attendre, le `goto` suivant est interrompu
+	await gotoSettled(page, '/dashboard/teacher/programme?grade=5&vue=texte');
 	const article = page.locator('article.bo-texte');
 	await expect(article).toContainText('élection des délégués');
 	await expect(article.locator('table').filter({ hasText: 'Alexis' }).first()).toBeVisible();
-	await page.goto('/dashboard/teacher/programme?grade=CE2&vue=texte');
+	await gotoSettled(page, '/dashboard/teacher/programme?grade=CE2&vue=texte');
 	const ce2 = page.locator('article.bo-texte');
 	await expect(ce2).toContainText('(Illustration : voir le PDF, page');
 	await expect(ce2).toContainText(/Exemples de réussite/);
@@ -782,13 +780,13 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		).toContain('4 / 4');
 	});
 
-	test('« En classe » (/automaths) : la page s’ouvre sans erreur', async ({
+	test('« En classe » (/automaths/catalogue) : la page s’ouvre sans erreur', async ({
 		page,
 		browser
 	}, testInfo) => {
 		const bag = collectErrors(page);
 		await openAs(browser, TEACHER, page);
-		const response = await page.goto('/automaths');
+		const response = await page.goto('/automaths/catalogue');
 		expect(response?.status()).toBeLessThan(400);
 		await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 		// WebKit (Safari, iPhone) : ~110 erreurs « access control checks » sur /api/teacher/classes et
@@ -796,10 +794,18 @@ test.describe('#1731 — présentation d’un carnet Python (/python-notebook/[i
 		if (testInfo.project.name === 'ordi-safari' || testInfo.project.name === 'iphone') {
 			testInfo.annotations.push({
 				type: 'écart WebKit',
-				description: `${bag.errors.length} erreurs de console sur /automaths`
+				description: `${bag.errors.length} erreurs de console sur /automaths/catalogue`
 			});
 		} else {
-			expect(bag.errors, 'erreurs').toEqual([]);
+			const errors = bag.errors.filter((e) => !isNavigationAbortNoise(e, testInfo.project.name));
+			// Le bruit écarté reste lisible dans le rapport
+			if (errors.length < bag.errors.length) {
+				testInfo.annotations.push({
+					type: 'bruit de navigation écarté',
+					description: `${bag.errors.length - errors.length} erreur(s) de requête coupée`
+				});
+			}
+			expect(errors, 'erreurs').toEqual([]);
 		}
 	});
 });
@@ -973,3 +979,72 @@ test.describe(
 		});
 	}
 );
+
+// ============================================================================
+// E83 — tableau de bord du prof : un chargement qui échoue ne repart pas en boucle
+// ============================================================================
+
+test.describe('E83 — tableau de bord du prof : un seul essai de chargement par ouverture', () => {
+	/** Compte les appels à une API du tableau de bord et leur répond par `reponse` */
+	async function compter(
+		page: Page,
+		chemin: string,
+		reponse: 'coupure' | { status: number; json: unknown }
+	): Promise<{ appels: number }> {
+		const compte = { appels: 0 };
+		await page.route(`**${chemin}`, async (route) => {
+			compte.appels += 1;
+			if (reponse === 'coupure') await route.abort('failed');
+			else await route.fulfill({ status: reponse.status, json: reponse.json });
+		});
+		return compte;
+	}
+
+	test('E83 — les classes ne se chargent pas (réseau coupé) : un seul appel, un seul message', async ({
+		page,
+		browser
+	}) => {
+		const classes = await compter(page, '/api/teacher/classes', 'coupure');
+		await openAs(browser, TEACHER, page);
+		const message = page.getByText(/^Erreur lors du chargement des (?!périodes)/);
+		await expect(message.first()).toBeVisible();
+		// Le temps d'une boucle : avant le correctif, des dizaines d'appels en une seconde
+		await page.waitForTimeout(2000);
+		expect(classes.appels, 'appels à /api/teacher/classes').toBe(1);
+		expect(await message.count(), 'messages d’erreur affichés').toBe(1);
+	});
+
+	test('E83 — le serveur répond une erreur 500 pour les classes : un seul appel', async ({
+		page,
+		browser
+	}) => {
+		const classes = await compter(page, '/api/teacher/classes', {
+			status: 500,
+			json: { message: 'panne' }
+		});
+		await openAs(browser, TEACHER, page);
+		await expect(
+			page.getByText(/^Erreur lors du chargement des (?!périodes)/).first()
+		).toBeVisible();
+		await page.waitForTimeout(2000);
+		expect(classes.appels, 'appels à /api/teacher/classes').toBe(1);
+	});
+
+	test('E83 — un prof sans classe : la liste vide est demandée une seule fois, sans message d’erreur', async ({
+		page,
+		browser
+	}) => {
+		const classes = await compter(page, '/api/teacher/classes', {
+			status: 200,
+			json: { classes: [] }
+		});
+		await openAs(browser, TEACHER, page);
+		await expect.poll(() => classes.appels).toBeGreaterThan(0);
+		await page.waitForTimeout(2000);
+		expect(classes.appels, 'appels à /api/teacher/classes').toBe(1);
+		await expect(page.getByText(/^Erreur lors du chargement des/)).toHaveCount(0);
+	});
+
+	// Les périodes (`/api/teacher/periods`) ont le même correctif, sans vérification ici : le prof de
+	// la base locale n'a pas d'école, la demande ne part pas.
+});

@@ -396,6 +396,172 @@ test.describe('#2825 — clic sur une notification', () => {
 			});
 		});
 	}
+
+	test.describe('ordinateur, à la souris', () => {
+		test.use({ viewport: DESKTOP });
+
+		test('V376 — « Marquer comme lue » à droite du texte, au survol seulement @bureau', async ({
+			page
+		}) => {
+			const notifTitle = await seedNotification('/dashboard/teacher/programme', 'survol');
+			await signIn(page, TEACHER);
+			await gotoSettled(page, '/dashboard/notifications');
+			const heading = page.getByRole('heading', { name: notifTitle, level: 3 });
+			const card = page.locator('div.group').filter({ has: heading });
+			const markAsRead = card.getByRole('button', { name: 'Marquer comme lue', exact: true });
+			await expect(heading).toBeVisible();
+			await page.mouse.move(0, 0);
+			await expect(markAsRead).toHaveCSS('opacity', '0');
+			await card.hover();
+			await expect(markAsRead).toHaveCSS('opacity', '1');
+			const headingBox = await heading.boundingBox();
+			const buttonBox = await markAsRead.boundingBox();
+			if (!headingBox || !buttonBox) throw new Error('carte non mesurable');
+			expect(buttonBox.x).toBeGreaterThanOrEqual(headingBox.x + headingBox.width);
+		});
+	});
+
+	test.describe('téléphone, au doigt', () => {
+		test.use({ viewport: PHONE, hasTouch: true });
+
+		test('V376 — le texte prend la largeur de la carte, « Marquer comme lue » visible dessous', async ({
+			page
+		}) => {
+			const notifTitle = await seedNotification('/dashboard/teacher/programme', 'telephone');
+			await signIn(page, TEACHER);
+			await gotoSettled(page, '/dashboard/notifications');
+			const card = page
+				.locator('div.group')
+				.filter({ has: page.getByRole('heading', { name: notifTitle, level: 3 }) });
+			const heading = card.getByRole('heading', { level: 3 });
+			const markAsRead = card.getByRole('button', { name: 'Marquer comme lue', exact: true });
+			await expect(heading).toBeVisible();
+			await expect(markAsRead).toHaveCSS('opacity', '1');
+
+			const cardBox = await card.boundingBox();
+			const headingBox = await heading.boundingBox();
+			const buttonBox = await markAsRead.boundingBox();
+			if (!cardBox || !headingBox || !buttonBox) throw new Error('carte non mesurable');
+			expect(headingBox.width).toBeGreaterThan(cardBox.width * 0.6);
+			expect(buttonBox.y).toBeGreaterThan(headingBox.y + headingBox.height);
+			await page.screenshot({ path: '.captures/verifs/notifications-telephone.png' });
+
+			await markAsRead.tap();
+			await expect(heading).toHaveCount(0);
+			await expect(page).toHaveURL(/\/dashboard\/notifications/);
+		});
+	});
+});
+
+// ============================================================================
+// Bandeau de notification (tableau de bord)
+// ============================================================================
+
+test.describe('V384 — bandeau de notification', () => {
+	/** Trois notifications fictives rendues par le serveur intercepté : rien n'est écrit en base */
+	async function openWithBanner(page: Page): Promise<Locator> {
+		const notifications = [
+			{ title: 'Nouvel exercice à faire pour jeudi : second degré', label: 'Voir l’exercice' },
+			{ title: 'Récompense hebdomadaire Jeux', label: null },
+			{ title: 'Contrôle de lundi', label: 'Voir' }
+		].map(({ title, label }, index) => ({
+			id: `00000000-0000-4000-8000-00000000000${index + 1}`,
+			created_at: new Date(Date.now() - (index + 1) * 3_600_000).toISOString(),
+			created_by: null,
+			title,
+			message: 'Notification de vérification',
+			type: 'info',
+			priority: 'normal',
+			action_label: label,
+			action_url: label ? '/dashboard' : null,
+			target_type: 'users',
+			expires_at: '2099-01-01T00:00:00Z',
+			is_system: true,
+			system_event_type: null,
+			is_read: false
+		}));
+		await page.route('**/api/notifications/unread?**', (route) =>
+			route.fulfill({
+				json: { notifications, pagination: { total: 3, totalPages: 1, hasMore: false } }
+			})
+		);
+		await page.route('**/api/notifications/mark-read', (route) =>
+			route.fulfill({ json: { success: true } })
+		);
+		await signIn(page, TEACHER);
+		await gotoSettled(page, '/dashboard');
+		const banner = page
+			.locator('main [data-hors-capture]')
+			.filter({ has: page.getByRole('button', { name: 'Notification suivante' }) });
+		await expect(banner).toBeVisible();
+		return banner;
+	}
+
+	for (const width of [390, 320]) {
+		test.describe(`téléphone de ${width} px, au doigt`, () => {
+			test.use({ viewport: { width, height: 844 }, hasTouch: true });
+
+			test(`V384 — à ${width} px, chaque bouton tient dans l'écran et la croix marque comme lue`, async ({
+				page
+			}) => {
+				const banner = await openWithBanner(page);
+				const title = banner.getByText('Nouvel exercice à faire pour jeudi : second degré');
+				const close = banner.getByRole('button', { name: 'Fermer', exact: true });
+
+				for (const name of [
+					'Notification précédente',
+					'Notification suivante',
+					'Voir l’exercice',
+					'Fermer'
+				]) {
+					const box = await banner.getByRole('button', { name, exact: true }).boundingBox();
+					if (!box) throw new Error(`bouton « ${name} » non mesurable`);
+					expect(box.x, name).toBeGreaterThanOrEqual(0);
+					expect(box.x + box.width, name).toBeLessThanOrEqual(width);
+				}
+				await expect(banner.getByRole('button', { name: 'Marquer comme lue' })).toBeHidden();
+
+				const titleBox = await title.boundingBox();
+				const closeBox = await close.boundingBox();
+				if (!titleBox || !closeBox) throw new Error('bandeau non mesurable');
+				expect(titleBox.width).toBeGreaterThan(width * 0.5);
+				// La croix est en haut, à côté du texte ; les flèches passent dessous
+				expect(closeBox.y).toBeLessThan(titleBox.y + titleBox.height);
+				const next = await banner
+					.getByRole('button', { name: 'Notification suivante' })
+					.boundingBox();
+				expect(next?.y ?? 0).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+				await page.screenshot({ path: `.captures/verifs/bandeau-notification-${width}.png` });
+
+				await close.tap();
+				await expect(title).toHaveCount(0);
+				await expect(banner.getByText('Récompense hebdomadaire Jeux')).toBeVisible();
+			});
+		});
+	}
+
+	test.describe('ordinateur', () => {
+		test.use({ viewport: DESKTOP });
+
+		test('V384 — sur ordinateur, tout reste sur une ligne, « Marquer comme lue » compris @bureau', async ({
+			page
+		}) => {
+			const banner = await openWithBanner(page);
+			const centers: number[] = [];
+			for (const name of [
+				'Notification suivante',
+				'Voir l’exercice',
+				'Marquer comme lue',
+				'Fermer'
+			]) {
+				const box = await banner.getByRole('button', { name, exact: true }).boundingBox();
+				if (!box) throw new Error(`bouton « ${name} » non mesurable`);
+				centers.push(box.y + box.height / 2);
+			}
+			expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(2);
+			await page.screenshot({ path: '.captures/verifs/bandeau-notification-ordi.png' });
+		});
+	});
 });
 
 // ============================================================================

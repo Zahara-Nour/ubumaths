@@ -1,0 +1,409 @@
+{
+	"id": "62105594-17b0-4a0e-91e1-f5be360db13f",
+	"title": "Calculer une fréquence marginale",
+	"description": "Tableau croisé de 200 élèves : fréquence d'une modalité, en pourcentage ou en fraction",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(t2)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t2}}",
+							"message": "Tu as donné l'effectif : divise-le par l'effectif total, puis exprime-le en pourcentage.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:(t2)/200}}",
+							"message": "Tu as donné la fréquence : on demande un pourcentage, multiplie par $100$.",
+							"label": "Fréquence au lieu du pourcentage"
+						},
+						{
+							"answer": "{{if:(200*(f2)-(tf)*(t2))*(100*(f2)-(tf)*(t2))!=0|{{eval:100*(f2)/(tf)}}|{{t2}}}}",
+							"message": "Tu as calculé la part parmi les filles seulement : on demande la part parmi tous les élèves.",
+							"label": "Parmi les filles"
+						}
+					]
+				}
+			],
+			"statement": "Le tableau ci-dessous donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```\n\nQuel pourcentage des élèves du lycée sont demi-pensionnaires ?\n\n$?\\,\\%$",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "10..35"
+				},
+				{
+					"name": "f2",
+					"expression": "10..35"
+				},
+				{
+					"name": "f3",
+					"expression": "10..35"
+				},
+				{
+					"name": "g1",
+					"expression": "10..35"
+				},
+				{
+					"name": "g2",
+					"expression": "10..35"
+				},
+				{
+					"name": "g3",
+					"expression": "eval:200-(f1)-(f2)-(f3)-(g1)-(g2)"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:(f1)+(f2)+(f3)"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:(g1)+(g2)+(g3)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:(f1)+(g1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:(f2)+(g2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:(f3)+(g3)"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:(tf)+(tg)"
+				}
+			],
+			"conditions": ["mod(t2,2) == 0"],
+			"correction": {
+				"steps": [
+					"Fréquence marginale : effectif des demi-pensionnaires (ligne **Total**) divisé par l'effectif total.",
+					"$\\dfrac{ {{t2}} }{ {{nt}} }={{eval:(t2)/200;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(t2)/2}}\\,\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(tf)/(nt)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(tf)/(tg)}}",
+							"message": "Tu as divisé par le nombre de garçons : la fréquence se calcule sur l'effectif total.",
+							"label": "Filles ÷ garçons"
+						},
+						{
+							"answer": "{{tf}}",
+							"message": "Tu as donné l'effectif des filles : divise-le par l'effectif total.",
+							"label": "Effectif"
+						},
+						{
+							"answer": "{{eval:100*(tf)/(nt)}}",
+							"message": "Tu as donné un pourcentage : une fréquence est un nombre entre $0$ et $1$.",
+							"label": "Pourcentage"
+						}
+					]
+				}
+			],
+			"statement": "Le tableau ci-dessous donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```\n\nQuelle est la fréquence des filles dans l'ensemble du lycée ? Donne une fraction irréductible ou un nombre décimal.\n\n$?$",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "10..35"
+				},
+				{
+					"name": "f2",
+					"expression": "10..35"
+				},
+				{
+					"name": "f3",
+					"expression": "10..35"
+				},
+				{
+					"name": "g1",
+					"expression": "10..35"
+				},
+				{
+					"name": "g2",
+					"expression": "10..35"
+				},
+				{
+					"name": "g3",
+					"expression": "eval:200-(f1)-(f2)-(f3)-(g1)-(g2)"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:(f1)+(f2)+(f3)"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:(g1)+(g2)+(g3)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:(f1)+(g1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:(f2)+(g2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:(f3)+(g3)"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:(tf)+(tg)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence marginale : effectif des filles (colonne **Total**) divisé par l'effectif total.",
+					"$\\dfrac{ {{tf}} }{ {{nt}} }=\\textcolor{{{color:primary.0}}}{{{eval:(tf)/(nt)}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Demi-pensionnaires : 64/200 = 32 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Erreur : l'effectif (64)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["42.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Erreur : filles demi-pensionnaires parmi les filles (42,5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Filles : 80/200 = 2/5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Filles : 0,4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30",
+				"g3": "65",
+				"nt": "200",
+				"t1": "55",
+				"t2": "64",
+				"t3": "81",
+				"tf": "80",
+				"tg": "120"
+			},
+			"description": "Erreur : filles / garçons (2/3)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : effectif t₂",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par l'effectif total, puis exprime-le en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur prévue : fréquence t₂/200",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["0{,}32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la fréquence : on demande un pourcentage, multiplie par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : part parmi les filles",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["42{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la part parmi les filles seulement : on demande la part parmi tous les élèves."
+			}
+		},
+		{
+			"description": "Erreur prévue : tf/tg",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de garçons : la fréquence se calcule sur l'effectif total."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif tf",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif des filles : divise-le par l'effectif total."
+			}
+		},
+		{
+			"description": "Erreur prévue : 100 × fréquence",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "30",
+				"f2": "34",
+				"f3": "16",
+				"g1": "25",
+				"g2": "30"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un pourcentage : une fréquence est un nombre entre $0$ et $1$."
+			}
+		}
+	]
+}

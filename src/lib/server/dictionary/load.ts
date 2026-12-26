@@ -4,7 +4,7 @@
  *
  * Le site entier lit les mêmes entrées : celles qui ne sont pas masquées,
  * dans l'ordre d'origine (`position` : un renvoi vise le premier terme
- * principal de son nom). Le filtre `hidden` est explicite : l'admin, à qui la
+ * principal de son nom). Le filtre `hidden` est explicite : le prof, à qui la
  * RLS montre aussi les entrées masquées, lit le même dictionnaire que les
  * élèves, et le résultat peut être gardé en mémoire pour tous.
  *
@@ -14,7 +14,7 @@
  *
  * Une modification est visible au plus tard 5 minutes après (spécification,
  * comportement 3) : 90 s ici, 90 s au CDN, 1 min au navigateur, soit 4 min
- * (`/api/dictionnaire`). L'admin demande une lecture fraîche. Base
+ * (`/api/dictionnaire`). Le prof demande une lecture fraîche. Base
  * injoignable : la dernière lecture sert encore 15 minutes au plus.
  *
  * @module server/dictionary/load
@@ -41,7 +41,7 @@ export const DICTIONARY_FALLBACK_MS = 15 * 60 * 1000;
 
 /** Cache de `/api/dictionnaire` : navigateur 1 min, CDN 90 s. */
 export const DICTIONARY_PUBLIC_CACHE = 'public, max-age=60, s-maxage=90';
-export const DICTIONARY_ADMIN_CACHE = 'private, no-store';
+export const DICTIONARY_EDITOR_CACHE = 'private, no-store';
 
 /** PostgREST ne rend pas plus de lignes par requête (`max_rows`). */
 const PAGE_SIZE = 1000;
@@ -71,7 +71,7 @@ let inflight: Promise<Glossary> | null = null;
 
 /**
  * ⚠️ Invariant : le résultat ne dépend pas de l'appelant. La lecture se fait
- * avec le client de la première requête venue (visiteur, élève, admin), puis
+ * avec le client de la première requête venue (visiteur, élève, prof), puis
  * sert à tous : seul le filtre `hidden` décide, et aucune policy de lecture ne
  * varie selon le lecteur. Une policy par niveau ou par école casserait cette
  * mémoire : lire alors avec un client anonyme dédié.
@@ -109,7 +109,7 @@ function readOnce(supabase: SupabaseClient<Database>): Promise<Glossary> {
 }
 
 /**
- * Les entrées visibles du dictionnaire. `fresh` relit la base (admin qui vient
+ * Les entrées visibles du dictionnaire. `fresh` relit la base (prof qui vient
  * d'enregistrer) ; sinon une lecture de moins de 90 secondes est réutilisée.
  * Base injoignable : la dernière lecture réussie, si elle a moins de 15 minutes.
  */
@@ -139,15 +139,12 @@ export async function loadGlossary(
 	}
 }
 
-/** Oublier la lecture gardée (après un enregistrement de l'admin, et entre deux tests). */
+/** Oublier la lecture gardée (après un enregistrement du prof, et entre deux tests). */
 export function forgetDictionary(): void {
 	memo = null;
 }
 
-/** L'admin (connecté, ou prof élevé) : lui seul voit ses modifications tout de suite. */
-export function isDictionaryAdmin(locals: App.Locals): boolean {
-	return (
-		Boolean(locals.adminElevation?.active && locals.adminSupabase) ||
-		(Boolean(locals.user) && locals.profile?.role === 'admin')
-	);
+/** Le prof, qui écrit le dictionnaire (écart D43) : lui seul voit ses modifications tout de suite. */
+export function isDictionaryEditor(locals: App.Locals): boolean {
+	return Boolean(locals.user) && locals.profile?.role === 'teacher';
 }

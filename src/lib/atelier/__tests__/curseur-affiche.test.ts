@@ -7,6 +7,7 @@
  * Rangé seulement quand il est affiché : la version de l'état ne bouge pas.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { loadAtelier, saveAtelier } from '../persistence';
@@ -38,7 +39,7 @@ function withShownSlider(): Atelier {
 
 function shown(atelier: Atelier, name: string): boolean {
 	const object = atelier.get(name);
-	return object !== undefined && isValue(object) && object.sliderShown === true;
+	return object !== undefined && isValue(object) && pouchOf(object).sliderShown === true;
 }
 
 describe('le curseur affiché depuis le menu', () => {

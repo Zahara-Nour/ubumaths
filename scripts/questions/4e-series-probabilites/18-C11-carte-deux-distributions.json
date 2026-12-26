@@ -1,0 +1,34 @@
+{
+	"id": "a6bc7caf-1923-409f-86a1-6ca200f7c597",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "4-050"
+	},
+	"title": "Cours : distribution des fréquences et des probabilités",
+	"description": "Carte de cours : les fréquences s'observent, les probabilités se calculent ; deux diagrammes de même échelle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle différence y a-t-il entre la distribution des **fréquences** et la distribution des **probabilités** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les **fréquences** viennent de l'expérience : on **observe**. Fréquence d'une issue = son effectif ÷ le nombre de répétitions.",
+					"Les **probabilités** viennent du raisonnement : on **calcule**, sans faire l'expérience.",
+					"On les compare avec deux diagrammes en barres **de même échelle**. Voici une roue de quatre couleurs :\n\n```barres\ntitre: Calculé : probabilités\naxes: Couleur ; Probabilité (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 40 %\nBleu = 30 %\nVert = 20 %\nJaune = 10 %\n```\n\n```barres\ntitre: Observé : fréquences\naxes: Couleur ; Fréquence (%)\naxe: 0 à 50, de 5 en 5\ntaille: petite\nRouge = 45 %\nBleu = 25 %\nVert = 20 %\nJaune = 10 %\n```",
+					"Sur un grand nombre de répétitions, les deux diagrammes se ressemblent, sans être égaux."
+				]
+			},
+			"hint": "Laquelle des deux change si on recommence l'expérience ?"
+		}
+	],
+	"testSpecs": []
+}

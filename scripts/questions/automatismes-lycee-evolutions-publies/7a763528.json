@@ -1,0 +1,396 @@
+{
+	"id": "7a763528-d666-4d02-95ed-7fff218b9b7b",
+	"title": "Coefficient multiplicateur réciproque",
+	"description": "Le coefficient de l'évolution réciproque est l'inverse du coefficient (fraction quand ce n'est pas un décimal)",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100/(100+(t))}}"
+				}
+			],
+			"statement": "Une grandeur est multipliée par ${{eval:1+(t)/100;d}}$.\n\nPar quel nombre faut-il multiplier la nouvelle valeur pour retrouver la valeur de départ ?\n\nCoefficient réciproque : $?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "25|60|100|150|20|50|-20|-25|-40|-50|-60|-75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour revenir à la valeur de départ, on multiplie par l'**inverse** du coefficient multiplicateur.",
+					"$\\dfrac{1}{ {{eval:1+(t)/100;d}} }=\\dfrac{100}{ {{eval:100+(t)}} }=\\textcolor{{{color:primary.0}}}{{{eval:100/(100+(t))}}}$.",
+					"{{if:mod(100000,100+(t))==0|En écriture décimale : ${{eval:100/(100+(t));d}}$.|Ce n'est pas un nombre décimal : on garde la fraction.}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100/(100+(t))}}"
+				}
+			],
+			"statement": "Une grandeur est multipliée par ${{eval:1+(t)/100;d}}$, puis le résultat est multiplié par un nombre $k$ : on retrouve la valeur de départ.\n\nQuelle est la valeur de $k$ ?\n\n$k=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "25|60|100|150|-20|-50|-60|-75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On retrouve la valeur de départ : le coefficient global vaut $1$, donc ${{eval:1+(t)/100;d}}\\times k=1$.",
+					"$k=\\dfrac{1}{ {{eval:1+(t)/100;d}} }=\\textcolor{{{color:primary.0}}}{{{eval:100/(100+(t));d}}}$ : c'est l'inverse du coefficient."
+				]
+			}
+		},
+		{
+			"statement": "Une grandeur est multipliée par ${{eval:1+(t)/100;d}}$.\n\nPar quel nombre faut-il multiplier la nouvelle valeur pour retrouver la valeur de départ ? Réponds par une fraction irréductible.\n\nCoefficient réciproque : $?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "5|15|35|45|55|65|85|95|-5|-15|-35|-45|-55|-65|-85"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(100,abs(t))"
+				},
+				{
+					"name": "pn",
+					"expression": "eval:100/(g)"
+				},
+				{
+					"name": "pd",
+					"expression": "eval:(100+(t))/(g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{pn}} }{ {{pd}} }",
+					"requiredForm": {
+						"pattern": "{{pn}}/{{pd}}"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100+(t))/100;d}}",
+							"message": "Tu as donné le coefficient de l'évolution elle-même : pour revenir au départ, il faut multiplier par son inverse.",
+							"label": "Coefficient non inversé"
+						},
+						{
+							"answer": "\\dfrac{100}{ {{eval:abs(t)}} }",
+							"message": "Tu as pris l'inverse du taux : il faut l'inverse du coefficient multiplicateur, $1$ plus ou moins le taux.",
+							"label": "Inverse du taux"
+						},
+						{
+							"answer": "\\dfrac{100}{ {{eval:100-(t)}} }",
+							"message": "Tu as inversé le coefficient de l'évolution contraire : l'inverse de ce coefficient ne fait pas revenir au départ.",
+							"label": "Inverse de l'évolution contraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour revenir à la valeur de départ, on multiplie par l'**inverse** du coefficient multiplicateur.",
+					"$\\dfrac{1}{ {{eval:1+(t)/100;d}} }=\\dfrac{100}{ {{eval:100+(t)}} }=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{pn}} }{ {{pd}} }}$ après simplification par ${{g}}$.",
+					"Ce n'est pas un nombre décimal : on garde la fraction irréductible."
+				]
+			},
+			"hint": "Écris l'inverse du coefficient multiplicateur, d'abord sous la forme $\\dfrac{100}{\\ldots}$, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0.8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "25"
+			},
+			"description": "× 1,25 → × 0,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\dfrac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "25"
+			},
+			"description": "En fraction 4/5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.75"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "25"
+			},
+			"description": "Erreur : 0,75 (taux opposé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\dfrac{5}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "× 1,2 → × 5/6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "Erreur : 0,8 (taux opposé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.83"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "20"
+			},
+			"description": "Erreur : arrondi 0,83",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"t": "-75"
+			},
+			"description": "× 0,25 → k = 4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1.75"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"t": "-75"
+			},
+			"description": "Erreur : 1,75",
+			"variationIndex": 1
+		},
+		{
+			"description": "× 1,15 → × 20/23",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{23}"]
+		},
+		{
+			"description": "× 1,15 → 20/23 saisi en ligne",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20/23"]
+		},
+		{
+			"description": "× 0,85 → × 20/17",
+			"variationIndex": 2,
+			"variables": {
+				"t": "-15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{17}"]
+		},
+		{
+			"description": "× 1,35 → × 20/27",
+			"variationIndex": 2,
+			"variables": {
+				"t": "35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{27}"]
+		},
+		{
+			"description": "× 0,65 → × 20/13",
+			"variationIndex": 2,
+			"variables": {
+				"t": "-35"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{13}"]
+		},
+		{
+			"description": "× 1,05 → × 20/21",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{21}"]
+		},
+		{
+			"description": "× 0,95 → × 20/19",
+			"variationIndex": 2,
+			"variables": {
+				"t": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{19}"]
+		},
+		{
+			"description": "× 1,45 → × 20/29",
+			"variationIndex": 2,
+			"variables": {
+				"t": "45"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{29}"]
+		},
+		{
+			"description": "× 0,55 → × 20/11",
+			"variationIndex": 2,
+			"variables": {
+				"t": "-45"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\dfrac{20}{11}"]
+		},
+		{
+			"description": "Fraction non réduite : 100/115 refusée (irréductible exigée)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{100}{115}"]
+		},
+		{
+			"description": "Fraction non réduite : 40/46 refusée (irréductible exigée)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\dfrac{40}{46}"]
+		},
+		{
+			"description": "Valeur approchée 0,87 refusée",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0{,}87"]
+		},
+		{
+			"description": "Erreur : × 1,15 → 23/20 (non inversé)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient de l'évolution elle-même : pour revenir au départ, il faut multiplier par son inverse."
+			},
+			"answers": ["\\dfrac{23}{20}"]
+		},
+		{
+			"description": "Erreur : × 1,15 → 1,15 en décimal",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le coefficient de l'évolution elle-même : pour revenir au départ, il faut multiplier par son inverse."
+			},
+			"answers": ["1{,}15"]
+		},
+		{
+			"description": "Erreur : × 1,15 → 1/0,15 = 20/3",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse du taux : il faut l'inverse du coefficient multiplicateur, $1$ plus ou moins le taux."
+			},
+			"answers": ["\\dfrac{20}{3}"]
+		},
+		{
+			"description": "Erreur : × 1,15 → 20/17 (sens contraire)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le coefficient de l'évolution contraire : l'inverse de ce coefficient ne fait pas revenir au départ."
+			},
+			"answers": ["\\dfrac{20}{17}"]
+		},
+		{
+			"description": "Erreur : × 0,85 → 20/23 (sens contraire)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "-15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le coefficient de l'évolution contraire : l'inverse de ce coefficient ne fait pas revenir au départ."
+			},
+			"answers": ["\\dfrac{20}{23}"]
+		}
+	]
+}

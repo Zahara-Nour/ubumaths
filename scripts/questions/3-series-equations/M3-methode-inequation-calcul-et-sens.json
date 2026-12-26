@@ -1,0 +1,180 @@
+{
+	"id": "bf0a07dc-6d75-415d-b88d-72fb6ee0213f",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Méthode : inéquation ax ⩾ b, quel calcul et quel sens ?",
+	"description": "Choisir sans calculer : diviser par un négatif change le sens ; le signe du second membre ne compte pas ; crochet de x ⩾ 4 sur la droite graduée",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'inéquation $-4x\\geqslant 20$, que faut-il faire ?\n\n```choix\n- Diviser les deux membres par $-4$ et changer le sens de l'inégalité\n- Diviser les deux membres par $-4$ sans changer le sens\n- Ajouter $4$ aux deux membres\n- Diviser par $4$ et changer le sens, car $20$ est positif\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x$ est $-4$ : on divise par $-4$.",
+					"$-4$ est **négatif** : le sens change. $-4x\\geqslant 20 \\iff x\\leqslant -5$."
+				]
+			},
+			"hint": "Regarde le signe du nombre par lequel tu divises : c'est lui seul qui décide du sens de l'inégalité."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $3x<-12$, que faut-il faire ?\n\n```choix\n- Diviser les deux membres par $3$, sans changer le sens\n- Diviser par $3$ et changer le sens, car $-12$ est négatif\n- Retrancher $3$ aux deux membres\n- Diviser par $-12$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $3$, le coefficient de $x$, qui est **positif** : le sens ne change pas.",
+					"Le signe de $-12$ ne compte pas : $3x<-12 \\iff x<-4$."
+				]
+			},
+			"hint": "Regarde le signe du nombre par lequel tu divises : c'est lui seul qui décide du sens de l'inégalité."
+		},
+		{
+			"statement": "Les solutions d'une inéquation sont les nombres $x\\geqslant 4$. Comment les représenter sur une droite graduée ?\n\n```choix\n- Un crochet en $4$ tourné vers la droite : $4$ compris, et tous les nombres plus grands\n- Un crochet en $4$ tourné vers la gauche : $4$ exclu, et tous les nombres plus grands\n- Tous les nombres plus petits que $4$, $4$ compris\n- Seulement le point $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x\\geqslant 4$ : $4$ est solution (« ou égal »), donc compris : le crochet est tourné vers les solutions.",
+					"Les solutions sont à droite de $4$ : l'intervalle $[4\\,;+\\infty[$."
+				]
+			},
+			"hint": "Regarde le signe du nombre par lequel tu divises : c'est lui seul qui décide du sens de l'inégalité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par −4, sens changé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens gardé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par 3, sens gardé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens changé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retrancher 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par −12",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "crochet vers la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4 exclu",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vers la gauche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le point 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

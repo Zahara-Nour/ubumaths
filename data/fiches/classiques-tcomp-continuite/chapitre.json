@@ -1,0 +1,45 @@
+{
+  "grade": "T_COMP",
+  "noeuds": {
+    "continuite": {
+      "id": "923c4069-8aaf-4b21-addf-74599b601bdc",
+      "nom": "Continuité"
+    },
+    "encadrement": {
+      "id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+      "nom": "encadrement d'une solution"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
+    },
+    "reciproque": {
+      "id": "04e2ad60-cbc1-416e-a6f8-4e0257c67b4c",
+      "nom": "fonction réciproque"
+    },
+    "variations": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "volumes": {
+      "id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+      "nom": "Volumes"
+    },
+    "emprunt": {
+      "id": "5240e5d9-e766-4ef5-8271-8796919868e3",
+      "nom": "emprunt"
+    },
+    "modeliser": {
+      "id": "449e0fb8-72d2-4db3-a686-341c2282e011",
+      "nom": "explicite ou par récurrence"
+    },
+    "recurrentes": {
+      "id": "7112e074-dccc-47b4-bcbc-0d3c217d24a1",
+      "nom": "Suites récurrentes"
+    }
+  },
+  "notions": [
+    "continuite"
+  ],
+  "deja_en_base": []
+}

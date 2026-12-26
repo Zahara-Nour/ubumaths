@@ -3,10 +3,11 @@
  * Load single Python notebook with full content
  */
 
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { uuidSchema } from '#lib/server/validation/common.ts';
 import { isForeignStudentNotebook } from '#lib/utils/notebook-foreign-content.ts';
+import { findStudentCopy, readAssignmentAccess } from '#lib/server/python/notebook-student-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/python-notebook/[id]/+page.server');
@@ -37,6 +38,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			content,
 			author_id,
 			is_public,
+			source_notebook_id,
 			created_at,
 			updated_at,
 			profiles!python_notebooks_author_id_fkey (
@@ -69,30 +71,37 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	let isAssigned = false;
 	let isReadonly = false;
 	if (profile.role === 'student') {
-		const { data: assignment, error: assignmentError } = await locals.supabase
-			.from('python_notebook_assignments')
-			.select('id, readonly')
-			.eq('notebook_id', notebookId)
-			.limit(1)
-			.maybeSingle();
-
 		// Contrôle d'accès : rester fermé est le bon repli, mais un refus dû à une
 		// panne doit se distinguer d'un refus mérité.
-		if (assignmentError && assignmentError.code !== 'PGRST116') {
-			logger.error('Contrôle d’accès impossible :', assignmentError);
+		try {
+			const access = await readAssignmentAccess(locals.supabase, notebookId);
+			isAssigned = access.assigned;
+			isReadonly = access.readonly;
+		} catch (accessError) {
+			logger.error('Contrôle d’accès impossible :', accessError);
 			throw error(500, 'Impossible de vérifier l’accès');
-		}
-
-		if (assignment) {
-			isAssigned = true;
-			// `readonly` est nullable : une assignation sans consigne explicite est
-			// modifiable, ce qui est le défaut de la fonctionnalité.
-			isReadonly = assignment.readonly ?? false;
 		}
 	}
 
 	if (!isOwner && !isPublicAndTeacher && !isAssigned) {
 		throw error(403, 'Accès interdit à ce notebook');
+	}
+
+	// V265 (décisions de David, 2026-12-18) : assignation non verrouillée →
+	// l'élève travaille dans SA copie. Ce `load` ne fait que LIRE : il tourne
+	// aussi au préchargement d'un lien survolé (`data-sveltekit-preload-data`).
+	// Copie absente : la page la demande par POST (`…/student-copy`).
+	let needsStudentCopy = false;
+	if (profile.role === 'student' && isAssigned && !isReadonly && !isOwner) {
+		let copyId: string | null;
+		try {
+			copyId = await findStudentCopy(locals.supabase, user.id, notebookId);
+		} catch (copyError) {
+			logger.error('Recherche de la copie de l’élève impossible :', copyError);
+			throw error(500, 'Impossible d’ouvrir ta copie de ce carnet');
+		}
+		if (copyId) throw redirect(303, `/python-notebook/${copyId}`);
+		needsStudentCopy = true;
 	}
 
 	// Carnet d'élève lu par un autre : rendu restreint, exécution interdite
@@ -107,12 +116,21 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const canEdit = isOwner;
 	const readonly = !canEdit || isReadonly;
 
+	// Copie d'élève ouverte par son élève : ses vérifications s'enregistrent
+	// sous le carnet d'origine (suivi du prof). Jamais pour un autre lecteur :
+	// il verrait les vérifications de tous les élèves sur le carnet d'origine.
+	const isStudentCopy = isOwner && notebook.source_notebook_id !== null;
+	const checkpointNotebookId = isStudentCopy ? notebook.source_notebook_id : null;
+
 	return {
 		notebook,
 		canEdit,
 		readonly,
 		isOwner,
 		foreignStudentNotebook,
-		userRole: profile.role
+		userRole: profile.role,
+		isStudentCopy,
+		checkpointNotebookId,
+		needsStudentCopy
 	};
 };

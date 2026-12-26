@@ -1,0 +1,285 @@
+{
+	"id": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "1GEN-001"
+	},
+	"title": "Cours : fréquence marginale ou conditionnelle ?",
+	"description": "Choix : une phrase de pourcentage (« des élèves », « parmi les internes », « des filles », « des élèves sont des filles internes ») → marginale, conditionnelle (population de référence), fréquence d'une case",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un lycée, on lit : « ${{p}}\\,\\%$ des élèves sont internes ». Complète : ce pourcentage est ?\n\n```choix\n- une fréquence marginale, sur tout le lycée\n- une fréquence conditionnelle, parmi les internes\n- une fréquence conditionnelle, parmi les filles\n- la fréquence d'une case du tableau, sur tout le lycée\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La population de référence est $\\textcolor{{{color:primary.0}}}{\\text{tout le lycée}}$, et on ne regarde qu'un caractère, le régime : c'est une fréquence marginale.",
+					"Une fréquence conditionnelle se lit « parmi… » : la population de référence est une partie du lycée."
+				]
+			},
+			"hint": "Cherche la population de référence : tout le lycée, ou seulement une partie (« parmi… »)."
+		},
+		{
+			"statement": "Dans un lycée, on lit : « parmi les internes, ${{p}}\\,\\%$ sont des filles ». Complète : ce pourcentage est ?\n\n```choix\n- une fréquence conditionnelle, parmi les internes\n- une fréquence conditionnelle, parmi les filles\n- une fréquence marginale, sur tout le lycée\n- la fréquence d'une case du tableau, sur tout le lycée\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "30..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Parmi les internes » : la population de référence est $\\textcolor{{{color:primary.0}}}{\\text{les internes}}$. C'est la fréquence des filles sachant que l'élève est interne.",
+					"Piège : « parmi les filles » serait la part des internes chez les filles, une autre fréquence."
+				]
+			},
+			"hint": "Cherche la population de référence : tout le lycée, ou seulement une partie (« parmi… »)."
+		},
+		{
+			"statement": "Dans un lycée, on lit : « ${{p}}\\,\\%$ des filles sont internes ». Complète : ce pourcentage est ?\n\n```choix\n- une fréquence conditionnelle, parmi les filles\n- une fréquence conditionnelle, parmi les internes\n- une fréquence marginale, sur tout le lycée\n- la fréquence d'une case du tableau, sur tout le lycée\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« ${{p}}\\,\\%$ des filles » : la population de référence est $\\textcolor{{{color:primary.0}}}{\\text{les filles}}$. C'est la fréquence des internes parmi les filles.",
+					"Piège : ce n'est pas la part des filles parmi les internes, on a divisé par le nombre de filles."
+				]
+			},
+			"hint": "Cherche la population de référence : tout le lycée, ou seulement une partie (« parmi… »)."
+		},
+		{
+			"statement": "Dans un lycée, on lit : « ${{p}}\\,\\%$ des élèves sont des filles internes ». Complète : ce pourcentage est ?\n\n```choix\n- la fréquence d'une case du tableau, sur tout le lycée\n- une fréquence marginale, sur tout le lycée\n- une fréquence conditionnelle, parmi les internes\n- une fréquence conditionnelle, parmi les filles\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise le nombre de filles internes, une $\\textcolor{{{color:primary.0}}}{\\text{case du tableau}}$, par l'effectif total du lycée.",
+					"Ce n'est pas une marge (deux caractères à la fois), ni une fréquence conditionnelle (aucun « parmi »)."
+				]
+			},
+			"hint": "Cherche la population de référence : tout le lycée, ou seulement une partie (« parmi… »)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Marginale",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : conditionnelle (internes)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnelle (filles)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : case",
+			"variationIndex": 0,
+			"variables": {
+				"p": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Parmi les internes",
+			"variationIndex": 1,
+			"variables": {
+				"p": "45"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parmi les filles",
+			"variationIndex": 1,
+			"variables": {
+				"p": "45"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : marginale",
+			"variationIndex": 1,
+			"variables": {
+				"p": "45"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : case",
+			"variationIndex": 1,
+			"variables": {
+				"p": "45"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Parmi les filles",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parmi les internes",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : marginale",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : case",
+			"variationIndex": 2,
+			"variables": {
+				"p": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Case",
+			"variationIndex": 3,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : marginale",
+			"variationIndex": 3,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnelle (internes)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnelle (filles)",
+			"variationIndex": 3,
+			"variables": {
+				"p": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -30,9 +30,8 @@
 	import type { ExerciseHint } from '#lib/exercises/types.ts';
 
 	// List numbering
-	import { listNumberingStore } from '#lib/stores/listNumbering.svelte.ts';
 	import { getMaxEnumerateDepth } from '#lib/ubumark/utils/list-depth.ts';
-	import type { SchemeId, ListNumberingConfig } from '#lib/types/list-numbering.ts';
+	import { DEFAULT_CONFIG, type SchemeId } from '#lib/types/list-numbering.ts';
 
 	// Import node components
 	import ParagraphNode from './nodes/ParagraphNode.svelte';
@@ -53,6 +52,8 @@
 	import StatChart from './nodes/StatChart.svelte';
 	import FigureBlock from './nodes/FigureBlock.svelte';
 	import QrBlock from './nodes/QrBlock.svelte';
+	import Engrenages from './nodes/Engrenages.svelte';
+	import Tri from './nodes/Tri.svelte';
 	import ScratchBlock from './nodes/ScratchBlock.svelte';
 	import Horloge from './nodes/Horloge.svelte';
 	import Partage from './nodes/Partage.svelte';
@@ -68,6 +69,13 @@
 	import TortueProgramme from './nodes/TortueProgramme.svelte';
 	import RobotCode from './nodes/RobotCode.svelte';
 	import Labyrinthe from './nodes/Labyrinthe.svelte';
+	import Rayer from './nodes/Rayer.svelte';
+	import Traverser from './nodes/Traverser.svelte';
+	import Yohaku from './nodes/Yohaku.svelte';
+	import Tableur from './nodes/Tableur.svelte';
+	import Echiquier from './nodes/Echiquier.svelte';
+	import Motif from './nodes/Motif.svelte';
+	import PythonAEcrire from './nodes/PythonAEcrire.svelte';
 	import CalculProgramme from './nodes/CalculProgramme.svelte';
 
 	// Raw markdown viewer with syntax highlighting
@@ -109,8 +117,6 @@
 		onInputSubmit?: (index: number) => void;
 		/** Whether inputs are disabled (e.g., after submission) */
 		inputsDisabled?: boolean;
-		/** Override list numbering config for this render (uses global store by default) */
-		listNumberingOverride?: Partial<ListNumberingConfig>;
 		/** Callback when a hashtag is clicked */
 		onHashtagClick?: (tag: string) => void;
 		/** Callback when a mention is clicked */
@@ -176,7 +182,6 @@
 		onInputChange,
 		onInputSubmit,
 		inputsDisabled = false,
-		listNumberingOverride,
 		onHashtagClick,
 		onMentionClick,
 		genericFunctions,
@@ -289,11 +294,8 @@
 	 * Uses auto-detection when scheme is 'auto', otherwise uses the specified scheme.
 	 */
 	const effectiveListScheme = $derived.by<SchemeId | null>(() => {
-		// Get config (override takes precedence over store)
-		const config = {
-			...listNumberingStore.config,
-			...listNumberingOverride
-		};
+		// Réglage unique pour tous : DEFAULT_CONFIG (plus de réglage admin, V120)
+		const config = DEFAULT_CONFIG;
 
 		// If scheme is explicitly set (not auto), use it
 		if (config.scheme !== 'auto') {
@@ -394,7 +396,7 @@
 				{:else if node.type === 'code-block'}
 					<CodeBlock code={node.code} language={node.language} />
 				{:else if node.type === 'blockquote'}
-					<Blockquote children={node.children} callout={node.callout} />
+					<Blockquote children={node.children} callout={node.callout} activity={node.activity} />
 				{:else if node.type === 'variation-table'}
 					<VariationTable {node} />
 				{:else if node.type === 'probability-tree'}
@@ -411,6 +413,10 @@
 					<StatChart {node} />
 				{:else if node.type === 'qr'}
 					<QrBlock {node} />
+				{:else if node.type === 'engrenages'}
+					<Engrenages {node} />
+				{:else if node.type === 'tri'}
+					<Tri {node} />
 				{:else if node.type === 'scratch'}
 					<ScratchBlock {node} />
 				{:else if node.type === 'horloge'}
@@ -443,6 +449,20 @@
 					<RobotCode {node} />
 				{:else if node.type === 'labyrinthe'}
 					<Labyrinthe {node} />
+				{:else if node.type === 'rayer'}
+					<Rayer {node} />
+				{:else if node.type === 'traverser'}
+					<Traverser {node} />
+				{:else if node.type === 'yohaku'}
+					<Yohaku {node} />
+				{:else if node.type === 'tableur'}
+					<Tableur {node} />
+				{:else if node.type === 'echiquier'}
+					<Echiquier {node} />
+				{:else if node.type === 'motif'}
+					<Motif {node} />
+				{:else if node.type === 'python-a-ecrire'}
+					<PythonAEcrire {node} />
 				{/if}
 			{/each}
 		{:else}

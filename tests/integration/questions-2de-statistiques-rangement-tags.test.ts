@@ -5,7 +5,7 @@
  * Migration `20261102055259_questions_2de_statistiques_rangement_tags` : les 22 brouillons
  * « statistiques, information chiffrée » (lots 8 A, 8 B et 8 C) créés le 2026-11-02 par scripts/create-questions.ts
  * (sans nœud ni tag) vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020).
- * Phase 0 : journal docs/wip/questions-2de-progress.md § 51.
+ * Phase 0 : journal docs/archive/wip/questions-2de-progress.md § 51.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

@@ -1,0 +1,180 @@
+{
+	"id": "22a0b1d5-8f66-47e1-aa3e-fa94c08628bc",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Méthode : choisir le nombre de chiffres significatifs d'un résultat",
+	"description": "Choisir sans calculer combien de chiffres significatifs garder : comme la mesure la moins précise",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un terrain rectangulaire mesure $12{,}5$ m de long et $8{,}4$ m de large. Sans calculer : avec combien de chiffres significatifs donner son aire ?\n\n```choix\n- deux, comme la mesure la moins précise\n- trois, comme la mesure la plus précise\n- cinq, la somme des chiffres significatifs des deux mesures\n- tous ceux qu'affiche la calculatrice\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$12{,}5$ a trois chiffres significatifs, $8{,}4$ en a deux.",
+					"Le résultat garde le nombre de chiffres significatifs de la mesure la moins précise : deux."
+				]
+			},
+			"hint": "Un résultat peut-il être plus précis que la moins précise des mesures qui le donnent ?"
+		},
+		{
+			"statement": "Une voiture parcourt $152$ km en $1{,}5$ h. Sans calculer : avec combien de chiffres significatifs donner sa vitesse moyenne ?\n\n```choix\n- deux, comme la mesure la moins précise\n- trois, comme la mesure la plus précise\n- cinq, la somme des chiffres significatifs des deux mesures\n- tous ceux qu'affiche la calculatrice\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$152$ a trois chiffres significatifs, $1{,}5$ en a deux.",
+					"La vitesse se donne avec deux chiffres significatifs."
+				]
+			},
+			"hint": "Un résultat peut-il être plus précis que la moins précise des mesures qui le donnent ?"
+		},
+		{
+			"statement": "Le côté d'un carré mesure $4{,}20$ cm. Sans calculer : avec combien de chiffres significatifs donner une valeur approchée de sa diagonale, $4{,}20\\sqrt{2}$ cm ?\n\n```choix\n- trois, comme la mesure du côté\n- deux, car $\\sqrt{2}\\approx1{,}4$\n- un seul\n- tous ceux qu'affiche la calculatrice\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La seule mesure est $4{,}20$ cm : trois chiffres significatifs.",
+					"$\\sqrt{2}$ est un nombre exact, pas une mesure : on en prend une valeur approchée assez précise, et le résultat garde trois chiffres significatifs."
+				]
+			},
+			"hint": "Quelle est la seule mesure de l'énoncé ? $\\sqrt{2}$ est-il une mesure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cinq",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cinq",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

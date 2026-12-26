@@ -29,8 +29,13 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toLatex } from '../../index';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -88,6 +93,6 @@ describe('ce qui n’est pas égal ne le devient pas', () => {
 
 describe('réduire pour comparer, pas pour écrire (ADR 0006)', () => {
 	it('l’affichage garde la puissance de l’élève', () => {
-		expect(toLatex(simplify(parseLatex('(-2)^{n+1}')).result)).toContain('n + 1');
+		expect(toLatex(shown(parseLatex('(-2)^{n+1}')))).toContain('n + 1');
 	});
 });

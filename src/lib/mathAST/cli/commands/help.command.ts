@@ -29,14 +29,9 @@ const COMMAND_CATEGORIES: { name: string; commands: string[]; description: strin
 		commands: ['simplify', 'normal', 'hash', 'equiv']
 	},
 	{
-		name: 'Variables',
-		description: 'Liaisons de variables',
-		commands: ['let', 'vars', 'unset', 'clear', 'mode', 'eval']
-	},
-	{
-		name: 'Fonctions',
-		description: 'Definition de fonctions',
-		commands: ['def', "def'", 'fns', 'undef', 'inv']
+		name: 'Evaluation',
+		description: 'Mode et evaluation',
+		commands: ['mode', 'eval']
 	},
 	{
 		name: 'Calcul',
@@ -137,10 +132,9 @@ export class HelpCommand extends BaseCommand {
 		}
 
 		lines.push(colors.boldYellow('Syntaxe directe:'));
-		lines.push(`  ${colors.cyan('x := 5')}          Assigner une variable`);
-		lines.push(`  ${colors.cyan('x <- 5')}          Assigner (style R/algo)`);
-		lines.push(`  ${colors.cyan('f(x) := x^2')}     Definir une fonction`);
-		lines.push(`  ${colors.cyan('a = b')}           Tester l'equivalence`);
+		lines.push(`  ${colors.cyan('a = 2')}           Poser une valeur (Atelier, pnpm math)`);
+		lines.push(`  ${colors.cyan('f(x) = x^2')}      Definir une fonction (Atelier, pnpm math)`);
+		lines.push(`  ${colors.cyan('x+1 = 1+x')}       Tester l'equivalence`);
 		lines.push('');
 		lines.push(colors.gray('Prefixez les commandes avec . (ex: .help, .tree)'));
 

@@ -70,10 +70,25 @@
 	import StudentDashboard from './StudentDashboard.svelte';
 	import TeacherDashboard from './TeacherDashboard.svelte';
 	import AdminDashboard from './AdminDashboard.svelte';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import { toaster } from '#lib/stores/toaster.svelte.ts';
+	import { WELCOME_PARAM } from '#lib/utils/welcome-param.ts';
 
 	// Receive data from +page.server.ts
 	// data.profile contains: { id, email, full_name, role, created_at, updated_at }
 	let { data }: { data: PageData } = $props();
+
+	// Arrivée par le lien du courriel de confirmation : bienvenue montrée une fois, puis le
+	// paramètre quitte l'adresse (un rechargement ne la remontre pas).
+	onMount(() => {
+		if (!data.welcome) return;
+		toaster.success(data.welcome);
+		const clean = new URL(page.url.href);
+		clean.searchParams.delete(WELCOME_PARAM);
+		replaceState(clean, page.state);
+	});
 </script>
 
 <!-- Set page title for browser tab -->

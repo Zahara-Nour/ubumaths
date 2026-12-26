@@ -1,0 +1,484 @@
+{
+	"id": "469f1c9d-9f38-43e7-8464-ab4af7dfb682",
+	"title": "Variation de température ou d'altitude",
+	"description": "Calculer une température qui monte ou baisse en passant par 0 (−5 °C, puis +8 °C), une altitude de sous-marin qui remonte ou descend",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as oublié le signe moins : la température de départ est au-dessous de zéro.",
+							"label": "signe de départ oublié"
+						},
+						{
+							"answer": "{{eval:-a-b}}",
+							"message": "La température monte : on ajoute la hausse, on ne l'enlève pas.",
+							"label": "hausse enlevée"
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro.",
+							"label": "signe"
+						}
+					]
+				}
+			],
+			"statement": "Ce matin, le thermomètre indiquait $-{{a}}~\\unit{°C}$. Dans la journée, la température a monté de ${{b}}~\\unit{°C}$.\n\nQuelle température indique-t-il maintenant ?\n\n$?~\\unit{°C}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "3..20"
+				}
+			],
+			"conditions": ["b>a"],
+			"correction": {
+				"steps": [
+					"**Monter**, c'est ajouter : on calcule $-{{a}} + {{b}}$.",
+					"$$-{{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le thermomètre indique $\\textcolor{{{color:primary.0}}}{{{solution}}~\\unit{°C}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "La température baisse : on enlève la baisse, on ne l'ajoute pas.",
+							"label": "baisse ajoutée"
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro.",
+							"label": "signe"
+						},
+						{
+							"answer": "{{eval:-a-b}}",
+							"message": "La température de départ est positive : on part au-dessus de zéro, pas au-dessous.",
+							"label": "départ pris négatif"
+						}
+					]
+				}
+			],
+			"statement": "À midi, le thermomètre indiquait ${{a}}~\\unit{°C}$. Dans la nuit, la température a baissé de ${{b}}~\\unit{°C}$.\n\nQuelle température indique-t-il maintenant ?\n\n$?~\\unit{°C}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "3..20"
+				}
+			],
+			"conditions": ["b>a"],
+			"correction": {
+				"steps": [
+					"**Baisser**, c'est soustraire : on calcule ${{a}} - {{b}}$.",
+					"$${{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le thermomètre indique $\\textcolor{{{color:primary.0}}}{{{solution}}~\\unit{°C}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as oublié le signe moins : le sous-marin part au-dessous du niveau de la mer.",
+							"label": "signe de départ oublié"
+						},
+						{
+							"answer": "{{eval:-a-b}}",
+							"message": "Le sous-marin remonte : on ajoute la remontée, on ne l'enlève pas.",
+							"label": "remontée enlevée"
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro.",
+							"label": "signe"
+						}
+					]
+				}
+			],
+			"statement": "Un sous-marin est à l'altitude $-{{a}}~\\unit{m}$. Il remonte de ${{b}}~\\unit{m}$.\n\nQuelle est sa nouvelle altitude ?\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "5..30"
+				},
+				{
+					"name": "B",
+					"expression": "1..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*A"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*B"
+				}
+			],
+			"conditions": ["B<A"],
+			"correction": {
+				"steps": [
+					"**Remonter**, c'est ajouter : on calcule $-{{a}} + {{b}}$.",
+					"$$-{{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le sous-marin est à l'altitude $\\textcolor{{{color:primary.0}}}{{{solution}}~\\unit{m}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Le sous-marin descend : on enlève la descente, on ne l'ajoute pas.",
+							"label": "descente ajoutée"
+						},
+						{
+							"answer": "{{if:a!=b|{{eval:a-b}}|{{eval:a+b}}}}",
+							"message": "{{if:a!=b|Tu as oublié le signe moins : le sous-marin part au-dessous du niveau de la mer.|Tu as oublié le signe moins : le sous-marin est au-dessous du niveau de la mer, son altitude est négative.}}",
+							"label": "signe de départ oublié"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as oublié le signe moins : le sous-marin est au-dessous du niveau de la mer, son altitude est négative.",
+							"label": "signe oublié"
+						}
+					]
+				}
+			],
+			"statement": "Un sous-marin est à l'altitude $-{{a}}~\\unit{m}$. Il descend de ${{b}}~\\unit{m}$.\n\nQuelle est sa nouvelle altitude ?\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "5..30"
+				},
+				{
+					"name": "B",
+					"expression": "1..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*A"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*B"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Descendre**, c'est soustraire : on calcule $-{{a}} - {{b}}$.",
+					"$$-{{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Le sous-marin est à l'altitude $\\textcolor{{{color:primary.0}}}{{{solution}}~\\unit{m}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"description": "−5 °C, monte de 8 : 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"description": "Erreur : −13 (la hausse retirée)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "8"
+			},
+			"description": "Erreur : −3 (signe de −5 gardé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "4 °C, baisse de 9 : −5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "Erreur : 5 (signe oublié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-70"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "12",
+				"B": "5",
+				"a": "120",
+				"b": "50"
+			},
+			"description": "−120 m, remonte de 50 : −70",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-170"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "12",
+				"B": "5",
+				"a": "120",
+				"b": "50"
+			},
+			"description": "Erreur : −170",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-170"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "12",
+				"B": "5",
+				"a": "120",
+				"b": "50"
+			},
+			"description": "−120 m, descend de 50 : −170",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-70"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "12",
+				"B": "5",
+				"a": "120",
+				"b": "50"
+			},
+			"description": "Erreur : −70",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (signe de départ oublié) : 18",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : la température de départ est au-dessous de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (hausse enlevée) : -18",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température monte : on ajoute la hausse, on ne l'enlève pas."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : -6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (baisse ajoutée) : 18",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température baisse : on enlève la baisse, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : 6",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (départ pris négatif) : -18",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "12"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température de départ est positive : on part au-dessus de zéro, pas au-dessous."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe de départ oublié) : 300",
+			"variationIndex": 2,
+			"variables": {
+				"A": "21",
+				"B": "9",
+				"a": "210",
+				"b": "90"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : le sous-marin part au-dessous du niveau de la mer."
+			}
+		},
+		{
+			"description": "Erreur prévue (remontée enlevée) : -300",
+			"variationIndex": 2,
+			"variables": {
+				"A": "21",
+				"B": "9",
+				"a": "210",
+				"b": "90"
+			},
+			"answers": ["-300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sous-marin remonte : on ajoute la remontée, on ne l'enlève pas."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe) : 120",
+			"variationIndex": 2,
+			"variables": {
+				"A": "21",
+				"B": "9",
+				"a": "210",
+				"b": "90"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : le résultat a le signe du nombre le plus éloigné de zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue (descente ajoutée) : -170",
+			"variationIndex": 3,
+			"variables": {
+				"A": "18",
+				"B": "1",
+				"a": "180",
+				"b": "10"
+			},
+			"answers": ["-170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sous-marin descend : on enlève la descente, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe de départ oublié) : 120",
+			"variationIndex": 3,
+			"variables": {
+				"A": "18",
+				"B": "6",
+				"a": "180",
+				"b": "60"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : le sous-marin part au-dessous du niveau de la mer."
+			}
+		},
+		{
+			"description": "Erreur prévue (signe oublié) : 190",
+			"variationIndex": 3,
+			"variables": {
+				"A": "18",
+				"B": "1",
+				"a": "180",
+				"b": "10"
+			},
+			"answers": ["190"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le signe moins : le sous-marin est au-dessous du niveau de la mer, son altitude est négative."
+			}
+		}
+	]
+}

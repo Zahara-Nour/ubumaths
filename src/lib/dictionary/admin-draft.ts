@@ -1,9 +1,9 @@
 /**
- * Brouillon d'une entrée sur la page d'admin du dictionnaire (ADR 0022)
+ * Brouillon d'une entrée sur la page du dictionnaire du prof (ADR 0022)
  * ====================================================================
  *
  * La page édite un brouillon (listes en texte, champs vides permis) ; il
- * devient une saisie de l'admin (`DictionaryEntryInput`) à l'enregistrement.
+ * devient une saisie du prof (`DictionaryEntryInput`) à l'enregistrement.
  * Ce que la page n'édite pas (image, « Voir aussi », mode d'un champ gradué)
  * est gardé tel quel.
  *
@@ -52,7 +52,7 @@ export interface EntryDraft {
 	seeAlso: DictionaryEntryInput['see_also'];
 }
 
-/** Une entrée vue par l'admin : son contenu, son état et sa dernière modification. */
+/** Une entrée vue par le prof : son contenu, son état et sa dernière modification. */
 export type AdminDictionaryRow = DictionaryRow & {
 	id: string;
 	position: number;

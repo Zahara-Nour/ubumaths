@@ -1,6 +1,6 @@
 /**
  * Droite graduée à la largeur réelle de son conteneur (téléphone :
- * `docs/wip/reponses-a-placer-progress.md` § 8, décision 1)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 8, décision 1)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

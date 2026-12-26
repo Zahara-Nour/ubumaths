@@ -1,0 +1,95 @@
+{
+	"id": "62736560-5e11-4a96-a88a-0f5aa4a240ef",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-176"
+	},
+	"title": "Méthode : trouver le troisième angle d'un triangle",
+	"description": "Choix de la démarche : le troisième angle, 180 − (b + c) (mesures tirées ; pièges : b + c, 180 − b, le rapporteur)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une figure à main levée, dans le triangle $ABC$, $\\widehat{ABC}={{b}}^\\circ$ et $\\widehat{ACB}={{c}}^\\circ$. Comment trouver $\\widehat{BAC}$ ?\n\n```choix\n- Calculer $180^\\circ-({{b}}^\\circ+{{c}}^\\circ)$\n- Calculer ${{b}}^\\circ+{{c}}^\\circ$\n- Calculer $180^\\circ-{{b}}^\\circ$\n- Le mesurer au rapporteur sur la figure\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "30..70"
+				},
+				{
+					"name": "c",
+					"expression": "30..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois angles font $180^\\circ$ : on retire de $180^\\circ$ les **deux** angles connus, $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{180^\\circ-({{b}}^\\circ+{{c}}^\\circ)}$.",
+					"$180^\\circ-{{b}}^\\circ$ oublie l'angle en $C$. Une figure à main levée n'est pas en vraie grandeur : le rapporteur n'y donne rien d'exact."
+				]
+			},
+			"hint": "Que vaut la somme des trois angles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "180 − (b + c)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"c": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b + c",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"c": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180 − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"c": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 0,
+			"variables": {
+				"b": "50",
+				"c": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -7,8 +7,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import ExpectedResultView from '../ExpectedResultView.svelte';
-import type { ExpectedResult, ExpectedSignCell } from '#lib/questions/expected-result.ts';
+import SimpleCorrectionView from '../SimpleCorrectionView.svelte';
+import type { SimpleCorrection, ExpectedSignCell } from '#lib/questions/simple-correction.ts';
 
 // Fixtures
 const SOURCE = [
@@ -34,16 +34,16 @@ const cell = (
 function result(
 	cells: ExpectedSignCell[],
 	status: 'correct' | 'incorrect' | 'solution'
-): ExpectedResult {
+): SimpleCorrection {
 	return {
 		status: status === 'solution' ? null : status,
 		lines: [{ kind: 'sign-table', index: 0, source: SOURCE, cells, status }]
 	};
 }
 
-async function show(r: ExpectedResult) {
+async function show(r: SimpleCorrection) {
 	const main = document.body.appendChild(document.createElement('main'));
-	return await render(ExpectedResultView, { target: main, props: { result: r } });
+	return await render(SimpleCorrectionView, { target: main, props: { result: r } });
 }
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -152,7 +152,7 @@ describe('SignTableAnswer — dans le résultat attendu', () => {
 
 	it('tableau après une autre case : cellule k = case first + k ; valeur lue sans LaTeX', async () => {
 		const main = document.body.appendChild(document.createElement('main'));
-		const { container } = await render(ExpectedResultView, {
+		const { container } = await render(SimpleCorrectionView, {
 			target: main,
 			props: {
 				result: {
@@ -184,7 +184,7 @@ describe('SignTableAnswer — dans le résultat attendu', () => {
 
 	it('tableau illisible : les cellules en liste, jamais rien', async () => {
 		const main = document.body.appendChild(document.createElement('main'));
-		const { container } = await render(ExpectedResultView, {
+		const { container } = await render(SimpleCorrectionView, {
 			target: main,
 			props: {
 				result: {

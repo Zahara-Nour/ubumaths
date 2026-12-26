@@ -238,6 +238,12 @@ export interface VariationStep {
 	readonly verbosityLevel?: Verbosity;
 }
 
+/** f' sur un des morceaux où |u| vaut u ou −u. */
+export interface DerivativePiece {
+	readonly interval: Interval;
+	readonly derivative: MathNode;
+}
+
 // =============================================================================
 // Result Types
 // =============================================================================
@@ -270,6 +276,12 @@ export interface VariationResult {
 
 	/** The derivative of the expression */
 	readonly derivative: MathNode;
+
+	/**
+	 * f' morceau par morceau, quand f contient |u| (`absolute-value.ts`, V194) :
+	 * `derivative` en est l'écriture (`−1 si x < 2 ; 1 si x > 2`).
+	 */
+	readonly derivativePieces?: readonly DerivativePiece[];
 
 	/** The variable with respect to which variation is analyzed */
 	readonly variable: string;
@@ -377,5 +389,31 @@ export class VariationError extends Error {
 	) {
 		super(message);
 		this.name = 'VariationError';
+	}
+}
+
+/**
+ * Ce que l'étude des variations ne sait pas encore faire, dit à l'élève en
+ * français (code `VARIATIONS_UNSUPPORTED` de la commande) : des valeurs
+ * interdites en plusieurs familles périodiques ou avec des points isolés
+ * (ADR 0047), `1/((x − 1) cos x)`. Jamais « Je n'ai pas su lire ».
+ */
+export class VariationUnsupportedError extends VariationError {
+	constructor(message: string, expression?: MathNode, phase?: VariationPhase) {
+		super(message, expression, phase);
+		this.name = 'VariationUnsupportedError';
+	}
+}
+
+/**
+ * La dérivée ne se calcule pas (`|x − 2|`, `floor(x)`) : la commande
+ * `.variations` se replie alors sur les extremums approchés (PR C10b-2). Le
+ * message reste `Cannot compute derivative` : `cli/web/french-errors.ts` le
+ * traduit (V46).
+ */
+export class DerivativeFailureError extends VariationError {
+	constructor(expression?: MathNode, details?: string) {
+		super('Cannot compute derivative', expression, 'derivative', details);
+		this.name = 'DerivativeFailureError';
 	}
 }

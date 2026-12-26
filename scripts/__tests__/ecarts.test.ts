@@ -11,6 +11,8 @@
  *   ligne « Derniers numéros » (les écarts fermés avant le registre n'y sont pas) ;
  * - preuve verte = au moins un test joué et tous verts ; aucun test trouvé, fichier
  *   absent, fichier qui ne se charge pas = preuve cassée, jamais verte ;
+ * - une preuve arrêtée au délai est cassée, et le dit ; elle est jouée seule, sans les
+ *   tests des autres écarts (`V3` ne joue pas `V35`) ;
  * - une commande introuvable (126, 127) ou tuée est une preuve cassée, pas un rouge ;
  * - seules les lignes à preuve verte sont barrées ; une ligne déjà close, cassée ou
  *   « à la main » ne bouge pas ;
@@ -33,6 +35,8 @@ import {
 	parseRegistry,
 	resultsToJson,
 	strikeEntries,
+	testNamePattern,
+	testResult,
 	vitestOutcome,
 	type VitestReport
 } from '../ecarts/logique.ts';
@@ -289,6 +293,55 @@ describe('vitestOutcome', () => {
 	});
 });
 
+describe('testNamePattern', () => {
+	const matches = (name: string, title: string) => new RegExp(testNamePattern(name)).test(title);
+
+	it('joue les tests du nom, pas ceux d’un autre écart', () => {
+		expect(matches('V3', 'mathAST V3 — forme a')).toBe(true);
+		expect(matches('V3', 'V3')).toBe(true);
+		expect(matches('V3', 'mathAST V35 forme a')).toBe(false);
+		expect(matches('V3', 'éV3')).toBe(false);
+	});
+
+	it('« V35 » joue aussi « V35 bis », comme le verdict', () => {
+		expect(matches('V35', 'V35 bis — forme b')).toBe(true);
+	});
+
+	it('un nom à caractères spéciaux est cherché tel quel', () => {
+		expect(matches('f(x) + 1', 'L4 — f(x) + 1 est lu')).toBe(true);
+		expect(matches('a.b', 'axb')).toBe(false);
+	});
+});
+
+describe('testResult', () => {
+	const [entry] = parseRegistry(REGISTRY).entries;
+	const proof = { kind: 'test', file: 'tests/ecarts/mathast.test.ts', name: 'V35' } as const;
+	const passed = report([{ file: proof.file, name: 'V35', status: 'passed' }]);
+
+	it('verdict lu dans le compte rendu', () => {
+		const run = { timedOut: false, report: passed };
+		expect(testResult(entry, proof, run, ROOT, 120_000)).toEqual({ entry, outcome: 'green' });
+	});
+
+	it('délai dépassé : cassée, jamais verte, même avec un compte rendu', () => {
+		const run = { timedOut: true, report: passed };
+		expect(testResult(entry, proof, run, ROOT, 120_000)).toEqual({
+			entry,
+			outcome: 'broken',
+			detail: "arrêtée au délai de 2 min : la preuve n'a pas fini"
+		});
+	});
+
+	it('sans compte rendu, ou aucun test joué : cassée, avec la cause', () => {
+		const none = testResult(entry, proof, { timedOut: false, report: null }, ROOT, 120_000);
+		expect(none.outcome).toBe('broken');
+		expect(none.detail).toBe("vitest n'a pas rendu de compte rendu");
+		const empty = testResult(entry, proof, { timedOut: false, report: report([]) }, ROOT, 120_000);
+		expect(empty.outcome).toBe('broken');
+		expect(empty.detail).toBe('aucun test joué pour tests/ecarts/mathast.test.ts › V35');
+	});
+});
+
 describe('commandOutcome', () => {
 	it.each([
 		[0, null, 'green'],
@@ -343,6 +396,27 @@ describe('idsToStrike', () => {
 		const changed = REGISTRY.replace('stix.otf', 'autre.otf');
 		expect(idsToStrike(green, parseRegistry(changed))).toEqual([]);
 	});
+
+	it('ne barre pas une preuve verte en attente de David : le défaut dure en prod tant que son geste manque', () => {
+		const waiting = REGISTRY.replace(
+			'stix.otf` · à faire',
+			'stix.otf` · en attente de David (secret Vercel)'
+		);
+		const fresh = parseRegistry(waiting);
+		const results = [{ entry: fresh.entries[1], outcome: 'green' as const }];
+		expect(idsToStrike(results, fresh)).toEqual([]);
+	});
+
+	it('relit l’état dans le registre relu : une attente posée pendant le rejeu compte', () => {
+		const waiting = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · En attente de David');
+		expect(idsToStrike(green, parseRegistry(waiting))).toEqual([]);
+	});
+
+	it('barre une ligne dont l’état parle de David sans être en attente de lui', () => {
+		const other = REGISTRY.replace('stix.otf` · à faire', 'stix.otf` · à faire (vu avec David)');
+		const fresh = parseRegistry(other);
+		expect(idsToStrike([{ entry: fresh.entries[1], outcome: 'green' }], fresh)).toEqual(['L9']);
+	});
 });
 
 describe('isVitestReport', () => {
@@ -370,6 +444,12 @@ describe('formatReport', () => {
 		expect(text).toMatch(/Preuves cassées \(1\)[^]*V40[^]*aucun test trouvé/);
 		expect(text).toMatch(/Toujours ouverts \(1\)[^]*V35/);
 		expect(text).toMatch(/À la main, jamais rejoués \(1\)[^]*D6/);
+	});
+
+	it('signale une preuve verte en attente de David, qui reste ouverte', () => {
+		const waiting = { ...l9, state: 'en attente de David (secret Vercel)' };
+		const text = formatReport([{ entry: waiting, outcome: 'green' }]);
+		expect(text).toMatch(/Preuves vertes \(1\)[^]*L9[^]*en attente de David : pas barré/);
 	});
 
 	it('dit quand il n’y a rien à rejouer', () => {

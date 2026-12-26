@@ -1,0 +1,156 @@
+/**
+ * Créer, modifier, renommer, supprimer : les gestes de la mémoire des objets
+ * (ADR 0048, étape A2), sur un rangement ordinaire — sans carte ni annulation.
+ * Le comportement complet est tenu par les tests de l'Atelier.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { nameRejectionMessage } from '#lib/atelier/names.ts';
+import { ObjectMemory, type ObjectMemoryOwner } from '../object-memory';
+import { plainStore } from './rangement';
+
+/** Une mémoire sur un rangement ordinaire, et le journal des pochettes demandées à l'outil (hors objets neufs). */
+function bareMemory() {
+	const store = plainStore();
+	const told: string[] = [];
+	const owner: ObjectMemoryOwner = {
+		pouch: (next, _previous, cause) => {
+			if (cause !== 'created') told.push(`${cause} : ${next.name}, compteur ${store.revision}`);
+			return undefined;
+		}
+	};
+	return { store, told, memory: new ObjectMemory({ store, owner }) };
+}
+
+describe('créer', () => {
+	it('range l’objet, pose son état et avance le compteur', () => {
+		const { store, memory } = bareMemory();
+		const created = memory.create({ kind: 'function', name: 'g', definition: 'k x' }, 'text');
+		expect(created.ok && created.object.name).toBe('g');
+		expect(store.items.map((o) => [o.name, o.status])).toEqual([['g', 'pending']]);
+		expect(store.revision).toBe(1);
+	});
+
+	it('propose un nom quand on n’en donne pas, refuse un nom pris', () => {
+		const { store, memory } = bareMemory();
+		memory.create({ kind: 'function', definition: '' });
+		expect(store.items[0].name).toBe('f');
+		expect(memory.create({ kind: 'value', name: 'f', definition: '' })).toEqual({
+			ok: false,
+			message: nameRejectionMessage('taken', 'f')
+		});
+		expect(store.items).toHaveLength(1);
+	});
+
+	it('refuse comme nom la lettre d’une fonction', () => {
+		const { memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'f', definition: '', letter: 't' });
+		const refused = memory.create({ kind: 'value', name: 't', definition: '' });
+		expect(refused).toEqual({
+			ok: false,
+			message: '« t » est la variable de f(t) : choisis un autre nom.'
+		});
+	});
+});
+
+describe('modifier', () => {
+	it('remplace la définition, prévient l’outil avant le recalcul, rend les dépendants', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'g', definition: 'k x' }, 'text');
+		memory.create({ kind: 'function', name: 'h', definition: 'g(x) + m' }, 'text');
+		told.length = 0;
+		const updated = memory.update('g', 'm x', 'text');
+		expect(updated.ok && updated.recomputed).toEqual(['h']);
+		expect(store.items[0].definition).toBe('m x');
+		// L'outil est prévenu AVANT le recalcul, qui avance le compteur
+		expect(told).toEqual(['defined : g, compteur 2']);
+		expect(store.revision).toBe(3);
+	});
+
+	it('refuse un objet absent', () => {
+		expect(bareMemory().memory.update('z', '1')).toEqual({
+			ok: false,
+			message: "« z » n'existe pas."
+		});
+	});
+});
+
+describe('renommer', () => {
+	it('réécrit les définitions qui citaient l’ancien nom et prévient l’outil avant le recalcul', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'g', definition: 'k x' }, 'text');
+		memory.create({ kind: 'function', name: 'h', definition: 'g(x) + m' }, 'text');
+		told.length = 0;
+		expect(memory.rename('g', 'p')).toEqual({ ok: true, updated: ['h'] });
+		expect(store.items.map((o) => [o.name, o.definition])).toEqual([
+			['p', 'k x'],
+			['h', 'p(x) + m']
+		]);
+		// Renommer ne prévient plus l'outil : il a demandé le geste, il en lit le résultat
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(3);
+	});
+
+	it('refuse un nom pris, sans rien toucher', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'g', definition: '' });
+		memory.create({ kind: 'function', name: 'h', definition: '' });
+		told.length = 0;
+		expect(memory.rename('g', 'h').ok).toBe(false);
+		expect(store.items.map((o) => o.name)).toEqual(['g', 'h']);
+		expect(told).toEqual([]);
+	});
+});
+
+describe('supprimer', () => {
+	it('seul : rend ceux qui en dépendaient, qui restent', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'g', definition: 'k x' }, 'text');
+		memory.create({ kind: 'function', name: 'h', definition: 'g(x) + m' }, 'text');
+		told.length = 0;
+		expect(memory.remove('g')).toEqual({ ok: true, broken: ['h'] });
+		expect(store.items.map((o) => o.name)).toEqual(['h']);
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(3);
+	});
+
+	it('en cascade : l’objet et ses dépendants, dans l’ordre des cartes', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'function', name: 'g', definition: 'k x' }, 'text');
+		memory.create({ kind: 'function', name: 'p', definition: 'm x' }, 'text');
+		memory.create({ kind: 'function', name: 'h', definition: 'g(x) + m' }, 'text');
+		told.length = 0;
+		expect(memory.removalOf('g')).toEqual(['h']);
+		expect(memory.removeWithDependents('g')).toEqual({ ok: true, removed: ['g', 'h'] });
+		expect(store.items.map((o) => o.name)).toEqual(['p']);
+		expect(told).toEqual([]);
+		expect(store.revision).toBe(4);
+	});
+
+	it('refuse un objet absent', () => {
+		const { memory } = bareMemory();
+		expect(memory.remove('z').ok).toBe(false);
+		expect(memory.removeWithDependents('z')).toEqual({
+			ok: false,
+			message: "« z » n'existe pas."
+		});
+	});
+});
+
+describe('régler une suite', () => {
+	it('pose le rang et le premier terme, refuse une suite qui serait son propre premier terme', () => {
+		const { store, told, memory } = bareMemory();
+		memory.create({ kind: 'sequence', name: 'u', definition: '' });
+		told.length = 0;
+		expect(memory.setSequence('u', { firstIndex: 2, firstTerm: 'a' })).toEqual({ ok: true });
+		expect(store.items[0]).toMatchObject({ firstIndex: 2, firstTerm: 'a' });
+		expect(told).toEqual(['settings : u, compteur 1']);
+		expect(store.revision).toBe(2);
+		expect(memory.setSequence('u', { firstTerm: 'u' })).toEqual({
+			ok: false,
+			message: 'Le premier terme de « u » ne peut pas être la suite elle-même.'
+		});
+		expect(memory.setSequence('u', { firstIndex: -1 }).ok).toBe(false);
+		expect(memory.setSequence('g', { firstIndex: 1 }).ok).toBe(false);
+	});
+});

@@ -1,5 +1,5 @@
 /**
- * L'intention `factoriser` passe par des stratégies qui RACONTENT (ADR 0024, lot 2).
+ * L'intention `factored` passe par des stratégies qui RACONTENT (ADR 0024, lot 2).
  *
  * Le noyau (`mathAST/factor/`) trouve la factorisation ; la stratégie la raconte
  * en étapes françaises. Enchaînement, la suivante si la précédente ne factorise
@@ -22,7 +22,7 @@ import { toLatex } from '../../index';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
 import type { SchoolLevel } from '../../common/step-renderer-base';
-import { generatePedagogicalSimplifySteps } from '../pipeline';
+import { rewrite } from '../pipeline';
 import { PedagogicalSimplifyRenderer } from '../renderer';
 import { factorSteps } from '#lib/atelier/factor-steps.ts';
 
@@ -30,8 +30,8 @@ type Level = Extract<SchoolLevel, 'college' | 'lycee'>;
 
 function factoriser(source: string, schoolLevel: Level) {
 	const input = parseLatex(source);
-	const { result, steps } = generatePedagogicalSimplifySteps(input, {
-		intent: 'factoriser',
+	const { result, steps } = rewrite(input, {
+		toward: 'factored',
 		schoolLevel
 	});
 	const rendered = new PedagogicalSimplifyRenderer().renderAll(steps, {

@@ -60,7 +60,7 @@
 						{
 							kind: 'cahier' as const,
 							token: c.journal_token,
-							label: `Cahier de textes — ${c.name}`
+							label: `Cahier de texte — ${c.name}`
 						}
 					]
 				: []),

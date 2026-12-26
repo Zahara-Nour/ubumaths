@@ -38,6 +38,45 @@ import type { Rule, MatchBindings, SumPatternElement } from '../types';
 import { isMathNodeBinding } from '../types';
 
 /**
+ * `(√a)⁴ = a²`, `(√a)⁶ = a³` : l'exposant pair au-delà de 2 (V79). Un nombre sous la
+ * racine se calcule ailleurs (`(√2)⁴ = 4`). Le domaine a ⩾ 0 se perd, comme par
+ * `square-sqrt` : hors de `powerRules`, seul `.simplifier` la joue, en dernier
+ * (`pedagogical-simplify/finish.ts`) — sinon une dérivée ne regroupait plus ses
+ * termes (`2(√x)⁴ + x²`).
+ */
+export const evenPowerOfSqrt: Rule = createRule(
+	P.pow(P._('root', P.custom(isPlainSqrt, 'racine carrée')), P._('n', P.isEven())),
+	(bindings) => {
+		const root = getBindingNode(bindings, 'root');
+		const half = halfAbove(getBindingNode(bindings, 'n'));
+		// Inatteignable : la contrainte et `condition` ont déjà exigé les deux.
+		if (root === null || !isFunction(root) || half === null) {
+			throw new Error('even-power-sqrt: racine ou exposant absent');
+		}
+		return superscript(root.args[0], number(half.toString()));
+	},
+	{
+		name: 'even-power-sqrt',
+		condition: (bindings) => {
+			const root = getBindingNode(bindings, 'root');
+			return (
+				root !== null &&
+				isFunction(root) &&
+				extractRational(root.args[0]) === null &&
+				halfAbove(getBindingNode(bindings, 'n')) !== null
+			);
+		}
+	}
+);
+
+/** La moitié d'un exposant entier pair supérieur à 2, `null` sinon. */
+function halfAbove(exponent: MathNode | null): bigint | null {
+	const value = exponent === null ? null : extractExactRational(exponent);
+	if (value === null || value.d !== 1n || value.n <= 2n || value.n % 2n !== 0n) return null;
+	return value.n / 2n;
+}
+
+/**
  * `(aᵐ)ⁿ` avec m entier pair, n non entier, et a de signe inconnu : aᵐ est
  * positif même pour a < 0, a^{mn} ne l'est pas — `(x²)^{1/2}` vaut |x|,
  * `(x²)^{3/2}` vaut |x|³. Une base positive connue (`e`, `2`) n'y perd rien.
@@ -49,6 +88,21 @@ function evenPowerLosesSign(base: MathNode, inner: MathNode, outer: MathNode): b
 	if (n !== null && n.n % n.d === 0n) return false;
 	if (isEulerConstant(base)) return false;
 	return constantSign(base) !== 1;
+}
+
+/**
+ * `a` quand `(inner)^n` s'écrit `(a²)^{1/2}` et que le signe de a n'est pas
+ * connu positif (sinon `pow-of-pow` donne a) ; `null` sinon.
+ */
+function squareUnderHalfPower(inner: MathNode | null, outer: MathNode | null): MathNode | null {
+	const square = unwrapDelimiters(inner);
+	if (square === null || square.type !== 'superscript' || outer === null) return null;
+	const m = extractExactRational(square.superscript);
+	const n = extractExactRational(outer);
+	if (m === null || n === null || m.n !== 2n || m.d !== 1n || n.n !== 1n || n.d !== 2n) return null;
+	if (isEulerConstant(square.base) || constantSign(square.base) === 1) return null;
+	// `((x+1)²)^{1/2}` → `|x + 1|`, sans parenthèses dans la valeur absolue
+	return unwrapDelimiters(square.base) ?? square.base;
 }
 
 // =============================================================================
@@ -339,6 +393,29 @@ export const powerRules: readonly Rule[] = [
 			return root.args[0];
 		},
 		{ name: 'square-sqrt' }
+	),
+
+	// (a²)^{1/2} = √(a²) = |a| — la puissance 1/2 est la racine carrée, et
+	// `pow-of-pow` s'en garde sur une base de signe inconnu (chantier
+	// fusion-moteurs : le repli rendait |x| sans étape). Seulement 2 et 1/2 :
+	// `(x⁴)^{1/4}` et `(x²)^{3/2}` restent écrits.
+	createRule(
+		P.pow(P._('inner'), P._('n')),
+		(bindings) => {
+			const base = squareUnderHalfPower(
+				getBindingNode(bindings, 'inner'),
+				getBindingNode(bindings, 'n')
+			);
+			// Inatteignable : `condition` a déjà exigé (a²)^{1/2}.
+			if (base === null) throw new Error('half-power-of-square: carré absent');
+			return func('abs', [base]);
+		},
+		{
+			name: 'half-power-of-square',
+			condition: (bindings) =>
+				squareUnderHalfPower(getBindingNode(bindings, 'inner'), getBindingNode(bindings, 'n')) !==
+				null
+		}
 	),
 
 	// (a^m)^n = a^(m*n) (power of a power) — sauf m pair et n non entier sur une

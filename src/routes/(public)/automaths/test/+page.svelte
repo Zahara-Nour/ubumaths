@@ -1,7 +1,20 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { practiceReturn, seriesAssignmentOf } from '#lib/navigation/return-links.ts';
+	import {
+		buildSeriesRun,
+		sendSeriesRun,
+		type SeriesRunOutcome,
+		type SeriesRunPayload
+	} from '#lib/questions/series-run.ts';
 	import { goto, replaceState } from '$app/navigation';
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
+	import { enterBrowserFullscreen, exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
+	import {
+		KEYBOARD_CLOSE_SPACE,
+		scrollAboveKeyboard,
+		watchMathKeyboard
+	} from '#lib/utils/series-keyboard.ts';
 	import { buildSeriesItems, seriesSeedSequence } from '#lib/questions/series-items.ts';
 	import { isCourseCard, seriesFormExcludesCourseCards } from '#lib/questions/course-card.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
@@ -9,12 +22,14 @@
 	import type { PageData } from './$types';
 	import type { SeriesItem } from '#lib/validation/series.ts';
 	import type { ClassroomItem, TestMode, TestSession } from '#lib/types/test.ts';
+	import type { CatalogueTemplate } from '#lib/questions/types.ts';
 	import { AlertCircle } from '@lucide/svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 
 	// Import test components
 	import ClassroomSeries from '#lib/components/test/ClassroomSeries.svelte';
+	import { MAX_VIEWS } from '#lib/questions/series-views.ts';
 	import TestInteractive from '#lib/components/test/TestInteractive.svelte';
 	import TestCourse from '#lib/components/test/TestCourse.svelte';
 	import FlashSeries from '#lib/components/test/FlashSeries.svelte';
@@ -47,7 +62,21 @@
 	let testSession = $state<TestSession | null>(null);
 	// « En classe » et « Contrôle blanc » : chaque question porte sa durée et son modèle
 	let seriesItems = $state<ClassroomItem[]>([]);
+	/**
+	 * Modèles de la série SEULEMENT (`fetchSeriesTemplates`) : pris dans la liste
+	 * de l'onglet si elle est lue (venue du panier), sinon lus à part. Plus
+	 * jamais les 15 Mo du catalogue pour un lien ouvert directement.
+	 */
+	let seriesTemplates = $state<CatalogueTemplate[]>([]);
 	let isLoading = $state(true);
+	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
+	let practice = $derived(practiceReturn(page.url.searchParams));
+	/** Série donnée à cet élève (`?don=`, chantier `donner-serie`) */
+	let givenSeriesId = $derived(seriesAssignmentOf(page.url.searchParams));
+	/** Passages terminés pas encore enregistrés, du plus ancien au plus récent */
+	let pendingRuns: SeriesRunPayload[] = [];
+	let isSavingRun = $state(false);
+	let runStatus = $state<SeriesRunOutcome | null>(null);
 	let error = $state<string | null>(null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
@@ -99,7 +128,7 @@
 		data.user && !assignmentId
 			? {
 					notionOf: (templateId: string) =>
-						questionTemplatesCache.templates.find((template) => template.id === templateId)
+						seriesTemplates.find((template) => template.id === templateId)
 							?.classification_node_id ?? null
 				}
 			: null
@@ -132,6 +161,7 @@
 			}
 
 			seriesSeed = launch.seed;
+			await loadSeriesTemplates(launch.lines);
 			startSeries(launch.mode, launch.lines, launch.timeLimit);
 			isLoading = false;
 		} catch (err) {
@@ -173,6 +203,8 @@
 	/** « C'est parti ! » : le serveur démarre (ou reprend) la tentative maintenant */
 	async function handleEvaluationStart() {
 		if (!assignmentId || isStartingEvaluation) return;
+		// Dans le clic, avant tout `await` (geste exigé par le navigateur)
+		enterBrowserFullscreen();
 		isStartingEvaluation = true;
 		isLoading = true;
 		try {
@@ -210,9 +242,11 @@
 		if (start.preview) {
 			// Aperçu : les modèles sont chargés seulement maintenant (la page d'un
 			// élève en évaluation n'en reçoit aucun)
-			await questionTemplatesCache.fetchTemplates();
+			await loadSeriesTemplates(start.evaluation.items);
 			seriesItems = generateSeriesItems(start.evaluation.items, {
 				excludeCourseCards: true,
+				// Comme le tirage du serveur : pas de case Python dans une évaluation (outil 49)
+				excludePythonCases: true,
 				choiceCases: true
 			});
 			testSession = {
@@ -238,7 +272,8 @@
 			delaySeconds: question.delaySeconds,
 			// Durée réglable par question : la tentative ne livre pas le modèle
 			templateId: `position-${question.position}`,
-			unitKeys: unitKeysOf(question)
+			unitKeys: unitKeysOf(question),
+			reportSource: { kind: 'assessment', id: attempt.id, position: question.position }
 		}));
 
 		testSession = {
@@ -276,7 +311,8 @@
 		// Variations « en QCM » (idée 4) : jamais en flash-cards, où rien ne se répond
 		const items = generateSeriesItems(series, {
 			excludeCourseCards,
-			choiceCases: mode !== 'flash'
+			choiceCases: mode !== 'flash',
+			otherViews: classroomOtherViews(mode)
 		});
 		// Série vide parce que toutes ses lignes sont des cartes : le dire (pas une panne)
 		if (items.length === 0 && excludeCourseCards && onlyCourseCards(series)) {
@@ -300,11 +336,30 @@
 		};
 	}
 
+	/**
+	 * Modèles des lignes de la série. Lecture en échec (hors ligne) : le dire,
+	 * rien ne démarre.
+	 */
+	async function loadSeriesTemplates(series: SeriesItem[]) {
+		try {
+			seriesTemplates = await questionTemplatesCache.fetchSeriesTemplates(
+				series.map((item) => item.templateId)
+			);
+		} catch (err) {
+			console.error('Lecture des modèles de la série impossible :', err);
+			throw new Error(
+				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
+			);
+		}
+		// Aucun modèle de la série n'est (plus) publié : le dire, pas une série vide
+		if (seriesTemplates.length === 0) {
+			throw new Error('Les modèles de cette série ne sont plus disponibles.');
+		}
+	}
+
 	/** Toutes les lignes de la série sont-elles des cartes de cours ? */
 	function onlyCourseCards(series: SeriesItem[]): boolean {
-		const byId = new Map(
-			questionTemplatesCache.templates.map((template) => [template.id, template])
-		);
+		const byId = new Map(seriesTemplates.map((template) => [template.id, template]));
 		return series.every((item) => {
 			const template = byId.get(item.templateId);
 			return template !== undefined && isCourseCard(template);
@@ -312,23 +367,28 @@
 	}
 
 	/**
+	 * « En classe » : versions B et C de chaque question tirées d'avance, le
+	 * réglage « Multivue » peut changer pendant la série (chantier `multivue`)
+	 */
+	function classroomOtherViews(mode: TestMode): number | undefined {
+		return mode === 'display' ? MAX_VIEWS - 1 : undefined;
+	}
+
+	/**
 	 * Questions d'une série, chacune avec sa durée et son modèle
-	 * (`buildSeriesItems`) ; modèles lus dans le cache de l'onglet. Avec une graine
+	 * (`buildSeriesItems`) ; modèles de la série (`loadSeriesTemplates`). Avec une graine
 	 * de série, les graines des questions en sont tirées, à neuf à chaque appel.
 	 */
 	function generateSeriesItems(
 		series: SeriesItem[],
-		options: { excludeCourseCards?: boolean; choiceCases?: boolean } = {}
+		options: {
+			excludeCourseCards?: boolean;
+			excludePythonCases?: boolean;
+			choiceCases?: boolean;
+			otherViews?: number;
+		} = {}
 	): ClassroomItem[] {
-		const templates = questionTemplatesCache.templates;
-
-		// Aucun modèle du tout (hors ligne, sans cache) : échec explicite
-		if (templates.length === 0) {
-			throw new Error(
-				'Aucun modèle disponible. Veuillez vous reconnecter à Internet et recharger la page.'
-			);
-		}
-		return buildSeriesItems(series, templates, {
+		return buildSeriesItems(series, seriesTemplates, {
 			...options,
 			nextSeed: seriesSeed === undefined ? undefined : seriesSeedSequence(seriesSeed)
 		});
@@ -347,7 +407,9 @@
 		try {
 			seriesItems = generateSeriesItems(testSession.items, {
 				excludeCourseCards: !!assignmentId || seriesFormExcludesCourseCards(testSession.mode),
-				choiceCases: testSession.mode !== 'flash'
+				excludePythonCases: !!assignmentId,
+				choiceCases: testSession.mode !== 'flash',
+				otherViews: classroomOtherViews(testSession.mode)
 			});
 			testSession.instances = seriesItems.map((item) => item.instance);
 			testSession.startTime = Date.now();
@@ -364,6 +426,8 @@
 	 * la durée de série envoyée à l'enregistrement part du clic, pas de l'ouverture
 	 */
 	function handleSeriesStarted() {
+		// Appelé dans le clic : le navigateur accorde le plein écran
+		enterBrowserFullscreen();
 		if (testSession) testSession.startTime = Date.now();
 	}
 
@@ -389,10 +453,11 @@
 	}
 
 	/**
-	 * Handle back to cart
+	 * Retour à l'origine de l'entraînement : le panier, la page de travail
+	 * libre (`?depuis=travail-libre`) ou « Mes séries » (`?depuis=series`)
 	 */
 	function handleBackToCart() {
-		goto('/automaths/panier').then(() => {});
+		goto(practice.href).then(() => {});
 	}
 
 	/**
@@ -464,10 +529,35 @@
 		submitEvaluation().then(() => {});
 	}
 
+	/** Attend les dernières traces ; un seul message si certaines se sont perdues */
+	async function warnLostTraces() {
+		const { failed } = await traceRecorder.settle();
+		if (failed > 0) {
+			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
+		}
+	}
+
 	/**
 	 * Fin de série : contrôle → envoi de la copie ; série libre → dernières
 	 * traces, puis gain du Palotin
 	 */
+	/**
+	 * Envoie les passages terminés, dans l'ordre. En échec, ils attendent « Réessayer » ou la fin
+	 * du passage suivant (même identifiant : jamais comptés deux fois).
+	 */
+	async function saveSeriesRuns() {
+		if (!givenSeriesId || isSavingRun) return;
+		isSavingRun = true;
+		while (pendingRuns.length > 0) {
+			const outcome = await sendSeriesRun(givenSeriesId, pendingRuns[0]);
+			runStatus = outcome;
+			if (outcome === 'retry') break;
+			if (outcome === 'gone') pendingRuns = [];
+			else pendingRuns.shift();
+		}
+		isSavingRun = false;
+	}
+
 	async function handleTestComplete(result: TestResult) {
 		// Nouvelle fin de séance : le gain précédent ne vaut plus
 		buddyGain = null;
@@ -484,12 +574,15 @@
 		// le disent à l'écran. Aperçu d'un contrôle par le prof : rien non plus.
 		if (!data.user || assignmentId) return;
 
+		// Série donnée par le prof : ce passage terminé la fait, quel que soit le résultat
+		if (givenSeriesId && result.mode === 'typing') {
+			pendingRuns.push(buildSeriesRun(result, crypto.randomUUID()));
+			void saveSeriesRuns();
+		}
+
 		// Traces envoyées question par question : attendre les dernières (E1),
 		// le gain et les nouvelles de la Chatterie lisent l'acquisition à jour
-		const { failed } = await traceRecorder.settle();
-		if (failed > 0) {
-			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
-		}
+		await warnLostTraces();
 
 		// Flash-cards : auto-évaluées, aucun gain (et aucune séance écrite, N13).
 		// Saisie : corrigée par l'appli, gain comme le Contrôle blanc (David, 2026-11-11)
@@ -531,18 +624,43 @@
 		}
 	}
 
-	// Initialize on mount
+	// Modèles : ceux de la série seulement, lus par `initializeTest` (évaluation
+	// assignée : aucun, le serveur tire les questions ; l'aperçu du prof les lit)
 	onMount(async () => {
-		// Évaluation assignée : aucun modèle n'est chargé (le serveur tire les
-		// questions ; l'aperçu du prof les chargera lui-même)
-		if (!new URL(page.url.href).searchParams.has('assignment')) {
-			// Modèles : cache de l'onglet, lu une fois (déjà là si on vient du catalogue
-			// ou du panier ; sinon lu maintenant, lien de série ouvert directement)
-			await questionTemplatesCache.fetchTemplates();
-		}
-
-		// Initialize test after cache is ready
 		await initializeTest();
+	});
+
+	// Quitter la page (Quitter, retour au panier) : fin du plein écran du navigateur
+	onDestroy(() => {
+		exitBrowserFullscreen();
+	});
+
+	/**
+	 * Clavier de maths ouvert (écart E102) : place réservée en bas du calque (clavier et
+	 * bouton « Fermer le clavier »), 0 quand il est fermé. MathLive allonge le bas du
+	 * `body`, qui ne défile pas : sans elle, « Valider » restait sous le clavier.
+	 */
+	let keyboardSpace = $state(0);
+	let fullscreenLayer = $state<HTMLElement | null>(null);
+
+	$effect(() =>
+		watchMathKeyboard((height) => {
+			keyboardSpace = height > 0 ? Math.round(height + KEYBOARD_CLOSE_SPACE) : 0;
+		})
+	);
+
+	/** Fait remonter la case qui a le focus et le « Valider » de sa carte au-dessus du clavier */
+	async function keepFocusedAboveKeyboard() {
+		await tick();
+		const focused = document.activeElement;
+		if (keyboardSpace === 0 || !fullscreenLayer || !focused || !fullscreenLayer.contains(focused))
+			return;
+		scrollAboveKeyboard(fullscreenLayer, focused, window.innerHeight - keyboardSpace);
+	}
+
+	// Clavier ouvert ou redimensionné : la carte remonte une fois la place réservée
+	$effect(() => {
+		if (keyboardSpace > 0) void keepFocusedAboveKeyboard();
 	});
 </script>
 
@@ -550,162 +668,213 @@
 	<title>Test - Automaths | Chiphre</title>
 </svelte:head>
 
-<div class="container mx-auto max-w-6xl px-4 py-8">
-	{#if isLoading}
-		<!-- Loading state -->
-		<Card.Root>
-			<Card.Content class="flex min-h-96 items-center justify-center p-12">
-				<div class="text-center">
-					<div class="mb-4 animate-spin text-primary">
-						<svg
-							class="mx-auto h-12 w-12"
-							xmlns="http://www.w3.org/2000/svg"
-							fill="none"
-							viewBox="0 0 24 24"
-						>
-							<circle
-								class="opacity-25"
-								cx="12"
-								cy="12"
-								r="10"
-								stroke="currentColor"
-								stroke-width="4"
-							></circle>
-							<path
-								class="opacity-75"
-								fill="currentColor"
-								d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-							></path>
-						</svg>
+<!-- Plein écran « niveau 2 » (panier-test-ux, décision 3) : la série couvre l'en-tête et
+     le menu du site, toutes formes confondues, comme l'Atelier en plein écran -->
+<div
+	class="series-fullscreen"
+	data-testid="series-fullscreen"
+	bind:this={fullscreenLayer}
+	style:--keyboard-space="{keyboardSpace}px"
+	onfocusin={keepFocusedAboveKeyboard}
+>
+	<div class="container mx-auto max-w-6xl px-4 py-8">
+		{#if isLoading}
+			<!-- Loading state -->
+			<Card.Root>
+				<Card.Content class="flex min-h-96 items-center justify-center p-12">
+					<div class="text-center">
+						<div class="mb-4 animate-spin text-primary">
+							<svg
+								class="mx-auto h-12 w-12"
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+							>
+								<circle
+									class="opacity-25"
+									cx="12"
+									cy="12"
+									r="10"
+									stroke="currentColor"
+									stroke-width="4"
+								></circle>
+								<path
+									class="opacity-75"
+									fill="currentColor"
+									d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+								></path>
+							</svg>
+						</div>
+						<h2 class="text-xl font-semibold">Préparation du test...</h2>
+						<p class="mt-2 text-sm text-muted-foreground">Génération des questions en cours</p>
 					</div>
-					<h2 class="text-xl font-semibold">Préparation du test...</h2>
-					<p class="mt-2 text-sm text-muted-foreground">Génération des questions en cours</p>
-				</div>
-			</Card.Content>
-		</Card.Root>
-	{:else if error}
-		<!-- Error state -->
-		<Card.Root class="border-destructive">
-			<Card.Content class="flex min-h-96 items-center justify-center p-12">
-				<div class="text-center">
-					<AlertCircle class="mx-auto mb-4 h-16 w-16 text-destructive" />
-					<h2 class="text-xl font-semibold text-destructive">Erreur</h2>
-					<p class="mt-2 text-sm text-muted-foreground">{error}</p>
-					<Button onclick={handleBack} class="mt-6">
-						{assignmentId ? 'Mes contrôles' : 'Retour à ma série'}
-					</Button>
-				</div>
-			</Card.Content>
-		</Card.Root>
-	{:else if evaluationResult}
-		<!-- Évaluation envoyée : correction, points et note du SERVEUR -->
-		<EvaluationResults result={evaluationResult} title={assessmentTitle ?? undefined} />
-	{:else if submitError}
-		<Card.Root class="border-destructive">
-			<Card.Content class="flex min-h-64 items-center justify-center p-12">
-				<div class="text-center" role="alert">
-					<AlertCircle class="mx-auto mb-4 h-12 w-12 text-destructive" />
-					<p class="font-semibold">{submitError}</p>
-					<p class="mt-2 text-sm text-muted-foreground">
-						Tes réponses sont gardées sur cette page tant que tu ne la quittes pas.
-					</p>
-					<div class="mt-6 flex justify-center gap-3">
-						<Button onclick={handleRetrySubmit} disabled={isSubmitting}>Réessayer l'envoi</Button>
-						<Button variant="outline" onclick={handleBack}>Mes contrôles</Button>
+				</Card.Content>
+			</Card.Root>
+		{:else if error}
+			<!-- Error state -->
+			<Card.Root class="border-destructive">
+				<Card.Content class="flex min-h-96 items-center justify-center p-12">
+					<div class="text-center">
+						<AlertCircle class="mx-auto mb-4 h-16 w-16 text-destructive" />
+						<h2 class="text-xl font-semibold text-destructive">Erreur</h2>
+						<p class="mt-2 text-sm text-muted-foreground">{error}</p>
+						<Button onclick={handleBack} class="mt-6">
+							{assignmentId ? 'Mes contrôles' : 'Retour à ma série'}
+						</Button>
 					</div>
-				</div>
-			</Card.Content>
-		</Card.Root>
-	{:else if evaluationOverview && !testSession}
-		<!-- Contrôle assigné : page d'attente, la tentative démarre au clic -->
-		<SeriesStartScreen
-			title={evaluationOverview.evaluation.title}
-			summary={evaluationSummary(evaluationOverview)}
-			hints={[]}
-			quitHref={evaluationOverview.preview
-				? '/dashboard/teacher/assessments'
-				: '/dashboard/student/assessments'}
-			startLabel={evaluationOverview.resumed ? 'Reprendre' : undefined}
-			starting={isStartingEvaluation}
-			onstart={handleEvaluationStart}
-		/>
-	{:else if testSession}
-		<!-- Test content -->
-		{#if testSession.mode === 'display'}
-			<!-- Forme « En classe » -->
-			<ClassroomSeries
-				items={seriesItems}
-				onBack={handleBackToCart}
-				onRestart={handleSeriesRestart}
+				</Card.Content>
+			</Card.Root>
+		{:else if evaluationResult}
+			<!-- Évaluation envoyée : correction, points et note du SERVEUR -->
+			<EvaluationResults result={evaluationResult} title={assessmentTitle ?? undefined} />
+		{:else if submitError}
+			<Card.Root class="border-destructive">
+				<Card.Content class="flex min-h-64 items-center justify-center p-12">
+					<div class="text-center" role="alert">
+						<AlertCircle class="mx-auto mb-4 h-12 w-12 text-destructive" />
+						<p class="font-semibold">{submitError}</p>
+						<p class="mt-2 text-sm text-muted-foreground">
+							Tes réponses sont gardées sur cette page tant que tu ne la quittes pas.
+						</p>
+						<div class="mt-6 flex justify-center gap-3">
+							<Button onclick={handleRetrySubmit} disabled={isSubmitting}>Réessayer l'envoi</Button>
+							<Button variant="outline" onclick={handleBack}>Mes contrôles</Button>
+						</div>
+					</div>
+				</Card.Content>
+			</Card.Root>
+		{:else if evaluationOverview && !testSession}
+			<!-- Contrôle assigné : page d'attente, la tentative démarre au clic -->
+			<SeriesStartScreen
+				title={evaluationOverview.evaluation.title}
+				summary={evaluationSummary(evaluationOverview)}
+				hints={[]}
+				quitHref={evaluationOverview.preview
+					? '/dashboard/teacher/assessments'
+					: '/dashboard/student/assessments'}
+				startLabel={evaluationOverview.resumed ? 'Reprendre' : undefined}
+				starting={isStartingEvaluation}
+				onstart={handleEvaluationStart}
 			/>
-		{:else if testSession.mode === 'interactive'}
-			<!-- Forme « Contrôle blanc » : nouvelles questions = nouveau composant -->
-			{#key seriesItems}
-				<TestInteractive
+		{:else if testSession}
+			<!-- Test content -->
+			{#if testSession.mode === 'display'}
+				<!-- Forme « En classe » -->
+				<ClassroomSeries
 					items={seriesItems}
-					isLoggedIn={!!data.user}
-					onComplete={handleTestComplete}
-					sameQuestions={seriesSeed !== undefined}
-					onRestart={handleSeriesRestart}
-					onStart={handleSeriesStarted}
-					onBack={handleBack}
-					assessmentTitle={assignmentId ? assessmentTitle || undefined : undefined}
-					inEvaluation={!!assignmentId}
-					collectOnly={!!attemptId}
-					showResults={!attemptId}
-					{buddyGain}
-					{mathouNews}
-					{palotinReactions}
-					traceRecorder={seriesTraceRecorder}
-				/>
-			{/key}
-		{:else if testSession.mode === 'course'}
-			<!-- Course mode : nouvelles questions = nouveau composant (chrono à neuf) -->
-			{#key testSession.instances}
-				<TestCourse
-					session={testSession}
-					onComplete={handleTestComplete}
-					onBack={handleBack}
-					onRestart={handleSeriesRestart}
-					onStart={handleSeriesStarted}
-					sameQuestions={seriesSeed !== undefined}
-					inEvaluation={!!assignmentId}
-					collectOnly={!!attemptId}
-					showResults={!attemptId}
-					unitKeys={attemptUnitKeys}
-					{buddyGain}
-					{mathouNews}
-					traceRecorder={seriesTraceRecorder}
-				/>
-			{/key}
-		{:else if testSession.mode === 'flash' && !assignmentId}
-			<!-- Forme « Flash-cards » : nouvelles questions = nouveau composant -->
-			{#key testSession.instances}
-				<FlashSeries
-					instances={testSession.instances}
-					isLoggedIn={!!data.user}
-					onComplete={handleTestComplete}
-					sameQuestions={seriesSeed !== undefined}
-					onRestart={handleFlashRestart}
 					onBack={handleBackToCart}
-					traceRecorder={seriesTraceRecorder}
+					onRestart={handleSeriesRestart}
+					{practice}
 				/>
-			{/key}
-		{:else if testSession.mode === 'typing' && !assignmentId}
-			<!-- Forme « Saisie » : nouvelles questions = nouveau composant -->
-			{#key testSession.instances}
-				<TypingSeries
-					instances={testSession.instances}
-					isLoggedIn={!!data.user}
-					onComplete={handleTestComplete}
-					sameQuestions={seriesSeed !== undefined}
-					onRestart={handleFlashRestart}
-					onBack={handleBackToCart}
-					traceRecorder={seriesTraceRecorder}
-					{buddyGain}
-					{mathouNews}
-				/>
-			{/key}
+			{:else if testSession.mode === 'interactive'}
+				<!-- Forme « Contrôle blanc » : nouvelles questions = nouveau composant -->
+				{#key seriesItems}
+					<TestInteractive
+						items={seriesItems}
+						isLoggedIn={!!data.user}
+						onComplete={handleTestComplete}
+						sameQuestions={seriesSeed !== undefined}
+						onRestart={handleSeriesRestart}
+						onStart={handleSeriesStarted}
+						onBack={handleBack}
+						{practice}
+						assessmentTitle={assignmentId ? assessmentTitle || undefined : undefined}
+						inEvaluation={!!assignmentId}
+						collectOnly={!!attemptId}
+						showResults={!attemptId}
+						{buddyGain}
+						{mathouNews}
+						{palotinReactions}
+						traceRecorder={seriesTraceRecorder}
+					/>
+				{/key}
+			{:else if testSession.mode === 'course'}
+				<!-- Course mode : nouvelles questions = nouveau composant (chrono à neuf) -->
+				{#key testSession.instances}
+					<TestCourse
+						session={testSession}
+						onComplete={handleTestComplete}
+						onBack={handleBack}
+						onRestart={handleSeriesRestart}
+						onStart={handleSeriesStarted}
+						{practice}
+						sameQuestions={seriesSeed !== undefined}
+						inEvaluation={!!assignmentId}
+						collectOnly={!!attemptId}
+						showResults={!attemptId}
+						unitKeys={attemptUnitKeys}
+						reportSources={seriesItems.map((item) => item.reportSource)}
+						{buddyGain}
+						{mathouNews}
+						traceRecorder={seriesTraceRecorder}
+					/>
+				{/key}
+			{:else if testSession.mode === 'flash' && !assignmentId}
+				<!-- Forme « Flash-cards » : nouvelles questions = nouveau composant -->
+				{#key testSession.instances}
+					<FlashSeries
+						instances={testSession.instances}
+						isLoggedIn={!!data.user}
+						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
+						sameQuestions={seriesSeed !== undefined}
+						onRestart={handleFlashRestart}
+						onBack={handleBackToCart}
+						{practice}
+						traceRecorder={seriesTraceRecorder}
+					/>
+				{/key}
+			{:else if testSession.mode === 'typing' && !assignmentId}
+				{#if runStatus === 'gone'}
+					<p class="mx-auto mb-4 max-w-4xl rounded-lg border p-4 text-sm" role="alert">
+						Ton professeur t’a retiré cette série : ce passage n’y compte pas, mais tes réponses
+						sont gardées pour tes révisions.
+					</p>
+				{:else if runStatus === 'retry'}
+					<div
+						class="mx-auto mb-4 flex max-w-4xl flex-wrap items-center gap-3 rounded-lg border border-destructive p-4 text-sm"
+						role="alert"
+					>
+						<p class="flex-1">
+							La série que tu as terminée n’est pas encore enregistrée. Reste sur cette page et
+							réessaie.
+						</p>
+						<Button size="sm" onclick={saveSeriesRuns} disabled={isSavingRun}>Réessayer</Button>
+					</div>
+				{/if}
+				<!-- Forme « Saisie » : nouvelles questions = nouveau composant -->
+				{#key testSession.instances}
+					<TypingSeries
+						instances={testSession.instances}
+						isLoggedIn={!!data.user}
+						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
+						sameQuestions={seriesSeed !== undefined}
+						onRestart={handleFlashRestart}
+						onBack={handleBackToCart}
+						{practice}
+						traceRecorder={seriesTraceRecorder}
+						{buddyGain}
+						{mathouNews}
+					/>
+				{/key}
+			{/if}
 		{/if}
-	{/if}
+	</div>
 </div>
+
+<style>
+	/* Par-dessus l'en-tête et le menu (z-index 50, comme `.atelier.plein-ecran`) ; les
+	   menus, fenêtres et toasts, rendus à la fin du `body`, passent encore devant.
+	   La série défile dans le calque ; marges de l'encoche de l'iPhone respectées, et en
+	   bas la place du clavier de maths quand il est ouvert (E102) */
+	.series-fullscreen {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		overflow-y: auto;
+		background: var(--color-background);
+		padding: env(safe-area-inset-top) env(safe-area-inset-right)
+			calc(env(safe-area-inset-bottom) + var(--keyboard-space, 0px)) env(safe-area-inset-left);
+	}
+</style>

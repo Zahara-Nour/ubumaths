@@ -5,7 +5,7 @@
  * Migration `20261103235826_questions_2de_lot12b1_rangement_tags` : les 5 brouillons du lot 12 b-1
  * (vecteurs sans coordonnées), créés le 2026-11-04 par scripts/create-questions.ts (sans nœud ni tag),
  * vont sur leur sous-notion et reçoivent leur point, un seul (ADR 0020) ; le point est sur ce nœud,
- * ou sur sa notion (2-296). Journal docs/wip/questions-2de-progress.md § 77.
+ * ou sur sa notion (2-296). Journal docs/archive/wip/questions-2de-progress.md § 77.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

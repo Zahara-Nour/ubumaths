@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { expect, type Page } from '@playwright/test';
-import { sql } from './carnet';
+import { expect, test, type Download, type Page } from '@playwright/test';
+import { sql, withFirstVersion, LATEST_VERSION_OF } from './carnet';
 
 /**
  * Le décor des fiches d'exercices et de leurs PDF, sur la base LOCALE seulement
@@ -11,20 +11,14 @@ import { sql } from './carnet';
  * local (exercices à nous, titres connus), les affectent à des élèves fictifs de
  * `pnpm db:seed-riche`, puis téléchargent les PDF par l'interface et les lisent
  * avec `pdftotext` / `pdffonts` / `pdfinfo` (poppler). Chaque passage remet le
- * décor à zéro : on supprime les fiches et exercices « Verifs … » du prof, puis on
- * les recrée.
+ * décor à zéro : on supprime les fiches et exercices de CE navigateur, puis on les
+ * recrée. Les navigateurs tournent en parallèle sur la même base : titres, élèves et
+ * fichiers PDF sont propres à chacun (L273).
  */
 
 // Constantes
 
 export const TEACHER_ID = '11111111-1111-4111-8111-111111111111';
-/** Les élèves fictifs de la base de développement */
-export const STUDENT_IDS = {
-	'eleve01@local.test': '5eed0000-0000-4000-8000-000000000001',
-	'eleve02@local.test': '5eed0000-0000-4000-8000-000000000002',
-	'eleve03@local.test': '5eed0000-0000-4000-8000-000000000003'
-} as const;
-
 /** Styles de Chiphre (`worksheet_styles`) */
 export const STYLE_IDS = {
 	standard: '00000000-0000-4000-8000-000000000001',
@@ -39,12 +33,33 @@ export const FICHES_TMP = resolve('.captures/verifs/fiches/pdf');
 /** Nom proposé au téléchargement, par fichier enregistré (« … - Fiche et corrigé.pdf ») */
 export const suggestedNames = new Map<string, string>();
 
+/**
+ * Nom proposé au téléchargement, en NFC : le WebKit de Playwright (macOS) le rend décomposé
+ * (« é » = « e » + accent combinant), identique à l'œil mais pas pour `toBe` (nuit du 2026-12-06).
+ */
+function suggestedName(download: Download): string {
+	return download.suggestedFilename().normalize('NFC');
+}
+
+/** Un élève fictif de `pnpm db:seed-riche`, de `eleve01` à `eleve30` */
+export type StudentEmail = `eleve${string}@local.test`;
+
 export interface FicheExercise {
 	id: string;
 	title: string;
 }
 
 // Functions
+
+/** L'identifiant d'un élève fictif : son numéro termine l'UUID (`scripts/db-seed-riche/`) */
+export function studentId(email: StudentEmail): string {
+	return `5eed0000-0000-4000-8000-0000000000${email.slice('eleve'.length, email.indexOf('@'))}`;
+}
+
+/** Où ranger un PDF téléchargé : un dossier par navigateur, ils tournent en parallèle */
+function pdfTarget(saveAs: string): string {
+	return resolve(FICHES_TMP, test.info().project.name, saveAs);
+}
 
 /** Une variation d'exercice (`exercises.variations`), avec ou sans corrigé */
 function variation(statement: string, solution: string | null, answers?: string) {
@@ -59,22 +74,32 @@ function variation(statement: string, solution: string | null, answers?: string)
 	];
 }
 
-/** Supprime les fiches et exercices « Verifs … » du prof (les affectations suivent en cascade). */
-export async function wipeFiches(): Promise<void> {
-	await sql(`delete from worksheets where created_by = $1 and title like 'Verifs %'`, [TEACHER_ID]);
-	await sql(`delete from exercises where created_by = $1 and source = 'verifs'`, [TEACHER_ID]);
+/**
+ * Supprime les fiches du prof dont le titre commence par `titlePrefix` et ses exercices
+ * de source `source` (les affectations suivent en cascade).
+ */
+export async function wipeFiches(titlePrefix: string, source: string): Promise<void> {
+	await sql(`delete from worksheets where created_by = $1 and starts_with(title, $2)`, [
+		TEACHER_ID,
+		titlePrefix
+	]);
+	await sql(`delete from exercises where created_by = $1 and source = $2`, [TEACHER_ID, source]);
 }
 
 export async function createExercise(
 	title: string,
 	statement: string,
 	solution: string | null,
-	answers?: string
+	answers?: string,
+	source = 'verifs'
 ): Promise<FicheExercise> {
 	const rows = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ($1, 'verifs', '{}', 'Verifs', $2, 'automatisme', $3::jsonb) returning id`,
-		[title, TEACHER_ID, JSON.stringify(variation(statement, solution, answers))]
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $2, $3, 'technique') returning id`,
+			{ variations: '$4::jsonb' }
+		),
+		[title, source, TEACHER_ID, JSON.stringify(variation(statement, solution, answers))]
 	);
 	return { id: rows[0].id, title };
 }
@@ -129,8 +154,8 @@ export async function createWorksheet(spec: WorksheetSpec): Promise<string> {
 		const position = (counters.get(key) ?? 0) + 1;
 		counters.set(key, position);
 		await sql(
-			`insert into worksheet_exercises (worksheet_id, exercise_id, section_id, position, points, answer_frame_lines)
-			 values ($1, $2, $3, $4, $5, $6::jsonb)`,
+			`insert into worksheet_exercises (worksheet_id, exercise_id, exercise_version_id, section_id, position, points, answer_frame_lines)
+			 values ($1, $2, ${LATEST_VERSION_OF('$2')}, $3, $4, $5, $6::jsonb)`,
 			[
 				worksheetId,
 				placed.exercise.id,
@@ -147,7 +172,7 @@ export async function createWorksheet(spec: WorksheetSpec): Promise<string> {
 /** Affecte une fiche à des élèves (individualisée ou non) ; rend l'id de l'affectation. */
 export async function assignWorksheet(
 	worksheetId: string,
-	studentEmails: (keyof typeof STUDENT_IDS)[],
+	studentEmails: StudentEmail[],
 	options: {
 		individualized?: boolean;
 		instructions?: string;
@@ -179,7 +204,7 @@ export async function assignWorksheet(
 	for (const email of studentEmails) {
 		await sql(
 			`insert into worksheet_assignment_students (assignment_id, student_id) values ($1, $2)`,
-			[assignmentId, STUDENT_IDS[email]]
+			[assignmentId, studentId(email)]
 		);
 	}
 	return assignmentId;
@@ -187,7 +212,7 @@ export async function assignWorksheet(
 
 /**
  * Sur l'écran d'une fiche du prof : onglet PDF, choix du PDF, puis téléchargement.
- * Rend le chemin du fichier enregistré sous `FICHES_TMP/<nom>`.
+ * Rend le chemin du fichier enregistré sous `FICHES_TMP/<navigateur>/<nom>`.
  */
 export async function teacherPdf(
 	page: Page,
@@ -198,7 +223,7 @@ export async function teacherPdf(
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('tab', { name: 'PDF' }).click();
 	await chooseOption(page, 'PDF à générer', options.kind ?? 'Fiche');
-	return savePdf(page, 'Telecharger', options.saveAs);
+	return savePdf(page, 'Télécharger', options.saveAs);
 }
 
 /** Ouvre un menu MySelect par son nom accessible (début) et choisit une option. */
@@ -216,15 +241,19 @@ export async function savePdf(
 	buttonName: string | RegExp,
 	saveAs: string
 ): Promise<string> {
-	const button = page.getByRole('button', { name: buttonName });
+	// Nom exact : « Télécharger » est aussi dans « Tout télécharger (.zip) »
+	const button = page.getByRole('button', {
+		name: buttonName,
+		exact: typeof buttonName === 'string'
+	});
 	await expect(button).toBeEnabled({ timeout: 90_000 });
 	const downloadPromise = page.waitForEvent('download', { timeout: 120_000 });
 	await button.click();
 	const download = await downloadPromise;
-	const target = resolve(FICHES_TMP, saveAs);
+	const target = pdfTarget(saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
@@ -323,10 +352,10 @@ export async function studentPdf(
 	await pdfButton.click();
 	if (options.choice) await page.getByRole('button', { name: options.choice }).click();
 	const download = await downloadPromise;
-	const target = resolve(FICHES_TMP, options.saveAs);
+	const target = pdfTarget(options.saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
@@ -420,10 +449,10 @@ export async function previewPdf(
 	await pdfButton.click();
 	if (options.choice) await page.getByRole('button', { name: options.choice }).click();
 	const download = await downloadPromise;
-	const target = resolve(FICHES_TMP, options.saveAs);
+	const target = pdfTarget(options.saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
@@ -470,7 +499,7 @@ export async function collectOpenedPdf(page: Page, saveAs: string): Promise<stri
 	);
 	if (failure) throw new Error(`Lecture du PDF ouvert impossible : ${failure}`);
 	const bytes = await page.evaluate(() => (window as unknown as { __pdf: number[] }).__pdf);
-	const target = resolve(FICHES_TMP, saveAs);
+	const target = pdfTarget(saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	writeFileSync(target, Buffer.from(bytes));
 	return target;

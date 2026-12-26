@@ -9,8 +9,8 @@
  *        lui-même (ROUGE avant) ; il crée toujours une demande, change l'e-mail du
  *        parent ; le lien du parent accorde toujours le consentement ;
  *   Q77. le professeur ne peut plus créer une notification « système » ou au nom d'un
- *        autre, ni élargir ses destinataires après l'envoi (ROUGE avant) ; il crée et
- *        masque toujours les siennes ; l'admin n'est pas concerné ;
+ *        autre, ni élargir ses destinataires après l'envoi (ROUGE avant). Depuis L268,
+ *        ni lui ni l'admin n'écrivent plus rien dans la table ;
  *   Q78. l'élève ne peut plus modifier ses classes ni l'historique de statut de son
  *        profil (ROUGE avant) ; le professeur le peut toujours.
  *
@@ -23,8 +23,10 @@ import {
 	cleanupAllTestData
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
+import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { newConsentLink } from '#lib/server/parental-consent-requests.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -131,12 +133,15 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 
 	describe('Q76 — preuve du consentement', () => {
 		let demande: string;
+		// Le code du lien n'est jamais gardé : le test garde celui qu'il a fabriqué (T52).
+		const lienDemande = newConsentLink();
 
 		beforeAll(async () => {
 			await service.from('parental_consents').delete().eq('student_id', eleveId);
 			demande = await insert('parental_consents', {
 				student_id: eleveId,
-				parent_email: 'parent.zz-secu@example.com'
+				parent_email: 'parent.zz-secu@example.com',
+				consent_token_hash: lienDemande.hash
 			});
 		});
 
@@ -189,36 +194,32 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			const { error } = await enseignant.from('parental_consents').insert({
 				student_id: eleveId,
 				parent_email: 'autre.zz-secu@example.com',
+				consent_token_hash: newConsentLink().hash,
 				status: 'granted',
 				consent_given_at: new Date().toISOString()
 			});
 			expect(error?.code).toBe('42501');
 		});
 
-		it("le professeur crée toujours une demande en attente et change l'e-mail du parent", async () => {
-			const { data: cree, error: errCree } = await enseignant
-				.from('parental_consents')
-				.insert({ student_id: eleveId, parent_email: 'p2.zz-secu@example.com', status: 'pending' })
-				.select('id');
-			expect(errCree).toBeNull();
-			expect(cree).toHaveLength(1);
-			const { data, error } = await enseignant
+		it("le professeur ne change pas l'e-mail du parent par l'API : le serveur seul (T54)", async () => {
+			// Demande créée par le serveur (client service) : le prof n'en crée plus (T53).
+			const cree = await insert('parental_consents', {
+				student_id: eleveId,
+				parent_email: 'p2.zz-secu@example.com',
+				status: 'pending',
+				consent_token_hash: newConsentLink().hash
+			});
+			const { error } = await enseignant
 				.from('parental_consents')
 				.update({ parent_email: 'p3.zz-secu@example.com' })
-				.eq('id', cree![0].id)
+				.eq('id', cree)
 				.select('id');
-			expect(error).toBeNull();
-			expect(data).toHaveLength(1);
+			expect(error?.code).toBe('42501');
 		});
 
 		it('le lien du parent accorde toujours le consentement, avec sa preuve', async () => {
-			const { data: ligne } = await service
-				.from('parental_consents')
-				.select('consent_token')
-				.eq('id', demande)
-				.single();
 			const { data, error } = await service.rpc('grant_parental_consent', {
-				p_token: ligne!.consent_token,
+				p_token: lienDemande.token,
 				p_ip: '198.51.100.20',
 				p_user_agent: 'Firefox réel'
 			});
@@ -264,49 +265,68 @@ describe('sécurité : points mineurs Q76 / Q77 / Q78', () => {
 			expect(error?.code).toBe('42501');
 		});
 
-		it("le professeur ne peut pas élargir ses destinataires après l'envoi, mais peut masquer", async () => {
-			const { data: cree, error: errCree } = await enseignant
+		it.each([
+			['le professeur', () => enseignant, () => profId],
+			["l'admin", () => admin, () => adminId]
+		])("%s ne peut pas élargir les destinataires après l'envoi", async (_qui, client, auteur) => {
+			const id = await insert('notifications', {
+				...pourLaClasse('envoyee'),
+				created_by: auteur()
+			});
+			const { error } = await client()
 				.from('notifications')
-				.insert({ ...pourLaClasse('prof-ok'), created_by: profId })
-				.select('id');
-			expect(errCree).toBeNull();
-			expect(cree).toHaveLength(1);
-			const id = cree![0].id;
-
-			const { error } = await enseignant
-				.from('notifications')
-				.update({ target_type: 'all' })
+				.update({ target_type: 'all', target_class_ids: null })
 				.eq('id', id);
 			expect(error?.code).toBe('42501');
-
-			// Le masquage passe par le serveur (deleteNotification, client service) : la
-			// policy SELECT (deleted_at is null) refuse au compte la ligne masquée.
-			const { error: errMasque } = await service
-				.from('notifications')
-				.update({ deleted_at: new Date().toISOString() })
-				.eq('id', id);
-			expect(errMasque).toBeNull();
 			const { data: apres } = await service
 				.from('notifications')
-				.select('deleted_at, target_type')
+				.select('target_type')
 				.eq('id', id)
 				.single();
-			expect(apres?.deleted_at).not.toBeNull();
 			expect(apres?.target_type).toBe('classes');
 		});
 
-		it("l'admin modifie toujours les destinataires d'une notification", async () => {
+		// Les droits d'écriture étant retirés (L268), les refus ci-dessus viennent du GRANT.
+		// Ici, droits et policy rouverts dans une transaction annulée : le trigger seul refuse.
+		it('seconde barrière : le trigger refuse encore si les droits sont rouverts', async () => {
+			const pg = await getPostgresClient();
 			const id = await insert('notifications', {
-				...pourLaClasse('admin-cible'),
-				created_by: adminId
+				...pourLaClasse('trigger'),
+				created_by: profId
 			});
-			const { data, error } = await admin
-				.from('notifications')
-				.update({ target_type: 'all', target_class_ids: null })
-				.eq('id', id)
-				.select('id');
-			expect(error).toBeNull();
-			expect(data).toHaveLength(1);
+			const refus = async (sql: string, valeurs: unknown[]): Promise<string> => {
+				await pg.query('savepoint essai');
+				try {
+					await pg.query(sql, valeurs);
+					return 'accepté';
+				} catch (e) {
+					return (e as Error).message;
+				} finally {
+					await pg.query('rollback to savepoint essai');
+				}
+			};
+			const creer = `insert into public.notifications
+				(title, message, type, target_type, target_class_ids, created_by)
+				values ('t', 'm', 'info', 'classes', array[$1::uuid], $2::uuid)`;
+			await pg.query('begin');
+			try {
+				await pg.query('grant insert, update on public.notifications to authenticated');
+				await pg.query(
+					'create policy zz_ouverte on public.notifications for all to authenticated using (true) with check (true)'
+				);
+				await pg.query(`select set_config('request.jwt.claims', $1, true)`, [
+					JSON.stringify({ sub: profId, role: 'authenticated' })
+				]);
+				await pg.query('set local role authenticated');
+				// Témoin : à son nom, l'écriture passe ; les refus viennent donc du trigger.
+				expect(await refus(creer, [classe, profId])).toBe('accepté');
+				expect(await refus(creer, [classe, adminId])).toContain('est à son nom');
+				expect(
+					await refus(`update public.notifications set target_type = 'all' where id = $1`, [id])
+				).toContain("ne peut plus qu'être masquée");
+			} finally {
+				await pg.query('rollback');
+			}
 		});
 	});
 

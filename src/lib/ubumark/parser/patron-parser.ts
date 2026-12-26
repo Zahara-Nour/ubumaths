@@ -29,6 +29,8 @@
  *   que l'élève repose ; sans noms, numéros, marque ni cotes (ils diraient où).
  *   Les deux gestes s'excluent. `case: N` y est posée par le générateur de
  *   questions.
+ * - `solution: oui` (avec un geste, sans `case:`, outil 112) : le patron résolu, sans
+ *   geste ni case — corrigé d'une série imprimée.
  *
  * Chantier `solides`, lots 4 et 5 (§ 9 et § 10 du journal), ADR 0034.
  *
@@ -39,6 +41,7 @@ import {
 	PATRON_COMPLETE_MAX,
 	PATRON_GRID_LIMITS,
 	PATRON_KEYS,
+	PATRON_SOLIDS,
 	PATRON_TURNS,
 	SOLIDE_UNITS,
 	type PatronMark,
@@ -98,6 +101,25 @@ function plain(text: string): string {
 	return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+/**
+ * `solution: oui` d'un assemblage ou d'un patron (outil 112) : seulement « oui », avec un
+ * geste, sans `case:` (un corrigé n'attend aucune réponse) ; vrai si la ligne est juste
+ */
+export function readSolution(
+	written: { value: string; line: number } | undefined,
+	hasTask: boolean,
+	hasCase: boolean,
+	{ task, fail }: { task: string; fail: (line: number, message: string) => void }
+): boolean {
+	if (written === undefined) return false;
+	const { value, line } = written;
+	if (plain(value) !== 'oui') fail(line, `solution « ${value} » : seulement « oui »`);
+	else if (!hasTask) fail(line, `solution: oui sans objet sans ${task}`);
+	else if (hasCase) fail(line, 'solution: oui ne se combine pas avec case:');
+	else return true;
+	return false;
+}
+
 const isGridSolid = (solid: PatronSolid) => solid === 'cube' || solid === 'pave';
 
 /** Le solide et ses dimensions ; une phrase d'erreur sinon */
@@ -114,6 +136,10 @@ function readSolid(
 	if (plain(value.trim()) === 'cube') return { solid: 'cube', dims: [1], written: false };
 	const shape = readForm(value);
 	if (typeof shape === 'string') return shape.replace('(forme: ', '(solide: ');
+	// Prisme, pyramide à base de 5 à 8 côtés (outil n° 100) : dessinés par ```solide, sans patron
+	if (!(PATRON_SOLIDS as readonly string[]).includes(shape.form)) {
+		return `ce solide n’a pas encore de patron dans ce bloc (prisme triangle ou triangle-rectangle, pyramide carree, rectangle ou triangle)`;
+	}
 	return { solid: shape.form as PatronSolid, dims: shape.dims, written: true };
 }
 
@@ -471,6 +497,19 @@ export function parsePatronContent(source: string): {
 		const task = readCompleter(completerEntry.value, spec, seen);
 		if (typeof task === 'string') fail(completerEntry.line, task);
 		else spec.task = task;
+	}
+
+	// Corrigé (`solution: oui`, outil 112) : le patron résolu ; seulement sur un geste, sans case
+	const solutionEntry = seen.get('solution');
+	if (
+		readSolution(
+			solutionEntry,
+			designerEntry !== undefined || completerEntry !== undefined,
+			caseEntry !== undefined,
+			{ task: 'designer: ni completer:', fail }
+		)
+	) {
+		spec.solution = true;
 	}
 
 	const withCase = caseIndex === undefined ? {} : { caseIndex };

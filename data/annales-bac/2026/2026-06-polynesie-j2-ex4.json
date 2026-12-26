@@ -1,0 +1,18 @@
+{
+	"title": "Vrai ou faux : 24 rapaces, sin(n)/n et aire d'un domaine",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"convexite",
+		"denombrement",
+		"equations-differentielles",
+		"limites-suites",
+		"calcul-integral"
+	],
+	"points": ["TSPE-420", "TSPE-318", "TSPE-319", "TSPE-466", "TSPE-578", "TSPE-490"],
+	"tags": [],
+	"official": "26-MATJ2PO1",
+	"notes": [
+		"Figure : fenêtre élargie en abscisse (de −1,9 à 6,9 au lieu de −1 à 5,5) pour garder un repère orthonormé."
+	]
+}

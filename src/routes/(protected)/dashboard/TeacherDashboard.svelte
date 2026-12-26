@@ -1,58 +1,22 @@
 <!--
-	Teacher Dashboard Component
-	============================
+	Tableau de bord du prof
+	=======================
 
-	This component is rendered when a user with role='teacher' accesses /dashboard.
-	It displays teacher-specific information and management tools.
+	Rendu par +page.svelte quand data.profile.role === 'teacher'.
 
-	TEACHER ROLE CAPABILITIES:
-	--------------------------
-	Teachers can:
-	- Select and manage their classes via dropdown
-	- Find their current class based on schedule (auto-detection)
-	- View quick stats: total classes, students, assignments, pending reviews
-	- Create and manage classes
-	- Add students to their classes
-	- Create custom exercises for their students
-	- Create assignments from existing exercises
-	- Review student submissions
-	- Track student progress across all their classes
-	- Generate class performance reports
+	CE QU'IL AFFICHE :
+	- sélecteur de classe (choix gardé dans localStorage, selectedClass) et de période
+	- bouton « Trouver ma classe » : jour et heure courants face aux emplois du temps,
+	  jours chômés selon le `week_config` de l'école
+	- tirage au sort d'un élève (Wheel), carte VIP, actions rapides par élève
+	  (StudentQuickActionsTable), lien vers les decks de révision, dialogues de jeux
+	- boutons « Grand Prix » et « Czar » de la classe choisie (ClassGameLauncher) :
+	  partie ouverte, sinon choix de la série puis lancement (chantier grand-prix-dashboard)
 
-	NEW FEATURES (Class Selection):
-	--------------------------------
-	1. **Class Selector Dropdown**:
-	   - Displays all teacher's classes
-	   - Selection persists to localStorage
-	   - Auto-selects first class on initial load
-	   - Shows selected class info with student count
-
-	2. **"Find Current Class" Button**:
-	   - Matches current day (Sunday-Thursday) and time against schedules
-	   - Auto-selects matching class in dropdown
-	   - Shows success toast with schedule details
-	   - Handles edge cases: weekends, no classes, no schedules
-
-	RENDERED BY:
-	------------
-	+page.svelte when data.profile.role === 'teacher'
-
-	RECEIVED DATA:
-	--------------
-	- data.profile: User's profile with { id, email, full_name, role }
-	- data.teacherClasses: Array of teacher's classes with:
-	  - Class info (id, name, description, join_code, etc.)
-	  - student_count: Number of enrolled students
-	  - schedules: Array of ClassSchedule entries
-
-	FUTURE ENHANCEMENTS:
-	--------------------
-	- Replace hardcoded stats with real database queries
-	- Show active assignments (where is_published = true)
-	- List recent submissions needing review
-	- Add quick action buttons that navigate to creation pages
-	- Display class performance analytics and charts
-	- Use selected class for filtering dashboard data
+	DONNÉES :
+	- classes : teacherCache (cache d'abord, sinon /api/teacher/classes)
+	- périodes : data.academicPeriods, sinon teacherCache / /api/teacher/periods
+	- data.profile, data.weekConfig, data.students
 -->
 
 <script lang="ts">
@@ -73,17 +37,21 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
-	import { Calendar, Clock, Target, BookOpen, Users } from '@lucide/svelte';
+	import { Calendar, Clock, Target, BookOpen, Users, Flag, Shield } from '@lucide/svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
 	import Wheel from '#lib/components/Wheel.svelte';
 	import StudentQuickActionsTable from '#lib/components/teacher/StudentQuickActionsTable.svelte';
 	import VipCardUseDialog from '#lib/components/teacher/VipCardUseDialog.svelte';
+	import ClassGameLauncher from '#lib/components/class-game/ClassGameLauncher.svelte';
+	import type { ClassGameKind } from '#lib/class-game/launcher.ts';
 
 	// Stores & Utilities
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		getSelectedClassId,
 		setSelectedClass,
-		clearSelectedClass
+		clearSelectedClass,
+		reconcileSelectedClass
 	} from '#lib/stores/selectedClass.svelte.ts';
 	import { getSelectedPeriodId, setSelectedPeriod } from '#lib/stores/selectedPeriod.svelte.ts';
 	import {
@@ -188,14 +156,18 @@
 	let isLoadingStudents = $state(false);
 
 	/**
-	 * Loading state while fetching classes
+	 * Les classes ont déjà été demandées au serveur depuis l'ouverture de la page.
+	 *
+	 * Volontairement PAS un `$state`, et jamais remis à faux : `loadClasses()` est appelée par un
+	 * `$effect`, qui relance tout ce qu'il lit. Un drapeau réactif remis à faux après un échec, ou un
+	 * cache resté vide (prof sans classe), faisait repartir la demande en boucle (E83).
 	 */
-	let isLoadingClasses = $state(false);
+	let classesRequested = false;
 
 	/**
-	 * Loading state while fetching periods
+	 * Les périodes ont déjà été demandées au serveur depuis l'ouverture de la page (même règle, E83)
 	 */
-	let isLoadingPeriods = $state(false);
+	let periodsRequested = false;
 
 	// ============================================================================
 	// VIP CARD MODAL STATE
@@ -206,6 +178,9 @@
 	let jeuModalOpen = $state(false);
 	let helpModalOpen = $state(false);
 	let memoireModalOpen = $state(false);
+
+	/** Jeu de classe en cours de lancement (bouton « Grand Prix » ou « Czar ») */
+	let classGame = $state<ClassGameKind | null>(null);
 
 	// ============================================================================
 	// CACHE HYDRATION
@@ -227,10 +202,10 @@
 		}
 
 		// STEP 2: Cache miss - fetch from API
-		if (isLoadingClasses) return; // Prevent duplicate requests
+		if (classesRequested) return; // Un seul essai par ouverture de la page (E83)
 
 		console.log('[TeacherDashboard] ⚠️  Cache MISS: Fetching from API...');
-		isLoadingClasses = true;
+		classesRequested = true;
 
 		try {
 			const response = await fetch('/api/teacher/classes', {
@@ -241,35 +216,31 @@
 				throw new Error(`HTTP ${response.status}: ${response.statusText}`);
 			}
 
-			const { classes: fetchedClasses } = await response.json();
+			const { classes: fetchedClasses } = (await response.json()) as { classes: ClassWithData[] };
 
 			// STEP 3: Hydrate cache
 			teacherCache.hydrateAllClasses(fetchedClasses);
 
 			console.log(`[TeacherDashboard] ✅ API SUCCESS: Loaded ${fetchedClasses.length} classes`);
-			initializeSelectedClass();
+			initializeSelectedClass(fetchedClasses.map((c) => c.id));
 		} catch (err) {
 			console.error('[TeacherDashboard] ❌ Failed to load classes:', err);
 			toaster.error(`Erreur lors du chargement des ${lore.entities.class}s`);
-		} finally {
-			isLoadingClasses = false;
 		}
 	}
 
 	/**
-	 * Initialize selectedClassId if not already set
-	 * Auto-selects first class if no selection exists
+	 * Confronte la classe retenue à la liste lue (écart L47)
+	 *
+	 * L'identifiant gardé dans localStorage peut désigner une classe supprimée ou
+	 * désactivée : il est remplacé par la première classe, ou vidé sans classe.
+	 * La copie locale suit le store, sinon le sélecteur garderait l'ancienne.
+	 *
+	 * @param classIds - Identifiants de la liste COMPLÈTE lue au serveur
 	 */
-	function initializeSelectedClass() {
-		const currentSelectedId = getSelectedClassId();
-		const classes = teacherCache.getAllClassesSync();
-
-		if (!currentSelectedId && classes.length > 0) {
-			// No class selected - auto-select first class
-			const firstClassId = classes[0].id;
-			setSelectedClass(firstClassId);
-			console.log(`[TeacherDashboard] 🎯 Auto-selected first class: ${classes[0].name}`);
-		}
+	function initializeSelectedClass(classIds: readonly string[]) {
+		reconcileSelectedClass(classIds);
+		selectedClassId = getSelectedClassId();
 	}
 
 	/**
@@ -307,10 +278,10 @@
 		}
 
 		// STEP 2: Cache miss - fetch from API
-		if (isLoadingPeriods) return; // Prevent duplicate requests
+		if (periodsRequested) return; // Un seul essai par ouverture de la page (E83)
 
 		console.log('[TeacherDashboard] ⚠️  Cache MISS: Fetching periods from API...');
-		isLoadingPeriods = true;
+		periodsRequested = true;
 
 		try {
 			const response = await fetch('/api/teacher/periods', {
@@ -331,8 +302,6 @@
 		} catch (err) {
 			console.error('[TeacherDashboard] ❌ Failed to load periods:', err);
 			toaster.error('Erreur lors du chargement des périodes');
-		} finally {
-			isLoadingPeriods = false;
 		}
 	}
 
@@ -344,11 +313,9 @@
 	 * Handle class selection change from dropdown
 	 * Updates reactive state and persists to localStorage
 	 *
-	 * @param event - Change event from native <select> element
+	 * @param value - id de la classe choisie dans le MySelect
 	 */
-	function handleClassChange(event: Event) {
-		const value = (event.target as HTMLSelectElement).value;
-
+	function handleClassChange(value: string) {
 		if (value) {
 			// Valid class selected
 			selectedClassId = value;
@@ -584,7 +551,7 @@
 		<div class="rounded-lg bg-card p-6 shadow">
 			<!-- Header row: Title + Period badge (mobile) -->
 			<div class="mb-4 flex items-center justify-between">
-				<h3 class="text-lg font-semibold text-foreground">Ma {lore.entities.class}</h3>
+				<h3 class="text-lg font-semibold text-foreground">Mon {lore.entities.class}</h3>
 				{#if selectedClass}
 					<Badge variant="outline" class="text-sm">
 						<Users class="mr-1.5 h-3.5 w-3.5" />
@@ -598,16 +565,14 @@
 			<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 				<!-- Dropdown -->
 				<div class="flex-1">
-					<select
-						value={selectedClassId || ''}
-						onchange={handleClassChange}
-						class="h-10 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium focus:border-ring focus:ring-2 focus:ring-ring focus:outline-none"
-					>
-						<option value="" disabled>Sélectionner une classe...</option>
-						{#each classes as cls (cls.id)}
-							<option value={cls.id}>{cls.name}</option>
-						{/each}
-					</select>
+					<MySelect
+						type="single"
+						value={selectedClassId ?? undefined}
+						onValueChange={handleClassChange}
+						items={classes.map((cls) => ({ value: cls.id, label: cls.name }))}
+						placeholder="Sélectionner une classe…"
+						triggerAriaLabel="Classe affichée"
+					/>
 				</div>
 
 				<!-- Find current class button -->
@@ -680,6 +645,26 @@
 					>
 						Trou de mémoire
 					</Button>
+
+					<!-- Jeux de classe : partie ouverte, sinon choix de la série -->
+					<Button
+						onclick={() => (classGame = 'grand_prix')}
+						variant="secondary"
+						size="sm"
+						disabled={(selectedClass.student_count || 0) === 0}
+					>
+						<Flag class="mr-2 h-4 w-4" />
+						Grand Prix
+					</Button>
+					<Button
+						onclick={() => (classGame = 'czar')}
+						variant="secondary"
+						size="sm"
+						disabled={(selectedClass.student_count || 0) === 0}
+					>
+						<Shield class="mr-2 h-4 w-4" />
+						Czar
+					</Button>
 				</div>
 			{/if}
 		</div>
@@ -689,7 +674,7 @@
 	{#if selectedClassId && selectedPeriodId}
 		<div class="rounded-lg bg-card p-6 shadow">
 			<h3 class="mb-4 text-lg font-semibold text-foreground">
-				Actions Rapides - {lore.entities.student}s
+				Actions rapides — {lore.entities.student}s
 			</h3>
 			<StudentQuickActionsTable classId={selectedClassId} periodId={selectedPeriodId} />
 		</div>
@@ -699,15 +684,15 @@
 	<div class="rounded-lg bg-card p-6 shadow">
 		<div class="flex items-center justify-between">
 			<div>
-				<h3 class="text-lg font-semibold text-foreground">Decks SRS (Révision Espacée)</h3>
+				<h3 class="text-lg font-semibold text-foreground">Paquets de révision espacée</h3>
 				<p class="mt-1 text-sm text-muted-foreground">
-					Créez et gérez des decks de révision espacée pour vos {lore.entities.student}s
+					Créez et gérez des paquets de révision espacée pour vos {lore.entities.student}s
 				</p>
 			</div>
 			<a href="/dashboard/teacher/srs/decks" data-sveltekit-preload-data="hover">
 				<Button>
 					<BookOpen class="mr-2 h-4 w-4" />
-					Gérer les decks
+					Gérer les paquets
 				</Button>
 			</a>
 		</div>
@@ -806,3 +791,15 @@
 	title="Trou de mémoire"
 	classId={selectedClassId}
 />
+
+{#if classGame && selectedClass}
+	<ClassGameLauncher
+		game={classGame}
+		klass={{
+			id: selectedClass.id,
+			name: selectedClass.name,
+			studentCount: selectedClass.student_count || 0
+		}}
+		onclose={() => (classGame = null)}
+	/>
+{/if}

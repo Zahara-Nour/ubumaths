@@ -6,6 +6,10 @@
  * - « Mon travail » mène à toutes les fiches et à tous les contrôles, qui y
  *   reviennent par « Retour à Mon travail » ;
  * - l'accueil élève mène aux énigmes (page-carrefour : pas de bouton retour).
+ *
+ * D54 (décision de David, 2026-12-15) : « Mon travail » mène aussi à « Mes révisions »,
+ * qui n'avait plus aucune entrée. Un simple lien, sans nombre de cartes à réviser :
+ * un nombre peut faire peur à l'élève.
  */
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -20,6 +24,11 @@ const ID_ELEVE = '00000000-0000-4000-8000-0000000000e1';
 
 function emptyInbox() {
 	return { late: [], thisWeek: [], later: [], noDeadline: [], doneRecently: [] };
+}
+
+/** Encadré « Aujourd'hui » vide (chantier aujourd-hui) : ces tests visent les liens d'en-tête. */
+function quietToday() {
+	return { mode: 'school', items: [], hiddenCount: 0, showReview: false, nextUp: null };
 }
 
 function inboxWithOneItem() {
@@ -47,17 +56,41 @@ function linkHref(name: string | RegExp) {
 
 describe('Mon travail mène à toutes les fiches et à tous les contrôles', () => {
 	it('quand rien n’est assigné', async () => {
-		await render(WorkPage, { props: { data: { inbox: emptyInbox() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: emptyInbox(), today: quietToday() } } as never
+		});
 
 		expect(linkHref('Toutes mes fiches')).toBe('/dashboard/student/worksheets');
 		expect(linkHref('Tous mes contrôles')).toBe('/dashboard/student/assessments');
 	});
 
 	it('quand du travail est assigné', async () => {
-		await render(WorkPage, { props: { data: { inbox: inboxWithOneItem() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: inboxWithOneItem(), today: quietToday() } } as never
+		});
 
 		expect(linkHref('Toutes mes fiches')).toBe('/dashboard/student/worksheets');
 		expect(linkHref('Tous mes contrôles')).toBe('/dashboard/student/assessments');
+	});
+});
+
+describe('Mon travail mène à Mes révisions (D54)', () => {
+	it('quand rien n’est assigné', async () => {
+		await render(WorkPage, {
+			props: { data: { inbox: emptyInbox(), today: quietToday() } } as never
+		});
+
+		expect(linkHref('Mes révisions')).toBe('/dashboard/revisions');
+	});
+
+	it('quand du travail est assigné, sans aucun nombre sur le lien', async () => {
+		await render(WorkPage, {
+			props: { data: { inbox: inboxWithOneItem(), today: quietToday() } } as never
+		});
+
+		const lien = page.getByRole('link', { name: 'Mes révisions' }).element();
+		expect(lien.getAttribute('href')).toBe('/dashboard/revisions');
+		expect(lien.textContent ?? '').not.toMatch(/\d/);
 	});
 });
 

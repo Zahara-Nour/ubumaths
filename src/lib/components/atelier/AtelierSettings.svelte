@@ -112,7 +112,7 @@
 			<Dialog.Description>Ils valent pour ce navigateur.</Dialog.Description>
 		</Dialog.Header>
 		<fieldset class="space-y-3">
-			<legend class="mb-2 font-medium">Saisie dans Calcul</legend>
+			<legend class="mb-2 font-medium">Saisie dans la console</legend>
 			<RadioGroup.Root
 				value={inputMode}
 				onValueChange={(value) => (inputMode = value === 'math' ? 'math' : 'text')}

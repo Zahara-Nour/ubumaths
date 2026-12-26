@@ -1,0 +1,28 @@
+{
+	"title": "Permis obtenu à la première, deuxième ou troisième fois",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-355",
+		"1SPE-356",
+		"TSPE-507",
+		"TSPE-392",
+		"TSPE-596",
+		"TCOMP-302",
+		"TCOMP-303",
+		"TCOMP-216",
+		"TCOMP-239"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image.",
+		"Question 3 : « X = 1 » écrit avec ses accolades, {X = 1} (elles sont dans la source, mais non imprimées).",
+		"Question 4.b : « seuil(0,9) » écrit seuil(0.9), avec le point décimal de Python.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

@@ -115,7 +115,17 @@ interface CoursePayload {
 		documents: { id: string; title: string }[];
 		worksheets: { id: string; worksheet_id: string; title: string }[];
 		checklist_items: { id: string; content: string }[];
-		series: { id: string; series_id: string; title: string; form: string; items: unknown }[];
+		series: {
+			id: string;
+			series_id: string;
+			title: string;
+			form: string;
+			items: unknown;
+			series_type?: string | null;
+			notion_node_id?: string | null;
+			group_name?: string | null;
+			part_name?: string | null;
+		}[];
 	}[];
 }
 
@@ -133,6 +143,8 @@ describe('« Mon cours » partageable par lien', () => {
 	// Identifiants des contenus, remplis au setup.
 	/** Lignes de la série publiée, attendues telles quelles dans le cours partagé */
 	let lignesSerie: unknown = null;
+	/** Notion de l'arbre posée sur la série publiée (bloc « Je vérifie que j'ai compris ») */
+	let notionSerie = '';
 	const ids = {
 		chapitreVisible: '',
 		chapitreMasque: '',
@@ -406,12 +418,26 @@ describe('« Mon cours » partageable par lien', () => {
 			}
 		];
 		lignesSerie = items;
+		// Une notion de l'arbre (lisible par tous), pour le bloc du chapitre
+		const { data: notion, error: notionError } = await service
+			.from('classification_nodes')
+			.select('id')
+			.eq('kind', 'notion')
+			.limit(1)
+			.single();
+		if (notionError || !notion)
+			throw new Error(`aucune notion dans l'arbre : ${notionError?.message}`);
+		notionSerie = notion.id;
 		const serie = await insert('series', {
 			title: 'Série fractions',
 			description: 'Révisions',
 			grade: '1_SPE',
 			items,
-			created_by: teacherId
+			created_by: teacherId,
+			series_type: 'applications',
+			notion_node_id: notionSerie,
+			group_name: 'Somme de fractions',
+			part_name: 'Calcul fractionnaire'
 		});
 		const serieDemain = await insert('series', {
 			title: 'Série programmée',
@@ -518,6 +544,17 @@ describe('« Mon cours » partageable par lien', () => {
 		]);
 		// Les lignes de la série sont rendues sous la clé `items` (lot 4b, ex-`categories`)
 		expect(chapitre.series[0].items).toEqual(lignesSerie);
+	});
+
+	it('une série publiée rend son type, sa notion, son groupe et sa partie (bloc du chapitre)', async () => {
+		const chapitre = chapitreVisible(await lireCours(COURSE_A));
+		const serie = chapitre.series.find((s) => s.id === ids.seriePubliee);
+		expect(serie).toMatchObject({
+			series_type: 'applications',
+			notion_node_id: notionSerie,
+			group_name: 'Somme de fractions',
+			part_name: 'Calcul fractionnaire'
+		});
 	});
 
 	it('le plan ne garde que les sections qui portent un contenu renvoyé', async () => {

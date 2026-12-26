@@ -17,7 +17,7 @@
  * (arithmétique, premier et second degré, inéquations du premier et du second
  * degré, rationnelles, dérivation, intégration, simplification, limites,
  * domaine), à chaque niveau accepté : listes ci-dessous et cas de démo des
- * modules. L'intention `developper` est vérifiée sur ce qu'elle MONTRE : la
+ * modules. L'intention `expanded` est vérifiée sur ce qu'elle MONTRE : la
  * rédaction d'`explainExpansion` (option B du 2026-10-14), pas la trace du
  * pipeline. Les limites, plus strictes depuis le 2026-10-14 : hors des `$…$`,
  * aucune maths en Unicode (`+∞`, `x²`, `0⁺`, `−`, `×`), ni `lim`, `=` ou `0/0`
@@ -49,7 +49,7 @@ import { ALL_CATEGORIES_QUADRATIC as QUADRATIC_DEMOS } from '../pedagogical-solv
 import { generatePedagogicalArithmeticSteps } from '../pedagogical-arithmetic/pipeline';
 import { PedagogicalArithmeticRenderer } from '../pedagogical-arithmetic/renderer';
 import { ALL_CATEGORIES as ARITHMETIC_DEMOS } from '../pedagogical-arithmetic/demo-cases';
-import { generatePedagogicalSimplifySteps } from '../pedagogical-simplify/pipeline';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { PedagogicalSimplifyRenderer } from '../pedagogical-simplify/renderer';
 import { ALL_DEMO_CATEGORIES as SIMPLIFY_DEMOS } from '../pedagogical-simplify/demo-cases';
 import { explainExpansion } from '../pedagogical-simplify/expand-explained';
@@ -494,15 +494,15 @@ function simplifyTexts(): Text[] {
 	}
 	for (const testCase of SIMPLIFY_DEMOS.flatMap((c) => c.cases)) {
 		for (const schoolLevel of testCase.schoolLevels ?? (['college', 'lycee'] as const)) {
-			const where = `${testCase.label} [${testCase.intent}] (${schoolLevel})`;
-			if (testCase.intent === 'developper') {
+			const where = `${testCase.label} [${testCase.toward}] (${schoolLevel})`;
+			if (testCase.toward === 'expanded') {
 				texts.push(...attempt(where, () => expansionTexts(where, testCase.latex, schoolLevel)));
 				continue;
 			}
 			texts.push(
 				...attempt(where, () => {
-					const result = generatePedagogicalSimplifySteps(parseLatex(testCase.latex), {
-						intent: testCase.intent,
+					const result = rewrite(parseLatex(testCase.latex), {
+						toward: testCase.toward,
 						schoolLevel,
 						verbosity: 'detailed'
 					});

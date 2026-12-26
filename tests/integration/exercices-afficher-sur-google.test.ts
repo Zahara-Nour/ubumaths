@@ -87,9 +87,8 @@ describe('exercises.search_indexed — « Afficher sur Google »', () => {
 			.from('exercises')
 			.insert({
 				created_by: teacherId,
-				category: 'automatisme',
+				category: 'technique',
 				title: 'Google ZZ',
-				variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
 				is_public: isPublic
 			})
 			.select('id')
@@ -145,8 +144,7 @@ describe('exercises.search_indexed — « Afficher sur Google »', () => {
 	it('un exercice ne peut pas naître privé et affiché sur Google', async () => {
 		const { error } = await teacher.from('exercises').insert({
 			created_by: teacherId,
-			category: 'automatisme',
-			variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
+			category: 'technique',
 			is_public: false,
 			search_indexed: true
 		});

@@ -1,0 +1,177 @@
+{
+	"id": "8841143f-83e3-4f86-ad2a-cda4b6be3102",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Cours : cosinus et sinus d'un réel",
+	"description": "Choix : M(cos x ; sin x) ; −1 ⩽ cos x ⩽ 1 ; cos²x + sin²x = 1.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le point $M$ du cercle trigonométrique associé au réel $x$ a pour coordonnées :\n\n```choix\n- $(\\cos x\\,;\\sin x)$\n- $(\\sin x\\,;\\cos x)$\n- $(x\\,;\\cos x)$\n- $(\\cos x\\,;x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $\\cos x$ est l'**abscisse** et $\\sin x$ l'**ordonnée** du point $M$ associé à $x$."
+				]
+			},
+			"hint": "Lequel des deux, cosinus ou sinus, se lit sur l'axe des abscisses ?"
+		},
+		{
+			"statement": "Pour tout réel $x$ :\n\n```choix\n- $-1\\leqslant\\cos x\\leqslant1$\n- $0\\leqslant\\cos x\\leqslant1$\n- $-\\pi\\leqslant\\cos x\\leqslant\\pi$\n- $\\cos x\\geqslant0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ est l'abscisse d'un point d'un cercle de rayon $1$ centré en $O$ : elle est comprise entre $-1$ et $1$. De même, $-1\\leqslant\\sin x\\leqslant1$."
+				]
+			},
+			"hint": "Le point est sur un cercle de rayon $1$ : entre quelles valeurs varie son abscisse ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\cos^{2}x+\\sin^{2}x=$\n\n```choix\n- $1$\n- $0$\n- $2$\n- $x^{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M(\\cos x\\,;\\sin x)$ est sur le cercle de centre $O$ et de rayon $1$ : $OM^{2}=\\cos^{2}x+\\sin^{2}x=1$ (théorème de Pythagore)."
+				]
+			},
+			"hint": "Que vaut la distance $OM$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "course"
+	}
+}

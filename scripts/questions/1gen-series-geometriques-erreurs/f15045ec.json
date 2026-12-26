@@ -1,0 +1,281 @@
+{
+	"id": "f15045ec-2ecd-41b5-8196-077bf3d7b3a1",
+	"title": "Calculer un terme d'une suite géométrique (forme explicite)",
+	"description": "Suite définie par $u_n=a\\times q^n$",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*q^k;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*q^(k-1)}}",
+							"message": "Vérifie l'exposant : remplace $n$ par le rang demandé.",
+							"label": "Exposant k − 1"
+						},
+						{
+							"answer": "{{if:(a)-1!=0|{{eval:(a*q)^k}}|{{eval:a*q^(k-1)}}}}",
+							"message": "Tu as élevé le produit à la puissance : seule la raison ${{q}}$ est élevée à la puissance $n$.",
+							"label": "Puissance du produit"
+						},
+						{
+							"answer": "{{if:((q)^((k)-1)-(k))*((q)^((k)-2)-(k))!=0|{{eval:a*q*k}}|{{eval:a*q^(k-1)}}}}",
+							"message": "Tu as multiplié la raison par le rang : la formule demande une puissance de la raison.",
+							"label": "Produit au lieu de puissance"
+						}
+					]
+				}
+			],
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\times{{q}}^n$.\n\nCalcule $u_{{k}}$.\n\n$u_{{k}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par ${{k}}$ : $u_{{k}}={{a}}\\times{{q}}^{{k}}$.",
+					"On calcule d'abord la puissance : ${{q}}^{{k}}={{eval:q^k}}$, puis $u_{{k}}={{a}}\\times{{eval:q^k}}=\\textcolor{{{color:primary.0}}}{{{eval:a*q^k;d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(c*q^k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(c*(1+k*(q-1)))}}",
+							"message": "Tu as ajouté chaque année le même nombre d'habitants : la population est multipliée chaque année par le même coefficient.",
+							"label": "Évolution linéaire"
+						},
+						{
+							"answer": "{{eval:round(c*q^(k-1))}}",
+							"message": "Vérifie l'exposant : remplace $n$ par le rang demandé.",
+							"label": "Exposant k − 1"
+						},
+						{
+							"answer": "{{eval:round(c*q*k)}}",
+							"message": "Tu as multiplié la raison par le rang : la formule demande une puissance de la raison.",
+							"label": "Produit au lieu de puissance"
+						}
+					]
+				}
+			],
+			"statement": "Un village compte ${{c}}$ habitants en 2025. On modélise sa population $n$ années après 2025 par $u_n={{c}}\\times{{q}}^n$.\n\nCalcule $u_{ {{k}} }$, arrondi à l'unité.\n\n$u_{ {{k}} }\\approx ?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1000|2000|5000"
+				},
+				{
+					"name": "q",
+					"expression": "1.02|1.03|1.05"
+				},
+				{
+					"name": "k",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par ${{k}}$ : $u_{ {{k}} }={{c}}\\times{{q}}^{ {{k}} }$.",
+					"À la calculatrice, $u_{ {{k}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(c*q^k)}}}$ habitants."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"q": "2"
+			},
+			"description": "u_n = 3×2^n, u_4 = 48",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1296"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"q": "2"
+			},
+			"description": "Erreur : (3×2)^4 = 1296",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"q": "2"
+			},
+			"description": "Erreur : 3×2×4 = 24",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4",
+				"q": "3"
+			},
+			"description": "Erreur : 3×3^3 = 81 (exposant k−1 ; juste : 243)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1629"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"description": "1000×1,05^10 ≈ 1629",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1500"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"description": "Erreur : intérêts simples 1500",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10500"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"description": "Erreur : 1000×1,05×10 = 10500",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : a × q^(k−1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "3",
+				"q": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : remplace $n$ par le rang demandé."
+			}
+		},
+		{
+			"description": "Erreur prévue : (a × q)^k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "3",
+				"q": "2"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé le produit à la puissance : seule la raison $2$ est élevée à la puissance $n$."
+			}
+		},
+		{
+			"description": "Erreur prévue : a × q × k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "3",
+				"q": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la raison par le rang : la formule demande une puissance de la raison."
+			}
+		},
+		{
+			"description": "Erreur prévue : linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"answers": ["1\\,500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté chaque année le même nombre d'habitants : la population est multipliée chaque année par le même coefficient."
+			}
+		},
+		{
+			"description": "Erreur prévue : c × q^(k−1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"answers": ["1\\,551"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : remplace $n$ par le rang demandé."
+			}
+		},
+		{
+			"description": "Erreur prévue : c × q × k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1000",
+				"k": "10",
+				"q": "1.05"
+			},
+			"answers": ["10\\,500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la raison par le rang : la formule demande une puissance de la raison."
+			}
+		}
+	]
+}

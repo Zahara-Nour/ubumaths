@@ -20,6 +20,7 @@
 // SHARED PARAMETERIZATION TYPES
 // ============================================================================
 
+import { COURSE_INTENTS, readIntent, type TemplateIntent } from './template-intent';
 import type {
 	Variable as SharedVariable,
 	ResolvedVariable as SharedResolvedVariable,
@@ -49,6 +50,7 @@ export { GRADE_CODES, GRADES, type GradeCode } from '#lib/types/grades.ts';
 import type { RenderedStep, SchoolLevel } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import type { SuperfluRuleId } from '#lib/mathAST/superflu/rules.ts';
+import type { CalculatorOption } from '#lib/calculator/question.ts';
 import type { ConstructionCheck } from '#lib/ubumark/types/construction.ts';
 import type { HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
 
@@ -102,22 +104,15 @@ export function isCourseCard(q: { options?: unknown }): boolean {
 }
 
 /**
- * Question de cours ? Marqueur d'intention `options.courseQuestion === true`
- * (Q110 b) : la question vérifie une connaissance ou la compréhension du cours
- * (définition, propriété, méthode). Une carte de cours est TOUJOURS une
- * question de cours.
+ * Question de cours ? Intention Cours ou Méthode (ADR 0057, `readIntent`) : la
+ * question vérifie une connaissance ou la compréhension du cours (définition,
+ * propriété, méthode). Une carte de cours est TOUJOURS une question de cours.
  *
  * Fonctionne sur un modèle comme sur une instance (qui recopie `options`).
  */
 export function isCourseQuestion(q: { options?: unknown }): boolean {
-	if (isCourseCard(q)) return true;
-	const options = q.options;
-	return (
-		typeof options === 'object' &&
-		options !== null &&
-		'courseQuestion' in options &&
-		(options as { courseQuestion?: unknown }).courseQuestion === true
-	);
+	const intent = readIntent(q);
+	return intent !== null && COURSE_INTENTS.includes(intent);
 }
 
 /**
@@ -201,7 +196,14 @@ export type QuestionVariable = SharedVariable;
 
 /** Nature d'une réponse qui n'est pas une expression (voir `TemplateBlank.answerKind`) */
 export type AnswerKind =
-	'intervalles' | 'equation' | 'vecteur' | 'matrice' | 'primitive' | 'solution-ed';
+	| 'intervalles'
+	| 'equation'
+	| 'vecteur'
+	| 'matrice'
+	| 'primitive'
+	| 'solution-ed'
+	| 'resolution'
+	| 'droite-parametrique';
 
 /** Valeurs de `AnswerKind` (schémas Zod, éditeur) */
 export const ANSWER_KINDS = [
@@ -210,7 +212,9 @@ export const ANSWER_KINDS = [
 	'vecteur',
 	'matrice',
 	'primitive',
-	'solution-ed'
+	'solution-ed',
+	'resolution',
+	'droite-parametrique'
 ] as const satisfies readonly AnswerKind[];
 
 /**
@@ -230,11 +234,14 @@ export const SOLUTION_MODES = ['generale', 'une'] as const satisfies readonly So
 export interface CalculusBlankFields {
 	/** Case `primitive` : fonction dont on cherche une primitive (`3x^2`) */
 	integrand?: string;
-	/** Cases `primitive` et `solution-ed` : variable (défaut `x`) */
+	/** Cases `primitive`, `solution-ed` et `resolution` : variable (défaut `x`) */
 	variable?: string;
 	/** Case `primitive` : intervalle d'étude facultatif (`]0;+\infty[`) */
 	interval?: string;
-	/** Case `solution-ed` : équation différentielle du 1er ordre (`y'=2y-6`) */
+	/**
+	 * Case `solution-ed` : équation différentielle du 1er ordre (`y'=2y-6`) ;
+	 * case `resolution` : équation de l'énoncé (`{{a}}x+{{b}}={{c}}`)
+	 */
 	equation?: string;
 	/** Case `solution-ed` : voir `SolutionMode` */
 	solutionMode?: SolutionMode;
@@ -242,6 +249,11 @@ export interface CalculusBlankFields {
 	function?: string;
 	/** Case `solution-ed`, mode `une` : condition initiale facultative (`y(0)=4`) */
 	initial?: string;
+	/**
+	 * Case `resolution` : nombre de lignes exigé (défaut 1 : `x = 4` seul est juste ;
+	 * 2 = au moins une étape avant la conclusion)
+	 */
+	minLines?: number;
 }
 
 /**
@@ -268,6 +280,8 @@ export interface BlankDefaults extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` */
@@ -294,7 +308,10 @@ export interface BlankDefaults extends CalculusBlankFields {
  * d'erreur deviné. La note ne change pas : faux reste faux.
  */
 export interface ExpectedError {
-	/** Réponse fausse, écrite comme une réponse attendue (variables permises : `{{eval:a-b}}`) */
+	/**
+	 * Réponse fausse, écrite comme une réponse attendue (variables permises :
+	 * `{{eval:a-b}}`) ; case choix : l'indice d'UNE mauvaise option (0 = la première)
+	 */
 	answer: string;
 	/** Message à l'élève (variables et `$…$` permis) */
 	message: string;
@@ -322,6 +339,11 @@ export interface TemplateBlank extends CalculusBlankFields {
 	prefilled?: string;
 	/** Text blank: word pool for autocompletion only (does NOT restrict validation) */
 	pool?: string[];
+	/**
+	 * Case texte seulement (outil 101) : autres réponses justes, jugées comme l'attendu
+	 * (« pavé » pour « pavé droit »). La correction montre `expectedAnswer`.
+	 */
+	alsoAccepted?: string[];
 
 	// --- Per-blank overrides (override blankDefaults if defined) ---
 	precision?: PrecisionType;
@@ -342,6 +364,13 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 * (0,33 pour 1/3) reste faux ; toute autre écriture est jugée comme avant.
 	 */
 	acceptDecimal?: boolean;
+	/**
+	 * Accepter le pourcentage : attendu `\frac{1}{8}` ou `0{,}125`, l'élève peut répondre
+	 * `12{,}5\,\%` (pourcentage d'un nombre décimal, de MÊME valeur) : un pourcentage est
+	 * une écriture d'une proportion (décision de David du 2026-11-30). Un calcul non
+	 * effectué (`10\%+2{,}5\%`) reste refusé ; toute autre écriture est jugée comme avant.
+	 */
+	acceptPercent?: boolean;
 	/**
 	 * Accepter la notation combinatoire non calculée : attendu `201376`, l'élève
 	 * peut répondre `\binom{32}{5}`, `6!` ou `\frac{10!}{7!}` (de MÊME valeur,
@@ -374,6 +403,17 @@ export interface TemplateBlank extends CalculusBlankFields {
 	 * facultatif. `'solution-ed'` = une solution de `equation` (1er ordre),
 	 * vérifiée par substitution ; voir `solutionMode`. Jugées par
 	 * `questions/calculus/`.
+	 * `'resolution'` = une équation résolue ligne par ligne (case posée seule dans
+	 * `$$\placeholder[N]{}$$`) : chaque ligne a les mêmes solutions que la
+	 * précédente (la première que `equation`), la dernière est « x = valeur », sa
+	 * valeur jugée comme une case ordinaire ; voir `minLines`. Jugée par
+	 * `questions/resolution/resolution-answer.ts`.
+	 * `'droite-parametrique'` = une représentation paramétrique d'une droite de
+	 * l'espace (case posée seule dans `$$\placeholder[N]{}$$`, trois lignes
+	 * `x =`, `y =`, `z =`), attendue `x=1+2t\\y=2\\z=-1+3t` : juste pour toute
+	 * représentation de la même droite (point sur la droite, vecteur colinéaire),
+	 * quelle que soit la lettre du paramètre. Jugée par
+	 * `questions/parametric/parametric-line-answer.ts`.
 	 */
 	answerKind?: AnswerKind;
 	/**
@@ -409,7 +449,8 @@ export interface TemplateBlank extends CalculusBlankFields {
 	/**
 	 * Erreurs prévues (chantier `idees-format`, idée 3) : « si l'élève répond
 	 * `{{eval:a-b}}`, lui écrire : “Tu as soustrait au lieu d'additionner.” ».
-	 * Case à écriture mathématique ordinaire seulement. Voir `ExpectedError`.
+	 * Case à écriture mathématique ordinaire, case texte tapée, ou case choix
+	 * (outil 124 : `answer` = indice d'origine d'une mauvaise option). Voir `ExpectedError`.
 	 */
 	expectedErrors?: ExpectedError[];
 	/**
@@ -649,15 +690,18 @@ export interface QuestionTemplate {
 		 *  Marqueur explicite, lu par `getQuestionType()` → `'course_card'`. */
 		courseCard?: boolean;
 
-		/** Question de cours (Q110 b) : vérifie une connaissance ou la compréhension
-		 *  du cours. Marqueur d'intention, indépendant du type ; lu par
-		 *  `isCourseQuestion()` (une carte de cours l'est toujours). */
-		courseQuestion?: boolean;
+		/** Intention du modèle (ADR 0057) : Cours, Méthode, Démonstration,
+		 *  Algorithme ; absente = application. Lue par `readIntent()`. */
+		intent?: TemplateIntent;
 
 		/** Hypothèses de l'énoncé (ADR 0012) sur les variables libres de la
 		 *  réponse : `{ x: 'positive', n: 'natural' }`. Transmises à
 		 *  `areEquivalent` par la correction ; jamais sur une variable tirée. */
 		answerAssumptions?: AnswerAssumptions;
+
+		/** Calculatrice (chantier calculatrice, K3) : préréglage et applications
+		 *  choisis par le prof. Lue côté élève par `readCalculatorOption`. */
+		calculator?: CalculatorOption;
 	};
 
 	// ---- Metadata (shared across all variations) ----
@@ -755,7 +799,8 @@ export type ResolvedVariable = SharedResolvedVariable;
  * (```partage, `colorier:`), ou un assemblage de cubes à geste (```cubes, `dessiner:` / `retrouver:`),
  * ou un patron à geste (```patron, `designer:` / `completer:`), ou des points à placer
  * dans un repère (```courbe, `placer:`) ou sur le cercle trigonométrique (```trig, `placer:`),
- * ou un vecteur à tracer sur un solide (```solide, `tracer:`)
+ * ou un vecteur à tracer sur un solide (```solide, `tracer:`), ou les nombres cachés d'un
+ * schéma en barres (```schema-barres, `?12`)
  */
 export type BuildKind =
 	| 'collection'
@@ -776,7 +821,15 @@ export type BuildKind =
 	| 'tortue'
 	| 'calcul'
 	| 'robot'
-	| 'labyrinthe';
+	| 'labyrinthe'
+	| 'rayer'
+	| 'traverser'
+	| 'yohaku'
+	| 'tableur'
+	| 'echiquier'
+	| 'motif'
+	| 'python'
+	| 'schema-barres';
 
 /** Nom du bloc pour les messages au prof : « bloc collection », « droite graduée », « horloge » */
 export function buildKindName(kind: BuildKind): string {
@@ -794,8 +847,16 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'trig') return 'cercle trigonométrique';
 	if (kind === 'tortue') return 'programme tortue';
 	if (kind === 'calcul') return 'programme de calcul';
-	if (kind === 'robot') return 'robot à produire';
+	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
+	if (kind === 'rayer') return 'grille à rayer';
+	if (kind === 'traverser') return 'grille à traverser';
+	if (kind === 'yohaku') return 'grille à remplir';
+	if (kind === 'tableur') return 'formule de tableur';
+	if (kind === 'echiquier') return 'échiquier à construire';
+	if (kind === 'motif') return 'motif à continuer';
+	if (kind === 'python') return 'programme Python';
+	if (kind === 'schema-barres') return 'schéma en barres à compléter';
 	return kind === 'horloge' ? 'horloge' : `bloc ${kind}`;
 }
 
@@ -810,6 +871,8 @@ export function isPlaceKind(kind: BuildKind): kind is 'line' | 'horloge' | 'cour
 export interface InstanceBlank extends CalculusBlankFields {
 	/** Resolved expected answer (math: "10^5", text: "entier") */
 	expectedAnswer: string;
+	/** Voir `TemplateBlank.alsoAccepted` : résolues pour ce tirage, entrées vides retirées */
+	alsoAccepted?: string[];
 	/** LaTeX for flash back (math blanks only) */
 	expectedAnswerLatex?: string;
 	/**
@@ -855,6 +918,9 @@ export interface InstanceBlank extends CalculusBlankFields {
 	 * solide (```solide, `tracer: vecteur AB + AD depuis A`) : réponse attendue = les
 	 * couples justes (`A/C`, ou `A/C|E/G` quand l'origine est libre), l'élève touche
 	 * deux points (`A/C`), juge à part (`isSolideAnswerCorrect`) : l'un des couples.
+	 * Programme Python (```python-a-ecrire) : réponse attendue = fonction, solution, essais et
+	 * exigences (`expectedPythonAnswer`) ; la valeur porte le code ET le verdict calculé dans
+	 * le navigateur avant la validation (`pythonAnswerVerdict`), jamais cru par le serveur.
 	 */
 	construire?: BuildKind;
 	/**
@@ -878,6 +944,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 		 * (`questions/graded-part.ts`), son tracé gardé dans la réponse
 		 */
 		work?: true;
+		/** Épure (`gestes:`, chantier `epures-achras`) : un défi, écarté des jeux de classe */
+		epure?: true;
 	};
 	/**
 	 * Case « choix » portée par un bloc ```choix (`type: 'choice'`). `expectedAnswer`
@@ -916,6 +984,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 	acceptDecimal?: boolean;
 	/** Voir `TemplateBlank.acceptCombinatorialNotation` (fusionné avec blankDefaults) */
 	acceptCombinatorialNotation?: boolean;
+	/** Voir `TemplateBlank.acceptPercent` (fusionné avec blankDefaults) */
+	acceptPercent?: boolean;
 	/** Voir `TemplateBlank.answerKind` (fusionné avec blankDefaults) */
 	answerKind?: AnswerKind;
 	/** Voir `TemplateBlank.impossibleLabel` (fusionné avec blankDefaults, case ordinaire seulement) */
@@ -1113,6 +1183,8 @@ export type GenerationResult =
 	| {
 			success: false;
 			errors: string[]; // List of error messages
+			/** Bug du générateur, pas une erreur de l'auteur : message fixe, détail au journal */
+			internal?: true;
 	  };
 
 // ============================================================================
@@ -1246,12 +1318,23 @@ export interface ConstraintOptions extends Partial<Record<SuperfluRuleId, Constr
  * - 'additionOnly': somme dont aucun terme n'est soustrait (2+(-9), -7+3) ;
  *   refuse 2-9, 2-12+3, 5+(-3)-2. Pour « réécris la soustraction en addition ».
  * - 'fraction': Must be a fraction (e.g., 1/2, a/b)
+ * - 'reducedFraction': fraction irréductible d'entiers, signe devant ou au numérateur, ou entier
+ *   seul ; décimal refusé (outils-manquants n° 113, `questions/reduced-fraction-form.ts`)
  * - 'power': Must be a power/exponent (e.g., x², 2³)
  *
  * Formes d'une ÉQUATION (`EquationForm`, case `answerKind: 'equation'` surtout) :
  * - 'reduite': y = mx + p (ou x = c pour une verticale) ; `x+1=y` refusée
  * - 'cartesienne': ax + by + c = 0 (membre droit 0, membre gauche réduit)
  * - 'centre-rayon': (x − a)² + (y − b)² = r²
+ *
+ * Produit de facteurs premiers (`PrimeFactorForm`, outils-manquants n° 76) :
+ * - 'primeFactors': 2² × 3 × 7, 2 × 2 × 3 × 7, dans tout ordre ; nomme le facteur non premier
+ * - 'primeFactorsPowers': idem, facteurs égaux regroupés en puissance (sinon perfectible)
+ *
+ * Écriture exacte (`'exactReduced'`, outils-manquants n° 62, `questions/exact-reduced-form.ts`) :
+ * toute écriture de même valeur où il ne reste rien à calculer ((π − 1)/2 comme π/2 − 1/2) ;
+ * l'attendue n'est pas un modèle de forme ; `'exactNoRadicalDenominator'` (n° 77) : idem, sans
+ * racine sous une barre de fraction (3√2/2 ou 3/2 × √2, pas 3/√2)
  *
  * Custom pattern: Use a pattern string with placeholders
  * - { pattern: 'a:integer * b:integer' }
@@ -1267,13 +1350,21 @@ export type RequiredForm =
 	| 'sum'
 	| 'additionOnly'
 	| 'fraction'
+	| 'reducedFraction'
 	| 'power'
 	| EquationForm
 	| ComplexForm
+	| PrimeFactorForm
+	| ExactForm
 	| {
 			pattern: string;
 			/** Forme juste mais pas celle demandée : perfectible (`(z-7)(z-7)` pour un carré) */
 			acceptable?: string;
+			/**
+			 * Message de l'auteur quand le motif n'est pas respecté (outils-manquants n° 75),
+			 * à la place de la phrase générale ; variables résolues au tirage
+			 */
+			message?: string;
 	  };
 
 /** Réponse d'angle « à … près » (cf. `TemplateBlank.angleModulo`) */
@@ -1281,6 +1372,27 @@ export type AngleModulo = '2pi';
 
 /** Valeurs de `AngleModulo` (schémas Zod) */
 export const ANGLE_MODULOS = ['2pi'] as const satisfies readonly AngleModulo[];
+
+/**
+ * Produit de facteurs premiers (cf. `RequiredForm`, `questions/prime-factors-form.ts`) :
+ * puissances permises, ou exigées (facteurs égaux non regroupés = perfectible)
+ */
+export type PrimeFactorForm = 'primeFactors' | 'primeFactorsPowers';
+
+/** Valeurs de `PrimeFactorForm` (schémas Zod, éditeur) */
+export const PRIME_FACTOR_FORMS = [
+	'primeFactors',
+	'primeFactorsPowers'
+] as const satisfies readonly PrimeFactorForm[];
+
+/** Écriture exacte (cf. `RequiredForm`, `questions/exact-reduced-form.ts`) */
+export type ExactForm = 'exactReduced' | 'exactNoRadicalDenominator';
+
+/** Valeurs de `ExactForm` (schémas Zod, éditeur) */
+export const EXACT_FORMS = [
+	'exactReduced',
+	'exactNoRadicalDenominator'
+] as const satisfies readonly ExactForm[];
 
 /** Forme exigeable d'une équation (cf. `RequiredForm`) */
 export type EquationForm = 'reduite' | 'cartesienne' | 'centre-rayon';
@@ -1515,16 +1627,17 @@ export type GeneratedSteps =
 			/** Template expression to simplify. */
 			readonly expression: string;
 			/**
-			 * Required pedagogical intent — drives rule selection.
-			 * - `'factoriser'` : push toward factored form
-			 * - `'developper'` : push toward expanded form
-			 * - `'reduire'`    : tidy up (like terms, fractions, radicals,
-			 *                    identities) — no factoring/expansion
-			 * - `'auto'`       : `reduire` + polynomial fractions simplified
-			 *                    (factoring shown, never kept) + expansion only
-			 *                    if shorter (chantier simplify-carte § 33)
+			 * Required form the expression is rewritten toward — drives rule
+			 * selection (`RewriteToward`, ADR 0007).
+			 * - `'factored'` : push toward factored form
+			 * - `'expanded'` : push toward expanded form
+			 * - `'reduced'`  : tidy up (like terms, fractions, radicals,
+			 *                  identities) — no factoring/expansion
+			 * - `'cleanest'` : `reduced` + polynomial fractions simplified
+			 *                  (factoring shown, never kept) + expansion only
+			 *                  if shorter (chantier simplify-carte § 33)
 			 */
-			readonly intent: 'factoriser' | 'developper' | 'reduire' | 'auto';
+			readonly intent: 'factored' | 'expanded' | 'reduced' | 'cleanest';
 			/** Variable hint for descriptions (e.g. `'x'`, `'t'`). */
 			readonly variable?: string;
 			/** Override school-level default for trig identities. */
@@ -1607,7 +1720,8 @@ export type ValidationRule =
 	| EquationRootRule
 	| EquivalenceRule
 	| PredicateRule
-	| CustomExpressionRule;
+	| CustomExpressionRule
+	| EnsembleRule;
 
 /**
  * Rule: answer must be a divisor of the dividend
@@ -1694,5 +1808,18 @@ export interface CustomExpressionRule {
 	/** Raw expression to evaluate (legacy fallback) */
 	expression: string;
 	/** Human-readable description for debugging */
+	description?: string;
+}
+
+/**
+ * Rule: answer must belong to a set written in class notation (outil 90)
+ *
+ * @example { type: 'ensemble', ensemble: ']{{m}};{{M}}[ \\setminus \\{{{a}}\\}' }
+ */
+export interface EnsembleRule {
+	type: 'ensemble';
+	/** Ensemble en notation de classe : intervalles, `\cup`, `\setminus`, `\{…\}` */
+	ensemble: string;
+	/** Message montré à l'élève quand sa valeur n'est pas dans l'ensemble */
 	description?: string;
 }

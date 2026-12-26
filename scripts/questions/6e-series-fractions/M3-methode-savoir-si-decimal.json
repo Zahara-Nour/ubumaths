@@ -1,0 +1,91 @@
+{
+	"id": "48a4d101-a4ff-4e49-ab3d-bb1fd6b3c3e8",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > forme décimale",
+		"point": "6-130"
+	},
+	"title": "Méthode : savoir si une fraction est un nombre décimal",
+	"description": "Choix : poser la division et regarder si elle s'arrête (pièges : comparer a et b, parité de b, jamais décimal)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment savoir si $\\frac{{{a}}}{{{b}}}$ est un nombre décimal ?\n\n```choix\n- Poser la division ${{a}}\\div{{b}}$ et regarder si elle s'arrête\n- Regarder si ${{a}}$ est plus petit que ${{b}}$\n- Regarder si ${{b}}$ est un nombre pair\n- C'est inutile : une fraction n'est jamais un nombre décimal\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|6"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:b==4|3|5}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\frac{{{a}}}{{{b}}}$ est le quotient ${{a}}\\div{{b}}$ : on $\\textcolor{{{color:primary.0}}}{\\text{pose la division}}$.",
+					"Si elle s'arrête, c'est un nombre décimal ; si elle ne s'arrête jamais, c'est un nombre non décimal. Ici, $\\frac{{{a}}}{{{b}}}={{if:b==4|0.75|0.833\\ldots}}$."
+				]
+			},
+			"hint": "Une fraction est un quotient : quelle opération faire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "poser la division",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a < b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b pair",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais décimal",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

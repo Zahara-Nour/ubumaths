@@ -1,0 +1,51 @@
+{
+	"id": "e2a231de-a2ea-435f-b759-7b5f1c41e277",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-484"
+	},
+	"title": "Cours : l'intégration par parties (carte)",
+	"description": "Carte de cours : formule ∫ uv′ = [uv] − ∫ u′v, hypothèses (dérivées continues), origine (uv)′ = u′v + uv′, choix de u et v′ ; exemple ∫₀¹ x eˣ dx = 1",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la formule d'intégration par parties, avec ses hypothèses. D'où vient-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dérivables sur $[a;b]$, de dérivées $u'$ et $v'$ **continues**. Alors :",
+					"$\\displaystyle\\int_a^b u(x)v'(x)\\,\\mathrm{d}x=\\big[u(x)v(x)\\big]_a^b-\\displaystyle\\int_a^b u'(x)v(x)\\,\\mathrm{d}x$.",
+					"D'où vient la formule : $(uv)'=u'v+uv'$, donc $uv'=(uv)'-u'v$ ; on intègre de $a$ à $b$, et $\\displaystyle\\int_a^b(uv)'=\\big[uv\\big]_a^b$.",
+					"On choisit $u$ pour que $u'$ soit plus simple ($u(x)=x$, $u(x)=\\ln x$), et $v'$ dont on connaît une primitive $v$.",
+					"Exemple : $\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x$ avec $u(x)=x$, $v'(x)=e^{x}$, donc $u'(x)=1$ et $v(x)=e^{x}$ :",
+					"$\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x=\\big[xe^{x}\\big]_0^1-\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=e-(e-1)=1$."
+				]
+			},
+			"hint": "Pars de la dérivée d'un produit $uv$."
+		},
+		{
+			"statement": "Calcule $\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x$ par une intégration par parties. Que poses-tu pour $u$ et $v'$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dérivables sur $[a;b]$, de dérivées $u'$ et $v'$ **continues**. Alors :",
+					"$\\displaystyle\\int_a^b u(x)v'(x)\\,\\mathrm{d}x=\\big[u(x)v(x)\\big]_a^b-\\displaystyle\\int_a^b u'(x)v(x)\\,\\mathrm{d}x$.",
+					"D'où vient la formule : $(uv)'=u'v+uv'$, donc $uv'=(uv)'-u'v$ ; on intègre de $a$ à $b$, et $\\displaystyle\\int_a^b(uv)'=\\big[uv\\big]_a^b$.",
+					"On choisit $u$ pour que $u'$ soit plus simple ($u(x)=x$, $u(x)=\\ln x$), et $v'$ dont on connaît une primitive $v$.",
+					"Exemple : $\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x$ avec $u(x)=x$, $v'(x)=e^{x}$, donc $u'(x)=1$ et $v(x)=e^{x}$ :",
+					"$\\displaystyle\\int_0^1 xe^{x}\\,\\mathrm{d}x=\\big[xe^{x}\\big]_0^1-\\displaystyle\\int_0^1 e^{x}\\,\\mathrm{d}x=e-(e-1)=1$."
+				]
+			},
+			"hint": "Choisis $u$ dont la dérivée est plus simple."
+		}
+	],
+	"testSpecs": []
+}

@@ -11,8 +11,14 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CircleAlert, AlertTriangle, ShieldCheck, Eye } from '@lucide/svelte';
 	import FlagDetailsDialog from './FlagDetailsDialog.svelte';
+	import { flagTypeLabel } from './flag-type-label.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { SvelteSet } from 'svelte/reactivity';
+	import {
+		projectionName,
+		sortByProjection,
+		type ProjectionNumbers
+	} from '#lib/components/teacher/analytics/projection-names.ts';
 
 	interface FlagListItem {
 		id: string;
@@ -36,6 +42,8 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 		showResolved?: boolean;
 		onResolved?: () => void;
@@ -44,12 +52,19 @@
 	let {
 		classId,
 		anonymized = false,
+		projectionNumbers,
 		refreshNonce = 0,
 		showResolved = false,
 		onResolved
 	}: Props = $props();
 
 	let data = $state<FlagsResponse | null>(null);
+	// En projection, signalements rangés par numéro d'élève : l'ordre ne trahit personne
+	const flags = $derived(
+		anonymized && projectionNumbers
+			? sortByProjection(data?.flags ?? [], (f) => f.student.id, projectionNumbers)
+			: (data?.flags ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	let dialogOpen = $state(false);
@@ -82,31 +97,20 @@
 		void load();
 	});
 
-	function displayName(flag: FlagListItem, idx: number): string {
-		if (anonymized) return `${lore.entities.student} ${idx + 1}`;
+	/** Nom d'un élève ; en projection, son numéro de page (sinon sa ligne), jamais son nom */
+	function displayName(flag: FlagListItem): string {
+		if (anonymized) {
+			if (projectionNumbers) return projectionName(projectionNumbers, flag.student.id, 0);
+			// Bloc monté seul : la place de la ligne ; drapeau sorti de la liste → sans numéro
+			const idx = data?.flags.findIndex((f) => f.id === flag.id) ?? -1;
+			return idx < 0
+				? `${lore.entities.student} ?`
+				: projectionName(undefined, flag.student.id, idx);
+		}
 		const fn = flag.student.first_name?.trim() ?? '';
 		const ln = flag.student.last_name?.trim() ?? '';
 		const full = `${fn} ${ln}`.trim();
 		return full.length > 0 ? full : `${lore.entities.student} sans nom`;
-	}
-
-	function flagTypeLabel(type: string): string {
-		switch (type) {
-			case 'high_easy_ratio':
-				return 'Trop de Easy';
-			case 'no_again':
-				return 'Aucune Again';
-			case 'fast_timeSpent':
-				return 'Reviews trop rapides';
-			case 'burst':
-				return 'Rafale de reviews';
-			case 'srs_vs_quiz_gap':
-				return 'Écart SRS / Quiz';
-			case 'composite':
-				return 'Synthèse multi-signaux';
-			default:
-				return type;
-		}
 	}
 
 	function severityVariant(sev: number): 'secondary' | 'default' | 'destructive' {
@@ -123,7 +127,7 @@
 
 	async function resolveFlag(flag: FlagListItem) {
 		const confirmed = window.confirm(
-			`Marquer le flag « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag, 0)} comme OK ?`
+			`Marquer le signalement « ${flagTypeLabel(flag.flag_type)} » sur ${displayName(flag)} comme vu ?`
 		);
 		if (!confirmed) return;
 
@@ -139,7 +143,7 @@
 				toaster.error(body.error ?? `Erreur ${res.status}`);
 				return;
 			}
-			toaster.success('Flag marqué comme OK');
+			toaster.success('Signalement marqué comme vu');
 			await load();
 			onResolved?.();
 		} catch (e) {
@@ -159,8 +163,8 @@
 	<Card.Header>
 		<Card.Title>{lore.entities.student}s à surveiller</Card.Title>
 		<Card.Description>
-			Drapeaux générés par le système de détection anti-fraud SRS. Cliquez sur « Voir détails » pour
-			le breakdown du signal.
+			Signalements de la détection des révisions suspectes. Cliquez sur « Détails » pour voir le
+			détail du signal.
 		</Card.Description>
 	</Card.Header>
 
@@ -179,20 +183,20 @@
 			</p>
 		{:else}
 			<ul class="divide-y divide-border">
-				{#each data.flags as flag, idx (flag.id)}
+				{#each flags as flag (flag.id)}
 					{@const SevIcon = severityIcon(flag.severity)}
 					<li class="flex flex-wrap items-center justify-between gap-2 py-3">
 						<div class="min-w-0 flex-1">
 							<div class="flex items-center gap-2">
 								<SevIcon class="h-4 w-4 shrink-0" />
-								<span class="font-medium">{displayName(flag, idx)}</span>
+								<span class="font-medium">{displayName(flag)}</span>
 								<Badge variant={severityVariant(flag.severity)} class="text-xs">
 									{flagTypeLabel(flag.flag_type)}
 								</Badge>
 							</div>
 							<p class="mt-1 text-xs text-muted-foreground">
 								{flag.point?.name ?? 'Tous les points du programme'}
-								· score {Math.round(flag.score * 100)}/100 · {flag.sample_size} reviews
+								· score {Math.round(flag.score * 100)}/100 · {flag.sample_size} révisions
 							</p>
 						</div>
 						<div class="flex gap-2">
@@ -207,10 +211,10 @@
 									disabled={resolvingIds.has(flag.id)}
 									onclick={() => resolveFlag(flag)}
 								>
-									Marquer comme OK
+									Marquer comme vu
 								</Button>
 							{:else}
-								<Badge variant="secondary" class="text-xs">Résolu</Badge>
+								<Badge variant="secondary" class="text-xs">Vu</Badge>
 							{/if}
 						</div>
 					</li>
@@ -224,7 +228,7 @@
 	<FlagDetailsDialog
 		bind:open={dialogOpen}
 		flag={selectedFlag}
-		studentName={displayName(selectedFlag, 0)}
+		studentName={displayName(selectedFlag)}
 		onclose={() => (selectedFlag = null)}
 	/>
 {/if}

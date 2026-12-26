@@ -2,9 +2,9 @@
  * Propriétaire d'un contenu de chapitre — chapitre ou modèle (ADR 0029)
  * =====================================================================
  *
- * Les six tables de contenu (`chapter_sections`, `chapter_documents`,
+ * Les sept tables de contenu (`chapter_sections`, `chapter_documents`,
  * `chapter_checklist_items`, `chapter_exercises`, `chapter_worksheets`,
- * `chapter_series`) rangent un élément SOIT dans un chapitre (`chapter_id`), SOIT
+ * `chapter_series`, `chapter_blockly_exercises`) rangent un élément SOIT dans un chapitre (`chapter_id`), SOIT
  * dans un modèle (`template_id`). Les opérations du chapitre sont paramétrées par
  * ce propriétaire plutôt que dupliquées.
  *

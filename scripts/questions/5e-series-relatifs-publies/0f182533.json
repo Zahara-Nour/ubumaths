@@ -1,0 +1,160 @@
+{
+	"id": "0f182533-6669-43f5-b5d8-3ce9955e9dee",
+	"title": "Trouver l'opposé d'un nombre",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}"
+				}
+			],
+			"statement": "Quel est l'opposé de ce nombre ?\n\n$${{a}}$$\n\nL'opposé de ${{a}}$ est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Quel est l'opposé de ce nombre ?\n\n$$-{{a}}$$\n\nL'opposé de $-{{a}}$ est $?$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "opposé d'un positif",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "borne basse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne haute",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "recopie du nombre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1/7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "inverse au lieu d'opposé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "parenthèses inutiles",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "opposé d'un négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne haute (négatif)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "recopie du nombre négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["+7"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["signs"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "signe + superflu",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-(-7)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["signs"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "-(-7) non simplifié",
+			"variationIndex": 1
+		}
+	]
+}

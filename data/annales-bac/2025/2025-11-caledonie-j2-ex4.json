@@ -1,0 +1,21 @@
+{
+	"title": "Distance de l'origine à la courbe du logarithme",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "continuite-tvi", "optimisation"],
+	"points": [
+		"TSPE-580",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-447"
+	],
+	"tags": [],
+	"official": "25-MATJ2NC1",
+	"notes": [
+		"Figure : courbe tracée par 21 petits segments (le bloc « figure » n'accepte pas les courbes ; le bloc « courbe » ajoute des graduations absentes du sujet). Le nom de la courbe y est écrit avec deux textes, « C » et « g » : pas de LaTeX dans ce bloc.",
+		"Figure : dans le PDF, l'axe des ordonnées est étiré (environ 2 fois l'unité des abscisses) alors que le texte dit « repère orthonormé ». Notre figure est vraiment orthonormée."
+	]
+}

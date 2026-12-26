@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale mathématiques complémentaires : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : pas de cosinus ni de sinus comme fonctions. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de Terminale, mathématiques complémentaires (T_COMP)
 
 Objectif : pour chaque point de programme actif de l'option mathématiques complémentaires (`grade` = `T_COMP`), dire jusqu'où vont les questions générées (« seulement »), pour juger ensuite qu'un modèle reste entièrement dans le point. 178 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22). Données : `tcomp.json` ; incertitudes : `questions-tcomp.json` (`ltc-N`).
@@ -47,6 +56,30 @@ Le programme a deux volets : neuf **thèmes d'étude** (au moins six traités, p
 - **ltc-8** — Fonctions réciproques : seulement les couples illustrés ? (TCOMP-223, TCOMP-340) : recommandation « toute ». → **toute** (2026-10-23)
 - **ltc-9** — Produit cartésien : dénombrer ? (TCOMP-330, TCOMP-201) : recommandation « notion ». → **notion** (2026-10-23)
 - **ltc-10** — Logique : liste de la Tle compl. plus courte que celle de la 1re spé (bornes générales de T_COMP) : recommandation « heritage ». → **heritage** (2026-10-23)
+
+## Couverture en modèles de questions (prod, 2026-12-12)
+
+Chantier `questions-tcomp` (démarche [couvrir-un-niveau.md](../../../../pratiques/couvrir-un-niveau.md)), du
+2026-12-11 au 2026-12-12, clos ; journal `docs/archive/wip/questions-tcomp-progress.md`, scripts des lots et
+vérifications de l'existant dans `docs/archive/wip/questions-tcomp/`, fichiers des modèles dans
+`scripts/questions/tcomp-*`.
+
+- **179 points sur 179** ont au moins un modèle publié au niveau `T_COMP` ; **230 modèles publiés**, aucun brouillon
+  (relevé MCP du 2026-12-12). Au départ : 78 points couverts, 96 modèles.
+- **Existant** (lots 0a-0c, #3855, #3856, #3857) : 73 modèles publiés rattachés tels quels (niveau `T_COMP` ajouté et
+  un point chacun) ; 7 points déplacés (221, 334-338 sur « limites usuelles », 354 sur « positivité et inégalités »)
+  et 4 modèles retagués ; 7 modèles corrigés en place.
+- **Modèles neufs** : 58 en 9 lots, un modèle par point : suites (9), limites de fonctions (7), ln et dérivées (7),
+  réciproque, allure, inéquation, balayage (5), intégration (5), Bernoulli et loi géométrique (7), démonstrations
+  (6), lois à densité (8), statistique (4).
+- **Décisions de contenu durables** (David, 2026-12-11 et 12) : démonstrations par le calcul direct (E(X) = np pour
+  n ⩽ 3, sans somme de variables aléatoires) ; droite de régression « par calcul » avec les formules données dans
+  l'énoncé, ni méthode de Mayer ni ajustement au jugé ; déciles par la convention des quartiles (ltc-5) et lecture
+  sur le polygone quand 10 % et 90 % tombent sur un sommet ; rapport interdécile = D9 / D1 ; densités sur
+  [0 ; +∞[ par la limite de ∫₀ˣ (ltc-3), pas de variance de la loi exponentielle ; n-uplets : la notion seule
+  (ltc-9).
+- **Publiés au niveau sans point `T_COMP`**, par décision : a6b6db45 (garde TSPE-441, son nœud interdit 338) et
+  50feeefd (dérivées de eᵘ, ln u et u² dans un seul modèle ; trois modèles neufs couvrent 228, 342, 343).
 
 ## Terminale, mathématiques complémentaires (178 points, 131 avec une borne propre)
 

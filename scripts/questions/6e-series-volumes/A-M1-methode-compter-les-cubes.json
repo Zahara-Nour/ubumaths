@@ -1,0 +1,311 @@
+{
+	"id": "7ee67c81-4345-4310-9a1b-154b20b30308",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Méthode : compter les cubes d'un assemblage",
+	"description": "Choix de la façon de compter : piles (additionner), pavé plein (étage × étages), pavé incomplet (complet − manquants) ; pièges : cubes visibles, somme ou produit des dimensions",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour compter les cubes de cet assemblage, que fait-on ?\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n```choix\n- On additionne les hauteurs des piles, pile par pile.\n- On compte les cubes que l'on voit.\n- On additionne la longueur, la largeur et la hauteur.\n- On multiplie la longueur, la largeur et la hauteur.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..{{a}}"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{b}}"
+				},
+				{
+					"name": "g",
+					"expression": "1..{{c}}"
+				}
+			],
+			"conditions": ["a+b+c>d+f+g"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les piles n'ont pas toutes la même hauteur : ce n'est pas un pavé, on ne peut pas multiplier.",
+					"Chaque pile compte autant de cubes que sa hauteur, même ceux qu'on ne voit pas : on additionne les hauteurs des piles."
+				]
+			},
+			"hint": "Les piles ont-elles toutes la même hauteur ?"
+		},
+		{
+			"statement": "Ce pavé est plein. Pour compter ses cubes, que fait-on ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n```choix\n- On compte les cubes d'un étage, puis on multiplie par le nombre d'étages.\n- On compte les cubes que l'on voit.\n- On additionne la longueur, la largeur et la hauteur.\n- On compte les cubes d'un étage, et c'est fini.\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "2..3"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:p==2|{{R}} / {{R}}|{{R}} / {{R}} / {{R}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les étages sont pareils : ${{p}}$ rangées de ${{l}}$ cubes.",
+					"On multiplie les cubes d'un étage par le nombre d'étages, ici ${{h}}$."
+				]
+			},
+			"hint": "Les étages sont-ils tous pareils ?"
+		},
+		{
+			"statement": "Il manque quelques cubes à ce pavé. Pour compter ses cubes, que fait-on ?\n\n```cubes\nhauteurs: {{H}}\n```\n\n```choix\n- On compte les cubes du pavé complet, puis on retire les cubes qui manquent.\n- On compte les cubes que l'on voit.\n- On additionne la longueur, la largeur et la hauteur.\n- On multiplie la longueur, la largeur et la hauteur, et c'est fini.\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "2..3"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+				},
+				{
+					"name": "D",
+					"expression": "{{if:l==3|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}}|{{eval:h-1}} {{eval:h-1}} {{eval:h-1}} {{eval:h-1}}}}"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:p==2|{{R}} / {{D}}|{{R}} / {{R}} / {{D}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pavé complet se compte vite : étage × nombre d'étages.",
+					"Il ne reste qu'à retirer les cubes qui manquent, devant en haut."
+				]
+			},
+			"hint": "Imagine le pavé sans trou : comment le compter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "pile par pile",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cubes visibles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des dimensions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit des dimensions",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "étage × étages",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cubes visibles",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des dimensions",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un étage",
+			"variationIndex": 1,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "complet − manquants",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cubes visibles",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des dimensions",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit sans retirer",
+			"variationIndex": 2,
+			"variables": {
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

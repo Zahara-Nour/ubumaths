@@ -1,0 +1,87 @@
+{
+	"id": "625ef069-3001-497b-b373-fd32df017044",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$$25\\%$$",
+	"grades": ["6"],
+	"level": 5,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Calcule $25\\%$ de ${{eval:a*4}}$.\n\n$25\\%$ de ${{eval:a*4}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$25\\%$ signifie $\\frac{1}{4}$ donc $25\\%$ de ${{eval:a*4}}$ est égal à ${{eval:a*4}} \\div 4= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "11"
+			},
+			"description": "juste a=11",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "juste a=15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "11"
+			},
+			"description": "nombre de départ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "11"
+			},
+			"description": "moitié au lieu du quart",
+			"variationIndex": 0
+		}
+	]
+}

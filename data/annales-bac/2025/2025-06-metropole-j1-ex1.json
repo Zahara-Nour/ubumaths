@@ -1,0 +1,22 @@
+{
+	"title": "Groupes sanguins et donneurs universels",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": "25-MATJ1ME1",
+	"notes": [
+		"Question 1 : « l'arbre page suivante » devient « l'arbre ci-dessous ».",
+		"Comme sur l'arbre officiel, les deux branches issues de O n'ont pas de pointillés (dix pointillés en tout)."
+	]
+}

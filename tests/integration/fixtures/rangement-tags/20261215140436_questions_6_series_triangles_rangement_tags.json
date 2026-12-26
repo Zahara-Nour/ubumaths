@@ -1,0 +1,214 @@
+{
+	"migration": "supabase/migrations/20261215140436_questions_6_series_triangles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b9060b9c-cb7a-4256-9f6d-ef3f04d1080a",
+			"title": "Cours : construire un triangle",
+			"fichier": "A-C1-cours-carte-construire-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "6e7cab1e-90bf-4af5-a4ad-488ede78c168",
+			"title": "Vrai ou faux : construire un triangle",
+			"fichier": "A-C2-vrai-faux-construire-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "74faa0b3-b2c0-4705-815c-370b86faa17f",
+			"title": "Méthode : quels instruments pour construire un triangle ?",
+			"fichier": "B-M1-methode-instruments-construire-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "1b3c7836-ebe0-455c-b0a0-674efafb2e87",
+			"title": "Méthode : construire un triangle de trois côtés donnés",
+			"fichier": "B-M2-methode-etapes-trois-cotes.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "dea3d422-1396-49ff-a7a6-f772188dc19f",
+			"title": "Méthode : construire un triangle d'un côté et deux angles",
+			"fichier": "B-M3-methode-etapes-un-cote-deux-angles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "6b9fb919-e8e0-4e5c-8581-e42fb4e5b6b7",
+			"title": "Vrai ou faux : trois longueurs, un triangle ?",
+			"fichier": "C-C3-vrai-faux-trois-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "ec60179c-9ad7-4876-901a-8f52ee888d31",
+			"title": "Méthode : trois longueurs donnent-elles un triangle ?",
+			"fichier": "C-M4-methode-trois-longueurs-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "5e39bc16-4e80-41bd-ad60-9e2edee8b284",
+			"title": "Cours : la somme des angles d'un triangle",
+			"fichier": "D-C4-cours-carte-somme-des-angles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-175"]
+		},
+		{
+			"id": "ab48749e-434f-4bc6-8b9f-84947931ffaa",
+			"title": "Vrai ou faux : la somme des angles d'un triangle",
+			"fichier": "D-C5-vrai-faux-somme-des-angles.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-175"]
+		},
+		{
+			"id": "62736560-5e11-4a96-a88a-0f5aa4a240ef",
+			"title": "Méthode : trouver le troisième angle d'un triangle",
+			"fichier": "D-M5-methode-troisieme-angle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-176"]
+		},
+		{
+			"id": "e7181cea-50dd-490d-a268-7d03fda5b4f9",
+			"title": "Méthode : trois mesures, un triangle ?",
+			"fichier": "D-M6-methode-trois-mesures-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-175"]
+		},
+		{
+			"id": "d8e6cefc-2747-4efb-b721-c0bbc69937c6",
+			"title": "Cours : les angles des triangles particuliers",
+			"fichier": "E-C6-cours-carte-triangles-particuliers.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-174"]
+		},
+		{
+			"id": "2e553b44-1887-4bd7-a725-7f17458a3a23",
+			"title": "Vrai ou faux : les angles des triangles particuliers",
+			"fichier": "E-C7-vrai-faux-triangles-particuliers.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-174"]
+		},
+		{
+			"id": "3bdd5e93-5ae6-4ece-af6a-0138527fcf56",
+			"title": "Méthode : les angles d'un triangle isocèle",
+			"fichier": "E-M7-methode-angles-triangle-isocele.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-174"]
+		},
+		{
+			"id": "eb816ebf-b7fb-4d11-b19b-5029a7b1a242",
+			"title": "Méthode : les angles aigus d'un triangle rectangle",
+			"fichier": "E-M8-methode-angles-aigus-triangle-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-174"]
+		},
+		{
+			"id": "f4f9235d-30d3-4beb-8caa-0117834d2a9d",
+			"title": "Méthode : calculer un angle avant de construire",
+			"fichier": "F-M9-methode-calculer-avant-de-construire.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-176"]
+		},
+		{
+			"id": "cc98c17b-96ee-4fce-bce8-27e3da982628",
+			"title": "Problème : le toit de la cabane",
+			"fichier": "F-P1-probleme-toit-de-la-cabane.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-176"]
+		},
+		{
+			"id": "9c4db29c-15da-4695-ad94-9c528281abb1",
+			"title": "Problème : deux triangles côte à côte",
+			"fichier": "F-P2-probleme-deux-triangles-cote-a-cote.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-176"]
+		},
+		{
+			"id": "c3511b2e-12c2-4be5-a822-3fde4d761a9d",
+			"title": "Problème : la maison, un carré et un triangle",
+			"fichier": "F-P3-probleme-la-maison.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-176"]
+		},
+		{
+			"id": "5969f1a7-1f27-43d8-b7e5-f5376f5f6f8c",
+			"title": "Cours : le cercle circonscrit à un triangle",
+			"fichier": "G-C8-cours-carte-cercle-circonscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-178"]
+		},
+		{
+			"id": "7213e00f-0148-4751-b0b7-80ecad06a9b2",
+			"title": "Méthode : construire le cercle circonscrit",
+			"fichier": "G-M10-methode-etapes-cercle-circonscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-207"]
+		},
+		{
+			"id": "31e6979f-08a0-4e53-ae1a-10ab263d68b2",
+			"title": "Méthode : combien de médiatrices tracer ?",
+			"fichier": "G-M11-methode-combien-de-mediatrices.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-177"]
+		},
+		{
+			"id": "a81e7d0e-c454-4728-86a2-27a2ce557200",
+			"title": "Problème : à égale distance de trois maisons",
+			"fichier": "G-P4-probleme-egale-distance-de-trois-maisons.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-178"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,35 @@
+{
+	"id": "2eef19dd-4d22-4153-840e-eb4e9949cf59",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Cours : la médiane d'une série (carte)",
+	"description": "Carte de cours : définition de la médiane, rang (N + 1)/2 ou moyenne des rangs N/2 et N/2 + 1, lecture dans les effectifs cumulés",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la **médiane** d'une série statistique ? Comment la trouver ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **médiane** partage la série **rangée** dans l'ordre croissant en deux groupes de **même effectif**.",
+					"Au moins la moitié des valeurs lui sont **inférieures ou égales**, au moins la moitié lui sont **supérieures ou égales**.",
+					"Effectif total $N$ **impair** : la médiane est la valeur de rang $\\dfrac{N+1}{2}$. Exemple : $N=25$, c'est la $13^{\\text{e}}$ valeur.",
+					"Effectif total $N$ **pair** : c'est la moyenne des valeurs de rangs $\\dfrac{N}{2}$ et $\\dfrac{N}{2}+1$. Exemple : $N=30$, la moyenne des $15^{\\text{e}}$ et $16^{\\text{e}}$ valeurs.",
+					"Avec un tableau d'effectifs, on trouve la valeur de ce rang grâce aux **effectifs cumulés croissants**."
+				]
+			},
+			"hint": "Ranger, compter, puis chercher la valeur du milieu."
+		}
+	],
+	"testSpecs": []
+}

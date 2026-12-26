@@ -1,0 +1,450 @@
+{
+	"id": "053391dc-f050-4e0a-afe0-9e5f8071035e",
+	"title": "Utiliser la distributivité",
+	"description": "Factorisation pour obtenir un facteur égal à $10$",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "digits:1.1"
+			},
+			{
+				"name": "b",
+				"expression": "2..8"
+			}
+		],
+		"conditions": ["mod(10*a, 10) != 0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*a;d}}",
+							"message": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.",
+							"label": "Un seul produit"
+						},
+						{
+							"answer": "{{if:b-5!=0|{{eval:a+10;d}}|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|{{eval:100*a;d}}|{{eval:b*a;d}}}}}}",
+							"message": "{{if:b-5!=0|Tu as additionné le facteur commun : il se multiplie à chaque terme.|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}}}",
+							"label": "Facteur commun ajouté"
+						},
+						{
+							"answer": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|{{eval:a;d}}|{{eval:b*a;d}}}}",
+							"message": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}",
+							"label": "Zéro de moins"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{b}}*{{a}}+{{eval:10-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + {{eval:10-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*a;d}}",
+							"message": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.",
+							"label": "Un seul produit"
+						},
+						{
+							"answer": "{{if:b-5!=0|{{eval:a+10;d}}|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|{{eval:100*a;d}}|{{eval:b*a;d}}}}}}",
+							"message": "{{if:b-5!=0|Tu as additionné le facteur commun : il se multiplie à chaque terme.|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}}}",
+							"label": "Facteur commun ajouté"
+						},
+						{
+							"answer": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|{{eval:a;d}}|{{eval:b*a;d}}}}",
+							"message": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}",
+							"label": "Zéro de moins"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{a}}*{{b}}+{{eval:10-b}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}} + {{eval:10-b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*a;d}}",
+							"message": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.",
+							"label": "Un seul produit"
+						},
+						{
+							"answer": "{{if:b-5!=0|{{eval:a+10;d}}|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|{{eval:100*a;d}}|{{eval:b*a;d}}}}}}",
+							"message": "{{if:b-5!=0|Tu as additionné le facteur commun : il se multiplie à chaque terme.|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}}}",
+							"label": "Facteur commun ajouté"
+						},
+						{
+							"answer": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|{{eval:a;d}}|{{eval:b*a;d}}}}",
+							"message": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}",
+							"label": "Zéro de moins"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{b}}*{{a}}+{{a}}*{{eval:10-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} + \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:10-b}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a;d}}}\\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*a;d}}",
+							"message": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.",
+							"label": "Un seul produit"
+						},
+						{
+							"answer": "{{if:b-5!=0|{{eval:a+10;d}}|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|{{eval:100*a;d}}|{{eval:b*a;d}}}}}}",
+							"message": "{{if:b-5!=0|Tu as additionné le facteur commun : il se multiplie à chaque terme.|{{if:((100*a)-(10*a))*((100*a)-(b*a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}}}",
+							"label": "Facteur commun ajouté"
+						},
+						{
+							"answer": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|{{eval:a;d}}|{{eval:b*a;d}}}}",
+							"message": "{{if:((a)-(10*a))*((a)-(b*a))*((a)-(a+10))!=0|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.}}",
+							"label": "Zéro de moins"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{a}}*{{b}}+{{a}}*{{eval:10-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}  \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{b}}+ \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times {{eval:10-b}} \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times \\left( {{b}} + {{eval:10-b}} \\right)\\\\  \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a;d}}} \\times 10 \\\\  \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["58"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5.8",
+				"b": "8"
+			},
+			"description": "v0 5,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0.3",
+				"b": "2"
+			},
+			"description": "v1 0,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["99"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9.9",
+				"b": "5"
+			},
+			"description": "v2 9,9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1.2",
+				"b": "7"
+			},
+			"description": "v3 1,2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["5.8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5.8",
+				"b": "8"
+			},
+			"description": "oubli du 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1.2",
+				"b": "7"
+			},
+			"description": "×100",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Facteur commun ajouté) : 11{,}1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["11{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le facteur commun : il se multiplie à chaque terme."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 110",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.1",
+				"b": "5"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 1{,}1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Facteur commun ajouté) : 11{,}1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["11{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le facteur commun : il se multiplie à chaque terme."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 110",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1.1",
+				"b": "5"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 1{,}1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Facteur commun ajouté) : 11{,}1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["11{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le facteur commun : il se multiplie à chaque terme."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 110",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.1",
+				"b": "5"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 1{,}1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Facteur commun ajouté) : 11{,}1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["11{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné le facteur commun : il se multiplie à chaque terme."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 110",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1.1",
+				"b": "5"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 1{,}1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1.1",
+				"b": "2"
+			},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		}
+	]
+}

@@ -37,6 +37,7 @@ import type {
 	HintReferenceNode,
 	LineBreakNode,
 	InternalLinkNode,
+	CurriculumPointNode,
 	InternalLinkReferenceType
 } from '../types';
 import {
@@ -91,6 +92,13 @@ import {
 } from './number-line-parser';
 import { findQrBlocks, parseQr, parseQrContent, isQrBlockStart } from './qr-parser';
 import {
+	findEngrenagesBlocks,
+	parseEngrenages,
+	parseEngrenagesContent,
+	isEngrenagesBlockStart
+} from './engrenages-parser';
+import { findTriBlocks, parseTri, parseTriContent, isTriBlockStart } from './tri-parser';
+import {
 	findScratchBlocks,
 	parseScratch,
 	parseScratchContent,
@@ -114,6 +122,12 @@ import {
 	parseCalculContent,
 	isCalculBlockStart
 } from './calcul-parser';
+import {
+	findPythonAEcrireBlocks,
+	parsePythonAEcrire,
+	parsePythonAEcrireContent,
+	isPythonAEcrireBlockStart
+} from './python-a-ecrire-parser';
 import { findRobotBlocks, parseRobot, parseRobotContent, isRobotBlockStart } from './robot-parser';
 import {
 	findLabyrintheBlocks,
@@ -121,6 +135,32 @@ import {
 	parseLabyrintheContent,
 	isLabyrintheBlockStart
 } from './labyrinthe-parser';
+import { findRayerBlocks, parseRayer, parseRayerContent, isRayerBlockStart } from './rayer-parser';
+import {
+	findTraverserBlocks,
+	parseTraverser,
+	parseTraverserContent,
+	isTraverserBlockStart
+} from './traverser-parser';
+import {
+	findYohakuBlocks,
+	parseYohaku,
+	parseYohakuContent,
+	isYohakuBlockStart
+} from './yohaku-parser';
+import {
+	findTableurBlocks,
+	parseTableur,
+	parseTableurContent,
+	isTableurBlockStart
+} from './tableur-parser';
+import {
+	findEchiquierBlocks,
+	parseEchiquier,
+	parseEchiquierContent,
+	isEchiquierBlockStart
+} from './echiquier-parser';
+import { findMotifBlocks, parseMotif, parseMotifContent, isMotifBlockStart } from './motif-parser';
 import {
 	findPartageBlocks,
 	parsePartage,
@@ -158,7 +198,12 @@ import {
 	isSchemaBarresBlockStart
 } from './schema-barres-parser';
 import { findChoiceBlocks, parseChoiceBlock } from './choix-parser';
-import { findRangerBlocks, parseRangerBlock } from './ranger-parser';
+import {
+	findRangerBlocks,
+	isRangerBlockStart,
+	parseRangerBlock,
+	parseRangerContent
+} from './ranger-parser';
 import { findAssocierBlocks, parseAssocierBlock, parseAssocierContent } from './associer-parser';
 import { findTrousBlocks, parseTrousBlock, parseTrousContent } from './trous-parser';
 import {
@@ -170,6 +215,7 @@ import {
 import {
 	findFigureBlocks,
 	isFigureBlockStart,
+	parseConstructionFigureContent,
 	parseFigure,
 	parseFigureContent
 } from './figure-parser';
@@ -391,12 +437,14 @@ const VALID_INTERNAL_LINK_TYPES: InternalLinkReferenceType[] = [
 	'document',
 	'exercise',
 	'assessment',
+	'series',
 	'question',
 	'worksheet',
 	'worksheet_exercise',
 	'python_exercise',
 	'python_notebook',
-	'construction'
+	'construction',
+	'blockly_exercise'
 ];
 
 /**
@@ -491,8 +539,44 @@ export function parseMarkdown(markdown: string, options: ParseOptions = {}): Doc
 
 	return {
 		type: 'document',
-		children: blocks
+		// Parcours seulement s'il peut y avoir une pastille (presque jamais hors du cahier)
+		children:
+			options.curriculumPoints || !/\[\[point:/i.test(markdown)
+				? blocks
+				: (pointsAsText(blocks) as BlockNode[])
 	};
+}
+
+/**
+ * Hors du cahier de texte, une pastille `[[point:…|…]]` redevient le texte tapé.
+ *
+ * Elle ne rend rien (invisible pour l'élève) : interprétée partout, elle
+ * permettrait de CACHER du texte au prof qui modère un chat (audit de la PR 3).
+ * Parcours générique : une pastille peut se trouver dans n'importe quel nœud
+ * qui porte du texte (paragraphe, titre, cellule, élément de liste…).
+ */
+function pointsAsText(value: unknown): unknown {
+	if (Array.isArray(value)) {
+		const mapped = value.map(pointsAsText);
+		return mapped.some((v, i) => v !== value[i]) ? mapped : value;
+	}
+	// Objets ordinaires seulement : un nœud peut porter une `Map`, une instance…
+	// qu'une copie champ par champ casserait (tableaux de variations).
+	if (value === null || typeof value !== 'object') return value;
+	if (Object.getPrototypeOf(value) !== Object.prototype) return value;
+	const node = value as Record<string, unknown>;
+	if (node.type === 'curriculum-point') {
+		const point = node as unknown as CurriculumPointNode;
+		const text: TextNode = { type: 'text', content: `[[point:${point.uuid}|${point.label}]]` };
+		return text;
+	}
+	let changed = false;
+	const out: Record<string, unknown> = {};
+	for (const [key, child] of Object.entries(node)) {
+		out[key] = pointsAsText(child);
+		if (out[key] !== child) changed = true;
+	}
+	return changed ? out : value;
 }
 
 // ============================================================================
@@ -544,6 +628,15 @@ function parseBlocks(
 	const calculBlocks = findCalculBlocks(lines);
 	const robotBlocks = findRobotBlocks(lines);
 	const labyrintheBlocks = findLabyrintheBlocks(lines);
+	const rayerBlocks = findRayerBlocks(lines);
+	const traverserBlocks = findTraverserBlocks(lines);
+	const yohakuBlocks = findYohakuBlocks(lines);
+	const tableurBlocks = findTableurBlocks(lines);
+	const echiquierBlocks = findEchiquierBlocks(lines);
+	const motifBlocks = findMotifBlocks(lines);
+	const pythonAEcrireBlocks = findPythonAEcrireBlocks(lines);
+	const engrenagesBlocks = findEngrenagesBlocks(lines);
+	const triBlocks = findTriBlocks(lines);
 	const partageBlocks = findPartageBlocks(lines);
 	const espaceBlocks = findEspaceBlocks(lines);
 	const operationBlocks = findOperationBlocks(lines);
@@ -566,7 +659,8 @@ function parseBlocks(
 	const SPECIALS: {
 		ranges: { startIndex: number; endIndex: number }[];
 		parse: SpecialParse;
-		language: string;
+		// Un langage absent de `SPECIAL_BLOCK_LANGUAGES` ne compile pas
+		language: SpecialBlockLanguage;
 	}[] = [
 		{ ranges: variationBlocks, parse: parseVariationTable, language: 'variation' },
 		{ ranges: probTreeBlocks, parse: parseProbabilityTree, language: 'probtree' },
@@ -579,6 +673,19 @@ function parseBlocks(
 		{ ranges: calculBlocks, parse: parseCalcul, language: 'calcul' },
 		{ ranges: robotBlocks, parse: parseRobot, language: 'robot' },
 		{ ranges: labyrintheBlocks, parse: parseLabyrinthe, language: 'labyrinthe' },
+		{ ranges: rayerBlocks, parse: parseRayer, language: 'rayer' },
+		{ ranges: traverserBlocks, parse: parseTraverser, language: 'traverser' },
+		{ ranges: yohakuBlocks, parse: parseYohaku, language: 'yohaku' },
+		{ ranges: tableurBlocks, parse: parseTableur, language: 'tableur' },
+		{ ranges: echiquierBlocks, parse: parseEchiquier, language: 'echiquier' },
+		{ ranges: motifBlocks, parse: parseMotif, language: 'motif' },
+		{
+			ranges: pythonAEcrireBlocks,
+			parse: parsePythonAEcrire,
+			language: 'python-a-ecrire'
+		},
+		{ ranges: engrenagesBlocks, parse: parseEngrenages, language: 'engrenages' },
+		{ ranges: triBlocks, parse: parseTri, language: 'tri' },
 		{ ranges: partageBlocks, parse: parsePartage, language: 'partage' },
 		{ ranges: espaceBlocks, parse: parseEspace, language: 'cubes' },
 		{ ranges: operationBlocks, parse: parseOperation, language: 'operation' },
@@ -657,6 +764,15 @@ function parseBlocks(
 			...calculBlocks,
 			...robotBlocks,
 			...labyrintheBlocks,
+			...rayerBlocks,
+			...traverserBlocks,
+			...yohakuBlocks,
+			...tableurBlocks,
+			...echiquierBlocks,
+			...motifBlocks,
+			...pythonAEcrireBlocks,
+			...engrenagesBlocks,
+			...triBlocks,
 			...partageBlocks,
 			...espaceBlocks,
 			...operationBlocks,
@@ -685,6 +801,15 @@ function parseBlocks(
 			...findCalculBlocks(originalLines),
 			...findRobotBlocks(originalLines),
 			...findLabyrintheBlocks(originalLines),
+			...findRayerBlocks(originalLines),
+			...findTraverserBlocks(originalLines),
+			...findYohakuBlocks(originalLines),
+			...findTableurBlocks(originalLines),
+			...findEchiquierBlocks(originalLines),
+			...findMotifBlocks(originalLines),
+			...findPythonAEcrireBlocks(originalLines),
+			...findEngrenagesBlocks(originalLines),
+			...findTriBlocks(originalLines),
 			...findPartageBlocks(originalLines),
 			...findEspaceBlocks(originalLines),
 			...findOperationBlocks(originalLines),
@@ -830,9 +955,11 @@ function parseBlocks(
 			const blockquoteLines = lines.slice(start, end + 1);
 			// Extract content without > markers
 			// Encadré typé `> [!rappel]` : marqueur retiré du contenu (ADR 0017)
-			const { callout, lines: contentLines } = extractCalloutMarker(
-				extractBlockquoteContent(blockquoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: contentLines
+			} = extractCalloutMarker(extractBlockquoteContent(blockquoteLines), options);
 			// Parse the extracted content recursively
 			const children = parseBlocks(contentLines, placeholders, options);
 
@@ -840,7 +967,8 @@ function parseBlocks(
 			const processedBlockquote: BlockquoteNode = {
 				type: 'blockquote',
 				children,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			};
 			blocks.push(processedBlockquote);
 			i = end + 1;
@@ -1120,7 +1248,9 @@ function parseInlineContent(
 							}),
 							// Une formule dans un détail en ligne en hérite le type, et la couleur
 							...(node.detail && { detail: node.detail }),
-							...(node.color && { color: node.color })
+							...(node.color && { color: node.color }),
+							// Dans du gras, elle est en gras (V401)
+							...(node.bold && { bold: true })
 						});
 					}
 				}
@@ -1377,10 +1507,12 @@ function parseTextForHints(text: string): (string | HintReferenceNode)[] {
  * @param text - Text possibly containing [[type:uuid|label]] syntax
  * @returns Array of strings (text segments) and InternalLinkNodes
  */
-function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] {
+function parseTextForInternalLinks(
+	text: string
+): (string | InternalLinkNode | CurriculumPointNode)[] {
 	if (!text) return [];
 
-	const results: (string | InternalLinkNode)[] = [];
+	const results: (string | InternalLinkNode | CurriculumPointNode)[] = [];
 	let position = 0;
 
 	// Reset regex state for global matching
@@ -1393,6 +1525,17 @@ function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] 
 		// Sélection d'exercices d'une fiche (`#3,5-7`), sans son `#`.
 		const selection = match[3] ? match[3].slice(1) : undefined;
 		const label = match[4];
+
+		// Pastille de point du programme (cahier de texte) : même grammaire, autre nœud.
+		if (referenceType === 'point' && !selection && label.trim().length > 0) {
+			if (match.index > position) {
+				results.push(text.substring(position, match.index));
+			}
+			const pointNode: CurriculumPointNode = { type: 'curriculum-point', uuid, label };
+			results.push(pointNode);
+			position = match.index + match[0].length;
+			continue;
+		}
 
 		// Only parse if type is valid and label is not empty
 		if (
@@ -1492,8 +1635,11 @@ function parseTextFormattingSegment(text: string): InlineNode[] {
 	// Combined regex to find all formatting markers
 	// Matches: `code`, -/-strikethrough-/-, ==highlight==, ***bold+italic***, ___bold+italic___, **bold**, __bold__, *italic*, _italic_
 	// Order matters: ***bold+italic*** and ___bold+italic___ must come before **bold**, __bold__, *italic*, _italic_
+	// Gras et italique passent par-dessus un code entier : le `_` de `**voir `nb_termes`**` ne les
+	// arrête pas (V368). Les trois branches s'excluent (un accent grave seul n'est lu que par la
+	// dernière) : pas de retour en arrière exponentiel.
 	const formatRegex =
-		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)([^*_]+)\10|(\*|_)([^*_]+)\12/g;
+		/(`[^`]+`)|(-\/-)(.+?)-\/-|(==)(.+?)==|(\*\*\*)(.+?)\*\*\*|(___)(.+?)___|(\*\*|__)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\10|(\*|_)((?:`[^`]+`|[^*_`]|`(?![^`]+`))+)\12/g;
 	let match: RegExpExecArray | null;
 
 	/**
@@ -1845,6 +1991,18 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'qr'
 	},
 	{
+		is: isEngrenagesBlockStart,
+		find: findEngrenagesBlocks,
+		parse: parseEngrenages,
+		language: 'engrenages'
+	},
+	{
+		is: isTriBlockStart,
+		find: findTriBlocks,
+		parse: parseTri,
+		language: 'tri'
+	},
+	{
 		is: isScratchBlockStart,
 		find: findScratchBlocks,
 		parse: parseScratch,
@@ -1881,6 +2039,48 @@ const SPECIAL_BLOCK_KINDS = [
 		language: 'labyrinthe'
 	},
 	{
+		is: isRayerBlockStart,
+		find: findRayerBlocks,
+		parse: parseRayer,
+		language: 'rayer'
+	},
+	{
+		is: isTraverserBlockStart,
+		find: findTraverserBlocks,
+		parse: parseTraverser,
+		language: 'traverser'
+	},
+	{
+		is: isYohakuBlockStart,
+		find: findYohakuBlocks,
+		parse: parseYohaku,
+		language: 'yohaku'
+	},
+	{
+		is: isTableurBlockStart,
+		find: findTableurBlocks,
+		parse: parseTableur,
+		language: 'tableur'
+	},
+	{
+		is: isEchiquierBlockStart,
+		find: findEchiquierBlocks,
+		parse: parseEchiquier,
+		language: 'echiquier'
+	},
+	{
+		is: isMotifBlockStart,
+		find: findMotifBlocks,
+		parse: parseMotif,
+		language: 'motif'
+	},
+	{
+		is: isPythonAEcrireBlockStart,
+		find: findPythonAEcrireBlocks,
+		parse: parsePythonAEcrire,
+		language: 'python-a-ecrire'
+	},
+	{
 		is: isPartageBlockStart,
 		find: findPartageBlocks,
 		parse: parsePartage,
@@ -1915,8 +2115,30 @@ const SPECIAL_BLOCK_KINDS = [
 		find: findSchemaBarresBlocks,
 		parse: parseSchemaBarres,
 		language: 'schema-barres'
+	},
+	// Écart L89 : des étiquettes à ranger dans un item de liste sortaient en code brut
+	{
+		is: isRangerBlockStart,
+		find: findRangerBlocks,
+		parse: parseRangerBlock,
+		language: 'ranger'
 	}
 ] as const;
+
+/** Blocs lus hors des listes seulement (`SPECIALS`) */
+const HORS_LISTE_LANGUAGES = ['choix', 'associer', 'trous'] as const;
+
+type SpecialBlockLanguage =
+	(typeof SPECIAL_BLOCK_KINDS)[number]['language'] | (typeof HORS_LISTE_LANGUAGES)[number];
+
+/**
+ * Langages des blocs dont la source INVALIDE devient un bloc de code (Q64). Un
+ * `code-block` de l'un d'eux est donc un bloc refusé : lu par `pnpm check:ubumark`.
+ */
+export const SPECIAL_BLOCK_LANGUAGES: readonly string[] = [
+	...SPECIAL_BLOCK_KINDS.map((kind) => kind.language),
+	...HORS_LISTE_LANGUAGES
+];
 
 /**
  * Les blocs ```variation / ```probtree / ```trig / ```line ouverts en tête de
@@ -2139,6 +2361,12 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'qr') {
 			// QR code dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseQrContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'engrenages') {
+			// Engrenages dans un item de liste : toujours un nœud, même en erreur (Q48)
+			blocks.push(parseEngrenagesContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tri') {
+			// Tri animé dans un item de liste : toujours un nœud, même en erreur (Q48)
+			blocks.push(parseTriContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'horloge') {
 			// Horloge dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseHorlogeContent(restoreMathPlaceholders(code, placeholders)));
@@ -2158,6 +2386,34 @@ function parseContentWithCodeBlocks(
 			// Labyrinthe dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
 			// case (bloc en retrait), l'élève n'y répond pas
 			blocks.push(parseLabyrintheContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'rayer') {
+			// Grille à rayer dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseRayerContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'traverser') {
+			// Grille à traverser dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseTraverserContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'python-a-ecrire') {
+			// Programme Python dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parsePythonAEcrireContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'yohaku') {
+			// Grille yohaku dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseYohakuContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'tableur') {
+			// Feuille de tableur dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseTableurContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'echiquier') {
+			// Échiquier dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans
+			// case (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseEchiquierContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'motif') {
+			// Motif dans un item de liste : toujours un nœud, même en erreur (Q48) ; sans case
+			// (bloc en retrait), l'élève n'y répond pas
+			blocks.push(parseMotifContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'partage') {
 			// Partage dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parsePartageContent(restoreMathPlaceholders(code, placeholders)));
@@ -2180,6 +2436,9 @@ function parseContentWithCodeBlocks(
 			// Éléments à associer dans un item de liste (énoncé d'une série d'automatismes,
 			// bloc sans case) : deux colonnes à relier, jamais du code
 			blocks.push(parseAssocierContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'ranger') {
+			// Étiquettes à ranger dans un item de liste (écart L89) : le bloc, jamais du code
+			blocks.push(parseRangerContent(restoreMathPlaceholders(code, placeholders)));
 		} else if (language === 'trous') {
 			// Texte à trous dans un item de liste (énoncé d'une série d'automatismes, bloc
 			// sans case) : le texte et sa réserve, jamais du code
@@ -2190,6 +2449,15 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'figure') {
 			// Figure dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseFigureContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'figure-a-completer' || language === 'figure-de-travail') {
+			// Figure à compléter ou de travail dans un item de liste (série d'automatismes, outil
+			// 112) : la figure de départ, et au corrigé (`solution: oui`) la construction attendue
+			blocks.push(
+				parseConstructionFigureContent(
+					restoreMathPlaceholders(code, placeholders),
+					language === 'figure-de-travail'
+				)
+			);
 		} else if (isStatChartKind(language)) {
 			// Diagramme statistique dans un item de liste : toujours un nœud (Q48)
 			blocks.push(parseStatChartContent(language, restoreMathPlaceholders(code, placeholders)));
@@ -2272,9 +2540,11 @@ function parseContentWithBlockquote(
 			}
 
 			// Extract content without > markers (returns string[])
-			const { callout, lines: quoteContentLines } = extractCalloutMarker(
-				extractBlockquoteContent(quoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: quoteContentLines
+			} = extractCalloutMarker(extractBlockquoteContent(quoteLines), options);
 
 			// For roundtrip fidelity: treat each line as a separate paragraph
 			// within the blockquote (NOT CommonMark's default soft-break behavior)
@@ -2300,7 +2570,8 @@ function parseContentWithBlockquote(
 			blocks.push({
 				type: 'blockquote',
 				children: quoteChildren,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			});
 		} else if (line.trim()) {
 			// Non-empty, non-blockquote line - collect as paragraph

@@ -1,6 +1,6 @@
 # Chantier `labyrinthe` : grille de nombres à parcourir (outil n° 53)
 
-Né de [droite-zoom](../../../wip/droite-zoom-progress.md) (prochaine action) et des relevés
+Né de [droite-zoom](../droite-zoom/droite-zoom-progress.md) (prochaine action) et des relevés
 `idees-3e-arithmetique` (3A10-7) et `idees-6e-entiers-decimaux` (6N1A-4, 6-101). Ligne n° 53 de
 [outils-manquants.md](../../../wip/outils-manquants.md).
 

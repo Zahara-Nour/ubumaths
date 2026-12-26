@@ -46,6 +46,7 @@ type TableContenu =
 	| 'chapter_checklist_items'
 	| 'chapter_worksheets'
 	| 'chapter_series'
+	| 'chapter_blockly_exercises'
 	| 'chapter_decks';
 
 const service = createServiceRoleClient();
@@ -118,7 +119,8 @@ describe('publier pose l’heure de la base, pas celle de Node', () => {
 		exercise: '',
 		checklist: '',
 		worksheet: '',
-		series: ''
+		series: '',
+		blockly: ''
 	};
 	let lienDeck: string;
 	let ficheId: string;
@@ -185,8 +187,6 @@ describe('publier pose l’heure de la base, pas celle de Node', () => {
 		const exercice = await insert('exercises', {
 			title: 'Exercice horloge HB',
 			created_by: enseignantId,
-			grades: ['1_SPE'],
-			topic: 'Horloge HB',
 			category: 'application'
 		});
 		liens.exercise = await insert('chapter_exercises', {
@@ -225,6 +225,18 @@ describe('publier pose l’heure de la base, pas celle de Node', () => {
 		liens.series = await insert('chapter_series', {
 			chapter_id: chapitre,
 			series_id: serie,
+			published_at: null
+		});
+
+		// Exercice Blocs : publier l'ouvre à la classe (mon-travail PR 5).
+		const blocs = await insert('blockly_exercises', {
+			author_id: enseignantId,
+			title: 'Blocs horloge HB',
+			starter: { blocks: { languageVersion: 0, blocks: [] } }
+		});
+		liens.blockly = await insert('chapter_blockly_exercises', {
+			chapter_id: chapitre,
+			blockly_exercise_id: blocs,
 			published_at: null
 		});
 
@@ -267,7 +279,8 @@ describe('publier pose l’heure de la base, pas celle de Node', () => {
 		{ type: 'exercise', table: 'chapter_exercises' },
 		{ type: 'checklist', table: 'chapter_checklist_items' },
 		{ type: 'worksheet', table: 'chapter_worksheets' },
-		{ type: 'series', table: 'chapter_series' }
+		{ type: 'series', table: 'chapter_series' },
+		{ type: 'blockly', table: 'chapter_blockly_exercises' }
 	];
 
 	for (const { type, table } of CAS) {

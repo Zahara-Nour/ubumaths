@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pouchOf } from '#lib/atelier/pouch.ts';
 	/**
 	 * L'atelier : un panneau d'objets, et des vues qui en sont des projections.
 	 *
@@ -917,7 +918,7 @@
 			return;
 		}
 		if (action.id === 'plot') {
-			atelier.setPlotted(object.name, !object.plotted);
+			atelier.setPlotted(object.name, !pouchOf(object).plotted);
 			revealView('graphe');
 			return;
 		}
@@ -970,7 +971,9 @@
 		const root = action.id.split(':')[0];
 		// Diagramme en bâtons / en barres (`chart`) ou circulaire (`pie`, Q88) :
 		// même destination, l'onglet Données (revue : `pie` menait à Calcul)
-		const isChart = root === 'chart' || root === 'pie';
+		// L'histogramme réglable (lois-post-bac, L3b) et le diagramme en points (L3c) aussi
+		const isChart =
+			root === 'chart' || root === 'pie' || root === 'histogram' || root === 'dotplot';
 		// Retirer un diagramme ne mène nulle part : on reste où l'on est
 		const chartShown = isChart && atelier.chartOf(object.name) !== undefined;
 		// A5 : ce qui se VOIT ailleurs (nuage, diagramme) y emmène, comme « Tracer »
@@ -980,14 +983,23 @@
 		// la retirer ne mène nulle part
 		const after = atelier.get(object.name);
 		const shownInFigure =
-			root === 'figure' && after !== undefined && isFunction(after) && after.inFigure === true;
+			root === 'figure' &&
+			after !== undefined &&
+			isFunction(after) &&
+			pouchOf(after).inFigure === true;
 		if (shownInFigure) revealView('figure');
 
 		if (isChart) {
+			const what =
+				root === 'histogram'
+					? 'Histogramme'
+					: root === 'dotplot'
+						? 'Diagramme en points'
+						: 'Diagramme';
 			announce(
 				atelier.chartOf(object.name)
-					? `Diagramme de ${object.name} affiché dans l’onglet Données.`
-					: `Diagramme de ${object.name} retiré.`
+					? `${what} de ${object.name} affiché dans l’onglet Données.`
+					: `${what} de ${object.name} retiré.`
 			);
 		} else if (root === 'scatter') {
 			announce(`Nuage de ${object.name} affiché dans l’onglet Graphe.`);
@@ -1195,7 +1207,8 @@
 	 * Une ligne écrite par un outil de la vue Géométrie (lot 3, PR 2) : dans la
 	 * console sans l'ouvrir (G7), et annoncée — la ligne et sa réponse (M8).
 	 */
-	function writeFromFigure(line: string): boolean {
+	/** Écrire une ligne depuis une vue (Géométrie, Données) ; vrai si elle a réussi. */
+	function writeFromView(line: string): boolean {
 		const entry = desk.write(line);
 		if (entry === null) return false;
 		announce(`${entry.label} : ${entry.text}`);
@@ -1400,10 +1413,10 @@
 					/>
 				{:else if activeView === 'figure'}
 					<!-- Une projection de l'atelier, comme les autres : elle lit l'atelier, ne garde rien -->
-					<FigureView write={writeFromFigure} />
+					<FigureView write={writeFromView} />
 				{:else}
 					{#key dataKey}
-						<DataView initialZone={dataZone} />
+						<DataView initialZone={dataZone} write={writeFromView} />
 					{/key}
 				{/if}
 			</section>

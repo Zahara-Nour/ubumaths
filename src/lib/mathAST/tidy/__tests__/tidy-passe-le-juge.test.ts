@@ -140,6 +140,7 @@ const CAS_FAUTIFS: Record<SuperfluRuleId, readonly string[]> = {
 	brackets: ['(x)+1', '((x+1))', '-(3)'],
 	signs: ['--x', 'x+(-3)', 'x-(-3)', '\\frac{-x}{-2}'],
 	factorOne: ['1x+2', 'x\\times1'],
+	numberFirst: ['x\\times2', '\\sqrt{2}\\times3', '(\\pi-1)\\times0{,}5'],
 	products: ['2\\times x', 'x\\times\\sqrt{2}']
 };
 

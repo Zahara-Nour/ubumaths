@@ -1,164 +1,203 @@
-import { readdir, readFile } from 'fs/promises';
-import { join, resolve, sep } from 'path';
-import type { DocumentMetadata } from './markdown-parser';
-import { createServerLogger } from '#lib/utils/logger.ts';
+import { posix } from 'node:path';
+import { DOC_A_REVERIFIER, DOC_IMAGES, DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
+import {
+	DOC_RUBRIQUES,
+	docImprovements,
+	splitFrontmatter,
+	type DocIndexEntry,
+	type DocReverifyState,
+	type DocRubriqueSlug
+} from './doc-index.ts';
+import { searchDocs, type SearchOutcome, type SearchableDoc } from './doc-search.ts';
 
-const logger = createServerLogger('server/docs-scanner');
+// Types
 
+/** Une doc de l'accueil et du menu : chemin sous `docs/`, titre, ligne de résumé. */
+export interface DocEntry {
+	key: string;
+	title: string;
+	summary: string | null;
+}
+
+/** Une rubrique de l'accueil et du menu (`DOC_RUBRIQUES`), avec ses docs publiées. */
 export interface DocCategory {
+	slug: DocRubriqueSlug;
+	name: string;
+	hint: string | null;
+	icon: string;
+	docs: DocEntry[];
+}
+
+/** La liste « Ce qu'on pourrait améliorer » d'une doc (markdown, sans son titre). */
+export interface DocImprovement {
+	key: string;
+	title: string;
+	markdown: string;
+}
+
+export interface DocImprovementCategory {
+	slug: DocRubriqueSlug;
 	name: string;
 	icon: string;
-	path: string;
-	docs: DocumentMetadata[];
+	docs: DocImprovement[];
 }
 
-const DOCS_ROOT = join(process.cwd(), 'docs');
+/** « À revérifier » avec le titre de chaque doc. */
+export interface DocsToReverify {
+	source: DocReverifyState['source'];
+	calculeLe: string;
+	docs: { key: string; title: string; verifie: string; count: number }[];
+}
 
-const CATEGORY_CONFIG: Record<string, { icon: string; order: number }> = {
-	features: { icon: '🎯', order: 1 },
-	architecture: { icon: '🏗️', order: 2 },
-	guides: { icon: '📖', order: 3 },
-	development: { icon: '🛠️', order: 4 },
-	contributing: { icon: '🤝', order: 5 },
-	archive: { icon: '📦', order: 6 }
-};
+/** Ce qu'une adresse de la page désigne : une doc, ou un dossier sans README. */
+export type ResolvedDocPath =
+	{ kind: 'doc'; file: string } | { kind: 'dossier'; dir: string; files: string[] };
+
+// Constantes
 
 /**
- * Scan docs directory and return categorized document list
+ * Les docs publiées (chemins sous `docs/` : `systeme/atelier.md`), lues au build par
+ * `scripts/docs-index/plugin.ts` : la carte, `systeme/`, `pratiques/` (revérifiées) et `adr/`.
+ * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait embarquer
+ * TOUT `docs/` dans la fonction Vercel (> 250 Mo à la v0.133.0, 2026-12-08).
  */
-export async function scanDocumentation(): Promise<DocCategory[]> {
-	const categories: Map<string, DocCategory> = new Map();
+export const PUBLISHED_DOCS: ReadonlySet<string> = new Set(DOC_INDEX.map((entry) => entry.key));
 
-	// Scan each top-level category
-	const entries = await readdir(DOCS_ROOT, { withFileTypes: true });
+/**
+ * Adresse servie de chaque image citée par une doc publiée (chemin sous `docs/` → adresse
+ * des assets du build ; chantier doc-en-clair).
+ */
+export const DOC_IMAGE_URLS: ReadonlyMap<string, string> = new Map(Object.entries(DOC_IMAGES));
 
-	for (const entry of entries) {
-		if (!entry.isDirectory()) continue;
+/** Date de revérification de chaque doc publiée qui en porte une. */
+const VERIFIED_ON: ReadonlyMap<string, string> = new Map(
+	DOC_INDEX.flatMap((entry) => (entry.verifie ? [[entry.key, entry.verifie] as const] : []))
+);
 
-		const categoryName = entry.name;
-		const categoryPath = join(DOCS_ROOT, categoryName);
-		const config = CATEGORY_CONFIG[categoryName] || { icon: '📄', order: 99 };
+/** Docs générées depuis le code (« Générée depuis les migrations » sous le titre). */
+const GENERATED: ReadonlySet<string> = new Set(
+	DOC_INDEX.filter((entry) => entry.generated).map((entry) => entry.key)
+);
 
-		const docs = await scanCategory(categoryPath, categoryName);
+// Variables
 
-		if (docs.length > 0) {
-			categories.set(categoryName, {
-				name: categoryName.charAt(0).toUpperCase() + categoryName.slice(1),
-				icon: config.icon,
-				path: categoryName,
-				docs
-			});
-		}
-	}
+/** Texte de toutes les docs publiées, lu à la première demande puis gardé en mémoire. */
+let publishedTexts: Promise<SearchableDoc[]> | null = null;
 
-	// Sort by order
-	return Array.from(categories.values()).sort((a, b) => {
-		const orderA = CATEGORY_CONFIG[a.path.toLowerCase()]?.order || 99;
-		const orderB = CATEGORY_CONFIG[b.path.toLowerCase()]?.order || 99;
-		return orderA - orderB;
+// Functions
+
+/**
+ * Le texte d'une doc publiée (`systeme/atelier.md`, `README.md`), ou `null`. Seules les docs
+ * publiées se lisent : un chemin avec `..` n'en est pas une (finding M7, lecture hors de `docs/`).
+ */
+export async function readDocFile(relativePath: string): Promise<string | null> {
+	const load = Object.hasOwn(DOC_LOADERS, relativePath) ? DOC_LOADERS[relativePath] : undefined;
+	return load === undefined ? null : await load();
+}
+
+/** Date de revérification d'une doc publiée (`2026-12-08`), ou `null` (carte, ADR). */
+export function docVerifiedOn(relativePath: string): string | null {
+	return VERIFIED_ON.get(relativePath) ?? null;
+}
+
+/** Doc générée depuis le code (tables de la base) : publiée sans date de revérification. */
+export function docIsGenerated(relativePath: string): boolean {
+	return GENERATED.has(relativePath);
+}
+
+/**
+ * Recherche dans le titre, le chemin et le texte des docs publiées (Q3 du 2026-12-08) : la carte
+ * comprise. Les textes sont chargés une fois par instance du serveur.
+ */
+export async function searchPublishedDocs(query: string): Promise<SearchOutcome> {
+	return searchDocs(await loadPublishedTexts(), query);
+}
+
+/** Le texte de toutes les docs publiées, chargé une fois par instance du serveur. */
+function loadPublishedTexts(): Promise<SearchableDoc[]> {
+	publishedTexts ??= Promise.all(
+		DOC_INDEX.map(async ({ key, title }) => ({ key, title, content: await DOC_LOADERS[key]() }))
+	).catch((cause: unknown) => {
+		publishedTexts = null;
+		throw cause;
+	});
+	return publishedTexts;
+}
+
+/** Les listes « Ce qu'on pourrait améliorer » des docs publiées, par rubrique. */
+export async function publishedImprovements(): Promise<DocImprovementCategory[]> {
+	const texts = new Map((await loadPublishedTexts()).map(({ key, content }) => [key, content]));
+	return improvementsByCategory(DOC_INDEX, texts);
+}
+
+/**
+ * Les listes « Ce qu'on pourrait améliorer » des docs de `index` dont le texte (`texts`) en a une,
+ * par rubrique puis par doc, dans l'ordre de l'accueil ; rubriques sans liste absentes.
+ */
+export function improvementsByCategory(
+	index: readonly DocIndexEntry[],
+	texts: ReadonlyMap<string, string>
+): DocImprovementCategory[] {
+	return docCategories(index).flatMap(({ slug, name, icon, docs }) => {
+		const improvements = docs.flatMap(({ key, title }) => {
+			const text = texts.get(key);
+			const markdown = text === undefined ? null : docImprovements(splitFrontmatter(text).body);
+			return markdown === null ? [] : [{ key, title, markdown }];
+		});
+		return improvements.length === 0 ? [] : [{ slug, name, icon, docs: improvements }];
 	});
 }
 
 /**
- * Recursively scan a category directory
+ * « À revérifier » (`DOC_A_REVERIFIER`) avec le titre de chaque doc ; une doc qui n'est plus
+ * publiée est écartée. `null` : indisponible.
  */
-async function scanCategory(
-	dirPath: string,
-	categoryName: string,
-	relativePath = ''
-): Promise<DocumentMetadata[]> {
-	const docs: DocumentMetadata[] = [];
-
-	try {
-		const entries = await readdir(dirPath, { withFileTypes: true });
-
-		for (const entry of entries) {
-			const fullPath = join(dirPath, entry.name);
-			const docPath = join(relativePath, entry.name);
-
-			if (entry.isDirectory()) {
-				// Recursively scan subdirectories
-				const subDocs = await scanCategory(fullPath, categoryName, docPath);
-				docs.push(...subDocs);
-			} else if (entry.name.endsWith('.md')) {
-				// Read file to extract metadata
-				const content = await readFile(fullPath, 'utf-8');
-				const metadata = extractQuickMetadata(content, categoryName, docPath);
-				docs.push(metadata);
-			}
-		}
-	} catch (error) {
-		logger.error(`Error scanning ${dirPath}:`, error);
-	}
-
-	// Sort: README first, then by depth (shallower first), then alphabetically
-	return docs.sort((a, b) => {
-		// README files always first
-		const aIsReadme = a.path.endsWith('README.md');
-		const bIsReadme = b.path.endsWith('README.md');
-		if (aIsReadme && !bIsReadme) return -1;
-		if (!aIsReadme && bIsReadme) return 1;
-
-		// Then sort by depth (number of slashes)
-		const aDepth = (a.path.match(/\//g) || []).length;
-		const bDepth = (b.path.match(/\//g) || []).length;
-		if (aDepth !== bDepth) return aDepth - bDepth;
-
-		// Finally alphabetically
-		return a.title.localeCompare(b.title);
-	});
-}
-
-/**
- * Quick metadata extraction without full parsing
- */
-function extractQuickMetadata(content: string, category: string, path: string): DocumentMetadata {
-	// Extract title - prefer ## heading over # if first is a filename
-	const h1Match = content.match(/^#\s+(.+)$/m);
-	const h1Title = h1Match ? h1Match[1].replace(/\p{Emoji}/gu, '').trim() : null;
-
-	// If H1 looks like a filename (contains .md or _), try to find a better H2
-	let title = h1Title || path.replace('.md', '');
-	if (h1Title && (h1Title.includes('.md') || h1Title.includes('_'))) {
-		const h2Match = content.match(/^##\s+(.+)$/m);
-		if (h2Match) {
-			title = h2Match[1].replace(/\p{Emoji}/gu, '').trim();
-		}
-	}
-
-	// Extract status
-	const statusMatch = content.match(/\*\*Status\*\*\s*:\s*(.+)/);
-	const status = statusMatch ? statusMatch[1].trim() : undefined;
-
-	// Extract last updated
-	const dateMatch = content.match(/\*\*(?:Last Updated|Dernière mise à jour)\*\*\s*:\s*(.+)/i);
-	const lastUpdated = dateMatch ? dateMatch[1].trim() : undefined;
-
+export function docsToReverify(
+	state: DocReverifyState | null = DOC_A_REVERIFIER,
+	index: readonly DocIndexEntry[] = DOC_INDEX
+): DocsToReverify | null {
+	if (state === null) return null;
+	const titles = new Map(index.map(({ key, title }) => [key, title]));
 	return {
-		path,
-		title,
-		category: category.charAt(0).toUpperCase() + category.slice(1),
-		status,
-		lastUpdated
+		source: state.source,
+		calculeLe: state.calculeLe,
+		docs: state.docs.flatMap(({ doc, verifie, count }) => {
+			const title = titles.get(doc);
+			return title === undefined ? [] : [{ key: doc, title, verifie, count }];
+		})
 	};
 }
 
 /**
- * Get full document content
+ * Ce que désigne une adresse de la page (`systeme/auth`, `systeme/python/`) parmi les
+ * docs `keys` : la doc (`.md` ajouté), le README d'un dossier, ou la liste d'un dossier
+ * qui n'en a pas. La racine (`''`) est l'accueil de la page, pas une doc.
  */
-export async function getDocumentContent(categoryPath: string, docPath: string): Promise<string> {
-	// SECURITY (finding M7): the [...path] URL param feeds this; `..` segments (or
-	// %2e%2e decoded by SvelteKit) would escape DOCS_ROOT (LFI). Resolve and assert
-	// containment before reading.
-	const root = resolve(DOCS_ROOT);
-	const fullPath = resolve(root, categoryPath, docPath);
-	if (fullPath !== root && !fullPath.startsWith(root + sep)) {
-		throw new Error(`Invalid document path: ${categoryPath}/${docPath}`);
-	}
+export function resolveDocPath(path: string, keys: readonly string[]): ResolvedDocPath | null {
+	const clean = posix.normalize(path).replace(/\/$/, '');
+	if (clean === '' || clean === '.' || clean.startsWith('..')) return null;
 
-	try {
-		return await readFile(fullPath, 'utf-8');
-	} catch {
-		throw new Error(`Document not found: ${categoryPath}/${docPath}`);
-	}
+	const asDoc = clean.endsWith('.md') ? clean : `${clean}.md`;
+	if (keys.includes(asDoc)) return { kind: 'doc', file: asDoc };
+	const readme = `${clean}/README.md`;
+	if (keys.includes(readme)) return { kind: 'doc', file: readme };
+
+	const files = keys.filter((key) => key.startsWith(`${clean}/`)).sort();
+	return files.length > 0 ? { kind: 'dossier', dir: clean, files } : null;
+}
+
+/**
+ * Les docs publiées `index`, rangées par rubrique (`rubrique:` de leur en-tête), dans l'ordre de
+ * `DOC_RUBRIQUES` ; une rubrique sans doc est absente. La carte n'est dans aucune : elle est
+ * jointe par un lien de l'accueil. Dans une rubrique, les docs suivent leur chemin : celles d'un
+ * même dossier restent ensemble, son README en tête (`R` majuscule avant les minuscules).
+ */
+export function docCategories(index: readonly DocIndexEntry[] = DOC_INDEX): DocCategory[] {
+	return DOC_RUBRIQUES.flatMap(({ slug, name, hint, icon }) => {
+		const docs = index
+			.filter((entry) => entry.rubrique === slug)
+			.map(({ key, title, summary }) => ({ key, title, summary }))
+			.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+		return docs.length === 0 ? [] : [{ slug, name, hint, icon, docs }];
+	});
 }

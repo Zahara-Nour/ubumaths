@@ -1,0 +1,78 @@
+{
+	"migration": "supabase/migrations/20261129162233_questions_idees_2de_geometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9bc52d3e-417f-42c4-b747-3e0db2997acf",
+			"title": "Quatrième sommet d'un parallélogramme",
+			"fichier": "idees-2de-geometrie-neufs/n1-quatrieme-sommet-parallelogramme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["2-494"]
+		},
+		{
+			"id": "67c491ca-1a70-4737-bf41-6edf4dc7c5d0",
+			"title": "Parallélogramme, trapèze ou ni l'un ni l'autre ?",
+			"fichier": "idees-2de-geometrie-neufs/n2-quadrilatere-nature-repere.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-494"]
+		},
+		{
+			"id": "f60d5079-b957-4876-a490-5a76545b6f2e",
+			"title": "Nature d'un triangle ou d'un parallélogramme",
+			"fichier": "idees-2de-geometrie-neufs/n3-nature-triangle-parallelogramme.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "norme",
+			"points": ["2-494"]
+		},
+		{
+			"id": "b04072b2-1462-4e5e-a686-636edddfd144",
+			"title": "Point d'intersection de deux droites lu sur un graphique",
+			"fichier": "idees-2de-geometrie-neufs/n4-intersection-droites-graphique.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "intersection de deux droites",
+			"points": ["2-319"]
+		},
+		{
+			"id": "1354f768-80d4-4436-a418-83bf1f65a345",
+			"title": "Tracer une droite par un point et sa pente",
+			"fichier": "idees-2de-geometrie-neufs/n5-tracer-droite-point-pente.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["2-313"]
+		},
+		{
+			"id": "db4220a5-deea-4030-871b-a93a080e6858",
+			"title": "Problème à deux inconnues",
+			"fichier": "idees-2de-geometrie-neufs/q2-probleme-deux-inconnues.json",
+			"branche": "Matrices",
+			"notion": "Systèmes linéaires",
+			"sousNotion": "résolution",
+			"points": []
+		},
+		{
+			"id": "17ebe187-f91c-4335-855b-dc0ebcb7cc9a",
+			"title": "Résoudre un système de deux équations",
+			"fichier": "idees-2de-geometrie-neufs/q2-resoudre-systeme.json",
+			"branche": "Matrices",
+			"notion": "Systèmes linéaires",
+			"sousNotion": "résolution",
+			"points": []
+		}
+	],
+	"niveaux": [
+		{
+			"id": "f5585668-2ec1-45d1-a279-d82f45903926",
+			"title": "Lire l'équation réduite d'une droite sur un graphique",
+			"fichier": "idees-2de-geometrie-publies/f5585668.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "2"]
+		}
+	],
+	"tags": []
+}

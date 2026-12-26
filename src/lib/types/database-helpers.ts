@@ -539,17 +539,6 @@ export type CurriculumPointAutomatisme = Tables<'curriculum_point_automatismes'>
 /** How a journal entry came to cover a point. */
 export type CoverageSource = 'auto' | 'manual';
 
-/** The kind of activity attached to a cahier de texte entry. */
-export type JournalActivityKind = 'exercise' | 'textbook' | 'course';
-
-/** Free-form textbook reference (manuel scolaire). `label` is required. */
-export interface TextbookRef {
-	label: string;
-	manuel?: string;
-	page?: string;
-	numero?: string;
-}
-
 /**
  * Level 3 — Point: the single grain for programme coverage, resource tagging
  * and student acquisition (refonte 2026-08-29 — absorbed family A capacities).
@@ -591,12 +580,6 @@ export type ProgrammePoint = Pick<
 
 /** Tags a system exercise with a curriculum point it covers. */
 export type ExerciseCurriculumPoint = Tables<'exercise_curriculum_points'>;
-
-/** An activity attached to a journal entry (system exercise / textbook / course point). */
-export type JournalEntryActivity = Omit<
-	Tables<'journal_entry_activities'>,
-	'kind' | 'textbook_ref'
-> & { kind: JournalActivityKind; textbook_ref: TextbookRef | null };
 
 /** Coverage signal: a curriculum point worked on in a journal entry. */
 export type JournalEntryPoint = Omit<Tables<'journal_entry_points'>, 'source'> & {
@@ -660,8 +643,8 @@ export function rpcNullable<T>(value: T | null | undefined): T {
 // SÉRIES DE CHAPITRE
 // =============================================================================
 
-/** Forme de lancement d'une série de chapitre (`chapter_series.form`). */
-export type ChapterSeriesForm = 'flash' | 'interactive';
+/** Forme de lancement d'une série de chapitre (`chapter_series.form`) : Flash-cards, Contrôle blanc ou Saisie. */
+export type ChapterSeriesForm = 'flash' | 'interactive' | 'typing';
 
 /** `public.chapter_series` (migration `20261002100000_series_de_chapitre.sql`). */
 export type ChapterSeriesRow = Database['public']['Tables']['chapter_series']['Row'];
@@ -707,3 +690,9 @@ export type ExerciseVersionContent = Pick<
 /** Une version telle que les lectures la rendent. */
 export type ExerciseVersionRead = Pick<ExerciseVersionRow, 'id' | 'number' | 'exercise_id'> &
 	ExerciseVersionContent;
+
+/** Une version vue par l'éditeur : numéro, note, dates (sans le contenu) */
+export type ExerciseVersionSummary = Pick<
+	ExerciseVersionRow,
+	'id' | 'number' | 'note' | 'created_at' | 'updated_at'
+>;

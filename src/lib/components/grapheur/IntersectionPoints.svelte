@@ -16,7 +16,7 @@
 
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
-	// L'instance de l'atelier qui nous contient, ou celle par défaut.
+	// L'instance de l'atelier qui nous contient (aucun repli : grapheur-context.ts).
 	const grapheurStore = useGrapheurStore();
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import { toAnalysisInputs } from '#lib/grapheur/analysis.ts';
@@ -129,7 +129,7 @@
 					onpointerenter={() => (hoveredIndex = i)}
 					onpointerleave={() => (hoveredIndex = null)}
 					role="img"
-					aria-label="Intersection: ({formatCoord(point.x)}, {formatCoord(point.y)})"
+					aria-label="Intersection : ({formatCoord(point.x)}, {formatCoord(point.y)})"
 				>
 					<!-- Invisible hit area for easier hover -->
 					<circle cx={svgPoint.x} cy={svgPoint.y} r={12} fill="transparent" class="hit-area" />

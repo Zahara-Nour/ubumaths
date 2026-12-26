@@ -10,7 +10,8 @@
 	  - séance (Entraînement, révision en cours) : l'écusson ; le Palotin entre
 	    une fois au plus, quand la séance le demande (5 réussites d'affilée,
 	    3 erreurs sur une notion : `seance-reactions.ts`), et la séance attend
-	    qu'il soit reparti ;
+	    qu'il soit reparti. Au téléphone, l'écusson est dans la ligne « Quitter »
+	    (`PalotinSeanceBadge`, E122) : en bas, il couvrait les boutons de la carte ;
 	  - ailleurs : rien.
 	Le Palotin est lu APRÈS l'affichage (`GET /api/student/buddy/presence`), et
 	relu à la page suivante quand l'élève vient de travailler (gain de pansées) :
@@ -25,6 +26,7 @@
 	import { onDestroy, onMount, untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { prefersReducedMotion } from 'svelte/motion';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
@@ -50,6 +52,7 @@
 		SEANCE_PASSAGE_DURATION,
 		type SeanceReaction
 	} from './seance-reactions';
+	import { SEANCE_BADGE_QUERY, seanceBadge } from './seance-badge.svelte.ts';
 	import BuddyWidget from './BuddyWidget.svelte';
 	import BuddyAvatar from './BuddyAvatar.svelte';
 	import BuddySpeechBubble from './BuddySpeechBubble.svelte';
@@ -91,6 +94,7 @@
 
 	// Variables
 	const clock = createPassageClock(browserStorage);
+	const touchScreen = new MediaQuery(SEANCE_BADGE_QUERY, false);
 	let presenceRequested = false;
 	/** L'élève a travaillé depuis la dernière lecture : relire à la page suivante */
 	let presenceStale = false;
@@ -127,6 +131,8 @@
 	// Maison : le widget est recréé en passant de l'accueil à la Chatterie (salutation, annonce)
 	const homeKey = $derived(page.url.pathname.startsWith(CHATTERIE_HREF) ? 'chatterie' : 'accueil');
 	const showQuiz = $derived(serverHasBuddy === false && !buddy && page.url.pathname === HOME_PATH);
+	/** Écusson dans la ligne « Quitter » de la séance, plutôt qu'en bas à droite (E122) */
+	const badgeInHeader = $derived(zone === 'seance' && touchScreen.current);
 	const moveDuration = $derived(prefersReducedMotion.current ? 0 : MOVE_DURATION);
 
 	// Functions
@@ -232,7 +238,7 @@
 		}
 
 		if (!announcementPromise) {
-			announcementPromise = fetchChatterieAnnouncement().then((result) => {
+			announcementPromise = fetchChatterieAnnouncement(buddy?.student_id).then((result) => {
 				announcement = result;
 				return result;
 			});
@@ -331,6 +337,22 @@
 		if (zone !== null && !presenceRequested) untrack(() => void requestPresence());
 	});
 
+	// Écusson de la ligne « Quitter » : publié pour l'en-tête de la séance, retiré ensuite
+	$effect(() => {
+		seanceBadge.current =
+			badgeInHeader && loaded && buddy
+				? {
+						palotin: buddy.palotin_type,
+						name: PALOTIN_NAMES[buddy.palotin_type],
+						open: statusOpen,
+						toggle: handleAvatarClick
+					}
+				: null;
+		return () => {
+			seanceBadge.current = null;
+		};
+	});
+
 	// File des passages : jamais hors des pages de passage, ni pendant l'état ouvert
 	$effect(() => {
 		if (zone !== 'passage' || current || statusOpen || queue.length === 0) return;
@@ -383,7 +405,17 @@
 			/>
 		{/key}
 	{:else if zone !== null}
-		<div class="fixed right-6 bottom-20 z-40" data-testid="palotin-presence">
+		<!-- Monté après la page par le layout racine. En séance, z-50 : par-dessus le calque
+		     plein écran (`.series-fullscreen`, z-50, V346) ; les fenêtres et menus, rendus à
+		     la fin du `body`, passent encore devant (V348). Ailleurs, z-40 : sous les fenêtres
+		     que les pages posent elles-mêmes (z-50, non portalisées). Masqué pendant que la
+		     calculatrice d'une question est ouverte (`data-sous-calculatrice`), qu'il couvrirait -->
+		<div
+			class="fixed right-6 bottom-20 {zone === 'seance' ? 'z-50' : 'z-40'}"
+			data-testid="palotin-presence"
+			data-hors-capture
+			data-sous-calculatrice
+		>
 			<BuddySpeechBubble
 				message={current?.message ?? ''}
 				visible={current !== null && !statusOpen}
@@ -413,7 +445,7 @@
 							expression={current?.expression ?? 'neutral'}
 						/>
 					</button>
-				{:else}
+				{:else if !badgeInHeader}
 					<button
 						type="button"
 						onclick={() => (statusOpen = true)}

@@ -1,0 +1,262 @@
+{
+	"id": "304f7238-a67b-43ba-b615-c8982f92a8f3",
+	"title": "Isoler une lettre dans une somme d'inverses",
+	"description": "Isoler une lettre dans une égalité de somme d'inverses : 1/f = 1/a + 1/b (lentille) → a, 1/x + 2/y = 3/u → x (pièges : inverser chaque terme séparément, oublier d'inverser)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Exprime la lettre demandée en fonction des autres, sans signe « − » en début de numérateur ni de dénominateur (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nPour une lentille, la distance focale $f$ et les distances $a$ et $b$ (objet et image) vérifient $\\dfrac{1}{f}=\\dfrac{1}{a}+\\dfrac{1}{b}$. Exprime ${{if:w==0|a|b}}$ en fonction de $f$ et ${{if:w==0|b|a}}$.\n\n${{if:w==0|a|b}}=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|\\frac{fb}{b-f}|\\frac{fa}{a-f}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|f-b|f-a}}",
+							"message": "L'inverse d'une différence n'est pas la différence des inverses : on réduit d'abord au même dénominateur, puis on inverse.",
+							"label": "Inverses retranchés terme à terme"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{b-f}{fb}|\\frac{a-f}{fa}}}",
+							"message": "Tu as isolé l'inverse sans l'inverser : ce que tu as écrit est la valeur de l'inverse de la lettre, pas de la lettre.",
+							"label": "Inverse non inversé"
+						},
+						{
+							"answer": "{{if:w==0|\\frac{fb}{f+b}|\\frac{fa}{f+a}}}",
+							"message": "Vérifie le signe : le terme qui passe de l'autre côté change de signe, et la différence des deux inverses garde son ordre.",
+							"label": "Signe de la différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole l'inverse cherché : $\\dfrac{1}{ {{if:w==0|a|b}} }=\\dfrac{1}{f}-\\dfrac{1}{ {{if:w==0|b|a}} }$.",
+					"On réduit au même dénominateur : $\\dfrac{1}{ {{if:w==0|a|b}} }={{if:w==0|\\dfrac{b-f}{fb}|\\dfrac{a-f}{fa}}}$.",
+					"On inverse les deux membres : ${{if:w==0|a|b}}=\\textcolor{{{color:primary.0}}}{{{if:w==0|\\dfrac{fb}{b-f}|\\dfrac{fa}{a-f}}}}$."
+				]
+			},
+			"hint": "Isole d'abord $\\dfrac{1}{ {{if:w==0|a|b}} }$ (c'est lui qui est dans l'égalité), réduis le second membre en un seul quotient, puis passe à l'inverse."
+		},
+		{
+			"statement": "Exprime la lettre demandée en fonction des autres, sans signe « − » en début de numérateur ni de dénominateur (toutes les lettres sont non nulles et aucun dénominateur ne s'annule).\n\nOn donne $\\dfrac{1}{x}+\\dfrac{ {{p}} }{y}=\\dfrac{ {{q}} }{u}$. Exprime $x$ en fonction de $y$ et $u$.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["p!=q"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{uy}{{{q}}y-{{p}}u}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{u}{{{q}}}-\\frac{{{p}}}{y}",
+							"message": "Tu as inversé un seul terme : il faut d'abord écrire l'inverse de la lettre comme un seul quotient, puis l'inverser en entier.",
+							"label": "Un seul terme inversé"
+						},
+						{
+							"answer": "\\frac{u}{{{q}}}-\\frac{y}{{{p}}}",
+							"message": "Tu as inversé chaque terme séparément : l'inverse d'une somme ou d'une différence n'est pas la somme ou la différence des inverses.",
+							"label": "Chaque terme inversé séparément"
+						},
+						{
+							"answer": "\\frac{u}{{{q}}}+\\frac{y}{{{p}}}",
+							"message": "Tu as inversé chaque terme séparément : l'inverse d'une somme ou d'une différence n'est pas la somme ou la différence des inverses.",
+							"label": "Chaque terme inversé séparément, signe changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $\\dfrac{1}{x}$ : $\\dfrac{1}{x}=\\dfrac{ {{q}} }{u}-\\dfrac{ {{p}} }{y}$.",
+					"Même dénominateur : $\\dfrac{1}{x}=\\dfrac{ {{q}}y-{{p}}u }{uy}$.",
+					"On inverse : $x=\\textcolor{{{color:primary.0}}}{\\dfrac{uy}{ {{q}}y-{{p}}u }}$."
+				]
+			},
+			"hint": "Commence par isoler $\\dfrac{1}{x}$, mets le second membre sur un seul quotient, puis passe à l'inverse des deux membres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : a = fb/(b − f)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{fb}{b-f}"]
+		},
+		{
+			"description": "v1 : écriture équivalente",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{bf}{b-f}"]
+		},
+		{
+			"description": "v1 : inverse d'un quotient",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{\\frac{1}{f}-\\frac{1}{b}}"]
+		},
+		{
+			"description": "v1 : inverses retranchés",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse d'une différence n'est pas la différence des inverses : on réduit d'abord au même dénominateur, puis on inverse."
+			},
+			"answers": ["f-b"]
+		},
+		{
+			"description": "v1 : inverse non inversé",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as isolé l'inverse sans l'inverser : ce que tu as écrit est la valeur de l'inverse de la lettre, pas de la lettre."
+			},
+			"answers": ["\\frac{b-f}{fb}"]
+		},
+		{
+			"description": "v1 : signe",
+			"variationIndex": 0,
+			"variables": {
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le terme qui passe de l'autre côté change de signe, et la différence des deux inverses garde son ordre."
+			},
+			"answers": ["\\frac{fb}{f+b}"]
+		},
+		{
+			"description": "v1 : b = fa/(a − f)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{fa}{a-f}"]
+		},
+		{
+			"description": "v2 : x = uy/(3y − 2u)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{uy}{3y-2u}"]
+		},
+		{
+			"description": "v2 : écriture équivalente",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{yu}{3y-2u}"]
+		},
+		{
+			"description": "v2 : un seul terme inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé un seul terme : il faut d'abord écrire l'inverse de la lettre comme un seul quotient, puis l'inverser en entier."
+			},
+			"answers": ["\\frac{u}{3}-\\frac{2}{y}"]
+		},
+		{
+			"description": "v2 : chaque terme inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé chaque terme séparément : l'inverse d'une somme ou d'une différence n'est pas la somme ou la différence des inverses."
+			},
+			"answers": ["\\frac{u}{3}-\\frac{y}{2}"]
+		},
+		{
+			"description": "v2 : chaque terme inversé, signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé chaque terme séparément : l'inverse d'une somme ou d'une différence n'est pas la somme ou la différence des inverses."
+			},
+			"answers": ["\\frac{u}{3}+\\frac{y}{2}"]
+		},
+		{
+			"description": "v2 : x = uy/(5y − 3u)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{uy}{5y-3u}"]
+		}
+	],
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > isoler une variable",
+		"point": null
+	}
+}

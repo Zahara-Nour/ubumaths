@@ -1,0 +1,34 @@
+{
+	"id": "dabfc4a5-3ce0-4bba-b21d-00e84f130062",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "6-191"
+	},
+	"title": "Cours : trois procédures pour la proportionnalité",
+	"description": "Carte de cours : linéarité multiplicative, linéarité additive, retour à l'unité ; choisir d'après les nombres, garder les unités",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tous les cahiers ont le même prix. Quelles procédures permettent de calculer le prix de plusieurs cahiers ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Multiplier** : $12$ cahiers, c'est $3$ fois plus que $4$ cahiers, donc $3$ fois plus cher.",
+					"**Additionner** : le prix de $7$ cahiers = le prix de $3$ cahiers + le prix de $4$ cahiers.",
+					"**Passer par la valeur pour 1** (retour à l'unité) : on calcule d'abord le prix d'un cahier, puis on le multiplie.",
+					"On choisit **d'après les nombres** de l'énoncé ; on garde les **unités** dans les calculs."
+				]
+			},
+			"hint": "Pense à « fois plus », à une somme et au prix d'un seul cahier."
+		}
+	],
+	"testSpecs": []
+}

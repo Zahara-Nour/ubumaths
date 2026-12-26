@@ -1,0 +1,74 @@
+{
+	"id": "521bb830-e068-4ec8-8116-54344551a8c5",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "6-190"
+	},
+	"title": "Méthode : montrer qu'une situation n'est pas de proportionnalité",
+	"description": "Choix de la démarche : un seul contre-exemple suffit (pièges : deux cas, tous les cas, « les deux n'augmentent pas »)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer que deux grandeurs **ne sont pas** proportionnelles, que suffit-il de faire ?\n\n```choix\n- Trouver un seul cas où l'une est multipliée par un nombre et l'autre ne l'est pas\n- Montrer que ça marche pour deux cas\n- Essayer tous les cas possibles\n- Montrer que les deux grandeurs n'augmentent pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Proportionnelles veut dire : **toujours** multipliées par le même nombre. Un seul cas où ce n'est pas vrai suffit à dire « $\\textcolor{{{color:primary.0}}}{\\text{non}}$ » : c'est un **contre-exemple**.",
+					"Deux cas qui marchent ne prouvent rien ; essayer tous les cas est impossible ; et deux grandeurs qui augmentent ensemble peuvent ne pas être proportionnelles."
+				]
+			},
+			"hint": "Combien faut-il de cas qui ne marchent pas pour dire « non » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "un contre-exemple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux cas",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les cas",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas d'augmentation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

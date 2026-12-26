@@ -13,7 +13,6 @@
  * @module ubumark/utils/scatter-lines
  */
 
-import type { ContentLocale } from '#lib/types/locale.ts';
 import {
 	isInterpolation,
 	predictX,
@@ -22,6 +21,7 @@ import {
 	toSafeNumber,
 	type BivariateFit
 } from '../../statistics/bivariate';
+import { withDecimalMark, writingLocale, type StatWriting } from '../../statistics/format';
 import { roundFraction } from '../../statistics/rounding';
 import { Fraction } from '../../statistics/fraction';
 import {
@@ -42,25 +42,48 @@ export interface ScatterPrediction {
 	value: string;
 }
 
-/** Les lignes des prévisions, et les points prévus (à dessiner) */
+/**
+ * Une prévision, rangée (V188, pour la calculatrice) : la valeur prévue — exacte
+ * en affine, décimale avec un changement de variable, `null` quand il n'y en a
+ * pas (pente nulle, hors domaine, trop grande) —, interpolation ou extrapolation
+ * (`null` sans valeur), et sa ligne telle qu'écrite dans `lines`.
+ */
+export interface PredictionOutcome {
+	prediction: ScatterPrediction;
+	value: Fraction | number | null;
+	interpolation: boolean | null;
+	line: string;
+}
+
+/** Les lignes des prévisions, les points prévus (à dessiner), et chaque prévision rangée */
 export interface PredictionLines {
 	lines: string[];
 	points: { x: number; y: number }[];
+	outcomes: PredictionOutcome[];
 }
 
 // ============================================================================
 // CONSTANTES
 // ============================================================================
 
-/** Séparateur de milliers : espace insécable en français (comme `groupedCount`), virgule en anglais */
-const SCATTER_THOUSANDS: Record<ContentLocale, string> = { fr: '\u00a0', en: ',' };
+/**
+ * Séparateur de milliers : espace insécable en français (comme `groupedCount`), virgule en anglais.
+ * Le registre (`internal`) garde l'espace : la porte ne saurait pas la remettre.
+ */
+const SCATTER_THOUSANDS: Record<StatWriting, string> = {
+	fr: '\u00a0',
+	en: ',',
+	internal: '\u00a0'
+};
 
 /** Facteur de a dans la relation retrouvée, quand t change x : y = a·ln(x) + b */
 const X_TERM: Record<VariableChange['fn'], string> = {
 	ln: 'ln(x)',
+	log: 'log(x)',
 	square: 'x²',
 	sqrt: '√x',
-	inverse: '/x'
+	inverse: '/x',
+	invsqrt: '/√x'
 };
 
 // ============================================================================
@@ -68,10 +91,10 @@ const X_TERM: Record<VariableChange['fn'], string> = {
 // ============================================================================
 
 /** Un nombre tel qu'écrit par l'auteur : vrai signe moins, séparateur selon la langue. */
-export function asWritten(text: string, locale: ContentLocale): string {
+export function asWritten(text: string, locale: StatWriting): string {
 	const minus = text.replace(/^-/, '−');
 	if (minus.includes('/')) return minus;
-	return locale === 'en' ? minus.replace(',', '.') : minus.replace('.', ',');
+	return locale === 'fr' ? minus.replace('.', ',') : minus.replace(',', '.');
 }
 
 /**
@@ -79,7 +102,7 @@ export function asWritten(text: string, locale: ContentLocale): string {
  * partir de 10 000 seulement : une année ou « 1500 » (4 chiffres) ne se
  * groupe jamais, règle typographique française usuelle (fiche compilée).
  */
-export function groupThousands(text: string, locale: ContentLocale): string {
+export function groupThousands(text: string, locale: StatWriting): string {
 	const match = /^([−-]?)(\d+)(.*)$/.exec(text);
 	if (match === null || match[2].length < 5) return text;
 	const grouped = match[2].replace(/\B(?=(\d{3})+(?!\d))/g, SCATTER_THOUSANDS[locale]);
@@ -90,11 +113,11 @@ export function groupThousands(text: string, locale: ContentLocale): string {
 export function scatterNumber(
 	value: Fraction,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { text: string; exact: boolean } {
 	const { digits, exact } = roundFraction(value, places);
 	const shown = exact && digits.includes('.') ? digits.replace(/\.?0+$/, '') : digits;
-	const decimal = locale === 'en' ? shown : shown.replace('.', ',');
+	const decimal = withDecimalMark(shown, locale);
 	return { text: groupThousands(decimal.replace('-', '−'), locale), exact };
 }
 
@@ -121,7 +144,7 @@ export function shortestDecimal(value: number): Fraction {
 export function scatterDecimal(
 	value: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { text: string; exact: boolean } {
 	return scatterNumber(shortestDecimal(value), places, locale);
 }
@@ -136,12 +159,12 @@ export function related(rounded: { text: string; exact: boolean }): string {
 // ============================================================================
 
 /**
- * `3,686x + 7,933`, `−x + 3`, `2x`, `5`, `0,5 ln(x) − 1`, `2/x + 1` : coefficients
+ * `3,686x + 7,933`, `−x + 3`, `2x`, `5`, `0,5 ln(x) − 1`, `2 log(x)`, `2/x + 1`, `4/√x` : coefficients
  * déjà arrondis et écrits, `term` le facteur de a
  */
 export function affineExpression(a: string, b: string, term: string): string {
 	const isZero = (text: string) => /^−?[0,.]+$/.test(text);
-	const joiner = term.startsWith('ln') ? ' ' : '';
+	const joiner = /^(ln|log)\(/.test(term) ? ' ' : '';
 	const slope = isZero(a)
 		? ''
 		: term.startsWith('/')
@@ -157,7 +180,7 @@ export function affineExpression(a: string, b: string, term: string): string {
 }
 
 /** `y = 3,686x + 7,933`, `y = −x + 3`, `y = 2x`, `y = 5` : coefficients arrondis */
-export function scatterEquation(fit: BivariateFit, places: number, locale: ContentLocale): string {
+export function scatterEquation(fit: BivariateFit, places: number, locale: StatWriting): string {
 	const a = scatterNumber(fit.slope, places, locale).text;
 	const b = scatterNumber(fit.intercept, places, locale).text;
 	return `y = ${affineExpression(a, b, 'x')}`;
@@ -168,9 +191,11 @@ export function changeText(change: VariableChange): string {
 	const v = change.on;
 	const written: Record<VariableChange['fn'], string> = {
 		ln: `ln(${v})`,
+		log: `log(${v})`,
 		square: `${v}²`,
 		sqrt: `√${v}`,
-		inverse: `1/${v}`
+		inverse: `1/${v}`,
+		invsqrt: `1/√${v}`
 	};
 	return `${change.variable} = ${written[change.fn]}`;
 }
@@ -185,7 +210,7 @@ export function changedEquations(
 	fit: DecimalFit,
 	sign: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): { lineEquation: string; relationText: string } {
 	const round = (value: number) => scatterDecimal(value, places, locale);
 	const a = round(fit.slope).text;
@@ -204,10 +229,20 @@ export function changedEquations(
 			exponent === '0'
 				? `y = e^(${b}) ${factor}`
 				: `y = e^(${b}) × e^(${exponent}) ${factor} × e^(${exponent})`;
+	} else if (change.fn === 'log') {
+		// Même forme que ln, base 10 (Q1 de l'outil 42 : la forme du BO seule)
+		const exponent = affineExpression(a, '0', 'x');
+		const factor = related(round(10 ** fit.intercept));
+		relationText =
+			exponent === '0'
+				? `y = 10^(${b}) ${factor}`
+				: `y = 10^(${b}) × 10^(${exponent}) ${factor} × 10^(${exponent})`;
 	} else if (change.fn === 'square') {
 		relationText = `y = ${sign < 0 ? '−' : ''}√(${linear})`;
 	} else if (change.fn === 'sqrt') {
 		relationText = `y = (${linear})²`;
+	} else if (change.fn === 'invsqrt') {
+		relationText = `y = 1/(${linear})²`;
 	} else {
 		relationText = `y = 1/(${linear})`;
 	}
@@ -222,14 +257,14 @@ export function changedEquations(
 export function exactCorrelationText(
 	correlation: NonNullable<BivariateFit['correlation']>,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): string {
 	if (correlation.exact !== null) return related(scatterNumber(correlation.exact, places, locale));
 	const scale = 10 ** places;
 	const value =
 		(Math.sign(correlation.value) * Math.round(Math.abs(correlation.value) * scale)) / scale;
 	const fixed = value.toFixed(places);
-	const shown = locale === 'en' ? fixed : fixed.replace('.', ',');
+	const shown = withDecimalMark(fixed, locale);
 	return `≈ ${shown.replace('-', '−')}`;
 }
 
@@ -237,7 +272,7 @@ export function exactCorrelationText(
 export function decimalCorrelationText(
 	correlation: number,
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): string {
 	return related(scatterDecimal(correlation, places, locale));
 }
@@ -247,7 +282,7 @@ export function decimalCorrelationText(
 // ============================================================================
 
 /** `x = 4,5`, la valeur telle qu'écrite (le parseur l'a vérifiée) */
-function givenText({ axis, value }: ScatterPrediction, locale: ContentLocale): string {
+function givenText({ axis, value }: ScatterPrediction, locale: StatWriting): string {
 	return `${axis} = ${groupThousands(asWritten(value.replaceAll('−', '-'), locale), locale)}`;
 }
 
@@ -256,30 +291,43 @@ export function exactPredictionLines(
 	fit: BivariateFit,
 	predictions: readonly ScatterPrediction[],
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): PredictionLines {
-	const text = STAT_TEXT[locale].scatter;
+	const text = STAT_TEXT[writingLocale(locale)].scatter;
 	const relation = (value: Fraction) => related(scatterNumber(value, places, locale));
 	const lines: string[] = [];
 	const points: PredictionLines['points'] = [];
+	const outcomes: PredictionOutcome[] = [];
+	const add = (
+		prediction: ScatterPrediction,
+		line: string,
+		value: Fraction | null,
+		interpolation: boolean | null
+	) => {
+		lines.push(line);
+		outcomes.push({ prediction, value, interpolation, line });
+	};
 	for (const prediction of predictions) {
 		const given = givenText(prediction, locale);
 		const known = readExactValue(prediction.value)!;
 		if (prediction.axis === 'x') {
 			const y = predictY(fit, known);
-			lines.push(text.prediction(given, `y ${relation(y)}`, isInterpolation(fit, known)));
+			const inside = isInterpolation(fit, known);
+			add(prediction, text.prediction(given, `y ${relation(y)}`, inside), y, inside);
 			points.push({ x: toSafeNumber(known), y: toSafeNumber(y) });
 			continue;
 		}
 		const x = predictX(fit, known);
 		if (x === null) {
-			lines.push(known.equals(fit.intercept) ? text.everyX(given) : text.noSolution(given));
+			const line = known.equals(fit.intercept) ? text.everyX(given) : text.noSolution(given);
+			add(prediction, line, null, null);
 			continue;
 		}
-		lines.push(text.prediction(given, `x ${relation(x)}`, isInterpolation(fit, x)));
+		const inside = isInterpolation(fit, x);
+		add(prediction, text.prediction(given, `x ${relation(x)}`, inside), x, inside);
 		points.push({ x: toSafeNumber(x), y: toSafeNumber(known) });
 	}
-	return { lines, points };
+	return { lines, points, outcomes };
 }
 
 /**
@@ -292,44 +340,56 @@ export function changedPredictionLines(
 	sign: number,
 	predictions: readonly ScatterPrediction[],
 	places: number,
-	locale: ContentLocale
+	locale: StatWriting
 ): PredictionLines {
-	const text = STAT_TEXT[locale].scatter;
+	const text = STAT_TEXT[writingLocale(locale)].scatter;
 	const relation = (value: number) => related(scatterDecimal(value, places, locale));
 	const interpolation = (x: number) => x >= fit.minX && x <= fit.maxX;
 	const lines: string[] = [];
 	const points: PredictionLines['points'] = [];
+	const outcomes: PredictionOutcome[] = [];
+	const add = (
+		prediction: ScatterPrediction,
+		line: string,
+		value: number | null,
+		inside: boolean | null
+	) => {
+		lines.push(line);
+		outcomes.push({ prediction, value, interpolation: inside, line });
+	};
 	for (const prediction of predictions) {
 		const given = givenText(prediction, locale);
 		const known = toSafeNumber(readExactValue(prediction.value)!);
 		if (prediction.axis === 'x') {
 			const y = relationY(change, fit, known, sign);
 			if (y === null || y === 'overflow') {
-				lines.push(y === null ? text.notDefined(given) : text.tooLarge(given));
+				add(prediction, y === null ? text.notDefined(given) : text.tooLarge(given), null, null);
 				continue;
 			}
-			lines.push(text.prediction(given, `y ${relation(y)}`, interpolation(known)));
+			const inside = interpolation(known);
+			add(prediction, text.prediction(given, `y ${relation(y)}`, inside), y, inside);
 			points.push({ x: known, y });
 			continue;
 		}
 		const x = relationX(change, fit, known, sign);
 		if (x === 'all') {
-			lines.push(text.everyX(given));
+			add(prediction, text.everyX(given), null, null);
 			continue;
 		}
 		if (x === null || x === 'flat' || x === 'overflow') {
 			// Le domaine passe avant la pente : « (pente nulle) » seulement si c'est la raison
-			lines.push(
+			const line =
 				x === 'flat'
 					? text.noSolution(given)
 					: x === 'overflow'
 						? text.tooLarge(given)
-						: text.noSolutionPlain(given)
-			);
+						: text.noSolutionPlain(given);
+			add(prediction, line, null, null);
 			continue;
 		}
-		lines.push(text.prediction(given, `x ${relation(x)}`, interpolation(x)));
+		const inside = interpolation(x);
+		add(prediction, text.prediction(given, `x ${relation(x)}`, inside), x, inside);
 		points.push({ x, y: known });
 	}
-	return { lines, points };
+	return { lines, points, outcomes };
 }

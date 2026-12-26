@@ -1,0 +1,31 @@
+{
+	"title": "La fonction 1 + ln(x)/x et la droite d'équation y = x",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"convexite",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-404",
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-420",
+		"TSPE-417",
+		"1SPE-272",
+		"TSPE-468",
+		"TSPE-490"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : énoncé recoupé entre les trois versions de la source (tex, typ, image).",
+		"« ci-contre » remplacé par « ci-dessous » (figure).",
+		"Figure refaite en bloc figure : le nom de l'aire est placé à droite du domaine hachuré, et non dessus."
+	]
+}

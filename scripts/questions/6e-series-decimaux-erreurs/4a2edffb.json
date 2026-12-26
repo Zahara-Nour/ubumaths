@@ -1,0 +1,464 @@
+{
+	"id": "4a2edffb-8237-4dee-8308-2f45261a33bd",
+	"title": "Repérer un point par un nombre décimal",
+	"description": "Lire le nombre décimal qui repère un point d'une demi-droite graduée en dixièmes (2,8), d'un morceau agrandi gradué en centièmes (2,37) ou en millièmes (2,812 ; 33,916)",
+	"grades": ["CM2"],
+	"level": 5,
+	"delay": 45,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*q+k)/100;d}}",
+							"message": "Ici, chaque petit intervalle vaut un dixième, pas un centième.",
+							"label": "Intervalle lu 0,01"
+						},
+						{
+							"answer": "{{eval:q+k}}",
+							"message": "Chaque petit intervalle ne vaut pas une unité : l'unité est partagée en plusieurs parts.",
+							"label": "Intervalle lu 1"
+						},
+						{
+							"answer": "{{eval:(10*q+k+1)/10;d}}",
+							"message": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+							"label": "Graduations comptées au lieu des intervalles"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: {{q}}\nend: {{eval:q+1}}\nstep: 0.1\nmajor: 10\npoints: A={{x}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..30"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "x",
+					"expression": "eval:q+k/10;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Ce que vaut un petit intervalle.** De ${{q}}$ à ${{eval:q+1}}$, l'unité est partagée en $10$ : chaque petit intervalle vaut $0.1$.",
+					"$A$ est ${{k}}$ petit{{if:k>1|s|}} intervalle{{if:k>1|s|}} après ${{q}}$ : ${{q}} + {{k}} \\times 0.1 = \\textcolor{green}{{{x}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*a+b+k)/10;d}}",
+							"message": "Ici, chaque petit intervalle vaut un centième : le dixième est partagé en 10.",
+							"label": "Intervalle lu 0,1"
+						},
+						{
+							"answer": "{{eval:(1000*a+100*b+k)/1000;d}}",
+							"message": "Ici, chaque petit intervalle vaut un centième, pas un millième.",
+							"label": "Intervalle lu 0,001"
+						},
+						{
+							"answer": "{{eval:(100*a+10*b+k+1)/100;d}}",
+							"message": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+							"label": "Graduations comptées au lieu des intervalles"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: {{lo}}\nend: {{hi}}\nstep: 0.01\nmajor: 10\nlabels: {{lo}}, {{hi}}\npoints: A={{x}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..99"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:a+b/10;d"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:a+(b+1)/10;d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:a+b/10+k/100;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Ce que vaut un petit intervalle.** De ${{lo}}$ à ${{hi}}$, il y a un dixième, partagé en $10$ : chaque petit intervalle vaut $0.01$.",
+					"$A$ est ${{k}}$ petit{{if:k>1|s|}} intervalle{{if:k>1|s|}} après ${{lo}}$ : ${{lo}} + {{k}} \\times 0.01 = \\textcolor{green}{{{x}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100*a+c+k)/100;d}}",
+							"message": "Ici, chaque petit intervalle vaut un millième : le centième est partagé en 10.",
+							"label": "Intervalle lu 0,01"
+						},
+						{
+							"answer": "{{eval:(1000*a+10*c+k+1)/1000;d}}",
+							"message": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+							"label": "Graduations comptées au lieu des intervalles"
+						}
+					]
+				}
+			],
+			"statement": "Quel nombre repère le point $A$ ?\n\n```line\nstart: {{lo}}\nend: {{hi}}\nstep: 0.001\nmajor: 10\nlabels: {{lo}}, {{hi}}\npoints: A={{x}}\n```\n\n$$A : ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..99"
+				},
+				{
+					"name": "c",
+					"expression": "0..99"
+				},
+				{
+					"name": "lo",
+					"expression": "eval:a+c/100;d"
+				},
+				{
+					"name": "hi",
+					"expression": "eval:a+(c+1)/100;d"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "x",
+					"expression": "eval:a+c/100+k/1000;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Ce que vaut un petit intervalle.** De ${{lo}}$ à ${{hi}}$, il y a un centième, partagé en $10$ : chaque petit intervalle vaut $0.001$.",
+					"$A$ est ${{k}}$ petit{{if:k>1|s|}} intervalle{{if:k>1|s|}} après ${{lo}}$ : ${{lo}} + {{k}} \\times 0.001 = \\textcolor{green}{{{x}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2,8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"q": "2",
+				"x": "2.8"
+			},
+			"description": "A repère 2,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"q": "2",
+				"x": "2.8"
+			},
+			"description": "Erreur : 0,8 (unités oubliées)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,08"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"q": "2",
+				"x": "2.8"
+			},
+			"description": "Erreur : 2,08",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2,37"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "7",
+				"x": "2.37",
+				"hi": "2.4",
+				"lo": "2.3"
+			},
+			"description": "A repère 2,37",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "7",
+				"x": "2.37",
+				"hi": "2.4",
+				"lo": "2.3"
+			},
+			"description": "Erreur : 2,7 (départ oublié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "7",
+				"x": "2.37",
+				"hi": "2.4",
+				"lo": "2.3"
+			},
+			"description": "Erreur : 2,4 (dixième suivant)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,812"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"c": "81",
+				"k": "2",
+				"x": "2.812",
+				"hi": "2.82",
+				"lo": "2.81"
+			},
+			"description": "A repère 2,812",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2,83"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "81",
+				"k": "2",
+				"x": "2.812",
+				"hi": "2.82",
+				"lo": "2.81"
+			},
+			"description": "Erreur : 2,83 (millièmes comptés comme des centièmes)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2,82"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "81",
+				"k": "2",
+				"x": "2.812",
+				"hi": "2.82",
+				"lo": "2.81"
+			},
+			"description": "Erreur : 2,82 (graduation étiquetée suivante)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2,818"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "81",
+				"k": "2",
+				"x": "2.812",
+				"hi": "2.82",
+				"lo": "2.81"
+			},
+			"description": "Erreur : 2,818 (compté depuis la fin)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["33,916"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "33",
+				"c": "91",
+				"k": "6",
+				"x": "33.916",
+				"hi": "33.92",
+				"lo": "33.91"
+			},
+			"description": "A repère 33,916",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["33,96"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "33",
+				"c": "91",
+				"k": "6",
+				"x": "33.916",
+				"hi": "33.92",
+				"lo": "33.91"
+			},
+			"description": "Erreur : 33,96 (millièmes comptés comme des centièmes)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Ici, chaque petit intervalle vaut un dixième, pas un centième.",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3"
+			},
+			"answers": ["2,03"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, chaque petit intervalle vaut un dixième, pas un centième."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque petit intervalle ne vaut pas une unité : l'unité est partagée en plusieurs parts.",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque petit intervalle ne vaut pas une unité : l'unité est partagée en plusieurs parts."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3"
+			},
+			"answers": ["2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ici, chaque petit intervalle vaut un centième : le dixième est partagé en 10.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "7"
+			},
+			"answers": ["4,1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, chaque petit intervalle vaut un centième : le dixième est partagé en 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ici, chaque petit intervalle vaut un centième, pas un millième.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "7"
+			},
+			"answers": ["3,407"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, chaque petit intervalle vaut un centième, pas un millième."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "7"
+			},
+			"answers": ["3,48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ici, chaque petit intervalle vaut un millième : le centième est partagé en 10.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "45",
+				"k": "6"
+			},
+			"answers": ["3,51"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, chaque petit intervalle vaut un millième : le centième est partagé en 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "45",
+				"k": "6"
+			},
+			"answers": ["3,457"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les graduations, celle de départ comprise : compte plutôt les bonds d'une graduation à la suivante."
+			}
+		}
+	]
+}

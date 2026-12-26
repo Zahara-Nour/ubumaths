@@ -1,0 +1,107 @@
+{
+	"id": "595b954a-8134-44b2-922c-9d2077acb694",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Méthode : vérifier le résultat d'une division euclidienne",
+	"description": "Choix : vérifier l'égalité et la condition reste < diviseur (nombres tirés ; pièges : produit seul, quotient + reste, reste comparé au quotient)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On trouve ${{N}}=({{d}}\\times{{q}})+{{r}}$. Comment vérifier que c'est bien la division euclidienne de ${{N}}$ par ${{d}}$ ?\n\n```choix\n- Calculer $({{d}}\\times{{q}})+{{r}}$, et vérifier que le reste ${{r}}$ est plus petit que ${{d}}$\n- Calculer ${{d}}\\times{{q}}$ seulement\n- Vérifier que ${{q}}+{{r}}={{eval:q+r}}$\n- Vérifier que le reste ${{r}}$ est plus petit que le quotient ${{q}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut **deux** vérifications : l'égalité est juste, et le reste est plus petit que le diviseur.",
+					"$({{d}}\\times{{q}})+{{r}}={{eval:d*q}}+{{r}}={{N}}$ et ${{r}}<{{d}}$ : c'est $\\textcolor{{{color:primary.0}}}{\\text{bien la division euclidienne}}$."
+				]
+			},
+			"hint": "Que dit l'égalité de la division euclidienne ? Que sait-on du reste ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "égalité et reste < diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit seul",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q + r",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste < quotient",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -1,0 +1,87 @@
+{
+	"id": "ebdc9d34-2444-4fe2-847e-7552611e4cfe",
+	"title": "Convertir des durées",
+	"description": "minutes en HMS (2)",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				},
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Convertis en heures et minutes.\n\n${{eval:a*60+b}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..59"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a*60+b}}~\\unit{min} = {{eval:a*60}}~\\unit{min} + {{b}}~\\unit{min} = {{a}} \\times 60~\\unit{min} + {{b}}~\\unit{min} = {{a}}~\\unit{h}~{{b}}~\\unit{min}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2", "56"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "176 min = 2 h 56 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["56", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "cases inversées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "116"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "1 h 116 min : pas converti jusqu'au bout",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"description": "65 min = 1 h 5 min",
+			"variationIndex": 0
+		}
+	]
+}

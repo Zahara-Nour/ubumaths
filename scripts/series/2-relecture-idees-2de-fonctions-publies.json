@@ -1,0 +1,98 @@
+{
+	"id": "a11318d3-df87-4e1a-b619-6757886324e4",
+	"title": "Relecture — idées Fonctions de Seconde, 15 modèle(s) publié(s) de 2de complété(s)",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 2de auxquels le chantier idees-2de-fonctions a ajouté des variations (à la fin du modèle).",
+	"items": [
+		{
+			"modele": "Résoudre graphiquement une inéquation x² < k",
+			"templateId": "08c059b8-2efc-483e-9a7d-cdb9d146c9f9",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "La fonction inverse",
+			"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Déterminer graphiquement des antécédents",
+			"templateId": "17809937-5109-4af9-87a6-988f33bb33fc",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Lire l'ensemble de définition sur une courbe",
+			"templateId": "345beb60-d98f-4392-8470-cfe1414a6e03",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Antécédents par la fonction carré",
+			"templateId": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Extremums lus sur une courbe",
+			"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre graphiquement une équation f(x) = g(x)",
+			"templateId": "406fd9a8-ad71-4c24-ab35-5029ddc1b18b",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Comparer des images par le sens de variation",
+			"templateId": "4f887f53-263e-4ef3-b497-b3b50d83ec59",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Déterminer le sens de variation d'une fonction affine",
+			"templateId": "7c0ee046-124a-4f90-a84a-9a41042804f7",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation f(x) < g(x)",
+			"templateId": "7efd2e76-f27c-4b9c-b8f0-71dfa86265e2",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Déterminer une fonction affine par deux images",
+			"templateId": "8725107f-da05-4044-a574-0fa76af92500",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Ensemble de définition d'un quotient",
+			"templateId": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Un point est-il sur la courbe ? (par le calcul)",
+			"templateId": "bcfbf5f8-367e-4927-8041-489acaeb9831",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Coordonnées d'un point de la courbe",
+			"templateId": "ddc60d24-ddce-473b-8e23-58af62ec8b78",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Maximum et minimum sur un intervalle",
+			"templateId": "e372112e-c0f1-4b8d-9fad-cf84372bd1dc",
+			"quantity": 1,
+			"delay": 60
+		}
+	]
+}

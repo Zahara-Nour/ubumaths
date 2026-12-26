@@ -10,6 +10,7 @@
 
 import type { JSONContent } from '@tiptap/core';
 import { parseMarkdown } from '#lib/ubumark/parser/markdown-parser.ts';
+import { editorColorValue } from './text-color';
 import { parseCustomSafe, toLatex } from '#lib/mathAST/index.ts';
 import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 import type {
@@ -103,6 +104,10 @@ function classifyTemplate(
 export interface MarkdownImportOptions {
 	/** Generic function configuration for math parsing (e.g., for C', P' notation) */
 	genericFunctions?: GenericFunctionConfig;
+	/** Encadrés d'activité du cahier (`> [!cours]`…) : lus seulement dans le cahier. */
+	activityCallouts?: boolean;
+	/** Pastilles de points `[[point:…]]` : lues seulement dans le cahier (sinon texte). */
+	curriculumPoints?: boolean;
 }
 
 /**
@@ -145,7 +150,10 @@ export function markdownToTipTap(markdown: string, options?: MarkdownImportOptio
 
 	try {
 		// Parse markdown to AST using existing parser
-		const ast = parseMarkdown(markdown);
+		const ast = parseMarkdown(markdown, {
+			activityCallouts: options?.activityCallouts,
+			curriculumPoints: options?.curriculumPoints
+		});
 
 		// Convert AST to TipTap JSON
 		return convertDocument(ast);
@@ -247,6 +255,10 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: block.kind, code: block.source });
 		case 'qr':
 			return convertCodeBlock({ type: 'code-block', language: 'qr', code: block.source });
+		case 'engrenages':
+			return convertCodeBlock({ type: 'code-block', language: 'engrenages', code: block.source });
+		case 'tri':
+			return convertCodeBlock({ type: 'code-block', language: 'tri', code: block.source });
 		case 'scratch':
 			return convertCodeBlock({ type: 'code-block', language: 'scratch', code: block.source });
 		case 'horloge':
@@ -259,6 +271,24 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: 'robot', code: block.source });
 		case 'labyrinthe':
 			return convertCodeBlock({ type: 'code-block', language: 'labyrinthe', code: block.source });
+		case 'rayer':
+			return convertCodeBlock({ type: 'code-block', language: 'rayer', code: block.source });
+		case 'traverser':
+			return convertCodeBlock({ type: 'code-block', language: 'traverser', code: block.source });
+		case 'yohaku':
+			return convertCodeBlock({ type: 'code-block', language: 'yohaku', code: block.source });
+		case 'tableur':
+			return convertCodeBlock({ type: 'code-block', language: 'tableur', code: block.source });
+		case 'echiquier':
+			return convertCodeBlock({ type: 'code-block', language: 'echiquier', code: block.source });
+		case 'motif':
+			return convertCodeBlock({ type: 'code-block', language: 'motif', code: block.source });
+		case 'python-a-ecrire':
+			return convertCodeBlock({
+				type: 'code-block',
+				language: 'python-a-ecrire',
+				code: block.source
+			});
 		case 'partage':
 			return convertCodeBlock({ type: 'code-block', language: 'partage', code: block.source });
 		case 'espace':
@@ -424,6 +454,12 @@ function convertListItem(item: ListItemNode): JSONContent {
 			);
 		} else if (child.type === 'qr') {
 			content.push(convertCodeBlock({ type: 'code-block', language: 'qr', code: child.source }));
+		} else if (child.type === 'engrenages') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'engrenages', code: child.source })
+			);
+		} else if (child.type === 'tri') {
+			content.push(convertCodeBlock({ type: 'code-block', language: 'tri', code: child.source }));
 		} else if (child.type === 'scratch') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'scratch', code: child.source })
@@ -445,6 +481,30 @@ function convertListItem(item: ListItemNode): JSONContent {
 		} else if (child.type === 'labyrinthe') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'labyrinthe', code: child.source })
+			);
+		} else if (child.type === 'rayer') {
+			content.push(convertCodeBlock({ type: 'code-block', language: 'rayer', code: child.source }));
+		} else if (child.type === 'traverser') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'traverser', code: child.source })
+			);
+		} else if (child.type === 'tableur') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'tableur', code: child.source })
+			);
+		} else if (child.type === 'yohaku') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'yohaku', code: child.source })
+			);
+		} else if (child.type === 'echiquier') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'echiquier', code: child.source })
+			);
+		} else if (child.type === 'motif') {
+			content.push(convertCodeBlock({ type: 'code-block', language: 'motif', code: child.source }));
+		} else if (child.type === 'python-a-ecrire') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'python-a-ecrire', code: child.source })
 			);
 		} else if (child.type === 'operation') {
 			content.push(
@@ -548,9 +608,17 @@ function convertBlockquote(quote: BlockquoteNode): JSONContent {
 		.map((block) => convertBlock(block))
 		.filter((node): node is JSONContent => node !== null);
 
+	// Encadré typé (ADR 0017) ou d'activité (cahier) : porté par un attribut,
+	// réécrit en `> [!mot]` à l'export
+	const attrs = {
+		...(quote.callout && { callout: quote.callout }),
+		...(quote.activity && { activity: quote.activity })
+	};
 	return {
 		type: 'blockquote',
-		content
+		...(Object.keys(attrs).length > 0 && { attrs }),
+		// Marqueur seul (`> [!cours]` sans texte) : la citation TipTap exige un bloc
+		content: content.length > 0 ? content : [{ type: 'paragraph' }]
 	};
 }
 
@@ -928,7 +996,6 @@ function convertTable(table: TableNode): JSONContent {
 				content: [
 					{
 						type: 'paragraph',
-						attrs: align !== 'left' ? { textAlign: align } : undefined,
 						content: parseInlineMarkdownString(cell.content)
 					}
 				]
@@ -954,7 +1021,6 @@ function convertTable(table: TableNode): JSONContent {
 					content: [
 						{
 							type: 'paragraph',
-							attrs: align !== 'left' ? { textAlign: align } : undefined,
 							content: parseInlineMarkdownString(cell.content)
 						}
 					]
@@ -1051,6 +1117,10 @@ function convertInlineNode(node: InlineNode): JSONContent[] {
 		case 'hint-reference':
 			return [{ type: 'text', text: `{{hint:${node.hintId}}}` }];
 
+		// Pastille de point du programme : un nœud atomique (on l'efface d'un bloc).
+		case 'curriculum-point':
+			return [{ type: 'curriculumPoint', attrs: { id: node.uuid, label: node.label } }];
+
 		default:
 			return [];
 	}
@@ -1078,12 +1148,15 @@ function convertTextNode(node: TextNode): JSONContent[] {
 				};
 
 				// Apply marks from the original node
-				const marks: Array<{ type: string }> = [];
+				const marks: NonNullable<JSONContent['marks']> = [];
 				if (node.bold) marks.push({ type: 'bold' });
 				if (node.italic) marks.push({ type: 'italic' });
 				if (node.code) marks.push({ type: 'code' });
 				if (node.strikethrough) marks.push({ type: 'strike' });
 				if (node.highlight) marks.push({ type: 'highlight' });
+				if (node.color) {
+					marks.push({ type: 'textStyle', attrs: { color: editorColorValue(node.color) } });
+				}
 
 				if (marks.length > 0) {
 					textNode.marks = marks;
@@ -1192,7 +1265,11 @@ function convertMathInline(node: MathInlineNode): JSONContent {
 			latex,
 			syntax: node.syntax,
 			originalExpression: node.expression
-		}
+		},
+		// Formule dans un texte coloré `[$x$]{.orange}` (ADR 0042)
+		...(node.color && {
+			marks: [{ type: 'textStyle', attrs: { color: editorColorValue(node.color) } }]
+		})
 	};
 }
 

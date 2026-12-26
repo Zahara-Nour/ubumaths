@@ -148,21 +148,19 @@ describe('L2 (c) : les accents', () => {
 
 describe('L3 : le catalogue', () => {
 	it('un mot du DSL hors catalogue est refusé, avec sa raison', () => {
-		expect(refusal('médiatrice(A, B)')).toBe('« médiatrice » n’est pas encore dans l’atelier.');
-		expect(refusal('bissectrice(A, B, C)')).toBe(
-			'« bissectrice » n’est pas encore dans l’atelier.'
-		);
+		expect(refusal('médiatrice(A, B)')).toBe('« médiatrice » ne se construit pas encore.');
+		expect(refusal('bissectrice(A, B, C)')).toBe('« bissectrice » ne se construit pas encore.');
 	});
 
 	it('hors catalogue aussi À L’INTÉRIEUR d’une construction', () => {
 		expect(refusal('parallele(P, mediatrice(A, B))')).toBe(
-			'« mediatrice » n’est pas encore dans l’atelier.'
+			'« mediatrice » ne se construit pas encore.'
 		);
 	});
 
 	it('les autres mots du DSL arrivent plus tard (médiatrice, bissectrice)', () => {
-		expect(refusal('mediatrice(A, B)')).toContain('pas encore dans l’atelier');
-		expect(refusal('bissectrice(A, B, C)')).toContain('pas encore dans l’atelier');
+		expect(refusal('mediatrice(A, B)')).toContain('ne se construit pas encore');
+		expect(refusal('bissectrice(A, B, C)')).toContain('ne se construit pas encore');
 	});
 
 	it('un argument nommé inconnu est refusé', () => {

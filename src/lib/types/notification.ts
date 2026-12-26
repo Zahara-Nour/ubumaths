@@ -1,8 +1,8 @@
 /**
  * Notification Types
  *
- * Types for the notification system including notification creation,
- * enriched notification data, and statistics.
+ * Types for the notification system: system notification creation and
+ * enriched notification data.
  */
 
 import type { Tables } from './database';
@@ -11,8 +11,14 @@ import type { Tables } from './database';
 export type Notification = Tables<'notifications'>;
 
 // Notification enums (matching database constraints)
-export type NotificationType =
-	'info' | 'warning' | 'success' | 'error' | 'alert' | 'announcement' | 'system' | 'reminder';
+/**
+ * Les quatre sortes que la base accepte (`notifications_type_check`).
+ *
+ * Le type en listait huit : `warning`, `success`, `error` et `system` passaient
+ * le compilateur, apparaissaient dans le sélecteur des pages de création, et la
+ * base (comme le schéma Zod) les refusait à l'envoi (écart L81).
+ */
+export type NotificationType = 'info' | 'alert' | 'announcement' | 'reminder';
 
 export type NotificationPriority = 'normal' | 'important' | 'urgent';
 
@@ -55,23 +61,6 @@ export type SystemEventType =
 	| 'error_critical'
 	| 'error_report_validated'
 	| 'error_report_rejected';
-
-/**
- * Data required to create a new notification
- */
-export interface CreateNotificationData {
-	title: string;
-	message: string; // Rich text HTML
-	type: NotificationType;
-	priority: NotificationPriority;
-	action_label?: string;
-	action_url?: string;
-	target_type: NotificationTargetType;
-	target_roles?: string[];
-	target_class_ids?: string[];
-	target_user_ids?: string[];
-	expires_at?: string; // ISO date string, defaults to +30 days
-}
 
 /**
  * Data for creating a system notification
@@ -122,22 +111,6 @@ export interface NotificationWithDetails {
 }
 
 /**
- * Statistics for a notification (for management pages)
- */
-export interface NotificationStats {
-	id: string;
-	title: string;
-	created_at: string;
-	type: NotificationType;
-	priority: NotificationPriority;
-	target_type: NotificationTargetType;
-	target_summary: string; // e.g., "Classe 5A (24 élèves)" or "3 élèves"
-	total_recipients: number; // Total number of potential recipients
-	read_count: number; // Number of users who read it
-	read_percentage: number; // Calculated: (read_count / total_recipients) * 100
-}
-
-/**
  * Unread notification count
  */
 export interface UnreadCount {
@@ -150,12 +123,8 @@ export interface UnreadCount {
  */
 export const NOTIFICATION_TYPE_ICONS: Record<NotificationType, string> = {
 	info: '🔔',
-	warning: '⚠️',
-	success: '✅',
-	error: '❌',
 	alert: '⚠️',
 	announcement: '📢',
-	system: '⚙️',
 	reminder: '⏰'
 };
 
@@ -192,12 +161,8 @@ export const NOTIFICATION_PRIORITY_COLORS: Record<
  */
 export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
 	info: 'Information',
-	warning: 'Avertissement',
-	success: 'Succès',
-	error: 'Erreur',
 	alert: 'Alerte',
 	announcement: 'Annonce',
-	system: 'Système',
 	reminder: 'Rappel'
 };
 

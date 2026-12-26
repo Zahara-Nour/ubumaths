@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import RestrictedRichText from '#lib/components/rich-text/RestrictedRichText.svelte';
-	import { lore } from '#lib/config/lore.ts';
+	import { messageRoleLabel, replyRecipientId, replySubject } from '#lib/utils/message-reply.ts';
 	import { page } from '$app/state';
 	import { privateMessages } from '#lib/stores/privateMessages.svelte.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -38,6 +38,18 @@
 	});
 
 	const message = $derived(privateMessages.currentMessage);
+
+	// À qui part la réponse : jamais à soi-même (message que j'ai envoyé → son destinataire)
+	const replyTo = $derived(
+		message && page.data.user
+			? replyRecipientId([message], page.data.user.id, page.data.profile?.role)
+			: null
+	);
+
+	// Destinataires que cette page ne nomme pas (un élève ne lit que sa propre ligne)
+	const hiddenRecipientCount = $derived(
+		message ? Math.max(0, message.recipient_count - (message.recipients?.length ?? 0)) : 0
+	);
 
 	// Format date
 	function formatDate(dateStr: string): string {
@@ -98,12 +110,12 @@
 
 	// Reply to message
 	function replyToMessage() {
-		if (!message) return;
+		if (!message || !replyTo) return;
 		// Pass message context for reply
 		const params = new URLSearchParams({
 			replyTo: message.message_id,
-			subject: message.subject.startsWith('Re: ') ? message.subject : `Re: ${message.subject}`,
-			recipientId: message.sender_id
+			subject: replySubject(message.subject),
+			recipientId: replyTo
 		});
 		goto(`/messages/compose?${params.toString()}`);
 	}
@@ -115,10 +127,9 @@
 		goto(`/messages/thread/${rootId}`).then(() => {});
 	}
 
-	// Check if message is part of a thread
-	const isPartOfThread = $derived(
-		message && (message.thread_root_id !== null || message.parent_message_id !== null)
-	);
+	// Un message racine porte son propre thread_root_id : seule la base sait si
+	// le fil compte au moins deux messages que l'on voit (L130)
+	const isPartOfThread = $derived(message?.in_conversation === true);
 </script>
 
 <div class="flex h-full flex-col">
@@ -159,10 +170,12 @@
 						Voir la conversation
 					</Button>
 				{/if}
-				<Button onclick={replyToMessage}>
-					<Reply class="mr-2 h-4 w-4" />
-					Répondre
-				</Button>
+				{#if replyTo}
+					<Button onclick={replyToMessage}>
+						<Reply class="mr-2 h-4 w-4" />
+						Répondre
+					</Button>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -201,7 +214,7 @@
 								{message.sender_name || 'Expéditeur inconnu'}
 							</div>
 							<div class="text-sm text-muted-foreground">
-								{message.sender_role === 'teacher' ? lore.entities.teacher : lore.entities.student}
+								{messageRoleLabel(message.sender_role)}
 							</div>
 							<div class="mt-1 text-xs text-muted-foreground">
 								{formatDate(message.sent_at)}
@@ -229,6 +242,12 @@
 										>
 									</div>
 								{/each}
+								{#if hiddenRecipientCount > 0}
+									<div class="text-sm text-muted-foreground">
+										et {hiddenRecipientCount} autre{hiddenRecipientCount > 1 ? 's' : ''}
+										destinataire{hiddenRecipientCount > 1 ? 's' : ''}
+									</div>
+								{/if}
 							</div>
 						</div>
 					{/if}
@@ -294,10 +313,12 @@
 
 				<!-- Actions -->
 				<div class="mt-8 flex items-center gap-3 border-t border-border pt-6">
-					<Button onclick={replyToMessage}>
-						<Reply class="mr-2 h-4 w-4" />
-						Répondre
-					</Button>
+					{#if replyTo}
+						<Button onclick={replyToMessage}>
+							<Reply class="mr-2 h-4 w-4" />
+							Répondre
+						</Button>
+					{/if}
 					{#if isPartOfThread}
 						<Button variant="outline" onclick={viewThread}>
 							<MessageSquare class="mr-2 h-4 w-4" />

@@ -1,6 +1,6 @@
 /**
  * Diagramme en barres à construire (` ```barres ` + `placer:`, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 17, 18)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 17, 18)
  *
  * `placer:` nomme les barres que l'élève construit (`placer: toutes` : toutes) ;
  * `axe:` fixe l'axe vertical, obligatoire avec `placer:` (calculé sur les

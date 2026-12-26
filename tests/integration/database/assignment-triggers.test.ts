@@ -56,7 +56,7 @@ describe('Exercise Completion Tracking Triggers', () => {
 			.from('exercises')
 			.insert({
 				created_by: testTeacher.id,
-				category: 'automatisme',
+				category: 'technique',
 				title: 'What is 2 + 2?',
 				is_public: true
 			})
@@ -293,7 +293,7 @@ describe('Exercise Completion Tracking Triggers', () => {
 					.from('exercises')
 					.insert({
 						created_by: testTeacher.id,
-						category: 'automatisme',
+						category: 'technique',
 						title: 'Exercise 1',
 						is_public: true
 					})
@@ -303,7 +303,7 @@ describe('Exercise Completion Tracking Triggers', () => {
 					.from('exercises')
 					.insert({
 						created_by: testTeacher.id,
-						category: 'automatisme',
+						category: 'technique',
 						title: 'Exercise 2',
 						is_public: true
 					})
@@ -313,7 +313,7 @@ describe('Exercise Completion Tracking Triggers', () => {
 					.from('exercises')
 					.insert({
 						created_by: testTeacher.id,
-						category: 'automatisme',
+						category: 'technique',
 						title: 'Exercise 3',
 						is_public: true
 					})

@@ -1,0 +1,303 @@
+{
+	"id": "b807cc6c-a78e-4f28-94b1-afa99517d179",
+	"title": "Résoudre graphiquement une équation |x| = k",
+	"description": "Équation |x| = k lue sur la courbe de la valeur absolue : deux solutions, k = 0, k < 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{r}} ; {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{r}} \\}",
+							"message": "Tu as oublié la solution négative : $-{{r}}$ a aussi pour valeur absolue ${{r}}$.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"message": "Tu as donné un intervalle : la droite d'équation $y={{k}}$ coupe la courbe en deux points seulement, leurs abscisses sont les solutions.",
+							"label": "Intervalle au lieu de deux solutions"
+						},
+						{
+							"answer": "\\{ -{{r}} \\}",
+							"message": "Tu as oublié la solution positive : ${{r}}$ a aussi pour valeur absolue ${{r}}$.",
+							"label": "Solution positive oubliée"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction valeur absolue $f : x\\mapsto \\lvert x\\rvert$.\n\n```courbe\nx: -5 ; 5\ny: -2 ; 5\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue.\n```\n\nRésous graphiquement l'équation $\\lvert x\\rvert={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:k"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les solutions sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: -5 ; 5\ny: -2 ; 5\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{eval:-(r)}} ; {{k}}), B({{r}} ; {{k}}), A'({{eval:-(r)}} ; 0), B'({{r}} ; 0)\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue et droite y = {{k}}, qui la coupe en A et B. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe la courbe en deux points, d'abscisses $-{{r}}$ et ${{r}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ -{{r}} ; {{r}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\{ 0 \\}|\\varnothing}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ 0 \\} }}",
+							"message": "{{if:t==0|La courbe touche l'axe des abscisses à l'origine : $0$ a pour valeur absolue $0$, l'équation a une solution.|Tu as donné $0$, mais la valeur absolue de $0$ est $0$ : aucun point de la courbe n'a pour ordonnée ${{k}}$, une valeur absolue n'est jamais négative.}}",
+							"label": "∅ et {0} échangés"
+						},
+						{
+							"answer": "{{if:t==0|{{if:t==0|\\varnothing|\\{ 0 \\} }}|\\{ {{k}} ; {{u}} \\} }}",
+							"message": "Une valeur absolue n'est jamais négative : aucun réel n'a pour valeur absolue ${{k}}$.",
+							"label": "{k ; −k} pour k < 0"
+						},
+						{
+							"answer": "{{if:t==0|{{if:t==0|\\varnothing|\\{ 0 \\} }}|\\{ {{k}} \\} }}",
+							"message": "Tu as recopié ${{k}}$ : on cherche les abscisses des points de la courbe d'ordonnée ${{k}}$, et la courbe ne descend jamais sous l'axe des abscisses.",
+							"label": "k recopié"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction valeur absolue $f : x\\mapsto \\lvert x\\rvert$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue.\n```\n\nRésous graphiquement l'équation $\\lvert x\\rvert={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:0-(t)*(u)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$.",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: {{if:t==0|O(0 ; 0)| }}\ntaille: moyenne\ndescription: Courbe de la fonction valeur absolue et droite y = {{k}}.\n```",
+					"{{if:t==0|La droite $y=0$ (l'axe des abscisses) touche la courbe en un seul point, l'origine. $S=\\textcolor{{{color:primary.0}}}{\\{ 0 \\}}$.|La droite est sous la courbe et ne la coupe pas : une valeur absolue n'est jamais négative. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-3;3\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"description": "|x| = 3 : S = {−3 ; 3}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"description": "Erreur : solution négative oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3;3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"description": "Erreur : sans accolades",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"t": "0",
+				"u": "2"
+			},
+			"description": "|x| = 0 : S = {0}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0",
+				"t": "0",
+				"u": "2"
+			},
+			"description": "Erreur : ∅ pour k = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"t": "1",
+				"u": "2"
+			},
+			"description": "|x| = −2 : S = ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"t": "1",
+				"u": "2"
+			},
+			"description": "Erreur : {−2 ; 2}",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Solution négative oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"answers": ["\\{ 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la solution négative : $-3$ a aussi pour valeur absolue $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intervalle au lieu de deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un intervalle : la droite d'équation $y = 3$ coupe la courbe en deux points seulement, leurs abscisses sont les solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : Solution positive oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"r": "3"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la solution positive : $3$ a aussi pour valeur absolue $3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et {0} échangés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "1",
+				"k": "-1"
+			},
+			"answers": ["\\{ 0 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $0$, mais la valeur absolue de $0$ est $0$ : aucun point de la courbe n'a pour ordonnée $-1$, une valeur absolue n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k ; −k} pour k < 0",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "3",
+				"k": "-3"
+			},
+			"answers": ["\\{ -3 ; 3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur absolue n'est jamais négative : aucun réel n'a pour valeur absolue $-3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k ; −k} pour k < 0 (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "3",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe touche l'axe des abscisses à l'origine : $0$ a pour valeur absolue $0$, l'équation a une solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié",
+			"variationIndex": 1,
+			"variables": {
+				"t": "1",
+				"u": "3",
+				"k": "-3"
+			},
+			"answers": ["\\{ -3 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié $-3$ : on cherche les abscisses des points de la courbe d'ordonnée $-3$, et la courbe ne descend jamais sous l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0",
+				"u": "3",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe touche l'axe des abscisses à l'origine : $0$ a pour valeur absolue $0$, l'équation a une solution."
+			}
+		}
+	]
+}

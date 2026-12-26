@@ -1,0 +1,74 @@
+{
+	"id": "9b3a18a0-9679-48a2-8c96-6e013d57d283",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Méthode : comparer deux rapports de longueurs",
+	"description": "Comparer deux quotients par les produits en croix (pièges : arrondis, numérateurs, différences)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour appliquer la réciproque du théorème de Thalès, on doit savoir si $\\dfrac{3}{7}$ et $\\dfrac{4{,}5}{10{,}5}$ sont égaux. Comment faire ?\n\n```choix\n- comparer les produits en croix $3\\times10{,}5$ et $7\\times4{,}5$\n- arrondir les deux quotients au dixième et comparer les arrondis\n- comparer les numérateurs $3$ et $4{,}5$\n- comparer les différences $7-3$ et $10{,}5-4{,}5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3\\times10{,}5=31{,}5$ et $7\\times4{,}5=31{,}5$ : les produits en croix sont égaux.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\dfrac{3}{7}=\\dfrac{4{,}5}{10{,}5}}$. Des arrondis égaux ne prouvent pas que deux quotients sont égaux."
+				]
+			},
+			"hint": "Deux quotients $\\dfrac{a}{b}$ et $\\dfrac{c}{d}$ sont égaux quand $a\\times d=b\\times c$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produits en croix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arrondis",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différences",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

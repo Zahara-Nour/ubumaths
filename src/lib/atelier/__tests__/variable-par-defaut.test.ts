@@ -10,7 +10,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function session(): CalcSession {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -56,7 +57,10 @@ describe('.dériver', () => {
 		const s = session();
 		runInput(s, 'f(x) = x^3');
 		const outcome = runInput(s, '.dériver f');
-		expect(outcome).toMatchObject({ kind: 'commande', latex: '3 x^2' });
+		expect(outcome).toMatchObject({
+			kind: 'commande',
+			latex: "f'\\left( x \\right) = 3 x^2"
+		});
 		expect(outcome.kind === 'commande' && outcome.note).toBeFalsy();
 	});
 });
@@ -138,7 +142,11 @@ describe('la note de `.dériver f` passe par `note` (visible avec le LaTeX)', ()
 		runInput(s, 'f(x) = x^3');
 		runInput(s, '.dériver f');
 		const again = runInput(s, '.dériver f');
-		expect(again).toMatchObject({ kind: 'commande', latex: '3 x^2', note: 'f′ existe déjà' });
+		expect(again).toMatchObject({
+			kind: 'commande',
+			latex: "f'\\left( x \\right) = 3 x^2",
+			note: 'f′ existe déjà'
+		});
 		expect(again.kind === 'commande' && again.output).not.toContain('existe déjà');
 	});
 });

@@ -203,12 +203,14 @@ describe('après correction : les choix à leur place, une seule fois', () => {
 
 		const back = container.querySelector('.flip-card-back') as HTMLElement;
 		await expect.poll(() => back.querySelector('[data-kind="choices"]')).toBeTruthy();
-		// Une seule liste, DANS l'énoncé rempli, entre la question et la suite
+		// Une seule liste, DANS les lignes à case ; les lignes sans case (« Est-ce pair ? »,
+		// « Fin. ») sont au recto (décision « une seule carte », 2026-12-15)
 		expect(back.querySelectorAll('[data-kind="choices"]')).toHaveLength(1);
 		const filled = back.querySelector('[data-kind="filled-statement"]') as HTMLElement;
 		expect(filled.querySelector('[data-kind="choices"]')).not.toBeNull();
-		expect(textIndex(filled, 'Est-ce pair')).toBeLessThan(textIndex(filled, 'Oui'));
-		expect(textIndex(filled, 'Non')).toBeLessThan(textIndex(filled, 'Fin.'));
+		expect(textIndex(filled, 'Calcule')).toBeLessThan(textIndex(filled, 'Oui'));
+		expect(filled.textContent).not.toContain('Est-ce pair');
+		expect(filled.textContent).not.toContain('Fin.');
 		const statuses = [...filled.querySelectorAll('[data-kind="choices"] li')].map((li) =>
 			li.getAttribute('data-status')
 		);
@@ -280,12 +282,29 @@ describe('case choix : texte d’aide sous la question', () => {
 		expect(container.textContent).not.toContain(HELPER);
 	});
 
-	it('une case à écrire à côté du choix : le texte d’aide reste', async () => {
+	it('une case à écrire à côté du choix : plus de texte d’aide non plus (panier-test-ux, décision 5)', async () => {
 		const { container } = await render(QuestionCard, {
 			target: mainElement(),
 			props: { instance: MIXED(), interactive: true }
 		});
 		await expect.poll(() => container.querySelector('[role="radiogroup"]')).toBeTruthy();
-		expect(container.textContent).toContain(HELPER);
+		expect(container.textContent).not.toContain(HELPER);
+	});
+
+	it('case à écrire : sans le bouton ☰ de MathLive (le clic droit ouvre toujours le menu)', async () => {
+		const { container } = await render(QuestionCard, {
+			target: mainElement(),
+			props: { instance: MIXED(), interactive: true }
+		});
+		let menu: Element | null | undefined = null;
+		await expect
+			.poll(() => {
+				menu = container
+					.querySelector('math-field')
+					?.shadowRoot?.querySelector('[part~="menu-toggle"]');
+				return menu;
+			})
+			.toBeTruthy();
+		expect(getComputedStyle(menu as unknown as Element).display).toBe('none');
 	});
 });

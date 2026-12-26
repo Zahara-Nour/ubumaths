@@ -1,0 +1,1051 @@
+{
+	"id": "cc88ebd3-411a-4a86-80f9-084b9840f863",
+	"title": "Déterminer graphiquement des images",
+	"description": "Image d'un nombre lue sur une courbe : ordonnée du point d'abscisse donnée (pièges : abscisse recopiée, signe)",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{y0}}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(a)-3}}\\,;{{eval:(a)+3}}\\right]$.\n\n```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+4*(c))-1}} ; {{eval:max(0,(m),(m)+4*(c))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole d'une fonction f.\n```\n\nDétermine graphiquement l'image de ${{x0}}$ par $f$.\n\n$f({{x0}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "u",
+					"expression": "-2|-1|0|1|2"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:(a)+(u)"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:(m)+(c)*(u)*(u)"
+				}
+			],
+			"conditions": ["x0 != y0"],
+			"correction": {
+				"steps": [
+					"On part de ${{x0}}$ sur l'axe des abscisses, on va verticalement jusqu'à $\\mathcal{C}_f$ (point $M$), puis horizontalement jusqu'à l'axe des ordonnées : l'image est l'**ordonnée** de $M$.",
+					"```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+4*(c))-1}} ; {{eval:max(0,(m),(m)+4*(c))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\npoints: M({{x0}} ; {{y0}}){{if:y0==0| |, M'({{x0}} ; 0)}}{{if:x0==0| |, M''(0 ; {{y0}})}}\ntaille: moyenne\ndescription: Courbe de f et point M({{x0}} ; {{y0}}) de la courbe.\n```",
+					"Le point de $\\mathcal{C}_f$ d'abscisse ${{x0}}$ est $M({{x0}}\\,;{{y0}})$ : $f({{x0}})=\\textcolor{{{color:primary.0}}}{{{y0}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{y0}}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(p)-1}}\\,;{{eval:(q)+1}}\\right]$.\n\n```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:floor(min(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))-1}} ; {{eval:ceil(max(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))+1}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe en forme de parabole d'une fonction f.\n```\n\nDétermine graphiquement l'image de ${{x0}}$ par $f$.\n\n$f({{x0}})=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2|4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(d)"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "j",
+					"expression": "0..6"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:(p)-1+(j)"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:(k)+(c)*((x0)-(p))*((x0)-(q))"
+				}
+			],
+			"conditions": ["x0 <= (q)+1", "x0 != y0", "x0 != p", "x0 != q"],
+			"correction": {
+				"steps": [
+					"On part de ${{x0}}$ sur l'axe des abscisses, on va verticalement jusqu'à $\\mathcal{C}_f$ (point $M$), puis horizontalement jusqu'à l'axe des ordonnées : l'image est l'**ordonnée** de $M$.",
+					"```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:floor(min(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))-1}} ; {{eval:ceil(max(0,(k)-(c)*(d)*(d)/4,(k)+(c)*(1+(d))))+1}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\npoints: M({{x0}} ; {{y0}}){{if:y0==0| |, M'({{x0}} ; 0)}}{{if:x0==0| |, M''(0 ; {{y0}})}}\ntaille: moyenne\ndescription: Courbe de f et point M({{x0}} ; {{y0}}) de la courbe.\n```",
+					"Le point de $\\mathcal{C}_f$ d'abscisse ${{x0}}$ est $M({{x0}}\\,;{{y0}})$ : $f({{x0}})=\\textcolor{{{color:primary.0}}}{{{y0}}}$."
+				]
+			}
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+2}}\\right]$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nDétermine graphiquement l'image de ${{x0}}$ par $f$.\n\n$f({{x0}})=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:(h)+(u)"
+				},
+				{
+					"name": "y0",
+					"expression": "eval:(k)+(c)*((u)^3-(m)*(u))"
+				},
+				{
+					"name": "ng",
+					"expression": "eval:-(y0)"
+				},
+				{
+					"name": "uv",
+					"expression": "eval:(u)+1-2*max(0,(u)-1)"
+				},
+				{
+					"name": "yv",
+					"expression": "eval:(k)+(c)*((uv)^3-(m)*(uv))"
+				}
+			],
+			"conditions": [
+				"y0 != 0",
+				"x0 != y0",
+				"y0 != ng",
+				"y0 != yv",
+				"x0 != ng",
+				"x0 != yv",
+				"ng != yv"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "Tu as donné l'abscisse du point : l'image est son ordonnée, qu'on lit sur l'axe vertical.",
+							"label": "Abscisse recopiée"
+						},
+						{
+							"answer": "{{ng}}",
+							"message": "Tu as lu la bonne valeur mais pas son signe : regarde si le point est au-dessus ou au-dessous de l'axe des abscisses.",
+							"label": "Signe perdu"
+						},
+						{
+							"answer": "{{yv}}",
+							"message": "Tu as lu l'ordonnée d'un point voisin : pars bien de l'abscisse demandée, puis monte ou descends jusqu'à la courbe.",
+							"label": "Image du nombre voisin"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{x0}}$ sur l'axe des abscisses, on va verticalement jusqu'à $\\mathcal{C}_f$ (point $M$), puis horizontalement jusqu'à l'axe des ordonnées : l'image est l'**ordonnée** de $M$.",
+					"```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\npoints: M({{x0}} ; {{y0}}), M'({{x0}} ; 0){{if:x0==0| |, M''(0 ; {{y0}})}}\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"Le point de $\\mathcal{C}_f$ d'abscisse ${{x0}}$ est $M({{x0}}\\,;{{y0}})$ : $f({{x0}})=\\textcolor{{{color:primary.0}}}{{{y0}}}$."
+				]
+			},
+			"hint": "Place-toi sur l'axe horizontal à l'abscisse demandée, puis rejoins la courbe en suivant la verticale : que lis-tu à la hauteur du point ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+2}}\\right]$. Le point $A$ est un point de $\\mathcal{C}_f$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\npoints: A({{a}} ; {{b}})\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nQuelle phrase est juste ?\n\n```choix\n- {{if:s==0|${{b}}$ est l'image de ${{a}}$ par $f$.|${{a}}$ est un antécédent de ${{b}}$ par $f$.}}\n- {{if:s==0|${{a}}$ est l'image de ${{b}}$ par $f$.|${{b}}$ est un antécédent de ${{a}}$ par $f$.}}\n- {{if:s==0|${{b}}$ est un antécédent de ${{a}}$ par $f$.|${{a}}$ est l'image de ${{b}}$ par $f$.}}\n- {{if:s==0|${{b}}$ est l'abscisse du point $A$.|${{a}}$ est l'ordonnée du point $A$.}}\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "u",
+					"expression": "-2..2"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(h)+(u)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(k)+(c)*((u)^3-(m)*(u))"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:(k)+(c)*(((b)-(h))^3-(m)*((b)-(h)))"
+				}
+			],
+			"conditions": ["b != a", "fb != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Lis les coordonnées de $A$ : son abscisse est ${{a}}$ et son ordonnée est ${{b}}$, donc $f({{a}})={{b}}$.",
+					"```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\npoints: A({{a}} ; {{b}}){{if:b==0| |, A'({{a}} ; 0)}}{{if:a==0| |, A''(0 ; {{b}})}}\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"L'**image** de ${{a}}$ est ${{b}}$ ; ${{a}}$ est un **antécédent** de ${{b}}$. La phrase juste est : {{if:s==0|« ${{b}}$ est l'image de ${{a}}$ par $f$ ».|« ${{a}}$ est un antécédent de ${{b}}$ par $f$ ».}}"
+				]
+			},
+			"hint": "L'image d'un nombre est l'ordonnée du point de la courbe qui a ce nombre pour abscisse ; un antécédent est une abscisse."
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+2}}\\right]$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```\n\nDétermine graphiquement ${{if:o==0|f({{a}})+f({{b}})|{{if:o==1|f({{a}})-f({{b}})|f({{a}})\\times f({{b}})}}}}$.\n\n${{if:o==0|f({{a}})+f({{b}})|{{if:o==1|f({{a}})-f({{b}})|f({{a}})\\times f({{b}})}}}}=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2|3"
+				},
+				{
+					"name": "ua",
+					"expression": "-2..2"
+				},
+				{
+					"name": "ub",
+					"expression": "-2..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(h)+(ua)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(h)+(ub)"
+				},
+				{
+					"name": "ya",
+					"expression": "eval:(k)+(c)*((ua)^3-(m)*(ua))"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:(k)+(c)*((ub)^3-(m)*(ub))"
+				},
+				{
+					"name": "r",
+					"expression": "eval:((ya)+(yb))*(1-min(abs(o-0),1))+((ya)-(yb))*(1-min(abs(o-1),1))+((ya)*(yb))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "e1",
+					"expression": "eval:((a)+(b))*(1-min(abs(o-0),1))+((a)-(b))*(1-min(abs(o-1),1))+((a)*(b))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "e2",
+					"expression": "eval:(abs(ya)+abs(yb))*(1-min(abs(o-0),1))+(abs(ya)-abs(yb))*(1-min(abs(o-1),1))+(abs(ya)*abs(yb))*(1-min(abs(o-2),1))"
+				},
+				{
+					"name": "e3",
+					"expression": "eval:((ya)-(yb))*(1-min(abs(o-0),1))+((ya)+(yb))*(1-min(abs(o-1),1))+((ya)+(yb))*(1-min(abs(o-2),1))"
+				}
+			],
+			"conditions": [
+				"ya*yb < 0",
+				"ua != ub",
+				"r != e1",
+				"r != e2",
+				"r != e3",
+				"e1 != e2",
+				"e1 != e3",
+				"e2 != e3"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{e1}}",
+							"message": "Tu as calculé avec les abscisses des points : il faut utiliser leurs images, c'est-à-dire leurs ordonnées.",
+							"label": "Abscisses utilisées au lieu des images"
+						},
+						{
+							"answer": "{{e2}}",
+							"message": "Une des deux images est négative : garde son signe dans le calcul, en l'écrivant entre parenthèses.",
+							"label": "Signe d'une image perdu"
+						},
+						{
+							"answer": "{{e3}}",
+							"message": "Relis l'énoncé : ce n'est pas la bonne opération entre les deux images.",
+							"label": "Mauvaise opération"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit chaque image sur la courbe : on part de l'abscisse, on rejoint la courbe, puis l'axe des ordonnées. $f({{a}})={{ya}}$ et $f({{b}})={{yb}}$.",
+					"```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+3}}\ny: {{eval:(k)-5}} ; {{eval:(k)+5}}\ngrille: 1 ; 1\nf(x) = {{k}}+({{c}})*((x-({{h}}))^3-({{m}})*(x-({{h}}))) sur [{{eval:(h)-2}} ; {{eval:(h)+2}}]   bleu   nom=C_f\npoints: A({{a}} ; {{ya}}), B({{b}} ; {{yb}})\ntaille: moyenne\ndescription: Courbe d'une fonction f.\n```",
+					"${{if:o==0|f({{a}})+f({{b}})={{ya}}+{{eval:yb;()}}|{{if:o==1|f({{a}})-f({{b}})={{ya}}-{{eval:yb;()}}|f({{a}})\\times f({{b}})={{ya}}\\times{{eval:yb;()}}}}}}=\\textcolor{{{color:primary.0}}}{{{r}}}$."
+				]
+			},
+			"hint": "Lis d'abord chacune des deux images séparément, puis fais le calcul demandé en écrivant les nombres négatifs entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"m": "-1",
+				"u": "2",
+				"x0": "3",
+				"y0": "3"
+			},
+			"description": "Sommet (1 ; −1), x0 = 3 : f(3) = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"c": "1",
+				"m": "-1",
+				"u": "2",
+				"x0": "3",
+				"y0": "3"
+			},
+			"description": "Erreur : signe (−3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"c": "-1",
+				"m": "2",
+				"u": "-1",
+				"x0": "-1",
+				"y0": "1"
+			},
+			"description": "Sommet (0 ; 2), f(−1) = 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0",
+				"c": "-1",
+				"m": "2",
+				"u": "-1",
+				"x0": "-1",
+				"y0": "1"
+			},
+			"description": "Erreur : abscisse recopiée (−1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"j": "2",
+				"k": "-1",
+				"p": "-2",
+				"q": "2",
+				"x0": "-1",
+				"y0": "-4"
+			},
+			"description": "f(−1) = −4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1",
+				"d": "4",
+				"j": "2",
+				"k": "-1",
+				"p": "-2",
+				"q": "2",
+				"x0": "-1",
+				"y0": "-4"
+			},
+			"description": "Erreur : antécédent confondu (−1)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Cubique : f(2) = 4",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Cubique : f(2) = 4, erreur abscisse recopiée (2)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse du point : l'image est son ordonnée, qu'on lit sur l'axe vertical."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Cubique : f(2) = 4, erreur signe perdu (-4)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne valeur mais pas son signe : regarde si le point est au-dessus ou au-dessous de l'axe des abscisses."
+			},
+			"answers": ["-4"]
+		},
+		{
+			"description": "Cubique : f(2) = 4, erreur image du nombre voisin (-1)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée d'un point voisin : pars bien de l'abscisse demandée, puis monte ou descends jusqu'à la courbe."
+			},
+			"answers": ["-1"]
+		},
+		{
+			"description": "Cubique : f(0) = −3",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "Cubique : f(0) = −3, erreur abscisse recopiée (0)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse du point : l'image est son ordonnée, qu'on lit sur l'axe vertical."
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Cubique : f(0) = −3, erreur signe perdu (3)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne valeur mais pas son signe : regarde si le point est au-dessus ou au-dessous de l'axe des abscisses."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Cubique : f(0) = −3, erreur image du nombre voisin (-1)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée d'un point voisin : pars bien de l'abscisse demandée, puis monte ou descends jusqu'à la courbe."
+			},
+			"answers": ["-1"]
+		},
+		{
+			"description": "Cubique : f(2) = 4 saisi 4,0 : ½ point",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["4{,}0"]
+		},
+		{
+			"description": "Cubique : f(2) = 4 saisi 4.0 : ½ point",
+			"variationIndex": 2,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["4.0"]
+		},
+		{
+			"description": "Cubique : f(0) lu sur la courbe décalée à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"h": "-1",
+				"k": "2",
+				"c": "1",
+				"m": "3",
+				"u": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Phrase juste, s = 0 : A(2 ; 4)",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Phrase fausse n° 1, s = 0 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Phrase fausse n° 2, s = 0 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Phrase fausse n° 3, s = 0 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Phrase juste, s = 1 : A(2 ; 4)",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Phrase fausse n° 1, s = 1 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Phrase fausse n° 2, s = 1 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Phrase fausse n° 3, s = 1 : refusée",
+			"variationIndex": 3,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"u": "2",
+				"s": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Phrase juste, A de coordonnées négatives",
+			"variationIndex": 3,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Phrase fausse (image et antécédent échangés), A de coordonnées négatives",
+			"variationIndex": 3,
+			"variables": {
+				"h": "1",
+				"k": "-1",
+				"c": "-1",
+				"m": "3",
+				"u": "-2",
+				"s": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux images : somme, f(-1) = -1 et f(-2) = 4 = 3",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux images, erreur abscisses (-3) : somme",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec les abscisses des points : il faut utiliser leurs images, c'est-à-dire leurs ordonnées."
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "Deux images, erreur signe perdu (5) : somme",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des deux images est négative : garde son signe dans le calcul, en l'écrivant entre parenthèses."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Deux images, erreur opération (-5) : somme",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ce n'est pas la bonne opération entre les deux images."
+			},
+			"answers": ["-5"]
+		},
+		{
+			"description": "Deux images : différence, f(-1) = -1 et f(-2) = 4 = -5",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-5"]
+		},
+		{
+			"description": "Deux images, erreur abscisses (1) : différence",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec les abscisses des points : il faut utiliser leurs images, c'est-à-dire leurs ordonnées."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Deux images, erreur signe perdu (-3) : différence",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des deux images est négative : garde son signe dans le calcul, en l'écrivant entre parenthèses."
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "Deux images, erreur opération (3) : différence",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ce n'est pas la bonne opération entre les deux images."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux images : produit, f(-1) = -1 et f(-2) = 4 = -4",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4"]
+		},
+		{
+			"description": "Deux images, erreur abscisses (2) : produit",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec les abscisses des points : il faut utiliser leurs images, c'est-à-dire leurs ordonnées."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Deux images, erreur signe perdu (4) : produit",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des deux images est négative : garde son signe dans le calcul, en l'écrivant entre parenthèses."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Deux images, erreur opération (3) : produit",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "-1",
+				"m": "2",
+				"ua": "-1",
+				"ub": "-2",
+				"o": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ce n'est pas la bonne opération entre les deux images."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Deux images : somme, f(-2) = -4 et f(-1) = 1 = -3",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"ua": "-2",
+				"ub": "-1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3"]
+		},
+		{
+			"description": "Deux images : différence, f(-2) = -4 et f(-1) = 1 = -5",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"ua": "-2",
+				"ub": "-1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-5"]
+		},
+		{
+			"description": "Deux images : produit, f(-2) = -4 et f(-1) = 1 = -4",
+			"variationIndex": 4,
+			"variables": {
+				"h": "0",
+				"k": "0",
+				"c": "1",
+				"m": "2",
+				"ua": "-2",
+				"ub": "-1",
+				"o": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4"]
+		}
+	]
+}

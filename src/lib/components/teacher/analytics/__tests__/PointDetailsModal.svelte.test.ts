@@ -114,4 +114,12 @@ describe('PointDetailsModal', () => {
 		await userEvent.click(page.getByRole('tab', { name: 'Erreurs' }));
 		await expect.element(page.getByText('<b>Bob</b>')).toBeVisible();
 	});
+
+	it('V298 : projection, l’onglet « Erreurs » compte les élèves sans les nommer', async () => {
+		stubFetch(errorsOf(['Bob Dupont', 'Chloé Petit']));
+		await render(PointDetailsModal, { ...props, anonymized: true });
+		await userEvent.click(page.getByRole('tab', { name: 'Erreurs' }));
+		await expect.element(page.getByText(/2 élèves ont répondu ainsi/)).toBeVisible();
+		expect(document.body.textContent).not.toMatch(/Bob|Chloé/);
+	});
 });

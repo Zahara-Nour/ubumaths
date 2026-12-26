@@ -1,10 +1,16 @@
 import type { PageServerLoad } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
+import { listPlacementNames, type PlacementNames } from '#lib/server/series.ts';
+import type { TreeNode } from '#lib/questions/classification-tree.ts';
+import { loadGrandPrixClasses } from '#lib/server/grand-prix/launch-classes.ts';
+import type { LaunchClass } from '#lib/grand-prix/display.ts';
 
 const logger = createServerLogger('(public)/automaths/panier/+page.server');
 
 /**
- * Panier : rôle du visiteur seulement (enregistrer une série = prof ou admin).
+ * Panier : rôle du visiteur (enregistrer une série = prof ou admin) ; classes du prof
+ * pour le Grand Prix (prof seulement).
  * Les modèles viennent du cache de l'onglet (`questionTemplatesCache`).
  */
 export const load: PageServerLoad = async ({ locals }) => {
@@ -30,7 +36,31 @@ export const load: PageServerLoad = async ({ locals }) => {
 		userRole = profile?.role || null;
 	}
 
+	// Arbre des notions : pour ranger la série enregistrée (prof et admin seulement).
+	// Illisible, la fenêtre s'ouvre sans ces deux choix plutôt que de bloquer la page.
+	// Noms de groupe et de partie déjà écrits par le prof : proposés à la saisie.
+	let nodes: TreeNode[] = [];
+	let placementNames: PlacementNames = { groupNames: [], partNames: [] };
+	// Grand Prix depuis le panier : prof seulement (ADR 0051), pas l'admin
+	let grandPrixClasses: LaunchClass[] | null = null;
+	if (user && (userRole === 'teacher' || userRole === 'admin')) {
+		const [loadedNodes, names, classes] = await Promise.all([
+			loadActiveNodes(supabase).catch((e: unknown) => {
+				logger.error('Arbre des notions illisible :', e);
+				return [];
+			}),
+			listPlacementNames(supabase, user.id),
+			userRole === 'teacher' ? loadGrandPrixClasses(locals, user.id) : null
+		]);
+		nodes = loadedNodes;
+		placementNames = names;
+		grandPrixClasses = classes;
+	}
+
 	return {
-		userRole
+		userRole,
+		nodes,
+		placementNames,
+		grandPrixClasses
 	};
 };

@@ -9,12 +9,13 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '../../web/__tests__/console-session';
 import { WebReplEngine } from '../../web/web-repl-engine';
 
 function run(input: string, mode: 'exact' | 'decimal' = 'exact') {
-	const engine = new WebReplEngine();
-	if (mode === 'decimal') engine.execute('.mode decimal');
-	return engine.execute(input);
+	return mode === 'decimal'
+		? consoleSession('.mode décimal').run(input)
+		: new WebReplEngine().execute(input);
 }
 
 function latexOf(input: string, mode: 'exact' | 'decimal' = 'exact'): string {

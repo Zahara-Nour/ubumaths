@@ -1,0 +1,422 @@
+{
+	"id": "c4372fd8-eb9d-4d62-a01a-7ab7618eed4b",
+	"title": "Appliquer une évolution en pourcentage",
+	"description": "Nouvelle valeur après une hausse ou une baisse",
+	"grades": ["2"],
+	"level": 7,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*(1+t/100);d}}"
+				}
+			],
+			"statement": "Un prix de ${{v}}$ € augmente de ${{t}}\\,\\%$. Donne le nouveau prix.\n\nLe nouveau prix est $?$ €.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..30"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|40|50|60|75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur associé à une hausse de ${{t}}\\,\\%$ est $1+\\dfrac{ {{t}} }{100}={{eval:1+t/100;d}}$.",
+					"Le nouveau prix est ${{v}}\\times{{eval:1+t/100;d}}={{eval:v*(1+t/100);d}}$ €."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*(1-t/100);d}}"
+				}
+			],
+			"statement": "Un prix de ${{v}}$ € baisse de ${{t}}\\,\\%$. Donne le nouveau prix.\n\nLe nouveau prix est $?$ €.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..30"
+				},
+				{
+					"name": "v",
+					"expression": "eval:10*k"
+				},
+				{
+					"name": "t",
+					"expression": "5|10|15|20|25|30|40|50|60|75"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur associé à une baisse de ${{t}}\\,\\%$ est $1-\\dfrac{ {{t}} }{100}={{eval:1-t/100;d}}$.",
+					"Le nouveau prix est ${{v}}\\times{{eval:1-t/100;d}}={{eval:v*(1-t/100);d}}$ €."
+				]
+			}
+		},
+		{
+			"statement": "Une voiture coûte ${{eval:floor(V/1000)}}\\,{{if:mod(V,1000)==0|000|500}}$ €. Son prix {{if:s==0|augmente|baisse}} de ${{t}}\\,\\%$.\n\nQuel est le nouveau prix de la voiture ?\n\nLe nouveau prix est $?$ €.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "m",
+					"expression": "20..40"
+				},
+				{
+					"name": "V",
+					"expression": "eval:500*(m)"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:1-2*(s)"
+				},
+				{
+					"name": "R",
+					"expression": "eval:(V)*(100+(sg)*(t))/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(V)+(sg)*(t)}}",
+							"message": "Tu as appliqué le taux comme un nombre d'euros : un pourcentage se calcule sur le prix, il ne s'ajoute pas tel quel.",
+							"label": "Taux ajouté comme des euros"
+						},
+						{
+							"answer": "{{eval:(V)*(10+(sg)*(t))/10;d}}",
+							"message": "Tu as pris $1\\,\\%$ pour $10\\,\\%$ : $1\\,\\%$ d'un prix, c'est ce prix divisé par $100$.",
+							"label": "1 % pris pour 10 %"
+						},
+						{
+							"answer": "{{eval:(V)*(100-(sg)*(t))/100;d}}",
+							"message": "Tu as appliqué l'évolution dans le mauvais sens : relis s'il s'agit d'une hausse ou d'une baisse.",
+							"label": "Mauvais sens"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1\\,\\%$ de ${{V}}$ font ${{V}}\\div100={{eval:(V)/100;d}}$, donc ${{t}}\\,\\%$ font ${{eval:(V)*(t)/100;d}}$ €.",
+					"Le coefficient multiplicateur associé à {{if:s==0|une hausse|une baisse}} de ${{t}}\\,\\%$ est $1{{if:s==0|+|-}}\\dfrac{ {{t}} }{100}={{eval:(100+(sg)*(t))/100;d}}$.",
+					"Le nouveau prix est ${{V}}\\times{{eval:(100+(sg)*(t))/100;d}}=\\textcolor{{{color:primary.0}}}{{{R}}}$ €."
+				]
+			},
+			"hint": "Calcule d'abord ce que représente $1\\,\\%$ du prix, puis le montant de l'évolution."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["92"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"t": "15",
+				"v": "80"
+			},
+			"description": "80 € + 15 % = 92 €",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"t": "75",
+				"v": "20"
+			},
+			"description": "20 € + 75 % = 35 €",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["34{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"t": "15",
+				"v": "30"
+			},
+			"description": "30 € + 15 % = 34,5 € saisi avec la virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["34.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"t": "15",
+				"v": "30"
+			},
+			"description": "30 € + 15 % = 34,5 € saisi avec le point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"t": "15",
+				"v": "80"
+			},
+			"description": "donne l'augmentation (12) au lieu du nouveau prix",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"t": "15",
+				"v": "80"
+			},
+			"description": "donne le taux (15) au lieu du prix",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"t": "20",
+				"v": "80"
+			},
+			"description": "80 € - 20 % = 64 €",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["25{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"t": "15",
+				"v": "30"
+			},
+			"description": "30 € - 15 % = 25,5 €",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"t": "20",
+				"v": "80"
+			},
+			"description": "hausse au lieu de baisse (96)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"t": "20",
+				"v": "80"
+			},
+			"description": "donne la baisse (16) au lieu du prix",
+			"variationIndex": 1
+		},
+		{
+			"description": "15 000 € + 3 % = 15 450 €",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15\\,450"]
+		},
+		{
+			"description": "15 450 € sans espace des milliers : ½ point",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"answers": ["15450"]
+		},
+		{
+			"description": "12 500 € − 4 % = 12 000 €",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"m": "25",
+				"t": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["12\\,000"]
+		},
+		{
+			"description": "10 000 € + 1 % = 10 100 €",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "20",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["10\\,100"]
+		},
+		{
+			"description": "20 000 € − 5 % = 19 000 €",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"m": "40",
+				"t": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["19\\,000"]
+		},
+		{
+			"description": "Erreur : 3 € ajoutés (15 003)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le taux comme un nombre d'euros : un pourcentage se calcule sur le prix, il ne s'ajoute pas tel quel."
+			},
+			"answers": ["15003"]
+		},
+		{
+			"description": "Erreur : 4 € retirés (12 496)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"m": "25",
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le taux comme un nombre d'euros : un pourcentage se calcule sur le prix, il ne s'ajoute pas tel quel."
+			},
+			"answers": ["12496"]
+		},
+		{
+			"description": "Erreur : 1 % pris pour 10 % (19 500)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $1\\,\\%$ pour $10\\,\\%$ : $1\\,\\%$ d'un prix, c'est ce prix divisé par $100$."
+			},
+			"answers": ["19500"]
+		},
+		{
+			"description": "Erreur : baisse prise pour 10 % (15 000 × 0,6 = 9 000)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"m": "30",
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $1\\,\\%$ pour $10\\,\\%$ : $1\\,\\%$ d'un prix, c'est ce prix divisé par $100$."
+			},
+			"answers": ["9000"]
+		},
+		{
+			"description": "Erreur : mauvais sens, hausse lue comme baisse (14 550)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué l'évolution dans le mauvais sens : relis s'il s'agit d'une hausse ou d'une baisse."
+			},
+			"answers": ["14550"]
+		},
+		{
+			"description": "Erreur : mauvais sens, baisse lue comme hausse (13 000)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"m": "25",
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué l'évolution dans le mauvais sens : relis s'il s'agit d'une hausse ou d'une baisse."
+			},
+			"answers": ["13000"]
+		},
+		{
+			"description": "Erreur : le montant de l'évolution seul (450)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "0",
+				"m": "30",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["450"]
+		}
+	]
+}

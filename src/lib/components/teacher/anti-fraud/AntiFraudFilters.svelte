@@ -12,8 +12,8 @@
 </script>
 
 <div class="flex flex-wrap items-center gap-3 rounded border border-border bg-muted/30 p-3">
-	<MyCheckbox bind:checked={showResolved} label="Inclure les flags résolus" />
+	<MyCheckbox bind:checked={showResolved} label="Inclure les signalements déjà vus" />
 	<p class="text-xs text-muted-foreground">
-		Décoché par défaut. Les flags résolus restent consultables pour historique.
+		Décoché par défaut. Les signalements déjà vus restent consultables.
 	</p>
 </div>

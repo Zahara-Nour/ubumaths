@@ -8,6 +8,7 @@
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import RegularityTable from './RegularityTable.svelte';
+	import { sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 
 	// Types
 
@@ -30,14 +31,22 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
 	// Variables
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<RegularityGrid | null>(null);
+	// En projection, lignes rangées par numéro : l'ordre alphabétique trahirait qui est qui
+	const rows = $derived(
+		anonymized
+			? sortByProjection(data?.students ?? [], (s) => s.id, projectionNumbers)
+			: (data?.students ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	/** Jeton de la dernière requête : une réponse périmée ne remplace pas la plus récente */
@@ -83,7 +92,7 @@
 	<Card.Header>
 		<Card.Title>Régularité</Card.Title>
 		<Card.Description>
-			Jours actifs par semaine depuis la rentrée. Un jour est actif quand l'{lore.entities.student}
+			Jours actifs par semaine depuis la rentrée. Un jour est actif quand le {lore.entities.student}
 			donne au moins 5 réponses en travail autonome ; les contrôles ne comptent pas.
 		</Card.Description>
 	</Card.Header>
@@ -97,10 +106,14 @@
 			</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else}
-			<RegularityTable weeks={data.weeks} students={data.students} {anonymized} />
+			<!-- Remonté quand l'ordre des lignes change (nouveau tirage) : la case choisie,
+				 retenue par numéro de ligne, désignerait sinon un autre élève -->
+			{#key rows.map((s) => s.id).join()}
+				<RegularityTable weeks={data.weeks} students={rows} {anonymized} {projectionNumbers} />
+			{/key}
 		{/if}
 	</Card.Content>
 </Card.Root>

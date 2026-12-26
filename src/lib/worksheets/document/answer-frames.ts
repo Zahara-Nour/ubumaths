@@ -138,11 +138,20 @@ function nodeLines(node: ASTNode): number {
 		case 'figure':
 		case 'stat-chart':
 		case 'qr':
+		case 'engrenages':
+		case 'tri':
 		case 'horloge':
 		case 'tortue':
 		case 'calcul':
 		case 'robot':
 		case 'labyrinthe':
+		case 'rayer':
+		case 'traverser':
+		case 'yohaku':
+		case 'tableur':
+		case 'echiquier':
+		case 'motif':
+		case 'python-a-ecrire':
 		case 'partage':
 		case 'espace':
 		case 'operation':
@@ -158,8 +167,8 @@ function nodeLines(node: ASTNode): number {
 			// (`signe: aucun`), une ligne par étiquette, puis une par place
 			return node.sign === 'aucun' ? 2 * node.labels.length : 2;
 		case 'associer': {
-			// Bloc ```associer : une ligne par rangée des deux colonnes ; une rangée à courbe
-			// (lot 2) compte pour une figure
+			// Bloc ```associer : une ligne par rangée des deux colonnes ; une rangée à bloc
+			// (courbe, figure, tableau… : outil 27) compte pour une figure
 			const rows = Math.max(node.items.length, node.labels.length);
 			const withBlock = node.items.filter(associerItemHasBlock).length;
 			return rows - withBlock + withBlock * FIGURE_LINES;
@@ -207,6 +216,9 @@ function visibleChars(node: InlineNode): number {
 			return node.username.length + 1;
 		case 'internal-link':
 			return node.label.length;
+		case 'curriculum-point':
+			// Invisible à la lecture
+			return 0;
 		case 'hint-reference':
 			// Renvoi à un indice : une marque
 			return 2;

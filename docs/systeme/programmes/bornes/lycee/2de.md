@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Seconde : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : la valeur absolue se limite à |x| = k et |x| < k, pas |2x − 1| < 3. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de seconde
 
 Objectif : pour chaque point de programme actif de seconde générale et technologique (`grade` = `2`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 292 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).
@@ -49,6 +58,46 @@ l2-1 à l2-10 tranchées par David le 2026-10-22, chaque fois la recommandation.
 - **l2-8** — Milieu : calcul attendu, formule en approfondissement. → **calcul** : Dans 2-302 : le point vise le calcul, quelle que soit la méthode ; la correction peut appliquer la formule ; 2-306 ne garde que l'établissement de la formule
 - **l2-9** — Croisement de variables : « données réelles » est-il une borne ? → **methode** : Pas une borne : une consigne de mise en œuvre ; les effectifs tirés au hasard sont admis
 - **l2-10** — « Construire un arbre pondéré ou un tableau » : quel tableau ? → **libelle** : Le libellé : tableau croisé d'effectifs seulement ; le tableau de probabilités n'a pas de point en 2de
+
+## Couverture en modèles de questions (prod, 2026-11-29)
+
+Chantier `questions-2de` (démarche [couvrir-un-niveau.md](../../../../pratiques/couvrir-un-niveau.md)), lots 1 à 12
+publiés jusqu'au 2026-11-06, puis du 2026-11-06 au 2026-11-29 `questions-2de-demonstrations` pour les points P
+(démonstrations, exemples d'algorithmes, approfondissements) ; journaux et scripts de lot dans `docs/archive/wip/`
+(`questions-2de-progress.md`, `questions-2de-demonstrations-progress.md`, dossier `questions-2de/`) et
+`docs/wip/questions/lot-2de-*.py`.
+
+- **387 modèles publiés** de niveau `2` ; **292 points sur 297** ont au moins un modèle publié (relevé MCP du
+  2026-11-29 au soir, 2-497 compris). Les 4 points 2-497 à 2-500 (automatismes de probabilités) ont été ajoutés le 2026-11-29 par
+  `idees-2de-probabilites`. Un seul brouillon `2` reste.
+- **Points P couverts par `questions-2de-demonstrations`** (36, un modèle par point, tagué sur son point, ADR 0020,
+  rangé sur une sous-notion existante, aucun nœud neuf) :
+  - **12 démonstrations** (239, 240, 255, 256, 282, 304, 438, 320, 357-360) : démonstration à trous (étape clé en
+    case, ou justification en case choix à 4 propositions), plus une variation « étapes à ranger » (bloc
+    ` ```ranger ` avec `signe: aucun`).
+  - **10 exemples d'algorithmes** (241, 242, 257, 283, 321, 322, 361, 362, 387, 388) : Python seulement ; faire
+    tourner un programme (jamais un programme aléatoire), compléter une ligne (case choix), interpréter la valeur
+    renvoyée. Ce sont des exemples d'algorithmes au BO, pas des approfondissements (`remarque` corrigée dans
+    `2de.json` le 2026-11-08).
+  - **14 approfondissements** (258, 259, 284-286, 305-310, 323, 324, 363) : preuves (286, 306, 307, 309, 310, en
+    partie 308) traitées comme les démonstrations, les autres en exercices d'application à valeurs tirées. Deux
+    modèles de 1re spé réemployés, sans modèle neuf : `d4db2207` (médianes, 2-309) et `64f54fc1` (équidistance,
+    2-323), `grades = ['1_SPE', '2']`. 2-307 et 2-310 déplacés sous Figures planes (triangles ; médiatrice et
+    bissectrice) ; 307 par la preuve vectorielle (hauteurs d'un triangle = médiatrices du triangle des milieux).
+- **8 programmes Python à écrire** (414, 225, 226, 227, 231, 230, 234, 392) : tranchés en octobre « aux
+  exercices Python », qui ne les couvraient pas ; modèles de questions avec la case « programme Python » (#3318),
+  chantier `questions-2de-programmes` (2026-11-29, journal `docs/archive/wip/questions-2de-programmes-progress.md`,
+  scripts `docs/archive/wip/questions-2de-programmes/`). Un modèle par point, 3 variations, début de fonction
+  fourni, boucle exigée pour 226-227. Hasard (230, 234, 392) : la ligne qui tire au hasard est donnée, et la case
+  refixe la graine 0 avant chaque appel, de l'élève comme de la solution (#3390) ; les essais font varier leurs
+  arguments, sinon tous tirent la même suite. Ces modèles n'entrent ni en évaluation notée ni en combat.
+- **2-497** (« une probabilité est un nombre entre 0 et 1 », ajouté le 2026-11-29 par `idees-2de-probabilites`) :
+  le modèle de 6e `78dcb478` (6-186) réemployé, niveau `2` et tag 2-497 ajoutés (`questions-2de-497`).
+- **5 points sans modèle** :
+  - **Points-compétences** (2) — 353, 493 : hors questions. 216 et 217 (disjonction des cas, absurde) sont
+    couverts depuis par `questions-1spe-raisonnements` (`grades = ['2', '1_SPE']`) ; 494 (problèmes de géométrie
+    par des méthodes diverses) et 495 (modéliser par des fonctions) par les chantiers d'idées de la seconde.
+  - **Hors appli** (3) — 452, 454, 351 (« à l'aide d'un outil numérique »).
 
 ## Seconde (292 points, 213 avec une borne propre)
 
@@ -117,6 +166,18 @@ l2-1 à l2-10 tranchées par David le 2026-10-22, chaque fois la recommandation.
 - **2-489** — Effectuer un calcul littéral élémentaire : expressions multiplicatives
   - Les égalités de la liste du BO : x = 1 × x, x = x/1, (−1) × a = a/(−1) = −a ; 0 = 0x, 0/a = 0, x/a = (1/a)x, ab/c = a × (b/c) = (a/c) × b ; 1/(1/a) = a, 1/(a/b) = b/a, (a/b)/(c/d) = (a/b) : (c/d) = (a/b) ÷ (c/d) = (a/b) × (d/c) = ad/(bc). — _BO 2de p.5_ (BO)
   - ⚠ Fractions de la puce relues sur le rendu image de la page 5 du PDF (extraction pdftotext en plusieurs lignes).
+- **2-501** — Passer d'une écriture d'un nombre à une autre (décimale, fractionnaire, pourcentage)
+  - Point ajouté le 2026-11-30 (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`, chantier automatismes-lycee-calcul).
+  - Écritures décimale, fractionnaire et pourcentage d'un même nombre, dans les deux sens ; au niveau du lycée : pourcentages inférieurs à 1 % (jusqu'à 0,01 %), décimaux plus grands que 1 en fraction irréductible, sommes de fractions décimales ou entier moins une fraction simple écrits en décimal. — _BO 2de p.5_ (BO)
+  - Dénominateurs que le calcul mental permet (2, 4, 5, 8, 10, 20, 25, 50, 100, 1 000…) : ni division posée, ni écriture décimale illimitée. — _Décision de David, 2026-11-30_ (déduite)
+  - La puce reprend 6-106 (6e) ; le point ⚙ porte la difficulté de Seconde. L'écriture scientifique relève de 2-270.
+- **2-502** — Estimer un ordre de grandeur
+  - Ordre de grandeur d'un produit, d'un quotient, d'un pourcentage d'une quantité, d'une somme de puissances de 10, ou du rapport de deux grandeurs (« environ 10ⁿ fois plus »), par arrondi des données ; réponse en puissance de 10 ou choisie parmi des valeurs. — _BO 2de p.5_ (BO)
+  - Données tirées pour que la réponse ne se discute pas (pas de produit des mantisses proche de √10) ; calcul mental seulement. — _Décision de David, 2026-11-30_ (déduite)
+  - La puce reprend 6-119 (6e) ; le point ⚙ porte les puissances de 10 et les pourcentages.
+- **2-503** — S'assurer de la vraisemblance, de la cohérence d'un résultat
+  - Placer la virgule d'un résultat par un ordre de grandeur ; choisir l'unité ou la valeur vraisemblable d'une grandeur courante ; repérer un résultat forcément faux (moyenne hors des valeurs, probabilité hors de [0 ; 1], prix après remise plus grand que le prix). — _BO 2de p.5_ (BO)
+  - Pas de problème à plusieurs étapes à résoudre : seul le contrôle du résultat est demandé (5-001, de 5e, garde les problèmes).
 
 ### Automatismes > Fonctions et représentations
 
@@ -129,6 +190,22 @@ l2-1 à l2-10 tranchées par David le 2026-10-22, chaque fois la recommandation.
 
 - **2-401** — Calculer le périmètre d'un polygone.
   - Polygones ; le cercle, cité dans la même puce, est un autre savoir. — _BO 2de p.6_ (BO)
+
+### Automatismes > Probabilités
+
+Points ajoutés à la main le 2026-11-29 (migration `20261129104855_idees_2de_probabilites_points_automatismes`, chantier idees-2de-probabilites) ; les comptes de l'en-tête datent du 2026-10-22.
+
+- **2-497** — Savoir qu'une probabilité est un nombre entre 0 et 1
+  - Probabilité entre 0 et 1, bornes comprises (évènement impossible, évènement certain) ; valeur écrite sous forme décimale, fractionnaire ou de pourcentage. — _BO 2de p.6_ (déduite)
+  - ⚠ Lecture déduite (texte implicite) : les trois écritures viennent de la puce « Proportions et pourcentages » du même bloc d'automatismes (une proportion sous forme décimale, fractionnaire, pourcentage).
+- **2-498** — Calculer la probabilité de l'évènement contraire
+  - P(Ā) = 1 − P(A) ; contraire noté Ā (BO 2de p.4) ou dit en langage naturel (« ne pas … »). — _BO 2de p.6_ (BO)
+- **2-499** — Calculer la probabilité d'un évènement comme somme des probabilités des issues qui le composent
+  - Expérience à un nombre fini d'issues, loi donnée (liste ou tableau des probabilités des issues) ; une probabilité manquante se retrouve par la somme des issues égale à 1. — _BO 2de p.6_ (BO)
+  - Pas de somme des chemins d'un arbre (probabilités totales). — _BO 2de p.6_ (BO)
+  - ⚠ Décision l2-4 pour les arbres.
+- **2-500** — Utiliser la relation $P(A) = \tfrac{\text{Card}(A)}{\text{Card}(\Omega)}$ dans le cas de l'équiprobabilité
+  - Équiprobabilité donnée ou induite par l'énoncé (dé équilibré, tirage au hasard) ; Card(A) et Card(Ω) par dénombrement direct (liste, tableau à double entrée) ; ni factorielle ni coefficient binomial (absents du BO de 2de). — _BO 2de p.6_ (BO)
 
 ### Automatismes > Proportions et pourcentages
 

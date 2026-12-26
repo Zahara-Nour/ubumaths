@@ -24,6 +24,7 @@
  * - Score calculation: 20 - total_warnings (max 20, min 0)
  */
 
+import { throwServerError } from '#lib/server/utils/error-handler.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { error } from '@sveltejs/kit';
@@ -116,8 +117,11 @@ export async function getCurrentAcademicPeriod(options: {
 		.maybeSingle();
 
 	if (anneeError) {
-		logger.error('[getCurrentAcademicPeriod] Error fetching school year:', anneeError);
-		throw error(500, `Failed to fetch current academic period: ${anneeError.message}`);
+		throwServerError(
+			'warnings/getCurrentAcademicPeriod/annee',
+			anneeError,
+			'Impossible de charger la période scolaire en cours'
+		);
 	}
 
 	if (!annee) return null;
@@ -139,8 +143,11 @@ export async function getCurrentAcademicPeriod(options: {
 		.maybeSingle();
 
 	if (queryError) {
-		logger.error('[getCurrentAcademicPeriod] Error fetching period:', queryError);
-		throw error(500, `Failed to fetch current academic period: ${queryError.message}`);
+		throwServerError(
+			'warnings/getCurrentAcademicPeriod/periode',
+			queryError,
+			'Impossible de charger la période scolaire en cours'
+		);
 	}
 
 	// Type assertion: RPC returns proper structure
@@ -151,7 +158,8 @@ export async function getCurrentAcademicPeriod(options: {
  * Get warning counts for all students in a class for a specific period
  *
  * Uses optimized single-query aggregation with GROUP BY and COUNT.
- * Automatically verifies teacher ownership via RLS policies.
+ * Vérifie seulement que la classe existe (mono-professeur : prof et admin voient
+ * toutes les classes) ; l'accès réel est tenu par la RLS.
  *
  * @param options - Configuration object
  * @param options.classId - The class UUID
@@ -187,12 +195,15 @@ export async function getClassWarnings(options: {
 		.maybeSingle();
 
 	if (classError) {
-		logger.error('[getClassWarnings] Error verifying class ownership:', classError);
-		throw error(500, `Failed to verify class ownership: ${classError.message}`);
+		throwServerError(
+			'warnings/getClassWarnings/classe',
+			classError,
+			'Impossible de vérifier la classe'
+		);
 	}
 
 	if (!classCheck) {
-		logger.error('[getClassWarnings] Teacher does not own class:', classId);
+		logger.error('[getClassWarnings] Class not found or not visible:', classId);
 		throw error(403, 'Accès refusé aux avertissements de cette classe');
 	}
 
@@ -211,7 +222,11 @@ export async function getClassWarnings(options: {
 	};
 
 	if (warningsError) {
-		throw error(500, `Failed to fetch warnings: ${warningsError.message}`);
+		throwServerError(
+			'warnings/getClassWarnings/avertissements',
+			warningsError,
+			'Impossible de charger les avertissements'
+		);
 	}
 
 	// Aggregate warnings by student
@@ -241,53 +256,6 @@ export async function getClassWarnings(options: {
 }
 
 /**
- * Add a warning for a student via RPC
- *
- * Atomically inserts a warning and returns updated counts in a single DB call.
- * The RPC handles: auth check, type validation, max 20 limit, advisory lock.
- *
- * @param options - Configuration object
- * @returns Promise resolving to updated warning counts for the student
- */
-export async function addWarning(options: {
-	studentId: string;
-	classId: string;
-	periodId: string;
-	warningType: WarningType;
-	supabase: SupabaseClient<Database>;
-}): Promise<StudentWarningCounts> {
-	const { studentId, classId, periodId, warningType, supabase } = options;
-
-	const { data, error: rpcError } = await supabase.rpc('add_warning', {
-		p_student_id: studentId,
-		p_class_id: classId,
-		p_academic_period_id: periodId,
-		p_warning_type: warningType
-	});
-
-	if (rpcError) {
-		logger.error('[addWarning] RPC error:', rpcError);
-		throw error(500, `Failed to add warning: ${rpcError.message}`);
-	}
-
-	// RPC returns JSON; Supabase types it as `unknown` so we cast to our known shape
-	const result = data as unknown as {
-		success: boolean;
-		error?: string;
-		counts?: StudentWarningCounts;
-	};
-
-	if (!result.success) {
-		const msg = result.error || 'Unknown error';
-		if (msg.includes('Unauthorized')) throw error(403, msg);
-		if (msg.includes('20 warnings')) throw error(409, msg);
-		throw error(400, msg);
-	}
-
-	return result.counts ?? { C: 0, M: 0, R: 0, T: 0 };
-}
-
-/**
  * Add multiple warnings for a student in one atomic operation via RPC
  *
  * Inserts all warnings and returns updated counts. Enforces max 20 limit
@@ -313,8 +281,11 @@ export async function addWarningsBulk(options: {
 	});
 
 	if (rpcError) {
-		logger.error('[addWarningsBulk] RPC error:', rpcError);
-		throw error(500, `Failed to add warnings: ${rpcError.message}`);
+		throwServerError(
+			'warnings/addWarningsBulk',
+			rpcError,
+			'Impossible d’ajouter les avertissements'
+		);
 	}
 
 	// RPC returns JSON; Supabase types it as `unknown` so we cast to our known shape
@@ -366,8 +337,11 @@ export async function removeWarningsBulk(options: {
 	});
 
 	if (rpcError) {
-		logger.error('[removeWarningsBulk] RPC error:', rpcError);
-		throw error(500, `Failed to remove warnings: ${rpcError.message}`);
+		throwServerError(
+			'warnings/removeWarningsBulk',
+			rpcError,
+			'Impossible de retirer les avertissements'
+		);
 	}
 
 	const result = data as unknown as {
@@ -470,8 +444,11 @@ export async function getSchoolYearPeriods(options: {
 		.order('period_order', { ascending: true });
 
 	if (queryError) {
-		logger.error('[getSchoolYearPeriods] Error fetching periods:', queryError);
-		throw error(500, `Failed to fetch academic periods: ${queryError.message}`);
+		throwServerError(
+			'warnings/getSchoolYearPeriods',
+			queryError,
+			'Impossible de charger les périodes scolaires'
+		);
 	}
 
 	return data || [];
@@ -508,8 +485,11 @@ export async function getActiveSchoolYear(options: {
 		.maybeSingle();
 
 	if (queryError) {
-		logger.error('[getActiveSchoolYear] Error fetching school year:', queryError);
-		throw error(500, `Failed to fetch active school year: ${queryError.message}`);
+		throwServerError(
+			'warnings/getActiveSchoolYear',
+			queryError,
+			'Impossible de charger l’année scolaire active'
+		);
 	}
 
 	return data as SchoolYear | null;

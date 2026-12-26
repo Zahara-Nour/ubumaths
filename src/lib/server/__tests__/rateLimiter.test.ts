@@ -37,16 +37,20 @@ vi.mock('@supabase/supabase-js', () => ({
 // Import after mocks are set up
 import {
 	checkLoginRateLimitByIP,
+	LOGIN_IP_LIMIT,
+	SIGNUP_IP_LIMIT,
 	checkLoginRateLimitByEmail,
+	clearLoginRateLimitByEmail,
+	clearEndpointRateLimit,
 	checkSignupRateLimitByIP,
 	checkSignupRateLimitByEmail,
 	checkOAuthRateLimitByIP,
-	checkNotificationCreateRateLimit,
 	checkNotificationMarkRateLimit,
-	checkNotificationDeleteRateLimit,
 	checkElevationRateLimitByIP,
 	checkElevationRateLimitByEmail,
 	checkChildSignupRateLimitByClass,
+	checkClassSignupLinkRateLimitByIP,
+	checkPasswordResetRateLimitByIP,
 	checkEndpointRateLimit
 } from '../rateLimiter';
 
@@ -133,6 +137,26 @@ function createMockSupabase() {
 	};
 
 	const mockSupabase = {
+		// Seul usage : `from('rate_limits').delete().eq('key', k).select('key')`
+		// (remise à zéro du compteur par adresse après une connexion réussie).
+		from: (table: string) => {
+			if (table !== 'rate_limits') throw new Error(`Unexpected table: ${table}`);
+			return {
+				delete: () => ({
+					eq: (column: string, value: string) => ({
+						select: () => {
+							if (rpcFailure === 'throw') return Promise.reject(new Error('panne simulée'));
+							if (rpcFailure === 'error') {
+								return Promise.resolve({ data: null, error: { message: 'panne simulée' } });
+							}
+							if (column !== 'key') throw new Error(`Unexpected column: ${column}`);
+							const existed = rateLimits.delete(value);
+							return Promise.resolve({ data: existed ? [{ key: value }] : [], error: null });
+						}
+					})
+				})
+			};
+		},
 		rpc: (fn: string, args: Args) => {
 			if (fn !== 'check_and_increment_rate_limit') {
 				throw new Error(`Unexpected RPC: ${fn}`);
@@ -201,13 +225,13 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should track multiple attempts within window', async () => {
 			const testIP = '192.168.1.101';
 
-			// Attempts 1-5 should be allowed
-			for (let i = 1; i <= 5; i++) {
+			// Attempts 1-LOGIN_IP_LIMIT should be allowed
+			for (let i = 1; i <= LOGIN_IP_LIMIT; i++) {
 				const result = await checkLoginRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
 
-			// 6th attempt should be blocked
+			// Next attempt should be blocked
 			const blocked = await checkLoginRateLimitByIP(testIP);
 			expect(blocked.allowed).toBe(false);
 			expect(blocked.message).toContain('Trop de tentatives');
@@ -217,8 +241,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should block after exceeding limit', async () => {
 			const testIP = '192.168.1.102';
 
-			// Exceed limit (5 allowed + 1 blocked)
-			for (let i = 0; i < 6; i++) {
+			// Exceed limit (LOGIN_IP_LIMIT allowed + 1 blocked)
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -227,6 +251,15 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result.allowed).toBe(false);
 			expect(result.message).toBeDefined();
 			expect(result.message).toContain('Trop de tentatives');
+		});
+
+		it('lets a whole class log in from one school network', async () => {
+			// 2026-12-11 : la 6e connexion d'une classe bloquait le prof devant ses élèves.
+			const schoolIP = '192.168.1.104';
+			for (let i = 1; i <= 60; i++) {
+				const result = await checkLoginRateLimitByIP(schoolIP);
+				expect(result.allowed).toBe(true);
+			}
 		});
 
 		it('should handle missing IP gracefully', async () => {
@@ -238,7 +271,7 @@ describe('Rate Limiter (Database-backed)', () => {
 			const testIP = '192.168.1.103';
 
 			// Exceed limit
-			for (let i = 0; i < 6; i++) {
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -319,6 +352,69 @@ describe('Rate Limiter (Database-backed)', () => {
 		});
 	});
 
+	describe('Connexion réussie : le compteur par adresse repart de zéro', () => {
+		// 2026-12-11 : des élèves qui se connectaient sans se tromper étaient bloqués au 4e
+		// essai en 15 min. Seuls les échecs consécutifs doivent compter.
+		it('un élève qui se connecte souvent sans se tromper n’est jamais bloqué', async () => {
+			const email = 'eleve.assidu@exemple.fr';
+			for (let i = 0; i < 10; i++) {
+				const result = await checkLoginRateLimitByEmail(email);
+				expect(result.allowed).toBe(true);
+				await clearLoginRateLimitByEmail(email);
+			}
+		});
+
+		it('remet à zéro le compteur de l’adresse normalisée', async () => {
+			const email = 'eleve.distrait@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+
+			await clearLoginRateLimitByEmail('  Eleve.Distrait@Exemple.fr ');
+
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(true);
+		});
+
+		it('trois échecs de suite bloquent toujours', async () => {
+			const email = 'cible@exemple.fr';
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail(email);
+			expect((await checkLoginRateLimitByEmail(email)).allowed).toBe(false);
+		});
+
+		it('ne touche ni le compteur par IP ni celui d’une autre adresse', async () => {
+			const ip = '192.168.1.105';
+			await checkLoginRateLimitByIP(ip);
+			for (let i = 0; i < 3; i++) await checkLoginRateLimitByEmail('autre@exemple.fr');
+
+			await clearLoginRateLimitByEmail('eleve@exemple.fr');
+
+			expect(rateLimits.get(`ratelimit:login:ip:${ip}`)?.count).toBe(1);
+			expect(rateLimits.get('ratelimit:login:email:autre@exemple.fr')?.count).toBe(3);
+		});
+
+		it.each(['error', 'throw'] as const)(
+			'base en panne (%s) : ne lève pas, la connexion déjà réussie n’échoue pas',
+			async (mode) => {
+				rpcFailure = mode;
+				await expect(clearLoginRateLimitByEmail('eleve@exemple.fr')).resolves.toBeUndefined();
+			}
+		);
+
+		it('adresse vide : ne fait rien', async () => {
+			await expect(clearLoginRateLimitByEmail('')).resolves.toBeUndefined();
+		});
+	});
+
+	it('L256 — le quota rendu d’un endpoint laisse repasser aussitôt, sans toucher les autres clés', async () => {
+		await checkEndpointRateLimit('account_export:a', 1, 3600);
+		await checkEndpointRateLimit('account_export:b', 1, 3600);
+		expect((await checkEndpointRateLimit('account_export:a', 1, 3600)).allowed).toBe(false);
+
+		await clearEndpointRateLimit('account_export:a');
+
+		expect((await checkEndpointRateLimit('account_export:a', 1, 3600)).allowed).toBe(true);
+		expect((await checkEndpointRateLimit('account_export:b', 1, 3600)).allowed).toBe(false);
+	});
+
 	describe('Signup Rate Limiting by IP', () => {
 		it('should allow first signup attempt', async () => {
 			const testIP = '192.168.1.200';
@@ -326,11 +422,11 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result.allowed).toBe(true);
 		});
 
-		it('should block after 40 attempts (class-sized burst from one shared school IP)', async () => {
+		it('should block after SIGNUP_IP_LIMIT attempts (class-sized burst from one shared school IP)', async () => {
 			const testIP = '192.168.1.201';
 
-			// Attempts 1-40 should be allowed
-			for (let i = 1; i <= 40; i++) {
+			// Attempts 1-SIGNUP_IP_LIMIT should be allowed
+			for (let i = 1; i <= SIGNUP_IP_LIMIT; i++) {
 				const result = await checkSignupRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
@@ -345,8 +441,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should have 1 hour block duration (not 30 minutes)', async () => {
 			const testIP = '192.168.1.202';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
@@ -448,12 +544,112 @@ describe('Rate Limiter (Database-backed)', () => {
 		});
 	});
 
+	// L152 : en IPv6, un abonné change d'adresse à volonté dans son /64. Compté par adresse
+	// exacte, il contournait tous les plafonds par IP.
+	describe('IPv6 : un abonné (/64) partage un seul compteur (L152)', () => {
+		const PLAFONDS_PAR_IP = [
+			['connexion', checkLoginRateLimitByIP],
+			['connexion Google', checkOAuthRateLimitByIP],
+			['élévation admin', checkElevationRateLimitByIP],
+			['inscription', checkSignupRateLimitByIP],
+			['lien d’inscription d’une classe', checkClassSignupLinkRateLimitByIP],
+			['mot de passe oublié', checkPasswordResetRateLimitByIP]
+		] as const;
+
+		it.each(PLAFONDS_PAR_IP)('%s : deux adresses du même /64 → un compteur', async (_, check) => {
+			await check('2001:db8:1:2:aaaa::1');
+			await check('2001:DB8:1:2:bbbb:0:0:9');
+			const compteurs64 = [...rateLimits.values()].filter((r) => !r.key.includes('/48:'));
+			expect(compteurs64.map((r) => r.count)).toEqual([2]);
+			expect(compteurs64[0].key).toMatch(/:2001:db8:1:2$/);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : un autre /64 → un autre compteur', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:db8:1:3::1');
+			expect([...rateLimits.keys()].filter((k) => !k.includes('/48:'))).toHaveLength(2);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : IPv4 inchangée', async (_, check) => {
+			await check('203.0.113.7');
+			await check('::ffff:203.0.113.7');
+			expect([...rateLimits.keys()]).toHaveLength(1);
+			expect([...rateLimits.keys()][0]).toMatch(/:203\.0\.113\.7$/);
+		});
+
+		it('le plafond de l’élévation bloque un abonné qui change d’adresse', async () => {
+			for (let i = 1; i <= 5; i++) {
+				expect((await checkElevationRateLimitByIP(`2001:db8:1:2::${i}`)).allowed).toBe(true);
+			}
+			expect((await checkElevationRateLimitByIP('2001:db8:1:2::99')).allowed).toBe(false);
+		});
+	});
+
+	// L224 : un /48 IPv6 (tunnel gratuit) contient 65 536 blocs /64, donc autant de compteurs
+	// /64. Un second compteur par /48, au seuil dix fois plus large, borne cette rotation.
+	describe('IPv6 : un second compteur par /48, au seuil dix fois plus large (L224)', () => {
+		const PLAFONDS_PAR_IP = [
+			['connexion', checkLoginRateLimitByIP],
+			['connexion Google', checkOAuthRateLimitByIP],
+			['élévation admin', checkElevationRateLimitByIP],
+			['inscription', checkSignupRateLimitByIP],
+			['lien d’inscription d’une classe', checkClassSignupLinkRateLimitByIP],
+			['mot de passe oublié', checkPasswordResetRateLimitByIP]
+		] as const;
+		const compteurs48 = () => [...rateLimits.values()].filter((r) => r.key.includes('/48:'));
+
+		it.each(PLAFONDS_PAR_IP)('%s : deux /64 du même /48 → un compteur /48', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:DB8:0001:9::5');
+			expect(compteurs48().map((r) => r.count)).toEqual([2]);
+			expect(compteurs48()[0].key).toMatch(/\/48:2001:db8:1$/);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : un autre /48 → un autre compteur /48', async (_, check) => {
+			await check('2001:db8:1:2::1');
+			await check('2001:db8:2:2::1');
+			expect(compteurs48()).toHaveLength(2);
+		});
+
+		it.each(PLAFONDS_PAR_IP)('%s : IPv4 → aucun compteur /48', async (_, check) => {
+			await check('203.0.113.7');
+			await check('::ffff:203.0.113.7');
+			expect(compteurs48()).toHaveLength(0);
+			expect(rateLimits.size).toBe(1);
+		});
+
+		it('l’élévation (5 par /64) bloque le /48 au 51e essai, même depuis un /64 neuf', async () => {
+			for (let i = 1; i <= 50; i++) {
+				const result = await checkElevationRateLimitByIP(`2001:db8:1:${i.toString(16)}::1`);
+				expect(result.allowed).toBe(true);
+			}
+			const bloque = await checkElevationRateLimitByIP('2001:db8:1:ffff::1');
+			expect(bloque.allowed).toBe(false);
+			expect(bloque.message).toBeTruthy();
+			// Un autre /48 n'est pas touché
+			expect((await checkElevationRateLimitByIP('2001:db8:2:1::1')).allowed).toBe(true);
+		});
+
+		it('l’inscription (100 par /64) bloque le /48 au 1 001e essai', async () => {
+			for (let i = 0; i < SIGNUP_IP_LIMIT * 10; i++) {
+				const result = await checkSignupRateLimitByIP(`2001:db8:1:${i.toString(16)}::1`);
+				expect(result.allowed).toBe(true);
+			}
+			expect((await checkSignupRateLimitByIP('2001:db8:1:ffff::1')).allowed).toBe(false);
+		});
+
+		it('un essai refusé par le /64 ne compte pas dans le /48', async () => {
+			for (let i = 0; i < 8; i++) await checkElevationRateLimitByIP('2001:db8:1:2::1');
+			expect(compteurs48().map((r) => r.count)).toEqual([5]);
+		});
+	});
+
 	describe('French Error Messages', () => {
 		it('should return French error messages for login', async () => {
 			const testIP = '192.168.1.800';
 
 			// Exceed limit
-			for (let i = 0; i < 6; i++) {
+			for (let i = 0; i <= LOGIN_IP_LIMIT; i++) {
 				await checkLoginRateLimitByIP(testIP);
 			}
 
@@ -465,8 +661,8 @@ describe('Rate Limiter (Database-backed)', () => {
 		it('should return French error messages for signup', async () => {
 			const testIP = '192.168.1.900';
 
-			// Exceed limit (41 > 40)
-			for (let i = 0; i < 41; i++) {
+			// Exceed limit
+			for (let i = 0; i <= SIGNUP_IP_LIMIT; i++) {
 				await checkSignupRateLimitByIP(testIP);
 			}
 
@@ -477,208 +673,6 @@ describe('Rate Limiter (Database-backed)', () => {
 	});
 
 	describe('Notification Rate Limits', () => {
-		describe('checkNotificationCreateRateLimit', () => {
-			describe('Teacher Rate Limit (10/hour)', () => {
-				it('should allow teachers up to 10 notifications per hour', async () => {
-					const userId = 'test-teacher-id-1';
-
-					// First 10 requests should succeed
-					for (let i = 0; i < 10; i++) {
-						const result = await checkNotificationCreateRateLimit(userId, 'teacher');
-						expect(result.allowed).toBe(true);
-						expect(result.message).toBeUndefined();
-						expect(result.retryAfter).toBeUndefined();
-					}
-				});
-
-				it('should block teachers after 10 notifications per hour', async () => {
-					const userId = 'test-teacher-id-2';
-
-					// Exhaust limit (10 requests)
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userId, 'teacher');
-					}
-
-					// 11th request should be blocked
-					const result = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toContain('Limite de création de notifications');
-					expect(result.retryAfter).toBeDefined();
-					expect(result.retryAfter).toBeGreaterThan(0);
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should return correct French error message when limit exceeded', async () => {
-					const userId = 'test-teacher-id-3';
-
-					// Exhaust limit
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userId, 'teacher');
-					}
-
-					const result = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toContain('Limite de création de notifications atteinte');
-					expect(result.message).toContain('notifications');
-				});
-
-				it('should return retryAfter value when teacher limit exceeded', async () => {
-					const userId = 'test-teacher-id-4';
-
-					// Exhaust limit
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userId, 'teacher');
-					}
-
-					const result = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.retryAfter).toBeDefined();
-					expect(typeof result.retryAfter).toBe('number');
-					expect(result.retryAfter).toBeGreaterThan(0);
-					// Should be at most 1 hour (3600 seconds)
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should reset after time window expires', async () => {
-					const userId = 'test-teacher-id-5';
-
-					// Exceed limit
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userId, 'teacher');
-					}
-
-					// Verify blocked
-					let result = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-
-					// Manually expire the entry (simulates time passing)
-					expireEntry(`notification_create:${userId}`);
-
-					// Should be allowed again
-					result = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(true);
-				});
-			});
-
-			describe('Admin Rate Limit (50/hour)', () => {
-				it('should allow admins up to 50 notifications per hour', async () => {
-					const userId = 'test-admin-id-1';
-
-					// First 50 requests should succeed
-					for (let i = 0; i < 50; i++) {
-						const result = await checkNotificationCreateRateLimit(userId, 'admin');
-						expect(result.allowed).toBe(true);
-					}
-				});
-
-				it('should block admins after 50 notifications per hour', async () => {
-					const userId = 'test-admin-id-2';
-
-					// Exhaust limit (50 requests)
-					for (let i = 0; i < 50; i++) {
-						await checkNotificationCreateRateLimit(userId, 'admin');
-					}
-
-					// 51st request should be blocked
-					const result = await checkNotificationCreateRateLimit(userId, 'admin');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toBeDefined();
-					expect(result.retryAfter).toBeDefined();
-					expect(result.retryAfter).toBeGreaterThan(0);
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should allow more requests for admins than teachers', async () => {
-					const adminId = 'test-admin-id-3';
-					const teacherId = 'test-teacher-id-6';
-
-					// Teacher should be blocked after 10
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(teacherId, 'teacher');
-					}
-					const teacherResult = await checkNotificationCreateRateLimit(teacherId, 'teacher');
-					expect(teacherResult.allowed).toBe(false);
-
-					// Admin should still be allowed after 10 (up to 50)
-					for (let i = 0; i < 25; i++) {
-						const adminResult = await checkNotificationCreateRateLimit(adminId, 'admin');
-						expect(adminResult.allowed).toBe(true);
-					}
-				});
-			});
-
-			describe('Role-Based Limits', () => {
-				it('should apply different limits based on role', async () => {
-					const userId = 'test-user-id-1';
-
-					// As teacher: 10 requests allowed
-					for (let i = 0; i < 10; i++) {
-						const result = await checkNotificationCreateRateLimit(userId, 'teacher');
-						expect(result.allowed).toBe(true);
-					}
-
-					// 11th request as teacher should fail
-					const teacherResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(teacherResult.allowed).toBe(false);
-				});
-
-				it('should track limits independently for different users', async () => {
-					const userA = 'test-user-a';
-					const userB = 'test-user-b';
-
-					// User A exhausts their limit
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userA, 'teacher');
-					}
-					const userAResult = await checkNotificationCreateRateLimit(userA, 'teacher');
-					expect(userAResult.allowed).toBe(false);
-
-					// User B should still have their full quota
-					const userBResult = await checkNotificationCreateRateLimit(userB, 'teacher');
-					expect(userBResult.allowed).toBe(true);
-				});
-
-				it('should default to teacher limit for invalid roles', async () => {
-					const userId = 'test-user-id-2';
-
-					// Using 'student' role (not admin) should default to teacher limit (10)
-					for (let i = 0; i < 10; i++) {
-						const result = await checkNotificationCreateRateLimit(userId, 'student');
-						expect(result.allowed).toBe(true);
-					}
-
-					// 11th request should be blocked (teacher limit applied)
-					const result = await checkNotificationCreateRateLimit(userId, 'student');
-					expect(result.allowed).toBe(false);
-				});
-			});
-
-			describe('Edge Cases', () => {
-				it('should handle missing userId gracefully (fail-open)', async () => {
-					const result = await checkNotificationCreateRateLimit('', 'teacher');
-					expect(result.allowed).toBe(true);
-					expect(result.message).toBeUndefined();
-				});
-
-				it('should handle concurrent requests correctly', async () => {
-					const userId = 'test-concurrent-create-1';
-
-					// Simulate concurrent requests
-					const results = await Promise.all(
-						Array.from({ length: 15 }, () => checkNotificationCreateRateLimit(userId, 'teacher'))
-					);
-
-					// Should handle all requests
-					const allowed = results.filter((r) => r.allowed).length;
-					const blocked = results.filter((r) => !r.allowed).length;
-
-					expect(allowed + blocked).toBe(15);
-					// At least 10 should be allowed (the limit)
-					expect(allowed).toBeGreaterThanOrEqual(10);
-				});
-			});
-		});
-
 		describe('checkNotificationMarkRateLimit', () => {
 			describe('Mark-Read Rate Limit (30/15min)', () => {
 				it('should allow up to 30 mark-read actions per 15 minutes', async () => {
@@ -778,21 +772,6 @@ describe('Rate Limiter (Database-backed)', () => {
 					const userBResult = await checkNotificationMarkRateLimit(userB);
 					expect(userBResult.allowed).toBe(true);
 				});
-
-				it('should not share limits with notification creation', async () => {
-					const userId = 'test-mark-user-6';
-
-					// Exhaust mark-read limit
-					for (let i = 0; i < 30; i++) {
-						await checkNotificationMarkRateLimit(userId);
-					}
-					const markResult = await checkNotificationMarkRateLimit(userId);
-					expect(markResult.allowed).toBe(false);
-
-					// Notification creation should still work (different limit)
-					const createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(createResult.allowed).toBe(true);
-				});
 			});
 
 			describe('Edge Cases', () => {
@@ -817,303 +796,6 @@ describe('Rate Limiter (Database-backed)', () => {
 					expect(allowed + blocked).toBe(35);
 					// At least 30 should be allowed (the limit)
 					expect(allowed).toBeGreaterThanOrEqual(30);
-				});
-			});
-		});
-
-		describe('checkNotificationDeleteRateLimit', () => {
-			describe('Teacher Rate Limit (20/hour)', () => {
-				it('should allow teachers up to 20 deletions per hour', async () => {
-					const userId = 'test-teacher-delete-1';
-
-					// First 20 requests should succeed
-					for (let i = 0; i < 20; i++) {
-						const result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-						expect(result.allowed).toBe(true);
-						expect(result.message).toBeUndefined();
-						expect(result.retryAfter).toBeUndefined();
-					}
-				});
-
-				it('should block teachers after 20 deletions per hour', async () => {
-					const userId = 'test-teacher-delete-2';
-
-					// Exhaust limit (20 requests)
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					// 21st request should be blocked
-					const result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toContain('Limite de suppression');
-					expect(result.retryAfter).toBeDefined();
-					expect(result.retryAfter).toBeGreaterThan(0);
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should have higher limit than create (20 vs 10)', async () => {
-					const userId = 'test-teacher-delete-3';
-
-					// Can create 10 notifications
-					for (let i = 0; i < 10; i++) {
-						const createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-						expect(createResult.allowed).toBe(true);
-					}
-
-					// Create limit exhausted
-					const createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(createResult.allowed).toBe(false);
-
-					// But can still delete 20 notifications
-					for (let i = 0; i < 20; i++) {
-						const deleteResult = await checkNotificationDeleteRateLimit(userId, 'teacher');
-						expect(deleteResult.allowed).toBe(true);
-					}
-
-					// Delete limit exhausted after 20
-					const deleteResult = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(deleteResult.allowed).toBe(false);
-				});
-
-				it('should return retryAfter value when limit exceeded', async () => {
-					const userId = 'test-teacher-delete-4';
-
-					// Exhaust limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					const result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.retryAfter).toBeDefined();
-					expect(typeof result.retryAfter).toBe('number');
-					expect(result.retryAfter).toBeGreaterThan(0);
-					// Should be at most 1 hour (3600 seconds)
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should return correct French error message when limit exceeded', async () => {
-					const userId = 'test-teacher-delete-5';
-
-					// Exhaust limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					const result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toContain('Limite de suppression de notifications atteinte');
-					expect(result.message).toContain('suppression');
-				});
-
-				it('should reset after time window expires', async () => {
-					const userId = 'test-teacher-delete-6';
-
-					// Exceed limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					// Verify blocked
-					let result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-
-					// Manually expire the entry (simulates time passing)
-					expireEntry(`notification_delete:${userId}`);
-
-					// Should be allowed again
-					result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(true);
-				});
-			});
-
-			describe('Admin Rate Limit (100/hour)', () => {
-				it('should allow admins up to 100 deletions per hour', async () => {
-					const userId = 'test-admin-delete-1';
-
-					// First 100 requests should succeed
-					for (let i = 0; i < 100; i++) {
-						const result = await checkNotificationDeleteRateLimit(userId, 'admin');
-						expect(result.allowed).toBe(true);
-					}
-				});
-
-				it('should block admins after 100 deletions per hour', async () => {
-					const userId = 'test-admin-delete-2';
-
-					// Exhaust limit (100 requests)
-					for (let i = 0; i < 100; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'admin');
-					}
-
-					// 101st request should be blocked
-					const result = await checkNotificationDeleteRateLimit(userId, 'admin');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toBeDefined();
-					expect(result.retryAfter).toBeDefined();
-					expect(result.retryAfter).toBeGreaterThan(0);
-					expect(result.retryAfter).toBeLessThanOrEqual(3600);
-				});
-
-				it('should allow more deletions for admins than teachers (100 vs 20)', async () => {
-					const adminId = 'test-admin-delete-3';
-					const teacherId = 'test-teacher-delete-7';
-
-					// Teacher should be blocked after 20
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(teacherId, 'teacher');
-					}
-					const teacherResult = await checkNotificationDeleteRateLimit(teacherId, 'teacher');
-					expect(teacherResult.allowed).toBe(false);
-
-					// Admin should still be allowed after 20 (up to 100)
-					for (let i = 0; i < 50; i++) {
-						const adminResult = await checkNotificationDeleteRateLimit(adminId, 'admin');
-						expect(adminResult.allowed).toBe(true);
-					}
-				});
-
-				it('should have higher limit than admin create (100 vs 50)', async () => {
-					const userId = 'test-admin-delete-4';
-
-					// Can create 50 notifications
-					for (let i = 0; i < 50; i++) {
-						const createResult = await checkNotificationCreateRateLimit(userId, 'admin');
-						expect(createResult.allowed).toBe(true);
-					}
-
-					// Create limit exhausted
-					const createResult = await checkNotificationCreateRateLimit(userId, 'admin');
-					expect(createResult.allowed).toBe(false);
-
-					// But can still delete 100 notifications
-					for (let i = 0; i < 100; i++) {
-						const deleteResult = await checkNotificationDeleteRateLimit(userId, 'admin');
-						expect(deleteResult.allowed).toBe(true);
-					}
-
-					// Delete limit exhausted after 100
-					const deleteResult = await checkNotificationDeleteRateLimit(userId, 'admin');
-					expect(deleteResult.allowed).toBe(false);
-				});
-			});
-
-			describe('Delete vs Create Isolation', () => {
-				it('should track delete and create limits independently', async () => {
-					const userId = 'test-isolation-1';
-
-					// Exhaust delete limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-					const deleteResult = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(deleteResult.allowed).toBe(false);
-
-					// Create limit should still work (different quota)
-					const createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(createResult.allowed).toBe(true);
-				});
-
-				it('should not allow create/delete loops to bypass limits', async () => {
-					const userId = 'test-isolation-2';
-
-					// Use up create quota (10)
-					for (let i = 0; i < 10; i++) {
-						await checkNotificationCreateRateLimit(userId, 'teacher');
-					}
-					let createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(createResult.allowed).toBe(false);
-
-					// Use up delete quota (20)
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-					let deleteResult = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(deleteResult.allowed).toBe(false);
-
-					// Both should remain blocked (no quota sharing)
-					createResult = await checkNotificationCreateRateLimit(userId, 'teacher');
-					expect(createResult.allowed).toBe(false);
-					deleteResult = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(deleteResult.allowed).toBe(false);
-				});
-			});
-
-			describe('Edge Cases', () => {
-				it('should handle missing userId gracefully (fail-open)', async () => {
-					const result = await checkNotificationDeleteRateLimit('', 'teacher');
-					expect(result.allowed).toBe(true);
-					expect(result.message).toBeUndefined();
-				});
-
-				it('should handle concurrent delete requests correctly', async () => {
-					const userId = 'test-concurrent-delete-1';
-
-					// Simulate concurrent requests
-					const results = await Promise.all(
-						Array.from({ length: 25 }, () => checkNotificationDeleteRateLimit(userId, 'teacher'))
-					);
-
-					// Should handle all requests
-					const allowed = results.filter((r) => r.allowed).length;
-					const blocked = results.filter((r) => !r.allowed).length;
-
-					expect(allowed + blocked).toBe(25);
-					// At least 20 should be allowed (the limit)
-					expect(allowed).toBeGreaterThanOrEqual(20);
-				});
-
-				it('should reset after time window expires', async () => {
-					const userId = 'test-delete-reset-1';
-
-					// Exceed limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					// Verify blocked
-					let result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-
-					// Manually expire the entry (simulates time passing)
-					expireEntry(`notification_delete:${userId}`);
-
-					// Should be allowed again
-					result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(true);
-				});
-
-				it('should track limits independently for different users', async () => {
-					const userA = 'test-delete-user-a';
-					const userB = 'test-delete-user-b';
-
-					// User A exhausts their limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userA, 'teacher');
-					}
-					const userAResult = await checkNotificationDeleteRateLimit(userA, 'teacher');
-					expect(userAResult.allowed).toBe(false);
-
-					// User B should still have their full quota
-					const userBResult = await checkNotificationDeleteRateLimit(userB, 'teacher');
-					expect(userBResult.allowed).toBe(true);
-				});
-			});
-
-			describe('French Error Messages', () => {
-				it('should return French error message when limit exceeded', async () => {
-					const userId = 'test-delete-french-1';
-
-					// Exhaust limit
-					for (let i = 0; i < 20; i++) {
-						await checkNotificationDeleteRateLimit(userId, 'teacher');
-					}
-
-					const result = await checkNotificationDeleteRateLimit(userId, 'teacher');
-					expect(result.allowed).toBe(false);
-					expect(result.message).toContain('suppression');
-					expect(result.message).toContain('Limite');
 				});
 			});
 		});
@@ -1191,31 +873,33 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result1.allowed).toBe(true);
 
 			// Subsequent requests should use UPDATE
-			for (let i = 0; i < 4; i++) {
+			for (let i = 1; i < LOGIN_IP_LIMIT; i++) {
 				const result = await checkLoginRateLimitByIP(testIP);
 				expect(result.allowed).toBe(true);
 			}
 
-			// 6th request should be blocked
+			// Next request should be blocked
 			const blocked = await checkLoginRateLimitByIP(testIP);
 			expect(blocked.allowed).toBe(false);
 
-			// Final count should be exactly 5 (not higher due to race conditions)
+			// Final count should be exactly the limit (not higher due to race conditions)
 			const entry = rateLimits.get(`ratelimit:login:ip:${testIP}`);
 			expect(entry).toBeDefined();
-			expect(entry?.count).toBe(5);
+			expect(entry?.count).toBe(LOGIN_IP_LIMIT);
 		});
 
 		it('should never exceed maxAttempts even with concurrent requests', async () => {
 			const testIP = '192.168.1.1000';
 
 			// Send many concurrent requests
-			await Promise.all(Array.from({ length: 50 }, () => checkLoginRateLimitByIP(testIP)));
+			await Promise.all(
+				Array.from({ length: LOGIN_IP_LIMIT * 2 }, () => checkLoginRateLimitByIP(testIP))
+			);
 
-			// CRITICAL: Final count must never exceed maxAttempts (5)
+			// CRITICAL: Final count must never exceed maxAttempts (LOGIN_IP_LIMIT)
 			// This verifies the atomic UPDATE's .lt(maxAttempts) condition works
 			const entry = rateLimits.get(`ratelimit:login:ip:${testIP}`);
-			expect(entry?.count).toBeLessThanOrEqual(5);
+			expect(entry?.count).toBeLessThanOrEqual(LOGIN_IP_LIMIT);
 		});
 
 		it('should isolate rate limits per key (different IPs)', async () => {
@@ -1223,27 +907,18 @@ describe('Rate Limiter (Database-backed)', () => {
 
 			// Each IP sends concurrent requests
 			await Promise.all(
-				ips.map((ip) => Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(ip))))
+				ips.map((ip) =>
+					Promise.all(
+						Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(ip))
+					)
+				)
 			);
 
 			// Verify each IP's count doesn't exceed limit
 			for (const ip of ips) {
 				const entry = rateLimits.get(`ratelimit:login:ip:${ip}`);
-				expect(entry?.count).toBeLessThanOrEqual(5);
+				expect(entry?.count).toBeLessThanOrEqual(LOGIN_IP_LIMIT);
 			}
-		});
-
-		it('should enforce notification creation limits under concurrency', async () => {
-			const userId = 'test-race-notification-1';
-
-			// Send concurrent notification creation requests (limit is 10)
-			await Promise.all(
-				Array.from({ length: 30 }, () => checkNotificationCreateRateLimit(userId, 'teacher'))
-			);
-
-			// Final count must not exceed 10
-			const entry = rateLimits.get(`notification_create:${userId}`);
-			expect(entry?.count).toBeLessThanOrEqual(10);
 		});
 
 		it('should prevent count overflow with email rate limiting', async () => {
@@ -1266,19 +941,25 @@ describe('Rate Limiter (Database-backed)', () => {
 
 			// Run multiple operations concurrently
 			await Promise.all([
-				Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(testIP1))),
-				Promise.all(Array.from({ length: 10 }, () => checkLoginRateLimitByIP(testIP2))),
-				Promise.all(Array.from({ length: 6 }, () => checkLoginRateLimitByEmail(testEmail1))),
 				Promise.all(
-					Array.from({ length: 15 }, () => checkNotificationCreateRateLimit(userId1, 'teacher'))
-				)
+					Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(testIP1))
+				),
+				Promise.all(
+					Array.from({ length: LOGIN_IP_LIMIT + 10 }, () => checkLoginRateLimitByIP(testIP2))
+				),
+				Promise.all(Array.from({ length: 6 }, () => checkLoginRateLimitByEmail(testEmail1))),
+				Promise.all(Array.from({ length: 35 }, () => checkNotificationMarkRateLimit(userId1)))
 			]);
 
 			// Verify each key's count doesn't exceed its limit
-			expect(rateLimits.get(`ratelimit:login:ip:${testIP1}`)?.count).toBeLessThanOrEqual(5);
-			expect(rateLimits.get(`ratelimit:login:ip:${testIP2}`)?.count).toBeLessThanOrEqual(5);
+			expect(rateLimits.get(`ratelimit:login:ip:${testIP1}`)?.count).toBeLessThanOrEqual(
+				LOGIN_IP_LIMIT
+			);
+			expect(rateLimits.get(`ratelimit:login:ip:${testIP2}`)?.count).toBeLessThanOrEqual(
+				LOGIN_IP_LIMIT
+			);
 			expect(rateLimits.get(`ratelimit:login:email:${testEmail1}`)?.count).toBeLessThanOrEqual(3);
-			expect(rateLimits.get(`notification_create:${userId1}`)?.count).toBeLessThanOrEqual(10);
+			expect(rateLimits.get(`notification_mark:${userId1}`)?.count).toBeLessThanOrEqual(30);
 		});
 	});
 	describe('Panne de la base (B8) : élévation fermée, connexion ouverte', () => {
@@ -1364,6 +1045,35 @@ describe('Rate Limiter (Database-backed)', () => {
 
 		it('classe absente : refus', async () => {
 			expect((await checkChildSignupRateLimitByClass('')).allowed).toBe(false);
+		});
+	});
+
+	// Lien d'inscription d'une classe : la page montre le nom de la classe et de l'école,
+	// donc rien sans comptage (fermé en panne, IP absente refusée).
+	describe('Plafond du lien d’inscription d’une classe (200 / h par réseau)', () => {
+		const message = 'Trop de tentatives depuis ce réseau. Réessayer dans 1 heure.';
+
+		it('200 lectures passent, la 201e est refusée avec le message prévu', async () => {
+			for (let i = 0; i < 200; i++) {
+				expect((await checkClassSignupLinkRateLimitByIP('192.0.2.20')).allowed).toBe(true);
+			}
+			const blocked = await checkClassSignupLinkRateLimitByIP('192.0.2.20');
+			expect(blocked.allowed).toBe(false);
+			expect(blocked.message).toBe(message);
+			expect(rateLimits.get('ratelimit:signup-link:192.0.2.20')?.count).toBe(200);
+		});
+
+		it.each(['error', 'throw'] as const)('base en panne (%s) : refus', async (mode) => {
+			rpcFailure = mode;
+			const result = await checkClassSignupLinkRateLimitByIP('192.0.2.20');
+			expect(result.allowed).toBe(false);
+			expect(result.message).toBe(message);
+		});
+
+		it('IP absente : refus, sans toucher la base', async () => {
+			const result = await checkClassSignupLinkRateLimitByIP('');
+			expect(result).toEqual({ allowed: false, message });
+			expect(rateLimits.size).toBe(0);
 		});
 	});
 });

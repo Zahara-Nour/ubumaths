@@ -68,6 +68,8 @@ export const DOMAINS: Domain[] = [
 			'academic_periods',
 			'classes',
 			'class_members',
+			'class_groups',
+			'class_group_members',
 			'class_schedules',
 			'profiles',
 			'pending_students',
@@ -104,7 +106,8 @@ export const DOMAINS: Domain[] = [
 			'classification_nodes',
 			'tags',
 			'resource_tags',
-			'source_types'
+			'source_types',
+			'exam_papers'
 		]
 	},
 	{
@@ -113,8 +116,6 @@ export const DOMAINS: Domain[] = [
 			'question_',
 			'exercise_',
 			'exercises',
-			'template_',
-			'user_favorite_templates',
 			'student_exercise_mastery',
 			'series',
 			'migration_'
@@ -128,6 +129,7 @@ export const DOMAINS: Domain[] = [
 			'class_journal_',
 			'class_course_',
 			'journal_entry_',
+			'journal_homework_',
 			'student_checklist_progress'
 		]
 	},
@@ -139,6 +141,7 @@ export const DOMAINS: Domain[] = [
 	{ title: 'Dictionnaire (mots mathématiques)', match: ['dictionary_'] },
 	{ title: 'Révisions (SRS)', match: ['srs_'] },
 	{ title: 'Python', match: ['python_'] },
+	{ title: 'Blocs (exercices de programmation)', match: ['blockly_'] },
 	{
 		title: 'Messagerie, notifications, modération',
 		match: ['message', 'private_messages', 'conversation', 'moderation_logs', 'notification']
@@ -148,6 +151,9 @@ export const DOMAINS: Domain[] = [
 		title: 'Jeux, défis et récompenses',
 		match: [
 			'game_',
+			'grand_prix_',
+			'czar_',
+			'polonais_duel',
 			'minesweeper_',
 			'mathemo_scores',
 			'riddle',
@@ -157,6 +163,8 @@ export const DOMAINS: Domain[] = [
 			'vip_',
 			'bonus_history',
 			'daily_game_rewards',
+			'comptes_daily_wins',
+			'epures_daily_wins',
 			'weekly_',
 			'reward_events',
 			'buddy_skins',

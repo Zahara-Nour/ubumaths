@@ -227,5 +227,8 @@
 			},
 			"answers": ["5"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

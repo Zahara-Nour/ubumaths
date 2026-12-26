@@ -1,0 +1,406 @@
+{
+	"id": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TCOMP-280"
+	},
+	"title": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+	"description": "Intégrale en contexte : coût marginal → augmentation du coût ; concentration moyenne d'un médicament ; puissance → énergie ; température moyenne sur 24 h ; courbe de Lorenz x⁴ → indice de Gini",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $q$ tonnes d'un produit, pour $q$ entre $0$ et $30$. Son **coût marginal**, en milliers d'euros par tonne, est $C'(q)=2q+10$ : c'est la dérivée du coût total $C(q)$.\n\nLa production passe de $10$ à $20$ tonnes. De combien le coût total augmente-t-il, en milliers d'euros ?\n\n$?$ milliers d'euros",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "400",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"message": "Tu as fait la différence des coûts marginaux. L'augmentation du coût total est l'intégrale du coût marginal : on prend une primitive, puis la différence de ses valeurs en $20$ et en $10$.",
+							"label": "Différence des coûts marginaux"
+						},
+						{
+							"answer": "600",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $10$ : la production part de $10$ tonnes, pas de $0$.",
+							"label": "Borne du bas oubliée"
+						},
+						{
+							"answer": "500",
+							"message": "Tu as multiplié le coût marginal en $20$ par $10$ tonnes, comme s'il était constant. Il augmente avec $q$ : il faut intégrer.",
+							"label": "Coût marginal pris constant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coût total est une primitive du coût marginal : l'augmentation est $C(20)-C(10)=\\displaystyle\\int_{10}^{20}(2q+10)\\,\\mathrm{d}q$.",
+					"Une primitive de $2q+10$ est $q\\mapsto q^2+10q$.",
+					"$\\left(20^2+10\\times20\\right)-\\left(10^2+10\\times10\\right)=600-200=\\textcolor{{{color:primary.0}}}{400}$ milliers d'euros."
+				]
+			},
+			"hint": "Le coût total est une primitive du coût marginal : intègre $C'$ de $10$ à $20$."
+		},
+		{
+			"statement": "Après une injection, la concentration d'un médicament dans le sang, en mg/L, est $c(t)=12e^{-0{,}5t}$, où $t$ est le temps en heures.\n\nQuelle est la concentration moyenne pendant les $4$ premières heures, en mg/L, arrondie au centième ?\n\n$?$ mg/L",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5.19",
+					"expectedErrors": [
+						{
+							"answer": "20.75",
+							"message": "C'est l'intégrale sur $[0;4]$. La concentration moyenne s'obtient en la divisant par la durée, $4$ heures.",
+							"label": "Oubli de 1/T"
+						},
+						{
+							"answer": "6.81",
+							"message": "Tu as fait la moyenne des concentrations au début et à la fin. La concentration moyenne tient compte de toutes les valeurs : c'est l'intégrale divisée par la durée.",
+							"label": "Moyenne des valeurs extrêmes"
+						},
+						{
+							"answer": "-0.81",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle ne vaut pas $0$ ici. Une concentration moyenne est positive.",
+							"label": "Primitive en 0 oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La concentration moyenne sur $[0;4]$ est la valeur moyenne $\\dfrac{1}{4}\\displaystyle\\int_0^4 c(t)\\,\\mathrm{d}t$.",
+					"Une primitive de $t\\mapsto12e^{-0{,}5t}$ est $t\\mapsto-24e^{-0{,}5t}$, donc $\\displaystyle\\int_0^4 c(t)\\,\\mathrm{d}t=-24e^{-2}+24$.",
+					"Concentration moyenne : $\\dfrac{24-24e^{-2}}{4}=6-6e^{-2}\\approx\\textcolor{{{color:primary.0}}}{5{,}19}$ mg/L."
+				]
+			},
+			"hint": "Une moyenne sur $[0;4]$ : intégrale sur $[0;4]$, divisée par la longueur de l'intervalle."
+		},
+		{
+			"statement": "Après son démarrage, la puissance électrique consommée par une machine, en kilowatts (kW), est $P(t)=10e^{-0{,}2t}$, où $t$ est le temps en heures. L'énergie consommée entre deux instants est l'intégrale de la puissance entre ces instants.\n\nQuelle énergie la machine consomme-t-elle pendant les $4$ premières heures, en kilowattheures (kWh), arrondie au centième ?\n\n$?$ kWh",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "27.53",
+					"expectedErrors": [
+						{
+							"answer": "17.97",
+							"message": "Tu as multiplié la puissance au bout de $4$ heures par la durée, comme si elle était constante. Elle diminue : l'énergie est l'intégrale de la puissance.",
+							"label": "Puissance prise constante"
+						},
+						{
+							"answer": "-22.47",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle ne vaut pas $0$ ici. Une énergie consommée est positive.",
+							"label": "Primitive en 0 oubliée"
+						},
+						{
+							"answer": "6.88",
+							"message": "Tu as divisé par la durée : c'est la puissance moyenne, en kW. L'énergie, en kWh, est l'intégrale elle-même.",
+							"label": "Divisé par la durée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'énergie consommée est $\\displaystyle\\int_0^4 P(t)\\,\\mathrm{d}t$.",
+					"Une primitive de $t\\mapsto10e^{-0{,}2t}$ est $t\\mapsto-50e^{-0{,}2t}$.",
+					"$\\displaystyle\\int_0^4 P(t)\\,\\mathrm{d}t=-50e^{-0{,}8}+50\\approx\\textcolor{{{color:primary.0}}}{27{,}53}$ kWh."
+				]
+			},
+			"hint": "Intègre la puissance de $0$ à $4$ ; une primitive de l'exponentielle de $-0{,}2t$ se trouve en divisant par $-0{,}2$."
+		},
+		{
+			"statement": "Un jour de printemps, la température extérieure, en °C, est modélisée par $T(t)=-0{,}05t^2+1{,}2t+8$, où $t$ est l'heure, de $0$ à $24$.\n\nQuelle est la température moyenne sur cette journée, en °C ?\n\n$?$ °C",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "12.8",
+					"expectedErrors": [
+						{
+							"answer": "307.2",
+							"message": "C'est l'intégrale sur $[0;24]$. La température moyenne s'obtient en la divisant par la durée, $24$ heures.",
+							"label": "Oubli de 1/24"
+						},
+						{
+							"answer": "8",
+							"message": "Tu as fait la moyenne des températures à $0$ h et à $24$ h. La température moyenne tient compte de toutes les valeurs de la journée : c'est l'intégrale divisée par $24$.",
+							"label": "Moyenne de T(0) et T(24)"
+						},
+						{
+							"answer": "15.2",
+							"message": "C'est la température à midi, au milieu de la journée. La valeur moyenne n'est pas la valeur au milieu de l'intervalle.",
+							"label": "Valeur à midi"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La température moyenne sur $[0;24]$ est $\\dfrac{1}{24}\\displaystyle\\int_0^{24}T(t)\\,\\mathrm{d}t$.",
+					"Une primitive de $T$ est $t\\mapsto-\\dfrac{0{,}05}{3}t^3+0{,}6t^2+8t$, qui vaut $-230{,}4+345{,}6+192=307{,}2$ en $24$ et $0$ en $0$.",
+					"Température moyenne : $\\dfrac{307{,}2}{24}=\\textcolor{{{color:primary.0}}}{12{,}8}$ °C."
+				]
+			},
+			"hint": "Une moyenne sur la journée : intégrale sur $[0;24]$, divisée par $24$."
+		},
+		{
+			"statement": "Dans un pays, la répartition des revenus est décrite par la **courbe de Lorenz** $L(x)=x^4$, pour $x$ dans $[0;1]$ : les $100x$ % les plus pauvres de la population touchent $100L(x)$ % des revenus.\n\nL'**indice de Gini** est $G=2\\displaystyle\\int_0^1\\left(x-L(x)\\right)\\mathrm{d}x$ : il vaut $0$ quand les revenus sont égaux ($L(x)=x$), et il est d'autant plus proche de $1$ que les revenus sont inégaux.\n\nCalcule l'indice de Gini de ce pays.\n\n$G=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{3}{5}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{3}{10}",
+							"message": "Tu as oublié le facteur $2$ de la définition de l'indice de Gini.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "\\frac{1}{5}",
+							"message": "Tu as calculé l'aire sous la courbe de Lorenz seule. L'indice mesure l'aire entre la droite d'égalité $y=x$ et la courbe de Lorenz, puis la double.",
+							"label": "Intégrale de L seule"
+						},
+						{
+							"answer": "\\frac{4}{5}",
+							"message": "Le facteur $2$ multiplie toute l'intégrale : il double aussi l'aire sous la courbe de Lorenz, pas seulement celle sous la droite $y=x$.",
+							"label": "Facteur 2 mal distribué"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $x-x^4$ est $x\\mapsto\\dfrac{x^2}{2}-\\dfrac{x^5}{5}$.",
+					"$\\displaystyle\\int_0^1\\left(x-x^4\\right)\\mathrm{d}x=\\dfrac{1}{2}-\\dfrac{1}{5}=\\dfrac{3}{10}$.",
+					"$G=2\\times\\dfrac{3}{10}=\\textcolor{{{color:primary.0}}}{\\dfrac{3}{5}}$, soit $0{,}6$ : les revenus sont assez inégaux."
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $x-x^4$ sur $[0;1]$, puis multiplie par $2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des coûts marginaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la différence des coûts marginaux. L'augmentation du coût total est l'intégrale du coût marginal : on prend une primitive, puis la différence de ses valeurs en $20$ et en $10$."
+			}
+		},
+		{
+			"description": "Borne du bas oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $10$ : la production part de $10$ tonnes, pas de $0$."
+			}
+		},
+		{
+			"description": "Coût marginal pris constant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le coût marginal en $20$ par $10$ tonnes, comme s'il était constant. Il augmente avec $q$ : il faut intégrer."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5{,}19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli de 1/T",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["20{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale sur $[0;4]$. La concentration moyenne s'obtient en la divisant par la durée, $4$ heures."
+			}
+		},
+		{
+			"description": "Moyenne des valeurs extrêmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6{,}81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des concentrations au début et à la fin. La concentration moyenne tient compte de toutes les valeurs : c'est l'intégrale divisée par la durée."
+			}
+		},
+		{
+			"description": "Primitive en 0 oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-0{,}81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle ne vaut pas $0$ ici. Une concentration moyenne est positive."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["27{,}53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance prise constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["17{,}97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la puissance au bout de $4$ heures par la durée, comme si elle était constante. Elle diminue : l'énergie est l'intégrale de la puissance."
+			}
+		},
+		{
+			"description": "Primitive en 0 oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-22{,}47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle ne vaut pas $0$ ici. Une énergie consommée est positive."
+			}
+		},
+		{
+			"description": "Divisé par la durée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6{,}88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la durée : c'est la puissance moyenne, en kW. L'énergie, en kWh, est l'intégrale elle-même."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Oubli de 1/24",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["307{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale sur $[0;24]$. La température moyenne s'obtient en la divisant par la durée, $24$ heures."
+			}
+		},
+		{
+			"description": "Moyenne de T(0) et T(24)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des températures à $0$ h et à $24$ h. La température moyenne tient compte de toutes les valeurs de la journée : c'est l'intégrale divisée par $24$."
+			}
+		},
+		{
+			"description": "Valeur à midi",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["15{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la température à midi, au milieu de la journée. La valeur moyenne n'est pas la valeur au milieu de l'intervalle."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste (décimale)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le facteur $2$ de la définition de l'indice de Gini."
+			}
+		},
+		{
+			"description": "Intégrale de L seule",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire sous la courbe de Lorenz seule. L'indice mesure l'aire entre la droite d'égalité $y = x$ et la courbe de Lorenz, puis la double."
+			}
+		},
+		{
+			"description": "Facteur 2 mal distribué",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $2$ multiplie toute l'intégrale : il double aussi l'aire sous la courbe de Lorenz, pas seulement celle sous la droite $y = x$."
+			}
+		}
+	]
+}

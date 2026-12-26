@@ -1,0 +1,21 @@
+{
+  "fiche": "Continuité · Applications",
+  "fiche_en": "Continuity: applications",
+  "grade": "T_SPE",
+  "topic": "Continuité",
+  "sections": [
+    { "id": "S1", "title": "Résoudre une équation dans un problème", "position": 1, "en": "Solving an equation in context" },
+    { "id": "S2", "title": "Une suite récurrente", "position": 2, "en": "A recursive sequence" },
+    { "id": "S3", "title": "Pour aller plus loin : la dichotomie", "position": 3, "en": "Going further: the bisection method" },
+    { "id": "S4", "title": "Pour aller plus loin : prolongement par continuité", "position": 4, "en": "Going further: extension by continuity" },
+    { "id": "S5", "title": "Un tarif sans saut", "position": 5, "en": "A pricing scheme without a jump" }
+  ],
+  "exercises": [
+    { "key": "A01", "section": "S1", "title": "Seuil de rentabilité", "en_title": "Break-even point", "category": "application", "subnotion": "encadrement" },
+    { "key": "A02", "section": "S1", "title": "Une équation avec l'exponentielle", "en_title": "An equation involving the exponential", "category": "application", "subnotion": "valeurs-intermediaires" },
+    { "key": "A03", "section": "S2", "title": "La suite u(n+1) = √(2 + u(n))", "en_title": "The sequence u(n+1) = √(2 + u(n))", "category": "application", "subnotion": null },
+    { "key": "A04", "section": "S3", "title": "Algorithme de dichotomie", "en_title": "The bisection algorithm", "category": "application", "subnotion": "encadrement" },
+    { "key": "A05", "section": "S4", "title": "Prolonger une fonction en un point", "en_title": "Extending a function at a point", "category": "application", "subnotion": "continuite-point" },
+    { "key": "A06", "section": "S5", "title": "Tarif d'une course", "en_title": "The price of a ride", "category": "application", "subnotion": "continuite-point" }
+  ]
+}

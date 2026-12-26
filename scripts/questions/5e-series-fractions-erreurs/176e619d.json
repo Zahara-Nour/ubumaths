@@ -1,0 +1,251 @@
+{
+	"id": "176e619d-52e2-45d5-8a9d-6b015f7a865e",
+	"title": "Additionner ou soustraire",
+	"description": "Un entier et une fraction",
+	"grades": ["5"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:b+a*c}}}{{{a}}}",
+					"expectedErrors": [
+						{
+							"label": "entier ajouté au numérateur",
+							"answer": "\\frac{{{eval:b+c}}}{{{eval:a}}}",
+							"message": "Tu as ajouté l'entier au numérateur seulement : écris d'abord l'entier comme une fraction de même dénominateur."
+						},
+						{
+							"label": "entier sur 1, tout additionné",
+							"answer": "\\frac{{{eval:b+c}}}{{{eval:a+1}}}",
+							"message": "Tu as écrit l'entier sur $1$, puis additionné numérateurs et dénominateurs : écris d'abord l'entier comme une fraction de même dénominateur."
+						},
+						{
+							"label": "produit (ou tout ajouté)",
+							"answer": "{{if:(b*c-b-a*c)*(b*c-b-c)==0|\\frac{{{eval:b+c}}}{{{eval:a+c}}}|\\frac{{{eval:b*c}}}{{{eval:a}}}}}",
+							"message": "{{if:(b*c-b-a*c)*(b*c-b-c)==0|Tu as ajouté l'entier au numérateur et au dénominateur : écris d'abord l'entier comme une fraction de même dénominateur.|Tu as multiplié l'entier par la fraction : ici on les additionne.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "b/a+c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{b}}}{{{a}}} + {{c}} &= \\dfrac{{{b}}}{{{a}}} + \\dfrac{{{c}}\\textcolor{{{color:primary.1}}}{\\times {{a}}}}{\\textcolor{{{color:primary.1}}}{{{a}}}} \\\\ &= \\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} + \\dfrac{{{eval:c*a}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= \\dfrac{{{b}}+{{eval:c*a}}}{\\textcolor{{{color:primary.0}}}{{{eval:a}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:b+a*c}}}{{{a}}}",
+					"expectedErrors": [
+						{
+							"label": "entier ajouté au numérateur",
+							"answer": "\\frac{{{eval:b+c}}}{{{eval:a}}}",
+							"message": "Tu as ajouté l'entier au numérateur seulement : écris d'abord l'entier comme une fraction de même dénominateur."
+						},
+						{
+							"label": "entier sur 1, tout additionné",
+							"answer": "\\frac{{{eval:b+c}}}{{{eval:a+1}}}",
+							"message": "Tu as écrit l'entier sur $1$, puis additionné numérateurs et dénominateurs : écris d'abord l'entier comme une fraction de même dénominateur."
+						},
+						{
+							"label": "produit (ou tout ajouté)",
+							"answer": "{{if:(b*c-b-a*c)*(b*c-b-c)==0|\\frac{{{eval:b+c}}}{{{eval:a+c}}}|\\frac{{{eval:b*c}}}{{{eval:a}}}}}",
+							"message": "{{if:(b*c-b-a*c)*(b*c-b-c)==0|Tu as ajouté l'entier au numérateur et au dénominateur : écris d'abord l'entier comme une fraction de même dénominateur.|Tu as multiplié l'entier par la fraction : ici on les additionne.}}"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "c+b/a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{c}} + \\dfrac{{{b}}}{{{a}}} &= \\dfrac{{{c}}\\textcolor{{{color:primary.1}}}{\\times {{a}}}}{\\textcolor{{{color:primary.1}}}{{{a}}}} + \\dfrac{{{b}}}{{{a}}} \\\\ &= \\dfrac{{{eval:c*a}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} + \\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= \\dfrac{{{eval:c*a}}+{{b}}}{\\textcolor{{{color:primary.0}}}{{{eval:a}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{31}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "v1 entier ajouté au numérateur",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{89}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "8",
+				"c": "9"
+			},
+			"description": "v1 bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{72}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{144}{14}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "v2 non simplifiée",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : entier ajouté au numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'entier au numérateur seulement : écris d'abord l'entier comme une fraction de même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : entier sur 1, tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{11}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'entier sur $1$, puis additionné numérateurs et dénominateurs : écris d'abord l'entier comme une fraction de même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit (ou tout ajouté)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{28}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'entier par la fraction : ici on les additionne."
+			}
+		},
+		{
+			"description": "Erreur prévue : entier ajouté au numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"answers": ["\\frac{18}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'entier au numérateur seulement : écris d'abord l'entier comme une fraction de même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : entier sur 1, tout additionné",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"answers": ["\\frac{18}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'entier sur $1$, puis additionné numérateurs et dénominateurs : écris d'abord l'entier comme une fraction de même dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit (ou tout ajouté)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"answers": ["\\frac{81}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié l'entier par la fraction : ici on les additionne."
+			}
+		}
+	]
+}

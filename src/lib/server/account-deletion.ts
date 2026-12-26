@@ -10,6 +10,7 @@
  * 2. `delete_user_account` : efface messages et références sans ON DELETE, échoue d'un
  *    bloc si une référence reste, rend les chemins exacts des fichiers à retirer ;
  * 3. `auth.admin.deleteUser` : la cascade emporte le profil et le reste ;
+ *    puis second vidage du journal d'audit (`minimize_account_audit_logs`) ;
  * 4. retrait des fichiers du storage, au mieux (le cron hebdomadaire reprend) ;
  * 5. ligne d'audit `completed`, `user_id` remis à null (anonymisée).
  *
@@ -135,6 +136,16 @@ export async function deleteStudentAccount(
 			}
 
 			throw error(500, 'Erreur lors de la suppression du compte');
+		}
+
+		// 3 bis (écart L218) : une ligne d'audit écrite par l'élève entre le RPC et
+		// deleteUser (session encore ouverte) a échappé au premier vidage. Jamais
+		// bloquant : le compte est déjà supprimé.
+		const { error: minimizeError } = await serviceClient.rpc('minimize_account_audit_logs', {
+			p_user_id: userId
+		});
+		if (minimizeError) {
+			logger.error('Second vidage du journal d’audit en échec', { userId, error: minimizeError });
 		}
 
 		// 4. Fichiers retirés seulement une fois le compte supprimé : si deleteUser

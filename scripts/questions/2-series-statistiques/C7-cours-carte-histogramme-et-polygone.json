@@ -1,0 +1,34 @@
+{
+	"id": "1b5f3049-a29f-4378-88fa-2a1130c4035c",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "2-372"
+	},
+	"title": "Cours : histogramme et polygone des fréquences cumulées",
+	"description": "Carte de cours : classes de même amplitude, histogramme (hauteur ∝ effectif), polygone des fréquences cumulées (borne supérieure, départ à 0, arrivée à 1), médiane à 0,5, quartiles",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment représenter une série regroupée en classes de même amplitude ? Comment construire le polygone des fréquences cumulées croissantes, et qu'y lit-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une série continue est regroupée en **classes** de même amplitude, comme $[10\\,;20[$, $[20\\,;30[$…",
+					"**Histogramme** : un rectangle par classe, de hauteur $\\textcolor{{{color:primary.0}}}{\\text{proportionnelle à l'effectif}}$ de la classe.",
+					"**Polygone des fréquences cumulées croissantes** : on relie les points (borne supérieure de la classe ; fréquence cumulée), en partant du point (borne inférieure de la première classe ; $0$). Il monte jusqu'à $\\textcolor{{{color:primary.0}}}{1}$, ou $100\\,\\%$.",
+					"On y lit une estimation de la **médiane** : l'abscisse du point d'ordonnée $\\textcolor{{{color:primary.0}}}{0{,}5}$ ; et des quartiles, aux ordonnées $0{,}25$ et $0{,}75$."
+				]
+			},
+			"hint": "Pense à ce que représente la hauteur d'un rectangle, puis à ce qu'on cumule."
+		}
+	],
+	"testSpecs": []
+}

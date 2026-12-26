@@ -1,0 +1,61 @@
+{
+	"grade": "T_COMP",
+	"noeuds": {
+		"logarithmes": {
+			"id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"nom": "Logarithmes"
+		},
+		"algebre": {
+			"id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"nom": "propriétés algébriques"
+		},
+		"equations": {
+			"id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"nom": "équations et inéquations"
+		},
+		"derivee": {
+			"id": "2d14fb5c-ed63-4d93-a22b-b273e3cace24",
+			"nom": "dérivée"
+		},
+		"geometriques": {
+			"id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"nom": "terme général"
+		},
+		"seuil": {
+			"id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"nom": "seuil"
+		},
+		"composees": {
+			"id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"nom": "fonctions composées"
+		},
+		"extremums": {
+			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"nom": "variations et extremums"
+		},
+		"limites": {
+			"id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"nom": "Limites de fonctions"
+		},
+		"usuelles": {
+			"id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"nom": "limites usuelles"
+		},
+		"caracterisations": {
+			"id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+			"nom": "caractérisations"
+		},
+		"convexite": {
+			"id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"nom": "Convexité"
+		},
+		"operations": {
+			"id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+			"nom": "opérations sur les dérivées"
+		}
+	},
+	"notions": [
+		"logarithmes"
+	],
+	"deja_en_base": []
+}

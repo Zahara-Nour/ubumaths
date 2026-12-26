@@ -1,0 +1,35 @@
+{
+	"id": "62812376-ae70-4fb9-9234-9f528c8ba21b",
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : sens et écritures > définition",
+		"point": "4-019"
+	},
+	"title": "Cours : la racine carrée d'un nombre (carte)",
+	"description": "Carte de cours : définition de la racine carrée (positive, de carré a), pas de racine d'un négatif, (√a)² = a et √(a²) = a, côté d'un carré, encadrement par les carrés voisins",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la racine carrée d'un nombre positif $a$ ? Comment l'encadrer entre deux entiers ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $a$ positif, $\\sqrt{a}$ est le nombre **positif** dont le carré vaut $a$ : $\\sqrt{25} = 5$, car $5^2 = 25$ et $5$ est positif.",
+					"La racine carrée d'un nombre **négatif** n'existe pas : aucun carré n'est négatif.",
+					"Pour $a$ positif : $(\\sqrt{a})^2 = a$ et $\\sqrt{a^2} = a$.",
+					"Le côté d'un carré d'aire $a$ mesure $\\sqrt{a}$. La calculatrice en donne une valeur approchée, qu'on arrondit.",
+					"Pour encadrer $\\sqrt{30}$, on cherche les deux carrés qui entourent $30$ : $25 < 30 < 36$, donc $5 < \\sqrt{30} < 6$."
+				]
+			},
+			"hint": "Quel nombre positif a pour carré $49$ ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -181,7 +181,7 @@ export const PLACES: Place[] = [
 		title: 'Automaths',
 		tagline: 'Des Corvées à la chaîne, et pas une de trop.',
 		description:
-			'Choisis tes questions, puis lance la série : en classe, en contrôle blanc, en Course aux nombres ou en Flash-cards.',
+			'Choisis un thème de ton année, puis lance dix questions : en saisie, en Flash-cards ou en contrôle blanc.',
 		href: '/automaths',
 		featured: true
 	},

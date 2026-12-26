@@ -9,7 +9,7 @@
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 
 function session() {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -69,6 +69,6 @@ describe('.convertir', () => {
 		const s = session();
 		runInput(s, '12[km]+300[m]');
 
-		expect(latexOf(runInput(s, '.convertir m'))).toBe('12{,}3~\\mathrm{km} = 12300~\\mathrm{m}');
+		expect(latexOf(runInput(s, '.convertir m'))).toBe('12{,}3~\\mathrm{km} = 12\\,300~\\mathrm{m}');
 	});
 });

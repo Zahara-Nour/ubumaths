@@ -1,0 +1,168 @@
+{
+	"id": "73b4fae8-f863-4886-83e4-8fb2bafd0e5a",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "5-129"
+	},
+	"title": "Cours : vrai ou faux sur les volumes et les contenances",
+	"description": "Vrai ou faux : 1 m³ = 100 dm³ (faux) ; 1 dm³ contient 1 L ; n m³ = n 000 L ; 1 cL = 1 cm³ (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$1~\\unit{m^3} = 100~\\unit{dm^3}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un cube de $1~\\unit{m}$ d'arête contient $10 \\times 10 \\times 10$ cubes de $1~\\unit{dm}$ d'arête : $1~\\unit{m^3} = 1\\,000~\\unit{dm^3}$.",
+					"$100$ est le facteur des **aires** : $1~\\unit{m^2} = 100~\\unit{dm^2}$."
+				]
+			},
+			"hint": "Combien de cubes de $1~\\unit{dm}$ d'arête dans un cube de $1~\\unit{m}$ d'arête ?"
+		},
+		{
+			"statement": "Une boîte cubique de $1~\\unit{dm}$ d'arête contient exactement $1$ litre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le volume de cette boîte est $1~\\unit{dm^3}$, et $1~\\unit{dm^3} = 1~\\unit{L}$."
+				]
+			},
+			"hint": "Quel est le volume de cette boîte, en $\\unit{dm^3}$ ?"
+		},
+		{
+			"statement": "Une cuve de ${{n}}~\\unit{m^3}$ peut contenir ${{n}}\\,000~\\unit{L}$ d'eau.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $1~\\unit{m^3} = 1\\,000~\\unit{dm^3} = 1\\,000~\\unit{L}$, donc ${{n}}~\\unit{m^3} = {{n}}\\,000~\\unit{L}$."
+				]
+			},
+			"hint": "Combien de $\\unit{dm^3}$ dans $1~\\unit{m^3}$ ?"
+		},
+		{
+			"statement": "$1~\\unit{cL} = 1~\\unit{cm^3}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est le **millilitre** qui vaut $1~\\unit{cm^3}$.",
+					"$1~\\unit{cL} = 10~\\unit{mL} = 10~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Quelle unité de contenance tient dans un cube de $1~\\unit{cm}$ d'arête ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

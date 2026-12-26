@@ -1,0 +1,22 @@
+{
+	"title": "Un système d'alarme qui ne fonctionne pas normalement",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-508",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "22-MATJ1AS1",
+	"notes": []
+}

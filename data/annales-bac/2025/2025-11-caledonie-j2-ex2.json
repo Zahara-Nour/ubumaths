@@ -1,0 +1,23 @@
+{
+	"title": "Fléchettes sur un carré partagé par une parabole",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["calcul-integral", "probabilites-conditionnelles", "variables-aleatoires"],
+	"points": [
+		"TSPE-487",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-355",
+		"1SPE-356",
+		"1SPE-357",
+		"TSPE-507",
+		"TSPE-526",
+		"TSPE-527"
+	],
+	"tags": [],
+	"official": "25-MATJ2NC1",
+	"notes": [
+		"Figure : parabole tracée par 25 petits segments (le bloc « figure » n'accepte pas les courbes, le bloc « courbe » n'accepte pas les textes « ZONE 1 »…). Les petites graduations du sujet, sans nombre, ne sont pas reprises."
+	]
+}

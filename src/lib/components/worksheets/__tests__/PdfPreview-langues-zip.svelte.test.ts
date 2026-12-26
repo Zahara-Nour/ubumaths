@@ -97,7 +97,7 @@ function makeWorksheet(language: 'fr' | 'en'): WorksheetWithRelations {
 /** Nom du fichier qu'un bouton fait enregistrer */
 async function downloadedFileName(button: string): Promise<string> {
 	const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-	await page.getByRole('button', { name: button }).click();
+	await page.getByRole('button', { name: button, exact: true }).click();
 	await expect.poll(() => click.mock.contexts.length).toBeGreaterThan(0);
 	const anchor = click.mock.contexts[0] as HTMLAnchorElement;
 	click.mockRestore();
@@ -139,11 +139,11 @@ describe('PdfPreview — langue d’impression', () => {
 		const worksheet = makeWorksheet('fr');
 		const screen = await render(PdfPreview, { props: { worksheet } });
 		await expect.poll(() => preview(screen.container)).toBe('DOC-worksheet-fr');
-		expect(await downloadedFileName('Telecharger')).toBe('Variables_aleatoires.pdf');
+		expect(await downloadedFileName('Télécharger')).toBe('Variables_aleatoires.pdf');
 
 		await chooseLocale('English');
 		await expect.poll(() => preview(screen.container)).toBe('DOC-worksheet-en');
-		expect(await downloadedFileName('Telecharger')).toBe('Variables_aleatoires_EN.pdf');
+		expect(await downloadedFileName('Télécharger')).toBe('Variables_aleatoires_EN.pdf');
 		// La fiche elle-même garde sa langue
 		expect(worksheet.config).toEqual({ language: 'fr' });
 	});
@@ -154,7 +154,7 @@ describe('PdfPreview — langue d’impression', () => {
 
 		await chooseLocale('Français');
 		await expect.poll(() => preview(screen.container)).toBe('DOC-worksheet-fr');
-		expect(await downloadedFileName('Telecharger')).toBe('Variables_aleatoires.pdf');
+		expect(await downloadedFileName('Télécharger')).toBe('Variables_aleatoires.pdf');
 	});
 
 	it('lecture publique : pas de choix de langue, celle de la fiche', async () => {
@@ -248,7 +248,7 @@ describe('PdfPreview — Tout télécharger (.zip)', () => {
 		await expect.poll(() => preview(screen.container)).toBe('DOC-worksheet-en');
 		captured.generated = [];
 
-		expect(await downloadedFileName('Generer pour tous les eleves')).toBe(
+		expect(await downloadedFileName('Générer pour tous les élèves')).toBe(
 			'Variables_aleatoires_worksheet_EN.zip'
 		);
 		expect(captured.zipFiles).toContain('Variables_aleatoires_Martin_Ada_EN.pdf');

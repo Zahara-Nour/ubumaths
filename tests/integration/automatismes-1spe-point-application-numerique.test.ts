@@ -27,6 +27,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
+import { AUTOMATISMES_LYCEE_CALCUL } from '../helpers/database/later-migrations';
 
 // ============================================================================
 // TYPES
@@ -73,6 +74,14 @@ const AVANT = '2026-01-02T03:04:05.000Z';
 // ============================================================================
 // FONCTIONS
 // ============================================================================
+
+/**
+ * Défait, une fois par transaction (son rollback n'est pas idempotent), la seule migration postérieure qui déplace les points de 2de de rang ⩾ 51 (2-501 à 2-503,
+ * chantier automatismes-lycee-calcul) : les rangs relevés par ce test redeviennent ceux d'alors.
+ */
+async function defaireRangsPosterieurs(pg: Client): Promise<void> {
+	await pg.query(extractRollback(AUTOMATISMES_LYCEE_CALCUL));
+}
 
 /** Pose l'état de la prod : sans le point 2-496, et la copie du modèle, sans nœud ni tag. */
 async function poserEtatProd(pg: Client, auteur: string): Promise<void> {
@@ -161,6 +170,7 @@ describe('Automatismes de 1re : point 2-496 et rangement du modèle « applicati
 		pg = await getPostgresClient();
 
 		await pg.query('begin');
+		await defaireRangsPosterieurs(pg);
 		await poserEtatProd(pg, prof.id);
 		avant = await lireEtat(pg);
 		await pg.query(readFileSync(MIGRATION, 'utf-8'));
@@ -227,6 +237,7 @@ describe('Automatismes de 1re, point 2-496 : les branches d’échec de la migra
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
 		try {
+			await defaireRangsPosterieurs(pg);
 			await corps();
 		} finally {
 			await pg.query('rollback');

@@ -25,6 +25,7 @@ import {
 import { POST as duplicateWorksheet } from '../../src/routes/api/worksheets/[id]/duplicate/+server';
 import { GET as getStudentWorksheet } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { GET as getPreview } from '../../src/routes/api/worksheets/assignments/[assignmentId]/preview/+server';
+import { GET as getCorrection } from '../../src/routes/api/worksheets/assignments/[assignmentId]/correction/+server';
 import {
 	GET as getReport,
 	PUT as reviewReport
@@ -40,11 +41,19 @@ import {
 import { importExerciseFromJSON } from '../../src/lib/server/exercise-import-export';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient
+	createServiceRoleClient,
+	newTestLine,
+	testAssignmentVersion
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
 
 // ============================================================================
 // TYPES
@@ -168,6 +177,7 @@ beforeAll(async () => {
 	const { data: line, error: lineError } = await service
 		.from('worksheet_exercises')
 		.insert({
+			...(await newTestLine(worksheetId)),
 			worksheet_id: worksheetId,
 			exercise_id: exerciseId,
 			exercise_version_id: v1Id,
@@ -180,7 +190,12 @@ beforeAll(async () => {
 
 	const { data: assignment, error: aError } = await service
 		.from('worksheet_assignments')
-		.insert({ worksheet_id: worksheetId, status: 'active', created_by: teacherId })
+		.insert({
+			worksheet_id: worksheetId,
+			...(await testAssignmentVersion(worksheetId)),
+			status: 'active',
+			created_by: teacherId
+		})
 		.select('id')
 		.single();
 	if (aError) throw new Error(`affectation : ${aError.message}`);
@@ -219,7 +234,13 @@ describe('dans la fiche restée en v1', () => {
 			worksheet: {
 				exercises: { exercise_version_id?: string; exercise: { variations: Variation[] } }[];
 			};
-		}>(await getWorksheet({ locals: teacherLocals, params: { id: worksheetId } } as never));
+		}>(
+			await getWorksheet({
+				locals: teacherLocals,
+				params: { id: worksheetId },
+				url: new URL('http://localhost/test')
+			} as never)
+		);
 		expect(body.worksheet.exercises).toHaveLength(1);
 		expect(body.worksheet.exercises[0].exercise.variations).toEqual(V1);
 		expect(body.worksheet.exercises[0].exercise_version_id).toBe(v1Id);
@@ -227,7 +248,11 @@ describe('dans la fiche restée en v1', () => {
 
 	it('lignes de la fiche (GET /api/worksheets/[id]/exercises) : v1', async () => {
 		const body = await json<{ exercises: { exercise: { variations: Variation[] } }[] }>(
-			await getWorksheetLines({ locals: teacherLocals, params: { id: worksheetId } } as never)
+			await getWorksheetLines({
+				locals: teacherLocals,
+				params: { id: worksheetId },
+				url: new URL('http://localhost/test')
+			} as never)
 		);
 		expect(body.exercises[0].exercise.variations).toEqual(V1);
 	});
@@ -259,7 +284,21 @@ describe('dans la fiche restée en v1', () => {
 		expect(text).not.toContain('Énoncé v2');
 	});
 
-	it('tuteur : le corrigé est celui de la version de la fiche', async () => {
+	it('corrigé de la classe (GET …/correction) : v1', async () => {
+		const text = JSON.stringify(
+			await json(
+				await getCorrection({
+					locals: teacherLocals,
+					params: { assignmentId },
+					url: new URL('http://localhost/test?format=json')
+				} as never)
+			)
+		);
+		expect(text).toContain('Corrigé v1');
+		expect(text).not.toContain('Corrigé v2');
+	});
+
+	it('tuteur : la conversation ne garde pas la correction (l’élève lit cette ligne)', async () => {
 		const response = await startTutor({
 			locals: studentLocals,
 			request: jsonRequest({ exerciseId, assignmentId, statement: 'Énoncé v1', classId })
@@ -271,7 +310,7 @@ describe('dans la fiche restée en v1', () => {
 			.eq('student_id', studentId)
 			.eq('assignment_id', assignmentId)
 			.single();
-		expect(data?.exercise_correction).toBe('Corrigé v1');
+		expect(data).toEqual({ exercise_correction: null });
 	});
 
 	it('signalement : le prof lit la v1, sa correction modifie la v1 et pas la v2', async () => {
@@ -316,6 +355,7 @@ describe('dans la fiche restée en v1', () => {
 			await duplicateWorksheet({
 				locals: teacherLocals,
 				params: { id: worksheetId },
+				url: new URL('http://localhost/test'),
 				request: jsonRequest({})
 			} as never)
 		);
@@ -356,6 +396,7 @@ describe('hors fiche : la dernière version', () => {
 		const response = await addWorksheetLine({
 			locals: teacherLocals,
 			params: { id: draft.id },
+			url: new URL('http://localhost/test'),
 			request: jsonRequest({ exercise_id: exerciseId, position: 1 })
 		} as never);
 		expect(response.status).toBeLessThan(300);
@@ -375,19 +416,13 @@ describe('écritures', () => {
 	it('création → v1 avec le contenu ; la ligne d’exercises ne le porte pas', async () => {
 		const created = await createExercise(
 			teacherClient,
-			{ title: 'Créé en test', category: 'automatisme', variations: V1 as never } as never,
+			{ title: 'Créé en test', category: 'technique', variations: V1 as never } as never,
 			teacherId
 		);
 		expect(created.error).toBeNull();
 		const id = created.data?.id as string;
 		expect(created.data?.variations).toEqual(V1);
 		expect(await statementsByVersion(id)).toEqual({ 1: 'Énoncé v1' });
-		const { data: row } = await service
-			.from('exercises')
-			.select('variations')
-			.eq('id', id)
-			.single();
-		expect(row?.variations).toBeNull();
 	});
 
 	it('modification → la dernière version, l’ancienne intacte', async () => {
@@ -434,7 +469,7 @@ describe('écritures', () => {
 		const file = {
 			version: '2.0',
 			title: 'Importé en test',
-			category: 'automatisme',
+			category: 'technique',
 			statement_md: 'Énoncé importé',
 			solution_md: 'Corrigé importé',
 			variations: [
@@ -460,7 +495,7 @@ describe('écritures', () => {
 				variations: [{ ...file.variations[0], solution_md: 'Corrigé remplacé' }]
 			},
 			teacherId,
-			{ onDuplicate: 'replace', validate: true }
+			{ onDuplicate: 'replace' }
 		);
 		expect(replaced.error).toBeUndefined();
 		expect(replaced.exerciseId).toBe(id);

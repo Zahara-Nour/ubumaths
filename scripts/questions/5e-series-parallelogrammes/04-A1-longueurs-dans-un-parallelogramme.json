@@ -1,0 +1,206 @@
+{
+	"id": "fce2d7d5-97be-41f9-a4a4-08ca424193f3",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > parallélogrammes",
+		"point": "5-069"
+	},
+	"title": "Longueurs dans un parallélogramme",
+	"description": "Saisie sur figure : périmètre connaissant AB et AD (erreurs : a + b, 4a, a × b) ; AC connaissant OA, OB en trop (erreurs : OA, 2 × OB, OA + OB)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCD$ est un parallélogramme.\n\n```figure\nfenetre: -1.8 ; 8.5 ; -1.2 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD ; les longueurs AB et AD sont marquées. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(7.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\ntexte(3, -0.55, \"{{a}} cm\")\ntexte(-0.4, 1.9, \"{{b}} cm\")\n```\n\nPérimètre de $ABCD$ $= ?$ cm",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..12"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["b<a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a+2*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné deux côtés seulement : le parallélogramme a quatre côtés, deux de longueur $AB$ et deux de longueur $AD$.",
+							"label": "a + b"
+						},
+						{
+							"answer": "{{eval:4*a}}",
+							"message": "Tu as compté quatre côtés de même longueur que $AB$ : seuls les côtés opposés ont la même longueur, et $AD$ n'est pas égal à $AB$.",
+							"label": "4a"
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as multiplié les deux longueurs : le périmètre est la somme des longueurs des quatre côtés.",
+							"label": "a × b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les côtés opposés d'un parallélogramme ont la même longueur : $CD = AB = {{a}}$ cm et $BC = AD = {{b}}$ cm.",
+					"Périmètre : ${{a}} + {{b}} + {{a}} + {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:2*a+2*b}}}$ cm."
+				]
+			},
+			"hint": "Combien mesurent les côtés $[CD]$ et $[BC]$ ?"
+		},
+		{
+			"statement": "$ABCD$ est un parallélogramme de centre $O$, avec $OA = {{m}}$ cm et $OB = {{n}}$ cm.\n\n```figure\nfenetre: -1 ; 8.5 ; -1 ; 4\ngrille: non\ndescription: Un parallélogramme ABCD et ses diagonales, qui se coupent en O ; les longueurs OA et OB sont marquées. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(7.5, 3, etiquette=\"haut-droite\")\nD = point(1.5, 3, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nsegment(A, C)\nsegment(B, D)\nO = point(3.75, 1.5, etiquette=\"haut\")\ntexte(2.2, 0.45, \"{{m}} cm\")\ntexte(5.5, 1.1, \"{{n}} cm\")\n```\n\n$AC = ?$ cm",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["m!=n", "m!=2*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Tu as donné $OA$ : $O$ est le milieu de $[AC]$, donc $AC$ est le double de $OA$.",
+							"label": "OA recopié"
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"message": "Tu as doublé $OB$ : c'est la moitié de l'autre diagonale, $[BD]$. Pour $AC$, il faut doubler $OA$.",
+							"label": "2 × OB"
+						},
+						{
+							"answer": "{{eval:m+n}}",
+							"message": "Tu as additionné $OA$ et $OB$ : la diagonale $[AC]$ est formée de $[OA]$ et de $[OC]$, et $OC = OA$.",
+							"label": "OA + OB"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diagonales d'un parallélogramme se coupent en leur milieu : $O$ est le milieu de $[AC]$, donc $OC = OA = {{m}}$ cm.",
+					"$AC = 2 \\times {{m}} = \\textcolor{{{color:primary.0}}}{{{eval:2*m}}}$ cm. La longueur $OB$ ne sert pas."
+				]
+			},
+			"hint": "Où est le point $O$ sur la diagonale $[AC]$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 34",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10",
+				"b": "7"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (a + b) : 11",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné deux côtés seulement : le parallélogramme a quatre côtés, deux de longueur $AB$ et deux de longueur $AD$."
+			}
+		},
+		{
+			"description": "Erreur prévue (4a) : 24",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté quatre côtés de même longueur que $AB$ : seuls les côtés opposés ont la même longueur, et $AD$ n'est pas égal à $AB$."
+			}
+		},
+		{
+			"description": "Erreur prévue (a × b) : 30",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux longueurs : le périmètre est la somme des longueurs des quatre côtés."
+			}
+		},
+		{
+			"description": "Réponse juste : 12",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"n": "7"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (OA recopié) : 3",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $OA$ : $O$ est le milieu de $\\left[ AC \\right]$, donc $AC$ est le double de $OA$."
+			}
+		},
+		{
+			"description": "Erreur prévue (2 × OB) : 4",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé $OB$ : c'est la moitié de l'autre diagonale, $\\left[ BD \\right]$. Pour $AC$, il faut doubler $OA$."
+			}
+		},
+		{
+			"description": "Erreur prévue (OA + OB) : 5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"n": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $OA$ et $OB$ : la diagonale $\\left[ AC \\right]$ est formée de $\\left[ OA \\right]$ et de $\\left[ OC \\right]$, et $OC = OA$."
+			}
+		}
+	]
+}

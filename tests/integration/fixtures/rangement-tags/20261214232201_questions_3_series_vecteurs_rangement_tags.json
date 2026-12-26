@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261214232201_questions_3_series_vecteurs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+			"title": "Image d'un point par une translation dans un repère",
+			"fichier": "A1-image-point-translation-repere.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "fd7b5085-dee4-4169-b672-cab56779f27d",
+			"title": "Placer un point défini par une égalité de vecteurs",
+			"fichier": "A2-placer-point-egalite-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
+			"title": "Image d'un point par deux translations à la suite",
+			"fichier": "A3-image-point-deux-translations.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+			"title": "Compléter une relation de Chasles",
+			"fichier": "A4-completer-relation-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "6dd778e0-81b8-444f-a1ac-a94699c06570",
+			"title": "Cours : la translation et le parallélogramme",
+			"fichier": "C1-cours-carte-translation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "11b25659-d4e4-4028-8c2e-9367604297fd",
+			"title": "Cours : translation, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-translation.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "435230fc-81a6-40c8-bf00-7eb6246c5885",
+			"title": "Cours : vecteur, vecteurs égaux et opposés",
+			"fichier": "C3-cours-carte-vecteur.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "5abb25f6-7132-4fde-bf29-7688edf5e604",
+			"title": "Cours : vecteurs égaux et opposés, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-vecteurs-egaux.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "5acd7521-1d0e-4818-b290-20398fe2b4aa",
+			"title": "Cours : somme de deux vecteurs et translations",
+			"fichier": "C5-cours-carte-somme-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "5f575123-1b0a-45e7-b97d-08880daa6353",
+			"title": "Cours : somme de deux vecteurs et translations, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-somme-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "95ff24a5-d546-4b2f-9e27-bce224a2c44b",
+			"title": "Cours : la relation de Chasles",
+			"fichier": "C7-cours-carte-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "e6efd998-3ac4-4e8f-9d3b-e63bd1b8cede",
+			"title": "Cours : relation de Chasles, vrai ou faux",
+			"fichier": "C8-cours-vrai-faux-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+			"title": "Méthode : translation, quelle démarche ?",
+			"fichier": "M1-methode-translation-quelle-demarche.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+			"title": "Méthode : démontrer avec des vecteurs égaux",
+			"fichier": "M2-methode-demontrer-vecteurs-egaux.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "égalité de vecteurs",
+			"points": ["3-025"]
+		},
+		{
+			"id": "b6f715bb-9dea-4b4f-ae79-94488e3251cc",
+			"title": "Méthode : construire la somme de deux vecteurs",
+			"fichier": "M3-methode-construire-somme-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		},
+		{
+			"id": "89f3b8dd-9c38-4625-8b17-642b251be170",
+			"title": "Méthode : relation de Chasles, quelle écriture ?",
+			"fichier": "M4-methode-chasles-quelle-ecriture.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-027"]
+		},
+		{
+			"id": "0b5e8250-a628-4565-97d0-deff65683c16",
+			"title": "Problème : translations dans un pavage",
+			"fichier": "P1-probleme-translations-pavage.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": "frises et pavages",
+			"points": ["3-024"]
+		},
+		{
+			"id": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+			"title": "Problème : un courant qui déplace les bateaux",
+			"fichier": "P2-probleme-courant-bateaux.json",
+			"branche": "Géométrie",
+			"notion": "Translations",
+			"sousNotion": null,
+			"points": ["3-024"]
+		},
+		{
+			"id": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+			"title": "Problème : deux déplacements à la suite",
+			"fichier": "P3-probleme-deux-deplacements.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "somme et relation de Chasles",
+			"points": ["3-026"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

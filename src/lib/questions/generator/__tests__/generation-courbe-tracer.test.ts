@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { findUnmaskedAnswers, maskGestureAnswers } from '../../masked-statement';
 import { parseCourbeContent } from '#lib/ubumark/parser/courbe-parser.ts';
 
@@ -122,7 +122,7 @@ describe('droite à tracer : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le repère, la réponse de l’élève (une case : `answer`)', () => {
 		const instance = generate(template({ statement: courbe(...WINDOW, TRACER) }));
-		const { lines } = buildExpectedResult(instance, { values: ['0;-1/1;2'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['0;-1/1;2'] });
 		const builds = lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({

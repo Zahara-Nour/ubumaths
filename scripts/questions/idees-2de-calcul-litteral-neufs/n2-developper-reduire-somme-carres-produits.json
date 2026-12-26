@@ -1,0 +1,806 @@
+{
+	"id": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Développer et réduire une somme de produits et de carrés",
+	"description": "Développement réduit d'une somme ou d'une différence de carrés et de produits : 5 − (2x + 3)², (2x − 3)² − (x + 4)², (3x − 2)² − (2x − 5)(2x + 5), 3(2x − 1) + (x + 4)(2x − 3), (x/3 + 2)(x − 4) − x (pièges : le moins ne change que le premier terme du carré, double produit oublié, produits croisés oubliés, facteur extérieur sur un seul terme)",
+	"grades": ["2"],
+	"level": 6,
+	"delay": 120,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée.\n\n$${{c}}-({{eval:a*x+b}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c!=b^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-a^2*x^2-2*a*b*x-b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-a^2*x^2+2*a*b*x+b^2}}",
+							"message": "Le signe « − » devant le carré change le signe de TOUS les termes du carré développé, pas seulement du premier.",
+							"label": "Moins appliqué au seul premier terme"
+						},
+						{
+							"answer": "{{eval:c-a^2*x^2-b^2}}",
+							"message": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:c-a^2*x^2+2*a*b*x-b^2}}",
+							"message": "Tu as laissé le double produit sans changer son signe : le signe « − » devant le carré change le signe de chacun de ses termes.",
+							"label": "Double produit gardé sans changer son signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $({{eval:a*x+b}})^2={{eval:a^2*x^2}}{{eval:2*a*b*x;+}}{{eval:b^2;+}}$.",
+					"Le signe « − » devant le carré change le signe de chacun de ses termes :",
+					"$${{c}}-\\left({{eval:a^2*x^2+2*a*b*x+b^2}}\\right)=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Développe d'abord le carré $({{eval:a*x+b}})^2$ avec son double produit, puis retire le résultat de ${{c}}$ en changeant le signe de chacun de ses termes."
+		},
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée.\n\n$$({{eval:a*x+b}})^2{{if:s==1|+|-}}({{eval:c*x+d}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a^2+s*c^2!=0", "a*b+s*c*d!=0", "b^2+s*d^2!=0", "a!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a^2+s*c^2)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a^2+s*c^2)*x^2+b^2+s*d^2}}",
+							"message": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:(a^2+s*c^2)*x^2+2*(a*b-s*c*d)*x+b^2+s*d^2}}",
+							"message": "Le double produit du second carré a le signe du produit de ses deux termes, multiplié par le signe qui précède ce carré.",
+							"label": "Signe du double produit du second carré"
+						},
+						{
+							"answer": "{{eval:(a+s*c)*x^2+2*(a*b+s*c*d)*x+b^2+s*d^2}}",
+							"message": "Quand on élève $x$ multiplié par un nombre au carré, le nombre est aussi élevé au carré : le coefficient de $x^2$ est le carré du coefficient de $x$.",
+							"label": "Coefficient de x non élevé au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe chaque carré :",
+					"$$({{eval:a*x+b}})^2={{eval:a^2*x^2}}{{eval:2*a*b*x;+}}{{eval:b^2;+}}$$",
+					"$$({{eval:c*x+d}})^2={{eval:c^2*x^2}}{{eval:2*c*d*x;+}}{{eval:d^2;+}}$$",
+					"{{if:s==1|On additionne les deux résultats et on réduit.|Le signe « − » devant le second carré change le signe de chacun de ses termes ; on réduit ensuite.}}",
+					"$$({{eval:a*x+b}})^2{{if:s==1|+|-}}({{eval:c*x+d}})^2=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Développe chaque carré à part (avec son double produit), puis {{if:s==1|additionne|soustrais}} les deux résultats et regroupe les termes de même degré."
+		},
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée.\n\n$$({{eval:a*x+b}})^2-({{eval:c*x-d}})({{eval:c*x+d}})$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a!=c", "a*b!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a^2-c^2)*x^2+2*a*b*x+b^2+d^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a^2-c^2)*x^2+2*a*b*x+b^2-d^2}}",
+							"message": "Le signe « − » devant la parenthèse change le signe de TOUS les termes du produit développé, y compris le dernier.",
+							"label": "Moins non distribué sur le dernier terme"
+						},
+						{
+							"answer": "{{eval:(a^2-c^2)*x^2+b^2+d^2}}",
+							"message": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:(a^2-c)*x^2+2*a*b*x+b^2+d^2}}",
+							"message": "Quand on élève $x$ multiplié par un nombre au carré, le nombre est aussi élevé au carré : le coefficient de $x^2$ est le carré du coefficient de $x$.",
+							"label": "Coefficient de x non élevé au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier terme, carré d'une somme : $({{eval:a*x+b}})^2={{eval:a^2*x^2}}{{eval:2*a*b*x;+}}{{eval:b^2;+}}$.",
+					"Second terme, produit d'une différence par une somme : $({{eval:c*x-d}})({{eval:c*x+d}})={{eval:c^2*x^2}}-{{eval:d^2}}$.",
+					"Le signe « − » devant le produit change le signe de chacun de ses termes :",
+					"$${{eval:a^2*x^2+2*a*b*x+b^2}}-\\left({{eval:c^2*x^2-d^2}}\\right)=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Les deux parenthèses du second terme forment une identité remarquable ; développe chaque terme à part, puis soustrais en changeant le signe de chacun des termes du second."
+		},
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée.\n\n$${{m}}({{eval:a*x+b}})+({{eval:c*x+d}})({{eval:f*x+g}})$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "f",
+					"expression": "1..4"
+				},
+				{
+					"name": "g",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [
+				"m*a+c*g+d*f!=0",
+				"m*b+d*g!=0",
+				"c*g+d*f!=0",
+				"m*a+c*g+d*f!=1",
+				"m*a+c*g+d*f!=-1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*f*x^2+(m*a+c*g+d*f)*x+m*b+d*g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*f*x^2+m*a*x+m*b+d*g}}",
+							"message": "Il manque des termes en $x$ : chaque terme de la première parenthèse multiplie chaque terme de la seconde, cela fait quatre produits.",
+							"label": "Produits croisés oubliés"
+						},
+						{
+							"answer": "{{eval:c*f*x^2+(m*a+c*g+d*f)*x+b+d*g}}",
+							"message": "Tu n'as multiplié par le facteur extérieur que le premier terme : il multiplie toute la parenthèse.",
+							"label": "Facteur extérieur sur un seul terme"
+						},
+						{
+							"answer": "{{eval:c*f*x^2+(m*a+c*g+d*f)*x+m*b}}",
+							"message": "Tu as oublié le produit des deux nombres : le dernier des quatre produits est le produit des deux constantes.",
+							"label": "Produit des constantes oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Distributivité simple : ${{m}}({{eval:a*x+b}})={{eval:m*a*x+m*b}}$.",
+					"Double distributivité : $({{eval:c*x+d}})({{eval:f*x+g}})={{eval:c*f*x^2}}{{eval:c*g*x;+}}{{eval:d*f*x;+}}{{eval:d*g;+}}={{eval:c*f*x^2+(c*g+d*f)*x+d*g}}$.",
+					"On additionne et on réduit les termes de même degré :",
+					"$${{eval:m*a*x+m*b}}+\\left({{eval:c*f*x^2+(c*g+d*f)*x+d*g}}\\right)=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Développe chaque morceau séparément : ${{m}}$ multiplie toute la première parenthèse, et la seconde demande quatre produits."
+		},
+		{
+			"statement": "Développe et réduis. Écris le résultat sous forme réduite : une expression qu'on peut encore réduire est refusée. Les coefficients sont des fractions irréductibles.\n\n$$\\left(\\dfrac{x}{ {{q}} }+{{a}}\\right)({{eval:x-b}}){{eval:m*x;+}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["q*(a+m)-b!=q", "q*(a+m)-b!=-q", "q*(a+m)-b!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/q}}x^2{{eval:a+m-b/q;+}}x{{eval:-a*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/q}}x^2{{eval:a-b/q;+}}x{{eval:-a*b;+}}",
+							"message": "Tu as oublié le terme en $x$ de l'énoncé : il s'ajoute aux autres termes en $x$.",
+							"label": "Terme en x de l'énoncé oublié"
+						},
+						{
+							"answer": "{{eval:1/q}}x^2{{eval:a+m;+}}x{{eval:-a*b;+}}",
+							"message": "Tu as oublié le produit de la fraction par le second terme de la seconde parenthèse : il y a bien quatre produits.",
+							"label": "Terme avec la fraction mal multiplié"
+						},
+						{
+							"answer": "{{eval:1/q}}x^2{{eval:a+m-b/q;+}}x{{eval:a*b;+}}",
+							"message": "Le dernier produit est celui de deux nombres de signes contraires : il est négatif.",
+							"label": "Signe du produit des constantes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Double distributivité : $\\left(\\dfrac{x}{ {{q}} }+{{a}}\\right)({{eval:x-b}})=\\dfrac{x^2}{ {{q}} }-\\dfrac{ {{b}}x}{ {{q}} }+{{a}}x-{{eval:a*b}}$.",
+					"On réduit les termes en $x$ (on ajoute aussi celui de l'énoncé) :",
+					"$$\\left(\\dfrac{x}{ {{q}} }+{{a}}\\right)({{eval:x-b}}){{eval:m*x;+}}=\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			},
+			"hint": "Développe le produit des deux parenthèses (quatre produits), puis regroupe tous les termes en $x$ avec celui de l'énoncé, sur un même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 5 − (2x + 3)²",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4x^2-12x-4"]
+		},
+		{
+			"description": "v0 : ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-4-12x-4x^2"]
+		},
+		{
+			"description": "v0 : non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["5-4x^2-12x-9"]
+		},
+		{
+			"description": "v0 : moins au premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe « − » devant le carré change le signe de TOUS les termes du carré développé, pas seulement du premier."
+			},
+			"answers": ["-4x^2+12x+14"]
+		},
+		{
+			"description": "v0 : double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux."
+			},
+			"answers": ["-4x^2-4"]
+		},
+		{
+			"description": "v0 : double produit non changé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5",
+				"a": "2",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as laissé le double produit sans changer son signe : le signe « − » devant le carré change le signe de chacun de ses termes."
+			},
+			"answers": ["-4x^2+12x-4"]
+		},
+		{
+			"description": "v1 : (2x − 3)² − (x + 4)²",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3x^2-20x-7"]
+		},
+		{
+			"description": "v1 : ordre libre",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-7+3x^2-20x"]
+		},
+		{
+			"description": "v1 : non réduit",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["4x^2-12x+9-x^2-8x-16"]
+		},
+		{
+			"description": "v1 : signe du double produit du second carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit du second carré a le signe du produit de ses deux termes, multiplié par le signe qui précède ce carré."
+			},
+			"answers": ["3x^2-4x-7"]
+		},
+		{
+			"description": "v1 : double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux."
+			},
+			"answers": ["3x^2-7"]
+		},
+		{
+			"description": "v1 : coefficient non carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on élève $x$ multiplié par un nombre au carré, le nombre est aussi élevé au carré : le coefficient de $x^2$ est le carré du coefficient de $x$."
+			},
+			"answers": ["x^2-20x-7"]
+		},
+		{
+			"description": "v1 : (3x + 1)² + (2x − 5)²",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"a": "3",
+				"b": "1",
+				"c": "2",
+				"d": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["13x^2-14x+26"]
+		},
+		{
+			"description": "v2 : (3x − 2)² − (2x − 5)(2x + 5)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5x^2-12x+29"]
+		},
+		{
+			"description": "v2 : ordre libre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["29+5x^2-12x"]
+		},
+		{
+			"description": "v2 : non réduit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["9x^2-12x+4-4x^2+25"]
+		},
+		{
+			"description": "v2 : moins non distribué",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe « − » devant la parenthèse change le signe de TOUS les termes du produit développé, y compris le dernier."
+			},
+			"answers": ["5x^2-12x-21"]
+		},
+		{
+			"description": "v2 : double produit oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le développement d'un carré a trois termes, pas deux."
+			},
+			"answers": ["5x^2+29"]
+		},
+		{
+			"description": "v2 : coefficient non carré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"c": "2",
+				"d": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand on élève $x$ multiplié par un nombre au carré, le nombre est aussi élevé au carré : le coefficient de $x^2$ est le carré du coefficient de $x$."
+			},
+			"answers": ["7x^2-12x+29"]
+		},
+		{
+			"description": "v3 : 3(2x − 1) + (x + 4)(2x − 3)",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2x^2+11x-15"]
+		},
+		{
+			"description": "v3 : ordre libre",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-15+11x+2x^2"]
+		},
+		{
+			"description": "v3 : non réduit",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["6x-3+2x^2+5x-12"]
+		},
+		{
+			"description": "v3 : produits croisés oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des termes en $x$ : chaque terme de la première parenthèse multiplie chaque terme de la seconde, cela fait quatre produits."
+			},
+			"answers": ["2x^2+6x-15"]
+		},
+		{
+			"description": "v3 : facteur sur un seul terme",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as multiplié par le facteur extérieur que le premier terme : il multiplie toute la parenthèse."
+			},
+			"answers": ["2x^2+11x-13"]
+		},
+		{
+			"description": "v3 : produit des constantes oublié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1",
+				"c": "1",
+				"d": "4",
+				"f": "2",
+				"g": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des deux nombres : le dernier des quatre produits est le produit des deux constantes."
+			},
+			"answers": ["2x^2+11x-3"]
+		},
+		{
+			"description": "v4 : (x/3 + 2)(x − 4) − x",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{3}x^2-\\frac{1}{3}x-8"]
+		},
+		{
+			"description": "v4 : ordre libre",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-8-\\frac{1}{3}x+\\frac{1}{3}x^2"]
+		},
+		{
+			"description": "v4 : coefficients en fraction de x",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{x^2}{3}-\\frac{x}{3}-8"]
+		},
+		{
+			"description": "v4 : non réduit",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["\\frac{1}{3}x^2-\\frac{4}{3}x+2x-x-8"]
+		},
+		{
+			"description": "v4 : terme de l'énoncé oublié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme en $x$ de l'énoncé : il s'ajoute aux autres termes en $x$."
+			},
+			"answers": ["\\frac{1}{3}x^2+\\frac{2}{3}x-8"]
+		},
+		{
+			"description": "v4 : produit avec la fraction oublié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit de la fraction par le second terme de la seconde parenthèse : il y a bien quatre produits."
+			},
+			"answers": ["\\frac{1}{3}x^2+x-8"]
+		},
+		{
+			"description": "v4 : signe du produit",
+			"variationIndex": 4,
+			"variables": {
+				"q": "3",
+				"a": "2",
+				"b": "4",
+				"m": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier produit est celui de deux nombres de signes contraires : il est négatif."
+			},
+			"answers": ["\\frac{1}{3}x^2-\\frac{1}{3}x+8"]
+		}
+	]
+}

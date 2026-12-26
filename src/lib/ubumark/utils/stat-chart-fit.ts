@@ -133,6 +133,15 @@ function rotatedExtentOf(scene: BarScene): number {
 }
 
 /** Marge gauche qui contient les graduations, quel que soit le cadre */
+/**
+ * Milieu de la première colonne, en colonnes depuis l'axe : 0,5 pour des bandes
+ * égales ; moins dans une mosaïque (L2f), dont la première colonne peut être
+ * étroite — son nom incliné part alors de plus près du bord
+ */
+function firstCenter(scene: BarScene): number {
+	return Math.min(0.5, scene.labels[0]?.center ?? 0.5);
+}
+
 function barBasePad(scene: BarScene): number {
 	const ticks = 12 + Math.max(...scene.ticks.map((t) => t.label.length)) * BAR_TICK_CHAR_PX;
 	// Marges entières : un dessin de largeur entière n'est jamais rétréci d'un cheveu
@@ -145,23 +154,25 @@ function barBasePad(scene: BarScene): number {
  * qui part vers la gauche depuis le milieu de la première colonne
  */
 function barPadLeft(scene: BarScene, plotWidth: number): number {
-	const halfBand = plotWidth / scene.labels.length / 2;
+	const halfBand = (plotWidth / scene.labels.length) * firstCenter(scene);
 	return Math.ceil(Math.max(barBasePad(scene), rotatedExtentOf(scene) - halfBand + 6));
 }
 
 /**
  * Marge gauche d'un DESSIN de largeur connue (`viewWidth`) : le cadre est ce
  * qui reste, et la marge d'un nom incliné dépend du cadre. On résout
- * p = e − (V − p − R) / (2c) + 6, c colonnes.
+ * p = e − (V − p − R) · m / c + 6, c colonnes, m le milieu de la première
+ * (`firstCenter`, 1/2 pour des bandes égales).
  */
 function barPadLeftInView(scene: BarScene, viewWidth: number): number {
 	const base = barBasePad(scene);
 	const count = scene.labels.length;
 	const extent = rotatedExtentOf(scene);
-	const halfBand = (viewWidth - base - BAR_PAD_RIGHT) / count / 2;
+	const middle = firstCenter(scene);
+	const halfBand = ((viewWidth - base - BAR_PAD_RIGHT) / count) * middle;
 	if (extent - halfBand + 6 <= base) return base;
 	const solved = Math.ceil(
-		(extent + 6 - (viewWidth - BAR_PAD_RIGHT) / (2 * count)) / (1 - 1 / (2 * count))
+		(extent + 6 - ((viewWidth - BAR_PAD_RIGHT) * middle) / count) / (1 - middle / count)
 	);
 	// Nom démesuré : le cadre garde de quoi dessiner ses colonnes (le nom déborde)
 	return Math.max(base, Math.min(solved, viewWidth - BAR_PAD_RIGHT - count * BAR_MIN_BAND_PX));
@@ -174,7 +185,8 @@ function barPadLeftInView(scene: BarScene, viewWidth: number): number {
  */
 function barMinView(scene: BarScene, canRebuild: boolean): number {
 	const flat = scene.rotateLabels || canRebuild ? 0 : scene.longestLabel * BAR_LABEL_CHAR_PX + 4;
-	const perBand = scene.bars.length / scene.labels.length;
+	// Barres empilées : les morceaux sont l'un sur l'autre, une seule valeur de large
+	const perBand = scene.layers ? 1 : scene.bars.length / scene.labels.length;
 	// Deux séries : valeurs écrites en 8 px (`.stat-valeur-serree`)
 	const valueChar = scene.legend !== null ? BAR_SMALL_VALUE_CHAR_PX : BAR_TICK_CHAR_PX;
 	const values = scene.showValues
@@ -301,4 +313,95 @@ export function fitBoxPlotScene(
 		if (stable) break;
 	}
 	return boxFit(scene, pads, viewWidth - pads.left - pads.right);
+}
+
+// ============================================================================
+// POLYGONE DES FRÉQUENCES CUMULÉES (écart V288)
+// ============================================================================
+
+/**
+ * En dessous, le polygone ne se resserre plus : il défile dans son cadre. Plus
+ * bas que celui des barres (300 px) : un petit téléphone (260 à 300 px de place
+ * dans une question) le voit en entier (choix A de David, 2026-12-19)
+ */
+export const CLASS_SVG_MIN_WIDTH = 240;
+
+/** Marge droite d'un cadre de classes : la demi-étiquette de la dernière borne y tient */
+const CLASS_PAD_RIGHT_MIN = 12;
+
+/** Un cadre de classes (abscisses continues, axe vertical gradué) prêt à dessiner */
+export interface ClassFrameFit {
+	plotWidth: number;
+	padRight: number;
+	/** Taille du `viewBox`, et largeur maximale du SVG */
+	viewWidth: number;
+	/**
+	 * Étiquettes de bornes écrites (une par borne) : une sur `stride` quand elles
+	 * se toucheraient, la première et la dernière toujours (V288 : la dernière borne
+	 * est celle qu'on cherche à lire)
+	 */
+	labelled: boolean[];
+}
+
+/**
+ * Une étiquette sur combien pour des bornes peut-être irrégulières : l'écart
+ * le plus petit entre deux bornes voisines décide
+ */
+function boundLabelStride(ticks: readonly SceneTick[], plotWidth: number): number {
+	if (ticks.length < 2 || !(plotWidth > 0)) return 1;
+	const span = ticks[ticks.length - 1].value - ticks[0].value;
+	if (!(span > 0)) return 1;
+	let gap = Infinity;
+	for (let i = 1; i < ticks.length; i++) gap = Math.min(gap, ticks[i].value - ticks[i - 1].value);
+	const spacing = (gap / span) * plotWidth;
+	const needed =
+		Math.max(...ticks.map((t) => t.label.length)) * SCATTER_LABEL_CHAR_PX + TICK_LABEL_GAP_PX;
+	return Math.max(1, Math.ceil(needed / spacing - 1e-9));
+}
+
+/**
+ * Bornes étiquetées : une sur `stride`, plus la dernière ; l'étiquette écrite
+ * juste avant elle saute si les deux se toucheraient
+ */
+function labelledBounds(ticks: readonly SceneTick[], plotWidth: number): boolean[] {
+	const stride = boundLabelStride(ticks, plotWidth);
+	const last = ticks.length - 1;
+	const labelled = ticks.map((_, i) => i % stride === 0 || i === last);
+	if (last < 1 || last % stride === 0) return labelled;
+	const previous = last - (last % stride);
+	const span = ticks[last].value - ticks[0].value;
+	const px = span > 0 ? ((ticks[last].value - ticks[previous].value) / span) * plotWidth : 0;
+	const needed =
+		((ticks[last].label.length + ticks[previous].label.length) * SCATTER_LABEL_CHAR_PX) / 2 +
+		TICK_LABEL_GAP_PX;
+	if (previous > 0 && px < needed) labelled[previous] = false;
+	return labelled;
+}
+
+/**
+ * Cadre du polygone à la largeur disponible : le dessin de `taille:` quand il
+ * tient (ou tant que la place n'est pas mesurée), sinon la place disponible,
+ * jamais moins de `CLASS_SVG_MIN_WIDTH`. Le texte garde sa taille (échelle 1) :
+ * seules les abscisses se resserrent.
+ *
+ * @param naturalPlot largeur du cadre de `taille:`, en px
+ * @param padLeft marge gauche (graduations de l'axe vertical), en px
+ * @param xTicks bornes de l'axe horizontal
+ * @param available largeur disponible en px ; `undefined` tant qu'elle n'est pas mesurée
+ */
+export function fitClassFrame(
+	naturalPlot: number,
+	padLeft: number,
+	xTicks: readonly SceneTick[],
+	available: number | undefined
+): ClassFrameFit {
+	const last = xTicks.at(-1)?.label.length ?? 0;
+	const padRight = Math.max(CLASS_PAD_RIGHT_MIN, Math.ceil((last * SCATTER_LABEL_CHAR_PX) / 2 + 2));
+	const naturalView = padLeft + naturalPlot + padRight;
+	const viewWidth =
+		available === undefined || !(available > 0)
+			? naturalView
+			: Math.min(naturalView, Math.max(CLASS_SVG_MIN_WIDTH, Math.floor(available)));
+	const plotWidth = viewWidth - padLeft - padRight;
+	return { plotWidth, padRight, viewWidth, labelled: labelledBounds(xTicks, plotWidth) };
 }

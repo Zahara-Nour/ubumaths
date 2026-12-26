@@ -1,0 +1,231 @@
+{
+	"id": "3c40e59b-cde5-4eab-85b5-f8bd0f91ed80",
+	"title": "Calculer un produit",
+	"description": "Un entier par un décimal inférieur à $1$",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"statement": "Calcule.\n\n$${{expression1}}$$",
+		"conditions": ["mod(a*b,10)!=0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble.",
+							"label": "Virgule oubliée"
+						},
+						{
+							"answer": "{{eval:a*b/100;d}}",
+							"message": "Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+							"label": "Un chiffre de trop après la virgule"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "0.b"
+				},
+				{
+					"name": "expression1",
+					"expression": "a*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times {{b}}={{eval:a*b}}$ donc ${{a}}\\times 0{,}\\textcolor{{{color:primary.0}}}{{{b}}}={{solution}}$ ($\\textcolor{{{color:primary.0}}}{1\\text{ décimale}} $)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble.",
+							"label": "Virgule oubliée"
+						},
+						{
+							"answer": "{{eval:a*b/10;d}}",
+							"message": "Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+							"label": "Un chiffre de moins après la virgule"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:b/100;d}}"
+				},
+				{
+					"name": "expression1",
+					"expression": "a*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times {{b}}={{eval:a*b}}$ donc ${{a}}\\times 0{,}\\textcolor{{{color:primary.0}}}{0{{b}}}={{solution}}$ ($\\textcolor{{{color:primary.0}}}{2\\text{ décimales}} $)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6{,}3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "7 × 0,9 = 6,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "6.3 au point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "7 × 0,09 = 0,63",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "0.63 au point",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6{,}3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "mauvais nombre de décimales : 6,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "virgule oubliée : 63",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "0.4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "0.4"
+			},
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trop de chiffres après la virgule : compte ceux des deux facteurs ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "0.04"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la virgule : le produit a autant de chiffres après la virgule que les deux facteurs ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "4",
+				"c": "0.04"
+			},
+			"answers": ["2{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des chiffres après la virgule : compte ceux des deux facteurs ensemble."
+			}
+		}
+	]
+}

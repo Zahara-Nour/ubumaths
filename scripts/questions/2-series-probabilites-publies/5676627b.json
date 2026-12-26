@@ -1,0 +1,589 @@
+{
+	"id": "5676627b-3989-438c-9c54-5002c0cd7e21",
+	"title": "Complémentaire d'un ensemble fini",
+	"description": "Écrire le complémentaire dans E d'une partie donnée en extension ou par ses diviseurs",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{w2}};{{w5}};{{w6}};{{w9}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{w1}};{{w3}};{{w4}};{{w7}};{{w8}} \\}",
+							"message": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas.",
+							"label": "A recopié"
+						},
+						{
+							"answer": "\\{ {{w1}};{{w4}};{{w5}};{{w7}};{{w9}} \\}",
+							"message": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle.",
+							"label": "Complémentaire de B"
+						},
+						{
+							"answer": "\\{ {{w2}};{{w3}};{{w6}};{{w8}} \\}",
+							"message": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble.",
+							"label": "B au lieu de Ā"
+						}
+					]
+				}
+			],
+			"statement": "On considère l'ensemble $E=\\{ {{w1}};{{w2}};{{w3}};{{w4}};{{w5}};{{w6}};{{w7}};{{w8}};{{w9}} \\}$ et ses deux parties\n\n$$A=\\{ {{w1}};{{w3}};{{w4}};{{w7}};{{w8}} \\}\\quad\\text{et}\\quad B=\\{ {{w2}};{{w3}};{{w6}};{{w8}} \\}.$$\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$\\overline{A}=?$ (complémentaire de $A$ dans $E$)",
+			"variables": [
+				{
+					"name": "w1",
+					"expression": "1..3"
+				},
+				{
+					"name": "k1",
+					"expression": "1..3"
+				},
+				{
+					"name": "w2",
+					"expression": "{{eval:w1+k1}}"
+				},
+				{
+					"name": "k2",
+					"expression": "1..3"
+				},
+				{
+					"name": "w3",
+					"expression": "{{eval:w2+k2}}"
+				},
+				{
+					"name": "k3",
+					"expression": "1..3"
+				},
+				{
+					"name": "w4",
+					"expression": "{{eval:w3+k3}}"
+				},
+				{
+					"name": "k4",
+					"expression": "1..3"
+				},
+				{
+					"name": "w5",
+					"expression": "{{eval:w4+k4}}"
+				},
+				{
+					"name": "k5",
+					"expression": "1..3"
+				},
+				{
+					"name": "w6",
+					"expression": "{{eval:w5+k5}}"
+				},
+				{
+					"name": "k6",
+					"expression": "1..3"
+				},
+				{
+					"name": "w7",
+					"expression": "{{eval:w6+k6}}"
+				},
+				{
+					"name": "k7",
+					"expression": "1..3"
+				},
+				{
+					"name": "w8",
+					"expression": "{{eval:w7+k7}}"
+				},
+				{
+					"name": "k8",
+					"expression": "1..3"
+				},
+				{
+					"name": "w9",
+					"expression": "{{eval:w8+k8}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{A}$ contient les éléments de $E$ qui ne sont **pas** dans $A$ : $\\overline{A}=\\textcolor{{{color:primary.0}}}{\\{ {{w2}};{{w5}};{{w6}};{{w9}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}};{{eval:p*r}};{{eval:q*r}};{{eval:p*q*r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ 1;{{p}};{{q}};{{eval:p*q}} \\}",
+							"message": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas.",
+							"label": "A recopié"
+						},
+						{
+							"answer": "\\{ {{q}};{{eval:p*q}};{{eval:q*r}};{{eval:p*q*r}} \\}",
+							"message": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle.",
+							"label": "Complémentaire de B"
+						},
+						{
+							"answer": "\\{ 1;{{p}};{{r}};{{eval:p*r}} \\}",
+							"message": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble.",
+							"label": "B au lieu de Ā"
+						}
+					]
+				}
+			],
+			"statement": "On note $E$ l'ensemble des diviseurs positifs de ${{eval:p*s*t}}$, $A$ l'ensemble des diviseurs positifs de ${{eval:p*q}}$ et $B$ l'ensemble des diviseurs positifs de ${{eval:p*r}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$\\overline{A}=?$ (complémentaire de $A$ dans $E$)",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "s",
+					"expression": "3|5"
+				},
+				{
+					"name": "t",
+					"expression": "5|7"
+				},
+				{
+					"name": "f",
+					"expression": "0..1"
+				},
+				{
+					"name": "q",
+					"expression": "{{eval:f*s+(1-f)*t}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:f*t+(1-f)*s}}"
+				}
+			],
+			"conditions": ["p < s", "s < t", "t < p*s"],
+			"correction": {
+				"steps": [
+					"${{eval:p*q}}={{p}}\\times{{q}}$, donc $A=\\{ 1;{{p}};{{q}};{{eval:p*q}} \\}$ ; ${{eval:p*r}}={{p}}\\times{{r}}$, donc $B=\\{ 1;{{p}};{{r}};{{eval:p*r}} \\}$ ; ${{eval:p*q*r}}={{p}}\\times{{s}}\\times{{t}}$, donc $E=\\{ 1;{{p}};{{s}};{{t}};{{eval:p*s}};{{eval:p*t}};{{eval:s*t}};{{eval:p*s*t}} \\}$.",
+					"Éléments de $E$ qui ne sont pas dans $A$ : $\\overline{A}=\\textcolor{{{color:primary.0}}}{\\{ {{r}};{{eval:p*r}};{{eval:q*r}};{{eval:p*q*r}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{w2}};{{w3}};{{w5}};{{w8}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{w1}};{{w4}};{{w6}};{{w7}} \\}",
+							"message": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas.",
+							"label": "B recopié"
+						},
+						{
+							"answer": "\\{ {{w1}};{{w3}};{{w6}};{{w8}} \\}",
+							"message": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle.",
+							"label": "Complémentaire de A"
+						},
+						{
+							"answer": "\\{ {{w2}};{{w4}};{{w5}};{{w7}} \\}",
+							"message": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble $B$.",
+							"label": "A au lieu de B̄"
+						}
+					]
+				}
+			],
+			"statement": "On considère l'ensemble $E=\\{ {{w1}};{{w2}};{{w3}};{{w4}};{{w5}};{{w6}};{{w7}};{{w8}} \\}$ et ses deux parties\n\n$$A=\\{ {{w2}};{{w4}};{{w5}};{{w7}} \\}\\quad\\text{et}\\quad B=\\{ {{w1}};{{w4}};{{w6}};{{w7}} \\}.$$\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$\\overline{B}=?$ (complémentaire de $B$ dans $E$)",
+			"variables": [
+				{
+					"name": "w1",
+					"expression": "1..4"
+				},
+				{
+					"name": "k1",
+					"expression": "1..4"
+				},
+				{
+					"name": "w2",
+					"expression": "{{eval:w1+k1}}"
+				},
+				{
+					"name": "k2",
+					"expression": "1..4"
+				},
+				{
+					"name": "w3",
+					"expression": "{{eval:w2+k2}}"
+				},
+				{
+					"name": "k3",
+					"expression": "1..4"
+				},
+				{
+					"name": "w4",
+					"expression": "{{eval:w3+k3}}"
+				},
+				{
+					"name": "k4",
+					"expression": "1..4"
+				},
+				{
+					"name": "w5",
+					"expression": "{{eval:w4+k4}}"
+				},
+				{
+					"name": "k5",
+					"expression": "1..4"
+				},
+				{
+					"name": "w6",
+					"expression": "{{eval:w5+k5}}"
+				},
+				{
+					"name": "k6",
+					"expression": "1..4"
+				},
+				{
+					"name": "w7",
+					"expression": "{{eval:w6+k6}}"
+				},
+				{
+					"name": "k7",
+					"expression": "1..4"
+				},
+				{
+					"name": "w8",
+					"expression": "{{eval:w7+k7}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Éléments de $E$ qui ne sont pas dans $B$ : $\\overline{B}=\\textcolor{{{color:primary.0}}}{\\{ {{w2}};{{w3}};{{w5}};{{w8}} \\}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{5;12;13;20\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "1",
+				"k4": "3",
+				"k5": "1",
+				"k6": "2",
+				"k7": "2",
+				"k8": "3",
+				"w1": "3"
+			},
+			"description": "v0 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{20;13;12;5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "1",
+				"k4": "3",
+				"k5": "1",
+				"k6": "2",
+				"k7": "2",
+				"k8": "3",
+				"w1": "3"
+			},
+			"description": "v0 : ordre quelconque",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{5,12,13,20\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "1",
+				"k4": "3",
+				"k5": "1",
+				"k6": "2",
+				"k7": "2",
+				"k8": "3",
+				"w1": "3"
+			},
+			"description": "v0 : virgules au lieu de points-virgules",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{5;13\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k1": "2",
+				"k2": "3",
+				"k3": "1",
+				"k4": "3",
+				"k5": "1",
+				"k6": "2",
+				"k7": "2",
+				"k8": "3",
+				"w1": "3"
+			},
+			"description": "v0 : complémentaire pris dans A ∪ B (oubli de 12 et 20)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{5;10;15;30\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"s": "3",
+				"t": "5"
+			},
+			"description": "v1 : diviseurs de 6, 10, 30 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{5;10;35;70\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f": "0",
+				"p": "2",
+				"s": "5",
+				"t": "7"
+			},
+			"description": "v1 : diviseurs de 14, 10, 70 (rôles échangés) : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{3;6;15;30\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"s": "3",
+				"t": "5"
+			},
+			"description": "v1 : complémentaire de B au lieu de A",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{5;8;14;23\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k1": "3",
+				"k2": "3",
+				"k3": "4",
+				"k4": "2",
+				"k5": "3",
+				"k6": "3",
+				"k7": "3",
+				"w1": "2"
+			},
+			"description": "v2 : juste",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{2;8;17;23\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k1": "3",
+				"k2": "3",
+				"k3": "4",
+				"k4": "2",
+				"k5": "3",
+				"k6": "3",
+				"k7": "3",
+				"w1": "2"
+			},
+			"description": "v2 : complémentaire de A au lieu de B",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : A recopié",
+			"variationIndex": 0,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1",
+				"k8": "1"
+			},
+			"answers": ["\\{1;3;4;7;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complémentaire de B",
+			"variationIndex": 0,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1",
+				"k8": "1"
+			},
+			"answers": ["\\{1;4;5;7;9\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle."
+			}
+		},
+		{
+			"description": "Erreur prévue : B au lieu de Ā",
+			"variationIndex": 0,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1",
+				"k8": "1"
+			},
+			"answers": ["\\{2;3;6;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : A recopié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"s": "3",
+				"t": "5",
+				"f": "0"
+			},
+			"answers": ["\\{1;2;5;10\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complémentaire de B",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"s": "3",
+				"t": "5",
+				"f": "0"
+			},
+			"answers": ["\\{5;10;15;30\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle."
+			}
+		},
+		{
+			"description": "Erreur prévue : B au lieu de Ā",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"s": "3",
+				"t": "5",
+				"f": "0"
+			},
+			"answers": ["\\{1;2;3;6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : B recopié",
+			"variationIndex": 2,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1"
+			},
+			"answers": ["\\{1;4;6;7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ensemble : son complémentaire contient les éléments de $E$ qui n'y sont pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complémentaire de A",
+			"variationIndex": 2,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1"
+			},
+			"answers": ["\\{1;3;6;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le complémentaire de l'autre ensemble : relis de quel ensemble on parle."
+			}
+		},
+		{
+			"description": "Erreur prévue : A au lieu de B̄",
+			"variationIndex": 2,
+			"variables": {
+				"w1": "1",
+				"k1": "1",
+				"k2": "1",
+				"k3": "1",
+				"k4": "1",
+				"k5": "1",
+				"k6": "1",
+				"k7": "1"
+			},
+			"answers": ["\\{2;4;5;7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit l'autre ensemble : le complémentaire n'est pas « l'autre partie », ce sont les éléments de $E$ qui ne sont pas dans l'ensemble $B$."
+			}
+		}
+	]
+}

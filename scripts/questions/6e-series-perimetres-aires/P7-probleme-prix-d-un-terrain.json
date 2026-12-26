@@ -1,0 +1,120 @@
+{
+	"id": "2d4dcd19-ab1e-4764-b5a0-3aab6a6c26b7",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-201"
+	},
+	"title": "Problème : le prix d'un terrain",
+	"description": "Problème : prix d'un terrain de L m sur l m à p euros le m² ; erreurs prévues : périmètre, somme des côtés, prix oublié",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un terrain rectangulaire mesure ${{L}}~\\unit{m}$ sur ${{l}}~\\unit{m}$. Il est vendu ${{p}}$ euros le mètre carré. Quel est son prix ?\n\n$$?~\\text{euros}$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "10..25"
+				},
+				{
+					"name": "l",
+					"expression": "6..15"
+				},
+				{
+					"name": "p",
+					"expression": "4..30"
+				}
+			],
+			"conditions": ["l<L", "L*l*p<10000", "(L+l)*p!=L*l", "2*(L+l)*p!=L*l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:L*l*p}}",
+					"expectedErrors": [
+						{
+							"label": "Périmètre au lieu de l'aire",
+							"answer": "{{eval:2*(L+l)*p}}",
+							"message": "Tu as utilisé le périmètre du terrain : le prix se compte au m², il faut son aire."
+						},
+						{
+							"label": "Somme des côtés",
+							"answer": "{{eval:(L+l)*p}}",
+							"message": "Tu as ajouté la longueur et la largeur : l'aire d'un rectangle est leur produit."
+						},
+						{
+							"label": "Prix oublié",
+							"answer": "{{eval:L*l}}",
+							"message": "Tu as trouvé l'aire du terrain en m², mais pas son prix : multiplie par le prix d'un m²."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire du terrain : ${{L}}\\times{{l}}={{eval:L*l}}~\\unit{m^2}$.",
+					"Chaque $\\unit{m^2}$ coûte ${{p}}$ euros : ${{eval:L*l}}\\times{{p}}=\\textcolor{{{color:primary.0}}}{{{eval:L*l*p}}}$, le terrain coûte ${{eval:L*l*p}}$ euros."
+				]
+			},
+			"hint": "Le prix est donné pour $1~\\unit{m^2}$ : combien de $\\unit{m^2}$ le terrain mesure-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 3600",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "12",
+				"p": "20"
+			},
+			"answers": ["3600"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as utilisé le périmètre du terrain : le prix se compte au m², il faut son aire.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "12",
+				"p": "20"
+			},
+			"answers": ["1080"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le périmètre du terrain : le prix se compte au m², il faut son aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté la longueur et la largeur : l'aire d'un rectangle est leur produit.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "12",
+				"p": "20"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la longueur et la largeur : l'aire d'un rectangle est leur produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as trouvé l'aire du terrain en m², mais pas son prix : multiplie par le prix d'un m².",
+			"variationIndex": 0,
+			"variables": {
+				"L": "15",
+				"l": "12",
+				"p": "20"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé l'aire du terrain en m², mais pas son prix : multiplie par le prix d'un m²."
+			}
+		}
+	]
+}

@@ -1,0 +1,95 @@
+{
+	"id": "02a19b5b-7708-4d74-ae3c-04508567077a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TCOMP-237"
+	},
+	"title": "Méthode : résoudre avec l'équation fonctionnelle de l'exponentielle (étapes)",
+	"description": "Ranger les étapes : regrouper avec l'équation fonctionnelle, e^A = e^B (ou ⩽), comparer les exposants, résoudre",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre l'équation $\\mathrm{e}^{2x}\\times\\mathrm{e}^{3}=\\mathrm{e}^{x+1}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Regrouper le membre de gauche avec $\\mathrm{e}^{a}\\times\\mathrm{e}^{b}=\\mathrm{e}^{a+b}$ : $\\mathrm{e}^{2x+3}$.\n- Écrire l'équation sous la forme $\\mathrm{e}^{A}=\\mathrm{e}^{B}$ : $\\mathrm{e}^{2x+3}=\\mathrm{e}^{x+1}$.\n- Utiliser $\\mathrm{e}^{A}=\\mathrm{e}^{B}\\iff A=B$ : $2x+3=x+1$.\n- Résoudre l'équation du premier degré : $x=-2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$\\mathrm{e}^{2x+3}=\\mathrm{e}^{x+1}\\iff 2x+3=x+1\\iff x=-2$."]
+			},
+			"hint": "Commence par écrire chaque membre sous la forme d'une seule exponentielle."
+		},
+		{
+			"statement": "On veut résoudre l'inéquation $\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{1-x}}\\leqslant\\mathrm{e}^{3}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Regrouper le membre de gauche avec $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ : $\\mathrm{e}^{2x-1}$.\n- Écrire l'inéquation sous la forme $\\mathrm{e}^{A}\\leqslant\\mathrm{e}^{B}$ : $\\mathrm{e}^{2x-1}\\leqslant\\mathrm{e}^{3}$.\n- Utiliser $\\mathrm{e}^{A}\\leqslant\\mathrm{e}^{B}\\iff A\\leqslant B$ (exp est strictement croissante) : $2x-1\\leqslant 3$.\n- Résoudre et écrire l'ensemble des solutions : $S=\\left]-\\infty\\,;2\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{2x-1}\\leqslant\\mathrm{e}^{3}\\iff 2x-1\\leqslant3\\iff x\\leqslant2$."
+				]
+			},
+			"hint": "Commence par écrire chaque membre sous la forme d'une seule exponentielle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -18,7 +18,7 @@ par un script gardé. Un thème pour un niveau = **deux fiches** : **Entraîneme
 une seule fois, les deux ensemble) :
 - **Grade** : un code de `GRADE_CODES` (`src/lib/types/grades.ts`), par exemple `1_SPE`, `T_SPE`,
   `T_COMP`, `T_EXP`, `2`.
-- **Thème** : le nom du thème tel qu'il figure en base (`topic`), par exemple « Variables aléatoires ».
+- **Thème** : le nom du thème tel qu'il figure en base (`exercise_themes.name`), par exemple « Variables aléatoires ».
 
 Ne jamais deviner le grade d'après le thème : une même notion peut exister en 1re spé et en
 Terminale complémentaires, avec un programme et des attendus différents.
@@ -35,12 +35,15 @@ where grades && array['<GRADE>']::text[]
   and title ilike '%<mot-clé du thème>%';
 
 -- Exercices déjà rattachés au thème et au niveau
-select id, title, topic, category from exercises
-where '<GRADE>' = any(grades) and topic ilike '%<thème>%'
-order by category, title;
+select e.id, e.title, e.category from exercises e
+join exercise_levels l on l.exercise_id = e.id
+join exercise_theme_links x on x.exercise_id = e.id
+join exercise_themes t on t.id = x.theme_id
+where '<GRADE>' = any(l.computed_grades || l.extra_grades) and t.name ilike '%<thème>%'
+order by e.category, e.title;
 ```
 
-(Vérifier le nom exact de la colonne `grades` et de `topic` sur la table concernée avant la requête.)
+(Un exercice n'a plus ni `topic` ni `grades` : thèmes choisis et niveau calculé, ADR 0058.)
 
 Cas :
 - **Les deux fiches existent** (technique et applications) : **arrêt**. Dire ce qui existe (id, titre,
@@ -62,7 +65,11 @@ Suivre `docs/pratiques/fiches-exercices.md` dans l'ordre :
 4. **Vérifier le rendu** (`pnpm fiche:verifier`) puis **relire les pages** (§ 2.4) : les détecteurs ne
    voient pas les défauts de sens.
 5. **Simuler l'écriture en base** (§ 2.5) : `pnpm tsx scripts/create-<thème>-1spe.ts` (sans
-   `--publier`). Montrer la simulation à David.
+   `--publier`). Montrer la simulation à David. ⚠️ Le contenu d'un exercice (`variations`,
+   `shared`, `generic_functions`) s'écrit dans sa **version** (`exercise_versions`, ADR 0044),
+   jamais sur `exercises`, qui n'a plus ces colonnes : `createFirstVersion` / `writeVersionContent`
+   de `src/lib/server/exercise-versions.ts`. Ne pas recopier un ancien `scripts/create-*.ts` ou
+   `fix-*.ts` : ils écrivent encore `exercises` et échoueraient.
 6. **Publier** seulement après son accord explicite : `--publier` écrit en production.
 7. **Vérifier ce qui est en base** (§ 2.6).
 

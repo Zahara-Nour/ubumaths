@@ -3,9 +3,11 @@ import { chromium, defineConfig, firefox, webkit } from '@playwright/test';
 import {
 	activeProjects,
 	DEFAULT_PROJECT,
+	traceFor,
 	VERIFS_PROJECTS,
 	type Engine
 } from './e2e/verifs/projets';
+import { devServerCommandFromPackage } from './e2e/verifs/serveur-de-dev';
 
 /**
  * Vérifications manuelles automatisées (`e2e/verifs/`)
@@ -31,7 +33,8 @@ import {
  * gâteraient le décor.
  *
  * Port : `VERIFS_PORT` (5176 par défaut, celui d'un worktree ; 5175 dans le
- * dépôt principal). Un serveur déjà lancé sur ce port est réutilisé.
+ * dépôt principal). Un serveur déjà lancé sur ce port est réutilisé ; sinon
+ * Playwright en lance un et l'arrête à la fin (`e2e/verifs/serveur-de-dev.ts`).
  *
  * `VERIFS_URL=https://chiph.re` : les mêmes tests contre la prod, sans serveur
  * local — les lignes « puis prod » (pages publiques, sans compte).
@@ -88,7 +91,8 @@ export default defineConfig({
 	},
 	projects: selected.map((project) => ({
 		name: project.name,
-		use: project.use,
+		// WebKit sous macOS : trace sans captures (`traceFor`, WindowServer)
+		use: { ...project.use, trace: traceFor(project.engine, 'retain-on-failure') },
 		...(project.phone ? { grepInvert: /@bureau/ } : {}),
 		...(project.only ? { grep: project.only } : {}),
 		// Le carnet : un seul navigateur (décor partagé de la base locale)
@@ -99,7 +103,7 @@ export default defineConfig({
 	webServer:
 		remoteURL === undefined
 			? {
-					command: `pnpm dev --port ${port} --strictPort`,
+					command: devServerCommandFromPackage(port),
 					port,
 					reuseExistingServer: true,
 					timeout: 120 * 1000

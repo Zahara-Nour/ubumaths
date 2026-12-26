@@ -313,7 +313,7 @@
 
 								<!-- `number` vient du module de numérotation : plus de recherche
 								     d'indice à chaque rendu, et surtout plus de règle recopiée. -->
-								{#each group.exercises as { exercise, number } (exercise.id)}
+								{#each group.exercises as { exercise, number, label } (exercise.id)}
 									{@const highlighted = highlightedExerciseId === exercise.id}
 									<!-- Ancre d'un exercice de fiche : cible des notifications de signalement -->
 									<div
@@ -325,7 +325,7 @@
 									>
 										<ExerciseListItem
 											{exercise}
-											index={number}
+											index={label}
 											masteryStatus={masteryMap.get(exercise.exercise_id) ?? 'not_worked'}
 											onclick={() => openExercise(number - 1)}
 										/>

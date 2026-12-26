@@ -12,8 +12,10 @@ import type { Database, Tables } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import type { DbSeries, SeriesWithUsage } from '#lib/types/evaluation.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { placementKey, toSeriesType } from '#lib/validation/series-type.ts';
 import type { CreateSeriesInput, UpdateSeriesInput } from '#lib/server/validation/evaluations.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchInChunks } from '#lib/server/utils/chunked-in.ts';
 
 const logger = createServerLogger('server/series');
 
@@ -30,7 +32,10 @@ export const SERIES_LOCKED_DELETE_MESSAGE =
 	'Cette série a déjà été commencée par un élève : elle ne peut plus être supprimée';
 export const SERIES_IN_USE_MESSAGE =
 	'Cette série est utilisée par un contrôle : elle ne peut pas être supprimée. Duplique-la pour en faire une autre.';
+export const SERIES_GIVEN_MESSAGE =
+	'Cette série est donnée à un élève : retire-la d’abord dans « Donner » pour la supprimer.';
 export const SERIES_NOT_FOUND_MESSAGE = 'Série introuvable';
+export const SERIES_UNKNOWN_NOTION_MESSAGE = 'Notion inconnue';
 
 const MAX_TITLE_LENGTH = 200;
 const COPY_PREFIX = 'Copie de ';
@@ -52,7 +57,7 @@ export class SeriesError extends Error {
  */
 export function mapSeriesWriteError(
 	error: { code?: string; message?: string },
-	operation: 'update' | 'delete'
+	operation: 'create' | 'update' | 'delete'
 ): SeriesError {
 	if (error.code === SERIES_LOCKED_SQLSTATE) {
 		return new SeriesError(
@@ -61,7 +66,16 @@ export function mapSeriesWriteError(
 		);
 	}
 	if (error.code === FOREIGN_KEY_VIOLATION && operation === 'delete') {
-		return new SeriesError(409, SERIES_IN_USE_MESSAGE);
+		return new SeriesError(
+			409,
+			error.message?.includes('series_assignments') ? SERIES_GIVEN_MESSAGE : SERIES_IN_USE_MESSAGE
+		);
+	}
+	// À l'écriture, la seule clé étrangère que le prof choisit est la notion
+	// (`notion_node_id`) : un identifiant qui ne désigne aucun nœud est une
+	// requête invalide, pas une panne.
+	if (error.code === FOREIGN_KEY_VIOLATION) {
+		return new SeriesError(400, SERIES_UNKNOWN_NOTION_MESSAGE);
 	}
 	return new SeriesError(500, 'Enregistrement impossible, réessayer dans un instant');
 }
@@ -83,6 +97,10 @@ export async function toDbSeriesMany(
 		description: row.description,
 		grade: row.grade,
 		items: read.get(row.id) ?? [],
+		notion_node_id: row.notion_node_id,
+		series_type: toSeriesType(row.series_type),
+		group_name: row.group_name,
+		part_name: row.part_name,
 		created_by: row.created_by,
 		created_at: row.created_at,
 		updated_at: row.updated_at
@@ -141,22 +159,21 @@ export async function getTeacherSeries(
 	const series = await toDbSeriesMany(supabase, rows ?? []);
 	if (series.length === 0) return [];
 
-	const { data: evaluations, error: evaluationsError } = await supabase
-		.from('evaluations')
-		.select('id, series_id')
-		.in(
-			'series_id',
-			series.map((s) => s.id)
-		);
+	// Par lots : un prof a vite des centaines de séries, et la liste entière dans
+	// l'adresse rendait « URI too long » (E106)
+	const { data: evaluations, error: evaluationsError } = await fetchInChunks(
+		series.map((s) => s.id),
+		(batch) => supabase.from('evaluations').select('id, series_id').in('series_id', batch)
+	);
 
 	if (evaluationsError) {
 		logger.error('[getTeacherSeries] Évaluations illisibles :', evaluationsError);
 		throw new SeriesError(500, 'Impossible de charger les séries');
 	}
 
-	const seriesOfEvaluation = new Map((evaluations ?? []).map((e) => [e.id, e.series_id]));
+	const seriesOfEvaluation = new Map(evaluations.map((e) => [e.id, e.series_id]));
 	const evaluationsCount = new Map<string, number>();
-	for (const evaluation of evaluations ?? []) {
+	for (const evaluation of evaluations) {
 		evaluationsCount.set(
 			evaluation.series_id,
 			(evaluationsCount.get(evaluation.series_id) ?? 0) + 1
@@ -165,17 +182,17 @@ export async function getTeacherSeries(
 
 	const lockedSeries = new Set<string>();
 	if (seriesOfEvaluation.size > 0) {
-		const { data: sessions, error: sessionsError } = await supabase
-			.from('test_sessions')
-			.select('evaluation_id')
-			.in('evaluation_id', [...seriesOfEvaluation.keys()]);
+		const { data: sessions, error: sessionsError } = await fetchInChunks(
+			[...seriesOfEvaluation.keys()],
+			(batch) => supabase.from('test_sessions').select('evaluation_id').in('evaluation_id', batch)
+		);
 
 		// Le verrou affiché n'est qu'une indication (la base refuse de toute façon) ;
 		// une panne ici ne doit pas masquer les séries, mais elle se journalise.
 		if (sessionsError) {
 			logger.error('[getTeacherSeries] Séances illisibles :', sessionsError);
 		}
-		for (const session of sessions ?? []) {
+		for (const session of sessions) {
 			const seriesId = session.evaluation_id
 				? seriesOfEvaluation.get(session.evaluation_id)
 				: undefined;
@@ -207,11 +224,18 @@ export async function createSeries(
 			grade: input.grade,
 			description: input.description ?? null,
 			items: toJson(input.items),
+			notion_node_id: input.notion_node_id ?? null,
+			series_type: input.series_type ?? null,
+			group_name: input.group_name ?? null,
+			part_name: input.part_name ?? null,
 			created_by: userId
 		})
 		.select()
 		.single();
 
+	if (error?.code === FOREIGN_KEY_VIOLATION) {
+		throw mapSeriesWriteError(error, 'create');
+	}
 	if (error || !data) {
 		logger.error('[createSeries] Insertion impossible :', error);
 		throw new SeriesError(500, "La série n'a pas pu être enregistrée");
@@ -230,6 +254,10 @@ export async function updateSeries(
 	if (input.grade !== undefined) update.grade = input.grade;
 	if (input.description !== undefined) update.description = input.description;
 	if (input.items !== undefined) update.items = toJson(input.items);
+	if (input.notion_node_id !== undefined) update.notion_node_id = input.notion_node_id;
+	if (input.series_type !== undefined) update.series_type = input.series_type;
+	if (input.group_name !== undefined) update.group_name = input.group_name;
+	if (input.part_name !== undefined) update.part_name = input.part_name;
 
 	// `.select()` : un refus RLS rend zéro ligne, sans erreur
 	const { data, error } = await supabase.from('series').update(update).eq('id', seriesId).select();
@@ -288,4 +316,51 @@ export async function deleteSeries(supabase: TypedSupabaseClient, seriesId: stri
 	if (!data || data.length === 0) {
 		throw new SeriesError(404, SERIES_NOT_FOUND_MESSAGE);
 	}
+}
+
+/** Noms de groupe et de partie déjà écrits par le professeur, proposés à la saisie. */
+export interface PlacementNames {
+	groupNames: string[];
+	partNames: string[];
+}
+
+/** Plafond de séries relues pour les noms proposés. */
+const PLACEMENT_NAMES_ROW_LIMIT = 500;
+
+/**
+ * Noms de groupe et de partie déjà utilisés dans les séries du professeur
+ * (chantier `bilan-chapitre`, PR 2), sans doublon à la casse ou aux espaces
+ * près, dans l'ordre alphabétique. Illisibles : listes vides, la saisie reste
+ * libre.
+ */
+export async function listPlacementNames(
+	supabase: TypedSupabaseClient,
+	userId: string
+): Promise<PlacementNames> {
+	const { data, error } = await supabase
+		.from('series')
+		.select('group_name, part_name')
+		.eq('created_by', userId)
+		.or('group_name.not.is.null,part_name.not.is.null')
+		.order('updated_at', { ascending: false })
+		.limit(PLACEMENT_NAMES_ROW_LIMIT);
+	if (error) {
+		logger.error('[listPlacementNames] Noms illisibles :', error);
+		return { groupNames: [], partNames: [] };
+	}
+	const rows = data ?? [];
+	return {
+		groupNames: distinctNames(rows.map((row) => row.group_name)),
+		partNames: distinctNames(rows.map((row) => row.part_name))
+	};
+}
+
+function distinctNames(names: readonly (string | null)[]): string[] {
+	const byKey = new Map<string, string>();
+	for (const name of names) {
+		if (!name) continue;
+		const key = placementKey(name);
+		if (!byKey.has(key)) byKey.set(key, name.trim());
+	}
+	return [...byKey.values()].sort((a, b) => a.localeCompare(b, 'fr'));
 }

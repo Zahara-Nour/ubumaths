@@ -1,0 +1,429 @@
+{
+	"id": "406fd9a8-ad71-4c24-ab35-5029ddc1b18b",
+	"title": "Résoudre graphiquement une équation f(x) = g(x)",
+	"description": "Solutions de f(x) = g(x) : abscisses des points d'intersection d'une parabole et d'une droite",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{q}} \\}"
+				}
+			],
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{eval:(p)-1}}\\,;{{eval:(q)+1}}\\right]$.\n\n```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:min(0,(a)*((p)-1)+(b),(a)*((q)+1)+(b))-5}} ; {{eval:max(0,(a)*((p)-1)+(b),(a)*((q)+1)+(b))+5}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Une courbe C_f en forme de parabole et une droite C_g, qui se coupent en deux points.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(d)"
+				},
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "v",
+					"expression": "eval:(a)*(p)+(b)"
+				},
+				{
+					"name": "w",
+					"expression": "eval:(a)*(q)+(b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de $f(x)=g(x)$ sont les **abscisses** des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:(p)-2}} ; {{eval:max(1,(q)+2)}}\ny: {{eval:min(0,(a)*((p)-1)+(b),(a)*((q)+1)+(b))-5}} ; {{eval:max(0,(a)*((p)-1)+(b),(a)*((q)+1)+(b))+5}}\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})+({{c}})*(x-({{p}}))*(x-({{q}})) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   bleu   nom=C_f\ng(x) = ({{a}})*x+({{b}}) sur [{{eval:(p)-1}} ; {{eval:(q)+1}}]   rouge   nom=C_g\npoints: A({{p}} ; g({{p}})), B({{q}} ; g({{q}})){{if:v==0| |, A'({{p}} ; 0)}}{{if:w==0| |, B'({{q}} ; 0)}}\ntaille: moyenne\ndescription: Une courbe C_f en forme de parabole et une droite C_g, qui se coupent en deux points. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"Les courbes se coupent en $A$ et $B$, d'abscisses ${{p}}$ et ${{q}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} ; {{q}} \\}}$."
+				]
+			}
+		},
+		{
+			"statement": "Les droites $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions affines $f$ et $g$ définies sur $\\left[{{eval:(p)-3}}\\,;{{eval:(p)+3}}\\right]$.\n\n```courbe\nx: {{eval:(p)-4}} ; {{eval:(p)+4}}\ny: {{eval:(v)-7}} ; {{eval:(v)+7}}\ngrille: 1 ; 1\nf(x) = ({{a1}})*(x-({{p}}))+({{v}}) sur [{{eval:(p)-3}} ; {{eval:(p)+3}}]   bleu   nom=C_f\ng(x) = ({{a2}})*(x-({{p}}))+({{v}}) sur [{{eval:(p)-3}} ; {{eval:(p)+3}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Deux droites C_f et C_g qui se coupent en un point.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-2..2"
+				},
+				{
+					"name": "v",
+					"expression": "-3..3"
+				},
+				{
+					"name": "a1",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "a2",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["a1 != a2", "v != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{v}} \\}",
+							"message": "Tu as donné l'ordonnée du point d'intersection ; les solutions sont des abscisses.",
+							"label": "Ordonnée au lieu de l'abscisse"
+						},
+						{
+							"answer": "\\{ {{p}} ; {{v}} \\}",
+							"message": "Le point d'intersection a deux coordonnées, mais il donne une seule solution : son abscisse.",
+							"label": "Les deux coordonnées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de $f(x)=g(x)$ sont les **abscisses** des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:(p)-4}} ; {{eval:(p)+4}}\ny: {{eval:(v)-7}} ; {{eval:(v)+7}}\ngrille: 1 ; 1\nf(x) = ({{a1}})*(x-({{p}}))+({{v}}) sur [{{eval:(p)-3}} ; {{eval:(p)+3}}]   bleu   nom=C_f\ng(x) = ({{a2}})*(x-({{p}}))+({{v}}) sur [{{eval:(p)-3}} ; {{eval:(p)+3}}]   rouge   nom=C_g\npoints: A({{p}} ; {{v}}){{if:v==0| |, A'({{p}} ; 0)}}\ntaille: moyenne\ndescription: Deux droites C_f et C_g qui se coupent en un point.\n```",
+					"Les deux droites se coupent en un seul point, $A({{p}}\\,;{{v}})$ : $S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} \\}}$."
+				]
+			},
+			"hint": "Cherche le point commun aux deux droites et lis son abscisse."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$ ci-dessous représentent deux fonctions $f$ et $g$ définies sur $\\left[{{eval:(a)-3}}\\,;{{eval:(a)+3}}\\right]$ ; $g$ est constante.\n\n```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+9*(c),(k))-1}} ; {{eval:max(0,(m),(m)+9*(c),(k))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\ng(x) = {{k}} sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   rouge   nom=C_g\ntaille: moyenne\ndescription: Une parabole C_f et une droite horizontale C_g.\n```\n\nRésous graphiquement l'équation $f(x)=g(x)$. S'il n'y a aucune solution, écris $\\varnothing$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "-2..2"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(m)+(c)*((-(u))*(1-min(abs((t)-(0)),1))+(0)*(1-min(abs((t)-(1)),1))+((r)^2)*(1-min(abs((t)-(2)),1)))"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\varnothing|{{if:t==1|\\{ {{a}} \\}|\\{ {{eval:(a)-(r)}} ; {{eval:(a)+(r)}} \\}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ {{k}} \\}}}",
+							"message": "Tu as donné l'ordonnée des points d'intersection ; les solutions sont des abscisses.",
+							"label": "Ordonnée au lieu de l'abscisse"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|{{if:t==1|\\{ {{a}} \\}|\\{ {{eval:(a)+(r)}} \\}}}}}",
+							"message": "Les courbes se coupent en deux points : il y a deux solutions.",
+							"label": "Un point oublié"
+						},
+						{
+							"answer": "{{if:t==0|\\{ {{a}} \\}|{{if:t==1|\\{ {{a}} \\}|\\{ {{eval:(a)-(r)}} ; {{eval:(a)+(r)}} \\}}}}}",
+							"message": "Les courbes ne se coupent pas : ${{a}}$, l'abscisse du sommet, n'est pas une solution.",
+							"label": "Abscisse du sommet pour ∅"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de $f(x)=g(x)$ sont les **abscisses** des points d'intersection de $\\mathcal{C}_f$ et $\\mathcal{C}_g$.",
+					"```courbe\nx: {{eval:min(-1,(a)-4)}} ; {{eval:max(1,(a)+4)}}\ny: {{eval:min(0,(m),(m)+9*(c),(k))-1}} ; {{eval:max(0,(m),(m)+9*(c),(k))+1}}\ngrille: 1 ; 1\nf(x) = {{m}}+({{c}})*(x-({{a}}))^2 sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   bleu   nom=C_f\ng(x) = {{k}} sur [{{eval:(a)-3}} ; {{eval:(a)+3}}]   rouge   nom=C_g\npoints: {{if:t==0| |{{if:t==1|T({{a}} ; {{k}})|A({{eval:(a)-(r)}} ; {{k}}), B({{eval:(a)+(r)}} ; {{k}})}}}}\ntaille: moyenne\ndescription: Une parabole C_f et une droite horizontale C_g.\n```",
+					"{{if:t==0|La droite $\\mathcal{C}_g$ ne coupe pas $\\mathcal{C}_f$ : l'équation n'a aucune solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:t==1|La droite touche $\\mathcal{C}_f$ en un seul point, son sommet $T({{a}}\\,;{{k}})$ : $S=\\textcolor{{{color:primary.0}}}{\\{ {{a}} \\}}$.|Les courbes se coupent en deux points, $A$ et $B$, d'abscisses ${{eval:(a)-(r)}}$ et ${{eval:(a)+(r)}}$ : $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:(a)-(r)}} ; {{eval:(a)+(r)}} \\}}$.}}}}"
+				]
+			},
+			"hint": "Cherche les points communs aux deux courbes : combien y en a-t-il ? Lis leurs abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-2;1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"p": "-2",
+				"q": "1",
+				"v": "-1",
+				"w": "2"
+			},
+			"description": "Intersections en −2 et 1 : S = {−2 ; 1}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"p": "-2",
+				"q": "1",
+				"v": "-1",
+				"w": "2"
+			},
+			"description": "Erreur : les ordonnées ({−1 ; 2})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"p": "-2",
+				"q": "1",
+				"v": "-1",
+				"w": "2"
+			},
+			"description": "Erreur : un seul point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"p": "-2",
+				"q": "1",
+				"v": "-1",
+				"w": "2"
+			},
+			"description": "Erreur : sans accolades",
+			"variationIndex": 0
+		},
+		{
+			"description": "Intersection en (1 ; −2) : S = {1}",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"v": "-2",
+				"a1": "2",
+				"a2": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{1\\}"]
+		},
+		{
+			"description": "Erreur : {−2}",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"v": "-2",
+				"a1": "2",
+				"a2": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du point d'intersection ; les solutions sont des abscisses."
+			},
+			"answers": ["\\{-2\\}"]
+		},
+		{
+			"description": "Erreur : {1 ; −2}",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"v": "-2",
+				"a1": "2",
+				"a2": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point d'intersection a deux coordonnées, mais il donne une seule solution : son abscisse."
+			},
+			"answers": ["\\{1;-2\\}"]
+		},
+		{
+			"description": "Erreur : sans accolades",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"v": "-2",
+				"a1": "2",
+				"a2": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Aucun point commun : S = ∅",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"m": "-1",
+				"c": "1",
+				"t": "0",
+				"u": "2",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "Erreur : l'abscisse du sommet",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"m": "-1",
+				"c": "1",
+				"t": "0",
+				"u": "2",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les courbes ne se coupent pas : $1$, l'abscisse du sommet, n'est pas une solution."
+			},
+			"answers": ["\\{1\\}"]
+		},
+		{
+			"description": "Erreur : {−3}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"m": "-1",
+				"c": "1",
+				"t": "0",
+				"u": "2",
+				"r": "1",
+				"k": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{-3\\}"]
+		},
+		{
+			"description": "Au sommet : S = {−1}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"m": "2",
+				"c": "-1",
+				"t": "1",
+				"u": "1",
+				"r": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-1\\}"]
+		},
+		{
+			"description": "Erreur : {2} (ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"m": "2",
+				"c": "-1",
+				"t": "1",
+				"u": "1",
+				"r": "1",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée des points d'intersection ; les solutions sont des abscisses."
+			},
+			"answers": ["\\{2\\}"]
+		},
+		{
+			"description": "Deux points : S = {−2 ; 2}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"m": "-2",
+				"c": "1",
+				"t": "2",
+				"u": "1",
+				"r": "2",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-2;2\\}"]
+		},
+		{
+			"description": "Erreur : {2} (un point oublié… et c'est aussi l'ordonnée)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"m": "-2",
+				"c": "1",
+				"t": "2",
+				"u": "1",
+				"r": "2",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée des points d'intersection ; les solutions sont des abscisses."
+			},
+			"answers": ["\\{2\\}"]
+		}
+	]
+}

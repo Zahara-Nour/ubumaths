@@ -4,7 +4,8 @@
  *
  * Lit le texte du bloc (variables résolues, sans clôtures) : la valeur de
  * `construire:` (```collection, ```monnaie) ou la graduation d'un point de
- * `placer:` (```line, écrite par `placerAnswer`, comme la réponse de l'élève),
+ * `placer:` (```line, écrite par `placerAnswer`, comme la réponse de l'élève ; droite
+ * à graduer, `graduer: 3` : le nombre de parts `3`, puis la valeur de chaque point),
  * ou l'heure de `placer:` (```horloge, sur le cadran de 12 : `9 h 25`), ou
  * l'effectif d'une barre de `placer:` (```barres, `12` ; avec `axe: à choisir`,
  * la première case est l'échelle, `5`), ou une des cinq valeurs d'une boîte de
@@ -19,7 +20,9 @@
  * `retrouver: face` : `face : 2 1 / 1 2`), ou les coordonnées d'un point à placer
  * dans un repère (```courbe, `placer: A=(2 ; 3)` : `2;3`, écrites par `pointAnswer`,
  * comme la réponse de l'élève), ou l'équation d'une droite à tracer (```courbe,
- * `tracer: y = 2x - 1` : `y = 2x - 1`, normalisée par le parseur), ou la mesure principale d'un point à placer sur le
+ * `tracer: y = 2x - 1` : `y = 2x - 1`, normalisée par le parseur), ou un terme d'un
+ * escalier à construire (```courbe, `construire N` : `escalier k=1 ; u0=0 ; marge=0.12 ;
+ * f=sqrt(2*(x)+3)`, une case par terme), ou la mesure principale d'un point à placer sur le
  * cercle trigonométrique (```trig, `placer: M = -pi/4` : `-\frac{\pi}{4}`).
  *
  * @module questions/generator/build-answer
@@ -51,11 +54,18 @@ import { expectedPatronAnswer } from '#lib/ubumark/utils/patron-gestes.ts';
 import { expectedSolideAnswer } from '#lib/ubumark/utils/solide-gestes.ts';
 import { timeText } from '#lib/ubumark/utils/horloge-placer.ts';
 import { indexOfValue, placerAnswer } from '#lib/ubumark/utils/number-line-placer.ts';
+import {
+	graduerCaseCount,
+	graduerPointAnswer,
+	partsAnswer
+} from '#lib/ubumark/utils/number-line-graduer.ts';
 import { expectedInterval, representerAnswer } from '#lib/ubumark/utils/number-line-representer.ts';
 import { numVal } from '#lib/ubumark/utils/number-line-render.ts';
 import { parseCourbeContent } from '#lib/ubumark/parser/courbe-parser.ts';
 import { pointAnswer } from '#lib/ubumark/utils/courbe-placer.ts';
 import { vectorExpected } from '#lib/ubumark/utils/courbe-vecteur.ts';
+import { curveExpected } from '#lib/ubumark/utils/courbe-tracee.ts';
+import { staircaseExpected } from '#lib/ubumark/utils/courbe-construire.ts';
 import { parseTrigCircleContent } from '#lib/ubumark/parser/trig-circle-parser.ts';
 import { expectedStepAnswer, stepOfRadians } from '#lib/ubumark/utils/trig-placer.ts';
 import { hasMaskedValue } from '#lib/ubumark/utils/masked-value.ts';
@@ -67,8 +77,26 @@ import { parseRobotContent } from '#lib/ubumark/parser/robot-parser.ts';
 import { expectedRobotAnswer } from '#lib/ubumark/utils/robot-answer.ts';
 import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { expectedLabyrintheAnswer } from '#lib/ubumark/utils/labyrinthe-answer.ts';
+import { parseRayerContent } from '#lib/ubumark/parser/rayer-parser.ts';
+import { expectedRayerAnswer } from '#lib/ubumark/utils/rayer-answer.ts';
+import { parseTraverserContent } from '#lib/ubumark/parser/traverser-parser.ts';
+import { expectedTraverserAnswer } from '#lib/ubumark/utils/traverser-answer.ts';
+import { parseYohakuContent } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { expectedYohakuAnswer } from '#lib/ubumark/utils/yohaku-answer.ts';
+import { parseTableurContent } from '#lib/ubumark/parser/tableur-parser.ts';
+import { expectedTableurAnswer } from '#lib/ubumark/utils/tableur-answer.ts';
+import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
+import { expectedEchiquierAnswer } from '#lib/ubumark/utils/echiquier-answer.ts';
+import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
+import { expectedMotifAnswer } from '#lib/ubumark/utils/motif-answer.ts';
+import { parsePythonAEcrireContent } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
+import { expectedPythonAnswer } from '#lib/questions/python/python-answer.ts';
+import { parseSchemaBarresContent } from '#lib/ubumark/parser/schema-barres-parser.ts';
 
 // Constantes
+
+const MOTIF_MASQUEE_DANS_LE_MODELE =
+	'etape: ? est réservé à l’énoncé masqué : dessine la dernière étape';
 
 /** Blocs dont l'énoncé d'évaluation masque la valeur (`masked-statement.ts`) */
 const MASKABLE_KINDS = new Set<BuildKind>([
@@ -98,11 +126,22 @@ const CASE_IS_AUTOMATIC = 'case: est posée automatiquement, retirer cette ligne
  * une ; un bloc illisible compte une case (refusé au générateur avec ses messages)
  */
 export function buildCaseCount(kind: BuildKind, source: string): number {
-	if (kind === 'line') return Math.max(1, parseNumberLineContent(source).node?.placer?.length ?? 1);
+	if (kind === 'line') {
+		const node = parseNumberLineContent(source).node;
+		// Droite à graduer : la case des parts, puis une par point
+		if (node?.graduer) return graduerCaseCount(node);
+		return Math.max(1, node?.placer?.length ?? 1);
+	}
 	if (kind === 'ranger') return Math.max(1, parseRangerContent(source).labels.length);
 	if (kind === 'associer') return Math.max(1, parseAssocierContent(source).items.length);
 	if (kind === 'trous') return Math.max(1, parseTrousContent(source).answers.length);
-	if (kind === 'courbe') return Math.max(1, parseCourbeContent(source).spec?.placer?.length ?? 1);
+	// Formule de tableur : une case par cellule `?`
+	if (kind === 'tableur') return Math.max(1, parseTableurContent(source).spec?.cases.length ?? 1);
+	if (kind === 'courbe') {
+		const spec = parseCourbeContent(source).spec;
+		// Escalier à construire : une case par terme
+		return Math.max(1, spec?.construire?.terms.length ?? spec?.placer?.length ?? 1);
+	}
 	if (kind === 'trig') return Math.max(1, parseTrigCircleContent(source).node?.placer?.length ?? 1);
 	if (kind === 'barres') {
 		const spec = parseStatChartContent('barres', source).spec;
@@ -111,6 +150,10 @@ export function buildCaseCount(kind: BuildKind, source: string): number {
 	if (kind === 'boite-a-moustaches') {
 		const spec = parseStatChartContent('boite-a-moustaches', source).spec;
 		return Math.max(1, spec ? boxPlotCaseCount(spec) : 1);
+	}
+	// Schéma en barres : une case par nombre caché (`?12`)
+	if (kind === 'schema-barres') {
+		return Math.max(1, parseSchemaBarresContent(source).spec?.cases.length ?? 1);
 	}
 	return 1;
 }
@@ -152,12 +195,15 @@ export function buildAnswerOf(
 		return { answer: expectedCalculAnswer(node.spec.essais, node.spec.attendu, node.spec.niveau) };
 	}
 	if (kind === 'robot') {
-		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève)
+		// Robot à produire : la scène et un code le plus court (le juge rejoue celui de l'élève) ;
+		// à exécuter (outil n° 104) : la scène, la case où le robot s'arrête et son code
 		const node = parseRobotContent(source);
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
 		if (node.errors.length > 0) return { errors: node.errors.map((e) => e.message) };
-		if (node.spec?.solution == null) return { errors: ['arrivée: absente'] };
-		return { answer: expectedRobotAnswer(node.spec, node.spec.solution) };
+		if (node.spec === null || (node.spec.solution === null && node.spec.executer === null)) {
+			return { errors: ['arrivée: absente'] };
+		}
+		return { answer: expectedRobotAnswer(node.spec) };
 	}
 	if (kind === 'labyrinthe') {
 		// Labyrinthe à parcourir : la grille, l'entrée et le bon chemin (le juge suit la règle)
@@ -168,10 +214,106 @@ export function buildAnswerOf(
 		}
 		return { answer: expectedLabyrintheAnswer(node.spec) };
 	}
+	if (kind === 'rayer') {
+		// Grille à rayer : les nombres, les totaux et la solution (le juge suit les totaux)
+		const node = parseRayerContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		return { answer: expectedRayerAnswer(node.spec) };
+	}
+	if (kind === 'traverser') {
+		// Grille à traverser : la grille et le bon chemin (le juge refait le calcul)
+		const node = parseTraverserContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		return { answer: expectedTraverserAnswer(node.spec) };
+	}
+	if (kind === 'motif') {
+		// Motif à continuer : la dernière étape du bloc, recadrée (jugée à une translation près)
+		const node = parseMotifContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		// `etape: ?` n'existe que dans l'énoncé masqué d'une évaluation : sans dessin, rien à juger
+		if (node.spec.attendue === null) return { errors: [MOTIF_MASQUEE_DANS_LE_MODELE] };
+		return { answer: expectedMotifAnswer(node.spec) };
+	}
+	if (kind === 'tableur') {
+		// Formule de tableur : la cellule de rang `point`, la grille et les formules de l'auteur (le
+		// juge recalcule les deux formules sur des grilles d'essai)
+		const node = parseTableurContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		const spec = node.spec;
+		if (spec.cases.some((adresse) => spec.attendus[adresse] === null)) {
+			return { errors: [MASKED_IN_TEMPLATE] };
+		}
+		const cible = spec.cases[point];
+		if (cible === undefined) return { errors: ['cellule ? absente'] };
+		return { answer: expectedTableurAnswer(spec, cible) };
+	}
+	if (kind === 'yohaku') {
+		// Grille yohaku à remplir : l'opération, la solution de l'auteur et les totaux (le juge
+		// suit les contraintes, pas la solution)
+		const node = parseYohakuContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		return { answer: expectedYohakuAnswer(node.spec) };
+	}
+	if (kind === 'echiquier') {
+		// Échiquier à construire : le tableau de l'auteur (en-têtes et données)
+		const node = parseEchiquierContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		if (node.spec.masque)
+			return { errors: ['échiquier masqué : écris lignes:, colonnes:, cases:'] };
+		return { answer: expectedEchiquierAnswer(node.spec) };
+	}
+	if (kind === 'python') {
+		// Programme Python : la fonction, la solution de l'auteur, les essais, les exigences et
+		// la tolérance (le navigateur rejoue les deux programmes sur chaque essai)
+		const node = parsePythonAEcrireContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.errors.length > 0 || node.spec === null) {
+			return { errors: node.errors.map((e) => e.message) };
+		}
+		const { fonction, solution, essais, exiger, tolerance } = node.spec;
+		return {
+			answer: expectedPythonAnswer({
+				fonction,
+				solution,
+				essais,
+				exiger,
+				...(tolerance !== undefined && { tolerance })
+			})
+		};
+	}
 	if (kind === 'line') {
 		const { node, errors } = parseNumberLineContent(source);
 		if (node === null) return { errors: errors.map((e) => e.message) };
 		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		// Droite à graduer : case 0 = le nombre de parts, case 1 + k = le point k (sa valeur
+		// sur la droite partagée, écrite comme la réponse de l'élève)
+		if (node.graduer) {
+			const parts = node.graduer.parts;
+			if (parts === null) return { errors: [MASKED_IN_TEMPLATE] };
+			if (point === 0) return { answer: partsAnswer(parts) };
+			const target = node.placer?.[point - 1];
+			const answer = target ? graduerPointAnswer(node.config, parts, numVal(target.value)) : null;
+			if (answer === null) return { errors: ['placer: absent ou hors graduation'] };
+			return { answer };
+		}
 		// Droite à représenter : l'intervalle, écrit comme la réponse de l'élève
 		if (node.representer?.interval) {
 			const state = expectedInterval(node.config, node.representer.interval);
@@ -188,9 +330,26 @@ export function buildAnswerOf(
 		if (node.spec === null) return { errors: node.errors.map((e) => e.message) };
 		// Droite à tracer : l'équation (le juge accepte toute paire de points de la droite)
 		if (node.spec.tracer !== undefined) return { answer: node.spec.tracer.equation };
-		// Vecteur à tracer : ses coordonnées, et l'origine imposée (le juge accepte toute flèche du vecteur)
+		// Vecteur à tracer : ses coordonnées, et le bout imposé (le juge accepte toute flèche du vecteur)
 		const vecteur = node.spec.vecteur;
-		if (vecteur?.coords) return { answer: vectorExpected(vecteur.coords, vecteur.origin) };
+		if (vecteur?.coords)
+			return { answer: vectorExpected(vecteur.coords, vecteur.origin, vecteur.end) };
+		// Courbe à tracer point par point : l'expression, l'intervalle, le nombre de points
+		const curve = node.spec.courbeTracee;
+		if (curve !== undefined) return { answer: curveExpected(curve) };
+		// Escalier à construire : le terme de rang point + 1, jugé depuis le précédent de l'élève
+		const build = node.spec.construire;
+		if (build !== undefined) {
+			if (point >= build.terms.length) return { errors: ['construire : terme absent'] };
+			return {
+				answer: staircaseExpected({
+					k: point + 1,
+					start: build.start,
+					margin: build.margin,
+					relation: build.relation
+				})
+			};
+		}
 		const target = node.spec.placer?.[point];
 		if (target === undefined) return { errors: ['placer: absent'] };
 		return { answer: pointAnswer(target.x, target.y) };
@@ -221,6 +380,16 @@ export function buildAnswerOf(
 		const rank = node.spec.toPlace?.[point];
 		if (rank === undefined) return { errors: ['placer: absent'] };
 		return { answer: String(node.spec.data[rank].value) };
+	}
+	if (kind === 'schema-barres') {
+		// Nombre caché de rang `point` (`?2,5` → `2.5`, `?1 000` → `1000`)
+		const node = parseSchemaBarresContent(source);
+		if (node.caseIndex !== undefined) return { errors: [CASE_IS_AUTOMATIC] };
+		if (node.spec === null) return { errors: node.errors };
+		const value = node.spec.cases[point];
+		if (value === undefined) return { errors: ['nombre caché absent'] };
+		if (value === '') return { errors: [MASKED_IN_TEMPLATE] };
+		return { answer: value.replace(/\s/g, '').replace(',', '.') };
 	}
 	if (kind === 'boite-a-moustaches') {
 		const node = parseStatChartContent('boite-a-moustaches', source);

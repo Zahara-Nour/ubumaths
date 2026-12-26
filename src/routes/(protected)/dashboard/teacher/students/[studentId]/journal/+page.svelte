@@ -114,7 +114,7 @@
 				<div>
 					<h1 class="text-2xl font-bold sm:text-3xl">Journal de {studentName}</h1>
 					<p class="text-sm text-muted-foreground sm:text-base">
-						Historique des recompenses et activites
+						Historique des récompenses et activités
 					</p>
 				</div>
 			</div>
@@ -128,7 +128,7 @@
 				class="shrink-0"
 			>
 				<RefreshCw class={loading ? 'h-4 w-4 animate-spin' : 'h-4 w-4'} />
-				<span class="sr-only">Rafraichir</span>
+				<span class="sr-only">Rafraîchir</span>
 			</Button>
 		</div>
 	</div>
@@ -152,7 +152,7 @@
 					<p class="font-medium text-destructive">Erreur</p>
 					<p class="text-sm text-destructive/80">{error}</p>
 				</div>
-				<Button variant="outline" size="sm" onclick={handleRefresh}>Reessayer</Button>
+				<Button variant="outline" size="sm" onclick={handleRefresh}>Réessayer</Button>
 			</Card.Content>
 		</Card.Root>
 	{/if}
@@ -195,7 +195,7 @@
 					{#if isFiltered}
 						Aucun evenement ne correspond aux filtres selectionnes. Essayez de modifier les filtres.
 					{:else}
-						Les evenements lies aux recompenses de cet eleve apparaitront ici.
+						Les événements liés aux récompenses de cet élève apparaîtront ici.
 					{/if}
 				</p>
 				{#if isFiltered}

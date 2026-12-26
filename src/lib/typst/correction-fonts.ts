@@ -4,7 +4,7 @@
  *
  * Le Corrigé d'une fiche s'imprime dans le duo de `/dev/polices` : Shantell Sans
  * Light pour le texte (Bold pour le gras) et Chiphre Math, police OpenType MATH
- * construite par `tools/chiphre-math`, pour les formules.
+ * construite par `tools/chiphre-math`, pour les formules (grasse dans du gras, V401).
  *
  * Seule la correction de chaque exercice prend ces polices : les règles
  * ouvrent un bloc `#[ … ]` qui ne contient qu'elle (`render-exercise.ts`).
@@ -24,7 +24,7 @@
 // ============================================================================
 
 /**
- * Les trois fichiers, servis depuis `static/` : téléchargés pour un Corrigé seulement.
+ * Les quatre fichiers, servis depuis `static/` : téléchargés pour un Corrigé seulement.
  * `/fonts/` est gardé 30 jours en cache (`vercel.json`) : changer une police =
  * changer son `?v=`, sinon un navigateur garde l'ancienne (2026-11-03 : gras
  * mathématique ajouté à Chiphre Math ; 2026-11-12 : z redessiné à coins).
@@ -32,7 +32,8 @@
 export const CORRECTION_FONT_FILES = [
 	'/fonts/chiphre-math-typst/ShantellSans-Light.ttf',
 	'/fonts/chiphre-math-typst/ShantellSans-Bold.ttf',
-	'/fonts/chiphre-math-typst/ChiphreMath.ttf?v=2026-11-12'
+	'/fonts/chiphre-math-typst/ChiphreMath.ttf?v=2026-11-12',
+	'/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf?v=2026-12-25'
 ] as const;
 
 const START_MARK = '// <polices-du-corrige>';

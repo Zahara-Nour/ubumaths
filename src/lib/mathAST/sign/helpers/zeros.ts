@@ -114,10 +114,13 @@ export function findZerosWithStatus(
 		}
 
 		// Handle cases where solving failed or no solutions
+		// Une famille écartée dont la liste d'une période est vide (`sin x /
+		// (x(x − π))` : 0 et π sont des pôles) a quand même des zéros : elle
+		// s'énumère plus bas
 		if (
 			result.status === 'no-solution' ||
 			result.status === 'no-real-solution' ||
-			result.solutions.length === 0
+			(result.solutions.length === 0 && result.droppedPeriodicSolutions === undefined)
 		) {
 			return { zeros: [], resolved: true };
 		}

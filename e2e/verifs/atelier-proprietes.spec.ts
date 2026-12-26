@@ -128,12 +128,17 @@ test('#1630 — « Propriétés » d’un segment, d’une droite, d’un cercle
 	await panel(page).getByRole('checkbox', { name: 'Afficher l’étiquette de E' }).click();
 	await expect(label).toHaveCount(0);
 
-	// « Convertir » d'une grandeur : grisé, avec sa raison
+	// « Convertir » d'une grandeur : actif, le clic prépare `.convertir` dans la console
+	// (bouton câblé par bfe4c4509e, V295, décision de David du 2026-12-19)
 	await calc(page, 'v = 12[km]');
 	await cardLocator(page, 'v').getByRole('button', { name: 'Options de v' }).click();
 	const convert = page.getByRole('menuitem', { name: /Convertir/ });
-	await expect(convert).toHaveAttribute('aria-disabled', 'true');
-	await expect(convert).toContainText('Cette action arrive dans un prochain lot.');
+	await expect(convert).not.toHaveAttribute('aria-disabled', 'true');
+	await expect(convert).not.toContainText('prochain lot');
+	await convert.click();
+	await expect(page.getByRole('combobox', { name: 'Calcul, définition ou commande' })).toHaveValue(
+		/^\.convertir /
+	);
 });
 
 test('cartes point et courbe (lot 4b) — nature, valeur, équation, étiquette : dans « Propriétés »', async ({

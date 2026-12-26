@@ -56,7 +56,7 @@ export interface ContexteSuivi {
 	/** Réponses attendues d'un modèle pour une graine ; `null` si la question ne se génère pas. */
 	attendues: (modele: string, graine: number) => string[] | null;
 	/** Fiches assignées par `activite.ts`. */
-	assignations: { id: string; classe: string; exercicesDeFiche: string[] }[];
+	assignations: { id: string; worksheetId: string; classe: string; exercicesDeFiche: string[] }[];
 	/** Exercices assignables hors fiche. */
 	exercices: string[];
 	python: {
@@ -775,20 +775,34 @@ export function planSuivi(c: ContexteSuivi) {
 	}
 
 	// --- Fiches : élèves nommés, corrigés par exercice, signalements, impression -------------------
+	const distributionsNominales: Lignes = [];
 	const fichesEleves: Lignes = [];
 	const reglagesCorrige: Lignes = [];
 	const signalements: Lignes = [];
 	const impression: Lignes = [];
 	const fiche = c.assignations[0];
 	if (fiche) {
-		// Voie « élève nommé » : c'est ainsi qu'une fiche atteint un élève hors classe.
+		// Voie « élève nommé » : c'est ainsi qu'une fiche atteint un élève hors classe. Une
+		// distribution vise UNE classe OU des élèves choisis (ADR 0054) : ces élèves ont donc
+		// leur propre distribution de la même fiche, à côté de celle de la classe.
 		const nommes = new Set([c.horsClasse]);
 		const dAilleurs = c.classes.find((k) => k.id !== fiche.classe && actifs(k).length > 0);
 		if (dAilleurs) nommes.add(actifs(dAilleurs)[0]);
+		const nominale = uuid();
+		distributionsNominales.push({
+			id: nominale,
+			worksheet_id: fiche.worksheetId,
+			status: 'active',
+			correction_release_mode: 'immediate',
+			show_corrections: true,
+			individualized: false,
+			assigned_at: quand(3),
+			created_by: c.prof
+		});
 		for (const eleve of nommes) {
 			fichesEleves.push({
 				id: uuid(),
-				assignment_id: fiche.id,
+				assignment_id: nominale,
 				student_id: eleve,
 				created_at: quand(3)
 			});
@@ -966,6 +980,7 @@ export function planSuivi(c: ContexteSuivi) {
 		pythonControles,
 		devinettesAssignees,
 		devinettesTentatives,
+		distributionsNominales,
 		fichesEleves,
 		reglagesCorrige,
 		signalements,
@@ -1037,6 +1052,8 @@ export const ECRITURE_SUIVI: readonly {
 		table: 'riddle_attempts',
 		unique: ['riddle_id', 'student_id', 'attempt_number']
 	},
+	// Avant les élèves nommés : ils s'attachent à leur distribution
+	{ partie: 'distributionsNominales', table: 'worksheet_assignments' },
 	{
 		partie: 'fichesEleves',
 		table: 'worksheet_assignment_students',

@@ -1,0 +1,165 @@
+{
+	"id": "ae8ad17a-39ad-486b-aea5-6d1a61f2a885",
+	"title": "Écrire un nombre entier à l'aide d'une puissance de $10$",
+	"description": "De la forme décimale à la forme avec puissances de $10$.",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}*10^{{{a}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}*10^{ {{eval:a+1}} }",
+							"message": "Tu as pris le nombre de chiffres pour exposant : l'exposant compte seulement les zéros.",
+							"label": "Exposant = nombre de chiffres"
+						},
+						{
+							"answer": "{{b}}*10^{ {{eval:a-1}} }",
+							"message": "Tu as oublié un zéro : l'exposant compte tous les zéros du nombre.",
+							"label": "Un zéro oublié"
+						},
+						{
+							"answer": "10^{ {{a}} }",
+							"message": "Tu as oublié le chiffre ${{b}}$ : le nombre s'écrit ${{b}}$ multiplié par une puissance de $10$.",
+							"label": "Chiffre oublié"
+						}
+					]
+				}
+			],
+			"statement": "Écris ce nombre à l'aide d'une puissance de $10$.\n\nExemple : $400 = 4* 10^2$\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "eval:b*10^{a}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Puissances de $10$.** Pour $n \\geq 1$, $10^n$ s’écrit $1$ suivi de $n$ zéros ; $10^0 = 1$.",
+					"${{eval:b*10^a}}$ s’écrit ${{b}}$ suivi de $\\textcolor{{{color:primary.0}}}{{{a}}}$ zéro{{if:a>1|s|}} : c’est ${{b}}$ fois $\\textcolor{{{color:primary.1}}}{{{eval:10^a}}}$, et $\\textcolor{{{color:primary.1}}}{{{eval:10^a}}} = 10^{\\textcolor{{{color:primary.0}}}{{{a}}}}$.",
+					"$$\\begin{align} {{eval:b*10^a}} &= {{b}} \\times \\textcolor{{{color:primary.1}}}{{{eval:10^a}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9\\times10^4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "90 000 = 9×10^4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2\\times10^{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"description": "200 = 2×10^2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["90\\,000"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "recopie du nombre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["90\\times10^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "90×10^3 : pas la forme de l'exemple",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9\\times10^5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "9"
+			},
+			"description": "exposant = nombre de chiffres",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : exposant = nombre de chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["7\\times10^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le nombre de chiffres pour exposant : l'exposant compte seulement les zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : un zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["7\\times10^{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un zéro : l'exposant compte tous les zéros du nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : chiffre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["10^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le chiffre $7$ : le nombre s'écrit $7$ multiplié par une puissance de $10$."
+			}
+		}
+	]
+}

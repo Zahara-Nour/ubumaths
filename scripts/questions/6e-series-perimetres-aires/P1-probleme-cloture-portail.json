@@ -1,0 +1,120 @@
+{
+	"id": "a1c519d0-6857-4404-bfd3-df58d711a4ad",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Longueurs",
+		"point": "6-149"
+	},
+	"title": "Problème : une clôture avec un portail",
+	"description": "Problème : grillage autour d'un terrain rectangulaire, portail retiré, 2 × (L + l) − p (valeurs tirées ; erreurs prévues : portail pas retiré, moitié du tour, portail retiré deux fois)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un terrain rectangulaire mesure ${{L}}~\\unit{m}$ sur ${{l}}~\\unit{m}$. On veut l'entourer d'un grillage, sauf à l'endroit du portail, large de ${{p}}~\\unit{m}$.\n\nQuelle longueur de grillage faut-il ?\n\n$$?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "20..60"
+				},
+				{
+					"name": "l",
+					"expression": "10..35"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["L>l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(L+l)-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(L+l)}}",
+							"message": "Tu as oublié de retirer le portail : le grillage fait tout le tour du terrain, sauf la largeur du portail.",
+							"label": "Portail pas retiré"
+						},
+						{
+							"answer": "{{eval:L+l-p}}",
+							"message": "Tu n'as fait que la moitié du tour : un rectangle a deux longueurs et deux largeurs.",
+							"label": "Moitié du tour"
+						},
+						{
+							"answer": "{{eval:2*(L+l)-2*p}}",
+							"message": "Tu as retiré le portail deux fois : il n'y a qu'un portail, on enlève sa largeur une seule fois.",
+							"label": "Portail retiré deux fois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le tour du terrain** : $2 \\times ({{L}} + {{l}}) = {{eval:2*(L+l)}}~\\unit{m}$.",
+					"**Sans le portail** : ${{eval:2*(L+l)}} - {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:2*(L+l)-p}}~\\unit{m}}$ de grillage."
+				]
+			},
+			"hint": "Commence par le tour complet du terrain. Que faut-il faire ensuite pour le portail ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 127",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40",
+				"l": "25",
+				"p": "3"
+			},
+			"answers": ["127"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de retirer le portail : le grillage fait tout le tour du terrain, sauf la largeur du portail.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40",
+				"l": "25",
+				"p": "3"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer le portail : le grillage fait tout le tour du terrain, sauf la largeur du portail."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as fait que la moitié du tour : un rectangle a deux longueurs et deux largeurs.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40",
+				"l": "25",
+				"p": "3"
+			},
+			"answers": ["62"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as fait que la moitié du tour : un rectangle a deux longueurs et deux largeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré le portail deux fois : il n'y a qu'un portail, on enlève sa largeur une seule fois.",
+			"variationIndex": 0,
+			"variables": {
+				"L": "40",
+				"l": "25",
+				"p": "3"
+			},
+			"answers": ["124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré le portail deux fois : il n'y a qu'un portail, on enlève sa largeur une seule fois."
+			}
+		}
+	]
+}

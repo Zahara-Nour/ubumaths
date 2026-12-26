@@ -1,0 +1,316 @@
+{
+	"id": "ca10d441-b0c6-49eb-a79f-f76f4e71c80a",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > calcul de longueurs",
+		"point": "4-034"
+	},
+	"title": "Problème : Pythagore en situation",
+	"description": "Problèmes en situation : échelle contre un mur, chemin en diagonale d'un terrain, câble d'un mât ; longueur arrondie au dixième",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une échelle de ${{L}}~\\unit{m}$ est appuyée contre un mur vertical. Son pied est posé sur le sol horizontal, à ${{d}}~\\unit{m}$ du pied du mur. Le haut de l'échelle touche le mur à une hauteur $h$.\n\n$h \\approx ?~\\unit{m}$ (arrondie au dixième)",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*sqrt(L^2-d^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs soustraites",
+							"answer": "{{eval:L-d}}",
+							"message": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore), puis on prend la racine carrée."
+						},
+						{
+							"label": "Carrés ajoutés",
+							"answer": "{{eval:round(10*sqrt(L^2+d^2))/10;d}}",
+							"message": "L'échelle est l'hypoténuse, le plus long côté : la hauteur se trouve en **soustrayant** les carrés, pas en les ajoutant."
+						},
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:L^2-d^2}}",
+							"message": "Tu as calculé le **carré** de la hauteur : il reste à prendre sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le mur, le sol et l'échelle forment un triangle rectangle (le mur est vertical, le sol horizontal) ; son hypoténuse est l'échelle, de longueur ${{L}}~\\unit{m}$.",
+					"D'après le théorème de Pythagore : $h^2 + {{d}}^2 = {{L}}^2$, donc $h^2 = {{eval:L^2}} - {{eval:d^2}} = {{eval:L^2-d^2}}$.",
+					"$h = \\sqrt{ {{eval:L^2-d^2}} } \\approx \\textcolor{{{color:primary}}}{ {{eval:round(10*sqrt(L^2-d^2))/10;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Dans le triangle rectangle formé par le mur, le sol et l'échelle, quel est le plus long côté ?",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "3..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [
+				"d < L - 1",
+				"abs((sqrt(L^2-d^2)) - round(sqrt(L^2-d^2))) > 0.01",
+				"abs(10*(sqrt(L^2-d^2)) - round(10*(sqrt(L^2-d^2)))) < 0.4"
+			]
+		},
+		{
+			"statement": "Un terrain rectangulaire mesure ${{a}}~\\unit{m}$ sur ${{b}}~\\unit{m}$. Un chemin le traverse en ligne droite, d'un coin au coin opposé. Sa longueur est $\\ell$.\n\n$\\ell \\approx ?~\\unit{m}$ (arrondie au dixième)",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*sqrt(a^2+b^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:a+b}}",
+							"message": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+						},
+						{
+							"label": "Carrés soustraits",
+							"answer": "{{eval:round(10*sqrt(a^2-b^2))/10;d}}",
+							"message": "Le chemin est l'hypoténuse, le plus long côté : son carré est la **somme** des carrés des deux côtés du terrain, pas leur différence."
+						},
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:a^2+b^2}}",
+							"message": "Tu as calculé le **carré** de la longueur du chemin : il reste à prendre sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le chemin et deux côtés du terrain forment un triangle rectangle (les angles d'un rectangle sont droits) ; son hypoténuse est le chemin.",
+					"D'après le théorème de Pythagore : $\\ell^2 = {{a}}^2 + {{b}}^2 = {{eval:a^2}} + {{eval:b^2}} = {{eval:a^2+b^2}}$.",
+					"$\\ell = \\sqrt{ {{eval:a^2+b^2}} } \\approx \\textcolor{{{color:primary}}}{ {{eval:round(10*sqrt(a^2+b^2))/10;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Le chemin et deux côtés du terrain forment un triangle : lequel de ses angles est droit ?",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..60"
+				},
+				{
+					"name": "b",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [
+				"b < a",
+				"abs((sqrt(a^2+b^2)) - round(sqrt(a^2+b^2))) > 0.01",
+				"abs(10*(sqrt(a^2+b^2)) - round(10*(sqrt(a^2+b^2)))) < 0.4"
+			]
+		},
+		{
+			"statement": "Un mât vertical de ${{h}}~\\unit{m}$ est planté sur un sol horizontal. Un câble tendu relie le haut du mât à un piquet planté à ${{d}}~\\unit{m}$ du pied du mât. Sa longueur est $c$.\n\n$c \\approx ?~\\unit{m}$ (arrondie au dixième)",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*sqrt(h^2+d^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"label": "Longueurs ajoutées",
+							"answer": "{{eval:h+d}}",
+							"message": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+						},
+						{
+							"label": "Carrés soustraits",
+							"answer": "{{eval:round(10*sqrt(h^2-d^2))/10;d}}",
+							"message": "Le câble est l'hypoténuse, le plus long côté : son carré est la **somme** des carrés des deux autres côtés, pas leur différence."
+						},
+						{
+							"label": "Racine oubliée",
+							"answer": "{{eval:h^2+d^2}}",
+							"message": "Tu as calculé le **carré** de la longueur du câble : il reste à prendre sa racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le mât, le sol et le câble forment un triangle rectangle au pied du mât ; son hypoténuse est le câble.",
+					"D'après le théorème de Pythagore : $c^2 = {{h}}^2 + {{d}}^2 = {{eval:h^2}} + {{eval:d^2}} = {{eval:h^2+d^2}}$.",
+					"$c = \\sqrt{ {{eval:h^2+d^2}} } \\approx \\textcolor{{{color:primary}}}{ {{eval:round(10*sqrt(h^2+d^2))/10;d}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Où est l'angle droit du triangle formé par le mât, le sol et le câble ?",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "5..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [
+				"d < h",
+				"abs((sqrt(h^2+d^2)) - round(sqrt(h^2+d^2))) > 0.01",
+				"abs(10*(sqrt(h^2+d^2)) - round(10*(sqrt(h^2+d^2)))) < 0.4"
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 4{,}6",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"d": "2"
+			},
+			"answers": ["4{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les longueurs : ce sont leurs **carrés** qui se soustraient (théorème de Pythagore), puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : carrés ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"d": "2"
+			},
+			"answers": ["5{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'échelle est l'hypoténuse, le plus long côté : la hauteur se trouve en **soustrayant** les carrés, pas en les ajoutant."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"L": "5",
+				"d": "2"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le **carré** de la hauteur : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Juste : 47{,}2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "25"
+			},
+			"answers": ["47{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "25"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : carrés soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "25"
+			},
+			"answers": ["31{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le chemin est l'hypoténuse, le plus long côté : son carré est la **somme** des carrés des deux côtés du terrain, pas leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "40",
+				"b": "25"
+			},
+			"answers": ["2225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le **carré** de la longueur du chemin : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Juste : 8{,}5",
+			"variationIndex": 2,
+			"variables": {
+				"h": "8",
+				"d": "3"
+			},
+			"answers": ["8{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : longueurs ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"h": "8",
+				"d": "3"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les longueurs : ce sont leurs **carrés** qui s'ajoutent (théorème de Pythagore), puis on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : carrés soustraits",
+			"variationIndex": 2,
+			"variables": {
+				"h": "8",
+				"d": "3"
+			},
+			"answers": ["7{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le câble est l'hypoténuse, le plus long côté : son carré est la **somme** des carrés des deux autres côtés, pas leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"h": "8",
+				"d": "3"
+			},
+			"answers": ["73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le **carré** de la longueur du câble : il reste à prendre sa racine carrée."
+			}
+		}
+	]
+}

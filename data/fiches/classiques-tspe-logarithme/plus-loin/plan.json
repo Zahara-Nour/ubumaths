@@ -1,0 +1,92 @@
+{
+  "fiche": "Logarithmes · Pour aller plus loin",
+  "fiche_en": "Logarithms · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La constante d'Euler",
+      "en_title": "Euler's constant",
+      "category": "recherche",
+      "noeuds": [
+        "logarithmes",
+        "monotone",
+        "comparaison"
+      ],
+      "themes": [
+        "Logarithme",
+        "Limites de suites",
+        "Suites"
+      ],
+      "note": "Constante d'Euler et série harmonique : hors programme du lycée ; la démonstration n'utilise que ln(1 + x) ≤ x et la convergence d'une suite monotone bornée."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La limite de (1 + x/n)ⁿ",
+      "en_title": "The limit of (1 + x/n)ⁿ",
+      "category": "recherche",
+      "noeuds": [
+        "logarithmes",
+        "derivee",
+        "indeterminees",
+        "comparaison"
+      ],
+      "themes": [
+        "Logarithme",
+        "Limites de suites",
+        "Exponentielle"
+      ],
+      "note": "Limite de (1 + x/n)ⁿ : approfondissement possible du programme de Terminale spécialité (TSPE-452), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "La formule de Stirling",
+      "en_title": "Stirling's formula",
+      "category": "recherche",
+      "noeuds": [
+        "logarithmes",
+        "monotone",
+        "comparaison"
+      ],
+      "themes": [
+        "Logarithme",
+        "Limites de suites"
+      ],
+      "note": "Formule de Stirling : hors programme du lycée ; la factorielle est expliquée dans l'énoncé et la valeur √(2π) de la constante est admise."
+    },
+    {
+      "key": "P04",
+      "section": "S2",
+      "title": "L'entropie de Shannon : mesurer une information",
+      "en_title": "Shannon entropy: measuring information",
+      "category": "recherche",
+      "noeuds": [
+        "logarithmes",
+        "croissances",
+        "extremums",
+        "esperance"
+      ],
+      "themes": [
+        "Logarithme",
+        "Variables aléatoires"
+      ],
+      "note": "Entropie et théorie de l'information : hors programme du lycée ; l'énoncé définit le logarithme en base 2, l'information et l'entropie."
+    }
+  ]
+}

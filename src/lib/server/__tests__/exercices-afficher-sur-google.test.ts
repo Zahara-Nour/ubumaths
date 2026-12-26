@@ -14,6 +14,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
+import type { ExerciseVersionContent } from '#lib/types/database-helpers.ts';
 import {
 	SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE,
 	SearchIndexedRequiresPublicError,
@@ -32,9 +33,22 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Thèmes de l'exercice : couverts par `exercices-sans-anciens-champs.test.ts` (intégration).
+vi.mock('#lib/server/exercise-themes.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/exercise-themes.ts')>()),
+	fetchExerciseThemeRefs: vi.fn().mockResolvedValue(new Map())
+}));
+
+// Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
+vi.mock('#lib/server/exercise-levels.ts', () => ({
+	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
+	fetchExerciseLevel: vi.fn().mockResolvedValue(null)
+}));
+
 // Types
 
-type ExerciseRow = Database['public']['Tables']['exercises']['Row'];
+// Un exercice tel que le code le rend : fiche d'identité + contenu de sa version (ADR 0044)
+type ExerciseRow = Database['public']['Tables']['exercises']['Row'] & ExerciseVersionContent;
 
 // Constantes
 
@@ -58,16 +72,19 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow {
 		title: 'Google ZZ',
 		source: null,
 		source_type_id: null,
-		category: 'automatisme',
-		grades: null,
-		topic: null,
+		exam_paper_id: null,
+		exam_exercise_number: null,
+		search_text: null,
+		category: 'technique',
+		format: 'classic',
+		extra_grades: [],
+		off_programme: false,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
 		created_by: TEACHER_ID,
 		distribution_mode: 'on_demand',
 		is_public: true,
 		search_indexed: true,
-		variables: [],
 		resources: null,
 		generic_functions: null,
 		translations: null,
@@ -91,34 +108,48 @@ function versionRow(overrides: Record<string, unknown> = {}) {
 }
 
 /**
- * Table `exercise_versions` : `latest` est ce que rend la lecture des versions (`.in().order()`),
- * `written` ce que rend une écriture (`insert/update … .select()`).
+ * Table `exercise_versions` : `written` est ce que rend une écriture (`insert … .select()`),
+ * utilisée par la création (version 1).
  */
-function versionsQuery(latest = [versionRow()], written = [versionRow()]) {
-	const q = {
-		in: vi.fn(),
-		eq: vi.fn(),
-		insert: vi.fn(),
-		update: vi.fn(),
-		order: vi.fn().mockResolvedValue({ data: latest, error: null }),
-		select: vi.fn()
-	};
-	q.in.mockReturnValue(q);
-	q.eq.mockReturnValue(q);
+function versionsQuery(written = [versionRow()]) {
+	const q = { insert: vi.fn(), select: vi.fn() };
 	q.insert.mockReturnValue(q);
-	q.update.mockReturnValue(q);
-	// `select()` est la fin d'une écriture (attendue) ou le début d'une lecture (`.in().order()`)
-	q.select.mockImplementation(() =>
-		Object.assign(Promise.resolve({ data: written, error: null }), q)
-	);
+	q.select.mockImplementation(() => Promise.resolve({ data: written, error: null }));
 	return q;
+}
+
+/**
+ * Les deux fonctions de la base (`rpc`) : `latest_exercise_versions` rend la dernière version de
+ * chaque exercice, `save_exercise_with_version` écrit identité + contenu ensemble et rend la
+ * version écrite (ou l'erreur PostgREST donnée). `calls` garde les arguments passés.
+ */
+function versionsRpc(
+	saved: { data: unknown; error: unknown } = { data: versionRow(), error: null },
+	latest = [versionRow()]
+) {
+	const calls: { name: string; args: Record<string, unknown> }[] = [];
+	const rpc = vi.fn((name: string, args: Record<string, unknown>) => {
+		calls.push({ name, args });
+		if (name === 'latest_exercise_versions') {
+			return { select: vi.fn().mockResolvedValue({ data: latest, error: null }) };
+		}
+		return {
+			select: vi.fn(() => ({ single: vi.fn().mockResolvedValue(saved) }))
+		};
+	});
+	return {
+		rpc,
+		/** Arguments du premier appel à `save_exercise_with_version` */
+		saveArgs: () => calls.find((c) => c.name === 'save_exercise_with_version')?.args,
+		saveCount: () => calls.filter((c) => c.name === 'save_exercise_with_version').length
+	};
 }
 
 /**
  * Client minimal pour create/update de `server/exercises.ts` : chaque appel
  * renvoie la chaîne ; `single` rend successivement les réponses données.
  */
-function chainClient(singleResponses: unknown[]) {
+function chainClient(singleResponses: unknown[], saved?: { data: unknown; error: unknown }) {
 	const query = {
 		select: vi.fn().mockReturnThis(),
 		eq: vi.fn().mockReturnThis(),
@@ -129,10 +160,12 @@ function chainClient(singleResponses: unknown[]) {
 	};
 	for (const response of singleResponses) query.single.mockResolvedValueOnce(response);
 	const versions = versionsQuery();
+	const base = versionsRpc(saved);
 	const client = {
-		from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : query))
+		from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : query)),
+		rpc: base.rpc
 	};
-	return { client: client as unknown as SupabaseClient<Database>, query, versions };
+	return { client: client as unknown as SupabaseClient<Database>, query, versions, ...base };
 }
 
 beforeEach(() => {
@@ -178,7 +211,7 @@ describe('isSearchIndexedViolation', () => {
 describe('validation : search_indexed', () => {
 	it('création : non coché par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true
 		});
@@ -188,7 +221,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : public + Google accepté', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true,
 			search_indexed: true
@@ -199,7 +232,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privé + Google refusé, message en français', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: false,
 			search_indexed: true
@@ -231,7 +264,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privée par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS
 		});
 		expect(result.data?.is_public).toBe(false);
@@ -252,7 +285,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([{ data: exerciseRow(), error: null }]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(
@@ -266,7 +299,7 @@ describe('createExercise : search_indexed', () => {
 		]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(expect.objectContaining({ search_indexed: false }));
@@ -276,7 +309,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([]);
 		const result = await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: false, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: false, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(result.error).toBeInstanceOf(SearchIndexedRequiresPublicError);
@@ -287,21 +320,21 @@ describe('createExercise : search_indexed', () => {
 describe('updateExercise : search_indexed', () => {
 	it('dépublier un exercice coché décoche Google dans la même écriture', async () => {
 		const existing = exerciseRow();
-		const { client, query } = chainClient([
+		const { client, query, saveArgs, saveCount } = chainClient([
 			{ data: existing, error: null },
 			{ data: { ...existing, is_public: false, search_indexed: false }, error: null }
 		]);
 		const result = await updateExercise(client, EXERCISE_ID, { is_public: false }, TEACHER_ID);
 		expect(result.error).toBeNull();
-		expect(query.update).toHaveBeenCalledTimes(1);
-		expect(query.update).toHaveBeenCalledWith(
-			expect.objectContaining({ is_public: false, search_indexed: false })
-		);
+		// Un seul appel d'écriture, qui porte les DEUX colonnes (sinon la base refuse : 23514)
+		expect(saveCount()).toBe(1);
+		expect(saveArgs()?.p_identity).toMatchObject({ is_public: false, search_indexed: false });
+		expect(query.update).not.toHaveBeenCalled();
 	});
 
 	it('une mise à jour partielle (titre) garde l’exercice public et coché', async () => {
 		const existing = exerciseRow();
-		const { client, query } = chainClient([
+		const { client, saveArgs } = chainClient([
 			{ data: existing, error: null },
 			{ data: { ...existing, title: 'Nouveau titre' }, error: null }
 		]);
@@ -314,22 +347,24 @@ describe('updateExercise : search_indexed', () => {
 			parsed as Parameters<typeof updateExercise>[2],
 			TEACHER_ID
 		);
-		const payload = query.update.mock.calls[0][0] as Record<string, unknown>;
+		const payload = saveArgs()?.p_identity as Record<string, unknown>;
+		expect(payload).toMatchObject({ title: 'Nouveau titre' });
 		expect(payload).not.toHaveProperty('is_public');
 		expect(payload).not.toHaveProperty('search_indexed');
 	});
 
 	it('cocher Google sur un exercice resté privé est refusé sans écrire', async () => {
 		const existing = exerciseRow({ is_public: false, search_indexed: false });
-		const { client, query } = chainClient([{ data: existing, error: null }]);
+		const { client, query, saveCount } = chainClient([{ data: existing, error: null }]);
 		const result = await updateExercise(client, EXERCISE_ID, { search_indexed: true }, TEACHER_ID);
 		expect(result.error).toBeInstanceOf(SearchIndexedRequiresPublicError);
+		expect(saveCount()).toBe(0);
 		expect(query.update).not.toHaveBeenCalled();
 	});
 
 	it('cocher Google sur un exercice public passe tel quel', async () => {
 		const existing = exerciseRow({ search_indexed: false });
-		const { client, query } = chainClient([
+		const { client, saveArgs } = chainClient([
 			{ data: existing, error: null },
 			{ data: { ...existing, search_indexed: true }, error: null }
 		]);
@@ -339,17 +374,16 @@ describe('updateExercise : search_indexed', () => {
 			{ is_public: true, search_indexed: true },
 			TEACHER_ID
 		);
-		expect(query.update).toHaveBeenCalledWith(
-			expect.objectContaining({ is_public: true, search_indexed: true })
-		);
+		expect(saveArgs()?.p_identity).toMatchObject({ is_public: true, search_indexed: true });
 	});
 
 	it('remonte le refus de la base tel quel, reconnaissable', async () => {
 		const existing = exerciseRow({ search_indexed: false });
-		const { client } = chainClient([
-			{ data: existing, error: null },
-			{ data: null, error: CHECK_ERROR }
-		]);
+		// La base refuse l'écriture groupée : l'erreur PostgREST ressort de l'appel `rpc`
+		const { client } = chainClient([{ data: existing, error: null }], {
+			data: null,
+			error: CHECK_ERROR
+		});
 		const result = await updateExercise(
 			client,
 			EXERCISE_ID,
@@ -378,10 +412,24 @@ function restoreClient(rowExists: boolean) {
 
 	const from = vi.fn((table: string) => {
 		if (table === 'profiles') {
-			return { select: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null }) };
+			return {
+				select: () => ({
+					in: () => ({
+						order: () => ({
+							range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+						})
+					})
+				})
+			};
 		}
 		if (table === 'exercise_versions') {
 			return {
+				// Lecture de la dernière version existante (`select().eq().order().limit()`) : aucune
+				select: () => ({
+					eq: () => ({
+						order: () => ({ limit: () => Promise.resolve({ data: [], error: null }) })
+					})
+				}),
 				upsert: (rows: unknown[]) => {
 					versionUpserts.push(rows);
 					return {
@@ -391,14 +439,21 @@ function restoreClient(rowExists: boolean) {
 			};
 		}
 		return {
-			// `select('id')` est attendu tel quel (liste) ou suivi de eq().single()
-			select: () =>
-				Object.assign(Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null }), {
-					eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			// `select('id')` est suivi de order().range() (liste) ou de eq().single()
+			select: () => ({
+				order: () => ({
+					range: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
 				}),
+				eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			}),
 			update: (payload: unknown) => {
 				updates.push(payload);
-				return { eq: () => Promise.resolve({ error: null }) };
+				// Une ligne rendue : zéro ligne = refus silencieux, compté en échec
+				return {
+					eq: () => ({
+						select: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
+					})
+				};
 			},
 			insert: (payload: unknown) => {
 				inserts.push(payload);
@@ -437,12 +492,10 @@ function backupWith(record: Record<string, unknown>) {
 					slug: 'google-zz',
 					title: 'Google ZZ',
 					source: null,
-					category: 'automatisme',
+					category: 'technique',
 					tags: [],
 					statement_md: 'Q ?',
 					solution_md: 'R',
-					grades: null,
-					topic: null,
 					distribution_mode: 'on_demand',
 					variables: [],
 					variations: VARIATIONS,
@@ -509,7 +562,7 @@ describe('import : search_indexed', () => {
 	 */
 	const forgedFile = {
 		version: '2.0',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		statement_md: 'Q ?',
 		solution_md: 'R',
@@ -535,17 +588,18 @@ describe('import : search_indexed', () => {
 			error: null
 		});
 		const versions = versionsQuery();
+		const base = versionsRpc();
 		if (duplicate) {
-			query.single
-				.mockResolvedValueOnce({ data: { created_by: TEACHER_ID }, error: null })
-				.mockResolvedValueOnce({ data: exerciseRow(), error: null });
+			// Le remplacement ne lit que l'auteur ; l'écriture passe par `save_exercise_with_version`
+			query.single.mockResolvedValueOnce({ data: { created_by: TEACHER_ID }, error: null });
 		} else {
 			query.single.mockResolvedValueOnce({ data: exerciseRow(), error: null });
 		}
 		const client = {
-			from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : query))
+			from: vi.fn((table: string) => (table === 'exercise_versions' ? versions : query)),
+			rpc: base.rpc
 		};
-		return { client: client as unknown as SupabaseClient<Database>, query, versions };
+		return { client: client as unknown as SupabaseClient<Database>, query, versions, ...base };
 	}
 
 	it('un nouvel exercice importé n’est jamais affiché sur Google', async () => {
@@ -557,7 +611,7 @@ describe('import : search_indexed', () => {
 	});
 
 	it('remplacer un exercice ne touche ni à sa visibilité ni à Google', async () => {
-		const { client, query, versions } = importClient(true);
+		const { client, query, saveArgs, saveCount } = importClient(true);
 		const newVariations = [{ label: 'default', statement_md: 'Autre Q ?', solution_md: 'Autre R' }];
 		const result = await importExerciseFromJSON(
 			client,
@@ -566,14 +620,13 @@ describe('import : search_indexed', () => {
 			{ onDuplicate: 'replace' }
 		);
 		expect(result.success).toBe(true);
-		expect(query.update).toHaveBeenCalledTimes(1);
-		const payload = query.update.mock.calls[0][0] as Record<string, unknown>;
+		expect(saveCount()).toBe(1);
+		expect(query.update).not.toHaveBeenCalled();
+		const payload = saveArgs()?.p_identity as Record<string, unknown>;
 		expect(payload).not.toHaveProperty('is_public');
 		expect(payload).not.toHaveProperty('search_indexed');
-		// Le contenu remplacé part vers la version, pas vers la ligne d'`exercises`
+		// Le contenu remplacé part vers la version, pas dans l'identité
 		expect(payload).not.toHaveProperty('variations');
-		expect(versions.update).toHaveBeenCalledWith(
-			expect.objectContaining({ variations: newVariations })
-		);
+		expect(saveArgs()?.p_content).toEqual(expect.objectContaining({ variations: newVariations }));
 	});
 });

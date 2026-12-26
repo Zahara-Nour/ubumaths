@@ -1,0 +1,428 @@
+{
+	"id": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+	"title": "Tableau de signes d'une expression du premier degré",
+	"description": "Compléter le tableau de signes de ax + b (et de b + ax, écrite constante d'abord) : valeur qui annule, signe de part et d'autre (pièges : racine −b/a écrite b/a, signe de a lu sur b quand l'expression commence par la constante, signes dans le mauvais ordre quand a < 0)",
+	"grades": ["1_SPE", "1_TECHNO", "2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{a}}x{{b;+}}$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: ?z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a)*(r)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=0\\iff x=\\textcolor{{{color:primary.1}}}{{{r}}}$.",
+					"Une expression $ax+b$ est du signe de $a$ à droite de la valeur qui l'annule, du signe contraire à gauche. Ici $a={{a}}$ est {{if:a>0|positif|négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			}
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)={{b}}{{a;+}}x$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: ?z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a)*(r)"
+				}
+			],
+			"conditions": ["a*b < 0"],
+			"correction": {
+				"steps": [
+					"${{b}}{{a;+}}x=0\\iff x=\\textcolor{{{color:primary.1}}}{{{r}}}$.",
+					"Le signe se lit sur le **coefficient de $x$**, pas sur la constante : $f(x)={{a}}x{{b;+}}$, avec $a={{a}}$ {{if:a>0|positif|négatif}}. L'expression est du signe de $a$ à droite de ${{r}}$, du signe contraire à gauche.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			}
+		},
+		{
+			"statement": "Voici le tableau de signes d'une expression du premier degré $f(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f(x)\n  -inf,{{r}}: {{if:t==0|-|+}}\n  {{r}}: z\n  {{r}},+inf: {{if:t==0|+|-}}\n```\n\nCoche **toutes** les expressions qui ont ce tableau de signes.\n\n```choix\nplusieurs: oui\n- $ {{eval:(a1)*x+(b1)}}$\n- $ {{eval:(a2)*x+(b2)}}$\n- $ {{eval:(a3)*x+(b3)}}$\n- $ {{eval:(a4)*x+(b4)}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:1-2*(t)"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "u1",
+					"expression": "1..5"
+				},
+				{
+					"name": "u2",
+					"expression": "1..5"
+				},
+				{
+					"name": "u3",
+					"expression": "1..5"
+				},
+				{
+					"name": "u4",
+					"expression": "1..5"
+				},
+				{
+					"name": "a1",
+					"expression": "eval:(sg)*(u1)"
+				},
+				{
+					"name": "b1",
+					"expression": "eval:-(a1)*(r)"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:(sg)*(u2)"
+				},
+				{
+					"name": "b2",
+					"expression": "eval:-(a2)*(r)"
+				},
+				{
+					"name": "a3",
+					"expression": "eval:-(sg)*(u3)"
+				},
+				{
+					"name": "b3",
+					"expression": "eval:-(a3)*(r)"
+				},
+				{
+					"name": "a4",
+					"expression": "eval:(sg)*(u4)"
+				},
+				{
+					"name": "b4",
+					"expression": "eval:(a4)*(r)"
+				}
+			],
+			"conditions": ["u1 != u2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une expression du premier degré $ax+b$ s'annule en une seule valeur, $x=-\\dfrac{b}{a}$, et est du signe de $a$ à droite de cette valeur, du signe contraire à gauche. Le tableau donne la valeur qui annule : $x={{r}}$ ; à droite, l'expression est {{if:t==0|positive, donc $a>0$|négative, donc $a<0$}}.",
+					"$ {{eval:(a1)*x+(b1)}}$ s'annule en $x={{r}}$ et $a={{a1}}$ est {{if:t==0|positif|négatif}} : **convient**.",
+					"$ {{eval:(a2)*x+(b2)}}$ s'annule en $x={{r}}$ et $a={{a2}}$ est {{if:t==0|positif|négatif}} : **convient**.",
+					"$ {{eval:(a3)*x+(b3)}}$ s'annule bien en $x={{r}}$, mais $a={{a3}}$ est {{if:t==0|négatif|positif}} : les signes seraient à l'envers, **ne convient pas**.",
+					"$ {{eval:(a4)*x+(b4)}}$ s'annule en $x={{eval:-(r)}}$ et non en ${{r}}$ : **ne convient pas**.",
+					"Les deux bonnes réponses sont $\\textcolor{{{color:primary.0}}}{{{eval:(a1)*x+(b1)}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:(a2)*x+(b2)}}}$."
+				]
+			},
+			"hint": "Pour chaque expression, cherche d'abord la valeur de $x$ qui l'annule, puis regarde le signe de son coefficient de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"r": "3"
+			},
+			"description": "2x − 6 : 3 ; − 0 +",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "-6",
+				"r": "-2"
+			},
+			"description": "−3x − 6 : −2 ; + 0 −",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-6",
+				"r": "3"
+			},
+			"description": "Piège : 2x − 6, racine écrite −3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "-6",
+				"r": "-2"
+			},
+			"description": "Piège : −3x − 6, signes de a > 0 (− 0 +)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "3",
+				"r": "3"
+			},
+			"description": "−x + 3 (a = −1) : 3 ; + 0 −",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "6",
+				"r": "3"
+			},
+			"description": "6 − 2x : 3 ; + 0 −",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "6",
+				"r": "3"
+			},
+			"description": "Piège : 6 − 2x, signe lu sur la constante 6 (− 0 +)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-8",
+				"r": "2"
+			},
+			"description": "−8 + 4x : 2 ; − 0 +",
+			"variationIndex": 1
+		},
+		{
+			"description": "P14 : f(x) − 0 + : 2x − 6 et 5x − 15",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "P14 : ordre de coche différent",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1;0"]
+		},
+		{
+			"description": "P14 : f(x) + 0 − : −3x − 6 et −x − 2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"r": "-2",
+				"u1": "3",
+				"u2": "1",
+				"u3": "4",
+				"u4": "2",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;1"]
+		},
+		{
+			"description": "P14 : une seule bonne cochée (½)",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "P14 : racine juste, coefficient de mauvais signe coché en plus",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2"]
+		},
+		{
+			"description": "P14 : racine opposée cochée en plus",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;3"]
+		},
+		{
+			"description": "P14 : les deux leurres seuls",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2;3"]
+		},
+		{
+			"description": "P14 : une bonne et le leurre de signe",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"r": "3",
+				"u1": "2",
+				"u2": "5",
+				"u3": "1",
+				"u4": "3",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;2"]
+		},
+		{
+			"description": "P14 : leurre de signe seul, tableau + 0 −",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"r": "-2",
+				"u1": "3",
+				"u2": "1",
+				"u3": "4",
+				"u4": "2",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "P14 : les deux bonnes et le leurre de racine, tableau + 0 −",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"r": "-2",
+				"u1": "3",
+				"u2": "1",
+				"u3": "4",
+				"u4": "2",
+				"x": "x|x"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;3"]
+		}
+	]
+}

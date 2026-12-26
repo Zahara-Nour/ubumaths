@@ -6,13 +6,21 @@
  */
 
 import { error } from '@sveltejs/kit';
+import {
+	HEAD_NOT_MAIN_MESSAGE,
+	isHeadNotMainError
+} from '#lib/server/worksheets/worksheet-tracks.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import {
 	validateUpdateWorksheetExercise,
 	worksheetExerciseResponseSchema
 } from '#lib/server/validation/worksheets.ts';
-import { uuidSchema } from '#lib/server/validation/common.ts';
+import { verifyWorksheetLineAccess } from '#lib/server/worksheets/worksheet-line-access.ts';
+import {
+	assertWorksheetVersionEditable,
+	requestedWorksheetVersionId
+} from '#lib/server/worksheets/worksheet-version.ts';
 import { validateJsonResponse } from '#lib/server/validation/response-utils.ts';
 import type { TablesUpdate } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
@@ -23,76 +31,20 @@ const logger = createServerLogger('api/worksheets/[id]/exercises/[exerciseId]/+s
 type ZodIssue = { path: (string | number)[]; message: string };
 
 /**
- * Verify worksheet and exercise exist and user has permission
- */
-async function verifyAccess(
-	supabase: App.Locals['supabase'],
-	worksheetId: string,
-	exerciseId: string,
-	userId: string,
-	role: string,
-	schoolId: string | null
-) {
-	// Validate UUID formats
-	const worksheetIdValidation = uuidSchema.safeParse(worksheetId);
-	if (!worksheetIdValidation.success) {
-		throw error(400, 'Identifiant de fiche invalide');
-	}
-
-	const exerciseIdValidation = uuidSchema.safeParse(exerciseId);
-	if (!exerciseIdValidation.success) {
-		throw error(400, 'Identifiant d’exercice invalide');
-	}
-
-	// Fetch worksheet
-	const { data: worksheet, error: worksheetError } = await supabase
-		.from('worksheets')
-		.select('id, created_by, school_id, status')
-		.eq('id', worksheetId)
-		.single();
-
-	if (worksheetError || !worksheet) {
-		throw error(404, 'Fiche introuvable');
-	}
-
-	// Verify ownership/authorization
-	if (role === 'teacher' && worksheet.created_by !== userId) {
-		throw error(403, 'Accès réservé à l’auteur de la fiche');
-	}
-
-	if (role === 'admin' && schoolId && worksheet.school_id !== schoolId) {
-		throw error(403, 'Cette fiche appartient à une autre école');
-	}
-
-	// Fetch worksheet exercise
-	const { data: worksheetExercise, error: exerciseError } = await supabase
-		.from('worksheet_exercises')
-		.select('*')
-		.eq('id', exerciseId)
-		.eq('worksheet_id', worksheetId)
-		.single();
-
-	if (exerciseError || !worksheetExercise) {
-		throw error(404, 'Exercice introuvable dans cette fiche');
-	}
-
-	return { worksheet, worksheetExercise };
-}
-
-/**
  * GET /api/worksheets/[id]/exercises/[exerciseId]
  * Get a specific worksheet exercise
  */
-export const GET: RequestHandler = async ({ locals, params }) => {
+export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
-	const { worksheetExercise } = await verifyAccess(
+	const { worksheetExercise } = await verifyWorksheetLineAccess(
 		locals.supabase,
 		params.id,
 		params.exerciseId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
 	const validated = validateJsonResponse(
@@ -108,25 +60,21 @@ export const GET: RequestHandler = async ({ locals, params }) => {
  * PUT /api/worksheets/[id]/exercises/[exerciseId]
  * Update a worksheet exercise configuration
  */
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
-	const { worksheet } = await verifyAccess(
+	const { worksheet, version } = await verifyWorksheetLineAccess(
 		locals.supabase,
 		params.id,
 		params.exerciseId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de modifier les exercices de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'modifier les exercices');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -153,10 +101,12 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 			.select('id')
 			.eq('id', data.section_id)
 			.eq('worksheet_id', params.id)
+			// Une section de la version de la ligne (ADR 0050)
+			.eq('worksheet_version_id', version.id)
 			.single();
 
 		if (sectionError || !sectionExists) {
-			throw error(404, 'Section introuvable dans cette fiche');
+			throw error(404, 'Section introuvable dans cette version de la fiche');
 		}
 	}
 
@@ -192,6 +142,10 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		logger.error('Exercise update returned no row:', dbError);
 		throw error(404, 'Aucune modification enregistrée : exercice introuvable ou accès refusé');
 	}
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(dbError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (dbError) {
 		logger.error('Failed to update exercise:', dbError);
 		throw error(500, 'Impossible de modifier l’exercice');
@@ -210,35 +164,37 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
  * DELETE /api/worksheets/[id]/exercises/[exerciseId]
  * Remove an exercise from the worksheet (does not delete the exercise itself)
  */
-export const DELETE: RequestHandler = async ({ locals, params }) => {
+export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
-	const { worksheet } = await verifyAccess(
+	const { worksheet, version } = await verifyWorksheetLineAccess(
 		locals.supabase,
 		params.id,
 		params.exerciseId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de retirer des exercices de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'retirer des exercices');
 
-	// Delete the worksheet exercise record
-	const { error: deleteError } = await locals.supabase
+	// Delete the worksheet exercise record. La RLS échoue en silence : ligne rendue vérifiée
+	const { data: deleted, error: deleteError } = await locals.supabase
 		.from('worksheet_exercises')
 		.delete()
 		.eq('id', params.exerciseId)
-		.eq('worksheet_id', params.id);
+		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', version.id)
+		.select('id');
 
-	if (deleteError) {
-		logger.error('Failed to remove exercise:', deleteError);
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(deleteError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
+	if (deleteError || deleted?.length !== 1) {
+		logger.error('Failed to remove exercise:', deleteError ?? 'no row deleted');
 		throw error(500, 'Impossible de retirer l’exercice de la fiche');
 	}
 

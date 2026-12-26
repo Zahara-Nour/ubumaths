@@ -1,0 +1,22 @@
+{
+  "fiches": [
+    {
+      "sujet": "A",
+      "title": "Évaluation : fonctions affines (sujet A)",
+      "exercises": [
+        { "key": "A1", "title": "Question de cours : le nombre m (sujet A)" },
+        { "key": "A2", "title": "Étudier une fonction affine (sujet A)" },
+        { "key": "A3", "title": "Retrouver une fonction affine (sujet A)" }
+      ]
+    },
+    {
+      "sujet": "B",
+      "title": "Évaluation : fonctions affines (sujet B)",
+      "exercises": [
+        { "key": "B1", "title": "Question de cours : le nombre p (sujet B)" },
+        { "key": "B2", "title": "Étudier une fonction affine (sujet B)" },
+        { "key": "B3", "title": "Retrouver une fonction affine (sujet B)" }
+      ]
+    }
+  ]
+}

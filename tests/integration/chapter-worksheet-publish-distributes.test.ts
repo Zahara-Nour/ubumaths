@@ -26,6 +26,7 @@ import {
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { setContentPublication } from '#lib/server/chapters-publication.ts';
+import { UnreleasedAssessmentError } from '#lib/server/journal-assessments.ts';
 import type { Database } from '#lib/types/database.ts';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
@@ -214,5 +215,47 @@ describe('publier une fiche la distribue', () => {
 			.eq('worksheet_id', ficheId);
 		expect(affectations).toHaveLength(1);
 		expect(affectations?.[0].status).toBe('active');
+	});
+
+	// L191 (phase 0 du 2026-12-18) : un sujet d'encadré Évaluation pas encore passé ne se
+	// publie pas ; publié, il serait distribué et lu avant l'évaluation.
+	it('refuse de publier un sujet d’évaluation pas encore passé : rien distribué', async () => {
+		const sujet = await insert('worksheets', {
+			title: 'Sujet à venir XX',
+			type: 'worksheet',
+			status: 'published',
+			created_by: enseignantId
+		});
+		const lienSujet = await insert('chapter_worksheets', {
+			chapter_id: chapitre,
+			worksheet_id: sujet,
+			display_order: 2,
+			published_at: null
+		});
+		const dansDeuxJours = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10);
+		await insert('class_journal_entries', {
+			class_id: classe,
+			entry_date: dansDeuxJours,
+			is_published: false,
+			assessment_worksheet_ids: [sujet]
+		});
+
+		const { error } = await setContentPublication(
+			{ contentType: 'worksheet', itemId: lienSujet, published: true, teacherId: enseignantId },
+			prof
+		);
+		expect(error).toBeInstanceOf(UnreleasedAssessmentError);
+
+		const { data: affectations } = await service
+			.from('worksheet_assignments')
+			.select('id')
+			.eq('worksheet_id', sujet);
+		expect(affectations).toHaveLength(0);
+		const { data: lien } = await service
+			.from('chapter_worksheets')
+			.select('published_at')
+			.eq('id', lienSujet)
+			.single();
+		expect(lien?.published_at).toBeNull();
 	});
 });

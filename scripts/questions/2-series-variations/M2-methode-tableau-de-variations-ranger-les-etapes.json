@@ -1,0 +1,99 @@
+{
+	"id": "92214a6b-a611-4287-947a-51441984b81e",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-349"
+	},
+	"title": "Méthode : dresser un tableau de variations, ranger les étapes",
+	"description": "Ranger : bornes sur la ligne des x, abscisses des changements de sens, images, flèches (cas général, puis une parabole tracée)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut dresser le tableau de variations d'une fonction $f$ dont on a la courbe. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Lire l'ensemble de définition (abscisses des extrémités de la courbe) et l'écrire sur la ligne des $x$.\n- Repérer les abscisses où la courbe change de sens et les placer sur la ligne des $x$.\n- Lire les images aux bornes et en ces abscisses, et les écrire sur la ligne de $f$.\n- Relier ces images par des flèches : vers le haut où la courbe monte, vers le bas où elle descend.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit d'abord la ligne des $x$ : les bornes, puis les abscisses des $\\textcolor{{{color:primary.0}}}{\\text{changements de sens}}$.",
+					"Ensuite les images de ces abscisses, et enfin les $\\textcolor{{{color:primary.0}}}{\\text{flèches}}$ qui les relient."
+				]
+			},
+			"hint": "Commence par ce qu'on écrit sur la ligne des x, et finis par ce qui relie les nombres."
+		},
+		{
+			"statement": "Voici la courbe $\\mathcal{C}_f$ d'une fonction $f$.\n\n```courbe\nx: -3 ; 5\ny: -5 ; 6\ngrille: 1 ; 1\nf(x) = x^2-2*x-3 sur [-2 ; 4]   bleu   nom=C_f\ntaille: moyenne\ndescription: Parabole tournée vers le haut, de (−2 ; 5) à (4 ; 5), point le plus bas (1 ; −4).\n```\n\nOn veut dresser son tableau de variations. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Sur la ligne des $x$, écrire les bornes $-2$ et $4$.\n- Ajouter $1$ sur la ligne des $x$ : la courbe y change de sens.\n- Écrire les images : $f(-2)=5$, $f(1)=-4$ et $f(4)=5$.\n- Tracer une flèche vers le bas de $5$ à $-4$, puis vers le haut de $-4$ à $5$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Ligne des $x$ : les bornes $-2$ et $4$, puis l'abscisse du $\\textcolor{{{color:primary.0}}}{\\text{changement de sens}}$, $1$.",
+					"Images lues sur la courbe, puis flèches : $f$ est décroissante sur $[-2\\,;1]$ et croissante sur $[1\\,;4]$."
+				]
+			},
+			"hint": "Commence par ce qu'on écrit sur la ligne des x, et finis par ce qui relie les nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

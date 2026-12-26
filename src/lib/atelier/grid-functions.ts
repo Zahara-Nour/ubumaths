@@ -835,12 +835,22 @@ const KNOWN_TO_CALCUL: ReadonlySet<GridFunction> = new Set(['MIN', 'MAX', 'ABS',
  * Les fonctions que Calcul connaît (`max`, `abs`…) n'en sont pas.
  */
 export function gridFunctionCalledIn(input: string): string | null {
+	const name = gridFunctionNameIn(input);
+	return name === null ? null : gridFunctionInCalcul(name);
+}
+
+/**
+ * La première fonction de la grille APPELÉE dans une saisie, que Calcul ne
+ * connaît pas, ou `null` : ce que lit `gridFunctionCalledIn`. La calculatrice
+ * s'en sert pour dire où la calculer (chantier `calculatrice`, B1).
+ */
+export function gridFunctionNameIn(input: string): GridFunction | null {
 	for (const match of input.replace(/"[^"]*"/g, ' ').matchAll(CALL)) {
 		// Deux lettres sans point (`nb(…)`, `si(…)`) : un produit, comme `ab(x+1)` —
 		// la règle de `readFunctionCall` (revue : NB et SI les capturaient)
 		if (match[1].length <= 2 && !match[1].includes('.')) continue;
 		const name = gridFunctionOf(match[1]);
-		if (name !== null && !KNOWN_TO_CALCUL.has(name)) return gridFunctionInCalcul(name);
+		if (name !== null && !KNOWN_TO_CALCUL.has(name)) return name;
 	}
 	return null;
 }

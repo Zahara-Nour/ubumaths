@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
-	import { enhance } from '$app/forms';
+	import { enhance, isConnexionPerdueResult } from '#lib/utils/enhance.ts';
+	import { CONNEXION_PERDUE_MESSAGE } from '#lib/utils/connexion-perdue.ts';
 	import { refreshAll } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -68,6 +69,8 @@
 				return { variant: 'outline', label: 'En attente' };
 			case 'expired':
 				return { variant: 'destructive', label: 'Expiré' };
+			case 'not_required':
+				return { variant: 'outline', label: 'Dispensé' };
 			default:
 				return { variant: 'outline', label: status };
 		}
@@ -221,7 +224,7 @@
 	{:else}
 		<!-- Classes Tabs -->
 		<Tabs.Root value={data.classes[0]?.id}>
-			<Tabs.List class="mb-4">
+			<Tabs.List class="mb-4 flex-wrap justify-start">
 				{#each data.classes as classItem (classItem.id)}
 					<Tabs.Trigger value={classItem.id}>
 						{classItem.name}
@@ -283,6 +286,8 @@
 																		await refreshAll();
 																	} else if (result.type === 'failure') {
 																		toaster.error(String(result.data?.error || 'Erreur'));
+																	} else if (isConnexionPerdueResult(result)) {
+																		toaster.error(CONNEXION_PERDUE_MESSAGE);
 																	} else if (result.type === 'error') {
 																		toaster.error("Erreur lors de l'annulation de la déclaration");
 																	}
@@ -324,7 +329,7 @@
 										</div>
 
 										<!-- Parent Email & Actions -->
-										<div class="flex flex-1 items-center justify-end gap-2">
+										<div class="flex flex-1 flex-wrap items-center justify-end gap-2">
 											{#if editingEmails[student.id] !== undefined}
 												<!-- Edit Mode -->
 												<form
@@ -382,8 +387,8 @@
 													</Button>
 												</div>
 
-												<!-- Send Email Button -->
-												{#if student.consent_status !== 'granted'}
+												<!-- « Envoyer » : seulement s'il y a un accord à demander -->
+												{#if student.consent_status !== 'granted' && student.consent_status !== 'not_required'}
 													<Button
 														size="sm"
 														variant={student.parent_email ? 'default' : 'outline'}

@@ -38,7 +38,7 @@ const BATCH = {
 	device_type: 'mobile',
 	samples: [
 		{ route: '/(public)', metric: 'LCP', value: 1200 },
-		{ route: '/(public)/automaths', metric: 'CLS', value: 0.02 }
+		{ route: '/(public)/automaths/catalogue', metric: 'CLS', value: 0.02 }
 	]
 };
 
@@ -71,7 +71,7 @@ describe('POST /api/web-vitals', () => {
 		expect(fromMock).toHaveBeenCalledWith('web_vital_samples');
 		expect(insertMock).toHaveBeenCalledWith([
 			{ route: '/(public)', metric: 'LCP', value: 1200, device_type: 'mobile' },
-			{ route: '/(public)/automaths', metric: 'CLS', value: 0.02, device_type: 'mobile' }
+			{ route: '/(public)/automaths/catalogue', metric: 'CLS', value: 0.02, device_type: 'mobile' }
 		]);
 	});
 

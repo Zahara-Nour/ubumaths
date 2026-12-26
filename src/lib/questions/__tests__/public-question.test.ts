@@ -193,3 +193,37 @@ describe('niveau de la carte (clavier « n! » des cartes de Terminale)', () => 
 		expect(toDisplayInstance(pub).grades).toEqual([]);
 	});
 });
+
+describe('calculatrice réglée par le prof (K3 du chantier calculatrice)', () => {
+	function withCalculator(calculator: unknown): QuestionInstance {
+		const instance = generate(TEMPLATES[2], 3);
+		return { ...instance, options: { ...instance.options, calculator } } as QuestionInstance;
+	}
+
+	it('préréglage et applications partent, rien d’autre ; toDisplayInstance les rend', () => {
+		const pub = toPublicQuestion(withCalculator({ preset: 'college', apps: ['calculs'] }), {
+			position: 0,
+			delaySeconds: 20
+		});
+		expect(pub.calculator).toEqual({ preset: 'college', apps: ['calculs'] });
+		const keys = allKeys(JSON.parse(JSON.stringify(pub)));
+		for (const forbidden of FORBIDDEN_KEYS) expect(keys.has(forbidden), forbidden).toBe(false);
+		expect(toDisplayInstance(pub).options?.calculator).toEqual({
+			preset: 'college',
+			apps: ['calculs']
+		});
+	});
+
+	it('relu par la liste fixe : une valeur forgée en base ne part pas telle quelle', () => {
+		const pub = toPublicQuestion(
+			withCalculator({ preset: 'college', apps: ['calculs', '<img onerror=x>'], extra: 1 }),
+			{ position: 0, delaySeconds: 20 }
+		);
+		expect(pub.calculator).toEqual({ preset: 'college', apps: ['calculs'] });
+		const broken = toPublicQuestion(withCalculator({ preset: 'prepa', apps: ['calculs'] }), {
+			position: 0,
+			delaySeconds: 20
+		});
+		expect('calculator' in broken).toBe(false);
+	});
+});

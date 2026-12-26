@@ -3,7 +3,7 @@
 - **Statut** : acceptée (remplace [0018](0018-chapitres-liste-tenue-par-le-prof.md) ; deux clauses
   amendées par [0020](0020-arbre-central-programmes-pointeurs.md) : les nœuds ne portent plus de
   niveaux scolaires, et le lien arbre ↔ programme devient structurel — les points du programme
-  pointent les nœuds)
+  pointent les nœuds ; case « principale », liste des catégories et source amendées par [0058](0058-classement-des-exercices.md))
 - **Date** : 2026-10-06 · **Décidée par** : David
 
 ## Contexte

@@ -1,0 +1,49 @@
+{
+	"id": "e1216b74-02eb-4d65-8b93-d5430bcaa545",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-022"
+	},
+	"title": "Carte : la parabole d'une fonction du second degré (1re G)",
+	"description": "Carte de cours : parabole, orientation selon le signe de a, axe de symétrie et sommet pour ax², ax² + c, a(x − x1)(x − x2), sans formule du sommet",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "À quoi ressemble la courbe d'une fonction du second degré ? Quel est le rôle du signe de $a$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La courbe d'une fonction du second degré $x\\mapsto ax^2+bx+c$ (avec $a\\neq0$) est une **parabole**.",
+					"Si $\\textcolor{{{color:primary.0}}}{a>0}$, elle est tournée **vers le haut** : la fonction a un minimum. Si $\\textcolor{{{color:primary.0}}}{a<0}$, elle est tournée **vers le bas** : la fonction a un maximum.",
+					"Elle a un **axe de symétrie** vertical, qui passe par son **sommet**.",
+					"$f(x)=ax^2$ : sommet $O(0\\,;0)$, axe $x=0$. $f(x)=ax^2+c$ : sommet $(0\\,;c)$, axe $x=0$.",
+					"$f(x)=a(x-x_1)(x-x_2)$ : la parabole coupe l'axe des abscisses en $x_1$ et $x_2$ ; l'axe de symétrie passe au milieu, $x=\\dfrac{x_1+x_2}{2}$."
+				]
+			},
+			"hint": "Une parabole, tournée vers le haut ou vers le bas."
+		},
+		{
+			"statement": "Où se trouvent l'axe de symétrie et le sommet de la courbe de $ax^2$, de $ax^2+c$ et de $a(x-x_1)(x-x_2)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La courbe d'une fonction du second degré $x\\mapsto ax^2+bx+c$ (avec $a\\neq0$) est une **parabole**.",
+					"Si $\\textcolor{{{color:primary.0}}}{a>0}$, elle est tournée **vers le haut** : la fonction a un minimum. Si $\\textcolor{{{color:primary.0}}}{a<0}$, elle est tournée **vers le bas** : la fonction a un maximum.",
+					"Elle a un **axe de symétrie** vertical, qui passe par son **sommet**.",
+					"$f(x)=ax^2$ : sommet $O(0\\,;0)$, axe $x=0$. $f(x)=ax^2+c$ : sommet $(0\\,;c)$, axe $x=0$.",
+					"$f(x)=a(x-x_1)(x-x_2)$ : la parabole coupe l'axe des abscisses en $x_1$ et $x_2$ ; l'axe de symétrie passe au milieu, $x=\\dfrac{x_1+x_2}{2}$."
+				]
+			},
+			"hint": "L'axe de symétrie passe par le sommet."
+		}
+	],
+	"testSpecs": []
+}

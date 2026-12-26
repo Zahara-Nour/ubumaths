@@ -18,7 +18,9 @@
 // ============================================================================
 
 import type { Variable, ResolvedVariable, DocumentNode } from '#lib/ubumark/index.ts';
+import type { ExerciseThemeRef } from '#lib/exercises/themes.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
+import type { ExerciseLevel } from '#lib/exercises/level.ts';
 import type { ContentLocale, TranslatedLocale } from '#lib/types/locale.ts';
 import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 
@@ -26,45 +28,18 @@ import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/ty
 // EXERCISE CATEGORY
 // ============================================================================
 
-/**
- * Exercise category - replaces the old difficulty (1-3) system
- *
- * Categories represent different types of mathematical exercises:
- * - automatisme: Quick computational exercises for automatization
- * - application: Direct application of a concept
- * - adaptation: Applying concepts in slightly different contexts
- * - recherche: Open-ended research problems
- * - tache_complexe: Complex multi-step tasks
- * - situation_probleme: Real-world problem-solving situations
- * - challenge: Extra challenging problems
- * - mission: Gamified mission-style exercises
- * - synthese: Review/synthesis exercises
- */
-export type ExerciseCategory =
-	| 'automatisme'
-	| 'application'
-	| 'adaptation'
-	| 'recherche'
-	| 'tache_complexe'
-	| 'situation_probleme'
-	| 'challenge'
-	| 'mission'
-	| 'synthese';
-
-/**
- * Exercise categories with French labels for UI display
- */
-export const EXERCISE_CATEGORIES: { value: ExerciseCategory; label: string }[] = [
-	{ value: 'automatisme', label: 'Automatisme' },
-	{ value: 'application', label: 'Application' },
-	{ value: 'adaptation', label: 'Adaptation' },
-	{ value: 'recherche', label: 'Recherche' },
-	{ value: 'tache_complexe', label: 'Tâche complexe' },
-	{ value: 'situation_probleme', label: 'Situation-problème' },
-	{ value: 'challenge', label: 'Challenge' },
-	{ value: 'mission', label: 'Mission' },
-	{ value: 'synthese', label: 'Synthèse' }
-];
+export type { ExerciseCategory, ExerciseFormat } from './categories.ts';
+export {
+	EXERCISE_CATEGORY_VALUES,
+	EXERCISE_CATEGORIES,
+	FORMER_TECHNIQUE_CATEGORY,
+	fromFormerCategory,
+	exerciseCategoryLabel,
+	EXERCISE_FORMAT_VALUES,
+	EXERCISE_FORMATS,
+	exerciseFormatLabel
+} from './categories.ts';
+import type { ExerciseCategory, ExerciseFormat } from './categories.ts';
 
 // Re-export AST types from ubumark for backwards compatibility
 export type {
@@ -170,7 +145,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'on_demand',
- *   variables: [{ name: 'a', expression: '{{1..10}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] }
  * };
  * // Each refresh generates new values
  * ```
@@ -179,7 +154,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_student',
- *   variables: [{ name: 'a', expression: '{{1..100}}' }]
+ *   shared: { variables: [{ name: 'a', expression: '{{1..100}}' }] }
  * };
  * // Each student gets consistent values (seeded by student_id)
  * ```
@@ -188,7 +163,7 @@ export interface ExerciseResource {
  * ```typescript
  * const exercise: Exercise = {
  *   distribution_mode: 'per_group',
- *   variables: [{ name: 'x', expression: '{{1..20}}' }]
+ *   shared: { variables: [{ name: 'x', expression: '{{1..20}}' }] }
  * };
  * // All students in assignment see same values
  * ```
@@ -304,7 +279,7 @@ export interface InstanceGenerationResult {
  *   statement_md: 'Calculate $2 + 3$',
  *   solution_md: 'The answer is $5$',
  *   distribution_mode: 'on_demand',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition'],
  *   created_by: 'teacher-id',
  *   // ... other fields
@@ -315,15 +290,17 @@ export interface InstanceGenerationResult {
  * ```typescript
  * const exercise: Exercise = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' },
- *     { name: 'sum', expression: '{{eval:a+b}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' },
+ *       { name: 'sum', expression: '{{eval:a+b}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition'],
  *   created_by: 'teacher-id',
  *   // ... other fields
@@ -338,7 +315,7 @@ export interface Exercise {
 	/** Unique identifier (UUID) */
 	id: string;
 
-	/** URL-friendly slug (topic-nanoid format, e.g., "algebre-k8m2n4p7") */
+	/** URL-friendly slug (titre-nanoid, « connexions-stables-k8m2n4p7 ») */
 	slug?: string;
 
 	// Metadata
@@ -348,24 +325,22 @@ export interface Exercise {
 	/** Titre traduit (`exercises.translations`) ; le français reste dans `title` */
 	translations?: ExerciseTitleTranslations | null;
 
-	/** Source reference (e.g., book name, author) */
+	/** Source reference (e.g., book name, author) ; écrite par la base quand l'exercice a un sujet d'examen */
 	source?: string;
+
+	/** Sujet d'examen (ADR 0058) et numéro de l'exercice dans ce sujet ; absents ensemble */
+	exam_paper_id?: string | null;
+	exam_exercise_number?: number | null;
 
 	/** Exercise category */
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 
 	/** Tags for categorization (e.g., ['algèbre', 'équations', '3ème']) */
 	tags: string[];
 
 	// Parameterization
-	/**
-	 * Variable definitions for parameterized exercises
-	 *
-	 * If undefined or empty, exercise is static (not parameterized)
-	 * Variables are resolved in declaration order
-	 */
-	variables?: Variable[];
-
 	/**
 	 * How exercise instances are distributed to students
 	 *
@@ -394,11 +369,23 @@ export interface Exercise {
 	search_indexed?: boolean;
 
 	// Additional metadata
-	/** Applicable grade levels (e.g., ['3', '2', '1_SPE']) - uses GradeCode from unified system */
-	grades?: GradeCode[];
+	/**
+	 * « Possible aussi en… » (ADR 0058) : niveaux ajoutés à la main au niveau calculé.
+	 * @default []
+	 */
+	extra_grades?: GradeCode[];
 
-	/** Topic category (e.g., 'Algèbre', 'Géométrie') */
-	topic?: string;
+	/** Hors programme (ADR 0058) : ni niveau calculé, ni point du programme. */
+	off_programme?: boolean;
+
+	/**
+	 * Niveau calculé (vue `exercise_levels`), joint par les lectures serveur ;
+	 * absent ou `null` : non lu. Les badges passent par `displayedGrades`.
+	 */
+	level?: ExerciseLevel | null;
+
+	/** Thèmes choisis (ADR 0058), joints par les lectures serveur ; absent : non lus. */
+	themes?: ExerciseThemeRef[];
 
 	/** Supplementary resources (videos, PDFs, links, etc.) */
 	resources?: ExerciseResource[];
@@ -767,14 +754,16 @@ export type ParameterizedExercise = Exercise;
  * // Template (what teacher creates)
  * const template: Exercise = {
  *   id: 'ex-123',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'per_student',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   // ... other fields
  * };
  *
@@ -782,7 +771,7 @@ export type ParameterizedExercise = Exercise;
  * const instance: ExerciseInstance = {
  *   exerciseId: 'ex-123',
  *   title: undefined,
- *   category: 'automatisme',
+ *   category: 'technique',
  *   seed: 54321, // Generated from student_id
  *   resolvedVariables: [
  *     { name: 'a', value: '7' },
@@ -803,7 +792,7 @@ export type ParameterizedExercise = Exercise;
  *   statement_md: 'Calculate $2 + 3$',
  *   solution_md: 'The answer is $5$',
  *   distribution_mode: 'on_demand',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   // ... other fields
  * };
  *
@@ -811,7 +800,7 @@ export type ParameterizedExercise = Exercise;
  * const instance: ExerciseInstance = {
  *   exerciseId: 'ex-456',
  *   title: undefined,
- *   category: 'automatisme',
+ *   category: 'technique',
  *   seed: 0, // No randomization needed
  *   resolvedVariables: [], // No variables
  *   statement_md: 'Calculate $2 + 3$', // Unchanged
@@ -841,12 +830,6 @@ export interface ExerciseInstance {
 
 	/** Source reference (copied from template) */
 	source?: string;
-
-	/** Grade levels (copied from template) */
-	grades?: GradeCode[];
-
-	/** Topic (copied from template) */
-	topic?: string;
 
 	// Instance-specific data
 	/**
@@ -950,12 +933,14 @@ export interface ExerciseInstance {
  * ```typescript
  * const newExercise: ExerciseCreate = {
  *   title: 'Addition Practice',
- *   category: 'automatisme',
+ *   category: 'technique',
  *   tags: ['addition', 'arithmetic'],
- *   variables: [
- *     { name: 'a', expression: '{{1..20}}' },
- *     { name: 'b', expression: '{{1..20}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..20}}' },
+ *       { name: 'b', expression: '{{1..20}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'on_demand',
@@ -999,9 +984,11 @@ export type ExerciseCreate = Omit<Exercise, 'id' | 'created_at' | 'updated_at'>;
  * ```typescript
  * const update: ExerciseUpdate = {
  *   id: 'ex-456',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate {{a}} + 5',
  *   distribution_mode: 'per_student'
  * };
@@ -1124,7 +1111,7 @@ export interface TypstTranspilerOptions {
 	author?: string;
 
 	/**
-	 * Fonctions déclarées par l'exercice (`exercises.generic_functions`), même
+	 * Fonctions déclarées par l'exercice (`generic_functions` de sa version, `exercise_versions`), même
 	 * sens qu'à l'écran (`expressionToLatex`) :
 	 * - `undefined` : défauts du parseur (f, g, h, u, v, w, F, G, H) ;
 	 * - `null` : aucune lettre n'est une fonction ;
@@ -1203,10 +1190,6 @@ export interface ExerciseExportV1 {
 	// Content
 	statement_md: string;
 	solution_md: string;
-
-	// Additional metadata
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1221,6 +1204,8 @@ export interface ExerciseExportV2 {
 	title?: string;
 	source?: string;
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 	tags: string[];
 
 	// Content - preserved for legacy compatibility and as fallbacks
@@ -1228,8 +1213,10 @@ export interface ExerciseExportV2 {
 	solution_md: string;
 
 	// Additional metadata
-	grades?: GradeCode[];
-	topic?: string;
+	/** « Possible aussi en… » (ADR 0058) ; absent des exports antérieurs. */
+	extra_grades?: GradeCode[];
+	/** Hors programme ; absent des exports antérieurs. La note du prof n'est jamais exportée. */
+	off_programme?: boolean;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1261,8 +1248,6 @@ export interface ExerciseFrontmatterV1 {
 	source?: string;
 	category: ExerciseCategory;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 }
 
 /**
@@ -1276,9 +1261,9 @@ export interface ExerciseFrontmatterV2 {
 	title?: string;
 	source?: string;
 	category: ExerciseCategory;
+	/** Forme de l'énoncé (ADR 0058) ; absent = `classic`. */
+	format?: ExerciseFormat;
 	tags: string[];
-	grades?: GradeCode[];
-	topic?: string;
 
 	// Variations system
 	variations?: ExerciseVariation[];
@@ -1332,8 +1317,6 @@ export interface ExportOptions {
 export interface ImportOptions {
 	/** How to handle duplicates (based on title + statement hash) */
 	onDuplicate: 'skip' | 'replace' | 'create-copy';
-	/** Validate exercises before import */
-	validate?: boolean;
 }
 
 // ============================================================================
@@ -1739,8 +1722,8 @@ export interface CreateExerciseAssignment {
 	/** Exercise to assign */
 	exercise_id: string;
 
-	/** Who to assign to */
-	assigned_to_type: AssignmentTargetType;
+	/** Who to assign to (« public » ne se crée plus : élève ou classe seulement) */
+	assigned_to_type: Exclude<AssignmentTargetType, 'public'>;
 
 	/** Student ID (required if assigned_to_type='student') */
 	student_id?: string;
@@ -1797,7 +1780,6 @@ export interface ValidatedAssignmentData extends CreateExerciseAssignment {
  *   exercise_is_public: false,
  *   category: 'application',
  *   tags: ['géométrie', 'pythagore'],
- *   grades: ['3'],
  *
  *   // Creator details
  *   assigned_by_name: 'Marie Dupont',
@@ -1821,9 +1803,6 @@ export interface AssignedExerciseWithDetails extends ExerciseAssignment {
 	/** Exercise category */
 	category: ExerciseCategory;
 
-	/** Applicable grade levels */
-	grades: GradeCode[] | null;
-
 	// From profiles (teacher)
 	/** Full name of teacher who assigned */
 	assigned_by_name: string;
@@ -1836,77 +1815,6 @@ export interface AssignedExerciseWithDetails extends ExerciseAssignment {
 	 * - "Public" if assigned_to_type='public'
 	 */
 	assigned_to_name: string;
-}
-
-/**
- * Exercise with completion status for student view
- *
- * Combines Exercise with optional assignment and completion data.
- * Used when displaying exercises to students to show which are assigned
- * and track their progress.
- *
- * @example Assigned exercise with completion
- * ```typescript
- * const exercise: ExerciseWithCompletion = {
- *   // ... all Exercise fields ...
- *   id: 'ex-123',
- *   title: 'Addition Practice',
- *   // ... other exercise fields ...
- *
- *   assignment: {
- *     id: 'assign-456',
- *     exercise_id: 'ex-123',
- *     assigned_by: 'teacher-789',
- *     assigned_to_type: 'student',
- *     student_id: 'student-abc',
- *     class_id: null,
- *     assigned_at: '2024-01-15T10:00:00Z',
- *     optional_deadline: '2024-01-20T23:59:59Z',
- *     notes: 'Complete this week',
- *     is_active: true
- *   },
- *
- *   completion: {
- *     id: 'complete-789',
- *     exercise_id: 'ex-123',
- *     assignment_id: 'assign-456',
- *     student_id: 'student-abc',
- *     completed_at: '2024-01-16T14:30:00Z',
- *     last_viewed_at: '2024-01-16T14:30:00Z',
- *     view_count: 2,
- *     created_at: '2024-01-15T10:30:00Z'
- *   },
- *
- *   is_accessible: true // Has assignment
- * };
- * ```
- *
- * @example Public exercise without assignment
- * ```typescript
- * const exercise: ExerciseWithCompletion = {
- *   // ... all Exercise fields ...
- *   id: 'ex-456',
- *   is_public: true,
- *   // ... other fields ...
- *
- *   assignment: undefined, // Not assigned, just public
- *   completion: undefined, // Not yet viewed
- *   is_accessible: true // Is public
- * };
- * ```
- */
-export interface ExerciseWithCompletion extends Exercise {
-	/** Assignment data if exercise was assigned to this student */
-	assignment?: ExerciseAssignment;
-
-	/** Completion tracking data if student has viewed/completed */
-	completion?: ExerciseCompletion;
-
-	/**
-	 * Whether student can access this exercise
-	 * True if: has assignment OR exercise.is_public=true
-	 */
-	is_accessible: boolean;
 }
 
 /**
@@ -1953,12 +1861,11 @@ export type AssignmentTarget =
  * };
  * ```
  *
- * @example Assign to classes and make public
+ * @example Assign to classes
  * ```typescript
  * const bulk: BulkAssignmentData = {
  *   exercise_id: 'ex-456',
- *   classes: ['class-3eme-a', 'class-3eme-b'],
- *   make_public: true
+ *   classes: ['class-3eme-a', 'class-3eme-b']
  * };
  * ```
  */
@@ -1971,9 +1878,6 @@ export interface BulkAssignmentData {
 
 	/** Class IDs to assign to (creates one assignment per class) */
 	classes?: string[];
-
-	/** Whether to create a public assignment (accessible to all students) */
-	make_public?: boolean;
 
 	/** Optional deadline for all assignments */
 	optional_deadline?: string | null;
@@ -2072,37 +1976,6 @@ export interface PaginatedResponse<T> {
 // ============================================================================
 
 /**
- * Filter options for student exercise list
- *
- * Used when students browse available exercises.
- * Helps filter by completion status, assignment status, and accessibility.
- *
- * @example Show only assigned uncompleted exercises
- * ```typescript
- * const filters: StudentExerciseFilters = {
- *   show_completed: false,
- *   show_assigned_only: true
- * };
- * ```
- */
-export interface StudentExerciseFilters {
-	/** Include completed exercises in results */
-	show_completed?: boolean;
-
-	/** Show only assigned exercises (exclude public exercises) */
-	show_assigned_only?: boolean;
-
-	/** Show public exercises (not assigned to student) */
-	show_public?: boolean;
-
-	/** Show only exercises with deadlines */
-	has_deadline?: boolean;
-
-	/** Search in title and statement */
-	search?: string;
-}
-
-/**
  * Filter options for teacher assignment management
  *
  * Used when teachers view and manage their assignments.
@@ -2192,7 +2065,7 @@ export interface AssignmentStats {
  * Ensures that assignment data has the correct target fields:
  * - student assignments must have student_id
  * - class assignments must have class_id
- * - public assignments must not have student_id or class_id
+ * - any other target (« public » compris) is refused
  *
  * @param data - Assignment data to validate
  * @returns Validation result with error message if invalid
@@ -2226,8 +2099,10 @@ export function validateAssignmentData(data: CreateExerciseAssignment): {
 	if (data.assigned_to_type === 'class' && !data.class_id) {
 		return { valid: false, error: 'class_id required for class assignment' };
 	}
-	if (data.assigned_to_type === 'public' && (data.student_id || data.class_id)) {
-		return { valid: false, error: 'public assignment cannot have student_id or class_id' };
+	// Garde à l'exécution : le type interdit déjà « public », une valeur venue d'ailleurs aussi.
+	const target: string = data.assigned_to_type;
+	if (target !== 'student' && target !== 'class') {
+		return { valid: false, error: 'assignment target must be a student or a class' };
 	}
 	return { valid: true };
 }
@@ -2437,7 +2312,7 @@ export function mergeExerciseVariables(
  * @example Using shared solution
  * ```typescript
  * const shared = {
- *   variables: [{ name: 'a', expression: '{{1..10}}' }],
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
  *   solution_md: 'The answer is {{a}}'
  * };
  * const variation = {

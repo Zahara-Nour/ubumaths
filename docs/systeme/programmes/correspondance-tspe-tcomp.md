@@ -1,7 +1,15 @@
+## En clair
+
+Le tableau qui compare, point par point, la **Terminale mathématiques complémentaires** et la
+**Terminale spécialité**, pour décider quelles cartes de révision servent aux deux (« identique »,
+« socle commun », « à adapter », « propre à un programme », « pas une carte »). David a relu le
+document et retenu ses 8 recommandations le 2026-10-04. Il décrit les points tels qu'ils étaient
+ce jour-là.
+
 # Correspondance Terminale maths complémentaires ↔ Terminale spécialité — cartes partageables
 
 - **Date** : 2026-10-04
-- **Source** : référentiels en production — `T_COMP` (139 points, `TCOMP-001` → `TCOMP-139`) et `T_SPE` (262 points, `TSPE-001` → `TSPE-262`) ; référentiel de 1re spé (`docs/systeme/programmes/1re-spe-programme.md`) pour les acquis antérieurs.
+- **Source** : référentiels en production — `T_COMP` (139 points, `TCOMP-001` → `TCOMP-139`) et `T_SPE` (262 points, `TSPE-001` → `TSPE-262`) ; référentiel de 1re spé (`docs/archive/programmes-de-suivi/1re-spe-programme.md`, archivé le 2026-12-20) pour les acquis antérieurs.
 - **Statut** : **relu par David le 2026-10-04** — les 8 recommandations sont retenues (voir la fin du document).
 - **But** : décider quelles cartes de révision espacée porteront `grades: ["T_SPE","T_COMP"]`, rattachées au point TCOMP et au(x) point(s) TSPE de la colonne « TSPE ».
 

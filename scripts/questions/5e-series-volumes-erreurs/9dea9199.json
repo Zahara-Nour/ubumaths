@@ -1,0 +1,415 @@
+{
+	"id": "9dea9199-078b-4458-8ef5-2f160174d5e1",
+	"title": "Volume d'un prisme droit",
+	"description": "Calculer le volume d'un prisme droit : aire de la base × hauteur (base 12 cm², hauteur 5 cm : 60 cm³), la base pouvant être un triangle rectangle à calculer",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:B*h}}",
+					"expectedErrors": [
+						{
+							"label": "Somme",
+							"answer": "{{eval:B+h;d}}",
+							"message": "Tu as additionné : le volume est l'aire de la base **multipliée** par la hauteur."
+						},
+						{
+							"label": "Aire de la base recopiée",
+							"answer": "{{eval:B;d}}",
+							"message": "C'est l'aire de la base : multiplie-la par la hauteur."
+						},
+						{
+							"label": "Moitié en trop",
+							"answer": "{{if:(h-2)*(B*h-2*B-2*h)!=0|{{eval:B*h/2;d}}|{{eval:B;d}}}}",
+							"message": "Tu as divisé par 2 : l'aire de la base est déjà donnée, il suffit de la multiplier par la hauteur."
+						}
+					]
+				}
+			],
+			"statement": "Un **prisme droit** a une base d'aire ${{B}}~\\unit{cm^2}$ et une hauteur de ${{h}}~\\unit{cm}$.\n\nQuel est son volume ?\n\n$?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "B",
+					"expression": "5..60"
+				},
+				{
+					"name": "h",
+					"expression": "2..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un prisme droit.** $\\text{Volume} = \\text{aire de la base} \\times \\text{hauteur}$.",
+					"${{B}}~\\unit{cm^2} \\times {{h}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:B*h}}~\\unit{cm^3}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/2*h}}",
+					"expectedErrors": [
+						{
+							"label": "Moitié oubliée",
+							"answer": "{{eval:a*b*h;d}}",
+							"message": "Tu as oublié la moitié : l'aire d'un triangle rectangle est la moitié du produit des côtés de l'angle droit."
+						},
+						{
+							"label": "Aire de la base seule",
+							"answer": "{{eval:a*b/2;d}}",
+							"message": "C'est l'aire de la base : multiplie-la par la hauteur du prisme."
+						},
+						{
+							"label": "Somme au lieu du produit",
+							"answer": "{{if:a*b!=(a+b)*h|{{eval:(a+b)/2*h;d}}|{{eval:a*b*h;d}}}}",
+							"message": "Tu as additionné les deux côtés de l'angle droit : pour une aire, on les multiplie."
+						}
+					]
+				}
+			],
+			"statement": "Un **prisme droit** a pour base un **triangle rectangle** dont les côtés de l'angle droit mesurent ${{a}}~\\unit{cm}$ et ${{b}}~\\unit{cm}$. Sa hauteur est ${{h}}~\\unit{cm}$.\n\nQuel est son volume ?\n\n$?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				},
+				{
+					"name": "h",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["mod(a*b,2)==0", "a!=b"],
+			"correction": {
+				"steps": [
+					"**Volume d'un prisme droit.** $\\text{Volume} = \\text{aire de la base} \\times \\text{hauteur}$.",
+					"Aire de la base : $\\dfrac{{{a}}~\\unit{cm} \\times {{b}}~\\unit{cm}}{2} = {{eval:a*b/2}}~\\unit{cm^2}$.",
+					"Volume : ${{eval:a*b/2}}~\\unit{cm^2} \\times {{h}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:a*b/2*h}}~\\unit{cm^3}}$."
+				]
+			}
+		},
+		{
+			"hint": "L'aire est en $\\unit{cm^2}$ et la hauteur en $\\unit{dm}$ : écris d'abord la hauteur en $\\unit{cm}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:B*H}}",
+					"expectedErrors": [
+						{
+							"label": "dm non convertis",
+							"answer": "{{eval:B*h}}",
+							"message": "Tu as oublié de convertir : la hauteur est en décimètres, l'aire de la base en centimètres carrés. Mets la hauteur en centimètres avant de calculer."
+						},
+						{
+							"label": "Divisé par 3",
+							"answer": "{{eval:B*H/3}}",
+							"message": "Tu as divisé par 3 : c'est la formule d'une pyramide. Pour un prisme, le volume est l'aire de la base multipliée par la hauteur."
+						},
+						{
+							"label": "Conversion par 100",
+							"answer": "{{eval:100*B*h}}",
+							"message": "$1~\\unit{dm} = 10~\\unit{cm}$, pas $100~\\unit{cm}$."
+						}
+					]
+				}
+			],
+			"statement": "Un **prisme droit** a pour base un pentagone d'aire ${{B}}~\\unit{cm^2}$. Sa hauteur est ${{h}}~\\unit{dm}$.\n\n```solide\nforme: prisme pentagone 3 6\n```\n\nQuel est son volume, en $\\unit{cm^3}$ ?\n\n$?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..30"
+				},
+				{
+					"name": "B",
+					"expression": "eval:3*m"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				},
+				{
+					"name": "H",
+					"expression": "eval:10*h"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Volume d'un prisme droit.** $\\text{Volume} = \\text{aire de la base} \\times \\text{hauteur}$. Le volume est demandé en $\\unit{cm^3}$ : la hauteur doit être en $\\unit{cm}$.",
+					"Hauteur : ${{h}}~\\unit{dm} = {{H}}~\\unit{cm}$.",
+					"Volume : ${{B}}~\\unit{cm^2} \\times {{H}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:B*H}}~\\unit{cm^3}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"B": "12",
+				"h": "5"
+			},
+			"description": "Base 12, hauteur 5 : 60",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"B": "12",
+				"h": "5"
+			},
+			"description": "Erreur : 17 (12 + 5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"h": "10"
+			},
+			"description": "Triangle 3 et 4, hauteur 10 : 60",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"h": "10"
+			},
+			"description": "Erreur : 120 (oubli de la moitié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"h": "10"
+			},
+			"description": "Erreur : 6 (aire de la base)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"B": "30",
+				"H": "20",
+				"h": "2",
+				"m": "10"
+			},
+			"description": "Base 30 cm², hauteur 2 dm : 600",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de convertir : la hauteur est en décimètres, l'aire de la base en centimètres carrés. Mets la hauteur en centimètres avant de calculer."
+			},
+			"variables": {
+				"B": "30",
+				"H": "20",
+				"h": "2",
+				"m": "10"
+			},
+			"description": "Base 30, hauteur 2 dm : 60 (dm non convertis)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : c'est la formule d'une pyramide. Pour un prisme, le volume est l'aire de la base multipliée par la hauteur."
+			},
+			"variables": {
+				"B": "30",
+				"H": "20",
+				"h": "2",
+				"m": "10"
+			},
+			"description": "Base 30, hauteur 2 dm : 200 (divisé par 3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\unit{dm} = 10~\\unit{cm}$, pas $100~\\unit{cm}$."
+			},
+			"variables": {
+				"B": "30",
+				"H": "20",
+				"h": "2",
+				"m": "10"
+			},
+			"description": "Base 30, hauteur 2 dm : 6000 (conversion par 100)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1800"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"B": "45",
+				"H": "40",
+				"h": "4",
+				"m": "15"
+			},
+			"description": "Base 45 cm², hauteur 4 dm : 1800",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de convertir : la hauteur est en décimètres, l'aire de la base en centimètres carrés. Mets la hauteur en centimètres avant de calculer."
+			},
+			"variables": {
+				"B": "45",
+				"H": "40",
+				"h": "4",
+				"m": "15"
+			},
+			"description": "Base 45, hauteur 4 dm : 180 (dm non convertis)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 3 : c'est la formule d'une pyramide. Pour un prisme, le volume est l'aire de la base multipliée par la hauteur."
+			},
+			"variables": {
+				"B": "45",
+				"H": "40",
+				"h": "4",
+				"m": "15"
+			},
+			"description": "Base 45, hauteur 4 dm : 600 (divisé par 3)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["18000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1~\\unit{dm} = 10~\\unit{cm}$, pas $100~\\unit{cm}$."
+			},
+			"variables": {
+				"B": "45",
+				"H": "40",
+				"h": "4",
+				"m": "15"
+			},
+			"description": "Base 45, hauteur 4 dm : 18000 (conversion par 100)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le volume est l'aire de la base **multipliée** par la hauteur."
+			},
+			"variables": {
+				"B": "33",
+				"h": "3"
+			},
+			"description": "Erreur prévue : Somme",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la base : multiplie-la par la hauteur."
+			},
+			"variables": {
+				"B": "33",
+				"h": "3"
+			},
+			"description": "Erreur prévue : Aire de la base recopiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["49,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 2 : l'aire de la base est déjà donnée, il suffit de la multiplier par la hauteur."
+			},
+			"variables": {
+				"B": "33",
+				"h": "3"
+			},
+			"description": "Erreur prévue : Moitié en trop",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["112"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la moitié : l'aire d'un triangle rectangle est la moitié du produit des côtés de l'angle droit."
+			},
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"h": "2"
+			},
+			"description": "Erreur prévue : Moitié oubliée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire de la base : multiplie-la par la hauteur du prisme."
+			},
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"h": "2"
+			},
+			"description": "Erreur prévue : Aire de la base seule",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux côtés de l'angle droit : pour une aire, on les multiplie."
+			},
+			"variables": {
+				"a": "7",
+				"b": "8",
+				"h": "2"
+			},
+			"description": "Erreur prévue : Somme au lieu du produit",
+			"variationIndex": 1
+		}
+	]
+}

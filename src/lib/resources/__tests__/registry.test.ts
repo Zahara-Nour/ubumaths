@@ -103,10 +103,20 @@ function routeExists(url: string): boolean {
 	return ROUTE_MATCHERS.some((matcher) => matcher.test(url));
 }
 
+/**
+ * Routes qui ne se construisent qu'avec le contexte du lecteur : l'élève n'a de page de contrôle
+ * que par l'id de son ASSIGNATION, que la référence ne porte pas (test dédié plus bas).
+ */
+const NEEDS_READER_CONTEXT = new Set(['assessment/student']);
+
 /** Every (kind, role) pair that declares a route. */
 const DECLARED_ROUTES: Array<{ kind: ResourceKind; role: ViewerRole }> = RESOURCE_KINDS.flatMap(
 	(kind) =>
-		ROLES.filter((role) => RESOURCE_REGISTRY[kind].routes[role] !== null).map((role) => ({
+		ROLES.filter(
+			(role) =>
+				RESOURCE_REGISTRY[kind].routes[role] !== null &&
+				!NEEDS_READER_CONTEXT.has(`${kind}/${role}`)
+		).map((role) => ({
 			kind,
 			role
 		}))
@@ -170,6 +180,89 @@ describe('resolveResource', () => {
 			context: { shareToken: SENTINEL.shareToken }
 		});
 		expect(avecJeton.url).toBe(`/cahier/${SENTINEL.shareToken}/fiche/${SENTINEL.id}`);
+	});
+
+	it('élève : une fiche citée mène où le lecteur le dit (distribution retenue, ou aucune)', () => {
+		// « Mon travail » (ADR 0053, PR 2) : la ligne retient une distribution ;
+		// `null` = pas encore ouverte, la référence reste du texte.
+		const id = SENTINEL.id;
+		const vers = (worksheetLinks: Record<string, string | null>) =>
+			resolveResource('worksheet', id, { role: 'student', context: { worksheetLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: '/dashboard/student/worksheets/wa-1' })).toBe(
+			'/dashboard/student/worksheets/wa-1'
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		// Fiche absente de la table : route générique
+		expect(vers({})).toBe(`/dashboard/student/worksheets/fiche/${id}`);
+	});
+
+	it('élève : un contrôle cité mène où le lecteur le dit, jamais à une route fausse (PR 6)', () => {
+		// L'élève n'a de page que par l'id de l'ASSIGNATION : la référence (id de l'évaluation)
+		// ne peut pas construire l'adresse seule. Sans table, ou donné pas encore : du texte.
+		const id = SENTINEL.id;
+		const vers = (assessmentLinks?: Record<string, string | null>) =>
+			resolveResource('assessment', id, { role: 'student', context: { assessmentLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: '/automaths/test?assignment=ea-1' })).toBe(
+			'/automaths/test?assignment=ea-1'
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBeNull();
+		expect(vers()).toBeNull();
+	});
+
+	it('un exercice cité par un travail à faire : son lien, ou rien tant qu’il n’est pas ouvert (mon-travail PR 8)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (exerciseLinks?: Record<string, string | null>) =>
+			resolveResource('exercise', id, { role: 'student', context: { exerciseLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/dashboard/student/exercises/${id.toLowerCase()}` })).toBe(
+			`/dashboard/student/exercises/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		// Hors d'une carte de travail à faire : la route générique, comme avant
+		expect(vers({})).toBe(`/dashboard/student/exercises/${id}`);
+		expect(vers()).toBe(`/dashboard/student/exercises/${id}`);
+	});
+
+	it('un exercice Python cité par un travail à faire : son lien, ou rien tant qu’il n’est pas ouvert (mon-travail PR 9)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (pythonLinks?: Record<string, string | null>) =>
+			resolveResource('python_exercise', id, { role: 'student', context: { pythonLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/python-exercises/${id.toLowerCase()}` })).toBe(
+			`/python-exercises/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBe(`/python-exercises/${id}`);
+		expect(vers()).toBe(`/python-exercises/${id}`);
+	});
+
+	it('une construction citée par un travail à faire : son lien, ou rien tant qu’elle n’est pas publiée (mon-travail PR 11)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (constructionLinks?: Record<string, string | null>) =>
+			resolveResource('construction', id, { role: 'student', context: { constructionLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/constructions/${id.toLowerCase()}` })).toBe(
+			`/constructions/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBe(`/constructions/${id}`);
+		expect(vers()).toBe(`/constructions/${id}`);
+	});
+
+	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
+		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
+		for (const role of ['student', 'public'] as const) {
+			expect(resolveResource('series', SENTINEL.id, { role }).url).toBe(
+				`/automaths/serie/${SENTINEL.id}`
+			);
+		}
+		// Le prof garde la page d'édition.
+		expect(resolveResource('series', SENTINEL.id, { role: 'teacher' }).url).toBe(
+			`/dashboard/teacher/series/${SENTINEL.id}/edit`
+		);
 	});
 
 	it('returns a null URL when a required context id is missing', () => {

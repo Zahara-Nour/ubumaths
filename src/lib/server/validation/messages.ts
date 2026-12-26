@@ -3,25 +3,122 @@
  */
 
 import { z } from 'zod';
+import type { Json } from '#lib/types/database.ts';
+
+/** Texte d'un message : la limite d'avant, comptée sur le texte du document. */
+export const MESSAGE_MAX_CHARS = 10_000;
+
+/** Poids du document écrit en JSON (mise en forme et formules comprises). */
+const MESSAGE_MAX_JSON_LENGTH = 100_000;
+
+/** Emboîtement des blocs : l'éditeur ne dépasse pas quelques niveaux de listes. */
+const MESSAGE_MAX_DEPTH = 20;
+
+const NODE_TYPE_MAX_LENGTH = 50;
+
+/** Blocs qui, vides, ne montrent rien : à eux seuls ils ne font pas un message. */
+const BLANK_LEAF_TYPES = new Set(['paragraph', 'heading', 'hardBreak', 'text', 'codeBlock']);
+
+interface DocumentMeasure {
+	/** Caractères de texte */
+	chars: number;
+	/** Au moins un texte non blanc, ou un bloc sans texte qui se voit (formule…) */
+	visible: boolean;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Mesure un bloc du document et ses enfants ; `null` s'il n'a pas la forme d'un
+ * bloc de l'éditeur (type absent, enfants qui ne sont pas une liste, trop profond).
+ */
+function measureNode(node: unknown, depth: number): DocumentMeasure | null {
+	if (depth > MESSAGE_MAX_DEPTH || !isRecord(node)) return null;
+	const { type, text, content } = node;
+	if (typeof type !== 'string' || type.length === 0 || type.length > NODE_TYPE_MAX_LENGTH) {
+		return null;
+	}
+	if (text !== undefined && typeof text !== 'string') return null;
+	if (content !== undefined && !Array.isArray(content)) return null;
+
+	const ownText = typeof text === 'string' ? text : '';
+	const measure: DocumentMeasure = {
+		chars: ownText.length,
+		visible: ownText.trim().length > 0 || (content === undefined && !BLANK_LEAF_TYPES.has(type))
+	};
+	for (const child of content ?? []) {
+		const childMeasure = measureNode(child, depth + 1);
+		if (!childMeasure) return null;
+		measure.chars += childMeasure.chars;
+		measure.visible ||= childMeasure.visible;
+	}
+	return measure;
+}
+
+/**
+ * Ce qui empêche `value` d'être le contenu d'un message, ou `null` s'il convient :
+ * un document de l'éditeur riche (`{ type: 'doc', content: [...] }`), borné en
+ * profondeur, en poids et en texte, et qui montre quelque chose.
+ */
+export function messageDocumentProblem(value: unknown): string | null {
+	if (!isRecord(value) || value.type !== 'doc' || !Array.isArray(value.content)) {
+		return 'Message illisible';
+	}
+	const measure = measureNode(value, 0);
+	if (!measure) return 'Message illisible';
+	if (measure.chars > MESSAGE_MAX_CHARS) return 'Message trop long (10 000 caractères au plus)';
+	let weight: number;
+	try {
+		weight = JSON.stringify(value).length;
+	} catch {
+		// Attributs emboîtés au point de faire lever l'écriture en JSON
+		return 'Message illisible';
+	}
+	if (weight > MESSAGE_MAX_JSON_LENGTH) {
+		return 'Message trop lourd : allégez la mise en forme ou retirez une image';
+	}
+	if (!measure.visible) return 'Le message est vide';
+	return null;
+}
 
 /**
  * Schema for sending a message
  */
 export const sendMessageSchema = z.object({
-	recipientIds: z.array(z.string().uuid()).max(100).optional(),
+	// Un destinataire coché deux fois n'en fait qu'un (écart L134 : sinon 500)
+	recipientIds: z
+		.array(z.string().uuid())
+		.max(100)
+		.transform((ids) => [...new Set(ids)])
+		.optional(),
 	subject: z
 		.string()
 		.trim()
 		.min(1, 'Subject is required')
 		.max(200, 'Subject too long (max 200 characters)'),
+	// Le document de l'éditeur riche (jsonb de `send_private_message`), pas une chaîne
 	content: z
-		.string()
-		.min(1, 'Content is required')
-		.max(10000, 'Content too long (max 10,000 characters)'),
+		.unknown()
+		.superRefine((value, ctx) => {
+			const problem = messageDocumentProblem(value);
+			if (problem) ctx.addIssue({ code: 'custom', message: problem });
+		})
+		// Sorti de `request.json()` et vérifié ci-dessus : c'est du JSON
+		.transform((value) => value as Json),
 	isGroupMessage: z.boolean().default(false),
 	classId: z.string().uuid().optional().nullable(),
 	parentMessageId: z.string().uuid().optional().nullable()
 });
+
+/**
+ * Longueur du texte d'un brouillon : le HTML de l'éditeur, balises retirées et
+ * chaque entité (`&amp;`, `&#233;`…) comptée pour un caractère.
+ */
+export function draftHtmlTextLength(html: string): number {
+	return html.replace(/<[^>]*>/g, '').replace(/&(?:#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_').length;
+}
 
 /**
  * Schema for saving a message draft
@@ -29,7 +126,18 @@ export const sendMessageSchema = z.object({
 export const saveDraftSchema = z.object({
 	id: z.string().uuid().optional(),
 	subject: z.string().max(200).optional(),
-	content: z.string().max(10000).optional(),
+	// HTML de l'éditeur : mêmes limites qu'à l'envoi, texte et poids (écart L129 :
+	// la limite comptait le HTML, et un brouillon mis en forme ne se sauvait plus)
+	content: z
+		.string()
+		.max(
+			MESSAGE_MAX_JSON_LENGTH,
+			'Brouillon trop lourd : allégez la mise en forme ou retirez une image'
+		)
+		.refine((html) => draftHtmlTextLength(html) <= MESSAGE_MAX_CHARS, {
+			message: 'Brouillon trop long (10 000 caractères au plus)'
+		})
+		.optional(),
 	recipientIds: z.array(z.string().uuid()).max(100).optional(),
 	isGroupMessage: z.boolean().default(false),
 	classId: z.string().uuid().optional().nullable(),
@@ -111,7 +219,9 @@ export const inboxMessagesResponseSchema = z.object({
 				is_group_message: nullableFlag,
 				recipient_count: nullableRecipientCount,
 				has_attachments: z.boolean(),
-				attachment_count: z.number().int().nonnegative()
+				attachment_count: z.number().int().nonnegative(),
+				// Mention « Conversation » : fil d'au moins deux messages vus (L130)
+				in_conversation: z.boolean()
 			})
 			// Les pages lisent `id` (clé de liste) et `message_id` (actions)
 			.transform((row) => ({ ...row, id: row.message_id }))
@@ -134,6 +244,8 @@ export const sentMessagesResponseSchema = z.object({
 				is_group_message: nullableFlag,
 				recipient_count: nullableRecipientCount,
 				has_attachments: z.boolean(),
+				// Mention « Conversation » : fil d'au moins deux messages vus (L130)
+				in_conversation: z.boolean(),
 				// jsonb_agg rend null quand il ne reste aucune ligne de destinataire
 				recipients: z
 					.array(
@@ -173,7 +285,12 @@ export const threadMessageResponseSchema = z.object({
 	edited_at: z.string().datetime({ offset: true }).nullable(),
 	parent_message_id: z.string().uuid().nullable(),
 	level: z.number().int().nonnegative(),
-	attachments: z.array(z.record(z.string(), z.unknown())).nullable()
+	attachments: z.array(z.record(z.string(), z.unknown())).nullable(),
+	// Destinataires tels que get_message_details les rend à l'appelant
+	recipients: z
+		.array(z.object({ id: z.string().uuid(), name: z.string().nullable() }))
+		.max(500)
+		.nullable()
 });
 
 /**
@@ -241,35 +358,6 @@ export const recipientsListResponseSchema = z.object({
  */
 export const unreadCountResponseSchema = z.object({
 	count: z.number().int().nonnegative()
-});
-
-// ============================================================================
-// SEARCH SCHEMAS
-// ============================================================================
-
-/**
- * Schema for search query parameters (GET /api/messages/search)
- */
-export const searchMessagesQuerySchema = z.object({
-	q: z.string().trim().min(1, 'Requête de recherche requise').max(200, 'Requête trop longue'),
-	searchIn: z.enum(['inbox', 'sent', 'all']).default('all').optional(),
-	hasAttachments: z
-		.string()
-		.optional()
-		.transform((val) => (val === 'true' ? true : val === 'false' ? false : undefined)),
-	senderName: z.string().max(200).optional(),
-	dateFrom: z.string().datetime('Date invalide').optional(),
-	dateTo: z.string().datetime('Date invalide').optional(),
-	limit: z.coerce.number().int().positive().max(100, 'Maximum 100 résultats').default(50),
-	offset: z.coerce.number().int().nonnegative().default(0)
-});
-
-/**
- * Search messages response schema (GET /api/messages/search)
- */
-export const searchMessagesResponseSchema = z.object({
-	messages: z.array(messageResponseSchema),
-	total: z.number().int().nonnegative()
 });
 
 // ============================================================================

@@ -1,0 +1,433 @@
+{
+	"id": "80a87e34-251c-481a-a086-7b7add231cc9",
+	"title": "Résoudre |x| < k",
+	"description": "Inéquation |x| < k par la distance à 0 : k > 0 (entre −k et k, ou en dehors, les quatre sens), k < 0 (∅ ou ℝ), k = 0 ({0}, ℝ \\ {0}, ∅, ℝ) (pièges : un seul côté, crochets, ∅ et ℝ confondus)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|]-{{k}};{{k}}[|{{if:s==1|[-{{k}};{{k}}]|{{if:s==2|]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[|]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|]-\\infty;{{k}}[|{{if:s==1|]-\\infty;{{k}}]|{{if:s==2|]{{k}};+\\infty[|[{{k}};+\\infty[}}}}}}",
+							"message": "{{if:s<2|Les nombres plus petits que $-{{k}}$ ont une valeur absolue plus grande que ${{k}}$ : les solutions commencent à $-{{k}}$.|Tu as oublié les solutions négatives : les nombres plus petits que $-{{k}}$ ont aussi une valeur absolue plus grande que ${{k}}$.}}",
+							"label": "Moitié des solutions"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[|{{if:s==1|]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[|{{if:s==2|]-{{k}};{{k}}[|[-{{k}};{{k}}]}}}}}}",
+							"message": "{{if:s<2|Tu as pris les nombres loin de $0$ : une valeur absolue plus petite que ${{k}}$, ce sont les nombres à moins de ${{k}}$ de $0$, entre $-{{k}}$ et ${{k}}$.|Tu as pris les nombres proches de $0$ : une valeur absolue plus grande que ${{k}}$, ce sont les nombres à plus de ${{k}}$ de $0$.}}",
+							"label": "Entre et en dehors échangés"
+						},
+						{
+							"answer": "{{if:s==0|[-{{k}};{{k}}]|{{if:s==1|]-{{k}};{{k}}[|{{if:s==2|]-\\infty;-{{k}}]\\cup[{{k}};+\\infty[|]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[}}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : $-{{k}}$ et ${{k}}$ ne sont pas solutions.|{{if:s==2|L'inégalité est stricte : $-{{k}}$ et ${{k}}$ ne sont pas solutions.|L'inégalité est large : $-{{k}}$ et ${{k}}$ sont solutions.}}}}",
+							"label": "Crochets"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\lvert x\\rvert{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x\\rvert$ est la **distance** entre $x$ et $0$ sur la droite graduée. On cherche {{if:s==0|les nombres à une distance de $0$ **strictement inférieure** à ${{k}}$ : ceux situés strictement entre $-{{k}}$ et ${{k}}$|{{if:s==1|les nombres à une distance de $0$ **inférieure ou égale** à ${{k}}$ : ceux situés entre $-{{k}}$ et ${{k}}$, bornes comprises|{{if:s==2|les nombres à une distance de $0$ **strictement supérieure** à ${{k}}$ : ceux situés strictement avant $-{{k}}$ ou strictement après ${{k}}$|les nombres à une distance de $0$ **supérieure ou égale** à ${{k}}$ : ceux situés avant $-{{k}}$ ou après ${{k}}$, bornes comprises}}}}}}.",
+					"```line\nstart: -8\nend: 8\nstep: 1\nsegments: {{if:s==0|]-{{k}}, {{k}}[ vert|{{if:s==1|[-{{k}}, {{k}}] vert|{{if:s==2|]-inf, -{{k}}[ vert, ]{{k}}, +inf[ vert|]-inf, -{{k}}] vert, [{{k}}, +inf[ vert}}}}}}\n```",
+					"```courbe\nx: -8 ; 8\ny: -2 ; 8\ngrille: 1 ; 1\nf(x) = abs(x)   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\n{{if:s==0|h(x) = abs(x) sur ]-{{k}} ; {{k}}[   vert|{{if:s==1|h(x) = abs(x) sur [-{{k}} ; {{k}}]   vert|{{if:s==2|h(x) = abs(x) sur [-20 ; -{{k}}[   vert|h(x) = abs(x) sur [-20 ; -{{k}}]   vert}}}}}}\n{{if:s==0|t(x) = 0 sur ]-{{k}} ; {{k}}[   vert|{{if:s==1|t(x) = 0 sur [-{{k}} ; {{k}}]   vert|{{if:s==2|t(x) = 0 sur [-20 ; -{{k}}[   vert|t(x) = 0 sur [-20 ; -{{k}}]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2|j(x) = abs(x) sur ]{{k}} ; 20]   vert|j(x) = abs(x) sur [{{k}} ; 20]   vert}}}}}}\n{{if:s==0| |{{if:s==1| |{{if:s==2|u(x) = 0 sur ]{{k}} ; 20]   vert|u(x) = 0 sur [{{k}} ; 20]   vert}}}}}}\npoints: A({{eval:-(k)}} ; {{k}}), B({{k}} ; {{k}})\ntaille: moyenne\ndescription: Courbe de la valeur absolue, droite y = {{k}} en pointillé, partie cherchée en vert. L'ensemble des solutions est repassé en vert sur l'axe des abscisses.\n```",
+					"Sur la courbe de $x\\mapsto\\lvert x\\rvert$, on lit la même chose : les points situés {{if:s==0|**strictement sous**|{{if:s==1|**sous ou sur**|{{if:s==2|**strictement au-dessus de**|**au-dessus ou sur**}}}}}} la droite $y={{k}}$ ; {{if:s==0|les abscisses des points d'intersection sont **exclues**|{{if:s==1|les abscisses des points d'intersection sont **comprises**|{{if:s==2|les abscisses des points d'intersection sont **exclues**|les abscisses des points d'intersection sont **comprises**}}}}}}.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:s==0|\\left]-{{k}}\\,;{{k}}\\right[|{{if:s==1|\\left[-{{k}}\\,;{{k}}\\right]|{{if:s==2|\\left]-\\infty\\,;-{{k}}\\right[\\cup\\left]{{k}}\\,;+\\infty\\right[|\\left]-\\infty\\,;-{{k}}\\right]\\cup\\left[{{k}}\\,;+\\infty\\right[}}}}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|\\varnothing|{{if:s==1|\\varnothing|{{if:s==2|\\mathbb{R}|\\mathbb{R}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s<2|\\mathbb{R}|\\varnothing}}",
+							"message": "{{if:s<2|Une valeur absolue n'est jamais négative : elle ne peut pas être plus petite que ${{k}}$.|Tu as donné $\\varnothing$, mais une valeur absolue est toujours positive ou nulle, donc plus grande que ${{k}}$ : tous les réels sont solutions.}}",
+							"label": "∅ et ℝ échangés"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;{{k}}[|{{if:s==1|]-\\infty;{{k}}]|{{if:s==2|]{{k}};+\\infty[|[{{k}};+\\infty[}}}}}}",
+							"message": "Tu as comparé $x$ à ${{k}}$ au lieu de sa valeur absolue : une valeur absolue n'est jamais négative.",
+							"label": "x comparé à k"
+						},
+						{
+							"answer": "{{if:s==0|]{{k}};{{eval:0-(k)}}[|{{if:s==1|[{{k}};{{eval:0-(k)}}]|{{if:s==2|]-\\infty;{{k}}[\\cup]{{eval:0-(k)}};+\\infty[|]-\\infty;{{k}}]\\cup[{{eval:0-(k)}};+\\infty[}}}}}}",
+							"message": "Tu as résolu comme si ${{k}}$ était positif : une valeur absolue n'est jamais négative, compare-la à ${{k}}$ avant de chercher des bornes.",
+							"label": "k pris positif"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\lvert x\\rvert{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}{{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-9..-1"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x\\rvert$ est la **distance** entre $x$ et $0$ sur la droite graduée. Une distance n'est **jamais négative** : pour tout réel $x$, $\\lvert x\\rvert\\geqslant 0>{{k}}$.",
+					"{{if:s==0|Aucun réel n'est solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==1|Aucun réel n'est solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==2|Tous les réels sont solutions. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$.|Tous les réels sont solutions. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$.}}}}}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s==0|\\varnothing|{{if:s==1|\\{0\\}|{{if:s==2|\\mathbb{R}\\setminus\\{0\\}|\\mathbb{R}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==0|\\{ 0 \\}|{{if:s==1|\\varnothing|{{if:s==2|\\mathbb{R}|\\mathbb{R}\\setminus\\{0\\} }}}}}}",
+							"message": "{{if:s==0|L'inégalité est stricte : la valeur absolue de $0$ est $0$, qui n'est pas strictement négatif. Aucun réel n'est solution.|{{if:s==1|La valeur absolue de $0$ est $0$, et $0\\leqslant 0$ : $0$ est solution.|{{if:s==2|La valeur absolue de $0$ est $0$, qui n'est pas strictement positif : $0$ n'est pas solution.|L'inégalité est large : la valeur absolue de $0$ est $0$, et $0\\geqslant 0$ : $0$ est solution.}}}}}}",
+							"label": "0 mal placé"
+						},
+						{
+							"answer": "{{if:s==0|]-\\infty;0[|{{if:s==1|]-\\infty;0]|{{if:s==2|]0;+\\infty[|[0;+\\infty[}}}}}}",
+							"message": "Tu as comparé $x$ à $0$ au lieu de sa valeur absolue : un nombre négatif a une valeur absolue positive.",
+							"label": "x comparé à 0"
+						},
+						{
+							"answer": "{{if:s==0|\\mathbb{R}\\setminus\\{0\\}|{{if:s==1|\\mathbb{R}|{{if:s==2|\\varnothing|\\{ 0 \\} }}}}}}",
+							"message": "Tu as inversé le sens de l'inégalité : relis le symbole, en pensant qu'une valeur absolue est une distance, toujours positive ou nulle.",
+							"label": "Sens inversé"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'inéquation $\\lvert x\\rvert{{if:s==0|<|{{if:s==1|\\leqslant |{{if:s==2|>|\\geqslant }}}}}}0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x\\rvert$ est la **distance** entre $x$ et $0$ sur la droite graduée. Elle n'est jamais négative, et elle vaut $0$ seulement pour $x=0$.",
+					"{{if:s==0|Aucune distance n'est strictement négative : aucun réel n'est solution. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|{{if:s==1|Une distance ne peut être que nulle : seul $0$ est solution. $S=\\textcolor{{{color:primary.0}}}{\\{0\\}}$.|{{if:s==2|La distance est strictement positive pour tout $x$ sauf $0$. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\{0\\}}$.|Une distance est toujours positive ou nulle : tous les réels sont solutions. $S=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$.}}}}}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[-3;3]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"s": "1"
+			},
+			"description": "|x| ⩽ 3 : S = [−3 ; 3]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"s": "1"
+			},
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"s": "1"
+			},
+			"description": "Erreur : ]−∞ ; 3]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-5[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5",
+				"s": "2"
+			},
+			"description": "|x| > 5 : S = ]−∞ ; −5[ ∪ ]5 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]5;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5",
+				"s": "2"
+			},
+			"description": "Erreur : ]5 ; +∞[ seulement",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-5;5["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5",
+				"s": "2"
+			},
+			"description": "Erreur : ]−5 ; 5[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "|x| < −2 : S = ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-2;2["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "0"
+			},
+			"description": "Erreur : ]−2 ; 2[",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "3"
+			},
+			"description": "|x| ⩾ −2 : S = ℝ",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-2",
+				"s": "3"
+			},
+			"description": "Erreur : ∅",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "|x| ⩽ 0 : S = {0}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "Erreur : ∅",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "2"
+			},
+			"description": "|x| > 0 : S = ℝ \\ {0}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["]-\\infty;0[\\cup]0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "2"
+			},
+			"description": "Réunion ]−∞ ; 0[ ∪ ]0 ; +∞[",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "2"
+			},
+			"description": "Erreur : ℝ",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Moitié des solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres plus petits que $-4$ ont une valeur absolue plus grande que $4$ : les solutions commencent à $-4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Entre et en dehors échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"s": "0"
+			},
+			"answers": ["]-\\infty;-4[\\cup]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les nombres loin de $0$ : une valeur absolue plus petite que $4$, ce sont les nombres à moins de $4$ de $0$, entre $-4$ et $4$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"s": "0"
+			},
+			"answers": ["[-4;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : $-4$ et $4$ ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ et ℝ échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $\\varnothing$, mais une valeur absolue est toujours positive ou nulle, donc plus grande que $-5$ : tous les réels sont solutions."
+			}
+		},
+		{
+			"description": "Erreur prévue : x comparé à k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["]-5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé $x$ à $-5$ au lieu de sa valeur absolue : une valeur absolue n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : k pris positif",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-5",
+				"s": "2"
+			},
+			"answers": ["]-\\infty;-5[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as résolu comme si $-5$ était positif : une valeur absolue n'est jamais négative, compare-la à $-5$ avant de chercher des bornes."
+			}
+		},
+		{
+			"description": "Erreur prévue : 0 mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur absolue de $0$ est $0$, qui n'est pas strictement positif : $0$ n'est pas solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : x comparé à 0",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as comparé $x$ à $0$ au lieu de sa valeur absolue : un nombre négatif a une valeur absolue positive."
+			}
+		},
+		{
+			"description": "Erreur prévue : Sens inversé",
+			"variationIndex": 2,
+			"variables": {
+				"s": "2"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le sens de l'inégalité : relis le symbole, en pensant qu'une valeur absolue est une distance, toujours positive ou nulle."
+			}
+		}
+	]
+}

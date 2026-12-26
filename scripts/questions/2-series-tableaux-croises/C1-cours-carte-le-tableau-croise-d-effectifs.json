@@ -1,0 +1,37 @@
+{
+	"id": "cb6d8de5-10c3-4477-bea7-cd5ed9883fad",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-383"
+	},
+	"title": "Cours : le tableau croisé d'effectifs",
+	"description": "Carte de cours : deux caractères, l'un en lignes, l'autre en colonnes ; case = ligne ET colonne ; marges ; total général, somme des totaux des lignes = somme des totaux des colonnes ; exemple dessiné (sexe × régime, 200 élèves)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un tableau croisé d'effectifs ? Que compte une case, une marge, le total général ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un tableau croisé d'effectifs répartit une population selon $\\textcolor{{{color:primary.0}}}{\\text{deux caractères}}$ : les modalités de l'un en lignes, celles de l'autre en colonnes.",
+					"Une **case** compte les individus qui ont à la fois la modalité de sa ligne **et** celle de sa colonne.",
+					"Les **marges** (la colonne et la ligne « Total ») comptent une seule modalité : le total d'une ligne est la somme de ses cases.",
+					"Le $\\textcolor{{{color:primary.0}}}{\\text{total général}}$ est l'effectif de la population : somme des totaux des lignes $=$ somme des totaux des colonnes.",
+					"Exemple : 200 élèves d'un lycée, selon leur sexe et leur régime.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 24 ; 36 ; 20\nGarçons = 26 ; 54 ; 40\ncoin: Sexe \\ Régime\n```",
+					"$20$ filles sont internes (case) ; le lycée compte $80$ filles (total de la ligne) et $60$ internes (total de la colonne) ; $80+120=50+90+60=200$."
+				]
+			},
+			"hint": "Pense à ce que compte une case : les individus de sa ligne et de sa colonne à la fois."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,162 @@
+{
+	"id": "bac3e110-94a4-459e-a0a1-238c60266555",
+	"title": "Multiplier par $0.01$",
+	"description": "Nombre entier ou décimal",
+	"grades": ["6"],
+	"level": 7,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"conditions": ["c != 0 && c != 1"]
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "digits:a.b"
+				},
+				{
+					"name": "expression1",
+					"expression": "c*0.01"
+				}
+			],
+			"conditions": ["mod(c*10^b,10)!=0"],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\times 0.01}} &= {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\div 100}} \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "digits:1..3"
+				},
+				{
+					"name": "expression2",
+					"expression": "0.01*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{0.01 \\times}} {{eval:c;d}} &= {{eval:c;d}} \\bold{\\textcolor{{{color:primary.0}}}{\\div 100}} \\\\ &=  {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}183\\,8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "18,38 × 0,01",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"b": "1",
+				"c": "0.7"
+			},
+			"description": "0,7 × 0,01",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5{,}14"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "514"
+			},
+			"description": "v1 514",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "30"
+			},
+			"description": "v1 point",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.1838"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "décimales non groupées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1.838"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "18.38"
+			},
+			"description": "×0,1 au lieu de ×0,01",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["51\\,400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "514"
+			},
+			"description": "×100",
+			"variationIndex": 1
+		}
+	]
+}

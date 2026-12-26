@@ -23,7 +23,7 @@
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
 	import { lore } from '#lib/config/lore.ts';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { Editor } from '@tiptap/core';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
@@ -33,15 +33,8 @@
 	import {
 		Bold,
 		Italic,
-		Underline as UnderlineIcon,
 		Strikethrough,
 		Code,
-		Subscript as SubscriptIcon,
-		Superscript as SuperscriptIcon,
-		AlignLeft,
-		AlignCenter,
-		AlignRight,
-		AlignJustify,
 		List,
 		ListOrdered,
 		ListTodo,
@@ -103,8 +96,9 @@
 	import { createEditorExtensions, getEditorProps } from './editor-config';
 	import { tipTapToMarkdown } from './markdown-export';
 	import { markdownToTipTap } from './markdown-import';
+	import { ACTIVITY_KINDS, ACTIVITY_KIND_LABELS } from '#lib/ubumark/utils/activity-kinds.ts';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
-	import MarkdownCodeEditor from './MarkdownCodeEditor.svelte';
+	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import type { MarkdownDisplayMode } from '#lib/components/markdown/types.ts';
 	import type {
 		RichTextMode,
@@ -114,6 +108,12 @@
 		ImageUploadConfig
 	} from './types';
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
+	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
+	import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
+	import {
+		refreshReferencePoints,
+		type PointsByReference
+	} from '#lib/extensions/reference-points-extension.ts';
 
 	// Component Props
 	interface Props {
@@ -151,6 +151,32 @@
 		 * vide : rien ne justifierait de filtrer.
 		 */
 		resourceGrades?: string[] | null;
+		/**
+		 * Ce que le sélecteur `[[` propose avant toute frappe : chapitres de la
+		 * classe et ressources citées récemment. Fourni par la séance du cahier de
+		 * texte ; vide ailleurs.
+		 */
+		resourceSuggestions?: ResourceSuggestions | null;
+		/**
+		 * Texte de contexte du sélecteur `[[`, lu à chaque requête : pour un travail
+		 * à faire, le contenu de la séance, où le chapitre est cité.
+		 */
+		resourceContext?: (() => string) | null;
+		/**
+		 * Encadrés d'activité du cahier (`> [!cours]`…) : menu `/` en début de
+		 * ligne et bouton « Activité ▾ ». Texte de la séance seulement.
+		 */
+		activityCallouts?: boolean;
+		/**
+		 * Points du programme de la séance : `[[point:` propose des pastilles, et
+		 * chaque pastille affiche l'intitulé actuel de son point. `null` ailleurs.
+		 */
+		pointCatalog?: PointCatalog | null;
+		/**
+		 * Points apportés par chaque référence citée (dernier calcul du serveur) :
+		 * montrés en pastilles pointillées derrière la référence. `null` ailleurs.
+		 */
+		referencePoints?: PointsByReference | null;
 	}
 
 	let {
@@ -171,8 +197,17 @@
 		genericFunctions,
 		onchange,
 		enterToSend = false,
-		resourceGrades = null
+		resourceGrades = null,
+		resourceSuggestions = null,
+		resourceContext = null,
+		activityCallouts = false,
+		pointCatalog = null,
+		referencePoints = null
 	}: Props = $props();
+
+	// Pastilles `[[point:…]]` lues seulement là où le catalogue est fourni (cahier) :
+	// ailleurs, le texte tapé reste visible (audit de la PR 3, chat).
+	let curriculumPoints = $derived(pointCatalog !== null);
 
 	// Resolve configuration: explicit props override preset values
 	let resolvedToolbar = $derived(toolbarOverride ?? EDITOR_PRESETS[preset].toolbar);
@@ -189,6 +224,10 @@
 	let showMore = $derived(resolvedToolbar.more ?? true);
 	let showPreview = $derived(resolvedToolbar.preview ?? false);
 	let showFullscreen = $derived(resolvedToolbar.fullscreen ?? true);
+
+	// L'éditeur écrit du markdown quand on lui passe `markdownValue` (même règle
+	// qu'à la création) : seul ce texte garde la couleur `[texte]{.nom}` (V322)
+	let writesMarkdown = $derived(mode === 'form' && markdownValue !== undefined);
 
 	// Computed defaults based on mode
 	let effectiveShowSendButton = $derived(showSendButton ?? mode === 'chat');
@@ -209,7 +248,29 @@
 	$effect(() => {
 		// Un préréglage sans l'extension n'a pas ce stockage : ne pas planter.
 		const storage = editor?.storage.resourceLink;
-		if (storage) storage.grades = resourceGrades;
+		if (storage) {
+			storage.grades = resourceGrades;
+			storage.suggestions = resourceSuggestions;
+			storage.context = resourceContext;
+			storage.points = pointCatalog;
+		}
+		// Pastilles déjà affichées : redessinées avec le catalogue (intitulé actuel,
+		// archivé, introuvable).
+		const pointStorage = editor?.storage.curriculumPoint;
+		if (pointStorage) {
+			pointStorage.catalog = pointCatalog;
+			pointStorage.refresh();
+		}
+		// Pastilles automatiques : points de chaque référence, intitulés du catalogue.
+		const referenceStorage = editor?.storage.referencePoints;
+		if (editor && referenceStorage) {
+			referenceStorage.pointsByReference = referencePoints;
+			referenceStorage.catalog = pointCatalog;
+			refreshReferencePoints(editor);
+		}
+		// Même raison : extensions partagées, réglage par éditeur dans le stockage
+		const activityStorage = editor?.storage.activityCallout;
+		if (activityStorage) activityStorage.enabled = activityCallouts;
 	});
 	// Non-reactive flag to prevent update loops (NOT $state - just a guard)
 	let isUpdatingFromProp = false;
@@ -228,11 +289,8 @@
 	// Reactive formatting state
 	let isBold = $state(false);
 	let isItalic = $state(false);
-	let isUnderline = $state(false);
 	let isStrike = $state(false);
 	let isCode = $state(false);
-	let isSubscript = $state(false);
-	let isSuperscript = $state(false);
 	let isBulletList = $state(false);
 	let isOrderedList = $state(false);
 	/** Colonnes de la liste sous le curseur (1 = normale) ; null hors d'une liste */
@@ -241,7 +299,6 @@
 	let isBlockquote = $state(false);
 	let isCodeBlock = $state(false);
 	let currentHeading = $state<number | null>(null);
-	let currentAlignment = $state<string>('left');
 
 	// Table state
 	let isInTable = $state(false);
@@ -374,11 +431,8 @@
 		if (!editor) return;
 		isBold = editor.isActive('bold');
 		isItalic = editor.isActive('italic');
-		isUnderline = editor.isActive('underline');
 		isStrike = editor.isActive('strike');
 		isCode = editor.isActive('code');
-		isSubscript = editor.isActive('subscript');
-		isSuperscript = editor.isActive('superscript');
 		isBulletList = editor.isActive('bulletList');
 		isOrderedList = editor.isActive('orderedList');
 		listColumns = getListColumns(editor);
@@ -394,13 +448,6 @@
 				break;
 			}
 		}
-
-		// Check alignment
-		if (editor.isActive({ textAlign: 'left' })) currentAlignment = 'left';
-		else if (editor.isActive({ textAlign: 'center' })) currentAlignment = 'center';
-		else if (editor.isActive({ textAlign: 'right' })) currentAlignment = 'right';
-		else if (editor.isActive({ textAlign: 'justify' })) currentAlignment = 'justify';
-		else currentAlignment = 'left';
 
 		// Check if in table and get table type
 		isInTable = editor.isActive('table');
@@ -538,7 +585,9 @@
 					mode === 'form'
 						? markdownValue !== undefined
 							? markdownToTipTap(markdownValue, {
-									genericFunctions: genericFunctions ?? undefined
+									genericFunctions: genericFunctions ?? undefined,
+									activityCallouts,
+									curriculumPoints
 								})
 							: jsonValue && typeof jsonValue === 'object'
 								? jsonValue
@@ -551,10 +600,11 @@
 					content: initialContent,
 					editorProps,
 					editable: !disabled,
-					onCreate: () => {
+					onCreate: ({ editor: ed }) => {
 						// TipTap signals it's fully initialized - now safe to track user changes
 						hasInitialized = true;
 						isUpdatingFromProp = false;
+						syncJsonFromHtml(ed);
 						updateFormattingState();
 					},
 					onUpdate: ({ editor: ed }) => {
@@ -617,8 +667,21 @@
 			isUpdatingFromProp = true;
 			editor.commands.setContent(htmlValue);
 			isUpdatingFromProp = false;
+			const ed = editor;
+			untrack(() => syncJsonFromHtml(ed));
 		}
 	});
+
+	/**
+	 * Contenu posé depuis `htmlValue` (brouillon repris) : aucun événement d'édition
+	 * ne suit, donc `jsonValue` resterait vide tant que personne ne tape. Si la page
+	 * le lie (valeur `null`, pas `undefined`), on lui donne le document de l'éditeur.
+	 */
+	function syncJsonFromHtml(ed: Editor): void {
+		if (mode === 'form' && jsonValue === null && htmlValue) {
+			jsonValue = ed.getJSON();
+		}
+	}
 
 	/**
 	 * Sync external jsonValue changes (form mode only)
@@ -647,7 +710,9 @@
 		if (currentMd !== markdownValue) {
 			isUpdatingFromProp = true;
 			const json = markdownToTipTap(markdownValue, {
-				genericFunctions: genericFunctions ?? undefined
+				genericFunctions: genericFunctions ?? undefined,
+				activityCallouts,
+				curriculumPoints
 			});
 			editor.commands.setContent(json);
 			isUpdatingFromProp = false;
@@ -1085,7 +1150,9 @@
 			// Exiting markdown edit mode - import markdown back to TipTap
 			try {
 				const json = markdownToTipTap(rawMarkdownContent, {
-					genericFunctions: genericFunctions ?? undefined
+					genericFunctions: genericFunctions ?? undefined,
+					activityCallouts,
+					curriculumPoints
 				});
 				isUpdatingFromProp = true;
 				editor.commands.setContent(json);
@@ -1254,6 +1321,40 @@
 					</Button>
 				{/if}
 
+				<!-- Encadrés d'activité du cahier (le menu `/` en début de ligne fait de même) -->
+				{#if activityCallouts}
+					<DropdownMenu.Root>
+						<DropdownMenu.Trigger {disabled}>
+							{#snippet child({ props })}
+								<button
+									{...props}
+									type="button"
+									title="Encadré d’activité (ou « / » en début de ligne)"
+									class="inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+								>
+									Activité ▾
+								</button>
+							{/snippet}
+						</DropdownMenu.Trigger>
+						<!-- Focus rendu à l'éditeur, pas au bouton : sinon la première
+						     lettre tapée dans l'encadré neuf est perdue -->
+						<DropdownMenu.Content
+							onCloseAutoFocus={(event) => {
+								event.preventDefault();
+								editor?.commands.focus();
+							}}
+						>
+							{#each ACTIVITY_KINDS as kind (kind)}
+								<DropdownMenu.Item
+									onclick={() => editor?.chain().focus().setActivityCallout(kind).run()}
+								>
+									{ACTIVITY_KIND_LABELS[kind]}
+								</DropdownMenu.Item>
+							{/each}
+						</DropdownMenu.Content>
+					</DropdownMenu.Root>
+				{/if}
+
 				<!-- More Dropdown (Advanced Features + Templates) -->
 				{#if showMore}
 					<DropdownMenu.Root>
@@ -1360,8 +1461,8 @@
 						size="icon"
 						onclick={toggleFullscreen}
 						{disabled}
-						title={isFullscreen ? 'Quitter plein ecran' : 'Plein ecran'}
-						aria-label={isFullscreen ? 'Quitter plein ecran' : 'Plein ecran'}
+						title={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+						aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
 					>
 						{#if isFullscreen}
 							<Minimize class="h-4 w-4" aria-hidden="true" />
@@ -1405,22 +1506,11 @@
 
 					<Button
 						type="button"
-						variant={isUnderline ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleUnderline().run()}
-						{disabled}
-						title="Souligne"
-					>
-						<UnderlineIcon class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
 						variant={isStrike ? 'secondary' : 'ghost'}
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleStrike().run()}
 						{disabled}
-						title="Barre"
+						title="Barré"
 					>
 						<Strikethrough class="h-4 w-4" />
 					</Button>
@@ -1434,30 +1524,6 @@
 						title="Code inline"
 					>
 						<Code class="h-4 w-4" />
-					</Button>
-
-					<div class="mx-1 h-6 w-px bg-border"></div>
-
-					<Button
-						type="button"
-						variant={isSubscript ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleSubscript().run()}
-						{disabled}
-						title="Indice"
-					>
-						<SubscriptIcon class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={isSuperscript ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().toggleSuperscript().run()}
-						{disabled}
-						title="Exposant"
-					>
-						<SuperscriptIcon class="h-4 w-4" />
 					</Button>
 				</div>
 			{/if}
@@ -1497,53 +1563,6 @@
 							{/each}
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
-
-					<div class="mx-1 h-6 w-px bg-border"></div>
-
-					<!-- Text Alignment -->
-					<Button
-						type="button"
-						variant={currentAlignment === 'left' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('left').run()}
-						{disabled}
-						title="Aligner a gauche"
-					>
-						<AlignLeft class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'center' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('center').run()}
-						{disabled}
-						title="Centrer"
-					>
-						<AlignCenter class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'right' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('right').run()}
-						{disabled}
-						title="Aligner a droite"
-					>
-						<AlignRight class="h-4 w-4" />
-					</Button>
-
-					<Button
-						type="button"
-						variant={currentAlignment === 'justify' ? 'secondary' : 'ghost'}
-						size="sm"
-						onclick={() => editor?.chain().focus().setTextAlign('justify').run()}
-						{disabled}
-						title="Justifier"
-					>
-						<AlignJustify class="h-4 w-4" />
-					</Button>
 				</div>
 			{/if}
 
@@ -1557,7 +1576,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleBulletList().run()}
 						{disabled}
-						title="Liste a puces"
+						title="Liste à puces"
 					>
 						<List class="h-4 w-4" />
 					</Button>
@@ -1579,7 +1598,7 @@
 						size="sm"
 						onclick={() => editor?.chain().focus().toggleTaskList().run()}
 						{disabled}
-						title="Liste de taches"
+						title="Liste de tâches"
 					>
 						<ListTodo class="h-4 w-4" />
 					</Button>
@@ -1622,35 +1641,39 @@
 
 					<div class="mx-1 h-6 w-px bg-border"></div>
 
-					<!-- Color Picker -->
-					<DropdownMenu.Root>
-						<DropdownMenu.Trigger {disabled}>
-							{#snippet child({ props })}
-								<button
-									{...props}
-									type="button"
-									class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-								>
-									<Palette class="h-4 w-4" />
-								</button>
-							{/snippet}
-						</DropdownMenu.Trigger>
-						<DropdownMenu.Content>
-							<DropdownMenu.Label>Couleur du texte</DropdownMenu.Label>
-							<div class="grid grid-cols-4 gap-1 p-2">
-								{#each TEXT_COLORS as color (color.value)}
+					<!-- Couleur du texte : seulement si l'éditeur écrit du markdown (V322, ADR 0042) -->
+					{#if writesMarkdown}
+						<DropdownMenu.Root>
+							<DropdownMenu.Trigger {disabled}>
+								{#snippet child({ props })}
 									<button
+										{...props}
 										type="button"
-										onclick={() => setColor(color.value)}
-										class="h-8 w-8 rounded border-2 border-border transition-transform hover:scale-110"
-										style="background-color: {color.value}"
-										title={color.name}
-										aria-label={color.name}
-									></button>
-								{/each}
-							</div>
-						</DropdownMenu.Content>
-					</DropdownMenu.Root>
+										class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+										title="Couleur du texte"
+										aria-label="Couleur du texte"
+									>
+										<Palette class="h-4 w-4" />
+									</button>
+								{/snippet}
+							</DropdownMenu.Trigger>
+							<DropdownMenu.Content>
+								<DropdownMenu.Label>Couleur du texte</DropdownMenu.Label>
+								<div class="grid grid-cols-4 gap-1 p-2">
+									{#each TEXT_COLORS as color (color.value)}
+										<button
+											type="button"
+											onclick={() => setColor(color.value)}
+											class="h-8 w-8 rounded border-2 border-border transition-transform hover:scale-110"
+											style="background-color: {color.value}"
+											title={color.name}
+											aria-label={color.name}
+										></button>
+									{/each}
+								</div>
+							</DropdownMenu.Content>
+						</DropdownMenu.Root>
+					{/if}
 
 					<!-- Highlight Picker -->
 					<DropdownMenu.Root>
@@ -1660,6 +1683,8 @@
 									{...props}
 									type="button"
 									class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+									title="Surlignage"
+									aria-label="Surlignage"
 								>
 									<Highlighter class="h-4 w-4" />
 								</button>
@@ -1933,7 +1958,7 @@
 						size="sm"
 						onclick={() => insertMathBlock()}
 						{disabled}
-						title="Bloc de formule (centre)"
+						title="Bloc de formule (centré)"
 						class="font-mono"
 					>
 						$$...$$
@@ -2031,8 +2056,8 @@
 					class="absolute top-2 right-2 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background shadow-sm transition-colors hover:bg-muted {isMarkdownEditMode
 						? 'bg-secondary'
 						: ''}"
-					title={isMarkdownEditMode ? 'Retour à TipTap' : 'Éditer le markdown'}
-					aria-label={isMarkdownEditMode ? 'Retour à TipTap' : 'Éditer le markdown brut'}
+					title={isMarkdownEditMode ? 'Retour à l’éditeur' : 'Éditer le markdown'}
+					aria-label={isMarkdownEditMode ? 'Retour à l’éditeur' : 'Éditer le markdown brut'}
 					disabled={disabled || chargement !== 'pret'}
 				>
 					<FileCode class="h-4 w-4" />
@@ -2054,9 +2079,11 @@
 				<!-- CodeMirror markdown editor - shown only in markdown mode -->
 				{#if isMarkdownEditMode}
 					<div class="h-full pt-10">
-						<MarkdownCodeEditor
+						<CodeEditor
 							bind:value={rawMarkdownContent}
 							{disabled}
+							language="markdown"
+							ariaLabel="Éditeur Markdown"
 							placeholder="Entrez votre markdown ici..."
 						/>
 					</div>
@@ -2090,6 +2117,7 @@
 					<MarkdownRenderer
 						content={previewMarkdown}
 						mode={previewDisplayMode}
+						parseOptions={{ activityCallouts, curriculumPoints }}
 						{genericFunctions}
 						showAuthoringErrors
 					/>

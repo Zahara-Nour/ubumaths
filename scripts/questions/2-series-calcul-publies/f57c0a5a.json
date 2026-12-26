@@ -1,0 +1,177 @@
+{
+	"id": "f57c0a5a-c76f-402d-8c94-49718f112ac2",
+	"title": "Réduire une expression avec des racines carrées",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 40,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedRadicals": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)*sqrt(c)}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{eval:(a)*(a)*(c)+(b)*(b)*(c)}} }",
+							"message": "On n'ajoute pas sous la racine : réduis chaque racine, puis ajoute les deux termes.",
+							"label": "Somme sous la racine"
+						},
+						{
+							"answer": "{{eval:(a)*(b)}}\\sqrt{ {{c}} }",
+							"message": "Les deux termes ont la même racine : on ajoute leurs coefficients, on ne les multiplie pas.",
+							"label": "Coefficients multipliés"
+						},
+						{
+							"answer": "{{eval:(a)*(a)+(b)*(b)}}\\sqrt{ {{c}} }",
+							"message": "Tu as gardé les carrés : $\\sqrt{a^2 b} = a\\sqrt{b}$, le coefficient est a et non a².",
+							"label": "Carrés gardés"
+						}
+					]
+				}
+			],
+			"statement": "Réduis sous la forme $a\\sqrt{b}$, avec $b$ le plus petit possible.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|10"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|5|10!a"
+				},
+				{
+					"name": "c",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "expression1",
+					"expression": "sqrt({{eval:a*a*c}})+sqrt({{eval:b*b*c}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\sqrt{{{eval:a*a*c}}} + \\sqrt{{{eval:b*b*c}}} &= \\sqrt{{{eval:a*a}}} \\times \\sqrt{{{c}}} + \\sqrt{{{eval:b*b}}} \\times \\sqrt{{{c}}} \\\\               &= {{a}} \\times \\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}} + {{b}} \\times \\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}} \\\\               &= {{a}} \\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}} + {{b}} \\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}} \\\\               &= {{solution}}  \\\\               \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3"
+			},
+			"description": "√12 + √27 = 5√3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10",
+				"b": "2",
+				"c": "2"
+			},
+			"description": "√200 + √8 = 12√2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\sqrt{75}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedRadicals", "form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3"
+			},
+			"description": "non réduit √75 refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2\\sqrt{3}+3\\sqrt{3}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3"
+			},
+			"description": "somme non réduite refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8{,}66"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3"
+			},
+			"description": "valeur décimale refusée",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : √39",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"expression1": "sqrt(12)+sqrt(27)"
+			},
+			"answers": ["\\sqrt{39}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas sous la racine : réduis chaque racine, puis ajoute les deux termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : 6√3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"expression1": "sqrt(12)+sqrt(27)"
+			},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes ont la même racine : on ajoute leurs coefficients, on ne les multiplie pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : 13√3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"expression1": "sqrt(12)+sqrt(27)"
+			},
+			"answers": ["13\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé les carrés : $\\sqrt{a^2 b} = a\\sqrt{b}$, le coefficient est a et non a²."
+			}
+		}
+	]
+}

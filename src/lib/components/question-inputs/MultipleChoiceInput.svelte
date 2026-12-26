@@ -21,6 +21,7 @@
 <script lang="ts">
 	import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
+	import { provideFigureInChoice } from '#lib/components/markdown/figure-in-choice.ts';
 	import type { GenericFunctionConfig } from '#lib/mathAST/index.ts';
 	import { Check, X, Circle, CircleDot, Square, SquareCheck } from '@lucide/svelte';
 	import { cn } from '#lib/utils.ts';
@@ -63,6 +64,9 @@
 		genericFunctions
 	}: Props = $props();
 
+	// Une figure dans un choix n'y pose pas de bouton à elle (« Agrandir » du bloc solide)
+	provideFigureInChoice();
+
 	// Pièces et billets : tous les choix à la même échelle, d'après le plus large
 	let monnaieSize = $derived(monnaieChoiceSize(choices.map((c) => c.content)));
 
@@ -87,6 +91,14 @@
 		if (!multipleAnswers && onSubmit) {
 			onSubmit(index);
 		}
+	}
+
+	/**
+	 * Choix qui est un schéma en barres : la lettre au-dessus, le dessin sur toute la
+	 * largeur du bouton (E99 : à côté de la lettre, 8 cases « 88 » tombaient à 9,5 px)
+	 */
+	function isSchemaBarres(content: string): boolean {
+		return content.trimStart().startsWith('```schema-barres');
 	}
 
 	// Check if choice is selected
@@ -144,7 +156,8 @@
 					selected && !showValidation && 'selected',
 					correct && 'correct',
 					incorrect && 'incorrect',
-					disabled && 'disabled'
+					disabled && 'disabled',
+					isSchemaBarres(choice.content) && 'figure-dessous'
 				)}
 				role={multipleAnswers ? 'checkbox' : 'radio'}
 				aria-checked={selected}
@@ -246,28 +259,17 @@
 		background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 	}
 
+	/* Couleurs de la correction (`--color-answer-*`, app.css) : mêmes qu'au verso */
 	.choice-button.correct {
-		border-color: rgb(34, 197, 94); /* green-600 */
-		background: rgb(220, 252, 231); /* green-100 */
-		color: rgb(22, 101, 52); /* green-900 */
-	}
-
-	:global(.dark) .choice-button.correct {
-		border-color: rgb(34, 197, 94);
-		background: rgb(20, 83, 45); /* green-950 */
-		color: rgb(187, 247, 208); /* green-200 */
+		border-color: var(--color-answer-correct);
+		background: color-mix(in oklab, var(--color-answer-correct) 15%, transparent);
+		color: var(--color-foreground);
 	}
 
 	.choice-button.incorrect {
-		border-color: rgb(220, 38, 38); /* red-600 */
-		background: rgb(254, 226, 226); /* red-100 */
-		color: rgb(127, 29, 29); /* red-900 */
-	}
-
-	:global(.dark) .choice-button.incorrect {
-		border-color: rgb(220, 38, 38);
-		background: rgb(69, 10, 10); /* red-950 */
-		color: rgb(254, 202, 202); /* red-200 */
+		border-color: var(--color-answer-incorrect);
+		background: color-mix(in oklab, var(--color-answer-incorrect) 15%, transparent);
+		color: var(--color-foreground);
 	}
 
 	.choice-button.disabled {
@@ -305,13 +307,13 @@
 	}
 
 	.choice-button.correct .choice-letter {
-		background: rgb(34, 197, 94); /* green-600 */
-		color: white;
+		background: var(--color-answer-correct);
+		color: light-dark(#ffffff, #1a1a1a);
 	}
 
 	.choice-button.incorrect .choice-letter {
-		background: rgb(220, 38, 38); /* red-600 */
-		color: white;
+		background: var(--color-answer-incorrect);
+		color: light-dark(#ffffff, #1a1a1a);
 	}
 
 	.choice-content {
@@ -326,6 +328,20 @@
 		/* Monnaie d'un choix (bloc ```monnaie sans taille:) : 10 cm, réduits ensemble si la colonne
 		   est trop étroite (`monnaieChoiceSize`, qui mesure la colonne en `cqw`) */
 		container-type: inline-size;
+	}
+
+	/* Schéma en barres : lettre et indicateur sur une ligne, le dessin dessous, pleine largeur */
+	.choice-button.figure-dessous {
+		flex-wrap: wrap;
+	}
+
+	.choice-button.figure-dessous .choice-content {
+		order: 1;
+		flex-basis: 100%;
+	}
+
+	.choice-button.figure-dessous .validation-icon {
+		margin-left: auto;
 	}
 
 	/* Images within choice content (rendered by MarkdownRenderer) */

@@ -1,0 +1,503 @@
+{
+	"migration": "supabase/migrations/20261220113100_questions_ecarts_programmes_1gen_tags_rangement_tags.sql",
+	"ranges": [],
+	"niveaux": [
+		{
+			"id": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+			"title": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+			"fichier": "1317fe6f.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+			"title": "Probabilité d'un chemin dans un arbre pondéré",
+			"fichier": "1cfc575d.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "209861fb-4b54-4b30-8a54-c264d024d258",
+			"title": "Méthode : calculer une probabilité « inverse » (étapes)",
+			"fichier": "209861fb.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+			"title": "Méthode : quelle probabilité est demandée ?",
+			"fichier": "23b6bb77.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "253004ec-e083-4bfb-b5bd-f10a170db144",
+			"title": "Cours : probabilité d'un chemin dans un arbre pondéré",
+			"fichier": "253004ec.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "2745226e-c500-47f1-9f17-281aeace0a50",
+			"title": "Méthode : dans un tableau croisé, quelle division ?",
+			"fichier": "2745226e.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "289a085b-f715-4efe-8765-13ee57d30ce8",
+			"title": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+			"fichier": "289a085b.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+			"title": "Contrôle qualité : d'où vient la pièce défectueuse ?",
+			"fichier": "2c116f4d.json",
+			"avant": ["1_SPE", "T_TECHNO"],
+			"apres": ["1_SPE", "T_TECHNO", "1_GEN"]
+		},
+		{
+			"id": "2d926c62-980a-4f7b-b176-14da96433a43",
+			"title": "Cours : énoncer la définition de la probabilité conditionnelle",
+			"fichier": "2d926c62.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "31096bae-515c-40e9-8305-000c28258afb",
+			"title": "Traduire un énoncé en notations de probabilités",
+			"fichier": "31096bae.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+			"title": "Tableau croisé : probabilités conditionnelles sachant A",
+			"fichier": "4016b05c.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "406224a9-22e5-4f95-b70d-65be50c5885f",
+			"title": "Méthode : un pourcentage, quelle probabilité ?",
+			"fichier": "406224a9.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+			"title": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+			"fichier": "462d5ee0.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "526ea067-42c0-4eae-82a6-678a503374ca",
+			"title": "Cours : définition de la probabilité conditionnelle",
+			"fichier": "526ea067.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+			"title": "Formule des probabilités totales",
+			"fichier": "5ba712bc.json",
+			"avant": ["1_SPE", "1_TECHNO", "T_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "T_TECHNO", "1_GEN"]
+		},
+		{
+			"id": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+			"title": "Probabilité « inverse » à partir d'un arbre",
+			"fichier": "69a05f98.json",
+			"avant": ["1_SPE", "T_TECHNO", "T_COMP"],
+			"apres": ["1_SPE", "T_TECHNO", "T_COMP", "1_GEN"]
+		},
+		{
+			"id": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+			"title": "Construire un arbre pondéré à partir d'un énoncé",
+			"fichier": "6dd2f133.json",
+			"avant": ["1_SPE", "1_TECHNO", "T_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "T_TECHNO", "1_GEN"]
+		},
+		{
+			"id": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+			"title": "Cours : « et », « parmi », « sachant »",
+			"fichier": "73bbca44.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "77d6fedc-1643-4451-a685-2451dc1616cb",
+			"title": "Parmi les… : modéliser un tableau croisé ou un sondage",
+			"fichier": "77d6fedc.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+			"title": "Cours : ce que porte une branche d'un arbre pondéré",
+			"fichier": "832ca79c.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+			"title": "Méthode : que calculer avec P(A) et P_A(B) ?",
+			"fichier": "8513366b.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+			"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
+			"fichier": "85f4e5b0.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+			"title": "Faux positifs : P_M(T) ou P_T(M)",
+			"fichier": "94b22887.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+			"title": "Compléter une branche d'un arbre pondéré",
+			"fichier": "9d7c4d98.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "a9c71276-30e3-406f-8082-248cce389824",
+			"title": "Test de dépistage",
+			"fichier": "a9c71276.json",
+			"avant": ["1_SPE", "T_TECHNO", "T_COMP"],
+			"apres": ["1_SPE", "T_TECHNO", "T_COMP", "1_GEN"]
+		},
+		{
+			"id": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+			"title": "Cours : formule du produit",
+			"fichier": "ad1e88e2.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+			"title": "Construire un arbre pondéré",
+			"fichier": "b28f4a68.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+			"title": "Tableau croisé : intersection et probabilité d'un événement",
+			"fichier": "cf548ea1.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "d7507e78-4041-441a-82fc-40de926f92cc",
+			"title": "Probabilité conditionnelle sur un arbre",
+			"fichier": "d7507e78.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+			"title": "Cours : probabilité conditionnelle dans un tableau croisé",
+			"fichier": "e4f23d67.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+			"title": "Cours : la règle du nœud dans un arbre pondéré",
+			"fichier": "f11b9fd9.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+			"title": "Cours : probabilité du contraire sachant A",
+			"fichier": "f1a41dfa.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		},
+		{
+			"id": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+			"title": "Tableau croisé : probabilité de A sachant B",
+			"fichier": "f3e68e4b.json",
+			"avant": ["2"],
+			"apres": ["2", "1_GEN"]
+		}
+	],
+	"tags": [
+		{
+			"id": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+			"title": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+			"fichier": "1317fe6f.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-393"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+			"title": "Probabilité d'un chemin dans un arbre pondéré",
+			"fichier": "1cfc575d.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["TCOMP-302", "TSPE-616", "2-399"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "209861fb-4b54-4b30-8a54-c264d024d258",
+			"title": "Méthode : calculer une probabilité « inverse » (étapes)",
+			"fichier": "209861fb.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+			"avant": ["2-400"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+			"title": "Méthode : quelle probabilité est demandée ?",
+			"fichier": "23b6bb77.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+			"avant": ["2-400"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "253004ec-e083-4bfb-b5bd-f10a170db144",
+			"title": "Cours : probabilité d'un chemin dans un arbre pondéré",
+			"fichier": "253004ec.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-399"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "2745226e-c500-47f1-9f17-281aeace0a50",
+			"title": "Méthode : dans un tableau croisé, quelle division ?",
+			"fichier": "2745226e.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["2-396"],
+			"ajoutes": ["1GEN-066"]
+		},
+		{
+			"id": "289a085b-f715-4efe-8765-13ee57d30ce8",
+			"title": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+			"fichier": "289a085b.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+			"title": "Contrôle qualité : d'où vient la pièce défectueuse ?",
+			"fichier": "2c116f4d.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["1SPE-340", "TTECHNO-056"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "2d926c62-980a-4f7b-b176-14da96433a43",
+			"title": "Cours : énoncer la définition de la probabilité conditionnelle",
+			"fichier": "2d926c62.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "31096bae-515c-40e9-8305-000c28258afb",
+			"title": "Traduire un énoncé en notations de probabilités",
+			"fichier": "31096bae.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-395"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+			"title": "Tableau croisé : probabilités conditionnelles sachant A",
+			"fichier": "4016b05c.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["TCOMP-302", "2-396"],
+			"ajoutes": ["1GEN-066"]
+		},
+		{
+			"id": "406224a9-22e5-4f95-b70d-65be50c5885f",
+			"title": "Méthode : un pourcentage, quelle probabilité ?",
+			"fichier": "406224a9.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-395"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+			"title": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+			"fichier": "462d5ee0.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "526ea067-42c0-4eae-82a6-678a503374ca",
+			"title": "Cours : définition de la probabilité conditionnelle",
+			"fichier": "526ea067.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+			"title": "Formule des probabilités totales",
+			"fichier": "5ba712bc.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["1SPE-340", "1TECHNO-092", "TTECHNO-055"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+			"title": "Probabilité « inverse » à partir d'un arbre",
+			"fichier": "69a05f98.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["TCOMP-302", "1SPE-340", "TTECHNO-056"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+			"title": "Construire un arbre pondéré à partir d'un énoncé",
+			"fichier": "6dd2f133.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["1SPE-340", "TTECHNO-056", "1TECHNO-092"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+			"title": "Cours : « et », « parmi », « sachant »",
+			"fichier": "73bbca44.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+			"avant": ["2-400"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "77d6fedc-1643-4451-a685-2451dc1616cb",
+			"title": "Parmi les… : modéliser un tableau croisé ou un sondage",
+			"fichier": "77d6fedc.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["TCOMP-302", "2-390"],
+			"ajoutes": ["1GEN-066"]
+		},
+		{
+			"id": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+			"title": "Cours : ce que porte une branche d'un arbre pondéré",
+			"fichier": "832ca79c.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-398"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+			"title": "Méthode : que calculer avec P(A) et P_A(B) ?",
+			"fichier": "8513366b.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+			"title": "Cours : vrai ou faux sur la probabilité conditionnelle",
+			"fichier": "85f4e5b0.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+			"title": "Faux positifs : P_M(T) ou P_T(M)",
+			"fichier": "94b22887.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+			"avant": ["2-400"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+			"title": "Compléter une branche d'un arbre pondéré",
+			"fichier": "9d7c4d98.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-398", "TCOMP-302"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "a9c71276-30e3-406f-8082-248cce389824",
+			"title": "Test de dépistage",
+			"fichier": "a9c71276.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["TCOMP-302", "1SPE-340", "TTECHNO-056"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+			"title": "Cours : formule du produit",
+			"fichier": "ad1e88e2.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+			"title": "Construire un arbre pondéré",
+			"fichier": "b28f4a68.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-393"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+			"title": "Tableau croisé : intersection et probabilité d'un événement",
+			"fichier": "cf548ea1.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["2-488"],
+			"ajoutes": ["1GEN-066"]
+		},
+		{
+			"id": "d7507e78-4041-441a-82fc-40de926f92cc",
+			"title": "Probabilité conditionnelle sur un arbre",
+			"fichier": "d7507e78.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-397"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+			"title": "Cours : probabilité conditionnelle dans un tableau croisé",
+			"fichier": "e4f23d67.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["2-396"],
+			"ajoutes": ["1GEN-066"]
+		},
+		{
+			"id": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+			"title": "Cours : la règle du nœud dans un arbre pondéré",
+			"fichier": "f11b9fd9.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+			"avant": ["2-398"],
+			"ajoutes": ["1GEN-067"]
+		},
+		{
+			"id": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+			"title": "Cours : probabilité du contraire sachant A",
+			"fichier": "f1a41dfa.json",
+			"noeud": "Probabilités > Probabilités conditionnelles",
+			"avant": ["2-390"],
+			"ajoutes": ["1GEN-065"]
+		},
+		{
+			"id": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+			"title": "Tableau croisé : probabilité de A sachant B",
+			"fichier": "f3e68e4b.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+			"avant": ["TCOMP-302", "2-396"],
+			"ajoutes": ["1GEN-066"]
+		}
+	]
+}

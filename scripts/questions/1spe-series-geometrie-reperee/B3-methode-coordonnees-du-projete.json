@@ -1,0 +1,99 @@
+{
+	"id": "bd4bf029-d6c6-4652-853c-f299a9b3a9cd",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > projeté orthogonal",
+		"point": "1SPE-331"
+	},
+	"title": "Méthode : coordonnées du projeté orthogonal",
+	"description": "Étapes à ranger : perpendiculaire Δ par M (vecteur normal de d), équation, système, H ; ou MH = kn, H en fonction de k, H ∈ d, conclure.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on cherche les coordonnées du projeté orthogonal $H$ du point $M(4\\,;1)$ sur la droite $d$ d'équation $x+2y-1=0$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Un vecteur normal de $d$ est $\\vec{n}\\begin{pmatrix}1\\\\2\\end{pmatrix}$ : il dirige la perpendiculaire $\\Delta$ à $d$ passant par $M$\n- Équation de $\\Delta$ : $2x-y-7=0$\n- Résoudre le système formé par les équations de $d$ et de $\\Delta$\n- Sa solution donne $H(3\\,;-1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$H$ est l'intersection de $d$ et de la perpendiculaire à $d$ passant par $M$.",
+					"On écrit l'équation de cette perpendiculaire, puis on résout le système."
+				]
+			},
+			"hint": "$H$ est sur $d$ et sur une autre droite : laquelle ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on cherche les coordonnées du projeté orthogonal $H$ du point $M(4\\,;1)$ sur la droite $d$ d'équation $x+2y-1=0$, sans écrire une deuxième équation. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $\\overrightarrow{MH}$ est colinéaire au vecteur normal $\\vec{n}\\begin{pmatrix}1\\\\2\\end{pmatrix}$ : $\\overrightarrow{MH}=k\\vec{n}$\n- Donc $H(4+k\\,;1+2k)$\n- $H$ est sur $d$ : $(4+k)+2(1+2k)-1=0$, d'où $k=-1$\n- Conclure : $H(3\\,;-1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$(MH)$ est perpendiculaire à $d$ : $\\overrightarrow{MH}$ est colinéaire à $\\vec{n}$.",
+					"On écrit $H$ en fonction de $k$, puis on traduit $H\\in d$."
+				]
+			},
+			"hint": "Quelle est la direction de $(MH)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

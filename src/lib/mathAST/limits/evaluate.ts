@@ -81,6 +81,7 @@ import { rewriteReciprocalTrig } from './reciprocal-trig';
 import { evaluatePiecewiseLimit } from './piecewise';
 import {
 	limitByGeneralizedDegree,
+	limitByExponentialDecay,
 	involvesFractionalPower,
 	exactConstantNode,
 	exactConstantRational
@@ -98,6 +99,15 @@ import {
 import type { Rational } from '../normal/types';
 import { rationalToNode } from '../common/numeric';
 import { reciprocalByConjugate, rewriteIndeterminateSum } from './sum-reduction';
+import {
+	absorbIntoLogarithm,
+	canonicalOrNull,
+	containsExponentialOf,
+	exponentialArgument,
+	exponentialRates,
+	invertVariable,
+	reducedQuotients
+} from './exponential-rewrites';
 import {
 	classifyWithSign,
 	isSignedInfinity,
@@ -384,6 +394,60 @@ export function evaluateLimit(
 	if (refusal !== null) {
 		throw new LimitError(refusal, 'INVALID_VARIABLE');
 	}
+	const known =
+		pendingEvaluations === 0 ? undefined : memoizedLimit(expr, variable, approach, direction);
+	if (known !== undefined) return known;
+	if (pendingEvaluations === 0) {
+		limitMemo.clear();
+		lateRuleEntries = 0;
+	}
+	pendingEvaluations++;
+	try {
+		const result = evaluateLimitOnce(expr, variable, approach, direction, options);
+		limitMemo.set(memoKey(expr, variable, approach, direction), result);
+		return result;
+	} finally {
+		pendingEvaluations--;
+		if (pendingEvaluations === 0) limitMemo.clear();
+	}
+}
+
+/**
+ * Limites déjà calculées pour la limite demandée : les stratégies reposent la
+ * même question par plusieurs chemins. Vidé à la fin de chaque demande.
+ */
+const limitMemo = new Map<string, LimitResult>();
+/** Appels d'`evaluateLimit` EN COURS ; 0 = une nouvelle demande. */
+let pendingEvaluations = 0;
+
+/** Un refus dépend des garde-fous d'imbrication : ils entrent dans la clé. */
+function memoKey(
+	expr: MathNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection
+): string {
+	const guards = [nestedSums, nestedProducts, nestedRewrites, nestedExpLog, nestedLateRules];
+	return JSON.stringify([guards, variable, direction, approach, expr]);
+}
+
+function memoizedLimit(
+	expr: MathNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection
+): LimitResult | undefined {
+	return limitMemo.get(memoKey(expr, variable, approach, direction));
+}
+
+/** Le calcul d'une limite, sans mémoire. */
+function evaluateLimitOnce(
+	expr: MathNode | LimitNode,
+	variable: string | undefined,
+	approach: MathNode | undefined,
+	direction: LimitDirection,
+	options: LimitOptions
+): LimitResult {
 	const greekResult = evaluateGreekVariableLimit(expr, variable, approach, direction, options);
 	if (greekResult !== null) return greekResult;
 	const piecewiseResult = piecewiseLimit(expr, variable, approach, direction, options);
@@ -799,6 +863,27 @@ function evaluateLimitExactForm(
 				opts
 			);
 		}
+	}
+
+	// Stratégie 2.4 (V274) : A·sin u ou A/sin u, A exponentielle — pas de
+	// limite. Avant la composition, dont l'échantillonnage déborde des
+	// flottants : 1/(e^{−1/x} sin(1/x)) était rendu +∞ en 0⁺ et 0 en 0⁻.
+	if (
+		oscillatingFactorWithoutLimit(stripDelimiters(expression), varName, approachPoint, dir, options)
+	) {
+		return createResult(
+			null,
+			varName,
+			approachPoint,
+			dir,
+			'does-not-exist',
+			'none',
+			'composition',
+			recorder,
+			opts,
+			'La fonction oscille sans se rapprocher d’une valeur',
+			'oscillation'
+		);
 	}
 
 	// Stratégie 2.45 : f(u) avec f continue en la limite EXACTE et finie de u
@@ -1369,6 +1454,94 @@ function evaluateLimitExactForm(
 		);
 	}
 
+	// Stratégie 7.6 (L77) : exposants de x entiers écrits autrement qu'en entier
+	// positif — x^{-1} = 1/x, x^{4/2} = x² —, réécrits partout dans
+	// l'expression : x^{-1} sin x en 0 devient sin(x)·(1/x), x^{4/2} en −∞
+	// devient x². En dernier recours, comme 7.5 : rien de ce qui aboutissait
+	// ne change d'écriture.
+	const integerPowers = tryWrittenIntegerPowers(expression, varName, approachPoint, dir, options);
+	if (integerPowers !== null) {
+		const { result, rewritten } = integerPowers;
+		recorder.recordStepByRule(
+			'composition',
+			expression,
+			rewritten,
+			'summarized',
+			approachPoint,
+			'Écriture des puissances : x^{-n} = 1/x^n'
+		);
+		return createResult(
+			result.value,
+			varName,
+			approachPoint,
+			dir,
+			result.status,
+			indeterminateForm,
+			'composition',
+			recorder,
+			opts,
+			result.error,
+			result.noLimitReason
+		);
+	}
+
+	// Stratégie 7.7 (L77) : croissance comparée en ±∞, R·e^u avec u → −∞
+	// comme une puissance de x (x³e^{−x²+x}, x²e^{−√x}) : 0, exact.
+	const decay = limitByExponentialDecay(expression, varName, approachPoint);
+	if (decay !== null) {
+		recorder.recordStepByRule(
+			'infinity-analysis',
+			expression,
+			decay,
+			'summarized',
+			approachPoint,
+			'Croissance comparée : l’exponentielle l’emporte sur les puissances'
+		);
+		return createResult(
+			decay,
+			varName,
+			approachPoint,
+			dir,
+			'exact',
+			indeterminateForm,
+			'infinity-analysis',
+			recorder,
+			opts
+		);
+	}
+
+	// Stratégies 7.8 (V212) : limites de lycée que rien ci-dessus ne lève. Après
+	// toutes les autres, relecture de `e^u` comprise : ce qui aboutissait garde
+	// sa valeur et sa technique.
+	const lateRule = tryLateRules(expression, varName, approachPoint, dir, options);
+	if (lateRule !== null) {
+		recorder.recordStepByRule(
+			lateRule.technique,
+			expression,
+			lateRule.value ?? expression,
+			'summarized',
+			approachPoint,
+			lateRule.description
+		);
+		return createResult(
+			lateRule.value,
+			varName,
+			approachPoint,
+			dir,
+			lateRule.value === null
+				? 'does-not-exist'
+				: isInfinity(lateRule.value)
+					? 'infinite'
+					: 'exact',
+			indeterminateForm,
+			lateRule.technique,
+			recorder,
+			opts,
+			lateRule.value === null ? 'Les limites à gauche et à droite sont différentes' : undefined,
+			lateRule.value === null ? 'sides-differ' : undefined
+		);
+	}
+
 	// Seule une valeur approchée a été trouvée : rendue comme telle, jamais 'exact'
 	if (approximateValue !== null) {
 		return createResult(
@@ -1409,7 +1582,8 @@ function evaluateLimitExactForm(
  * forme de somme, produit, quotient par une constante, opposé) avec u → ±∞ du
  * côté demandé : f oscille, elle n'a pas de limite. En bilatéral en un point
  * fini, u doit tendre vers l'infini des deux côtés (sin(1/x) en 0).
- * Toute autre forme (x sin x, sin x + cos x) : false, on ne conclut pas.
+ * Toute autre forme (x sin x, sin x + cos x) : false, on ne conclut pas ;
+ * A·sin u, A exponentielle, relève de `oscillatingFactorWithoutLimit`.
  */
 function oscillatesWithoutLimit(
 	expression: MathNode,
@@ -1442,6 +1616,91 @@ function oscillatesWithoutLimit(
 	const split = splitConstantFactor(node, varName);
 	if (split === null || !isSafeNonZeroConstant(split.constant)) return false;
 	return oscillatesWithoutLimit(split.rest, varName, approach, dir, options);
+}
+
+/** Les facteurs d'un quotient ou d'un produit, à toute profondeur, au-dessus et au-dessous. */
+function quotientFactors(node: MathNode): { above: MathNode[]; below: MathNode[] } {
+	const bare = stripDelimiters(node);
+	if (isOpposite(bare)) {
+		const inner = quotientFactors(bare.operand);
+		return { above: [opposite(number('1')), ...inner.above], below: inner.below };
+	}
+	if (isDivision(bare)) {
+		const top = quotientFactors(bare.numerator);
+		const bottom = quotientFactors(bare.denominator);
+		return { above: [...top.above, ...bottom.below], below: [...top.below, ...bottom.above] };
+	}
+	if (isMultiplication(bare)) {
+		const parts = flattenProductShallow(bare).map((f) => quotientFactors(f.factor));
+		return { above: parts.flatMap((p) => p.above), below: parts.flatMap((p) => p.below) };
+	}
+	return { above: [bare], below: [] };
+}
+
+/** Nulle partout ((x − x)·eˣ), ou forme que le module `normal/` n'écrit pas. */
+function isIdenticallyZero(node: MathNode): boolean {
+	const canonical = canonicalOrNull(node);
+	return canonical === null || isExactZero(canonical);
+}
+
+const TRIGONOMETRIC_NAMES = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'csc']);
+
+/**
+ * f = A·s ou A/s, s = sin u ou cos u avec u → ±∞, et A → ±∞ ou A → L ≠ 0 :
+ * s prend les valeurs 1 et −1 aussi près du point qu'on veut, donc f y prend
+ * des valeurs voisines de A et de −A — pas de limite (V274 :
+ * 1/(e^{−1/x} sin(1/x)) en 0⁺, rendu +∞). A → 0 ne prouve rien : sin(x)/x → 0.
+ * En bilatéral, un seul côté sans limite suffit.
+ *
+ * Seulement quand A contient une exponentielle : x sin x et 1/(x sin(1/x))
+ * gardent leur refus, « je ne sais pas » (décision de David, V71).
+ */
+function oscillatingFactorWithoutLimit(
+	node: MathNode,
+	varName: string,
+	approach: MathNode,
+	dir: LimitDirection,
+	options: LimitOptions
+): boolean {
+	if (!isDivision(node) && !isMultiplication(node)) return false;
+	const { above, below } = quotientFactors(node);
+	const oscillating = (factor: MathNode) =>
+		isFunction(factor) &&
+		(factor.name === 'sin' || factor.name === 'cos') &&
+		factor.args.length === 1 &&
+		containsVariable(factor.args[0], varName);
+	const found = [...above, ...below].filter(oscillating);
+	if (found.length !== 1) return false;
+	const [wave] = found;
+	if (!isFunction(wave)) return false;
+
+	const productOf = (factors: readonly MathNode[]): MathNode =>
+		factors.reduce<MathNode | null>(
+			(acc, f) => (acc === null ? f : multiply(acc, f, 'dot')),
+			null
+		) ?? number('1');
+	const numerator = productOf(above.filter((f) => f !== wave));
+	const denominators = below.filter((f) => f !== wave);
+	const amplitude =
+		denominators.length === 0 ? numerator : divide(numerator, productOf(denominators), 'fraction');
+	if (!containsExponentialOf(amplitude, varName)) return false;
+
+	// s au dénominateur : f explose à chaque zéro de s, avec les deux signes,
+	// quelle que soit la limite de A — sauf si A s'y annule, ce qu'une
+	// amplitude sans fonction trigonométrique ne fait pas indéfiniment
+	const polesAccumulate =
+		below.includes(wave) &&
+		findNodes(amplitude, (n) => isFunction(n) && TRIGONOMETRIC_NAMES.has(n.name)).length === 0;
+
+	const sides: LimitDirection[] =
+		dir === 'both' && !isInfinity(approach) ? ['left', 'right'] : [dir];
+	return sides.some((side) => {
+		if (!argumentTendsToInfinity(wave.args[0], varName, approach, side, options)) return false;
+		const limit = toFactorLimit(evaluateLimit(amplitude, varName, approach, side, options));
+		if (limit === null) return false;
+		if (limit.kind === 'infinite' || limit.kind === 'nonzero') return true;
+		return polesAccumulate && !isIdenticallyZero(amplitude);
+	});
 }
 
 /** u → ±∞ du côté demandé (des deux côtés en bilatéral en un point fini). */
@@ -2103,6 +2362,251 @@ function productOverExponential(
 }
 
 // =============================================================================
+// Limites de lycée levées en dernier recours (V212)
+// =============================================================================
+
+/** Une conclusion ; `value` null : limites à gauche et à droite différentes. */
+interface LateConclusion {
+	readonly value: MathNode | null;
+	readonly technique: LimitRule;
+	readonly description: string;
+}
+
+/**
+ * Garde-fous : ces règles rappellent `evaluateLimit` sur des expressions qui
+ * peuvent y revenir. La profondeur borne l'imbrication ; le budget, le nombre
+ * d'entrées pour UNE limite demandée — six règles à trois niveaux, sans lui,
+ * occupaient plus de 50 s sur ln(1 + e^{1/x})/e^{1/x}.
+ */
+const MAX_NESTED_LATE_RULES = 3;
+const MAX_LATE_RULE_ENTRIES = 16;
+let nestedLateRules = 0;
+let lateRuleEntries = 0;
+
+function tryLateRules(
+	expression: MathNode,
+	varName: string,
+	approach: MathNode,
+	dir: LimitDirection,
+	options: LimitOptions
+): LateConclusion | null {
+	const node = stripDelimiters(expression);
+	if (!concernsLateRules(node, varName)) return null;
+	// Sans côté, en un point fini : les deux côtés, chacun par le moteur entier,
+	// puis comparés. Aucune règle ne conclut à elle seule des deux côtés.
+	if (dir === 'both' && !isInfinity(approach)) {
+		const left = concludedLimit(evaluateLimit(node, varName, approach, 'left', options));
+		if (left === null) return null;
+		const right = concludedLimit(evaluateLimit(node, varName, approach, 'right', options));
+		if (right === null) return null;
+		const same = structurallyEqual(left.value, right.value);
+		return {
+			value: same ? left.value : null,
+			technique: 'one-sided',
+			description: same
+				? 'Limites à gauche et à droite égales'
+				: 'Limites à gauche et à droite différentes'
+		};
+	}
+	if (nestedLateRules >= MAX_NESTED_LATE_RULES) return null;
+	if (lateRuleEntries >= MAX_LATE_RULE_ENTRIES) return null;
+	nestedLateRules++;
+	lateRuleEntries++;
+	try {
+		const limitOf = (inner: MathNode): MathNode | null =>
+			concludedLimit(evaluateLimit(inner, varName, approach, dir, options))?.value ?? null;
+		return (
+			tryBoundedOrAbsoluteOfUnbounded(node, limitOf) ??
+			tryQuotientOfLimits(node, varName, approach, dir, options) ??
+			tryExponentialRate(node, varName, limitOf) ??
+			tryAbsorbedLogarithm(node, varName, approach, limitOf) ??
+			tryReducedQuotient(node, varName, limitOf) ??
+			tryInverseVariable(node, varName, approach, dir, options)
+		);
+	} finally {
+		nestedLateRules--;
+	}
+}
+
+/** Une expression que ces règles peuvent lever : exponentielle, arctan, |·| ou quotient. */
+function concernsLateRules(node: MathNode, varName: string): boolean {
+	return (
+		containsExponentialOf(node, varName) ||
+		findNodes(
+			node,
+			(n) => isDivision(n) || (isFunction(n) && (n.name === 'arctan' || n.name === 'abs'))
+		).length > 0
+	);
+}
+
+/** arctan u → ±π/2 et |u| → +∞ quand u → ±∞. */
+function tryBoundedOrAbsoluteOfUnbounded(
+	node: MathNode,
+	limitOf: (inner: MathNode) => MathNode | null
+): LateConclusion | null {
+	if (!isFunction(node) || node.args.length !== 1) return null;
+	if (node.name !== 'arctan' && node.name !== 'abs') return null;
+	const inner = limitOf(node.args[0]);
+	if (inner === null || !isInfinity(inner)) return null;
+	if (node.name === 'abs') {
+		return {
+			value: positiveInfinity(),
+			technique: 'composition',
+			description: 'Composition : |u| tend vers +∞ quand u tend vers ±∞'
+		};
+	}
+	const halfPi = divide(mathConstant('pi'), number('2'), 'fraction');
+	return {
+		value: inner.sign === 'positive' ? halfPi : opposite(halfPi),
+		technique: 'composition',
+		description: 'Composition : arctan u tend vers ±π/2 quand u tend vers ±∞'
+	};
+}
+
+/**
+ * lim N/D = lim N / lim D quand D a une limite finie NON NULLE, ou 0 quand N
+ * est de limite finie et D → ±∞. N somme et D → ±∞ : quotient terme à terme,
+ * (x − ln x)/x = x/x − ln(x)/x. Un dénominateur qui tend vers 0 : null.
+ */
+function tryQuotientOfLimits(
+	node: MathNode,
+	varName: string,
+	approach: MathNode,
+	dir: LimitDirection,
+	options: LimitOptions
+): LateConclusion | null {
+	if (!isDivision(node) || !containsVariable(node.denominator, varName)) return null;
+	const factorLimit = (inner: MathNode): FactorLimit | null =>
+		toFactorLimit(evaluateLimit(stripDelimiters(inner), varName, approach, dir, options));
+	const denominator = factorLimit(node.denominator);
+	if (denominator === null || denominator.kind === 'zero' || denominator.kind === 'finite') {
+		return null;
+	}
+
+	const numeratorSum = stripDelimiters(node.numerator);
+	const numerator = factorLimit(node.numerator);
+	const quotientRule = (value: MathNode): LateConclusion => ({
+		value,
+		technique: 'quotient',
+		description: 'Limite d’un quotient : lim f/g = lim f / lim g'
+	});
+	if (numerator !== null) {
+		if (denominator.kind === 'infinite') {
+			if (numerator.kind !== 'infinite') return quotientRule(number('0'));
+		} else if (numerator.kind === 'infinite') {
+			return quotientRule(
+				numerator.sign * denominator.sign > 0 ? positiveInfinity() : negativeInfinity()
+			);
+		} else if (numerator.kind === 'zero') {
+			return quotientRule(number('0'));
+		} else {
+			const quotient = divide(numerator.value, denominator.value, 'fraction');
+			return quotientRule(exactConstantNode(quotient) ?? quotient);
+		}
+	}
+
+	if (denominator.kind !== 'infinite') return null;
+	if (!isAddition(numeratorSum) && !isSubtraction(numeratorSum)) return null;
+	const split = flattenSumShallow(numeratorSum).reduce<MathNode | null>((acc, { sign, term }) => {
+		const part = divide(stripDelimiters(term), node.denominator, 'fraction');
+		if (acc === null) return sign === '+' ? part : opposite(part);
+		return sign === '+' ? add(acc, part) : subtract(acc, part);
+	}, null);
+	if (split === null) return null;
+	const value = trySumOfLimits(split, varName, approach, dir, options);
+	return value === null
+		? null
+		: {
+				value,
+				technique: 'linearity',
+				description: 'Quotient écrit terme à terme : (f + g)/h = f/h + g/h'
+			};
+}
+
+/**
+ * A·eᵛ + R, v → 0 et A·v de limite finie : A·(eᵛ − 1) = A·v·(eᵛ − 1)/v a la
+ * limite de A·v. x e^{1/x} − x en ±∞ : x·(1/x) → 1.
+ */
+function tryExponentialRate(
+	node: MathNode,
+	varName: string,
+	limitOf: (inner: MathNode) => MathNode | null
+): LateConclusion | null {
+	for (const rate of exponentialRates(node, varName)) {
+		const exponentLimit = limitOf(rate.exponent);
+		if (exponentLimit === null || !isExactZero(exponentLimit)) continue;
+		const linearLimit = limitOf(rate.linearPart);
+		if (linearLimit === null || isInfinity(linearLimit)) continue;
+		const value = limitOf(rate.equivalent);
+		if (value === null) continue;
+		return {
+			value,
+			technique: 'known-limit',
+			description: 'Taux d’accroissement de exp en 0 : (eᵘ − 1)/u tend vers 1 quand u tend vers 0'
+		};
+	}
+	return null;
+}
+
+/** ln u + R = ln(u·e^R) en ±∞ : ln(1 + eˣ) − x = ln(e^{−x} + 1) → 0. */
+function tryAbsorbedLogarithm(
+	node: MathNode,
+	varName: string,
+	approach: MathNode,
+	limitOf: (inner: MathNode) => MathNode | null
+): LateConclusion | null {
+	if (!isInfinity(approach)) return null;
+	const rewritten = absorbIntoLogarithm(node, varName);
+	const value = rewritten === null ? null : limitOf(rewritten);
+	return value === null
+		? null
+		: {
+				value,
+				technique: 'algebraic-simplification',
+				description: 'Un seul logarithme : ln u + v = ln(u eᵛ)'
+			};
+}
+
+/**
+ * Quotient à exponentielle, simplifié ou au logarithme développé :
+ * x e^{1/x}/x = e^{1/x} ; ln(1 + eˣ)/x = (x + ln(e^{−x} + 1))/x.
+ */
+function tryReducedQuotient(
+	node: MathNode,
+	varName: string,
+	limitOf: (inner: MathNode) => MathNode | null
+): LateConclusion | null {
+	for (const rewritten of reducedQuotients(node, varName)) {
+		const value = limitOf(rewritten);
+		if (value !== null) {
+			return {
+				value,
+				technique: 'algebraic-simplification',
+				description: 'Quotient réécrit en simplifiant l’exponentielle'
+			};
+		}
+	}
+	return null;
+}
+
+/** t = 1/x en 0, côté par côté : x e^{1/x} en 0⁺ devient eᵗ/t en +∞. */
+function tryInverseVariable(
+	node: MathNode,
+	varName: string,
+	approach: MathNode,
+	dir: LimitDirection,
+	options: LimitOptions
+): LateConclusion | null {
+	if (isInfinity(approach) || literalNumberValue(approach) !== 0) return null;
+	const description = `Changement de variable : t = 1/${varName}`;
+	const inverted = invertVariable(node, varName);
+	if (inverted === null) return null;
+	const point = dir === 'right' ? positiveInfinity() : negativeInfinity();
+	const value = concludedLimit(evaluateLimit(inverted, varName, point, 'both', options));
+	return value === null ? null : { value: value.value, technique: 'composition', description };
+}
+
+// =============================================================================
 // Somme en ±∞ : terme dominant
 // =============================================================================
 
@@ -2133,15 +2637,6 @@ function toTermLimit(result: LimitResult): TermLimit | null {
 	const numeric = literalNumberValue(value);
 	if (numeric === null) return null;
 	return { kind: 'finite', value: numeric };
-}
-
-/** Exposant `u` de `e^u` ou `exp(u)`, sinon null. */
-function exponentialArgument(node: MathNode): MathNode | null {
-	if (isSuperscript(node) && isEulerBase(node.base)) return node.superscript;
-	if (isFunction(node) && node.name.toLowerCase() === 'exp' && node.args.length === 1) {
-		return node.args[0];
-	}
-	return null;
 }
 
 /** Retire les signes `−` et parenthèses de tête : `−(−A)` → { sign: 1, node: A }. */
@@ -2460,6 +2955,55 @@ function tryNegativePowerAsReciprocal(
 		exponent.n === -1n ? expr.base : power(expr.base, number((-exponent.n).toString())),
 		'fraction'
 	);
+	nestedRewrites++;
+	try {
+		const result = evaluateLimit(rewritten, varName, approach, dir, options);
+		const concluded =
+			(result.status === 'exact' || result.status === 'infinite') && result.value !== null;
+		return concluded || result.status === 'does-not-exist' ? { result, rewritten } : null;
+	} finally {
+		nestedRewrites--;
+	}
+}
+
+/**
+ * x^r, r un entier ÉCRIT autrement qu'en entier positif (−1, 4/2), x la
+ * variable elle-même : x^{−n} → 1/xⁿ, x^{4/2} → x². Identités exactes,
+ * domaine compris (r est entier). `null` si rien n'est réécrit. Une autre
+ * base reste telle quelle : (sin x / x)^{−1} en +∞ n'a pas de limite, et
+ * 1/(sin x / x) y rendait −∞.
+ */
+function rewriteWrittenIntegerPowers(expr: MathNode, varName: string): MathNode | null {
+	let changed = false;
+	const rewritten = mapNode(expr, (node) => {
+		if (!isSuperscript(node) || isNumber(node.superscript)) return node;
+		const base = isDelimiter(node.base) ? node.base.content : node.base;
+		if (!isVariable(base) || base.name !== varName) return node;
+		const exponent = exactConstantRational(node.superscript);
+		if (exponent === null || exponent.d !== 1n || exponent.n === 0n) return node;
+		const magnitude = exponent.n < 0n ? -exponent.n : exponent.n;
+		const raised = magnitude === 1n ? base : power(base, number(magnitude.toString()));
+		changed = true;
+		return exponent.n < 0n ? divide(number('1'), raised, 'fraction') : raised;
+	});
+	return changed ? rewritten : null;
+}
+
+/**
+ * Limite de l'expression aux puissances entières réécrites
+ * (`rewriteWrittenIntegerPowers`), ou null si rien n'est réécrit ou si elle
+ * ne conclut pas.
+ */
+function tryWrittenIntegerPowers(
+	expr: MathNode,
+	varName: string,
+	approach: MathNode,
+	dir: LimitDirection,
+	options: LimitOptions
+): { result: LimitResult; rewritten: MathNode } | null {
+	if (nestedRewrites >= MAX_NESTED_REWRITES) return null;
+	const rewritten = rewriteWrittenIntegerPowers(expr, varName);
+	if (rewritten === null) return null;
 	nestedRewrites++;
 	try {
 		const result = evaluateLimit(rewritten, varName, approach, dir, options);
@@ -3056,7 +3600,7 @@ function tryDirectSubstitutionNumeric(
 	const numericValue = computeNumericValue(substituted);
 
 	if (numericValue !== null && Number.isFinite(numericValue)) {
-		const resultNode: MathNode = { type: 'number', value: cleanNumberString(numericValue) };
+		const resultNode: MathNode = numericNode(cleanNumberString(numericValue));
 		recorder.recordStepByRule(
 			'direct-substitution',
 			expr,

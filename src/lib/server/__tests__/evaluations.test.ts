@@ -11,7 +11,7 @@ import {
 	getEvaluation,
 	getEvaluationResults,
 	getStudentAssignments,
-	validateAttempt
+	planStudentAssignments
 } from '../evaluations';
 import { called, createFakeSupabase, type Result } from './helpers/fake-supabase';
 import type { DbSeries } from '#lib/types/evaluation.ts';
@@ -32,6 +32,10 @@ const SERIES: DbSeries = {
 	description: null,
 	grade: '6',
 	items: [ITEM],
+	notion_node_id: null,
+	series_type: null,
+	group_name: null,
+	part_name: null,
 	created_by: TEACHER,
 	created_at: '2026-09-30T10:00:00Z',
 	updated_at: '2026-09-30T10:00:00Z'
@@ -65,14 +69,7 @@ beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
-describe('countAttempts / validateAttempt (B14)', () => {
-	const published = {
-		id: EVALUATION,
-		status: 'published' as const,
-		deadline: null,
-		max_attempts: 2
-	};
-
+describe('countAttempts (B14)', () => {
 	it('compte les séances par evaluation_id ET élève', async () => {
 		const fake = createFakeSupabase(() => ({ count: 1 }));
 		expect(await countAttempts(fake.client, EVALUATION, STUDENT)).toBe(1);
@@ -81,56 +78,6 @@ describe('countAttempts / validateAttempt (B14)', () => {
 		expect(called(query, 'eq', 'evaluation_id', EVALUATION)).toBe(true);
 		expect(called(query, 'eq', 'user_id', STUDENT)).toBe(true);
 		expect(query.calls.some((c) => JSON.stringify(c.args).includes('assignment_id'))).toBe(false);
-	});
-
-	it('tentatives restantes = max_attempts de l’évaluation − séances', async () => {
-		const fake = createFakeSupabase(() => ({ count: 1 }));
-		expect(await validateAttempt(fake.client, published, STUDENT)).toEqual({
-			can_attempt: true,
-			attempts_remaining: 1,
-			deadline_passed: false,
-			current_attempts: 1
-		});
-	});
-
-	it('max_attempts atteint : refusé', async () => {
-		const fake = createFakeSupabase(() => ({ count: 2 }));
-		const result = await validateAttempt(fake.client, published, STUDENT);
-		expect(result.can_attempt).toBe(false);
-		expect(result.reason).toBe('Nombre maximal de tentatives atteint');
-	});
-
-	it('max_attempts nul : illimité', async () => {
-		const fake = createFakeSupabase(() => ({ count: 9 }));
-		const result = await validateAttempt(
-			fake.client,
-			{ ...published, max_attempts: null },
-			STUDENT
-		);
-		expect(result).toMatchObject({ can_attempt: true, attempts_remaining: null });
-	});
-
-	it('date limite de l’évaluation dépassée : refusé sans compter', async () => {
-		const fake = createFakeSupabase(() => ({ count: 0 }));
-		const result = await validateAttempt(
-			fake.client,
-			{ ...published, deadline: '2020-01-01T00:00:00Z' },
-			STUDENT
-		);
-		expect(result).toMatchObject({ can_attempt: false, deadline_passed: true });
-		expect(fake.on('test_sessions')).toHaveLength(0);
-	});
-
-	it('comptage en panne : refusé (on n’accorde pas une tentative injustifiable)', async () => {
-		const fake = createFakeSupabase(() => ({ error: { message: 'réseau' } }));
-		const result = await validateAttempt(fake.client, published, STUDENT);
-		expect(result.can_attempt).toBe(false);
-	});
-
-	it('évaluation non publiée : refusé', async () => {
-		const fake = createFakeSupabase(() => ({ count: 0 }));
-		const result = await validateAttempt(fake.client, { ...published, status: 'draft' }, STUDENT);
-		expect(result.can_attempt).toBe(false);
 	});
 });
 
@@ -289,6 +236,121 @@ describe('getStudentAssignments', () => {
 		const fake = createFakeSupabase((table) => responses[table]);
 		expect(await getStudentAssignments(fake.client, STUDENT)).toEqual([]);
 	});
+
+	describe('contrôle archivé (D22) : l’élève le garde, ne compose plus', () => {
+		function archivedWith(sessions: Result) {
+			const responses: Record<string, Result> = {
+				class_members: { data: [] },
+				evaluation_assignments: {
+					data: [
+						{
+							id: ASSIGNMENT,
+							evaluation_id: EVALUATION,
+							class_id: null,
+							student_id: STUDENT,
+							assigned_by: TEACHER,
+							assigned_at: '2026-09-30T10:00:00Z',
+							evaluation: evaluationRow({ status: 'archived' })
+						}
+					]
+				},
+				test_sessions: sessions
+			};
+			return createFakeSupabase((table) => responses[table]);
+		}
+
+		it('composé : terminé, avec sa meilleure note, sans « Reprendre »', async () => {
+			const fake = archivedWith({
+				data: [
+					{ evaluation_id: EVALUATION, grade: 14, completed_at: '2026-09-30T11:00:00Z' },
+					{ evaluation_id: EVALUATION, grade: null, completed_at: null }
+				]
+			});
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({
+				status: 'completed',
+				best_grade: 14,
+				has_open_attempt: false
+			});
+			expect(assignment.evaluation.status).toBe('archived');
+		});
+
+		it('jamais composé : clos (expired), plus rien à commencer', async () => {
+			const fake = archivedWith({ data: [] });
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({ status: 'expired', has_open_attempt: false });
+		});
+
+		it('seulement une tentative ouverte : clos, pas « en cours »', async () => {
+			const fake = archivedWith({
+				data: [{ evaluation_id: EVALUATION, grade: null, completed_at: null }]
+			});
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({ status: 'expired', has_open_attempt: false });
+		});
+	});
+});
+
+describe('planStudentAssignments (D23)', () => {
+	const LEA = '11111111-aaaa-4aaa-8aaa-111111111111';
+	const TOM = '22222222-aaaa-4aaa-8aaa-222222222222';
+	const ZOE = '33333333-aaaa-4aaa-8aaa-333333333333';
+	const K4B = 'b4b4b4b4-bbbb-4bbb-8bbb-b4b4b4b4b4b4';
+	const K3A = 'a3a3a3a3-aaaa-4aaa-8aaa-a3a3a3a3a3a3';
+	const classes = [
+		{ id: K4B, students: [{ id: LEA, firstname: 'Léa', lastname: null }] },
+		{
+			id: K3A,
+			students: [
+				{ id: TOM, firstname: 'Tom', lastname: null },
+				{ id: ZOE, firstname: 'Zoé', lastname: null }
+			]
+		}
+	];
+
+	it('nominal : les élèves cochés sont nommés', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, TOM],
+				selectedClassIds: [],
+				existing: [],
+				classes
+			})
+		).toEqual({ toAssign: [LEA, TOM], alreadyCovered: [] });
+	});
+
+	it('sa classe a déjà le contrôle : pas ajouté, signalé', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, TOM],
+				selectedClassIds: [],
+				existing: [{ class_id: K3A, student_id: null }],
+				classes
+			})
+		).toEqual({ toAssign: [LEA], alreadyCovered: [TOM] });
+	});
+
+	it('sa classe est cochée en même temps : pas ajouté, signalé', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, ZOE],
+				selectedClassIds: [K4B],
+				existing: [],
+				classes
+			})
+		).toEqual({ toAssign: [ZOE], alreadyCovered: [LEA] });
+	});
+
+	it('déjà nommé : pas une seconde fois ; un doublon dans la liste compte une fois', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [TOM, TOM, ZOE],
+				selectedClassIds: [],
+				existing: [{ class_id: null, student_id: ZOE }],
+				classes
+			})
+		).toEqual({ toAssign: [TOM], alreadyCovered: [ZOE] });
+	});
 });
 
 describe('getEvaluationResults', () => {
@@ -439,6 +501,27 @@ describe('assignEvaluation — propriétaire ou admin (comme la RLS)', () => {
 		expect((insert.args[0] as Record<string, unknown>[])[0]).toMatchObject({
 			evaluation_id: EVALUATION,
 			assigned_by: ADMIN
+		});
+	});
+
+	it('déjà donné (doublon refusé par l’index unique, 23505) : 409 « déjà donné »', async () => {
+		const f = createFakeSupabase((table, calls) => {
+			if (table === 'evaluations') {
+				return { data: called({ table, calls }, 'eq', 'id', EVALUATION) ? evaluationRow() : null };
+			}
+			return { error: { code: '23505', message: 'duplicate key value' } };
+		});
+		await expect(
+			assignEvaluation(
+				f.client,
+				EVALUATION,
+				{ class_ids: [CLASS_ID] },
+				{ id: TEACHER, isAdmin: false }
+			)
+		).rejects.toMatchObject({
+			status: 409,
+			message:
+				'Ce contrôle est déjà donné à une de ces classes ou à un de ces élèves : rien n’a été enregistré. Recharge la page.'
 		});
 	});
 

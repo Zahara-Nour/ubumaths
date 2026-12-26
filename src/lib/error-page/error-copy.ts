@@ -14,6 +14,8 @@
  * @module lib/error-page/error-copy
  */
 
+import { CONNEXION_PERDUE_EXPLANATION } from '#lib/utils/connexion-perdue.ts';
+
 export interface ErrorCopy {
 	title: string;
 	/**
@@ -35,6 +37,13 @@ export interface ErrorCopy {
 	offerLogin: boolean;
 	/** Proposer de recharger la page (erreurs passagères). */
 	offerRetry: boolean;
+	/**
+	 * Coupure réseau : le serveur n'a rien répondu. La page tait alors le code
+	 * (« Erreur 500 ») et la phrase sur π, et explique la coupure à la place.
+	 */
+	connexionPerdue: boolean;
+	/** Phrase sous le titre, seulement pour la coupure réseau. */
+	explanation: string | null;
 }
 
 type Copy = Pick<ErrorCopy, 'title' | 'piTwist'> & Partial<Pick<ErrorCopy, 'piVerb'>>;
@@ -119,8 +128,28 @@ const GENERIC_MESSAGES = new Set(
 	].map(simplify)
 );
 
-/** Les textes de la page pour `status` ; `message` est celui de l'erreur. */
-export function describeError(status: number, message: string | undefined): ErrorCopy {
+/**
+ * Les textes de la page pour `status` ; `message` est celui de l'erreur,
+ * `connexionPerdue` vient de `handleError` (coupure réseau, aucun code HTTP).
+ */
+export function describeError(
+	status: number,
+	message: string | undefined,
+	connexionPerdue = false
+): ErrorCopy {
+	if (connexionPerdue) {
+		return {
+			title: 'Connexion perdue',
+			piVerb: '',
+			piTwist: '',
+			technicalDetail: null,
+			offerLogin: false,
+			offerRetry: true,
+			connexionPerdue: true,
+			explanation: CONNEXION_PERDUE_EXPLANATION
+		};
+	}
+
 	const copy = COPY_BY_STATUS[status] ?? (status >= 500 ? SERVER_ERROR : CLIENT_ERROR);
 	const trimmed = message?.trim() ?? '';
 	const repeatsTitle =
@@ -137,7 +166,9 @@ export function describeError(status: number, message: string | undefined): Erro
 		title: status < 500 && specific !== null ? specific : copy.title,
 		technicalDetail: status >= 500 ? specific : null,
 		offerLogin: status === 401,
-		offerRetry: status >= 500 || status === 408 || status === 429
+		offerRetry: status >= 500 || status === 408 || status === 429,
+		connexionPerdue: false,
+		explanation: null
 	};
 }
 

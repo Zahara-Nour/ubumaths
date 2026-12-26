@@ -1,0 +1,283 @@
+{
+	"id": "57ed76c5-f865-408f-86db-6645c0637a0f",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-424"
+	},
+	"title": "Méthode : comment encadrer une expression ?",
+	"description": "Choisir la démarche, sans calculer : a + b, a − b par −b, −2a (sens changé), 3a + 1, f décroissante (pièges : bornes soustraites, sens gardé)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On sait que $2\\leqslant a\\leqslant 5$ et $1\\leqslant b\\leqslant 3$. Comment encadrer $a+b$ ?\n\n```choix\n- ajouter les bornes : $2+1\\leqslant a+b\\leqslant 5+3$\n- soustraire les bornes : $2-1\\leqslant a+b\\leqslant 5-3$\n- multiplier les bornes : $2\\times 1\\leqslant a+b\\leqslant 5\\times 3$\n- on ne peut pas encadrer $a+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux encadrements de même sens $\\textcolor{{{color:primary.0}}}{\\text{s'ajoutent}}$ : $3\\leqslant a+b\\leqslant 8$."
+				]
+			},
+			"hint": "Écris l'encadrement de chaque morceau de l'expression, puis demande-toi si une multiplication par un négatif retourne tout."
+		},
+		{
+			"statement": "On sait que $2\\leqslant a\\leqslant 5$ et $1\\leqslant b\\leqslant 3$. Comment encadrer $a-b$ ?\n\n```choix\n- encadrer $-b$ ($-3\\leqslant -b\\leqslant -1$), puis ajouter à l'encadrement de $a$\n- soustraire les bornes dans l'ordre : $2-1\\leqslant a-b\\leqslant 5-3$\n- ajouter les bornes : $2+1\\leqslant a-b\\leqslant 5+3$\n- on ne peut pas encadrer $a-b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a-b=a+(-b)$ : on encadre $\\textcolor{{{color:primary.0}}}{\\text{−b}}$ (le sens change), puis on ajoute : $-1\\leqslant a-b\\leqslant 4$.",
+					"Soustraire les bornes dans l'ordre donne $1\\leqslant a-b\\leqslant 2$, faux pour $a=2$, $b=3$."
+				]
+			},
+			"hint": "Écris l'encadrement de chaque morceau de l'expression, puis demande-toi si une multiplication par un négatif retourne tout."
+		},
+		{
+			"statement": "On sait que $2\\leqslant a\\leqslant 5$. Comment encadrer $-2a$ ?\n\n```choix\n- multiplier par $-2$ et changer le sens : $-10\\leqslant -2a\\leqslant -4$\n- multiplier par $-2$ en gardant le sens : $-4\\leqslant -2a\\leqslant -10$\n- multiplier par $2$ seulement : $4\\leqslant -2a\\leqslant 10$\n- retrancher $2$ : $0\\leqslant -2a\\leqslant 3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Multiplier par $-2$, négatif, $\\textcolor{{{color:primary.0}}}{\\text{change le sens}}$ : $-4\\geqslant -2a\\geqslant -10$, soit $-10\\leqslant -2a\\leqslant -4$."
+				]
+			},
+			"hint": "Écris l'encadrement de chaque morceau de l'expression, puis demande-toi si une multiplication par un négatif retourne tout."
+		},
+		{
+			"statement": "On sait que $2\\leqslant a\\leqslant 5$. Comment encadrer $3a+1$ ?\n\n```choix\n- multiplier par $3$, puis ajouter $1$\n- ajouter $1$, puis multiplier par $3$\n- multiplier par $3$ et changer le sens\n- multiplier seulement la borne de gauche par $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit le calcul de $3a+1$ : d'abord $\\textcolor{{{color:primary.0}}}{\\text{×3}}$ (positif, le sens reste), puis $\\textcolor{{{color:primary.0}}}{\\text{+1}}$ : $7\\leqslant 3a+1\\leqslant 16$.",
+					"Ajouter $1$ d'abord encadrerait $3(a+1)$, pas $3a+1$."
+				]
+			},
+			"hint": "Écris l'encadrement de chaque morceau de l'expression, puis demande-toi si une multiplication par un négatif retourne tout."
+		},
+		{
+			"statement": "$f(x)=-x+4$ et $1\\leqslant x\\leqslant 3$. Comment encadrer $f(x)$ ?\n\n```choix\n- $f$ est décroissante : $f(3)\\leqslant f(x)\\leqslant f(1)$\n- $f$ est croissante : $f(1)\\leqslant f(x)\\leqslant f(3)$\n- $f(1)\\leqslant f(x)\\leqslant f(3)$, car $1<3$\n- on ne peut pas encadrer $f(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x$ est $-1<0$ : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$, les bornes s'échangent, $1\\leqslant f(x)\\leqslant 3$."
+				]
+			},
+			"hint": "Écris l'encadrement de chaque morceau de l'expression, puis demande-toi si une multiplication par un négatif retourne tout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ajouter les bornes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "encadrer −b",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bornes soustraites",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bornes ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "changer le sens",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens gardé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retrancher 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "×3 puis +1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +1 puis ×3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens changé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule borne",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "décroissante, bornes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre gardé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

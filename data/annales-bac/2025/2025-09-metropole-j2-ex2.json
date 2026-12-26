@@ -1,0 +1,19 @@
+{
+	"title": "Cinq affirmations : dénombrement et fonctions",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"denombrement",
+		"fonctions-trigonometriques",
+		"derivation",
+		"primitives",
+		"equations-differentielles",
+		"convexite"
+	],
+	"points": ["TSPE-318", "TSPE-319", "TSPE-413", "1SPE-272", "TSPE-462", "TSPE-466", "TSPE-420"],
+	"tags": [],
+	"official": "25-MATJ2ME3",
+	"notes": [
+		"Affirmation 5 : les solutions de (E2) sont x ↦ K e^x − 5 e^(0,4x), négatives au voisinage de −∞. Aucune solution n'est donc positive sur ℝ tout entier : l'hypothèse « y positive » du sujet n'est jamais réalisée. Énoncé gardé tel quel ; la correction suit le raisonnement attendu, qui utilise cette hypothèse. Une remarque le signale à l'élève."
+	]
+}

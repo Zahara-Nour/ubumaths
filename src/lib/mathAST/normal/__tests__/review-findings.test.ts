@@ -11,11 +11,16 @@ import { normalize } from '../normalize';
 import { preprocess } from '../rules';
 import { denormalize } from '../denormalize';
 import { toCustom } from '../../custom-generator';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseCustom(a), parseCustom(b));
 const round = (s: string) => toCustom(denormalize(normalize(preprocess(parseCustom(s)))));
-const simp = (s: string) => toCustom(simplify(parseCustom(s)).result);
+const simp = (s: string) => toCustom(shown(parseCustom(s)));
 
 describe('unités composées — l’affichage garde l’unité d’origine, pas l’unité de base', () => {
 	it('2[km]*3[km] → 6[km^2], pas 6[m^2]', () => {

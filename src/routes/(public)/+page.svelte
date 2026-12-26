@@ -65,7 +65,7 @@
 	</div>
 
 	{#if data.shtam}
-		<!-- Dépêche discrète : tout en bas, juste au-dessus du bouton « Infos et confidentialité » -->
+		<!-- Dépêche discrète : tout en bas, au centre (le bouton « Infos et confidentialité » flotte à droite) -->
 		<a
 			href={resolve('/(public)/shtam/[slug]', { slug: data.shtam.slug })}
 			class="depeche"
@@ -93,8 +93,10 @@
 	.ubu {
 		@apply relative;
 	}
+	/* Une marge de chaque côté : sur téléphone, la dépêche reste centrée sans passer sous
+	   le bouton « Infos et confidentialité », qui flotte en bas à droite */
 	.depeche {
-		@apply flex max-w-xs items-baseline gap-2 self-end rounded-md px-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-foreground;
+		@apply mx-11 flex max-w-xs items-baseline gap-2 self-end rounded-md px-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-foreground;
 	}
 	.depeche-label {
 		@apply flex shrink-0 items-center gap-1.5 text-[0.65rem] font-bold tracking-wider text-destructive uppercase;

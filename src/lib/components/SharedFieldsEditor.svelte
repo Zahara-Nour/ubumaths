@@ -27,7 +27,11 @@
 	import MyCheckbox from './MyCheckbox.svelte';
 	import PrecisionEditor from './PrecisionEditor.svelte';
 	import { ChevronDown, CircleQuestionMark } from '@lucide/svelte';
-	import { ACCEPTABLE_PLACEHOLDER, REQUIRED_FORM_OPTIONS } from '#lib/questions/form-options.ts';
+	import {
+		ACCEPTABLE_PLACEHOLDER,
+		FORM_MESSAGE_PLACEHOLDER,
+		REQUIRED_FORM_OPTIONS
+	} from '#lib/questions/form-options.ts';
 	import { IMPOSSIBLE_LABEL_MAX } from '#lib/questions/impossible-answer.ts';
 	import type { CalculusEditorState } from '#lib/questions/calculus/calculus-editor.ts';
 
@@ -39,10 +43,13 @@
 		sharedRequiredFormSelect: string;
 		sharedRequiredFormPattern: string;
 		sharedRequiredFormAcceptable: string;
+		/** Message de l'auteur quand le motif n'est pas respecté (n° 75) */
+		sharedRequiredFormMessage: string;
 		sharedBlankPrecision: PrecisionType;
 		sharedBlankRequiredFormSelect: string;
 		sharedBlankRequiredFormPattern: string;
 		sharedBlankRequiredFormAcceptable: string;
+		sharedBlankRequiredFormMessage: string;
 		sharedBlankUnitExpected: boolean;
 		sharedBlankUnitRequired: string;
 		sharedBlankAcceptDecimal: boolean;
@@ -50,6 +57,8 @@
 		sharedBlankAngleModulo: boolean;
 		/** Case : `\binom{32}{5}`, `6!` justes (notation combinatoire non calculée) */
 		sharedBlankAcceptCombinatorial: boolean;
+		/** Case : `12,5 %` juste pour 1/8 (un pourcentage est une proportion) */
+		sharedBlankAcceptPercent: boolean;
 		sharedBlankIntervals: boolean;
 		/** Case intervalles : une borne fermée attendue peut être ouverte */
 		sharedBlankOpenableBounds: boolean;
@@ -76,15 +85,18 @@
 		sharedRequiredFormSelect = $bindable(),
 		sharedRequiredFormPattern = $bindable(),
 		sharedRequiredFormAcceptable = $bindable(),
+		sharedRequiredFormMessage = $bindable(),
 		sharedBlankPrecision = $bindable(),
 		sharedBlankRequiredFormSelect = $bindable(),
 		sharedBlankRequiredFormPattern = $bindable(),
 		sharedBlankRequiredFormAcceptable = $bindable(),
+		sharedBlankRequiredFormMessage = $bindable(),
 		sharedBlankUnitExpected = $bindable(),
 		sharedBlankUnitRequired = $bindable(),
 		sharedBlankAcceptDecimal = $bindable(),
 		sharedBlankAngleModulo = $bindable(),
 		sharedBlankAcceptCombinatorial = $bindable(),
+		sharedBlankAcceptPercent = $bindable(),
 		sharedBlankIntervals = $bindable(),
 		sharedBlankOpenableBounds = $bindable(),
 		sharedBlankEquation = $bindable(),
@@ -255,6 +267,12 @@
 									bind:value={sharedRequiredFormAcceptable}
 									placeholder={ACCEPTABLE_PLACEHOLDER}
 								/>
+								<Input
+									type="text"
+									bind:value={sharedRequiredFormMessage}
+									placeholder={FORM_MESSAGE_PLACEHOLDER}
+									aria-label="Message si la forme n’est pas respectée"
+								/>
 							{/if}
 						</Collapsible.Content>
 					</Collapsible.Root>
@@ -294,6 +312,12 @@
 										bind:value={sharedBlankRequiredFormAcceptable}
 										placeholder={ACCEPTABLE_PLACEHOLDER}
 									/>
+									<Input
+										type="text"
+										bind:value={sharedBlankRequiredFormMessage}
+										placeholder={FORM_MESSAGE_PLACEHOLDER}
+										aria-label="Message si la forme n’est pas respectée"
+									/>
 								{/if}
 							</div>
 							<div class="space-y-2">
@@ -310,6 +334,11 @@
 							<MyCheckbox
 								bind:checked={sharedBlankAcceptDecimal}
 								label="Accepter le décimal exact"
+							/>
+							<!-- Proportion : 12,5 % juste pour 1/8 (pourcentage de même valeur) -->
+							<MyCheckbox
+								bind:checked={sharedBlankAcceptPercent}
+								label="Accepter le pourcentage d’une proportion (12,5 % pour 1/8)"
 							/>
 							<!-- « Donne un argument de z » : -7π/4 juste pour π/4 (à 2π près) -->
 							<MyCheckbox
@@ -353,7 +382,7 @@
 							<!-- Matrice dans une case : coefficients comparés par valeur (clavier « Matrice ») -->
 							<MyCheckbox bind:checked={sharedBlankMatrix} label="Réponse : matrice" />
 							<!-- Case ordinaire : bouton « pas factorisable » quand la réponse peut ne pas exister -->
-							{#if !sharedBlankIntervals && !sharedBlankEquation && !sharedBlankVector && !sharedBlankMatrix && !sharedBlankCalculus.primitive && !sharedBlankCalculus.solution}
+							{#if !sharedBlankIntervals && !sharedBlankEquation && !sharedBlankVector && !sharedBlankMatrix && !sharedBlankCalculus.primitive && !sharedBlankCalculus.solution && !sharedBlankCalculus.resolution && !sharedBlankCalculus.parametric}
 								<MyCheckbox
 									bind:checked={sharedBlankImpossible}
 									label="Bouton « impossible » (la réponse peut ne pas exister)"
@@ -440,6 +469,49 @@
 										aria-label="Variable"
 									/>
 								</div>
+							{/if}
+							<!-- Équation résolue ligne par ligne : chaque ligne a les mêmes solutions que
+							     la précédente, la dernière est « x = … » (case seule dans $$?$$) -->
+							<MyCheckbox
+								bind:checked={sharedBlankCalculus.resolution}
+								label="Réponse : équation résolue ligne par ligne"
+							/>
+							{#if sharedBlankCalculus.resolution}
+								<div class="space-y-2 pl-6">
+									<Input
+										type="text"
+										bind:value={sharedBlankCalculus.equation}
+										placeholder="Équation de l'énoncé (ex: {'{{a}}'}x+{'{{b}}'}={'{{c}}'})"
+										aria-label="Équation de l'énoncé"
+									/>
+									<Input
+										type="text"
+										bind:value={sharedBlankCalculus.variable}
+										placeholder="Inconnue (défaut : x)"
+										aria-label="Inconnue"
+									/>
+									<Input
+										type="text"
+										inputmode="numeric"
+										bind:value={sharedBlankCalculus.minLines}
+										placeholder="Lignes exigées (défaut : 1, x = … seul accepté)"
+										aria-label="Nombre de lignes exigé"
+									/>
+									<p class="text-xs text-muted-foreground">
+										Case seule dans un bloc $$?$$ ; réponse attendue x = solution.
+									</p>
+								</div>
+							{/if}
+							<!-- Droite paramétrique de l'espace : toute représentation de la même droite
+							     est juste (case seule dans $$?$$, trois lignes x =, y =, z =) -->
+							<MyCheckbox
+								bind:checked={sharedBlankCalculus.parametric}
+								label="Réponse : représentation paramétrique d'une droite (espace)"
+							/>
+							{#if sharedBlankCalculus.parametric}
+								<p class="pl-6 text-xs text-muted-foreground">
+									Case seule dans un bloc $$?$$ ; réponse attendue x=1+2t\\y=2\\z=-1+3t.
+								</p>
 							{/if}
 						</Collapsible.Content>
 					</Collapsible.Root>

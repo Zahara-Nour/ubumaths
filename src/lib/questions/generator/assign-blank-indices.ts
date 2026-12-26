@@ -16,6 +16,7 @@
  * - Bloc ```collection ou ```monnaie à construire (`construire: N`) → UNE case, `case: N`
  *   posé dans le bloc ; droite à placer (```line, `placer: A=3 ; B=7`) → une case par point,
  *   droite à représenter (```line, `representer: [2, +inf[`) → une case (texte),
+ *   droite à graduer (```line, `graduer: 3`) → une case pour les parts puis une par point,
  *   N, N + 1…, seul N est posé ; diagramme en barres à construire (```barres, `placer:`) →
  *   une case par barre, de même ; repère à points à placer (```courbe, `placer: A=(2 ; 3)`)
  *   → une case par point, de même (refusé aussi comme option d'un bloc choix)
@@ -58,6 +59,14 @@ import { findTortuesToProgram } from '#lib/ubumark/parser/tortue-parser.ts';
 import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
+import { findGrillesARayer } from '#lib/ubumark/parser/rayer-parser.ts';
+import { findGrillesATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
+import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
+import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
+import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
+import { findEchiquiersAConstruire } from '#lib/ubumark/parser/echiquier-parser.ts';
+import { findMotifsAConstruire } from '#lib/ubumark/parser/motif-parser.ts';
+import { findPythonsAEcrire } from '#lib/ubumark/parser/python-a-ecrire-parser.ts';
 import { findVariationsToFill } from '#lib/ubumark/parser/variation-table-parser.ts';
 import { NESTED_PREFIX } from '#lib/ubumark/parser/nested-line.ts';
 import { buildCaseCount } from './build-answer';
@@ -148,6 +157,20 @@ export interface AssignBlankIndicesResult {
 export interface VariationBlank {
 	source: string;
 	cell: number;
+}
+
+/**
+ * Un tableau à compléter de l'énoncé porte-t-il une variable (`{{al}}`) ou une
+ * expression ? Sur l'énoncé brut, il ne se lit alors souvent pas et compte pour une
+ * case : le nombre de ses cases, et le rang des cases qui le suivent, ne se savent
+ * qu'au tirage (outil 63, `docs/wip/outil-tableau-variation-progress.md`).
+ */
+export function variationCasesUnresolved(
+	result: Pick<AssignBlankIndicesResult, 'variationBlanks'>
+): boolean {
+	return Object.values(result.variationBlanks ?? {}).some(({ source }) =>
+		/\{\{|<<expr:/.test(source)
+	);
 }
 
 /** Marque d'un bloc ```choix mis à l'abri : début, rang du bloc, fin */
@@ -278,6 +301,10 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findTrigCirclesToPlace(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('trig')}`);
 	}
+	// Horloge à régler en option : l'élève ne verrait pas de geste (L87)
+	if (findHorlogesToPlace(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('horloge')}`);
+	}
 	if (findTortuesToProgram(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('tortue')}`);
 	}
@@ -289,6 +316,30 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	}
 	if (findLabyrinthesAParcourir(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('labyrinthe')}`);
+	}
+	if (findGrillesARayer(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('rayer')}`);
+	}
+	if (findGrillesATraverser(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('traverser')}`);
+	}
+	if (findYohakusARemplir(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('yohaku')}`);
+	}
+	if (findTableursARemplir(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('tableur')}`);
+	}
+	if (findSchemasBarresACompleter(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('schema-barres')}`);
+	}
+	if (findEchiquiersAConstruire(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('echiquier')}`);
+	}
+	if (findMotifsAConstruire(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('motif')}`);
+	}
+	if (findPythonsAEcrire(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('python')}`);
 	}
 	if (findVariationsToFill(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${VARIATION_NESTED_MESSAGE}`);
@@ -411,15 +462,36 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	tortue: 'Un programme tortue',
 	calcul: 'Un programme de calcul',
 	robot: 'Un robot à produire',
-	labyrinthe: 'Un labyrinthe à parcourir'
+	labyrinthe: 'Un labyrinthe à parcourir',
+	rayer: 'Une grille à rayer',
+	traverser: 'Une grille à traverser',
+	yohaku: 'Une grille à remplir',
+	tableur: 'Une formule de tableur',
+	echiquier: 'Un échiquier à construire',
+	motif: 'Un motif à continuer',
+	python: 'Un programme Python',
+	'schema-barres': 'Un schéma en barres à compléter'
 };
+
+/**
+ * La ligne de rang `index` est-elle dans un bloc associer (entre ses clôtures) ?
+ * Bloc non fermé : jamais (il irait jusqu'à la fin du texte et ôterait leurs cases aux
+ * blocs qui le suivent ; refusé de toute façon, « bloc non fermé »)
+ */
+const inAssocierOf =
+	(associers: readonly { startIndex: number; endIndex: number; closed: boolean }[]) =>
+	(index: number) =>
+		associers.some((b) => b.closed && index > b.startIndex && index < b.endIndex);
 
 const buildNestedMessage = (kind: BuildKind) =>
 	`${NESTED_BLOCK_NAMES[kind]} ${kind === 'ranger' || kind === 'associer' ? 'doivent' : 'doit'} être au premier niveau de l’énoncé (ni dans une liste, ni dans une citation)`;
 
-/** Bloc `cases: aucune` : opération résolue, rien à remplir */
-function isSolvedOperation(body: string[]): boolean {
-	return body.some((line) => /^\s*cases\s*:\s*aucune\s*$/i.test(line));
+/**
+ * Bloc sans case : `cases: aucune` (opération résolue) ou `cases: termes` (les nombres
+ * posés seuls), rien à remplir (aussi lu par la série figée)
+ */
+export function isSolvedOperation(body: string[]): boolean {
+	return body.some((line) => /^\s*cases\s*:\s*(aucune|termes)\s*$/i.test(line));
 }
 
 /** Cases portées par un bloc à remplir : 1, ou 2 pour une division euclidienne ; bloc en erreur : 1 (refusé au générateur) */
@@ -520,9 +592,8 @@ function markBuildBlocks(statement: string): {
 	errors: string[];
 } {
 	const associers = findAssociersToPlace(statement);
-	/** Une courbe dans un élément à associer : le bloc associer la refuse, avec son message */
-	const inAssocier = (index: number) =>
-		associers.some((b) => index > b.startIndex && index < b.endIndex);
+	/** Un bloc à case dans un élément à associer : le bloc associer le refuse, avec son message */
+	const inAssocier = inAssocierOf(associers);
 	const found = [
 		...findBuildCollections(statement).map((b) => ({ ...b, kind: 'collection' as const })),
 		...findBuildMonnaies(statement).map((b) => ({ ...b, kind: 'monnaie' as const })),
@@ -539,16 +610,27 @@ function markBuildBlocks(statement: string): {
 		...findPartagesToColorier(statement).map((b) => ({ ...b, kind: 'partage' as const })),
 		...findCubesToBuild(statement).map((b) => ({ ...b, kind: 'cubes' as const })),
 		...findPatronsToBuild(statement).map((b) => ({ ...b, kind: 'patron' as const })),
-		...findCourbesToPlace(statement)
-			.filter((b) => !inAssocier(b.startIndex))
-			.map((b) => ({ ...b, kind: 'courbe' as const })),
+		...findCourbesToPlace(statement).map((b) => ({ ...b, kind: 'courbe' as const })),
 		...findTrigCirclesToPlace(statement).map((b) => ({ ...b, kind: 'trig' as const })),
 		...findSolidesToBuild(statement).map((b) => ({ ...b, kind: 'solide' as const })),
 		...findTortuesToProgram(statement).map((b) => ({ ...b, kind: 'tortue' as const })),
 		...findCalculsToProgram(statement).map((b) => ({ ...b, kind: 'calcul' as const })),
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
-		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const }))
-	].sort((a, b) => a.startIndex - b.startIndex);
+		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
+		...findGrillesARayer(statement).map((b) => ({ ...b, kind: 'rayer' as const })),
+		...findGrillesATraverser(statement).map((b) => ({ ...b, kind: 'traverser' as const })),
+		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
+		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
+		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
+		...findMotifsAConstruire(statement).map((b) => ({ ...b, kind: 'motif' as const })),
+		...findPythonsAEcrire(statement).map((b) => ({ ...b, kind: 'python' as const })),
+		...findSchemasBarresACompleter(statement).map((b) => ({
+			...b,
+			kind: 'schema-barres' as const
+		}))
+	]
+		.filter((b) => b.kind === 'associer' || !inAssocier(b.startIndex))
+		.sort((a, b) => a.startIndex - b.startIndex);
 	const errors = found.filter((b) => b.nested).map((b) => buildNestedMessage(b.kind));
 	// Courbe dans un élément d'un bloc fermé par ``` : même message que l'aperçu
 	for (const block of associers) {
@@ -596,7 +678,9 @@ function markVariationBlocks(statement: string): {
 	blocks: VariationBlock[];
 	errors: string[];
 } {
-	const found = findVariationsToFill(statement);
+	// Tableau à compléter dans un élément à associer : le bloc associer le refuse
+	const inAssocier = inAssocierOf(findAssociersToPlace(statement));
+	const found = findVariationsToFill(statement).filter((b) => !inAssocier(b.startIndex));
 	const errors = found.filter((b) => b.nested).map(() => VARIATION_NESTED_MESSAGE);
 	const marked = found.filter((b) => !b.nested);
 	const markAfter = new Set(marked.map((b) => b.startIndex));
@@ -782,7 +866,9 @@ export function assignBlankIndices(
 								build.kind === 'associer' ||
 								build.kind === 'trous' ||
 								build.kind === 'courbe' ||
-								build.kind === 'trig') && {
+								build.kind === 'trig' ||
+								build.kind === 'tableur' ||
+								build.kind === 'schema-barres') && {
 								point
 							})
 						};
@@ -807,7 +893,14 @@ export function assignBlankIndices(
 								build.kind === 'tortue' ||
 								build.kind === 'calcul' ||
 								build.kind === 'robot' ||
-								build.kind === 'labyrinthe'
+								build.kind === 'labyrinthe' ||
+								build.kind === 'rayer' ||
+								build.kind === 'traverser' ||
+								build.kind === 'yohaku' ||
+								build.kind === 'tableur' ||
+								build.kind === 'echiquier' ||
+								build.kind === 'motif' ||
+								build.kind === 'python'
 								? 'text'
 								: 'math'
 						);
@@ -872,6 +965,23 @@ export interface Segment {
 	openDelim?: string;
 	/** Closing delimiter for math zones ($ or $$) */
 	closeDelim?: string;
+}
+
+/**
+ * Case texte TAPÉE par l'élève (`[_]` hors formule) : de genre `text` et portée par
+ * aucun bloc (geste à construire, opération, figure, choix, tableau à compléter).
+ * Seule case où vont les autres réponses justes (`alsoAccepted`, outil 101).
+ */
+export function isTypedTextCase(result: AssignBlankIndicesResult, index: number): boolean {
+	if (result.blankTypes[index] !== 'text') return false;
+	return ![
+		result.operationBlanks,
+		result.buildBlanks,
+		result.constructionBlanks,
+		result.workFigureBlanks,
+		result.choiceBlanks,
+		result.variationBlanks
+	].some((blocks) => blocks !== undefined && index in blocks);
 }
 
 /**

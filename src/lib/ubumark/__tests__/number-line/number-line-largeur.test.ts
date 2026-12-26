@@ -1,5 +1,5 @@
 /**
- * Droite graduée dessinée à la largeur réelle (téléphone : `docs/wip/reponses-a-placer-progress.md` § 8)
+ * Droite graduée dessinée à la largeur réelle (téléphone : `docs/archive/wip/reponses-a-placer-progress.md` § 8)
  *
  * Chiffres, points et traits gardent leur taille ; seul l'écart entre graduations se resserre.
  */

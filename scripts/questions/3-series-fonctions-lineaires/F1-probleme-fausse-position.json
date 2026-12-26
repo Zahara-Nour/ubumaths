@@ -1,0 +1,322 @@
+{
+	"id": "cd5c813a-dc5d-4bf6-8dec-79a07efa9d9a",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Problème : la méthode de fausse position",
+	"description": "Fausse position (prolongement du BO) : un nombre augmenté de son quart (tiers) donne 5k (4k) ; essai 4 (3), facteur k, nombre 4k (3k)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nombre augmenté de son quart donne ${{eval:5*k}}$. Quel est ce nombre ?\n\nOn utilise la **méthode de fausse position**. On essaie avec $4$, dont le quart est $1$.\n\n$4$ augmenté de son quart donne $?$.\n\nLe résultat voulu est ${{eval:5*k}}=?\\times 5$.\n\nLe nombre cherché est donc $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "C'est seulement la part ajoutée : il faut ajouter l'essai et sa part.",
+							"label": "Part seule"
+						},
+						{
+							"answer": "4",
+							"message": "C'est l'essai lui-même : augmente-le de sa part.",
+							"label": "Essai recopié"
+						},
+						{
+							"answer": "8",
+							"message": "Tu as ajouté l'essai à lui-même : on ajoute seulement sa part.",
+							"label": "Essai doublé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*k-5}}",
+							"message": "Tu as soustrait : cherche par quel nombre multiplier le résultat de l'essai.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:25*k}}",
+							"message": "Tu as multiplié : cherche par quel nombre multiplier le résultat de l'essai.",
+							"label": "Produit"
+						},
+						{
+							"answer": "{{eval:5*k}}",
+							"message": "Tu as recopié le résultat voulu : divise-le par le résultat de l'essai.",
+							"label": "Résultat recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*k}}",
+							"message": "Le facteur s'applique à l'**essai**, pas au résultat de l'essai.",
+							"label": "Facteur appliqué au résultat de l'essai"
+						},
+						{
+							"answer": "{{eval:k+4}}",
+							"message": "Tu as additionné : la proportionnalité demande de multiplier l'essai par le facteur.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "C'est le facteur : multiplie l'essai par ce facteur.",
+							"label": "Facteur recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$4+1=5$ : l'essai donne $5$.",
+					"Le résultat voulu, ${{eval:5*k}}$, est $\\textcolor{{{color:primary.0}}}{{{k}}}$ fois plus grand : ${{eval:5*k}}={{k}}\\times 5$.",
+					"Tout est proportionnel : le nombre cherché est $\\textcolor{{{color:primary.0}}}{{{k}}}$ fois l'essai, soit ${{k}}\\times 4=\\textcolor{{{color:primary.0}}}{{{eval:4*k}}}$.",
+					"Vérification : ${{eval:4*k}}$ augmenté de son quart, ${{k}}$, donne bien ${{eval:5*k}}$."
+				]
+			},
+			"hint": "« Augmenter de son quart » revient à multiplier par un même nombre : le résultat est proportionnel au nombre de départ."
+		},
+		{
+			"statement": "Un nombre augmenté de son tiers donne ${{eval:4*k}}$. Quel est ce nombre ?\n\nOn utilise la **méthode de fausse position**. On essaie avec $3$, dont le tiers est $1$.\n\n$3$ augmenté de son tiers donne $?$.\n\nLe résultat voulu est ${{eval:4*k}}=?\\times 4$.\n\nLe nombre cherché est donc $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "C'est seulement la part ajoutée : il faut ajouter l'essai et sa part.",
+							"label": "Part seule"
+						},
+						{
+							"answer": "3",
+							"message": "C'est l'essai lui-même : augmente-le de sa part.",
+							"label": "Essai recopié"
+						},
+						{
+							"answer": "6",
+							"message": "Tu as ajouté l'essai à lui-même : on ajoute seulement sa part.",
+							"label": "Essai doublé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k-4}}",
+							"message": "Tu as soustrait : cherche par quel nombre multiplier le résultat de l'essai.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:16*k}}",
+							"message": "Tu as multiplié : cherche par quel nombre multiplier le résultat de l'essai.",
+							"label": "Produit"
+						},
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Tu as recopié le résultat voulu : divise-le par le résultat de l'essai.",
+							"label": "Résultat recopié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*k}}",
+							"message": "Le facteur s'applique à l'**essai**, pas au résultat de l'essai.",
+							"label": "Facteur appliqué au résultat de l'essai"
+						},
+						{
+							"answer": "{{eval:k+3}}",
+							"message": "Tu as additionné : la proportionnalité demande de multiplier l'essai par le facteur.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "C'est le facteur : multiplie l'essai par ce facteur.",
+							"label": "Facteur recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3+1=4$ : l'essai donne $4$.",
+					"Le résultat voulu, ${{eval:4*k}}$, est $\\textcolor{{{color:primary.0}}}{{{k}}}$ fois plus grand : ${{eval:4*k}}={{k}}\\times 4$.",
+					"Tout est proportionnel : le nombre cherché est $\\textcolor{{{color:primary.0}}}{{{k}}}$ fois l'essai, soit ${{k}}\\times 3=\\textcolor{{{color:primary.0}}}{{{eval:3*k}}}$.",
+					"Vérification : ${{eval:3*k}}$ augmenté de son tiers, ${{k}}$, donne bien ${{eval:4*k}}$."
+				]
+			},
+			"hint": "« Augmenter de son quart » revient à multiplier par un même nombre : le résultat est proportionnel au nombre de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "7", "28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : part seule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1", "7", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part ajoutée : il faut ajouter l'essai et sa part."
+			}
+		},
+		{
+			"description": "v0 : essai doublé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["8", "7", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'essai à lui-même : on ajoute seulement sa part."
+			}
+		},
+		{
+			"description": "v0 : différence",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "30", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : cherche par quel nombre multiplier le résultat de l'essai."
+			}
+		},
+		{
+			"description": "v0 : produit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "175", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : cherche par quel nombre multiplier le résultat de l'essai."
+			}
+		},
+		{
+			"description": "v0 : résultat recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "35", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le résultat voulu : divise-le par le résultat de l'essai."
+			}
+		},
+		{
+			"description": "v0 : facteur sur le résultat",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "7", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur s'applique à l'**essai**, pas au résultat de l'essai."
+			}
+		},
+		{
+			"description": "v0 : somme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "7", "11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la proportionnalité demande de multiplier l'essai par le facteur."
+			}
+		},
+		{
+			"description": "v0 : facteur recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["5", "7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le facteur : multiplie l'essai par ce facteur."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["4", "5", "15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : essai recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3", "5", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'essai lui-même : augmente-le de sa part."
+			}
+		},
+		{
+			"description": "v1 : facteur sur le résultat",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["4", "5", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur s'applique à l'**essai**, pas au résultat de l'essai."
+			}
+		}
+	]
+}

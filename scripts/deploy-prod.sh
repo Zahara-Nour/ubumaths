@@ -8,11 +8,18 @@
 #      cours → ne l'attend pas (la CI complète de la version la couvre) ;
 #   2. crée la version (`pnpm release` : numéro, CHANGELOG, tag) et la pousse
 #      sur main, sauf si ce commit est déjà une version ;
-#   3. attend que la CI de ce commit de version soit verte : c'est la seule CI
+#   3. avance `production` jusqu'à lui dès le tag poussé, en avance rapide
+#      seulement : Vercel construit pendant la CI et RETIENT la version (son
+#      contrôle « CI Summary » bloque l'attribution du domaine) tant que la CI
+#      n'est pas verte (2026-12-24, essai sur v0.175.0). Avant, il lit chez
+#      Vercel que ce contrôle existe (scripts/vercel-controle-ci.py) ; absent ou
+#      illisible → `production` n'avance qu'après la CI verte, comme avant ;
+#   4. attend que la CI de ce commit de version soit verte : c'est la seule CI
 #      COMPLÈTE de main (un push de main ordinaire n'a que typecheck et build,
-#      quality.yml) ; rien n'entre en prod sans elle. Rouge sur un plantage
-#      connu des tests navigateur → la relance lui-même, sous le verrou ;
-#   4. avance `production` jusqu'à lui, en avance rapide seulement ;
+#      quality.yml) ; rien n'est en ligne sans elle. Rouge sur un plantage
+#      connu des tests navigateur → la relance lui-même, sous le verrou. Rouge
+#      pour une autre raison → arrêt : `production` pointe sur la version, Vercel
+#      la retient, l'ancienne reste en ligne ; relancer le script reprend ici ;
 #   5. verrou rendu, attend la construction de Vercel, puis vérifie que le site
 #      sert la nouvelle construction et que les pages publiques répondent.
 # Avant de créer quoi que ce soit (et avec `--essai`), il compare les migrations
@@ -49,6 +56,10 @@
 # Tests : scripts/__tests__/deploy-prod.test.ts.
 set -euo pipefail
 
+# Aucune commande git ne s'arrête sur une page de défilement (`less`) : la liste
+# des commits à livrer s'affiche d'un trait au lieu d'attendre une touche.
+export GIT_PAGER=cat
+
 CHECK="CI Summary"
 PROFONDEUR=50
 # Sans `-s` : pnpm 12 ne connaît plus cette option (« unexpected argument »).
@@ -72,6 +83,14 @@ TYPES_PROD="${DEPLOY_PROD_TYPES_PROD:-pnpm exec tsx scripts/db-types/prod.ts --c
 SITE="${DEPLOY_PROD_SITE:-https://www.chiph.re}"
 # Les pages du plan du site, une par une (le contrôle quotidien de production-health.yml).
 SANTE="${DEPLOY_PROD_SANTE:-pnpm exec tsx scripts/check-production-health.ts}"
+# Les jobs de la CI de la version qui tournent depuis plus de 3 fois leur durée de
+# référence (« <job>\t<message> » par ligne). Le 2026-12-11, un Lint de 34 min n'a
+# été vu qu'en lisant la CI à la main (chantier lint-version).
+JOBS_LENTS="${DEPLOY_PROD_JOBS_LENTS:-pnpm exec tsx scripts/durees/jobs-lents.ts}"
+# Vercel retient-il une version dont la CI n'est pas verte ? Lecture seule du
+# réglage du projet (contrôle « CI Summary » qui bloque le domaine de production).
+# Sans lui, avancer `production` dès le tag mettrait la version en ligne avant ses tests.
+GARDE_VERCEL="${DEPLOY_PROD_GARDE_VERCEL:-python3 $(dirname "${BASH_SOURCE[0]}")/vercel-controle-ci.py}"
 # Construction de Vercel puis bascule du domaine : 20 min au plus.
 ATTENTE_SITE_MAX="${DEPLOY_PROD_ATTENTE_SITE_MAX:-1200}"
 USAGE="Usage : pnpm deploy:prod [--essai] [--relancer-ci] [--migration-apres <horodatage>]… [--sans-controle-types] | --verifier"
@@ -134,6 +153,23 @@ noter_duree() {
 	} 2>/dev/null || true
 }
 
+# success | failure | cancelled | pending | absent
+etat_ci() {
+	# Workflow encore en cours → « en cours », quoi que dise « CI Summary » :
+	# il n'existe qu'une fois les autres jobs finis (absent pendant toute la CI,
+	# vu le 2026-10-10 au premier deploy:prod), et pendant une relance il garde
+	# la conclusion rouge de la tentative précédente.
+	case "$(gh run list --workflow quality.yml --commit "$1" --json status --jq '.[0].status // "aucun"')" in
+	aucun | completed) ;;
+	*)
+		echo pending
+		return
+		;;
+	esac
+	gh api "repos/{owner}/{repo}/commits/$1/check-runs?check_name=CI%20Summary" \
+		--jq '.check_runs[0] | if . == null then "absent" elif .status != "completed" then "pending" else .conclusion end'
+}
+
 # --- Après la mise en prod : la construction de Vercel, puis le site -----------
 # L'identifiant de la construction en ligne (SvelteKit : l'heure de la
 # construction). Vide si le site ne répond pas.
@@ -153,8 +189,11 @@ etat_vercel() {
 # (vide : on ne peut pas comparer, ce contrôle est sauté). Aucun retour arrière
 # ici : `production` a déjà avancé, et c'est David qui décide de la suite.
 REVOIR="Rien n'est défait. Pour revérifier seul : pnpm deploy:prod --verifier"
+# Les deux suites d'une version que Vercel retient (CI pas verte).
+SUITES="Échec sans lien avec le code : pnpm deploy:prod --relancer-ci, avec les mêmes options (--migration-apres compris) : Vercel bascule seul au vert. Vrai défaut : PR, merge, puis pnpm deploy:prod (nouvelle version) ; ne plus relancer ensuite la CI de celle-ci."
+RETENUE="production pointe déjà sur cette version : Vercel la retient, l'ancienne version reste en ligne. $SUITES"
 verifier_le_site() {
-	local sha="$1" avant="$2" attendu=0 lu etat lien sortie nom servi accueil debut
+	local sha="$1" avant="$2" attendu=0 lu etat lien sortie nom servi accueil debut rouges=0 ci
 	debut="$(date +%s)"
 	nom="$(git tag --points-at "$sha" | grep '^v' | head -1 || true)"
 	[ -n "$nom" ] || nom="$(decrire "$sha")"
@@ -165,8 +204,21 @@ verifier_le_site() {
 		case "$etat" in
 		success) break ;;
 		failure | error)
-			arreter "⛔ La construction Vercel de $nom a échoué : l'ancienne version reste en ligne." "$lien — production pointe déjà sur ce commit. $REVOIR"
+			# Le statut « Vercel » est rouge aussi quand c'est la CI qui l'est (« Checks
+			# for Deployment have failed ») et le reste quelques secondes après son
+			# vert : trois lectures rouges de suite avant de conclure.
+			rouges=$((rouges + 1))
+			if [ "$rouges" -ge 3 ]; then
+				ci="$(etat_ci "$sha" 2>/dev/null || echo illisible)"
+				[ "$ci" = success ] ||
+					arreter "⛔ Vercel retient $nom : sa CI n'est pas verte (« $CHECK » = ${ci:-illisible}). L'ancienne version reste en ligne." "$lien — $SUITES"
+				arreter "⛔ La construction Vercel de $nom a échoué : l'ancienne version reste en ligne." "$lien — production pointe déjà sur ce commit. $REVOIR"
+			fi
+			sleep "$PAUSE"
+			attendu=$((attendu + (PAUSE > 0 ? PAUSE : 1)))
+			continue
 			;;
+		*) rouges=0 ;;
 		esac
 		[ "$attendu" -lt "$ATTENTE_SITE_MAX" ] ||
 			arreter "⏳ Vercel n'a pas fini de construire $nom après ${attendu} s." "$REVOIR"
@@ -226,9 +278,9 @@ fi
 # CI que le script attend (2026-10-13 : cinq merges en une heure). Un second
 # deploy:prod sort en exit 2. `--essai` ne crée rien : pas de verrou.
 #
-# Le verrou ne couvre que la livraison (étapes 0 à 4). Une fois `production`
-# avancée, il est rendu : la vérification du site (étape 5) attend Vercel
-# plusieurs minutes sans rien créer, les merges peuvent reprendre. Le script sous
+# Le verrou ne couvre que la livraison (étapes 0 à 4). Une fois la CI de la
+# version verte, il est rendu : la vérification du site (étape 5) attend Vercel
+# sans rien créer, les merges peuvent reprendre. Le script sous
 # verrou écrit dans $DEPLOY_PROD_LIVRE le commit livré et la construction en ligne
 # juste avant le push (lue plus tôt, une autre construction passée pendant
 # l'attente de la CI ferait croire la nouvelle déjà servie) ; fichier vide = rien de livré.
@@ -247,26 +299,26 @@ if [ "$essai" = 0 ] && [ -z "${DEPLOY_PROD_SOUS_VERROU:-}" ]; then
 	exit 0
 fi
 
-# success | failure | cancelled | pending | absent
-etat_ci() {
-	# Workflow encore en cours → « en cours », quoi que dise « CI Summary » :
-	# il n'existe qu'une fois les autres jobs finis (absent pendant toute la CI,
-	# vu le 2026-10-10 au premier deploy:prod), et pendant une relance il garde
-	# la conclusion rouge de la tentative précédente.
-	case "$(gh run list --workflow quality.yml --commit "$1" --json status --jq '.[0].status // "aucun"')" in
-	aucun | completed) ;;
-	*)
-		echo pending
-		return
-		;;
-	esac
-	gh api "repos/{owner}/{repo}/commits/$1/check-runs?check_name=CI%20Summary" \
-		--jq '.check_runs[0] | if . == null then "absent" elif .status != "completed" then "pending" else .conclusion end'
-}
-
 # Le run de quality.yml d'un commit (vide s'il n'y en a pas).
 run_de() {
 	gh run list --workflow quality.yml --commit "$1" --json databaseId --jq '.[0].databaseId // empty'
+}
+
+# Signale, une seule fois chacun, les jobs du run de ce commit qui tournent
+# anormalement longtemps. N'arrête rien : run ou outil illisible → rien.
+# Noms déjà signalés, chacun entre deux sauts de ligne.
+jobs_signales=$'\n'
+signaler_jobs_lents() {
+	local run lignes nom message
+	run="$(run_de "$1" 2>/dev/null)" || return 0
+	[ -n "$run" ] || return 0
+	lignes="$($JOBS_LENTS "$run" 2>/dev/null)" || return 0
+	while IFS=$'\t' read -r nom message; do
+		[ -n "$nom" ] || continue
+		case "$jobs_signales" in *$'\n'"$nom"$'\n'*) continue ;; esac
+		jobs_signales="$jobs_signales$nom"$'\n'
+		echo "$message"
+	done <<<"$lignes"
 }
 
 # Vrai si TOUS les jobs rouges du run de ce commit — « CI Summary » mis à part,
@@ -298,8 +350,11 @@ plantage_connu() {
 # concurrence de quality.yml, un seul run en attente par ref).
 relance_sha=""
 relance_n=0
+# Ce qu'un arrêt sur la CI de la version laisse derrière lui. Change une fois
+# `production` avancée dès le tag (étape 3).
+ETAT_PROD="Rien n'est mis en prod."
 relancer() {
-	local sha="$1" etat="$2" motif run
+	local sha="$1" etat="$2" motif run reste
 	[ "$essai" = 0 ] || return 1
 	[ "$sha" = "$relance_sha" ] || {
 		relance_sha="$sha"
@@ -316,9 +371,12 @@ relancer() {
 	fi
 	relance_n=$((relance_n + 1))
 	run="$(run_de "$sha")"
-	[ -n "$run" ] || arreter "⛔ Aucun run de CI à relancer pour $(decrire "$sha")." "Rien n'est mis en prod."
+	# Ce commit est déjà celui de `production` (version retenue) : le dire.
+	reste="$ETAT_PROD"
+	[ -z "${prod_distante:-}" ] || [ "$sha" != "$prod_distante" ] || reste="$RETENUE"
+	[ -n "$run" ] || arreter "⛔ Aucun run de CI à relancer pour $(decrire "$sha")." "$reste"
 	gh run rerun "$run" --failed ||
-		arreter "⛔ gh n'a pas pu relancer la CI de $(decrire "$sha")." "Rien n'est mis en prod."
+		arreter "⛔ gh n'a pas pu relancer la CI de $(decrire "$sha")." "$reste"
 	echo "🔁 $motif sur $(decrire "$sha") : relance $relance_n/$RELANCES_MAX sous le verrou"
 	# Attendre que GitHub repasse le run « en cours » : relu trop tôt, il rendrait
 	# encore la conclusion rouge de la tentative précédente (et une 2e relance
@@ -430,7 +488,14 @@ fi
 # merge (groupe de concurrence propre aux commits de version). L'attendre
 # coûtait ~6 min à une mise en prod lancée juste après un merge (6 sur 18 du
 # 14 au 23/11). Une CI de main ROUGE arrête toujours tout.
+# Le Type Check de la version n'est sauté que si celui de main est déjà VERT
+# (scripts/ci-typecheck-repris.sh) : en cours ici, il tourne sur la version.
 cible=""
+# 1 : la CI de la cible vient d'être relancée ici (elle n'est donc pas verte,
+# quoi que GitHub réponde dans les secondes qui suivent).
+relancee=0
+# Le commit que porte `production` chez GitHub (vide : pas encore de branche, ou illisible).
+prod_distante="$(git ls-remote origin refs/heads/production 2>/dev/null | cut -f1 || true)"
 for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 	etat="$(etat_ci "$c")"
 	case "$etat" in
@@ -443,7 +508,11 @@ for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 		echo "↷ enjambé (doc seule, sans CI) : $(decrire "$c")"
 		;;
 	pending)
-		echo "⏩ CI allégée en cours sur $(decrire "$c") : non attendue, la CI complète de la version fait foi."
+		if git tag --points-at "$c" | grep -q '^v'; then
+			echo "⏩ CI de la version en cours sur $(decrire "$c")."
+		else
+			echo "⏩ CI allégée en cours sur $(decrire "$c") : non attendue, la CI complète de la version fait foi."
+		fi
 		cible="$c"
 		break
 		;;
@@ -451,8 +520,13 @@ for c in $(git rev-list --first-parent -n "$PROFONDEUR" origin/main); do
 		if relancer "$c" "$etat"; then
 			echo "⏩ CI de $(decrire "$c") relancée : non attendue, la CI complète de la version fait foi."
 			cible="$c"
+			relancee=1
 			break
 		fi
+		# La pointe rouge est la version que `production` porte déjà (arrêt d'un
+		# deploy:prod précédent) : dire que Vercel la retient, et les deux suites.
+		[ "$prod_distante" != "$c" ] ||
+			arreter "⛔ « $CHECK » = $etat sur la version $(decrire "$c")." "$RETENUE"
 		arreter "⛔ « $CHECK » = $etat sur $(decrire "$c")" "Rien n'est créé. $CONSEIL"
 		;;
 	esac
@@ -460,24 +534,43 @@ done
 [ -n "$cible" ] || arreter "⛔ Aucun commit vérifié par la CI dans les $PROFONDEUR derniers de main."
 
 prod=""
+# 1 : `production` porte déjà cette version, mais sa CI n'est pas verte (un
+# deploy:prod précédent s'est arrêté sur un rouge ou sur une CI trop longue) :
+# Vercel la retient, il reste à attendre la CI et à vérifier le site.
+reprise=0
 if git ls-remote --exit-code origin refs/heads/production >/dev/null 2>&1; then
 	git fetch -q origin production
 	prod="$(git rev-parse origin/production)"
-	[ "$prod" != "$cible" ] || {
-		echo "✅ production est déjà sur $(decrire "$cible") : rien à livrer."
-		echo "   Le site n'est pas revérifié ici : pnpm deploy:prod --verifier"
-		exit 0
-	}
-	git merge-base --is-ancestor "$prod" "$cible" ||
-		arreter "⛔ production ($(decrire "$prod")) n'est pas un ancêtre de $(decrire "$cible")." "Jamais de force-push : à examiner à la main."
-	echo "À livrer, $(git rev-list --count --first-parent "$prod..$cible") commit(s) de main :"
-	git log --first-parent --format='  %h %s' "$prod..$cible"
+	if [ "$prod" = "$cible" ]; then
+		if git tag --points-at "$cible" | grep -q '^v' && { [ "$relancee" = 1 ] || [ "$(etat_ci "$cible")" != success ]; }; then
+			reprise=1
+			echo "⏩ production est déjà sur $(decrire "$cible"), CI pas encore verte : Vercel la retient. Reprise de l'attente."
+		else
+			echo "✅ production est déjà sur $(decrire "$cible") : rien à livrer."
+			echo "   Le site n'est pas revérifié ici : pnpm deploy:prod --verifier"
+			[ -z "$migrations_apres" ] ||
+				echo "👉 Reste à jouer en prod si ce n'est pas fait :$migrations_apres (pnpm db:migrate), une fois la version en ligne."
+			exit 0
+		fi
+	else
+		git merge-base --is-ancestor "$prod" "$cible" ||
+			arreter "⛔ production ($(decrire "$prod")) n'est pas un ancêtre de $(decrire "$cible")." "Jamais de force-push : à examiner à la main."
+		echo "À livrer, $(git rev-list --count --first-parent "$prod..$cible") commit(s) de main :"
+		git log --first-parent --format='  %h %s' "$prod..$cible"
+	fi
 else
 	echo "Première mise en prod par la branche production : $(decrire "$cible")."
 fi
 
-controler_migrations "$cible"
-controler_types "$cible"
+# Reprise : ces deux contrôles ont passé avant que `production` avance. Les
+# rejouer n'arrêterait plus rien (Vercel basculera au vert de toute façon), et
+# la base a pu avancer depuis par une migration mergée entre-temps.
+if [ "$reprise" = 1 ]; then
+	echo "↷ migrations et « prod = dépôt » : contrôlés avant d'avancer production, pas rejoués."
+else
+	controler_migrations "$cible"
+	controler_types "$cible"
+fi
 
 if [ "$essai" = 1 ]; then
 	echo "(--essai : rien n'est créé, rien n'est poussé)"
@@ -503,7 +596,37 @@ else
 	debut_ci="$(date +%s)"
 fi
 
-# --- 3. la CI de la version ---------------------------------------------------
+# --- 3. production dès le tag ---------------------------------------------------
+# La construction en ligne est lue AVANT le push : relue après la CI, la bascule
+# de Vercel (2 s après le vert) ferait croire la nouvelle déjà servie.
+avancer_production() {
+	build_avant="$(build_en_ligne)"
+	git push -q origin "$version:refs/heads/production"
+	[ -z "${DEPLOY_PROD_LIVRE:-}" ] || echo "$version $build_avant" >"$DEPLOY_PROD_LIVRE"
+}
+
+tot=0
+build_avant=""
+if [ "$reprise" = 1 ]; then
+	# Reprise : pas de construction « d'avant » à comparer (la version peut basculer
+	# à tout instant). Le statut « Vercel » vert suffit : il n'est posé qu'à la bascule.
+	tot=1
+	[ -z "${DEPLOY_PROD_LIVRE:-}" ] || echo "$version" >"$DEPLOY_PROD_LIVRE"
+	# `production` a déjà avancé : la garde ne peut plus rien retenir, mais si le
+	# contrôle a disparu chez Vercel, la version est peut-être déjà en ligne.
+	$GARDE_VERCEL >/dev/null 2>&1 ||
+		echo "⚠️  Vercel ne garantit plus qu'il retient la version : elle est peut-être déjà en ligne. À vérifier : pnpm deploy:prod --verifier"
+elif garde="$($GARDE_VERCEL 2>&1)"; then
+	avancer_production
+	tot=1
+	echo "🚀 production → $(decrire "$version") dès le tag : Vercel construit pendant la CI et retient la version jusqu'au vert."
+else
+	printf '%s\n' "$garde" | grep . | tail -3 || true
+	echo "⚠️  Vercel ne garantit pas qu'il retient la version : production attend la CI verte (ordre d'avant)."
+fi
+[ "$tot" = 0 ] || ETAT_PROD="$RETENUE"
+
+# --- 4. la CI de la version ---------------------------------------------------
 attendu=0
 while :; do
 	etat="$(etat_ci "$version")"
@@ -516,22 +639,29 @@ while :; do
 		if relancer "$version" "$etat"; then
 			attendu=0
 			debut_ci=""
+			jobs_signales=$'\n'
 			continue
 		fi
+		[ "$tot" = 0 ] ||
+			arreter "⛔ « $CHECK » = $etat sur la version $(decrire "$version")." "$RETENUE"
 		arreter "⛔ « $CHECK » = $etat sur la version $(decrire "$version")." "Rien n'est mis en prod. Lire la CI de la version, corriger par une PR, merger, puis relancer pnpm deploy:prod. $CONSEIL"
 		;;
 	esac
-	[ "$attendu" -lt "$ATTENTE_MAX" ] ||
+	if [ "$attendu" -ge "$ATTENTE_MAX" ]; then
+		[ "$tot" = 0 ] ||
+			arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "production pointe déjà sur cette version : Vercel la retient, l'ancienne version reste en ligne, et il bascule seul si la CI finit verte. Relancer pnpm deploy:prod reprend l'attente tant que la CI tourne ; CI déjà verte : pnpm deploy:prod --verifier. Si main a bougé entre-temps, deploy:prod crée la version suivante."
 		arreter "⏳ CI de la version toujours pas verte après ${ATTENTE_MAX} s." "Relancer pnpm deploy:prod plus tard : la version existe, seule la mise en prod reste."
+	fi
 	echo "⏳ CI de la version : ${etat}… (${attendu} s)"
+	signaler_jobs_lents "$version"
 	sleep "$PAUSE"
 	attendu=$((attendu + PAUSE))
 done
 
 [ -z "$debut_ci" ] || noter_duree ci-version "$debut_ci" "$version"
 
-# --- 4. la mise en prod -------------------------------------------------------
-build_avant="$(build_en_ligne)"
-git push -q origin "$version:refs/heads/production"
-echo "🚀 production → $(decrire "$version"). Vercel construit."
-[ -z "${DEPLOY_PROD_LIVRE:-}" ] || echo "$version $build_avant" >"$DEPLOY_PROD_LIVRE"
+# Garde de Vercel en échec : l'ordre d'avant, `production` après la CI verte.
+if [ "$tot" = 0 ]; then
+	avancer_production
+	echo "🚀 production → $(decrire "$version"). Vercel construit."
+fi

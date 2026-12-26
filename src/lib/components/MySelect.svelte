@@ -24,6 +24,12 @@
 		 * 2026-10-02) : give a name that includes it, e.g. « Avec la liste M ».
 		 */
 		triggerAriaLabel?: string;
+		/**
+		 * Où accrocher la liste ouverte (`body` par défaut). Dans un `<dialog>`
+		 * ouvert par `showModal()`, donner le dialog : accrochée à `body`, la
+		 * liste passerait sous la couche du dialog, invisible.
+		 */
+		portalTo?: HTMLElement | string;
 	};
 
 	type SingleSelectProps = BaseProps & {
@@ -56,6 +62,7 @@
 		type = 'single',
 		fitContent = false,
 		triggerAriaLabel,
+		portalTo,
 		...restProps
 	}: Props = $props();
 
@@ -76,16 +83,16 @@
 
 	// Compute displayed label based on mode
 	const selectedLabel = $derived.by(() => {
-		if (value === undefined || value === null) return placeholder ?? 'Select...';
+		if (value === undefined || value === null) return placeholder ?? 'Choisir…';
 		if (type === 'multiple') {
 			const arr = value as string[] | undefined;
-			if (!arr || arr.length === 0) return placeholder ?? 'Select...';
+			if (!arr || arr.length === 0) return placeholder ?? 'Choisir…';
 			if (arr.length === 1) {
-				return items.find((item) => item.value === arr[0])?.label ?? placeholder ?? 'Select...';
+				return items.find((item) => item.value === arr[0])?.label ?? placeholder ?? 'Choisir…';
 			}
-			return `${arr.length} selected`;
+			return `${arr.length} choisis`;
 		}
-		return items.find((item) => item.value === value)?.label ?? placeholder ?? 'Select...';
+		return items.find((item) => item.value === value)?.label ?? placeholder ?? 'Choisir…';
 	});
 
 	// bits-ui 2.20 donne au déclencheur le rôle `combobox`, dont le nom ne vient
@@ -107,9 +114,9 @@
 </script>
 
 {#snippet selectContent()}
-	<Select.Portal>
+	<Select.Portal to={portalTo}>
 		<Select.Content
-			class="z-[200] max-h-96 w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md"
+			class="z-[200] max-h-[min(24rem,var(--bits-select-content-available-height))] w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md"
 			sideOffset={4}
 			{...contentProps}
 		>

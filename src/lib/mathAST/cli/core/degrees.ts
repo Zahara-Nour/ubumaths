@@ -63,6 +63,12 @@ const NUMBER_FRACTION_BEFORE = new RegExp(
 	'gu'
 );
 
+/**
+ * Une température collée au nombre : `20°C` se lit `20 °C` (V258, David,
+ * 2026-12-18) ; sans l'espace, le `°` devenait un angle et la réponse `20C°`.
+ */
+const GLUED_TEMPERATURE = /(\d)°([CF])(?![\p{L}\p{N}])/gu;
+
 /** La cible d'une conversion, à ne pas refuser : `en °`. */
 const CONVERSION_TARGET = /(?<![\p{L}\\])en\s*°/gu;
 
@@ -102,7 +108,9 @@ export function withDegreeUnits(text: string, mode: 'text' | 'latex' | 'detect')
 				const detected = detectInputFormat(text);
 				return detected.format === 'latex' && detected.confidence > 0.5;
 			})());
-	const fractions = latex ? text : text.replace(NUMBER_FRACTION_BEFORE, '($1/$2)');
+	const fractions = latex
+		? text
+		: text.replace(GLUED_TEMPERATURE, '$1 °$2').replace(NUMBER_FRACTION_BEFORE, '($1/$2)');
 	return fractions.replace(DEGREE_AFTER_TERM, latex ? '\\unit{°}' : '[°]');
 }
 

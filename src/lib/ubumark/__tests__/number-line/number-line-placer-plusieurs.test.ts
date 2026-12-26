@@ -1,6 +1,6 @@
 /**
  * Droite graduée à placer, plusieurs points (`placer: A=3 ; B=7`) : parseur
- * (phase 0 : `docs/wip/reponses-a-placer-progress.md` § 10)
+ * (phase 0 : `docs/archive/wip/reponses-a-placer-progress.md` § 10)
  *
  * Un point nommé par une lettre majuscule, séparés par `;` ; au plus 6. Un
  * point seul peut rester sans nom (`placer: 7`, PR 1).

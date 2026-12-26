@@ -1,0 +1,469 @@
+{
+	"id": "7d44b657-c18f-4369-b27f-24adfd568c81",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-349"
+	},
+	"title": "Espace : un vecteur est-il normal au plan (ABC) ?",
+	"description": "Coordonnées de A, B, C et n : calculer n·AB et n·AC, puis dire si n est normal au plan (ABC) (oui ; non, un seul produit nul)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on donne les points $A\\left({{xA}}\\,;\\,{{yA}}\\,;\\,{{zA}}\\right)$, $B\\left({{eval:xA+(b+c)}}\\,;\\,{{eval:yA+(-a)}}\\,;\\,{{eval:zA+(-a)}}\\right)$, $C\\left({{eval:xA+(-b)}}\\,;\\,{{eval:yA+(a+c)}}\\,;\\,{{eval:zA+(-b)}}\\right)$ (non alignés) et le vecteur $\\vec{n}\\left({{a}}\\,;\\,{{b}}\\,;\\,{{c}}\\right)$.\n\nCalcule les deux produits scalaires.\n\n$\\vec{n}\\cdot\\overrightarrow{AB}=?$\n\n$\\vec{n}\\cdot\\overrightarrow{AC}=?$\n\nLe vecteur $\\vec{n}$ est-il normal au plan $(ABC)$ ?\n\n```choix\n- Oui : $\\vec{n}$ est orthogonal à $\\overrightarrow{AB}$ et à $\\overrightarrow{AC}$, qui ne sont pas colinéaires.\n- Non : il faudrait que $\\vec{n}$ soit colinéaire à $\\overrightarrow{AB}$.\n- On ne peut pas conclure sans une équation du plan $(ABC)$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "xA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "zA",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"a+b+c != 0",
+				"a+c != 0",
+				"a*xA+b*yA+c*zA != 0",
+				"a*c != a*xA+b*yA+c*zA",
+				"a*c != 2*(a*xA+b*yA+c*zA)",
+				"b*c != a*xA+b*yA+c*zA",
+				"b*c != 2*(a*xA+b*yA+c*zA)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						},
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA}}",
+							"message": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ.",
+							"label": "Coordonnées de B"
+						},
+						{
+							"answer": "{{eval:2*(a*xA+b*yA+c*zA)}}",
+							"message": "Les coordonnées du vecteur sont des différences (arrivée moins départ), pas des sommes.",
+							"label": "Somme A + B"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						},
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA+0}}",
+							"message": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ.",
+							"label": "Coordonnées de C"
+						},
+						{
+							"answer": "{{eval:2*(a*xA+b*yA+c*zA)}}",
+							"message": "Les coordonnées du vecteur sont des différences (arrivée moins départ), pas des sommes.",
+							"label": "Somme A + C"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Arrivée moins départ : $\\overrightarrow{AB}\\left({{eval:b+c}}\\,;\\,{{eval:-a}}\\,;\\,{{eval:-a}}\\right)$ et $\\overrightarrow{AC}\\left({{eval:-b}}\\,;\\,{{eval:a+c}}\\,;\\,{{eval:-b}}\\right)$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}={{a}}\\times{{eval:b+c;()}}+{{eval:b;()}}\\times{{eval:-a;()}}+{{eval:c;()}}\\times{{eval:-a;()}}=\\textcolor{{{color:primary.0}}}{0}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}={{a}}\\times{{eval:-b;()}}+{{eval:b;()}}\\times{{eval:a+c;()}}+{{eval:c;()}}\\times{{eval:-b;()}}=\\textcolor{{{color:primary.0}}}{{{eval:0}}}$.",
+					"$\\vec{n}$ est orthogonal à $\\overrightarrow{AB}$ et à $\\overrightarrow{AC}$, non colinéaires car $A$, $B$, $C$ ne sont pas alignés : $\\vec{n}$ est $\\textcolor{{{color:primary.0}}}{\\text{normal}}$ au plan $(ABC)$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, arrivée moins départ."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on donne les points $A\\left({{xA}}\\,;\\,{{yA}}\\,;\\,{{zA}}\\right)$, $B\\left({{eval:xA+(b+c)}}\\,;\\,{{eval:yA+(-a)}}\\,;\\,{{eval:zA+(-a)}}\\right)$, $C\\left({{eval:xA+(1-b)}}\\,;\\,{{eval:yA+(a+c)}}\\,;\\,{{eval:zA+(-b)}}\\right)$ (non alignés) et le vecteur $\\vec{n}\\left({{a}}\\,;\\,{{b}}\\,;\\,{{c}}\\right)$.\n\nCalcule les deux produits scalaires.\n\n$\\vec{n}\\cdot\\overrightarrow{AB}=?$\n\n$\\vec{n}\\cdot\\overrightarrow{AC}=?$\n\nLe vecteur $\\vec{n}$ est-il normal au plan $(ABC)$ ?\n\n```choix\n- Non : $\\vec{n}$ n'est pas orthogonal à $\\overrightarrow{AC}$.\n- Oui : $\\vec{n}$ est orthogonal à $\\overrightarrow{AB}$, un vecteur du plan.\n- On ne peut pas conclure sans une équation du plan $(ABC)$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "xA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "zA",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"a+b+c != 0",
+				"a+c != 0",
+				"a*xA+b*yA+c*zA != 0",
+				"a*c != a*xA+b*yA+c*zA",
+				"a*c != 2*(a*xA+b*yA+c*zA)",
+				"b*c != a*xA+b*yA+c*zA",
+				"a+b*c != -a",
+				"a*xA+b*yA+c*zA != -2*a"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						},
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA}}",
+							"message": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ.",
+							"label": "Coordonnées de B"
+						},
+						{
+							"answer": "{{eval:2*(a*xA+b*yA+c*zA)}}",
+							"message": "Les coordonnées du vecteur sont des différences (arrivée moins départ), pas des sommes.",
+							"label": "Somme A + B"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						},
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA+a}}",
+							"message": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ.",
+							"label": "Coordonnées de C"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Tu as calculé avec $\\overrightarrow{CA}$, l'opposé de $\\overrightarrow{AC}$ : coordonnées de $C$ moins celles de $A$.",
+							"label": "CA au lieu de AC"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Arrivée moins départ : $\\overrightarrow{AB}\\left({{eval:b+c}}\\,;\\,{{eval:-a}}\\,;\\,{{eval:-a}}\\right)$ et $\\overrightarrow{AC}\\left({{eval:1-b}}\\,;\\,{{eval:a+c}}\\,;\\,{{eval:-b}}\\right)$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}={{a}}\\times{{eval:b+c;()}}+{{eval:b;()}}\\times{{eval:-a;()}}+{{eval:c;()}}\\times{{eval:-a;()}}=\\textcolor{{{color:primary.0}}}{0}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}={{a}}\\times{{eval:1-b;()}}+{{eval:b;()}}\\times{{eval:a+c;()}}+{{eval:c;()}}\\times{{eval:-b;()}}=\\textcolor{{{color:primary.0}}}{{{eval:a}}}$.",
+					"$\\vec{n}$ n'est pas orthogonal à $\\overrightarrow{AC}$, vecteur du plan $(ABC)$ : il n'est $\\textcolor{{{color:primary.0}}}{\\text{pas normal}}$ au plan. Un seul produit nul ne suffisait pas."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, arrivée moins départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : produits nuls, normal",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n·AB sans les cotes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["6", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : n·AB avec les coordonnées de B",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["7", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Erreur : n·AB avec A + B",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["14", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du vecteur sont des différences (arrivée moins départ), pas des sommes."
+			}
+		},
+		{
+			"description": "Erreur : n·AC sans les cotes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : n·AC avec les coordonnées de C",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Erreur : n·AC avec A + C",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées du vecteur sont des différences (arrivée moins départ), pas des sommes."
+			}
+		},
+		{
+			"description": "Erreur : « colinéaire à AB »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : « sans équation »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : un seul produit nul, pas normal",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n·AB sans les cotes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["6", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : n·AC sans les cotes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : n·AC avec les coordonnées de C",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les coordonnées du point au lieu de celles du vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Erreur : CA au lieu de AC",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec $\\overrightarrow{CA}$, l'opposé de $\\overrightarrow{AC}$ : coordonnées de $C$ moins celles de $A$."
+			}
+		},
+		{
+			"description": "Erreur : « oui » sur un seul produit nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : « sans équation »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "2", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

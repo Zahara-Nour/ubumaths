@@ -25,12 +25,41 @@
  * ```
  *
  * ERROR HANDLING:
- * - On error, preserves existing counts to avoid UI flicker
+ * - On error (network or HTTP), preserves existing counts to avoid UI flicker
  * - Errors are logged but don't throw
+ *
+ * Les deux API ne nomment pas leur nombre pareil : `{ count }` pour les
+ * notifications, `{ unreadCount }` pour les messages (écart E104).
  */
 
+import { z } from 'zod';
 import { notificationStore } from './notifications.svelte';
 import { privateMessages } from './privateMessages.svelte';
+
+/** Réponses des deux API : elles ne nomment pas leur nombre pareil (écart E104). */
+const countSchemas = {
+	count: z.object({ count: z.number().int().min(0) }),
+	unreadCount: z.object({ unreadCount: z.number().int().min(0) })
+};
+
+/**
+ * Lit un compteur dans la réponse d'une API.
+ *
+ * @returns le nombre, ou null si la réponse est en erreur ou illisible
+ */
+async function readCount(res: Response, key: 'count' | 'unreadCount'): Promise<number | null> {
+	if (!res.ok) {
+		console.error(`Error fetching unread count (${res.url}): HTTP ${res.status}`);
+		return null;
+	}
+	const body: unknown = await res.json();
+	if (key === 'count') {
+		const parsed = countSchemas.count.safeParse(body);
+		return parsed.success ? parsed.data.count : null;
+	}
+	const parsed = countSchemas.unreadCount.safeParse(body);
+	return parsed.success ? parsed.data.unreadCount : null;
+}
 
 /**
  * Activity store class
@@ -41,7 +70,7 @@ class ActivityStore {
 	 * Fetch unread counts from individual API endpoints
 	 *
 	 * Updates both notificationStore.unreadCount and privateMessages.unreadCount
-	 * On error, preserves existing counts to avoid UI flicker
+	 * On error (network or HTTP), preserves existing counts to avoid UI flicker
 	 *
 	 * @throws No errors - failures are logged and existing state preserved
 	 */
@@ -53,15 +82,13 @@ class ActivityStore {
 				fetch('/api/messages/unread-count')
 			]);
 
-			// Parse responses
-			const notificationsData = notificationsRes.ok
-				? await notificationsRes.json()
-				: { unreadCount: 0 };
-			const messagesData = messagesRes.ok ? await messagesRes.json() : { unreadCount: 0 };
+			// Chaque compteur ne change que sur une réponse lisible ; une réponse en
+			// erreur garde l'ancienne valeur (écart L156).
+			const notificationsCount = await readCount(notificationsRes, 'count');
+			const messagesCount = await readCount(messagesRes, 'unreadCount');
 
-			// Update individual stores with their respective counts
-			notificationStore.unreadCount = notificationsData.unreadCount || 0;
-			privateMessages.unreadCount = messagesData.unreadCount || 0;
+			if (notificationsCount !== null) notificationStore.unreadCount = notificationsCount;
+			if (messagesCount !== null) privateMessages.unreadCount = messagesCount;
 		} catch (err) {
 			console.error('Error fetching activity counts:', err);
 			// On error, don't reset counts to avoid UI flicker

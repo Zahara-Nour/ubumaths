@@ -1,0 +1,180 @@
+{
+	"id": "b20e0d47-9196-4205-86e4-74be8d903662",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-560"
+	},
+	"title": "Cours : reconnaître un vecteur normal et le plan qu'il définit",
+	"description": "Choix : caractériser un vecteur normal, ensemble des M tels que AM·n = 0, plans parallèles (pièges : un seul vecteur, deux colinéaires, droite ou sphère, orthogonaux)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un vecteur non nul $\\vec{n}$ est normal au plan $P$ si et seulement s'il est…\n\n```choix\n- orthogonal à deux vecteurs non colinéaires de $P$.\n- orthogonal à un vecteur non nul de $P$.\n- orthogonal à deux vecteurs colinéaires de $P$.\n- colinéaire à un vecteur de $P$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux vecteurs non colinéaires de $P$ en donnent la direction : $\\vec{n}$ orthogonal aux deux l'est à tout vecteur de $P$.",
+					"Avec un seul vecteur, ou deux colinéaires, on ne contrôle qu'une direction du plan."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à tout vecteur du plan."
+		},
+		{
+			"statement": "$A$ est un point et $\\vec{n}$ un vecteur non nul. L'ensemble des points $M$ tels que $\\overrightarrow{AM}\\cdot\\vec{n}=0$ est…\n\n```choix\n- le plan passant par $A$ de vecteur normal $\\vec{n}$.\n- la droite passant par $A$ de vecteur directeur $\\vec{n}$.\n- la sphère de centre $A$.\n- le point $A$ seul.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\cdot\\vec{n}=0$ dit que $\\overrightarrow{AM}$ est orthogonal à $\\vec{n}$ : $M$ parcourt toutes les directions orthogonales à $\\vec{n}$ depuis $A$.",
+					"C'est le **plan** passant par $A$ de vecteur normal $\\vec{n}$. Les points de la droite de vecteur directeur $\\vec{n}$ sont au contraire ceux où $\\overrightarrow{AM}$ est colinéaire à $\\vec{n}$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à tout vecteur du plan."
+		},
+		{
+			"statement": "Deux plans $P$ et $P'$ ont pour vecteurs normaux $\\vec{n}$ et $\\vec{n}'$. Ils sont parallèles si et seulement si…\n\n```choix\n- $\\vec{n}$ et $\\vec{n}'$ sont colinéaires.\n- $\\vec{n}$ et $\\vec{n}'$ sont orthogonaux.\n- $\\vec{n}$ et $\\vec{n}'$ ont la même norme.\n- $\\vec{n}\\cdot\\vec{n}'=1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Des plans parallèles ont les mêmes droites orthogonales : leurs vecteurs normaux sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$.",
+					"Des vecteurs normaux **orthogonaux** donnent au contraire des plans **perpendiculaires**."
+				]
+			},
+			"hint": "Deux plans parallèles ont les mêmes droites orthogonales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "deux non colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : colinéaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sphère",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même norme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

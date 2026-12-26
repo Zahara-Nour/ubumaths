@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, promote, type CalcResult } from '../calcul';
+import { runInput, promote, type CalcResult } from '#lib/conduite/line.ts';
 
 function session() {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -177,7 +177,7 @@ describe('le mode décimal à l’écran', () => {
 
 	// Revue : `\\approx \\dfrac{1}{10000000}`, `\\approx 1099511627776`
 	it('hors de l’échelle : jamais ≈ devant une écriture exacte', () => {
-		expect(latexOf(decimal('2^{40}'))).toBe('1099511627776');
+		expect(latexOf(decimal('2^{40}'))).toBe('1\\,099\\,511\\,627\\,776');
 		expect(latexOf(decimal('1/10^7'))).not.toContain('dfrac');
 	});
 

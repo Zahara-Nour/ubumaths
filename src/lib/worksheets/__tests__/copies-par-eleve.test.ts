@@ -322,3 +322,48 @@ describe('lecture facilitée de chaque élève', () => {
 		expect(blocks[1].indexOf('#[')).toBeLessThan(blocks[1].indexOf('// <lecture-facilitee>'));
 	});
 });
+
+// V343 (décision de David, 2026-12-21) : le prof choisit la forme des copies, comme dans
+// l'onglet PDF ; chaque forme suit l'ordre et les valeurs de la copie de l'élève
+describe('la forme des copies : énoncés, réponses, corrigé, fiche + corrigé', () => {
+	const corrected = () =>
+		view({
+			exercises: [
+				{
+					...view().exercises[0],
+					statement: 'ENONCE-ONDINE',
+					correction: 'CORRIGE-ONDINE',
+					answers: 'REPONSE-ONDINE',
+					correction_visible: true
+				}
+			]
+		});
+
+	it('énoncés (par défaut) : la copie de l’élève, sans corrigé', () => {
+		const typst = studentCopyTypst(corrected(), ONDINE);
+		expect(typst).toContain('ENONCE-ONDINE');
+		expect(typst).not.toContain('CORRIGE-ONDINE');
+		expect(typst).not.toContain('REPONSE-ONDINE');
+	});
+
+	it('corrigé : la correction de l’élève, à son nom, sans l’énoncé', () => {
+		const typst = studentCopyTypst(corrected(), ONDINE, 'correction');
+		expect(typst).toContain('CORRIGE-ONDINE');
+		expect(typst).not.toContain('ENONCE-ONDINE');
+		expect(typst).toContain('*Nom :* #"Abricot Ondine";');
+	});
+
+	it('réponses : les réponses seules de l’élève', () => {
+		const typst = studentCopyTypst(corrected(), ONDINE, 'answers');
+		expect(typst).toContain('REPONSE-ONDINE');
+		expect(typst).not.toContain('CORRIGE-ONDINE');
+		expect(typst).not.toContain('ENONCE-ONDINE');
+	});
+
+	it('fiche + corrigé : chaque correction sous son énoncé', () => {
+		const typst = studentCopyTypst(corrected(), ONDINE, 'worksheet_correction');
+		expect(typst).toContain('ENONCE-ONDINE');
+		expect(typst).toContain('CORRIGE-ONDINE');
+		expect(typst.indexOf('ENONCE-ONDINE')).toBeLessThan(typst.indexOf('CORRIGE-ONDINE'));
+	});
+});

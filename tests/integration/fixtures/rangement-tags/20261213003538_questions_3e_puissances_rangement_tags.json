@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261213003538_questions_3e_puissances_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9fd3475d-e275-4a79-a497-3f663cd1591f",
+			"title": "Puissances de 10 d'exposant négatif et écriture décimale",
+			"fichier": "A1-puissance-de-10-d-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "a2aefb40-7f2b-4fbf-bb12-65a26aa2a264",
+			"title": "Cours : puissance d'exposant négatif",
+			"fichier": "C1-cours-carte-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "97ca2ef8-f842-4077-bf86-ab5ba8a30924",
+			"title": "Cours : vrai ou faux sur les exposants négatifs",
+			"fichier": "C2-cours-vrai-faux-exposant-negatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "62ffdd2e-dfa7-4f02-83bc-ce88ad743771",
+			"title": "Cours : la valeur d'une puissance d'exposant négatif",
+			"fichier": "C3-cours-valeur-d-une-puissance-negative.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["3-004"]
+		},
+		{
+			"id": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+			"title": "Cours : les règles de calcul sur les puissances",
+			"fichier": "C4-cours-carte-regles-de-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+			"title": "Cours : le produit ou le quotient de deux puissances",
+			"fichier": "C5-cours-choisir-la-bonne-puissance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "31f959ed-0147-4aea-be5b-979e81d9214a",
+			"title": "Cours : vrai ou faux sur les règles de calcul des puissances",
+			"fichier": "C6-cours-vrai-faux-regles-de-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "8a868817-e74b-41bb-b9a8-c581871ffc96",
+			"title": "Cours : la notation scientifique",
+			"fichier": "C7-cours-carte-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "dfc9a8af-d398-49b2-83ad-603638b5ab6a",
+			"title": "Cours : reconnaître une notation scientifique",
+			"fichier": "C8-cours-vrai-faux-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "cbae3564-db07-4326-8585-ec575fd9fa82",
+			"title": "Cours : le signe de l'exposant en notation scientifique",
+			"fichier": "C9-cours-signe-de-l-exposant.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "78029184-b834-443c-b7ad-21ea8f095816",
+			"title": "Méthode : quelle règle de calcul utiliser",
+			"fichier": "M1-methode-quelle-regle-utiliser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "69b33e85-7007-4b80-babd-2dd5178c73ca",
+			"title": "Méthode : écrire un calcul de puissances sous une seule puissance, étape par étape",
+			"fichier": "M2-methode-ranger-une-seule-puissance.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "quotient de puissances",
+			"points": ["3-052"]
+		},
+		{
+			"id": "58e55361-f06b-441f-9372-2a4b4ea03483",
+			"title": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
+			"fichier": "M3-methode-regrouper-meme-exposant.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : calculs",
+			"sousNotion": "produit de puissances",
+			"points": ["3-005"]
+		},
+		{
+			"id": "70a2f308-ed90-45eb-8179-e53fae6d3ca3",
+			"title": "Méthode : mettre en notation scientifique un nombre déjà écrit avec une puissance de 10",
+			"fichier": "M4-methode-presque-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "75d8ec92-4f34-480b-85ce-163d5f7e6eae",
+			"title": "Méthode : écrire 0,036 × 10⁵ en notation scientifique, étape par étape",
+			"fichier": "M5-methode-ranger-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "35e876ec-95db-44a8-890e-28759bdfec1f",
+			"title": "Méthode : comparer deux nombres en notation scientifique",
+			"fichier": "M6-methode-comparer-en-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-006"]
+		},
+		{
+			"id": "1d09df98-cddd-4898-88a1-4b4dce626dcc",
+			"title": "Méthode : quelle opération pour un problème en notation scientifique",
+			"fichier": "M7-methode-quelle-operation-notation-scientifique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "36de0e53-df3d-4462-ac77-bddf11099af0",
+			"title": "Méthode : la même unité avant de calculer",
+			"fichier": "M8-methode-meme-unite-avant-de-calculer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

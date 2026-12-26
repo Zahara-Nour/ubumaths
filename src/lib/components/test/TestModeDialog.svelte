@@ -9,6 +9,10 @@
 	- Typing (« Saisie ») : l'élève tape, la carte se retourne après « Valider », sans chrono
 	- Course aux nombres: All questions at once with time limit
 	- Flash (« Flash-cards ») : l'élève retourne chaque carte et s'auto-évalue, sans chrono
+	- Grand Prix de Phynances (prof, « Mes séries » et panier, `onGrandPrix`) : course de
+	  chevaux en classe, réglée dans sa propre fenêtre (ADR 0051)
+	- Bataille contre le Czar (prof, `onCzar`) : toute la classe contre le Czar, projeté au
+	  tableau, réglée dans sa propre fenêtre (ADR 0056)
 
 	Un clic sur une carte lance la série, sauf la Course aux nombres : elle
 	affiche d'abord le temps imparti, puis « Commencer le test » la lance.
@@ -16,6 +20,9 @@
 	Props:
 	- open: boolean - Dialog open state
 	- onSelect: (mode: TestMode, timeLimit?: number) => void - Callback when mode selected
+	- onGrandPrix?: () => void - présent : carte « Grand Prix » (prof), qui ouvre sa fenêtre
+	- onCzar?: () => void - présent : carte « Bataille contre le Czar » (prof), qui ouvre sa fenêtre
+	- classGameDisabledReason?: string | null - présent : cartes « Grand Prix » et « Czar » indisponibles, et pourquoi
 -->
 
 <script lang="ts">
@@ -25,16 +32,37 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
-	import { Eye, BrainCircuit, Timer, Rocket, Layers, Keyboard } from '@lucide/svelte';
+	import {
+		Eye,
+		BrainCircuit,
+		Timer,
+		Rocket,
+		Layers,
+		Keyboard,
+		Trophy,
+		Shield
+	} from '@lucide/svelte';
 	import type { TestMode } from '#lib/types/test.ts';
 
 	// Props
 	interface Props {
 		open: boolean;
 		onSelect: (mode: TestMode, timeLimit?: number) => void;
+		/** Carte « Grand Prix » (prof) : ouvre sa fenêtre de réglages */
+		onGrandPrix?: () => void;
+		/** Carte « Bataille contre le Czar » (prof) : ouvre sa fenêtre de réglages */
+		onCzar?: () => void;
+		/** Cartes des jeux de classe indisponibles (que des cartes de cours) : la raison montrée */
+		classGameDisabledReason?: string | null;
 	}
 
-	let { open = $bindable(), onSelect }: Props = $props();
+	let {
+		open = $bindable(),
+		onSelect,
+		onGrandPrix,
+		onCzar,
+		classGameDisabledReason = null
+	}: Props = $props();
 
 	// State
 	let selectedMode = $state<TestMode | null>(null);
@@ -44,6 +72,17 @@
 	let canStart = $derived(
 		selectedMode !== null && (selectedMode !== 'course' || (timeLimit > 0 && timeLimit <= 60))
 	);
+
+	const GRAND_PRIX_FEATURES = [
+		'Piste projetée au tableau',
+		'Les élèves rejoignent par un code',
+		'Par écuries ou en individuelle'
+	];
+	const CZAR_FEATURES = [
+		'Le Czar projeté au tableau',
+		'Toute la classe ensemble, sans classement',
+		'Sablier de 5, 8 ou 12 minutes'
+	];
 
 	// Mode configurations
 	const modeConfigs = [
@@ -178,6 +217,90 @@
 					</Card.Root>
 				</button>
 			{/each}
+			{#if onGrandPrix}
+				<button
+					type="button"
+					onclick={onGrandPrix}
+					disabled={classGameDisabledReason !== null}
+					aria-describedby={classGameDisabledReason ? 'jeu-de-classe-indisponible' : undefined}
+					class="text-left transition-all disabled:cursor-not-allowed disabled:opacity-60"
+				>
+					<Card.Root
+						class={classGameDisabledReason
+							? 'h-full'
+							: 'h-full cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg'}
+					>
+						<Card.Header>
+							<div class="flex items-center gap-3">
+								<div class="rounded-lg bg-muted p-2">
+									<Trophy class="h-6 w-6" />
+								</div>
+								<Card.Title class="text-base">Grand Prix</Card.Title>
+							</div>
+						</Card.Header>
+						<Card.Content>
+							<p class="mb-3 text-sm text-muted-foreground">
+								Course de chevaux en classe : chaque bonne réponse fait avancer un cheval.
+							</p>
+							{#if classGameDisabledReason}
+								<p id="jeu-de-classe-indisponible" class="mb-3 text-sm font-medium">
+									{classGameDisabledReason}
+								</p>
+							{/if}
+							<ul class="space-y-1 text-xs text-muted-foreground">
+								{#each GRAND_PRIX_FEATURES as feature (feature)}
+									<li class="flex items-center gap-2">
+										<span class="h-1 w-1 rounded-full bg-primary"></span>
+										{feature}
+									</li>
+								{/each}
+							</ul>
+						</Card.Content>
+					</Card.Root>
+				</button>
+			{/if}
+			{#if onCzar}
+				<button
+					type="button"
+					onclick={onCzar}
+					disabled={classGameDisabledReason !== null}
+					aria-describedby={classGameDisabledReason ? 'czar-indisponible' : undefined}
+					class="text-left transition-all disabled:cursor-not-allowed disabled:opacity-60"
+				>
+					<Card.Root
+						class={classGameDisabledReason
+							? 'h-full'
+							: 'h-full cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg'}
+					>
+						<Card.Header>
+							<div class="flex items-center gap-3">
+								<div class="rounded-lg bg-muted p-2">
+									<Shield class="h-6 w-6" />
+								</div>
+								<Card.Title class="text-base">Bataille contre le Czar</Card.Title>
+							</div>
+						</Card.Header>
+						<Card.Content>
+							<p class="mb-3 text-sm text-muted-foreground">
+								Toute la classe contre le Czar : chaque bonne réponse lui retire un point de vie.
+							</p>
+							{#if classGameDisabledReason}
+								<p id="czar-indisponible" class="mb-3 text-sm font-medium">
+									{classGameDisabledReason}
+								</p>
+							{/if}
+							<ul class="space-y-1 text-xs text-muted-foreground">
+								{#each CZAR_FEATURES as feature (feature)}
+									<li class="flex items-center gap-2">
+										<span class="h-1 w-1 rounded-full bg-primary"></span>
+										{feature}
+									</li>
+								{/each}
+							</ul>
+						</Card.Content>
+					</Card.Root>
+				</button>
+			{/if}
 		</div>
 
 		<!-- Time limit input (for course mode) -->

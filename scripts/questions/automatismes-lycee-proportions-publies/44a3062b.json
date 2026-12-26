@@ -1,0 +1,589 @@
+{
+	"id": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
+	"title": "Calculer une quatrième proportionnelle",
+	"description": "En utilisant le coefficient de proportionnalité qui est fractionnaire",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(b),a"
+			}
+		],
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/b}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{c|c}                       {{a}}  &  {{b}}  \\\\                        ?  &  {{c}}                       \\end{array}$",
+			"correction": {
+				"steps": [
+					"${{solution:0}}$, car ${{b}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{c}}$ et ${{a}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{solution:0}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/b}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{c|c}                       {{b}}  &  {{a}}  \\\\                       {{c}}  &  ?                        \\end{array}$",
+			"correction": {
+				"steps": [
+					"${{solution:0}}$, car ${{b}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{c}}$ et ${{a}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{solution:0}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{c|c}                       {{b}}  &   ? \\\\                       {{c}}  &  {{eval:a*c/b}}                       \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{b}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{c}}$ et ${{solution:0}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{eval:a*c/b}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{c|c}                        ?  &   {{b}} \\\\                        {{eval:a*c/b}}  &   {{c}}                       \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{b}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{c}}$ et ${{solution:0}} \\textcolor{{{color:primary.0}}}{\\times \\frac{{{c}}}{{{b}}}} = {{eval:a*c/b}}$"
+				]
+			}
+		},
+		{
+			"hint": "Utilise l'égalité des produits en croix, puis isole $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c/b}}",
+					"expectedErrors": [
+						{
+							"label": "Produit en croix inversé",
+							"answer": "{{eval:a*b/c}}",
+							"message": "Produit en croix mal posé : on multiplie les deux nombres placés en diagonale, puis on divise par le troisième."
+						},
+						{
+							"label": "a × b × c",
+							"answer": "{{eval:a*b*c}}",
+							"message": "Tu as multiplié les trois nombres : le produit en croix se termine par une division."
+						}
+					]
+				}
+			],
+			"statement": "Trouve $x$.\n\n$${{if:w==0|\\dfrac{x}{ {{a}} }=\\dfrac{ {{c}} }{ {{b}} }|\\dfrac{ {{a}} }{x}=\\dfrac{ {{b}} }{ {{c}} }}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": ["mod(100*a*c, b) == 0"],
+			"correction": {
+				"steps": [
+					"Deux quotients égaux ont des produits en croix égaux : $\\dfrac{A}{B} = \\dfrac{C}{D} \\iff A \\times D = B \\times C$.",
+					"{{if:w==0|$$x \\times {{b}} = {{a}} \\times {{c}} \\quad \\lrArr \\quad x = \\dfrac{\\textcolor{{{color:primary.0}}}{{{a}} \\times {{c}}}}{ {{b}} } = {{solution:0}}$$|$${{a}} \\times {{c}} = x \\times {{b}} \\quad \\lrArr \\quad x = \\dfrac{\\textcolor{{{color:primary.0}}}{{{a}} \\times {{c}}}}{ {{b}} } = {{solution:0}}$$}}"
+				]
+			}
+		},
+		{
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{c|c} {{if:q==0|?|{{x1}}}} & {{if:q==1|?|{{x2}}}} \\\\ {{if:q==2|?|{{y1}}}} & {{if:q==3|?|{{y2}}}} \\end{array}$",
+			"variables": [
+				{
+					"name": "kk",
+					"expression": "2|5|15|25"
+				},
+				{
+					"name": "x1",
+					"expression": "20|24|25|30|32|35|40|45|50"
+				},
+				{
+					"name": "x2",
+					"expression": "20|24|25|30|32|35|40|45|50"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:(x1)*(kk)/10"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:(x2)*(kk)/10"
+				},
+				{
+					"name": "q",
+					"expression": "0..3"
+				},
+				{
+					"name": "co",
+					"expression": "eval:mod((q),2)"
+				},
+				{
+					"name": "bo",
+					"expression": "eval:floor((q)/2)"
+				},
+				{
+					"name": "u",
+					"expression": "eval:(x1)*(co)+(x2)*(1-(co))"
+				},
+				{
+					"name": "w",
+					"expression": "eval:(y1)*(co)+(y2)*(1-(co))"
+				},
+				{
+					"name": "xh",
+					"expression": "eval:(x1)*(1-(co))+(x2)*(co)"
+				},
+				{
+					"name": "yh",
+					"expression": "eval:(y1)*(1-(co))+(y2)*(co)"
+				},
+				{
+					"name": "pp",
+					"expression": "eval:(xh)*(bo)+(yh)*(1-(bo))"
+				},
+				{
+					"name": "mm",
+					"expression": "eval:(yh)*(bo)+(xh)*(1-(bo))"
+				}
+			],
+			"conditions": ["x1 != x2", "mod(x1*kk,10) == 0", "mod(x2*kk,10) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{mm}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(pp)+(2*(bo)-1)*((w)-(u))}}",
+							"message": "Tu as additionné : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant, pas en ajoutant.",
+							"label": "Passage additif"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(pp)*((u)*(bo)+(w)*(1-(bo)))}} }{ {{eval:(w)*(bo)+(u)*(1-(bo))}} }",
+							"message": "Tu as utilisé le coefficient à l'envers : il faut multiplier pour passer de la première ligne à la seconde, et diviser dans l'autre sens.",
+							"label": "Coefficient à l'envers"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(u)*(w)}} }{ {{pp}} }",
+							"message": "Produit en croix mal posé : le nombre cherché multiplié par son opposé en diagonale est égal au produit des deux autres nombres.",
+							"label": "Produit en croix inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la colonne complète, on passe de ${{u}}$ à ${{w}}$ : le coefficient de proportionnalité de la première ligne à la seconde est $\\dfrac{ {{w}} }{ {{u}} }={{eval:(kk)/10;d}}$.",
+					"{{if:bo==1|Le nombre cherché est dans la seconde ligne : on multiplie par le coefficient, ${{pp}}\\times{{eval:(kk)/10;d}}=\\textcolor{{{color:primary.0}}}{{{mm}}}$.|Le nombre cherché est dans la première ligne : on divise par le coefficient, ${{pp}}\\div{{eval:(kk)/10;d}}=\\textcolor{{{color:primary.0}}}{{{mm}}}$.}}"
+				]
+			},
+			"hint": "Dans la colonne complète, par quel nombre passe-t-on de la première ligne à la seconde ? Utilise ce coefficient, ou son inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{27}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "v0 fraction",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["13{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "v0 décimal exact",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3{,}11"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v0 arrondi",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{28}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v1 fraction",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "v3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2",
+				"c": "3"
+			},
+			"description": "v3 erreur",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2{,}4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "3",
+				"w": "0"
+			},
+			"description": "F10 : x/4 = 3/5 → 2,4",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "3",
+				"w": "0"
+			},
+			"description": "F10 : 12/5",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{20}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit en croix mal posé : on multiplie les deux nombres placés en diagonale, puis on divise par le troisième."
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "3",
+				"w": "0"
+			},
+			"description": "F10 : produit en croix inversé",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les trois nombres : le produit en croix se termine par une division."
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "3",
+				"w": "0"
+			},
+			"description": "F10 : a × b × c",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "7",
+				"w": "1"
+			},
+			"description": "F10 : 3/x = 2/7 → 10,5",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit en croix mal posé : on multiplie les deux nombres placés en diagonale, puis on divise par le troisième."
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "7",
+				"w": "1"
+			},
+			"description": "F10 : 3/x = 2/7, produit en croix inversé",
+			"variationIndex": 4
+		},
+		{
+			"description": "Coefficient 1,5, case y2 : 36",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Même réponse avec un zéro inutile : ½ point",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["36{,}0"]
+		},
+		{
+			"description": "Même réponse en fraction non réduite : ½ point",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{72}{2}"]
+		},
+		{
+			"description": "Case x1 : 20",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Case x2 : 24",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["24"]
+		},
+		{
+			"description": "Case y1 : 30",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Coefficient 0,2 : 25 → 5, 40 → 8, case y2",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "2",
+				"x1": "25",
+				"x2": "40",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Coefficient 0,5 : case x2 (45 → 22,5 n'est pas tiré ; 30 → 15, 24 → 12)",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "5",
+				"x1": "30",
+				"x2": "24",
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["24"]
+		},
+		{
+			"description": "Coefficient 2,5 : 20 → 50, case y1",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "25",
+				"x1": "20",
+				"x2": "24",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["50"]
+		},
+		{
+			"description": "Erreur : passage additif (24 + 10 = 34)",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant, pas en ajoutant."
+			},
+			"answers": ["34"]
+		},
+		{
+			"description": "Erreur : coefficient à l'envers (24 × 20 / 30 = 16)",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le coefficient à l'envers : il faut multiplier pour passer de la première ligne à la seconde, et diviser dans l'autre sens."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Erreur : produit en croix inversé (20 × 30 / 24 = 25)",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produit en croix mal posé : le nombre cherché multiplié par son opposé en diagonale est égal au produit des deux autres nombres."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Erreur : passage additif sur la première ligne (30 − 12 = 18)",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant, pas en ajoutant."
+			},
+			"answers": ["18"]
+		},
+		{
+			"description": "Erreur : la mauvaise réponse 30 pour y2",
+			"variationIndex": 5,
+			"variables": {
+				"kk": "15",
+				"x1": "20",
+				"x2": "24",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["30"]
+		}
+	]
+}

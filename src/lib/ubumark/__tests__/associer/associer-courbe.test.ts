@@ -144,9 +144,9 @@ describe('courbe dans un élément : réécriture d’instance', () => {
 describe('courbe dans un élément : erreurs', () => {
 	const errorsOf = (...body: string[]) => parseAssocierBody(body).errors.join(' | ');
 
-	it('bloc autre que courbe', () => {
-		expect(errorsOf('- ```figure', '  A(0;0)', '  ```', '  -> a', '- b -> b', '- -> c')).toMatch(
-			/seul un bloc ```courbe/
+	it('bloc qui n’est pas d’affichage (outil 27 : la figure est admise)', () => {
+		expect(errorsOf('- ```scratch', '  avancer', '  ```', '  -> a', '- b -> b', '- -> c')).toMatch(
+			/seul un bloc d’affichage/
 		);
 	});
 
@@ -177,13 +177,13 @@ describe('courbe dans un élément : erreurs', () => {
 
 	it('texte sur plusieurs lignes sans bloc : refusé (la suite ne sert qu’à une courbe)', () => {
 		expect(errorsOf('- a', '  b', '  -> 1', '- c -> 2', '- -> 3')).toMatch(
-			/seul un bloc ```courbe peut suivre/
+			/seul un bloc d’affichage peut suivre/
 		);
 	});
 
 	it('réglage en retrait après un élément : message sur le retrait, pas sur les étiquettes', () => {
 		const errors = errorsOf('- a -> 1', '  geste: étiquettes', '- b -> 2', '- -> 3');
-		expect(errors).toMatch(/seul un bloc ```courbe peut suivre/);
+		expect(errors).toMatch(/seul un bloc d’affichage peut suivre/);
 		expect(errors).not.toMatch(/étiquette ni dans un intrus/);
 	});
 

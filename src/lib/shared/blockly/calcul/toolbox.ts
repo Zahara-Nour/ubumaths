@@ -9,7 +9,7 @@
  * - 4e : sans `résultat` ; variables créées par l'élève (catégorie dynamique de Blockly,
  *   « Créer une variable… »), reste de la division, « si … alors (sinon) », comparaisons,
  *   `controls_repeat_ext` (nombre de tours calculé).
- * - 3e : et / ou, non, « répéter jusqu'à » en plus.
+ * - 3e : et / ou, non, « répéter jusqu'à », « nombre aléatoire entre 1 et 6 » en plus.
  *
  * Sans import de Blockly : se charge partout (les couleurs servent aussi à `blocs.ts`).
  */
@@ -153,7 +153,16 @@ export function toolboxCalcul(niveau: NiveauCalcul) {
 						kind: 'block',
 						type: 'math_modulo',
 						inputs: { DIVIDEND: nombre(7), DIVISOR: nombre(2) }
-					}
+					},
+					...(troisieme
+						? [
+								{
+									kind: 'block',
+									type: 'calcul_nombre_aleatoire',
+									inputs: { A: nombre(1), B: nombre(6) }
+								}
+							]
+						: [])
 				]
 			},
 			CATEGORIE_DES_VARIABLES,

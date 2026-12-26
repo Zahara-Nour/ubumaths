@@ -6,7 +6,7 @@
  * « puissances, racines, fractions » créés le 2026-10-29 par scripts/create-questions.ts (sans
  * nœud ni tag) vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020). 2-260 et
  * 2-270 sont sur la notion « Puissances : calculs » (décision L3-a, journal
- * docs/wip/questions-2de-progress.md § 19).
+ * docs/archive/wip/questions-2de-progress.md § 19).
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

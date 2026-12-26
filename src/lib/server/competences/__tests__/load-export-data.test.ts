@@ -99,4 +99,29 @@ describe('loadClassCompetenceExport', () => {
 		const { rows } = await loadClassCompetenceExport(supabase, 'cl1', '6e B');
 		expect(rows[0]).toMatchObject({ firstName: 'Tom', lastName: 'Martin' });
 	});
+
+	it('sorts rows by "Nom Prénom" like the CSV (V306 : l’aperçu lit ces lignes)', async () => {
+		const student = (id: string, firstname: string, lastname: string) => ({
+			student_id: id,
+			profiles: { id, firstname, lastname }
+		});
+		const supabase = buildMock({
+			class_members: () => ({
+				data: [
+					student('s1', 'Zoé', 'Martin'),
+					student('s2', 'Élise', 'Durand'),
+					student('s3', 'Adam', 'Martin')
+				],
+				error: null
+			}),
+			math_competences: () => ({ data: competences, error: null }),
+			student_competence_level: () => ({ data: [], error: null })
+		});
+		const { rows } = await loadClassCompetenceExport(supabase, 'cl1', '6e B');
+		expect(rows.map((r) => `${r.lastName} ${r.firstName}`)).toEqual([
+			'Durand Élise',
+			'Martin Adam',
+			'Martin Zoé'
+		]);
+	});
 });

@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261218123319_questions_4_series_relatifs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d03efe8b-0fa6-440e-99d6-90a129dcb874",
+			"title": "Carte : multiplier et diviser des relatifs",
+			"fichier": "01-C1-carte-multiplier-diviser.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "produit",
+			"points": ["4-001"]
+		},
+		{
+			"id": "ad9b0dc4-2ed5-40fc-b648-2afc3502ec49",
+			"title": "Cours : signe d'un produit de relatifs, vrai ou faux",
+			"fichier": "02-C2-vrai-faux-signe-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "produit",
+			"points": ["4-001"]
+		},
+		{
+			"id": "6c7b43dd-098b-4617-b9f1-293fae9fc055",
+			"title": "Méthode : signe d'un produit de relatifs, par quoi commencer ?",
+			"fichier": "03-M1-methode-signe-produit.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "produit",
+			"points": ["4-001"]
+		},
+		{
+			"id": "fd9247dc-cfe5-4ba1-83cd-73195c5155f2",
+			"title": "Démonstration : le produit de deux négatifs est positif",
+			"fichier": "04-D1-demonstration-produit-negatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "produit",
+			"points": ["4-001"]
+		},
+		{
+			"id": "b77d597c-42a1-43a8-a564-6ee770105225",
+			"title": "Cours : signe d'un quotient de relatifs, vrai ou faux",
+			"fichier": "05-C3-vrai-faux-signe-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "quotient",
+			"points": ["4-002"]
+		},
+		{
+			"id": "0726bbf4-915d-4741-93e2-aa4d67fbf422",
+			"title": "Cours : nombres opposés, vrai ou faux",
+			"fichier": "06-C4-vrai-faux-opposes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["4-082"]
+		},
+		{
+			"id": "78c8b506-91a4-486a-acc3-808eca1e1fe5",
+			"title": "Condition qui teste le signe d'un produit",
+			"fichier": "07-AL1-condition-signe-produit.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "instructions conditionnelles",
+			"points": ["4-065"]
+		},
+		{
+			"id": "a4b9d310-c260-4224-bc1c-4bb3e7e22612",
+			"title": "Carte : enchaîner des opérations avec des relatifs",
+			"fichier": "08-C5-carte-enchainer-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "003813b8-8c74-4b7b-9c19-d2673fed34ad",
+			"title": "Cours : priorités avec des relatifs, vrai ou faux",
+			"fichier": "09-C6-vrai-faux-priorites-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "50d4e1d8-7955-44c0-a671-116073f2d246",
+			"title": "Méthode : enchaînement de relatifs, par quoi commencer ?",
+			"fichier": "10-M2-methode-enchainement-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "9f2b3bdf-54ee-4e57-816e-5fde8837b728",
+			"title": "Calculer un enchaînement d'opérations avec des relatifs",
+			"fichier": "11-A1-calculer-enchainement-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "bd299659-015d-407b-b812-3873140cde5a",
+			"title": "Problèmes : températures et scores avec des relatifs",
+			"fichier": "12-P1-problemes-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["4-003"]
+		},
+		{
+			"id": "f860ce85-d169-46cb-97c8-703059e80e25",
+			"title": "Cours : nommer un calcul, vrai ou faux",
+			"fichier": "13-C7-vrai-faux-nommer-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": "écriture d'une expression",
+			"points": ["4-004"]
+		},
+		{
+			"id": "036ab866-b063-4e35-9b8a-797199c097de",
+			"title": "Méthode : lire ou écrire un calcul, que chercher d'abord ?",
+			"fichier": "14-M3-methode-lire-ecrire-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": "écriture d'une expression",
+			"points": ["4-073"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

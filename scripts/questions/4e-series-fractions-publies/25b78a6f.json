@@ -1,0 +1,141 @@
+{
+	"id": "25b78a6f-7a6e-4067-a729-761351333b27",
+	"title": "Calculer un produit",
+	"description": "avec peut-être une simplification simple",
+	"grades": ["4"],
+	"level": 5,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b/gcd(a*b,c*d)}}}{{{eval:c*d/gcd(a*b,c*d)}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "gcd(a*b,c*d)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{a/c}*{b/d}"
+				}
+			],
+			"conditions": ["gcd(a*b,c*d)<c*d"],
+			"correction": {
+				"steps": [
+					"**Produit de fractions.** On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.",
+					"On simplifie ensuite la fraction obtenue{{if:gcd(a*b,c*d)>1| par $\\textcolor{{{color:primary.1}}}{{{eval:gcd(a*b,c*d)}}}$|}}.",
+					"$$\\begin{align} \\dfrac{{{a}}}{{{c}}} \\times \\dfrac{{{b}}}{{{d}}} &= \\dfrac{{{a}} \\times {{b}}}{{{c}} \\times {{d}}} \\\\ &= \\dfrac{{{eval:a*b}}}{{{eval:c*d}}} \\\\ {{if:gcd(a*b,c*d)>1|&= \\dfrac{{{eval:a*b/gcd(a*b,c*d)}} \\times \\textcolor{{{color:primary.1}}}{{{eval:gcd(a*b,c*d)}}}}{{{eval:c*d/gcd(a*b,c*d)}} \\times \\textcolor{{{color:primary.1}}}{{{eval:gcd(a*b,c*d)}}}} \\\\ |}}&= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{21}{10}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "4",
+				"d": "5"
+			},
+			"description": "avec simplification",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{42}{20}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "4",
+				"d": "5"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2.1"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "4",
+				"d": "5"
+			},
+			"description": "écriture décimale",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{13}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "4",
+				"d": "5"
+			},
+			"description": "addition au lieu de produit",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{35}{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "sans simplification possible",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"description": "forte simplification",
+			"variationIndex": 0
+		}
+	]
+}

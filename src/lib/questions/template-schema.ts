@@ -14,6 +14,7 @@
  */
 
 import { z } from 'zod';
+import { TEMPLATE_INTENTS } from './template-intent';
 import { SUPERFLU_RULE_IDS, bySuperfluRule } from '#lib/mathAST/superflu/rules.ts';
 import { findRulesSufficeBlanksWithoutRules } from './rules-suffice';
 import { answerAssumptionsSchema, refineAssumptionCollisions } from './answer-assumptions';
@@ -21,6 +22,8 @@ import {
 	ANGLE_MODULOS,
 	ANSWER_KINDS,
 	COMPLEX_FORMS,
+	PRIME_FACTOR_FORMS,
+	EXACT_FORMS,
 	EQUATION_FORMS,
 	SOLUTION_MODES,
 	VECTOR_MODES,
@@ -30,6 +33,8 @@ import { genericFunctionNamesSchema } from './generic-functions';
 import { capitalPairsSchema } from './capital-pairs';
 import { hintSchema, refineHints } from './hint';
 import { IMPOSSIBLE_LABEL_MAX, IMPOSSIBLE_LABEL_PATTERN } from './impossible-answer';
+import { RESOLUTION_MAX_LINES } from './resolution/resolution-lines';
+import { calculatorOptionSchema } from '#lib/calculator/question.ts';
 
 // ============================================================================
 // BUILDING BLOCKS (exported, non-strict)
@@ -39,17 +44,34 @@ import { IMPOSSIBLE_LABEL_MAX, IMPOSSIBLE_LABEL_PATTERN } from './impossible-ans
 
 export const constraintModeSchema = z.enum(['strict', 'warn', 'off']);
 
+/** Longueur maximale du message de forme écrit par l'auteur (outils-manquants n° 75) */
+const REQUIRED_FORM_MESSAGE_MAX = 500;
+
+/** Message de forme : non vide, borné */
+const requiredFormMessageSchema = z
+	.string()
+	.trim()
+	.min(1, 'Message de forme vide')
+	.max(REQUIRED_FORM_MESSAGE_MAX);
+
 export const requiredFormSchema = z.union([
 	z.enum([
 		'product',
 		'sum',
 		'additionOnly',
 		'fraction',
+		'reducedFraction',
 		'power',
 		...EQUATION_FORMS,
-		...COMPLEX_FORMS
+		...COMPLEX_FORMS,
+		...PRIME_FACTOR_FORMS,
+		...EXACT_FORMS
 	]),
-	z.object({ pattern: z.string(), acceptable: z.string().optional() })
+	z.object({
+		pattern: z.string(),
+		acceptable: z.string().optional(),
+		message: requiredFormMessageSchema.optional()
+	})
 ]);
 
 export const unitSchema = z.object({ expected: z.boolean(), required: z.string().optional() });
@@ -109,6 +131,13 @@ const validationRuleCustom = z.object({
 	description: z.string().optional()
 });
 
+// Outil 90 : réponse jugée par appartenance à un ensemble (`]-1;0[ \cup ]2;3[`)
+const validationRuleEnsemble = z.object({
+	type: z.literal('ensemble'),
+	ensemble: z.string().trim().min(1).max(500),
+	description: z.string().max(500).optional()
+});
+
 export const validationRuleSchema = z.discriminatedUnion('type', [
 	validationRuleDivisor,
 	validationRuleMultiple,
@@ -116,7 +145,8 @@ export const validationRuleSchema = z.discriminatedUnion('type', [
 	validationRuleEquationRoot,
 	validationRuleEquivalent,
 	validationRulePredicate,
-	validationRuleCustom
+	validationRuleCustom,
+	validationRuleEnsemble
 ]);
 
 /**
@@ -152,6 +182,12 @@ const EXPECTED_ERROR_TEXT_MAX = 500;
 const EXPECTED_ERROR_LABEL_MAX = 80;
 /** Nombre maximal d'erreurs prévues d'une case */
 const EXPECTED_ERRORS_MAX = 10;
+/** Autres réponses justes d'une case texte (`alsoAccepted`) */
+const ALSO_ACCEPTED_MAX = 10;
+const ALSO_ACCEPTED_TEXT_MAX = 500;
+const alsoAcceptedSchema = z
+	.array(z.string().trim().min(1).max(ALSO_ACCEPTED_TEXT_MAX))
+	.max(ALSO_ACCEPTED_MAX);
 
 /** Erreur prévue d'une case (cf. `ExpectedError`) ; message et réponse non vides */
 const expectedErrorSchema = z
@@ -262,7 +298,7 @@ const generatedStepsIntegrate = z.object({
 const generatedStepsSimplify = z.object({
 	kind: z.literal('simplify'),
 	expression: z.string().min(1),
-	intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+	intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 	variable: z.string().min(1).optional(),
 	enableTrig: z.boolean().optional(),
 	enableLogExp: z.boolean().optional(),
@@ -354,7 +390,8 @@ const calculusFieldsShape = {
 	equation: z.string().min(1).max(CALCULUS_TEXT_MAX).optional(),
 	solutionMode: z.enum(SOLUTION_MODES).optional(),
 	function: singleLetterSchema.optional(),
-	initial: z.string().min(1).max(CALCULUS_TEXT_MAX).optional()
+	initial: z.string().min(1).max(CALCULUS_TEXT_MAX).optional(),
+	minLines: z.number().int().min(1).max(RESOLUTION_MAX_LINES).optional()
 };
 
 /** Texte du bouton « impossible » : rien qui casse le `\text{…}` écrit dans la case */
@@ -375,6 +412,7 @@ export const blankDefaultsSchema = z.object({
 	rulesSuffice: z.boolean().optional(),
 	acceptDecimal: z.boolean().optional(),
 	acceptCombinatorialNotation: z.boolean().optional(),
+	acceptPercent: z.boolean().optional(),
 	answerKind: z.enum(ANSWER_KINDS).optional(),
 	impossibleLabel: impossibleLabelSchema.optional(),
 	vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -386,6 +424,7 @@ export const blankDefaultsSchema = z.object({
 
 export const blankSchema = z.object({
 	expectedAnswer: z.string(),
+	alsoAccepted: alsoAcceptedSchema.optional(),
 	prefilled: z.string().optional(),
 	pool: z.array(z.string()).optional(),
 	precision: precisionSchema.optional(),
@@ -395,6 +434,7 @@ export const blankSchema = z.object({
 	rulesSuffice: z.boolean().optional(),
 	acceptDecimal: z.boolean().optional(),
 	acceptCombinatorialNotation: z.boolean().optional(),
+	acceptPercent: z.boolean().optional(),
 	answerKind: z.enum(ANSWER_KINDS).optional(),
 	impossibleLabel: impossibleLabelSchema.optional(),
 	vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -423,10 +463,12 @@ export const optionsSchema = z.object({
 	shuffleChoices: retiredQcmFieldSchema,
 	// Carte de cours (#617) : recto = énoncé, verso = correction
 	courseCard: z.boolean().optional(),
-	// Question de cours (Q110 b) : marqueur d'intention, cf. `isCourseQuestion`
-	courseQuestion: z.boolean().optional(),
+	// Intention du modèle (ADR 0057), cf. `readIntent`
+	intent: z.enum(TEMPLATE_INTENTS, { error: 'Intention inconnue' }).optional(),
 	// Hypothèses de l'énoncé (ADR 0012) : validées, jamais transmises sans contrôle
-	answerAssumptions: answerAssumptionsSchema.optional()
+	answerAssumptions: answerAssumptionsSchema.optional(),
+	// Calculatrice (chantier calculatrice, K3) : préréglage et applications du prof
+	calculator: calculatorOptionSchema.optional()
 });
 
 // ============================================================================
@@ -439,11 +481,20 @@ const requiredFormStrictZ = z.union([
 		'sum',
 		'additionOnly',
 		'fraction',
+		'reducedFraction',
 		'power',
 		...EQUATION_FORMS,
-		...COMPLEX_FORMS
+		...COMPLEX_FORMS,
+		...PRIME_FACTOR_FORMS,
+		...EXACT_FORMS
 	]),
-	z.object({ pattern: z.string(), acceptable: z.string().optional() }).strict()
+	z
+		.object({
+			pattern: z.string(),
+			acceptable: z.string().optional(),
+			message: requiredFormMessageSchema.optional()
+		})
+		.strict()
 ]);
 
 const unitStrictZ = unitSchema.strict();
@@ -463,7 +514,8 @@ const validationRuleStrictZ = z.discriminatedUnion('type', [
 	validationRuleEquationRoot.strict(),
 	validationRuleEquivalent.strict(),
 	validationRulePredicate.strict(),
-	validationRuleCustom.strict()
+	validationRuleCustom.strict(),
+	validationRuleEnsemble.strict()
 ]);
 
 const generatedStepsOptionsStrictZ = generatedStepsOptionsSchema.strict();
@@ -547,7 +599,7 @@ const generatedStepsSimplifyStrictZ = z
 	.object({
 		kind: z.literal('simplify'),
 		expression: z.string().min(1),
-		intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+		intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 		variable: z.string().min(1).optional(),
 		enableTrig: z.boolean().optional(),
 		enableLogExp: z.boolean().optional(),
@@ -632,6 +684,7 @@ const blankDefaultsStrictZ = z
 		rulesSuffice: z.boolean().optional(),
 		acceptDecimal: z.boolean().optional(),
 		acceptCombinatorialNotation: z.boolean().optional(),
+		acceptPercent: z.boolean().optional(),
 		answerKind: z.enum(ANSWER_KINDS).optional(),
 		impossibleLabel: impossibleLabelSchema.optional(),
 		vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -645,6 +698,7 @@ const blankDefaultsStrictZ = z
 const blankStrictZ = z
 	.object({
 		expectedAnswer: z.string(),
+		alsoAccepted: alsoAcceptedSchema.optional(),
 		prefilled: z.string().optional(),
 		pool: z.array(z.string()).optional(),
 		precision: precisionStrictZ.optional(),
@@ -654,6 +708,7 @@ const blankStrictZ = z
 		rulesSuffice: z.boolean().optional(),
 		acceptDecimal: z.boolean().optional(),
 		acceptCombinatorialNotation: z.boolean().optional(),
+		acceptPercent: z.boolean().optional(),
 		answerKind: z.enum(ANSWER_KINDS).optional(),
 		impossibleLabel: impossibleLabelSchema.optional(),
 		vectorMode: z.enum(VECTOR_MODES).optional(),
@@ -673,8 +728,9 @@ const optionsStrictZ = z
 		orderIndependent: z.boolean().optional(),
 		constraints: constraintsStrictZ.optional(),
 		courseCard: z.boolean().optional(),
-		courseQuestion: z.boolean().optional(),
-		answerAssumptions: answerAssumptionsSchema.optional()
+		intent: z.enum(TEMPLATE_INTENTS).optional(),
+		answerAssumptions: answerAssumptionsSchema.optional(),
+		calculator: calculatorOptionSchema.optional()
 	})
 	.strict();
 

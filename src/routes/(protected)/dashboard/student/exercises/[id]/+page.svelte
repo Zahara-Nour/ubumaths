@@ -2,17 +2,37 @@
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { studentExerciseReturnHref } from '#lib/navigation/return-links.ts';
 	import ConsentButton from '#lib/components/ConsentButton.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
+	import GreatClassicBadge from '#lib/components/exercises/GreatClassicBadge.svelte';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
+	import { formatGradeShort } from '#lib/utils/grades.ts';
+	import { isGreatClassic } from '#lib/exercises/great-classic.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
+	import { exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	// svelte-ignore state_referenced_locally
 	const initialData = data;
+
+	// Libellés lisibles (V291) : jamais le code brut (`1_SPE`, `tache_complexe`)
+	const categoryLabel = $derived(
+		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
+	);
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	const gradeLabels = $derived(
+		displayedGrades(data.exercise.level).map(formatGradeShort).join(', ')
+	);
+
+	// « Grand classique » a sa mention : le tag ne se répète pas dessous
+	const greatClassic = $derived(isGreatClassic(data.exercise.tags));
+	const otherTags = $derived((data.exercise.tags ?? []).filter((tag) => !isGreatClassic([tag])));
 
 	// State
 	let showSolution = $state(false);
@@ -81,7 +101,7 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<!-- Header -->
-	<BackLink href="/dashboard/student/exercises" label="Quitter" kind="quit" />
+	<BackLink href={studentExerciseReturnHref(page.url.searchParams)} label="Quitter" kind="quit" />
 
 	<!-- Assignment info -->
 	{#if data.assignment}
@@ -131,17 +151,21 @@
 	<!-- Exercise Display -->
 	<Card.Root>
 		<Card.Header>
-			<div class="flex items-start justify-between">
-				<div class="flex-1">
+			<!-- Sur téléphone, le bouton passe sous le titre (V291) -->
+			<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+				<div class="min-w-0 flex-1">
 					<Card.Title class="text-2xl"
 						><h1 class="text-2xl! leading-none!">
 							{data.exercise.title || lore.learning.exercise}
 						</h1></Card.Title
 					>
 
-					{#if data.exercise.tags && data.exercise.tags.length > 0}
+					{#if greatClassic}
+						<div class="mt-2"><GreatClassicBadge /></div>
+					{/if}
+					{#if otherTags.length > 0}
 						<div class="mt-2 flex flex-wrap gap-1">
-							{#each data.exercise.tags as tag, idx (idx)}
+							{#each otherTags as tag, idx (idx)}
 								<span class="rounded bg-secondary px-2 py-1 text-xs">{tag}</span>
 							{/each}
 						</div>
@@ -149,18 +173,16 @@
 
 					<!-- Exercise metadata -->
 					<div class="mt-3 flex flex-wrap gap-3 text-sm text-muted-foreground">
-						<span class="capitalize"
-							>{data.exercise.category?.replace('_', ' ') || 'Non catégorisé'}</span
-						>
+						<span>{categoryLabel}</span>
 
-						{#if data.exercise.grades && data.exercise.grades.length > 0}
-							<span>Niveaux: {data.exercise.grades.join(', ')}</span>
+						{#if gradeLabels}
+							<span>Niveaux : {gradeLabels}</span>
 						{/if}
 					</div>
 				</div>
 
 				<!-- Completion toggle (requires consent) -->
-				<div class="flex gap-2">
+				<div class="flex shrink-0 gap-2">
 					<ConsentButton
 						variant={isCompleted ? 'default' : 'outline'}
 						onclick={toggleCompletion}

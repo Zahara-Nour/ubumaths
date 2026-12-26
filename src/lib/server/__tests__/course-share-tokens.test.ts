@@ -26,6 +26,31 @@ import {
 	rotateCourseShareToken,
 	type PublicCourse
 } from '../course-share-tokens';
+import { classSchoolYearExpiry } from '#lib/server/school-year.ts';
+
+// La règle de l'année scolaire a ses propres tests (school-year.test.ts) : ici,
+// seulement que la rotation la demande pour la classe et l'écrit telle quelle.
+vi.mock('#lib/server/school-year.ts', () => ({
+	classSchoolYearExpiry: vi.fn(async () => new Date('2027-07-15T23:59:59Z'))
+}));
+
+// Le contenu des lignes, que le serveur lit avec le client service
+vi.mock('#lib/server/worksheets/line-contents.ts', () => ({
+	withLineCapitalPairs: vi.fn(async (lines: unknown[]) => lines),
+	fetchLineContents: vi.fn(
+		async (ids: string[]) =>
+			new Map(
+				ids.map((id) => [
+					id,
+					{
+						shared: null,
+						variations: [{ label: 'guided', statement_md: 'ENONCE', solution_md: 'SECRET' }],
+						generic_functions: null
+					}
+				])
+			)
+	)
+}));
 
 const JETON = 'AbCdEfGhJkMnPqRs';
 const CHAPITRE = '11111111-1111-4111-8111-111111111111';
@@ -188,7 +213,7 @@ describe('resolveCourseWorksheetByShareToken', () => {
 			total_points: null,
 			estimated_duration_minutes: null,
 			sections: [{ id: 's', position: 0 }],
-			exercises: [{ id: 'e', exercise: { id: 'x', variations: [] } }]
+			exercises: [{ id: 'e', line_id: 'e', exercise: { id: 'x', title: 'Titre' } }]
 		};
 		const { rpc, sb } = client({ data: fiche, error: null });
 		const resultat = await resolveCourseWorksheetByShareToken(sb, JETON, FICHE);
@@ -196,7 +221,15 @@ describe('resolveCourseWorksheetByShareToken', () => {
 			p_token: JETON,
 			p_worksheet_id: FICHE
 		});
-		expect(resultat).toEqual(fiche);
+		const { exercises, ...identite } = fiche;
+		expect(resultat).toMatchObject(identite);
+		expect(resultat?.exercises).toMatchObject([
+			{
+				...exercises[0],
+				exercise: { id: 'x', title: 'Titre', variations: [{ statement_md: 'ENONCE' }] }
+			}
+		]);
+		expect(JSON.stringify(resultat)).not.toContain('SECRET');
 	});
 
 	it('nom anglais d’une notion : tiré de ses traductions, pour le PDF anglais (ADR 0043)', async () => {
@@ -363,7 +396,7 @@ describe('revokeCourseShareToken', () => {
 });
 
 describe('rotateCourseShareToken', () => {
-	it('révoque puis insère un jeton de 16 caractères expirant le 31 août', async () => {
+	it("révoque puis insère un jeton de 16 caractères expirant à la fin de l'année de l'école", async () => {
 		const inserted: Record<string, unknown>[] = [];
 		const ligne = { id: 'n', token: 'x' };
 		const chain = {
@@ -390,7 +423,19 @@ describe('rotateCourseShareToken', () => {
 		expect(chain.update).toHaveBeenCalledWith({ is_active: false });
 		expect(inserted[0]).toMatchObject({ class_id: 'classe', created_by: 'prof' });
 		expect(String(inserted[0].token)).toMatch(/^[A-Za-z0-9]{16}$/);
-		expect(String(inserted[0].expires_at)).toMatch(/-08-31T23:59:59/);
+		expect(inserted[0].expires_at).toBe('2027-07-15T23:59:59.000Z');
+		expect(classSchoolYearExpiry).toHaveBeenCalledWith(sb, 'classe');
+	});
+
+	it("fin d'année illisible : erreur, et l'ancien lien n'est pas révoqué", async () => {
+		vi.mocked(classSchoolYearExpiry).mockRejectedValueOnce(new Error('panne'));
+		const from = vi.fn();
+		const sb = { from } as unknown as SupabaseClient<Database>;
+		expect(await rotateCourseShareToken(sb, 'classe', 'prof')).toEqual({
+			token: null,
+			error: 'Impossible de créer le lien du cours'
+		});
+		expect(from).not.toHaveBeenCalled();
 	});
 });
 
@@ -421,5 +466,107 @@ describe('buildPublicCourseView — égalités et ordre des chapitres', () => {
 		const second = { ...c.chapters[0], id: 'chap-0', title: 'Avant', display_order: -1 };
 		c.chapters.push(second);
 		expect(buildPublicCourseView(c).chapters.map((x) => x.title)).toEqual(['Avant', 'Fractions']);
+	});
+});
+
+describe('buildPublicCourseView — bloc « Je vérifie que j’ai compris » (C1, C2, L1, L2)', () => {
+	const NOTION = '66666666-6666-4666-8666-666666666666';
+	const SOUS_NOTION = '77777777-7777-4777-8777-777777777777';
+	const SECTION_SERIES = '88888888-8888-4888-8888-888888888888';
+	const notions = new Map([
+		[NOTION, { id: NOTION, name: 'Fractions', part: { id: NOTION, name: 'Fractions' } }],
+		[SOUS_NOTION, { id: SOUS_NOTION, name: 'Somme', part: { id: NOTION, name: 'Fractions' } }]
+	]);
+
+	/** Le cours de base, plus une section qui ne porte que des séries typées. */
+	function coursAvecBloc(): PublicCourse {
+		const c = cours();
+		const ch = c.chapters[0];
+		ch.sections.push({ id: SECTION_SERIES, title: 'Je m’entraîne', display_order: 3 });
+		const typee = (id: string, type: string, nodeId: string | null, order: number) => ({
+			id,
+			series_id: `serie-${id}`,
+			title: `Série ${id}`,
+			description: null,
+			items: ITEMS,
+			form: 'typing' as const,
+			section_id: SECTION_SERIES,
+			section_order: order,
+			display_order: order,
+			series_type: type,
+			notion_node_id: nodeId,
+			group_name: null,
+			part_name: null
+		});
+		ch.series.push(
+			typee('cs-bilan', 'review', null, 0),
+			typee('cs-app', 'applications', SOUS_NOTION, 1),
+			typee('cs-cours', 'course', SOUS_NOTION, 2)
+		);
+		return c;
+	}
+
+	it('les séries typées quittent leur section ; une section qui n’avait qu’elles disparaît', () => {
+		const ch = buildPublicCourseView(coursAvecBloc(), notions).chapters[0];
+		expect(ch.plan.map((s) => s.title)).toEqual(['Le cours', 'Exercices', null]);
+		const ids = ch.plan.flatMap((s) =>
+			s.items.flatMap((i) => (i.kind === 'series' ? [i.series.title] : []))
+		);
+		expect(ids).toEqual(['Tables']);
+	});
+
+	it('le bloc est rangé comme chez l’élève : groupe de la notion, types dans l’ordre, bilan à la fin', () => {
+		const bloc = buildPublicCourseView(coursAvecBloc(), notions).chapters[0].checkBlock;
+		// Une seule partie (« Fractions ») : pas de titre ; le bilan sans partie est celui du chapitre
+		expect(bloc.map((p) => p.title)).toEqual([null, null]);
+		expect(
+			bloc.flatMap((p) => p.groups.map((g) => [g.title, g.series.map((s) => s.seriesType)]))
+		).toEqual([
+			['Somme', ['course', 'applications']],
+			['Bilan du chapitre', ['review']]
+		]);
+		const cartes = bloc[0].groups.flatMap((g) => g.series);
+		expect(cartes.every((s) => s.launchHref?.endsWith('&mode=typing'))).toBe(true);
+	});
+
+	it('nom de groupe et partie écrits par le prof l’emportent sur la notion', () => {
+		const c = coursAvecBloc();
+		const app = c.chapters[0].series.find((s) => s.id === 'cs-app')!;
+		app.group_name = 'Additionner';
+		app.part_name = 'Calcul';
+		const bloc = buildPublicCourseView(c, notions).chapters[0].checkBlock;
+		expect(bloc.map((p) => p.title)).toEqual(['Calcul', 'Fractions', null]);
+		expect(bloc[0].groups.map((g) => g.title)).toEqual(['Additionner']);
+	});
+
+	it('notions illisibles : les séries restent dans le bloc, sous « Plusieurs notions »', () => {
+		const bloc = buildPublicCourseView(coursAvecBloc()).chapters[0].checkBlock;
+		expect(bloc[0].groups.map((g) => g.title)).toEqual(['Plusieurs notions', 'Bilan du chapitre']);
+	});
+
+	it('L1 : sans série typée, aucun bloc', () => {
+		expect(buildPublicCourseView(cours(), notions).chapters[0].checkBlock).toEqual([]);
+	});
+
+	it('L2 : composition illisible → carte du bloc sans lien', () => {
+		const c = coursAvecBloc();
+		c.chapters[0].series.find((s) => s.id === 'cs-app')!.items = 'abîmée';
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const cartes = buildPublicCourseView(c, notions).chapters[0].checkBlock.flatMap((p) =>
+			p.groups.flatMap((g) => g.series)
+		);
+		expect(cartes.find((s) => s.id === 'cs-app')?.launchHref).toBeNull();
+	});
+
+	it('la réponse de la base garde type, notion, groupe et partie (le schéma ne les retire pas)', async () => {
+		const c = coursAvecBloc();
+		const { sb } = client({ data: c, error: null });
+		const resultat = await resolveCourseShareToken(sb, JETON);
+		expect(resultat?.chapters[0].series.find((s) => s.id === 'cs-app')).toMatchObject({
+			series_type: 'applications',
+			notion_node_id: SOUS_NOTION,
+			group_name: null,
+			part_name: null
+		});
 	});
 });

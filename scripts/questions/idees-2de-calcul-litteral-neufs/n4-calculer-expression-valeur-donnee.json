@@ -1,0 +1,614 @@
+{
+	"id": "3c235b93-5ef5-43fd-aedb-01dd6445bc6d",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral",
+		"point": "2-262"
+	},
+	"title": "Calculer une expression pour une valeur donnée",
+	"description": "Calcul de ax² + bx + c ou a(x − b)² + c pour x négatif, fractionnaire ou racine carrée, résultat exact : 3x² − 4x + 5 pour x = −2, 2x² − 3x + 1 pour x = −1/2, x² − 3x + 4 pour x = √2, 2(x − 1)² + 3 pour x = 1/2 (pièges : carré d'un nombre négatif, carré d'une fraction, carré d'une racine, différence des carrés)",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Calcule la valeur de $A={{eval:a*x^2+b*x+c}}$ pour $x={{v}}$.\n\n$A=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "v",
+					"expression": "-5..-2"
+				}
+			],
+			"conditions": ["a*v^2+b*v+c!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*v^2+b*v+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*v^2+b*v+c}}",
+							"message": "Le carré d'un nombre négatif est positif : remplace $x$ par ${{v}}$, entre parenthèses, puis élève au carré.",
+							"label": "Carré négatif"
+						},
+						{
+							"answer": "{{eval:a*v^2-b*v+c}}",
+							"message": "Regarde le signe de $b x$ : le coefficient de $x$ multiplie ${{v}}$, la règle des signes s'applique.",
+							"label": "Signe du produit bx"
+						},
+						{
+							"answer": "{{eval:a^2*v^2+b*v+c}}",
+							"message": "Dans le terme en $x^2$, seul $x$ est élevé au carré : le coefficient ne l'est pas.",
+							"label": "Coefficient élevé au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{v}}$, **entre parenthèses** :",
+					"$$A={{a}}\\times({{v}})^2{{eval:b;+}}\\times({{v}}){{eval:c;+}}={{a}}\\times{{eval:v^2}}{{eval:b*v;+}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*v^2+b*v+c}}}$$"
+				]
+			},
+			"hint": "Remplace $x$ par ${{v}}$ en mettant ${{v}}$ entre parenthèses, puis calcule d'abord le carré, ensuite les produits."
+		},
+		{
+			"statement": "Calcule la valeur de $A={{eval:a*x^2+b*x+c}}$ pour $x={{eval:s*p/q}}$. Écris le résultat sous la forme d'un entier ou d'une fraction irréductible.\n\n$A=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["gcd(p,q)==1", "a*p^2+b*s*p*q+c*q^2!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(s*p/q)^2+b*(s*p/q)+c}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p^2/q+b*(s*p/q)+c}}",
+							"message": "Le carré d'une fraction s'obtient en élevant le numérateur ET le dénominateur au carré.",
+							"label": "Carré de la fraction mal calculé"
+						},
+						{
+							"answer": "{{eval:a*(s*p/q)^2-b*(s*p/q)+c}}",
+							"message": "Regarde le signe du terme en $x$ : le coefficient multiplie la fraction, la règle des signes s'applique.",
+							"label": "Signe du produit bx"
+						},
+						{
+							"answer": "{{eval:a^2*(s*p/q)^2+b*(s*p/q)+c}}",
+							"message": "Dans le terme en $x^2$, seul $x$ est élevé au carré : le coefficient ne l'est pas.",
+							"label": "Coefficient élevé au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{eval:s*p/q}}$, **entre parenthèses**, et on élève la fraction au carré : le numérateur et le dénominateur.",
+					"$$A={{a}}\\times\\left({{eval:s*p/q}}\\right)^2{{eval:b;+}}\\times\\left({{eval:s*p/q}}\\right){{eval:c;+}}={{a}}\\times{{eval:p^2/q^2}}{{eval:b*s*p/q;+}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*(s*p/q)^2+b*(s*p/q)+c}}}$$"
+				]
+			},
+			"hint": "Remplace $x$ par la fraction entre parenthèses ; le carré de la fraction a pour numérateur le carré du numérateur et pour dénominateur le carré du dénominateur."
+		},
+		{
+			"statement": "Calcule la valeur de $A={{eval:a*x^2+b*x+c}}$ pour $x=\\sqrt{ {{n}} }$. Donne le résultat exact, sous la forme $m+k\\sqrt{ {{n}} }$ (sans calcul à faire).\n\n$A=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": ["a*n+c!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*n+c}}{{eval:b;+}}\\sqrt{ {{n}} }",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n^2+c}}{{eval:b;+}}\\sqrt{ {{n}} }",
+							"message": "Le carré de la racine carrée d'un nombre est ce nombre lui-même, pas son carré.",
+							"label": "Carré de la racine mal calculé"
+						},
+						{
+							"answer": "{{eval:a*n}}{{eval:b+c;+}}\\sqrt{ {{n}} }",
+							"message": "On ne peut pas additionner un nombre entier et un nombre avec une racine : ils restent deux termes.",
+							"label": "Nombre et terme en racine additionnés"
+						},
+						{
+							"answer": "{{eval:a*n+c}}",
+							"message": "Tu as oublié le terme en $x$ : il contient la racine, il reste dans le résultat.",
+							"label": "Terme en racine oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par $\\sqrt{ {{n}} }$ : $\\left(\\sqrt{ {{n}} }\\right)^2={{n}}$.",
+					"$$A={{a}}\\times\\left(\\sqrt{ {{n}} }\\right)^2{{eval:b;+}}\\sqrt{ {{n}} }{{eval:c;+}}={{eval:a*n}}{{eval:b;+}}\\sqrt{ {{n}} }{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*n+c}}{{eval:b;+}}\\sqrt{ {{n}} }}$$"
+				]
+			},
+			"hint": "Le carré de $\\sqrt{ {{n}} }$ est le nombre ${{n}}$ lui-même. Garde le terme avec la racine à part des nombres entiers."
+		},
+		{
+			"statement": "Calcule la valeur de $A={{a}}(x-{{b}})^2{{eval:c;+}}$ pour $x={{eval:s*p/q}}$. Écris le résultat sous la forme d'un entier ou d'une fraction irréductible.\n\n$A=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["gcd(p,q)==1", "a*(s*p/q-b)^2+c!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(s*p/q-b)^2+c}}",
+					"requiredForm": "exactReduced",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*((s*p/q)^2-b^2)+c}}",
+							"message": "Le carré d'une différence n'est pas la différence des carrés : il y a un double produit.",
+							"label": "Différence des carrés"
+						},
+						{
+							"answer": "{{eval:a*((s*p/q)^2+b^2)+c}}",
+							"message": "Tu as oublié le double produit : le carré d'une différence a trois termes.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{eval:a^2*(s*p/q-b)^2+c}}",
+							"message": "Le coefficient devant la parenthèse n'est pas élevé au carré : seule la parenthèse l'est.",
+							"label": "Coefficient élevé au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par ${{eval:s*p/q}}$ : on calcule d'abord la parenthèse, puis son carré.",
+					"$$A={{a}}\\left({{eval:s*p/q}}-{{b}}\\right)^2{{eval:c;+}}={{a}}\\times\\left({{eval:s*p/q-b}}\\right)^2{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*(s*p/q-b)^2+c}}}$$"
+				]
+			},
+			"hint": "Calcule d'abord la valeur de la parenthèse $x-{{b}}$ avec la fraction, puis élève-la au carré, et enfin multiplie par ${{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 3x² − 4x + 5 pour x = −2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "5",
+				"v": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "v0 : carré négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "5",
+				"v": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : remplace $x$ par $-2$, entre parenthèses, puis élève au carré."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "v0 : signe de bx",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "5",
+				"v": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $b x$ : le coefficient de $x$ multiplie $-2$, la règle des signes s'applique."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "v0 : coefficient au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "5",
+				"v": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le terme en $x^2$, seul $x$ est élevé au carré : le coefficient ne l'est pas."
+			},
+			"answers": ["49"]
+		},
+		{
+			"description": "v0 : −2x² + 3x − 1 pour x = −5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-1",
+				"v": "-5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-66"]
+		},
+		{
+			"description": "v1 : 2x² − 3x + 1 pour x = −2/3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"s": "-1",
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{35}{9}"]
+		},
+		{
+			"description": "v1 : carré de la fraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"s": "-1",
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une fraction s'obtient en élevant le numérateur ET le dénominateur au carré."
+			},
+			"answers": ["\\frac{17}{3}"]
+		},
+		{
+			"description": "v1 : signe de bx",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"s": "-1",
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme en $x$ : le coefficient multiplie la fraction, la règle des signes s'applique."
+			},
+			"answers": ["-\\frac{1}{9}"]
+		},
+		{
+			"description": "v1 : coefficient au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"s": "-1",
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le terme en $x^2$, seul $x$ est élevé au carré : le coefficient ne l'est pas."
+			},
+			"answers": ["\\frac{43}{9}"]
+		},
+		{
+			"description": "v1 : 3x² + 2x − 4 pour x = 1/4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4",
+				"s": "1",
+				"p": "1",
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{53}{16}"]
+		},
+		{
+			"description": "v1 : fraction non réduite refusée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4",
+				"s": "1",
+				"p": "1",
+				"q": "4"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["-\\frac{106}{32}"]
+		},
+		{
+			"description": "v2 : x² − 3x + 4 pour x = √2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6-3\\sqrt{2}"]
+		},
+		{
+			"description": "v2 : ordre libre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3\\sqrt{2}+6"]
+		},
+		{
+			"description": "v2 : calcul laissé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["2+4-3\\sqrt{2}"]
+		},
+		{
+			"description": "v2 : carré de la racine",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de la racine carrée d'un nombre est ce nombre lui-même, pas son carré."
+			},
+			"answers": ["8-3\\sqrt{2}"]
+		},
+		{
+			"description": "v2 : nombre et racine additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas additionner un nombre entier et un nombre avec une racine : ils restent deux termes."
+			},
+			"answers": ["2+\\sqrt{2}"]
+		},
+		{
+			"description": "v2 : terme en racine oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "-3",
+				"c": "4",
+				"n": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme en $x$ : il contient la racine, il reste dans le résultat."
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "v2 : −2x² + 4x + 1 pour x = √3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "4",
+				"c": "1",
+				"n": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-5+4\\sqrt{3}"]
+		},
+		{
+			"description": "v3 : 2(x − 1)² + 3 pour x = 1/2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"s": "1",
+				"p": "1",
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{2}"]
+		},
+		{
+			"description": "v3 : différence des carrés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"s": "1",
+				"p": "1",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une différence n'est pas la différence des carrés : il y a un double produit."
+			},
+			"answers": ["\\frac{3}{2}"]
+		},
+		{
+			"description": "v3 : double produit oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"s": "1",
+				"p": "1",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une différence a trois termes."
+			},
+			"answers": ["\\frac{11}{2}"]
+		},
+		{
+			"description": "v3 : coefficient au carré",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"s": "1",
+				"p": "1",
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient devant la parenthèse n'est pas élevé au carré : seule la parenthèse l'est."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "v3 : −3(x − 2)² + 1 pour x = −2/3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "1",
+				"s": "-1",
+				"p": "2",
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-\\frac{61}{3}"]
+		}
+	]
+}

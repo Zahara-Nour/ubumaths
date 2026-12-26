@@ -10,8 +10,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import CorrectionCard from '../CorrectionCard.svelte';
-import ExpectedResultView from '../ExpectedResultView.svelte';
-import { buildExpectedResult } from '#lib/questions/expected-result.ts';
+import SimpleCorrectionView from '../SimpleCorrectionView.svelte';
+import { buildSimpleCorrection } from '#lib/questions/simple-correction.ts';
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 import type { TestAnswerResult } from '#lib/types/test.ts';
@@ -127,9 +127,9 @@ describe('copie corrigée : collection à construire', () => {
 
 describe('verso (sans réponse, R9) : la construction juste seule', () => {
 	it('monnaie : 20 + 10 + 5 €, ni plan à remplir ni réserve', async () => {
-		const screen = await render(ExpectedResultView, {
+		const screen = await render(SimpleCorrectionView, {
 			target: mainElement(),
-			props: { result: buildExpectedResult(instance(MONNAIE)) }
+			props: { result: buildSimpleCorrection(instance(MONNAIE)) }
 		});
 		const root = screen.container;
 		expect(values(root, '[data-kind="build"]')).toEqual(['20 €', '10 €', '5 €']);

@@ -145,7 +145,8 @@ const storedObjectSchema = z.object({
 	 */
 	mode: z.enum(['explicit', 'recurrence']).optional().catch(undefined),
 	firstIndex: z.number().int().min(0).max(1000).optional().catch(undefined),
-	firstTerm: z.string().max(20).optional().catch(undefined),
+	// Un calcul court (`3/2`, `sqrt(2) + a`) : la borne de la mémoire (`MAX_FIRST_TERM_LENGTH`)
+	firstTerm: z.string().max(60).optional().catch(undefined),
 	/** Réglages du tracé d'une suite (lot 5b). Abîmés : oubliés, l'objet gardé. */
 	sequenceDisplay: sequenceDisplaySchema.optional().catch(undefined),
 	/**

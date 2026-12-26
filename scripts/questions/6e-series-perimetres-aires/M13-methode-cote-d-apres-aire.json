@@ -1,0 +1,163 @@
+{
+	"id": "97b3723b-8e87-4014-b5c7-e513bade8f21",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-200"
+	},
+	"title": "Méthode : un côté d'après l'aire",
+	"description": "Choix de la démarche : largeur = A ÷ L ; côté d'un carré = le nombre qui multiplié par lui-même donne A (pièges : A − L, A ÷ 2, A × L ; A ÷ 4, A ÷ 2, A)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle a une aire de ${{eval:L*w}}~\\unit{cm^2}$ et une longueur de ${{L}}~\\unit{cm}$. Comment trouver sa largeur ?\n\n```choix\n- Diviser ${{eval:L*w}}$ par ${{L}}$\n- Calculer ${{eval:L*w}}-{{L}}$\n- Diviser ${{eval:L*w}}$ par $2$\n- Multiplier ${{eval:L*w}}$ par ${{L}}$\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "6..12"
+				},
+				{
+					"name": "w",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire est la longueur multipliée par la largeur : ${{L}}\\times\\ell={{eval:L*w}}$.",
+					"La largeur est donc le nombre qui, multiplié par ${{L}}$, donne ${{eval:L*w}}$ : on $\\textcolor{{{color:primary.0}}}{\\text{divise } {{eval:L*w}} \\text{ par } {{L}}}$.",
+					"Soustraire ou diviser par $2$ ne défait pas une multiplication ; multiplier encore par ${{L}}$ l'agrandit."
+				]
+			},
+			"hint": "Quelle opération défait une multiplication ?"
+		},
+		{
+			"statement": "Un carré a une aire de ${{eval:c*c}}~\\unit{cm^2}$. Comment trouver la longueur de son côté ?\n\n```choix\n- Chercher le nombre qui, multiplié par lui-même, donne ${{eval:c*c}}$\n- Diviser ${{eval:c*c}}$ par $4$\n- Diviser ${{eval:c*c}}$ par $2$\n- Le côté mesure ${{eval:c*c}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["c!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré est le côté multiplié par lui-même : $c\\times c={{eval:c*c}}$.",
+					"On $\\textcolor{{{color:primary.0}}}{\\text{cherche le nombre qui, multiplié par lui-même, donne } {{eval:c*c}}}$.",
+					"Diviser par $4$ retrouve le côté à partir du **périmètre**, pas de l'aire ; diviser par $2$ ne défait pas $c\\times c$ ; l'aire et le côté ne sont pas la même mesure."
+				]
+			},
+			"hint": "L'aire d'un carré, c'est le côté multiplié par quoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A ÷ L",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A − L",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"w": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A × L",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"w": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombre qui multiplié par lui-même",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 4",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

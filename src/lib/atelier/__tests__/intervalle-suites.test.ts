@@ -7,6 +7,7 @@
  * `CalcDesk.image`, `syncPlots` (le tracé), `atelierFromCurves` (le lien).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -358,7 +359,7 @@ describe('g) le lien de projection lit « sur »', () => {
 		expect(built.ok).toBe(true);
 		if (!built.ok) return;
 		const f = built.atelier.get('f');
-		expect(f?.plotted).toBe(true);
+		expect(pouchOf(f).plotted).toBe(true);
 		expect(plotRestrictionOf(f)).toEqual([
 			{ from: 0, to: Infinity, fromClosed: true, toClosed: false }
 		]);

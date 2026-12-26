@@ -92,8 +92,18 @@ export function isVitestReport(value: unknown): value is VitestReport {
 }
 
 /**
+ * Un écart dont le code est corrigé mais qui attend un geste de David (secret, réglage
+ * chez un fournisseur) : le défaut dure en prod tant que le geste manque, donc une
+ * preuve verte ne le ferme pas. La session qui constate le geste le barre à la main.
+ */
+export function waitsForDavid(entry: Pick<Entry, 'state'>): boolean {
+	return /^en attente de David\b/i.test(entry.state);
+}
+
+/**
  * Les identifiants à barrer dans le registre RELU juste avant d'écrire : ceux dont la
- * preuve est verte, encore ouverts, et dont la preuve n'a pas changé pendant le rejeu.
+ * preuve est verte, encore ouverts, pas en attente de David, et dont la preuve n'a pas
+ * changé pendant le rejeu.
  */
 export function idsToStrike(results: ReplayResult[], fresh: Registry): string[] {
 	return results
@@ -103,6 +113,7 @@ export function idsToStrike(results: ReplayResult[], fresh: Registry): string[] 
 			return (
 				now !== undefined &&
 				!now.closed &&
+				!waitsForDavid(now) &&
 				JSON.stringify(now.proof) === JSON.stringify(r.entry.proof)
 			);
 		})
@@ -343,6 +354,40 @@ export function vitestOutcome(
 	return passed.length > 0 && passed.length === tests.length ? 'green' : 'broken';
 }
 
+/**
+ * Le filtre `-t` de vitest pour ne jouer que les tests d'une preuve. Il écarte `V35` quand
+ * on cherche `V3` : un test voisin qui boucle ne doit pas être joué. Le verdict, lui, reste
+ * à `vitestOutcome`.
+ */
+export function testNamePattern(name: string): string {
+	const escaped = name.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+	// Vitest compile sans le drapeau `u` : pas de `\p{L}`, les lettres latines sont écrites.
+	const wordChar = '[0-9A-Za-zÀ-ÖØ-öø-ÿ]';
+	return `(?<!${wordChar})${escaped}(?!${wordChar})`;
+}
+
+/** Le résultat d'une preuve par test, jouée seule ; `report` nul : vitest n'a rien rendu. */
+export function testResult(
+	entry: Entry,
+	proof: Extract<Proof, { kind: 'test' }>,
+	run: { timedOut: boolean; report: VitestReport | null },
+	root: string,
+	timeoutMs: number
+): ReplayResult {
+	if (run.timedOut) return { entry, outcome: 'broken', detail: timeoutDetail(timeoutMs) };
+	if (run.report === null) {
+		return { entry, outcome: 'broken', detail: "vitest n'a pas rendu de compte rendu" };
+	}
+	const outcome = vitestOutcome(run.report, proof, root);
+	if (outcome !== 'broken') return { entry, outcome };
+	const target = `${proof.file}${proof.name ? ` › ${proof.name}` : ''}`;
+	return { entry, outcome, detail: `aucun test joué pour ${target}` };
+}
+
+export function timeoutDetail(timeoutMs: number): string {
+	return `arrêtée au délai de ${timeoutMs / 60_000} min : la preuve n'a pas fini`;
+}
+
 /** `V3` ne doit pas trouver « V35 » : le nom est cherché entre deux bords de mot. */
 function hasWord(text: string, word: string): boolean {
 	let from = 0;
@@ -396,9 +441,14 @@ export function formatReport(results: ReplayResult[]): string {
 	for (const [title, outcome] of sections) {
 		const group = results.filter((r) => r.outcome === outcome);
 		if (group.length === 0) continue;
-		const lines = group.map(
-			(r) => `  ${formatEntry(r.entry)}${r.detail ? `\n      → ${r.detail}` : ''}`
-		);
+		const lines = group.map((r) => {
+			const detail =
+				r.detail ??
+				(r.outcome === 'green' && waitsForDavid(r.entry)
+					? 'en attente de David : pas barré'
+					: undefined);
+			return `  ${formatEntry(r.entry)}${detail ? `\n      → ${detail}` : ''}`;
+		});
 		blocks.push(`${title} (${group.length})\n${lines.join('\n')}`);
 	}
 	return blocks.join('\n\n');

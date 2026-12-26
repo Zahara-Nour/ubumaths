@@ -67,10 +67,23 @@ export interface ClassJournalEntry {
  * deadline to: a class whose timetable was never entered — the common case —
  * or a session written so late in the year that none is left before it ends.
  */
+/** Une distribution d'une fiche à la classe, telle que l'éditeur du cahier la propose (ADR 0053). */
+export interface ClassDistribution {
+	id: string;
+	title: string | null;
+	/** Ouverture (ISO) ; à défaut, date de création. */
+	openedAt: string;
+}
+
 export interface JournalHomeworkItem {
 	id: string;
 	content: string;
 	dueDate: string | null; // DATE format YYYY-MM-DD
+	/**
+	 * Distribution retenue par la ligne pour chaque fiche citée (id de fiche → id de
+	 * distribution) ; une fiche pas encore ouverte à la classe n'y est pas (ADR 0053).
+	 */
+	worksheetChoices: Record<string, string>;
 }
 
 /**
@@ -94,6 +107,11 @@ export interface UpcomingHomework {
 	id: string;
 	/** Séance qui porte ce travail — c'est vers elle que la carte navigue. */
 	entryId: string;
+	/**
+	 * Séance publiée : la carte mène à la séance. Non publiée (ADR 0053) : le
+	 * travail est montré, la séance reste illisible, la carte n'est pas un lien.
+	 */
+	entryPublished: boolean;
 	classId: string;
 	className: string;
 	classGrade: string | null;
@@ -201,3 +219,25 @@ export interface JournalStatistics {
 	/** Number of entries this week */
 	entriesThisWeek: number;
 }
+
+/**
+ * État pour une classe d'un exercice Blocs cité par un travail à faire (mon-travail PR 4) :
+ * donné à la classe (`open`), pas encore (`closed`), archivé et pas donné (`archived`), ou
+ * illisible pour le prof (`unknown` : supprimé, ou privé d'un autre).
+ */
+export type ClassBlocklyState = 'open' | 'closed' | 'archived' | 'unknown';
+
+/**
+ * État pour une classe d'un contrôle cité par un travail à faire (mon-travail PR 6) : donné à
+ * la classe (`given`), publié et pas encore donné (`not_given`), archivé et pas donné
+ * (`archived`), brouillon (`draft`), ou illisible pour le prof (`unknown` : supprimé, ou d'un
+ * autre professeur).
+ */
+export type ClassAssessmentState = 'given' | 'not_given' | 'archived' | 'draft' | 'unknown';
+
+/**
+ * État pour une classe d'un exercice cité par un travail à faire (mon-travail PR 8) : son
+ * exercice donné à la classe (`open`), pas encore (`closed`), exercice public d'un autre, ouvert
+ * à tous (`public`), ou illisible pour le prof (`unknown` : supprimé, ou privé d'un autre).
+ */
+export type ClassExerciseState = 'open' | 'closed' | 'public' | 'unknown';

@@ -1,0 +1,332 @@
+{
+	"id": "cd756e21-af71-4922-8106-8387658a45e1",
+	"title": "Grands cercles et diamètre d'une sphère",
+	"description": "Relier rayon et diamètre d'une sphère ; reconnaître un grand cercle (section par un plan passant par le centre, équateur et méridiens)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w==0|{{d}}|}}{{if:w==1|{{r}}|}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|{{r}}|}}{{if:w==1|{{d}}|}}",
+							"message": "Tu as recopié la longueur donnée : le diamètre est le double du rayon.",
+							"label": "Recopié"
+						},
+						{
+							"answer": "{{if:w==0|{{eval:r/2;d}}|}}{{if:w==1|{{eval:2*d}}|}}",
+							"message": "Tu as fait l'opération inverse : le diamètre est le **double** du rayon, le rayon la **moitié** du diamètre.",
+							"label": "Opération inverse"
+						},
+						{
+							"answer": "{{if:w==0|{{eval:4*r}}|}}{{if:w==1|{{eval:d/4;d}}|}}",
+							"message": "Tu as fait l'opération deux fois : une seule suffit (× 2 ou ÷ 2).",
+							"label": "Deux fois"
+						}
+					]
+				}
+			],
+			"statement": "Une sphère a pour {{if:w==0|rayon|}}{{if:w==1|diamètre|}} ${{if:w==0|{{r}}|}}{{if:w==1|{{d}}|}}~\\unit{cm}$. Quel est son {{if:w==0|diamètre|}}{{if:w==1|rayon|}} ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..15"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				},
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un **diamètre** de la sphère est un segment qui joint deux de ses points en passant par le centre : sa longueur est le double du rayon.",
+					"{{if:w==0|Diamètre : $2 \\times {{r}} = \\textcolor{{{color:primary.0}}}{{{d}}~\\unit{cm}}$.|}}{{if:w==1|Rayon : ${{d}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$.|}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/2;d}}",
+							"message": "Le grand cercle n'est pas plus petit que la sphère : il a le même rayon qu'elle.",
+							"label": "Moitié"
+						},
+						{
+							"answer": "{{eval:2*r}}",
+							"message": "C'est le diamètre : on demande le rayon du cercle, celui de la sphère.",
+							"label": "Diamètre"
+						},
+						{
+							"answer": "{{eval:2*r}}\\pi",
+							"message": "C'est la longueur du cercle : on demande son rayon.",
+							"label": "Longueur du cercle"
+						}
+					]
+				}
+			],
+			"statement": "Une boule de centre $O$ et de rayon ${{r}}~\\unit{cm}$ est coupée par un plan qui passe par son centre. Quel est le rayon du cercle obtenu ?\n\n```solide\nforme: boule 3\nsommets: O\nsection: 0\n```\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un plan qui passe par le centre de la sphère la coupe suivant un **grand cercle** : même centre et même rayon que la sphère.",
+					"Son rayon est donc $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0;1"
+				}
+			],
+			"statement": "On assimile la Terre à une sphère. Parmi ces cercles tracés sur sa surface, lesquels sont des **grands cercles** ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- l'équateur\n- un cercle qui passe par les deux pôles\n- le parallèle de latitude $45^{\\circ}$ Nord\n- le cercle polaire arctique\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **grand cercle** est un cercle de la sphère dont le centre est celui de la sphère : son plan passe par le centre de la Terre.",
+					"C'est le cas de $\\textcolor{{{color:primary.0}}}{\\text{l'équateur}}$ et d'$\\textcolor{{{color:primary.0}}}{\\text{un cercle qui passe par les deux pôles}}$ (deux méridiens opposés).",
+					"Les autres parallèles (le $45^{\\circ}$ Nord, le cercle polaire) ont leur centre sur l'axe des pôles, hors du centre : leur rayon est plus petit."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "14",
+				"r": "7",
+				"w": "0"
+			},
+			"description": "Rayon 7 : diamètre 14",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "14",
+				"r": "7",
+				"w": "0"
+			},
+			"description": "Erreur : 3,5 (divisé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "18",
+				"r": "9",
+				"w": "1"
+			},
+			"description": "Diamètre 18 : rayon 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "18",
+				"r": "9",
+				"w": "1"
+			},
+			"description": "Erreur : 36 (doublé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "5"
+			},
+			"description": "Grand cercle : rayon 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "5"
+			},
+			"description": "Erreur : 10 (le diamètre)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Équateur et méridiens",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : le parallèle en plus",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"variables": {},
+			"description": "Incomplet : l'équateur seul",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 rayon → diamètre, recopié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"d": "14",
+				"w": "0"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la longueur donnée : le diamètre est le double du rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 rayon → diamètre, inverse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"d": "14",
+				"w": "0"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait l'opération inverse : le diamètre est le **double** du rayon, le rayon la **moitié** du diamètre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 rayon → diamètre, deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "7",
+				"d": "14",
+				"w": "0"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait l'opération deux fois : une seule suffit (× 2 ou ÷ 2)."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 diamètre → rayon, recopié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"d": "12",
+				"w": "1"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la longueur donnée : le diamètre est le double du rayon."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 diamètre → rayon, inverse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"d": "12",
+				"w": "1"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait l'opération inverse : le diamètre est le **double** du rayon, le rayon la **moitié** du diamètre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 diamètre → rayon, deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"d": "12",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait l'opération deux fois : une seule suffit (× 2 ou ÷ 2)."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 moitié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le grand cercle n'est pas plus petit que la sphère : il a le même rayon qu'elle."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le diamètre : on demande le rayon du cercle, celui de la sphère."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 longueur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["16\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du cercle : on demande son rayon."
+			}
+		}
+	]
+}

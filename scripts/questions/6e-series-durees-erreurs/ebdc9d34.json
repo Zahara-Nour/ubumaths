@@ -1,0 +1,163 @@
+{
+	"id": "ebdc9d34-2444-4fe2-847e-7552611e4cfe",
+	"title": "Convertir des durées",
+	"description": "minutes en HMS (2)",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-1}}",
+							"message": "Il reste plus de $60$ min : il y a encore une heure dedans.",
+							"label": "Il reste plus de 60 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:60*a+b}}",
+							"message": "Tu as recopié les minutes : il y a des heures dedans.",
+							"label": "Tu as recopié les minutes"
+						},
+						{
+							"answer": "{{if:a==2|{{eval:60+b}}|{{eval:60*a+b}}}}",
+							"message": "{{if:a==2|Il reste plus de $60$ min : il y a encore une heure dedans.|Tu as recopié les minutes : il y a des heures dedans.}}",
+							"label": "Il reste plus de 60 min"
+						},
+						{
+							"answer": "{{if:60*a+b>=100|{{eval:60*a+b-100}}|{{eval:60*a+b}}}}",
+							"message": "{{if:60*a+b>=100|Une heure fait $60$ min, pas $100$.|Tu as recopié les minutes : il y a des heures dedans.}}",
+							"label": "Une heure fait 60 min, pas 100"
+						}
+					]
+				}
+			],
+			"statement": "Convertis en heures et minutes.\n\n${{eval:a*60+b}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..59"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a*60+b}}~\\unit{min} = {{eval:a*60}}~\\unit{min} + {{b}}~\\unit{min} = {{a}} \\times 60~\\unit{min} + {{b}}~\\unit{min} = {{a}}~\\unit{h}~{{b}}~\\unit{min}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2", "56"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "176 min = 2 h 56 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["56", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "cases inversées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "116"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "1 h 116 min : pas converti jusqu'au bout",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "5"
+			},
+			"description": "65 min = 1 h 5 min",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Il reste plus de $60$ min : il y a encore une heure dedans.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste plus de $60$ min : il y a encore une heure dedans."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié les minutes : il y a des heures dedans.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["1", "61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié les minutes : il y a des heures dedans."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "40"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il reste plus de $60$ min : il y a encore une heure dedans.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2", "61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste plus de $60$ min : il y a encore une heure dedans."
+			}
+		}
+	]
+}

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Kill all project servers running on specific ports
-# Ports: 5173 (user), 5174, 5175 (Claude), 54321 (Supabase local)
+# Ports: 5173 (David), 5174 à 5180 (sessions et worktrees), 54321 (Supabase local)
 
 echo "🔍 Checking for running servers..."
 
@@ -18,7 +18,7 @@ for PORT in "${PORTS[@]}"; do
 done
 
 if [ $KILLED -eq 0 ]; then
-  echo "✅ No servers running (ports 5173, 5174, 5175, 54321)"
+  echo "✅ No servers running (ports ${PORTS[*]})"
 else
   echo "✅ Killed $KILLED server(s) on ports: ${PORTS[*]}"
 fi

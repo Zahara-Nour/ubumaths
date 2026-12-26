@@ -1,0 +1,286 @@
+{
+	"id": "70e48e00-fefa-4bfb-a9f6-dc8a0902044e",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Méthode : équation du premier degré, quelle première étape ?",
+	"description": "Choisir l'opération qui isole x, sans calculer : soustraire, diviser par −4, regrouper les x, développer, multiplier par 5 (pièges : diviser par 4, ajouter 7, diviser par 5 avant de regrouper)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $x+7=3$. Quelle est la première étape ?\n\n```choix\n- soustraire $7$ aux deux membres\n- ajouter $7$ aux deux membres\n- diviser les deux membres par $7$\n- soustraire $3$ aux deux membres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $+7$ gêne : on le fait disparaître en $\\textcolor{{{color:primary.0}}}{\\text{soustrayant 7}}$ des deux côtés, ce qui donne $x=3-7$.",
+					"Ajouter $7$ donnerait $x+14=10$ : on s'éloigne de $x$ seul."
+				]
+			},
+			"hint": "Cherche ce qui empêche d'avoir $x$ seul, et l'opération qui l'enlève des deux côtés."
+		},
+		{
+			"statement": "On veut résoudre $-4x=12$. Quelle est la première étape ?\n\n```choix\n- diviser les deux membres par $-4$\n- diviser les deux membres par $4$\n- ajouter $4$ aux deux membres\n- soustraire $12$ aux deux membres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est multiplié par $-4$ : on $\\textcolor{{{color:primary.0}}}{\\text{divise par -4}}$, signe compris.",
+					"Diviser par $4$ laisserait $-x=3$ : le signe est resté."
+				]
+			},
+			"hint": "Cherche ce qui empêche d'avoir $x$ seul, et l'opération qui l'enlève des deux côtés."
+		},
+		{
+			"statement": "On veut résoudre $5x-2=3x+8$. Quelle est la première étape ?\n\n```choix\n- soustraire $3x$ aux deux membres, pour regrouper les $x$\n- diviser les deux membres par $5$\n- soustraire $5x$ au membre de gauche seulement\n- diviser les deux membres par $3x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a des $x$ des deux côtés : on les $\\textcolor{{{color:primary.0}}}{\\text{regroupe}}$ d'abord, en soustrayant $3x$ : $2x-2=8$.",
+					"Diviser par $5$ maintenant laisserait des $x$ à droite ; une opération se fait toujours sur les deux membres."
+				]
+			},
+			"hint": "Cherche ce qui empêche d'avoir $x$ seul, et l'opération qui l'enlève des deux côtés."
+		},
+		{
+			"statement": "On veut résoudre $3(x-1)=2x$. Quelle est la première étape ?\n\n```choix\n- développer $3(x-1)$\n- diviser les deux membres par $2$\n- ajouter $1$ aux deux membres\n- soustraire $3$ aux deux membres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $x$ est dans une parenthèse : on $\\textcolor{{{color:primary.0}}}{\\text{développe}}$, $3x-3=2x$, puis on regroupe les $x$.",
+					"Ajouter $1$ ne retire pas le $-1$ : il est multiplié par $3$."
+				]
+			},
+			"hint": "Cherche ce qui empêche d'avoir $x$ seul, et l'opération qui l'enlève des deux côtés."
+		},
+		{
+			"statement": "On veut résoudre $\\dfrac{x}{5}=2$. Quelle est la première étape ?\n\n```choix\n- multiplier les deux membres par $5$\n- diviser les deux membres par $5$\n- soustraire $5$ aux deux membres\n- multiplier le membre de gauche seulement par $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ est divisé par $5$ : on $\\textcolor{{{color:primary.0}}}{\\text{multiplie par 5}}$ les deux membres, et $x=10$.",
+					"Diviser par $5$ donnerait $\\dfrac{x}{25}=\\dfrac{2}{5}$ : on s'éloigne de $x$ seul."
+				]
+			},
+			"hint": "Cherche ce qui empêche d'avoir $x$ seul, et l'opération qui l'enlève des deux côtés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "soustraire 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par −4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 12",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "regrouper les x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 5 trop tôt",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 3x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par 5",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 5",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 5",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul membre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

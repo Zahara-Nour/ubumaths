@@ -11,8 +11,9 @@
  *
  * Inventaire de l'accès (routes `python-notebook/[id]` et `/present`) : un
  * lecteur non auteur est soit un PROF (carnet public), soit un ÉLÈVE à qui le
- * carnet est ASSIGNÉ. L'assignation n'est pas une copie : l'élève ouvre le
- * carnet du prof. Et seul l'auteur d'un carnet peut l'assigner, à une classe
+ * carnet est ASSIGNÉ. L'assignation en lecture seule n'est pas une copie :
+ * l'élève ouvre le carnet du prof. Non verrouillée, il est redirigé vers SA
+ * copie (V265), dont il est l'auteur. Et seul l'auteur d'un carnet peut l'assigner, à une classe
  * dont il est le prof (policy INSERT de `python_notebook_assignments`) : un
  * élève non auteur lit donc toujours le carnet d'un prof.
  *

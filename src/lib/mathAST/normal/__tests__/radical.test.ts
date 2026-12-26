@@ -99,6 +99,24 @@ describe('radical', () => {
 	});
 
 	describe('extractPerfectPower', () => {
+		describe('grand radicande : division d’essai bornée', () => {
+			// Lu en entier exact (PR 2 de `ecarts-mathast-refus-valeurs`), 10³⁸ + 1 n'a pas de
+			// petit facteur : la division d'essai jusqu'à √n ne finissait jamais
+			it('10³⁸ + 1 : rendu vite, produit exact', () => {
+				const n = 10n ** 38n + 1n;
+				const start = performance.now();
+				const [extracted, remaining] = extractPerfectPower(n, 2n);
+				expect(performance.now() - start).toBeLessThan(1000);
+				expect(extracted ** 2n * remaining).toBe(n);
+			});
+
+			it('reste puissance exacte au-delà de la borne : extrait', () => {
+				// 4 × p², p = 1 000 000 007 premier, bien au-delà des facteurs essayés
+				const p = 1_000_000_007n;
+				expect(extractPerfectPower(4n * p * p, 2n)).toEqual([2n * p, 1n]);
+			});
+		});
+
 		describe('square root extraction', () => {
 			it('extracts from 18 = 9 * 2 = 3^2 * 2', () => {
 				const [extracted, remaining] = extractPerfectPower(18n, 2n);

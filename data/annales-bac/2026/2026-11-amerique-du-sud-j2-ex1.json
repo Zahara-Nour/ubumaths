@@ -1,0 +1,22 @@
+{
+	"title": "Tirer deux boules pour former un nombre à deux chiffres",
+	"category": "application",
+	"format": "classic",
+	"themes": ["denombrement", "loi-binomiale", "concentration"],
+	"points": [
+		"TSPE-306",
+		"TSPE-309",
+		"TSPE-319",
+		"TSPE-510",
+		"TSPE-509",
+		"TSPE-526",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"B.2 : point en trop dans « à 10⁻³. près » retiré ; ponctuation : virgules ajoutées dans « Par exemple, si l'on tire […], le nombre » et avant « montrer » en C.1, virgule retirée avant « soit supérieure » en B.4.b.",
+		"C : la variance exacte de Z est 9779/12, environ 814,92 ; le sujet admet 815, sans effet sur la suite."
+	]
+}

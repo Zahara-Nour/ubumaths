@@ -304,5 +304,8 @@
 			"description": "valeur de u au lieu de n : 202",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

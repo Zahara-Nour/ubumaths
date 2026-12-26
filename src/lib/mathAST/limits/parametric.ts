@@ -19,7 +19,8 @@
 
 import type { MathNode } from '../types';
 import type { LimitDirection, LimitResult } from './types';
-import type { Domain, PeriodicExclusion } from '../domain/types';
+import type { Domain } from '../domain/types';
+import { type SinglePeriodicFamily, singlePeriodicFamily } from '../domain/periodic-families';
 import { LimitError } from './types';
 import { evaluateLimit } from './evaluate';
 import { computeDomain } from '../domain/compute';
@@ -179,11 +180,50 @@ function termLimit(
 
 /**
  * La limite, valable pour toute valeur des lettres, d'une expression que le
- * moteur refuse : une somme dont chaque terme a sa limite (`termLimit`). Les
- * infinis de même signe l'emportent ; ∞ − ∞ refuse ; parmi les valeurs finies,
- * au plus une non nulle (les autres valent 0). `null` sinon.
+ * moteur refuse : une somme dont chaque terme a sa limite (`termLimit`) ;
+ * sinon, d'un seul côté d'un point fini, la limite des deux côtés
+ * (`twoSidedLimit`). `null` sinon. La condition sur les lettres et les
+ * valeurs d'essai restent à `limitParameterCondition`.
  */
 export function limitForEveryParameter(
+	expr: MathNode,
+	variable: string,
+	approach: MathNode,
+	direction: LimitDirection
+): MathNode | null {
+	return (
+		sumLimit(expr, variable, approach, direction) ??
+		twoSidedLimit(expr, variable, approach, direction)
+	);
+}
+
+/**
+ * L121 : d'un seul côté d'un point fini, la limite FINIE des deux côtés,
+ * quand le moteur la trouve — elle vaut aussi d'un côté. `x/(kx + x²)` en
+ * 0⁺ : la substitution de 0⁺ bute sur le signe inconnu de k·0⁺, alors que
+ * la limite des deux côtés (L'Hôpital) donne 1/k. Une limite trouvée d'un
+ * seul côté par le moteur (`definedSide` : ln x en 0) n'en est pas une des
+ * deux côtés ; un infini, dont le signe peut dépendre de k, non plus.
+ */
+function twoSidedLimit(
+	expr: MathNode,
+	variable: string,
+	approach: MathNode,
+	direction: LimitDirection
+): MathNode | null {
+	if (direction === 'both' || isInfinity(approach)) return null;
+	const result = limitOf(expr, variable, approach, 'both');
+	if (result === null || result.definedSide !== undefined) return null;
+	const value = concludedValue(result);
+	return value === null || isInfinity(value) ? null : value;
+}
+
+/**
+ * Une somme dont chaque terme a sa limite (`termLimit`). Les infinis de même
+ * signe l'emportent ; ∞ − ∞ refuse ; parmi les valeurs finies, au plus une
+ * non nulle (les autres valent 0). `null` sinon.
+ */
+function sumLimit(
 	expr: MathNode,
 	variable: string,
 	approach: MathNode,
@@ -288,8 +328,11 @@ function definedCondition(
 		return { condition: writtenCondition(condition.node), domain };
 	}
 	if (condition === null && domain.kind === 'periodic_exclusion') {
+		// Une seule famille sans point isolé ; sinon, refus (ADR 0047)
+		const family = singlePeriodicFamily(domain);
+		if (family === null) return null;
 		const used = new Set(definedFor.flatMap((node) => [...getVariables(node)]));
-		return { condition: periodicCondition(letter, domain, used), domain };
+		return { condition: periodicCondition(letter, family, used), domain };
 	}
 	return null;
 }
@@ -355,19 +398,24 @@ function conditionText(node: MathNode): string {
 		.join(' ');
 }
 
-/** Un membre de condition en syntaxe maison, π écrit π. */
+/**
+ * Un membre de condition en syntaxe maison, π écrit π, une division en ligne
+ * écrite `/` (`toCustom` l'écrit `:/` : « k ≠ π:/2+nπ » dans le texte de la ligne).
+ */
 function plainText(node: MathNode): string {
-	return toCustom(node).replace(/\\pi(?![A-Za-z])/g, 'π');
+	return toCustom(node)
+		.replace(/\\pi(?![A-Za-z])/g, 'π')
+		.replace(/:\//g, '/');
 }
 
 /** `k ≠ π/2 + nπ, n ∈ ℤ` : une lettre hors d'une famille de points. */
 function periodicCondition(
 	letter: string,
-	domain: PeriodicExclusion,
+	family: SinglePeriodicFamily,
 	used: ReadonlySet<string>
 ): WrittenCondition {
 	const integer = INTEGER_LETTERS.find((name) => name !== letter && !used.has(name)) ?? 'n';
-	const member = add(domain.basePoint, implicitMultiply(variableNode(integer), domain.period));
+	const member = add(family.basePoint, implicitMultiply(variableNode(integer), family.period));
 	const written = writtenCondition(relation('!=', variableNode(letter), member));
 	return {
 		kind: 'when',
@@ -376,10 +424,17 @@ function periodicCondition(
 	};
 }
 
-/** Deux exclusions périodiques de même base et même période (valeurs décimales). */
+/**
+ * Deux exclusions d'une seule famille chacune, de même base et même période
+ * (valeurs décimales). Plusieurs bases ou des points isolés : `false` (traitées
+ * comme différentes, donc refusées plus loin).
+ */
 function samePeriodicFamily(a: Domain, b: Domain): boolean {
 	if (a.kind !== 'periodic_exclusion' || b.kind !== 'periodic_exclusion') return false;
-	const values = [a.basePoint, b.basePoint, a.period, b.period].map(numericValue);
+	const fa = singlePeriodicFamily(a);
+	const fb = singlePeriodicFamily(b);
+	if (fa === null || fb === null) return false;
+	const values = [fa.basePoint, fb.basePoint, fa.period, fb.period].map(numericValue);
 	if (values.some((v) => v === null)) return false;
 	const [baseA, baseB, periodA, periodB] = values as number[];
 	return Math.abs(baseA - baseB) < 1e-12 && Math.abs(periodA - periodB) < 1e-12;

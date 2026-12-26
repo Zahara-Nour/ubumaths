@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261129201236_questions_idees_6e_geometrie_base_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6fd368e5-650f-4944-85ac-b62b5a2a570b",
+			"title": "Tracer une droite, un segment, une demi-droite",
+			"fichier": "n1-tracer-droite-segment-demi-droite.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "constructions",
+			"points": ["CM2-095"]
+		},
+		{
+			"id": "e2a67ab0-03cb-4b37-aae5-16e29f0587bd",
+			"title": "Compléter un programme de construction",
+			"fichier": "n2-completer-un-programme-de-construction.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "constructions",
+			"points": ["CM2-096"]
+		},
+		{
+			"id": "9a0f5acb-831c-4ba0-9251-e74f68348e77",
+			"title": "Nommer un polygone par ses sommets",
+			"fichier": "n3-nommer-un-polygone-par-ses-sommets.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "propriétés",
+			"points": ["CM2-088"]
+		},
+		{
+			"id": "ee6f2ff8-266c-4ea4-a651-0223b35f7437",
+			"title": "Coder une figure d'après l'énoncé",
+			"fichier": "n4-coder-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "propriétés",
+			"points": ["CM2-088"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

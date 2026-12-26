@@ -1,10 +1,90 @@
-# Alertes du Mac mini : que faire
+---
+rubrique: claude
+couvre:
+  - scripts/surveillance-machine.sh
+  - scripts/machine-commun.sh
+verifie: 2026-12-08
+---
+
+# Les alertes du Mac mini : que faire
 
 Guide pratique des notifications « Mac mini » reçues sur l'iPhone (ntfy). Le fonctionnement
 détaillé de la surveillance est dans [environnement-de-dev.md](environnement-de-dev.md) (§ « Surveillance du Mac mini »).
 
 **À distance**, chaque geste ci-dessous se demande en une phrase à n'importe quelle session Claude
 ouverte sur le Mac (« fais le ménage », « relance Brave », « fais le bilan de la machine »).
+
+## En clair
+
+### Ce que ça fait
+
+Le Mac mini fait tourner en même temps beaucoup de sessions Claude, de serveurs de dev, de tests
+et d'onglets de navigateur. Quand l'un d'eux grossit trop, la machine ralentit puis gèle. Toutes
+les **5 minutes**, une petite surveillance regarde la machine : mémoire, processeur, disque,
+serveurs de dev, navigateurs, sessions Claude. Si quelque chose dépasse un seuil, elle envoie une
+**notification « Mac mini »** sur l'iPhone de David.
+
+Le plus souvent, elle **prévient seulement** : c'est à David (ou à une session Claude, sur sa
+demande) de décider quoi fermer. Elle n'agit seule que dans les cas sans risque :
+
+- un serveur de dev lancé dans le dépôt principal, ce qui est interdit : elle l'arrête ;
+- des tests abandonnés par une session fermée : elle les ferme, personne ne lira leur résultat ;
+- une mémoire presque pleine (swap au-delà de 95 %, gel proche) : elle lance le ménage, qui
+  ferme les onglets gourmands et les serveurs de dev oubliés.
+
+Chaque matin, un message **« RAS »** prouve qu'elle tourne. Il compte aussi les worktrees où du
+travail attend depuis une semaine sans être sauvé sur GitHub.
+
+Exemple : un après-midi, la notification « Swap : 88 % (10 Go sur 12 Go). En tête : claude 9,4 Go ·
+Chrome 4,1 Go · node 2,3 Go. » arrive. David demande à une session « fais le bilan de la machine » : le bilan
+montre 40 onglets ouverts et trois sessions Claude vieilles de dix jours. Il ferme les sessions
+des chantiers finis, et la mémoire redescend.
+
+### Comment s'en servir
+
+**David** : lire la notification, puis chercher sa ligne dans le tableau « Alerte par alerte »
+(sous « Détails techniques »). À distance, demander le geste en une phrase à une
+session Claude ouverte sur le Mac. Un matin sans « RAS » veut dire que la surveillance s'est
+arrêtée : la réinstaller (`pnpm surveillance:installer`).
+
+**Claude** : sur demande de David, lancer d'abord `pnpm machine:bilan`, qui ne touche à rien et
+nomme presque toujours le coupable. Ne fermer quelque chose (`pnpm menage`,
+`pnpm disque:liberer`) qu'après avoir lu ce qu'annonce l'essai (`--essai`).
+
+### Les décisions et pourquoi
+
+La surveillance est née le **2026-11-19**, le jour où le Mac a gelé : 62 onglets de Chrome
+prenaient l'équivalent de onze processeurs, un serveur de dev oublié depuis 4 heures dans le
+dépôt principal pesait 2,5 Go, et le swap était plein (11,5 Go sur 12). Elle s'est enrichie les
+jours suivants, à chaque nouvelle cause de gel :
+
+- **Prévenir plutôt que fermer** : fermer un onglet ou une session peut perdre du travail. Elle
+  ne ferme seule que ce qui se relance en une commande ou ne sert plus à personne.
+- **Le ménage automatique seulement au bord du gel** (95 % de swap) : à ce stade, une machine
+  gelée perd plus qu'un onglet fermé. Il épargne toujours le serveur de David (5173), les
+  extensions et les autres projets.
+- **Des messages sans rien de privé** : la notification passe par un service public (ntfy.sh),
+  sur un canal au nom tiré au hasard. Elle ne contient que des chiffres, des ports et des noms
+  de programmes, jamais un chemin ni un nom de projet.
+- **Une même alerte au plus une fois par heure**, et les alertes de fond (vieilles sessions,
+  disque qui fond) une fois par jour, pour ne pas noyer l'iPhone.
+- **Un « RAS » même après des alertes** : une surveillance arrêtée ne se distingue pas d'une
+  machine saine, sauf par ce message qui manque.
+- **Les worktrees en danger comptés dans le RAS** : le 2026-11-20, deux articles dormaient
+  depuis six semaines dans des worktrees, jamais poussés. Le message ne donne que leur nombre ;
+  les noms se lisent sur le Mac.
+- **Un historique de 14 jours** : après un gel, on voit ce qui est monté juste avant.
+
+### Ce qu'on pourrait améliorer
+
+- **Un Mac gelé ne prévient pas** : si la machine bloque entre deux passages, aucune alerte ne
+  part. Seuls l'absence de « RAS » le lendemain, ou le message de redémarrage, le disent.
+- **Certaines choses restent à la main** : le ménage ne ferme jamais les sessions Claude ni les
+  navigateurs bloqués. David doit les fermer lui-même ou le demander.
+- **Les seuils sont réglés pour ce Mac** (12 cœurs, 228 Go de disque) : ils seraient à revoir
+  sur une autre machine.
+- **Le seuil des vieilles sessions ne se voit pas** : l'alerte ne part qu'à partir de 10 sessions
+  de plus de 7 jours, ce que ni la notification ni le tableau ne disent.
 
 ## Premier réflexe
 
@@ -20,7 +100,7 @@ Il ne touche à rien. Il dit presque toujours qui est le coupable.
 | Notification                                                               | Ce que ça veut dire                                                                        | Quoi faire                                                                                                                                                |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **RAS : surveillance active · …** (chaque matin)                           | Tout va bien, la surveillance tourne.                                                      | Rien. Pas de RAS un matin = surveillance arrêtée → `pnpm surveillance:installer`.                                                                         |
-| **… · N worktrees en danger** (dans le RAS)                                | Des worktrees gardent du travail jamais commité ou jamais poussé, intouché depuis 7 jours. | `pnpm surveillance:worktrees` pour les noms, puis reprendre ou clore ces chantiers.                                                                       |
+| **… · N worktrees en danger** (dans le RAS ; « 1 worktree » au singulier)  | Des worktrees gardent du travail jamais commité ou jamais poussé, intouché depuis 7 jours. | `pnpm surveillance:worktrees` pour les noms, puis reprendre ou clore ces chantiers.                                                                       |
 | **Serveur de dev :PORT arrêté (dépôt principal…)**                         | Un `pnpm dev` tournait dans le dépôt principal (interdit) : déjà arrêté.                   | Rien. Le relancer dans un worktree s'il servait.                                                                                                          |
 | **Serveur de dev :PORT : N Mo, N h.**                                      | Serveur de dev trop gros (> 1,5 Go) ou trop vieux (> 6 h).                                 | S'il ne sert plus : `pnpm menage`. Sinon, ignorer.                                                                                                        |
 | **Orphelins de test fermés : …**                                           | Tests ou navigateurs Playwright abandonnés : déjà fermés.                                  | Rien.                                                                                                                                                     |
@@ -83,3 +163,5 @@ se ferment à la main.
 
 Ils sont en tête de `scripts/surveillance-machine.sh` et de `scripts/machine-commun.sh`. Une alerte
 qui sonne à tort : le dire à une session, on ajuste le seuil.
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

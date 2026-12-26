@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { traceFor } from './e2e/verifs/projets';
 
 /**
  * Enhanced Playwright Configuration for UbuMaths E2E Tests
@@ -68,7 +69,13 @@ export default defineConfig({
 		},
 		{
 			name: 'webkit',
-			use: { ...devices['Desktop Safari'] }
+			// Sous macOS, ni captures dans la trace ni vidéo : WindowServer garderait chaque
+			// image tant que l'écran dort (`traceFor`, e2e/verifs/projets.ts)
+			use: {
+				...devices['Desktop Safari'],
+				trace: traceFor('webkit', 'on-first-retry'),
+				...(process.platform === 'darwin' ? { video: 'off' as const } : {})
+			}
 		}
 
 		// Mobile testing (optional - uncomment if needed)

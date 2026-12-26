@@ -21,9 +21,10 @@ export const MASKED_VALUE = '?';
 
 /**
  * Ligne de la réponse d'un bloc à geste : `placer:`, `tracer:`, `construire:`,
- * `colorier:`, `representer:`, `attendu:` (programme tortue)
+ * `colorier:`, `representer:`, `graduer:` (nombre de parts), `attendu:` (programme tortue)
  */
-const ANSWER_KEY_LINE = /^(?:placer|tracer|construire|colorier|representer|attendu)\s*:(.*)$/i;
+const ANSWER_KEY_LINE =
+	/^(?:placer|tracer|construire|colorier|representer|graduer|attendu)\s*:(.*)$/i;
 
 /**
  * Donnée masquée : une barre (`Natation = ?`) ou une boîte à moustaches
@@ -43,6 +44,15 @@ const MASKED_VECTOR_COORDS = /(?:^|[\s=]|vecteur)\?(?:\s|$)/i;
 /** La valeur est-elle celle d'un vecteur à tracer (`tracer: vecteur …`) ? */
 export function isVectorValue(value: string): boolean {
 	return VECTOR_VALUE.test(value);
+}
+
+/**
+ * Courbe à tracer point par point (`courbe y = x^2 - 1 sur [-3 ; 3]`, outil 60) :
+ * l'expression est la tâche (l'énoncé la donne), il n'y a rien à masquer ; les
+ * points se trouvent par le calcul
+ */
+export function isCurveTraceValue(value: string): boolean {
+	return /^\s*courbe\b/i.test(value);
 }
 
 /**

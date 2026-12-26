@@ -183,10 +183,9 @@ describe('élève archivé — le domaine Python', () => {
 
 	it('et il ne peut plus y rendre de travail', async () => {
 		// ⚠️ Le refus doit venir de `python_exercise_submissions`, la policy visée
-		// ici — PAS de `python_exercise_mastery`, qui refuse TOUTE soumission de
-		// TOUT élève (aucune policy INSERT, et le trigger qui l'alimente est
-		// SECURITY INVOKER ; zéro soumission en production depuis toujours). Sans
-		// cette distinction, le test serait vert sans rien prouver de la policy.
+		// ici. Jusqu'à 20261209224228_python_maitrise_trigger_definer, TOUTE
+		// soumission échouait aussi sur `python_exercise_mastery` : sans cette
+		// distinction, le test aurait été vert sans rien prouver de la policy.
 		const { error: insertError } = await archivedStudent
 			.from('python_exercise_submissions')
 			.insert({
@@ -207,7 +206,7 @@ describe('élève archivé — le domaine Python', () => {
 		);
 	});
 
-	it('l’exercice PUBLIC lui reste lisible, et sa soumission passe la policy', async () => {
+	it('l’exercice PUBLIC lui reste lisible, et sa soumission est enregistrée', async () => {
 		expect(await countVisible(archivedStudent, 'python_exercises', 'id', publicExerciseId)).toBe(1);
 
 		const { error: insertError } = await archivedStudent
@@ -221,14 +220,7 @@ describe('élève archivé — le domaine Python', () => {
 				attempt_number: 1
 			});
 
-		// La policy laisse passer : ce qui bloque ensuite est le défaut décrit
-		// ci-dessus, commun à tous les élèves et sans rapport avec l'archivage.
-		// TODO: ces deux assertions `python_exercise_mastery` deviendront rouges le
-		// jour où ce défaut sera réparé (policy INSERT manquante sur la table, et
-		// trigger `update_python_mastery_on_submission` en SECURITY INVOKER). Elles
-		// devront alors attendre `insertError === null`.
-		expect(insertError?.code).toBe('42501');
-		expect(insertError?.message).toContain('python_exercise_mastery');
+		expect(insertError).toBeNull();
 	});
 
 	it('et l’exercice qui lui est distribué NOMINALEMENT', async () => {
@@ -238,11 +230,9 @@ describe('élève archivé — le domaine Python', () => {
 		expect(await countVisible(archivedStudent, 'python_exercises', 'id', namedExerciseId)).toBe(1);
 	});
 
-	it('le témoin — l’élève ACTIF passe la policy de soumission', async () => {
-		// Il bute sur le MÊME défaut `python_exercise_mastery` que l'élève
-		// archivé : c'est la preuve que ce défaut est étranger à l'archivage, et
-		// donc que le refus opposé plus haut à l'élève archivé vient bien de la
-		// policy corrigée ici.
+	it('le témoin — l’élève ACTIF rend son travail', async () => {
+		// Même distribution, même insertion : seul l'archivage distingue les deux
+		// élèves, et donc le refus opposé plus haut vient bien de la policy.
 		const { error: insertError } = await activeStudent.from('python_exercise_submissions').insert({
 			exercise_id: classExerciseId,
 			assignment_id: classAssignmentId,
@@ -252,8 +242,7 @@ describe('élève archivé — le domaine Python', () => {
 			is_correct: true,
 			attempt_number: 1
 		});
-		expect(insertError?.code).toBe('42501');
-		expect(insertError?.message).toContain('python_exercise_mastery');
+		expect(insertError).toBeNull();
 	});
 
 	// ── Notebooks et fichiers ──────────────────────────────────────────────

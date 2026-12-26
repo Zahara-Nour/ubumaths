@@ -1,0 +1,66 @@
+{
+	"grade": "2",
+	"noeuds": {
+		"pourcentages": {
+			"id": "3a5aebf2-a60c-4c61-8eff-5e692e19ccea",
+			"nom": "Pourcentages"
+		},
+		"evolutions": {
+			"id": "704c7760-9f25-4fa0-8e6b-9f2b1795c543",
+			"nom": "Évolutions"
+		},
+		"calculsPourcentages": {
+			"id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"nom": "calculs de pourcentages"
+		},
+		"variationsPourcentage": {
+			"id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"nom": "variations en pourcentage"
+		},
+		"successives": {
+			"id": "c47307d0-fbf8-4a46-8a13-0dea9356ed95",
+			"nom": "évolutions successives et réciproque"
+		},
+		"effectifs": {
+			"id": "e1dc7fcc-c4bf-4ad1-af8a-1e8277f264cf",
+			"nom": "effectifs et fréquences"
+		},
+		"generalites": {
+			"id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"nom": "Généralités sur les fonctions"
+		},
+		"inverseVariations": {
+			"id": "82defed1-2781-4e09-9013-49ce6fda08bc",
+			"nom": "variations"
+		},
+		"comparaison": {
+			"id": "2472a2e3-5807-4054-848d-8030f45ce821",
+			"nom": "comparaison et encadrement"
+		},
+		"premierDegre": {
+			"id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"nom": "Équations : premier degré"
+		},
+		"fractionnaires": {
+			"id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"nom": "expressions fractionnaires"
+		},
+		"boucle": {
+			"id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+			"nom": "boucle non bornée"
+		},
+		"python": {
+			"id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+			"nom": "Fonctions Python"
+		},
+		"puissances": {
+			"id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"nom": "Puissances : calculs"
+		}
+	},
+	"notions": [
+		"pourcentages",
+		"evolutions"
+	],
+	"deja_en_base": []
+}

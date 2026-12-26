@@ -9,6 +9,7 @@
  */
 
 import { GRADES, isGradeCode } from '#lib/types/grades.ts';
+import { effectiveDelay } from '#lib/types/duration-signals.ts';
 
 // Types
 
@@ -497,7 +498,7 @@ export function pointsWithoutTemplate(
 		.map((p) => ({ code: p.code, name: p.name }));
 }
 
-/** Nombre de questions d'une série et durée totale (secondes) */
+/** Nombre de questions d'une série et durée totale (secondes ; durée 0 = durée par défaut, comme au lancement) */
 export function seriesTotals(lines: readonly Pick<SeriesLine, 'quantity' | 'delay'>[]): {
 	questions: number;
 	seconds: number;
@@ -506,15 +507,7 @@ export function seriesTotals(lines: readonly Pick<SeriesLine, 'quantity' | 'dela
 	let seconds = 0;
 	for (const l of lines) {
 		questions += l.quantity;
-		seconds += l.quantity * l.delay;
+		seconds += l.quantity * effectiveDelay(l.delay);
 	}
 	return { questions, seconds };
-}
-
-/** Durée lisible : « 45 s », « 1 min », « 1 min 30 », « 1 min 05 » */
-export function formatSeriesDuration(seconds: number): string {
-	if (seconds < 60) return `${seconds} s`;
-	const min = Math.floor(seconds / 60);
-	const s = seconds % 60;
-	return s === 0 ? `${min} min` : `${min} min ${String(s).padStart(2, '0')}`;
 }

@@ -15,6 +15,7 @@
  * @module atelier/actions
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import type { Atelier } from './atelier.svelte';
 import type { AtelierObject } from './types';
 import {
@@ -64,9 +65,6 @@ export interface ObjectAction {
 	/** La liste partenaire avec laquelle l'action est faite (Q46), sinon absente */
 	readonly partner?: string;
 }
-
-/** Ce qu'on répond quand la vue qui rendrait l'action n'existe pas encore. */
-const NOT_YET_REASON = 'Cette action arrive dans un prochain lot.';
 
 /** Les gestes qui restent possibles quand plus rien d'autre ne l'est. */
 const ALWAYS: readonly ObjectAction[] = [
@@ -118,6 +116,10 @@ const BY_KIND: Readonly<Record<AtelierObject['kind'], readonly ObjectAction[]>> 
 	list: [
 		{ id: 'stats', label: 'Statistiques' },
 		{ id: 'chart', label: 'Diagramme en bâtons' },
+		// lois-post-bac, L3b : l'histogramme aux classes réglables, sous la liste
+		{ id: 'histogram', label: 'Histogramme' },
+		// lois-post-bac, L3c : un point par individu, sous la liste
+		{ id: 'dotplot', label: 'Diagramme en points' },
 		{ id: 'scatter', label: 'Nuage de points' },
 		{ id: 'fit', label: 'Ajustement affine' }
 	],
@@ -126,23 +128,6 @@ const BY_KIND: Readonly<Record<AtelierObject['kind'], readonly ObjectAction[]>> 
 	point: [],
 	curve: []
 };
-
-/**
- * Actions dont la vue n'existe pas encore.
- *
- * ⚠️ Mieux vaut un bouton qui dit pourquoi il ne répond pas qu'un bouton mort :
- * un élève qui clique sans rien voir arriver conclut que l'outil est cassé.
- * Cette liste se vide au fur et à mesure des lots (§3 E1).
- */
-const NOT_YET: ReadonlySet<string> = new Set([
-	// 'plot' est câblé depuis le lot « vue Graphe ».
-	// 'derive', 'solve' et 'variations' le sont depuis la vue Calcul ('image' a
-	// quitté la carte : elle s'écrit dans la console).
-	// 'stats', 'scatter' et 'fit' sont câblés depuis la vue Données, 'chart'
-	// depuis le lot 5 des outils statistiques, 'table' (le formulaire de la
-	// carte) depuis le lot 3 du tableur.
-	'convert'
-]);
 
 /**
  * Les listes partenaires d'une liste et celle retenue par défaut (Q46).
@@ -426,6 +411,8 @@ export function actionsFor(
 				? [
 						BY_KIND.list[0],
 						BY_KIND.list[1],
+						BY_KIND.list[2],
+						BY_KIND.list[3],
 						...otherChartRemoval(object, atelier, partner),
 						...partnerActions(object, atelier, partner)
 					]
@@ -434,14 +421,15 @@ export function actionsFor(
 	const specific = catalogue.map((action) => {
 		// « Tracer » devient « Retirer du graphe » quand la courbe est là : un
 		// même bouton qui bascule, plutôt que deux boutons dont un est inutile.
-		if (action.id === 'plot' && object.plotted) {
+		if (action.id === 'plot' && pouchOf(object).plotted) {
 			action = { ...action, label: 'Retirer du graphe' };
 		}
 		// Le nom de la fonction de la carte : « Résoudre k(x) = 0 », pas f(x)
 		if (action.id === 'solve') {
 			action = { ...action, label: `Résoudre ${displayName(object.name)}(x) = 0` };
 		}
-		const shownInFigure = action.id === 'figure' && isFunction(object) && object.inFigure === true;
+		const shownInFigure =
+			action.id === 'figure' && isFunction(object) && pouchOf(object).inFigure === true;
 		if (shownInFigure) action = { ...action, label: 'Retirer de Géométrie' };
 		// Même bascule pour le diagramme d'une liste (vue Données, Q36) : le bouton
 		// qui l'a affiché le retire
@@ -452,12 +440,19 @@ export function actionsFor(
 			shown !== undefined &&
 			shown.partner === (partner ?? null) &&
 			((root === 'chart' && shownKind === 'barres') ||
-				(root === 'pie' && shownKind === 'circulaire'));
+				(root === 'pie' && shownKind === 'circulaire') ||
+				(root === 'histogram' && shownKind === 'histogramme') ||
+				(root === 'dotplot' && shownKind === 'points'));
 		if (removesChart) {
 			// Retirer reste possible quoi qu'il arrive à la liste ou à sa partenaire
 			return {
 				id: action.id,
-				label: 'Retirer le diagramme',
+				label:
+					root === 'histogram'
+						? 'Retirer l’histogramme'
+						: root === 'dotplot'
+							? 'Retirer le diagramme en points'
+							: 'Retirer le diagramme',
 				...(action.partner !== undefined && { partner: action.partner })
 			};
 		}
@@ -469,27 +464,20 @@ export function actionsFor(
 				? parameterReason(parameters, action.id, blocked)
 				: blocked;
 		// Même règle pour « Retirer de Géométrie »
-		if (reason && !(action.id === 'plot' && object.plotted) && !shownInFigure) {
+		if (reason && !(action.id === 'plot' && pouchOf(object).plotted) && !shownInFigure) {
 			// ⚠️ Une raison déjà posée par `partnerActions` (« il faut deux listes »)
 			// est plus précise que « cet objet ne peut rien produire » : on la garde.
 			return { ...action, disabledReason: action.disabledReason ?? reason };
 		}
-		// L'objet va bien, mais la vue qui rendrait cette action n'existe pas
-		// encore : on le dit, plutôt que de laisser un bouton sans effet.
-		// `scatter:M` et `fit:M` portent leur partenaire : c'est la racine qui
-		// décide si l'action attend son lot.
-		if (NOT_YET.has(root)) return { ...action, disabledReason: NOT_YET_REASON };
 		const follower = followerReason(object, action.id);
 		if (follower !== undefined) return { ...action, disabledReason: follower };
 		return action;
 	});
 
-	// « Convertir » n'existe que s'il y a une unité à convertir. Ajouté après la
-	// règle ci-dessus, il échappait à `NOT_YET` : un bouton actif sans effet (2026-10-23)
+	// « Convertir » n'existe que s'il y a une unité à convertir ; le clic prépare
+	// `.convertir` dans la console (V295, 2026-12-19)
 	const convert: ObjectAction[] =
-		isValue(object) && object.unit !== undefined
-			? [{ id: 'convert', label: 'Convertir', disabledReason: NOT_YET_REASON }]
-			: [];
+		isValue(object) && object.unit !== undefined ? [{ id: 'convert', label: 'Convertir' }] : [];
 
 	return [...specific, ...convert, ...pythonAction(object, atelier), ...ALWAYS];
 }

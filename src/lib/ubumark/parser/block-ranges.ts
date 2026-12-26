@@ -19,8 +19,17 @@ import { findScratchBlocks } from './scratch-parser';
 import { findHorlogeBlocks } from './horloge-parser';
 import { findTortueBlocks } from './tortue-parser';
 import { findCalculBlocks } from './calcul-parser';
+import { findPythonAEcrireBlocks } from './python-a-ecrire-parser';
 import { findRobotBlocks } from './robot-parser';
 import { findLabyrintheBlocks } from './labyrinthe-parser';
+import { findRayerBlocks } from './rayer-parser';
+import { findTraverserBlocks } from './traverser-parser';
+import { findYohakuBlocks } from './yohaku-parser';
+import { findTableurBlocks } from './tableur-parser';
+import { findEchiquierBlocks } from './echiquier-parser';
+import { findMotifBlocks } from './motif-parser';
+import { findEngrenagesBlocks } from './engrenages-parser';
+import { findTriBlocks } from './tri-parser';
 import { findPartageBlocks } from './partage-parser';
 import { findEspaceBlocks } from './espace-parser';
 import { findOperationBlocks } from './operation-parser';
@@ -60,6 +69,15 @@ export function blockLineRanges(lines: string[]): [number, number][] {
 		...findCalculBlocks(lines),
 		...findRobotBlocks(lines),
 		...findLabyrintheBlocks(lines),
+		...findRayerBlocks(lines),
+		...findTraverserBlocks(lines),
+		...findYohakuBlocks(lines),
+		...findTableurBlocks(lines),
+		...findEchiquierBlocks(lines),
+		...findMotifBlocks(lines),
+		...findPythonAEcrireBlocks(lines),
+		...findEngrenagesBlocks(lines),
+		...findTriBlocks(lines),
 		...findPartageBlocks(lines),
 		...findEspaceBlocks(lines),
 		...findOperationBlocks(lines),

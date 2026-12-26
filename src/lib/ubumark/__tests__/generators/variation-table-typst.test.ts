@@ -1135,4 +1135,58 @@ describe('ligne variation: à compléter (variations-a-completer)', () => {
 		expect(typst).toContain('(center, $-3$)');
 		expect(typst).toContain('(top, $$)');
 	});
+
+	// Outil 59 : flèches cachées autour d'une double barre
+	const homo = (barre: string) =>
+		nodeOf(
+			[
+				'variable: x',
+				'domain: -inf, 2, +inf',
+				'',
+				'variation: f(x)',
+				'  -inf: , top',
+				`  2: ${barre}`,
+				'  +inf: , bottom',
+				'  -inf,2: ?flèche',
+				'  2,+inf: ?flèche'
+			].join('\n')
+		);
+
+	it('double barre sans limites : ses deux côtés au milieu, aucune flèche', () => {
+		const typst = generateVariationTableTypst(homo('||, , bottom, , top'));
+		expect(typst).toContain('(center, center, "||", $$, $$)');
+		expect(typst).toContain('arrow-style: (stroke: none)');
+	});
+
+	it('limites cachées : cases vides au milieu ; corrigé à leur hauteur', () => {
+		const node = homo('||, ?-inf, bottom, ?+inf, top');
+		const blank = generateVariationTableTypst(node);
+		expect(blank).toMatch(/\(center, center, "\|\|", box\(/);
+		expect(blank).not.toMatch(/"\|\|", \$/);
+		const filled = generateVariationTableTypst(node, { hiddenCells: 'filled' });
+		expect(filled).toContain('(bottom, top, "||", $-infinity$, $+infinity$)');
+	});
+});
+
+describe('étiquettes de ligne : nombres décimaux selon la langue (V358)', () => {
+	const node = (): VariationTableNode => ({
+		type: 'variation-table',
+		variable: 'x',
+		domain: [{ expression: '0' }, { expression: '1.5' }, { expression: '3' }],
+		rows: [
+			{
+				type: 'sign',
+				label: 'x-1.5',
+				values: new Map([['1.5', { type: 'marker', marker: 'zero' }]])
+			}
+		]
+	});
+
+	it('virgule en français, point en anglais, comme les abscisses', () => {
+		const french = generateVariationTableTypst(node());
+		expect(french).toMatch(/label: \(\(\[\$x ?- ?1","5\$\]/);
+		expect(french).not.toContain('1.5$');
+		const english = generateVariationTableTypst(node(), { language: 'en' });
+		expect(english).toMatch(/label: \(\(\[\$x ?- ?1\.5\$\]/);
+	});
 });

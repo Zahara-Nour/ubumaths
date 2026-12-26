@@ -52,6 +52,19 @@ it('un document avec des blocs ```schema-barres compile en PDF', async () => {
 				'',
 				'```schema-barres',
 				'sans deux-points',
+				'```',
+				'',
+				'```schema-barres',
+				'Tom : ?',
+				'Léa : ? ; ?12 = ?48 €',
+				'total : ?84 billes',
+				'```',
+				'',
+				'```schema-barres',
+				'Tom : ?',
+				'Léa : ? ; ?12',
+				'total : ?84',
+				'solution: oui',
 				'```'
 			].join('\n')
 		)

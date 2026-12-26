@@ -1,0 +1,87 @@
+{
+	"id": "fae1647c-f752-4369-9eeb-bd126a529747",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "6-168"
+	},
+	"title": "Méthode : calculer un angle plutôt que le mesurer sur une figure à main levée",
+	"description": "Choix de la démarche : sur une figure à main levée, calculer un angle avec les données (pièges : le mesurer, l'estimer, impossible)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une figure **tracée à main levée**, l'angle $\\widehat{BAC}$ est codé droit et $\\widehat{BAD}={{x}}^\\circ$, avec $[AD)$ entre $[AB)$ et $[AC)$. Pour connaître $\\widehat{DAC}$, que faire ?\n\n```choix\n- Le calculer avec les mesures données\n- Le mesurer au rapporteur sur la figure\n- L'estimer à l'œil\n- On ne peut pas le connaître\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une figure à main levée n'est pas en vraie grandeur : ses angles ne sont pas exacts, ni au rapporteur, ni à l'œil.",
+					"On utilise les **données** : ici $\\widehat{DAC}=\\textcolor{{{color:primary.0}}}{90^\\circ-{{x}}^\\circ}$."
+				]
+			},
+			"hint": "Une figure à main levée a-t-elle des angles exacts ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "calculer",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

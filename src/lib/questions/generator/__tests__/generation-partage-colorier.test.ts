@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -140,7 +140,7 @@ describe('figure à colorier : la case et sa réponse', () => {
 		const instance = generate(
 			template({ statement: `Colorie.\n\n${fig('forme: bande 8', 'colorier: 3/8')}` })
 		);
-		const { lines } = buildExpectedResult(instance, { values: ['1, 2'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['1, 2'] });
 		expect(lines.find((l) => l.kind === 'build')).toMatchObject({
 			kind: 'build',
 			buildKind: 'partage',
@@ -152,7 +152,7 @@ describe('figure à colorier : la case et sa réponse', () => {
 
 	it('résultat attendu, rien colorié : « Tu n’as rien colorié. »', () => {
 		const instance = generate(template({ statement: fig('forme: bande 8', 'colorier: 3/8') }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(lines.find((l) => l.kind === 'empty')).toMatchObject({
 			text: expect.stringMatching(/rien colorié/)
 		});

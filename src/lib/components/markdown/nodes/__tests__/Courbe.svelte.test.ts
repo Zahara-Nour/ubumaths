@@ -53,6 +53,16 @@ describe('Courbe — figure', () => {
 		expect(svg!.getAttribute('aria-label')).toBe('Hyperbole et droite.');
 	});
 
+	it('aire hachurée : le remplissage pointe vers le motif de cette figure', async () => {
+		const node = parseCourbeContent(
+			'x: 0 ; 4\ny: 0 ; 9\nf(x) = x^2\ng(x) = x\naire: f ; g ; 1 ; 2 hachures'
+		);
+		const { container } = await render(Courbe, { target: mainElement(), props: { node } });
+		const fill = container.querySelector<SVGElement>('.courbe-aire')!.style.fill;
+		const id = /#([^"')]+)/.exec(fill)?.[1];
+		expect(container.querySelector('pattern')?.id).toBe(id);
+	});
+
 	it('autant de tracés, de points et de disques que la scène (comportement 10)', async () => {
 		const node = parseCourbeContent(SOURCE);
 		const scene = buildCourbeScene(node.spec!);
@@ -325,5 +335,135 @@ données: (6 ; 8) ; (8 ; 11) ; (10 ; 15) ; (12 ; 19) ; (14 ; 21) ; (16 ; 20) ; (
 		expect(root.querySelectorAll('circle.courbe-donnee').length).toBe(8);
 		const svg = root.querySelector('svg[role="img"]');
 		expect(svg!.getAttribute('aria-label')).toMatch(/^Courbe de données de 8 points : \(6 ; 8\)/);
+	});
+});
+
+describe('Courbe — second axe vertical (outil 115)', () => {
+	const DEUX_SERIES = `x: 2016 ; 2024
+y: 0 ; 50
+droite: 0 ; 1000
+grille: 1 ; 10
+axes: x = Année ; y = Abonnés (milliers) ; droite = Recettes (k€)
+données: (2016 ; 12) ; (2018 ; 20) ; (2020 ; 31) ; (2022 ; 38) ; (2024 ; 45)
+données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (2024 ; 420)`;
+
+	it('deux séries, l’axe de droite gradué et titré, de la couleur de sa série', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: `\`\`\`courbe\n${DEUX_SERIES}\n\`\`\`` }
+		});
+		const root = screen.container;
+		const left = root.querySelector<SVGPolylineElement>(
+			'polyline.courbe-donnees:not(.courbe-donnees-droite)'
+		);
+		const right = root.querySelector<SVGPolylineElement>('polyline.courbe-donnees-droite');
+		expect(left).not.toBeNull();
+		expect(right).not.toBeNull();
+		const rightColor = getComputedStyle(right!).stroke;
+		expect(rightColor).not.toBe(getComputedStyle(left!).stroke);
+		expect(root.querySelectorAll('circle.courbe-donnee-droite').length).toBe(5);
+
+		const axis = root.querySelector('g.courbe-axe-droite');
+		const labels = [...axis!.querySelectorAll('text')].map((t) => t.textContent?.trim());
+		expect(labels).toEqual(['0', '200', '400', '600', '800', '1000']);
+		expect(getComputedStyle(axis!.querySelector('line')!).stroke).toBe(rightColor);
+		// Même taille que les nombres de l'axe de gauche
+		const leftLabel = root.querySelector('g.courbe-nombres text')!;
+		expect(getComputedStyle(axis!.querySelector('text')!).fontSize).toBe(
+			getComputedStyle(leftLabel).fontSize
+		);
+
+		const title = [...root.querySelectorAll('text.courbe-titre-axe')].find(
+			(t) => t.textContent === 'Recettes (k€)'
+		);
+		expect(title).toBeDefined();
+		expect(getComputedStyle(title!).fill).toBe(rightColor);
+
+		// Les nombres de droite tiennent dans la figure
+		const svg = root.querySelector<SVGSVGElement>('svg[role="img"]')!;
+		const box = svg.getBoundingClientRect();
+		for (const t of axis!.querySelectorAll('text')) {
+			expect(t.getBoundingClientRect().right).toBeLessThanOrEqual(box.right + 0.5);
+		}
+	});
+});
+
+describe('Courbe — nombres des abscisses sous le cadre (outil 116)', () => {
+	const TEMPERATURES = `x: 0 ; 12
+y: -10 ; 20
+grille: 1 ; 5
+axes: x = Mois ; y = Température (°C)
+données: (1 ; -4) ; (3 ; 6) ; (6 ; 18) ; (9 ; 10) ; (12 ; -6)`;
+
+	/** Nombres des abscisses : ceux qui sont centrés sous leur graduation */
+	function xLabels(root: HTMLElement): SVGTextElement[] {
+		return [
+			...root.querySelectorAll<SVGTextElement>('g.courbe-nombres text[text-anchor="middle"]')
+		];
+	}
+
+	it('courbe de données sous 0 : nombres sous le cadre, axe à y = 0', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: `\`\`\`courbe\n${TEMPERATURES}\n\`\`\`` }
+		});
+		const root = screen.container;
+		const grid = root.querySelector('g.courbe-grille')!.getBoundingClientRect();
+		const labels = xLabels(root);
+		expect(labels.map((t) => t.textContent?.trim())).toContain('12');
+		// Sous le bas du cadre, pas au milieu de la figure
+		for (const t of labels)
+			expect(t.getBoundingClientRect().top).toBeGreaterThanOrEqual(grid.bottom);
+		// Tenus dans la figure
+		const box = root.querySelector('svg[role="img"]')!.getBoundingClientRect();
+		for (const t of labels)
+			expect(t.getBoundingClientRect().bottom).toBeLessThanOrEqual(box.bottom + 0.5);
+	});
+
+	it('courbe de fonction sous 0 : nombres sur l’axe, comme avant', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: '```courbe\nx: -3 ; 3\ny: -5 ; 5\nf(x) = x^2 - 2\n```' }
+		});
+		const root = screen.container;
+		const grid = root.querySelector('g.courbe-grille')!.getBoundingClientRect();
+		for (const t of xLabels(root)) expect(t.getBoundingClientRect().top).toBeLessThan(grid.bottom);
+	});
+});
+
+// V379 (David, 2026-12-25) : rien d'illisible sous une courbe
+describe('Courbe — noms de points et nombres des axes lisibles', () => {
+	it('le nom décalé ne touche plus la courbe ; sans coin libre, il a un contour', async () => {
+		const shifted = parseCourbeContent('x: -4 ; 4\ny: -3 ; 3\nf(x) = x-0.5\npoints: A(2 ; 1.5)');
+		const a = await render(Courbe, { target: mainElement(), props: { node: shifted } });
+		const name = a.container.querySelector<SVGTextElement>('.courbe-point-nom')!;
+		const disc = a.container.querySelector<SVGCircleElement>('.courbe-point')!;
+		const box = name.getBoundingClientRect();
+		expect(box.right).toBeLessThan(disc.getBoundingClientRect().right);
+		expect(getComputedStyle(name).stroke).toBe('none');
+
+		const stuck = parseCourbeContent(
+			'x: -4 ; 4\ny: -3 ; 3\nf(x) = x-0.5\ng(x) = 3.5-x\npoints: A(2 ; 1.5)'
+		);
+		const b = await render(Courbe, { target: mainElement(), props: { node: stuck } });
+		const outlined = b.container.querySelector<SVGTextElement>('.courbe-point-nom')!;
+		expect(getComputedStyle(outlined).stroke).not.toBe('none');
+	});
+
+	it('les nombres des axes sont dessinés après les courbes, avec un contour', async () => {
+		const node = parseCourbeContent(SOURCE);
+		const { container } = await render(Courbe, { target: mainElement(), props: { node } });
+		const number = container.querySelector<SVGTextElement>('.courbe-nombres text')!;
+		for (const trace of container.querySelectorAll('.courbe-trace')) {
+			expect(trace.compareDocumentPosition(number) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+		const discs = container.querySelectorAll('.courbe-borne');
+		expect(discs.length).toBeGreaterThan(0);
+		for (const disc of discs) {
+			expect(number.compareDocumentPosition(disc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+		const style = getComputedStyle(number);
+		expect(style.stroke).not.toBe('none');
+		expect(style.paintOrder).toContain('stroke');
 	});
 });

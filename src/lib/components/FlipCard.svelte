@@ -24,12 +24,20 @@
 </script>
 
 <div class="flip-card {className}" class:fixed-height={!!height} style:height>
-	<div class="flip-card-inner" class:flipped>
-		<div class="flip-card-face flip-card-front" inert={flipped}>
+	<div class="flip-card-inner" class:flipped data-capture-flip>
+		<div
+			class="flip-card-face flip-card-front"
+			inert={flipped}
+			data-capture-face={flipped ? 'hidden' : 'shown'}
+		>
 			{@render front?.()}
 		</div>
 
-		<div class="flip-card-face flip-card-back" inert={!flipped}>
+		<div
+			class="flip-card-face flip-card-back"
+			inert={!flipped}
+			data-capture-face={flipped ? 'shown' : 'hidden'}
+		>
 			{@render back?.()}
 		</div>
 	</div>

@@ -1,0 +1,101 @@
+{
+	"id": "e5617537-c546-4554-aa43-e77197c4599c",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-112"
+	},
+	"title": "Méthode : les étapes pour arrondir une fraction au centième",
+	"description": "Étapes à ranger : poser la division jusqu'aux millièmes, lire le chiffre des millièmes, arrondir (2/3 au-dessus, 5/7 au-dessous)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour donner la valeur arrondie au centième de $\\frac{2}{3}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Poser $2\\div3$ jusqu'aux millièmes : $0.666$.\n- Regarder le chiffre des millièmes : $6$.\n- Comme $6\\geq5$, augmenter de $1$ le chiffre des centièmes.\n- Écrire $\\frac{2}{3}\\approx0.67$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On pose la division jusqu'au rang **après** celui demandé : $2\\div3=0.666\\ldots$",
+					"Le chiffre des millièmes, $6$, est supérieur ou égal à $5$ : on arrondit au-dessus.",
+					"$\\frac{2}{3}\\approx\\textcolor{{{color:primary.0}}}{0.67}$."
+				]
+			},
+			"hint": "Pour arrondir au centième, quel chiffre faut-il connaître ?"
+		},
+		{
+			"statement": "Pour donner la valeur arrondie au centième de $\\frac{5}{7}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Poser $5\\div7$ jusqu'aux millièmes : $0.714$.\n- Regarder le chiffre des millièmes : $4$.\n- Comme $4<5$, garder le chiffre des centièmes.\n- Écrire $\\frac{5}{7}\\approx0.71$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On pose la division jusqu'au rang **après** celui demandé : $5\\div7=0.714\\ldots$",
+					"Le chiffre des millièmes, $4$, est inférieur à $5$ : on garde le chiffre des centièmes.",
+					"$\\frac{5}{7}\\approx\\textcolor{{{color:primary.0}}}{0.71}$."
+				]
+			},
+			"hint": "Pour arrondir au centième, quel chiffre faut-il connaître ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

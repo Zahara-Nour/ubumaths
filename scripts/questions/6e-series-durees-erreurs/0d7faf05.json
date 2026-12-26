@@ -1,0 +1,116 @@
+{
+	"id": "0d7faf05-ac00-4492-a723-7217bb24e765",
+	"title": "Convertir des durées",
+	"description": "heures en minutes",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*a}}",
+							"message": "Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min.",
+							"label": "Les durées se comptent par 60, pas par 100"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as recopié le nombre d'heures : convertis-le en minutes.",
+							"label": "Tu as recopié le nombre d'heures"
+						},
+						{
+							"answer": "{{eval:10*a}}",
+							"message": "Une heure, c'est $60$ min : multiplie par $60$.",
+							"label": "Une heure, c'est 60 min"
+						}
+					]
+				}
+			],
+			"statement": "Convertis.\n\n${{a}}~\\unit{h} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}~\\unit{h} = {{a}} \\times 60~\\unit{min} = {{eval:a*60}}~\\unit{min}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["480"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "facteur 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10"
+			},
+			"description": "borne 10 h",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre d'heures : convertis-le en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre d'heures : convertis-le en minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure, c'est $60$ min : multiplie par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure, c'est $60$ min : multiplie par $60$."
+			}
+		}
+	]
+}

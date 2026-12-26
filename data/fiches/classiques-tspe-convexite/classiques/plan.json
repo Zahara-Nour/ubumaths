@@ -1,0 +1,101 @@
+{
+  "fiche": "Convexité · Grands classiques",
+  "fiche_en": "Convexity · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Utiliser la convexité",
+      "position": 1,
+      "en": "Using convexity"
+    },
+    {
+      "id": "S2",
+      "title": "Dériver encore et encore",
+      "position": 2,
+      "en": "Differentiating again and again"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Raccorder deux voies ferrées parallèles",
+      "en_title": "Joining two parallel railway tracks",
+      "category": "application",
+      "noeuds": [
+        "inflexion",
+        "seconde",
+        "convexite",
+        "caracterisations",
+        "composees",
+        "operations",
+        "extremums",
+        "tangente"
+      ],
+      "themes": [
+        "Convexité",
+        "Dérivation"
+      ],
+      "points": [
+        "TSPE-409",
+        "TSPE-412",
+        "TSPE-413",
+        "TSPE-414",
+        "TSPE-416",
+        "TSPE-420",
+        "TSPE-586"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "L'inégalité des moyennes pour n nombres",
+      "en_title": "The inequality of means for n numbers",
+      "category": "application",
+      "noeuds": [
+        "inegalites",
+        "caracterisations",
+        "tangente",
+        "tvi"
+      ],
+      "themes": [
+        "Convexité",
+        "Exponentielle"
+      ],
+      "points": [
+        "TSPE-424",
+        "TSPE-417",
+        "TSPE-411",
+        "TSPE-430"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Conjecturer et démontrer une dérivée n-ième",
+      "en_title": "Conjecturing and proving an nth derivative",
+      "category": "application",
+      "noeuds": [
+        "derivation",
+        "seconde",
+        "structure",
+        "inflexion",
+        "operations",
+        "extremums"
+      ],
+      "themes": [
+        "Dérivation",
+        "Récurrence",
+        "Convexité"
+      ],
+      "points": [
+        "TSPE-423",
+        "TSPE-304",
+        "TSPE-409",
+        "TSPE-412",
+        "TSPE-414",
+        "TSPE-416"
+      ]
+    }
+  ]
+}

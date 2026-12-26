@@ -1,0 +1,508 @@
+{
+	"id": "39154ac5-b4b2-4995-a953-ab980156bce1",
+	"title": "Extremums lus sur une courbe",
+	"description": "Maximum et minimum d'une fonction sur un intervalle et leurs abscisses, lus sur la courbe (pièges : abscisse donnée pour la valeur, maximum cherché au sommet seulement, extrémité oubliée)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k)+8}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(h)+4}}"
+				},
+				{
+					"expectedAnswer": "{{k}}"
+				},
+				{
+					"expectedAnswer": "{{h}}"
+				}
+			],
+			"statement": "La courbe ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+4}}\\right]$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+5}}\ny: {{eval:(k)-1}} ; {{eval:(k)+9}}\ngrille: 1 ; 1\nf(x) = 0.5*(x-({{h}}))^2+({{k}}) sur [{{eval:(h)-2}} ; {{eval:(h)+4}}]   bleu\ntaille: moyenne\ndescription: Parabole tournée vers le haut, de sommet ({{h}} ; {{k}}), tracée de {{eval:(h)-2}} à {{eval:(h)+4}}.\n```\n\nQuel est le maximum de $f$ ?\n\n$M=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$\n\nQuel est le minimum de $f$ ?\n\n$m=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-3..3"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum est l'ordonnée du point **le plus haut** de la courbe, le minimum celle du point **le plus bas** ; on donne aussi leur abscisse.",
+					"Point le plus bas : le sommet $({{h}}\\,;{{k}})$, donc $m=\\textcolor{{{color:primary.0}}}{{{k}}}$ en $x={{h}}$. Point le plus haut : l'extrémité droite, donc $M=\\textcolor{{{color:primary.0}}}{{{eval:(k)+8}}}$ en $x={{eval:(h)+4}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				},
+				{
+					"expectedAnswer": "{{h}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(k)-8}}"
+				},
+				{
+					"expectedAnswer": "{{eval:(h)+4}}"
+				}
+			],
+			"statement": "La courbe ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+4}}\\right]$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+5}}\ny: {{eval:(k)-9}} ; {{eval:(k)+1}}\ngrille: 1 ; 1\nf(x) = -0.5*(x-({{h}}))^2+({{k}}) sur [{{eval:(h)-2}} ; {{eval:(h)+4}}]   bleu\ntaille: moyenne\ndescription: Parabole tournée vers le bas, de sommet ({{h}} ; {{k}}), tracée de {{eval:(h)-2}} à {{eval:(h)+4}}.\n```\n\nQuel est le maximum de $f$ ?\n\n$M=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$\n\nQuel est le minimum de $f$ ?\n\n$m=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "-3..3"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum est l'ordonnée du point **le plus haut** de la courbe, le minimum celle du point **le plus bas** ; on donne aussi leur abscisse.",
+					"Point le plus haut : le sommet $({{h}}\\,;{{k}})$, donc $M=\\textcolor{{{color:primary.0}}}{{{k}}}$ en $x={{h}}$. Point le plus bas : l'extrémité droite, donc $m=\\textcolor{{{color:primary.0}}}{{{eval:(k)-8}}}$ en $x={{eval:(h)+4}}$."
+				]
+			}
+		},
+		{
+			"statement": "La courbe ci-dessous représente une fonction $f$ définie sur $\\left[{{eval:(h)-2}}\\,;{{eval:(h)+4}}\\right]$.\n\n```courbe\nx: {{eval:(h)-3}} ; {{eval:(h)+5}}\ny: {{eval:(vm)-1}} ; {{eval:(vM)+1}}\ngrille: 1 ; 1\nf(x) = ({{s}})*((x-({{h}}))^3-3*(x-({{h}}))^2)/2+({{k}}) sur [{{eval:(h)-2}} ; {{eval:(h)+4}}]   bleu\ntaille: grande\ndescription: Courbe tracée de {{eval:(h)-2}} à {{eval:(h)+4}} : elle part de ({{eval:(h)-2}} ; {{eval:(k)-10*(s)}}), passe par {{if:s>0|une bosse|un creux}} en ({{h}} ; {{k}}), par {{if:s>0|un creux|une bosse}} en ({{eval:(h)+2}} ; {{eval:(k)-2*(s)}}) et finit en ({{eval:(h)+4}} ; {{eval:(k)+8*(s)}}).\n```\n\nQuel est le maximum de $f$ ?\n\n$M=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$\n\nQuel est le minimum de $f$ ?\n\n$m=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "j",
+					"expression": "0..2"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(s)*(j)"
+				},
+				{
+					"name": "h",
+					"expression": "-2..1"
+				},
+				{
+					"name": "vM",
+					"expression": "eval:k+9-s"
+				},
+				{
+					"name": "aM",
+					"expression": "eval:h+1+3*s"
+				},
+				{
+					"name": "vm",
+					"expression": "eval:k-9-s"
+				},
+				{
+					"name": "am",
+					"expression": "eval:h+1-3*s"
+				},
+				{
+					"name": "lM",
+					"expression": "eval:k+1-s"
+				},
+				{
+					"name": "lMa",
+					"expression": "eval:h+1-s"
+				},
+				{
+					"name": "lm",
+					"expression": "eval:k-1-s"
+				},
+				{
+					"name": "lma",
+					"expression": "eval:h+1+s"
+				}
+			],
+			"conditions": ["vM != aM", "aM != lM", "vM != lMa", "vm != am", "am != lm", "vm != lma"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{vM}}",
+					"expectedErrors": [
+						{
+							"answer": "{{aM}}",
+							"message": "Tu as donné une abscisse : on demande la valeur de $f$, une ordonnée.",
+							"label": "Abscisse au lieu de la valeur"
+						},
+						{
+							"answer": "{{lM}}",
+							"message": "Ce point n'est le plus haut que de son voisinage : la courbe monte plus haut ailleurs. Cherche le point le plus haut de toute la courbe, extrémités comprises.",
+							"label": "Maximum local pris pour le maximum"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{aM}}",
+					"expectedErrors": [
+						{
+							"answer": "{{vM}}",
+							"message": "Tu as donné la valeur de $f$ : on demande l'abscisse du point, lue sur l'axe horizontal.",
+							"label": "Valeur au lieu de l'abscisse"
+						},
+						{
+							"answer": "{{lMa}}",
+							"message": "Ce point n'est le plus haut que de son voisinage : la courbe monte plus haut ailleurs. Cherche le point le plus haut de toute la courbe, extrémités comprises.",
+							"label": "Abscisse du maximum local"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{vm}}",
+					"expectedErrors": [
+						{
+							"answer": "{{am}}",
+							"message": "Tu as donné une abscisse : on demande la valeur de $f$, une ordonnée.",
+							"label": "Abscisse au lieu de la valeur"
+						},
+						{
+							"answer": "{{lm}}",
+							"message": "Ce point n'est le plus bas que de son voisinage : la courbe descend plus bas ailleurs. Cherche le point le plus bas de toute la courbe, extrémités comprises.",
+							"label": "Minimum local pris pour le minimum"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{am}}",
+					"expectedErrors": [
+						{
+							"answer": "{{vm}}",
+							"message": "Tu as donné la valeur de $f$ : on demande l'abscisse du point, lue sur l'axe horizontal.",
+							"label": "Valeur au lieu de l'abscisse"
+						},
+						{
+							"answer": "{{lma}}",
+							"message": "Ce point n'est le plus bas que de son voisinage : la courbe descend plus bas ailleurs. Cherche le point le plus bas de toute la courbe, extrémités comprises.",
+							"label": "Abscisse du minimum local"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum est l'ordonnée du point **le plus haut de toute la courbe**, le minimum celle du point **le plus bas** ; on regarde aussi les extrémités.",
+					"La bosse $({{lMa}}\\,;{{lM}})$ n'est qu'un maximum **local**, le creux $({{lma}}\\,;{{lm}})$ qu'un minimum **local** : la courbe va plus haut et plus bas à ses extrémités.",
+					"Point le plus haut : $({{aM}}\\,;{{vM}})$, donc $M=\\textcolor{{{color:primary.0}}}{{{vM}}}$ en $x=\\textcolor{{{color:primary.1}}}{{{aM}}}$. Point le plus bas : $({{am}}\\,;{{vm}})$, donc $m=\\textcolor{{{color:primary.0}}}{{{vm}}}$ en $x=\\textcolor{{{color:primary.1}}}{{{am}}}$."
+				]
+			},
+			"hint": "Le maximum est l'ordonnée du point le plus haut de **toute** la courbe, extrémités comprises : une bosse n'est pas forcément ce point."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6", "5", "-2", "1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "1",
+				"k": "-2"
+			},
+			"description": "Vers le haut : M = 6 en 5, m = −2 en 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "6", "1", "-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "1",
+				"k": "-2"
+			},
+			"description": "Erreur : abscisse et valeur échangées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "-1", "-2", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "1",
+				"k": "-2"
+			},
+			"description": "Erreur : M lu à gauche (0 en −1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "1", "-10", "5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "1",
+				"k": "-2"
+			},
+			"description": "Vers le bas : M = −2 en 1, m = −10 en 5",
+			"variationIndex": 1
+		},
+		{
+			"description": "Bosse (−1 ; 1), creux (1 ; −1) : M = 9 en 3, m = −9 en −3",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["9", "3", "-9", "-3"]
+		},
+		{
+			"description": "Erreur : le maximum local 1 pris pour le maximum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus haut que de son voisinage : la courbe monte plus haut ailleurs. Cherche le point le plus haut de toute la courbe, extrémités comprises."
+			},
+			"answers": ["1", "3", "-9", "-3"]
+		},
+		{
+			"description": "Erreur : le maximum atteint en −1 (la bosse)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus haut que de son voisinage : la courbe monte plus haut ailleurs. Cherche le point le plus haut de toute la courbe, extrémités comprises."
+			},
+			"answers": ["9", "-1", "-9", "-3"]
+		},
+		{
+			"description": "Erreur : le minimum local −1 pris pour le minimum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus bas que de son voisinage : la courbe descend plus bas ailleurs. Cherche le point le plus bas de toute la courbe, extrémités comprises."
+			},
+			"answers": ["9", "3", "-1", "-3"]
+		},
+		{
+			"description": "Erreur : le minimum atteint en 1 (le creux)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus bas que de son voisinage : la courbe descend plus bas ailleurs. Cherche le point le plus bas de toute la courbe, extrémités comprises."
+			},
+			"answers": ["9", "3", "-9", "1"]
+		},
+		{
+			"description": "Erreur : l'abscisse 3 donnée pour le maximum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une abscisse : on demande la valeur de $f$, une ordonnée."
+			},
+			"answers": ["3", "3", "-9", "-3"]
+		},
+		{
+			"description": "Erreur : la valeur 9 donnée pour l'abscisse",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"j": "1",
+				"k": "1",
+				"h": "-1",
+				"vM": "9",
+				"aM": "3",
+				"vm": "-9",
+				"am": "-3",
+				"lM": "1",
+				"lMa": "-1",
+				"lm": "-1",
+				"lma": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de $f$ : on demande l'abscisse du point, lue sur l'axe horizontal."
+			},
+			"answers": ["9", "9", "-9", "-3"]
+		},
+		{
+			"description": "Creux (0 ; −2), bosse (2 ; 0) : M = 8 en −2, m = −10 en 4",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"j": "2",
+				"k": "-2",
+				"h": "0",
+				"vM": "8",
+				"aM": "-2",
+				"vm": "-10",
+				"am": "4",
+				"lM": "0",
+				"lMa": "2",
+				"lm": "-2",
+				"lma": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8", "-2", "-10", "4"]
+		},
+		{
+			"description": "Erreur : le maximum local 0 pris pour le maximum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"j": "2",
+				"k": "-2",
+				"h": "0",
+				"vM": "8",
+				"aM": "-2",
+				"vm": "-10",
+				"am": "4",
+				"lM": "0",
+				"lMa": "2",
+				"lm": "-2",
+				"lma": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus haut que de son voisinage : la courbe monte plus haut ailleurs. Cherche le point le plus haut de toute la courbe, extrémités comprises."
+			},
+			"answers": ["0", "-2", "-10", "4"]
+		},
+		{
+			"description": "Erreur : le minimum local −2 pris pour le minimum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"j": "2",
+				"k": "-2",
+				"h": "0",
+				"vM": "8",
+				"aM": "-2",
+				"vm": "-10",
+				"am": "4",
+				"lM": "0",
+				"lMa": "2",
+				"lm": "-2",
+				"lma": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point n'est le plus bas que de son voisinage : la courbe descend plus bas ailleurs. Cherche le point le plus bas de toute la courbe, extrémités comprises."
+			},
+			"answers": ["8", "-2", "-2", "4"]
+		},
+		{
+			"description": "Erreur : abscisse 4 donnée pour le minimum",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"j": "2",
+				"k": "-2",
+				"h": "0",
+				"vM": "8",
+				"aM": "-2",
+				"vm": "-10",
+				"am": "4",
+				"lM": "0",
+				"lMa": "2",
+				"lm": "-2",
+				"lma": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une abscisse : on demande la valeur de $f$, une ordonnée."
+			},
+			"answers": ["8", "-2", "4", "4"]
+		}
+	]
+}

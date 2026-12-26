@@ -150,7 +150,12 @@
 		{#each marked as node, i (i)}
 			{#if node.type === 'math-inline'}
 				<InlineColor color={node.color}>
-					<MathInline expression={node.expression} syntax={node.syntax} {genericFunctions} />
+					<MathInline
+						expression={node.expression}
+						syntax={node.syntax}
+						{genericFunctions}
+						bold={node.bold}
+					/>
 				</InlineColor>
 			{:else}
 				<TextNode

@@ -1,0 +1,233 @@
+{
+	"id": "48ed0fea-7b64-46f1-b47f-ccc26158486a",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-330"
+	},
+	"title": "Cours : direction d'un plan et coplanarité",
+	"description": "Choix : plans parallèles et direction, trois points et un plan, face d'un cube, vecteur combinaison de deux autres",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux plans parallèles…\n\n```choix\n- ont la même direction : un couple de vecteurs qui dirige l'un dirige l'autre.\n- ont toujours au moins un point commun.\n- sont forcément confondus.\n- ont des directions différentes.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans sont parallèles si et seulement s'ils ont la **même direction**.",
+					"Ils peuvent être confondus ou strictement parallèles (aucun point commun)."
+				]
+			},
+			"hint": "Un plan, c'est un point et deux vecteurs non colinéaires."
+		},
+		{
+			"statement": "Trois points $A$, $B$, $C$ de l'espace…\n\n```choix\n- déterminent un plan, à condition de ne pas être alignés.\n- déterminent toujours un plan.\n- déterminent toujours une droite.\n- ne déterminent jamais un plan.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $A$, $B$, $C$ ne sont pas alignés, $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas colinéaires : ils dirigent un plan, le plan $(ABC)$.",
+					"S'ils sont alignés, une infinité de plans contiennent la droite qui les porte."
+				]
+			},
+			"hint": "Un plan, c'est un point et deux vecteurs non colinéaires."
+		},
+		{
+			"statement": "Les quatre sommets d'une même face d'un cube sont…\n\n```choix\n- coplanaires.\n- alignés.\n- non coplanaires.\n- on ne peut pas savoir sans coordonnées.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une face du cube est un carré : ses quatre sommets sont dans le plan de la face.",
+					"Ils sont donc $\\textcolor{{{color:primary.0}}}{\\text{coplanaires}}$, mais pas alignés."
+				]
+			},
+			"hint": "Un plan, c'est un point et deux vecteurs non colinéaires."
+		},
+		{
+			"statement": "On a $\\vec{w}=2\\vec{u}-\\vec{v}$, avec $\\vec{u}$ et $\\vec{v}$ non colinéaires. Les vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont…\n\n```choix\n- coplanaires.\n- non coplanaires.\n- colinéaires deux à deux.\n- on ne peut rien dire.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{w}$ est une combinaison linéaire de $\\vec{u}$ et $\\vec{v}$.",
+					"Donc $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont $\\textcolor{{{color:primary.0}}}{\\text{coplanaires}}$."
+				]
+			},
+			"hint": "Un plan, c'est un point et deux vecteurs non colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : point commun",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : confondus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : directions différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non alignés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : alignés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne sait pas",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

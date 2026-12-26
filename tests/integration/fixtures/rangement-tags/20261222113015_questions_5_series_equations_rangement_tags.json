@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261222113015_questions_5_series_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "de241475-4160-4a98-ac49-4bf5bd28fcdb",
+			"title": "Cours : équation, inconnue et solution (carte)",
+			"fichier": "01-C1-carte-equation-inconnue-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-043"]
+		},
+		{
+			"id": "e2df5822-1f58-40aa-b17f-4203c1ad2f5f",
+			"title": "Cours : vrai ou faux sur l'inconnue et la solution",
+			"fichier": "02-C2-vrai-faux-inconnue-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-043"]
+		},
+		{
+			"id": "9f471004-f4b9-4a86-a362-1fef56e54eaf",
+			"title": "Trouver la solution d'une équation parmi quatre nombres",
+			"fichier": "03-A1-trouver-la-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-043"]
+		},
+		{
+			"id": "da75c330-977d-460b-bb2a-61e71cc79a52",
+			"title": "Cours : résoudre x + b = c (carte)",
+			"fichier": "04-C3-carte-x-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["5-045"]
+		},
+		{
+			"id": "dcaf2d65-6c42-4b51-bec4-a2a1981ae474",
+			"title": "Cours : vrai ou faux sur x + b = c",
+			"fichier": "05-C4-vrai-faux-x-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["5-045"]
+		},
+		{
+			"id": "e140ed66-7037-4f48-873a-b26b99ce878b",
+			"title": "Méthode : l'opération inverse pour résoudre x + b = c",
+			"fichier": "06-M1-methode-operation-inverse-x-plus-b.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["5-045"]
+		},
+		{
+			"id": "ebf5f9ed-c9f3-4eea-b436-34cf9d2d57c2",
+			"title": "Cours : résoudre ax = c (carte)",
+			"fichier": "07-C5-carte-ax-egal-c.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax = b",
+			"points": ["5-126"]
+		},
+		{
+			"id": "a12a2a11-b7e6-4dd5-a85c-cf4a4e263efb",
+			"title": "Cours : vrai ou faux sur ax = c",
+			"fichier": "08-C6-vrai-faux-ax-egal-c.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax = b",
+			"points": ["5-126"]
+		},
+		{
+			"id": "4cefea04-512b-43f9-9181-c46ba5e44ff9",
+			"title": "Méthode : l'opération inverse pour résoudre ax = c",
+			"fichier": "09-M2-methode-operation-inverse-ax.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax = b",
+			"points": ["5-126"]
+		},
+		{
+			"id": "31fa04ae-3503-4b0e-a777-e0aeb65b05a3",
+			"title": "Résoudre ax = c quand la division ne tombe pas juste",
+			"fichier": "10-A2-ax-egal-c-fraction.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax = b",
+			"points": ["5-126"]
+		},
+		{
+			"id": "2c9cadb9-f731-4996-b6db-e7d97cb8bb17",
+			"title": "Cours : traduire un problème par une équation (carte)",
+			"fichier": "11-C7-carte-traduire-un-probleme.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-044"]
+		},
+		{
+			"id": "3031dc6b-71bf-483e-8f7e-8586fa93a4c5",
+			"title": "Cours : vrai ou faux sur la traduction d'un problème",
+			"fichier": "12-C8-vrai-faux-traduire.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-125"]
+		},
+		{
+			"id": "a0fad2ef-470d-49a0-a8b8-387e24fddf9a",
+			"title": "Méthode : résoudre un problème par une équation, les étapes",
+			"fichier": "13-M3-methode-etapes-probleme.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-044"]
+		},
+		{
+			"id": "c61092d4-3eb9-4c9f-aaeb-c0395ac10a8d",
+			"title": "Problème : une addition à trou mise en équation",
+			"fichier": "14-P1-addition-a-trou.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-044"]
+		},
+		{
+			"id": "7cda5f38-6d88-4630-a644-89b9954448b1",
+			"title": "Problème : une multiplication à trou mise en équation",
+			"fichier": "15-P2-multiplication-a-trou.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["5-125"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

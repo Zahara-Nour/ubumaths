@@ -1,3 +1,13 @@
+## En clair
+
+Le **cadre d'évaluation des six compétences mathématiques** du socle (Chercher, Calculer,
+Raisonner, Communiquer, Modéliser, Représenter), au collège : pour chacune, les **observables**
+(des gestes précis, comme « tester une autre piste quand on est bloqué ») que le prof coche réussi
+ou non pendant une observation, et la règle qui en tire un niveau (insuffisante, fragile,
+satisfaisante, très bonne maîtrise). C'est le texte de fond, avec ses raisons pédagogiques ; il a
+été écrit avant le code (juin 2026) et n'a pas été revérifié contre lui : pour ce que fait
+l'appli, voir la grille des compétences dans [Analytique prof](../analytique-prof.md).
+
 # Cadre d'évaluation des six compétences mathématiques du socle
 
 _Niveau collège — dispositif d'évaluation par compétences_

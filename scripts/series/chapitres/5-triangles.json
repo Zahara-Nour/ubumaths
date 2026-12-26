@@ -1,0 +1,956 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prouver avec les angles : les triangles",
+		"id": "d54c9a30-cf75-4da0-9823-438ebad11eb3"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6"],
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "362d68ae-e10f-4fc5-a62f-4cb9eba5d2b0",
+			"title": "5e · Somme des angles d’un triangle · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Somme des angles d’un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la somme des angles d'un triangle",
+					"templateId": "5e39bc16-4e80-41bd-ad60-9e2edee8b284",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les angles des triangles particuliers",
+					"templateId": "d8e6cefc-2747-4efb-b721-c0bbc69937c6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : la somme des angles d'un triangle",
+					"templateId": "ab48749e-434f-4bc6-8b9f-84947931ffaa",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les angles d'un triangle",
+					"templateId": "d39d42c2-3d0b-491c-a2e4-64edc4b68f69",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "00e4e752-7f55-4747-917c-c0d817af9d1f",
+			"title": "5e · Somme des angles d’un triangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Somme des angles d’un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le troisième angle d'un triangle",
+					"templateId": "62736560-5e11-4a96-a88a-0f5aa4a240ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les angles d'un triangle isocèle",
+					"templateId": "3bdd5e93-5ae6-4ece-af6a-0138527fcf56",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les angles aigus d'un triangle rectangle",
+					"templateId": "eb816ebf-b7fb-4d11-b19b-5029a7b1a242",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : somme des angles ou angles alternes-internes ?",
+					"templateId": "f8d7aff3-cbbc-4cee-b1d1-b88cf5c1a35e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3888aef6-56a9-48d1-828b-df6c650ca9f4",
+			"title": "5e · Somme des angles d’un triangle · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Somme des angles d’un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le troisième angle d'un triangle",
+					"templateId": "6bf0a792-4b71-4117-af9d-1fcbce1ca65c",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un angle d'un triangle",
+					"templateId": "7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [3, 4]
+				}
+			]
+		},
+		{
+			"id": "8c3bf124-deb8-43ca-a58f-831fb9b3ca55",
+			"title": "5e · Somme des angles d’un triangle · Problèmes",
+			"series_type": "problems",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Somme des angles d’un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : deux triangles côte à côte",
+					"templateId": "9c4db29c-15da-4695-ad94-9c528281abb1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un triangle et une parallèle",
+					"templateId": "89bc3406-894d-4cf9-8700-c7921cb9d525",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : les angles d'un triangle en situation",
+					"templateId": "3d35d575-d664-4fe9-b36f-dd2146714222",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "39f962e0-bb3e-458b-8863-5b2df3089c87",
+			"title": "5e · Démontrer la somme des angles · Démonstrations",
+			"series_type": "proofs",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Démontrer la somme des angles",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démonstration : la somme des angles d'un triangle",
+					"templateId": "b670f732-e7ed-4add-8ab3-ce95b1257df5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démonstration de la somme des angles : justifier une étape",
+					"templateId": "d18d0f7a-87b1-4147-af05-30f43b98e4d4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Démonstration : mesurer n'est pas démontrer",
+					"templateId": "728cb3e7-f2ab-451b-828e-a04ffc3f205e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5d87f90c-7b41-4a84-bd91-675d0ee58b62",
+			"title": "5e · Construire un triangle · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Construire un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : construire un triangle",
+					"templateId": "b9060b9c-cb7a-4256-9f6d-ef3f04d1080a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : construire un triangle",
+					"templateId": "6e7cab1e-90bf-4af5-a4ad-488ede78c168",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les données pour construire un triangle",
+					"templateId": "716e058f-d3a7-4fa1-a724-64368566e733",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "691bfbbe-0a10-4708-9800-ea28e03b965d",
+			"title": "5e · Construire un triangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Construire un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quels instruments pour construire un triangle ?",
+					"templateId": "74faa0b3-b2c0-4705-815c-370b86faa17f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un angle avant de construire",
+					"templateId": "f4f9235d-30d3-4beb-8caa-0117834d2a9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trois longueurs donnent-elles un triangle ?",
+					"templateId": "ec60179c-9ad7-4876-901a-8f52ee888d31",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a8b980aa-906b-4e24-a58e-1669fc360af0",
+			"title": "5e · Construire un triangle · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Construire un triangle",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un triangle",
+					"templateId": "f06e45e8-45f3-48f7-8bd2-2a16ae86958f",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [1, 2, 4, 5, 7]
+				}
+			]
+		},
+		{
+			"id": "2c11da2c-102d-43dd-bd98-0fd92f1d0e64",
+			"title": "5e · Tracer un triangle avec un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Tracer un triangle avec un programme",
+			"part_name": "Les angles d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tracer un triangle équilatéral avec une boucle (tortue)",
+					"templateId": "3f256b34-053e-47c8-ba7b-11719d064d03",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Modifier le programme d'un triangle (tortue)",
+					"templateId": "e0efe564-1f37-4592-8974-397da3596e4c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tortue : de combien tourner pour un triangle équilatéral ?",
+					"templateId": "02873eda-4ab2-4b0c-a9e5-c046165bad78",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ab76ffe2-a8e7-435b-bd7c-8758bb47d6ed",
+			"title": "5e · Les angles d’un triangle · Bilan",
+			"series_type": "review",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": null,
+			"part_name": "Les angles d’un triangle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Le troisième angle d'un triangle",
+					"templateId": "6bf0a792-4b71-4117-af9d-1fcbce1ca65c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : trouver le troisième angle d'un triangle",
+					"templateId": "62736560-5e11-4a96-a88a-0f5aa4a240ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un angle d'un triangle",
+					"templateId": "7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Méthode : quels instruments pour construire un triangle ?",
+					"templateId": "74faa0b3-b2c0-4705-815c-370b86faa17f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un triangle",
+					"templateId": "f06e45e8-45f3-48f7-8bd2-2a16ae86958f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 5]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les angles d'un triangle",
+					"templateId": "d39d42c2-3d0b-491c-a2e4-64edc4b68f69",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : somme des angles ou angles alternes-internes ?",
+					"templateId": "f8d7aff3-cbbc-4cee-b1d1-b88cf5c1a35e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un triangle et une parallèle",
+					"templateId": "89bc3406-894d-4cf9-8700-c7921cb9d525",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les données pour construire un triangle",
+					"templateId": "716e058f-d3a7-4fa1-a724-64368566e733",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "01dc8646-88df-48be-a286-eae2bb775a4d",
+			"title": "5e · Hauteurs d’un triangle · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Hauteurs d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la hauteur d'un triangle",
+					"templateId": "6ec86704-7b9f-45f5-b6a3-3e25d76cf142",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les hauteurs d'un triangle",
+					"templateId": "e0711444-8865-4646-8de2-54b35263b716",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "840790fb-7505-431f-8ce3-47871cc0ee94",
+			"title": "5e · Hauteurs d’un triangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Hauteurs d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour tracer une hauteur d'un triangle",
+					"templateId": "9e33ac3f-1c62-4d09-8bbf-51d3803a7e9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la troisième hauteur d'un triangle",
+					"templateId": "15975b05-b41f-43a5-afc9-df36f72d7fd1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "219c50c2-f9f8-45c1-ac5a-bbe525494a29",
+			"title": "5e · Hauteurs d’un triangle · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Hauteurs d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quelle est la hauteur issue de A ?",
+					"templateId": "80bfd3d6-4812-4624-8b45-7017a0470aa8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une hauteur d'un triangle",
+					"templateId": "9dc37ad2-1b22-40dc-ade2-8b486328a66b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Les hauteurs d'un triangle sont concourantes",
+					"templateId": "2b80162e-94fd-48ec-afa9-d4018564113d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "973b81a8-19c7-41a0-8f06-c26dae04028a",
+			"title": "5e · Médianes d’un triangle · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Médianes d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la médiane d'un triangle",
+					"templateId": "5005f3cb-8142-459a-9622-cfee25bdd04a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les médianes d'un triangle",
+					"templateId": "31e2486f-aff7-493a-8a1c-7dbe54da9fa3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "638be0ad-84e7-46fe-b711-f491ef6a62a7",
+			"title": "5e · Médianes d’un triangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Médianes d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : hauteur, médiane ou médiatrice ?",
+					"templateId": "37a2c060-bd46-4e73-a64f-536cc14872ba",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "564fad45-aa3a-441f-b7dd-9e7dbca9f4cf",
+			"title": "5e · Médianes d’un triangle · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Médianes d’un triangle",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quelle est la médiane issue de A ?",
+					"templateId": "500804ed-d34a-4a3a-b21a-a7d8de298b3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer une médiane d'un triangle",
+					"templateId": "28cbee57-88e6-4180-a537-443b4963cc36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Médiane et milieu : des longueurs",
+					"templateId": "98de5905-5430-404f-b692-baafdeaa388d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d729f576-b9e0-4b0d-8691-02811b79c075",
+			"title": "5e · Triangles particuliers · Cours",
+			"series_type": "course",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Triangles particuliers",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les droites remarquables des triangles particuliers",
+					"templateId": "50e5d750-98a7-49a6-abf0-92d3f2e32e3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les droites remarquables des triangles particuliers",
+					"templateId": "95ed5571-69b9-4bd3-aa5e-f705647c9a89",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "51d4017b-3d98-4c9d-8efa-b472676298f4",
+			"title": "5e · Triangles particuliers · Méthodes",
+			"series_type": "methods",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Triangles particuliers",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : où est le centre du cercle circonscrit ?",
+					"templateId": "a6b11e5f-7f37-480c-a386-82fc28800c22",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ef013caa-fe13-4e13-b1e0-775e40521be2",
+			"title": "5e · Triangles particuliers · Applications",
+			"series_type": "applications",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Triangles particuliers",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cercle circonscrit d'un triangle particulier",
+					"templateId": "0b7c4059-9ab3-48f0-86a8-1731ac53965b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Hauteurs et médianes des triangles particuliers",
+					"templateId": "d8991c01-e90b-482e-8daf-3b19cd623248",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f6e4c49b-d83d-433a-a627-0fc84e261da6",
+			"title": "5e · Triangles particuliers · Problèmes",
+			"series_type": "problems",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Triangles particuliers",
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : à égale distance de trois arbres",
+					"templateId": "6827dc2a-3656-4d83-8aee-ffc617e82f5e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le poinçon d'un toit",
+					"templateId": "780ac01c-921f-47c5-8954-43820d2498ca",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0979fb00-bba1-44bd-97c5-8d35077c0d80",
+			"title": "5e · Hauteurs, médianes et cercle circonscrit · Bilan",
+			"series_type": "review",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": null,
+			"part_name": "Hauteurs, médianes et cercle circonscrit",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Quelle est la hauteur issue de A ?",
+					"templateId": "80bfd3d6-4812-4624-8b45-7017a0470aa8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Les hauteurs d'un triangle sont concourantes",
+					"templateId": "2b80162e-94fd-48ec-afa9-d4018564113d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quelle est la médiane issue de A ?",
+					"templateId": "500804ed-d34a-4a3a-b21a-a7d8de298b3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cercle circonscrit d'un triangle particulier",
+					"templateId": "0b7c4059-9ab3-48f0-86a8-1731ac53965b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Hauteurs et médianes des triangles particuliers",
+					"templateId": "d8991c01-e90b-482e-8daf-3b19cd623248",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les hauteurs d'un triangle",
+					"templateId": "e0711444-8865-4646-8de2-54b35263b716",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la troisième hauteur d'un triangle",
+					"templateId": "15975b05-b41f-43a5-afc9-df36f72d7fd1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : hauteur, médiane ou médiatrice ?",
+					"templateId": "37a2c060-bd46-4e73-a64f-536cc14872ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Médiane et milieu : des longueurs",
+					"templateId": "98de5905-5430-404f-b692-baafdeaa388d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les droites remarquables des triangles particuliers",
+					"templateId": "95ed5571-69b9-4bd3-aa5e-f705647c9a89",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : où est le centre du cercle circonscrit ?",
+					"templateId": "a6b11e5f-7f37-480c-a386-82fc28800c22",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : à égale distance de trois arbres",
+					"templateId": "6827dc2a-3656-4d83-8aee-ffc617e82f5e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9ab01487-00a1-41ea-a35b-0a3bc2042c5b",
+			"title": "5e · Aire d’un triangle · Cours",
+			"series_type": "course",
+			"notion": "triangle quelconque",
+			"notion_node_id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"group_name": "Aire d’un triangle",
+			"part_name": "L’aire d’un triangle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'aire d'un triangle",
+					"templateId": "a7cd6a1a-29f9-4735-9746-5b2b750860e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un triangle",
+					"templateId": "70fb1104-7cf0-4bfd-b19c-234cfa1c0481",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0af3a102-911b-4e90-9064-a5924e386067",
+			"title": "5e · Aire d’un triangle · Méthodes",
+			"series_type": "methods",
+			"notion": "triangle quelconque",
+			"notion_node_id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"group_name": "Aire d’un triangle",
+			"part_name": "L’aire d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle hauteur avec cette base ?",
+					"templateId": "3f9738ec-e620-4b16-aea5-53407db4470c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : retrouver une base d'après l'aire d'un triangle",
+					"templateId": "b1b45925-25b3-43d3-ac5a-95ff0c6a2613",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3965b912-e01d-4804-bf8b-c51a1a901b23",
+			"title": "5e · Aire d’un triangle · Applications",
+			"series_type": "applications",
+			"notion": "triangle quelconque",
+			"notion_node_id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"group_name": "Aire d’un triangle",
+			"part_name": "L’aire d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un triangle quelconque.",
+					"templateId": "72ac333e-4d40-44d3-bd27-25e8fd775729",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un triangle rectangle.",
+					"templateId": "f3ae46e9-f305-429e-b9e9-f33d0062b7f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver la base d'un triangle quelconque.",
+					"templateId": "4a1e0767-7d1a-416c-aff4-9818165924e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver la hauteur d'un triangle quelconque.",
+					"templateId": "91c0f9a0-3c4d-4ee1-86be-aed4b02b38fa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver le deuxième côté de l'angle droit.",
+					"templateId": "d006d936-c7a9-431f-819e-2f06da722c0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'aire d'un triangle sur une figure",
+					"templateId": "c80f0449-4111-4c2f-a769-54eb6617bc97",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "11000704-60ed-4f30-b79c-4102ce389151",
+			"title": "5e · Aire d’un triangle · Problèmes",
+			"series_type": "problems",
+			"notion": "triangle quelconque",
+			"notion_node_id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"group_name": "Aire d’un triangle",
+			"part_name": "L’aire d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la façade d'une maison",
+					"templateId": "e117901a-1950-491e-a9d8-24bc862cbeee",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : semer un terrain triangulaire",
+					"templateId": "a3cde47d-c517-4ef5-9e88-fd64ea5c5b2e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c7b78aa-47ea-4603-a4df-0ee3331cb260",
+			"title": "5e · Une médiane partage l’aire en deux · Démonstrations",
+			"series_type": "proofs",
+			"notion": "triangles",
+			"notion_node_id": "892e4d01-7dce-4e31-9242-046c28a418e9",
+			"group_name": "Une médiane partage l’aire en deux",
+			"part_name": "L’aire d’un triangle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démonstration : une médiane partage l'aire d'un triangle en deux",
+					"templateId": "eeb90ea8-e2cb-48c6-8268-cc1c64971393",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démonstration de la médiane et des aires : justifier une étape",
+					"templateId": "5896ca44-b1cb-4b92-9715-fd43e9a3c2a0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f53b091e-fce3-4efe-acf1-5116c7123c91",
+			"title": "5e · L’aire d’un triangle · Bilan",
+			"series_type": "review",
+			"notion": "triangle quelconque",
+			"notion_node_id": "c686ea35-288c-46b1-b08c-cb8e7a5d2224",
+			"group_name": null,
+			"part_name": "L’aire d’un triangle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un triangle quelconque.",
+					"templateId": "72ac333e-4d40-44d3-bd27-25e8fd775729",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un triangle rectangle.",
+					"templateId": "f3ae46e9-f305-429e-b9e9-f33d0062b7f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver la base d'un triangle quelconque.",
+					"templateId": "4a1e0767-7d1a-416c-aff4-9818165924e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'aire d'un triangle",
+					"templateId": "70fb1104-7cf0-4bfd-b19c-234cfa1c0481",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle hauteur avec cette base ?",
+					"templateId": "3f9738ec-e620-4b16-aea5-53407db4470c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : retrouver une base d'après l'aire d'un triangle",
+					"templateId": "b1b45925-25b3-43d3-ac5a-95ff0c6a2613",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'aire d'un triangle sur une figure",
+					"templateId": "c80f0449-4111-4c2f-a769-54eb6617bc97",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la façade d'une maison",
+					"templateId": "e117901a-1950-491e-a9d8-24bc862cbeee",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c2caece6-9629-4957-8e3b-0bc7140b5c49",
+			"title": "5e · Préparation · Médiatrice, milieu, perpendiculaire et aire du rectangle en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Choisir la figure bien codée",
+					"templateId": "050cfad9-4d34-4a39-8e6c-5b0be9dbbffc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le milieu d'un segment",
+					"templateId": "7b64a012-8fa8-4a3b-b737-79f5d43ead66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Milieu d'un segment",
+					"templateId": "3ec74bbc-fe33-4362-a3ad-184a6bac2649",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Tracer la perpendiculaire à une droite par un point",
+					"templateId": "66b4d4ed-f238-4075-b339-5c09c1e89592",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la médiatrice d'un segment",
+					"templateId": "2f8cec2b-3a21-4938-a534-cae6b6314ef6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition de la médiatrice d'un segment",
+					"templateId": "15f9d78b-f1b0-4d20-b72f-a4eb2bdeefe4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Propriété caractéristique de la médiatrice",
+					"templateId": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : le cercle circonscrit à un triangle",
+					"templateId": "5969f1a7-1f27-43d8-b7e5-f5376f5f6f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le cercle circonscrit à un triangle",
+					"templateId": "ec11ca90-97a1-43b3-b36f-65a0e2f17fc8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : l'aire du carré et du rectangle",
+					"templateId": "1cc0d48a-c1f1-4f73-963c-bce809516519",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La formule de l'aire du rectangle",
+					"templateId": "6aef6255-ece6-456a-a90f-c249a60a48d6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		}
+	]
+}

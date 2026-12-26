@@ -1,0 +1,565 @@
+{
+	"id": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+	"title": "Lire le premier terme et la raison sur un graphique",
+	"description": "Suite arithmétique : lire u_0 et la raison r sur le nuage de points",
+	"grades": ["1_SPE", "1_TECHNO", "1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)+(r)}}",
+							"message": "Tu as lu $u_1$ : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$.",
+							"label": "u_1 lu"
+						},
+						{
+							"answer": "{{if:a!=0|{{r}}|{{eval:(a)+(r)}}}}",
+							"message": "Tu as donné la raison : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$.",
+							"label": "Raison donnée"
+						},
+						{
+							"answer": "{{if:(a)*(2*(a)+(r))*((a)+(r))!=0|{{eval:-(a)}}|{{eval:(a)+(r)}}}}",
+							"message": "Vérifie le signe de l'ordonnée lue pour $u_0$.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(r)}}",
+							"message": "Vérifie le signe de la raison : regarde si les points montent ou descendent.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:(a)*((a)+2*(r))!=0|{{eval:(a)+(r)}}|{{eval:-(r)}}}}",
+							"message": "Tu as donné $u_1$ : la raison est l'écart vertical entre deux points consécutifs.",
+							"label": "u_1 donné"
+						},
+						{
+							"answer": "{{if:(r)*(r)-1!=0|{{eval:1/(r)}}|{{if:(a)+(r)!=0|{{a}}|{{eval:-(r)}}}}}}",
+							"message": "{{if:(r)*(r)-1!=0|Tu as pris l'inverse de la raison : elle se lit comme l'écart vertical d'un point au suivant.|Tu as donné le premier terme : la raison est l'écart vertical entre deux points consécutifs.}}",
+							"label": "Inverse (r = ±1 : premier terme donné)"
+						}
+					]
+				}
+			],
+			"statement": "La suite arithmétique $(u_n)$ est représentée ci-dessous par un nuage de points : le point d'abscisse $n$ a pour ordonnée $u_n$.\n\n```courbe\nx: -1 ; 6\ny: -6 ; 12\nu(n) = {{a}}+({{r}})*n pour n de 0 à 5   bleu   nom=u_n\ngrille: 1 ; 1\ntaille: moyenne\ndescription: Nuage de points représentant les premiers termes d'une suite arithmétique, un point par rang n.\n```\n\nLis son premier terme $u_0$ et sa raison $r$.\n\n$u_0=?$ et $r=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..11"
+				},
+				{
+					"name": "r",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["a+5*r >= -5", "a+5*r <= 11", "a != r"],
+			"correction": {
+				"steps": [
+					"Le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$ (le point $A$) : $u_0={{eval:a}}$.",
+					"Pour une suite arithmétique, on passe d'un terme au suivant en ajoutant toujours la raison $r$ : quand on avance de $1$ en abscisse, les points montent (ou descendent) toujours de $r$. Avec les points $A$ et $B$ d'abscisses $0$ et $1$ : $r=u_1-u_0$.",
+					"```courbe\nx: -1 ; 6\ny: -6 ; 12\nu(n) = {{a}}+({{r}})*n pour n de 0 à 5   bleu   nom=u_n\ngrille: 1 ; 1\npoints: A(0 ; {{a}}), B(1 ; {{a}}+({{r}}))\ntaille: moyenne\ndescription: Nuage de points représentant les premiers termes d'une suite arithmétique, un point par rang n.\n```",
+					"On lit $u_1={{eval:a+r}}$, donc $r={{eval:a+r}}-{{eval:a;()}}={{eval:r}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "{{eval:a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)+(s)/2}}",
+							"message": "Tu as lu $u_1$ : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$.",
+							"label": "u_1 lu"
+						},
+						{
+							"answer": "{{if:a!=0|{{eval:(s)/2}}|{{eval:(a)+(s)/2}}}}",
+							"message": "Tu as donné la raison : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$.",
+							"label": "Raison donnée"
+						},
+						{
+							"answer": "{{if:a!=0|{{eval:-(a)}}|{{eval:(a)+(s)/2}}}}",
+							"message": "Vérifie le signe de l'ordonnée lue pour $u_0$.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "{{eval:s/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"message": "Un carreau vertical vaut $0{,}5$ : vérifie la graduation de l'axe des ordonnées.",
+							"label": "Un carreau pour 1"
+						},
+						{
+							"answer": "{{eval:-(s)/2}}",
+							"message": "Vérifie le signe de la raison : regarde si les points montent ou descendent.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:2*(s)}}",
+							"message": "Tu as multiplié par $2$ au lieu de diviser : un carreau vertical vaut $0{,}5$.",
+							"label": "Multiplié par 2"
+						}
+					]
+				}
+			],
+			"statement": "La suite arithmétique $(u_n)$ est représentée ci-dessous par un nuage de points : le point d'abscisse $n$ a pour ordonnée $u_n$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 8\nu(n) = {{a}}+({{s}})*n/2 pour n de 0 à 8   bleu   nom=u_n\ngrille: 1 ; 0.5\ntaille: moyenne\ndescription: Nuage de points représentant les premiers termes d'une suite arithmétique, un point par rang n.\n```\n\nLis son premier terme $u_0$ et sa raison $r$.\n\n$u_0=?$ et $r=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..7"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["a+4*s >= 0", "a+4*s <= 7"],
+			"correction": {
+				"steps": [
+					"Le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$ (le point $A$) : $u_0={{eval:a}}$.",
+					"Pour une suite arithmétique, on passe d'un terme au suivant en ajoutant toujours la raison $r$ : quand on avance de $1$ en abscisse, les points montent (ou descendent) toujours de $r$. Avec les points $A$ et $B$ d'abscisses $0$ et $1$ : $r=u_1-u_0$.",
+					"```courbe\nx: -1 ; 9\ny: -1 ; 8\nu(n) = {{a}}+({{s}})*n/2 pour n de 0 à 8   bleu   nom=u_n\ngrille: 1 ; 0.5\npoints: A(0 ; {{a}}), B(1 ; {{a}}+({{s}})/2)\ntaille: moyenne\ndescription: Nuage de points représentant les premiers termes d'une suite arithmétique, un point par rang n.\n```",
+					"On lit $u_1={{eval:a+s/2}}$, donc $r={{eval:a+s/2}}-{{eval:a;()}}={{eval:s/2}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-4", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"description": "u_0=-4, r=3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4", "-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"description": "signe de la raison inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"description": "u_1 lu à la place de u_0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "-4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"description": "premier terme et raison échangés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"r": "-2"
+			},
+			"description": "u_0=7, r=-2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"r": "-2"
+			},
+			"description": "signe de la raison inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"r": "-2"
+			},
+			"description": "u_1 lu à la place de u_0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"r": "-2"
+			},
+			"description": "premier terme et raison échangés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "u_0=2, r=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "signe de la raison inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "u_1 lu à la place de u_0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "premier terme et raison échangés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"description": "u_0=1, r=1/2 en fraction",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "0.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"description": "r=0.5 en décimal",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"description": "raison lue sur la graduation 1 au lieu de 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"description": "signe de la raison inversé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"description": "u_0=5, r=-1/2 en fraction",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "-0.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"description": "r=-0.5 en décimal",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"description": "raison lue sur la graduation 1 au lieu de 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"description": "signe de la raison inversé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "\\frac{2}{4}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "1",
+				"s": "1"
+			},
+			"description": "raison en fraction non simplifiée",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : u_0 : a + r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu $u_1$ : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : u_0 : r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la raison : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : u_0 : −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée lue pour $u_0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : −r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["-4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la raison : regarde si les points montent ou descendent."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : a + r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["-4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $u_1$ : la raison est l'écart vertical entre deux points consécutifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : 1/r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-4",
+				"r": "3"
+			},
+			"answers": ["-4", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse de la raison : elle se lit comme l'écart vertical d'un point au suivant."
+			}
+		},
+		{
+			"description": "Erreur prévue : r = 1 : a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le premier terme : la raison est l'écart vertical entre deux points consécutifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : u_0 : a + s/2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["4{,}5", "-0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu $u_1$ : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : u_0 : s/2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["-0{,}5", "-0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la raison : le premier terme $u_0$ est l'ordonnée du point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : u_0 : −a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["-5", "-0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée lue pour $u_0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : s",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["5", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carreau vertical vaut $0{,}5$ : vérifie la graduation de l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : −s/2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["5", "0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la raison : regarde si les points montent ou descendent."
+			}
+		},
+		{
+			"description": "Erreur prévue : r : 2s",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"s": "-1"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ au lieu de diviser : un carreau vertical vaut $0{,}5$."
+			}
+		}
+	]
+}

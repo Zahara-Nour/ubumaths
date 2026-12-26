@@ -1,0 +1,668 @@
+{
+	"id": "3a324bb5-614e-4f4b-b214-0eb17c2d7566",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-563"
+	},
+	"title": "Problème : la grande diagonale du cube orthogonale au plan (BDE)",
+	"description": "Cube d'arête a, repère orthonormé : coordonnées de AG, BD, BE, produits scalaires, puis (AG) orthogonale au plan (BDE) (pièges : sommet mal lu, sens du vecteur, un seul produit nul)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête ${{a}}$ (face $ABCD$ en bas, $E$ au-dessus de $A$). On se place dans le repère orthonormé $\\left(A\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k}\\right)$ où $\\overrightarrow{AB}={{a}}\\,\\vec{\\imath}$, $\\overrightarrow{AD}={{a}}\\,\\vec{\\jmath}$, $\\overrightarrow{AE}={{a}}\\,\\vec{k}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AG)\nplans: (BDE)\n```\n\nDonne les coordonnées de $\\overrightarrow{AG}$, $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$.\n\n$\\overrightarrow{AG}(?\\,;\\,?\\,;\\,?)$\n\n$\\overrightarrow{BD}(?\\,;\\,?\\,;\\,?)$\n\n$\\overrightarrow{BE}(?\\,;\\,?\\,;\\,?)$\n\nCalcule les produits scalaires : $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=?$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE}=?$\n\nQue peut-on en conclure ?\n\n```choix\n- $(AG)$ est orthogonale au plan $(BDE)$ : $\\overrightarrow{AG}$ est orthogonal à $\\overrightarrow{BD}$ et à $\\overrightarrow{BE}$, deux vecteurs non colinéaires du plan.\n- $(AG)$ est orthogonale au plan $(BDE)$, car $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=0$ suffit.\n- $(AG)$ n'est pas orthogonale au plan $(BDE)$ : elle ne passe par aucun des points $B$, $D$, $E$.\n- On ne peut pas conclure sans une équation du plan $(BDE)$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$G$ est au-dessus de $C$ : son abscisse est ${{a}}$, comme celle de $B$ et $C$.",
+							"label": "G pris pour H"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$G$ est au fond, au-dessus de $C$ : son ordonnée est ${{a}}$, comme celle de $D$ et $C$.",
+							"label": "G pris pour F"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$G$ est sur la face du dessus : sa cote est ${{a}}$, pas $0$.",
+							"label": "G pris pour C"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "-1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "0",
+							"message": "$D$ est au fond à gauche : $D(0\\,;\\,{{a}}\\,;\\,0)$, son abscisse est $0$ ; ce n'est pas $C$.",
+							"label": "D pris pour C"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "0",
+							"message": "$B$ est devant à droite : $B({{a}}\\,;\\,0\\,;\\,0)$, son ordonnée est $0$.",
+							"label": "B pris pour C"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "$D$ est sur la face du bas, sa cote est $0$ : ce n'est pas $H$.",
+							"label": "D pris pour H"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "$B$ est sur la face du bas, sa cote est $0$ : ce n'est pas $F$.",
+							"label": "B pris pour F"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "-1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "0",
+							"message": "$E$ est au-dessus de $A$ : son abscisse est $0$, ce n'est pas $F$.",
+							"label": "E pris pour F"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "$E$ est au-dessus de $A$, devant : son ordonnée est $0$, ce n'est pas $H$.",
+							"label": "E pris pour H"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "$B$ est devant à droite : $B({{a}}\\,;\\,0\\,;\\,0)$, son ordonnée est $0$.",
+							"label": "B pris pour C"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, ${{a}}$.",
+							"label": "Arête 1"
+						},
+						{
+							"answer": "0",
+							"message": "$E$ est au-dessus de $A$ : sa cote est ${{a}}$, pas $0$.",
+							"label": "E pris pour A"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a^2}}",
+							"message": "Attention aux signes : $x\\,x'+y\\,y'+z\\,z'$ avec $x = -{{a}}$ donne un produit négatif.",
+							"label": "Signe perdu"
+						},
+						{
+							"answer": "{{eval:a^2*sqrt(6)}}",
+							"message": "Le produit scalaire n'est pas le produit des longueurs : c'est $x\\,x'+y\\,y'+z\\,z'$ dans un repère orthonormé.",
+							"label": "Produit des longueurs"
+						},
+						{
+							"answer": "{{eval:-a^2}}",
+							"message": "Il manque un terme : $x\\,x'+y\\,y'+z\\,z'$ a trois produits.",
+							"label": "Terme oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a^2}}",
+							"message": "Attention aux signes : $x\\,x'+y\\,y'+z\\,z'$ avec $x = -{{a}}$ donne un produit négatif.",
+							"label": "Signe perdu"
+						},
+						{
+							"answer": "{{eval:a^2*sqrt(6)}}",
+							"message": "Le produit scalaire n'est pas le produit des longueurs : c'est $x\\,x'+y\\,y'+z\\,z'$ dans un repère orthonormé.",
+							"label": "Produit des longueurs"
+						},
+						{
+							"answer": "{{eval:-a^2}}",
+							"message": "Il manque un terme : $x\\,x'+y\\,y'+z\\,z'$ a trois produits.",
+							"label": "Troisième terme oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(0\\,;\\,0\\,;\\,0)$, $B({{a}}\\,;\\,0\\,;\\,0)$, $D(0\\,;\\,{{a}}\\,;\\,0)$, $E(0\\,;\\,0\\,;\\,{{a}})$ et $G({{a}}\\,;\\,{{a}}\\,;\\,{{a}})$.",
+					"$\\overrightarrow{AG}\\begin{pmatrix}{{a}}\\\\{{a}}\\\\{{a}}\\end{pmatrix}$, $\\overrightarrow{BD}\\begin{pmatrix}-{{a}}\\\\{{a}}\\\\0\\end{pmatrix}$, $\\overrightarrow{BE}\\begin{pmatrix}-{{a}}\\\\0\\\\{{a}}\\end{pmatrix}$ : arrivée moins départ.",
+					"$\\overrightarrow{AG}\\cdot\\overrightarrow{BD}={{a}}\\times(-{{a}})+{{a}}\\times{{a}}+{{a}}\\times0=\\textcolor{{{color:primary.0}}}{0}$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE}={{a}}\\times(-{{a}})+{{a}}\\times0+{{a}}\\times{{a}}=\\textcolor{{{color:primary.0}}}{0}$.",
+					"$\\overrightarrow{BD}$ et $\\overrightarrow{BE}$ ne sont pas colinéaires (la cote de l'un est nulle, pas celle de l'autre) : $\\overrightarrow{AG}$ est orthogonal à deux vecteurs non colinéaires du plan $(BDE)$, donc $(AG)$ est **orthogonale** au plan $(BDE)$. Un seul produit nul ne suffirait pas."
+				]
+			},
+			"hint": "Écris d'abord les coordonnées de $B$, $D$, $E$ et $G$ ; pour un vecteur, arrivée moins départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes, conclusion par deux produits nuls",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : G pris pour H (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est au-dessus de $C$ : son abscisse est $3$, comme celle de $B$ et $C$."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "1", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "-3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : G pris pour F (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "0", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est au fond, au-dessus de $C$ : son ordonnée est $3$, comme celle de $D$ et $C$."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "1", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "-3", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : G pris pour C (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "0", "-3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est sur la face du dessus : sa cote est $3$, pas $0$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "3", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-1", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : D pris pour C (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "0", "3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est au fond à gauche : $D(0\\,;\\,3\\,;\\,0)$, son abscisse est $0$ ; ce n'est pas $C$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "-3", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "1", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : B pris pour C (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "0", "0", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est devant à droite : $B(3\\,;\\,0\\,;\\,0)$, son ordonnée est $0$."
+			}
+		},
+		{
+			"description": "Erreur : D pris pour H (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "3", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est sur la face du bas, sa cote est $0$ : ce n'est pas $H$."
+			}
+		},
+		{
+			"description": "Erreur : B pris pour F (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "-3", "-3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est sur la face du bas, sa cote est $0$ : ce n'est pas $F$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 7)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "3", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 7)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-1", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : E pris pour F (case 7)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "0", "0", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est au-dessus de $A$ : son abscisse est $0$, ce n'est pas $F$."
+			}
+		},
+		{
+			"description": "Erreur : E pris pour H (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "3", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est au-dessus de $A$, devant : son ordonnée est $0$, ce n'est pas $H$."
+			}
+		},
+		{
+			"description": "Erreur : B pris pour C (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "-3", "3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est devant à droite : $B(3\\,;\\,0\\,;\\,0)$, son ordonnée est $0$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 9)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "-3", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur dans l'autre sens : celles de l'arrivée moins celles du départ."
+			}
+		},
+		{
+			"description": "Erreur : Arête 1 (case 9)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "1", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube d'arête $1$ : dans ce repère, $B$, $D$ et $E$ ont une coordonnée égale à l'arête, $3$."
+			}
+		},
+		{
+			"description": "Erreur : E pris pour A (case 9)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "0", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est au-dessus de $A$ : sa cote est $3$, pas $0$."
+			}
+		},
+		{
+			"description": "Erreur : Signe perdu (case 10)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "18", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : $x\\,x'+y\\,y'+z\\,z'$ avec $x = -3$ donne un produit négatif."
+			}
+		},
+		{
+			"description": "Erreur : Produit des longueurs (case 10)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "9\\sqrt{6}", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire n'est pas le produit des longueurs : c'est $x\\,x'+y\\,y'+z\\,z'$ dans un repère orthonormé."
+			}
+		},
+		{
+			"description": "Erreur : Terme oublié (case 10)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "-9", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $x\\,x'+y\\,y'+z\\,z'$ a trois produits."
+			}
+		},
+		{
+			"description": "Erreur : Signe perdu (case 11)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "18", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : $x\\,x'+y\\,y'+z\\,z'$ avec $x = -3$ donne un produit négatif."
+			}
+		},
+		{
+			"description": "Erreur : Produit des longueurs (case 11)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "9\\sqrt{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire n'est pas le produit des longueurs : c'est $x\\,x'+y\\,y'+z\\,z'$ dans un repère orthonormé."
+			}
+		},
+		{
+			"description": "Erreur : Troisième terme oublié (case 11)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "-9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $x\\,x'+y\\,y'+z\\,z'$ a trois produits."
+			}
+		},
+		{
+			"description": "Erreur : conclusion un seul produit nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion non orthogonale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion équation exigée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3", "3", "3", "-3", "3", "0", "-3", "0", "3", "0", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

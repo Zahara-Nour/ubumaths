@@ -13,7 +13,8 @@
  * - ENVOYER (Q35-Q37, Q39) : le serveur régénère, corrige (`validateAnswer`),
  *   applique le barème, écrit réponses et note, puis alimente le SRS avec SON
  *   verdict. Tout verdict venu du navigateur est ignoré. Course : envoi reçu
- *   après temps limite + 30 s → note 0, aucune réponse comptée. Q59 : la
+ *   après temps limite + 30 s → note 0, réponses données gardées
+ *   pour les révisions seulement (ADR 0060, `lateReviewsOf`). Q59 : la
  *   correction a un budget de temps total (`grading-budget.ts`) ; au-delà, les
  *   questions restantes valent 0 et la copie est quand même close et notée.
  *
@@ -52,7 +53,11 @@ import {
 	type QuestionVerdict,
 	type SubmittedAnswer
 } from '#lib/questions/grading.ts';
-import { gradeWithinBudget, type GradingBudget } from '#lib/server/grading-budget.ts';
+import {
+	GRADING_BUDGET_EXCEEDED_FEEDBACK,
+	gradeWithinBudget,
+	type GradingBudget
+} from '#lib/server/grading-budget.ts';
 import { toOriginalChoiceValues } from '#lib/questions/choice-case.ts';
 import { detailsWithinBudget, submittedCopyDetails } from '#lib/server/corrected-detail.ts';
 import type { ValidationStatus } from '#lib/questions/types.ts';
@@ -178,6 +183,50 @@ export function srsReviewsOf(
 	}));
 }
 
+/**
+ * Course envoyée hors délai (ADR 0060) : la note reste 0, mais les réponses
+ * données comptent pour les révisions et les acquis. Une révision par réponse
+ * réellement donnée et corrigée ; une question vide, une case choix illisible ou
+ * une réponse laissée faute de budget (Q59) n'en laisse aucune.
+ */
+export function lateReviewsOf(
+	questions: ReadonlyArray<{
+		stored: { position: number; template_id: string; delay_seconds: number | null };
+		instance: QuestionInstance;
+	}>,
+	answers: SubmitInput['answers'],
+	timeLimitSeconds: number | null,
+	budget?: GradingBudget
+): SeriesReview[] {
+	const byPosition = new Map(answers.map((answer) => [answer.position, answer]));
+	const given = questions.flatMap(({ stored, instance }) => {
+		const sent = byPosition.get(stored.position);
+		if (!sent?.values) return [];
+		const converted = toOriginalChoiceValues(instance, sent.values);
+		if ('error' in converted) return [];
+		return [{ stored, instance, sent, answer: { ...sent, values: converted.values } }];
+	});
+	const { verdicts } = gradeWithinBudget(given, budget);
+	const graded = given
+		.map((item, index) => ({ ...item, verdict: verdicts[index] }))
+		.filter(
+			({ verdict }) =>
+				verdict.status !== 'empty' && verdict.feedback !== GRADING_BUDGET_EXCEEDED_FEEDBACK
+		);
+	return srsReviewsOf(
+		graded.map(({ instance, verdict }) => ({ ...verdict, instance })),
+		graded.map(({ stored }) => stored.template_id),
+		graded.map(({ stored, sent }) =>
+			evaluationTraceOf({
+				form: 'course',
+				delaySeconds: stored.delay_seconds,
+				timeLimitSeconds,
+				sent
+			})
+		)
+	);
+}
+
 /** Supprime des lignes en service_role, avec contrôle : la RLS n'y est pour rien, une panne si */
 async function deleteRows(
 	service: Db,
@@ -208,6 +257,25 @@ function cryptoRandomInt(max: number): number {
 		crypto.getRandomValues(buffer);
 		if (buffer[0] < limit) return buffer[0] % range;
 	}
+}
+
+/**
+ * Ordre des questions d'une tentative (V72). « Mélanger l'ordre des questions »
+ * coché → mélange de Fisher-Yates par `randomInt` ; sinon l'ordre de la série.
+ * Rend une copie : la liste reçue reste intacte.
+ */
+export function attemptOrder<T>(
+	items: readonly T[],
+	shuffle: boolean,
+	randomInt: (max: number) => number
+): T[] {
+	const order = [...items];
+	if (!shuffle) return order;
+	for (let i = order.length - 1; i > 0; i--) {
+		const j = randomInt(i);
+		[order[i], order[j]] = [order[j], order[i]];
+	}
+	return order;
 }
 
 function summary(evaluation: EvaluationWithSeries): EvaluationSummary {
@@ -414,6 +482,11 @@ async function resolveAssignmentAccess(
 		}
 		throw new EvaluationError(404, 'Contrôle introuvable');
 	}
+	// Archivé (D22) : l'élève le relit (copie, note) mais ne compose plus, même
+	// une tentative ouverte avant l'archivage
+	if (evaluation.status === 'archived') {
+		throw new EvaluationError(403, 'Ce contrôle est archivé');
+	}
 	if (evaluation.status !== 'published') throw new EvaluationError(404, 'Contrôle introuvable');
 
 	const open = await findOpenAttempt(userClient, evaluation.id, userId);
@@ -490,6 +563,8 @@ export async function readEvaluationOverview(
 	const templates = await loadSeriesTemplates(actors.userClient, items);
 	const draws = drawSeriesQuestions(items, templates, {
 		excludeCourseCards: true,
+		// Case Python : jugée dans le navigateur seulement, jamais par le serveur (outil 49, Q1)
+		excludePythonCases: true,
 		choiceCases: true,
 		nextSeed: () => (actors.randomInt ?? cryptoRandomInt)(MAX_QUESTION_SEED),
 		onGenerationFailure: () => {}
@@ -555,6 +630,8 @@ export async function startEvaluationAttempt(
 	const templates = await loadSeriesTemplates(userClient, items);
 	const draws = drawSeriesQuestions(items, templates, {
 		excludeCourseCards: true,
+		// Case Python : jugée dans le navigateur seulement, jamais par le serveur (outil 49, Q1)
+		excludePythonCases: true,
 		// Idée 4 : variations « en QCM » ; l'instance figée (Q42) garde la forme QCM
 		choiceCases: true,
 		nextSeed: () => randomInt(MAX_QUESTION_SEED),
@@ -562,8 +639,10 @@ export async function startEvaluationAttempt(
 			logger.error('[evaluation-attempts] Génération impossible :', templateId, errors)
 	});
 	const generated: Array<{ stored: StoredQuestion; instance: QuestionInstance }> = [];
+	// Ordre tiré UNE fois, au démarrage : les positions rangées le gardent à la reprise
+	const ordered = attemptOrder(draws, evaluation.shuffle_questions, randomInt);
 	// Une génération impossible est déjà omise par le tirage (journalisée ci-dessus)
-	for (const draw of draws) {
+	for (const draw of ordered) {
 		// Énoncé masqué qui dirait encore la réponse (masque cassé) : écarté, jamais envoyé
 		const leaks = gestureAnswerLeaks(draw.instance);
 		if (leaks.length > 0) {
@@ -723,10 +802,31 @@ function withSubmittedCopyDetails(
 }
 
 /**
+ * Le contrôle d'une copie à envoyer est-il toujours publié ? Archivé (D22) :
+ * une copie ouverte avant l'archivage ne s'envoie plus, comme elle ne se reprend
+ * plus. Lu sous RLS, comme tous les droits : l'élève destinataire lit le
+ * contrôle archivé (migration 20261205072436) ; invisible → 404.
+ */
+async function assertStillPublished(userClient: Db, evaluationId: string): Promise<void> {
+	const { data, error } = await userClient
+		.from('evaluations')
+		.select('status')
+		.eq('id', evaluationId)
+		.maybeSingle();
+	if (error) {
+		logger.error('[evaluation-attempts] Statut du contrôle illisible :', error);
+		throw new EvaluationError(500, 'Impossible de relire la tentative, réessayer dans un instant');
+	}
+	if (data?.status === 'archived') throw new EvaluationError(403, 'Ce contrôle est archivé');
+	if (data?.status !== 'published') throw new EvaluationError(404, 'Tentative introuvable');
+}
+
+/**
  * Envoyer une tentative : corriger, noter, enregistrer.
  *
  * @throws EvaluationError 404 (séance inconnue, d'un autre, pas une évaluation),
- *   409 (déjà terminée ; rien n'est écrit), 500 (panne)
+ *   403 (contrôle archivé depuis l'ouverture ; rien n'est écrit), 409 (déjà
+ *   terminée ; rien n'est écrit), 500 (panne)
  */
 export async function submitEvaluationAttempt(
 	actors: AttemptActors,
@@ -754,11 +854,13 @@ export async function submitEvaluationAttempt(
 	if (session.completed_at) {
 		throw new AttemptAlreadySubmittedError(await readSubmittedCopy(actors, attemptId));
 	}
+	await assertStillPublished(userClient, session.evaluation_id);
 
 	const questions = await regenerateAttempt(service, attemptId);
 	const totalQuestions = questions.length;
 
-	// Q37 : Course reçue trop tard → close à 0, aucune réponse comptée
+	// Q37 : Course reçue trop tard → close à 0, aucune réponse comptée dans la note
+	// (elles partent aux révisions une fois la séance close, `lateReviewsOf`)
 	const deadlineMs =
 		session.mode === 'course' && session.time_limit && session.created_at
 			? new Date(session.created_at).getTime() + (session.time_limit + COURSE_GRACE_SECONDS) * 1000
@@ -870,8 +972,8 @@ export async function submitEvaluationAttempt(
 	}
 
 	if (!late) {
-		// Q39 : le verdict du SERVEUR alimente le SRS (révision corrigée par
-		// l'application : ni meilleur-du-jour ni auto-évaluation, ADR 0016).
+		// Q39 : le verdict du SERVEUR alimente le SRS (corrigé par
+		// l'application, jamais une auto-évaluation).
 		// PR 4 bis : traces au lieu `evaluation`, écrites au client service (la
 		// policy élève refuse ce lieu) ; FSRS et paquet au client de l'élève.
 		const form = session.mode === 'course' ? 'course' : 'interactive';
@@ -900,6 +1002,19 @@ export async function submitEvaluationAttempt(
 			);
 		} catch (xpError) {
 			logger.error('[evaluation-attempts] XP non attribuée :', xpError);
+		}
+	} else {
+		// ADR 0060 : hors délai, ni note ni XP, mais les réponses données comptent pour
+		// les révisions. La copie est déjà close : une panne ici se journalise.
+		try {
+			await recordSeriesReviews(
+				userClient,
+				userId,
+				lateReviewsOf(questions, input.answers, session.time_limit, actors.gradingBudget),
+				{ logLabel: '[evaluation-attempts]', attemptsClient: service }
+			);
+		} catch (lateError) {
+			logger.error('[evaluation-attempts] Réponses hors délai non enregistrées :', lateError);
 		}
 	}
 

@@ -5,7 +5,7 @@
  * Migration `20261030160100_questions_2de_vecteurs_rangement_tags` : les 11 brouillons
  * « vecteurs en coordonnées » (lots 4 A et 4 B) créés le 2026-10-30 par scripts/create-questions.ts
  * (sans nœud ni tag) vont sur le nœud de leur point et reçoivent ce point, un seul (ADR 0020).
- * 2u⃗ − 3v⃗ est sur 2-300 (décision L4-c, journal docs/wip/questions-2de-progress.md § 23).
+ * 2u⃗ − 3v⃗ est sur 2-300 (décision L4-c, journal docs/archive/wip/questions-2de-progress.md § 23).
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag — puis rejoue la

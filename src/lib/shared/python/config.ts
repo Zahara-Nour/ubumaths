@@ -36,8 +36,8 @@ export const PYODIDE_CONFIG = {
  */
 export const LOADING_STAGES: readonly LoadingStage[] = [
 	{ percent: 0, stage: 'Initialisation...' },
-	{ percent: 50, stage: 'Telechargement de Python...' },
-	{ percent: 100, stage: 'Pret !' }
+	{ percent: 50, stage: 'Téléchargement de Python…' },
+	{ percent: 100, stage: 'Prêt !' }
 ] as const;
 
 // =============================================================================
@@ -91,11 +91,11 @@ export const DEFAULT_VALIDATION_CONFIG = {
  * French error messages for user-facing errors
  */
 export const ERROR_MESSAGES = {
-	TIMEOUT: "L'execution a depasse le delai maximum",
-	CODE_TOO_LONG: 'Le code depasse la limite de caracteres autorisee',
-	TOO_MANY_LINES: 'Le code depasse le nombre de lignes autorise',
+	TIMEOUT: "L'exécution a dépassé le délai maximum",
+	CODE_TOO_LONG: 'Le code dépasse la limite de caractères autorisée',
+	TOO_MANY_LINES: 'Le code dépasse le nombre de lignes autorisé',
 	INVALID_SYNTAX: 'Erreur de syntaxe Python',
-	CONTEXT_NOT_FOUND: 'Contexte non trouve',
+	CONTEXT_NOT_FOUND: 'Contexte non trouvé',
 	MAX_CONTEXTS_REACHED: 'Nombre maximum de contextes atteint',
-	PYODIDE_NOT_READY: "Python n'est pas encore pret"
+	PYODIDE_NOT_READY: "Python n'est pas encore prêt"
 } as const;

@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -163,7 +163,7 @@ describe('résultat attendu', () => {
 		const instance = generate(
 			template({ statement: `Touche.\n\n${patron('solide: cube', 'designer: face EFGH')}` })
 		);
-		const { lines } = buildExpectedResult(instance, { values: ['2'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['2'] });
 		expect(lines.find((l) => l.kind === 'build')).toMatchObject({
 			kind: 'build',
 			buildKind: 'patron',
@@ -178,11 +178,11 @@ describe('résultat attendu', () => {
 			template({ statement: patron('solide: cube', 'designer: face EFGH') })
 		);
 		expect(
-			buildExpectedResult(touched, { values: [''] }).lines.find((l) => l.kind === 'empty')
+			buildSimpleCorrection(touched, { values: [''] }).lines.find((l) => l.kind === 'empty')
 		).toMatchObject({ text: expect.stringMatching(/touché aucune face/) });
 		const placed = generate(template({ statement: patron('solide: cube', 'completer: 5') }));
 		expect(
-			buildExpectedResult(placed, { values: [''] }).lines.find((l) => l.kind === 'empty')
+			buildSimpleCorrection(placed, { values: [''] }).lines.find((l) => l.kind === 'empty')
 		).toMatchObject({ text: expect.stringMatching(/posé aucune face/) });
 	});
 });

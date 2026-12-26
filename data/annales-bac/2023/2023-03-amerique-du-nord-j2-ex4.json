@@ -1,0 +1,19 @@
+{
+	"title": "Cinq questions : limites, continuité, dé et loi binomiale",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": [
+		"limites-fonctions",
+		"continuite-tvi",
+		"limites-suites",
+		"variables-aleatoires",
+		"loi-binomiale"
+	],
+	"points": ["TSPE-580", "TSPE-430", "TSPE-577", "1SPE-358", "TSPE-510"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Question 4 : point final mis aux quatre propositions (deux n'en avaient pas)."
+	]
+}

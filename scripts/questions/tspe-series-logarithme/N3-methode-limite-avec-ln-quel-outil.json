@@ -1,0 +1,233 @@
+{
+	"id": "d4d4ddcc-3ce4-4f10-9f93-dff823c7c9cb",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Méthode : limite avec ln, quel outil ?",
+	"description": "Choix de l'outil, sans calcul : opérations, factorisation, croissance comparée, composition",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche la limite de $\\ln x+x^{2}$ en $+\\infty$. Quel outil utiliser ?\n\n```choix\n- Les opérations sur les limites, directement\n- Factoriser par le terme dominant, puis une croissance comparée\n- Une croissance comparée, directement\n- La composition de limites\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln x\\to+\\infty$ et $x^{2}\\to+\\infty$ : la somme n'est pas une forme indéterminée.",
+					"Les **opérations sur les limites** suffisent."
+				]
+			},
+			"hint": "Cherche d'abord s'il y a une forme indéterminée."
+		},
+		{
+			"statement": "On cherche la limite de $\\ln x-x$ en $+\\infty$. Quel outil utiliser ?\n\n```choix\n- Factoriser par le terme dominant, puis une croissance comparée\n- Les opérations sur les limites, directement\n- Une croissance comparée, directement\n- La composition de limites\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $\\infty-\\infty$ » : les opérations ne concluent pas.",
+					"On **factorise par $x$** : $\\ln x-x=x\\left(\\dfrac{\\ln x}{x}-1\\right)$, puis $\\dfrac{\\ln x}{x}\\to 0$ par croissance comparée."
+				]
+			},
+			"hint": "Cherche d'abord s'il y a une forme indéterminée."
+		},
+		{
+			"statement": "On cherche la limite de $x\\ln x$ en $0$ (avec $x>0$). Quel outil utiliser ?\n\n```choix\n- Une croissance comparée, directement\n- Les opérations sur les limites, directement\n- Factoriser par le terme dominant, puis une croissance comparée\n- La composition de limites\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $0\\times(-\\infty)$ » : les opérations ne concluent pas.",
+					"C'est exactement une **croissance comparée** du cours : $x\\ln x\\to 0$."
+				]
+			},
+			"hint": "Cherche d'abord s'il y a une forme indéterminée."
+		},
+		{
+			"statement": "On cherche la limite de $\\ln\\left(x^{2}+1\\right)$ en $+\\infty$. Quel outil utiliser ?\n\n```choix\n- La composition de limites\n- Les opérations sur les limites, directement\n- Factoriser par le terme dominant, puis une croissance comparée\n- Une croissance comparée, directement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule $\\ln$ d'une expression : $x^{2}+1\\to+\\infty$, puis $\\ln X\\to+\\infty$ quand $X\\to+\\infty$.",
+					"C'est une **composition de limites**."
+				]
+			},
+			"hint": "Regarde la dernière opération : on prend le logarithme de quoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "opérations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : factoriser",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissance comparée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : composition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissance comparée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : composition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "croissance comparée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : factoriser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : composition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "composition",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : factoriser",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissance comparée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

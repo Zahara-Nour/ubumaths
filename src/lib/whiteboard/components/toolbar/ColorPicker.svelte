@@ -70,8 +70,8 @@
 			{value}
 			oninput={(e) => onchange(e.currentTarget.value)}
 			class="{customSize} ml-0.5 cursor-pointer rounded-sm border-0 p-0"
-			title="Couleur personnalisee"
-			aria-label="Couleur personnalisee"
+			title="Couleur personnalisée"
+			aria-label="Couleur personnalisée"
 		/>
 	{/if}
 </div>

@@ -8,7 +8,7 @@
  * Used to get a slug before the exercise is saved, so images can be named properly.
  *
  * Request body:
- * - topic?: string - Optional topic for slug prefix
+ * - title?: string - Titre, début de l’adresse
  *
  * Response:
  * - slug: string - The generated unique slug
@@ -21,7 +21,7 @@ import { z } from 'zod';
 import { generateExerciseSlug, isValidSlug } from '#lib/exercises/slug-generator.ts';
 
 const generateSlugSchema = z.object({
-	topic: z.string().optional()
+	title: z.string().trim().max(200, 'Titre trop long').optional()
 });
 
 export const POST: RequestHandler = async ({ request, locals }) => {
@@ -41,10 +41,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		throw error(400, validation.error.issues[0].message);
 	}
 
-	const { topic } = validation.data;
+	const { title } = validation.data;
 
 	// Generate unique slug
-	const slug = generateExerciseSlug(topic);
+	const slug = generateExerciseSlug(title);
 
 	// Verify it's valid (should always be, but just in case)
 	if (!isValidSlug(slug)) {

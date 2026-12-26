@@ -1,0 +1,35 @@
+{
+	"id": "5084cdd6-b8f2-438c-a516-8d770e20adc1",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "4-005"
+	},
+	"title": "Carte : simplifier une fraction",
+	"description": "Carte de cours : simplifier une fraction en divisant par un diviseur commun, en plusieurs fois ; fraction irréductible ; critères de divisibilité par 2, 3, 5, 9",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment simplifie-t-on une fraction ? Quand est-elle irréductible ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On **divise** le numérateur et le dénominateur par un **même nombre** non nul : la fraction garde la même valeur.",
+					"$$\\dfrac{12}{18} = \\dfrac{12 \\div 6}{18 \\div 6} = \\dfrac{2}{3}$$",
+					"On peut simplifier en plusieurs fois : $\\dfrac{24}{36} = \\dfrac{12}{18} = \\dfrac{2}{3}$.",
+					"Une fraction qu'on ne peut plus simplifier est **irréductible** : son numérateur et son dénominateur n'ont plus de diviseur commun autre que $1$.",
+					"Pour trouver un diviseur commun : un nombre pair se divise par $2$ ; si la somme de ses chiffres est un multiple de $3$ (de $9$), il se divise par $3$ (par $9$) ; s'il se termine par $0$ ou $5$, il se divise par $5$."
+				]
+			},
+			"hint": "Pense à $\\dfrac{12}{18}$ : quel nombre divise à la fois $12$ et $18$ ?"
+		}
+	],
+	"testSpecs": []
+}

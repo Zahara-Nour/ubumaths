@@ -51,6 +51,8 @@ function apiRows() {
 			sections: [
 				{
 					id: SECTION_ID,
+					line_id: SECTION_ID,
+					worksheet_version_id: '00000000-0000-4000-8000-0000000000aa',
 					worksheet_id: WORKSHEET_ID,
 					title: 'Recherche',
 					instructions: 'Justifier chaque réponse.',
@@ -66,6 +68,8 @@ function apiRows() {
 			exercises: [
 				{
 					id: '00000000-0000-4000-8000-000000000005',
+					line_id: '00000000-0000-4000-8000-000000000005',
+					worksheet_version_id: '00000000-0000-4000-8000-0000000000aa',
 					worksheet_id: WORKSHEET_ID,
 					exercise_id: EXERCISE_ID,
 					section_id: SECTION_ID,

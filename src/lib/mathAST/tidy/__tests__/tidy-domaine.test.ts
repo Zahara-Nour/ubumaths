@@ -14,8 +14,8 @@ import { parseCustom } from '../../parser/custom';
 import { toCustom } from '../../custom-generator';
 import { areEquivalent } from '../../equivalence';
 import type { TypeContext } from '../../numtype';
-import { generatePedagogicalSimplifySteps } from '../../pedagogical-simplify/pipeline';
-import type { SimplifyIntent } from '../../pedagogical-simplify/types';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { RewriteToward } from '../../pedagogical-simplify/types';
 
 const t = (s: string, typeCtx?: TypeContext) => toCustom(tidy(parseCustom(s), { typeCtx }));
 
@@ -138,15 +138,15 @@ describe('tidy — domaine acquis (`domain`, celui de f pour sa dérivée)', () 
 });
 
 describe('intentions — la base gardée par tidy est simplifiée en étape (revue)', () => {
-	const intent = (s: string, i: SimplifyIntent) =>
-		generatePedagogicalSimplifySteps(parseCustom(s), { intent: i, schoolLevel: 'lycee' });
+	const intent = (s: string, i: RewriteToward) =>
+		rewrite(parseCustom(s), { toward: i, schoolLevel: 'lycee' });
 
 	it.each([
 		['(x-1)/(x-1)', '1'],
 		['3(x-2)/(x-2)', '3'],
 		['(x^2-1)/(x^2-1)', '1']
 	])('auto : %s → %s, avec la condition', (input, expected) => {
-		const result = intent(input, 'auto');
+		const result = intent(input, 'cleanest');
 		expect(toCustom(result.result)).toBe(expected);
 		expect(result.steps.some((step) => step.rule === 'fraction-cancel')).toBe(true);
 	});
@@ -155,11 +155,11 @@ describe('intentions — la base gardée par tidy est simplifiée en étape (rev
 		['3(x+2)/(x+2)', '3'],
 		['3(x-2)/(x-2)', '3']
 	])('factoriser : %s → %s', (input, expected) => {
-		expect(toCustom(intent(input, 'factoriser').result)).toBe(expected);
+		expect(toCustom(intent(input, 'factored').result)).toBe(expected);
 	});
 
 	it('reduire : 3(x+2)/(x+2) reste, sans « on regroupe les facteurs »', () => {
-		const result = intent('3(x+2)/(x+2)', 'reduire');
+		const result = intent('3(x+2)/(x+2)', 'reduced');
 		expect(toCustom(result.result)).toBe('{3(x+2)}/{x+2}');
 		expect(result.steps.map((step) => step.rule)).not.toContain('tidy-merge-factors');
 	});

@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261218113203_questions_5_series_priorites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6342c1a4-5182-4fff-a002-8a199960a27c",
+			"title": "Cours : les priorités opératoires",
+			"fichier": "01-C1-cours-carte-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": null,
+			"points": ["5-007"]
+		},
+		{
+			"id": "a2fa5453-4248-40c5-a2cf-64c562157795",
+			"title": "Cours : vrai ou faux sur les priorités opératoires",
+			"fichier": "02-C2-vrai-faux-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": null,
+			"points": ["5-007"]
+		},
+		{
+			"id": "318abccb-8d63-4a1e-949e-be5f060ee093",
+			"title": "Méthode : quel calcul faire en premier",
+			"fichier": "03-M1-methode-quel-calcul-en-premier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": null,
+			"points": ["5-007"]
+		},
+		{
+			"id": "09d0dc4b-e6d0-4f01-935f-f089549a9b2d",
+			"title": "Méthode : les étapes d'un calcul avec priorités",
+			"fichier": "04-M2-methode-etapes-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": null,
+			"points": ["5-004"]
+		},
+		{
+			"id": "20357a15-ffa7-4640-8962-4e65a0587380",
+			"title": "Calculer avec des parenthèses et des priorités",
+			"fichier": "05-A1-calculer-parentheses-priorites.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": null,
+			"points": ["5-007"]
+		},
+		{
+			"id": "15290fa0-2d19-4368-83f8-4948540ec9c4",
+			"title": "Cours : nommer un calcul",
+			"fichier": "06-C3-cours-carte-nommer-un-calcul.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": "écriture d'une expression",
+			"points": ["5-006"]
+		},
+		{
+			"id": "a12ec568-4c5a-48f7-b302-ea0d0ac47a34",
+			"title": "Méthode : faut-il des parenthèses ?",
+			"fichier": "07-M3-methode-faut-il-des-parentheses.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": "écriture d'une expression",
+			"points": ["5-116"]
+		},
+		{
+			"id": "ff6d7168-e147-41d0-95ce-48af7c4857ee",
+			"title": "Méthode : quelle opération regarder pour nommer un calcul",
+			"fichier": "08-M4-methode-quelle-operation-regarder.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : priorités opératoires",
+			"sousNotion": "écriture d'une expression",
+			"points": ["5-006"]
+		},
+		{
+			"id": "16d853eb-7a2e-49a0-b924-ad612535a93f",
+			"title": "Cours : la distributivité",
+			"fichier": "09-C4-cours-carte-distributivite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "distributivité",
+			"points": ["5-008"]
+		},
+		{
+			"id": "03a4793c-1a2c-4ee1-8876-cba3d01bde87",
+			"title": "Cours : vrai ou faux sur la distributivité",
+			"fichier": "10-C5-vrai-faux-distributivite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "distributivité",
+			"points": ["5-008"]
+		},
+		{
+			"id": "ad68d760-2c5d-44c6-a534-f85245172351",
+			"title": "Méthode : factoriser pour calculer astucieusement",
+			"fichier": "11-M5-methode-factoriser-calcul-astucieux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "distributivité",
+			"points": ["5-008"]
+		},
+		{
+			"id": "d3564a29-d3d5-427f-a04e-bba7459c5282",
+			"title": "Méthode : développer pour calculer de tête",
+			"fichier": "12-M6-methode-developper-calcul-de-tete.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "distributivité",
+			"points": ["5-008"]
+		},
+		{
+			"id": "768815e4-2692-44f3-ae9f-0a5169bef849",
+			"title": "Calculer astucieusement en développant",
+			"fichier": "13-A2-calculer-astucieusement-developpant.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "distributivité",
+			"points": ["5-008"]
+		},
+		{
+			"id": "adfe55ba-8dfc-4a0d-9564-3962c94aa652",
+			"title": "Cours : diviser par un nombre décimal",
+			"fichier": "14-C6-cours-carte-diviser-par-un-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["5-003"]
+		},
+		{
+			"id": "6582a056-9acb-4678-bb61-089a0135be51",
+			"title": "Cours : vrai ou faux sur la division par un décimal",
+			"fichier": "15-C7-vrai-faux-division-par-un-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["5-003"]
+		},
+		{
+			"id": "fc2d9d65-cf50-4359-8ae4-d4eeccc01c68",
+			"title": "Méthode : rendre le diviseur entier",
+			"fichier": "16-M7-methode-rendre-le-diviseur-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["5-003"]
+		},
+		{
+			"id": "7e284438-8aad-4fd7-ac61-0388aa0ab62e",
+			"title": "Diviser par un nombre décimal",
+			"fichier": "17-A3-diviser-par-un-nombre-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["5-003"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

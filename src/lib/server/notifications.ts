@@ -1,18 +1,17 @@
 /**
  * Server-side notification utilities
  *
- * Functions for creating, reading, updating, and managing notifications.
- * All functions require a Supabase client with proper auth context.
+ * Écriture des notifications système (client service), lecture et accusés de lecture
+ * (client du compte). Personne n'écrit de notification à la main : le prof passe par la
+ * messagerie.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { fetchStaffDirectory, indexStaffById } from './staff-directory';
 import type { Database } from '#lib/types/database.ts';
 import type {
-	CreateNotificationData,
 	CreateSystemNotificationData,
 	NotificationWithDetails,
-	NotificationStats,
 	NotificationType,
 	NotificationPriority,
 	NotificationTargetType,
@@ -38,140 +37,15 @@ async function sanitizeMessage(html: string): Promise<string> {
 }
 
 type SupabaseClientType = SupabaseClient<Database>;
-type NotificationInsert = Database['public']['Tables']['notifications']['Insert'];
 
-/**
- * Create a new notification
- *
- * Validates permissions based on user role:
- * - Teachers can only target their own classes or students
- * - Admins can target anyone
- *
- * @returns { success: true, id: string } on success, { success: false, error: string } on failure
- */
-export async function createNotification(
-	supabase: SupabaseClientType,
-	data: CreateNotificationData,
-	createdBy: string
-): Promise<{ success: boolean; id?: string; error?: string }> {
-	try {
-		// Get user's role for validation
-		const { data: profile, error: profileError } = await supabase
-			.from('profiles')
-			.select('role')
-			.eq('id', createdBy)
-			.single();
+/** Rang d'affichage d'une priorité : urgente d'abord, puis importante, puis normale. */
+const PRIORITY_RANK: Record<NotificationPriority, number> = { urgent: 0, important: 1, normal: 2 };
 
-		if (profileError || !profile) {
-			return { success: false, error: 'Utilisateur non trouvé' };
-		}
-
-		// For teachers, validate that they can only target their classes/students
-		if (profile.role === 'teacher') {
-			if (data.target_type === 'all' || data.target_type === 'role') {
-				return {
-					success: false,
-					error: 'Les professeurs ne peuvent cibler que leurs classes ou élèves'
-				};
-			}
-
-			if (data.target_type === 'classes' && data.target_class_ids) {
-				// Mono-teacher: the sole teacher owns every class. Targets just have to
-				// reference existing classes.
-				const { data: teacherClasses, error: teacherClassesError } = await supabase
-					.from('classes')
-					.select('id');
-
-				// Cette liste sert de contrôle : une failure la vidait, toutes les
-				// classes visées devenaient « invalides », et le professeur se voyait
-				// reprocher de cibler des classes qui ne sont pas les siennes.
-				if (teacherClassesError) {
-					logger.error('[createNotification] Classes illisibles :', teacherClassesError);
-					return { success: false, error: 'Impossible de vérifier les classes ciblées' };
-				}
-
-				const teacherClassIds = teacherClasses?.map((c) => c.id) || [];
-				const invalidClasses = data.target_class_ids.filter((id) => !teacherClassIds.includes(id));
-
-				if (invalidClasses.length > 0) {
-					return {
-						success: false,
-						error: 'Ciblage réservé aux classes du professeur'
-					};
-				}
-			}
-
-			if (data.target_type === 'users' && data.target_user_ids) {
-				// Mono-teacher: every enrolled student is "ours". Targets just have to be
-				// students enrolled in some class.
-				const { data: teacherStudents, error: teacherStudentsError } = await supabase
-					.from('class_members')
-					.select('student_id');
-
-				// Même contrôle, même piège : la liste vide accusait le professeur de
-				// cibler des élèves qui ne sont pas les siens.
-				if (teacherStudentsError) {
-					logger.error('[createNotification] Élèves illisibles :', teacherStudentsError);
-					return { success: false, error: 'Impossible de vérifier les élèves ciblés' };
-				}
-
-				const teacherStudentIds = teacherStudents?.map((cm) => cm.student_id) || [];
-				const invalidStudents = data.target_user_ids.filter(
-					(id) => !teacherStudentIds.includes(id)
-				);
-
-				if (invalidStudents.length > 0) {
-					return {
-						success: false,
-						error: 'Ciblage réservé aux élèves du professeur'
-					};
-				}
-			}
-		}
-
-		// Calculate expiration date if not provided
-		const expiresAt =
-			data.expires_at || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(); // +30 days
-
-		// SECURITY: Sanitize message HTML to prevent stored XSS attacks
-		// User-submitted HTML could contain <script> tags, event handlers (onclick),
-		// or malicious URLs. Server-side sanitization is the ONLY reliable defense.
-		const sanitizedMessage = await sanitizeMessage(data.message);
-
-		// Create notification
-		const { data: notification, error: insertError } = await supabase
-			.from('notifications')
-			.insert({
-				created_by: createdBy,
-				title: data.title,
-				message: sanitizedMessage, // Use sanitized message (not data.message)
-				type: data.type,
-				priority: data.priority,
-				action_label: data.action_label || null,
-				action_url: data.action_url || null,
-				target_type: data.target_type,
-				target_roles: data.target_roles || null,
-				target_class_ids: data.target_class_ids || null,
-				target_user_ids: data.target_user_ids || null,
-				expires_at: expiresAt,
-				is_system: false,
-				system_event_type: null,
-				deleted_at: null
-			})
-			.select('id')
-			.single();
-
-		if (insertError) {
-			logger.error('Error creating notification:', insertError);
-			return { success: false, error: 'Erreur lors de la création de la notification' };
-		}
-
-		return { success: true, id: notification.id };
-	} catch (error) {
-		logger.error('Error in createNotification:', error);
-		return { success: false, error: 'Erreur inattendue' };
-	}
+/** Une priorité inconnue passe en dernier, avec les normales. */
+function priorityRank(priority: string): number {
+	return priority in PRIORITY_RANK ? PRIORITY_RANK[priority as NotificationPriority] : 2;
 }
+type NotificationInsert = Database['public']['Tables']['notifications']['Insert'];
 
 /**
  * Champs d'une notification système : `is_system` et `created_by` sont imposés par
@@ -333,7 +207,6 @@ export async function getUnreadNotifications(
 			// heure de Node en avance cachait une notification pas encore expirée.
 			.gt('expires_at', 'now')
 			.or(conditions.join(','))
-			.order('priority', { ascending: false })
 			.order('created_at', { ascending: false });
 
 		if (error) {
@@ -368,8 +241,14 @@ export async function getUnreadNotifications(
 
 		const readSet = new Set(reads?.map((r) => r.notification_id) || []);
 
-		// Step 3: Filter to unread only (in-memory)
-		const allUnreadNotifications = allNotifications.filter((n) => !readSet.has(n.id));
+		// Step 3: Filter to unread only (in-memory), puis tri par priorité.
+		// Le tri se fait ici et non en SQL : `order('priority')` rangeait la colonne
+		// texte par ordre alphabétique (urgent > normal > important), si bien qu'une
+		// notification « importante » passait après les « normales » (écart V107).
+		// `sort` est stable : à priorité égale, l'ordre par date de la requête reste.
+		const allUnreadNotifications = allNotifications
+			.filter((n) => !readSet.has(n.id))
+			.sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority));
 
 		// Step 4: Calculate pagination metadata
 		const total = allUnreadNotifications.length;
@@ -509,236 +388,6 @@ export async function markAllAsRead(
 }
 
 /**
- * Soft delete a notification (only by creator or admin)
- */
-export async function deleteNotification(
-	supabase: SupabaseClientType,
-	notificationId: string,
-	userId: string
-): Promise<{ success: boolean; error?: string }> {
-	try {
-		// Check if user is creator or admin
-		const { data: notification, error: notificationError } = await supabase
-			.from('notifications')
-			.select('created_by')
-			.eq('id', notificationId)
-			.single();
-
-		const { data: profile, error: profileError } = await supabase
-			.from('profiles')
-			.select('role')
-			.eq('id', userId)
-			.single();
-
-		// `.single()` sur zéro ligne rend PGRST116 : c'est l'absence, déjà traitée
-		// juste après. Tout autre code est une failure, qu'on ne doit pas faire
-		// passer pour « la notification n'existe pas ».
-		const failure = [notificationError, profileError].find((e) => e && e.code !== 'PGRST116');
-		if (failure) {
-			logger.error('[deleteNotification] Vérification impossible :', failure);
-			return { success: false, error: 'Impossible de vérifier les droits sur cette notification' };
-		}
-
-		if (!notification || !profile) {
-			return { success: false, error: 'Notification ou utilisateur non trouvé' };
-		}
-
-		const isCreator = notification.created_by === userId;
-		const isAdmin = profile.role === 'admin';
-
-		if (!isCreator && !isAdmin) {
-			return { success: false, error: 'Permission refusée' };
-		}
-
-		// Masquage par le client service, l'autorisation venant d'être vérifiée
-		// (auteur ou admin). Avec le client du compte, la base refusait toujours : une
-		// notification masquée ne satisfait plus la policy SELECT (deleted_at is null),
-		// et PostgREST la relit après l'UPDATE.
-		let maskQuery = createServiceRoleClient()
-			.from('notifications')
-			.update({ deleted_at: new Date().toISOString() })
-			.eq('id', notificationId)
-			.is('deleted_at', null);
-		// Défense en profondeur : hors admin, seulement ses propres notifications.
-		if (!isAdmin) maskQuery = maskQuery.eq('created_by', userId);
-		const { data: masked, error } = await maskQuery.select('id');
-
-		if (error) {
-			logger.error('Error deleting notification:', error);
-			return { success: false, error: 'Erreur lors de la suppression' };
-		}
-
-		if (!masked || masked.length !== 1) {
-			return { success: false, error: 'Notification non trouvée' };
-		}
-
-		return { success: true };
-	} catch (error) {
-		logger.error('Error in deleteNotification:', error);
-		return { success: false, error: 'Erreur inattendue' };
-	}
-}
-
-/**
- * Get notifications created by a user (for management page)
- */
-export async function getCreatedNotifications(
-	supabase: SupabaseClientType,
-	userId: string
-): Promise<NotificationStats[]> {
-	try {
-		const { data: notifications, error } = await supabase
-			.from('notifications')
-			.select('*')
-			.eq('created_by', userId)
-			.is('deleted_at', null)
-			.order('created_at', { ascending: false });
-
-		if (error || !notifications) {
-			logger.error('Error fetching created notifications:', error);
-			return [];
-		}
-
-		// N+1 Query Optimization: Batch fetch all read counts in one query
-		// Instead of N queries (1 per notification), we fetch all read counts at once
-		const notificationIds = notifications.map((n) => n.id);
-
-		// Batch fetch all read counts for all notifications (1 query instead of N)
-		const { data: allReads, error: allReadsError } = await supabase
-			.from('notification_reads')
-			.select('notification_id')
-			.in('notification_id', notificationIds);
-
-		// Ce décompte est une statistique de lecture affichée au professeur : une
-		// failure le montrerait à zéro. On garde l'écran, on laisse la trace.
-		if (allReadsError) {
-			logger.error('[getNotificationsWithStats] Décompte de lectures illisible :', allReadsError);
-		}
-
-		// Build count map for O(1) lookup: notification_id -> count
-		const readCountsMap = (allReads || []).reduce(
-			(acc, r) => {
-				acc[r.notification_id] = (acc[r.notification_id] || 0) + 1;
-				return acc;
-			},
-			{} as Record<string, number>
-		);
-
-		// Batch fetch all unique class IDs to avoid repeated queries
-		const uniqueClassIds = new Set<string>();
-		for (const n of notifications) {
-			if (n.target_type === 'classes' && n.target_class_ids) {
-				for (const classId of n.target_class_ids) {
-					uniqueClassIds.add(classId);
-				}
-			}
-		}
-
-		// Fetch all class names in one query (if needed)
-		const classNamesMap = new Map<string, string>();
-		if (uniqueClassIds.size > 0) {
-			const { data: classes, error: classesError } = await supabase
-				.from('classes')
-				.select('id, name')
-				.in('id', Array.from(uniqueClassIds));
-
-			// Étiquette d'affichage : son absence ne justifie pas de fermer l'écran.
-			if (classesError) {
-				logger.error('[getNotificationsWithStats] Noms de classes illisibles :', classesError);
-			}
-
-			for (const cls of classes || []) {
-				classNamesMap.set(cls.id, cls.name);
-			}
-		}
-
-		// Fetch class member counts in one query (if needed)
-		const classMemberCountsMap = new Map<string, number>();
-		if (uniqueClassIds.size > 0) {
-			const { data: classMembers, error: classMembersError } = await supabase
-				.from('class_members')
-				.select('class_id')
-				.in('class_id', Array.from(uniqueClassIds))
-				.eq('status', 'active');
-
-			// Effectif affiché à côté de chaque envoi : une failure le montrerait à 0,
-			// laissant croire à une classe vide.
-			if (classMembersError) {
-				logger.error('[getNotificationsWithStats] Effectifs illisibles :', classMembersError);
-			}
-
-			for (const member of classMembers || []) {
-				classMemberCountsMap.set(
-					member.class_id,
-					(classMemberCountsMap.get(member.class_id) || 0) + 1
-				);
-			}
-		}
-
-		// Get total user counts for role-based calculations (cache these globally)
-		const { count: totalUsersCount } = await supabase
-			.from('profiles')
-			.select('*', { count: 'exact', head: true });
-
-		// Calculate stats using in-memory lookups (no per-notification queries)
-		const stats: NotificationStats[] = notifications.map((n) => {
-			let totalRecipients = 0;
-			let targetSummary = '';
-
-			// Calculate total recipients based on target type
-			if (n.target_type === 'all') {
-				totalRecipients = totalUsersCount || 0;
-				targetSummary = 'Tous les utilisateurs';
-			} else if (n.target_type === 'role' && n.target_roles) {
-				// Note: For role-based targeting, we'd need a separate cached count per role
-				// For simplicity, using totalUsersCount as an approximation
-				// In production, consider caching role counts separately
-				totalRecipients = totalUsersCount || 0;
-				targetSummary = n.target_roles.join(', ');
-			} else if (n.target_type === 'classes' && n.target_class_ids) {
-				// Use pre-fetched class names and member counts
-				const classNames = n.target_class_ids
-					.map((id) => classNamesMap.get(id))
-					.filter(Boolean) as string[];
-				const memberCount = n.target_class_ids.reduce(
-					(sum, id) => sum + (classMemberCountsMap.get(id) || 0),
-					0
-				);
-
-				totalRecipients = memberCount;
-				targetSummary = classNames.join(', ') || 'Classes';
-			} else if (n.target_type === 'users' && n.target_user_ids) {
-				totalRecipients = n.target_user_ids.length;
-				targetSummary = `${totalRecipients} élève${totalRecipients > 1 ? 's' : ''}`;
-			}
-
-			// Use pre-fetched read count from map
-			const readCount = readCountsMap[n.id] || 0;
-			const readPercentage =
-				totalRecipients > 0 ? Math.round((readCount / totalRecipients) * 100) : 0;
-
-			return {
-				id: n.id,
-				title: n.title,
-				created_at: n.created_at,
-				type: n.type as NotificationType,
-				priority: n.priority as NotificationPriority,
-				target_type: n.target_type as NotificationTargetType,
-				target_summary: targetSummary,
-				total_recipients: totalRecipients,
-				read_count: readCount,
-				read_percentage: readPercentage
-			};
-		});
-
-		return stats;
-	} catch (error) {
-		logger.error('Error in getCreatedNotifications:', error);
-		return [];
-	}
-}
-
-/**
  * Notify admins when a new user is pending approval
  *
  * Creates a system notification targeting admins only with type 'pending_user'
@@ -811,29 +460,4 @@ export async function notifyAdminsOfNewBugReport(data: {
 		action_label: 'Voir le rapport',
 		action_url: `/dashboard/admin/bug-reports?id=${data.reportId}`
 	});
-}
-
-/**
- * Hard delete expired notifications (cleanup job)
- */
-export async function cleanupExpiredNotifications(
-	supabase: SupabaseClientType
-): Promise<{ success: boolean; deletedCount?: number; error?: string }> {
-	try {
-		const { data, error } = await supabase
-			.from('notifications')
-			.delete()
-			.lt('expires_at', new Date().toISOString())
-			.select('id');
-
-		if (error) {
-			logger.error('Error cleaning up expired notifications:', error);
-			return { success: false, error: 'Erreur lors du nettoyage' };
-		}
-
-		return { success: true, deletedCount: data?.length || 0 };
-	} catch (error) {
-		logger.error('Error in cleanupExpiredNotifications:', error);
-		return { success: false, error: 'Erreur inattendue' };
-	}
 }

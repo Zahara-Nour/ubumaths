@@ -24,7 +24,7 @@
  * 1. User submits form (POST to /login?/login)
  * 2. Server action receives email/password
  * 3. Server calls signInWithPassword() → sets cookies
- * 4. Server redirects to dashboard
+ * 4. Server redirects to the requested page (`redirectTo`, hidden field) or the dashboard
  * 5. Browser's onAuthStateChange fires (SIGNED_IN event)
  * 6. Browser calls invalidate('supabase:auth')
  * 7. Layout re-runs → server verifies session → UI updates
@@ -38,6 +38,7 @@
  * 6. User is redirected to dashboard (or original page if specified)
  */
 import { redirect, fail } from '@sveltejs/kit';
+import { z } from 'zod';
 import { dev } from '$app/env';
 import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import type { Actions, PageServerLoad } from './$types';
@@ -45,21 +46,39 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import {
 	checkLoginRateLimitByIP,
 	checkLoginRateLimitByEmail,
-	checkOAuthRateLimitByIP
+	checkOAuthRateLimitByIP,
+	clearLoginRateLimitByEmail
 } from '#lib/server/rateLimiter.ts';
 import { skipsLoginRateLimit } from '#lib/server/local-login-rate-limit.ts';
 import { validateFormData, loginFormSchema } from '#lib/server/validation/index.ts';
 import { GOOGLE_LOGIN_ENABLED } from '#lib/config/google-login.ts';
+import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
 
 const logger = createServerLogger('login/+page.server.ts');
 
+const DEFAULT_DESTINATION = '/dashboard';
+const redirectToSchema = z.string().min(1).max(2048);
+
 /**
- * Redirect already authenticated users to dashboard
+ * Page où renvoyer l'utilisateur connecté : `redirectTo` si c'est un chemin du site,
+ * sinon le tableau de bord (absent, trop long, adresse absolue, autre site → jamais d'erreur).
  */
-export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
+function destinationAfterLogin(rawRedirectTo: unknown, origin: string): string {
+	const parsed = redirectToSchema.safeParse(rawRedirectTo);
+	if (!parsed.success) return DEFAULT_DESTINATION;
+	const validated = validateRedirectUrl(parsed.data, origin, DEFAULT_DESTINATION);
+	// Chemins seulement : les liens du site n'envoient que des chemins, et le chemin tiré
+	// d'une adresse absolue « du même site » peut redevenir `//autre-site`.
+	return validated.startsWith('/') ? validated : DEFAULT_DESTINATION;
+}
+
+/**
+ * Utilisateur déjà connecté : page demandée (`redirectTo`) ou tableau de bord.
+ */
+export const load: PageServerLoad = async ({ url, locals: { safeGetSession } }) => {
 	const { user } = await safeGetSession();
 	if (user) {
-		throw redirect(303, '/dashboard');
+		throw redirect(303, destinationAfterLogin(url.searchParams.get('redirectTo'), url.origin));
 	}
 };
 
@@ -130,7 +149,7 @@ export const actions = {
 	 *
 	 * SECURITY: Rate limited by both IP and email to prevent brute force attacks
 	 */
-	login: async ({ request, locals: { supabase }, getClientAddress }) => {
+	login: async ({ request, url, locals: { supabase }, getClientAddress }) => {
 		// Extract and validate form data
 		const formData = await request.formData();
 		// Saisie brute (adresse ou identifiant) renvoyée au formulaire : jamais l'adresse
@@ -139,7 +158,12 @@ export const actions = {
 
 		const validation = validateFormData(loginFormSchema, formData);
 		if (!validation.success) {
-			return fail(400, { errors: validation.errors, email: typedIdentifier });
+			// La page n'affiche que `error` : sans lui, un refus passerait sans un mot.
+			return fail(400, {
+				errors: validation.errors,
+				error: Object.values(validation.errors).flat()[0] ?? 'Données invalides',
+				email: typedIdentifier
+			});
 		}
 
 		const { email, password } = validation.data;
@@ -172,16 +196,22 @@ export const actions = {
 			// SECURITY (finding M24): never surface the raw GoTrue message. It returns
 			// "Email not confirmed" only when the account EXISTS but is unverified,
 			// disclosing registered emails (enumeration). Return a fixed generic string.
+			// Le rappel du lien vaut pour TOUT échec (même texte, aucune énumération) : en classe,
+			// des élèves venaient se connecter avant d'avoir cliqué le lien de confirmation.
 			return fail(400, {
-				error: 'Identifiants invalides.',
+				error:
+					"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail.",
 				email: typedIdentifier // Preserve what was typed for convenience
 			});
 		}
 
 		logger.info('Email/password login successful for:', email);
 
-		// Success! Cookies are now set.
-		// Redirect to dashboard - the layout will detect the auth change
-		throw redirect(303, '/dashboard');
+		// Seuls les échecs consécutifs comptent pour la limite par adresse.
+		await clearLoginRateLimitByEmail(email);
+
+		// Cookies posés. Retour à la page demandée : le formulaire porte `redirectTo` dans un
+		// champ caché (l'action `?/login` efface la query de la page).
+		throw redirect(303, destinationAfterLogin(formData.get('redirectTo'), url.origin));
 	}
 } satisfies Actions;

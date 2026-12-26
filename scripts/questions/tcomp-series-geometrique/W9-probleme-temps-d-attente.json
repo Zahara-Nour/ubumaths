@@ -1,0 +1,405 @@
+{
+	"id": "3f48b2c0-6c86-4905-9a34-20c7df03970c",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Problème : temps d'attente du premier évènement (loi géométrique)",
+	"description": "Temps d'attente : crue centennale (moyenne de 100 ans, aucune crue en 30 ans, 100 ans n'est pas une durée certaine), premier appel au standard, durée de vie d'une ampoule",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une crue est dite **centennale** quand, chaque année, elle a la probabilité $0{,}01$ de se produire, indépendamment des autres années. $X$ est le rang de l'année de la prochaine crue (l'année qui vient a le rang $1$).\n\nNombre moyen d'années d'attente : $E(X)=?$\n\nProbabilité qu'il n'y ait aucune crue pendant les $30$ prochaines années, arrondie à $10^{-3}$ : $?$\n\nUne crue centennale vient d'avoir lieu. « La prochaine n'aura pas lieu avant $100$ ans. » Vrai ou faux ?\n\n```choix\n- Faux : $100$ ans est une durée **moyenne** ; la crue peut revenir dès l'année suivante\n- Vrai : en moyenne, une crue a lieu tous les $100$ ans\n- Vrai : la probabilité d'une crue est de $0{,}01$ par an, il faut donc $100$ ans\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "100",
+					"expectedErrors": [
+						{
+							"answer": "0.01",
+							"message": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$.",
+							"label": "p"
+						},
+						{
+							"answer": "99",
+							"message": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi.",
+							"label": "(1 − p)/p"
+						},
+						{
+							"answer": "\\frac{100}{99}",
+							"message": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$.",
+							"label": "1/(1 − p)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.74",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $(1-p)^n$.",
+							"label": "p^n"
+						},
+						{
+							"answer": "0.747",
+							"message": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $(1-p)^n$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "0.26",
+							"message": "C'est la probabilité contraire, $P(X\\leqslant n)$.",
+							"label": "Complément"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi géométrique de paramètre $0{,}01$ : $E(X)=\\dfrac{1}{0{,}01}=\\textcolor{{{color:primary.0}}}{100}$.",
+					"Aucune crue en $30$ ans : $P(X>30)=0{,}99^{30}\\approx\\textcolor{{{color:primary.0}}}{0{,}74}$.",
+					"$100$ ans est une moyenne, pas une durée certaine : $P(X=1)=0{,}01$, la crue peut revenir dès l'année suivante (la loi est sans mémoire)."
+				]
+			},
+			"hint": "Écris d'abord la loi de X et son paramètre, puis traduis chaque question en évènement."
+		},
+		{
+			"statement": "Un standard téléphonique reçoit, chaque minute, un appel avec la probabilité $0{,}15$, indépendamment des autres minutes. $X$ est le rang de la minute du premier appel. Arrondis à $10^{-3}$.\n\nProbabilité que le premier appel arrive à la $3^e$ minute : $P(X=3)\\approx?$\n\nProbabilité qu'aucun appel n'arrive pendant les $5$ premières minutes : $P(X>5)\\approx?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.108",
+					"expectedErrors": [
+						{
+							"answer": "0.092",
+							"message": "Vérifie l'exposant : pour $\\{X=k\\}$, ce sont $k-1$ échecs, puis un succès : $(1-p)^{k-1}\\,p$.",
+							"label": "Exposant k"
+						},
+						{
+							"answer": "0.019",
+							"message": "Tu as échangé $p$ et $1-p$ : les échecs ont la probabilité $1-p$.",
+							"label": "p et 1 − p"
+						},
+						{
+							"answer": "0.723",
+							"message": "Il manque le succès final : $\\{X=k\\}$, c'est $k-1$ échecs **puis un succès**.",
+							"label": "Succès oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.444",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $(1-p)^n$.",
+							"label": "p^n"
+						},
+						{
+							"answer": "0.522",
+							"message": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $(1-p)^n$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "0.556",
+							"message": "C'est la probabilité contraire, $P(X\\leqslant n)$.",
+							"label": "Complément"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi géométrique de paramètre $0{,}15$.",
+					"$P(X=3)=0{,}85^2\\times0{,}15\\approx\\textcolor{{{color:primary.0}}}{0{,}108}$ : deux minutes sans appel, puis un appel.",
+					"$P(X>5)=0{,}85^5\\approx\\textcolor{{{color:primary.0}}}{0{,}444}$ : cinq minutes sans appel."
+				]
+			},
+			"hint": "Écris d'abord la loi de X et son paramètre, puis traduis chaque question en évènement."
+		},
+		{
+			"statement": "Chaque jour, une ampoule grille avec la probabilité $0{,}005$, indépendamment des jours précédents. $X$ est le jour où elle grille.\n\nDurée de vie moyenne, en jours : $E(X)=?$\n\nProbabilité qu'elle fonctionne encore après $100$ jours, arrondie à $10^{-3}$ : $P(X>100)\\approx?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "200",
+					"expectedErrors": [
+						{
+							"answer": "0.005",
+							"message": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$.",
+							"label": "p"
+						},
+						{
+							"answer": "199",
+							"message": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi.",
+							"label": "(1 − p)/p"
+						},
+						{
+							"answer": "\\frac{200}{199}",
+							"message": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$.",
+							"label": "1/(1 − p)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.606",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $(1-p)^n$.",
+							"label": "p^n"
+						},
+						{
+							"answer": "0.609",
+							"message": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $(1-p)^n$.",
+							"label": "Exposant n − 1"
+						},
+						{
+							"answer": "0.394",
+							"message": "C'est la probabilité contraire, $P(X\\leqslant n)$.",
+							"label": "Complément"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi géométrique de paramètre $0{,}005$ : $E(X)=\\dfrac{1}{0{,}005}=\\textcolor{{{color:primary.0}}}{200}$ jours.",
+					"$P(X>100)=0{,}995^{100}\\approx\\textcolor{{{color:primary.0}}}{0{,}606}$ : $100$ jours sans panne."
+				]
+			},
+			"hint": "Écris d'abord la loi de X et son paramètre, puis traduis chaque question en évènement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100", "0{,}74", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}01", "0{,}74", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "(1 − p)/p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["99", "0{,}74", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi."
+			}
+		},
+		{
+			"description": "1/(1 − p)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{100}{99}", "0{,}74", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "p^n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100", "0{,}747", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Complément",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100", "0{,}26", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité contraire, $P(X\\leqslant n)$."
+			}
+		},
+		{
+			"description": "Durée certaine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["100", "0{,}74", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}108", "0{,}444"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}092", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : pour $\\{X=k\\}$, ce sont $k - 1$ échecs, puis un succès : $(1-p)^{k-1}\\,p$."
+			}
+		},
+		{
+			"description": "p et 1 − p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}019", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé $p$ et $1 - p$ : les échecs ont la probabilité $1 - p$."
+			}
+		},
+		{
+			"description": "Succès oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}723", "0{,}444"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le succès final : $\\{X=k\\}$, c'est $k - 1$ échecs **puis un succès**."
+			}
+		},
+		{
+			"description": "p^n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}108", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}108", "0{,}522"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Complément",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}108", "0{,}556"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité contraire, $P(X\\leqslant n)$."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["200", "0{,}606"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}005", "0{,}606"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "(1 − p)/p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["199", "0{,}606"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi."
+			}
+		},
+		{
+			"description": "1/(1 − p)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{200}{199}", "0{,}606"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "p^n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["200", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p^n$ est la probabilité de $n$ succès de suite. Ici, on veut $n$ **échecs** de suite : $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["200", "0{,}609"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'exposant : pour $\\{X>n\\}$, ce sont $n$ échecs de suite, $\\left( 1 - p \\right)^n$."
+			}
+		},
+		{
+			"description": "Complément",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["200", "0{,}394"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité contraire, $P(X\\leqslant n)$."
+			}
+		}
+	]
+}

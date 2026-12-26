@@ -1,0 +1,61 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "vecteurs": {
+      "id": "5ac82044-a866-4723-8f80-465779049f9a",
+      "nom": "vecteurs de l'espace"
+    },
+    "espace": {
+      "id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+      "nom": "Espace"
+    },
+    "colineaires": {
+      "id": "88f73ff0-dbc1-44ff-b20b-f8ba1ade6d80",
+      "nom": "colinéarité et alignement"
+    },
+    "coplanaires": {
+      "id": "4c2e809b-040c-48ab-8386-b12e13951050",
+      "nom": "coplanarité et décomposition"
+    },
+    "coordonnees": {
+      "id": "091bc001-bf79-42b3-8ac0-33046883d0e5",
+      "nom": "coordonnées"
+    },
+    "positions": {
+      "id": "2fa8e507-20f2-4cb1-b95e-ec43eaab12a3",
+      "nom": "positions relatives et intersections"
+    },
+    "sections": {
+      "id": "79a5ec75-b67e-4787-87e1-d76e9facf094",
+      "nom": "sections planes"
+    },
+    "milieux": {
+      "id": "08368588-4a6f-4483-aefa-8afab0fcd80c",
+      "nom": "droite des milieux"
+    },
+    "parallelogrammes": {
+      "id": "8e601d16-b887-4181-8ba4-0d2a171f17af",
+      "nom": "parallélogrammes"
+    },
+    "combinaison": {
+      "id": "d101bb12-4dfd-4e7a-9b95-72795c37a430",
+      "nom": "combinaison linéaire"
+    },
+    "systemes": {
+      "id": "e388ea1e-1be2-4bb0-aa87-f8e4936c98e4",
+      "nom": "résolution"
+    },
+    "combinaisons": {
+      "id": "45184632-f878-4a46-94a4-cbbf3906a930",
+      "nom": "combinaisons"
+    },
+    "uplets": {
+      "id": "21c04da9-4d4b-4d5d-b523-1c3e205a6496",
+      "nom": "k-uplets"
+    }
+  },
+  "notions": [
+    "vecteurs"
+  ],
+  "deja_en_base": []
+}

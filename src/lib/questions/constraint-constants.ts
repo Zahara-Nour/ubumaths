@@ -1,6 +1,6 @@
 import type { ConfigurableConstraintId, ConstraintId } from './types';
 import { DEFAULT_CONSTRAINT_MODE, DEFAULT_FORM_CONSTRAINT_MODE } from './types';
-import { SUPERFLU_RULE_IDS, bySuperfluRule } from '#lib/mathAST/superflu/rules.ts';
+import { SUPERFLU_RULES, SUPERFLU_RULE_IDS, bySuperfluRule } from '#lib/mathAST/superflu/rules.ts';
 
 /** Contraintes réglables par modèle (`rounding`, toujours exigée, n'en est pas) */
 export const CONSTRAINT_IDS: ConfigurableConstraintId[] = [
@@ -35,7 +35,13 @@ export const CONSTRAINT_MODE_OPTIONS = [
  */
 export function constraintModeOptions(id: ConstraintId): { value: string; label: string }[] {
 	const defaultMode = id === 'form' ? DEFAULT_FORM_CONSTRAINT_MODE : DEFAULT_CONSTRAINT_MODE;
+	// Règle détachée (`numberFirst`) : sans réglage propre, elle suit sa règle d'origine
+	const origin = SUPERFLU_RULES.find((rule) => rule.id === id && 'inheritsFrom' in rule);
+	const defaultLabel =
+		origin && 'inheritsFrom' in origin
+			? `Défaut (comme ${CONSTRAINT_LABELS[origin.inheritsFrom]})`
+			: `Défaut (${defaultMode})`;
 	return CONSTRAINT_MODE_OPTIONS.map((option) =>
-		option.value === '' ? { value: '', label: `Défaut (${defaultMode})` } : { ...option }
+		option.value === '' ? { value: '', label: defaultLabel } : { ...option }
 	);
 }

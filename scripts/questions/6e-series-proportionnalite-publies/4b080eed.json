@@ -1,0 +1,169 @@
+{
+	"id": "4b080eed-cd49-4e7a-a017-532153d25e66",
+	"title": "Calculer une quatrième proportionnelle",
+	"description": "En utilisant le coefficient de proportionnalité",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!m(a),d(a)"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!a,b"
+			},
+			{
+				"name": "k",
+				"expression": "1..3"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*c}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{|l|c|c|} \\text{{{if:k=1|Masse (kg)|{{if:k=2|Durée (h)|Nombre de cahiers}}}}} & {{a}} & {{b}} \\\\ \\text{{{if:k=2|Distance (km)|Prix (€)}}} & ? & {{eval:b*c}} \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{b}} \\textcolor{{{color:primary.0}}}{\\times {{c}}} = {{eval:b*c}}$ et ${{a}} \\textcolor{{{color:primary.0}}}{\\times {{c}}} = {{solution:0}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*c}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{|l|c|c|} \\text{{{if:k=1|Masse (kg)|{{if:k=2|Durée (h)|Nombre de cahiers}}}}} & {{a}} & {{b}} \\\\ \\text{{{if:k=2|Distance (km)|Prix (€)}}} & {{eval:a*c}} & ? \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{a}}\\textcolor{{{color:primary.0}}}{\\times {{c}}} = {{eval:a*c}}$ et ${{b}} \\textcolor{{{color:primary.0}}}{\\times {{c}}} = {{solution:0}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{|l|c|c|} \\text{{{if:k=1|Masse (kg)|{{if:k=2|Durée (h)|Nombre de cahiers}}}}} & {{a}} & ? \\\\ \\text{{{if:k=2|Distance (km)|Prix (€)}}} & {{eval:a*c}} & {{eval:b*c}} \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{eval:a*c}} \\textcolor{{{color:primary.0}}}{\\div {{c}}} = {{a}}$ et ${{eval:b*c}} \\textcolor{{{color:primary.0}}}{\\div {{c}}} = {{solution:0}}$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Ce tableau est un tableau de proportionnalité. Détermine le nombre manquant.\n\n$\\begin{array}{|l|c|c|} \\text{{{if:k=1|Masse (kg)|{{if:k=2|Durée (h)|Nombre de cahiers}}}}} & ? & {{b}} \\\\ \\text{{{if:k=2|Distance (km)|Prix (€)}}} & {{eval:a*c}} & {{eval:b*c}} \\end{array}$",
+			"correction": {
+				"steps": [
+					"{{solution}}, car ${{eval:b*c}} \\textcolor{{{color:primary.0}}}{\\div {{c}}} = {{b}}$ et ${{eval:a*c}} \\textcolor{{{color:primary.0}}}{\\div {{c}}} = {{solution:0}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v0 raisonnement additif",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "3",
+				"k": "1"
+			},
+			"description": "v3 erreur",
+			"variationIndex": 3
+		}
+	]
+}

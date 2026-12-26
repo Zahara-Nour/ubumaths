@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de Terminale spécialité : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : aucun autre logarithme que ln. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de terminale spécialité
 
 Objectif : pour chaque point actif du programme de spécialité de terminale (`grade` = `T_SPE`, 325 points lus dans `points-lycee.csv`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes servent à juger qu'un modèle de question reste entièrement dans le point. Le programme hérite de la 1re spécialité : ce qui y est déjà borné ne se recopie pas, sauf quand la terminale le change.
@@ -59,6 +68,15 @@ points P par `questions-tspe-demonstrations` (2026-11-11 au 2026-11-14, journal
     variation « étapes à ranger » (bloc ` ```ranger `, `signe: aucun`) ; 321 et 548 en deux modèles distincts.
   - **18 algorithmes** (lots 5-8) : programme Python à lire, compléter ou corriger (forme D9 de la 1re), jamais
     de programme aléatoire à faire tourner (table de valeurs donnée pour 514 et 534) ; 393 en un modèle (√2, φ, e).
+- **22 programmes Python à écrire** (323-325 ; 392, 393, 433, 434, 592 ; 450, 474, 498, 499, 500, 610, 611 ; 513-515,
+  534, 535, 536, 624) : un modèle de questions par point `algorithme`, avec la case « programme Python », en plus du
+  modèle « lire » ; chantier `questions-tspe-programmes` (2026-12-01, journal
+  `docs/archive/wip/questions-tspe-programmes-progress.md`, scripts `docs/archive/wip/questions-tspe-programmes/`).
+  Rangé sur le nœud du modèle « lire » du point, niveau un au-dessus ; 3 variations, début de fonction fourni,
+  `exiger: boucle`, `tolérance: 1e-9`. Hasard (324, 499, 513, 515, 535) : lignes du tirage données, même graine pour
+  l'élève et la solution. 536 découpé (une étape par variation) ; 324 limité au tirage d'une permutation et aux
+  permutations de 3 éléments ; 392 neuf de Tle (le seuil de 1re n'est pas tagué). Ces modèles n'entrent ni en
+  évaluation notée ni en combat.
   - **31 approfondissements** (lots 9-15) : preuves traitées comme les démonstrations, le reste en exercices
     d'application à valeurs tirées. Sous-notions posées par migration : « récurrence linéaire d'ordre 2 » (Suites
     récurrentes, 395) et « loi de Poisson » (Autres lois, 517).

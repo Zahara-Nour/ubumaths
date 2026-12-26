@@ -1,0 +1,552 @@
+{
+	"id": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+	"title": "Faux positifs : P_M(T) ou P_T(M)",
+	"description": "Test de dépistage en tableau croisé : sensibilité, probabilité d'être malade sachant le test positif, faux positifs",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 150,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(vp)/(m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(vp)/10000}}",
+							"message": "Tu as divisé par l'effectif total : sachant que la personne est malade, on ne garde que la ligne des malades.",
+							"label": "Division par l'effectif total"
+						},
+						{
+							"answer": "{{eval:(vp)/(tp)}}",
+							"message": "Tu as divisé par le nombre de tests positifs : ici, la condition est d'être malade.",
+							"label": "P_T(M) au lieu de P_M(T)"
+						},
+						{
+							"answer": "{{eval:(fn)/(m)}}",
+							"message": "Tu as pris la case des tests négatifs : la sensibilité compte les malades dont le test est positif.",
+							"label": "Tests négatifs au lieu de positifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(vp)/(tp)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(vp)/(m)}}",
+							"message": "Tu as divisé par le nombre de malades : ici, la condition est d'avoir un test positif.",
+							"label": "P_M(T) au lieu de P_T(M)"
+						},
+						{
+							"answer": "{{eval:(vp)/10000}}",
+							"message": "Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs.",
+							"label": "Division par l'effectif total"
+						},
+						{
+							"answer": "{{eval:(fp)/(tp)}}",
+							"message": "Tu as compté les personnes non malades parmi les tests positifs : on demande la probabilité d'être malade.",
+							"label": "P_T(M̄) au lieu de P_T(M)"
+						}
+					]
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est essayé sur $10\\,000$ personnes. On choisit une personne au hasard ; on note $M$ « elle est malade » et $T$ « son test est positif ».\n\n```tableau-croise\nlignes: Malade ; Non malade\ncolonnes: Test positif ; Test négatif\nMalade = {{vp}} ; {{fn}}\nNon malade = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nDonne les résultats en fraction ou en écriture décimale.\n\nLa **sensibilité** du test est la probabilité qu'un malade ait un test positif.\n\n$P_M(T)=?$\n\nUne personne a un test positif. Quelle est la probabilité qu'elle soit malade ?\n\n$P_T(M)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|98"
+				},
+				{
+					"name": "sp",
+					"expression": "90|95|98|99"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:(m)*(s)/100"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:(m)-(vp)"
+				},
+				{
+					"name": "nm",
+					"expression": "eval:10000-(m)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(nm)*(sp)/100"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(nm)-(vn)"
+				},
+				{
+					"name": "tp",
+					"expression": "eval:(vp)+(fp)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_M(T)$ : **parmi les malades** (ligne « Malade », ${{m}}$ personnes), ceux qui ont un test positif : $\\dfrac{ {{vp}} }{ {{m}} }=\\textcolor{{{color:primary.0}}}{{{eval:(vp)/(m)}}}$.",
+					"$P_T(M)$ : **parmi les tests positifs** (colonne « Test positif », ${{tp}}$ personnes), les malades : $\\dfrac{ {{vp}} }{ {{tp}} }=\\textcolor{{{color:primary.0}}}{{{eval:(vp)/(tp)}}}$.",
+					"Les deux probabilités sont très différentes : beaucoup de tests positifs sont des **faux positifs** (${{fp}}$ non-malades testés positifs), car les non-malades sont très nombreux."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{fp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:fn}}",
+							"message": "Tu as donné les faux négatifs : un faux positif est une personne non malade dont le test est positif.",
+							"label": "Faux négatifs au lieu des faux positifs"
+						},
+						{
+							"answer": "{{eval:tp}}",
+							"message": "Tu as compté tous les tests positifs : les malades dont le test est positif ne sont pas des faux positifs.",
+							"label": "Tous les tests positifs"
+						},
+						{
+							"answer": "{{eval:vn}}",
+							"message": "Tu as pris les personnes non malades dont le test est négatif : un faux positif a un test positif.",
+							"label": "Vrais négatifs au lieu des faux positifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(fp)/(tp)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(fp)/(nm)}}",
+							"message": "Tu as divisé par le nombre de personnes non malades : ici, la condition est d'avoir un test positif.",
+							"label": "P_M̄(T) au lieu de P_T(M̄)"
+						},
+						{
+							"answer": "{{eval:(fp)/10000}}",
+							"message": "Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs.",
+							"label": "Division par l'effectif total"
+						},
+						{
+							"answer": "{{eval:(vp)/(tp)}}",
+							"message": "Tu as calculé la probabilité d'être malade sachant le test positif : on demande celle de ne pas l'être.",
+							"label": "P_T(M) au lieu de P_T(M̄)"
+						}
+					]
+				}
+			],
+			"statement": "Un test de dépistage d'une maladie est essayé sur $10\\,000$ personnes. On choisit une personne au hasard ; on note $M$ « elle est malade » et $T$ « son test est positif ».\n\n```tableau-croise\nlignes: Malade ; Non malade\ncolonnes: Test positif ; Test négatif\nMalade = {{vp}} ; {{fn}}\nNon malade = {{fp}} ; {{vn}}\ncoin: État \\ Test\n```\n\nDonne les résultats en fraction ou en écriture décimale.\n\nCombien de **faux positifs** (personnes non malades dont le test est positif) compte cet essai ?\n\n$?$\n\nUne personne a un test positif. Quelle est la probabilité qu'elle ne soit **pas** malade ?\n\n$P_T(\\overline{M})=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "s",
+					"expression": "90|95|98"
+				},
+				{
+					"name": "sp",
+					"expression": "90|95|98|99"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:(m)*(s)/100"
+				},
+				{
+					"name": "fn",
+					"expression": "eval:(m)-(vp)"
+				},
+				{
+					"name": "nm",
+					"expression": "eval:10000-(m)"
+				},
+				{
+					"name": "vn",
+					"expression": "eval:(nm)*(sp)/100"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(nm)-(vn)"
+				},
+				{
+					"name": "tp",
+					"expression": "eval:(vp)+(fp)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Faux positifs : ligne « Non malade », colonne « Test positif » : $\\textcolor{{{color:primary.0}}}{{{fp}}}$.",
+					"$P_T(\\overline{M})$ : **parmi les ${{tp}}$ tests positifs**, les non-malades : $\\dfrac{ {{fp}} }{ {{tp}} }=\\textcolor{{{color:primary.0}}}{{{eval:(fp)/(tp)}}}$.",
+					"À ne pas confondre avec $P_{\\overline{M}}(T)=\\dfrac{ {{fp}} }{ {{nm}} }$, la proportion de tests positifs parmi les non-malades."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{19}{20}", "\\frac{19}{68}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "P_M(T) = 19/20, P_T(M) = 19/68",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.95", "\\frac{19}{68}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "0,95 et 19/68",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.95", "0.95"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "Erreur : P_T(M) = P_M(T)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.95", "0.019"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "Erreur : P_T(M) = 190/10000",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["490", "\\frac{49}{68}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "490 faux positifs, P_T(M̄) = 49/68",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["490", "0.05"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"sp": "95",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"description": "Erreur : P_M̄(T) = 490/9800 = 0,05",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par l'effectif total : sachant que la personne est malade, on ne garde que la ligne des malades.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{19}{1000}", "\\frac{19}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : sachant que la personne est malade, on ne garde que la ligne des malades."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par le nombre de tests positifs : ici, la condition est d'être malade.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{19}{68}", "\\frac{19}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de tests positifs : ici, la condition est d'être malade."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la case des tests négatifs : la sensibilité compte les malades dont le test est positif.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{1}{20}", "\\frac{19}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la case des tests négatifs : la sensibilité compte les malades dont le test est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par le nombre de malades : ici, la condition est d'avoir un test positif.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{19}{20}", "\\frac{19}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de malades : ici, la condition est d'avoir un test positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{19}{20}", "\\frac{19}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté les personnes non malades parmi les tests positifs : on demande la probabilité d'être malade.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["\\frac{19}{20}", "\\frac{49}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les personnes non malades parmi les tests positifs : on demande la probabilité d'être malade."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné les faux négatifs : un faux positif est une personne non malade dont le test est positif.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["10", "\\frac{49}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les faux négatifs : un faux positif est une personne non malade dont le test est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as compté tous les tests positifs : les malades dont le test est positif ne sont pas des faux positifs.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["680", "\\frac{49}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les tests positifs : les malades dont le test est positif ne sont pas des faux positifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris les personnes non malades dont le test est négatif : un faux positif a un test positif.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["9310", "\\frac{49}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les personnes non malades dont le test est négatif : un faux positif a un test positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par le nombre de personnes non malades : ici, la condition est d'avoir un test positif.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["490", "\\frac{1}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de personnes non malades : ici, la condition est d'avoir un test positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["490", "\\frac{49}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : sachant que le test est positif, on ne garde que la colonne des tests positifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité d'être malade sachant le test positif : on demande celle de ne pas l'être.",
+			"variationIndex": 1,
+			"variables": {
+				"m": "200",
+				"s": "95",
+				"sp": "95",
+				"fn": "10",
+				"fp": "490",
+				"nm": "9800",
+				"tp": "680",
+				"vn": "9310",
+				"vp": "190"
+			},
+			"answers": ["490", "\\frac{19}{68}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'être malade sachant le test positif : on demande celle de ne pas l'être."
+			}
+		}
+	]
+}

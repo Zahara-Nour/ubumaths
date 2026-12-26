@@ -1,0 +1,165 @@
+{
+	"id": "8dcdb387-00cc-4f63-bc6b-61d5dc9a172f",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "5-129"
+	},
+	"title": "Méthode : convertir un volume ou une contenance",
+	"description": "Choisir l'opération et le facteur (dm³ → cm³, cm³ → m³) ; ranger les étapes de cm³ à cL",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour convertir des $\\unit{dm^3}$ en $\\unit{cm^3}$, on…\n\n```choix\n- multiplie par $1\\,000$\n- divise par $1\\,000$\n- multiplie par $100$\n- multiplie par $10$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le $\\unit{cm^3}$ est plus petit que le $\\unit{dm^3}$ : il en faut **plus**, donc on multiplie.",
+					"Pour les volumes, le facteur est $10 \\times 10 \\times 10 = 1\\,000$ ; $10$ est celui des longueurs, $100$ celui des aires."
+				]
+			},
+			"hint": "L'unité d'arrivée est-elle plus petite ou plus grande ? En faut-il plus ou moins ?"
+		},
+		{
+			"statement": "Pour convertir des $\\unit{cm^3}$ en $\\unit{m^3}$, on…\n\n```choix\n- divise par $1\\,000$, puis encore par $1\\,000$\n- divise par $1\\,000$, une seule fois\n- divise par $100$, puis encore par $100$\n- multiplie par $1\\,000$, puis encore par $1\\,000$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe par les $\\unit{dm^3}$ : de $\\unit{cm^3}$ à $\\unit{dm^3}$ on divise par $1\\,000$, puis de $\\unit{dm^3}$ à $\\unit{m^3}$ encore par $1\\,000$.",
+					"L'unité d'arrivée est plus grande : il en faut **moins**, donc on divise."
+				]
+			},
+			"hint": "Quelle unité y a-t-il entre le $\\unit{cm^3}$ et le $\\unit{m^3}$ ?"
+		},
+		{
+			"statement": "On veut écrire $750~\\unit{cm^3}$ en $\\unit{cL}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Se rappeler que $1~\\unit{cm^3} = 1~\\unit{mL}$\n- Écrire le volume en millilitres : $750~\\unit{cm^3} = 750~\\unit{mL}$\n- Se rappeler que $10~\\unit{mL} = 1~\\unit{cL}$, et diviser par $10$\n- Conclure : $750~\\unit{cm^3} = 75~\\unit{cL}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On passe du volume à la contenance par $1~\\unit{cm^3} = 1~\\unit{mL}$, puis on convertit entre unités de contenance : $750 \\div 10 = 75$."
+				]
+			},
+			"hint": "Quelle unité de contenance correspond au $\\unit{cm^3}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Multiplier par 1 000",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur 10",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Diviser deux fois par 1 000",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule fois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : facteur des aires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

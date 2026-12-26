@@ -40,6 +40,7 @@
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
 	import { templateGenericFunctions } from '#lib/questions/generic-functions.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
 	import {
 		digitGroupingOf,
 		provideDigitGrouping
@@ -50,10 +51,18 @@
 
 	// Input components
 	import FillBlanksInput from '#lib/components/question-inputs/FillBlanksInput.svelte';
+	import QuestionCalculator from '#lib/components/calculator/QuestionCalculator.svelte';
+	import { provideAnswerPreparations } from '#lib/components/question-inputs/answer-preparations.ts';
 	import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 	import CourseCardView from './CourseCardView.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
+	import {
+		provideWorkInProgress,
+		questionWork
+	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 
 	// Props
 	interface Props {
@@ -64,6 +73,12 @@
 		size?: 'sm' | 'md' | 'lg';
 		collectOnly?: boolean;
 		unitKeys?: string[];
+		/** Bouton « Calculatrice » permis par l'hôte si le modèle la règle (K3) ; défaut : non */
+		showCalculator?: boolean;
+		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
+		centerBlanks?: boolean;
+		/** « Un souci ? » : où le serveur garde cette question, s'il en cache le modèle */
+		reportSource?: QuestionSource;
 	}
 
 	let {
@@ -73,8 +88,14 @@
 		_onAnswerChange,
 		size = 'md',
 		collectOnly = false,
-		unitKeys
+		unitKeys,
+		showCalculator = false,
+		centerBlanks = false,
+		reportSource
 	}: Props = $props();
+
+	// La calculatrice y cherche le champ réponse (K3)
+	let cardElement = $state<HTMLElement>();
 
 	// Mots cliquables : jamais en évaluation notée (décision de David, 2026-10-08) ;
 	// question de cours : seuls les mots marqués `{.def}` (R4, chantier mots-cliquables)
@@ -87,6 +108,9 @@
 	// ============================================================================
 	// STATE MANAGEMENT
 	// ============================================================================
+
+	// Cases à préparer avant la validation (programme Python : il tourne d'abord)
+	const preparations = provideAnswerPreparations();
 
 	// Answer state
 	let userAnswer = $state<string | string[]>('');
@@ -116,6 +140,8 @@
 	// Sens de `AB` de l'instance (longueur ou produit) : posé pour toutes les formules
 	// en syntaxe maison rendues dans cette carte ; absent (instance d'avant) : produit
 	provideCapitalPairs(() => instance.capitalPairs);
+	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'une question (Q-F-1, L1f-b)
+	provideLawCursorOff();
 	// Seuil des espaces de groupement : « Espaces dès 4 chiffres » du modèle, sinon BIPM
 	provideDigitGrouping(() => digitGroupingOf(instance));
 	const prefilledGrouping = () => {
@@ -209,6 +235,15 @@
 		}
 	}
 
+	// « Un souci ? » : cette question et la réponse commencée, lues à l'ouverture du panneau
+	provideWorkInProgress(
+		() =>
+			questionWork(instance, interactive && hasStartedAnswer() ? fillBlankValues : undefined, {
+				source: reportSource
+			}),
+		() => cardElement
+	);
+
 	/**
 	 * Valide la réponse en cours (même validation que le bouton « Valider ») et
 	 * fige la carte. Ne prévient pas `onAnswerSubmit` : l'appelant décide.
@@ -246,16 +281,26 @@
 	}
 
 	/**
-	 * Handle answer submission
+	 * Handle answer submission : les cases à préparer (programme Python) d'abord, puis la
+	 * validation des valeurs qu'elles ont mises à jour. Évaluation (collectOnly) : rien à
+	 * préparer, la réponse est collectée telle quelle.
 	 */
-	function handleSubmit() {
+	async function handleSubmit() {
 		if (!canSubmit || isSubmitting) return;
 
 		isSubmitting = true;
-		const answerData = validateCurrentAnswer();
-		isSubmitting = false;
-
-		onAnswerSubmit?.(answerData);
+		try {
+			// Rien à préparer (question ordinaire) : validée tout de suite, comme toujours
+			if (!collectOnly && !preparations.isEmpty()) {
+				await preparations.prepareAll();
+				// Temps écoulé pendant la préparation : la réponse est déjà partie
+				if (isSubmitted) return;
+			}
+			const answerData = validateCurrentAnswer();
+			onAnswerSubmit?.(answerData);
+		} finally {
+			isSubmitting = false;
+		}
 	}
 
 	/**
@@ -303,7 +348,11 @@
 </script>
 
 <!-- Question Display Component -->
-<div class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])}>
+<div
+	class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])}
+	bind:this={cardElement}
+	data-keyboard-zone
+>
 	<!-- Carte allégée (2026-09-30), comme le recto de la flash-card : ni titre, ni badge,
 	     ni intitulés « Énoncé » / « Votre réponse », ni encadré -->
 	<Card.Root class="h-full">
@@ -331,6 +380,11 @@
 					</div>
 				{/if}
 
+				<!-- Calculatrice (K3) : réglée par le modèle, sous l'énoncé -->
+				{#if showCalculator && !(interactive && getQuestionType(instance) === 'fill_in_blanks')}
+					<QuestionCalculator options={instance.options} answerArea={cardElement} />
+				{/if}
+
 				<!-- Answer Input (Interactive Mode Only) -->
 				{#if interactive}
 					<div class="answer-section">
@@ -352,12 +406,21 @@
 								{unitKeys}
 								{genericFunctions}
 								grades={instance.grades}
+								{centerBlanks}
 							/>
+						{/if}
+
+						<!-- Question à trous : l'énoncé est la zone de saisie, la calculatrice vient dessous -->
+						{#if showCalculator && getQuestionType(instance) === 'fill_in_blanks'}
+							<div class="mt-4">
+								<QuestionCalculator options={instance.options} answerArea={cardElement} />
+							</div>
 						{/if}
 
 						<!-- Submit Button -->
 						{#if !isSubmitted}
-							<div class="mt-4 flex justify-center">
+							<!-- Reste au-dessus du clavier de maths avec la case (E102) -->
+							<div class="mt-4 flex justify-center" data-keyboard-keep>
 								<Button onclick={handleSubmit} disabled={!canSubmit || isSubmitting} size="lg">
 									{isSubmitting ? 'Validation...' : 'Valider'}
 								</Button>

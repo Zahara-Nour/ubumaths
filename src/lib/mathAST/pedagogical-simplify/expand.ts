@@ -1,7 +1,7 @@
 /**
  * Pedagogical Simplify — développer, et rien d'autre
  *
- * Le résultat de l'intention `developper` (chantier `normalize-usages`, phase 0
+ * Le résultat de l'intention `expanded` (chantier `normalize-usages`, phase 0
  * validée par David le 2026-10-25 ; décision § 23 de simplify-carte). Avant,
  * c'était la forme normale (`normalize`), qui fait plus que développer : même
  * dénominateur (`1/(x+1) + 1 → (x+2)/(x+1)`), fraction simplifiée en perdant

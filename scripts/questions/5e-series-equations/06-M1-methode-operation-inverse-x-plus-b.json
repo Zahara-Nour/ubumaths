@@ -1,0 +1,241 @@
+{
+	"id": "e140ed66-7037-4f48-873a-b26b99ce878b",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "5-045"
+	},
+	"title": "Méthode : l'opération inverse pour résoudre x + b = c",
+	"description": "Choisir sans calculer l'opération inverse qui résout x + b = c, x − b = c, b + x = c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $x + {{b}} = {{c}}$, on calcule…\n\n```choix\n- ${{c}} - {{b}}$\n- ${{c}} + {{b}}$\n- ${{b}} - {{c}}$\n- ${{c}} \\div {{b}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "12..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre auquel on ajoute ${{b}}$ pour obtenir ${{c}}$ : on défait « ajouter ${{b}}$ » en soustrayant ${{b}}$, donc $x = {{c}} - {{b}}$."
+				]
+			},
+			"hint": "Quelle opération défait « ajouter ${{b}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $x - {{b}} = {{c}}$, on calcule…\n\n```choix\n- ${{c}} + {{b}}$\n- ${{c}} - {{b}}$\n- ${{b}} - {{c}}$\n- ${{c}} \\times {{b}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre auquel on enlève ${{b}}$ pour obtenir ${{c}}$ : on défait « soustraire ${{b}}$ » en ajoutant ${{b}}$, donc $x = {{c}} + {{b}}$."
+				]
+			},
+			"hint": "Quelle opération défait « soustraire ${{b}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation ${{b}} + x = {{c}}$, on calcule…\n\n```choix\n- ${{c}} - {{b}}$\n- ${{c}} + {{b}}$\n- ${{b}} - {{c}}$\n- ${{b}} \\times {{c}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "12..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}} + x$ et $x + {{b}}$ sont égaux : on soustrait encore ${{b}}$, donc $x = {{c}} - {{b}}$.",
+					"Que $x$ soit écrit à gauche ou à droite de ${{b}}$ ne change pas l'opération."
+				]
+			},
+			"hint": "${{b}} + x$, est-ce la même chose que $x + {{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "c − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b − c",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c ÷ b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c + b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c − b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b − c",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c × b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c − b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b − c",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b × c",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

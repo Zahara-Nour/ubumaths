@@ -1,0 +1,45 @@
+{
+	"id": "177e8d74-d452-4f0b-850c-73d1d08b0ad2",
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-336"
+	},
+	"title": "Cours : positions relatives de droites et de plans",
+	"description": "Carte de cours : positions relatives de deux droites, d'une droite et d'un plan, de deux plans",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les positions relatives possibles de deux droites de l'espace ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Deux droites** : soit **coplanaires** (sécantes en un point, ou parallèles : strictement ou confondues), soit **non coplanaires** (ni sécantes, ni parallèles).",
+					"**Une droite et un plan** : sécants en un point, ou parallèles (la droite est strictement parallèle au plan, ou contenue dans le plan).",
+					"**Deux plans** : sécants selon une droite, ou parallèles (strictement parallèles, ou confondus)."
+				]
+			},
+			"hint": "Dans l'espace, deux droites peuvent ne pas être dans un même plan."
+		},
+		{
+			"statement": "Quelles sont les positions relatives possibles d'une droite et d'un plan ? de deux plans ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Deux droites** : soit **coplanaires** (sécantes en un point, ou parallèles : strictement ou confondues), soit **non coplanaires** (ni sécantes, ni parallèles).",
+					"**Une droite et un plan** : sécants en un point, ou parallèles (la droite est strictement parallèle au plan, ou contenue dans le plan).",
+					"**Deux plans** : sécants selon une droite, ou parallèles (strictement parallèles, ou confondus)."
+				]
+			},
+			"hint": "Deux plans qui se coupent le font selon une droite."
+		}
+	],
+	"testSpecs": []
+}

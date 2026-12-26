@@ -1,0 +1,34 @@
+{
+	"id": "b9060b9c-cb7a-4256-9f6d-ef3f04d1080a",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Cours : construire un triangle",
+	"description": "Carte de cours : croquis codé, trois longueurs au compas, deux longueurs et un angle, un côté et deux angles au rapporteur, triangles particuliers",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment construit-on un triangle quand on connaît ses trois côtés ? Deux côtés et un angle ? Un côté et deux angles ?\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 6.5\ngrille: non\ndescription: Le triangle ABC construit au compas : le côté [AB] tracé, un arc de centre A et un arc de centre B qui se coupent en C.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(3.6, 5.14, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\narc(A, rayon=6.28, debut=43, fin=67, couleur=\"bleu\")\narc(B, rayon=5.67, debut=103, fin=127, couleur=\"bleu\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On commence par un **croquis à main levée**, codé, avec les mesures données : il montre où placer chaque point.",
+					"**Trois longueurs** : on trace un côté à la règle, puis deux **arcs de cercle** au compas, centrés aux deux bouts, de rayons les deux autres longueurs ; le troisième sommet est au point commun des arcs.",
+					"**Deux longueurs et l'angle entre elles** : règle et **rapporteur**. **Un côté et les deux angles à ses bouts** : on trace le côté, puis un angle au rapporteur à chaque bout.",
+					"Triangle **isocèle**, **équilatéral**, **rectangle** : leurs codes donnent les mesures qui manquent (côtés égaux, angle droit à l'équerre)."
+				]
+			},
+			"hint": "Pense aux instruments : la règle, le compas, le rapporteur, l'équerre."
+		}
+	],
+	"testSpecs": []
+}

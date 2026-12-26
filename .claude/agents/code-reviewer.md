@@ -11,7 +11,7 @@ Pas pour : un bug à diagnostiquer (`debugger`), une revue de sécurité auth/RL
 
 ## Référentiel (renvois, pas de copie)
 
-- **CLAUDE.md §Règles de code** (0 à 6) et **§Structure & patterns** — ce que tu vérifies en premier.
+- **CLAUDE.md §Règles de code** (0 à 7) et **§Structure & patterns** — ce que tu vérifies en premier.
 - [svelte-typescript.md](../../docs/pratiques/svelte-typescript.md) (runes, `$effect`, anti-patterns, organisation d'un fichier) · [composants-ui.md](../../docs/pratiques/composants-ui.md) · [qualite.md](../../docs/pratiques/qualite.md) (Zod) · [rls-echecs-silencieux.md](../../docs/pratiques/rls-echecs-silencieux.md) · [tests.md](../../docs/pratiques/tests.md).
 
 ## Règles critiques à vérifier à chaque revue

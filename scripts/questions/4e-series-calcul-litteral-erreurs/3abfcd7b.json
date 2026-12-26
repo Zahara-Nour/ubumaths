@@ -1,0 +1,381 @@
+{
+	"id": "3abfcd7b-cd0a-4035-970a-609b3e447369",
+	"title": "Trouver le plus grand facteur commun ",
+	"description": "Le facteur commun est apparent dans un seul des produits",
+	"grades": ["4"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		],
+		"correction": {
+			"steps": [
+				"Le plus grand facteur commun aux 2 produits est ${{solution:0}}$,",
+				"car ${{a}}{{c}}={{solution:0}}\\times{{{c}}}$ et ${{eval:a*b}}={{solution:0}}\\times{{b}}$"
+			]
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+						},
+						{
+							"label": "Le quotient",
+							"answer": "{{if:b!=a|{{b}}|{{eval:a*b}}}}",
+							"message": "{{if:b!=a|Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même.|Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes.}}"
+						},
+						{
+							"label": "Premier terme entier",
+							"answer": "{{a}}{{c}}",
+							"message": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+						}
+					]
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{a}}{{c}}+{{eval:a*b}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+						},
+						{
+							"label": "Le quotient",
+							"answer": "{{if:b!=a|{{b}}|{{eval:a*b}}}}",
+							"message": "{{if:b!=a|Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même.|Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes.}}"
+						},
+						{
+							"label": "Premier terme entier",
+							"answer": "{{a}}{{c}}",
+							"message": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+						}
+					]
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{a}}{{c}}-{{eval:a*b}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+						},
+						{
+							"label": "Le quotient",
+							"answer": "{{if:b!=a|{{b}}|{{eval:a*b}}}}",
+							"message": "{{if:b!=a|Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même.|Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes.}}"
+						},
+						{
+							"label": "Premier terme entier",
+							"answer": "{{a}}{{c}}",
+							"message": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+						}
+					]
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{eval:a*b}}+{{a}}{{c}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"label": "Terme constant",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+						},
+						{
+							"label": "Le quotient",
+							"answer": "{{if:b!=a|{{b}}|{{eval:a*b}}}}",
+							"message": "{{if:b!=a|Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même.|Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes.}}"
+						},
+						{
+							"label": "Premier terme entier",
+							"answer": "{{a}}{{c}}",
+							"message": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+						}
+					]
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{eval:a*b}}-{{a}}{{c}}$$\n\nLe plus grand facteur commun est $?$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "63 : un terme, pas un facteur commun",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "1 refusé",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v0, terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, le quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, premier terme entier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["7z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, le quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, premier terme entier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["7z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, terme constant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, le quotient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, premier terme entier",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["7z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, terme constant",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un des termes de la somme : le facteur commun est un nombre qui divise les deux termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, le quotient",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est ce qui reste après la division par le facteur commun, pas le facteur lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, premier terme entier",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"answers": ["7z"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur commun apparaît dans les deux produits : la lettre n'est que dans un seul."
+			}
+		}
+	]
+}

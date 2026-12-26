@@ -20,7 +20,7 @@
 -->
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.ts';
-	import { ChapterSeriesCard } from '#lib/components/cours/index.ts';
+	import { ChapterCheckBlock, ChapterSeriesCard } from '#lib/components/cours/index.ts';
 	import ResourceRow from '#lib/components/cours/ResourceRow.svelte';
 	import { documentKind, groupPlanItems } from '#lib/components/cours/plan-groups.ts';
 	import { getChapterColorClasses, type ChapterColor } from '#lib/types/chapters.ts';
@@ -58,7 +58,12 @@
 
 	/** « 4 ressources » : ce que contient un chapitre, pour le sommaire. */
 	function nombreDeRessources(chapter: PageData['course']['chapters'][number]): string {
-		const n = chapter.plan.reduce((total, section) => total + section.items.length, 0);
+		const n =
+			chapter.plan.reduce((total, section) => total + section.items.length, 0) +
+			chapter.checkBlock.reduce(
+				(total, part) => total + part.groups.reduce((sum, group) => sum + group.series.length, 0),
+				0
+			);
 		return n > 1 ? `${n} ressources` : `${n} ressource`;
 	}
 </script>
@@ -119,7 +124,7 @@
 					{/if}
 				</div>
 
-				{#if chapter.plan.length === 0}
+				{#if chapter.plan.length === 0 && chapter.checkBlock.length === 0}
 					<p class="text-sm text-muted-foreground">Ce chapitre ne contient encore rien.</p>
 				{:else}
 					{#each chapter.plan as section (section.id)}
@@ -185,6 +190,10 @@
 							{/each}
 						</div>
 					{/each}
+					<!-- Les séries typées, en bas, comme chez l'élève ; sans maîtrise : pas d'élève ici. -->
+					{#if chapter.checkBlock.length > 0}
+						<ChapterCheckBlock parts={chapter.checkBlock} headingLevel={3} />
+					{/if}
 				{/if}
 			</section>
 		{/each}

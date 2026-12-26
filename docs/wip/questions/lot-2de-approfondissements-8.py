@@ -2,7 +2,7 @@
 scripts/questions/2de-approfondissements-8/.
 
 Phase 0 validée par David le 2026-11-09 (« je suis tes recos », D5 du journal
-« docs/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle ; 2-309 n'a
+« docs/archive/wip/questions-2de-demonstrations-progress.md », § 13), un point par modèle ; 2-309 n'a
 pas de modèle neuf : réemploi de `d4db2207` (médianes, 1re spé), qui reçoit le niveau seconde et
 le tag par la migration du lot.
 

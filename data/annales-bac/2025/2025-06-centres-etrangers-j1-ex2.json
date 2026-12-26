@@ -1,0 +1,10 @@
+{
+	"title": "Une droite, deux plans et un angle",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-336", "TSPE-366", "TSPE-551", "TSPE-565", "TSPE-552", "TSPE-353", "TSPE-354"],
+	"tags": [],
+	"official": "25-MATJ1G11",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

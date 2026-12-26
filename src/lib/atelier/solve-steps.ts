@@ -37,7 +37,12 @@ import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { hasDecimalLiteral } from '#lib/mathAST/tidy/decimal.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
-import type { SolutionWriting } from '#lib/mathAST/cli/commands/solve-latex.ts';
+import {
+	inequalitySolutionLatex,
+	PLAIN_WRITING,
+	type SolutionWriting
+} from '#lib/mathAST/cli/commands/solve-latex.ts';
+import { solveInequality } from '#lib/mathAST/solve/inequality/index.ts';
 import { stepsAsShown } from '#lib/mathAST/pedagogical-solve/shown-steps.ts';
 import {
 	DEFAULT_VARIABLE,
@@ -51,7 +56,8 @@ import { concludedSolutions, conclusionAgrees } from './solve-steps-check';
 import { summaryOf } from './steps-summary';
 import { approximateSolutionsLatex } from '#lib/mathAST/cli/approximation.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
-import { containsValue } from '#lib/mathAST/domain/algebra.ts';
+import { containsValue, intersect } from '#lib/mathAST/domain/algebra.ts';
+import { intervalSet } from '#lib/mathAST/domain/factory.ts';
 import { evaluate } from '#lib/mathAST/eval/index.ts';
 import { conditionText, intervalText, type ComposedCondition } from './interval';
 
@@ -110,6 +116,12 @@ export interface SolvedSteps {
 	 * correspondaient plus à la ligne quand a < 0).
 	 */
 	readonly approximate?: string;
+	/**
+	 * Les solutions gardées dans l'ensemble `within`, en arbres : présentes
+	 * seulement avec `within`. Une fonction par morceaux réunit celles de
+	 * chaque morceau (`piecewise-solve.ts`, chantier morceaux-etude, PR 2).
+	 */
+	readonly kept?: readonly MathNode[];
 }
 
 /** Le type d'équation qu'annonce la première étape (`identify-equation`). */
@@ -515,8 +527,90 @@ function restrictedSteps(
 		steps: detailed,
 		answer,
 		...(summary !== undefined && { summary }),
-		...(approximate !== null && { approximate })
+		...(approximate !== null && { approximate }),
+		kept
 	};
+}
+
+/**
+ * Une inéquation résolue sur l'ensemble `within` (un morceau d'une fonction par
+ * morceaux, chantier morceaux-etude, PR 3, Q1 validée par David le 2026-11-29) :
+ * les étapes habituelles sur ℝ (`x² < 4` → `]−2 ; 2[`), puis « On ne garde que
+ * les nombres de [0 ; +∞[ » → `[0 ; 2[`. L'ensemble gardé vient de
+ * `solveInequality`, comme `.résoudre … dans I` ; les étapes sur ℝ sont
+ * vérifiées contre lui par `solveSteps`. `null` : pas une inéquation (`=`,
+ * `≠`), ou pas d'étapes sur ℝ.
+ */
+export function inequalityStepsWithin(
+	argument: string,
+	within: Domain
+): { readonly solved: SolvedSteps; readonly kept: Domain } | null {
+	const onReals = solveSteps(argument);
+	if (onReals === null) return null;
+	try {
+		const { expression, variable: typedVariable } = splitVariableArgument(argument);
+		const node = astOf(expression, 'text');
+		if (node === null || node.type !== 'relation') return null;
+		if (node.relation === '=' || node.relation === '!=') return null;
+		const typed = typedVariable === null ? undefined : astOf(typedVariable, 'text');
+		const variable =
+			typed === undefined ? DEFAULT_VARIABLE : typed === null ? null : variableNameOf(typed);
+		if (variable === null) return null;
+		const inequality = radiansInTrigonometry(node);
+		if (inequality.type !== 'relation') return null;
+		const result = solveInequality(inequality, { variable });
+		if (result.status === 'partial') return null;
+		const kept = withoutStrayExclusions(intersect(result.solution, within));
+		const answer = inequalitySolutionLatex(kept, undefined, {
+			...PLAIN_WRITING,
+			decimal: hasDecimalLiteral(node)
+		});
+		if (answer === null) return null;
+		const keep = (steps: readonly RenderedStep[]): RenderedStep[] =>
+			numbered([
+				...steps,
+				{
+					id: 0,
+					rule: 'keep-in-interval',
+					title: `On ne garde que les nombres de ${intervalText(within)}`,
+					expressionLatex: answer
+				}
+			]);
+		const detailed = keep(onReals.steps);
+		const summary =
+			onReals.summary === undefined ? undefined : summaryOf(detailed, keep(onReals.summary));
+		return {
+			solved: { steps: detailed, answer, ...(summary !== undefined && { summary }) },
+			kept
+		};
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Un ensemble sans les points exclus qui ne sont dans aucun de ses intervalles
+ * (revue PR 3 : `1/x > 1` sur ℝ \ {0} écrivait `]0 ; 1[ \setminus \{0\}`).
+ */
+export function withoutStrayExclusions(domain: Domain): Domain {
+	if (domain.kind !== 'interval_set' || domain.excludedPoints.length === 0) return domain;
+	const intervals = intervalSet(domain.intervals);
+	const inside = domain.excludedPoints.filter((point) => {
+		const value = numericValueOf(point.value);
+		return value === null || containsValue(intervals, value);
+	});
+	return inside.length === domain.excludedPoints.length
+		? domain
+		: intervalSet(domain.intervals, inside);
+}
+
+/**
+ * `S = {a ; b}` : des solutions isolées dans l'ordre croissant, écrites comme
+ * la réponse de `.résoudre` (`S = \emptyset` sans solution), en décimaux si
+ * l'équation en porte (`0,25` → `0,5`).
+ */
+export function solutionsSetLatex(values: readonly MathNode[], decimal = false): string {
+	return solutionsLine(ascending(values), { ...PLAIN_WRITING, decimal });
 }
 
 /** La valeur décimale d'une solution, ou `null`. */

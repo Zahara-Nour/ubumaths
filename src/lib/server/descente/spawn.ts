@@ -213,7 +213,7 @@ async function loadCandidates(
 				.eq('student_id', studentId)
 				.in('point_id', batch)
 		),
-		computePointBadges(supabase, studentId, playableIds, { onError: 'throw' })
+		computePointBadges(supabase, playableIds, { onError: 'throw' })
 	]);
 	if (statesResult.error) throw new Error(`États illisibles : ${statesResult.error.message}`);
 

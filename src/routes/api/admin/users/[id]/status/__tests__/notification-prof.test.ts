@@ -25,26 +25,46 @@ const USER_ID = '22222222-2222-4222-8222-222222222222';
 
 type PatchEvent = Parameters<typeof PATCH>[0];
 
-/** Faux client : profil en attente, élève membre des classes `classNames`. */
-function fakeClient(classNames: string[]) {
+/**
+ * Faux client : profil en attente, élève inscrit dans `classNames` (inscriptions
+ * actives) et dans `archivedNames` (classes quittées, inscriptions archivées).
+ * Les `.eq(colonne, valeur)` de la lecture des inscriptions filtrent vraiment.
+ */
+function fakeClient(classNames: string[], archivedNames: string[] = []) {
+	const memberships = [
+		...classNames.map((name) => ({ name, status: 'active' })),
+		...archivedNames.map((name) => ({ name, status: 'archived' }))
+	].map(({ name, status }, i) => ({
+		class_id: `c${i}`,
+		student_id: USER_ID,
+		status,
+		classes: { id: `c${i}`, name }
+	}));
 	return {
 		from: vi.fn((table: string) => {
 			if (table === 'class_members') {
 				return {
+					// Deux filtres (élève, puis statut), le second est attendu.
 					select: (columns: string) => ({
-						eq: async () =>
-							columns.includes('teacher_id')
-								? {
-										data: null,
-										error: { code: '42703', message: 'column classes_1.teacher_id does not exist' }
-									}
-								: {
-										data: classNames.map((name, i) => ({
-											class_id: `c${i}`,
-											classes: { id: `c${i}`, name }
-										})),
-										error: null
-									}
+						eq: (column: string, value: unknown) => ({
+							eq: async (column2: string, value2: unknown) =>
+								columns.includes('teacher_id')
+									? {
+											data: null,
+											error: {
+												code: '42703',
+												message: 'column classes_1.teacher_id does not exist'
+											}
+										}
+									: {
+											data: memberships.filter(
+												(m) =>
+													m[column as keyof typeof m] === value &&
+													m[column2 as keyof typeof m] === value2
+											),
+											error: null
+										}
+						})
 					})
 				};
 			}
@@ -58,14 +78,17 @@ function fakeClient(classNames: string[]) {
 								firstname: 'Ada',
 								lastname: 'Lovelace',
 								status: 'pending',
-								is_test: false
+								is_test: false,
+								role: 'student'
 							},
 							error: null
 						}),
 						single: async () => ({ data: { id: USER_ID }, error: null })
 					})
 				}),
-				update: () => ({ eq: async () => ({ error: null }) })
+				update: () => ({
+					eq: () => ({ select: async () => ({ data: [{ id: USER_ID }], error: null }) })
+				})
 			};
 		})
 	};
@@ -108,6 +131,15 @@ describe('PATCH /api/admin/users/[id]/status — professeur prévenu', () => {
 			message: expect.stringContaining('les classes 5e A, 5e B')
 		});
 		expect(teacherNotice.action_url).toBe(`/dashboard/teacher/welcome-email?student_id=${USER_ID}`);
+	});
+
+	it('ne cite pas une classe quittée (inscription archivée)', async () => {
+		const response = await PATCH(event(fakeClient(['5e A'], ['4e Z'])));
+
+		expect(response.status).toBe(200);
+		const [teacherNotice] = createSystemNotificationMock.mock.calls[1] as [Record<string, unknown>];
+		expect(teacherNotice.message).toContain('5e A');
+		expect(teacherNotice.message).not.toContain('4e Z');
 	});
 
 	it('ne prévient pas le professeur pour un compte sans classe', async () => {

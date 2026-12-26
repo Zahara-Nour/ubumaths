@@ -14,6 +14,7 @@
 
 import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
 import { excludeCourseCards as withoutCourseCards } from '#lib/questions/course-card.ts';
+import { excludePythonCases as withoutPythonCases } from '#lib/questions/python/python-case.ts';
 import type { GenerationResult, QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 import {
 	drawLineQuestions,
@@ -23,6 +24,7 @@ import {
 } from '#lib/questions/series-draw.ts';
 import type { SeriesItem } from '#lib/validation/series.ts';
 import type { ClassroomItem } from '#lib/types/test.ts';
+import { drawOtherViews } from '#lib/questions/series-views.ts';
 import { createRandomSource } from '#lib/utils/random.ts';
 
 // ============================================================================
@@ -32,6 +34,11 @@ import { createRandomSource } from '#lib/utils/random.ts';
 interface BuildOptions {
 	/** Course aux nombres, évaluation : pas de carte de cours */
 	excludeCourseCards?: boolean;
+	/**
+	 * Évaluation notée (corrigée par le serveur) : pas de modèle à case Python, jugée dans le
+	 * navigateur seulement (outil 49, Q1)
+	 */
+	excludePythonCases?: boolean;
 	/** Injectable pour les tests */
 	generate?: (template: QuestionTemplate, seed: number) => GenerationResult;
 	/** Graine d'une LIGNE (d'où sortent celles de ses questions) ; injectable */
@@ -43,6 +50,11 @@ interface BuildOptions {
 	 * flash-cards (rien à répondre) : la forme qui répond le demande.
 	 */
 	choiceCases?: boolean;
+	/**
+	 * « En classe », multivue : jusqu'à combien d'autres versions (B, C) tirer pour
+	 * chaque question (`drawOtherViews`). Absent : aucune.
+	 */
+	otherViews?: number;
 }
 
 // ============================================================================
@@ -99,7 +111,10 @@ export function drawSeriesQuestions(
 ): SeriesDraw[] {
 	const nextSeed = options.nextSeed ?? randomSeed;
 	const generate = options.generate ?? ((template, seed) => generateInstance(template, seed));
-	const available = options.excludeCourseCards ? withoutCourseCards([...templates]) : templates;
+	const withoutCards = options.excludeCourseCards ? withoutCourseCards([...templates]) : templates;
+	const available = options.excludePythonCases
+		? withoutPythonCases([...withoutCards])
+		: withoutCards;
 	const byId = new Map(available.map((template) => [template.id, template]));
 	const onGenerationFailure =
 		options.onGenerationFailure ??
@@ -149,7 +164,16 @@ export function buildSeriesItems(
 	templates: readonly QuestionTemplate[],
 	options: BuildOptions = {}
 ): ClassroomItem[] {
+	const otherViews = options.otherViews;
+	const generate = options.generate ?? ((template, seed) => generateInstance(template, seed));
 	return drawSeriesQuestions(seriesItems, templates, options).map(
-		({ instance, delaySeconds, template }) => ({ instance, delaySeconds, templateId: template.id })
+		({ instance, seed, delaySeconds, template }): ClassroomItem => {
+			const item: ClassroomItem = { instance, delaySeconds, templateId: template.id };
+			if (otherViews === undefined) return item;
+			return {
+				...item,
+				otherViews: drawOtherViews(template, { seed, instance }, otherViews, generate)
+			};
+		}
 	);
 }

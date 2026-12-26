@@ -1,0 +1,221 @@
+{
+	"id": "d895cd63-f60e-4507-93a7-4098d1c2670b",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TCOMP-236"
+	},
+	"title": "Méthode : quelle propriété du logarithme utiliser ?",
+	"description": "Choisir les propriétés de ln sans calculer : produit et puissance, produit et quotient, inverse et puissance, racine",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, quelles propriétés utiliser pour écrire $\\ln 12$ en fonction de $\\ln 2$ et $\\ln 3$ ?\n\n```choix\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$12=2^{2}\\times3$ : $\\ln 12=\\ln\\left(2^{2}\\right)+\\ln 3=2\\ln 2+\\ln 3$."]
+			},
+			"hint": "Repère les opérations dans l'écriture : produit, quotient, inverse, puissance, racine ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelles propriétés utiliser pour écrire $\\ln 6+\\ln 10-\\ln 15$ sous la forme $\\ln n$ ?\n\n```choix\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\ln 6+\\ln 10=\\ln 60$, puis $\\ln 60-\\ln 15=\\ln\\dfrac{60}{15}=\\ln 4$."]
+			},
+			"hint": "Repère les opérations dans l'écriture : produit, quotient, inverse, puissance, racine ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelles propriétés utiliser pour écrire $\\ln\\left(\\dfrac{1}{5^{2}}\\right)$ en fonction de $\\ln 5$ ?\n\n```choix\n- $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$\n- $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\ln\\left(\\dfrac{1}{5^{2}}\\right)=-\\ln\\left(5^{2}\\right)=-2\\ln 5$."]
+			},
+			"hint": "Repère les opérations dans l'écriture : produit, quotient, inverse, puissance, racine ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelles propriétés utiliser pour écrire $\\ln\\sqrt{7}$ en fonction de $\\ln 7$ ?\n\n```choix\n- $\\ln\\sqrt{a}=\\dfrac{1}{2}\\ln a$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n- $\\ln(ab)=\\ln a+\\ln b$, puis $\\ln\\left(\\dfrac{a}{b}\\right)=\\ln a-\\ln b$\n- $\\ln\\left(\\dfrac{1}{a}\\right)=-\\ln a$, puis $\\ln\\left(a^{n}\\right)=n\\ln a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\ln\\sqrt{7}=\\dfrac{1}{2}\\ln 7$."]
+			},
+			"hint": "Repère les opérations dans l'écriture : produit, quotient, inverse, puissance, racine ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit puis puissance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit puis quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse puis puissance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit puis quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit puis puissance",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse puis puissance",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "inverse puis puissance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit puis puissance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit puis quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit puis puissance",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit puis quotient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse puis puissance",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -1,0 +1,133 @@
+{
+	"id": "8ffdbdb1-4688-47d6-89c1-f3c33e147311",
+	"title": "Calculer une fraction d'une quantité",
+	"description": "En prenant la forme décimale de la fraction",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(a)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{{eval:b*c}}/{{c}}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{eval:b*c}}}{{{c}}} \\times {{a}} &= {{eval:b*c}} \\div {{c}} \\times {{a}} \\\\ &= {{b}} \\times {{a}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{a}}*{{{eval:b*c}}/{{c}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} {{a}} \\times \\dfrac{{{eval:b*c}}}{{{c}}} &= {{a}} \\times \\left({{eval:b*c}} \\div {{c}} \\right) \\\\ &= {{a}} \\times {{b}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "4"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "v1 bornes hautes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "4"
+			},
+			"description": "v1 oubli de diviser",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7\\times9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "v2 calcul non terminé",
+			"variationIndex": 1
+		}
+	]
+}

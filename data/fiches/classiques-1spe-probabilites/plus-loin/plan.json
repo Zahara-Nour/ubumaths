@@ -1,0 +1,77 @@
+{
+  "fiche": "Probabilités · Pour aller plus loin",
+  "fiche_en": "Probability: going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la Terminale",
+      "position": 1,
+      "en": "Towards the final year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La planche de Galton",
+      "en_title": "The Galton board",
+      "category": "recherche",
+      "noeuds": [
+        "binomiale",
+        "bernoulli"
+      ],
+      "themes": [
+        "Loi binomiale",
+        "Dénombrement"
+      ],
+      "points": [
+        "TSPE-513",
+        "TSPE-504",
+        "TSPE-614",
+        "TSPE-503"
+      ],
+      "explique": "le nombre de chemins « k parmi n », sa relation de Pascal, et la loi binomiale"
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "L'inégalité de Bienaymé-Tchebychev",
+      "en_title": "The Bienaymé-Chebyshev inequality",
+      "category": "recherche",
+      "noeuds": [
+        "tchebychev",
+        "variance"
+      ],
+      "themes": [
+        "Concentration et loi des grands nombres",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "TSPE-530"
+      ],
+      "explique": "l'inégalité de Bienaymé-Tchebychev, énoncée puis démontrée ; variance d'une fréquence admise"
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "La ruine du joueur",
+      "en_title": "The gambler's ruin",
+      "category": "recherche",
+      "noeuds": [
+        "totales",
+        "epreuves"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Suites"
+      ],
+      "note": "Partie sans durée fixée (univers infini) et équation u(k) = p u(k+1) + q u(k−1) : hors programme en 1re spé et en Terminale spé, où la marche aléatoire n’est qu’un approfondissement possible."
+    }
+  ]
+}

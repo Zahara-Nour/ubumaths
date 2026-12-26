@@ -1,0 +1,165 @@
+{
+	"id": "09d0dc4b-e6d0-4f01-935f-f089549a9b2d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires",
+		"point": "5-004"
+	},
+	"title": "Méthode : les étapes d'un calcul avec priorités",
+	"description": "Étapes à ranger : a − b × (c + d) (parenthèse, produit, différence) et a − b × c + d (produit, différence, somme)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{a}} - {{b}} \\times ({{c}} + {{d}})$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{c}} + {{d}} = {{eval:c+d}}$\n- ${{b}} \\times {{eval:c+d}} = {{eval:b*(c+d)}}$\n- ${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..50"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a>b*(c+d)"],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse : ${{c}} + {{d}} = {{eval:c+d}}$.",
+					"Puis la multiplication : ${{b}} \\times {{eval:c+d}} = {{eval:b*(c+d)}}$.",
+					"Enfin la soustraction : ${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$."
+				]
+			},
+			"hint": "Quel calcul passe avant tous les autres ?"
+		},
+		{
+			"statement": "Pour calculer ${{a}} - {{b}} \\times {{c}} + {{d}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{b}} \\times {{c}} = {{eval:b*c}}$\n- ${{a}} - {{eval:b*c}} = {{eval:a-b*c}}$\n- ${{eval:a-b*c}} + {{d}} = {{eval:a-b*c+d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..40"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a>b*c"],
+			"correction": {
+				"steps": [
+					"Sans parenthèses, on commence par la multiplication : ${{b}} \\times {{c}} = {{eval:b*c}}$.",
+					"Puis on va de gauche à droite : ${{a}} - {{eval:b*c}} = {{eval:a-b*c}}$.",
+					"Enfin ${{eval:a-b*c}} + {{d}} = {{eval:a-b*c+d}}$."
+				]
+			},
+			"hint": "Il n'y a pas de parenthèses : qu'est-ce qui passe en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

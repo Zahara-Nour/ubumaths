@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { assertLocalServerEnv, login, sql, TEACHER, withFirstVersion } from './helpers/carnet';
 import { createWorksheet, FICHES_TMP, STYLE_IDS, TEACHER_ID } from './helpers/fiches';
 import { collectErrors, gotoSettled } from './helpers/pages';
 import { pdfBoxes, rasterPage, type PdfBox } from './helpers/pdf-mesures';
@@ -157,21 +157,41 @@ function isNarrow(page: Page): boolean {
 	return (page.viewportSize()?.width ?? 1280) < 768;
 }
 
-/** Le bouton « Lecture facilitée » : dans l'en-tête (ordinateur) ou dans le menu ouvert (téléphone) */
+/**
+ * Le bouton s'atteint par le menu : au téléphone, sauf pendant une série. Elle est en plein écran
+ * par-dessus l'en-tête et porte son propre bouton, à côté de « Quitter » (E103, #3967).
+ */
+async function throughMenu(page: Page): Promise<boolean> {
+	return isNarrow(page) && (await page.locator('.series-fullscreen').count()) === 0;
+}
+
+/**
+ * Le bouton « Lecture facilitée » : dans l'en-tête (ordinateur), dans le menu ouvert (téléphone) ou
+ * dans la série en plein écran
+ */
 async function easyControl(page: Page): Promise<Locator> {
-	if (isNarrow(page)) {
+	if (await throughMenu(page)) {
 		await page.keyboard.press('Escape');
 		await page.getByRole('button', { name: 'Ouvrir le menu' }).locator('visible=true').click();
 		const inMenu = page.getByRole('dialog').getByRole('button', { name: 'Lecture facilitée' });
 		await expect(inMenu).toBeVisible();
 		return inMenu;
 	}
-	const control = page
-		.getByRole('button', { name: 'Lecture facilitée' })
-		.locator('visible=true')
-		.first();
-	await expect(control).toBeVisible();
-	return control;
+	// E110 : la série s'affiche en plein écran PAR-DESSUS l'en-tête ; le bouton de l'en-tête reste
+	// « visible » pour Playwright mais recouvert. On prend celui que l'élève atteint : le dessus de la pile.
+	const all = page.getByRole('button', { name: 'Lecture facilitée' }).locator('visible=true');
+	await expect(all.first()).toBeVisible();
+	const count = await all.count();
+	for (let i = 0; i < count; i++) {
+		const candidate = all.nth(i);
+		const onTop = await candidate.evaluate((el) => {
+			const r = el.getBoundingClientRect();
+			const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+			return hit !== null && el.contains(hit);
+		});
+		if (onTop) return candidate;
+	}
+	throw new Error(`aucun des ${count} boutons « Lecture facilitée » n'est au premier plan`);
 }
 
 /**
@@ -179,7 +199,7 @@ async function easyControl(page: Page): Promise<Locator> {
  * doigt (écart, voir le test « menu mobile ») : on le clique par le DOM pour jouer le reste de la ligne.
  */
 async function pressControl(page: Page, control: Locator): Promise<void> {
-	if (isNarrow(page)) {
+	if (await throughMenu(page)) {
 		await control.evaluate((el) => (el as HTMLElement).click());
 		await page.keyboard.press('Escape');
 	} else {
@@ -207,12 +227,10 @@ for (const who of ['élève', 'prof'] as const) {
 		const control = await easyControl(page);
 		const box = await control.boundingBox();
 		const height = page.viewportSize()?.height ?? 0;
-		// Symptôme constaté : le bouton existe mais sa boîte dépasse le bas de l'écran
-		// (la liste du menu ne défile pas : `<nav>` sans `overflow-y-auto`, MobileNavDrawer.svelte)
+		// E81 (corrigé) : la liste du menu défile, « Préférences » reste en bas de l'écran
 		expect(box, 'bouton absent du menu').toBeTruthy();
 		const hidden = (box?.y ?? 0) + (box?.height ?? 0) > height;
-		expect(hidden, `bouton à y=${box?.y}, écran de ${height} px`).toBe(true);
-		test.fail(true, 'ÉCART : le bouton « Lecture facilitée » est hors écran dans le menu mobile');
+		expect(hidden, `bouton à y=${box?.y}, écran de ${height} px`).toBe(false);
 		await control.click({ timeout: 5000 });
 	});
 
@@ -511,7 +529,9 @@ async function coloredSpans(
 
 async function answerWrongly(page: Page, card: Locator): Promise<void> {
 	await card.getByRole('button', { name: 'Valider' }).click();
-	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
+	// Le verso montre d'abord la réponse : « Correction » ouvre la correction écrite
+	await card.getByTestId('verso-toggle').click();
+	await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
 	await page.waitForTimeout(500);
 }
 
@@ -581,8 +601,11 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 	const solution =
 		'Verifs9 : la phrase commence par [« la somme »]{.bleu} : son premier terme est [« le produit de 3 par 5 »]{.orange}, soit [$3 \\times 5$]{.orange}.';
 	const created = await sql<{ id: string }>(
-		`insert into exercises (title, source, grades, topic, created_by, category, variations)
-		 values ('Verifs9 couleurs', 'verifs9c', '{}', 'Verifs9', $1, 'automatisme', $2::jsonb) returning id`,
+		withFirstVersion(
+			`insert into exercises (title, source, created_by, category)
+			 values ('Verifs9 couleurs', 'verifs9c', $1, 'technique') returning id`,
+			{ variations: '$2::jsonb' }
+		),
 		[
 			TEACHER_ID,
 			JSON.stringify([
@@ -610,7 +633,7 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 		.getByRole('option', { name: /^Corrigé/ })
 		.first()
 		.click();
-	const button = page.getByRole('button', { name: 'Telecharger' });
+	const button = page.getByRole('button', { name: 'Télécharger', exact: true });
 	await expect(button).toBeEnabled({ timeout: 90_000 });
 	const download = page.waitForEvent('download', { timeout: 120_000 });
 	await button.click();

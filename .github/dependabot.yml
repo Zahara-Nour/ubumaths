@@ -20,9 +20,21 @@ updates:
     ignore:
       - dependency-name: '@myriaddreamin/typst.ts'
       - dependency-name: '@myriaddreamin/typst-ts-web-compiler'
+      # mathlive est corrigé chez nous (`patches/`, version exacte) : sa montée ferait
+      # échouer l'installation et bloquerait tout son groupe. À la main, voir
+      # docs/pratiques/environnement-de-dev.md (écart V362, 2026-12-24)
+      - dependency-name: mathlive
     groups:
-      # One PR for all non-major bumps (patch + minor).
-      minor-and-patch:
+      # Patch et mineures, en deux PR : dépendances de l'appli et outils de dev.
+      # Une PR unique de 59 montées restait rouge pour une seule (#3591,
+      # chantier `failles-auto`) et bloquait les 58 autres.
+      appli-minor-and-patch:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      dev-minor-and-patch:
+        dependency-type: development
         update-types:
           - minor
           - patch

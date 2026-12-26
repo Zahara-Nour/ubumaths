@@ -1,0 +1,177 @@
+{
+	"id": "52633514-0387-4a39-8545-d3e3cda25d00",
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Cours : racines et forme factorisée",
+	"description": "Choix : r racine ⟺ f(r) = 0 ; f(x) = a(x − x1)(x − x2) ; racines lues sur la forme factorisée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le réel $r$ est une racine de la fonction polynôme $f$ lorsque :\n\n```choix\n- $f(r)=0$\n- $f(0)=r$\n- $f(r)=r$\n- $f(r)>0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une racine de $f$ est un réel $r$ tel que $f(r)=0$ : c'est une solution de l'équation $f(x)=0$."
+				]
+			},
+			"hint": "Une racine annule la fonction."
+		},
+		{
+			"statement": "Si $f(x)=ax^2+bx+c$ a deux racines $x_1$ et $x_2$, alors pour tout réel $x$ :\n\n```choix\n- $f(x)=a(x-x_1)(x-x_2)$\n- $f(x)=(x-x_1)(x-x_2)$\n- $f(x)=a(x+x_1)(x+x_2)$\n- $f(x)=a\\,x_1x_2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=a(x-x_1)(x-x_2)$ : on n'oublie pas le coefficient $a$, et chaque facteur $x-x_i$ s'annule en $x_i$."
+				]
+			},
+			"hint": "Chaque facteur doit s'annuler en une racine ; et le coefficient de $x^2$ doit rester $a$."
+		},
+		{
+			"statement": "Les racines de $f(x)=a(x-x_1)(x-x_2)$ sont :\n\n```choix\n- $x_1$ et $x_2$\n- $-x_1$ et $-x_2$\n- $a$, $x_1$ et $x_2$\n- $0$ et $a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=0\\iff x-x_1=0$ ou $x-x_2=0$ (produit nul, $a\\neq0$) : les racines sont $x_1$ et $x_2$."
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ un facteur $x-x_1$ est-il nul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "course"
+	}
+}

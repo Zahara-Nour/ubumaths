@@ -24,6 +24,7 @@
 
 import { colors } from '../core/terminal-colors';
 import { BaseCommand } from './base-command';
+import { withSessionValues } from '../core/session-values';
 import type { CommandContext, CommandResult } from '../types';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
@@ -39,6 +40,7 @@ import {
 } from '../core/variable-argument';
 import { taylorExpand, TaylorError, MAX_TAYLOR_ORDER } from '../../taylor';
 import { getVariables } from '../../eval/substitute';
+import { radiansInTrigonometry } from '../core/angle-radians';
 
 // =============================================================================
 // Taylor Command
@@ -84,10 +86,11 @@ export class TaylorCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
+					code: 'INPUT_REFUSED',
 					message:
-						'No expression provided. Usage: .taylor <expression> <order> [center][ ; <variable>]'
+						'Il manque la fonction : écris-la après « taylor », comme taylor sin(x) ordre 5 en 0.'
 				}
 			};
 		}
@@ -117,7 +120,9 @@ export class TaylorCommand extends BaseCommand {
 			};
 		}
 
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const chosen = chosenVariable(explicitVariable, parserOptions);
 		if (!chosen.ok) {
 			return {
@@ -211,9 +216,14 @@ export class TaylorCommand extends BaseCommand {
 			// calculé en x) : le développement est l'expression elle-même — comme
 			// `.diff t^2` répond 0 —, là où `taylorExpand` échouait sur la
 			// lettre libre
-			const taylor = getVariables(parseResult.ast).has(varName)
+			// Un angle en degrés, en nombre de radians : `cos(60°)` → ½, `cos(20°)` →
+			// cos(π/9), `sin(x°)` → sin(πx/180) — le développement calculait
+			// `cos(20)`, en radians (registre-reference, PR `.intégrer`)
+			const given = withSessionValues(parseResult.ast, ctx.evalState, { variable: varName });
+			const expanded = radiansInTrigonometry(given);
+			const taylor = getVariables(expanded).has(varName)
 				? taylorExpand(
-						parseResult.ast,
+						expanded,
 						{
 							variable: varName,
 							center,
@@ -221,7 +231,7 @@ export class TaylorCommand extends BaseCommand {
 						},
 						functions
 					)
-				: parseResult.ast;
+				: given;
 
 			// Format output
 			const exprCustom = toCustom(parseResult.ast);

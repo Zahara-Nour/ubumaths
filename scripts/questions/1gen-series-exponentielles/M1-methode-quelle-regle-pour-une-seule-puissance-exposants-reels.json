@@ -1,0 +1,286 @@
+{
+	"id": "67cb7665-bbc1-47d0-a47d-f335281a8306",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-033"
+	},
+	"title": "Méthode : quelle règle pour écrire sous une seule puissance (exposants réels) ?",
+	"description": "Choisir la règle sans faire le calcul, exposants décimaux : produit (ajouter), quotient (soustraire), puissance (multiplier), même exposant (multiplier les bases), somme (aucune règle)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire $1{,}5^{2{,}5}\\times1{,}5^{0{,}5}$ sous la forme la plus simple, il faut :\n\n```choix\n- ajouter les exposants\n- multiplier les exposants\n- multiplier les bases et garder l'exposant\n- aucune règle : calculer chaque puissance, puis faire le calcul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La règle qui convient : $\\textcolor{{{color:primary.0}}}{\\text{ajouter les exposants}}$. $1{,}5^{2{,}5}\\times1{,}5^{0{,}5}=1{,}5^{2{,}5+0{,}5}=1{,}5^3$.",
+					"On multiplie les exposants pour une **puissance d'une puissance**. On multiplie les bases pour un produit de deux puissances de **même exposant**. Pour une **somme**, aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Repère l'opération (produit, quotient, puissance, somme) et ce qui est commun (base ou exposant)."
+		},
+		{
+			"statement": "Pour écrire $\\dfrac{3^{4{,}5}}{3^{1{,}5}}$ sous la forme la plus simple, il faut :\n\n```choix\n- soustraire les exposants\n- ajouter les exposants\n- multiplier les exposants\n- aucune règle : calculer chaque puissance, puis faire le calcul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La règle qui convient : $\\textcolor{{{color:primary.0}}}{\\text{soustraire les exposants}}$. $\\dfrac{3^{4{,}5}}{3^{1{,}5}}=3^{4{,}5-1{,}5}=3^3$.",
+					"On ajoute les exposants pour un **produit** de deux puissances de même base. On multiplie les exposants pour une **puissance d'une puissance**. Pour une **somme**, aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Repère l'opération (produit, quotient, puissance, somme) et ce qui est commun (base ou exposant)."
+		},
+		{
+			"statement": "Pour écrire $\\left(2^{1{,}5}\\right)^3$ sous la forme la plus simple, il faut :\n\n```choix\n- multiplier les exposants\n- ajouter les exposants\n- multiplier les bases et garder l'exposant\n- aucune règle : calculer chaque puissance, puis faire le calcul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La règle qui convient : $\\textcolor{{{color:primary.0}}}{\\text{multiplier les exposants}}$. $\\left(2^{1{,}5}\\right)^3=2^{1{,}5\\times3}=2^{4{,}5}$.",
+					"On ajoute les exposants pour un **produit** de deux puissances de même base. On multiplie les bases pour un produit de deux puissances de **même exposant**. Pour une **somme**, aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Repère l'opération (produit, quotient, puissance, somme) et ce qui est commun (base ou exposant)."
+		},
+		{
+			"statement": "Pour écrire $2^{0{,}5}\\times5^{0{,}5}$ sous la forme la plus simple, il faut :\n\n```choix\n- multiplier les bases et garder l'exposant\n- ajouter les exposants\n- multiplier les exposants\n- aucune règle : calculer chaque puissance, puis faire le calcul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La règle qui convient : $\\textcolor{{{color:primary.0}}}{\\text{multiplier les bases et garder l'exposant}}$. $2^{0{,}5}\\times5^{0{,}5}=(2\\times5)^{0{,}5}=10^{0{,}5}$.",
+					"On ajoute les exposants pour un **produit** de deux puissances de même base. On multiplie les exposants pour une **puissance d'une puissance**. Pour une **somme**, aucune règle : on calcule chaque puissance."
+				]
+			},
+			"hint": "Repère l'opération (produit, quotient, puissance, somme) et ce qui est commun (base ou exposant)."
+		},
+		{
+			"statement": "Pour écrire $2^{1{,}5}+2^{0{,}5}$ sous la forme la plus simple, il faut :\n\n```choix\n- aucune règle : calculer chaque puissance, puis faire le calcul\n- ajouter les exposants\n- multiplier les exposants\n- multiplier les bases et garder l'exposant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La règle qui convient : $\\textcolor{{{color:primary.0}}}{\\text{aucune règle : calculer chaque puissance, puis faire le calcul}}$. $2^{1{,}5}+2^{0{,}5}\\approx2{,}83+1{,}41\\approx4{,}24$, qui n'est pas $2^2=4$.",
+					"On ajoute les exposants pour un **produit** de deux puissances de même base. On multiplie les exposants pour une **puissance d'une puissance**. On multiplie les bases pour un produit de deux puissances de **même exposant**."
+				]
+			},
+			"hint": "Repère l'opération (produit, quotient, puissance, somme) et ce qui est commun (base ou exposant)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Produit : ajouter",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Quotient : soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Puissance : multiplier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Même exposant : bases",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Somme : aucune règle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bases",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -40,7 +40,7 @@ function exercise(variations: ExerciseVariation[] = [variation()]): Exercise {
 	return {
 		id: 'ex-1',
 		title: 'Triple',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		distribution_mode: 'on_demand',
 		variations,

@@ -1,0 +1,180 @@
+{
+	"id": "efa6f449-93a6-45d5-9414-b2c8ad39e3f9",
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-247"
+	},
+	"title": "Cours : définitions d'un décimal, d'un rationnel, d'un irrationnel",
+	"description": "Définitions : décimal (a/10ⁿ), rationnel (p/q), irrationnel (pas rationnel), avec leurs pièges",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nombre est **décimal** quand il peut s'écrire :\n\n```choix\n- $\\dfrac{a}{10^n}$, avec $a$ entier relatif et $n$ entier naturel\n- $\\dfrac{p}{q}$, avec $p$ et $q$ entiers relatifs, $q\\neq0$\n- avec une virgule\n- comme le nombre affiché par la calculatrice\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Décimal : quotient d'un entier par une puissance de $10$, comme $0{,}75=\\dfrac{75}{100}$.",
+					"$\\dfrac{p}{q}$ est la forme d'un rationnel : $\\dfrac{1}{3}$ s'écrit ainsi mais n'est pas décimal. La calculatrice affiche $\\sqrt{2}$ avec une virgule, et $\\sqrt{2}$ n'est pas décimal."
+				]
+			},
+			"hint": "Pense à $0{,}75$ : par quoi le divise-t-on pour retrouver un entier ?"
+		},
+		{
+			"statement": "Un nombre est **rationnel** quand il peut s'écrire :\n\n```choix\n- $\\dfrac{p}{q}$, avec $p$ et $q$ entiers relatifs, $q\\neq0$\n- $\\dfrac{a}{10^n}$, avec $a$ entier relatif et $n$ entier naturel\n- avec un nombre fini de chiffres après la virgule\n- $\\dfrac{p}{q}$, avec $p$ et $q$ réels, $q\\neq0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rationnel : quotient de deux entiers, comme $\\dfrac{1}{3}$ ou $\\dfrac{-7}{4}$.",
+					"« Un nombre fini de chiffres après la virgule » et $\\dfrac{a}{10^n}$ décrivent les décimaux : $\\dfrac{1}{3}=0{,}333\\ldots$ est rationnel sans être décimal. Avec des réels, $\\sqrt{2}=\\dfrac{\\sqrt{2}}{1}$ serait rationnel."
+				]
+			},
+			"hint": "Pense à $\\dfrac{1}{3}$ : il est rationnel. Quelle écriture le décrit ?"
+		},
+		{
+			"statement": "Un nombre réel est **irrationnel** quand :\n\n```choix\n- il ne peut pas s'écrire comme le quotient de deux entiers\n- il a une infinité de chiffres après la virgule\n- il s'écrit avec une racine carrée\n- il est négatif\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Irrationnel : réel qui n'est pas rationnel, comme $\\sqrt{2}$ ou $\\pi$.",
+					"$\\dfrac{1}{3}=0{,}333\\ldots$ a une infinité de chiffres et il est rationnel ; $\\sqrt{9}=3$ s'écrit avec une racine et il est entier ; $-2$ est négatif et entier."
+				]
+			},
+			"hint": "Irrationnel veut dire « pas rationnel ». Qu'est-ce qu'un rationnel ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a sur 10 puissance n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p sur q",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : virgule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p sur q entiers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a sur 10 puissance n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre fini de chiffres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p et q réels",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas un quotient d'entiers",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : infinité de chiffres",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : négatif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

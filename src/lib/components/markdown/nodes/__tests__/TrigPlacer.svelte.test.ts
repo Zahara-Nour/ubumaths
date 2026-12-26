@@ -1,6 +1,6 @@
 /**
  * Point à placer sur le cercle trigonométrique, à l'écran (chantier
- * `docs/wip/cercle-trotteuse-progress.md` § 4 et § 6)
+ * `docs/archive/wip/cercle-trotteuse-progress.md` § 4 et § 6)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */
@@ -303,5 +303,24 @@ describe('Cercle à placer — hors question, et dans une question', () => {
 		tapAt(root, -PI / 4);
 		await expect.poll(() => values[0]).toBe('8');
 		await expect.poll(() => values[1]).toBe('21');
+	});
+});
+
+describe('Cercle résolu (solution: oui, outil 24)', () => {
+	it('les crans et les points justes, nommés ; ni geste ni boutons', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: {
+				content: ['```trig', 'placer: M = 2*pi/3 ; N = -pi/4', 'solution: oui', '```'].join(
+					'\n'
+				) as ResolvedMarkdown
+			}
+		});
+		const root = screen.container;
+		expect(root.querySelectorAll('.trig-circle-tick')).toHaveLength(24);
+		expect(root.querySelectorAll('circle.trig-mark')).toHaveLength(2);
+		expect(root.querySelector('[role="slider"]')).toBeNull();
+		expect(root.querySelectorAll('button')).toHaveLength(0);
+		expect(root.querySelector('.trig-erreur')).toBeNull();
 	});
 });

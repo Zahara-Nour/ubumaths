@@ -1,0 +1,43 @@
+{
+	"id": "7d645e1a-2899-44ce-b701-1741a4b8e4cf",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-312"
+	},
+	"title": "Cours : combinaisons et formule du coefficient binomial",
+	"description": "Carte de cours : combinaison = partie à k éléments, formules de n parmi k",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une combinaison de $k$ éléments d'un ensemble à $n$ éléments ? Combien y en a-t-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $E$ un ensemble à $n$ éléments et $0\\leqslant k\\leqslant n$. Une **combinaison** de $k$ éléments de $E$ est une **partie** de $E$ à $k$ éléments (l'ordre ne compte pas).",
+					"Leur nombre est\n\n$$\\binom{n}{k}=\\dfrac{n\\times(n-1)\\times\\cdots\\times(n-k+1)}{k!}=\\dfrac{n!}{k!\\,(n-k)!}.$$"
+				]
+			},
+			"hint": "C'est une partie : on compte les $k$-uplets d'éléments distincts, puis on oublie l'ordre."
+		},
+		{
+			"statement": "Donne deux écritures de $\\dbinom{n}{k}$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $E$ un ensemble à $n$ éléments et $0\\leqslant k\\leqslant n$. Une **combinaison** de $k$ éléments de $E$ est une **partie** de $E$ à $k$ éléments (l'ordre ne compte pas).",
+					"Leur nombre est\n\n$$\\binom{n}{k}=\\dfrac{n\\times(n-1)\\times\\cdots\\times(n-k+1)}{k!}=\\dfrac{n!}{k!\\,(n-k)!}.$$"
+				]
+			},
+			"hint": "L'une avec un produit de $k$ facteurs, l'autre avec des factorielles."
+		}
+	],
+	"testSpecs": []
+}

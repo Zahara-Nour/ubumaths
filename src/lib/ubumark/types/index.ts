@@ -25,6 +25,7 @@ export type {
 	MentionNode,
 	HintReferenceNode,
 	InternalLinkNode,
+	CurriculumPointNode,
 	InternalLinkReferenceType,
 	InlineNode,
 	// Block nodes
@@ -225,6 +226,36 @@ export type { RobotNode, RobotIssue, RobotSpec, RobotScene, Instruction } from '
 
 // LABYRINTHE (bloc ```labyrinthe)
 export type { LabyrintheNode, LabyrintheIssue, LabyrintheSpec, Regle } from './labyrinthe';
+
+// RAYER (bloc ```rayer)
+export type { RayerNode, RayerIssue, RayerSpec, Nombres } from './rayer';
+// TRAVERSER (bloc ```traverser)
+export type { TraverserNode, TraverserIssue, TraverserSpec } from './traverser';
+
+// ENGRENAGES (bloc ```engrenages)
+export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrenages';
+
+// TRI (bloc ```tri)
+export type { TriNode, TriIssue, TriMethod } from './tri';
+
+// YOHAKU (bloc ```yohaku)
+export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation } from './yohaku';
+
+// TABLEUR (bloc ```tableur)
+export type { TableurNode, TableurIssue, TableurSpec } from './tableur';
+// ÉCHIQUIER (bloc ```echiquier)
+export type { EchiquierNode, EchiquierIssue, EchiquierSpec } from './echiquier';
+
+// MOTIF (bloc ```motif)
+export type { MotifNode, MotifIssue, MotifSpec, MotifGrille, MotifPieces } from './motif';
+
+// PYTHON À ÉCRIRE (bloc ```python-a-ecrire)
+export type {
+	PythonAEcrireNode,
+	PythonAEcrireIssue,
+	PythonAEcrireSpec,
+	PythonExigence
+} from './python-a-ecrire';
 
 // ============================================================================
 // PARTAGE (bloc ```partage)

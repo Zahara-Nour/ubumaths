@@ -1,38 +1,17 @@
 /**
- * Questions de cours (Q110 b) — lecture et écriture du marqueur dans l'éditeur
- * ============================================================================
+ * Questions de cours (Q110 b) — filtre de la liste admin
+ * ======================================================
  *
- * Le marqueur d'intention est `options.courseQuestion === true` (cf.
- * `isCourseQuestion` dans `types.ts`). Une carte de cours est toujours une
- * question de cours : l'éditeur force alors le marqueur.
+ * Une question de cours est un modèle d'intention Cours ou Méthode (ADR 0057,
+ * `isCourseQuestion` dans `types.ts`), ou une carte de cours. L'ancien marqueur
+ * `options.courseQuestion` ne compte plus (PR 3 du chantier).
+ * Lecture et écriture de l'intention : `template-intent.ts`.
  */
-
-import type { QuestionTemplate, QuestionType } from './types';
-
-// Types
-type TemplateOptions = NonNullable<QuestionTemplate['options']>;
-
-// Functions
-
-/** Lecture : la case « Question de cours » est-elle cochée pour ces options ? */
-export function readCourseQuestionOption(options: QuestionTemplate['options']): boolean {
-	return options?.courseQuestion === true;
-}
 
 /**
- * Écriture : pose `courseQuestion: true` sur les options en construction si la
- * case est cochée, ou si le modèle est une carte de cours (forcé). Sinon, aucune
- * clé : une option absente ne pollue pas la colonne jsonb.
+ * Filtre PostgREST (`.or(...)`) des questions de cours : carte de cours, ou
+ * intention Cours / Méthode. Vérifié contre la vraie base
+ * (question-de-cours-filtre.test.ts). Même règle que `isCourseQuestion`.
  */
-export function applyCourseQuestionOption(
-	options: TemplateOptions,
-	state: { checked: boolean; questionType: QuestionType }
-): void {
-	if (state.checked || state.questionType === 'course_card') options.courseQuestion = true;
-}
-
-/**
- * Filtre PostgREST (`.or(...)`) des questions de cours : carte de cours OU marqueur
- * `options.courseQuestion`. Vérifié contre la vraie base (question-de-cours-filtre.test.ts).
- */
-export const COURSE_QUESTION_FILTER = 'type.eq.course_card,options->>courseQuestion.eq.true';
+export const COURSE_QUESTION_FILTER =
+	'type.eq.course_card,options->>intent.eq.course,options->>intent.eq.method';

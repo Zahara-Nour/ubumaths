@@ -1,0 +1,128 @@
+{
+	"id": "756bdbb7-edaa-4263-bd19-493620183371",
+	"title": "Nombre négatif défini par une soustraction",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"nullTerms": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "0 - a"
+					},
+					"expectedAnswer": "0-{{a}}"
+				}
+			],
+			"statement": "Écris la soustraction définissant le nombre :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "expression1",
+					"expression": "-a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition.** Le nombre $-a$ est le résultat de la soustraction $0 - a$ : c’est le nombre qu’il faut ajouter à $a$ pour obtenir $0$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{-}{{a}} &= 0 - \\textcolor{{{color:primary.0}}}{{{a}}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0-15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "bonne réponse"
+		},
+		{
+			"answers": ["0-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "borne basse"
+		},
+		{
+			"answers": ["0-20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "borne haute"
+		},
+		{
+			"answers": ["-15"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "recopie du nombre : pas une soustraction"
+		},
+		{
+			"answers": ["0+(-15)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "addition de l'opposé : pas la soustraction demandée"
+		},
+		{
+			"answers": ["1-16"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "autre soustraction égale"
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "oubli du signe"
+		},
+		{
+			"answers": ["0-(15)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "parenthèses inutiles"
+		}
+	]
+}

@@ -13,6 +13,7 @@
 
 import { Fraction } from './fraction';
 import type { RandomVariableLaw } from './random-variable';
+import { checkProbability, type Tail } from './tails';
 
 // =============================================================================
 // Fonctions
@@ -171,8 +172,8 @@ function horner(coefficients: readonly number[], x: number): number {
 /**
  * Φ⁻¹(p) pour 0 < p < 1, sans table (D7, simulation de la loi normale) :
  * approximation rationnelle d'Acklam (erreur relative < 1,2 × 10⁻⁹), affinée
- * par un pas de Halley sur `normalCdf` (≈ 10⁻¹⁵). Le pas est sauté dans les
- * queues extrêmes (|z| > 37), où la densité sous-déborde.
+ * par un pas de Halley sur `normalCdf` (≈ 10⁻¹⁵). Le pas est sauté seulement
+ * quand la densité sous-déborde (|z| > 38,5, p < 10⁻³²³).
  */
 export function normalQuantile(p: number): number {
 	// Symétrie exacte : 1 − p est exact pour p > 0,5, et la queue basse est la
@@ -187,8 +188,15 @@ export function normalQuantile(p: number): number {
 		const r = q * q;
 		z = (horner(QUANTILE_A, r) * q) / (horner(QUANTILE_B, r) * r + 1);
 	}
-	if (Math.abs(z) > 37) return z;
-	const u = (normalCdf(z) - p) * Math.sqrt(2 * Math.PI) * Math.exp((z * z) / 2);
+	let u: number;
+	if (Math.abs(z) <= 37) {
+		u = (normalCdf(z) - p) * Math.sqrt(2 * Math.PI) * Math.exp((z * z) / 2);
+	} else {
+		// e^(z²/2) déborderait : diviser par la densité, tant qu'elle ne sous-déborde pas
+		const density = Math.exp(-(z * z) / 2) / Math.sqrt(2 * Math.PI);
+		if (density === 0) return z;
+		u = (normalCdf(z) - p) / density;
+	}
 	return z - u / (1 + (z * u) / 2);
 }
 
@@ -223,4 +231,24 @@ export function normalMoments(mu: Fraction, variance: Fraction): RandomVariableL
 		deviation: Math.sqrt(variance.toNumber()),
 		exactDeviation: variance.sqrt()
 	};
+}
+
+// =============================================================================
+// Quantiles (chantier lois-post-bac, PR L1a)
+// =============================================================================
+
+/**
+ * x tel que P(X ⩽ x) = p (`lower`) ou P(X > x) = p (`upper`) pour
+ * X ~ N(μ ; σ²) : μ ± σ·Φ⁻¹(p), la queue haute par symétrie (sans 1 − p).
+ */
+export function normalQuantileOf(mu: number, sigma: number, tail: Tail, p: number): number {
+	checkProbability(p);
+	const z = normalQuantile(p);
+	return tail === 'lower' ? mu + sigma * z : mu - sigma * z;
+}
+
+/** x tel que P(X ⩽ x) = p : −ln(1 − p)/λ ; tel que P(X > x) = p : −ln(p)/λ */
+export function exponentialQuantile(lambda: number, tail: Tail, p: number): number {
+	checkProbability(p);
+	return tail === 'lower' ? -Math.log1p(-p) / lambda : -Math.log(p) / lambda;
 }

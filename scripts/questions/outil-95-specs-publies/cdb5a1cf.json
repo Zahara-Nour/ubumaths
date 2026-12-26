@@ -1,0 +1,650 @@
+{
+	"id": "cdb5a1cf-f8df-4ab1-9305-4d1b5b790711",
+	"title": "Sens de variation par le quotient u(n+1)/u(n)",
+	"description": "Calculer u(n+1)/u(n) (n/kⁿ, a × qⁿ, (n+1)/kⁿ) ou conclure du quotient comparé à 1 pour une suite à termes positifs (pièges : quotient inversé, kⁿ/kⁿ⁺¹ simplifié en 1)",
+	"grades": ["1_SPE"],
+	"level": 5,
+	"delay": 75,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"hint": "Écris $u_{n+1}$ en remplaçant $n$ par $n+1$, puis multiplie-le par l'inverse de $u_n$ et simplifie les puissances.",
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "($n+1)/v",
+						"acceptable": "u/v"
+					},
+					"expectedAnswer": "\\frac{n+1}{ {{k}}n}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "\\frac{ {{k}}n}{n+1}",
+							"message": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+						},
+						{
+							"label": "Puissances simplifiées en 1",
+							"answer": "\\frac{n+1}{n}",
+							"message": "Tu as simplifié ${{k}}^n$ et ${{k}}^{n + 1}$ comme s'ils étaient égaux : leur quotient vaut ${{k}}$."
+						},
+						{
+							"label": "Multiplié au lieu de divisé",
+							"answer": "\\frac{ {{k}}(n+1)}{n}",
+							"message": "Tu as multiplié par ${{k}}$ au lieu de diviser : ${{k}}^{n + 1}$ est au dénominateur de $u_{n + 1}$."
+						}
+					]
+				}
+			],
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{n}{ {{k}}^n}$.\n\nExprime $\\dfrac{u_{n+1}}{u_n}$ en fonction de $n$, sous la forme d'un seul quotient simplifié.\n\n$\\dfrac{u_{n+1}}{u_n}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=\\dfrac{n+1}{ {{k}}^{n+1}}$.",
+					"$\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{ {{k}}^{n+1}}\\times\\dfrac{ {{k}}^n}{n}$ et $\\dfrac{ {{k}}^n}{ {{k}}^{n+1}}=\\dfrac{1}{ {{k}} }$.",
+					"Donc $\\dfrac{u_{n+1}}{u_n}=\\textcolor{{{color:primary.0}}}{\\dfrac{n+1}{ {{k}}n}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris $u_{n+1}$ en remplaçant $n$ par $n+1$, puis simplifie le quotient : le coefficient et les puissances se simplifient.",
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "{{eval:q10/10}}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "{{eval:10/q10}}",
+							"message": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+						},
+						{
+							"label": "Coefficient gardé",
+							"answer": "{{a}}",
+							"message": "Tu as gardé le coefficient ${{a}}$ : il est dans $u_{n + 1}$ et dans $u_n$, il se simplifie."
+						},
+						{
+							"label": "Terme u₁ au lieu du quotient",
+							"answer": "{{eval:a*q10/10;d}}",
+							"message": "Tu as calculé $u_1$, pas le quotient $\\dfrac{u_{n+1}}{u_n}$."
+						}
+					]
+				}
+			],
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\times{{eval:q10/10;d}}^n$.\n\nCalcule $\\dfrac{u_{n+1}}{u_n}$.\n\n$\\dfrac{u_{n+1}}{u_n}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q10",
+					"expression": "4|6|8|12|15|25"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$u_{n+1}={{a}}\\times{{eval:q10/10;d}}^{n+1}$.",
+					"$\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{a}}\\times{{eval:q10/10;d}}^{n+1}}{ {{a}}\\times{{eval:q10/10;d}}^n}={{eval:q10/10;d}}^{n+1-n}=\\textcolor{{{color:primary.0}}}{{{eval:q10/10;d}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris $u_{n+1}$ en remplaçant $n$ par $n+1$, puis multiplie-le par l'inverse de $u_n$ et simplifie les puissances.",
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "($n+2)/v",
+						"acceptable": "u/v"
+					},
+					"expectedAnswer": "\\frac{n+2}{ {{k}}(n+1)}",
+					"expectedErrors": [
+						{
+							"label": "Quotient inversé",
+							"answer": "\\frac{ {{k}}(n+1)}{n+2}",
+							"message": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+						},
+						{
+							"label": "Puissances simplifiées en 1",
+							"answer": "\\frac{n+2}{n+1}",
+							"message": "Tu as simplifié ${{k}}^n$ et ${{k}}^{n + 1}$ comme s'ils étaient égaux : leur quotient vaut ${{k}}$."
+						},
+						{
+							"label": "Multiplié au lieu de divisé",
+							"answer": "\\frac{ {{k}}(n+2)}{n+1}",
+							"message": "Tu as multiplié par ${{k}}$ au lieu de diviser : ${{k}}^{n + 1}$ est au dénominateur de $u_{n + 1}$."
+						}
+					]
+				}
+			],
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{n+1}{ {{k}}^n}$.\n\nExprime $\\dfrac{u_{n+1}}{u_n}$ en fonction de $n$, sous la forme d'un seul quotient simplifié.\n\n$\\dfrac{u_{n+1}}{u_n}=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=\\dfrac{(n+1)+1}{ {{k}}^{n+1}}=\\dfrac{n+2}{ {{k}}^{n+1}}$.",
+					"$\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+2}{ {{k}}^{n+1}}\\times\\dfrac{ {{k}}^n}{n+1}$ et $\\dfrac{ {{k}}^n}{ {{k}}^{n+1}}=\\dfrac{1}{ {{k}} }$.",
+					"Donc $\\dfrac{u_{n+1}}{u_n}=\\textcolor{{{color:primary.0}}}{\\dfrac{n+2}{ {{k}}(n+1)}}$."
+				]
+			}
+		},
+		{
+			"hint": "Les termes sont positifs : compare le quotient $\\dfrac{u_{n+1}}{u_n}$ à $1$, pour tout $n$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{rep}}"
+				}
+			],
+			"statement": "Une suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n>0$ et :\n\n$$\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+{{a}}}{n+{{b}}}$$\n\nQue peut-on dire du sens de variation de la suite $(u_n)$ ?\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "sa",
+					"expression": "eval:min(max(a-b,0),1)"
+				},
+				{
+					"name": "rep",
+					"expression": "eval:1-sa"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"Les termes sont **positifs** : $u_{n+1}>u_n$ revient à $\\dfrac{u_{n+1}}{u_n}>1$, et $u_{n+1}<u_n$ à $\\dfrac{u_{n+1}}{u_n}<1$.",
+					"Pour tout $n$, $n+{{a}}{{if:sa==1|>|<}}n+{{b}}$ et $n+{{b}}>0$, donc $\\dfrac{u_{n+1}}{u_n}{{if:sa==1|>|<}}1$.",
+					"Donc $u_{n+1}{{if:sa==1|>|<}}u_n$ pour tout $n$ : la suite est $\\textcolor{{{color:primary.0}}}{\\text{ {{if:sa==1|croissante|décroissante}} }}$."
+				]
+			}
+		},
+		{
+			"hint": "Les termes sont positifs : compare le quotient $\\dfrac{u_{n+1}}{u_n}$ à $1$, pour tout $n$.",
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "Une suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n>0$ et :\n\n$$\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{k}} }{n+1}$$\n\nQue peut-on dire du sens de variation de la suite $(u_n)$ ?\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les termes sont **positifs** : $u_{n+1}>u_n$ revient à $\\dfrac{u_{n+1}}{u_n}>1$, et $u_{n+1}<u_n$ à $\\dfrac{u_{n+1}}{u_n}<1$.",
+					"Pour $n=0$ : $\\dfrac{u_{n+1}}{u_n}={{k}}>1$, donc $u_1>u_0$.",
+					"Pour $n={{k}}$ : $\\dfrac{u_{ {{eval:k+1}} }}{u_{ {{k}} }}=\\dfrac{ {{k}} }{ {{eval:k+1}} }<1$, donc $u_{ {{eval:k+1}} }<u_{ {{k}} }$.",
+					"Le quotient passe de part et d'autre de $1$ : la suite est $\\textcolor{{{color:primary.0}}}{\\text{ni croissante, ni décroissante}}$."
+				]
+			}
+		},
+		{
+			"hint": "Les termes sont positifs : compare le quotient $\\dfrac{u_{n+1}}{u_n}$ à $1$, pour tout $n$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}"
+				}
+			],
+			"statement": "Une suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n>0$ et :\n\n$$\\dfrac{u_{n+1}}{u_n}=1{{if:s==0|+|-}}\\dfrac{1}{n+{{k}}}$$\n\nQue peut-on dire du sens de variation de la suite $(u_n)$ ?\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les termes sont **positifs** : $u_{n+1}>u_n$ revient à $\\dfrac{u_{n+1}}{u_n}>1$, et $u_{n+1}<u_n$ à $\\dfrac{u_{n+1}}{u_n}<1$.",
+					"Pour tout $n$, $\\dfrac{1}{n+{{k}}}>0$, donc $\\dfrac{u_{n+1}}{u_n}{{if:s==0|>|<}}1$.",
+					"Donc $u_{n+1}{{if:s==0|>|<}}u_n$ pour tout $n$ : la suite est $\\textcolor{{{color:primary.0}}}{\\text{ {{if:s==0|croissante|décroissante}} }}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{n+1}{2n}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "u_n = n/2ⁿ : (n+1)/(2n)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{n+1}{2}\\times\\frac{1}{n}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Autre écriture : (n+1)/2 × 1/n refusée (pas un seul quotient)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2^n(n+1)}{2^{n+1}n}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Non simplifié : puissances laissées dans le quotient (perfectible)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2n+2}{4n}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Non simplifié : numérateur et dénominateur multipliés par 2 (perfectible)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{n+1}{n\\times2}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["numberFirst"]
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Autre écriture : (n+1)/(n × 2), symbole de multiplication (perfectible)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2n}{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{n+1}{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as simplifié $2^n$ et $2^{n + 1}$ comme s'ils étaient égaux : leur quotient vaut $2$."
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Erreur prévue : puissances simplifiées en 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2(n+1)}{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $2$ au lieu de diviser : $2^{n + 1}$ est au dénominateur de $u_{n + 1}$."
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Erreur prévue : multiplié par 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{n+1}{2^{n+1}}\\times\\frac{2^n}{n}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Non simplifié : produit de deux quotients",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{n+1}{3n}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "u_n = n/3ⁿ : (n+1)/(3n)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"q10": "15"
+			},
+			"description": "u_n = 3 × 1,5ⁿ : 1,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"q10": "15"
+			},
+			"description": "Autre écriture : 3/2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+			},
+			"variables": {
+				"a": "3",
+				"q10": "15"
+			},
+			"description": "Erreur prévue : quotient inversé (2/3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le coefficient $3$ : il est dans $u_{n + 1}$ et dans $u_n$, il se simplifie."
+			},
+			"variables": {
+				"a": "3",
+				"q10": "15"
+			},
+			"description": "Erreur prévue : coefficient gardé (3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $u_1$, pas le quotient $\\dfrac{u_{n+1}}{u_n}$."
+			},
+			"variables": {
+				"a": "3",
+				"q10": "15"
+			},
+			"description": "Erreur prévue : u₁ (4,5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"q10": "8"
+			},
+			"description": "u_n = 5 × 0,8ⁿ : 0,8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{n+2}{4(n+1)}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "u_n = (n+1)/4ⁿ : (n+2)/(4(n+1))",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{n+2}{4n+4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Autre écriture : (n+2)/(4n+4)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{4^n(n+2)}{4^{n+1}(n+1)}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Non simplifié : puissances laissées dans le quotient, produits collés (perfectible)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{2n+4}{8n+8}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Non simplifié : numérateur et dénominateur multipliés par 2 (perfectible)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{(n+2)\\times4^n}{4^{n+1}\\times(n+1)}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Non simplifié : puissances laissées dans le quotient (perfectible)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{n+2}{4^{n+1}}\\times\\frac{4^n}{n+1}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Non simplifié : produit de deux quotients",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{4(n+1)}{n+2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\dfrac{u_n}{u_{n+1}}$ : c'est $u_{n + 1}$ qu'on divise par $u_n$."
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur prévue : quotient inversé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{n+2}{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as simplifié $4^n$ et $4^{n + 1}$ comme s'ils étaient égaux : leur quotient vaut $4$."
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur prévue : puissances simplifiées en 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{4(n+2)}{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $4$ au lieu de diviser : $4^{n + 1}$ est au dénominateur de $u_{n + 1}$."
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur prévue : multiplié par 4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"description": "(n+5)/(n+2) : croissante",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"description": "Erreur : décroissante",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3"
+			},
+			"description": "(n+1)/(n+3) : décroissante",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3"
+			},
+			"description": "Erreur : ni l'une ni l'autre (le quotient dépend de n)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "4/(n+1) : ni l'une ni l'autre",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur : croissante (vu seulement n = 0)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4"
+			},
+			"description": "Erreur : décroissante (le quotient décroît)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"s": "0"
+			},
+			"description": "1 + 1/(n+3) : croissante",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"s": "1"
+			},
+			"description": "1 − 1/(n+3) : décroissante",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"s": "1"
+			},
+			"description": "Erreur : croissante (quotient positif)",
+			"variationIndex": 5
+		}
+	]
+}

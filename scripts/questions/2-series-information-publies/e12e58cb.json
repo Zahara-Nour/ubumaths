@@ -1,0 +1,127 @@
+{
+	"id": "e12e58cb-1630-4bfe-bb43-5726c325a918",
+	"title": "Trouver le coefficient multiplicateur",
+	"description": "Augmentation",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+a/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/100;d}}",
+							"message": "Tu as donné le taux : le coefficient multiplicateur d'une hausse est 1 + taux.",
+							"label": "Taux seul"
+						},
+						{
+							"answer": "{{eval:1+a}}",
+							"message": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 + 0,07.",
+							"label": "Pourcentage non divisé"
+						},
+						{
+							"answer": "{{eval:1-a/100;d}}",
+							"message": "C'est une augmentation : le coefficient est plus grand que 1, on ajoute le taux à 1.",
+							"label": "Coefficient de baisse"
+						}
+					]
+				}
+			],
+			"statement": "Donne le coefficient multiplicateur associé à une augmentation de ${{a}}\\,\\%$.\n\nLe coefficient multiplicateur est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30|100|200|50"
+				}
+			],
+			"correction": {
+				"steps": ["Le coefficient multiplicateur est $1+\\dfrac{ {{a}} }{100}={{eval:1+a/100;d}}$."]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "1,5 pour +50 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "200"
+			},
+			"description": "3 pour +200 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1.07"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "1,07 pour +7 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "confusion 1,7",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : 0,07",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0{,}07"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le taux : le coefficient multiplicateur d'une hausse est 1 + taux."
+			}
+		},
+		{
+			"description": "Erreur prévue : 8",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'écrit sur 100 : 7 %, c'est 0,07, et le coefficient est 1 + 0,07."
+			}
+		},
+		{
+			"description": "Erreur prévue : 0,93",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0{,}93"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une augmentation : le coefficient est plus grand que 1, on ajoute le taux à 1."
+			}
+		}
+	]
+}

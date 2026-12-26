@@ -1,0 +1,123 @@
+{
+	"id": "3f34d4f1-3046-49c0-bdf7-09d416a70a96",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Cours : changement de variable z = ln y (choix)",
+	"description": "Choix : z = ln y et z = ax + b donnent y = eᵇ·eᵃˣ ; changement de variable pour une allure exponentielle",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a posé $z=\\ln y$ et obtenu l'ajustement $z=ax+b$. Quelle est alors l'expression de $y$ ?\n\n```choix\n- $y=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$\n- $y=\\mathrm{e}^{ax}+\\mathrm{e}^{b}$\n- $y=\\ln(ax+b)$\n- $y=a\\,\\mathrm{e}^{x}+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$."]
+			},
+			"hint": "$z=\\ln y$ équivaut à $y=\\mathrm{e}^{z}$."
+		},
+		{
+			"statement": "Un nuage de points a une allure exponentielle (les $y_i$ croissent de plus en plus vite). Quel changement de variable permet un ajustement affine ?\n\n```choix\n- $z=\\ln y$\n- $z=\\mathrm{e}^{y}$\n- $t=x^{2}$\n- $z=\\dfrac{1}{y}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $y\\approx k\\,\\mathrm{e}^{ax}$, alors $\\ln y\\approx ax+\\ln k$ : le nuage $\\left(x_i\\,;\\ln y_i\\right)$ est presque aligné."
+				]
+			},
+			"hint": "Quelle fonction transforme une exponentielle en fonction affine ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "eᵇ·eᵃˣ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : eᵃˣ + eᵇ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ln(ax + b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a eˣ + b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "z = ln y",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : z = eʸ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = x²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : z = 1/y",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

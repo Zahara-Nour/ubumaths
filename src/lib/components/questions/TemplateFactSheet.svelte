@@ -44,8 +44,8 @@
 						<Badge variant={sheet.published ? 'default' : 'secondary'}>{sheet.statusLabel}</Badge>
 						{#if full}
 							<Badge variant="outline">{sheet.typeLabel}</Badge>
-							{#if sheet.courseQuestion}
-								<Badge variant="outline">Question de cours</Badge>
+							{#if sheet.intentLabel}
+								<Badge variant="outline">Intention : {sheet.intentLabel}</Badge>
 							{/if}
 						{/if}
 						{#each sheet.grades as grade (grade)}

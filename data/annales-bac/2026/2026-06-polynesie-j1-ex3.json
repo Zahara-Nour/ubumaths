@@ -1,0 +1,30 @@
+{
+	"title": "La suite récurrente de la fonction ln(3x² + 1)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"derivation",
+		"logarithme",
+		"continuite-tvi"
+	],
+	"points": [
+		"1SPE-377",
+		"1SPE-231",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-432"
+	],
+	"tags": [],
+	"official": "26-MATJ1PO1",
+	"notes": [
+		"Définition de la suite : « u0 = 2 et pour tout entier n ≥ 0 » mis dans la phrase, la relation de récurrence seule hors ligne (largeur de l'écran).",
+		"Figure : les noms des axes (u_n et n) ne sont pas repris."
+	]
+}

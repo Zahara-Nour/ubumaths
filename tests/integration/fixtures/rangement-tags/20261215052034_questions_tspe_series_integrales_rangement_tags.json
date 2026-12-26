@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261215052034_questions_tspe_series_integrales_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f185736c-47cc-4735-a5df-49eceb9589bc",
+			"title": "Cours : linéarité et positivité de l'intégrale (carte)",
+			"fichier": "N1-cours-carte-linearite-positivite.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "linéarité",
+			"points": ["TSPE-480"]
+		},
+		{
+			"id": "e2a231de-a2ea-435f-b759-7b5f1c41e277",
+			"title": "Cours : l'intégration par parties (carte)",
+			"fichier": "N2-cours-carte-integration-par-parties.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-484"]
+		},
+		{
+			"id": "1bd91c5b-06af-4dd4-a315-0788c844bb4b",
+			"title": "Méthode : intégration par parties, que poser ?",
+			"fichier": "N3-methode-ipp-que-poser.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "cdfcedb6-bd40-4764-b799-cd5103822460",
+			"title": "Méthode : étudier une suite d'intégrales",
+			"fichier": "N4-methode-etudier-suite-integrales.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -385,3 +385,96 @@ describe('checkTemplate — point à construire sur papier uni (lot 2b)', () => 
 		expect(report.passed).toBe(false);
 	});
 });
+
+/** Outil n° 82 : « Colorie le disque de centre O et de rayon OA » ; `r` = le rayon */
+function regionTemplate(r: string): QuestionTemplate {
+	return {
+		id: 'tmp',
+		title: 'Colorier un disque',
+		status: 'draft',
+		variations: [
+			{
+				statement: templateMarkdown(
+					[
+						'Colorie le disque de centre $O$ passant par $A$.',
+						'',
+						'```figure-a-completer',
+						'fenetre: 0 ; 10 ; 0 ; 10',
+						'verifier: colorier disque(O, passant=A)',
+						'---',
+						'O = point(5, 5)',
+						'A = point(5 + {{r}}, 5)',
+						'```'
+					].join('\n')
+				),
+				variables: [{ name: 'r', expression: r }]
+			}
+		],
+		grades: ['6'],
+		level: 1,
+		testSpecs: [
+			{
+				description: 'le cercle au compas, puis un toucher dedans',
+				variables: { r: '3' },
+				answers: ['cercle(5;5;8;5)|colorier(5;6)'],
+				expected: { status: 'correct' }
+			},
+			{
+				description: 'l’extérieur colorié',
+				variables: { r: '3' },
+				answers: ['cercle(5;5;8;5)|colorier(1;1)'],
+				expected: { status: 'incorrect' }
+			}
+		]
+	} as QuestionTemplate;
+}
+
+describe('checkTemplate — région à colorier (outil n° 82)', () => {
+	it('modèle juste : importable, specs jugées par le vrai juge', () => {
+		const report = checkTemplate(regionTemplate('2..4'), { instances: 10 });
+		expect(report.reasons).toEqual([]);
+		expect(report.specs.every((spec) => spec.passed)).toBe(true);
+		expect(report.passed).toBe(true);
+	});
+
+	it('disque qui sort de la fenêtre à certains tirages : NON importable', () => {
+		const report = checkTemplate(regionTemplate('3..6'), { instances: 10 });
+		expect(
+			report.figures.failures.some((f) => f.errors[0].includes('le cercle sort de la fenêtre'))
+		).toBe(true);
+		expect(report.passed).toBe(false);
+	});
+});
+
+describe('checkTemplate — épure (gestes: et solution de l’auteur)', () => {
+	const epure = (yb: string) =>
+		withFigure(figureTemplate(yb, { verifier: 'droite m = mediatrice(A, B)' }), [
+			['fenetre: 0 ; 10 ; 0 ; 6', 'fenetre: -3 ; 14 ; -8 ; 12'],
+			[
+				'outils: droite',
+				[
+					'gestes: 3',
+					'tracer: c1 = cercle(A, passant=B)',
+					'tracer: c2 = cercle(B, passant=A)',
+					'tracer: P = intersection(c1, c2, 1)',
+					'tracer: Q = intersection(c1, c2, 2)',
+					'tracer: m = droite(P, Q)'
+				].join('\n')
+			]
+		]);
+
+	it('solution juste à chaque tirage : importable', () => {
+		const report = checkTemplate(epure('n'), { instances: 10 });
+		expect(report.generation.failures).toEqual([]);
+		expect(report.figures).toEqual({ checked: 10, failures: [] });
+	});
+
+	it('solution infaisable à certains tirages seulement : NON importable', () => {
+		// n = 4 : B = (8, 10), un croisement sort de la fenêtre
+		const report = checkTemplate(epure('eval:3*n-2'), { instances: 20 });
+		expect(report.figures.failures.length).toBeGreaterThan(0);
+		expect(report.figures.failures.length).toBeLessThan(20);
+		expect(report.figures.failures[0].errors[0]).toContain('fenêtre');
+		expect(report.passed).toBe(false);
+	});
+});

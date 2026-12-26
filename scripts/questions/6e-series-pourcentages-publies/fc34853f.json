@@ -1,0 +1,87 @@
+{
+	"id": "fc34853f-1de7-4c8a-96cb-57132357206f",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$10\\%$ d'un multiple de $10$",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Calcule $10\\%$ de ${{eval:a*10}}$.\n\n$10\\%$ de ${{eval:a*10}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..50"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10\\%$ signifie $\\frac{1}{10}$ donc $10\\%$ de ${{eval:a*10}}$ est égal à ${{eval:a*10}} \\div 10= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "juste a=36",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "juste a=50",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "nombre de départ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3{,}6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "décalage de virgule de trop",
+			"variationIndex": 0
+		}
+	]
+}

@@ -1,10 +1,12 @@
 # 0044 — Versions d'un exercice : un historique, la fiche choisit la sienne
 
 - **Statut** : acceptée — phase 0 du chantier `versions-exercices` (journal
-  [`docs/wip/versions-exercices-progress.md`](../wip/versions-exercices-progress.md))
+  [`docs/archive/wip/versions-exercices-progress.md`](../archive/wip/versions-exercices-progress.md))
 - **Date** : 2026-11-25 · **Décidée par** : David (« je suis tes recommandations »)
 - Complète l'[ADR 0023](0023-copie-d-une-fiche-niveau-de-guidage-par-affectation.md) (niveau de
   guidage choisi à l'affectation), qui reste valable dans chaque version.
+- **Complétée par l'[ADR 0050](0050-versions-et-declinaisons-d-une-fiche.md)** (versions et
+  déclinaisons d'une fiche), qui corrige le premier point de « Écarté ».
 
 ## Contexte
 
@@ -70,7 +72,9 @@ rédaction là où elle sert, et proposer la nouvelle.
   version.
 - Migration : une table des versions et une version par ligne de fiche. Accès (David, 2026-11-25) :
   une version se lit exactement quand son exercice se lit, s'écrit quand il s'écrit ; personne ne
-  gagne de lecture.
+  gagne de lecture. **Amendé** le 2026-12-22 (David, chantier `corrections-fiches`) : une version
+  porte la correction, l'élève qui n'a l'exercice que par une fiche ne la lit plus ; le serveur la
+  lit pour lui.
 
 ## Écarté
 

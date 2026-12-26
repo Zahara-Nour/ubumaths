@@ -5,6 +5,7 @@ import pg from 'pg';
 import { ADMIN, assertLocalServerEnv, login, TEACHER } from './helpers/carnet';
 import { expectNoHorizontalOverflow, gotoSettled } from './helpers/pages';
 import { acquireLock, LOCK_WAIT_MAX_MS, refreshLock, releaseLock } from './helpers/verrou';
+import { toPlainText } from '../../src/lib/seo/site';
 
 /**
  * Analytique de la classe et suivi d'un élève — paquet 7 du tri — base LOCALE
@@ -659,7 +660,8 @@ async function gridBadges(page: Page, student: string): Promise<Record<Key, stri
 		.evaluateAll((els) => els.map((el) => el.getAttribute('title') ?? ''));
 	const result = {} as Record<Key, string>;
 	for (const key of Object.keys(POINT_CODES) as Key[]) {
-		const title = titles.find((t) => t.includes(` — ${decor.pointName[key]} : `));
+		// L'infobulle dit le nom en texte, formules comprises (V122, #3276)
+		const title = titles.find((t) => t.includes(` — ${toPlainText(decor.pointName[key])} : `));
 		if (!title) throw new Error(`point ${key} absent de la grille A pour ${student}`);
 		result[key] = title.slice(title.lastIndexOf(' : ') + 3);
 	}
@@ -1108,7 +1110,7 @@ test.describe('#2643 — suivi, trois blocs', () => {
 		await expect(back).toBeVisible();
 		await back.click();
 		await page.waitForURL(`**${analyticsUrl()}`);
-		await expect(page.getByRole('heading', { level: 1 })).toContainText('Analytics —');
+		await expect(page.getByRole('heading', { level: 1 })).toContainText('Acquisition —');
 
 		// Mode projection : plus aucun lien vers un suivi dans la grille, noms anonymisés
 		await expect(gridLink(page, S12)).toBeVisible();

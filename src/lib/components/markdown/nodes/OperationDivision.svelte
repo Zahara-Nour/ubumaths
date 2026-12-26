@@ -50,6 +50,8 @@
 		isCorrect: boolean | null;
 		disabled: boolean;
 		onChange: (value: string) => void;
+		/** Commencée mais incomplète (valeur vide, E113) : dit au verso « incomplète » */
+		onIncomplete?: (incomplete: boolean) => void;
 		/** Entrée dans une case */
 		onSubmit?: () => void;
 		/** Seuil des espaces de groupement de la question */
@@ -72,7 +74,7 @@
 	const ROW_DIVIDEND = 0;
 
 	let scene = $derived<DivisionScene>(buildDivisionScene(node.spec!));
-	let interactive = $derived(answer !== undefined && node.spec?.cells !== 'aucune');
+	let interactive = $derived(answer !== undefined && node.spec?.cells === 'résultat');
 
 	/** Potence résolue, montrée à côté d'une réponse fausse */
 	let solvedNode = $derived<OperationNode>({
@@ -124,11 +126,15 @@
 		a?.minDigits === undefined ? {} : { minDigits: a.minDigits };
 
 	function emitQuotient() {
-		answer?.onChange(readQuotientAnswer(quotient, comma, options(answer)));
+		const value = readQuotientAnswer(quotient, comma, options(answer));
+		answer?.onIncomplete?.(value === '' && quotient.some((d) => d !== ''));
+		answer?.onChange(value);
 	}
 
 	function emitRemainder() {
-		remainder?.onChange(readRemainderAnswer(scene, rest, options(remainder)));
+		const value = readRemainderAnswer(scene, rest, options(remainder));
+		remainder?.onIncomplete?.(value === '' && rest.some((d) => d !== ''));
+		remainder?.onChange(value);
 	}
 
 	// ---------------------------------------------------------------- navigation

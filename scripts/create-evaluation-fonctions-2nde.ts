@@ -46,6 +46,8 @@ const TOPIC = 'Fonctions';
 const GRADES = ['2'];
 const DUREE_MIN = 55;
 const TOTAL_POINTS = 20;
+// ⚠️ Script NON REJOUABLE : les sources étaient dans le dossier temporaire de la session
+// du 2026-11-05, non conservé (docs/pratiques/evaluations.md). Gardé comme trace.
 const RACINE =
 	'/private/tmp/claude-501/-Users-david-Coding-js-ubumaths/09504a5e-be34-4b17-8259-781b6ddf0116/scratchpad/eval-fonctions';
 

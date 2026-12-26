@@ -66,10 +66,11 @@ describe("PUT depuis l'éditeur", () => {
 	});
 });
 
-// Question de cours (Q110 b) : le marqueur passe la validation Zod de la route
-// et est enregistré tel quel dans `options`.
+// Question de cours (ADR 0057) : l'intention passe la validation Zod de la route et
+// est enregistrée dans `options` ; l'ancien marqueur `courseQuestion`, retiré de la
+// base, est ôté par le schéma et n'est jamais enregistré.
 describe("PUT depuis l'éditeur : question de cours", () => {
-	it('options.courseQuestion coché → enregistré en base', async () => {
+	it('intention Cours enregistrée, ancien marqueur ôté', async () => {
 		const db = fakeDb();
 		const response = await callPut(
 			db,
@@ -82,14 +83,14 @@ describe("PUT depuis l'éditeur : question de cours", () => {
 						grades: FIXTURE.grades as never,
 						level: FIXTURE.level as number,
 						status: 'draft',
-						options: { courseQuestion: true }
+						options: { intent: 'course', courseQuestion: true } as never
 					})
 				)
 			)
 		);
 
 		expect(response.status).toBe(200);
-		expect(db.question_templates[0].options).toEqual({ courseQuestion: true });
+		expect(db.question_templates[0].options).toEqual({ intent: 'course' });
 	});
 });
 

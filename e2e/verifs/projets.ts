@@ -1,7 +1,12 @@
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { devices, type LaunchOptions, type PlaywrightTestOptions } from '@playwright/test';
+import {
+	devices,
+	type LaunchOptions,
+	type PlaywrightTestOptions,
+	type PlaywrightWorkerOptions
+} from '@playwright/test';
 
 /**
  * Navigateurs de `pnpm test:verifs` (R6 du chantier `verifs-auto`)
@@ -50,6 +55,22 @@ function firefoxLaunchOptions(): LaunchOptions {
 	const home = join(tmpdir(), 'chiphre-verifs-firefox-home');
 	mkdirSync(home, { recursive: true });
 	return { env: { ...process.env, CFFIXED_USER_HOME: home } };
+}
+
+/**
+ * La trace de Playwright, sans ses captures pour WebKit sous macOS. Écran en veille (le Mac
+ * mini n'a qu'une télé, toujours endormie), WindowServer garde chaque image que WebKit
+ * capture pour la trace, 25 fois par seconde, jusqu'au réveil de l'écran ; il finit par
+ * abandonner et ferme la session graphique (nuits du 2026-11-29 et du 2026-11-30, Playwright
+ * #43066, défaut de macOS). Mesuré le 2026-12-05 : trace avec captures → images gardées,
+ * trace sans captures ou `page.screenshot()` → aucune. La trace garde ses instantanés.
+ */
+export function traceFor(
+	engine: Engine,
+	mode: 'retain-on-failure' | 'on-first-retry',
+	platform: NodeJS.Platform = process.platform
+): PlaywrightWorkerOptions['trace'] {
+	return engine === 'webkit' && platform === 'darwin' ? { mode, screenshots: false } : mode;
 }
 
 const firefoxDesktop = { ...devices['Desktop Firefox'], launchOptions: firefoxLaunchOptions() };

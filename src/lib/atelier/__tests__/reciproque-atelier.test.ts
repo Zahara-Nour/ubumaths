@@ -8,6 +8,7 @@
  * (`CalcDesk.submit`, `runFromPanel`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -35,7 +36,7 @@ function deskWith(...lines: string[]): CalcDesk {
 
 /** La valeur de la carte `name` en x (valeurs de l'atelier remplacées). */
 function valueAt(atelier: Atelier, name: string, x: number): number | null {
-	const read = substitutedAstOf(atelier, name);
+	const read = substitutedAstOf(atelier.memory, name);
 	return read.ok ? computeNumericValueOrInfinity(substitute(read.ast, { x })) : null;
 }
 
@@ -198,7 +199,7 @@ describe('le bouton « Réciproque »', () => {
 		const desk = deskWith('f(x) = 2x+3');
 		desk.atelier.setPlotted('f', true);
 		desk.runFromPanel('reciprocal', 'f');
-		expect(desk.atelier.get(F_INV)?.plotted).toBe(true);
+		expect(pouchOf(desk.atelier.get(F_INV)).plotted).toBe(true);
 	});
 
 	it('sur la carte f⁻¹ : ni réciproque ni dérivée, avec la raison', () => {
@@ -271,7 +272,7 @@ describe('les refus : en français, sans carte', () => {
 
 	it('un nom qui n’existe pas', () => {
 		const desk = deskWith('.réciproque g');
-		expect(last(desk)).toMatchObject({ failed: true, text: "« g » n'existe pas dans l'atelier." });
+		expect(last(desk)).toMatchObject({ failed: true, text: "« g » n'existe pas." });
 	});
 
 	it.each(['f^-1', 'f^{-1}', 'f^(-1)', 'f⁻¹', 'f^{-1}(x)'])(

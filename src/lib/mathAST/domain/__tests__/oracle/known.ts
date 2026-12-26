@@ -20,7 +20,5 @@ export const KNOWN_REFUSED: Readonly<Record<string, string>> = {
 	// √(sin x) : réunion périodique d'intervalles, pas de rendu
 	'trig-12': 'refus',
 	// sin x ≠ 1/2 : deux familles périodiques
-	'trig-13': 'refus',
-	// tan x + 1/x : exclusion périodique ET un point, pas de rendu
-	'trig-15': 'refus'
+	'trig-13': 'refus'
 };

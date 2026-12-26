@@ -1,0 +1,35 @@
+{
+	"id": "df0ecc71-9391-473e-be9c-bc54b9c185cb",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Pythagore > calcul de longueurs",
+		"point": "4-034"
+	},
+	"title": "Cours : le théorème de Pythagore (carte)",
+	"description": "Carte de cours : hypoténuse, égalité de Pythagore, ajouter pour l'hypoténuse, soustraire pour un autre côté, valeur exacte ou arrondie",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que dit le théorème de Pythagore ? Comment s'en sert-on pour calculer une longueur ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un triangle rectangle, l'**hypoténuse** est le côté opposé à l'angle droit : c'est le plus long côté.",
+					"**Théorème de Pythagore** : si le triangle $ABC$ est rectangle en $A$, alors $BC^2 = AB^2 + AC^2$.",
+					"Pour l'hypoténuse, on **ajoute** les carrés des deux autres côtés, puis on prend la racine carrée : $BC = \\sqrt{AB^2 + AC^2}$.",
+					"Pour un autre côté, on **soustrait** : $AB^2 = BC^2 - AC^2$, donc $AB = \\sqrt{BC^2 - AC^2}$.",
+					"La valeur exacte s'écrit avec une racine carrée, comme $\\sqrt{65}$ ; la valeur approchée se donne arrondie : $\\sqrt{65} \\approx 8{,}1$."
+				]
+			},
+			"hint": "Dans un triangle rectangle en $A$, quel côté est en face de l'angle droit ?"
+		}
+	],
+	"testSpecs": []
+}

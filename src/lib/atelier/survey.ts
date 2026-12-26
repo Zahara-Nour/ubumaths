@@ -280,14 +280,14 @@ function varyingOf(atelier: Atelier, name: string): ((written: string) => string
 		return (written) => written;
 	}
 	if (object.kind === 'point') {
-		const position = positionTextOf(atelier, name);
+		const position = positionTextOf(atelier.memory, name);
 		if (position === null) {
 			return {
 				ok: false,
 				message: `« ${name} » n’est pas un point posé sur un objet : on fait varier une valeur à curseur, ou la position d’un point_sur.`
 			};
 		}
-		if (positionSliderFor(atelier, name) === null) {
+		if (positionSliderFor(atelier.memory, name) === null) {
 			return {
 				ok: false,
 				message: OBJECT_NAME.test(position)
@@ -372,7 +372,7 @@ function termsScale(ast: MathNode): number | null {
 
 /** La valeur décimale d'une expression de l'atelier, mesures comprises, en ce moment. */
 function readExpression(atelier: Atelier, text: string): Reading {
-	const read = substitutedTextOf(atelier, text, 'text');
+	const read = substitutedTextOf(atelier.memory, text, 'text');
 	if (!read.ok) return read;
 	// Un angle mesuré est une grandeur (`45[°]`) : sa valeur est le nombre, dans
 	// l'unité du réglage — l'unité retirée AVANT le calcul exact, qui passerait

@@ -45,6 +45,13 @@ export const courbeEntry: BlockCatalogEntry = {
 					description: 'Taille de la figure.'
 				},
 				{
+					key: 'repere',
+					values: 'orthonormé',
+					defaultValue: 'figure en 4:3',
+					description:
+						'Même longueur d’unité sur les deux axes : la fenêtre x et y reste celle écrite, c’est la forme de la figure qui change (carrée pour x: 0 ; 4 et y: 0 ; 4). Utile pour une symétrie par rapport à la droite y = x, un angle droit, un cercle. Refusé si une étendue fait plus de 4 fois l’autre.'
+				},
+				{
 					key: 'description',
 					values: 'une phrase',
 					defaultValue: 'aucune',
@@ -144,17 +151,56 @@ export const courbeEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'aire',
-					values: 'f ; a ; b (f ; 0 ; 2)',
+					values: 'f ; a ; b (f ; 0 ; 2) ou f ; g ; a ; b, puis hachures',
 					defaultValue: 'aucune',
 					description:
-						'Colore l’aire sous la courbe de f entre a et b. La ligne peut se répéter, 10 au plus.'
+						'Colore l’aire sous la courbe de f entre a et b, ou entre les courbes de f et de g. Le mot hachures, en fin de ligne, remplace la couleur par des hachures. La ligne peut se répéter, 10 au plus.'
 				},
 				{
 					key: 'axes',
-					values: 'x = titre ; y = titre (un axe ou les deux)',
+					values: 'x = titre ; y = titre ; droite = titre (un axe ou plusieurs)',
 					defaultValue: 'aucun titre',
 					description:
-						'Titre de chaque axe, pour représenter des données : axes: x = Durée (min) ; y = Température (°C). 60 caractères au plus par titre.'
+						'Titre de chaque axe, pour représenter des données : axes: x = Durée (min) ; y = Température (°C). 60 caractères au plus par titre. droite = … seulement avec droite:.'
+				}
+			]
+		},
+		{
+			title: 'Des données',
+			settings: [
+				{
+					key: 'données',
+					values: '(x ; y) ; (x ; y) ; … (2 à 25 points), puis une couleur',
+					defaultValue: 'aucune',
+					description:
+						'Courbe de données : les points, reliés de gauche à droite, un disque par point. Une couleur en fin de ligne (bleu par défaut). Quand la courbe passe sous 0, les nombres des abscisses s’écrivent sous le repère. Se lit seulement : jamais avec placer:, tracer: ni construire.'
+				},
+				{
+					key: 'droite',
+					values: 'min ; max (0 ; 1000)',
+					defaultValue: 'pas d’axe de droite',
+					description:
+						'Second axe vertical, au bord droit du repère, pour une seconde série lue sur sa propre échelle. Ses nombres tombent en face des lignes de la grille de gauche : la fenêtre doit se partager comme elle (y: 0 ; 50 de 10 en 10 et droite: 0 ; 1000 donnent 0, 200, 400…), sinon refusé. Toujours avec données: et données droite:.'
+				},
+				{
+					key: 'données droite',
+					values: 'comme données:, puis une couleur',
+					defaultValue: 'aucune',
+					description:
+						'Seconde série, lue sur l’axe de droite (rouge par défaut). Chaque axe vertical prend la couleur de sa série : les deux séries ont des couleurs différentes.'
+				}
+			]
+		},
+		{
+			title: 'Dans une question : construire l’escalier',
+			settings: [
+				{
+					key: 'construire N',
+					values:
+						'construire 1 à construire 6, à la place d’escalier sur la ligne d’une suite récurrente',
+					defaultValue: 'aucun',
+					description:
+						'Le repère montre la courbe de la relation, la droite y = x et u₀ sur l’axe des abscisses. L’élève touche l’axe pour u₁, u₂… (étiquettes sous le repère) ; sa marche se dessine après chaque terme. Chaque terme compte pour une case, juste s’il est à moins de 3 % de la largeur de la fenêtre de f(son terme précédent) : une erreur ne coûte qu’une case. Les rangs partent du premier terme et couvrent N termes (pour n de 0 à N). Refusé : un coin (uₖ₋₁ ; uₖ) hors de la fenêtre, deux termes consécutifs à moins de 6 % de la largeur, escalier sur la même ligne, deux suites à construire, placer:, tracer: ou données: dans le même repère. Sur le PDF, le repère sans l’escalier : l’enfant le trace à la main.'
 				}
 			]
 		},
@@ -184,10 +230,10 @@ export const courbeEntry: BlockCatalogEntry = {
 				{
 					key: 'tracer: vecteur',
 					values:
-						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A (A donné dans points:) ; des nombres seulement (variables permises)',
+						'vecteur (3 ; -2), vecteur u = (3 ; -2), vecteur (3 ; -2) depuis A, vecteur (3 ; -2) vers B (A, B donnés dans points:) ; des nombres seulement (variables permises)',
 					defaultValue: 'aucune',
 					description:
-						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère.'
+						'L’élève pose l’origine puis l’extrémité sur les nœuds de la grille (étiquettes Origine / Extrémité) ; une flèche les relie. Une case, juste si l’extrémité moins l’origine donne le vecteur, où qu’il soit. Avec depuis A, l’origine est A, déjà dessiné : l’élève ne pose que l’extrémité. Avec vers B, l’extrémité est B, déjà dessiné : l’élève ne pose que l’origine (« trace le représentant qui arrive en B ») ; jamais depuis et vers ensemble, vers seulement avec des coordonnées (pas une combinaison). Coordonnées multiples du pas de la grille ; le vecteur doit tenir dans la fenêtre. Le nom (une minuscule) n’apparaît que dans la phrase de correction. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
 				},
 				{
 					key: 'tracer: vecteur (combinaison)',
@@ -196,6 +242,14 @@ export const courbeEntry: BlockCatalogEntry = {
 					defaultValue: 'aucune',
 					description:
 						'Le même geste ; le vecteur attendu est calculé à partir des vecteurs nommés. Phrases de correction nommées pour deux termes (u⃗ seul, u⃗ − v⃗, mauvais sens) ; la correction ajoute la construction en pointillés : parallélogramme si les deux vecteurs donnés partent de l’origine de la flèche juste, sinon le second mis au bout du premier. Rien à masquer dans une évaluation : la combinaison est la tâche.'
+				},
+				{
+					key: 'tracer: courbe',
+					values:
+						'courbe y = x^2 - 1, courbe f(x) = 2x + 1 sur [-2 ; 2], … avec 5 points (variables permises ; x² accepté)',
+					defaultValue: 'aucune',
+					description:
+						'L’élève trace la courbe point par point : il touche le repère pour poser ses points sur les nœuds de la grille, ils se relient de gauche à droite par une ligne brisée. Un point par abscisse (en poser un sur la même verticale le remplace) ; toucher un point le retire, le glisser le déplace. Une case, juste si les points sont tous sur la courbe, vont du début à la fin de l’intervalle (sans sur : la fenêtre en x) et sont assez nombreux : par défaut, autant que de nœuds de la courbe d’abscisse entière, sinon N (avec N points, au moins 3). Les bornes doivent tomber sur des nœuds. Faux : une phrase par point faux (« f(−2) = 3 » si la fonction est nommée), la vraie courbe en vert. Rien à masquer dans une évaluation : l’expression est la tâche. Jamais avec placer: dans le même repère, ni avec une fonction dessinée qui passe par les points de la courbe (elle dessinerait la réponse).'
 				},
 				{
 					key: 'vecteurs',
@@ -212,6 +266,21 @@ export const courbeEntry: BlockCatalogEntry = {
 			title: 'Une parabole',
 			source: fence('courbe', 'x: -4 ; 6', 'y: -8 ; 12', 'f(x) = -(x+2)*(x-4)'),
 			explanation: 'La fenêtre, puis une fonction : bleue, en trait plein par défaut.'
+		},
+		{
+			title: 'Un repère orthonormé',
+			source: fence(
+				'courbe',
+				'x: 0 ; 4',
+				'y: 0 ; 4',
+				'grille: 1',
+				'repere: orthonormé',
+				'f(x) = x^2   bleu   nom=C_f',
+				'g(x) = sqrt(x)   rouge   nom=C_g',
+				'd(x) = x   gris pointillé'
+			),
+			explanation:
+				'Une unité a la même longueur sur les deux axes : la figure devient carrée et la symétrie par rapport à la droite y = x se voit.'
 		},
 		{
 			title: 'Placer des points (question)',
@@ -251,6 +320,19 @@ export const courbeEntry: BlockCatalogEntry = {
 				'Origine imposée : A est dessiné, l’élève ne pose que l’extrémité. Le nom u sert à la phrase de correction.'
 		},
 		{
+			title: 'Tracer un vecteur qui arrive en un point (question)',
+			source: fence(
+				'courbe',
+				'x: -5 ; 5',
+				'y: -5 ; 5',
+				'grille: 1',
+				'points: B(2 ; 0)',
+				'tracer: vecteur u = (3 ; -2) vers B'
+			),
+			explanation:
+				'Extrémité imposée : B est dessiné, l’élève ne pose que l’origine. S’il compte le vecteur en partant de B, la correction dit « mauvais sens ».'
+		},
+		{
 			title: 'Tracer la somme de deux vecteurs (question)',
 			source: fence(
 				'courbe',
@@ -265,6 +347,23 @@ export const courbeEntry: BlockCatalogEntry = {
 				'Les flèches u et v sont dessinées ; l’élève trace u + v depuis A. La correction nomme l’erreur (« u⃗ seul », « u⃗ − v⃗ ») et dessine le parallélogramme en pointillés.'
 		},
 		{
+			title: 'Tracer une courbe point par point (question)',
+			source: fence('courbe', 'x: -3 ; 3', 'y: -2 ; 8', 'grille: 1', 'tracer: courbe y = x^2 - 1'),
+			explanation:
+				'L’élève calcule les images de −3 à 3 et pose les 7 points ; la ligne brisée se dessine au fur et à mesure. La consigne (« Calcule les images puis trace la courbe de f ») va dans l’énoncé, au-dessus.'
+		},
+		{
+			title: 'Construire l’escalier d’une suite (question)',
+			source: fence(
+				'courbe',
+				'x: 0 ; 4',
+				'y: 0 ; 4',
+				'u(0) = 0 ; u(n+1) = sqrt(2*u(n)+3) pour n de 0 à 3 construire 3'
+			),
+			explanation:
+				'Dans une question, l’élève construit u₁, u₂ et u₃ en touchant l’axe des abscisses ; la correction dessine le vrai escalier en vert. La consigne (« Construis sur l’axe des abscisses les termes u₁, u₂ et u₃ ») va dans l’énoncé, au-dessus.'
+		},
+		{
 			title: 'Des données dans un repère',
 			source: fence(
 				'courbe',
@@ -275,6 +374,21 @@ export const courbeEntry: BlockCatalogEntry = {
 				'points: A(0 ; 5), B(2 ; 10), C(4 ; 15)'
 			),
 			explanation: 'axes: écrit le titre de chaque axe, utile pour un graphique de données.'
+		},
+		{
+			title: 'Deux séries, deux axes verticaux',
+			source: fence(
+				'courbe',
+				'x: 2016 ; 2024',
+				'y: 0 ; 50',
+				'droite: 0 ; 1000',
+				'grille: 1 ; 10',
+				'axes: x = Année ; y = Abonnés (milliers) ; droite = Recettes (k€)',
+				'données: (2016 ; 12) ; (2018 ; 20) ; (2020 ; 31) ; (2022 ; 38) ; (2024 ; 45)   bleu',
+				'données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (2024 ; 420)   rouge'
+			),
+			explanation:
+				'La série bleue se lit sur l’axe de gauche, la rouge sur celui de droite ; chaque axe a la couleur de sa série.'
 		},
 		{
 			title: 'Deux fonctions et une grille',

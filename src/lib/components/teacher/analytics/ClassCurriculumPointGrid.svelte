@@ -7,11 +7,13 @@
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 	import { ArrowUpDown } from '@lucide/svelte';
-	import { badgeMeta } from './curriculum-point-badge-meta';
+	import { BADGE_LEGEND_ORDER, badgeMeta } from './curriculum-point-badge-meta';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
+	import { toPlainText } from '#lib/seo/site.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -37,12 +39,20 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<GridData | null>(null);
+	// En projection, lignes rangées par numéro : l'ordre alphabétique trahirait qui est qui
+	const rows = $derived(
+		anonymized
+			? sortByProjection(data?.students ?? [], (s) => s.id, projectionNumbers)
+			: (data?.students ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 	let sortByAcquired = $state(false);
@@ -85,7 +95,7 @@
 	});
 
 	function displayName(s: ClassStudent, idx: number): string {
-		return anonymized ? `${lore.entities.student} ${idx + 1}` : s.display_name;
+		return anonymized ? projectionName(projectionNumbers, s.id, idx) : s.display_name;
 	}
 </script>
 
@@ -95,8 +105,21 @@
 			<div>
 				<Card.Title>Grille points × {lore.entities.student}s</Card.Title>
 				<Card.Description
-					>État actuel agrégé via FSRS-6, points rangés dans l’ordre du programme.</Card.Description
+					>Où en est chaque {lore.entities.student} sur chaque point, d’après ses révisions.</Card.Description
 				>
+				<ul
+					class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
+					aria-label="Légende"
+				>
+					{#each BADGE_LEGEND_ORDER as badge (badge)}
+						{@const meta = badgeMeta(badge)}
+						{@const Icon = meta.icon}
+						<li class="flex items-center gap-1">
+							<Icon class="h-3.5 w-3.5 {meta.color}" aria-hidden="true" />
+							{meta.label}
+						</li>
+					{/each}
+				</ul>
 			</div>
 			<div class="flex flex-wrap items-center gap-3">
 				<MyCheckbox bind:checked={includeAllCycle} label="Tout le niveau" />
@@ -124,7 +147,7 @@
 			<p class="text-sm text-destructive">⚠ {error}</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else if orderedPoints.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
@@ -144,7 +167,7 @@
 							{#each orderedPoints as point (point.id)}
 								<th
 									class="min-w-[3rem] px-1 py-2 text-center align-bottom text-xs font-normal"
-									title={point.name}
+									title={toPlainText(point.name)}
 								>
 									<div class="flex flex-col items-center gap-0.5">
 										<span class="line-clamp-2 max-w-[5rem]"
@@ -159,7 +182,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each data.students as student, idx (student.id)}
+						{#each rows as student, idx (student.id)}
 							<tr class="border-b border-border/50">
 								<td
 									class="sticky left-0 z-10 max-w-[10rem] truncate bg-background px-2 py-2 font-medium"
@@ -179,7 +202,7 @@
 									{@const meta = badgeMeta(badge)}
 									<td
 										class="px-1 py-2 text-center {meta.color}"
-										title={`${student.display_name} — ${point.name} : ${meta.label}`}
+										title={`${displayName(student, idx)} — ${toPlainText(point.name)} : ${meta.label}`}
 									>
 										<meta.icon class="mx-auto h-4 w-4" aria-label={meta.label} />
 									</td>

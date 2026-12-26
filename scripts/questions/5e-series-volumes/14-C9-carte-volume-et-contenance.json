@@ -1,0 +1,34 @@
+{
+	"id": "1cdba840-6ff2-4fee-a2cf-f51f6755bf51",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "5-129"
+	},
+	"title": "Cours : volume et contenance",
+	"description": "Carte de cours : 1 L = 1 dm³, 1 mL = 1 cm³, 1 m³ = 1 000 L ; facteur 10 entre L, dL, cL, mL",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quel lien y a-t-il entre les **litres** et les **unités de volume** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$1~\\unit{L} = 1~\\unit{dm^3}$ : un litre remplit un cube de $1~\\unit{dm}$ d'arête.",
+					"$1~\\unit{mL} = 1~\\unit{cm^3}$, car $1~\\unit{L} = 1\\,000~\\unit{mL}$ et $1~\\unit{dm^3} = 1\\,000~\\unit{cm^3}$.",
+					"$1~\\unit{m^3} = 1\\,000~\\unit{L}$, car $1~\\unit{m^3} = 1\\,000~\\unit{dm^3}$.",
+					"Entre unités de contenance voisines ($\\unit{L}$, $\\unit{dL}$, $\\unit{cL}$, $\\unit{mL}$), on multiplie ou on divise par $10$."
+				]
+			},
+			"hint": "Quelle est l'arête du cube qui contient exactement un litre ?"
+		}
+	],
+	"testSpecs": []
+}

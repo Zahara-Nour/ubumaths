@@ -8,6 +8,7 @@
  */
 
 import type { SeriesItem } from '#lib/validation/series.ts';
+import type { SeriesType } from '#lib/validation/series-type.ts';
 import { isDeadlinePassed as isDeadlinePassedUtil } from '#lib/utils/dates.ts';
 
 // ===========================================================================
@@ -54,6 +55,14 @@ export interface DbSeries {
 	grade: string;
 	/** Composition (colonne `items`), relue dans la nouvelle forme */
 	items: SeriesItem[];
+	/** Notion ou sous-notion de l'arbre, `null` si aucune (bilan, plusieurs notions) */
+	notion_node_id: string | null;
+	/** Type de série (bloc « Je vérifie que j'ai compris »), `null` = hors du bloc */
+	series_type: SeriesType | null;
+	/** Nom de groupe dans le bloc d'un chapitre, `null` = sous le nom de la notion */
+	group_name: string | null;
+	/** Partie dans le bloc d'un chapitre, `null` = la notion (niveau notion) */
+	part_name: string | null;
 	created_by: string;
 	created_at: string;
 	updated_at: string;
@@ -119,6 +128,20 @@ export interface AssignmentWithDetails extends DbEvaluationAssignment {
 	status: StudentEvaluationStatus;
 }
 
+/** Un élève qu'on peut nommer sur un contrôle, rangé sous l'une de ses classes */
+export interface AssignableStudent {
+	id: string;
+	firstname: string;
+	lastname: string | null;
+}
+
+/** Une classe du prof et ses membres ACTIFS (page « Assigner », D23) */
+export interface AssignableClass {
+	id: string;
+	name: string;
+	students: AssignableStudent[];
+}
+
 /** Une ligne du tableau de résultats du professeur */
 export interface EvaluationResult {
 	assignment_id: string;
@@ -161,19 +184,6 @@ export const DEFAULT_EVALUATION_SETTINGS: EvaluationSettingsInput = {
 	deadline: null,
 	shuffle_questions: true
 };
-
-// ===========================================================================
-// TENTATIVES
-// ===========================================================================
-
-/** Un élève peut-il commencer une tentative ? */
-export interface AttemptValidation {
-	can_attempt: boolean;
-	reason?: string;
-	attempts_remaining: number | null;
-	deadline_passed: boolean;
-	current_attempts: number;
-}
 
 // ===========================================================================
 // STATISTIQUES

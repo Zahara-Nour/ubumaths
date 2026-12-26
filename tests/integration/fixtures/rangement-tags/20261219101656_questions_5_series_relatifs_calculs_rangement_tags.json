@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261219101656_questions_5_series_relatifs_calculs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ad0e2fb7-e96f-4938-ab98-bd543fa7f883",
+			"title": "Cours : additionner deux nombres relatifs",
+			"fichier": "01-C1-cours-carte-additionner-deux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-018"]
+		},
+		{
+			"id": "8773fd42-8ac5-4b89-9f32-d1366b23adab",
+			"title": "Cours : vrai ou faux sur la somme de deux relatifs",
+			"fichier": "02-C2-vrai-faux-somme-deux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-018"]
+		},
+		{
+			"id": "de6643bc-814d-4321-a56e-771f6940bd4f",
+			"title": "Méthode : additionner deux relatifs, que fait-on ?",
+			"fichier": "03-M1-methode-additionner-deux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-018"]
+		},
+		{
+			"id": "bec392be-cd13-482d-a0ba-7b4b3f40cd80",
+			"title": "Méthode : les étapes pour additionner deux relatifs",
+			"fichier": "04-M2-methode-etapes-additionner-deux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-018"]
+		},
+		{
+			"id": "33b20f88-55fa-4161-b91b-d041b3f092a9",
+			"title": "Additionner deux décimaux relatifs",
+			"fichier": "05-A1-additionner-deux-decimaux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-018"]
+		},
+		{
+			"id": "f9c70795-4b03-463c-b0fd-977dbf069760",
+			"title": "Méthode : quel regroupement pour additionner plusieurs relatifs ?",
+			"fichier": "06-M3-methode-regroupement-plusieurs-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-019"]
+		},
+		{
+			"id": "2f9909ad-8bdf-4cb2-bbf7-54b3e1b853fe",
+			"title": "Additionner cinq relatifs en regroupant",
+			"fichier": "07-A2-additionner-cinq-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-019"]
+		},
+		{
+			"id": "681e2bdc-b69d-452f-be52-1f17f80c97fb",
+			"title": "Cours : soustraire un nombre relatif",
+			"fichier": "08-C3-cours-carte-soustraire-relatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "différences",
+			"points": ["5-020"]
+		},
+		{
+			"id": "68855855-4d33-408e-bb55-f6c957ce1241",
+			"title": "Cours : vrai ou faux sur la soustraction des relatifs",
+			"fichier": "09-C4-vrai-faux-soustraction-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "différences",
+			"points": ["5-020"]
+		},
+		{
+			"id": "0ffcb80d-38c4-4998-9aeb-55efbe230c5f",
+			"title": "Méthode : soustraire un relatif, que fait-on d'abord ?",
+			"fichier": "10-M4-methode-soustraire-relatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "différences",
+			"points": ["5-020"]
+		},
+		{
+			"id": "224fe944-a940-4eb6-a819-a462e7f46ba6",
+			"title": "Méthode : les étapes pour soustraire un relatif",
+			"fichier": "11-M5-methode-etapes-soustraire-relatif.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "différences",
+			"points": ["5-020"]
+		},
+		{
+			"id": "7050991f-fa4c-47a3-ab97-22515ace2668",
+			"title": "Soustraire deux décimaux relatifs",
+			"fichier": "12-A3-soustraire-deux-decimaux-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "différences",
+			"points": ["5-020"]
+		},
+		{
+			"id": "8beb9169-b6fa-4ddb-80bd-65fd6bff8a72",
+			"title": "Cours : parenthèses et écriture simplifiée",
+			"fichier": "13-C5-cours-carte-parentheses-ecriture-simplifiee.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-021"]
+		},
+		{
+			"id": "32dbb772-7ef2-43dd-86ce-5024c6ccf641",
+			"title": "Cours : vrai ou faux sur les parenthèses et les doubles signes",
+			"fichier": "14-C6-vrai-faux-parentheses-doubles-signes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-021"]
+		},
+		{
+			"id": "31508211-4c8b-49ad-a56d-1d4aababb9ee",
+			"title": "Méthode : supprimer les doubles signes",
+			"fichier": "15-M6-methode-supprimer-doubles-signes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-022"]
+		},
+		{
+			"id": "3620a487-88e4-47d2-a893-d434a77cb45c",
+			"title": "Écrire une suite de calculs comme une somme de relatifs",
+			"fichier": "16-A4-ecrire-somme-de-relatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-022"]
+		},
+		{
+			"id": "53e22c60-56e5-45a0-ac1a-e30e7017e147",
+			"title": "Méthode : repérer les termes d'une somme algébrique",
+			"fichier": "17-M7-methode-reperer-termes-somme-algebrique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-023"]
+		},
+		{
+			"id": "ee6950da-b675-48b5-a841-e6df66e02ac5",
+			"title": "Méthode : les étapes pour enchaîner additions et soustractions",
+			"fichier": "18-M8-methode-etapes-enchainer-calculs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-023"]
+		},
+		{
+			"id": "48b60d17-735c-4c0b-a556-ed89304ad165",
+			"title": "Enchaîner additions et soustractions de décimaux relatifs",
+			"fichier": "19-A5-enchainer-additions-soustractions-decimaux.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes algébriques",
+			"points": ["5-023"]
+		},
+		{
+			"id": "ed96549e-43e8-435c-b180-99f33c92ae8d",
+			"title": "Problème : le solde d'un compte",
+			"fichier": "20-P1-probleme-solde-compte.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["5-024"]
+		},
+		{
+			"id": "9f83edd0-552c-4444-b86d-73af34b0be59",
+			"title": "Problème : dates avant notre ère",
+			"fichier": "21-P2-probleme-dates-avant-notre-ere.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": null,
+			"points": ["5-024"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

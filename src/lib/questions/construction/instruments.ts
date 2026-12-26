@@ -44,7 +44,17 @@ export function isStraight(trait: Trait): trait is StraightTrait {
 
 /** Le trait que dessine un objet de l'élève ; null pour un point (ou un repère du rapporteur, une règle posée) */
 export function traitOf(object: DrawnObject): Trait | null {
-	if (object.kind === 'point' || object.kind === 'repere' || object.kind === 'regle') return null;
+	// Arc de cercle (outil n° 84) : un trait de la forme, jamais de construction ; un toucher
+	// du pot de peinture (outil n° 82) ne trace rien
+	if (
+		object.kind === 'point' ||
+		object.kind === 'repere' ||
+		object.kind === 'regle' ||
+		object.kind === 'arc' ||
+		object.kind === 'colorier'
+	) {
+		return null;
+	}
 	if (object.kind === 'cercle') {
 		const radius = Math.hypot(object.x - object.cx, object.y - object.cy);
 		return { kind: 'circle', center: { x: object.cx, y: object.cy }, radius };
@@ -53,8 +63,9 @@ export function traitOf(object: DrawnObject): Trait | null {
 		const radius = Math.hypot(object.bx - object.ax, object.by - object.ay);
 		return { kind: 'circle', center: { x: object.cx, y: object.cy }, radius };
 	}
+	// Demi-droite (outil n° 85) : a est son origine
 	return {
-		kind: object.kind === 'droite' ? 'line' : 'segment',
+		kind: object.kind === 'droite' ? 'line' : object.kind === 'demidroite' ? 'ray' : 'segment',
 		a: { x: object.x1, y: object.y1 },
 		b: { x: object.x2, y: object.y2 }
 	};
@@ -413,7 +424,7 @@ export interface Construction {
 	readonly built: ReadonlySet<number>;
 	/** Traits de la figure et traits construits de l'élève */
 	readonly traits: readonly Trait[];
-	/** `p` est-il un point de départ ou l'intersection de deux traits construits ? */
+	/** `p` est-il un point de départ ou l'intersection de deux traits construits (ou un choix libre admis) ? */
 	isBuilt(p: Position): boolean;
 }
 
@@ -433,9 +444,18 @@ function isSupported(
 	isBuilt: (p: Position) => boolean,
 	traits: readonly Trait[],
 	marks: readonly DrawnRepere[],
-	eyeballed: readonly EyeballedArc[] = []
+	eyeballed: readonly EyeballedArc[] = [],
+	noSquare = false
 ): boolean {
-	if (object.kind === 'point' || object.kind === 'repere' || object.kind === 'regle') return false;
+	if (
+		object.kind === 'point' ||
+		object.kind === 'repere' ||
+		object.kind === 'regle' ||
+		object.kind === 'arc' ||
+		object.kind === 'colorier'
+	) {
+		return false;
+	}
 	if (object.kind === 'cercle' || object.kind === 'report') {
 		const trait = traitOf(object);
 		// Exception 4 : le cercle à l'œil, refait sur SES propres points (même centre, même
@@ -476,7 +496,7 @@ function isSupported(
 	const start = isBuilt(p);
 	if (start && isBuilt(q)) return true;
 	if (isAngleSide(p, q, isBuilt, traits, marks)) return true;
-	if (object.kind !== 'droite') return false;
+	if (object.kind !== 'droite' || noSquare) return false;
 	const eps = EPSILON * scaleOf(p, q);
 	return traits.some((t) => {
 		if (!isStraight(t) || (!start && !isOnSomeTrait(p, [t]))) return false;
@@ -539,10 +559,13 @@ export function angleSideVertex(
 function sameRadiusCrossings(
 	objects: readonly DrawnObject[],
 	built: ReadonlySet<number>,
-	isBuilt: (p: Position) => boolean
+	isBuilt: (p: Position) => boolean,
+	/** Ouverture libre : un cercle construit de même rayon qu'un cercle à l'œil compte aussi */
+	withBuilt = false
 ): Position[] {
 	const circles = objects.flatMap((object, index) => {
-		if (built.has(index) || (object.kind !== 'cercle' && object.kind !== 'report')) return [];
+		if (built.has(index) && !withBuilt) return [];
+		if (object.kind !== 'cercle' && object.kind !== 'report') return [];
 		const trait = traitOf(object);
 		if (!trait || isStraight(trait) || !isBuilt(trait.center)) return [];
 		return [trait];
@@ -584,6 +607,59 @@ function sameRadiusCrossings(
 export interface ConstructionOptions {
 	/** Exception 4 (lot 9, § 25) : la bissectrice au compas */
 	arcsOnSides?: boolean;
+	/**
+	 * Outil n° 38 (médiatrice et milieu à la règle graduée) : longueur de la règle
+	 * (cm) ; un point posé sur une graduation d'une règle bien posée est construit
+	 * (`graduationPoints`). Absente : les graduations ne construisent rien.
+	 */
+	rulerLength?: number;
+	/**
+	 * Épure (règle et compas seuls) : une droite posée comme à l'équerre
+	 * (`perpendicularThrough`) n'est pas construite
+	 */
+	noSquare?: boolean;
+	/**
+	 * Épure, perpendiculaire ou parallèle par un point (D4 de David, 2026-12-22) : un
+	 * cercle à l'œil centré sur un point construit construit ses croisements avec TOUT
+	 * trait droit construit (piqué en A, ouvert au hasard, il coupe (d) en U et V), sans
+	 * devenir un trait. `isTarget` : les points de la droite cherchée, jamais construits
+	 * ainsi (un pied posé à l'œil, pile à sa place, passerait pour construit) ; `targets` :
+	 * les points cherchés, un compas ouvert jusqu'à l'un d'eux ne construit rien
+	 */
+	freeOpening?: { isTarget: (p: Position) => boolean; targets?: readonly Position[] };
+	/**
+	 * Épure (L1 de David, 2026-12-24) : un point pris au hasard SUR un cercle de la figure ou
+	 * un cercle construit est construit (trois points quelconques pour trouver le centre).
+	 * `isTarget` : la réponse cherchée, qu'un point à l'œil ne construit jamais ;
+	 * `targets` : les points à placer, qu'aucun trait à l'œil ne doit transmettre
+	 * (`carriesEyeballed`)
+	 */
+	freeOnCircles?: { isTarget: (p: Position) => boolean; targets?: readonly Position[] };
+}
+
+/**
+ * Épure : le point `p` d'un cercle vient-il d'un trait à l'œil (`object`, non construit) ? Son
+ * croisement avec le cercle est exact et transmettrait la position visée à l'œil : le diamètre
+ * tiré vers un centre deviné, refait sur ses deux bouts. Pas les propres appuis du trait (une
+ * corde par deux points quelconques), ni l'arc piqué en un point construit et ouvert au hasard,
+ * sauf ouvert sur la réponse.
+ */
+function carriesEyeballed(
+	object: DrawnObject,
+	p: Position,
+	isFixed: (p: Position) => boolean,
+	free: NonNullable<ConstructionOptions['freeOnCircles']>
+): boolean {
+	const trait = traitOf(object);
+	if (!trait || !isOnSomeTrait(p, [trait])) return false;
+	if (isStraight(trait)) return !samePosition(p, trait.a) && !samePosition(p, trait.b);
+	const through = object.kind === 'cercle' ? { x: object.x, y: object.y } : null;
+	if (through && samePosition(p, through)) return false;
+	if (!isFixed(trait.center)) return true;
+	return (
+		(through !== null && free.isTarget(through)) ||
+		(free.targets ?? []).some((t) => isOnSomeTrait(t, [trait]))
+	);
 }
 
 export function constructionOf(
@@ -597,10 +673,21 @@ export function constructionOf(
 	let crossings = intersectionsOf(traits);
 	/** Intersections des paires de cercles de même rayon (exception du § 15) */
 	const paired: Position[] = [];
-	const isBuilt = (p: Position) => {
+	/** Point de départ ou croisement construit, sans le choix libre sur un cercle */
+	const isFixed = (p: Position) => {
 		const eps = EPSILON * scaleOf(p);
 		const at = (q: Position) => Math.hypot(p.x - q.x, p.y - q.y) <= eps;
 		return base.some(at) || crossings.some(at) || paired.some(at);
+	};
+	const free = options.freeOnCircles;
+	const isBuilt = (p: Position) => {
+		if (isFixed(p)) return true;
+		return (
+			free !== undefined &&
+			!free.isTarget(p) &&
+			traits.some((t) => !isStraight(t) && isOnSomeTrait(p, [t])) &&
+			!objects.some((o, i) => !built.has(i) && carriesEyeballed(o, p, isFixed, free))
+		);
 	};
 	const marks = objects.filter((o): o is DrawnRepere => o.kind === 'repere');
 	/** Cercles à l'œil dont l'exception 4 a construit des points, et ces points */
@@ -611,28 +698,96 @@ export function constructionOf(
 		objects.forEach((object, index) => {
 			if (built.has(index)) return;
 			const trait = traitOf(object);
-			if (!trait || !isSupported(object, isBuilt, traits, marks, eyeballed)) return;
+			if (!trait || !isSupported(object, isBuilt, traits, marks, eyeballed, options.noSquare))
+				return;
 			built.add(index);
 			traits.push(trait);
 			crossings = intersectionsOf(traits);
 			grew = true;
 		});
-		for (const p of sameRadiusCrossings(objects, built, isBuilt)) {
-			if (isBuilt(p)) continue;
+		for (const p of sameRadiusCrossings(objects, built, isBuilt, !!options.freeOpening || !!free)) {
+			// Deux cercles ouverts à l'œil jusqu'au point à placer ne le construisent pas
+			if (isFixed(p) || free?.targets?.some((t) => samePosition(p, t))) continue;
 			paired.push(p);
 			grew = true;
 		}
-		if (!options.arcsOnSides) continue;
-		for (const arc of arcsOnSides(objects, built, isBuilt, traits)) {
+		if (options.rulerLength !== undefined) {
+			for (const p of graduationPoints(objects, isBuilt, traits, options.rulerLength)) {
+				if (isBuilt(p)) continue;
+				paired.push(p);
+				grew = true;
+			}
+		}
+		if (!options.arcsOnSides && !options.freeOpening) continue;
+		for (const arc of arcsOnSides(objects, built, isBuilt, traits, options.freeOpening)) {
 			eyeballed.push(arc);
 			for (const p of arc.points) {
-				if (isBuilt(p)) continue;
+				if (isFixed(p)) continue;
 				paired.push(p);
 				grew = true;
 			}
 		}
 	}
 	return { built, traits, isBuilt };
+}
+
+/**
+ * Outil n° 38 : règle graduée bien posée, son 0 sur un point construit, son bord
+ * vers un point construit ou le long d'un trait droit construit qui passe par ce 0
+ * (la règle posée sur [AB], 0 en A)
+ */
+function isWellPlacedRuler(
+	ruler: DrawnRegle,
+	isBuilt: (p: Position) => boolean,
+	traits: readonly Trait[]
+): boolean {
+	const origin = { x: ruler.ox, y: ruler.oy };
+	const toward = { x: ruler.bx, y: ruler.by };
+	if (!isBuilt(origin)) return false;
+	if (isBuilt(toward)) return true;
+	return traits.some(
+		(t) => isStraight(t) && isOnSomeTrait(origin, [t]) && isOnSomeTrait(toward, [t])
+	);
+}
+
+/**
+ * Outil n° 38 : `p` est-il sur une graduation d'une règle bien posée
+ * (`isWellPlacedRuler`, d'après ce que l'élève a construit) ?
+ */
+export function isOnRulerGraduation(
+	p: Position,
+	objects: readonly DrawnObject[],
+	construction: Construction,
+	rulerLength: number
+): boolean {
+	return objects.some(
+		(o) =>
+			o.kind === 'regle' &&
+			isWellPlacedRuler(o, construction.isBuilt, construction.traits) &&
+			rulerGraduationOf(p, o, rulerLength) !== null
+	);
+}
+
+/**
+ * Outil n° 38 : les points posés (outil Point) sur une graduation du millimètre
+ * d'une règle bien posée (`isWellPlacedRuler`) : le milieu marqué sur la règle.
+ * Ils deviennent des points construits, jamais des traits.
+ */
+function graduationPoints(
+	objects: readonly DrawnObject[],
+	isBuilt: (p: Position) => boolean,
+	traits: readonly Trait[],
+	rulerLength: number
+): Position[] {
+	const rulers = objects.filter(
+		(o): o is DrawnRegle => o.kind === 'regle' && isWellPlacedRuler(o, isBuilt, traits)
+	);
+	if (rulers.length === 0) return [];
+	return objects.flatMap((o) => {
+		if (o.kind !== 'point') return [];
+		const p = { x: o.x, y: o.y };
+		return rulers.some((r) => rulerGraduationOf(p, r, rulerLength) !== null) ? [p] : [];
+	});
 }
 
 /** Un cercle à l'œil et les points que l'exception 4 lui fait construire */
@@ -658,20 +813,27 @@ function sameCircle(
 /**
  * Exception 4 (lot 9, § 25) : chaque cercle (compas ou report) non construit,
  * centré sur un point construit, et ses intersections avec les traits droits
- * construits qui passent par son centre
+ * construits qui passent par son centre ; avec `free` (épure, D4), tous les traits droits
+ * construits, sauf aux points de la droite cherchée
  */
 function arcsOnSides(
 	objects: readonly DrawnObject[],
 	built: ReadonlySet<number>,
 	isBuilt: (p: Position) => boolean,
-	traits: readonly Trait[]
+	traits: readonly Trait[],
+	free?: ConstructionOptions['freeOpening']
 ): EyeballedArc[] {
 	return objects.flatMap((object, index) => {
 		if (built.has(index) || (object.kind !== 'cercle' && object.kind !== 'report')) return [];
 		const circle = traitOf(object);
 		if (!circle || isStraight(circle) || !isBuilt(circle.center)) return [];
-		const sides = traits.filter((t) => isStraight(t) && isOnSomeTrait(circle.center, [t]));
-		const points = sides.flatMap((side) => intersectTraits(side, circle));
+		if (free?.targets?.some((t) => isOnSomeTrait(t, [circle]))) return [];
+		const sides = traits.filter(
+			(t) => isStraight(t) && (free !== undefined || isOnSomeTrait(circle.center, [t]))
+		);
+		const points = sides
+			.flatMap((side) => intersectTraits(side, circle))
+			.filter((p) => !free?.isTarget(p));
 		return points.length > 0 ? [{ circle, points }] : [];
 	});
 }

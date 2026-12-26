@@ -10,13 +10,19 @@
 
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '#lib/math/index.ts';
-import { parseLatex, simplify, toLatex } from '#lib/mathAST/index.ts';
+import { parseLatex, toLatex } from '#lib/mathAST/index.ts';
+import { rewrite } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
+import type { MathNode } from '#lib/mathAST/types.ts';
 import { evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
 import { inferType } from '#lib/mathAST/numtype/infer.ts';
 import { isNonNegativeType, isPositiveType } from '#lib/mathAST/numtype/predicates.ts';
 import { evaluateLimit } from '#lib/mathAST/limits/evaluate.ts';
 import { isInDomain } from '#lib/mathAST/domain/validate.ts';
 import { evaluateAtPoint } from '#lib/mathAST/pedagogical-limits/helpers.ts';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 describe('|log_b(a)| : la valeur absolue ne tombe que si le signe est connu', () => {
 	it.each([
@@ -84,9 +90,9 @@ describe('numtype : signe de log_b(a)', () => {
 	});
 });
 
-describe('affichage : simplify garde la valeur absolue', () => {
+describe('affichage : la forme montrée garde la valeur absolue', () => {
 	it('|log_x(2)| reste une valeur absolue', () => {
-		const out = toLatex(simplify(parseLatex('|\\log_{x}(2)|')).result);
+		const out = toLatex(shown(parseLatex('|\\log_{x}(2)|')));
 		expect(out).not.toBe(toLatex(parseLatex('\\log_{x}(2)')));
 		expect(out).toMatch(/left\||\\vert|\|/);
 	});
@@ -163,9 +169,9 @@ describe('changement de base (chemin de la comparaison seul)', () => {
 		).toBe(false);
 	});
 
-	it('affichage inchangé : simplify garde log_2(x)', () => {
-		expect(toLatex(simplify(parseLatex('\\log_{2}(x)')).result)).toContain('\\log');
-		expect(toLatex(simplify(parseLatex('\\log_{2}(x)')).result)).not.toContain('\\ln');
+	it('affichage inchangé : la forme montrée garde log_2(x)', () => {
+		expect(toLatex(shown(parseLatex('\\log_{2}(x)')))).toContain('\\log');
+		expect(toLatex(shown(parseLatex('\\log_{2}(x)')))).not.toContain('\\ln');
 	});
 });
 

@@ -1,0 +1,1294 @@
+{
+	"id": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+	"title": "Tableau croisé : probabilités conditionnelles sachant A",
+	"description": "Calculer P_A(B) puis P_Ā(B) dans un tableau d'effectifs à double entrée",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:c/(c+d)}}"
+				}
+			],
+			"statement": "On interroge les élèves d'un lycée. On note $A$ l'événement « l'élève pratique un sport en club » et $B$ l'événement « l'élève joue d'un instrument de musique ». Le tableau donne les effectifs.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| $\\overline{A}$ | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un élève au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$\n\n$P_{\\overline{A}}(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..60"
+				},
+				{
+					"name": "b",
+					"expression": "4..60"
+				},
+				{
+					"name": "c",
+					"expression": "4..60"
+				},
+				{
+					"name": "d",
+					"expression": "4..60"
+				}
+			],
+			"conditions": ["gcd(a,a+b) > 1", "gcd(c,c+d) > 1", "a*(c+d) != c*(a+b)", "b != c"],
+			"correction": {
+				"steps": [
+					"Sachant $A$, on ne regarde que la ligne $A$ : ${{eval:a+b}}$ élèves pratiquent un sport, dont ${{a}}$ jouent d'un instrument. $P_A(B)=\\dfrac{ {{a}} }{ {{eval:a+b}} }=\\textcolor{{{color:primary.0}}}{{{eval:a/(a+b)}} }$.",
+					"Sachant $\\overline{A}$, on ne regarde que la ligne $\\overline{A}$ : ${{eval:c+d}}$ élèves ne pratiquent pas de sport, dont ${{c}}$ jouent d'un instrument. $P_{\\overline{A}}(B)=\\dfrac{ {{c}} }{ {{eval:c+d}} }=\\textcolor{{{color:primary.0}}}{{{eval:c/(c+d)}} }$.",
+					"Le dénominateur est le total de la ligne, pas l'effectif total."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}"
+				},
+				{
+					"expectedAnswer": "{{eval:c/(c+d)}}"
+				}
+			],
+			"statement": "Une coopérative trie ses pommes. On note $A$ l'événement « la pomme vient du verger nord » et $B$ l'événement « la pomme est de premier choix ». Le tableau donne les effectifs.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| $\\overline{A}$ | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit une pomme au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$\n\n$P_{\\overline{A}}(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..60"
+				},
+				{
+					"name": "b",
+					"expression": "4..60"
+				},
+				{
+					"name": "c",
+					"expression": "4..60"
+				},
+				{
+					"name": "d",
+					"expression": "4..60"
+				}
+			],
+			"conditions": ["gcd(a,a+b) > 1", "gcd(c,c+d) > 1", "a*(c+d) != c*(a+b)", "b != c"],
+			"correction": {
+				"steps": [
+					"Sachant $A$, on ne regarde que la ligne $A$ : ${{eval:a+b}}$ pommes viennent du verger nord, dont ${{a}}$ de premier choix. $P_A(B)=\\dfrac{ {{a}} }{ {{eval:a+b}} }=\\textcolor{{{color:primary.0}}}{{{eval:a/(a+b)}} }$.",
+					"Sachant $\\overline{A}$, on ne regarde que la ligne $\\overline{A}$ : ${{eval:c+d}}$ pommes ne viennent pas du verger nord, dont ${{c}}$ de premier choix. $P_{\\overline{A}}(B)=\\dfrac{ {{c}} }{ {{eval:c+d}} }=\\textcolor{{{color:primary.0}}}{{{eval:c/(c+d)}} }$.",
+					"Le dénominateur est le total de la ligne, pas l'effectif total."
+				]
+			}
+		},
+		{
+			"statement": "On a interrogé des habitants d'une ville sur leur pratique sportive. On note $A_1$ l'évènement « la personne a moins de 25 ans », $A_2$ l'évènement « elle a de 25 à 49 ans », $A_3$ l'évènement « elle a 50 ans ou plus » et $S$ l'évènement « elle pratique un sport ». Le tableau donne les effectifs.\n\n```tableau-croise\nlignes: Moins de 25 ans ; De 25 à 49 ans ; 50 ans ou plus\ncolonnes: Sport ; Pas de sport\nMoins de 25 ans = {{s1}} ; {{n1}}\nDe 25 à 49 ans = {{s2}} ; {{n2}}\n50 ans ou plus = {{s3}} ; {{n3}}\ncoin: Âge \\ Pratique\n```\n\nOn choisit au hasard une personne parmi celles interrogées. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n{{if:t==0|$P(A_{{r}})=?$|{{if:t==1|$P(S\\cap A_{{r}})=?$|{{if:t==2|$P_{A_{{r}} }(S)=?$|$P_{A_{{r}} }(\\overline{S})=?$}}}}}}",
+			"variables": [
+				{
+					"name": "s1",
+					"expression": "6..30"
+				},
+				{
+					"name": "s2",
+					"expression": "6..30"
+				},
+				{
+					"name": "s3",
+					"expression": "6..30"
+				},
+				{
+					"name": "n1",
+					"expression": "6..30"
+				},
+				{
+					"name": "n2",
+					"expression": "6..30"
+				},
+				{
+					"name": "n3",
+					"expression": "6..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "T1",
+					"expression": "eval:s1+n1"
+				},
+				{
+					"name": "T2",
+					"expression": "eval:s2+n2"
+				},
+				{
+					"name": "T3",
+					"expression": "eval:s3+n3"
+				},
+				{
+					"name": "N",
+					"expression": "eval:T1+T2+T3"
+				},
+				{
+					"name": "Cs",
+					"expression": "eval:s1+s2+s3"
+				},
+				{
+					"name": "Cn",
+					"expression": "eval:n1+n2+n3"
+				},
+				{
+					"name": "sx",
+					"expression": "{{if:r==1|{{s1}}|{{if:r==2|{{s2}}|{{s3}}}}}}"
+				},
+				{
+					"name": "nx",
+					"expression": "{{if:r==1|{{n1}}|{{if:r==2|{{n2}}|{{n3}}}}}}"
+				},
+				{
+					"name": "Tx",
+					"expression": "{{if:r==1|{{T1}}|{{if:r==2|{{T2}}|{{T3}}}}}}"
+				},
+				{
+					"name": "num",
+					"expression": "{{if:t==0|{{Tx}}|{{if:t==1|{{sx}}|{{if:t==2|{{sx}}|{{nx}}}}}}}}"
+				},
+				{
+					"name": "den",
+					"expression": "{{if:t==0|{{N}}|{{if:t==1|{{N}}|{{if:t==2|{{Tx}}|{{Tx}}}}}}}}"
+				},
+				{
+					"name": "G",
+					"expression": "eval:gcd(num,den)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:num/G"
+				},
+				{
+					"name": "Rd",
+					"expression": "eval:den/G"
+				},
+				{
+					"name": "w1n",
+					"expression": "{{if:t==0|{{Tx}}|{{if:t==1|{{sx}}|{{if:t==2|{{sx}}|{{nx}}}}}}}}"
+				},
+				{
+					"name": "w1d",
+					"expression": "{{if:t==0|1|{{if:t==1|{{Tx}}|{{if:t==2|{{N}}|{{N}}}}}}}}"
+				},
+				{
+					"name": "w2n",
+					"expression": "{{if:t==0|{{Cs}}|{{if:t==1|{{sx}}|{{if:t==2|{{sx}}|{{sx}}}}}}}}"
+				},
+				{
+					"name": "w2d",
+					"expression": "{{if:t==0|{{N}}|{{if:t==1|1|{{if:t==2|{{Cs}}|{{Tx}}}}}}}}"
+				},
+				{
+					"name": "w3n",
+					"expression": "{{if:t==0|{{sx}}|{{if:t==1|{{sx}}|{{if:t==2|{{nx}}|{{nx}}}}}}}}"
+				},
+				{
+					"name": "w3d",
+					"expression": "{{if:t==0|{{N}}|{{if:t==1|{{Cs}}|{{if:t==2|{{Tx}}|{{Cn}}}}}}}}"
+				}
+			],
+			"conditions": [
+				"Tx != Cs",
+				"Tx != Cn",
+				"sx != nx",
+				"t != 2 || sx*Tx != nx*N",
+				"t != 2 || sx*Tx != nx*Cs",
+				"t != 3 || nx*Tx != sx*N",
+				"t != 3 || sx*Cn != nx*Tx"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Rd}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{w1n}} }{ {{w1d}} }",
+							"message": "{{if:t==0|Un effectif n'est pas une probabilité : divise-le par l'effectif total.|{{if:t==1|Tu as divisé par le total de la ligne : ici, on divise par l'effectif total.|{{if:t==2|Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne.|Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne.}}}}}}",
+							"label": "Première erreur"
+						},
+						{
+							"answer": "\\frac{ {{w2n}} }{ {{w2d}} }",
+							"message": "{{if:t==0|Tu as pris le total d'une colonne : la tranche d'âge correspond à une ligne.|{{if:t==1|Un effectif n'est pas une probabilité : divise-le par l'effectif total.|{{if:t==2|Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne.|Tu as calculé pour ceux qui pratiquent un sport : on demande le contraire.}}}}}}",
+							"label": "Deuxième erreur"
+						},
+						{
+							"answer": "\\frac{ {{w3n}} }{ {{w3d}} }",
+							"message": "{{if:t==0|Il faut toute la ligne de la tranche, pas seulement ceux qui pratiquent un sport.|{{if:t==1|Tu as divisé par le total de la colonne : ici, on divise par l'effectif total.|{{if:t==2|Tu as calculé pour ceux qui ne pratiquent pas de sport : relis la question.|Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne.}}}}}}",
+							"label": "Troisième erreur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le tableau, la tranche $A_{{r}}$ compte ${{Tx}}$ personnes : ${{sx}}$ pratiquent un sport et ${{nx}}$ n'en pratiquent pas. Il y a ${{N}}$ personnes interrogées en tout.",
+					"{{if:t==0|$P(A_{{r}})=\\dfrac{ {{Tx}} }{ {{N}} }$ : on divise l'effectif de la tranche (total de la ligne) par l'effectif total.|{{if:t==1|$P(S\\cap A_{{r}})=\\dfrac{ {{sx}} }{ {{N}} }$ : « sport et tranche » est une case du tableau, divisée par l'effectif total.|{{if:t==2|$P_{A_{{r}} }(S)=\\dfrac{ {{sx}} }{ {{Tx}} }$ : sachant la tranche, on ne regarde que la ligne de la tranche, donc on divise par le total de la ligne.|$P_{A_{{r}} }(\\overline{S})=\\dfrac{ {{nx}} }{ {{Tx}} }$ : sachant la tranche, on ne regarde que la ligne de la tranche, donc on divise par le total de la ligne.}}}}}}",
+					"$\\dfrac{ {{num}} }{ {{den}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Rd}} } }}$ : la réponse est $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Rd}} } }$."
+				]
+			},
+			"hint": "Repère dans le tableau la ligne de la tranche d'âge concernée. Une probabilité sachant cette tranche se calcule sur la ligne ; sinon, sur l'ensemble des personnes interrogées."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : 12/40 et 15/60 → 3/10 et 1/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,3", "0,25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : décimaux 0,3 et 0,25",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{25}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : P(A∩B) = 12/100 pris pour P_A(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{9}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : P_B(A) = 12/27 pris pour P_A(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : P_Ā(B) avec le total général 15/100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : P_Ā(B) pris pour 1 − P_A(B) = 7/10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30\\%", "\\frac{1}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v0 : 30 % refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : 12/40 et 15/60 → 3/10 et 1/4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,3", "0,25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : décimaux 0,3 et 0,25",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{25}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : P(A∩B) = 12/100 pris pour P_A(B)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{4}{9}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : P_B(A) = 12/27 pris pour P_A(B)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : P_Ā(B) avec le total général 15/100",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : P_Ā(B) pris pour 1 − P_A(B) = 7/10",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30\\%", "\\frac{1}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "12",
+				"b": "28",
+				"c": "15",
+				"d": "45"
+			},
+			"description": "v1 : 30 % refusé",
+			"variationIndex": 1
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(A) : \\frac{35}{108}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "24",
+				"s3": "11",
+				"n1": "27",
+				"n2": "27",
+				"n3": "11",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{35}{108}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(A) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "24",
+				"s3": "11",
+				"n1": "27",
+				"n2": "27",
+				"n3": "11",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{70}{216}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(A) : erreur effectif au lieu de la probabilité",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "24",
+				"s3": "11",
+				"n1": "27",
+				"n2": "27",
+				"n3": "11",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["35"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(A) : erreur total d'une colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "24",
+				"s3": "11",
+				"n1": "27",
+				"n2": "27",
+				"n3": "11",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le total d'une colonne : la tranche d'âge correspond à une ligne."
+			},
+			"answers": ["\\frac{43}{108}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(A) : erreur sport seulement",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "24",
+				"s3": "11",
+				"n1": "27",
+				"n2": "27",
+				"n3": "11",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut toute la ligne de la tranche, pas seulement ceux qui pratiquent un sport."
+			},
+			"answers": ["\\frac{2}{27}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P(S∩A) : \\frac{5}{29}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "20",
+				"s3": "20",
+				"n1": "20",
+				"n2": "14",
+				"n3": "13",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{5}{29}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P(S∩A) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "20",
+				"s3": "20",
+				"n1": "20",
+				"n2": "14",
+				"n3": "13",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{10}{58}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P(S∩A) : erreur divisé par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "20",
+				"s3": "20",
+				"n1": "20",
+				"n2": "14",
+				"n3": "13",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : ici, on divise par l'effectif total."
+			},
+			"answers": ["\\frac{10}{17}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P(S∩A) : erreur effectif au lieu de la probabilité",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "20",
+				"s3": "20",
+				"n1": "20",
+				"n2": "14",
+				"n3": "13",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P(S∩A) : erreur divisé par la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "20",
+				"s3": "20",
+				"n1": "20",
+				"n2": "14",
+				"n3": "13",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : ici, on divise par l'effectif total."
+			},
+			"answers": ["\\frac{20}{69}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : \\frac{3}{5}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{5}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : décimal 0{,}6",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}6"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.6"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{6}{10}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : pourcentage refusé",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["60\\%"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : erreur divisé par le total",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne."
+			},
+			"answers": ["\\frac{12}{101}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : erreur divisé par la colonne sport",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne."
+			},
+			"answers": ["\\frac{4}{15}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S) : erreur contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "21",
+				"s2": "12",
+				"s3": "12",
+				"n1": "18",
+				"n2": "30",
+				"n3": "8",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé pour ceux qui ne pratiquent pas de sport : relis la question."
+			},
+			"answers": ["\\frac{2}{5}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P_A(S̄) : \\frac{15}{43}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "28",
+				"s2": "23",
+				"s3": "26",
+				"n1": "15",
+				"n2": "18",
+				"n3": "23",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{15}{43}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P_A(S̄) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "28",
+				"s2": "23",
+				"s3": "26",
+				"n1": "15",
+				"n2": "18",
+				"n3": "23",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{30}{86}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P_A(S̄) : erreur divisé par le total",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "28",
+				"s2": "23",
+				"s3": "26",
+				"n1": "15",
+				"n2": "18",
+				"n3": "23",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne."
+			},
+			"answers": ["\\frac{15}{133}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P_A(S̄) : erreur sport au lieu du contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "28",
+				"s2": "23",
+				"s3": "26",
+				"n1": "15",
+				"n2": "18",
+				"n3": "23",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé pour ceux qui pratiquent un sport : on demande le contraire."
+			},
+			"answers": ["\\frac{28}{43}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P_A(S̄) : erreur divisé par la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "28",
+				"s2": "23",
+				"s3": "26",
+				"n1": "15",
+				"n2": "18",
+				"n3": "23",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne."
+			},
+			"answers": ["\\frac{15}{56}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P_A(S) : \\frac{26}{49}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "26",
+				"s3": "30",
+				"n1": "28",
+				"n2": "23",
+				"n3": "19",
+				"r": "2",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{26}{49}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P_A(S) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "26",
+				"s3": "30",
+				"n1": "28",
+				"n2": "23",
+				"n3": "19",
+				"r": "2",
+				"t": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{52}{98}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P_A(S) : erreur divisé par le total",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "26",
+				"s3": "30",
+				"n1": "28",
+				"n2": "23",
+				"n3": "19",
+				"r": "2",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne."
+			},
+			"answers": ["\\frac{26}{155}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P_A(S) : erreur divisé par la colonne sport",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "26",
+				"s3": "30",
+				"n1": "28",
+				"n2": "23",
+				"n3": "19",
+				"r": "2",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne."
+			},
+			"answers": ["\\frac{26}{85}"]
+		},
+		{
+			"description": "Tableau âge, ligne 2, P_A(S) : erreur contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "29",
+				"s2": "26",
+				"s3": "30",
+				"n1": "28",
+				"n2": "23",
+				"n3": "19",
+				"r": "2",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé pour ceux qui ne pratiquent pas de sport : relis la question."
+			},
+			"answers": ["\\frac{23}{49}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : \\frac{23}{50}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{23}{50}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : décimal 0{,}46",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}46"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.46"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{46}{100}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : erreur divisé par le total",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sachant la tranche, on ne garde que sa ligne : divise par le total de la ligne."
+			},
+			"answers": ["\\frac{23}{125}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : erreur sport au lieu du contraire",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé pour ceux qui pratiquent un sport : on demande le contraire."
+			},
+			"answers": ["\\frac{27}{50}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P_A(S̄) : erreur divisé par la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "11",
+				"s2": "18",
+				"s3": "27",
+				"n1": "17",
+				"n2": "29",
+				"n3": "23",
+				"r": "3",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : sachant la tranche, on divise par celui de la ligne."
+			},
+			"answers": ["\\frac{1}{3}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(S∩A) : \\frac{1}{12}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "7",
+				"s2": "22",
+				"s3": "7",
+				"n1": "18",
+				"n2": "19",
+				"n3": "11",
+				"r": "1",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{12}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(S∩A) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "7",
+				"s2": "22",
+				"s3": "7",
+				"n1": "18",
+				"n2": "19",
+				"n3": "11",
+				"r": "1",
+				"t": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{24}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(S∩A) : erreur divisé par la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "7",
+				"s2": "22",
+				"s3": "7",
+				"n1": "18",
+				"n2": "19",
+				"n3": "11",
+				"r": "1",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la ligne : ici, on divise par l'effectif total."
+			},
+			"answers": ["\\frac{7}{25}"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(S∩A) : erreur effectif au lieu de la probabilité",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "7",
+				"s2": "22",
+				"s3": "7",
+				"n1": "18",
+				"n2": "19",
+				"n3": "11",
+				"r": "1",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Tableau âge, ligne 1, P(S∩A) : erreur divisé par la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "7",
+				"s2": "22",
+				"s3": "7",
+				"n1": "18",
+				"n2": "19",
+				"n3": "11",
+				"r": "1",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne : ici, on divise par l'effectif total."
+			},
+			"answers": ["\\frac{7}{36}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P(A) : \\frac{12}{31}",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "23",
+				"s3": "19",
+				"n1": "19",
+				"n2": "26",
+				"n3": "29",
+				"r": "3",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{12}{31}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P(A) : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "23",
+				"s3": "19",
+				"n1": "19",
+				"n2": "26",
+				"n3": "29",
+				"r": "3",
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{24}{62}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P(A) : erreur effectif au lieu de la probabilité",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "23",
+				"s3": "19",
+				"n1": "19",
+				"n2": "26",
+				"n3": "29",
+				"r": "3",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un effectif n'est pas une probabilité : divise-le par l'effectif total."
+			},
+			"answers": ["48"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P(A) : erreur total d'une colonne",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "23",
+				"s3": "19",
+				"n1": "19",
+				"n2": "26",
+				"n3": "29",
+				"r": "3",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le total d'une colonne : la tranche d'âge correspond à une ligne."
+			},
+			"answers": ["\\frac{25}{62}"]
+		},
+		{
+			"description": "Tableau âge, ligne 3, P(A) : erreur sport seulement",
+			"variationIndex": 2,
+			"variables": {
+				"s1": "8",
+				"s2": "23",
+				"s3": "19",
+				"n1": "19",
+				"n2": "26",
+				"n3": "29",
+				"r": "3",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut toute la ligne de la tranche, pas seulement ceux qui pratiquent un sport."
+			},
+			"answers": ["\\frac{19}{124}"]
+		}
+	]
+}

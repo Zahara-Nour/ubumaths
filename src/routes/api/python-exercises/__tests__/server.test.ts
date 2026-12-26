@@ -78,8 +78,7 @@ describe('POST /api/python-exercises (create)', () => {
 	it('returns 403 when caller is not a teacher', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'student' }, 'single');
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 		await expect(
 			POST({ locals, request: createMockRequest(validExercisePayload) } as any)
 		).rejects.toMatchObject({ status: 403 });
@@ -88,8 +87,7 @@ describe('POST /api/python-exercises (create)', () => {
 	it('returns 400 when payload fails Zod validation', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 		// Missing required fields (title)
 		await expect(
 			POST({ locals, request: createMockRequest({ solution_code: 'x' }) } as any)
@@ -100,9 +98,8 @@ describe('POST /api/python-exercises (create)', () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
 		// 1st single() = profile lookup, 2nd single() = insert returning row
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockSuccess(supabase, createdExercise, 'single');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 
 		const response = await POST({
 			locals,
@@ -118,9 +115,8 @@ describe('POST /api/python-exercises (create)', () => {
 	it('returns 500 when Supabase insert fails', async () => {
 		const { POST } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockError(supabase, 'unique violation', 'single');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 		await expect(
 			POST({ locals, request: createMockRequest(validExercisePayload) } as any)
 		).rejects.toMatchObject({ status: 500 });
@@ -140,14 +136,15 @@ describe('GET /api/python-exercises (list)', () => {
 		const supabase = createMockSupabase();
 		mockError(supabase, 'no profile', 'single', 'PGRST116');
 		const locals = createMockLocals(TEACHER_ID, supabase);
+		// Le hook n'a trouvé aucune ligne `profiles` : `requireAuth` relit (secours), `PGRST116` → 403
+		locals.profile = null;
 		await expect(GET({ locals, url: makeUrl() } as any)).rejects.toMatchObject({ status: 403 });
 	});
 
 	it('returns 400 when query params are malformed', async () => {
 		const { GET } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 		// invalid level value
 		await expect(GET({ locals, url: makeUrl({ level: 'bogus' }) } as any)).rejects.toMatchObject({
 			status: 400
@@ -157,10 +154,9 @@ describe('GET /api/python-exercises (list)', () => {
 	it('teacher path: returns exercises with full payload (incl solution_code)', async () => {
 		const { GET } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		// Final query (range/order) is awaited implicitly → use 'then'
 		mockSuccess(supabase, [createdExercise], 'then');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 
 		const response = await GET({ locals, url: makeUrl({ limit: '20' }) } as any);
 		expect(response.status).toBe(200);
@@ -176,12 +172,11 @@ describe('GET /api/python-exercises (list)', () => {
 	it('student path: empty assignments → empty list short-circuit', async () => {
 		const { GET } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'student' }, 'single'); // profile
 		// getStudentClassIds: class_members query (then)
 		mockSuccess(supabase, [], 'then');
 		// assignments query (then)
 		mockSuccess(supabase, [], 'then');
-		const locals = createMockLocals(STUDENT_ID, supabase);
+		const locals = createMockLocals(STUDENT_ID, supabase, 'student');
 
 		const response = await GET({ locals, url: makeUrl() } as any);
 		expect(response.status).toBe(200);
@@ -196,9 +191,8 @@ describe('GET /api/python-exercises (list)', () => {
 	it('returns 500 when Supabase query fails', async () => {
 		const { GET } = await import('../+server');
 		const supabase = createMockSupabase();
-		mockSuccess(supabase, { role: 'teacher' }, 'single');
 		mockError(supabase, 'connection broken', 'then');
-		const locals = createMockLocals(TEACHER_ID, supabase);
+		const locals = createMockLocals(TEACHER_ID, supabase, 'teacher');
 		await expect(GET({ locals, url: makeUrl() } as any)).rejects.toMatchObject({ status: 500 });
 	});
 });

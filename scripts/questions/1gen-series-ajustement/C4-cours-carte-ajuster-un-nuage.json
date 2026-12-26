@@ -1,0 +1,47 @@
+{
+	"id": "e943ddbd-2835-42f8-9cd6-448fdca7d117",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-003"
+	},
+	"title": "Cours : ajuster un nuage par une droite (carte)",
+	"description": "Carte de cours : ajuster pour estimer ; au jugé ; droite de Mayer (deux groupes, deux points moyens, passe par G) ; droite des moindres carrés donnée par la calculatrice, sans formule",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment ajuster un nuage de points par une droite, au jugé ou par la méthode de Mayer ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Ajuster** un nuage de points par une droite $y=ax+b$, c'est remplacer le nuage par une droite qui en suit la tendance, pour **estimer** des valeurs.",
+					"**Au jugé** : on trace une droite proche des points, avec à peu près autant de points au-dessus qu'au-dessous. Deux personnes ne trouvent pas la même droite.",
+					"**Droite de Mayer** : on partage le nuage en deux groupes de même effectif (les petites valeurs de $x$, puis les grandes), on calcule le point moyen de chaque groupe ; la droite passe par ces deux points moyens, et par le point moyen $G$ du nuage.",
+					"**Droite de la calculatrice** (ou du tableur) : la calculatrice donne $a$ et $b$ de la droite des moindres carrés ; on arrondit, puis on s'en sert pour estimer."
+				]
+			},
+			"hint": "Proche des points, ou par deux points moyens."
+		},
+		{
+			"statement": "À quoi sert un ajustement affine ? Comment l'obtenir avec une calculatrice ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Ajuster** un nuage de points par une droite $y=ax+b$, c'est remplacer le nuage par une droite qui en suit la tendance, pour **estimer** des valeurs.",
+					"**Au jugé** : on trace une droite proche des points, avec à peu près autant de points au-dessus qu'au-dessous. Deux personnes ne trouvent pas la même droite.",
+					"**Droite de Mayer** : on partage le nuage en deux groupes de même effectif (les petites valeurs de $x$, puis les grandes), on calcule le point moyen de chaque groupe ; la droite passe par ces deux points moyens, et par le point moyen $G$ du nuage.",
+					"**Droite de la calculatrice** (ou du tableur) : la calculatrice donne $a$ et $b$ de la droite des moindres carrés ; on arrondit, puis on s'en sert pour estimer."
+				]
+			},
+			"hint": "Estimer : la calculatrice donne a et b."
+		}
+	],
+	"testSpecs": []
+}

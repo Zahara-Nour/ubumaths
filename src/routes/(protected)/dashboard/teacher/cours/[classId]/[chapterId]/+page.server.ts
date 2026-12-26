@@ -2,11 +2,13 @@
  * Teacher Chapter Content Editor Server
  * ======================================
  *
- * Manages chapter content:
- * - Documents (add/remove/reorder)
- * - Checklist items (CRUD/reorder)
- * - Exercises (link/unlink/reorder)
- * - View student progress
+ * Contenu d'un chapitre :
+ * - documents (ajout, Google Drive, suppression)
+ * - points de la checklist (ajout, modification, suppression)
+ * - exercices, fiches et séries (lier, délier), modèles de chapitre
+ * - publication et masquage (chapitre, section)
+ * - progression des élèves sur la checklist
+ * Aucun réordonnancement ici.
  */
 
 import type { PageServerLoad, Actions } from './$types';
@@ -46,6 +48,7 @@ import {
 } from '#lib/server/validation/chapter-sections.ts';
 import {
 	setContentPublication,
+	ChapterExerciseOpenError,
 	setLinkedElementHidden,
 	setChapterSectionHidden,
 	listDistributedWorksheetIds,
@@ -70,6 +73,17 @@ import type {
 } from '#lib/types/chapters.ts';
 import type { ChapterWorksheet } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	ChapterBlocklyError,
+	linkBlocklyExercise,
+	listAvailableBlocklyExercises,
+	listTeacherChapterBlockly,
+	PUBLISH_FAILED_ERROR,
+	unlinkBlocklyExercise
+} from '#lib/server/chapter-blockly.ts';
+import { getTeacherTestMode } from '#lib/server/test-mode.ts';
+import { loadCheckTable } from '#lib/server/chapter-check-table.ts';
+import { UnreleasedAssessmentError } from '#lib/server/journal-assessments.ts';
 
 const logger = createServerLogger(
 	'(protected)/dashboard/teacher/cours/[classId]/[chapterId]/+page.server'
@@ -88,6 +102,12 @@ const setPublicationSchema = z.object({
 	itemId: uuidSchema,
 	published: z.boolean()
 });
+
+/** Ranger un exercice Blocs du prof (mon-travail PR 5). */
+const linkBlocklySchema = z.object({ exerciseId: uuidSchema });
+
+/** Retirer un exercice Blocs du chapitre : la ligne, jamais l'exercice. */
+const unlinkBlocklySchema = z.object({ chapterBlocklyId: uuidSchema });
 
 /** Masquer ou réafficher une section du chapitre (décision du 2026-10-14). */
 const setSectionHiddenSchema = z.object({
@@ -349,6 +369,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		throw error(500, 'Impossible de charger les séries');
 	}
 
+	// Les exercices Blocs du chapitre et ceux du prof qu'il peut ranger. Une panne ne
+	// se lit pas « aucun exercice » : le prof le rangerait une seconde fois.
+	const [chapterBlocklyResult, availableBlockly] = await Promise.all([
+		listTeacherChapterBlockly(chapterId, locals.supabase),
+		listAvailableBlocklyExercises(locals.supabase, user.id)
+	]);
+	if (chapterBlocklyResult.error || availableBlockly.error) {
+		throw error(500, 'Impossible de charger les exercices Blocs');
+	}
+
 	// Get available exercises for linking
 	const { data: availableExercises, error: availableExercisesError } = await locals.supabase
 		.from('exercises')
@@ -378,12 +408,15 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// rendait la requête ENTIÈRE invalide, donc `students` valait toujours `null`
 	// et le professeur ne voyait aucun élève sur la page de chapitre.
 	// L'embed passe en `!inner` pour que le filtre sur la table liée s'applique.
+	// Le mode test choisit les élèves : de test en mode test, vrais sinon
+	// (bilan-chapitre, PR 4, Q1 : une seule liste pour les deux tableaux).
+	const testMode = await getTeacherTestMode(user.id, locals.supabase);
 	const { data: students, error: studentsError } = await locals.supabase
 		.from('class_members')
 		.select('student_id, profiles!inner (id, full_name, avatar_url, is_test)')
 		.eq('class_id', classId)
 		.eq('status', 'active')
-		.eq('profiles.is_test', false);
+		.eq('profiles.is_test', testMode);
 
 	// ⚠️ C'est la liste des élèves du chapitre. Vide par accident, elle dit au
 	// professeur que personne n'est inscrit — le même symptôme que le filtre
@@ -404,7 +437,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 					}
 				: null;
 		})
-		.filter((s): s is { id: string; name: string; avatar: string | null } => s !== null);
+		.filter((s): s is { id: string; name: string; avatar: string | null } => s !== null)
+		.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+
+	// Le tableau du bloc « Je vérifie que j'ai compris » : élèves × séries
+	// publiées (bilan-chapitre, PR 4). `null` = aucune série publiée dans le bloc.
+	const checkTable = await loadCheckTable(locals.supabase, {
+		series: chapterSeriesResult.data ?? [],
+		sections,
+		students: studentList
+	});
 
 	// Le modèle dont ce chapitre est issu — `null` s'il n'en a aucun.
 	//
@@ -445,8 +487,11 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		availableWorksheets: availableWorksheets || [],
 		chapterSeries: chapterSeriesResult.data ?? [],
 		availableSeries: availableSeriesResult.data ?? [],
+		chapterBlockly: chapterBlocklyResult.data,
+		availableBlockly: availableBlockly.data,
 		checklistProgress: checklistProgress || [],
 		students: studentList,
+		checkTable,
 		templateInstantiation
 	};
 };
@@ -484,6 +529,21 @@ function seriesFailure(err: ChapterSeriesError, action: string, fallback: string
  * retombe simplement en « Non classé », où elle est visible et déplaçable.
  * `placed: false` laisse l'écran le dire au lieu de le taire.
  */
+/** Code HTTP et message d'une opération Blocs qui n'a pas abouti. */
+function blocklyFailure(err: ChapterBlocklyError, action: string, fallback: string) {
+	switch (err.kind) {
+		case 'not_found':
+			return fail(404, { error: 'Exercice introuvable', action });
+		case 'duplicate':
+		case 'archived':
+			return fail(409, { error: err.message, action });
+		case 'linked':
+			return fail(409, { error: LINKED_ELEMENT_MESSAGE, action });
+		default:
+			return fail(500, { error: fallback, action });
+	}
+}
+
 async function rangerSiDemande(
 	chapterId: string,
 	formData: FormData,
@@ -693,7 +753,16 @@ export const actions: Actions = {
 		if (publicationError) {
 			logger.error('[setPublication] Écriture impossible :', publicationError);
 			return fail(500, {
-				error: "Impossible de changer l'état de publication",
+				// Exercice (Blocs ou non) : publier l'ouvre à la classe ; un refus de l'ouverture
+				// (archivé, masqué, ouverture impossible) dit pourquoi. Fiche sujet d'une évaluation
+				// pas encore passée (L191) : refus dit aussi. Jamais le message brut de Postgres
+				// (revue R5).
+				error:
+					publicationError instanceof ChapterBlocklyError ||
+					publicationError instanceof ChapterExerciseOpenError ||
+					publicationError instanceof UnreleasedAssessmentError
+						? publicationError.message
+						: PUBLISH_FAILED_ERROR,
 				action: 'setPublication'
 			});
 		}
@@ -1035,6 +1104,64 @@ export const actions: Actions = {
 		}
 
 		return { success: true, action: 'unlinkSeries' };
+	},
+
+	// ============ EXERCICES BLOCS DU CHAPITRE ============
+
+	/** Ranger un exercice Blocs du prof (mon-travail PR 5) : préparé, rien n'est ouvert. */
+	linkBlockly: async ({ request, locals, params }) => {
+		const { user } = await requireRole(locals, 'teacher');
+		const chapterIdCheck = uuidSchema.safeParse(params.chapterId);
+		const formData = await request.formData();
+		const validation = linkBlocklySchema.safeParse({ exerciseId: formData.get('exerciseId') });
+		if (!chapterIdCheck.success || !validation.success) {
+			return fail(400, { error: 'Exercice invalide', action: 'linkBlockly' });
+		}
+
+		const { data: created, error: linkError } = await linkBlocklyExercise(
+			chapterIdCheck.data,
+			validation.data.exerciseId,
+			user.id,
+			locals.supabase
+		);
+		if (linkError) {
+			return blocklyFailure(linkError, 'linkBlockly', 'Erreur lors du rangement');
+		}
+		if (!created) {
+			return fail(500, { error: 'Erreur lors du rangement', action: 'linkBlockly' });
+		}
+
+		return rangerSiDemande(
+			chapterIdCheck.data,
+			formData,
+			'blockly',
+			created.id,
+			locals.supabase,
+			'linkBlockly'
+		);
+	},
+
+	/** Retirer l'exercice du chapitre : il reste ouvert à la classe, essais compris (Q24). */
+	unlinkBlockly: async ({ request, locals, params }) => {
+		await requireRole(locals, 'teacher');
+		const chapterIdCheck = uuidSchema.safeParse(params.chapterId);
+		const formData = await request.formData();
+		const validation = unlinkBlocklySchema.safeParse({
+			chapterBlocklyId: formData.get('chapterBlocklyId')
+		});
+		if (!chapterIdCheck.success || !validation.success) {
+			return fail(400, { error: 'Exercice invalide', action: 'unlinkBlockly' });
+		}
+
+		const { error: unlinkError } = await unlinkBlocklyExercise(
+			chapterIdCheck.data,
+			validation.data.chapterBlocklyId,
+			locals.supabase
+		);
+		if (unlinkError) {
+			return blocklyFailure(unlinkError, 'unlinkBlockly', 'Erreur lors du retrait');
+		}
+		return { success: true, action: 'unlinkBlockly' };
 	},
 
 	/**

@@ -8,12 +8,13 @@
 	 * définition illisible porte son erreur (message de la carte) ; on ne garde
 	 * pas « l'ancienne courbe » à côté : une seule vérité.
 	 */
-	import { onMount } from 'svelte';
+	import { flushSync, onMount } from 'svelte';
+	import { convertLatexToMarkup } from 'mathlive';
 	import { on } from 'svelte/events';
 	import type { MathfieldElement } from 'mathlive';
 	import MathField from '#lib/components/MathField.svelte';
 	import { useAtelier } from '#lib/atelier/context.ts';
-	import { definitionFromField, fieldLatexOf } from '#lib/atelier/mathfield.ts';
+	import { definitionFromField, fieldLatexOf, withDecimalCommas } from '#lib/atelier/mathfield.ts';
 	import { internalDefinition, typedLetterOf } from '#lib/atelier/letter.ts';
 	import {
 		intervalWord,
@@ -22,9 +23,15 @@
 		splitInterval
 	} from '#lib/atelier/interval.ts';
 	import { parseDefinition } from '#lib/atelier/parse.ts';
+	import { commaRefusalLatex } from '#lib/mathAST/cli/core/decimal-comma.ts';
+	import { cardWordAtCaret, denominatorOf } from '#lib/atelier/natural-input.ts';
+	import { leaveNumberExponent, typesCharacter } from '#lib/atelier/leave-exponent.ts';
+	import { tidyDecimalCommas } from '#lib/atelier/tidy-decimal.ts';
+	import { withSinonWord } from '#lib/atelier/piecewise.ts';
 	import { displayName } from '#lib/atelier/names.ts';
 	import type { AtelierObject } from '#lib/atelier/types.ts';
 	import { isConstruction } from '#lib/atelier/construction.ts';
+	import { restingLinesOf } from '#lib/atelier/piece-lines.ts';
 
 	interface Props {
 		object: AtelierObject;
@@ -101,7 +108,24 @@
 	 * du texte rangé, et la fermeture l'écrivait comme si on l'avait tapée
 	 * (revue du lot 2a, A).
 	 */
-	let dirty = false;
+	let dirty = $state(false);
+
+	/** Le champ a-t-il le focus ? Sans lui, une fonction par morceaux s'écrit en lignes. */
+	let focused = $state(false);
+
+	/**
+	 * Au repos, une fonction par morceaux : un morceau par ligne, derrière
+	 * l'accolade (chantier `carte-morceaux-lignes`, David, 2026-11-29). Jamais
+	 * pendant la modification, ni après un refus : les lignes de l'ANCIENNE
+	 * définition feraient croire que la saisie est rangée.
+	 */
+	const resting = $derived.by(() => {
+		if (commit !== 'validate' || focused || dirty || refusal !== null) return null;
+		const lines = restingLinesOf(object, atelier.functionNames, letter);
+		if (lines === null) return null;
+		// LaTeX regénéré par `toLatex` depuis l'arbre (`piece-lines.ts`), jamais le texte rangé
+		return { ...lines, markup: convertLatexToMarkup(lines.latex, { defaultMode: 'inline-math' }) };
+	});
 
 	const prefix = $derived(
 		object.kind === 'function'
@@ -144,6 +168,11 @@
 		}
 	}
 
+	/** `x\,+\,1` → `x + 1` : une espace LaTeX ordinaire, que la lecture ignore (`\cos\,x` → `\cos x`). */
+	function withoutTypedSpaces(typed: string): string {
+		return typed.replace(/\\,/g, ' ');
+	}
+
 	/** Écrire maintenant ce qui a été tapé. */
 	function flush() {
 		if (timer !== null) clearTimeout(timer);
@@ -151,7 +180,18 @@
 		if (!dirty) return;
 		dirty = false;
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part (`interval.ts`)
-		const { body, written } = splitInterval(latex, 'latex');
+		// L'espace tapée d'une fonction (`x\,+\,1`) se voit dans le champ, sans être rangée
+		// La virgule entre deux chiffres est décimale dans TOUTE carte (ADR 0046) : jamais
+		// de liste de types ici, c'est ce qui avait oublié les valeurs et les courbes (V360)
+		const decimal = withDecimalCommas(latex);
+		const shown = object.kind === 'function' ? withSinonWord(withoutTypedSpaces(decimal)) : decimal;
+		// `max(1,2)` vaudrait 1,2 sans rien dire : refusé, comme dans la console
+		const ambiguous = commaRefusalLatex(shown);
+		if (ambiguous !== null) {
+			refusal = ambiguous;
+			return;
+		}
+		const { body, written } = splitInterval(shown, 'latex');
 		if (written !== null && object.kind !== 'function') {
 			refusal = ONLY_FUNCTIONS;
 			return;
@@ -175,7 +215,8 @@
 				atelier.functionNames
 			).error;
 			if (unreadable !== undefined) {
-				refusal = unreadable;
+				// Le message redit la saisie : `1,2`, comme tapé, pas le `1{,}2` du LaTeX
+				refusal = unreadable.replaceAll('{,}', ',');
 				return;
 			}
 		}
@@ -203,11 +244,96 @@
 		lastInterval = intervalOf(updated.object);
 	}
 
+	/** La virgule réécrite relance `input` : l'écho est ignoré. */
+	let rewriting = false;
+
+	/**
+	 * Pendant la frappe, comme la console : `1,5/2` prend tout le nombre (V360).
+	 * Aussi AVANT chaque touche (`keydown`) : à une frappe rapide, `input` arrive
+	 * après le `/` (mesuré).
+	 */
+	function rewriteCommas() {
+		if (!element) return;
+		rewriting = true;
+		tidyDecimalCommas(element);
+		rewriting = false;
+	}
+
 	function handleInput() {
+		if (rewriting) return;
+		rewriteCommas();
+		if (element) latex = element.value;
 		dirty = true;
 		if (commit === 'validate') return;
 		if (timer !== null) clearTimeout(timer);
 		timer = setTimeout(flush, TYPING_DELAY_MS);
+	}
+
+	/** `x^12+1` : un nombre reste en haut, la suite redescend (V359, comme la console) */
+	function leaveFinishedExponent(event: KeyboardEvent) {
+		if (!element || event.isComposing || !typesCharacter(event)) return;
+		leaveNumberExponent(element, event.key);
+	}
+
+	/**
+	 * L'espace après « pour », « sur » (et « ou », « et » après « pour ») fait du
+	 * mot un MOT (`\text{ pour }`), comme dans la console : MathLive ignore
+	 * l'espace et collait sinon les lettres à ce qui précède (`xpourx>2`, en
+	 * italique, comme un produit) jusqu'à la validation. Carte d'une fonction
+	 * seulement, au niveau 0 (pas dans une fraction ni un exposant).
+	 */
+	function finishWordOnSpace(event: KeyboardEvent) {
+		if (!element || event.key !== ' ' || event.isComposing) return;
+		if (event.ctrlKey || event.metaKey || event.altKey) return;
+		// Une sélection (revue) : l'espace la remplace, le mot à gauche n'est pas touché
+		if (!element.selectionIsCollapsed) return;
+		leaveSimpleDenominator();
+		if ((element.getElementInfo(element.position)?.depth ?? 0) > 0) return;
+		const found = cardWordAtCaret(element.getValue(0, element.position, 'latex'));
+		if (found === null) return;
+		event.preventDefault();
+		const end = element.position;
+		element.selection = { ranges: [[end - found.atoms, end]] };
+		element.insert(found.latex, {
+			insertionMode: 'replaceSelection',
+			selectionMode: 'after',
+			format: 'latex',
+			mode: 'math'
+		});
+		// Mesuré : le curseur reste sinon en mode texte, `x>2` partait dans le mot
+		element.executeCommand(['switchMode', 'math']);
+		latex = element.value;
+		handleInput();
+		updateSmartFence();
+	}
+
+	/**
+	 * `1/x pour x > 0` : l'espace tapée au bout d'un dénominateur simple (des
+	 * chiffres, une lettre) sort d'abord de la fraction, comme dans la console
+	 * (`NaturalField`) — sinon elle s'y écrit (mesuré : `\frac{1}{x\,pour…}`).
+	 */
+	function leaveSimpleDenominator() {
+		if (!element) return;
+		const here = element.getElementInfo(element.position);
+		const next = element.getElementInfo(element.position + 1);
+		if (here?.depth !== 1 || next?.depth !== 0 || !/^\\d?frac/.test(next.latex ?? '')) return;
+		const denominator = denominatorOf(next.latex ?? '');
+		if (/^(?:\d+|[A-Za-z])$/.test(denominator ?? '')) element.position = element.position + 1;
+	}
+
+	/**
+	 * Clic, tape ou Tab sur les lignes : la carte repasse sur une ligne, le
+	 * curseur à la fin (Q2). ⚠️ Le champ est montré PUIS focalisé dans le même
+	 * geste (`flushSync`) : sur iPhone, un focus hors du geste n'ouvre pas le clavier.
+	 */
+	function startEditing() {
+		if (!element || focused) return;
+		flushSync(() => {
+			focused = true;
+		});
+		// Après `flushSync` seulement : caché (`display: none`), le champ refuse le focus
+		element.focus();
+		element.position = element.lastOffset;
 	}
 
 	/** Revenir à la définition rangée : la frappe en cours est oubliée. */
@@ -279,7 +405,9 @@
 	onMount(() => {
 		// L'espace tapée dans une VALEUR fait la grandeur (lot C des grandeurs :
 		// « 5 m » est 5 mètres, « 5m » le produit) : MathLive l'ignore sinon
-		if (object.kind === 'value' && element) {
+		// Une FONCTION aussi : l'espace se voit, comme dans la console (David, 2026-11-28) ;
+		// la définition rangée n'en garde rien (`flush`)
+		if ((object.kind === 'value' || object.kind === 'function') && element) {
 			Object.assign(element, { mathModeSpace: '\\,' });
 		}
 		// Pas de menu ☰ (ni au clic droit) : mode texte ou LaTeX, couleur, style,
@@ -293,12 +421,33 @@
 					on(element!, type, updateSmartFence, { capture: true })
 				)
 			: [];
+		if (element) {
+			// Il sort de l'exposant après UN chiffre (`x^12` → « x¹2 ») : `leaveFinishedExponent`,
+			// AVANT `finishWordOnSpace` (« sur », « pour » ne se lisent qu'au niveau 0)
+			element.smartSuperscript = false;
+			stops.push(on(element, 'keydown', rewriteCommas, { capture: true }));
+			stops.push(on(element, 'keydown', leaveFinishedExponent, { capture: true }));
+		}
 		// Mode `validate` : Entrée et la sortie du champ rangent (lot 3). Lus sur
 		// la touche et sur `blur` plutôt que sur le `change` de MathLive, qui ne
 		// part pas toujours (champ vide au départ : mesuré)
+		if (element && object.kind === 'function') {
+			stops.push(on(element, 'keydown', finishWordOnSpace, { capture: true }));
+		}
 		if (element && commit === 'validate') {
 			stops.push(on(element, 'keydown', handleKeydown, { capture: true }));
-			stops.push(on(element, 'blur', commitNow));
+			stops.push(on(element, 'focus', () => (focused = true)));
+			// Ranger D'ABORD : un refus (`refusal`) doit être posé avant que les lignes
+			// ne reviennent ; `finally` : une exception ne laisse pas le champ montré
+			stops.push(
+				on(element, 'blur', () => {
+					try {
+						commitNow();
+					} finally {
+						focused = false;
+					}
+				})
+			);
 		}
 		const stopWatching = () => stops.forEach((stop) => stop());
 		// C9 : une carte neuve est prête à taper
@@ -312,7 +461,27 @@
 	});
 </script>
 
-<div class="champ">
+{#if resting}
+	<!-- Au repos : un morceau par ligne. Le champ reste monté (caché) : sa frappe, ses
+	     écouteurs et la sortie qui range ne changent pas -->
+	<button
+		type="button"
+		class="lignes"
+		aria-label={`Modifier la définition de ${object.name} : ${resting.spoken}`}
+		onclick={startEditing}
+		onfocus={startEditing}
+	>
+		{#if showPrefix}
+			<span class="prefixe" aria-hidden="true">{prefix}</span>
+		{/if}
+		<!-- `data-latex` : ce que lisent les vérifications automatisées (`e2e/verifs/`) -->
+		<span class="morceaux" aria-hidden="true" data-latex={resting.latex}>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- LaTeX regénéré par toLatex, voir `resting` -->
+			{@html resting.markup}
+		</span>
+	</button>
+{/if}
+<div class="champ" class:cache={resting !== null}>
 	{#if showPrefix}
 		<span class="prefixe" aria-hidden="true">{prefix}</span>
 	{/if}
@@ -340,6 +509,37 @@
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		color: var(--color-destructive);
+	}
+	/* Dans une carte, le champ et le refus sont côte à côte (`.membre`, flex) : le refus
+	   passe SOUS le champ, sur toute la largeur, sinon il déborde de la carte et se coupe.
+	   `contain` : sa longueur ne compte pas dans la largeur du champ */
+	:global(.membre:has(> .refus)) {
+		flex-wrap: wrap;
+	}
+	:global(.membre) > .refus {
+		flex: 1 0 100%;
+		order: 1;
+		contain: inline-size;
+	}
+	.champ.cache {
+		display: none;
+	}
+	.lignes {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		max-width: 100%;
+		/* Une ligne trop longue pour l'écran défile dans la carte, sans en déborder */
+		overflow-x: auto;
+		padding: 0.125rem 0.375rem;
+		border: 1px solid transparent;
+		border-radius: 0.375rem;
+		font-size: 1rem;
+		text-align: left;
+		cursor: text;
+	}
+	.lignes:hover {
+		border-color: var(--color-border);
 	}
 	.champ {
 		display: flex;

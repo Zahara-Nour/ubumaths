@@ -14,6 +14,8 @@
 import {
 	assignBlankIndices,
 	findCaseChoiceBlocks,
+	isTypedTextCase,
+	variationCasesUnresolved,
 	type AssignedBlankType
 } from './generator/assign-blank-indices';
 import {
@@ -47,6 +49,14 @@ const UNRESOLVED_MARKERS = /\{\{|<<expr:/;
 /** Genre de chaque case de l'énoncé, dans l'ordre des cases (`blanks[i]`) */
 export function statementCaseKinds(statement: string): AssignedBlankType[] {
 	return assignBlankIndices(statement).blankTypes;
+}
+
+/** Rangs des cases texte TAPÉES de l'énoncé (`isTypedTextCase`) : seules à avoir d'autres réponses justes */
+export function typedTextCases(statement: string): Set<number> {
+	const result = assignBlankIndices(statement);
+	return new Set(
+		result.blankTypes.flatMap((_, index) => (isTypedTextCase(result, index) ? [index] : []))
+	);
 }
 
 /**
@@ -98,6 +108,9 @@ function countsLikeResolved(
 	if (Object.values(raw.operationBlanks ?? {}).some((source) => UNRESOLVED_MARKERS.test(source))) {
 		return false;
 	}
+	// Tableau à compléter à variables : illisible brut comme une fois chaque variable
+	// à `1`, les deux comptes concordent à tort
+	if (variationCasesUnresolved(raw)) return false;
 	const neutral = assignBlankIndices(withVariablesAsOne(statement));
 	return (
 		neutral.totalBlanks === raw.totalBlanks &&

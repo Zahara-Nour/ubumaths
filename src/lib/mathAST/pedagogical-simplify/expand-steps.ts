@@ -9,12 +9,12 @@
  * cachée sous « On regroupe les termes semblables ».
  *
  * ⚠️ **La réponse ne se calcule pas ici.** `writeExpandSteps` la REÇOIT — le
- * résultat de l'intention `developper`, que l'intégration et la stratégie 6 de
- * `factoriser` emploient tel quel — et la rédige : la dernière image EST la
+ * résultat de l'intention `expanded`, que l'intégration et la stratégie 6 de
+ * `factored` emploient tel quel — et la rédige : la dernière image EST la
  * réponse. Les images intermédiaires s'écrivent ici, chaque terme calculé par
  * `expandedForm` (le moteur du résultat, chantier normalize-usages), et chacune est vérifiée égale à l'entrée
  * (`areEquivalent`) : une étape fausse ne s'affiche jamais. La trace de
- * `generatePedagogicalSimplifySteps` n'est pas touchée, mais elle n'est plus
+ * `rewrite` n'est pas touchée, mais elle n'est plus
  * montrée nulle part : l'atelier, les corrections d'exercices et la démo
  * passent par `explainExpansion` (`expand-explained.ts`), qui appelle cette
  * rédaction (option B de David, 2026-10-14 : une intention, une rédaction).
@@ -39,8 +39,10 @@
  * l'une, l'image de l'autre) ; le renderer y retire les « pourquoi ».
  *
  * Ce qu'on ne sait pas rédiger rend `null`, et la réponse reste : une somme sous
- * une fonction, une racine, dans un exposant ou une fraction ; une puissance non
- * entière d'une somme ; une ligne à × de plus de `MAX_PRODUCTS` produits.
+ * une fonction, une racine, dans un exposant ou une fraction qui s'y
+ * développerait (`√(2(x + 1))`) — celle qui reste telle qu'écrite (`1/(n + 1)`,
+ * `0,8^{n+1}`) fait un terme comme un autre ; une puissance non entière d'une
+ * somme ; une ligne à × de plus de `MAX_PRODUCTS` produits.
  *
  * @module mathAST/pedagogical-simplify/expand-steps
  */
@@ -54,7 +56,13 @@ import { expandedForm } from './expand';
 import { nodesEqual } from '../pattern/match';
 import { toLatex } from '../latex-generator';
 import { areEquivalent } from '../equivalence';
-import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
+import {
+	hasImaginaryFactor,
+	isMonomial,
+	magnitudeOfNegative,
+	orderExpanded,
+	sumOf
+} from './expand-order';
 import type { PedagogicalSimplifyCategory, PedagogicalSimplifyStep } from './types';
 
 // =============================================================================
@@ -93,7 +101,8 @@ type ExpandRule =
 	| 'expand-reduce'
 	| 'expand-coefficients'
 	| 'expand-order'
-	| 'expand-order-alphabetical';
+	| 'expand-order-alphabetical'
+	| 'expand-order-without-i';
 
 /** Une ligne de la rédaction, avant mise en forme et numérotation. */
 interface Line {
@@ -184,7 +193,8 @@ const CATEGORY: Readonly<Record<ExpandRule, PedagogicalSimplifyCategory>> = {
 	'expand-reduce': 'combinaison-termes-semblables',
 	'expand-coefficients': 'combinaison-termes-semblables',
 	'expand-order': 'combinaison-termes-semblables',
-	'expand-order-alphabetical': 'combinaison-termes-semblables'
+	'expand-order-alphabetical': 'combinaison-termes-semblables',
+	'expand-order-without-i': 'combinaison-termes-semblables'
 };
 
 const IDENTITY_FORMULA: Readonly<Record<Identity, string>> = {
@@ -253,11 +263,29 @@ function withOwnSign({ sign, term }: SignedTerm): SignedTerm {
 	return magnitude === null ? { sign, term } : { sign: flip(sign), term: magnitude };
 }
 
-/** Une somme entre parenthèses, si aucun de ses termes ne contient lui-même une somme. */
+/**
+ * Un terme dont la somme intérieure n'a rien à développer : `1/(n + 1)`,
+ * `0,8^{n+1}`, `eˣ⁺¹` (`.simplifier u_{n+1} − u_n`, chantier fusion-moteurs).
+ * Le développement le laisse tel qu'écrit : il reste un facteur, et la
+ * rédaction ne cache aucun calcul fait dedans. `√(2(x + 1))` se développerait
+ * sous la racine : on ne sait toujours pas le rédiger.
+ */
+function isInert(node: MathNode): boolean {
+	try {
+		return toLatex(orderExpanded(expandedForm(node))) === toLatex(node);
+	} catch {
+		return false;
+	}
+}
+
+/** Une somme entre parenthèses, ses termes lus avec leur signe. */
 function readSum(node: MathNode, exponent: number): SumFactor {
-	const terms = flattenSumShallow(node).map(withOwnSign);
-	if (terms.some(({ term }) => containsSum(term))) fail();
-	return { terms, exponent };
+	return { terms: flattenSumShallow(node).map(withOwnSign), exponent };
+}
+
+/** Une somme dont un terme contient lui-même une somme (`2(n + 1) + 1`). */
+function isNested(sum: SumFactor): boolean {
+	return sum.terms.some(({ term }) => containsSum(term));
 }
 
 /**
@@ -307,10 +335,16 @@ function readChunk({ sign, term }: SignedTerm): Chunk {
 			sums.push(readSum(unwrapGrouping(node.base), exponent));
 			return;
 		}
-		if (containsSum(node)) fail();
+		if (containsSum(node) && !isInert(node)) fail();
 		plain.push(node);
 	};
 	visit(term);
+	// Une parenthèse dont un terme contient une somme (`(2(n + 1) + 1) − (2n + 1)`,
+	// `.simplifier u_{n+1} − u_n`) ne s'écrit que seule, précédée d'un signe : on
+	// l'enlève d'abord, et ses termes se développent aux lignes suivantes. Dans
+	// un produit ou une puissance, on ne sait pas rédiger.
+	const alone = plain.length === 0 && sums.length === 1 && sums[0].exponent === 1;
+	if (!alone && sums.some(isNested)) fail();
 	return { sign: negative ? '-' : '+', minusSigns, plain, sums };
 }
 
@@ -472,6 +506,13 @@ const identity: Phase = (chunk) => {
 	return replaceSums(chunk, pair, 2, written, { kind: 'identity', identity: 'conjugate', a, b });
 };
 
+/** Une fraction dont le dénominateur contient une fraction : `1/(1/x)`. */
+function isStackedFraction(node: MathNode): boolean {
+	return (
+		node.type === 'division' && findNodes(node.denominator, (n) => n.type === 'division').length > 0
+	);
+}
+
 /**
  * Dans un produit, une parenthèse qu'on peut réduire l'est avant d'être
  * distribuée : `(x² + 2x + x + 2)(x + 3)` → `(x² + 3x + 2)(x + 3)`. Réduire,
@@ -485,6 +526,12 @@ const reduceInside: Phase = (chunk) => {
 	const sums: SumFactor[] = [];
 	let changed = false;
 	for (const sum of chunk.sums) {
+		// Une fraction gardée pour son domaine (`1/(1/x)`) : la distribution la rouvrirait
+		// (`x·2/(1/x)` → `x/(1/x) + x/(1/x)`), l'étape déferait la précédente
+		if (sum.terms.some(({ term }) => isStackedFraction(term))) {
+			sums.push(sum);
+			continue;
+		}
 		const reduced = orderExpanded(expandedForm(sumOf(sum.terms)));
 		if (isSum(reduced)) {
 			const terms = flattenSumShallow(reduced).map(withOwnSign);
@@ -730,7 +777,7 @@ function ruleOf(actions: readonly Action[]): ExpandRule {
 function firstPhase(chunks: readonly Chunk[]): readonly (Rewrite | null)[] | null {
 	for (const phase of PHASES) {
 		const rewrites = chunks.map(phase);
-		if (rewrites.some((rewrite) => rewrite !== null)) return rewrites;
+		if (rewrites.some((termRewrite) => termRewrite !== null)) return rewrites;
 	}
 	return null;
 }
@@ -755,18 +802,20 @@ function narrate(start: MathNode, answer: MathNode, format: (node: MathNode) => 
 		const rewrites = firstPhase(terms.map(readChunk));
 		if (rewrites === null) return lines;
 
-		const actions = rewrites.flatMap((rewrite) => (rewrite === null ? [] : [rewrite.action]));
+		const actions = rewrites.flatMap((termRewrite) =>
+			termRewrite === null ? [] : [termRewrite.action]
+		);
 		const pick = (written: boolean) =>
 			terms.flatMap((term, index) => {
-				const rewrite = rewrites[index];
-				if (rewrite === null) return [term];
-				return written ? (rewrite.written ?? rewrite.computed) : rewrite.computed;
+				const termRewrite = rewrites[index];
+				if (termRewrite === null) return [term];
+				return written ? (termRewrite.written ?? termRewrite.computed) : termRewrite.computed;
 			});
 		const computed = pick(false);
 		// Une ligne à × pour une distribution double, ou pour une identité SEULE :
 		// plusieurs identités s'écrivent calculées (section E, `(3x−1)² − (x+2)²`)
 		const withProducts =
-			rewrites.some((rewrite) => rewrite?.written !== undefined) &&
+			rewrites.some((termRewrite) => termRewrite?.written !== undefined) &&
 			(actions[0].kind !== 'identity' || actions.length === 1);
 		if (withProducts) {
 			lines.push({
@@ -847,6 +896,11 @@ function closingOf(
 	// Les mêmes termes, dans un autre ordre
 	if (sameTerms(previous, last)) {
 		if (!after.every(({ term }) => isMonomial(term))) return 'fold';
+		// Un terme avec i passe derrière un terme sans i ; sinon seul le degré a joué (`i(1 + x)`)
+		const withI = before.map(({ term }) => hasImaginaryFactor(term));
+		if (withI.includes(true) && withI.indexOf(true) < withI.lastIndexOf(false)) {
+			return { rule: 'expand-order-without-i', title: 'On écrit d’abord les termes sans i' };
+		}
 		const withX = findNodes(last, (n) => n.type === 'variable' && n.name === 'x').length > 0;
 		return {
 			rule: withX ? 'expand-order' : 'expand-order-alphabetical',

@@ -1,0 +1,145 @@
+{
+	"id": "3abfcd7b-cd0a-4035-970a-609b3e447369",
+	"title": "Trouver le plus grand facteur commun ",
+	"description": "Le facteur commun est apparent dans un seul des produits",
+	"grades": ["4"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "x|y|z"
+			}
+		],
+		"correction": {
+			"steps": [
+				"Le plus grand facteur commun aux 2 produits est ${{solution:0}}$,",
+				"car ${{a}}{{c}}={{solution:0}}\\times{{{c}}}$ et ${{eval:a*b}}={{solution:0}}\\times{{b}}$"
+			]
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{a}}{{c}}+{{eval:a*b}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{a}}{{c}}-{{eval:a*b}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{eval:a*b}}+{{a}}{{c}}$$\n\nLe plus grand facteur commun est $?$."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Trouve le plus grand facteur commun.\n\n$${{eval:a*b}}-{{a}}{{c}}$$\n\nLe plus grand facteur commun est $?$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "63 : un terme, pas un facteur commun",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "z|z"
+			},
+			"description": "1 refusé",
+			"variationIndex": 0
+		}
+	]
+}

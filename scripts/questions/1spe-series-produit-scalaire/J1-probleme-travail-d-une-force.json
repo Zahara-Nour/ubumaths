@@ -1,0 +1,229 @@
+{
+	"id": "04fd3737-eade-4815-852a-e4c91158ef3c",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Problème : le travail d'une force",
+	"description": "W = F·AB : chariot tiré à 60° (W = F × AB × cos 60°), péniche halée à 30° (valeur exacte), force et déplacement en coordonnées.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ le long d'un déplacement rectiligne de $A$ à $B$ est le produit scalaire $W=\\vec{F}\\cdot\\overrightarrow{AB}$ (en joules, avec la force en newtons et le déplacement en mètres).\n\nOn tire un chariot sur ${{d}}~\\unit{m}$ en ligne droite avec une corde qui fait un angle de $60^\\circ$ avec le sol ; la force exercée vaut ${{F}}~\\unit{N}$. Calcule le travail de cette force.\n\n$W=?~\\unit{J}$",
+			"variables": [
+				{
+					"name": "F",
+					"expression": "40|50|80|100|120"
+				},
+				{
+					"name": "d",
+					"expression": "10|15|20|25|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:F*d/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:F*d}}",
+							"message": "Tu as oublié le cosinus : seule la part de la force dans le sens du déplacement travaille.",
+							"label": "Sans le cosinus"
+						},
+						{
+							"answer": "{{eval:F*d/2}}\\sqrt{3}",
+							"message": "Tu as pris le sinus de l'angle : le travail utilise son cosinus.",
+							"label": "Sinus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos60^\\circ={{F}}\\times{{d}}\\times\\dfrac{1}{2}=\\mathbf{ {{eval:F*d/2}} }~\\unit{J}$."
+				]
+			},
+			"hint": "Utilise $\\vec{F}\\cdot\\overrightarrow{AB}=F\\times AB\\times\\cos\\theta$."
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ le long d'un déplacement rectiligne de $A$ à $B$ est le produit scalaire $W=\\vec{F}\\cdot\\overrightarrow{AB}$ (en joules, avec la force en newtons et le déplacement en mètres).\n\nUne péniche est halée sur ${{d}}~\\unit{m}$ le long d'un canal rectiligne par une corde qui fait un angle de $30^\\circ$ avec le canal ; la force exercée vaut ${{F}}~\\unit{N}$. Calcule le travail de cette force, en valeur exacte.\n\n$W=?~\\unit{J}$",
+			"variables": [
+				{
+					"name": "F",
+					"expression": "100|150|200"
+				},
+				{
+					"name": "d",
+					"expression": "20|30|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:F*d/2}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:F*d}}",
+							"message": "Tu as oublié le cosinus : seule la part de la force dans le sens du déplacement travaille.",
+							"label": "Sans le cosinus"
+						},
+						{
+							"answer": "{{eval:F*d/2}}",
+							"message": "Tu as pris le sinus de l'angle : le travail utilise son cosinus.",
+							"label": "Sinus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos30^\\circ={{F}}\\times{{d}}\\times\\dfrac{\\sqrt{3}}{2}=\\mathbf{ {{eval:F*d/2}}\\sqrt{3} }~\\unit{J}$."
+				]
+			},
+			"hint": "Quelle est la valeur exacte de $\\cos30^\\circ$ ?"
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ le long d'un déplacement rectiligne de $A$ à $B$ est le produit scalaire $W=\\vec{F}\\cdot\\overrightarrow{AB}$ (en joules, avec la force en newtons et le déplacement en mètres).\n\nDans un repère orthonormé (unité : le mètre), un objet se déplace de $A$ à $B$ avec $\\overrightarrow{AB}\\begin{pmatrix}{{a}}\\\\{{b}}\\end{pmatrix}$, sous l'action d'une force $\\vec{F}\\begin{pmatrix}{{p}}\\\\{{q}}\\end{pmatrix}$ (en newtons). Calcule le travail de cette force.\n\n$W=?~\\unit{J}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "-6..-2"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|30|40"
+				},
+				{
+					"name": "q",
+					"expression": "5|10|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*a+q*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*b+q*a}}",
+							"message": "On multiplie abscisse par abscisse et ordonnée par ordonnée, puis on ajoute.",
+							"label": "Coordonnées croisées"
+						},
+						{
+							"answer": "{{eval:p*a-q*b}}",
+							"message": "Attention au signe de l'ordonnée du déplacement.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=\\vec{F}\\cdot\\overrightarrow{AB}={{p}}\\times{{a}}+{{q}}\\times\\left({{b}}\\right)=\\mathbf{ {{eval:p*a+q*b}} }~\\unit{J}$."
+				]
+			},
+			"hint": "En base orthonormée, $\\vec{F}\\cdot\\overrightarrow{AB}=xx'+yy'$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "F 80, d 20",
+			"variationIndex": 0,
+			"variables": {
+				"F": "80",
+				"d": "20"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans le cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"F": "80",
+				"d": "20"
+			},
+			"answers": ["1600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le cosinus : seule la part de la force dans le sens du déplacement travaille."
+			}
+		},
+		{
+			"description": "Sinus",
+			"variationIndex": 0,
+			"variables": {
+				"F": "80",
+				"d": "20"
+			},
+			"answers": ["800\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le sinus de l'angle : le travail utilise son cosinus."
+			}
+		},
+		{
+			"description": "F 200, d 40",
+			"variationIndex": 1,
+			"variables": {
+				"F": "200",
+				"d": "40"
+			},
+			"answers": ["4000\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus",
+			"variationIndex": 1,
+			"variables": {
+				"F": "200",
+				"d": "40"
+			},
+			"answers": ["4000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le sinus de l'angle : le travail utilise son cosinus."
+			}
+		},
+		{
+			"description": "a 5, b −3, p 20, q 10",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "-3",
+				"p": "20",
+				"q": "10"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croisées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "-3",
+				"p": "20",
+				"q": "10"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie abscisse par abscisse et ordonnée par ordonnée, puis on ajoute."
+			}
+		}
+	]
+}

@@ -6,7 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, valueAnswerOf, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { valueAnswerOf, type CalcSession } from '../calcul';
 import { expressionOf } from '../engine';
 
 // =============================================================================
@@ -68,7 +69,7 @@ describe('revue 1 et 5 : un angle exact nommé, en radians', () => {
 		const back = new Atelier();
 		back.setAngleUnit('rad');
 		back.restore(s.atelier.serialize());
-		expect(expressionOf(back, 'R').ok).toBe(true);
+		expect(expressionOf(back.memory, 'R').ok).toBe(true);
 	});
 });
 
@@ -227,7 +228,7 @@ describe('revue : la carte suit le mode décimal de la console', () => {
 		const s = plane();
 		runInput(s, 'M = AC/3');
 		runInput(s, '.décimal');
-		s.atelier.setCalcMode('decimal');
+		s.atelier.memory.setCalcMode('decimal');
 		const console = answer(runInput(s, 'M'));
 		expect(console).toBe('≈ 1,6667');
 		expect(valueAnswerOf(s.atelier, 'M')?.text).toBe(console);

@@ -1,0 +1,99 @@
+{
+	"id": "a5defdbe-8c70-4b46-8fb7-307106c7d77f",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-582"
+	},
+	"title": "Méthode : les étapes d'un calcul de limite par encadrement",
+	"description": "Étapes à ranger : limite par encadrement (gendarmes) et par minoration (comparaison)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\cos x}{x^2}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Pour tout réel $x$, $-1\\leqslant\\cos x\\leqslant1$.\n- Pour $x>0$, on divise par $x^2>0$ : $-\\dfrac{1}{x^2}\\leqslant\\dfrac{\\cos x}{x^2}\\leqslant\\dfrac{1}{x^2}$.\n- $\\displaystyle\\lim_{x\\to+\\infty}\\left(-\\dfrac{1}{x^2}\\right)=0$ et $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{1}{x^2}=0$.\n- Par le théorème des gendarmes, $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\cos x}{x^2}=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de l'encadrement connu de $\\cos x$, on le transforme, puis on conclut.",
+					"Diviser par $x^2>0$ ne change pas le sens des inégalités."
+				]
+			},
+			"hint": "Commence par ce que l'on sait de $\\cos x$ ; finis par le théorème."
+		},
+		{
+			"statement": "On cherche $\\displaystyle\\lim_{x\\to+\\infty}\\left(x+\\sin x\\right)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Pour tout réel $x$, $\\sin x\\geqslant-1$.\n- On ajoute $x$ : $x+\\sin x\\geqslant x-1$.\n- $\\displaystyle\\lim_{x\\to+\\infty}(x-1)=+\\infty$.\n- Par comparaison, $\\displaystyle\\lim_{x\\to+\\infty}\\left(x+\\sin x\\right)=+\\infty$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On minore $\\sin x$, puis l'expression entière, par quelque chose qui tend vers $+\\infty$.",
+					"Le théorème de comparaison conclut."
+				]
+			},
+			"hint": "Commence par ce que l'on sait de $\\sin x$ ; finis par le théorème."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

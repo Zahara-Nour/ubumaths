@@ -21,6 +21,7 @@
 	```
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import { lore } from '#lib/config/lore.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -42,6 +43,8 @@
 		open?: boolean;
 		exercise: WorksheetExerciseWithExercise | null;
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		sections: WorksheetSectionRow[];
 		/** Language of the worksheet: English ones get a translation field. */
 		language?: ContentLocale;
@@ -53,6 +56,7 @@
 		open = $bindable(false),
 		exercise,
 		worksheetId,
+		worksheetVersionId = null,
 		sections = [],
 		language = 'fr',
 		onSave
@@ -113,20 +117,26 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${exercise.id}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					points: points,
-					section_id: sectionId || null,
-					custom_instructions: customInstructions.trim() || null,
-					// Never an empty container: typed then cleared must look untranslated.
-					translations: customInstructionsEn.trim()
-						? { en: { custom_instructions: customInstructionsEn.trim() } }
-						: null,
-					is_essential: isEssential
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${exercise.id}`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						points: points,
+						section_id: sectionId || null,
+						custom_instructions: customInstructions.trim() || null,
+						// Never an empty container: typed then cleared must look untranslated.
+						translations: customInstructionsEn.trim()
+							? { en: { custom_instructions: customInstructionsEn.trim() } }
+							: null,
+						is_essential: isEssential
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));

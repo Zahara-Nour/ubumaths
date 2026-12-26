@@ -1,0 +1,18 @@
+{
+	"title": "Six questions : exponentielle et lecture de f″",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["exponentielle", "derivation", "convexite", "primitives", "limites-fonctions"],
+	"points": ["TSPE-413", "TSPE-590", "TSPE-419", "TSPE-467", "TSPE-468", "TSPE-462", "TSPE-583"],
+	"tags": [],
+	"official": "22-MATJ2G11",
+	"notes": [
+		"Q1 : deux-points ajoutés avant la formule qui définit f.",
+		"Q3 : le PDF officiel passe directement de la définition de f aux réponses ; la phrase « Si F est une primitive de f sur R », présente dans la source de travail, est gardée pour que la question ait un sens.",
+		"Q5 b) : exp(2x + 1) − e, comme dans le PDF officiel (la source de travail donnait 2 exp(2x + 1) − e).",
+		"Q6 : « ci-contre » remplacé par « ci-dessous » (mise en page).",
+		"Q6 : courbe tracée avec f(x) = (x³ − 3x² + 8)/8, qui passe par les points du dessin officiel ; f″ a alors pour pente 0,75 et non 1 comme la droite a). Seul le signe permet de choisir ; la réponse n'est pas modifiée.",
+		"Q2 : le bloc courbe marque d'un point les extrémités de la courbe, ce que le dessin officiel ne fait pas.",
+		"Pas de points TCOMP : la limite avec factorisation (Q4) relève de la spécialité."
+	]
+}

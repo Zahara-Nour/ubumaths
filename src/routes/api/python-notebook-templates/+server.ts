@@ -13,12 +13,13 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { filterGalleryTemplates } from '#lib/server/notebook-template-gallery.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/python-notebook-templates/+server');
 
 export const GET: RequestHandler = async ({ locals }) => {
-	const { profile } = await requireAuth(locals);
+	const { user, profile } = await requireAuth(locals);
 
 	// Templates are an author/teacher surface — students shouldn't even know
 	// they exist. Defense in depth: the RLS on `python_notebooks` already
@@ -28,9 +29,10 @@ export const GET: RequestHandler = async ({ locals }) => {
 		throw error(403, 'Réservé aux professeurs');
 	}
 
-	// Own templates + public templates from other teachers. RLS handles the
-	// access check; we explicitly request both ownership branches via OR so
-	// the policy can short-circuit on either condition.
+	// Own templates + public templates from other teachers. The query filters
+	// on is_template = true and the RLS keeps own rows and public rows; a
+	// public template is then kept only if its author is a teacher or an admin
+	// (`filterGalleryTemplates`, same rule as the gallery page, M72).
 	const { data, error: queryError } = await locals.supabase
 		.from('python_notebooks')
 		.select(
@@ -45,7 +47,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 			updated_at,
 			profiles!python_notebooks_author_id_fkey (
 				firstname,
-				lastname
+				lastname,
+				role
 			)
 		`
 		)
@@ -57,5 +60,5 @@ export const GET: RequestHandler = async ({ locals }) => {
 		throw error(500, 'Impossible de charger les modèles de carnet');
 	}
 
-	return Response.json({ templates: data ?? [] });
+	return Response.json({ templates: filterGalleryTemplates(data ?? [], user.id) });
 };

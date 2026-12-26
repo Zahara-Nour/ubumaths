@@ -62,11 +62,16 @@ beforeAll(async () => {
 	await customElements.whenDefined('math-field');
 });
 
-async function open(instances: QuestionInstance[], isLoggedIn = true) {
+async function open(
+	instances: QuestionInstance[],
+	isLoggedIn = true,
+	practice?: { href: string; label: string }
+) {
 	const main = document.body.appendChild(document.createElement('main'));
 	mains.push(main);
 	const onComplete = vi.fn<(result: TestResult) => void>();
 	const onRestart = vi.fn();
+	const onReviewed = vi.fn();
 	const onBack = vi.fn();
 	const record = vi.fn<(trace: SeriesTraceBody) => void>();
 	const result = await render(TypingSeries, {
@@ -76,13 +81,15 @@ async function open(instances: QuestionInstance[], isLoggedIn = true) {
 			isLoggedIn,
 			onComplete,
 			onRestart,
+			onReviewed,
 			onBack,
+			...(practice ? { practice } : {}),
 			traceRecorder: { record, settle: async () => ({ failed: 0 }) }
 		}
 	});
 	flushSync();
 	await tick();
-	return { ...result, onComplete, onRestart, onBack, record };
+	return { ...result, onComplete, onRestart, onReviewed, onBack, record };
 }
 
 function findButton(container: HTMLElement, label: string): HTMLButtonElement | undefined {
@@ -195,6 +202,21 @@ describe('TypingSeries — carte de cours (N3)', () => {
 			seed: 100
 		});
 	});
+
+	it('visiteur non connecté : un seul bouton « Suivante », la carte ne revient pas dans « Revoir »', async () => {
+		const { container } = await open([courseCard(0), question(1)], false);
+		await click(container, 'Voir la correction');
+		expect(findButton(container, 'Réussi')).toBeUndefined();
+		expect(findButton(container, 'Pas réussi')).toBeUndefined();
+		await click(container, 'Suivante');
+		expect(card(container).textContent).toContain('Question 2');
+		await type(container, '4');
+		await click(container, 'Valider');
+		await click(container, 'Terminer');
+		const summary = container.querySelector('[data-testid="typing-summary"]');
+		expect(summary?.textContent).toContain('1 carte de cours révisée');
+		expect(findButton(container, REVIEW)).toBeUndefined();
+	});
 });
 
 describe('TypingSeries — traces (N9, N10, N11)', () => {
@@ -224,14 +246,27 @@ describe('TypingSeries — traces (N9, N10, N11)', () => {
 		});
 	});
 
-	it('« Revoir » les ratées : aucune nouvelle trace', async () => {
-		const { container, record } = await open([question(0), question(1)]);
+	it('« Revoir » les ratées : une trace par question, comme au premier tour (ADR 0060)', async () => {
+		const { container, record, onReviewed } = await open([question(0), question(1)]);
 		await answerAndNext(container);
 		await answerAndNext(container);
 		expect(record).toHaveBeenCalledTimes(2);
+		expect(onReviewed).not.toHaveBeenCalled();
 		await click(container, REVIEW);
+		await answerAndNext(container, '4');
+		expect(record).toHaveBeenCalledTimes(3);
+		expect(record.mock.calls[2][0]).toEqual({
+			template_id: MODELES[0],
+			success: true,
+			place: 'typing',
+			seed: 100,
+			answer_parts: ['4'],
+			part_verdicts: [true]
+		});
 		await answerAndNext(container);
-		expect(record).toHaveBeenCalledTimes(2);
+		expect(record).toHaveBeenCalledTimes(4);
+		// La page peut alors dire si une trace s'est perdue
+		expect(onReviewed).toHaveBeenCalledTimes(1);
 	});
 });
 
@@ -290,6 +325,20 @@ describe('TypingSeries — fin de série', () => {
 		await click(container, 'Recommencer avec de nouvelles questions');
 		await click(container, 'Retour à ma série');
 		expect(onRestart).toHaveBeenCalledTimes(1);
+		expect(onBack).toHaveBeenCalledTimes(1);
+	});
+
+	it('lancée par le travail libre : « Quitter » mène à /automaths, retour « Choisir un autre thème »', async () => {
+		const { container, onBack } = await open([question(0)], true, {
+			href: '/automaths',
+			label: 'Choisir un autre thème'
+		});
+		const quit = [...container.querySelectorAll('a')].find((a) =>
+			a.textContent?.includes('Quitter')
+		);
+		expect(quit?.getAttribute('href')).toBe('/automaths');
+		await answerAndNext(container);
+		await click(container, 'Choisir un autre thème');
 		expect(onBack).toHaveBeenCalledTimes(1);
 	});
 });

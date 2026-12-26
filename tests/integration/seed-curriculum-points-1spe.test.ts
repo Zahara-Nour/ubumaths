@@ -22,6 +22,10 @@
  * le 2026-10-22) : coupes, points ⚙ et puces rétablies → 237 points ; fixture transformée par
  * docs/archive/wip/passe-lycee/generer-migration.py.
  *
+ * Puis le point ⚙ 1SPE-438 « développer, factoriser, réduire » et les renvois du bloc « calcul »
+ * (migration `20261130101520_automatismes_lycee_calcul_points_et_renvois`, validée le 2026-11-30,
+ * chantier automatismes-lycee-calcul) → 238 points, rang 13 ; fixture modifiée par script.
+ *
  * @vitest-environment node
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -177,14 +181,14 @@ describe('Seed des points de 1re spécialité (points + références d’automat
 		return parts.join(' > ');
 	}
 
-	it('la fixture est bien celle du document validé (237 points, arbre .16)', () => {
+	it('la fixture est bien celle du document validé (238 points, arbre .16)', () => {
 		expect(fixture.version).toBe('2026-10-09.16'); // chemins de l'arbre nettoyé (20261012080000)
-		expect(fixture.points).toHaveLength(237);
+		expect(fixture.points).toHaveLength(238);
 		expect(fixture.points.every((p) => p.grade === '1_SPE')).toBe(true);
 		expect(fixture.references.length).toBeGreaterThan(80);
 	});
 
-	it('les 237 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
+	it('les 238 points sont en base, IDENTIQUES à la fixture, chemin du nœud compris', () => {
 		const expected = new Set(
 			fixture.points.map((p) =>
 				signature({
@@ -199,7 +203,7 @@ describe('Seed des points de 1re spécialité (points + références d’automat
 		const extra = [...actual].filter((s) => !expected.has(s));
 		expect(missing, 'points du document absents ou altérés en base').toEqual([]);
 		expect(extra, 'points en base absents du document').toEqual([]);
-		expect(pointRows).toHaveLength(237);
+		expect(pointRows).toHaveLength(238);
 	});
 
 	it('les références du grade 1_SPE visent EXACTEMENT les cibles du document (liste de 2de comprise)', () => {
@@ -220,13 +224,14 @@ describe('Seed des points de 1re spécialité (points + références d’automat
 
 	it('décisions L1, L3 et E1 : kinds, exigences, régime', () => {
 		expect(pointRows.every((r) => r.rang === null)).toBe(true);
-		// Seuls les trois points ⚙ de la passe lycée (Automatismes) sont en fluence.
+		// Seuls les points ⚙ (Automatismes) sont en fluence : trois de la passe lycée, 1SPE-438 du
+		// chantier automatismes-lycee-calcul.
 		expect(
 			pointRows
 				.filter((r) => r.regime_acquisition !== 'diversite')
 				.map((r) => r.code)
 				.sort()
-		).toEqual(['1SPE-432', '1SPE-433', '1SPE-434']);
+		).toEqual(['1SPE-432', '1SPE-433', '1SPE-434', '1SPE-438']);
 
 		// L1 : le bloc Notion de liste en algorithme, attendu (6 points depuis la passe lycée).
 		const bloc = pointRows.filter((r) => r.rubrique === BLOC_ALGO);

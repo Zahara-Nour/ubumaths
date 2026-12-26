@@ -23,7 +23,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 }));
 
 import {
-	createStudentBuddy,
+	chooseStudentPalotin,
 	changeStudentPalotin,
 	recordWorkedDay,
 	resetLostConstance,
@@ -67,24 +67,50 @@ beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
-describe('createStudentBuddy', () => {
-	it('insère au client service, avec l’identité de la session, et rend la ligne écrite', async () => {
+describe('chooseStudentPalotin', () => {
+	it('sans Palotin : insère au client service, noté choisi, et rend la ligne écrite', async () => {
 		setup(null);
-		const buddy = await createStudentBuddy(STUDENT, 'cotice');
+		const result = await chooseStudentPalotin(STUDENT, 'cotice');
 
-		expect(buddy?.palotin_type).toBe('cotice');
+		expect(result).toMatchObject({ status: 'created', buddy: { palotin_type: 'cotice' } });
 		const [insert] = writesOn('student_buddies');
-		expect(insert.calls[0].args[0]).toEqual({ student_id: STUDENT, palotin_type: 'cotice' });
+		expect(insert.calls[0].args[0]).toEqual({
+			student_id: STUDENT,
+			palotin_type: 'cotice',
+			chosen_at: expect.any(String)
+		});
 		expect(insert.calls.some((c) => c.method === 'select')).toBe(true);
 	});
 
-	it('Palotin déjà choisi (envoi simultané, unicité) : null', async () => {
+	it('Palotin tiré, pas encore choisi : remplacé sous verrou, sans compter de changement', async () => {
+		setup(buddyRow(STUDENT, { palotin_type: 'pile', chosen_at: null }));
+		const result = await chooseStudentPalotin(STUDENT, 'giron');
+
+		expect(result).toMatchObject({ status: 'chosen', buddy: { palotin_type: 'giron' } });
+		expect(db.buddy).toMatchObject({ palotin_type: 'giron', change_count: 0 });
+		expect(db.buddy?.chosen_at).toEqual(expect.any(String));
+		const [write] = writesOn('student_buddies');
+		expect(hasUpdatedAtLock(write)).toBe(true);
+	});
+
+	it('déjà choisi : `already`, aucune écriture', async () => {
 		setup(buddyRow(STUDENT));
-		expect(await createStudentBuddy(STUDENT, 'giron')).toBeNull();
+		expect(await chooseStudentPalotin(STUDENT, 'giron')).toEqual({ status: 'already' });
+		expect(writesOn('student_buddies')).toHaveLength(0);
 	});
 });
 
 describe('changeStudentPalotin', () => {
+	it('Palotin tiré, pas encore choisi : gratuit, hors du compte, noté choisi', async () => {
+		setup(buddyRow(STUDENT, { palotin_type: 'pile', change_count: 0, chosen_at: null }), 10);
+		const result = await changeStudentPalotin(STUDENT, 'cotice');
+
+		expect(result).toMatchObject({ status: 'changed', cost: 0 });
+		expect(db.buddy).toMatchObject({ palotin_type: 'cotice', change_count: 0 });
+		expect(db.buddy?.chosen_at).toEqual(expect.any(String));
+		expect(db.profile.gidouilles).toBe(10);
+	});
+
 	it('1er changement gratuit : type et compteur en UNE écriture verrouillée, aucun débit', async () => {
 		setup(buddyRow(STUDENT, { palotin_type: 'pile', change_count: 0 }), 10);
 		const result = await changeStudentPalotin(STUDENT, 'giron');

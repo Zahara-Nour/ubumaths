@@ -24,10 +24,12 @@
  * ```typescript
  * const template: Exercise = {
  *   id: 'ex-123',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{eval:a+b}}$',
  *   distribution_mode: 'on_demand',
@@ -162,11 +164,13 @@ import { createRandomSource, randomIndex } from '#lib/utils/random.ts';
  * ```typescript
  * const exercise: Exercise = {
  *   id: 'ex-param',
- *   variables: [
- *     { name: 'a', expression: '{{1..10}}' },
- *     { name: 'b', expression: '{{1..10}}' },
- *     { name: 'sum', expression: '{{eval:a+b}}' }
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{1..10}}' },
+ *       { name: 'b', expression: '{{1..10}}' },
+ *       { name: 'sum', expression: '{{eval:a+b}}' }
+ *     ]
+ *   },
  *   statement_md: 'Calculate ${{a}} + {{b}}$',
  *   solution_md: 'The answer is ${{sum}}$',
  *   distribution_mode: 'per_student',
@@ -194,10 +198,12 @@ import { createRandomSource, randomIndex } from '#lib/utils/random.ts';
  * ```typescript
  * const exercise: Exercise = {
  *   // ... exercise with circular dependency
- *   variables: [
- *     { name: 'a', expression: '{{b}}' },
- *     { name: 'b', expression: '{{a}}' }  // Circular!
- *   ],
+ *   shared: {
+ *     variables: [
+ *       { name: 'a', expression: '{{b}}' },
+ *       { name: 'b', expression: '{{a}}' }  // Circular!
+ *     ]
+ *   },
  *   // ...
  * };
  *
@@ -360,8 +366,6 @@ function generateVariationsInstance(
 		category: exercise.category,
 		tags: exercise.tags,
 		source: exercise.source,
-		grades: exercise.grades,
-		topic: exercise.topic,
 
 		// Instance-specific data
 		seed,
@@ -467,24 +471,21 @@ export function generateGroupSeed(exerciseId: string, groupId: string): number {
  * console.log(isParameterized(staticExercise)); // false
  *
  * const parameterizedExercise: Exercise = {
- *   variables: [{ name: 'a', expression: '{{1..10}}' }],
+ *   shared: { variables: [{ name: 'a', expression: '{{1..10}}' }] },
  *   statement_md: 'Calculate ${{a}} + 3$'
  * };
  * console.log(isParameterized(parameterizedExercise)); // true
  * ```
  */
 export function isParameterized(exercise: Exercise): boolean {
-	// Check for variables in multiple locations:
-	// 1. Legacy: exercise.variables (deprecated, kept for compatibility)
-	// 2. New: exercise.shared.variables (shared across variations)
-	// 3. New: exercise.variations[n].variables (per-variation)
+	// Aux deux endroits que lit le tirage : `shared.variables` (communes à tous les niveaux de
+	// guidage) et `variations[n].variables` (propres à un niveau).
 	// Une ligne de la base peut porter null (colonnes jsonb) : chaînage optionnel partout.
-	const hasLegacyVars = (exercise.variables?.length ?? 0) > 0;
 	const hasSharedVars = (exercise.shared?.variables?.length ?? 0) > 0;
 	const hasVariationVars =
 		exercise.variations?.some((v) => (v.variables?.length ?? 0) > 0) ?? false;
 
-	return hasLegacyVars || hasSharedVars || hasVariationVars;
+	return hasSharedVars || hasVariationVars;
 }
 
 // ============================================================================

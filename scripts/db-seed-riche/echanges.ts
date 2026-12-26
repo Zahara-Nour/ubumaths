@@ -259,7 +259,7 @@ const BUGS: {
 		titre: 'Faute dans un énoncé',
 		description: 'Dans la question 4, il est écrit « les nombre » au lieu de « les nombres ».',
 		etat: 'resolved',
-		page: '/dashboard/student/exercises'
+		page: '/dashboard/student/work'
 	},
 	{
 		categorie: 'ux',
@@ -327,7 +327,7 @@ const BUGS: {
 		description:
 			'J’ai répondu 0,5 et la correction attendait 1/2 : ma réponse a été comptée fausse.',
 		etat: 'pending',
-		page: '/dashboard/student/exercises'
+		page: '/dashboard/student/work'
 	}
 ];
 
@@ -932,7 +932,8 @@ export function planEchanges(c: ContexteEchanges) {
 				parent_email: `parent.eleve${nn}@example.test`,
 				parent_name: `Parent de l’élève ${nn}`,
 				status: etat === 2 ? 'expired' : 'pending',
-				consent_token: jeton,
+				// Le code du lien n'est jamais gardé, seulement son empreinte (T52).
+				consent_token_hash: empreinte(jeton),
 				created_at: iso(envoye),
 				expires_at: iso(etat === 2 ? t0 - JOUR : envoye + 30 * JOUR),
 				last_email_sent_at: iso(envoye),
@@ -1072,7 +1073,6 @@ export function planEchanges(c: ContexteEchanges) {
 	const seances: Lignes = [];
 	const devoirs: Lignes = [];
 	const pointsSeances: Lignes = [];
-	const activitesSeances: Lignes = [];
 	c.classes.forEach((k, ik) => {
 		const jours = joursDeClasse(t0, ik === 0 ? 6 : 4, 3);
 		const pointsClasse = c.points[k.id] ?? [];
@@ -1112,26 +1112,6 @@ export function planEchanges(c: ContexteEchanges) {
 					created_at: iso(ms + 17 * HEURE)
 				});
 			}
-			const exercice = c.exercices[i % Math.max(c.exercices.length, 1)];
-			activitesSeances.push(
-				exercice && i % 2 === 1
-					? {
-							id: uuid(),
-							entry_id: id,
-							kind: 'exercise',
-							exercise_id: exercice,
-							display_order: 0,
-							created_at: iso(ms + 17 * HEURE)
-						}
-					: {
-							id: uuid(),
-							entry_id: id,
-							kind: 'course',
-							label: 'Cours au tableau',
-							display_order: 0,
-							created_at: iso(ms + 17 * HEURE)
-						}
-			);
 		});
 	});
 
@@ -1259,7 +1239,7 @@ export function planEchanges(c: ContexteEchanges) {
 	uniformiser(tuteurMessages, { cheat_detected: false });
 	// `reasons` : non nul, vide par défaut.
 	uniformiser(envoisParents, { reasons: [] });
-	for (const lignes of [signalementsMessages, activitesSeances, discussionsEchange]) {
+	for (const lignes of [signalementsMessages, discussionsEchange]) {
 		uniformiser(lignes, {});
 	}
 
@@ -1289,7 +1269,6 @@ export function planEchanges(c: ContexteEchanges) {
 		seances,
 		devoirs,
 		pointsSeances,
-		activitesSeances,
 		liensCours,
 		liensCahier,
 		liensExercice,
@@ -1372,7 +1351,7 @@ export const ECRITURE_ECHANGES: readonly {
 	{ partie: 'echanges', table: 'marketplace_trades' },
 	{ partie: 'cartesBloquees', table: 'marketplace_locked_cards', unique: ['card_instance_id'] },
 	{ partie: 'discussionsEchange', table: 'marketplace_chat_messages' },
-	{ partie: 'consentements', table: 'parental_consents', unique: ['consent_token'] },
+	{ partie: 'consentements', table: 'parental_consents', unique: ['consent_token_hash'] },
 	{ partie: 'parents', table: 'parent_contacts', unique: ['student_id', 'email_hash'] },
 	{ partie: 'liensParents', table: 'parent_carnet_links', unique: ['token_hash'] },
 	{ partie: 'envoisParents', table: 'parent_notifications', tableaux: ['reasons'] },
@@ -1381,7 +1360,6 @@ export const ECRITURE_ECHANGES: readonly {
 	{ partie: 'seances', table: 'class_journal_entries', unique: ['class_id', 'entry_date'] },
 	{ partie: 'devoirs', table: 'journal_entry_homework' },
 	{ partie: 'pointsSeances', table: 'journal_entry_points', unique: ['entry_id', 'point_id'] },
-	{ partie: 'activitesSeances', table: 'journal_entry_activities' },
 	{ partie: 'liensCours', table: 'class_course_share_tokens', unique: ['token'] },
 	{ partie: 'liensCahier', table: 'class_journal_share_tokens', unique: ['token'] },
 	{ partie: 'liensExercice', table: 'exercise_share_tokens', unique: ['token'] },

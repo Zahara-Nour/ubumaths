@@ -1,0 +1,34 @@
+{
+	"id": "c42c5055-0ad4-476a-96e2-ed284f15bbf4",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-366"
+	},
+	"title": "Cours : évolution d'une grandeur, variation absolue, coefficient, taux",
+	"description": "Carte de cours : V₂ − V₁, c = V₂/V₁, t = (V₂ − V₁)/V₁, c = 1 + t, ± 5 % = × 1,05 ou × 0,95",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grandeur passe de $V_1$ à $V_2$. Quelle est sa variation absolue ? Son coefficient multiplicateur ? Son taux d'évolution ? Quel lien entre les deux derniers ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Variation absolue : $V_2-V_1$ (en unités de la grandeur).",
+					"Coefficient multiplicateur : $c=\\dfrac{V_2}{V_1}$, de sorte que $V_2=c\\times V_1$.",
+					"Taux d'évolution : $t=\\dfrac{V_2-V_1}{V_1}$, et $c=1+t$.",
+					"Augmenter de $5\\,\\%$, c'est multiplier par $1{,}05$ ; diminuer de $5\\,\\%$, c'est multiplier par $0{,}95$. Hausse si $c>1$, baisse si $c<1$."
+				]
+			},
+			"hint": "Une différence, un quotient, puis le quotient de la différence par la valeur de départ."
+		}
+	],
+	"testSpecs": []
+}

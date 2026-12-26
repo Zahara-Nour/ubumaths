@@ -10,25 +10,47 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { adminContext, requireAuth } from '#lib/server/middleware/auth.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import {
 	createBugReportSchema,
 	listBugReportsQuerySchema
 } from '#lib/server/validation/bug-reports.ts';
-import type { BugReportWithAuthor, ListBugReportsResponse } from '#lib/types/bug-reports.ts';
+import {
+	BUG_REPORT_CATEGORY_LABELS,
+	BUG_REPORT_CHOICES,
+	type BugReportWithAuthor,
+	type ListBugReportsResponse
+} from '#lib/types/bug-reports.ts';
+import { reportPageUrl } from '#lib/server/report-page-url.ts';
 import { notifyAdminsOfNewBugReport } from '#lib/server/notifications.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/bug-reports/+server');
+
+/** Titre composé : « Ça ne marche pas : Révisions » (le choix, puis la page). */
+function composeTitle(
+	category: keyof typeof BUG_REPORT_CATEGORY_LABELS,
+	pageTitle: string | undefined,
+	pageUrl: string | undefined
+): string {
+	const choice =
+		BUG_REPORT_CHOICES.find((c) => c.category === category)?.label ??
+		BUG_REPORT_CATEGORY_LABELS[category];
+	const place = pageTitle || (pageUrl && new URL(pageUrl).pathname);
+	return (place ? `${choice} : ${place}` : choice).slice(0, 200);
+}
 
 // =============================================================================
 // GET /api/bug-reports - List bug reports
 // =============================================================================
 
 export const GET: RequestHandler = async ({ locals, url }) => {
-	const { user, profile } = await requireAuth(locals);
-	const isAdmin = profile.role === 'admin';
+	const { user } = await requireAuth(locals);
+	// Admin ou prof en mode administration : tous les rapports, client admin (la RLS
+	// réserve la lecture de tous les rapports à `is_admin()`, écart L178)
+	const admin = adminContext(locals);
+	const db = admin?.supabase ?? locals.supabase;
 
 	// Validate query parameters
 	const queryResult = listBugReportsQuerySchema.safeParse(
@@ -42,7 +64,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 	try {
 		// Build query
-		let query = locals.supabase
+		let query = db
 			.from('bug_reports')
 			.select(
 				`
@@ -63,7 +85,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			.order('created_at', { ascending: false });
 
 		// Users can only see their own reports (RLS enforces this too)
-		if (!isAdmin) {
+		if (!admin) {
 			query = query.eq('user_id', user.id);
 		}
 
@@ -116,14 +138,16 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// et empêchent un élève d'inonder leurs notifications.
 	await rateLimit(`bug-report:${user.id}`, 10, 60 * 60 * 1000);
 
-	// Validate request body
-	const body = await request.json();
+	// Corps illisible → null, que Zod refuse (400), au lieu d'une SyntaxError (500)
+	const body: unknown = await request.json().catch(() => null);
 	const validation = createBugReportSchema.safeParse(body);
 	if (!validation.success) {
 		throw error(400, validation.error.issues[0].message);
 	}
 
 	const data = validation.data;
+	const pageUrl = reportPageUrl(data.pageUrl);
+	const title = data.title ?? composeTitle(data.category, data.pageTitle, pageUrl);
 
 	try {
 		// Les erreurs du journal ne sont pas copiées ici : le signalement est relu
@@ -141,9 +165,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				user_id: user.id,
 				category: data.category,
 				severity: data.severity,
-				title: data.title,
+				title,
 				description: data.description,
-				page_url: data.pageUrl,
+				page_url: pageUrl,
 				user_agent: data.userAgent,
 				viewport_size: data.viewportSize,
 				session_context: enrichedContext,
@@ -165,7 +189,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				userName: profile.full_name || profile.email || 'Utilisateur',
 				category: data.category,
 				severity: data.severity,
-				title: data.title
+				title
 			});
 		} catch (notifyError) {
 			// Don't fail the request if notification fails

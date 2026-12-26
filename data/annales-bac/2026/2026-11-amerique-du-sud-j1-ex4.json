@@ -1,0 +1,32 @@
+{
+	"title": "La fonction x(2 − ln x), sa suite et une aire sous l'axe",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"recurrence",
+		"limites-suites",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-446",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"C.1 : « intégration par partie » corrigé en « intégration par parties »."
+	]
+}

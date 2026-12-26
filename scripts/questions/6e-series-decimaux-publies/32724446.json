@@ -1,0 +1,124 @@
+{
+	"id": "32724446-558b-4eea-ad4a-13d7c6afe435",
+	"title": "Encadrer un nombre décimal au dixième près",
+	"grades": ["CM2"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*0.1;d}}"
+				},
+				{
+					"expectedAnswer": "{{eval:a+(b+1)*0.1;d}}"
+				}
+			],
+			"statement": "Encadre ce nombre décimal au dixième près.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..9"
+				},
+				{
+					"name": "b",
+					"expression": "0..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "eval:a+b*0.1+c*0.01;d"
+				},
+				{
+					"name": "expression1",
+					"expression": "?<d<?"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Encadrer.** On garde les chiffres jusqu’au rang demandé (on supprime les suivants) : c’est la borne inférieure ; on ajoute $1$ à ce rang : c’est la borne supérieure.",
+					"On garde les chiffres de $\\textcolor{{{color:primary.0}}}{{{d}}}$ jusqu’aux dixièmes, puis on ajoute $\\textcolor{{{color:primary.1}}}{0.1}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{d}}} - {{eval:c*0.01;d}} &= {{eval:a+b*0.1;d}} \\end{align}$$",
+					"$$\\begin{align} {{eval:a+b*0.1;d}} + \\textcolor{{{color:primary.1}}}{0.1} &= {{eval:a+(b+1)*0.1;d}} \\end{align}$$",
+					"Donc ${{eval:a+b*0.1;d}} < {{d}} < {{eval:a+(b+1)*0.1;d}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7{,}9", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "7,9 < 7,99 < 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7.9", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Tapé avec un point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}9", "8{,}0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "8,0 accepté (zéros libres, comme TinyMath)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "0{,}1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"b": "0",
+				"c": "3"
+			},
+			"description": "0 < 0,03 < 0,1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7{,}98", "8{,}01"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Encadrement au centième au lieu du dixième : refusé",
+			"variationIndex": 0
+		}
+	]
+}

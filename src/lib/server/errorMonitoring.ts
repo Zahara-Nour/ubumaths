@@ -281,11 +281,16 @@ export async function logError(
 
 		// Truncate long fields. Le jeton d'un lien personnel (carnet de liaison,
 		// ADR 0040) ne reste ni dans l'adresse ni dans le message : il est dans le
-		// CHEMIN, que le masquage des paramètres ne voit pas.
+		// CHEMIN, que le masquage des paramètres ne voit pas. La pile et le fichier
+		// aussi : une erreur d'un script inline les situe à l'adresse de la page (L214).
 		const truncated = {
 			...sanitized,
 			message: truncateString(sanitized.message && redactSecretUrl(sanitized.message), 1000),
-			stack_trace: truncateString(sanitized.stack_trace, 5000),
+			stack_trace: truncateString(
+				sanitized.stack_trace && redactSecretUrl(sanitized.stack_trace),
+				5000
+			),
+			file_path: sanitized.file_path && redactSecretUrl(sanitized.file_path),
 			url: truncateString(sanitized.url && redactSecretUrl(sanitized.url), 500)
 		};
 
@@ -374,7 +379,7 @@ async function notifyCriticalError(
 			action_url: `/dashboard/admin/errors/${errorId}`,
 			target_type: 'role',
 			target_roles: ['admin'],
-			system_event_type: 'assessment_graded' // Note: 'error_critical' not in SystemEventType enum, using fallback
+			system_event_type: 'error_critical'
 		});
 	} catch (error) {
 		logger.error('Failed to send critical error notification:', error);

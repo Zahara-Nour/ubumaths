@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { CORRECTION_FONT_FILES } from '../correction-fonts';
 
 /** Les points de code d'une police TrueType (sous-table `cmap` de format 12) */
 function codepoints(fichier: string): Set<number> {
@@ -58,5 +59,23 @@ describe('Chiphre Math — gras mathématique', () => {
 	])('%s', (_nom, attendus) => {
 		const manquants = attendus.filter((c) => !cmap.has(c)).map((c) => c.toString(16));
 		expect(manquants).toEqual([]);
+	});
+});
+
+describe('Chiphre Math grasse — formules écrites dans du gras (V401)', () => {
+	const maigre = codepoints(POLICE);
+	const grasse = codepoints('static/fonts/chiphre-math-typst/ChiphreMath-Bold.ttf');
+
+	it('a tous les caractères de la police maigre', () => {
+		expect([...maigre].filter((c) => !grasse.has(c))).toEqual([]);
+	});
+
+	it('a le grec que `bold()` écrit : Δ droit, α β… π italiques', () => {
+		const grec = [0x1d6ab, ...suite(0x1d736, 14), 0x1d745];
+		expect(grec.filter((c) => !grasse.has(c)).map((c) => c.toString(16))).toEqual([]);
+	});
+
+	it('est chargée avec les autres polices du corrigé', () => {
+		expect(CORRECTION_FONT_FILES.some((f) => f.includes('ChiphreMath-Bold.ttf'))).toBe(true);
 	});
 });

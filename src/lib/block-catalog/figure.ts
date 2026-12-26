@@ -2,7 +2,8 @@
  * Catalogue — bloc ```figure (figure de géométrie)
  *
  * Seul l'en-tête est décrit ici (`src/lib/ubumark/parser/figure-parser.ts`) ;
- * le langage du script a sa propre aide (`/aide-ecriture/geometrie`).
+ * le langage du script a sa propre aide (`/aide-ecriture/geometrie`), sauf `deplacer(…)`,
+ * propre au bloc (`src/lib/ubumark/utils/figure-moves.ts`) : il a son exemple ici.
  *
  * @module block-catalog/figure
  */
@@ -50,6 +51,13 @@ export const figureEntry: BlockCatalogEntry = {
 					values: 'oui | non | un pas | deux pas (x ; y)',
 					defaultValue: 'non',
 					description: 'Quadrillage. oui = un pas de 1. Au plus 200 lignes par axe.'
+				},
+				{
+					key: 'papier',
+					values: 'quadrillé | pointé | triangulaire | hexagonal',
+					defaultValue: 'quadrillé',
+					description:
+						'pointé : un point à chaque nœud de la grille, sans lignes ; il faut grille:. Les touchers et la correction sont ceux du quadrillage. triangulaire : des points à égale distance de leurs six voisins, une rangée sur deux décalée d’un demi-pas (hauteur d’une rangée : √3/2 du pas, à écrire sqrt(3)/2) ; hexagonal : les mêmes sans le centre de chaque hexagone. Un seul pas (grille: 1).'
 				},
 				{
 					key: 'graduations',
@@ -131,6 +139,30 @@ export const figureEntry: BlockCatalogEntry = {
 			),
 			explanation:
 				'Fais glisser A, B ou C : la médiatrice de [AB] suit. La figure s’affiche dans une toile, à l’écran seulement.'
+		},
+		{
+			title: 'Une pièce découpée qui va à sa place',
+			source: fence(
+				'figure',
+				'fenetre: -1 ; 7 ; -2 ; 5',
+				'taille: petite',
+				'description: Le triangle qui dépasse en bas remonte combler l’encoche du haut : la figure devient un rectangle.',
+				'---',
+				'A = point(0, 0, visible=faux)',
+				'D1 = point(2, 0, visible=faux)',
+				'D2 = point(3, -1, visible=faux)',
+				'D3 = point(4, 0, visible=faux)',
+				'B = point(6, 0, visible=faux)',
+				'C = point(6, 4, visible=faux)',
+				'H3 = point(4, 4, visible=faux)',
+				'H2 = point(3, 3, visible=faux)',
+				'H1 = point(2, 4, visible=faux)',
+				'E = point(0, 4, visible=faux)',
+				'f = polygone(A, D1, D2, D3, B, C, H3, H2, H1, E)',
+				'deplacer(D1, D2, D3, vers=(H1, H2, H3), couleur="orange", remplissage="orange")'
+			),
+			explanation:
+				'deplacer(…, vers=(…)) : la pièce glisse, puis tourne si besoin, jusqu’à sa place ; le 1er sommet va sur le 1er, etc. Sa place de départ reste en tirets, et « Rejouer » relance le déplacement. Sur la fiche PDF, la pièce est dessinée à l’arrivée. Les deux pièces doivent être superposables sans retournement.'
 		},
 		{
 			title: 'Deux pas différents',

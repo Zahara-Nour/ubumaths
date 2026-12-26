@@ -1,0 +1,248 @@
+{
+	"id": "a4c277a8-b553-4e9b-9785-c8bb5a79f8ef",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-024"
+	},
+	"title": "La parabole d'une arche",
+	"description": "Arche −a(x − x1)(x − x2) : largeur au sol et hauteur ; câble de pont suspendu x²/m + c : hauteur au plus bas et au pylône ; pièges : somme des racines, valeur en 0, coefficient oublié",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère dont l'unité est le mètre, l'axe des abscisses représente le sol. Une arche est modélisée par la parabole de $f(x)=-{{a}}(x-{{u}})(x-{{eval:u+2*k}})$.\n\nL'arche mesure $?$ m de large au sol, et $?$ m de haut.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+2*k}}",
+							"message": "Tu as ajouté les abscisses des pieds de l'arche : la largeur est leur écart, la plus grande moins la plus petite.",
+							"label": "Somme des racines"
+						},
+						{
+							"answer": "{{eval:u+2*k}}",
+							"message": "C'est l'abscisse du second pied : l'arche ne commence pas en 0, retranche l'abscisse du premier pied.",
+							"label": "Second pied seul"
+						},
+						{
+							"answer": "{{eval:-2*k}}",
+							"message": "Une largeur est positive : c'est la plus grande abscisse moins la plus petite.",
+							"label": "Écart négatif"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*u*(u+2*k)}}",
+							"message": "C'est la valeur en 0, qui n'est pas sous le sommet. Le sommet est au milieu des pieds de l'arche.",
+							"label": "Valeur en 0"
+						},
+						{
+							"answer": "{{eval:k^2}}",
+							"message": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui.",
+							"label": "Sans le coefficient"
+						},
+						{
+							"answer": "{{eval:-a*k^2}}",
+							"message": "Une hauteur au-dessus du sol est positive : vérifie les signes dans le produit.",
+							"label": "Opposé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les pieds de l'arche sont les racines : $x={{u}}$ et $x={{eval:u+2*k}}$. Largeur : ${{eval:u+2*k}}-{{u}}=\\textcolor{{{color:primary.0}}}{ {{eval:2*k}} }$ m.",
+					"Le sommet est au milieu, $x={{eval:u+k}}$ : $f({{eval:u+k}})=-{{a}}\\times{{k}}\\times(-{{k}})=\\textcolor{{{color:primary.0}}}{ {{eval:a*k^2}} }$ m."
+				]
+			},
+			"hint": "Les pieds de l'arche sont là où f(x) = 0 ; le sommet est au milieu."
+		},
+		{
+			"statement": "Le câble d'un pont suspendu est modélisé, en mètres, par la parabole de $f(x)=\\dfrac{x^2}{ {{m}} }+{{c}}$ ; $f(x)$ est la hauteur du câble au-dessus de la route. Un pylône se trouve à l'abscisse $x={{eval:m*j}}$.\n\nAu plus bas, le câble est à $?$ m de la route ; il est à $?$ m de haut au pylône.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10|20|50"
+				},
+				{
+					"name": "j",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Le sommet de cette parabole n'est pas à l'origine : en 0, le câble est à la hauteur donnée par le terme constant.",
+							"label": "Sommet en O"
+						},
+						{
+							"answer": "{{eval:m*j^2+c}}",
+							"message": "C'est la hauteur du câble au pylône. Le point le plus bas est le sommet, en 0.",
+							"label": "Hauteur au pylône"
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"message": "Une hauteur au-dessus de la route est positive : relis le terme constant.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m*j^2+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*j^2}}",
+							"message": "Tu as oublié d'ajouter le terme constant.",
+							"label": "Sans le terme constant"
+						},
+						{
+							"answer": "{{eval:m^2*j^2+c}}",
+							"message": "Il faut diviser le carré par le dénominateur de la fraction.",
+							"label": "Sans diviser"
+						},
+						{
+							"answer": "{{eval:j+c}}",
+							"message": "L'abscisse est élevée au carré avant la division.",
+							"label": "Sans le carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=\\dfrac{x^2}{ {{m}} }+{{c}}$ est de la forme $ax^2+c$ avec $a>0$ : le sommet est $(0\\,;{{c}})$, le câble est au plus bas à $\\textcolor{{{color:primary.0}}}{{{c}}}$ m.",
+					"$f({{eval:m*j}})=\\dfrac{ {{eval:m*j}}^2}{ {{m}} }+{{c}}={{eval:m*j^2}}+{{c}}=\\textcolor{{{color:primary.0}}}{ {{eval:m*j^2+c}} }$ m."
+				]
+			},
+			"hint": "Forme ax² + c : où est le sommet ? Puis remplace x par l'abscisse du pylône."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "3"
+			},
+			"answers": ["6", "18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme des racines",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "3"
+			},
+			"answers": ["8", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les abscisses des pieds de l'arche : la largeur est leur écart, la plus grande moins la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : valeur en 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "3"
+			},
+			"answers": ["6", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur en 0, qui n'est pas sous le sommet. Le sommet est au milieu des pieds de l'arche."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans le coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "3"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"j": "2",
+				"c": "8"
+			},
+			"answers": ["8", "88"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : sommet en O",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"j": "2",
+				"c": "8"
+			},
+			"answers": ["0", "88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sommet de cette parabole n'est pas à l'origine : en 0, le câble est à la hauteur donnée par le terme constant."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans diviser",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"j": "2",
+				"c": "8"
+			},
+			"answers": ["8", "1608"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser le carré par le dénominateur de la fraction."
+			}
+		}
+	]
+}

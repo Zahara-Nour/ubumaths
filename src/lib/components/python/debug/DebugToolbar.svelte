@@ -6,7 +6,7 @@
 	 * execution into an immutable trace; this toolbar navigates that recording.
 	 *
 	 * Row 1 — Prev/Next step, jump to previous/next breakpoint (when a breakpoint
-	 * matches a recorded step), stop, and a status indicator.
+	 * matches a recorded step), and a status indicator.
 	 * Row 2 — Scrubber: play/pause autoplay, a slider over the whole trace with
 	 * colored event markers (call / return / exception), a "pas i/N" counter, a
 	 * legend, and a truncation notice.
@@ -103,7 +103,7 @@
 </script>
 
 <div class="flex flex-col gap-2 rounded-lg border border-border bg-muted/30 p-3">
-	<!-- Row 1: step & breakpoint navigation + stop + status -->
+	<!-- Row 1: step & breakpoint navigation + status -->
 	<div class="flex flex-wrap items-center gap-2">
 		<!-- Step ±1 through the recorded trace -->
 		<div class="flex items-center gap-1">

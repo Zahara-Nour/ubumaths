@@ -5,18 +5,14 @@
 	 */
 
 	import EvolandGame from '#lib/games/evoland/components/EvolandGame.svelte';
+	// Police Press Start 2P (pixel art) servie par Chiphre, plus par Google Fonts :
+	// aucune adresse IP d'élève ne part chez Google (écart D49)
+	import '@fontsource/press-start-2p/latin-400.css';
 </script>
 
 <svelte:head>
 	<title>Evoland | Chiphre</title>
 	<meta name="description" content="Evoland - Un jeu d'aventure rétro éducatif" />
-	<!-- Press Start 2P font for pixel-art aesthetic -->
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-		rel="stylesheet"
-	/>
 </svelte:head>
 
 <main class="evoland-page">

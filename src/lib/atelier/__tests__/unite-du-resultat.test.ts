@@ -3,19 +3,19 @@
  * ========================================================================
  *
  * Règle reprise à zéro par David le 2026-11-02, cas validés un à un sur la page
- * à cocher du 2026-11-03 (docs/wip/registre-reference-progress.md § Unité du
+ * à cocher du 2026-11-03 (docs/archive/wip/registre-reference-progress.md § Unité du
  * résultat) : le résultat s'écrit dans une des unités TAPÉES, celle où la valeur
  * a le moins de chiffres (à égalité la plus petite) ; une durée où au moins deux
  * de h, min, s sont tapées s'écrit en h-min-s.
  *
- * `tidy` (donc `simplify` et le registre), `{{eval}}` des questions et l'Atelier
+ * `tidy` (donc le moteur pédagogique et le registre), `{{eval}}` des questions et l’Atelier
  * rendent la même grandeur.
  */
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { tidy } from '#lib/mathAST/tidy/index.ts';
-import { simplify } from '#lib/mathAST/simplify/index.ts';
+import { rewrite } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { evaluateAstWithModifiers } from '#lib/mathAST/eval/evaluate-with-modifiers.ts';
@@ -24,7 +24,7 @@ import { expectedInRequiredUnit } from '#lib/questions/units/required-unit.ts';
 import { validateQuantityAnswer } from '#lib/questions/units/validator.ts';
 import { Atelier } from '../atelier.svelte';
 import { simplifySteps } from '../simplify-steps';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 
 // Types
 
@@ -34,7 +34,7 @@ type Cas = readonly [id: string, input: string, tidied: string, evaluated: strin
 // Constantes
 
 const CAS: readonly Cas[] = [
-	['type-01', '12000[m]', '12000[m]', '12000[m]', '12000~\\mathrm{m}'],
+	['type-01', '12000[m]', '12000[m]', '12000[m]', '12\\,000~\\mathrm{m}'],
 	['type-02', '3600[s]', '3600[s]', '3600[s]', '3600~\\mathrm{s}'],
 	['type-03', '0.5[km]', '0.5[km]', '0.5[km]', '0{,}5~\\mathrm{km}'],
 	['type-04', '12[km]+500[m]', '12.5[km]', '12.5[km]', '12{,}5~\\mathrm{km}'],
@@ -44,7 +44,7 @@ const CAS: readonly Cas[] = [
 	['type-08', '5[km]+3[m]', '5003[m]', '5003[m]', '5003~\\mathrm{m}'],
 	['type-09', '1[km]-999[m]', '1[m]', '1[m]', '1~\\mathrm{m}'],
 	['type-10', '1[m]+1[km]', '1001[m]', '1001[m]', '1001~\\mathrm{m}'],
-	['type-11', '3[km]+1[mm]', '3000001[mm]', '3000001[mm]', '3000001~\\mathrm{mm}'],
+	['type-11', '3[km]+1[mm]', '3000001[mm]', '3000001[mm]', '3\\,000\\,001~\\mathrm{mm}'],
 	['type-12', '1[kg]-999.5[g]', '0.5[g]', '0.5[g]', '0{,}5~\\mathrm{g}'],
 	['type-13', '1[Ko]+1[o]', '1001[o]', '1001[o]', '1001~\\mathrm{o}'],
 	['type-14', '7[mm]*5[cm]', '3.5[cm^2]', '3.5[cm^2]', '3{,}5~\\mathrm{cm}^{2}'],
@@ -97,11 +97,12 @@ describe('l’unité du résultat : la même règle dans tidy, {{eval}} et l’A
 	it('type-23 : f(4) avec f(x) = 3000[m]·x, comme 3000[m]·4', () => {
 		const calcul = session();
 		runInput(calcul, 'f(x)=3000[m]*x');
-		expect(latexOf(runInput(calcul, 'f(4)'))).toBe('12000~\\mathrm{m}');
+		expect(latexOf(runInput(calcul, 'f(4)'))).toBe('12\\,000~\\mathrm{m}');
 	});
 
-	it('type-24 : simplify garde l’unité tapée', () => {
-		expect(toCustom(simplify(parseCustom('2500[mL]')).result)).toBe('2500[mL]');
+	it('type-24 : la forme montrée (moteur pédagogique, `auto`) garde l’unité tapée', () => {
+		const result = rewrite(parseCustom('2500[mL]'), { toward: 'cleanest', schoolLevel: 'lycee' });
+		expect(toCustom(result.result)).toBe('2500[mL]');
 	});
 });
 

@@ -1,0 +1,13 @@
+{
+	"title": "Cinq affirmations sur une droite de l'espace",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": ["TSPE-336", "TSPE-366", "TSPE-563", "TSPE-567", "TSPE-369", "TSPE-551"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"La source écrit « un repère de l'espace », avec une note du transcripteur (« pour certaines questions, il est indispensable que le repère soit orthonormé »). « Orthonormé » ajouté dans l'énoncé, note retirée.",
+		"Les deux représentations paramétriques de la source sont dans la phrase ; mises hors ligne pour tenir sur un téléphone."
+	]
+}

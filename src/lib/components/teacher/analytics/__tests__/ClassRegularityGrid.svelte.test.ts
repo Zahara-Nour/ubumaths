@@ -113,7 +113,7 @@ describe('ClassRegularityGrid', () => {
 		mockFetch({ weeks: GRID.weeks, students: [] });
 		await render(ClassRegularityGrid, { classId: 'class-1' });
 		await expect
-			.element(page.getByText(`Aucun ${lore.entities.student} dans cette classe.`))
+			.element(page.getByText(`Aucun ${lore.entities.student} dans ce ${lore.entities.class}.`))
 			.toBeVisible();
 	});
 
@@ -122,5 +122,25 @@ describe('ClassRegularityGrid', () => {
 		await render(ClassRegularityGrid, { classId: 'class-1' });
 		await expect.element(page.getByRole('alert')).toHaveTextContent('boom');
 		await expect.element(page.getByText('Régularité', { exact: true })).toBeVisible();
+	});
+
+	it('V298 : projection, lignes rangées par numéro de page', async () => {
+		mockFetch(GRID);
+		// Alice (s1) porte le 2, Bob (s2) le 1 : Bob passe en tête
+		const { container } = await render(ClassRegularityGrid, {
+			classId: 'class-1',
+			anonymized: true,
+			projectionNumbers: new Map([
+				['s1', 2],
+				['s2', 1]
+			])
+		});
+		await expect
+			.element(page.getByText(`${lore.entities.student} 2`, { exact: true }).first())
+			.toBeVisible();
+		const text = container.textContent ?? '';
+		expect(text.indexOf(`${lore.entities.student} 1`)).toBeLessThan(
+			text.indexOf(`${lore.entities.student} 2`)
+		);
 	});
 });

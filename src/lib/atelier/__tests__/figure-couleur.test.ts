@@ -5,6 +5,7 @@
  * résolu pour l'écran (`resolveScreenStyle`, celui de `GeometryCanvas`).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { CalcDesk } from '../desk.svelte';
@@ -33,7 +34,7 @@ function painted(figure: Figure, label: string) {
 
 function synced(atelier: Atelier): AtelierFigure {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	return target;
 }
 
@@ -58,10 +59,10 @@ describe('K4 : la couleur de 𝒞f est celle de sa carte', () => {
 
 		d.atelier.setDisplay('f', { color: 'curve-3' });
 
-		expect(syncFigure(d.atelier, target)).toBe('restyled');
+		expect(syncFigure(d.atelier.memory, target)).toBe('restyled');
 		expect(target.figure).toBe(figure);
 		expect(painted(figure, 'f').color).toBe('var(--color-curve-3)');
-		expect(syncFigure(d.atelier, target)).toBe('unchanged');
+		expect(syncFigure(d.atelier.memory, target)).toBe('unchanged');
 	});
 
 	it('le trait suit aussi : pointillés et épaisseur de la carte', () => {
@@ -94,7 +95,7 @@ describe('K4 : la couleur de 𝒞f est celle de sa carte', () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' }, 'text');
 		const created = atelier.get('f');
-		expect(created?.kind === 'function' && created.display).toBeFalsy();
+		expect(created?.kind === 'function' && pouchOf(created).display).toBeFalsy();
 		atelier.setInFigure('f', true);
 
 		const { figure } = synced(atelier);

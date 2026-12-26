@@ -1,0 +1,181 @@
+{
+	"id": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-034"
+	},
+	"title": "Méthode : quel tirage au hasard pour simuler l'expérience ?",
+	"description": "Choisir le tirage d'un entier au hasard qui simule une pièce, un dé, une urne (pièges : un nombre de trop, issues de chances différentes)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour simuler le lancer d'une pièce équilibrée sur un ordinateur, on tire au hasard :\n\n```choix\n- un entier entre $1$ et $2$ ($1$ pour Pile, $2$ pour Face)\n- un entier entre $1$ et $6$\n- un entier entre $0$ et $2$\n- un entier entre $1$ et $10$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pièce a $\\textcolor{{{color:primary.0}}}{\\text{deux issues}}$ de même chance : il faut deux nombres de même chance, $1$ et $2$.",
+					"Entre $0$ et $2$, il y aurait trois nombres pour deux issues."
+				]
+			},
+			"hint": "Chaque nombre tiré doit représenter une issue, et toutes les issues doivent avoir la bonne chance."
+		},
+		{
+			"statement": "Pour simuler le lancer d'un dé équilibré à six faces, on tire au hasard :\n\n```choix\n- un entier entre $1$ et $6$\n- un entier entre $0$ et $6$\n- un entier entre $1$ et $7$\n- un entier entre $1$ et $12$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dé a six issues de même chance : $1$, $2$, $3$, $4$, $5$, $6$, donc $\\textcolor{{{color:primary.0}}}{\\text{un entier entre } 1 \\text{ et } 6}$.",
+					"Entre $0$ et $6$ ou entre $1$ et $7$, il y a sept nombres : un de trop."
+				]
+			},
+			"hint": "Chaque nombre tiré doit représenter une issue, et toutes les issues doivent avoir la bonne chance."
+		},
+		{
+			"statement": "Une urne contient $3$ boules rouges et $2$ boules vertes. Pour simuler le tirage d'une boule au hasard, on tire au hasard :\n\n```choix\n- un entier entre $1$ et $5$ ; de $1$ à $3$, la boule est rouge\n- un entier entre $1$ et $2$ ; $1$ pour rouge, $2$ pour vert\n- un entier entre $1$ et $3$ ; $1$ pour rouge\n- un entier entre $1$ et $5$ ; de $1$ à $2$, la boule est rouge\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'urne a $5$ boules de même chance : un entier entre $1$ et $5$, un par boule.",
+					"Trois nombres sur cinq pour les trois boules rouges : $\\textcolor{{{color:primary.0}}}{\\text{de } 1 \\text{ à } 3}$, la boule est rouge.",
+					"Entre $1$ et $2$, rouge et vert auraient la même chance, ce qui est faux."
+				]
+			},
+			"hint": "Chaque nombre tiré doit représenter une issue, et toutes les issues doivent avoir la bonne chance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "entre 1 et 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 6",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 à 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 10",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "entre 1 et 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0 à 6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 7",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 12",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 à 5, rouge 1 à 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 à 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rouge 1 à 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

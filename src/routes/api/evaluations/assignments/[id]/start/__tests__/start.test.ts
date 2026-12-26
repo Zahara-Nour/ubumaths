@@ -41,6 +41,7 @@ function setup(options: {
 	attempts?: number;
 	maxAttempts?: number | null;
 	deadline?: string | null;
+	status?: 'published' | 'archived';
 }) {
 	const fake = createFakeSupabase((table, calls) => {
 		if (table === 'profiles') return { data: { id: options.userId, role: options.role } };
@@ -62,7 +63,7 @@ function setup(options: {
 						deadline: options.deadline ?? null,
 						shuffle_questions: true,
 						academic_period_id: null,
-						status: 'published',
+						status: options.status ?? 'published',
 						created_by: TEACHER,
 						created_at: '2026-09-30T10:00:00Z',
 						updated_at: '2026-09-30T10:00:00Z',
@@ -123,6 +124,19 @@ describe('POST /api/evaluations/assignments/[id]/start', () => {
 			.find((q) => q.calls.some((c) => JSON.stringify(c.args).includes('exact')));
 		expect(count && called(count, 'eq', 'evaluation_id', EVALUATION)).toBe(true);
 		expect(count && called(count, 'eq', 'user_id', STUDENT)).toBe(true);
+		expect(serviceFrom).not.toHaveBeenCalled();
+	});
+
+	it('D22 : contrôle archivé → 403 « archivé », rien d’écrit', async () => {
+		const { call } = setup({
+			role: 'student',
+			userId: STUDENT,
+			recipient: true,
+			status: 'archived'
+		});
+		const response = await call();
+		expect(response.status).toBe(403);
+		expect((await response.json()).error).toMatch(/archivé/);
 		expect(serviceFrom).not.toHaveBeenCalled();
 	});
 

@@ -18,8 +18,9 @@ function rangeOf(calls: Call[]): [number, number] | null {
 }
 
 /** Tag d'un point neuf (il porte un nœud) : le seul que la couverture compte. */
-function programmeTag(pointId: string) {
+function programmeTag(pointId: string, templateId: string) {
 	return {
+		template_id: templateId,
 		point_id: pointId,
 		curriculum_points: { node_id: 'noeud-1', grade: null }
 	};
@@ -32,13 +33,15 @@ describe('evaluationCurriculumPoints', () => {
 				const or = calls.find((c) => c.method === 'or');
 				const matches = String(or?.args[0]).includes(`legacy_assessment_id.in.(${LEGACY})`);
 				return {
-					data: matches ? [{ id: EVALUATION, series: { items: ITEMS } }] : []
+					data: matches
+						? [{ id: EVALUATION, legacy_assessment_id: LEGACY, series: { items: ITEMS } }]
+						: []
 				};
 			}
 			if (table === 'question_templates') {
 				return { data: rangeOf(calls)?.[0] === 0 ? [{ id: T1 }] : [] };
 			}
-			return { data: [programmeTag('p1')] };
+			return { data: [programmeTag('p1', T1)] };
 		});
 
 		expect(await evaluationCurriculumPoints(fake.client as never, [LEGACY])).toEqual(['p1']);
@@ -69,7 +72,7 @@ describe('evaluationCurriculumPoints', () => {
 				return { data: [] };
 			}
 			const ids = calls.find((c) => c.method === 'in')?.args[1] as string[];
-			return { data: ids.includes(T_LOIN) ? [programmeTag('p-loin')] : [] };
+			return { data: ids.includes(T_LOIN) ? [programmeTag('p-loin', T_LOIN)] : [] };
 		});
 
 		expect(await evaluationCurriculumPoints(fake.client as never, [EVALUATION])).toEqual([

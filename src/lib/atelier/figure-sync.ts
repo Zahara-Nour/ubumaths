@@ -14,9 +14,8 @@
  * une sortie texte relue — ce que l'invariant 10 de `atelier.md` interdit, et
  * qui a déjà coûté cher (`sin` relu `s i n`, constantes perdues). L'atelier a
  * déjà les ARBRES (dérivées développées, fonctions remplacées) : on les donne
- * tels quels à la figure. Et `courbe()` ne sait pas suivre un curseur dans une
- * conique (mesuré : `courbe("x^2 + y^2 = a^2")` rend une conique dégénérée,
- * `a` y vaut 0) ; l'API, si (`parameterRecipe`). La CLASSIFICATION, elle, est
+ * tels quels à la figure (une conique qui suit un curseur passe par
+ * `parameterRecipe`, comme `courbe()` dans le DSL). La CLASSIFICATION, elle, est
  * celle de `courbe()` : `curveShapeOf` (`geometry/curve-nature.ts`), lue d'abord
  * sur l'équation TELLE QU'ÉCRITE (`y = 1/x` reste une courbe y = f(x)) ; l'équation
  * développée ne sert que si l'écrite ne donne qu'une courbe implicite
@@ -42,7 +41,8 @@
  * @module atelier/figure-sync
  */
 
-import type { Atelier } from './atelier.svelte';
+import { pouchOf } from '#lib/atelier/pouch.ts';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type {
 	AtelierObject,
 	CurveDisplay,
@@ -64,6 +64,7 @@ import {
 } from '#lib/mathAST/index.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { isZeroExpression } from '#lib/mathAST/normal/index.ts';
+import { isPiecewise } from '#lib/mathAST/guards.ts';
 import { Figure } from '#lib/geometry-core/graph/figure.ts';
 import type {
 	CurveParameter,
@@ -420,8 +421,8 @@ function paint(figure: Figure, drawn: Drawn, look: Look): void {
  * ⚠️ **Idempotente** : appelée deux fois sans changement, elle ne fait rien
  * (`'unchanged'`) — l'effet qui l'appelle à chaque révision ne boucle pas.
  */
-export function syncFigure(atelier: Atelier, target: AtelierFigure): FigureSyncOutcome {
-	return target.apply(planOf(atelier));
+export function syncFigure(memory: ObjectMemory, target: AtelierFigure): FigureSyncOutcome {
+	return target.apply(planOf(memory));
 }
 
 let defaultColor: string | null = null;
@@ -450,22 +451,22 @@ export function figureDefaultColor(): string {
  * (D4), constante — la règle de `ObjectCard` (une valeur calculée n'a pas de
  * curseur, elle suit les siens).
  */
-function slidersOf(atelier: Atelier): Map<string, WantedSlider> {
+function slidersOf(memory: ObjectMemory): Map<string, WantedSlider> {
 	const sliders = new Map<string, WantedSlider>();
-	for (const o of atelier.objects) {
-		if (!isValue(o) || o.status !== 'ok' || o.unit !== undefined || o.slider === undefined) {
-			continue;
-		}
-		const value = constantOf(o.definition, o.provenance, atelier.functionNames);
+	for (const o of memory.objects) {
+		if (!isValue(o) || o.status !== 'ok' || o.unit !== undefined) continue;
+		const slider = pouchOf(o).slider;
+		if (slider === undefined) continue;
+		const value = constantOf(o.definition, o.provenance, memory.functionNames);
 		if (value === null) continue;
-		const { min, max } = o.slider;
+		const { min, max } = slider;
 		sliders.set(o.name, { name: o.name, value, min, max, outOfRange: value < min || value > max });
 	}
 	return sliders;
 }
 
-function planOf(atelier: Atelier): FigurePlan {
-	const sliders = slidersOf(atelier);
+function planOf(memory: ObjectMemory): FigurePlan {
+	const sliders = slidersOf(memory);
 	const keep = new Set(sliders.keys());
 	// Un mémo pour tout le passage : curseurs gardés en lettres, celui de l'atelier ne sert pas
 	const memo: ConstructionMemo = new Map();
@@ -473,13 +474,13 @@ function planOf(atelier: Atelier): FigurePlan {
 	const recipes: FigureRecipes = { positions: new Map(), intersections: [] };
 	const objects: Wanted[] = [];
 	const cited = new Set<string>();
-	for (const object of atelier.objects) {
+	for (const object of memory.objects) {
 		// F5 : en erreur, en attente ou à compléter, l'objet n'est pas dessiné
 		if (object.status !== 'ok') continue;
 		const wanted = isFigureObject(object)
-			? wantedOf(atelier, object, keep, memo, recipes)
-			: isFunction(object) && object.inFigure === true
-				? wantedFunctionOf(atelier, object, keep)
+			? wantedOf(memory, object, keep, memo, recipes)
+			: isFunction(object) && pouchOf(object).inFigure === true
+				? wantedFunctionOf(memory, object, keep)
 				: null;
 		if (wanted === null) continue;
 		const trees =
@@ -626,11 +627,11 @@ function numericSupportOf(
  * la fonction, celui que le Graphe respecte (`plotRestrictionOf`, hérité compris).
  */
 function wantedFunctionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	object: FunctionObject,
 	keep: ReadonlySet<string>
 ): WantedFunction | null {
-	const substituted = substitutedAstOf(atelier, object.name, { keepNames: keep });
+	const substituted = substitutedAstOf(memory, object.name, { keepNames: keep });
 	if (!substituted.ok) return null;
 	const pieces = plotRestrictionOf(object);
 	return {
@@ -638,7 +639,9 @@ function wantedFunctionOf(
 		name: object.name,
 		expression: withIndexedNames(substituted.ast),
 		...(pieces !== undefined && { pieces }),
-		...(object.display !== undefined && { look: { style: strokeOf(object.display) } })
+		...(pouchOf(object).display !== undefined && {
+			look: { style: strokeOf(pouchOf(object).display!) }
+		})
 	};
 }
 
@@ -676,9 +679,11 @@ function pointLookOf(display: PointDisplay): Look {
  */
 function figureLookOf(object: PointObject | CurveObject): Look | undefined {
 	if (object.kind === 'point') {
-		return object.display === undefined ? undefined : pointLookOf(object.display);
+		const display = pouchOf(object).display;
+		return display === undefined ? undefined : pointLookOf(display);
 	}
-	return object.display === undefined ? undefined : { style: strokeOf(object.display) };
+	const display = pouchOf(object).display;
+	return display === undefined ? undefined : { style: strokeOf(display) };
 }
 
 function constructionTrees(wanted: WantedConstruction): MathNode[] {
@@ -689,13 +694,13 @@ function constructionTrees(wanted: WantedConstruction): MathNode[] {
 
 /** Une construction calculée par l'atelier, curseurs gardés en lettres (L1). */
 function wantedConstructionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	object: AtelierObject,
 	keep: ReadonlySet<string>,
 	memo: ConstructionMemo,
 	recipes: FigureRecipes
 ): WantedPoint | WantedConstruction | null {
-	const outcome = constructionOf(atelier, object.name, { keepNames: keep, memo, recipes });
+	const outcome = constructionOf(memory, object.name, { keepNames: keep, memo, recipes });
 	if (!outcome.ok) return null;
 	const { built } = outcome;
 	const pair = (p: GeoPoint): readonly [MathNode, MathNode] => [nodeOf(p.x), nodeOf(p.y)];
@@ -730,32 +735,32 @@ function withIndexedNames(ast: MathNode): MathNode {
 }
 
 function wantedOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	object: PointObject | CurveObject,
 	keep: ReadonlySet<string>,
 	memo: ConstructionMemo,
 	recipes: FigureRecipes
 ): WantedPoint | WantedCurve | WantedConstruction | null {
-	const wanted = wantedShapeOf(atelier, object, keep, memo, recipes);
+	const wanted = wantedShapeOf(memory, object, keep, memo, recipes);
 	const look = figureLookOf(object);
 	return wanted === null || look === undefined ? wanted : { ...wanted, look };
 }
 
 function wantedShapeOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	object: PointObject | CurveObject,
 	keep: ReadonlySet<string>,
 	memo: ConstructionMemo,
 	recipes: FigureRecipes
 ): WantedPoint | WantedCurve | WantedConstruction | null {
 	if (isConstruction(object)) {
-		return wantedConstructionOf(atelier, object, keep, memo, recipes);
+		return wantedConstructionOf(memory, object, keep, memo, recipes);
 	}
 	if (object.kind === 'point') {
 		const coordinates = pointCoordinatesOf(object.definition);
 		if (coordinates === null) return null;
 		const [x, y] = coordinates.map((c) =>
-			substitutedTextOf(atelier, c, object.provenance, { keepNames: keep })
+			substitutedTextOf(memory, c, object.provenance, { keepNames: keep })
 		);
 		if (!x.ok || !y.ok) return null;
 		return {
@@ -765,7 +770,7 @@ function wantedShapeOf(
 			y: withIndexedNames(y.ast)
 		};
 	}
-	const substituted = substitutedAstOf(atelier, object.name, { keepNames: keep });
+	const substituted = substitutedAstOf(memory, object.name, { keepNames: keep });
 	if (!substituted.ok) return null;
 	const raw = equationExpression(withIndexedNames(substituted.ast));
 	return {
@@ -955,7 +960,11 @@ function posePlottedFunction(
 	const dependencies = sliderIds(parametersOf([expression], sliders));
 	const label = displayName(wanted.name);
 	const equation = `y = ${displayName(wanted.name)}(x)`;
-	const pieces = wanted.pieces ?? [null];
+	// Une fonction par morceaux : UNE courbe, jamais coupée par son ensemble — ses
+	// trous et ses points isolés sont les ronds de ses coupures (`cutMarkers`) ;
+	// rognée morceau par morceau, elle perdait les ronds des bords et le point
+	// `5 pour x = 1` (revue de la PR 3 de `fonctions-par-morceaux`)
+	const pieces = isPiecewise(expression) ? [null] : (wanted.pieces ?? [null]);
 	const ids: string[] = [];
 	for (const piece of pieces) {
 		const id = figure.createFunction(

@@ -16,6 +16,7 @@ import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { gotoSettled, shoot } from './helpers/pages';
 import { decodeQrOnScreen, pathOf } from './helpers/qr';
 import { acquireLock, LOCK_WAIT_MAX_MS, refreshLock, releaseLock } from './helpers/verrou';
+import { openCartShare, qrDialog, startCart } from './helpers/panier';
 
 /**
  * Séries : page d'attente, Recommencer, « Mêmes nombres pour tous » — paquet 9 du tri — base LOCALE
@@ -256,7 +257,7 @@ async function startFromCart(
 ): Promise<void> {
 	await seedCart(page, items);
 	await gotoSettled(page, '/automaths/panier');
-	await page.getByRole('button', { name: /Commencer un test/ }).click();
+	await startCart(page);
 	const dialog = page.getByRole('dialog');
 	await dialog.getByText(form, { exact: true }).click();
 	if (form === 'Course aux nombres') {
@@ -920,6 +921,7 @@ test.describe('#2929 — Recommencer en Course aux nombres', () => {
 
 /** « Ma série » → forme du lien choisie dans « Copier le lien » */
 async function chooseLinkForm(page: Page, form: string): Promise<void> {
+	await openCartShare(page);
 	await page.getByRole('combobox', { name: 'Forme du lien' }).click();
 	await page.getByRole('option', { name: form, exact: true }).click();
 }
@@ -930,7 +932,8 @@ const sameNumbers = (page: Page): Locator =>
 /** « Copier le lien » puis lecture du presse-papiers */
 async function copiedLink(page: Page): Promise<URL> {
 	await allowClipboard(page);
-	await page.getByRole('button', { name: 'Copier le lien' }).click();
+	const share = await openCartShare(page);
+	await share.getByRole('button', { name: 'Copier le lien' }).click();
 	await expect(page.getByText('Lien copié').first()).toBeVisible();
 	return new URL(await readClipboard(page));
 }
@@ -1038,8 +1041,8 @@ test.describe('#2922 — Mêmes nombres pour tous', () => {
 		await chooseLinkForm(page, 'Course aux nombres');
 		await sameNumbers(page).click();
 		const copied = await copiedLink(page);
-		await page.getByRole('button', { name: /^QR code de/ }).click();
-		const dialog = page.getByRole('dialog');
+		await (await openCartShare(page)).getByRole('button', { name: /^QR code de/ }).click();
+		const dialog = qrDialog(page);
 		const shown = await dialog.getByLabel('Adresse du QR code').inputValue();
 		// Le code est noté AVANT toute assertion : un échec ne laisse pas le lien court en base
 		const shortCode = /\/l\/([A-Za-z0-9]{8})$/.exec(shown)?.[1];

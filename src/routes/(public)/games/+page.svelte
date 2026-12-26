@@ -56,6 +56,35 @@
 			href: '/games/2048',
 			color: 'from-amber-500 to-orange-600',
 			public: true
+		},
+		{
+			title: 'Cache-cache',
+			description: 'Trouve la carte cachée par des questions : pair ? un angle droit ?',
+			href: '/games/cache-cache',
+			color: 'from-violet-500 to-fuchsia-600',
+			public: true
+		},
+		{
+			title: 'Les Comptes de Mère Ubu',
+			description: 'Raye les nombres en trop : chaque ligne et chaque colonne doit tomber juste.',
+			href: '/games/comptes',
+			color: 'from-rose-500 to-amber-500',
+			public: true
+		},
+		{
+			title: 'Les Épures d’Achras',
+			description: 'Construis à la règle et au compas, avec le moins de gestes possible.',
+			href: '/games/epures',
+			color: 'from-sky-600 to-indigo-700',
+			public: true
+		},
+		{
+			// Course lancée par le prof : l'élève la rejoint avec le code du tableau
+			title: 'Grand Prix',
+			description: 'Rejoins la course lancée par ton prof avec le code affiché au tableau.',
+			href: '/grand-prix?depuis=jeux',
+			color: 'from-yellow-500 to-emerald-600',
+			public: false
 		}
 		// {
 		// 	title: 'Navadra',
@@ -70,8 +99,8 @@
 </script>
 
 <SeoHead
-	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048 | Chiphre"
-	description="Quatre jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique) et 2048 (puissances de 2)."
+	title="Jeux de maths en ligne : Trio, Mathémo, Démineur, 2048, Cache-cache, Comptes de Mère Ubu | Chiphre"
+	description="Six jeux de maths gratuits, sans compte : Trio (calcul mental), Mathémo (mot mystère), Démineur (logique), 2048 (puissances de 2), Cache-cache (propriétés des nombres et des figures) et les Comptes de Mère Ubu (grilles de nombres à rayer)."
 />
 
 <div class="mx-auto max-w-6xl p-4 md:p-6">

@@ -1,0 +1,640 @@
+{
+	"id": "11bce2bf-3ec3-46b6-a333-8f5b1e430c89",
+	"title": "Périmètre d'un polygone",
+	"description": "Calculer le périmètre d'un triangle, d'un quadrilatère, d'un pentagone, d'un polygone régulier, puis avec des longueurs en cm et en mm (pièges : un côté oublié, nombre de côtés, unités mêlées)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n1)+(n2)+(n3))/10;d}}"
+				}
+			],
+			"statement": "Calcule le périmètre du triangle ci-dessous.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un triangle, la longueur de chaque côté écrite le long du côté.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(10, 1, etiquette=\"bas-droite\")\nC = point(4, 7, etiquette=\"haut\")\npolygone(A, B, C)\ntexte(5.5, 0.4, \"{{L1}} cm\")\ntexte(7.6, 4.4, \"{{L2}} cm\")\ntexte(1.3, 4.4, \"{{L3}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "21..98"
+				},
+				{
+					"name": "L1",
+					"expression": "eval:(n1)/10;d"
+				},
+				{
+					"name": "n2",
+					"expression": "21..98"
+				},
+				{
+					"name": "L2",
+					"expression": "eval:(n2)/10;d"
+				},
+				{
+					"name": "n3",
+					"expression": "21..98"
+				},
+				{
+					"name": "L3",
+					"expression": "eval:(n3)/10;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"$$P={{L1}}+{{L2}}+{{L3}}=\\textcolor{{{color:primary.0}}}{{{eval:((n1)+(n2)+(n3))/10;d}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n1)+(n2)+(n3)+(n4))/10;d}}"
+				}
+			],
+			"statement": "Calcule le périmètre du quadrilatère ci-dessous.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un quadrilatère, la longueur de chaque côté écrite le long du côté.\n---\nA = point(0, 1, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(10, 5, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\ntexte(4, -0.2, \"{{L1}} cm\")\ntexte(10.3, 2.3, \"{{L2}} cm\")\ntexte(7.4, 7.3, \"{{L3}} cm\")\ntexte(0.4, 5, \"{{L4}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "21..98"
+				},
+				{
+					"name": "L1",
+					"expression": "eval:(n1)/10;d"
+				},
+				{
+					"name": "n2",
+					"expression": "21..98"
+				},
+				{
+					"name": "L2",
+					"expression": "eval:(n2)/10;d"
+				},
+				{
+					"name": "n3",
+					"expression": "21..98"
+				},
+				{
+					"name": "L3",
+					"expression": "eval:(n3)/10;d"
+				},
+				{
+					"name": "n4",
+					"expression": "21..98"
+				},
+				{
+					"name": "L4",
+					"expression": "eval:(n4)/10;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"$$P={{L1}}+{{L2}}+{{L3}}+{{L4}}=\\textcolor{{{color:primary.0}}}{{{eval:((n1)+(n2)+(n3)+(n4))/10;d}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n1)+(n2)+(n3)+(n4)+(n5))/10;d}}"
+				}
+			],
+			"statement": "Calcule le périmètre du pentagone ci-dessous.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un pentagone, la longueur de chaque côté écrite le long du côté.\n---\nA = point(1, 0, etiquette=\"bas-gauche\")\nB = point(8, 1, etiquette=\"bas-droite\")\nC = point(10, 5, etiquette=\"droite\")\nD = point(6, 8, etiquette=\"haut\")\nE = point(0, 4, etiquette=\"gauche\")\npolygone(A, B, C, D, E)\ntexte(4.6, -0.2, \"{{L1}} cm\")\ntexte(10.1, 2.6, \"{{L2}} cm\")\ntexte(8.9, 7.1, \"{{L3}} cm\")\ntexte(2.1, 6.8, \"{{L4}} cm\")\ntexte(-0.3, 1.8, \"{{L5}} cm\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "21..98"
+				},
+				{
+					"name": "L1",
+					"expression": "eval:(n1)/10;d"
+				},
+				{
+					"name": "n2",
+					"expression": "21..98"
+				},
+				{
+					"name": "L2",
+					"expression": "eval:(n2)/10;d"
+				},
+				{
+					"name": "n3",
+					"expression": "21..98"
+				},
+				{
+					"name": "L3",
+					"expression": "eval:(n3)/10;d"
+				},
+				{
+					"name": "n4",
+					"expression": "21..98"
+				},
+				{
+					"name": "L4",
+					"expression": "eval:(n4)/10;d"
+				},
+				{
+					"name": "n5",
+					"expression": "21..98"
+				},
+				{
+					"name": "L5",
+					"expression": "eval:(n5)/10;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"$$P={{L1}}+{{L2}}+{{L3}}+{{L4}}+{{L5}}=\\textcolor{{{color:primary.0}}}{{{eval:((n1)+(n2)+(n3)+(n4)+(n5))/10;d}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(nc)*(n1)/10;d}}"
+				}
+			],
+			"statement": "Un {{if:g==0|pentagone|{{if:g==1|hexagone|octogone}}}} **régulier** a des côtés de longueur ${{L1}}~\\unit{cm}$.\n\nCalcule son périmètre.\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..2"
+				},
+				{
+					"name": "nc",
+					"expression": "eval:5+(g)+(1-min(abs((g)-2),1))"
+				},
+				{
+					"name": "n1",
+					"expression": "15..95"
+				},
+				{
+					"name": "L1",
+					"expression": "eval:(n1)/10;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"Un polygone **régulier** a tous ses côtés de la même longueur. Un {{if:g==0|pentagone|{{if:g==1|hexagone|octogone}}}} a ${{nc}}$ côtés :",
+					"$$P={{nc}}\\times{{L1}}=\\textcolor{{{color:primary.0}}}{{{eval:(nc)*(n1)/10;d}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((n1)+(n2)+(mm))/10;d}}"
+				}
+			],
+			"statement": "Les côtés d'un triangle mesurent ${{L1}}~\\unit{cm}$, ${{L2}}~\\unit{cm}$ et ${{mm}}~\\unit{mm}$.\n\nCalcule son périmètre, en centimètres.\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "n1",
+					"expression": "21..98"
+				},
+				{
+					"name": "L1",
+					"expression": "eval:(n1)/10;d"
+				},
+				{
+					"name": "n2",
+					"expression": "21..98"
+				},
+				{
+					"name": "L2",
+					"expression": "eval:(n2)/10;d"
+				},
+				{
+					"name": "mm",
+					"expression": "25..95"
+				}
+			],
+			"conditions": ["mm != 10*floor((mm)/10)"],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"Avant d'ajouter, on met **toutes les longueurs dans la même unité** : $10~\\unit{mm}=1~\\unit{cm}$, donc ${{mm}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(mm)/10;d}}}~\\unit{cm}$.",
+					"$$P={{L1}}+{{L2}}+\\textcolor{{{color:primary.1}}}{{{eval:(mm)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:((n1)+(n2)+(mm))/10;d}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"statement": "Calcule le périmètre du quadrilatère ci-dessous, en centimètres.\n\n```figure\nfenetre: -1 ; 12 ; -1 ; 9\naxes: non\ngrille: non\ntaille: moyenne\ndescription: Un quadrilatère, la longueur de chaque côté écrite le long du côté, deux côtés en centimètres et deux côtés en millimètres.\n---\nA = point(0, 1, etiquette=\"bas-gauche\")\nB = point(8, 0, etiquette=\"bas-droite\")\nC = point(10, 5, etiquette=\"haut-droite\")\nD = point(3, 8, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\ntexte(4, -0.2, \"{{if:t==0|{{c1}} cm|{{m1}} mm}}\")\ntexte(10.3, 2.3, \"{{if:t==0|{{m1}} mm|{{c1}} cm}}\")\ntexte(7.4, 7.3, \"{{if:t==0|{{c2}} cm|{{m2}} mm}}\")\ntexte(0.4, 5, \"{{if:t==0|{{m2}} mm|{{c2}} cm}}\")\n```\n\n_La figure n'est pas en vraie grandeur._\n\n$P=?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "c1",
+					"expression": "2..9"
+				},
+				{
+					"name": "c2",
+					"expression": "2..9"
+				},
+				{
+					"name": "m1",
+					"expression": "20..90"
+				},
+				{
+					"name": "m2",
+					"expression": "20..90"
+				}
+			],
+			"conditions": ["m1 != m2", "c1 != c2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c1)+(c2)+((m1)+(m2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c1)+(c2)+(m1)+(m2)}}",
+							"message": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner.",
+							"label": "Somme sans conversion"
+						},
+						{
+							"answer": "{{eval:(c1)+(c2)+((m1)+(m2))/100;d}}",
+							"message": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10.",
+							"label": "Millimètres divisés par 100"
+						},
+						{
+							"answer": "{{eval:10*((c1)+(c2))+(m1)+(m2)}}",
+							"message": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres.",
+							"label": "Réponse en millimètres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'un polygone est la **somme des longueurs de tous ses côtés**.",
+					"Avant d'ajouter, on met **toutes les longueurs dans la même unité** : $10~\\unit{mm}=1~\\unit{cm}$, donc ${{m1}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(m1)/10;d}}}~\\unit{cm}$ et ${{m2}}~\\unit{mm}=\\textcolor{{{color:primary.1}}}{{{eval:(m2)/10;d}}}~\\unit{cm}$.",
+					"$$P={{c1}}+{{c2}}+\\textcolor{{{color:primary.1}}}{{{eval:(m1)/10;d}}}+\\textcolor{{{color:primary.1}}}{{{eval:(m2)/10;d}}}=\\textcolor{{{color:primary.0}}}{{{eval:(c1)+(c2)+((m1)+(m2))/10;d}}}~\\unit{cm}$$"
+				]
+			},
+			"hint": "Les côtés ne sont pas dans la même unité : avant d'additionner, à combien de millimètres correspond un centimètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["13.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n1": "34",
+				"n2": "52",
+				"n3": "47"
+			},
+			"description": "Triangle : 13,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["13.30"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"n1": "34",
+				"n2": "52",
+				"n3": "47"
+			},
+			"description": "Triangle : 13,3 écrit 13,30 (forme non optimale)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8.6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n1": "34",
+				"n2": "52",
+				"n3": "47"
+			},
+			"description": "Erreur : un côté oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15.7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n1": "34",
+				"n2": "52",
+				"n3": "47",
+				"n4": "24"
+			},
+			"description": "Quadrilatère : 15,7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n1": "25",
+				"n2": "31",
+				"n3": "40",
+				"n4": "28",
+				"n5": "36"
+			},
+			"description": "Pentagone : 16",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["13.4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n1": "25",
+				"n2": "31",
+				"n3": "40",
+				"n4": "28",
+				"n5": "36"
+			},
+			"description": "Erreur : pentagone, un côté oublié",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "1",
+				"n1": "25"
+			},
+			"description": "Hexagone régulier de 2,5 : 15",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["12.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"g": "1",
+				"n1": "25"
+			},
+			"description": "Erreur : hexagone compté à 5 côtés",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"g": "2",
+				"n1": "15"
+			},
+			"description": "Octogone régulier de 1,5 : 12",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["13.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"mm": "47",
+				"n1": "34",
+				"n2": "52"
+			},
+			"description": "3,4 cm, 5,2 cm, 47 mm : 13,3",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["55.6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"mm": "47",
+				"n1": "34",
+				"n2": "52"
+			},
+			"description": "Erreur : mm ajoutés comme des cm",
+			"variationIndex": 4
+		},
+		{
+			"description": "Quadrilatère (cm sur AB et CD) : 4 cm, 7 cm, 35 mm, 62 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20.7"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["108"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["11.97"]
+		},
+		{
+			"description": "Quadrilatère 4 cm, 7 cm, 35 mm, 62 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["207"]
+		},
+		{
+			"description": "Quadrilatère (mm sur AB et CD) : 3 cm, 8 cm, 40 mm, 50 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["101"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["11.9"]
+		},
+		{
+			"description": "Quadrilatère 3 cm, 8 cm, 40 mm, 50 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "1",
+				"c1": "3",
+				"c2": "8",
+				"m1": "40",
+				"m2": "50"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["200"]
+		},
+		{
+			"description": "Quadrilatère (cm sur AB et CD) : 9 cm, 2 cm, 21 mm, 89 mm",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["22"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur somme sans conversion",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les côtés ne sont pas tous dans la même unité : convertis les millimètres en centimètres avant d'additionner."
+			},
+			"answers": ["121"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur millimètres divisés par 100",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un centimètre vaut 10 millimètres, pas 100 : pour passer des millimètres aux centimètres, on divise par 10."
+			},
+			"answers": ["12.1"]
+		},
+		{
+			"description": "Quadrilatère 9 cm, 2 cm, 21 mm, 89 mm : erreur réponse en millimètres",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "9",
+				"c2": "2",
+				"m1": "21",
+				"m2": "89"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On te demande le périmètre en centimètres : tu as donné un nombre de millimètres."
+			},
+			"answers": ["220"]
+		},
+		{
+			"description": "Quadrilatère : 20,7 écrit 20,70 : forme non optimale",
+			"variationIndex": 5,
+			"variables": {
+				"t": "0",
+				"c1": "4",
+				"c2": "7",
+				"m1": "35",
+				"m2": "62"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["20.70"]
+		}
+	]
+}

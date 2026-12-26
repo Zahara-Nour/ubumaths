@@ -508,7 +508,12 @@ class CustomRDParser {
 						operatorColor
 					)
 				);
-			} else if (this.shouldInsertImplicitMultiply()) {
+			} else if (
+				this.shouldInsertImplicitMultiply() &&
+				// Après une grandeur, un nombre est une juxtaposition (`parseJuxtaposed`),
+				// comme dans Pratt : `3[m] 2^2` reste refusé (revue de V211)
+				!(this.check('NUMBER') && endsWithQuantity(left))
+			) {
 				const start = this.currentToken;
 				const right = this.parseUnary();
 				left = this.unitTerm.binary(left, right, (factor, value) =>
@@ -673,6 +678,14 @@ class CustomRDParser {
 		);
 	}
 
+	/** Une espace entre le jeton lu et le jeton courant ? */
+	private spaceBeforeCurrentToken(): boolean {
+		const previous = this.previousToken;
+		return (
+			previous !== undefined && previous.position + previous.length < this.currentToken.position
+		);
+	}
+
 	/** Un exposant sans accolades : un nombre, une lettre ou un symbole */
 	private parseSinglePowerOperand(): MathNode {
 		// Number: auto-grouped (entire number, e.g., x^12 is fine)
@@ -683,8 +696,10 @@ class CustomRDParser {
 		// Single letter only
 		if (this.check('LETTER')) {
 			const letter = this.parseVariable();
-			// Check for following letter (error case: x^ab)
-			if (this.check('LETTER')) {
+			// Check for following letter (error case: x^ab). Une espace les sépare
+			// (`(-1)^n u(n)`, `2^n x`) : un produit, comme en LaTeX et sur la ligne
+			// de calcul (V161)
+			if (this.check('LETTER') && !this.spaceBeforeCurrentToken()) {
 				this.error(
 					'Multiple letters in exponent require braces: use x^{ab}',
 					this.currentToken.position,
@@ -939,7 +954,9 @@ class CustomRDParser {
 		// Sauf juste après une factorielle : `3!27!` = 3! × 27! (écriture de `\frac{30!}{3!27!}`)
 		if (token.type === 'NUMBER') {
 			if (this.previousToken?.type === 'EXCLAMATION') return true;
-			return false;
+			// Ni après une espace, sauf un nombre qui porte son propre exposant :
+			// `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04) ; `x 2` reste refusé
+			return this.spaceBeforeCurrentToken() && this.tokenizer.peekAt(0).type === 'CARET';
 		}
 
 		// PIPE is special - it can trigger implicit multiplication with absolute value

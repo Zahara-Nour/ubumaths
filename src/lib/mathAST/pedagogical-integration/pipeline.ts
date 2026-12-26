@@ -37,7 +37,7 @@
  * 4. La primitive brute (la méthode) est suivie d'une étape « On simplifie »
  *    (`tidyTerms`) sauf quand il n'y a rien à simplifier. Quand tous les termes
  *    portent la même exponentielle e^{u}, cette étape développe puis met e^{u}
- *    en facteur, par les stratégies de `factoriser` (lot 4 de l'ADR 0024).
+ *    en facteur, par les stratégies de `factored` (lot 4 de l'ADR 0024).
  *
  * @module mathAST/pedagogical-integration/pipeline
  */
@@ -49,6 +49,7 @@ import {
 	divide,
 	euler,
 	fraction,
+	func,
 	multiply,
 	number,
 	opposite,
@@ -70,7 +71,7 @@ import {
 	simplifiedMultiply,
 	simplifiedPower
 } from '../common/simplify';
-import { extractExactRational, numericNode, rationalToNode } from '../common/numeric';
+import { extractExactRational, rationalToNode } from '../common/numeric';
 import {
 	absBigInt,
 	absRational,
@@ -81,19 +82,21 @@ import {
 	mulRational,
 	negRational,
 	ONE,
-	rational
+	rational,
+	subRational
 } from '../normal/rational';
 import type { Rational } from '../normal/types';
 import { toLatex } from '../latex-generator';
 import { factorPolynomial, factorizationToNode, integerLinearFactorNode } from '../factor';
 import { tidyTerms } from '../tidy/terms';
+import { exponentialTrigFactorForm } from '../integration/class-form';
 import { requestedForm } from '../requested-form';
 import type { RequestedForm } from '../requested-form';
 import { flattenProductShallow } from '../flatten';
 import { isEulerConstant } from '../guards';
 import { nodesEqual } from '../normal/hash';
 import { areEquivalent } from '../equivalence';
-import { generatePedagogicalSimplifySteps } from '../pedagogical-simplify/pipeline';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { PedagogicalSimplifyNotImplemented } from '../pedagogical-simplify/types';
 import { mapNode } from '../transforms';
 import {
@@ -102,7 +105,6 @@ import {
 	containsVariable,
 	createContext,
 	flattenSum,
-	isCyclicIppPattern,
 	isExactVariable,
 	isReciprocalOfVariable,
 	matchArcsinForm,
@@ -126,7 +128,8 @@ import type {
 	PartsMatch
 } from './_helpers';
 import { abs, ln } from '../factory';
-import { findProportionalityConstant, findProportionalityRatio } from '../integration/patterns';
+import { findProportionalityRatio } from '../integration/patterns';
+import { extractExpTrigPattern, type ExpTrigPattern } from '../integration/exp-trig';
 import { forbiddenValueOnInterval, numericValueOrNaN } from '../integration/forbidden-value';
 import { withUniformCoefficients, withValueInRegister } from '../integration/coefficient-register';
 import { isCertainlyPositive } from './positivity';
@@ -491,16 +494,16 @@ interface SimplifyRewriting {
 
 /**
  * Lot 4 de l'ADR 0024 (décision de David du 2026-10-11, V17-V18) : la primitive
- * est développée (`developper` de pedagogical-simplify), puis l'exponentielle
+ * est développée (`expanded` de pedagogical-simplify), puis l'exponentielle
  * e^{u} que portent au moins deux termes est mise en facteur sur ces termes
- * (`factoriser`) : `x^2e^x-2(xe^x-e^x)` → `(x^2-2x+2)e^x`, et
+ * (`factored`) : `x^2e^x-2(xe^x-e^x)` → `(x^2-2x+2)e^x`, et
  * `\dfrac{1}{2}x^2e^{2x}-(…)+\dfrac{x^2}{2}` → `(…)e^{2x}+\dfrac{x^2}{2}`. Sans
  * exponentielle partagée, la forme développée et rangée (`tidy`) quand la
  * primitive brute garde une parenthèse d'IPP (`-x^2\cos x+2(x\sin x+\cos x)`) ;
  * sinon `null`, et la primitive passe par `tidy` seul. Pas de moteur propre.
  */
 function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewriting | null {
-	const developed = runSimplifyIntent(raw, 'developper', ctx);
+	const developed = runRewriteToward(raw, 'expanded', ctx);
 	if (!developed) return null;
 	const terms = flattenSum(developed);
 	const exponential = sharedExponential(terms.map(({ term }) => term));
@@ -509,11 +512,11 @@ function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewritin
 			exponentialFactors(term).some((f) => sameExponential(f, exponential));
 		const carrying = terms.filter(({ term }) => carries(term));
 		const others = terms.filter(({ term }) => !carries(term));
-		const group = runSimplifyIntent(
-			others.length === 0 ? developed : signedSum(carrying),
-			'factoriser',
-			ctx
-		);
+		const carried = others.length === 0 ? developed : signedSum(carrying);
+		// ½(sin x − cos x)eˣ : l'écriture de la réponse (V17), pas (sin x/2 − cos x/2)eˣ
+		const group =
+			exponentialTrigFactorForm(carried, ctx.variable) ??
+			runRewriteToward(carried, 'factored', ctx);
 		if (group && hasFactor(group, exponential)) {
 			const rest = others.map(({ term, sign }) => ({ term: tidyTerms(term), sign }));
 			// Une seule écriture de l'exposant dans l'étape : celle de la primitive brute
@@ -541,13 +544,13 @@ function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewritin
  * Une intention de pedagogical-simplify ; `null` sur un refus attendu
  * (`PedagogicalSimplifyNotImplemented`). Toute autre erreur remonte.
  */
-function runSimplifyIntent(
+function runRewriteToward(
 	node: MathNode,
-	intent: 'developper' | 'factoriser',
+	toward: 'expanded' | 'factored',
 	ctx: DispatchContext
 ): MathNode | null {
 	try {
-		return generatePedagogicalSimplifySteps(node, { intent, schoolLevel: ctx.level }).result;
+		return rewrite(node, { toward, schoolLevel: ctx.level }).result;
 	} catch (error) {
 		if (error instanceof PedagogicalSimplifyNotImplemented) return null;
 		throw error;
@@ -862,8 +865,22 @@ function integrateNode(integrand: MathNode, ctx: DispatchContext): DispatchResul
 	//     polynomial × transcendental) doesn't match exp×sin (neither factor
 	//     is polynomial), so regular IPP would never fire ; but the cyclic
 	//     pattern detector handles the case via algebraic resolution.
-	if (ctx.strategy.enableCyclicParts && isCyclicIppPattern(integrand, ctx.variable)) {
-		return integrateCyclicIPP(integrand, ctx);
+	//     Coefficient devant (3eˣ sin x, −eˣ sin x) : sorti d'abord (V220) ;
+	//     cos(−2x) → cos(2x), sin(−2x) → −sin(2x) dans une étape de parité
+	//     montrée avant tout le reste (V222).
+	if (ctx.strategy.enableCyclicParts) {
+		const cyclic = extractExpTrigPattern(integrand, ctx.variable);
+		if (cyclic) {
+			const pure = multiply(cyclic.exp, func(cyclic.trigFunc, [cyclic.trigArg]), 'implicit');
+			if (cyclic.typedTrig) {
+				return integrateTrigParity(integrand, cyclic, pure, cyclic.typedTrig, ctx);
+			}
+			const { coefficient } = cyclic;
+			if (coefficient.n === 1n && coefficient.d === 1n) {
+				return integrateCyclicIPP(integrand, pure, ctx);
+			}
+			return integrateExtractConstant(integrand, { c: rationalToNode(coefficient), f: pure }, ctx);
+		}
 	}
 
 	// 9b. Integration by parts (lycée Tle spé + sup).
@@ -1525,10 +1542,17 @@ function integrateInverseTrig(
  *   4. `choose-u-dv` (2nd) — u₁, dv₁, du₁, v₁
  *   5. `apply-cyclic-ipp` — algebraic resolution
  */
-function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): DispatchResult {
+function integrateCyclicIPP(
+	integrand: MathNode,
+	pure: MathNode,
+	ctx: DispatchContext
+): DispatchResult {
+	// `pure` = e^{ax}·trig(bx) sans coefficient, b > 0 ; `integrand` = la
+	// saisie, montrée par la première étape seulement (une pente négative,
+	// cos(−2x), est réécrite avant par `integrateTrigParity`).
 	// Pick u₀ = exp factor, dv₀ = trig factor (LIATE-friendly).
-	const u0 = pickExpFactor(integrand, ctx.variable);
-	const dv0 = pickTrigFactor(integrand, ctx.variable);
+	const u0 = pickExpFactor(pure, ctx.variable);
+	const dv0 = pickTrigFactor(pure, ctx.variable);
 
 	let du0: MathNode;
 	try {
@@ -1554,16 +1578,17 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		/* keep raw */
 	}
 
-	// f₁ may come back as `opposite(multiplication(...))` (because v₀ = -cos
-	// has propagated its sign). Extract the sign factor c₁ and the clean
-	// product g₁ for the second IPP.
-	const { sign: c1, inner: g1 } = unwrapSign(f1);
-	if (g1.type !== 'multiplication' || !isCyclicIppPattern(g1, ctx.variable)) {
+	// f₁ = c₁·g₁ : c₁ rationnel exact (−1 pour eˣ sin x, −2/3 pour e²ˣ sin 3x),
+	// g₁ = e^{ax}·trig(bx) pour la seconde IPP (V220)
+	const inner = extractExpTrigPattern(f1, ctx.variable);
+	if (inner === null) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
 			'cyclic IPP: inner integrand f₁ is not a cyclic pattern'
 		);
 	}
+	const c1 = inner.coefficient;
+	const g1 = multiply(inner.exp, func(inner.trigFunc, [inner.trigArg]), 'implicit');
 	const u1 = pickExpFactor(g1, ctx.variable);
 	const dv1 = pickTrigFactor(g1, ctx.variable);
 
@@ -1582,7 +1607,7 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 	const v1 = v1Sub.antiderivative;
 
 	// h = v₁ · du₁ (the integrand of the second-IPP's residual ∫ v₁·du₁ dx).
-	// We compare h to the ORIGINAL integrand to detect the cycle.
+	// We compare h to the integrand to detect the cycle.
 	const hRaw = simplifiedMultiply(v1, du1);
 	let h = hRaw;
 	try {
@@ -1591,7 +1616,7 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		/* keep raw */
 	}
 
-	const k2 = findProportionalityConstant(h, integrand);
+	const k2 = findProportionalityRatio(h, pure);
 	if (k2 === null) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
@@ -1599,23 +1624,24 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		);
 	}
 
-	// Algebraic resolution :
+	// Algebraic resolution (rationnels exacts) :
 	//     I = u₀v₀ - I₁
 	//     I₁ = c₁·K₁ where K₁ = u₁v₁ - K₂  and  K₂ = k₂·I
 	//   ⇒ I = u₀v₀ - c₁·(u₁v₁ - k₂·I) = u₀v₀ - c₁·u₁v₁ + c₁·k₂·I
 	//   ⇒ I·(1 - c₁·k₂) = u₀v₀ - c₁·u₁v₁
-	const denomValue = 1 - c1 * k2;
-	if (Math.abs(denomValue) < 1e-12) {
+	const denom = subRational(ONE, mulRational(c1, k2));
+	if (denom.n === 0n) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
-			'cyclic IPP: degenerate cycle (1 - c₁·k₂ ≈ 0)'
+			'cyclic IPP: degenerate cycle (1 - c₁·k₂ = 0)'
 		);
 	}
 	const u0v0 = simplifiedMultiply(u0, v0);
 	const u1v1Raw = simplifiedMultiply(u1, v1);
-	const u1v1Signed = c1 === 1 ? u1v1Raw : opposite(u1v1Raw);
+	const u1v1Signed =
+		c1.n === 1n && c1.d === 1n ? u1v1Raw : simplifiedMultiply(rationalToNode(c1), u1v1Raw);
 	const numerator = subtract(u0v0, u1v1Signed);
-	const antiderivative = simplifiedDivide(numerator, numericNode(denomValue));
+	const antiderivative = simplifiedDivide(numerator, rationalToNode(denom));
 
 	const identify = buildStep(ctx, {
 		rule: 'identify-parts',
@@ -1655,6 +1681,40 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		bindings: { u: u0, v: v0, u2: u1, v2: v1 }
 	});
 	return { antiderivative, steps: [identify, choose1, apply1, choose2, cyclic] };
+}
+
+/**
+ * V222 — Parité montrée avant l'IPP cyclique (décision de David du
+ * 2026-12-06) : `∫ eˣ cos(−2x) dx = ∫ eˣ cos(2x) dx` (« cos est paire »),
+ * `∫ eˣ sin(−2x) dx = ∫ −eˣ sin(2x) dx` (« sin est impaire »). La suite
+ * intègre la forme réécrite comme si elle avait été tapée : pour le sinus,
+ * « On sort le signe − » vient ensuite, le moins étant alors écrit.
+ */
+function integrateTrigParity(
+	integrand: MathNode,
+	cyclic: ExpTrigPattern,
+	pure: MathNode,
+	typedTrig: MathNode,
+	ctx: DispatchContext
+): DispatchResult {
+	const positiveTrig = func(cyclic.trigFunc, [cyclic.trigArg]);
+	const rewrittenTrig = cyclic.trigFunc === 'sin' ? opposite(positiveTrig) : positiveTrig;
+	const { coefficient } = cyclic;
+	const rewritten =
+		coefficient.n === 1n && coefficient.d === 1n
+			? pure
+			: coefficient.n === -1n && coefficient.d === 1n
+				? opposite(pure)
+				: multiply(rationalToNode(coefficient), pure, 'implicit');
+	const parity = buildStep(ctx, {
+		rule: 'apply-trig-parity',
+		before: integrand,
+		after: rewritten,
+		variable: ctx.variable,
+		bindings: { typed: typedTrig, rewritten: rewrittenTrig }
+	});
+	const sub = integrateNode(rewritten, withDeeperRecursion(ctx));
+	return { antiderivative: sub.antiderivative, steps: [parity, ...sub.steps] };
 }
 
 /**

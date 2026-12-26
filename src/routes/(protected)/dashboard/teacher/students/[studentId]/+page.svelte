@@ -36,6 +36,8 @@
 		completed: 'Rendu',
 		expired: 'Non rendu, date limite passée'
 	};
+	/** Archivé sans copie rendue (D22) : pas de date limite en cause */
+	const ARCHIVED_UNANSWERED_LABEL = 'Non rendu, contrôle archivé';
 
 	// Deux parents : la liste des classes, ou l'analytique d'une classe (grille A)
 	const back = $derived(studentFollowUpReturn(page.url.searchParams));
@@ -104,7 +106,7 @@
 		<Card.Content>
 			{#if data.pointsError}
 				<p class="text-sm text-destructive">
-					Les points du programme n’ont pas pu être lus. Réessaie dans un moment.
+					Les points du programme n’ont pas pu être lus. Réessayez dans un moment.
 				</p>
 			{:else if branches.length === 0}
 				<p class="py-6 text-center text-sm text-muted-foreground">Pas encore de point travaillé.</p>
@@ -163,7 +165,7 @@
 		<Card.Content>
 			{#if data.evaluationsError}
 				<p class="text-sm text-destructive">
-					Les contrôles n’ont pas pu être lus. Réessaie dans un moment.
+					Les contrôles n’ont pas pu être lus. Réessayez dans un moment.
 				</p>
 			{:else if data.evaluations.length === 0}
 				<p class="py-6 text-center text-sm text-muted-foreground">Aucun contrôle assigné.</p>
@@ -181,7 +183,9 @@
 									{formatGrade(evaluation.best_grade)}
 								{:else}
 									<span class="font-normal text-muted-foreground"
-										>{STATUS_LABELS[evaluation.status]}</span
+										>{evaluation.archived && evaluation.status === 'expired'
+											? ARCHIVED_UNANSWERED_LABEL
+											: STATUS_LABELS[evaluation.status]}</span
 									>
 								{/if}
 							</span>
@@ -196,14 +200,14 @@
 		<Card.Header>
 			<Card.Title>Régularité</Card.Title>
 			<Card.Description>
-				Jours actifs par semaine depuis la rentrée. Un jour est actif quand l'{lore.entities
+				Jours actifs par semaine depuis la rentrée. Un jour est actif quand le {lore.entities
 					.student} donne au moins 5 réponses en travail autonome ; les contrôles ne comptent pas.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			{#if !data.regularity}
 				<p class="text-sm text-destructive">
-					La régularité n’a pas pu être lue. Réessaie dans un moment.
+					La régularité n’a pas pu être lue. Réessayez dans un moment.
 				</p>
 			{:else}
 				<RegularityTable weeks={data.regularity.weeks} students={regularityRows} />
@@ -219,7 +223,7 @@
 		<Card.Content>
 			{#if data.competencesError}
 				<p class="text-sm text-destructive">
-					Les compétences n’ont pas pu être lues. Réessaie dans un moment.
+					Les compétences n’ont pas pu être lues. Réessayez dans un moment.
 				</p>
 			{:else if data.competences.length === 0}
 				<p class="py-6 text-center text-sm text-muted-foreground">Aucune compétence.</p>
@@ -233,7 +237,7 @@
 							<span>{competence.name}</span>
 							<span class="flex shrink-0 items-center gap-2 text-muted-foreground">
 								<span aria-hidden="true"
-									>{competence.level ? getMathCompetenceLevelVisual(competence.level) : '◯'}</span
+									>{competence.level ? getMathCompetenceLevelVisual(competence.level) : '–'}</span
 								>
 								{label}
 							</span>

@@ -1,0 +1,31 @@
+{
+	"title": "Des messages transmis de relai en relai",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"concentration",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-510",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530",
+		"TSPE-386",
+		"TSPE-385"
+	],
+	"tags": [],
+	"official": "26-MATJ2AG1",
+	"notes": [
+		"« événement » harmonisé en « évènement ».",
+		"A.1 : « arbre ci-contre » devient « ci-dessous » (mise en page).",
+		"B.2 : « chaîne » écrit « chaine », comme ailleurs dans le sujet."
+	]
+}

@@ -1,0 +1,196 @@
+{
+	"id": "99f5a54a-6ff7-4d8a-abc3-5a942147e0f0",
+	"title": "Trouver une racine carrée",
+	"description": "Entier de $1$ à $12$",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedRadicals": "strict"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==1|-1|{{eval:a^4}}}}",
+							"message": "{{if:a==1|Une racine carrée n'est jamais négative.|Tu as élevé au carré : la racine carrée fait l'inverse.}}",
+							"label": "Nombre sous la racine élevé au carré (1 : −1)"
+						},
+						{
+							"answer": "{{if:a==2|-2|{{eval:a*a/2}}}}",
+							"message": "{{if:a==2|Une racine carrée n'est jamais négative.|La racine carrée n'est pas la moitié du nombre.}}",
+							"label": "La moitié du nombre sous la racine (2 : −2)"
+						},
+						{
+							"answer": "{{if:a==2|1|{{if:a==4|-4|{{eval:2*a}}}}}}",
+							"message": "{{if:a==2|La racine carrée n'est pas la moitié du nombre.|{{if:a==4|Une racine carrée n'est jamais négative.|Cherche le nombre qui, multiplié par lui-même, donne le nombre sous la racine.}}}}",
+							"label": "Le double (2 : 1 ; 4 : −4)"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				},
+				{
+					"name": "expression1",
+					"expression": "sqrt({{eval:a*a}})"
+				}
+			],
+			"correction": {
+				"steps": ["${{expression1}} = {{a}}$ car ${{a}} \\times {{a}} = {{eval:a^2}}$."]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "sqrt(81) = 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12"
+			},
+			"description": "borne 12 : sqrt(144) = 12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "-9 refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "81/2 (confusion racine/moitié) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\sqrt{81}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["reducedRadicals", "form"]
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "\\sqrt{81} recopié : mauvaise forme",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v0, 81 élevé au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["6561"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé au carré : la racine carrée fait l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, √1 = −1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, la moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["40{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est pas la moitié du nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, √4 = −2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, le double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le nombre qui, multiplié par lui-même, donne le nombre sous la racine."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, √4 = 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est pas la moitié du nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, √16 = −4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative."
+			}
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+	"id": "5acd7521-1d0e-4818-b290-20398fe2b4aa",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Cours : somme de deux vecteurs et translations",
+	"description": "Carte de cours : deux translations à la suite = translation de vecteur u + v ; bout à bout ; règle du parallélogramme ; longueur de u + v ≠ somme des longueurs",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la **somme** $\\vec{u} + \\vec{v}$ de deux vecteurs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Appliquer la translation de vecteur $\\vec{u}$, puis celle de vecteur $\\vec{v}$, revient à appliquer **une seule** translation : celle de vecteur $\\vec{u} + \\vec{v}$.",
+					"Pour le construire, on place $\\vec{v}$ **au bout** de $\\vec{u}$ : $\\vec{u} + \\vec{v}$ va de l'origine de $\\vec{u}$ à l'extrémité de $\\vec{v}$.\n\n```figure\nfenetre: 0 ; 9 ; 0 ; 5\ngrille: 1\ndescription: Les vecteurs u et v bout à bout et leur somme.\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(5, 2, etiquette=\"bas\")\nC = point(7, 4, etiquette=\"haut\")\nvecteur(A, B)\nvecteur(B, C)\nvecteur(A, C, couleur=\"rouge\")\ntexte(3, 2.1, \"u⃗\")\ntexte(5.6, 3.4, \"v⃗\")\ntexte(3.6, 3.2, \"u⃗ + v⃗\", couleur=\"rouge\")\n```",
+					"Si $\\vec{u}$ et $\\vec{v}$ ont la même origine $A$, $\\vec{u} + \\vec{v}$ est la diagonale issue de $A$ du parallélogramme construit sur eux.",
+					"La longueur de $\\vec{u} + \\vec{v}$ **n'est pas** la somme des longueurs (sauf si les deux vecteurs ont même direction et même sens)."
+				]
+			},
+			"hint": "Pense à deux glissements à la suite."
+		}
+	],
+	"testSpecs": []
+}

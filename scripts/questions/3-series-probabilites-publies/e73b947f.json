@@ -1,0 +1,991 @@
+{
+	"id": "e73b947f-b2c7-4003-97b3-32ec00ffdaf4",
+	"title": "Probabilité d'un évènement",
+	"description": "Calculer la probabilité d'un évènement dans une situation d'équiprobabilité : urne, dé, jeu de 32 cartes, lettres d'un mot",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:({{if:k==0|v|r+b}})/(r+v+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:({{if:k==0|v|r+b}})/(r+v+b-({{if:k==0|v|r+b}}))}}",
+							"message": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas.",
+							"label": "Favorables sur défavorables"
+						},
+						{
+							"answer": "{{eval:(r+v+b)/({{if:k==0|v|r+b}})}}",
+							"message": "Tu as écrit la fraction à l'envers : favorables au numérateur, total au dénominateur.",
+							"label": "Fraction à l'envers"
+						},
+						{
+							"answer": "{{eval:1/(r+v+b)}}",
+							"message": "Compte toutes les issues qui conviennent, pas une seule.",
+							"label": "Une seule boule"
+						}
+					]
+				}
+			],
+			"statement": "Une urne contient ${{r}}$ boules rouges, ${{v}}$ boules vertes et ${{b}}$ boules bleues, indiscernables au toucher. On tire une boule au hasard.\n\nQuelle est la probabilité de tirer {{if:k==0|une boule verte|une boule rouge ou bleue}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["r!=v", "v!=b", "r!=b"],
+			"correction": {
+				"steps": [
+					"**Équiprobabilité.** Quand toutes les issues ont la même probabilité, $P(A) = \\dfrac{\\text{nombre d'issues favorables à } A}{\\text{nombre total d'issues}}$.",
+					"Il y a ${{r}} + {{v}} + {{b}} = {{eval:r+v+b}}$ boules, toutes équiprobables. {{if:k==0|${{v}}$ sont vertes.|${{r}} + {{b}} = {{eval:r+b}}$ sont rouges ou bleues.}}",
+					"$$P = \\frac{{{eval:{{if:k==0|v|r+b}}}}}{{{eval:r+v+b}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{if:k==0|1/2|(n-m+1)/n}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==0|{{eval:1/n}}|{{eval:(n-m)/n}}}}",
+							"message": "{{if:k==0|Il y a plusieurs nombres pairs : compte-les tous.|Les nombres supérieurs ou égaux à ${{m}}$ vont de ${{m}}$ à ${{n}}$, ${{m}}$ compris : compte-les.}}",
+							"label": "Un seul nombre ; m oublié"
+						},
+						{
+							"answer": "{{if:k==0|{{eval:n/2}}|{{eval:n-m+1}}}}",
+							"message": "Tu as compté les cas qui conviennent : divise par le nombre total de cas.",
+							"label": "Pas divisé"
+						},
+						{
+							"answer": "{{if:k==0|\\frac{1}{3}|{{if:m==n|{{eval:(m-1)/n}}|{{if:n==2*m|{{eval:(m-1)/n}}|{{eval:m/n}}}}}}}}",
+							"message": "{{if:k==0|Un nombre est pair ou impair : il y a autant de nombres pairs que de nombres impairs.|Les nombres supérieurs ou égaux à ${{m}}$ vont de ${{m}}$ à ${{n}}$, ${{m}}$ compris : compte-les.}}",
+							"label": "Un tiers ; inférieurs à m"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{n}}$ faces, numérotées de $1$ à ${{n}}$.\n\nQuelle est la probabilité d'{{if:k==0|obtenir un nombre pair|obtenir un nombre supérieur ou égal à ${{m}}$}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "6|8|10|12"
+				},
+				{
+					"name": "m",
+					"expression": "2..n"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Équiprobabilité.** Quand toutes les issues ont la même probabilité, $P(A) = \\dfrac{\\text{nombre d'issues favorables à } A}{\\text{nombre total d'issues}}$.",
+					"Les ${{n}}$ faces sont équiprobables. {{if:k==0|Les nombres pairs de $1$ à ${{n}}$ sont ${{eval:n/2}}$.|Les nombres de ${{m}}$ à ${{n}}$ sont ${{n}} - {{m}} + 1 = {{eval:n-m+1}}$.}}",
+					"$$P = \\frac{{{eval:{{if:k==0|n/2|n-m+1}}}}}{{{n}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==0|\\frac{1}{8}|{{if:k==1|\\frac{1}{4}|{{if:k==2|\\frac{3}{8}|\\frac{1}{16}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==0|4|{{if:k==1|8|{{if:k==2|12|2}}}}}}",
+							"message": "Tu as compté les cas qui conviennent : divise par le nombre total de cas.",
+							"label": "Pas divisé"
+						},
+						{
+							"answer": "\\frac{1}{32}",
+							"message": "Plusieurs cartes conviennent : compte-les toutes.",
+							"label": "Une seule carte"
+						},
+						{
+							"answer": "{{if:k==0|\\frac{1}{7}|{{if:k==1|\\frac{1}{3}|{{if:k==2|\\frac{3}{5}|\\frac{1}{15}}}}}}}",
+							"message": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas.",
+							"label": "Favorables sur défavorables"
+						}
+					]
+				}
+			],
+			"statement": "Un jeu de $32$ cartes compte quatre couleurs (pique, cœur, carreau, trèfle) et huit cartes par couleur : $7$, $8$, $9$, $10$, valet, dame, roi, as. On tire une carte au hasard.\n\nQuelle est la probabilité de tirer {{if:k==0|un roi|{{if:k==1|un cœur|{{if:k==2|une figure (valet, dame ou roi)|un as rouge}}}}}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Équiprobabilité.** Quand toutes les issues ont la même probabilité, $P(A) = \\dfrac{\\text{nombre d'issues favorables à } A}{\\text{nombre total d'issues}}$.",
+					"Les $32$ cartes sont équiprobables. Il y a {{if:k==0|4 rois, un par couleur|{{if:k==1|8 cœurs|{{if:k==2|3 figures par couleur, soit $3 \\times 4 = 12$|2 as rouges (cœur et carreau)}}}}}}.",
+					"$$P = {{if:k==0|\\frac{4}{32} = |{{if:k==1|\\frac{8}{32} = |{{if:k==2|\\frac{12}{32} = |\\frac{2}{32} = }}}}}}\\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==0|{{if:j==0|\\frac{5}{11}|\\frac{2}{11}}}|{{if:k==1|{{if:j==0|\\frac{6}{13}|\\frac{2}{13}}}|{{if:j==0|\\frac{2}{3}|\\frac{2}{9}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==0|{{if:j==0|5|2}}|{{if:k==1|{{if:j==0|6|2}}|{{if:j==0|6|2}}}}}}",
+							"message": "Tu as compté les cas qui conviennent : divise par le nombre total de cas.",
+							"label": "Pas divisé"
+						},
+						{
+							"answer": "{{if:k==0|{{if:j==0|\\frac{5}{6}|\\frac{2}{9}}}|{{if:k==1|{{if:j==0|\\frac{6}{7}|\\frac{2}{11}}}|{{if:j==0|2|\\frac{2}{7}}}}}}}",
+							"message": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas.",
+							"label": "Favorables sur défavorables"
+						},
+						{
+							"answer": "{{if:k==0|\\frac{1}{11}|{{if:k==1|\\frac{1}{13}|\\frac{1}{9}}}}}",
+							"message": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent.",
+							"label": "Un seul carton"
+						}
+					]
+				}
+			],
+			"statement": "On écrit chaque lettre du mot {{if:k==0|« PROBABILITE »|{{if:k==1|« MATHEMATIQUES »|« ALEATOIRE »}}}} sur un carton, puis on tire un carton au hasard.\n\nQuelle est la probabilité de tirer {{if:j==0|une voyelle|la lettre « {{if:k==0|B|{{if:k==1|M|A}}}} »}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "j",
+					"expression": "0..1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Équiprobabilité.** Quand toutes les issues ont la même probabilité, $P(A) = \\dfrac{\\text{nombre d'issues favorables à } A}{\\text{nombre total d'issues}}$.",
+					"Il y a {{if:k==0|$11$ cartons|{{if:k==1|$13$ cartons|$9$ cartons}}}}, tous équiprobables. {{if:k==0|{{if:j==0|$5$ portent une voyelle.|$2$ portent la lettre « B ».}}|{{if:k==1|{{if:j==0|$6$ portent une voyelle.|$2$ portent la lettre « M ».}}|{{if:j==0|$6$ portent une voyelle.|$2$ portent la lettre « A ».}}}}}}",
+					"$$P = {{if:k==0|{{if:j==0|\\frac{5}{11}|\\frac{2}{11}}}|{{if:k==1|{{if:j==0|\\frac{6}{13}|\\frac{2}{13}}}|{{if:j==0|\\frac{6}{9}|\\frac{2}{9}}}}}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Compte précisément les numéros de $0$ à ${{n}}$ : combien y en a-t-il ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/37}}",
+					"expectedErrors": [
+						{
+							"label": "Le 0 oublié",
+							"answer": "{{eval:n/37}}",
+							"message": "Le $0$ est aussi un numéro inférieur à ${{n}}$ : tu l'as oublié."
+						},
+						{
+							"label": "36 cases au lieu de 37",
+							"answer": "{{eval:(n+1)/36}}",
+							"message": "La roulette a $37$ cases, de $0$ à $36$, pas $36$."
+						},
+						{
+							"label": "Le 0 oublié et 36 cases",
+							"answer": "{{eval:n/36}}",
+							"message": "Tu as oublié le $0$, et la roulette a $37$ cases, pas $36$."
+						}
+					]
+				}
+			],
+			"statement": "Une roulette de casino a $37$ cases numérotées de $0$ à $36$. On lance la bille : chaque case a la même probabilité de la recevoir.\n\nQuelle est la probabilité que le numéro obtenu soit inférieur ou égal à ${{n}}$ ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Équiprobabilité.** Quand toutes les issues ont la même probabilité, $P(A) = \\dfrac{\\text{nombre d'issues favorables à } A}{\\text{nombre total d'issues}}$.",
+					"Les numéros de $0$ à ${{n}}$ sont au nombre de ${{n}}+1={{eval:n+1}}$ (le $0$ compte).",
+					"$$P=\\dfrac{ {{eval:n+1}} }{37}=\\textcolor{{{color:primary.0}}}{ {{solution}} }$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "4",
+				"k": "0",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "3 R, 5 V, 4 B : verte 5/12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{5}{7}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "4",
+				"k": "0",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "Erreur : favorables / défavorables 5/7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "4",
+				"k": "1",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "Rouge ou bleue 7/12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{12}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"b": "6",
+				"k": "0",
+				"r": "2",
+				"v": "4"
+			},
+			"description": "2 R, 4 V, 6 B : 4/12 non simplifié (ambre)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"m": "2",
+				"n": "8"
+			},
+			"description": "Dé à 8 : pair, 0,5 accepté",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"m": "7",
+				"n": "10"
+			},
+			"description": "Dé à 10 : ≥ 7, 4/10 → 2/5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"m": "7",
+				"n": "10"
+			},
+			"description": "Erreur : 3/10 (7 oublié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0"
+			},
+			"description": "Roi : 1/8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Figure : 3/8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{3}{32}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Erreur : figure 3/32",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{5}{11}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0",
+				"k": "0"
+			},
+			"description": "PROBABILITE, voyelle : 5/11",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0",
+				"k": "2"
+			},
+			"description": "ALEATOIRE, voyelle : 2/3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{2}{13}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "1",
+				"k": "1"
+			},
+			"description": "MATHEMATIQUES, M : 2/13",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{1}{13}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "1",
+				"k": "1"
+			},
+			"description": "Erreur : 1/13 (une seule lettre M comptée)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{13}{37}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Roulette n=12",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{12}{37}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $0$ est aussi un numéro inférieur à $12$ : tu l'as oublié."
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Roulette n=12 : 0 oublié",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{13}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La roulette a $37$ cases, de $0$ à $36$, pas $36$."
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Roulette n=12 : 36 cases",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $0$, et la roulette a $37$ cases, pas $36$."
+			},
+			"variables": {
+				"n": "12"
+			},
+			"description": "Roulette n=12 : les deux",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{24}{37}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "23"
+			},
+			"description": "Roulette n=23",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{23}{37}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $0$ est aussi un numéro inférieur à $23$ : tu l'as oublié."
+			},
+			"variables": {
+				"n": "23"
+			},
+			"description": "Roulette n=23 : 0 oublié",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La roulette a $37$ cases, de $0$ à $36$, pas $36$."
+			},
+			"variables": {
+				"n": "23"
+			},
+			"description": "Roulette n=23 : 36 cases",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{23}{36}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $0$, et la roulette a $37$ cases, pas $36$."
+			},
+			"variables": {
+				"n": "23"
+			},
+			"description": "Roulette n=23 : les deux",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue : v0, défavorables",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"r": "3",
+				"v": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, envers",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"r": "3",
+				"v": "4",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la fraction à l'envers : favorables au numérateur, total au dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, une seule",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"r": "3",
+				"v": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte toutes les issues qui conviennent, pas une seule."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=0, un seul",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a plusieurs nombres pairs : compte-les tous."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=0, pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=0, un tiers",
+			"variationIndex": 1,
+			"variables": {
+				"k": "0",
+				"n": "8",
+				"m": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre est pair ou impair : il y a autant de nombres pairs que de nombres impairs."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=1, m oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres supérieurs ou égaux à $7$ vont de $7$ à $10$, $7$ compris : compte-les."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=1, pas divisé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=1, m/n",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres supérieurs ou égaux à $7$ vont de $7$ à $10$, $7$ compris : compte-les."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 k=1, garde n = 2m",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"n": "10",
+				"m": "5"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres supérieurs ou égaux à $5$ vont de $5$ à $10$, $5$ compris : compte-les."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=0, compte",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=0, défavorables",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=1, compte",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=1, défavorables",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=2, compte",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=2, défavorables",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=3, compte",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=3, défavorables",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{1}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 k=0, une carte",
+			"variationIndex": 2,
+			"variables": {
+				"k": "0"
+			},
+			"answers": ["\\frac{1}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs cartes conviennent : compte-les toutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=0, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "0"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=0, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "0"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=0, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=1, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=1, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "1"
+			},
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=0 j=1, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "0",
+				"j": "1"
+			},
+			"answers": ["\\frac{1}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=0, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "0"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=0, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "0"
+			},
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=0, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=1, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=1, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "1"
+			},
+			"answers": ["\\frac{2}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=1 j=1, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "1",
+				"j": "1"
+			},
+			"answers": ["\\frac{1}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=0, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "0"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=0, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=0, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=1, compte",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas qui conviennent : divise par le nombre total de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=1, défavorables",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "1"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de cas qui ne conviennent pas : divise par le nombre **total** de cas."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 k=2 j=1, un carton",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"j": "1"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une issue par carton, donc une par lettre, même répétée : compte les cartons qui conviennent."
+			}
+		}
+	]
+}

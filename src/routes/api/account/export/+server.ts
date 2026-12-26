@@ -8,7 +8,7 @@
  *
  * Security:
  * - Requires authentication
- * - Rate limited: 1 request per hour per user
+ * - Rate limited: un export réussi par heure et par personne, cinq essais au plus
  * - Does NOT export sensitive tokens (Google OAuth)
  *
  * Returns:
@@ -20,8 +20,13 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
-import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimit, releaseRateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import {
+	EXPORT_SIGNED_URL_TTL,
+	signBugReportScreenshots
+} from '#lib/server/bug-report-screenshots.ts';
+import type { Json } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/account/export');
@@ -33,30 +38,59 @@ const PAGE_SIZE = 1000;
 const BEAST_COLUMNS =
 	'beast_key, kind, province, point_id, max_hp, hp, appeared_at, leaves_at, defeated_at, rewarded_gidouilles';
 
+/** Colonnes des signalements exportées : pas `resolved_by`, l'identité de l'admin qui a répondu. */
+const BUG_REPORT_COLUMNS =
+	'id, category, severity, title, description, page_url, user_agent, viewport_size, session_context, screenshot_path, auto_generated, status, resolution_notes, resolved_at, created_at, updated_at';
+
 /**
- * Toutes les lignes d'une lecture, page par page : le plafond de 1 000 lignes de
- * PostgREST tronquerait l'export en silence. `fetchPage` doit trier de façon stable.
- * Les Bêtes (environ trois par jour de jeu) le dépassent en un an ; les coups gagnés
- * n'ont aucune borne en base.
+ * Contexte d'un signalement sans la copie du journal d'erreurs que portent les plus anciens :
+ * ce journal est réservé à l'admin (décision du 2026-10-13).
+ */
+function withoutErrorLog(context: Json | null): Json | null {
+	if (!context || typeof context !== 'object' || Array.isArray(context)) return context;
+	const { recentErrors: _errors, slowRequests: _requests, ...rest } = context;
+	return rest;
+}
+
+type ReadResult<Data> = PromiseLike<{ data: Data; error: { message: string } | null }>;
+
+/**
+ * Toutes les lignes d'une lecture, page par page : le plafond de 1 000 lignes de PostgREST
+ * tronquerait l'export en silence, quelle que soit la `limit` demandée (écart T61).
+ * `fetchPage` doit trier sur une clé unique, sinon une ligne peut manquer ou se répéter.
+ * Les listes imbriquées (`test_answers`, `tutor_messages`) restent sous ce plafond PAR parent :
+ * 1 000 réponses par session, 1 000 messages par conversation avec le tuteur.
+ *
+ * Lève sur une lecture en panne : un export RGPD qui annoncerait « aucune donnée » serait
+ * faux. La route rend alors 500 et la personne peut réessayer.
  */
 async function readAllPages<Row>(
-	fetchPage: (
-		from: number,
-		to: number
-	) => PromiseLike<{ data: Row[] | null; error: { message: string } | null }>
-): Promise<{ data: Row[]; error: { message: string } | null }> {
+	table: string,
+	fetchPage: (from: number, to: number) => ReadResult<Row[] | null>
+): Promise<Row[]> {
 	const rows: Row[] = [];
 	for (let from = 0; ; from += PAGE_SIZE) {
 		const { data, error: readError } = await fetchPage(from, from + PAGE_SIZE - 1);
-		if (readError) return { data: [], error: readError };
+		if (readError) throw new Error(`${table} illisible : ${readError.message}`);
 		const page = data ?? [];
 		rows.push(...page);
-		if (page.length < PAGE_SIZE) return { data: rows, error: null };
+		if (page.length < PAGE_SIZE) return rows;
 	}
 }
 
-// Rate limit: 1 export per hour per user
+/** Lecture d'une ligne au plus (`maybeSingle`) : lève sur une panne, `null` si elle n'existe pas. */
+async function readOne<Row>(table: string, query: ReadResult<Row>): Promise<Row> {
+	const { data, error: readError } = await query;
+	if (readError) throw new Error(`${table} illisible : ${readError.message}`);
+	return data;
+}
+
+/**
+ * Un export réussi par heure ; un export en échec ne compte pas (écart L256), dans la limite
+ * de cinq essais : l'export lit une trentaine de tables.
+ */
 const RATE_LIMIT_MAX = 1;
+const RATE_LIMIT_MAX_ATTEMPTS = 5;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 export const GET: RequestHandler = async ({ locals }) => {
@@ -67,190 +101,320 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 	logger.info('Data export requested', { userId });
 
-	// Step 2: Rate limiting (1 per hour)
-	await rateLimit(`account_export:${userId}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
+	// Step 2: Rate limiting. Le quota est pris AVANT la lecture (deux demandes simultanées ne
+	// passent pas) et rendu dans le `catch` si l'export échoue.
+	const quotaKey = `account_export:${userId}`;
+	await rateLimit(quotaKey, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
 
 	try {
+		await rateLimit(
+			`account_export_attempts:${userId}`,
+			RATE_LIMIT_MAX_ATTEMPTS,
+			RATE_LIMIT_WINDOW_MS
+		);
+
 		// Step 3: Fetch all user data in parallel
 		const [
-			profileResult,
-			skillStateResult,
-			competenceLevelResult,
-			skillAttemptsResult,
-			observableStateResult,
-			completionsResult,
-			masteryResult,
-			flashcardDecksResult,
-			messagesResult,
-			privateMessagesResult,
-			friendshipsResult,
-			notificationsResult,
-			gamePlayerResult,
-			rewardEventsResult,
-			classMembershipsResult,
-			testSessionsResult,
-			tutorConversationsResult,
-			mathouxResult,
-			mathouDecorationsResult,
-			avatarsResult,
-			beastsResult,
-			combatMovesResult,
-			buddyResult,
-			lastVisitResult
+			profile,
+			skillState,
+			competenceLevel,
+			skillAttempts,
+			observableState,
+			completions,
+			mastery,
+			flashcardDecks,
+			messages,
+			privateMessages,
+			friendships,
+			notifications,
+			gamePlayer,
+			rewardEvents,
+			classMemberships,
+			testSessions,
+			givenSeries,
+			seriesRuns,
+			tutorConversations,
+			mathoux,
+			mathouDecorations,
+			avatars,
+			comptesDuJour,
+			epuresDuJour,
+			beasts,
+			combatMoves,
+			buddy,
+			bugReportRows,
+			lastVisit
 		] = await Promise.all([
 			// Profile data
-			supabase.from('profiles').select('*').eq('id', userId).single(),
+			readOne('profiles', supabase.from('profiles').select('*').eq('id', userId).maybeSingle()),
 
 			// Évaluation — contenus disciplinaires : état acquis par point de programme
-			supabase
-				.from('student_point_state')
-				.select(
-					'point_id, is_acquired, total_successes, distinct_template_successes, needs_remediation, last_success_at, last_attempt_at'
-				)
-				.eq('student_id', userId),
+			readAllPages('student_point_state', (from, to) =>
+				supabase
+					.from('student_point_state')
+					.select(
+						'point_id, is_acquired, total_successes, distinct_template_successes, success_days, needs_remediation, last_success_at, last_attempt_at'
+					)
+					.eq('student_id', userId)
+					.order('point_id')
+					.range(from, to)
+			),
 
 			// Évaluation — référentiel de COMPÉTENCES (famille B) : niveau par compétence transversale
-			supabase
-				.from('student_competence_level')
-				.select(
-					'math_competence_id, niveau, validated_observables, missing_for_next, task_count, last_recalc_at'
-				)
-				.eq('student_id', userId),
+			readAllPages('student_competence_level', (from, to) =>
+				supabase
+					.from('student_competence_level')
+					.select(
+						'math_competence_id, niveau, validated_observables, missing_for_next, task_count, last_recalc_at'
+					)
+					.eq('student_id', userId)
+					.order('math_competence_id')
+					.range(from, to)
+			),
 
 			// Évaluation — traces (couche brute commune aux deux référentiels), avec lieu,
 			// durées, graine, réponse tapée et verdict par case (ADR 0038, N15)
-			supabase
-				.from('skill_attempts')
-				.select(
-					'observable_id, success, with_help, phase_blocage, grade, template_id, task_id, source, created_at, place, response_ms, allotted_ms, end_reason, seed, answer_parts, part_verdicts, answered_as_choice'
-				)
-				.eq('student_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(5000),
+			readAllPages('skill_attempts', (from, to) =>
+				supabase
+					.from('skill_attempts')
+					.select(
+						'observable_id, success, with_help, phase_blocage, grade, template_id, task_id, source, created_at, place, response_ms, allotted_ms, end_reason, seed, answer_parts, part_verdicts, answered_as_choice'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Évaluation — indicateurs observables par point du programme
-			supabase
-				.from('student_observable_state')
-				.select('observable_id, count_plus, count_minus, is_acquis, last_attempt_at')
-				.eq('student_id', userId),
+			readAllPages('student_observable_state', (from, to) =>
+				supabase
+					.from('student_observable_state')
+					.select('observable_id, count_plus, count_minus, is_acquis, last_attempt_at')
+					.eq('student_id', userId)
+					.order('observable_id')
+					.range(from, to)
+			),
 
 			// Activité — exercices complétés (≠ évaluation référentielle)
-			supabase
-				.from('exercise_completions')
-				.select('exercise_id, assignment_id, completed_at, last_viewed_at, view_count, created_at')
-				.eq('student_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(2000),
+			readAllPages('exercise_completions', (from, to) =>
+				supabase
+					.from('exercise_completions')
+					.select(
+						'exercise_id, assignment_id, completed_at, last_viewed_at, view_count, created_at'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Activité — statut de maîtrise par exercice
-			supabase
-				.from('student_exercise_mastery')
-				.select('exercise_id, status, updated_at')
-				.eq('student_id', userId),
+			readAllPages('student_exercise_mastery', (from, to) =>
+				supabase
+					.from('student_exercise_mastery')
+					.select('exercise_id, status, updated_at')
+					.eq('student_id', userId)
+					.order('exercise_id')
+					.range(from, to)
+			),
 
 			// Activité — decks de révision possédés par l'élève (srs_cards n'a pas de propriétaire)
-			supabase
-				.from('srs_decks')
-				.select('id, name, description, deck_type, created_at, updated_at')
-				.eq('owner_id', userId),
+			readAllPages('srs_decks', (from, to) =>
+				supabase
+					.from('srs_decks')
+					.select('id, name, description, deck_type, created_at, updated_at')
+					.eq('owner_id', userId)
+					.order('id')
+					.range(from, to)
+			),
 
-			// Messages sent
-			supabase
-				.from('messages')
-				.select('id, conversation_id, content, plain_text, created_at')
-				.eq('sender_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(500),
+			// Messages de chat écrits par la personne (écart T44), lus au client service et filtrés
+			// sur l'identité de la SESSION : la RLS cache ceux d'une conversation quittée et ceux
+			// qui sont supprimés, encore en base (`deleted_at` le dit ; pas qui a supprimé)
+			readAllPages('messages', (from, to) =>
+				createServiceRoleClient()
+					.from('messages')
+					.select('id, conversation_id, content, plain_text, created_at, deleted_at')
+					.eq('sender_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
-			// Private messages sent
-			supabase
-				.from('private_messages')
-				.select('id, subject, content, plain_text, sent_at')
-				.eq('sender_id', userId)
-				.order('sent_at', { ascending: false })
-				.limit(500),
+			// Messages privés envoyés, ceux que la personne a retirés de ses envoyés compris
+			// (`deleted_by_sender` le dit)
+			readAllPages('private_messages', (from, to) =>
+				supabase
+					.from('private_messages')
+					.select('id, subject, content, plain_text, sent_at, deleted_by_sender')
+					.eq('sender_id', userId)
+					.order('sent_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Friendships (both directions)
-			supabase
-				.from('friendships')
-				.select('requester_id, addressee_id, status, friendship_type, created_at')
-				.or(`requester_id.eq.${userId},addressee_id.eq.${userId}`),
+			readAllPages('friendships', (from, to) =>
+				supabase
+					.from('friendships')
+					.select('requester_id, addressee_id, status, friendship_type, created_at')
+					.or(`requester_id.eq.${userId},addressee_id.eq.${userId}`)
+					.order('id')
+					.range(from, to)
+			),
 
 			// Notifications targeted at this user (model uses target_user_ids[], not user_id)
-			supabase
-				.from('notifications')
-				.select('id, type, title, message, priority, created_at')
-				.contains('target_user_ids', [userId])
-				.order('created_at', { ascending: false })
-				.limit(200),
+			readAllPages('notifications', (from, to) =>
+				supabase
+					.from('notifications')
+					.select('id, type, title, message, priority, created_at')
+					.contains('target_user_ids', [userId])
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Game player data
-			supabase
-				.from('game_players')
-				.select('level, xp, prestige, total_combats, combats_won, combats_lost, last_played_at')
-				.eq('user_id', userId)
-				.maybeSingle(),
+			readOne(
+				'game_players',
+				supabase
+					.from('game_players')
+					.select('level, xp, prestige, total_combats, combats_won, combats_lost, last_played_at')
+					.eq('user_id', userId)
+					.maybeSingle()
+			),
 
 			// Reward events (unified audit trail: gidouilles, bonus, vip cards, achievements)
-			supabase
-				.from('reward_events')
-				.select('reward_type, event_type, amount, item_name, description, created_at')
-				.eq('student_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(1000),
+			readAllPages('reward_events', (from, to) =>
+				supabase
+					.from('reward_events')
+					.select('reward_type, event_type, amount, item_name, description, created_at')
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Class memberships
-			supabase.from('class_members').select('class_id, status, joined_at').eq('student_id', userId),
+			readAllPages('class_members', (from, to) =>
+				supabase
+					.from('class_members')
+					.select('class_id, status, joined_at')
+					.eq('student_id', userId)
+					.order('class_id')
+					.range(from, to)
+			),
 
 			// Activité — sessions automaths et détail des réponses (décision du 2026-09-28)
-			supabase
-				.from('test_sessions')
-				.select(
-					'id, mode, items, score, grade, points_earned, total_questions, time_spent, completed_at, evaluation_id, created_at, test_answers(template_id, question_instance, user_answer, is_correct, points, status, time_spent, attempts, created_at)'
-				)
-				.eq('user_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(1000),
+			readAllPages('test_sessions', (from, to) =>
+				supabase
+					.from('test_sessions')
+					.select(
+						'id, mode, items, score, grade, points_earned, total_questions, time_spent, completed_at, evaluation_id, created_at, test_answers(template_id, question_instance, user_answer, is_correct, points, status, time_spent, attempts, created_at)'
+					)
+					.eq('user_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+
+			// Activité — séries données par le prof, et leurs passages terminés (donner-serie)
+			readAllPages('series_assignments', (from, to) =>
+				supabase
+					.from('series_assignments')
+					.select('id, series_id, due_date, note, created_at')
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
+			readAllPages('series_assignment_runs', (from, to) =>
+				supabase
+					.from('series_assignment_runs')
+					.select(
+						'assignment_id, total_questions, correct_answers, missed_template_ids, created_at'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Tuteur IA : conversations et messages (C12, décision de David du 2026-10-11)
-			supabase
-				.from('tutor_conversations')
-				.select(
-					// Inférences sur l'élève comprises (niveau d'aide, triche détectée, effort) : le
-					// droit d'accès (art. 15) les couvre.
-					'id, exercise_topic, exercise_statement, exercise_correction, started_at, ended_at, message_count, max_help_level_reached, effort_score, topics_covered, created_at, tutor_messages(role, content, help_method_used, help_level, cheat_detected, created_at)'
-				)
-				.eq('student_id', userId)
-				.order('created_at', { ascending: false })
-				.limit(1000)
-				.limit(5000, { referencedTable: 'tutor_messages' }),
+			readAllPages('tutor_conversations', (from, to) =>
+				supabase
+					.from('tutor_conversations')
+					.select(
+						// Inférences sur l'élève comprises (niveau d'aide, triche détectée, effort) : le
+						// droit d'accès (art. 15) les couvre. Pas `exercise_correction` : contenu du prof,
+						// que l'élève ne lit pas avant sa libération.
+						'id, exercise_topic, exercise_statement, started_at, ended_at, message_count, max_help_level_reached, effort_score, topics_covered, created_at, tutor_messages(role, content, help_method_used, help_level, cheat_detected, created_at)'
+					)
+					.eq('student_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Jeux — mémoire des Mathoux (Chatterie) : meilleur stade, étoiles, sieste et
-			// décorations portées (panse, cou, yeux, tête) par notion.
-			// Une ligne par notion (440 au plus) : sous le plafond de 1 000 lignes.
-			supabase
-				.from('student_mathoux')
-				.select(
-					'notion_id, best_stage, starred_grades, asleep, decoration, collar, glasses, hat, first_seen_at, updated_at'
-				)
-				.eq('student_id', userId),
+			// décorations portées (panse, cou, yeux, tête) par notion
+			readAllPages('student_mathoux', (from, to) =>
+				supabase
+					.from('student_mathoux')
+					.select(
+						'notion_id, best_stage, starred_grades, asleep, decoration, collar, glasses, hat, first_seen_at, updated_at'
+					)
+					.eq('student_id', userId)
+					.order('notion_id')
+					.range(from, to)
+			),
 
 			// Jeux — décorations achetées dans la Chatterie (panse, colliers, lunettes,
 			// chapeaux : vingt au plus)
-			supabase
-				.from('student_mathou_decorations')
-				.select('decoration, price_paid, purchased_at')
-				.eq('student_id', userId),
+			readAllPages('student_mathou_decorations', (from, to) =>
+				supabase
+					.from('student_mathou_decorations')
+					.select('decoration, price_paid, purchased_at')
+					.eq('student_id', userId)
+					.order('decoration')
+					.range(from, to)
+			),
 
 			// Jeux — avatars achetés dans la boutique d'avatars (lisibles par l'élève seul)
-			supabase
-				.from('student_avatars')
-				.select('avatar_key, price_paid, purchased_at')
-				.eq('student_id', userId),
+			readAllPages('student_avatars', (from, to) =>
+				supabase
+					.from('student_avatars')
+					.select('avatar_key, price_paid, purchased_at')
+					.eq('student_id', userId)
+					.order('avatar_key')
+					.range(from, to)
+			),
+
+			// Jeux — Les Comptes de Mère Ubu : Comptes du jour réussis (lisibles par l'élève
+			// seul ; un par jour au plus)
+			readAllPages('comptes_daily_wins', (from, to) =>
+				supabase
+					.from('comptes_daily_wins')
+					.select('played_on, created_at')
+					.eq('student_id', userId)
+					.order('played_on')
+					.range(from, to)
+			),
+
+			// Jeux — Les Épures d'Achras : épures du jour gagnées (lisibles par l'élève seul)
+			readAllPages('epures_daily_wins', (from, to) =>
+				supabase
+					.from('epures_daily_wins')
+					.select('played_on, created_at')
+					.eq('student_id', userId)
+					.order('played_on')
+					.range(from, to)
+			),
 
 			// Jeux — La Descente de la Vistule : Bêtes de l'élève (vivantes, reparties,
 			// vaincues : le carnet), lisibles par lui seul
-			readAllPages((from, to) =>
+			readAllPages('student_beasts', (from, to) =>
 				supabase
 					.from('student_beasts')
 					.select(BEAST_COLUMNS)
@@ -261,7 +425,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			),
 
 			// Jeux — La Descente : coups et sorts gagnés, lus par pages eux aussi
-			readAllPages((from, to) =>
+			readAllPages('student_combat_moves', (from, to) =>
 				supabase
 					.from('student_combat_moves')
 					.select('move_key, notion_id, earned_at, announced_at')
@@ -271,68 +435,54 @@ export const GET: RequestHandler = async ({ locals }) => {
 			),
 
 			// Jeux — le Palotin de l'élève (une ligne par élève ; décision de David, 2026-10-18)
-			supabase
-				.from('student_buddies')
-				.select(
-					'palotin_type, level, xp, xp_earned_today, last_xp_date, current_streak, longest_streak, last_activity_date, constance_days_this_week, constance_week_start, themes_explored, equipped_skin_id, change_count, created_at, updated_at'
-				)
-				.eq('student_id', userId)
-				.maybeSingle(),
+			readOne(
+				'student_buddies',
+				supabase
+					.from('student_buddies')
+					.select(
+						'palotin_type, level, xp, xp_earned_today, last_xp_date, current_streak, longest_streak, last_activity_date, constance_days_this_week, constance_week_start, themes_explored, equipped_skin_id, change_count, chosen_at, choice_reminder_dismissed_at, created_at, updated_at'
+					)
+					.eq('student_id', userId)
+					.maybeSingle()
+			),
+
+			// Signalements « Un souci ? » (écart T58), que l'élève relit déjà dans « Mes signalements »
+			readAllPages('bug_reports', (from, to) =>
+				supabase
+					.from('bug_reports')
+					.select(BUG_REPORT_COLUMNS)
+					.eq('user_id', userId)
+					.order('created_at')
+					.order('id')
+					.range(from, to)
+			),
 
 			// Jeux — jour du dernier passage et retour à fêter (Palotin triste au retour,
 			// 2026-10-21). Lisibles par le serveur seul (aucune policy) : lus au client
 			// service, filtrés sur l'identité de la SESSION.
-			createServiceRoleClient()
-				.from('student_last_visits')
-				.select('last_visit_date, welcome_back_on, week_celebrated_on')
-				.eq('student_id', userId)
-				.maybeSingle()
+			readOne(
+				'student_last_visits',
+				createServiceRoleClient()
+					.from('student_last_visits')
+					.select('last_visit_date, welcome_back_on, week_celebrated_on')
+					.eq('student_id', userId)
+					.maybeSingle()
+			)
 		]);
 
-		// Un export RGPD qui annonce « aucune session » sur une panne de lecture
-		// serait faux : on échoue plutôt (500, l'élève peut réessayer).
-		if (testSessionsResult.error) {
-			throw new Error(`test_sessions illisible : ${testSessionsResult.error.message}`);
-		}
-
-		// Même règle : un export qui omettrait le tuteur sur une panne serait faux.
-		if (tutorConversationsResult.error) {
-			throw new Error(`tutor_conversations illisible : ${tutorConversationsResult.error.message}`);
-		}
-
-		// Même règle pour la mémoire des Mathoux.
-		if (mathouxResult.error) {
-			throw new Error(`student_mathoux illisible : ${mathouxResult.error.message}`);
-		}
-
-		if (mathouDecorationsResult.error) {
-			throw new Error(
-				`student_mathou_decorations illisible : ${mathouDecorationsResult.error.message}`
-			);
-		}
-
-		if (avatarsResult.error) {
-			throw new Error(`student_avatars illisible : ${avatarsResult.error.message}`);
-		}
-
-		if (beastsResult.error) {
-			throw new Error(`student_beasts illisible : ${beastsResult.error.message}`);
-		}
-
-		if (combatMovesResult.error) {
-			throw new Error(`student_combat_moves illisible : ${combatMovesResult.error.message}`);
-		}
-
-		if (buddyResult.error) {
-			throw new Error(`student_buddies illisible : ${buddyResult.error.message}`);
-		}
-
-		if (lastVisitResult.error) {
-			throw new Error(`student_last_visits illisible : ${lastVisitResult.error.message}`);
-		}
+		// Image d'un signalement : lien d'un jour, signé avec les droits de l'élève. Image
+		// illisible : lien nul, `screenshot_path` dit qu'elle existe
+		const bugReports = await signBugReportScreenshots(
+			supabase,
+			bugReportRows.map((report) => ({
+				...report,
+				session_context: withoutErrorLog(report.session_context),
+				screenshot_url: null
+			})),
+			EXPORT_SIGNED_URL_TTL
+		);
 
 		// Step 4: Build export object
-		const profile = profileResult.data;
 		if (!profile) {
 			throw error(404, 'Profil non trouve');
 		}
@@ -362,6 +512,13 @@ export const GET: RequestHandler = async ({ locals }) => {
 			updated_at: profile.updated_at
 		};
 
+		// Titre des séries données : `series` est fermée à l'élève, la fonction ne rend que les siennes
+		const { data: seriesTitles, error: titlesError } = await supabase.rpc(
+			'get_my_series_assignments'
+		);
+		if (titlesError) throw new Error(`titres des séries illisibles : ${titlesError.message}`);
+		const givenTitles = new Map((seriesTitles ?? []).map((row) => [row.id, row.title]));
+
 		const exportData = {
 			// Metadata
 			_metadata: {
@@ -378,7 +535,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 					'gaming',
 					'rewards',
 					'classes',
-					'tuteur'
+					'tuteur',
+					'signalements'
 				]
 			},
 
@@ -387,61 +545,73 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 			// Évaluation : points du programme (`connaissances`) + compétences mathématiques
 			evaluation: {
-				connaissances: skillStateResult.data || [],
-				competences: competenceLevelResult.data || [],
-				tentatives: skillAttemptsResult.data || [],
-				observables: observableStateResult.data || []
+				connaissances: skillState,
+				competences: competenceLevel,
+				tentatives: skillAttempts,
+				observables: observableState
 			},
 
 			// Activité sur les exercices (distincte de l'évaluation référentielle)
 			activite: {
-				completions: completionsResult.data || [],
-				mastery: masteryResult.data || [],
-				flashcard_decks: flashcardDecksResult.data || [],
-				automaths_sessions: testSessionsResult.data || []
+				completions: completions,
+				mastery: mastery,
+				flashcard_decks: flashcardDecks,
+				automaths_sessions: testSessions,
+				series_donnees: givenSeries.map((given) => ({
+					...given,
+					title: givenTitles.get(given.id) ?? null
+				})),
+				series_passages: seriesRuns
 			},
 
 			// Communications
 			communications: {
-				messages_sent: messagesResult.data || [],
-				private_messages_sent: privateMessagesResult.data || [],
-				notifications: notificationsResult.data || []
+				messages_sent: messages,
+				private_messages_sent: privateMessages,
+				notifications: notifications
 			},
 
 			// Social
 			social: {
-				friendships: friendshipsResult.data || []
+				friendships: friendships
 			},
 
 			// Gaming
 			gaming: {
-				player_stats: gamePlayerResult.data || null,
-				mathoux: mathouxResult.data || [],
-				mathou_decorations: mathouDecorationsResult.data || [],
-				avatars: avatarsResult.data || [],
+				player_stats: gamePlayer,
+				mathoux: mathoux,
+				mathou_decorations: mathouDecorations,
+				avatars: avatars,
+				comptes_du_jour: comptesDuJour,
+				epures_du_jour: epuresDuJour,
 				descente: {
-					beasts: beastsResult.data,
-					combat_moves: combatMovesResult.data
+					beasts: beasts,
+					combat_moves: combatMoves
 				},
-				palotin: buddyResult.data || null,
-				dernier_passage: lastVisitResult.data?.last_visit_date ?? null,
-				retour_a_feter: lastVisitResult.data?.welcome_back_on ?? null,
-				semaine_fetee: lastVisitResult.data?.week_celebrated_on ?? null
+				palotin: buddy,
+				dernier_passage: lastVisit?.last_visit_date ?? null,
+				retour_a_feter: lastVisit?.welcome_back_on ?? null,
+				semaine_fetee: lastVisit?.week_celebrated_on ?? null
 			},
 
 			// Rewards & Economy
 			rewards: {
-				events: rewardEventsResult.data || []
+				events: rewardEvents
 			},
 
 			// Tuteur IA
 			tuteur: {
-				conversations: tutorConversationsResult.data || []
+				conversations: tutorConversations
+			},
+
+			// Signalements « Un souci ? »
+			signalements: {
+				envoyes: bugReports
 			},
 
 			// Classes
 			classes: {
-				memberships: classMembershipsResult.data || []
+				memberships: classMemberships
 			}
 		};
 
@@ -461,6 +631,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 			}
 		});
 	} catch (err) {
+		await releaseRateLimit(quotaKey);
+
 		// Re-throw SvelteKit errors
 		if (err && typeof err === 'object' && 'status' in err) {
 			throw err;

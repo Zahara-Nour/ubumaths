@@ -9,13 +9,14 @@
  * l'état ne bouge pas (un ancien état se relit tel quel).
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { loadAtelier, saveAtelier, ATELIER_STORAGE_KEY, type AtelierState } from '../persistence';
 import { encodeAtelier, decodeAtelier } from '../url';
 import { mergeInto } from '../merge';
 import { atelierFileToJson, readAtelierFile } from '../atelier-file';
-import type { AtelierObject } from '../types';
+import { isFigureObject, type AtelierObject } from '../types';
 
 // =============================================================================
 // Décor
@@ -46,7 +47,7 @@ function figure(): Atelier {
 function displayOf(atelier: Atelier, name: string): unknown {
 	const object: AtelierObject | undefined = atelier.get(name);
 	if (object === undefined) throw new Error(`pas de ${name}`);
-	return 'display' in object ? object.display : undefined;
+	return isFigureObject(object) ? pouchOf(object).display : undefined;
 }
 
 function storedOf(state: AtelierState, name: string) {

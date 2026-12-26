@@ -1,0 +1,14 @@
+{
+	"id": "92bfdf5c-1e1f-4392-a019-fff4f64027b9",
+	"title": "Relecture — automatismes, fonctions et représentations (1re spé), 1 modèle publié complété",
+	"grade": "1_SPE",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 1re spé auxquels le chantier automatismes-lycee-fonctions a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Dresser le tableau de signes d'une fonction lu sur sa courbe",
+			"templateId": "5397c20f-7b3a-4d56-b441-644607e0138a",
+			"quantity": 1,
+			"delay": 90
+		}
+	]
+}

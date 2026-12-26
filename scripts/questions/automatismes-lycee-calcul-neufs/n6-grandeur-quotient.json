@@ -1,0 +1,388 @@
+{
+	"id": "1f44f932-d96c-41d9-aba8-079f41cd7040",
+	"title": "Convertir dans une grandeur quotient",
+	"description": "Vitesse en km/h à partir de kilomètres et de minutes, débit en m³/h à partir de litres par minute, masse d'un volume d'huile en g puis en kg avec sa masse volumique : 3 km en 12 min, 25 L/min, 750 mL d'huile (pièges : minutes non converties, litres non convertis, masse obtenue par division)",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un cycliste roule à vitesse constante : il parcourt ${{d}}~\\unit{km}$ en ${{t}}~\\unit{min}$. Quelle est sa vitesse, en kilomètres par heure ?\n\n$v=?~\\unit{km/h}$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3|6|9|12"
+				},
+				{
+					"name": "t",
+					"expression": "6|10|12|15|20|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*60/t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/t;d}}",
+							"message": "Les durées ne sont pas dans la bonne unité : une vitesse en km/h se calcule avec une durée en heures.",
+							"label": "Minutes non converties"
+						},
+						{
+							"answer": "{{eval:100*d/t;d}}",
+							"message": "Une minute n'est pas un centième d'heure : une heure vaut 60 minutes.",
+							"label": "Minutes lues comme des centièmes d'heure"
+						},
+						{
+							"answer": "{{eval:d*t/60;d}}",
+							"message": "Pour obtenir la vitesse, on divise la distance par la durée : on ne les multiplie pas.",
+							"label": "Distance et durée multipliées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La durée est en minutes : ${{t}}~\\unit{min}=\\dfrac{ {{t}} }{60}~\\unit{h}$.",
+					"Une heure contient ${{eval:60/t;d}}$ fois cette durée : le cycliste parcourt ${{eval:60/t;d}}\\times{{d}}~\\unit{km}$ en une heure.",
+					"$v=\\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{km/h}$"
+				]
+			},
+			"hint": "Une vitesse en km/h est le nombre de kilomètres parcourus en une heure : combien de fois la durée donnée rentre-t-elle dans une heure ?"
+		},
+		{
+			"statement": "Un robinet débite ${{d}}~\\unit{L/min}$. Quel est son débit, en mètres cubes par heure ?\n\n$q=?~\\unit{m^3/h}$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "10|15|20|25|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*60/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*60;d}}",
+							"message": "Tu as converti les minutes en heures, mais les litres sont encore des litres : un mètre cube vaut 1 000 litres.",
+							"label": "Litres non convertis en mètres cubes"
+						},
+						{
+							"answer": "{{eval:d/1000;d}}",
+							"message": "Tu as converti les litres en mètres cubes, mais il reste à passer des minutes aux heures : une heure vaut 60 minutes.",
+							"label": "Minutes non converties en heures"
+						},
+						{
+							"answer": "{{eval:d*60/100;d}}",
+							"message": "Un mètre cube vaut 1 000 litres : la virgule se décale de trois rangs, pas de deux.",
+							"label": "Virgule décalée de deux rangs au lieu de trois"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure ($60~\\unit{min}$), le robinet débite $60\\times{{d}}={{eval:d*60}}~\\unit{L}$.",
+					"Comme $1~\\unit{m^3}=1\\,000~\\unit{L}$, on divise par $1\\,000$.",
+					"$q=\\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{m^3/h}$"
+				]
+			},
+			"hint": "Calcule d'abord le volume débité en une heure, en litres, puis convertis-le en mètres cubes."
+		},
+		{
+			"statement": "Un flacon contient ${{vol}}~\\unit{mL}$ d'huile, de masse volumique $0{,}92~\\unit{g/mL}$ (un millilitre d'huile pèse $0{,}92~\\unit{g}$). Calcule la masse de l'huile, d'abord en grammes, puis en kilogrammes.\n\nEn grammes : $?~\\unit{g}$\n\nEn kilogrammes : $?~\\unit{kg}$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..20"
+				},
+				{
+					"name": "vol",
+					"expression": "eval:50*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:46*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:46*k/10;d}}",
+							"message": "Tu as multiplié par un nombre dix fois trop petit : un millilitre d'huile pèse 0,92 g, un peu moins de 1 g.",
+							"label": "Masse volumique dix fois trop petite"
+						},
+						{
+							"answer": "{{eval:vol}}",
+							"message": "La masse n'est pas égale au volume : chaque millilitre d'huile pèse moins d'un gramme, utilise la masse volumique.",
+							"label": "Masse égale au volume"
+						},
+						{
+							"answer": "{{eval:46*k/1000;d}}",
+							"message": "Cette valeur est déjà en kilogrammes : la question demande d'abord des grammes.",
+							"label": "Résultat déjà converti en kilogrammes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:46*k/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:46*k}}",
+							"message": "Tu as laissé la masse en grammes : un kilogramme vaut 1 000 grammes.",
+							"label": "Grammes non convertis"
+						},
+						{
+							"answer": "{{eval:46*k/100;d}}",
+							"message": "Un kilogramme vaut 1 000 grammes : la virgule se décale de trois rangs, pas de deux.",
+							"label": "Virgule décalée de deux rangs"
+						},
+						{
+							"answer": "{{eval:46*k*1000}}",
+							"message": "Pour passer des grammes aux kilogrammes, on divise par 1 000 : on ne multiplie pas.",
+							"label": "Multiplication au lieu de la division"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{vol}}$ millilitres pèsent ${{vol}}\\times0{,}92~\\unit{g}=\\textcolor{{{color:primary.0}}}{{{eval:46*k}}}~\\unit{g}$ (on **multiplie** : chaque millilitre pèse $0{,}92~\\unit{g}$).",
+					"Un kilogramme vaut $1\\,000~\\unit{g}$ : on divise par $1\\,000$.",
+					"${{eval:46*k}}~\\unit{g}=\\textcolor{{{color:primary.0}}}{{{eval:46*k/1000;d}}}~\\unit{kg}$"
+				]
+			},
+			"hint": "Un millilitre d'huile pèse $0{,}92~\\unit{g}$ : que fais-tu pour {{vol}} millilitres ? Ensuite, convertis des grammes en kilogrammes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v1 : 3 km en 12 min",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"t": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "v1 : minutes non converties",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"t": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les durées ne sont pas dans la bonne unité : une vitesse en km/h se calcule avec une durée en heures."
+			},
+			"answers": ["0{,}25"]
+		},
+		{
+			"description": "v1 : centièmes d'heure",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"t": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une minute n'est pas un centième d'heure : une heure vaut 60 minutes."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "v1 : produit",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"t": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour obtenir la vitesse, on divise la distance par la durée : on ne les multiplie pas."
+			},
+			"answers": ["0{,}6"]
+		},
+		{
+			"description": "v1 : 7 km en 20 min",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"t": "20"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["21"]
+		},
+		{
+			"description": "v2 : 25 L/min",
+			"variationIndex": 1,
+			"variables": {
+				"d": "25"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1{,}5"]
+		},
+		{
+			"description": "v2 : litres non convertis",
+			"variationIndex": 1,
+			"variables": {
+				"d": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as converti les minutes en heures, mais les litres sont encore des litres : un mètre cube vaut 1 000 litres."
+			},
+			"answers": ["1\\,500"]
+		},
+		{
+			"description": "v2 : minutes non converties",
+			"variationIndex": 1,
+			"variables": {
+				"d": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as converti les litres en mètres cubes, mais il reste à passer des minutes aux heures : une heure vaut 60 minutes."
+			},
+			"answers": ["0{,}025"]
+		},
+		{
+			"description": "v2 : virgule décalée",
+			"variationIndex": 1,
+			"variables": {
+				"d": "25"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre cube vaut 1 000 litres : la virgule se décale de trois rangs, pas de deux."
+			},
+			"answers": ["15"]
+		},
+		{
+			"description": "v2 : 10 L/min",
+			"variationIndex": 1,
+			"variables": {
+				"d": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}6"]
+		},
+		{
+			"description": "v3 : 750 mL",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["690", "0{,}69"]
+		},
+		{
+			"description": "v3 : g : masse volumique dix fois trop petite",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par un nombre dix fois trop petit : un millilitre d'huile pèse 0,92 g, un peu moins de 1 g."
+			},
+			"answers": ["69", "0{,}69"]
+		},
+		{
+			"description": "v3 : g : masse égale au volume",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse n'est pas égale au volume : chaque millilitre d'huile pèse moins d'un gramme, utilise la masse volumique."
+			},
+			"answers": ["750", "0{,}69"]
+		},
+		{
+			"description": "v3 : g : déjà en kilogrammes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est déjà en kilogrammes : la question demande d'abord des grammes."
+			},
+			"answers": ["0{,}69", "0{,}69"]
+		},
+		{
+			"description": "v3 : kg : grammes non convertis",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as laissé la masse en grammes : un kilogramme vaut 1 000 grammes."
+			},
+			"answers": ["690", "690"]
+		},
+		{
+			"description": "v3 : kg : virgule décalée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilogramme vaut 1 000 grammes : la virgule se décale de trois rangs, pas de deux."
+			},
+			"answers": ["690", "6{,}9"]
+		},
+		{
+			"description": "v3 : kg : multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"k": "15",
+				"vol": "750"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer des grammes aux kilogrammes, on divise par 1 000 : on ne multiplie pas."
+			},
+			"answers": ["690", "690\\,000"]
+		},
+		{
+			"description": "v3 : 200 mL",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"vol": "200"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["184", "0{,}184"]
+		}
+	],
+	"rangement": {
+		"noeud": "Proportionnalité > Vitesse",
+		"point": "4-052"
+	}
+}

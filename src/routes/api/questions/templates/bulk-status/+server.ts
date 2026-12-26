@@ -2,10 +2,10 @@
  * POST /api/questions/templates/bulk-status — publication par lot
  * ================================================================
  *
- * Body : `{ ids: uuid[] (1..700), status: 'published' | 'draft' }`
+ * Body : `{ ids: uuid[] (1..100), status: 'published' | 'draft' }`
  *
  * - `published` : chaque modèle repasse le contrôle complet (`checkTemplate`) ;
- *   un échec ou une collision de catégorie le laisse en brouillon, avec la raison.
+ *   un échec le laisse en brouillon, avec la raison.
  * - `draft` : retour en brouillon, sans contrôle.
  *
  * Réponse 200 : `{ published | unpublished: {id,title}[], refused: {id,title,reasons}[] }`.

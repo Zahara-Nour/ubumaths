@@ -1,0 +1,242 @@
+{
+	"id": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+	"title": "Cardinal d'une réunion",
+	"description": "Card(A ∪ B) = Card A + Card B − Card(A ∩ B), en contexte (activités, langues) ou avec Card(·)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b-c}}"
+				},
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"statement": "Dans une classe de ${{n}}$ élèves, ${{a}}$ font du sport en club, ${{b}}$ font de la musique et ${{c}}$ font les deux.\n\nNombre d'élèves qui pratiquent au moins une des deux activités : $?$\n\nNombre d'élèves qui ne pratiquent aucune des deux activités : $?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				},
+				{
+					"name": "z",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a+b-c+z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $S$ l'ensemble des élèves qui font du sport et $M$ celui des élèves qui font de la musique. Les ${{c}}$ élèves qui font les deux sont comptés **deux fois** dans ${{a}}+{{b}}$ : on les retire une fois.",
+					"$\\mathrm{Card}(S\\cup M)=\\mathrm{Card}(S)+\\mathrm{Card}(M)-\\mathrm{Card}(S\\cap M)={{a}}+{{b}}-{{c}}=\\textcolor{{{color:primary.0}}}{ {{eval:a+b-c}} }$ élèves pratiquent au moins une activité.",
+					"Les autres ne pratiquent aucune des deux : ${{n}}-{{eval:a+b-c}}=\\textcolor{{{color:primary.0}}}{ {{z}} }$ élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "Dans un lycée, on interroge ${{n}}$ élèves : ${{a}}$ apprennent l'espagnol, ${{b}}$ apprennent l'allemand, et ${{z}}$ n'apprennent aucune de ces deux langues.\n\nCombien d'élèves interrogés apprennent les deux langues ? $?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				},
+				{
+					"name": "z",
+					"expression": "1..6"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:a+b-c+z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $E$ l'ensemble des élèves qui apprennent l'espagnol et $D$ celui des élèves qui apprennent l'allemand. Les élèves qui apprennent au moins une des deux langues sont ${{n}}-{{z}}={{eval:n-z}}$ : $\\mathrm{Card}(E\\cup D)={{eval:n-z}}$.",
+					"D'après $\\mathrm{Card}(E\\cup D)=\\mathrm{Card}(E)+\\mathrm{Card}(D)-\\mathrm{Card}(E\\cap D)$ : $\\mathrm{Card}(E\\cap D)={{a}}+{{b}}-{{eval:n-z}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$ élèves apprennent les deux langues."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}"
+				}
+			],
+			"statement": "$A$ et $B$ sont deux ensembles finis tels que $\\mathrm{Card}(A)={{a}}$, $\\mathrm{Card}(B)={{b}}$ et $\\mathrm{Card}(A\\cup B)={{eval:a+b-c}}$.\n\nCalcule :\n\n$\\mathrm{Card}(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "ga",
+					"expression": "3..12"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:c+ga}}"
+				},
+				{
+					"name": "gb",
+					"expression": "2..10"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:c+gb}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise $\\mathrm{Card}(A\\cup B)=\\mathrm{Card}(A)+\\mathrm{Card}(B)-\\mathrm{Card}(A\\cap B)$.",
+					"Donc $\\mathrm{Card}(A\\cap B)=\\mathrm{Card}(A)+\\mathrm{Card}(B)-\\mathrm{Card}(A\\cup B)={{a}}+{{b}}-{{eval:a+b-c}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["16", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : 16 et 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["21", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : a + b sans retirer les deux (21)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16", "-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v0 : aucune = n − a − b, intersection non rajoutée (−2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v1 : 5 élèves",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"z": "3",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v1 : a + b − n (2), oubli des « aucune »",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v2 : Card(A∩B) = 5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"ga": "7",
+				"gb": "4"
+			},
+			"description": "v2 : Card(A∪B) − Card(A) (4)",
+			"variationIndex": 2
+		}
+	]
+}

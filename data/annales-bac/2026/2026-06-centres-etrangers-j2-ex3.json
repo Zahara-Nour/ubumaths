@@ -1,0 +1,27 @@
+{
+	"title": "La suite récurrente de la fonction ln(3x² + 2x)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"continuite-tvi",
+		"logarithme"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392"
+	],
+	"tags": [
+		"python"
+	],
+	"official": "26-MATJ2G11",
+	"notes": []
+}

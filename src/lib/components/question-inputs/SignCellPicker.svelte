@@ -201,13 +201,13 @@
 	}
 
 	.signe-case[data-etat='juste'] {
-		border: 2px solid var(--color-success);
-		background: color-mix(in oklab, var(--color-success) 10%, transparent);
+		border: 2px solid var(--color-answer-correct);
+		background: color-mix(in oklab, var(--color-answer-correct) 15%, transparent);
 	}
 
 	.signe-case[data-etat='fausse'] {
-		border: 2px solid var(--color-destructive);
-		background: color-mix(in oklab, var(--color-destructive) 12%, transparent);
+		border: 2px solid var(--color-answer-incorrect);
+		background: color-mix(in oklab, var(--color-answer-incorrect) 15%, transparent);
 	}
 
 	.signe-menu {

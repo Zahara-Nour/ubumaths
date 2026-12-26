@@ -6,7 +6,8 @@
  * - `R`, `∅` ;
  * - intervalles `[a ; b[`, `]-oo ; b]`, `[a ; +oo[`, réunis par ` U ` ;
  * - points exclus en suffixe : `R \ {a ; b}` ou `]0 ; +oo[ \ {1}` ;
- * - périodique : `R \ {a + k T}` (exclus a + kT, k ∈ ℤ).
+ * - périodique : `R \ {a + k T}` (exclus a + kT, k ∈ ℤ) ; points isolés d'abord et plusieurs
+ *   bases de même période : `R \ {1 ; a + k T ; b + k T}` (ADR 0047).
  *
  * Conventions (décidées ici, documentées dans `oracle.test.ts`) :
  * - x^{p/q}, p/q irréductible et q IMPAIR (décision du 2026-10-08) : (ᵠ√x)^p,
@@ -210,7 +211,7 @@ export const DOMAIN_CORPUS: readonly DomainFamily[] = [
 		['trig-12', '\\sqrt{\\sin(x)}', 'REFUS'],
 		['trig-13', '\\frac{1}{\\sin(x)-\\frac{1}{2}}', 'REFUS'],
 		['trig-14', '\\sin(\\frac{1}{x})', 'R \\ {0}'],
-		['trig-15', '\\tan(x)+\\frac{1}{x}', 'REFUS']
+		['trig-15', '\\tan(x)+\\frac{1}{x}', 'R \\ {0 ; \\frac{\\pi}{2} + k \\pi}']
 	]),
 	family('puissances fractionnaires (q impair : racine ; sinon x^a = e^{a ln x})', [
 		['pow-1', 'x^{\\frac{1}{2}}', '[0 ; +oo['],

@@ -130,7 +130,7 @@ describe('POST /api/srs/review/submit — paquet Programme', () => {
 
 	it('question de cours taguée : jamais ajoutée au paquet Programme', async () => {
 		modeleLu = {
-			options: { courseQuestion: true },
+			options: { intent: 'course' },
 			status: 'published',
 			question_template_points: [{ point_id: POINT }]
 		};

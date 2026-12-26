@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261212231453_questions_2_series_reels_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cc02f2a9-f06c-4ccf-b124-7af9b7ce1c85",
+			"title": "Cours : les symboles ∈, ⊂, ∅, ∩ et ∪",
+			"fichier": "A1-cours-carte-symboles-ensembles.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-203"]
+		},
+		{
+			"id": "4364c29a-c61b-4d31-a511-bf6525635425",
+			"title": "Cours : intersection ou réunion de deux ensembles",
+			"fichier": "A2-cours-intersection-ou-reunion.json",
+			"branche": "Ensembles",
+			"notion": "Opérations sur les ensembles",
+			"sousNotion": null,
+			"points": ["2-404"]
+		},
+		{
+			"id": "8e204c16-ef47-41b4-8c81-1778b8087958",
+			"title": "Cours : les ensembles de nombres ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"fichier": "B3-cours-carte-ensembles-de-nombres.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-243"]
+		},
+		{
+			"id": "efa6f449-93a6-45d5-9414-b2c8ad39e3f9",
+			"title": "Cours : définitions d'un décimal, d'un rationnel, d'un irrationnel",
+			"fichier": "B4-cours-definitions-decimal-rationnel-irrationnel.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-247"]
+		},
+		{
+			"id": "2495a25f-ed4d-4dac-b9af-9cadce544438",
+			"title": "Cours : vrai ou faux sur les ensembles de nombres",
+			"fichier": "B5-cours-vrai-faux-ensembles-de-nombres.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"points": ["2-248"]
+		},
+		{
+			"id": "e76a44f3-1aaf-4ae8-a14b-cb42657705e7",
+			"title": "Cours : écrire un intervalle de ℝ",
+			"fichier": "C6-cours-carte-intervalles.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-244"]
+		},
+		{
+			"id": "6240931f-d1c2-4a8c-a810-840a772b0a7c",
+			"title": "Cours : la bonne notation d'un intervalle",
+			"fichier": "C7-cours-notation-des-intervalles.json",
+			"branche": "Ensembles",
+			"notion": "Ensembles de nombres",
+			"sousNotion": "intervalles",
+			"points": ["2-407"]
+		},
+		{
+			"id": "92f57b40-46df-4a33-8b3f-8b28c22505f1",
+			"title": "Cours : valeur absolue et distance",
+			"fichier": "D8-cours-carte-valeur-absolue-distance.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-245"]
+		},
+		{
+			"id": "ee7593cb-3880-49a3-937e-730d15324963",
+			"title": "Cours : lire une valeur absolue comme une distance",
+			"fichier": "D9-cours-lire-une-valeur-absolue-comme-une-distance.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "définition et distance",
+			"points": ["2-420"]
+		},
+		{
+			"id": "87f8412c-f7f6-490e-ae7d-064aea58f90d",
+			"title": "Méthode : résoudre une inéquation avec une valeur absolue par la distance",
+			"fichier": "E10-methode-resoudre-par-la-distance.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "7af29344-2a5e-4bb2-b32f-7d99873ed1ab",
+			"title": "Méthode : les solutions sont-elles dans l'intervalle centré, ou en dehors ?",
+			"fichier": "E11-methode-dedans-ou-dehors.json",
+			"branche": "Fonctions",
+			"notion": "Fonction valeur absolue",
+			"sousNotion": "équations et inéquations",
+			"points": ["2-246"]
+		},
+		{
+			"id": "6a8b8483-74ed-420a-88ad-9fe41daf1a73",
+			"title": "Cours : encadrement décimal à 10⁻ⁿ près",
+			"fichier": "F12-cours-carte-encadrement-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["2-421"]
+		},
+		{
+			"id": "dc69f96c-b59f-4a6a-8495-060ecc2cf60b",
+			"title": "Cours : reconnaître l'amplitude d'un encadrement",
+			"fichier": "F13-cours-amplitude-d-un-encadrement.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "encadrement",
+			"points": ["2-253"]
+		},
+		{
+			"id": "0a92c8d4-443a-416d-800a-1a74935a93a4",
+			"title": "Cours : chiffres significatifs et valeurs approchées",
+			"fichier": "G14-cours-carte-chiffres-significatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "ddce1451-e761-4fee-9497-a244ebe1b462",
+			"title": "Cours : vrai ou faux sur les chiffres significatifs",
+			"fichier": "G15-cours-vrai-faux-chiffres-significatifs.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "22a0b1d5-8f66-47e1-aa3e-fa94c08628bc",
+			"title": "Méthode : choisir le nombre de chiffres significatifs d'un résultat",
+			"fichier": "H16-methode-chiffres-significatifs-a-garder.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "5f2ba24a-ec18-4aa2-90bc-19c57ea5b6d3",
+			"title": "Méthode : contrôler un résultat de calculatrice",
+			"fichier": "H17-methode-controler-un-resultat.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-503"]
+		},
+		{
+			"id": "abdbdf17-d90d-4ed6-9b62-02407936a7ab",
+			"title": "Problème : longueurs en géométrie, arrondies selon la précision de la mesure",
+			"fichier": "I18-probleme-arrondir-en-geometrie.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		},
+		{
+			"id": "da2446fe-b705-4c50-84c8-4ffb31585c08",
+			"title": "Problème : grandeurs physiques, arrondies selon la précision des mesures",
+			"fichier": "I19-probleme-arrondir-en-physique.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["2-254"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

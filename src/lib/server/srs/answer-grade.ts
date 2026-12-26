@@ -11,7 +11,8 @@
  * Idée 5 (coup de pouce) : une réussite après un indice ouvert est aussi une
  * demi-réussite. En série (Saisie, Flash-cards), `answerGrade` reçoit « QCM ou
  * indice » ; en révision, l'élève choisit sa note et `helpedGrade` la ramène à
- * « Difficile ».
+ * « Difficile ». Révision en QCM (chantier `revision-qcm`) : même règle,
+ * `helpedGrade(grade, withHelp || answeredAsChoice)`.
  */
 
 import { Grade } from '#lib/srs/types.ts';

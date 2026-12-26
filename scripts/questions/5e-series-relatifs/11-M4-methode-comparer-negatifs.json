@@ -1,0 +1,185 @@
+{
+	"id": "90b16cf1-6b23-4d10-ac62-7870c79a5f82",
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > ordre",
+		"point": "5-017"
+	},
+	"title": "Méthode : comparer deux nombres négatifs",
+	"description": "Choix : comparer deux négatifs par leurs distances à zéro (entiers ; −3,7 et −3,25) ; pièges : le plus grand chiffre, le plus de chiffres, impossible",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour comparer $-{{a}}$ et $-{{b}}$, que regardes-tu ?\n\n```choix\n- Leurs distances à zéro : la plus grande donne le plus petit nombre.\n- Leurs chiffres : celui qui a le plus grand chiffre est le plus grand.\n- Leur nombre de chiffres : le plus long est le plus grand.\n- Rien : on ne peut pas comparer deux nombres négatifs.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres négatifs se comparent par leurs distances à zéro.",
+					"${{b}} > {{a}}$, donc $-{{b}}$ est le plus petit : $-{{b}} < -{{a}}$."
+				]
+			},
+			"hint": "Lequel est le plus à gauche sur la droite graduée ?"
+		},
+		{
+			"statement": "Pour comparer ${{x}}$ et ${{y}}$, que regardes-tu ?\n\n```choix\n- Leurs distances à zéro : la plus grande donne le plus petit nombre.\n- Leurs chiffres : celui qui a le plus grand chiffre est le plus grand.\n- Leur nombre de chiffres : le plus long est le plus grand.\n- Rien : on ne peut pas comparer deux nombres négatifs.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "6..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "x",
+					"expression": "eval:-(10*a+c)/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:-(100*a+10*d+5)/100;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres négatifs se comparent par leurs distances à zéro.",
+					"${{eval:-x;d}} > {{eval:-y;d}}$, donc ${{x}} < {{y}}$."
+				]
+			},
+			"hint": "Lequel est le plus à gauche sur la droite graduée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "distances à zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus grand chiffre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "distances à zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "7",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus grand chiffre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "7",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de chiffres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "7",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "7",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

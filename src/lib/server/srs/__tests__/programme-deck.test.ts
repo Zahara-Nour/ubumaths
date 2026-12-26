@@ -11,8 +11,9 @@
  *
  * Couverture :
  *   - ensureProgrammeDeck : lookup hit / création par le client SERVICE / retry 23505 / non-23505 / error
- *   - ensureProgrammeDeckCard : carte écrite par le client SERVICE (jamais celui
- *     de l'élève) / 23505 silent no-op / 0 ligne rendue = erreur / propagation
+ *   - ensureProgrammeDeckCard : carte posée par la fonction en base, appelée par
+ *     le client SERVICE (jamais celui de l'élève) / carte déjà là = rien / erreur
+ *     propagée / fonction muette = erreur
  *
  * Note : `isTemplateTaggedFamilyA` a été supprimé en 2026-06-10 (refactor
  * code-quality #2.3) — le tagging est désormais récupéré inline dans
@@ -24,26 +25,27 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Client service simulé :
-//   - `from('srs_cards').insert(...).select('id')` rend le prochain résultat de
-//     la file `results` ;
+//   - `rpc('srs_ensure_programme_card', …)` (pose de la carte) rend le prochain
+//     résultat de la file `results` (vrai = posée, faux = déjà là) ;
 //   - `from('srs_decks').insert(...).select('id').single()` (création du paquet
 //     Programme) rend le prochain résultat de la file `deckResults`.
 const service = vi.hoisted(() => {
 	const results: Array<{ data: unknown; error: unknown }> = [];
 	const deckResults: Array<{ data: unknown; error: unknown }> = [];
-	const select = vi.fn(async () => results.shift() ?? { data: [{ id: 'card-uuid' }], error: null });
-	const insert = vi.fn(() => ({ select }));
+	const rpc = vi.fn(async () => results.shift() ?? { data: true, error: null });
 	const deckSingle = vi.fn(async () => deckResults.shift() ?? { data: null, error: null });
 	const deckSelect = vi.fn(() => ({ single: deckSingle }));
 	const deckInsert = vi.fn(() => ({ select: deckSelect }));
-	const from = vi.fn((table: string) =>
-		table === 'srs_decks' ? { insert: deckInsert } : { insert }
-	);
-	return { results, deckResults, select, insert, deckInsert, from };
+	// Le client service n'écrit plus dans `srs_cards` par l'API : seul `srs_decks` est servi.
+	const from = vi.fn((table: string) => {
+		if (table !== 'srs_decks') throw new Error(`table inattendue : ${table}`);
+		return { insert: deckInsert };
+	});
+	return { results, deckResults, rpc, deckInsert, from };
 });
 
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
-	createServiceRoleClient: () => ({ from: service.from })
+	createServiceRoleClient: () => ({ from: service.from, rpc: service.rpc })
 }));
 
 import { ensureProgrammeDeck, ensureProgrammeDeckCard } from '../programme-deck';
@@ -207,7 +209,7 @@ describe('ensureProgrammeDeck', () => {
 // ensureProgrammeDeckCard
 // ============================================================================
 
-const CARTE = { deck_id: 'deck-uuid', card_type: 'template', template_id: 'template-uuid' };
+const CARTE = { p_deck_id: 'deck-uuid', p_template_id: 'template-uuid' };
 
 describe('ensureProgrammeDeckCard', () => {
 	beforeEach(() => {
@@ -219,15 +221,14 @@ describe('ensureProgrammeDeckCard', () => {
 		const { supabase, chain } = buildMockSupabase({
 			maybeSingleResults: [{ data: { id: 'deck-uuid' }, error: null }]
 		});
-		service.results.push({ data: [{ id: 'card-uuid' }], error: null });
+		service.results.push({ data: true, error: null });
 
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
 		).resolves.toBeUndefined();
 
-		expect(service.from).toHaveBeenCalledWith('srs_cards');
-		expect(service.insert).toHaveBeenCalledWith(CARTE);
-		expect(service.select).toHaveBeenCalledWith('id');
+		expect(service.rpc).toHaveBeenCalledTimes(1);
+		expect(service.rpc).toHaveBeenCalledWith('srs_ensure_programme_card', CARTE);
 		// Le client de l'élève ne touche jamais `srs_cards`
 		expect(supabase.from).not.toHaveBeenCalledWith('srs_cards');
 		expect(chain.insert).not.toHaveBeenCalled();
@@ -245,18 +246,18 @@ describe('ensureProgrammeDeckCard', () => {
 		expect(chain.eq).toHaveBeenCalledWith('is_auto_managed', true);
 	});
 
-	it('no-ops silently on 23505 (carte déjà présente)', async () => {
+	it('carte déjà présente (la fonction rend faux) : rien à faire, aucune erreur', async () => {
 		const { supabase } = buildMockSupabase({
 			maybeSingleResults: [{ data: { id: 'deck-uuid' }, error: null }]
 		});
-		service.results.push({ data: null, error: { code: '23505', message: 'unique_violation' } });
+		service.results.push({ data: false, error: null });
 
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
 		).resolves.toBeUndefined();
 	});
 
-	it('throws on non-23505 insert errors', async () => {
+	it('propage l’erreur de la fonction en base', async () => {
 		const { supabase } = buildMockSupabase({
 			maybeSingleResults: [{ data: { id: 'deck-uuid' }, error: null }]
 		});
@@ -267,15 +268,15 @@ describe('ensureProgrammeDeckCard', () => {
 		).rejects.toMatchObject({ code: '42501' });
 	});
 
-	it('échoue quand l’écriture rend zéro ligne sans erreur (refus silencieux)', async () => {
+	it('échoue quand la fonction ne rend ni vrai ni faux (écriture non prouvée)', async () => {
 		const { supabase } = buildMockSupabase({
 			maybeSingleResults: [{ data: { id: 'deck-uuid' }, error: null }]
 		});
-		service.results.push({ data: [], error: null });
+		service.results.push({ data: null, error: null });
 
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
-		).rejects.toThrow(/0 ligne/);
+		).rejects.toThrow(/rien rendu/);
 	});
 
 	it('propagates errors from ensureProgrammeDeck (deck lookup fails) sans rien écrire', async () => {
@@ -286,10 +287,10 @@ describe('ensureProgrammeDeckCard', () => {
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
 		).rejects.toMatchObject({ code: '08006' });
-		expect(service.insert).not.toHaveBeenCalled();
+		expect(service.rpc).not.toHaveBeenCalled();
 	});
 
-	it('chains ensureProgrammeDeck and INSERT (deck created → card added)', async () => {
+	it('enchaîne paquet puis carte (paquet créé → carte posée dedans)', async () => {
 		const { supabase, chain } = buildMockSupabase({
 			maybeSingleResults: [{ data: null, error: null }], // deck lookup miss
 			deckInsertResults: [{ data: { id: 'deck-fresh' }, error: null }] // deck created
@@ -304,7 +305,10 @@ describe('ensureProgrammeDeckCard', () => {
 			expect.objectContaining({ owner_id: 'student-uuid', is_auto_managed: true })
 		);
 		// … la carte par le client service, dans le paquet créé
-		expect(service.insert).toHaveBeenCalledWith({ ...CARTE, deck_id: 'deck-fresh' });
+		expect(service.rpc).toHaveBeenCalledWith('srs_ensure_programme_card', {
+			...CARTE,
+			p_deck_id: 'deck-fresh'
+		});
 	});
 });
 
@@ -318,7 +322,7 @@ describe('Regression : sequence of calls preserves idempotence', () => {
 		service.results.length = 0;
 	});
 
-	it('2 sequential ensureProgrammeDeckCard calls on same template → 2nd is a 23505 no-op', async () => {
+	it('2 sequential ensureProgrammeDeckCard calls on same template → le 2e ne pose rien, sans erreur', async () => {
 		const { supabase } = buildMockSupabase({
 			maybeSingleResults: [
 				{ data: null, error: null }, // 1er deck lookup miss
@@ -326,10 +330,7 @@ describe('Regression : sequence of calls preserves idempotence', () => {
 			],
 			deckInsertResults: [{ data: { id: 'deck-1' }, error: null }] // 1er deck créé
 		});
-		service.results.push(
-			{ data: [{ id: 'card-1' }], error: null },
-			{ data: null, error: { code: '23505', message: 'unique_violation' } }
-		);
+		service.results.push({ data: true, error: null }, { data: false, error: null });
 
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
@@ -337,6 +338,6 @@ describe('Regression : sequence of calls preserves idempotence', () => {
 		await expect(
 			ensureProgrammeDeckCard(supabase, 'student-uuid', 'template-uuid')
 		).resolves.toBeUndefined();
-		expect(service.insert).toHaveBeenCalledTimes(2);
+		expect(service.rpc).toHaveBeenCalledTimes(2);
 	});
 });

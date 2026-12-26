@@ -34,19 +34,17 @@ function resolvedColor(value: string): string {
 }
 
 describe('BlankInput — ambre', () => {
-	it('juste + non optimale : bordure ambre (token warning), data-state="unoptimal"', async () => {
+	it('juste + non optimale : bordure ambre (couleurs de la correction), data-state="unoptimal"', async () => {
 		const screen = await render(BlankInput, {
 			target: mainElement(),
 			props: { index: 0, value: '08', isCorrect: true, unoptimal: true, disabled: true }
 		});
 		const input = screen.container.querySelector('input')!;
 		expect(input.dataset.state).toBe('unoptimal');
-		expect(input.className).toContain('border-warning');
+		expect(input.className).toContain('border-answer-unoptimal');
+		// Mêmes couleurs qu'au verso (`--color-answer-*`, David 2026-12-15)
 		const border = getComputedStyle(input).borderTopColor;
-		// `border-warning/80` de Tailwind 4 : le token warning à 80 % (color-mix oklab)
-		expect(border).toBe(
-			resolvedColor('color-mix(in oklab, var(--color-warning) 80%, transparent)')
-		);
+		expect(border).toBe(resolvedColor('var(--color-answer-unoptimal)'));
 		expect(input.getAttribute('aria-invalid')).toBeNull();
 	});
 
@@ -57,8 +55,11 @@ describe('BlankInput — ambre', () => {
 		});
 		const okInput = ok.container.querySelector('input')!;
 		expect(okInput.dataset.state).toBe('correct');
-		expect(okInput.className).toContain('border-green-500/80');
-		expect(okInput.className).not.toContain('border-warning');
+		expect(okInput.className).toContain('border-answer-correct');
+		expect(getComputedStyle(okInput).borderTopColor).toBe(
+			resolvedColor('var(--color-answer-correct)')
+		);
+		expect(okInput.className).not.toContain('border-answer-unoptimal');
 
 		const ko = await render(BlankInput, {
 			target: mainElement(),
@@ -67,7 +68,10 @@ describe('BlankInput — ambre', () => {
 		const koInput = ko.container.querySelector('input')!;
 		// « non optimale » n'a de sens que sur une réponse juste
 		expect(koInput.dataset.state).toBe('incorrect');
-		expect(koInput.className).not.toContain('border-warning');
+		expect(koInput.className).not.toContain('border-answer-unoptimal');
+		expect(getComputedStyle(koInput).borderTopColor).toBe(
+			resolvedColor('var(--color-answer-incorrect)')
+		);
 	});
 });
 
@@ -94,7 +98,7 @@ describe('MathPrompt — ambre', () => {
 		expect(field.classList.contains('math-prompt-unoptimal')).toBe(true);
 		expect(field.dataset.unoptimalPrompts).toBe('0');
 		const correctColor = getComputedStyle(field).getPropertyValue('--correct-color').trim();
-		expect(resolvedColor(correctColor)).toBe(resolvedColor('var(--color-warning)'));
+		expect(resolvedColor(correctColor)).toBe(resolvedColor('var(--color-answer-unoptimal)'));
 	});
 
 	it('rétro-compatible : isCorrect seul, pas d’ambre', async () => {
@@ -166,5 +170,48 @@ describe('Revue PR #643 — l’état n’est pas porté par la seule couleur', 
 		const text = description(field);
 		expect(text).toContain('Case 1 : fausse');
 		expect(text).toContain('Case 2 : forme à améliorer');
+	});
+});
+
+// Recto de la carte : mêmes couleurs qu'au verso, réponse fausse jamais barrée (David, 2026-12-15)
+describe('MathPrompt — case fausse', () => {
+	it('rouge de la correction, sans le trait qui barre la réponse', async () => {
+		const screen = await render(MathPrompt, {
+			target: mainElement(),
+			props: {
+				expression: '3\\times4=\\placeholder[0]{13}',
+				syntax: 'latex',
+				inputs: [{ index: 0, value: '13', type: 'math', isCorrect: false }],
+				disabled: true
+			}
+		});
+		const field = screen.container.querySelector('math-field') as HTMLElement;
+		const incorrect = getComputedStyle(field).getPropertyValue('--incorrect-color').trim();
+		expect(resolvedColor(incorrect)).toBe(resolvedColor('var(--color-answer-incorrect)'));
+		await expect
+			.poll(() => field.shadowRoot?.querySelector('.ML__incorrectPromptBox'))
+			.not.toBeNull();
+		const lines = [...(field.shadowRoot?.querySelectorAll('.ML__prompt-atom line') ?? [])];
+		expect(lines.length).toBeGreaterThan(0);
+		for (const line of lines) expect(getComputedStyle(line).display).toBe('none');
+	});
+});
+
+// Case texte à la mesure de son mot, pas 20 caractères (David, 2026-12-15)
+describe('BlankInput — largeur', () => {
+	it('« isocèle » : la case suit le mot ; vide : quelques caractères', async () => {
+		const filled = await render(BlankInput, {
+			target: mainElement(),
+			props: { index: 0, value: 'isocèle', isCorrect: false, disabled: true }
+		});
+		const input = filled.container.querySelector('input')!;
+		expect(input.size).toBe(8);
+		const empty = await render(BlankInput, { target: mainElement(), props: { index: 1 } });
+		expect(empty.container.querySelector('input')!.size).toBe(4);
+		// Bien plus étroit qu'un champ texte par défaut (20 caractères)
+		const reference = mainElement().appendChild(document.createElement('input'));
+		expect(input.getBoundingClientRect().width).toBeLessThan(
+			reference.getBoundingClientRect().width * 0.7
+		);
 	});
 });

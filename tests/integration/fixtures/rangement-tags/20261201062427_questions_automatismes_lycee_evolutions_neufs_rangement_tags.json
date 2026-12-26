@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261201062427_questions_automatismes_lycee_evolutions_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8dbdf966-4bb8-4e7b-aac8-1333172cfb8f",
+			"title": "Reconnaître les calculs d'une évolution en pourcentage",
+			"fichier": "n1-ecritures-evolution-pourcentage.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-377"]
+		},
+		{
+			"id": "eb0a9cb2-9fef-4a82-b6bc-e46650710da9",
+			"title": "Reconnaître le calcul de deux évolutions successives",
+			"fichier": "n2-ecritures-deux-evolutions.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		},
+		{
+			"id": "2b2fe947-9b44-432e-bfcb-38868a9da9c6",
+			"title": "Deux évolutions : plus haut, égal ou plus bas ?",
+			"fichier": "n3-plus-haut-egal-ou-plus-bas.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "évolutions successives et réciproque",
+			"points": ["2-378"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

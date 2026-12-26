@@ -1,0 +1,183 @@
+{
+	"id": "62178135-7893-49e3-82e3-08eff3ca312a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Méthode : choisir entre division euclidienne et division décimale",
+	"description": "Choix : division décimale (partager des euros, un ruban) ou euclidienne (équipes complètes) (nombres tirés)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}$ amis se partagent ${{S}}~\\unit{€}$ en parts égales. Pour trouver la part de chacun, quelle division faut-il faire ?\n\n```choix\n- La division décimale de ${{S}}$ par ${{n}}$ : on continue après la virgule\n- La division euclidienne de ${{S}}$ par ${{n}}$ : on garde un reste\n```",
+			"variables": [
+				{
+					"name": "sn",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:sn==0|2|{{if:sn==1|4|5}}}}"
+				},
+				{
+					"name": "S",
+					"expression": "11..49"
+				}
+			],
+			"conditions": ["mod(S,n)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Des euros se partagent en centimes : on peut **continuer après la virgule**.",
+					"${{S}}\\div{{n}}=\\textcolor{{{color:primary.0}}}{{{eval:S/n;d}}}$ : chacun reçoit ${{eval:S/n;d}}~\\unit{€}$."
+				]
+			},
+			"hint": "Le reste a-t-il un sens dans cette situation, ou peut-on encore partager ce qui reste ?"
+		},
+		{
+			"statement": "${{S}}$ élèves forment des équipes de ${{n}}$. Pour savoir combien d'équipes complètes on obtient, quelle division faut-il faire ?\n\n```choix\n- La division euclidienne de ${{S}}$ par ${{n}}$ : on garde un reste\n- La division décimale de ${{S}}$ par ${{n}}$ : on continue après la virgule\n```",
+			"variables": [
+				{
+					"name": "sn",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:sn==0|2|{{if:sn==1|4|5}}}}"
+				},
+				{
+					"name": "S",
+					"expression": "11..49"
+				}
+			],
+			"conditions": ["mod(S,n)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne coupe pas un élève : on cherche un nombre entier d'équipes, et un **reste**.",
+					"${{S}}=({{n}}\\times\\textcolor{{{color:primary.0}}}{{{eval:floor(S/n)}}})+{{eval:mod(S,n)}}$ : ${{eval:floor(S/n)}}$ équipes complètes."
+				]
+			},
+			"hint": "Le reste a-t-il un sens dans cette situation, ou peut-on encore partager ce qui reste ?"
+		},
+		{
+			"statement": "On coupe un ruban de ${{S}}~\\unit{m}$ en ${{n}}$ morceaux de même longueur. Pour trouver la longueur d'un morceau, quelle division faut-il faire ?\n\n```choix\n- La division décimale de ${{S}}$ par ${{n}}$ : on continue après la virgule\n- La division euclidienne de ${{S}}$ par ${{n}}$ : on garde un reste\n```",
+			"variables": [
+				{
+					"name": "sn",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:sn==0|2|{{if:sn==1|4|5}}}}"
+				},
+				{
+					"name": "S",
+					"expression": "11..49"
+				}
+			],
+			"conditions": ["mod(S,n)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une longueur se partage en dixièmes, en centièmes de mètre : on **continue après la virgule**.",
+					"${{S}}\\div{{n}}=\\textcolor{{{color:primary.0}}}{{{eval:S/n;d}}}$ : chaque morceau mesure ${{eval:S/n;d}}~\\unit{m}$."
+				]
+			},
+			"hint": "Le reste a-t-il un sens dans cette situation, ou peut-on encore partager ce qui reste ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "décimale",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : euclidienne",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "euclidienne",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décimale",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "décimale",
+			"variationIndex": 2,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : euclidienne",
+			"variationIndex": 2,
+			"variables": {
+				"sn": "1",
+				"S": "26"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

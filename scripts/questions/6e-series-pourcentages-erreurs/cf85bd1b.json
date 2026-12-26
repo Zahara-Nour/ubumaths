@@ -1,0 +1,278 @@
+{
+	"id": "cf85bd1b-725b-4195-a65b-3c53d132a55d",
+	"title": "Calculer une fraction d'une quantité",
+	"description": "Deux tiers de 12 œufs, trois dixièmes de 500 g : fraction de numérateur au moins 2 d'une quantité ou d'une grandeur, résultat entier",
+	"grades": ["CM2"],
+	"level": 8,
+	"delay": 30,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off",
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+							"label": "Numérateur oublié"
+						},
+						{
+							"answer": "{{eval:n*m}}",
+							"message": "Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+							"label": "Dénominateur oublié"
+						},
+						{
+							"answer": "{{eval:n*k/m}}",
+							"message": "Tu as renversé la fraction : on divise par le dénominateur, puis on multiplie par le numérateur.",
+							"label": "Fraction renversée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule $\\frac{{{m}}}{{{k}}}$ de ${{n}}$ {{if:o==0|œufs|{{if:o==1|billes|{{if:o==2|élèves|{{if:o==3|images|timbres}}}}}}}}.\n\n$\\frac{{{m}}}{{{k}}}$ de ${{n}}$ {{if:o==0|œufs|{{if:o==1|billes|{{if:o==2|élèves|{{if:o==3|images|timbres}}}}}}}}, c'est $?$ {{if:o==0|œufs|{{if:o==1|billes|{{if:o==2|élèves|{{if:o==3|images|timbres}}}}}}}}.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..10"
+				},
+				{
+					"name": "m",
+					"expression": "2..{{eval:k-1}}"
+				},
+				{
+					"name": "p",
+					"expression": "2..10"
+				},
+				{
+					"name": "n",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "o",
+					"expression": "0..4"
+				}
+			],
+			"conditions": ["gcd(m,k)==1"],
+			"correction": {
+				"steps": [
+					"**Fraction d'une quantité.** $\\frac{1}{{{k}}}$ de ${{n}}$, c'est partager en ${{k}}$ parts égales : ${{n}} \\div {{k}} = {{p}}$.",
+					"$\\frac{{{m}}}{{{k}}}$, c'est ${{m}}$ parts : ${{m}} \\times {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:m*p}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*p}}"
+				}
+			],
+			"statement": "Calcule $\\frac{{{m}}}{{{k}}}$ de ${{n}}$ {{if:u==0|g|{{if:u==1|kg|{{if:u==2|L|{{if:u==3|m|€}}}}}}}}.\n\n$\\frac{{{m}}}{{{k}}}$ de ${{n}}$ {{if:u==0|g|{{if:u==1|kg|{{if:u==2|L|{{if:u==3|m|€}}}}}}}}, c'est $?$ {{if:u==0|g|{{if:u==1|kg|{{if:u==2|L|{{if:u==3|m|€}}}}}}}}.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|4|5|10"
+				},
+				{
+					"name": "m",
+					"expression": "2..{{eval:k-1}}"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|12|15|20|25|50|100"
+				},
+				{
+					"name": "n",
+					"expression": "eval:k*p"
+				},
+				{
+					"name": "u",
+					"expression": "0..4"
+				}
+			],
+			"conditions": ["gcd(m,k)==1"],
+			"correction": {
+				"steps": [
+					"**Fraction d'une quantité.** $\\frac{1}{{{k}}}$ de ${{n}}$, c'est partager en ${{k}}$ parts égales : ${{n}} \\div {{k}} = {{p}}$.",
+					"$\\frac{{{m}}}{{{k}}}$, c'est ${{m}}$ parts : ${{m}} \\times {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:m*p}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"description": "2/3 de 12 œufs : 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"description": "Erreur : 4 (une part seulement)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"description": "Erreur : 6 (12 ÷ 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"description": "Erreur : 24 (12 × 2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "10",
+				"m": "3",
+				"n": "500",
+				"p": "50",
+				"u": "0"
+			},
+			"description": "3/10 de 500 g : 150",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "10",
+				"m": "3",
+				"n": "500",
+				"p": "50",
+				"u": "0"
+			},
+			"description": "Erreur : 50 (une part seulement)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "5",
+				"m": "2",
+				"n": "60",
+				"p": "12",
+				"u": "1"
+			},
+			"description": "2/5 de 60 kg : 24",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "5",
+				"m": "2",
+				"n": "60",
+				"p": "12",
+				"u": "1"
+			},
+			"description": "Erreur : 30 (60 ÷ 2)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur sans diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as renversé la fraction : on divise par le dénominateur, puis on multiplie par le numérateur.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "2",
+				"n": "12",
+				"o": "0",
+				"p": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise par le dénominateur, puis on multiplie par le numérateur."
+			}
+		}
+	]
+}

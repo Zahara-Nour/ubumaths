@@ -1,0 +1,78 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "logarithmes": {
+      "id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+      "nom": "Logarithmes"
+    },
+    "algebre": {
+      "id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+      "nom": "propriétés algébriques"
+    },
+    "equations": {
+      "id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+      "nom": "équations et inéquations"
+    },
+    "derivee": {
+      "id": "2d14fb5c-ed63-4d93-a22b-b273e3cace24",
+      "nom": "dérivée"
+    },
+    "courbe": {
+      "id": "21d40810-8b89-48c9-bbe6-c2b376e1f90c",
+      "nom": "courbe"
+    },
+    "decimal": {
+      "id": "217d0af1-a4e1-4635-80da-c5c68c154aa0",
+      "nom": "logarithme décimal"
+    },
+    "croissances": {
+      "id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+      "nom": "croissances comparées"
+    },
+    "geometriques": {
+      "id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+      "nom": "terme général"
+    },
+    "extremums": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
+    },
+    "puissances10": {
+      "id": "ba16f838-55ac-4080-8a04-d851d9e92809",
+      "nom": "puissances de 10"
+    },
+    "loi": {
+      "id": "4e871e12-4abf-4dd3-bea7-933b1d08877b",
+      "nom": "loi d'une variable aléatoire"
+    },
+    "esperance": {
+      "id": "be72fee4-5d32-4494-b9b2-b63c3545e7f7",
+      "nom": "espérance"
+    },
+    "monotone": {
+      "id": "d86c81aa-42e8-40a7-9e89-1de80aff78a9",
+      "nom": "convergence monotone"
+    },
+    "comparaison": {
+      "id": "ba3205ae-97dc-4c6c-abef-189e283a124a",
+      "nom": "comparaison et encadrement"
+    },
+    "indeterminees": {
+      "id": "ec848949-90ea-4a2a-8ad5-bb84e70a67c3",
+      "nom": "formes indéterminées"
+    }
+  },
+  "notions": [
+    "logarithmes"
+  ],
+  "deja_en_base": [
+    {
+      "id": "a5c517f8-6586-4767-afb4-d59031b041cc",
+      "titre": "Approcher ln(2) par la méthode de Briggs"
+    }
+  ]
+}

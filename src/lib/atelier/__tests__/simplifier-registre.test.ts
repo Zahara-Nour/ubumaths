@@ -15,7 +15,7 @@ import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
 import { simplifySteps } from '../simplify-steps';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 const LINES: readonly string[] = [
 	// Le signe du produit tapé tel quel (input-detector-signe-produit)
@@ -162,7 +162,11 @@ const LINES: readonly string[] = [
 	'x*0/x',
 	'x/x*0',
 	'x^2/x*0',
-	'(x^2-1)/(x-1)*0'
+	'(x^2-1)/(x-1)*0',
+	// Des étapes là où le repli n'en avait pas (chantier fusion-moteurs)
+	'(2(n+1)+1)-(2n+1)',
+	'1/(n+1)-1/n',
+	'(x^2)^{1/2}'
 ];
 
 /** La réponse du registre, habillée comme l'Atelier l'affiche (unités, degrés). */
@@ -194,6 +198,18 @@ describe('.simplifier : la dernière étape est la réponse du registre', () => 
 
 	it('les lignes ont bien des étapes à comparer', () => {
 		expect(PAIRS.length).toBeGreaterThan(80);
+	});
+});
+
+describe('.simplifier : des étapes là où le repli n’en avait pas (fusion-moteurs)', () => {
+	it.each([
+		['(2(n+1)+1)-(2n+1)', '2'],
+		['1/(n+1)-1/n', '-\\dfrac{1}{n \\left( n + 1 \\right)}'],
+		['(x^2)^{1/2}', '\\left| x \\right|'],
+		['(arctan(x)-2)/(arctan(x)-2)', '1']
+	])('%s → %s, et l’Atelier a des étapes', (expression, latex) => {
+		expect(registreAnswer(expression)).toBe(latex);
+		expect(simplifySteps(expression)?.answer).toBe(latex);
 	});
 });
 

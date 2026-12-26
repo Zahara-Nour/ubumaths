@@ -1,0 +1,277 @@
+{
+	"id": "49df6491-f424-4560-8fba-a9c302449e3d",
+	"title": "Lire la pente d'une droite sur son équation",
+	"description": "Pente d'une droite donnée par y = p + mx, puis par ax + by + c = 0 (m = −a/b) (pièges : terme constant pris pour la pente, a/b sans le signe, b/a)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"message": "Tu as donné le nombre seul : la pente est le coefficient de $x$, même s'il est écrit en second.",
+							"label": "Nombre seul pris pour la pente"
+						},
+						{
+							"answer": "{{eval:-(m)}}",
+							"message": "Vérifie le signe : la pente est le coefficient de $x$, avec son signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:m*m-1!=0|{{eval:1/(m)}}|{{eval:-(m)}}}}",
+							"message": "Tu as pris l'inverse : la pente est le coefficient de $x$ lui-même.",
+							"label": "Inverse de la pente"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour équation $y={{p}}{{m;+}}x$.\n\nQuelle est la pente $m$ de la droite $d$ ?\n\n$m=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(m) != abs(p)"],
+			"correction": {
+				"steps": [
+					"L'équation réduite d'une droite s'écrit $y=mx+p$ : la pente est le **coefficient de $x$**, quelle que soit la place du terme.",
+					"$$y={{p}}{{m;+}}x={{m}}x{{p;+}}\\quad\\text{donc}\\quad m=\\textcolor{{{color:primary.0}}}{{{m}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-(a)/(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)/(b)}}",
+							"message": "Vérifie le signe : en isolant $y$, le terme en $x$ change de membre, donc de signe.",
+							"label": "Signe (a/b)"
+						},
+						{
+							"answer": "{{eval:-(b)/(a)}}",
+							"message": "Tu as inversé le quotient : c'est le coefficient de $y$ qui va au dénominateur.",
+							"label": "Quotient inversé (−b/a)"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as lu le coefficient de $x$ : la pente se lit sur l'équation réduite, une fois $y$ isolé dans un membre.",
+							"label": "Coefficient de x"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nQuelle est la pente $m$ de la droite $d$ ?\n\n$m=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["abs(a) != abs(b)"],
+			"correction": {
+				"steps": [
+					"On isole $y$ pour obtenir l'équation réduite :",
+					"$${{b}}y={{eval:-(a)}}x{{eval:-(c);+}}\\quad\\text{donc}\\quad y={{eval:-(a)/(b)}}x{{eval:-(c)/(b);+}}$$",
+					"La pente est le coefficient de $x$ : $m=-\\dfrac{a}{b}=\\textcolor{{{color:primary.0}}}{{{eval:-(a)/(b)}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"description": "y = 3 − 2x → −2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"description": "Erreur : terme constant (3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "-2",
+				"p": "3"
+			},
+			"description": "Erreur : signe (2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-6"
+			},
+			"description": "2x + 3y − 6 = 0 → −2/3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-6"
+			},
+			"description": "Erreur : a/b sans signe (2/3)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-6"
+			},
+			"description": "Erreur : −b/a (−3/2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-6"
+			},
+			"description": "Erreur : coefficient de x (2)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : p",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre seul : la pente est le coefficient de $x$, même s'il est écrit en second."
+			}
+		},
+		{
+			"description": "Erreur prévue : −m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la pente est le coefficient de $x$, avec son signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1/m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"p": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'inverse : la pente est le coefficient de $x$ lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : a/b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : en isolant $y$, le terme en $x$ change de membre, donc de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b/a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["-\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : c'est le coefficient de $y$ qui va au dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient de $x$ : la pente se lit sur l'équation réduite, une fois $y$ isolé dans un membre."
+			}
+		}
+	]
+}

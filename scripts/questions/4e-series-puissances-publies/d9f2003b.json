@@ -1,0 +1,258 @@
+{
+	"id": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+	"title": "Traduire un produit en puissance",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "a|b|c|x|y|2|3|4|5|6|7|8|9|10"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^2"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{2}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{2}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^3"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{3}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{3}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^4"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{4}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{4}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^5"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{5}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{5}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^6"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "a*a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{6}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{6}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^7"
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "a*a*a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{7}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{7}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6^{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^2 attendu",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6^{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^3 attendu",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6^{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^4 attendu",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6^{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^5 attendu",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6^{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^6 attendu",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["6^{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^7 attendu",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["c^4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "c|c"
+			},
+			"description": "lettre : c^4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "valeur calculée 36 : forme refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2^6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "confusion base/exposant 2^6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c\\times c^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"a": "c|c"
+			},
+			"description": "c×c^3 : pas une seule puissance",
+			"variationIndex": 2
+		}
+	]
+}

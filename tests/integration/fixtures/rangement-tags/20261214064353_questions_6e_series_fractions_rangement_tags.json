@@ -1,0 +1,187 @@
+{
+	"migration": "supabase/migrations/20261214064353_questions_6e_series_fractions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9df36637-66b9-4f63-a78e-eec652c95fa7",
+			"title": "Graduer un segment de longueur donnée",
+			"fichier": "A1-application-graduer-un-segment.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["6-129"]
+		},
+		{
+			"id": "87122074-bc9c-409b-9b91-427f51398f25",
+			"title": "Cours : la fraction, un quotient",
+			"fichier": "C1-cours-carte-fraction-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["6-126"]
+		},
+		{
+			"id": "6ee07e5a-3297-4d2f-9c85-90cfc252a666",
+			"title": "Cours : vrai ou faux sur la fraction quotient",
+			"fichier": "C2-cours-vrai-faux-fraction-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["6-126"]
+		},
+		{
+			"id": "d3df5612-ab64-4eb4-a375-a094b1a8a38f",
+			"title": "Cours : une fraction peut être entière, décimale ou non décimale",
+			"fichier": "C3-cours-carte-entier-decimal-non-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "forme décimale",
+			"points": ["6-130"]
+		},
+		{
+			"id": "965119df-2e7e-4ce2-9b3b-7a839f079990",
+			"title": "Cours : vrai ou faux sur les fractions décimales et non décimales",
+			"fichier": "C4-cours-vrai-faux-entier-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "forme décimale",
+			"points": ["6-130"]
+		},
+		{
+			"id": "44c2dfb2-c2e5-4abd-9231-b75edca32b42",
+			"title": "Cours : vrai ou faux sur les fractions et la demi-droite graduée",
+			"fichier": "C5-cours-vrai-faux-placer-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["6-128"]
+		},
+		{
+			"id": "e4a21734-dca1-463a-a68e-cb78358c5abb",
+			"title": "Cours : écrire des fractions égales",
+			"fichier": "C6-cours-carte-fractions-egales.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "égalité de fractions",
+			"points": ["6-132"]
+		},
+		{
+			"id": "7e9646e1-c86e-4d30-b63d-2e29f8ecc298",
+			"title": "Cours : vrai ou faux sur les fractions égales",
+			"fichier": "C7-cours-vrai-faux-fractions-egales.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "égalité de fractions",
+			"points": ["6-132"]
+		},
+		{
+			"id": "a913a8ff-1262-4206-957c-7c371451f86a",
+			"title": "Cours : comparer des fractions",
+			"fichier": "C8-cours-carte-comparer-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["6-133"]
+		},
+		{
+			"id": "ded942cf-b921-4418-88c5-7b1de2f4b570",
+			"title": "Cours : vrai ou faux sur la comparaison de fractions",
+			"fichier": "C9-cours-vrai-faux-comparer-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["6-133"]
+		},
+		{
+			"id": "d24b7118-024b-4c5b-a67f-86d08db3d97e",
+			"title": "Méthode : trouver la forme décimale d'une fraction",
+			"fichier": "M1-methode-forme-decimale-par-division.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["6-125"]
+		},
+		{
+			"id": "1863c349-7db0-4a59-8f9f-45503eab3f8c",
+			"title": "Méthode : trouver le facteur manquant d'un produit",
+			"fichier": "M2-methode-egalite-a-trou-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["6-127"]
+		},
+		{
+			"id": "48a4d101-a4ff-4e49-ab3d-bb1fd6b3c3e8",
+			"title": "Méthode : savoir si une fraction est un nombre décimal",
+			"fichier": "M3-methode-savoir-si-decimal.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "forme décimale",
+			"points": ["6-130"]
+		},
+		{
+			"id": "e5617537-c546-4554-aa43-e77197c4599c",
+			"title": "Méthode : les étapes pour arrondir une fraction au centième",
+			"fichier": "M4-methode-arrondir-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : numération",
+			"sousNotion": "arrondis et ordres de grandeur",
+			"points": ["6-112"]
+		},
+		{
+			"id": "3eaa1c4e-fa3f-4334-8c2f-722e4631b403",
+			"title": "Méthode : placer une fraction sur une demi-droite graduée",
+			"fichier": "M5-methode-placer-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "droite graduée",
+			"points": ["6-128"]
+		},
+		{
+			"id": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+			"title": "Méthode : compléter une égalité de fractions",
+			"fichier": "M6-methode-completer-egalite-fractions.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "égalité de fractions",
+			"points": ["6-132"]
+		},
+		{
+			"id": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+			"title": "Méthode : choisir comment comparer deux fractions",
+			"fichier": "M7-methode-comment-comparer.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["6-133"]
+		},
+		{
+			"id": "09af7f7b-be3a-4af8-b0ff-f3b08828cbf4",
+			"title": "Méthode : encadrer une fraction par deux entiers consécutifs",
+			"fichier": "M8-methode-encadrer-une-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["6-203"]
+		},
+		{
+			"id": "e4978a40-0616-4397-9da4-f9984eef23c4",
+			"title": "Méthode : ranger des fractions et des nombres mixtes",
+			"fichier": "M9-methode-ranger-nombres-mixtes.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "ordre",
+			"points": ["6-204"]
+		},
+		{
+			"id": "f9c15fcc-43be-4cf9-ac2e-478e0e24911c",
+			"title": "Problème : la part de chacun, sous forme d'une fraction",
+			"fichier": "P1-probleme-partage-fraction.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : sens et écritures",
+			"sousNotion": "définition",
+			"points": ["6-125"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

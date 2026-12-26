@@ -5,7 +5,7 @@
  * Migration `20261105194635_questions_2de_lot10_rangement_tags` : les 11 brouillons des lots 10 A
  * (ensembles) et 10 B (logique), créés le 2026-11-05 par scripts/create-questions.ts (sans nœud ni
  * tag), vont sur leur nœud et reçoivent leur point, un seul (ADR 0020) ; 2 anciens brouillons passent
- * de {2, 1_SPE} à {2} (décision L10-a). Journal docs/wip/questions-2de-progress.md § 82.
+ * de {2, 1_SPE} à {2} (décision L10-a). Journal docs/archive/wip/questions-2de-progress.md § 82.
  *
  * Les modèles n'existent qu'en production. Le test fabrique donc l'état de la prod — des copies
  * minimales portant les VRAIS identifiants, en seconde, sans nœud ni tag ; les anciens en

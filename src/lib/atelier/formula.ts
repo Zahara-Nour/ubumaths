@@ -17,7 +17,7 @@
  * @module atelier/formula
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { astOf, variablesOf } from './parse';
@@ -30,12 +30,16 @@ import {
 	readCellName
 } from './grid';
 import type { AtelierState } from './persistence';
-import { gridContext, termsOf, type GridContext } from './engine';
+import { calculationContextOf, gridContext, termsOf, type GridContext } from './engine';
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import { readNaturalQuantities } from './natural-quantities';
+import { NOT_REAL_MESSAGE, valueRefusalOf } from '#lib/mathAST/cli/core/value-refusal.ts';
 import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
 import { transformAST, visitAST } from '#lib/mathAST/visitor.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { tidyTerms } from './tidy-terms';
-import { decimalCommaLatex, decimalCommaText } from './decimal-comma';
+import { decimalCommaLatex, decimalCommaText } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { isUnit } from '#lib/mathAST/guards.ts';
 import { format as formatUnit } from '#lib/mathAST/units/index.ts';
@@ -265,8 +269,23 @@ const UNREADABLE = 'Je n’ai pas su lire cette formule.';
 
 /** Ce que devient une référence poussée hors de la grille par une recopie (phase 0 §5). */
 const OUTSIDE = '#HORS';
-const NOT_REAL = 'Le résultat n’est pas un nombre réel.';
+const NOT_REAL = NOT_REAL_MESSAGE;
 const INFINITE = 'Le résultat est infini.';
+const TOO_LARGE = 'Le résultat est trop grand pour être calculé.';
+
+/**
+ * Le registre que la grille interroge (PR C10c) : la porte de Calcul, sans le
+ * texte. Personne d'autre ne touche son état (mode exact, sans sac).
+ */
+const registry = new WebReplEngine();
+
+/**
+ * Le premier calcul du registre prépare ses commandes et ses lecteurs (plusieurs
+ * dizaines de ms) : il ne compte pas dans le budget d'une case, sinon la première
+ * formule de la session passait pour trop chère et ses dépendantes en `≈`
+ * (CI de C10c, `=f(A2)` → `≈ 6,75`).
+ */
+let registryWarm = false;
 
 // =============================================================================
 // Lecture
@@ -310,6 +329,16 @@ function readFormula(text: string, functionNames: readonly string[]): ReadFormul
 	if (readCache.size > 5000) readCache.clear();
 	readCache.set(key, read);
 	return read;
+}
+
+/**
+ * La formule tire-t-elle au hasard (ALEA, même emboîté) ? Lue comme la grille la
+ * calcule : « alea » écrit entre guillemets ne compte pas (L166).
+ */
+export function drawsAtRandom(text: string, functionNames: readonly string[]): boolean {
+	if (!isFormula(text)) return false;
+	const read = readFormula(text, functionNames);
+	return read.ok && read.random;
 }
 
 /**
@@ -777,16 +806,16 @@ function outsideGrid(address: string): string {
  */
 export function computeGrid(
 	texts: ReadonlyMap<string, string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	previous?: GridState
 ): GridState {
-	const objects = new Map(atelier.objects.map((o) => [o.name, objectMark(o)]));
+	const objects = new Map(memory.objects.map((o) => [o.name, objectMark(o)]));
 	const values = new Map<string, CellValue>();
 	const formulas = [...texts].filter(([, text]) => isFormula(text));
-	const seed = atelier.gridSeed;
+	const seed = memory.gridSeed;
 	if (formulas.length === 0) return { values, texts, objects, computed: 0, seed };
 
-	const functionNames = atelier.functionNames;
+	const functionNames = memory.functionNames;
 	const reads = new Map(
 		formulas.map(([address, text]) => [address, readFormula(text, functionNames)])
 	);
@@ -794,10 +823,10 @@ export function computeGrid(
 	// Les dépendances : cases citées, cases des plages, et la colonne d'une liste
 	// passée par son nom (`MOYENNE(L)`, Q-L4-3)
 	const deps = new Map(
-		[...reads].map(([address, read]) => [address, read.ok ? dependenciesOf(read, atelier) : []])
+		[...reads].map(([address, read]) => [address, read.ok ? dependenciesOf(read, memory) : []])
 	);
 	const { order, cycleNext } = orderOf(reads, deps);
-	const dirty = dirtyFormulas(reads, deps, texts, objects, atelier, previous);
+	const dirty = dirtyFormulas(reads, deps, texts, objects, memory, previous);
 	// « Relancer » (lot 5) : la graine a changé, les formules à hasard se recalculent
 	if (previous !== undefined && previous.seed !== seed) {
 		for (const [address, read] of reads) if (read.ok && read.random) dirty.add(address);
@@ -824,12 +853,12 @@ export function computeGrid(
 			values.set(address, kept);
 			continue;
 		}
-		context ??= gridContext(atelier);
+		context ??= gridContext(memory);
 		computed++;
 		values.set(
 			address,
 			safely(() =>
-				computeCell(address, reads.get(address)!, texts, values, approximate, atelier, context!)
+				computeCell(address, reads.get(address)!, texts, values, approximate, memory, context!)
 			)
 		);
 	}
@@ -849,11 +878,11 @@ function safely(compute: () => CellValue): CellValue {
 }
 
 /** Les cases dont dépend une formule lue, colonnes des listes nommées en argument comprises. */
-function dependenciesOf(read: ReadFormula & { ok: true }, atelier: Atelier): string[] {
+function dependenciesOf(read: ReadFormula & { ok: true }, memory: ObjectMemory): string[] {
 	if (read.lists.length === 0) return [...read.deps];
 	const all = new Set(read.deps);
 	for (const name of read.lists) {
-		const column = atelier.get(name)?.kind === 'list' ? atelier.columnOf(name) : undefined;
+		const column = memory.get(name)?.kind === 'list' ? memory.columnOf(name) : undefined;
 		if (column !== undefined) {
 			for (let row = 1; row <= GRID_ROWS; row++) all.add(cellName(column, row));
 		}
@@ -923,7 +952,7 @@ function dirtyFormulas(
 	deps: ReadonlyMap<string, readonly string[]>,
 	texts: ReadonlyMap<string, string>,
 	objects: ReadonlyMap<string, string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	previous: GridState | undefined
 ): Set<string> {
 	if (previous === undefined) return new Set(reads.keys());
@@ -935,7 +964,7 @@ function dirtyFormulas(
 	}
 	const queue = [...changedObjects];
 	while (queue.length > 0) {
-		for (const dependent of atelier.dependents(queue.pop()!)) {
+		for (const dependent of memory.dependents(queue.pop()!)) {
 			if (!changedObjects.has(dependent)) {
 				changedObjects.add(dependent);
 				queue.push(dependent);
@@ -965,6 +994,7 @@ function objectMark(o: AtelierObject): string {
 		o.status,
 		'interval' in o ? o.interval : null,
 		'inheritedInterval' in o ? o.inheritedInterval : null,
+		'parameterInterval' in o ? o.parameterInterval : null,
 		'reciprocalOn' in o ? o.reciprocalOn : null,
 		o.kind === 'sequence' ? [o.mode, o.firstIndex, o.firstTerm] : null
 	]);
@@ -995,7 +1025,7 @@ function computeCell(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: Set<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CellValue {
 	if (!read.ok) return { kind: 'error', label: 'erreur', message: read.message };
@@ -1029,7 +1059,7 @@ function computeCell(
 	// Les fonctions du tableur (lot 4), dans l'ordre de leurs marques `ψ_k`
 	const callNodes: MathNode[] = [];
 	for (const call of read.calls) {
-		const result = callValue(call, address, texts, values, approximate, atelier, context);
+		const result = callValue(call, address, texts, values, approximate, memory, context);
 		if (!result.ok) return result.value;
 		// Un mot rendu par SI : la case EST ce mot si la formule n'est que l'appel
 		if ('word' in result) {
@@ -1054,28 +1084,172 @@ function computeCell(
 		}
 	});
 
-	const unit = unitRefusal(read.names, atelier);
+	const unit = unitRefusal(read.names, memory);
 	if (unit !== null) return error(unit);
-	const called = callRefusal(withCells, atelier, context);
+	const called = callRefusal(withCells, memory, context);
 	if (called !== null) return error(called);
 
-	const terms = recurrentTerms(withCells, atelier);
-	if (terms.inexact) inexact = true;
-	const expanded = context.expand(terms.ast);
+	const expanded = context.expand(withCells);
 	if (!expanded.ok) return error(expanded.message);
 
-	const free = [...variablesOf(expanded.ast, atelier.functionNames)];
-	if (free.length > 0) return error(freeNameMessage(free[0], atelier));
+	const free = [...variablesOf(expanded.ast, memory.functionNames)];
+	if (free.length > 0) {
+		return error(typedUnitMessage(texts.get(address) ?? '') ?? freeNameMessage(free[0], memory));
+	}
 
+	const fromDivision = divided || ownDivision(read.ast, read.names.length > 0, context);
 	const started = performance.now();
-	const result = evaluate(expanded.ast, { mode: inexact ? 'decimal' : 'exact' });
-	if (performance.now() - started > EXACT_BUDGET_MS) approximate.add(address);
-	const cell = numberValue(
-		result,
-		inexact,
-		divided || ownDivision(read.ast, read.names.length > 0, context)
+	// PR C10c (Q-C10c-1 (a)) : une valeur exacte se demande au registre, qui la calcule
+	// comme la ligne tapée dans Calcul — termes de suite compris (exacts) ; une case
+	// déjà approchée (citée, ou trop chère) se calcule en décimal, ici
+	const answer = inexact
+		? null
+		: registry.calculateRead(withRanks(expanded.ast, memory), calculationContextOf(memory));
+	const cell =
+		answer === null || isKeptByGrid(answer)
+			? engineValue(expanded.ast, inexact, fromDivision, memory, read.ast)
+			: registryValue(answer, fromDivision);
+	if (registryWarm && performance.now() - started > EXACT_BUDGET_MS) approximate.add(address);
+	if (answer !== null) registryWarm = true;
+	return cell;
+}
+
+/**
+ * Le calcul que la grille garde (le moteur seul) : une case approchée, et ce que
+ * le registre rend sous une autre forme qu'un nombre — un angle (`=60°`, écrit en
+ * degrés).
+ */
+function engineValue(
+	ast: MathNode,
+	inexact: boolean,
+	divided: boolean,
+	memory: ObjectMemory,
+	typed: MathNode
+): CellValue {
+	const terms = recurrentTerms(ast, memory);
+	const approximated = inexact || terms.inexact;
+	const result = evaluate(terms.ast, { mode: approximated ? 'decimal' : 'exact' });
+	const cell = numberValue(result, approximated, divided);
+	return result.status === 'value' ? inDegrees(cell, result.node, typed) : cell;
+}
+
+/** La réponse du registre est-elle de celles que la grille calcule elle-même ? */
+function isKeptByGrid(answer: ReplExecutionResult): boolean {
+	if (!answer.success) return false;
+	return (
+		// Une écriture exacte trop longue (`=1000!`) garde la valeur approchée du
+		// registre : la grille ne refait pas le calcul exact (revue de C10c)
+		(answer.ast === undefined && answer.decimal === undefined) ||
+		(answer.ast !== undefined && findNodes(answer.ast, isUnit).length > 0)
 	);
-	return result.status === 'value' ? inDegrees(cell, result.node, read.ast) : cell;
+}
+
+/**
+ * La valeur de la case d'après la réponse du registre : son écriture exacte, sa
+ * valeur approchée écrite comme dans Calcul (`≈ 1,2677 × 10^30`, Q-C10c-4 (a)),
+ * ou son refus (V192, Q-C10c-2 (a)).
+ */
+function registryValue(answer: ReplExecutionResult, divided: boolean): CellValue {
+	if (!answer.success) return error(refusalOf(answer));
+	if (
+		answer.decimal !== undefined &&
+		(answer.ast === undefined || answer.exactTooLong !== undefined)
+	)
+		return approximateCell(answer.decimal, divided);
+	if (answer.ast === undefined) return error(refusalOf(answer));
+	const node = answer.ast;
+	const approx = evaluate(node, { mode: 'decimal' });
+	if (approx.status !== 'value' || typeof approx.value !== 'number') {
+		// Hors des flottants (`=-(π^5000)`, V227) : la valeur approchée du registre
+		if (answer.decimal !== undefined) return approximateCell(answer.decimal, divided);
+		return error(approx.status === 'unevaluable' ? reasonMessage(approx.reason) : NOT_REAL);
+	}
+	const value = approx.value;
+	if (Number.isNaN(value)) return error(NOT_REAL);
+	if (!Number.isFinite(value)) {
+		return answer.decimal === undefined
+			? error(INFINITE)
+			: approximateCell(answer.decimal, divided);
+	}
+	const exact = answer.approximateTerms !== true;
+	const written = shownValue(node, value, exact, divided);
+	return {
+		kind: 'number',
+		value,
+		node: exact ? node : decimalNode(value),
+		exact,
+		divided,
+		// Seule l'écriture approchée change (`≈ …`) : un décimal fini (`=1/1024` →
+		// `0,0009765625`) reste celui de la grille
+		...(!written.shown.startsWith('≈ ') || answer.decimal === undefined
+			? written
+			: {
+					shown: approximateText(answer.decimal, answer.decimalExact === true),
+					shownExact: false
+				}),
+		...latexOf(node, exact)
+	};
+}
+
+/**
+ * L'écriture décimale du registre (`1.2677 \times 10^{30}`, en LaTeX, au point)
+ * en texte de case : `≈ 1,2677 × 10^30` ; sans `≈` quand elle est juste.
+ */
+function approximateText(decimal: string, exact: boolean): string {
+	const text = decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, ' × 10^$1').replace(/[{}]/g, '');
+	return `${exact ? '' : '≈ '}${decimalCommaText(text)}`;
+}
+
+/**
+ * Une case dont seule la valeur approchée du registre est connue (`=1000!`,
+ * `=2^3000` : écriture exacte trop longue, ou au-delà des nombres de la grille),
+ * écrite comme dans Calcul (`≈ 4,0239 × 10^2567`, Q-C10c-4 (a)). Trop grande pour
+ * entrer dans un calcul de la grille, elle le dit avec sa valeur.
+ */
+function approximateCell(decimal: string, divided: boolean): CellValue {
+	const shown = approximateText(decimal, false);
+	const value = Number(decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, 'e$1'));
+	if (!Number.isFinite(value)) return error(`${TOO_LARGE.slice(0, -1)} par la grille (${shown}).`);
+	// Trop proche de zéro pour les flottants (`=π^(-5000)`) : jamais une case qui vaut 0
+	// (une formule qui la cite diviserait par zéro) — revue du lot `atelier-grille`
+	if (value === 0 && /[1-9]/.test(decimal)) {
+		return error(`Le résultat est trop proche de zéro pour être calculé par la grille (${shown}).`);
+	}
+	return {
+		kind: 'number',
+		value,
+		node: decimalNode(value),
+		exact: false,
+		divided,
+		shown,
+		shownExact: false,
+		latex: null,
+		exactLatex: null
+	};
+}
+
+/** La phrase d'un refus du registre, dite dans la case. */
+function refusalOf(answer: ReplExecutionResult): string {
+	const indeterminate = /Forme indéterminée : (\S+)/.exec(answer.output);
+	if (indeterminate !== null) return `Calcul impossible : forme ${indeterminate[1]}.`;
+	const said = answer.output.replace(/^Erreur de calcul : /, '');
+	// Une raison du moteur, en anglais (`factorial: result too large…`) : jamais telle
+	// quelle sous les yeux de l'élève (revue de C10c)
+	if (/^[a-z]\w*: /.test(said)) return /too large/i.test(said) ? TOO_LARGE : reasonMessage(said);
+	return /[.!?]$/.test(said) ? said : `${said}.`;
+}
+
+/**
+ * Une unité tapée dans une formule (`=5 km + 300 m`, V196) : une cellule calcule
+ * sans unités (Q-C10c-3 (a)) — sinon le « k » de km passait pour un nom inconnu.
+ */
+function typedUnitMessage(text: string): string | null {
+	// Une case citée devant l'unité (`=D1 km`) se lit comme un nombre
+	const typed = text.replace(/^\s*=/, '').replace(/\$?\b[A-Z]{1,2}\$?\d+\b/g, '1');
+	const unit = /\[([^\]]+)\]/.exec(readNaturalQuantities(typed, []).text);
+	return unit === null
+		? null
+		: `Une cellule calcule sans unités : écris le nombre seul, et l’unité (${unit[1]}) dans le titre de la colonne.`;
 }
 
 /**
@@ -1169,7 +1343,7 @@ function argumentValue(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CellValue {
 	if (arg.kind === 'text')
@@ -1181,7 +1355,7 @@ function argumentValue(
 		return value;
 	}
 	if (arg.kind !== 'expression') return error(UNREADABLE);
-	return computeCell(address, arg.read, texts, values, new Set(approximate), atelier, context);
+	return computeCell(address, arg.read, texts, values, new Set(approximate), memory, context);
 }
 
 /** Ce qu'on compare : un nombre ou un mot ; `null` pour une case vide ou une erreur. */
@@ -1202,7 +1376,7 @@ function conditionValue(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CallResult {
 	const [condition, yes, no] = call.args;
@@ -1216,7 +1390,7 @@ function conditionValue(
 	for (const one of conditions) {
 		const sides: Compared[] = [];
 		for (const side of [one.left, one.right]) {
-			const value = argumentValue(side, address, texts, values, approximate, atelier, context);
+			const value = argumentValue(side, address, texts, values, approximate, memory, context);
 			const compared = comparedOf(value);
 			if (compared === null) return { ok: false, value };
 			sides.push(compared);
@@ -1237,7 +1411,7 @@ function conditionValue(
 		texts,
 		values,
 		approximate,
-		atelier,
+		memory,
 		context
 	);
 	if (chosen.kind === 'word') return { ok: true, word: chosen.text };
@@ -1265,16 +1439,16 @@ function randomValue(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CallResult {
-	const draw = drawOf(atelier.gridSeed, address, call.occurrence);
+	const draw = drawOf(memory.gridSeed, address, call.occurrence);
 	if (call.name === 'ALEA') {
 		return { ok: true, node: decimalNode(draw), inexact: true, divided: false };
 	}
 	const bounds: number[] = [];
 	for (const arg of call.args) {
-		const value = argumentValue(arg, address, texts, values, approximate, atelier, context);
+		const value = argumentValue(arg, address, texts, values, approximate, memory, context);
 		if (value.kind !== 'number') return { ok: false, value };
 		bounds.push(value.value);
 	}
@@ -1319,7 +1493,7 @@ function countCells(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CallResult {
 	const valueAt = (cell: string) => values.get(cell) ?? plainValue(texts.get(cell) ?? '');
@@ -1332,8 +1506,8 @@ function countCells(
 	};
 	for (const arg of call.args) {
 		const column =
-			arg.kind === 'expression' && arg.name !== null && atelier.get(arg.name)?.kind === 'list'
-				? atelier.columnOf(arg.name)
+			arg.kind === 'expression' && arg.name !== null && memory.get(arg.name)?.kind === 'list'
+				? memory.columnOf(arg.name)
 				: undefined;
 		let cells: readonly string[] | null = arg.kind === 'range' ? arg.cells : null;
 		if (column !== undefined) {
@@ -1357,7 +1531,7 @@ function countCells(
 				texts,
 				values,
 				new Set(approximate),
-				atelier,
+				memory,
 				context
 			);
 			if (named.kind === 'error') return { ok: false, value: named };
@@ -1367,7 +1541,7 @@ function countCells(
 		}
 		// NBVAL(3), NBVAL(A1*2) : une valeur, qui compte si elle n'est pas vide
 		const refused = tally(
-			computeCell(address, arg.read, texts, values, new Set(approximate), atelier, context),
+			computeCell(address, arg.read, texts, values, new Set(approximate), memory, context),
 			null
 		);
 		if (refused !== null) return { ok: false, value: refused };
@@ -1387,7 +1561,7 @@ function countIf(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CallResult {
 	const [range, criterionArg] = call.args;
@@ -1395,22 +1569,14 @@ function countIf(
 	if (criterionArg.kind === 'text') {
 		criterion = criterionOf(criterionArg.text);
 	} else {
-		const value = argumentValue(
-			criterionArg,
-			address,
-			texts,
-			values,
-			approximate,
-			atelier,
-			context
-		);
+		const value = argumentValue(criterionArg, address, texts, values, approximate, memory, context);
 		const target = comparedOf(value);
 		if (target === null) return { ok: false, value };
 		criterion = { op: '=', target };
 	}
 	const column =
-		range.kind === 'expression' && range.name !== null && atelier.get(range.name)?.kind === 'list'
-			? atelier.columnOf(range.name)
+		range.kind === 'expression' && range.name !== null && memory.get(range.name)?.kind === 'list'
+			? memory.columnOf(range.name)
 			: undefined;
 	const cells =
 		range.kind === 'range'
@@ -1447,18 +1613,18 @@ function callValue(
 	texts: ReadonlyMap<string, string>,
 	values: ReadonlyMap<string, CellValue>,
 	approximate: ReadonlySet<string>,
-	atelier: Atelier,
+	memory: ObjectMemory,
 	context: GridContext
 ): CallResult {
 	if (isRandom(call.name)) {
-		return randomValue(call, address, texts, values, approximate, atelier, context);
+		return randomValue(call, address, texts, values, approximate, memory, context);
 	}
 	if (call.name === 'SI')
-		return conditionValue(call, address, texts, values, approximate, atelier, context);
+		return conditionValue(call, address, texts, values, approximate, memory, context);
 	if (call.name === 'NB.SI')
-		return countIf(call, address, texts, values, approximate, atelier, context);
+		return countIf(call, address, texts, values, approximate, memory, context);
 	if (isCount(call.name))
-		return countCells(call, address, texts, values, approximate, atelier, context);
+		return countCells(call, address, texts, values, approximate, memory, context);
 	const numbers: ArgumentValue[] = [];
 	let inexact = false;
 	const statistic = isStatistic(call.name);
@@ -1468,7 +1634,10 @@ function callValue(
 		if (value.kind === 'empty' && !statistic) return value;
 		if (value.kind === 'empty' || value.kind === 'word') return null;
 		if (value.kind === 'error') return cell === null ? value : error(`${cell} est en erreur.`);
-		const long = value.exact && toCustom(value.node).length > MAX_EXACT_CITED;
+		// La limite de longueur vise les cases CITÉES (MAX_EXACT_CITED) : un argument tapé
+		// dans la formule (`=ln(1+10^(-12))`) garde son écriture exacte, et la case passe
+		// par le registre (V226)
+		const long = cell !== null && value.exact && toCustom(value.node).length > MAX_EXACT_CITED;
 		const approached = !value.exact || long || (cell !== null && approximate.has(cell));
 		if (approached) inexact = true;
 		if (value.divided === true) argumentsDivided = true;
@@ -1486,8 +1655,8 @@ function callValue(
 			statistic &&
 			arg.kind === 'expression' &&
 			arg.name !== null &&
-			atelier.get(arg.name)?.kind === 'list'
-				? atelier.columnOf(arg.name)
+			memory.get(arg.name)?.kind === 'list'
+				? memory.columnOf(arg.name)
 				: undefined;
 		const cells =
 			arg.kind === 'range'
@@ -1504,7 +1673,7 @@ function callValue(
 		}
 		if (arg.kind !== 'expression') continue;
 		const refused = take(
-			computeCell(address, arg.read, texts, values, new Set(approximate), atelier, context),
+			computeCell(address, arg.read, texts, values, new Set(approximate), memory, context),
 			null
 		);
 		if (refused !== null) return { ok: false, value: refused };
@@ -1567,10 +1736,10 @@ function numberValue(
 
 /** La raison du moteur (en anglais), dite à l'élève. */
 function reasonMessage(reason: string): string {
+	// Les phrases du registre d'abord (V192) : la même que Calcul
+	const refusal = valueRefusalOf(reason);
+	if (refusal !== null) return refusal;
 	if (/zero|zéro/i.test(reason)) return 'Division par zéro.';
-	if (/^(ln|log)\b.*positive/i.test(reason)) {
-		return 'Le logarithme n’est défini que pour un nombre strictement positif.';
-	}
 	if (/complex|imaginar|non-negative|negative/i.test(reason)) return NOT_REAL;
 	if (/infin/i.test(reason)) return INFINITE;
 	return 'Je n’ai pas su calculer cette formule.';
@@ -1606,7 +1775,21 @@ function shownValue(
 			return { shown: written, shownExact: true };
 		}
 	}
-	return { shown: `≈ ${decimalCommaText(String(Number(value.toFixed(4))))}`, shownExact: false };
+	return { shown: `≈ ${approximateWriting(value)}`, shownExact: false };
+}
+
+/**
+ * Une valeur approchée de la grille, écrite : 4 décimales sans zéros inutiles ;
+ * sous 10⁻⁴, la règle de Calcul (`mathAST/cli/approximation.ts`) — 4 chiffres
+ * significatifs, puis la notation scientifique sous 10⁻⁶ — au lieu de « ≈ 0 »
+ * (V226, Q-AG-1 (a)).
+ */
+function approximateWriting(value: number): string {
+	const size = Math.abs(value);
+	if (size === 0 || size >= 1e-4) return decimalCommaText(String(Number(value.toFixed(4))));
+	if (size >= 1e-6) return decimalCommaText(value.toPrecision(4));
+	const [mantissa, exponent] = value.toExponential(4).split('e');
+	return `${decimalCommaText(mantissa)} × 10^${Number(exponent)}`;
 }
 
 /**
@@ -1658,16 +1841,16 @@ function latexOf(
 }
 
 /** Les suites récurrentes : leur terme `u(5)` se lit dans leurs termes calculés (décimaux). */
-function recurrentTerms(ast: MathNode, atelier: Atelier): { ast: MathNode; inexact: boolean } {
+function recurrentTerms(ast: MathNode, memory: ObjectMemory): { ast: MathNode; inexact: boolean } {
 	let inexact = false;
 	const replaced = transformAST(ast, {
 		enterFunction: (node) => {
-			const sequence = atelier.get(node.name);
+			const sequence = memory.get(node.name);
 			if (sequence?.kind !== 'sequence' || sequence.mode !== 'recurrence') return undefined;
 			if (node.args.length !== 1) return undefined;
 			const n = numberOf(node.args[0]);
 			if (n === null || !Number.isInteger(n)) return undefined;
-			const terms = termsOf(atelier, node.name, n);
+			const terms = termsOf(memory, node.name, n);
 			const term = terms.ok ? terms.terms.find((t) => t.n === n) : undefined;
 			if (term === undefined) return undefined;
 			inexact = true;
@@ -1675,6 +1858,25 @@ function recurrentTerms(ast: MathNode, atelier: Atelier): { ast: MathNode; inexa
 		}
 	});
 	return { ast: replaced, inexact };
+}
+
+/**
+ * Le rang d'une suite récurrente, calculé quand il vient d'une case (`=u(D1)`,
+ * `=u(D1+1)` : la case citée arrive entre parenthèses, `u((3))`) : le registre ne
+ * lit que le rang écrit en nombre (revue de C10c). Un rang qui n'est pas un entier
+ * positif reste tel quel, et le registre le refuse.
+ */
+function withRanks(ast: MathNode, memory: ObjectMemory): MathNode {
+	return transformAST(ast, {
+		enterFunction: (node) => {
+			const sequence = memory.get(node.name);
+			if (sequence?.kind !== 'sequence' || sequence.mode !== 'recurrence') return undefined;
+			if (node.args.length !== 1 || node.args[0].type === 'number') return undefined;
+			const n = numberOf(node.args[0]);
+			if (n === null || !Number.isSafeInteger(n) || n < 0) return undefined;
+			return { ...node, args: [mathNumber(String(n))] };
+		}
+	});
 }
 
 function numberOf(node: MathNode): number | null {
@@ -1689,12 +1891,12 @@ function numberOf(node: MathNode): number | null {
  * l'ensemble de f (les VALEURS de l'atelier remplacées d'abord : `b` = 10 ;
  * revue), `f′` nommée avec ses primes, et le rang d'une suite.
  */
-function callRefusal(ast: MathNode, atelier: Atelier, context: GridContext): string | null {
+function callRefusal(ast: MathNode, memory: ObjectMemory, context: GridContext): string | null {
 	let refusal: string | null = null;
 	transformAST(ast, {
 		enterFunction: (node) => {
 			if (refusal !== null || node.args.length !== 1) return undefined;
-			const object = atelier.get(node.name);
+			const object = memory.get(node.name);
 			if (object?.kind === 'sequence') {
 				const rank = numberOf(context.values(node.args[0]));
 				if (rank !== null && (!Number.isInteger(rank) || rank < 0)) {
@@ -1719,9 +1921,9 @@ function callRefusal(ast: MathNode, atelier: Atelier, context: GridContext): str
 }
 
 /** Une grandeur à unité citée : les cellules n'ont pas d'unités (règle technique du tableur). */
-function unitRefusal(names: readonly string[], atelier: Atelier): string | null {
+function unitRefusal(names: readonly string[], memory: ObjectMemory): string | null {
 	for (const name of names) {
-		const object = atelier.get(name);
+		const object = memory.get(name);
 		if (object?.kind === 'value' && object.unit !== undefined) {
 			const written = object.definition
 				.replace(/\[(.+?)\]/g, ' $1')
@@ -1730,7 +1932,7 @@ function unitRefusal(names: readonly string[], atelier: Atelier): string | null 
 			return `${name} est une grandeur (${written}) : une cellule calcule sans unités.`;
 		}
 		// Une mesure d'angle (géométrie, lot 2) : une grandeur, en ° ou en rad
-		if (object?.kind === 'value' && atelier.angleQuantities().has(name)) {
+		if (object?.kind === 'value' && memory.angleQuantities().has(name)) {
 			return `${name} est une grandeur (un angle) : une cellule calcule sans unités.`;
 		}
 	}
@@ -1738,8 +1940,8 @@ function unitRefusal(names: readonly string[], atelier: Atelier): string | null 
 }
 
 /** Un nom resté sans valeur après le remplacement des objets : la raison, en français. */
-function freeNameMessage(name: string, atelier: Atelier): string {
-	const object = atelier.get(name);
+function freeNameMessage(name: string, memory: ObjectMemory): string {
+	const object = memory.get(name);
 	if (object?.kind === 'list') return `${name} est une liste : cite une de ses cellules (A2).`;
 	if (object?.kind === 'function' || object?.kind === 'sequence') {
 		return `${name} est une ${object.kind === 'function' ? 'fonction' : 'suite'} : écris ${name}(A2).`;

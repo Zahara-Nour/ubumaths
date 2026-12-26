@@ -1,0 +1,116 @@
+{
+  "fiche": "Limites de fonctions · Grands classiques",
+  "fiche_en": "Limits of functions · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des limites en physique",
+      "position": 1,
+      "en": "Limits in physics"
+    },
+    {
+      "id": "S2",
+      "title": "Tout près de 0",
+      "position": 2,
+      "en": "Very close to 0"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "La vitesse de la lumière, une limite infranchissable",
+      "en_title": "The speed of light, a limit that cannot be reached",
+      "category": "application",
+      "noeuds": [
+        "asymptotes",
+        "point",
+        "operations",
+        "indeterminees"
+      ],
+      "themes": [
+        "Limites de fonctions"
+      ],
+      "points": [
+        "TSPE-573",
+        "TSPE-397",
+        "TSPE-398",
+        "TSPE-404",
+        "TSPE-574",
+        "TSPE-581"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La lentille convergente",
+      "en_title": "The converging lens",
+      "category": "application",
+      "noeuds": [
+        "asymptotes",
+        "point",
+        "operations"
+      ],
+      "themes": [
+        "Limites de fonctions"
+      ],
+      "points": [
+        "TSPE-573",
+        "TSPE-397",
+        "TSPE-398",
+        "TSPE-404",
+        "TSPE-401",
+        "TSPE-581"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "sin(1/x) n'a pas de limite en 0",
+      "en_title": "sin(1/x) has no limit at 0",
+      "category": "application",
+      "noeuds": [
+        "point",
+        "comparaison",
+        "derivabilite"
+      ],
+      "themes": [
+        "Limites de fonctions",
+        "Fonctions trigonométriques"
+      ],
+      "points": [
+        "TSPE-573",
+        "TSPE-397",
+        "TSPE-400",
+        "TSPE-582"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "exp(−1/x), plus plate en 0 que toutes les puissances",
+      "en_title": "exp(−1/x), flatter at 0 than every power",
+      "category": "application",
+      "noeuds": [
+        "croissances",
+        "point",
+        "asymptotes",
+        "operations",
+        "derivabilite"
+      ],
+      "themes": [
+        "Limites de fonctions",
+        "Exponentielle"
+      ],
+      "points": [
+        "TSPE-573",
+        "TSPE-397",
+        "TSPE-572",
+        "TSPE-398",
+        "TSPE-404",
+        "TSPE-575",
+        "TSPE-580"
+      ]
+    }
+  ]
+}

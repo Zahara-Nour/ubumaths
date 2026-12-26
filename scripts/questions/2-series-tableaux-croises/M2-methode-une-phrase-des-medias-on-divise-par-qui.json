@@ -1,0 +1,286 @@
+{
+	"id": "493cd55b-ab0b-4237-be6e-ac8aba6d0ce2",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-385"
+	},
+	"title": "Méthode : une phrase des médias, on divise par qui ?",
+	"description": "Choisir l'effectif par lequel on divise : conducteurs contrôlés, blessés graves, internes, tous les élèves, garçons (pièges : le groupe cité en second, la case, l'effectif total)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « $12\\,\\%$ des conducteurs contrôlés étaient alcoolisés », on divise par le nombre :\n\n```choix\n- de conducteurs contrôlés\n- de conducteurs alcoolisés\n- de conducteurs contrôlés et alcoolisés\n- de conducteurs du pays\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Des conducteurs contrôlés » : le pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{les contrôlés}}$. On divise le nombre d'alcoolisés par le nombre de contrôlés.",
+					"Les alcoolisés sont au numérateur ; les conducteurs du pays n'ont pas tous été contrôlés."
+				]
+			},
+			"hint": "Le groupe qui suit « des » ou « parmi les » est celui par lequel on divise."
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « parmi les blessés graves, $30\\,\\%$ n'avaient pas de ceinture », on divise par le nombre :\n\n```choix\n- de blessés graves\n- de conducteurs sans ceinture\n- de blessés graves sans ceinture\n- de conducteurs de l'étude\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Parmi les blessés graves » : on divise par le nombre de $\\textcolor{{{color:primary.0}}}{\\text{blessés graves}}$.",
+					"Diviser par le nombre de conducteurs sans ceinture donnerait la part des blessés graves parmi eux : une autre information."
+				]
+			},
+			"hint": "Le groupe qui suit « des » ou « parmi les » est celui par lequel on divise."
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « $45\\,\\%$ des internes sont des filles », on divise par le nombre :\n\n```choix\n- d'internes\n- de filles\n- d'élèves du lycée\n- de filles internes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Des internes » : le pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{les internes}}$. On divise le nombre de filles internes par le nombre d'internes.",
+					"Diviser par le nombre de filles donnerait la part des internes parmi les filles."
+				]
+			},
+			"hint": "Le groupe qui suit « des » ou « parmi les » est celui par lequel on divise."
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « $8\\,\\%$ des élèves sont des filles internes », on divise par le nombre :\n\n```choix\n- d'élèves du lycée\n- de filles\n- d'internes\n- de filles internes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Des élèves » : le pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{tous les élèves}}$. Les filles internes sont au numérateur.",
+					"« Filles internes » nomme la case qu'on compte, pas le groupe par lequel on divise."
+				]
+			},
+			"hint": "Le groupe qui suit « des » ou « parmi les » est celui par lequel on divise."
+		},
+		{
+			"statement": "Pour calculer le pourcentage de la phrase « la moitié des garçons sont externes », on divise par le nombre :\n\n```choix\n- de garçons\n- d'externes\n- d'élèves du lycée\n- de garçons externes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Des garçons » : la moitié porte sur $\\textcolor{{{color:primary.0}}}{\\text{les garçons}}$. On divise le nombre de garçons externes par le nombre de garçons.",
+					"Diviser par le nombre d'externes donnerait la part des garçons parmi les externes."
+				]
+			},
+			"hint": "Le groupe qui suit « des » ou « parmi les » est celui par lequel on divise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les contrôlés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les alcoolisés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la case",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout le pays",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les blessés graves",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans ceinture",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la case",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les internes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les filles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les élèves",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la case",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tous les élèves",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les filles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les internes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la case",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les garçons",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les externes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les élèves",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la case",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

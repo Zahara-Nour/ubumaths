@@ -1,0 +1,178 @@
+{
+	"migration": "supabase/migrations/20261213083806_questions_tspe_series_vecteurs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ed8e5c1f-179e-471d-83c6-da4d40796348",
+			"title": "Cours : vecteurs de l'espace, translations et combinaisons linéaires",
+			"fichier": "A1-cours-carte-vecteurs-de-l-espace.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-326"]
+		},
+		{
+			"id": "c5f2f4b4-1c5c-4e47-9099-395e92db251f",
+			"title": "Cours : parallélogramme, translations et combinaisons linéaires dans l'espace",
+			"fichier": "A2-cours-parallelogramme-translations-combinaisons.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-327"]
+		},
+		{
+			"id": "e931ae8f-e575-4dea-b036-beceef360ae6",
+			"title": "Cours : droites de l'espace et vecteurs colinéaires",
+			"fichier": "B1-cours-carte-droites-et-colinearite.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-329"]
+		},
+		{
+			"id": "bc0e677f-3ea7-4ee4-9514-b3a37ebdc175",
+			"title": "Cours : vrai ou faux sur les vecteurs directeurs et la colinéarité",
+			"fichier": "B2-cours-vrai-faux-vecteurs-directeurs.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-550"]
+		},
+		{
+			"id": "614d481b-fdf7-43e5-9bec-84aa18aaa493",
+			"title": "Espace : lire un vecteur directeur d'une droite sur un cube",
+			"fichier": "B3-espace-lire-un-vecteur-directeur.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-328"]
+		},
+		{
+			"id": "7463ee64-823b-4a1d-a678-f5d2528dd96f",
+			"title": "Cours : plans de l'espace et vecteurs coplanaires",
+			"fichier": "C1-cours-carte-plans-et-coplanarite.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-331"]
+		},
+		{
+			"id": "48ed0fea-7b64-46f1-b47f-ccc26158486a",
+			"title": "Cours : direction d'un plan et coplanarité",
+			"fichier": "C2-cours-direction-d-un-plan-et-coplanarite.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "bd038c3e-e76a-44bb-8152-439a82512fd1",
+			"title": "Espace : trois vecteurs du cube sont-ils coplanaires ?",
+			"fichier": "C3-espace-trois-vecteurs-du-cube-coplanaires.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "e3212625-405c-488e-9d6a-493e381e08e1",
+			"title": "Méthode : alignement, point d'un plan, parallélisme : quelle démarche",
+			"fichier": "D1-methode-alignement-coplanarite-quelle-demarche.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "2ef75a32-cda6-4083-b2f9-1179aa7bf561",
+			"title": "Méthode : les étapes d'une preuve de coplanarité par les coordonnées",
+			"fichier": "D2-methode-coplanarite-par-les-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "0678eb00-c693-411c-9c76-db75668b6763",
+			"title": "Cours : bases d'un plan et de l'espace, décomposition",
+			"fichier": "E1-cours-carte-bases-et-decomposition.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-333"]
+		},
+		{
+			"id": "47610c7f-560e-419d-a367-2814f776ec66",
+			"title": "Cours : vrai ou faux sur les bases de l'espace",
+			"fichier": "E2-cours-vrai-faux-bases-de-l-espace.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-553"]
+		},
+		{
+			"id": "f93ee7db-8680-4aea-bb8d-50c12b5d3868",
+			"title": "Cours : repère de l'espace et coordonnées",
+			"fichier": "F1-cours-carte-repere-et-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "63c1caf8-2f3d-447d-95a9-b04a307cb31f",
+			"title": "Cours : coordonnées d'un vecteur, d'un milieu, d'une image dans l'espace",
+			"fichier": "F2-cours-coordonnees-vecteur-milieu-image.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "177e8d74-d452-4f0b-850c-73d1d08b0ad2",
+			"title": "Cours : positions relatives de droites et de plans",
+			"fichier": "G1-cours-carte-positions-relatives.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-336"]
+		},
+		{
+			"id": "88d8eb70-3083-4010-bafc-e494a1cf5b9b",
+			"title": "Cours : vrai ou faux sur les positions relatives dans l'espace",
+			"fichier": "G2-cours-vrai-faux-positions-relatives.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-552"]
+		},
+		{
+			"id": "bca34573-e58d-4c99-bf77-6f2f3730a301",
+			"title": "Méthode : parallélisme et intersection dans l'espace : quelle démarche",
+			"fichier": "G3-methode-parallelisme-intersection-quelle-demarche.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-551"]
+		},
+		{
+			"id": "24341535-1e55-4e09-bd1c-0b1a320dc9f8",
+			"title": "Espace : droite parallèle à un plan dans un tétraèdre",
+			"fichier": "H1-espace-droite-parallele-a-un-plan-dans-un-tetraedre.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "97639918-b3d2-45e4-af69-a937fa8f63f4",
+			"title": "Espace : points alignés ou coplanaires dans un cube",
+			"fichier": "H2-espace-points-alignes-ou-coplanaires-dans-un-cube.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

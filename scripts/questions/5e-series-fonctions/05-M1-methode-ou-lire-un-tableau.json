@@ -1,0 +1,205 @@
+{
+	"id": "d23db0d3-2515-40ee-879d-ac9d85f4e9b4",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-094"
+	},
+	"title": "Méthode : où lire dans un tableau de valeurs ?",
+	"description": "Choisir sans lire où chercher dans un tableau de valeurs : la valeur qui correspond à k, la valeur de départ de k, et comment savoir si la grandeur augmente",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un tableau de valeurs, on cherche la valeur qui correspond à ${{k}}$. On…\n\n```choix\n- cherche ${{k}}$ sur la première ligne, puis on lit la valeur juste en dessous\n- cherche ${{k}}$ sur la seconde ligne, puis on lit la valeur juste au-dessus\n- lit la ${{k}}$e valeur de la seconde ligne, en comptant les colonnes\n- multiplie ${{k}}$ par la première valeur de la seconde ligne\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est une valeur de départ : on la cherche sur la première ligne, et la valeur qui lui correspond est dans la même colonne, en dessous.",
+					"Compter les colonnes ne marche que si la première ligne est $1$, $2$, $3$… ; multiplier ne marche que pour une proportionnalité."
+				]
+			},
+			"hint": "Sur quelle ligne sont les valeurs de départ ?"
+		},
+		{
+			"statement": "Dans un tableau de valeurs, on connaît la valeur obtenue, ${{k}}$, et on cherche la valeur de départ qui lui correspond. On…\n\n```choix\n- cherche ${{k}}$ sur la seconde ligne, puis on lit la valeur juste au-dessus\n- cherche ${{k}}$ sur la première ligne, puis on lit la valeur juste en dessous\n- lit la ${{k}}$e valeur de la première ligne, en comptant les colonnes\n- divise ${{k}}$ par la première valeur de la première ligne\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "12..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est une valeur obtenue : on la cherche sur la seconde ligne, et la valeur de départ est dans la même colonne, au-dessus."
+				]
+			},
+			"hint": "Sur quelle ligne sont les valeurs obtenues ?"
+		},
+		{
+			"statement": "Pour savoir, avec un tableau de valeurs, si une grandeur augmente quand la valeur de départ augmente, on…\n\n```choix\n- compare chaque valeur de la seconde ligne à la précédente, de gauche à droite\n- compare seulement la première et la dernière valeur de la seconde ligne\n- regarde si les valeurs de la première ligne augmentent\n- cherche la plus grande valeur de la seconde ligne\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La grandeur augmente si **chaque** valeur de la seconde ligne est plus grande que la précédente.",
+					"La première et la dernière valeur ne suffisent pas : la grandeur peut monter, puis redescendre entre les deux."
+				]
+			},
+			"hint": "Si la grandeur monte puis redescend, que voit-on sur la seconde ligne ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Première ligne, puis en dessous",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : seconde ligne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compter les colonnes",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Seconde ligne, puis au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : première ligne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compter les colonnes",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Chaque valeur à la précédente",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les deux bouts",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la première ligne",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le maximum",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

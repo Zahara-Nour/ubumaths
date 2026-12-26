@@ -1,0 +1,223 @@
+{
+	"migration": "supabase/migrations/20261221170102_questions_5_series_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4a53c856-ba33-4cce-bafd-16f1456385d0",
+			"title": "Carte : effectif et fréquence",
+			"fichier": "01-C1-carte-effectif-et-frequence.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["5-134"]
+		},
+		{
+			"id": "e837c613-6a74-4fe4-80c9-2e6800e3753b",
+			"title": "Cours : vrai ou faux sur les fréquences",
+			"fichier": "02-C2-vrai-faux-frequences.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["5-134"]
+		},
+		{
+			"id": "9a657d5d-6411-41ed-8920-badccce611e8",
+			"title": "Méthode : calculer une fréquence",
+			"fichier": "03-M1-methode-calculer-une-frequence.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["5-134"]
+		},
+		{
+			"id": "45eea655-ca17-414d-9bcb-f795ea055820",
+			"title": "Problème : comparer deux groupes avec les fréquences",
+			"fichier": "04-P1-probleme-comparer-deux-groupes.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["5-134"]
+		},
+		{
+			"id": "ba3b82f4-56ee-48dc-8e95-9f150d7e1859",
+			"title": "Problème : dépouiller une enquête",
+			"fichier": "05-P2-probleme-depouiller-une-enquete.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["5-075"]
+		},
+		{
+			"id": "2c4bb8ea-1af3-4155-b542-35dfa457614b",
+			"title": "Carte : la moyenne d'une série",
+			"fichier": "06-C3-carte-la-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["5-080"]
+		},
+		{
+			"id": "820ae201-3db9-4f07-82f3-5dede0a744f6",
+			"title": "Cours : vrai ou faux sur la moyenne",
+			"fichier": "07-C4-vrai-faux-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["5-139"]
+		},
+		{
+			"id": "7a7382cc-2a4b-4ca0-bc6a-454785fac79f",
+			"title": "Méthode : calculer une moyenne",
+			"fichier": "08-M2-methode-calculer-une-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["5-080"]
+		},
+		{
+			"id": "6f4881b0-67ae-4a2a-bd9c-5f1e1936198f",
+			"title": "Problème : raisonner avec une moyenne",
+			"fichier": "09-P3-probleme-raisonner-avec-une-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["5-080"]
+		},
+		{
+			"id": "8b93f131-7136-4881-9dc9-e043991c0010",
+			"title": "Carte : interpréter des données",
+			"fichier": "10-C5-carte-interpreter-des-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "diagrammes en barres",
+			"points": ["5-137"]
+		},
+		{
+			"id": "ec56497d-bc68-44ef-8348-33c1a4f33389",
+			"title": "Cours : vrai ou faux sur l’interprétation des données",
+			"fichier": "11-C6-vrai-faux-interpreter-des-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["5-136"]
+		},
+		{
+			"id": "d0a0b660-742b-47ac-b196-445a3aecd2be",
+			"title": "Méthode : interpréter un graphique ou un diagramme",
+			"fichier": "12-M3-methode-interpreter-un-graphique.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "courbes et repères",
+			"points": ["5-135"]
+		},
+		{
+			"id": "3f034bc8-80b0-4b76-b8a5-83f42aa5fba5",
+			"title": "Carte : représenter des données",
+			"fichier": "13-C7-carte-representer-des-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "diagrammes en barres",
+			"points": ["5-112"]
+		},
+		{
+			"id": "4b82d91a-7d73-4c97-b3be-44bd74cbfbad",
+			"title": "Cours : vrai ou faux sur les diagrammes",
+			"fichier": "14-C8-vrai-faux-diagrammes.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "diagrammes circulaires",
+			"points": ["5-113"]
+		},
+		{
+			"id": "4c062037-304e-4eba-8e7d-de804f0f3651",
+			"title": "Méthode : construire un diagramme",
+			"fichier": "15-M4-methode-construire-un-diagramme.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "diagrammes circulaires",
+			"points": ["5-113"]
+		},
+		{
+			"id": "4331c481-4e33-47a5-b6ea-303258db4362",
+			"title": "Calculer l’angle d’un secteur",
+			"fichier": "16-A1-calculer-l-angle-d-un-secteur.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "diagrammes circulaires",
+			"points": ["5-113"]
+		},
+		{
+			"id": "ed97cbac-a602-44e7-8bfe-391dd6eb8212",
+			"title": "Carte : choisir une représentation",
+			"fichier": "17-C9-carte-choisir-une-representation.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "choisir une représentation",
+			"points": ["5-079"]
+		},
+		{
+			"id": "c62697f1-d528-49ca-9f73-e2ed3e5c67da",
+			"title": "Carte : le vocabulaire du hasard",
+			"fichier": "18-C10-carte-vocabulaire-du-hasard.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["5-082"]
+		},
+		{
+			"id": "77991712-64b4-4238-a36b-e66c7c0a13f3",
+			"title": "Cours : vrai ou faux sur expérience, issue et évènement",
+			"fichier": "19-C11-vrai-faux-experience-issue-evenement.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["5-082"]
+		},
+		{
+			"id": "18f354de-ba1e-40c8-b859-e17bd915e060",
+			"title": "Carte : calculer une probabilité",
+			"fichier": "20-C12-carte-calculer-une-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["5-083"]
+		},
+		{
+			"id": "739dc56a-d7c3-456d-8727-4ba0d9ffa92e",
+			"title": "Cours : vrai ou faux sur les probabilités",
+			"fichier": "21-C13-vrai-faux-probabilites.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["5-083"]
+		},
+		{
+			"id": "d28bea74-3a4e-44f0-a0c9-836d224b5d97",
+			"title": "Problème : comparer deux probabilités",
+			"fichier": "22-P4-probleme-comparer-deux-probabilites.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["5-083"]
+		},
+		{
+			"id": "a3d686e2-28e5-4ae2-b7ea-551ca50e10fa",
+			"title": "Carte : répéter une expérience",
+			"fichier": "23-C14-carte-repeter-une-experience.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["5-084"]
+		},
+		{
+			"id": "573e296b-a1f1-46f9-ba73-6f2c63b212b7",
+			"title": "Remplir un tableau d’effectifs et de fréquences",
+			"fichier": "24-A2-tableau-effectifs-et-frequences.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["5-084"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

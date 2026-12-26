@@ -37,6 +37,7 @@ afterEach(() => {
 /** Rend dans un <main>, décor de l'application, et rend le conteneur. */
 async function rendre(props: {
 	content: string;
+	activityCallouts?: boolean;
 	links: { role: 'student' | 'public' | 'teacher'; shareToken?: string; classId?: string };
 }): Promise<HTMLElement> {
 	const target = document.body.appendChild(document.createElement('main'));
@@ -155,6 +156,48 @@ describe('JournalContent — markdown', () => {
 	it('vide : rien n’est rendu', async () => {
 		const container = await rendre({ content: '', links: { role: 'student' } });
 		expect(container.textContent?.trim()).toBe('');
+	});
+});
+
+describe('JournalContent — encadrés d’activité', () => {
+	it('élève : l’encadré porte son étiquette, pas le marqueur', async () => {
+		const c = await rendre({
+			content: '> [!exercices]\n> Manuel p. 112',
+			links: { role: 'student' },
+			activityCallouts: true
+		});
+		const encadre = c.querySelector('[data-activity="exercises"]');
+		expect(encadre).not.toBeNull();
+		expect(encadre?.textContent).toContain('Exercices');
+		expect(encadre?.textContent).toContain('Manuel p. 112');
+		expect(c.textContent).not.toContain('[!');
+	});
+
+	it('travail à faire (activityCallouts faux) : citation ordinaire, marqueur intact', async () => {
+		const target = document.body.appendChild(document.createElement('main'));
+		cibles.push(target);
+		const screen = await render(JournalContent, {
+			target,
+			props: { content: '> [!cours]\n> Lire', links: { role: 'student' }, activityCallouts: false }
+		});
+		const c = screen.container as HTMLElement;
+		expect(c.querySelector('[data-activity]')).toBeNull();
+		expect(c.textContent).toContain('[!cours]');
+	});
+
+	it('lien public : les cinq étiquettes', async () => {
+		const md = ['cours', 'exercices', 'évaluation', 'automatismes', 'correction']
+			.map((w) => `> [!${w}]\n> x`)
+			.join('\n\n');
+		const c = await rendre({
+			content: md,
+			links: { role: 'public', shareToken: JETON },
+			activityCallouts: true
+		});
+		const etiquettes = [...c.querySelectorAll('[data-activity] > p:first-child')].map((p) =>
+			p.textContent?.trim()
+		);
+		expect(etiquettes).toEqual(['Cours', 'Exercices', 'Évaluation', 'Automatismes', 'Correction']);
 	});
 });
 

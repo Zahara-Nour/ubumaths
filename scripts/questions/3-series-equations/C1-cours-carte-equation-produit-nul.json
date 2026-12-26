@@ -1,0 +1,34 @@
+{
+	"id": "54d3f47b-3599-42a8-a6c9-a19dc7d965a0",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "3-015"
+	},
+	"title": "Cours : l'équation produit nul",
+	"description": "Carte de cours : produit nul ⇔ un facteur nul, exemple (x − 2)(x + 5) = 0, S = {2 ; −5}, un membre doit être 0, factoriser d'abord (x² = 3x)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre une **équation produit nul**, comme $(x-2)(x+5)=0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Un produit est nul si et seulement si l'un au moins de ses facteurs est nul.**",
+					"$(x-2)(x+5)=0 \\iff x-2=0 \\text{ ou } x+5=0 \\iff x=2 \\text{ ou } x=-5$. L'ensemble des solutions est $S=\\{2\\,;\\,-5\\}$.",
+					"La règle ne vaut que si l'un des membres est $0$ : $(x-2)(x+5)=3$ ne se résout pas ainsi.",
+					"Sinon, on passe tout dans un membre et on **factorise** : $x^2=3x \\iff x^2-3x=0 \\iff x(x-3)=0 \\iff x=0 \\text{ ou } x=3$. Diviser par $x$ ferait perdre la solution $0$."
+				]
+			},
+			"hint": "Un produit vaut $0$ seulement si l'un des facteurs vaut $0$."
+		}
+	],
+	"testSpecs": []
+}

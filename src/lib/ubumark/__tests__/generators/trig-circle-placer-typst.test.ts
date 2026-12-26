@@ -1,5 +1,5 @@
 /**
- * Bloc ```trig à points à placer dans le PDF (chantier `docs/wip/cercle-trotteuse-progress.md`
+ * Bloc ```trig à points à placer dans le PDF (chantier `docs/archive/wip/cercle-trotteuse-progress.md`
  * § 4, point 7) : le cercle sans les points, avec ses 24 graduations sans
  * étiquette ; l'élève fait sa croix. Le nom et l'angle attendus ne sont jamais écrits.
  */

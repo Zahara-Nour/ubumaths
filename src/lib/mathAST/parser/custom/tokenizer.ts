@@ -83,6 +83,7 @@ export type CustomTokenType =
 	| 'NOT_EQUAL' // !=
 	| 'IFF' // <=>
 	| 'IMPLIES' // =>
+	| 'MOD' // `7 mod 3` : le mot mod entre deux termes, sans parenthèse (V193)
 	| 'COMMA' // , (arguments d'une fonction, éléments d'une matrice ; jamais décimale)
 	| 'SEMICOLON' // ; (refusé par les parseurs : SEMICOLON)
 	| 'EOF';
@@ -341,9 +342,19 @@ export const SHOWN_FUNCTIONS: readonly string[] = [
 	'sign'
 ];
 
-/** Le message d'un nom de fonction inconnu, en français. */
-export function unknownFunctionMessage(name: string): string {
-	return `Fonction inconnue : ${name}. Fonctions disponibles : ${SHOWN_FUNCTIONS.join(', ')}. Pour un produit, écris ${name.split('').join('*')}*(…).`;
+/**
+ * Les fonctions qu'un modèle de questions calcule en plus (`{{eval:…}}`), citées par
+ * son message seulement : ni dans le message d'un élève, ni dans la complétion de
+ * l'atelier (écart V272, décision de David du 2026-12-18).
+ */
+export const TEMPLATE_ONLY_FUNCTIONS: readonly string[] = ['factorial', 'binom', 'gcd', 'mod'];
+
+/** Le message d'un nom de fonction inconnu, en français ; `shown` : les fonctions citées. */
+export function unknownFunctionMessage(
+	name: string,
+	shown: readonly string[] = SHOWN_FUNCTIONS
+): string {
+	return `Fonction inconnue : ${name}. Fonctions disponibles : ${shown.join(', ')}. Pour un produit, écris ${name.split('').join('*')}*(…).`;
 }
 
 // =============================================================================
@@ -774,6 +785,13 @@ export class CustomTokenizer {
 			}
 		}
 
+		// `7 mod 3` (V193) : le mot `mod` seul, que ne suit pas `(`, est l'opérateur ;
+		// `mod(7 ; 3)` reste l'appel de fonction
+		if (identifier === 'mod' && this.input.slice(tempPos).trimStart()[0] !== '(') {
+			this.position = tempPos;
+			return { type: 'MOD', value: 'mod', position: startPos, length: 3 };
+		}
+
 		// Alias (`acos(` → arccos) ou nom inconnu (`racine(`) : un FUNC, que le
 		// parseur refuse s'il n'est pas connu — jamais une suite de lettres muette
 		const call = readFunctionCall(this.input, startPos);
@@ -1123,6 +1141,8 @@ export function isRightDelimiter(token: CustomToken): boolean {
  */
 export function tokenTypeToString(type: CustomTokenType): string {
 	switch (type) {
+		case 'MOD':
+			return 'mod';
 		case 'NUMBER':
 			return 'number';
 		case 'LETTER':

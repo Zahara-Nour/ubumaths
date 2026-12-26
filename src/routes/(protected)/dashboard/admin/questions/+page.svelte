@@ -31,7 +31,8 @@
 	 */
 
 	import type { PageData } from './$types';
-	import { getQuestionType, isCourseQuestion } from '#lib/questions/types.ts';
+	import { getQuestionType } from '#lib/questions/types.ts';
+	import { intentLabel, readIntent } from '#lib/questions/template-intent.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { browser } from '$app/env';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -654,14 +655,11 @@
 							<!-- Type filter -->
 							<div class="space-y-2">
 								<Label class="text-sm font-medium">Type de question</Label>
-								<select
+								<MySelect
+									items={questionTypes}
 									bind:value={selectedType}
-									class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-								>
-									{#each questionTypes as type (type.value)}
-										<option value={type.value}>{type.label}</option>
-									{/each}
-								</select>
+									triggerAriaLabel="Filtrer par type de question"
+								/>
 							</div>
 
 							<!-- Grade filter -->
@@ -747,14 +745,13 @@
 							<div class="space-y-2">
 								<Label class="text-sm font-medium">Trier par</Label>
 								<div class="flex gap-2">
-									<select
-										bind:value={sortField}
-										class="flex h-10 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
-									>
-										{#each sortFields as field (field.value)}
-											<option value={field.value}>{field.label}</option>
-										{/each}
-									</select>
+									<div class="flex-1">
+										<MySelect
+											items={sortFields}
+											bind:value={sortField}
+											triggerAriaLabel="Trier par"
+										/>
+									</div>
 									<Button
 										onclick={() => {
 											sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
@@ -910,8 +907,10 @@
 														<Badge class={getTypeBadgeClass(getQuestionType(template))}>
 															{getTypeLabel(getQuestionType(template))}
 														</Badge>
-														{#if isCourseQuestion(template)}
-															<Badge variant="outline" title="Question de cours">Cours</Badge>
+														{#if readIntent(template)}
+															<Badge variant="outline" title="Intention"
+																>{intentLabel(readIntent(template))}</Badge
+															>
 														{/if}
 														<Badge class="bg-warning/10 text-warning">Brouillon</Badge>
 														{#if pathOf(template)}
@@ -1119,8 +1118,10 @@
 														<Badge class={getTypeBadgeClass(getQuestionType(template))}>
 															{getTypeLabel(getQuestionType(template))}
 														</Badge>
-														{#if isCourseQuestion(template)}
-															<Badge variant="outline" title="Question de cours">Cours</Badge>
+														{#if readIntent(template)}
+															<Badge variant="outline" title="Intention"
+																>{intentLabel(readIntent(template))}</Badge
+															>
 														{/if}
 														{#if pathOf(template)}
 															<Badge variant="outline" class="text-xs">{pathOf(template)}</Badge>

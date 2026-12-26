@@ -4,7 +4,7 @@
  * 2026-10-14).
  *
  * PR 1 : la réponse. PR 2 : le « Comment ? » (section E de la phase 0) — les
- * étapes que rendait l'intention `developper` n'étaient pas montrables (produits
+ * étapes que rendait l'intention `expanded` n'étaient pas montrables (produits
  * collés « 2x1 », la même ligne jusqu'à 13 fois, distribution cachée) ; elles
  * sont rédigées par `pedagogical-simplify/expand-steps.ts`. Les tests lisent ce
  * que l'élève VOIT : le titre et l'image (la ligne « = … » sous le titre).
@@ -14,7 +14,8 @@ import { describe, it, expect } from 'vitest';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { commandCatalog } from '../commands';
 import { expandExpression } from '../expand';
 
@@ -638,9 +639,8 @@ describe('les refus, en français (D)', () => {
 		const result = run('.développer L', s);
 
 		expect(result.kind).toBe('refus');
-		expect(result.kind === 'refus' && result.message).toBe(
-			'« L » n’est pas une expression qu’on sait développer.'
-		);
+		// Le refus de toute commande de calcul (Q-C7-2, David, 2026-12-03)
+		expect(result.kind === 'refus' && result.message).toBe('L est une liste : utilise .stats L');
 	});
 
 	it('une saisie illisible', () => {

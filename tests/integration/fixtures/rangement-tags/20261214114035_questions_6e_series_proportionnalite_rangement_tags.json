@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261214114035_questions_6e_series_proportionnalite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e39bbc4f-e688-4c8a-a9b8-611df16966cd",
+			"title": "Cours : deux grandeurs proportionnelles",
+			"fichier": "C1-cours-carte-grandeurs-proportionnelles.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-189"]
+		},
+		{
+			"id": "6755bb84-6e38-4532-b7cf-212ad2d546de",
+			"title": "Vrai ou faux : les procédures de la proportionnalité",
+			"fichier": "C10-cours-vrai-faux-procedures.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-191"]
+		},
+		{
+			"id": "2a976308-5e11-4d85-9c27-93433fc64217",
+			"title": "Cours : l'échelle d'un plan ou d'une carte",
+			"fichier": "C11-cours-carte-echelle.json",
+			"branche": "Proportionnalité",
+			"notion": "Échelle d'une carte",
+			"sousNotion": null,
+			"points": ["6-193"]
+		},
+		{
+			"id": "7ca80535-4b54-42ca-a93a-303cbe8d9d72",
+			"title": "Vrai ou faux : l'échelle d'une carte",
+			"fichier": "C12-cours-vrai-faux-echelle.json",
+			"branche": "Proportionnalité",
+			"notion": "Échelle d'une carte",
+			"sousNotion": null,
+			"points": ["6-193"]
+		},
+		{
+			"id": "1843ccd9-0469-4e52-873a-da7cf5c0e52c",
+			"title": "Cours : « prix au kilo », « par minute », « par personne »",
+			"fichier": "C2-cours-carte-prix-au-kilo.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-189"]
+		},
+		{
+			"id": "223de1d8-014a-468c-84e5-9f88c303f094",
+			"title": "Vrai ou faux : la définition de la proportionnalité",
+			"fichier": "C3-cours-vrai-faux-proportionnalite.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-189"]
+		},
+		{
+			"id": "73f8782c-16ff-4252-9a31-fa1fe35a3f43",
+			"title": "Cours : reconnaître une situation de proportionnalité",
+			"fichier": "C4-cours-carte-reconnaitre.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-190"]
+		},
+		{
+			"id": "e289a547-cf8e-4c24-95d3-5fdef24c2dc2",
+			"title": "Vrai ou faux : reconnaître une situation de proportionnalité",
+			"fichier": "C5-cours-vrai-faux-reconnaitre.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-190"]
+		},
+		{
+			"id": "fdbadfda-16d4-41e9-8605-8651752ef58f",
+			"title": "Cours : double, triple, moitié, tiers, quart",
+			"fichier": "C6-cours-carte-double-tiers-quart.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : multiplication",
+			"sousNotion": "triple et tiers",
+			"points": ["6-211"]
+		},
+		{
+			"id": "5465dec6-d0a8-4b09-9a81-3d3ca3cd9905",
+			"title": "Cours : le tableau de proportionnalité",
+			"fichier": "C7-cours-carte-tableau.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-192"]
+		},
+		{
+			"id": "2a8958d3-b5d7-4909-9c9a-30c5f7661074",
+			"title": "Vrai ou faux : le tableau de proportionnalité",
+			"fichier": "C8-cours-vrai-faux-tableau.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-192"]
+		},
+		{
+			"id": "dabfc4a5-3ce0-4bba-b21d-00e84f130062",
+			"title": "Cours : trois procédures pour la proportionnalité",
+			"fichier": "C9-cours-carte-trois-procedures.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-191"]
+		},
+		{
+			"id": "c1ff646a-30be-49f4-9165-ed48a36f3995",
+			"title": "Méthode : savoir si un tableau est un tableau de proportionnalité",
+			"fichier": "M1-methode-tableau-proportionnel-ou-pas.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-190"]
+		},
+		{
+			"id": "521bb830-e068-4ec8-8116-54344551a8c5",
+			"title": "Méthode : montrer qu'une situation n'est pas de proportionnalité",
+			"fichier": "M2-methode-un-contre-exemple-suffit.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": "caractérisation",
+			"points": ["6-190"]
+		},
+		{
+			"id": "d1aac3e8-66aa-4f29-b366-15efebfd4688",
+			"title": "Méthode : choisir une procédure de proportionnalité d'après les nombres",
+			"fichier": "M3-methode-quelle-procedure.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-191"]
+		},
+		{
+			"id": "17eefe40-52ff-435d-8bae-c60cdf72d539",
+			"title": "Méthode : les étapes du retour à l'unité",
+			"fichier": "M4-methode-etapes-retour-unite.json",
+			"branche": "Proportionnalité",
+			"notion": "Situations de proportionnalité",
+			"sousNotion": null,
+			"points": ["6-191"]
+		},
+		{
+			"id": "0875dd5f-5b54-44ab-afc7-f29bfba7e6f0",
+			"title": "Méthode : multiplier ou diviser avec l'échelle d'une carte",
+			"fichier": "M5-methode-multiplier-ou-diviser.json",
+			"branche": "Proportionnalité",
+			"notion": "Échelle d'une carte",
+			"sousNotion": null,
+			"points": ["6-193"]
+		},
+		{
+			"id": "c4c39f2c-6d90-4764-bc72-cc5f5a5d730d",
+			"title": "Méthode : écrire les longueurs dans la même unité avec une échelle",
+			"fichier": "M6-methode-meme-unite.json",
+			"branche": "Proportionnalité",
+			"notion": "Échelle d'une carte",
+			"sousNotion": null,
+			"points": ["6-193"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

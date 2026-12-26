@@ -24,6 +24,11 @@
  * - Access via class membership or individual assignment
  */
 
+import {
+	fetchAssignmentsWithCorrections,
+	type ListedLine
+} from '#lib/server/worksheets/correction-visibility.ts';
+import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -65,7 +70,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				worksheet_id,
 				available_from,
 				closes_at,
+				status,
 				show_corrections,
+				correction_release_mode,
+				correction_release_at,
 				worksheets!inner (
 					id,
 					title,
@@ -154,40 +162,43 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			(assignments ?? []).map((a) => a.id)
 		);
 
-		// Get exercise counts for all worksheets in a separate query
-		const worksheetIds = [
-			...new Set(
-				(assignments ?? []).map((a) => {
-					const worksheet = getFirstOrSelf(
-						a.worksheets as unknown as { id: string; title: string; type: string }
-					);
-					return worksheet.id;
-				})
-			)
-		];
+		// Nombre d'exercices de la version que l'élève lit par chaque affectation (ADR 0050) : un
+		// ancien membre garde celle du jour de son départ (Q30)
+		const views = await fetchStudentAssignmentViews(
+			locals.supabase,
+			(assignments ?? []).map((a) => a.id)
+		);
+		const versionIds = [...new Set([...views.values()].map((v) => v.worksheet_version_id))];
 
-		const exerciseCountMap = new Map<string, number>();
+		const linesByVersion = new Map<string, ListedLine[]>();
 
-		if (worksheetIds.length > 0) {
-			const { data: exerciseCounts, error: exerciseCountsError } = await locals.supabase
+		if (versionIds.length > 0) {
+			const { data: versionLines, error: versionLinesError } = await locals.supabase
 				.from('worksheet_exercises')
-				.select('worksheet_id')
-				.in('worksheet_id', worksheetIds);
+				.select('id, worksheet_version_id, correction_visible')
+				.in('worksheet_version_id', versionIds);
 
 			// Enrichissement d'affichage : son absence ne ferme pas l'écran, mais elle
 			// laisse une trace.
-			if (exerciseCountsError) {
-				logger.error('Enrichissement illisible :', exerciseCountsError);
+			if (versionLinesError) {
+				logger.error('Enrichissement illisible :', versionLinesError);
 			}
 
-			if (exerciseCounts) {
-				// Count exercises per worksheet
-				for (const ec of exerciseCounts) {
-					const current = exerciseCountMap.get(ec.worksheet_id) ?? 0;
-					exerciseCountMap.set(ec.worksheet_id, current + 1);
-				}
+			for (const line of versionLines ?? []) {
+				const lines = linesByVersion.get(line.worksheet_version_id) ?? [];
+				lines.push(line);
+				linesByVersion.set(line.worksheet_version_id, lines);
 			}
 		}
+
+		const linesOf = (assignmentId: string): ListedLine[] =>
+			linesByVersion.get(views.get(assignmentId)?.worksheet_version_id ?? '') ?? [];
+
+		const withCorrections = await fetchAssignmentsWithCorrections(
+			locals.supabase,
+			assignments ?? [],
+			linesOf
+		);
 
 		// Transform to response format
 		const worksheets: StudentWorksheetListItem[] = (assignments ?? []).map((assignment) => {
@@ -205,8 +216,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				class_name: studentClass?.name || null,
 				available_from: assignment.available_from,
 				closes_at: assignment.closes_at,
-				show_corrections: assignment.show_corrections ?? false,
-				exercise_count: exerciseCountMap.get(worksheet.id) ?? 0
+				show_corrections: withCorrections.has(assignment.id),
+				exercise_count: linesOf(assignment.id).length
 			};
 		});
 

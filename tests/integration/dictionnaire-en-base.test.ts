@@ -8,8 +8,12 @@
  *
  * Accès tranché par David (2026-10-10) :
  *   - lecture par TOUS, visiteurs compris, des entrées non masquées ;
- *   - modification par l'admin seul, sans suppression ;
- *   - historique lisible par l'admin seul.
+ *   - modification par le prof seul, sans suppression ;
+ *   - historique lisible par le prof seul.
+ *
+ * Écart D43 (2026-12-05) : le dictionnaire passe de l'admin au prof
+ * (migration `…_dictionnaire_au_prof`) ; l'admin n'écrit plus et ne lit plus
+ * ni les entrées masquées ni l'historique.
  *
  * Chaque refus est mesuré par son CODE (42501, 23505, 23514) ou par la relecture
  * de la ligne (une écriture refusée par la RLS rend zéro ligne, sans erreur).
@@ -25,6 +29,7 @@ import { READING_WORDS_2026_10_11 } from '../fixtures/lexique/mots-lecture-2026-
 import { withConsigneVerbs } from '../fixtures/lexique/verbes-consigne-2026-11-16';
 import { withSeoExamples } from '../fixtures/lexique/exemples-seo-2026-11-21';
 import { withSeoExamplesLot2 } from '../fixtures/lexique/exemples-seo-2026-11-23';
+import { withReadableThemes } from '../fixtures/lexique/themes-lisibles-2026-12-19';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
@@ -79,7 +84,7 @@ let anon: SupabaseClient;
 let adminClient: SupabaseClient;
 let teacherClient: SupabaseClient;
 let studentClient: SupabaseClient;
-let adminId: string;
+let teacherId: string;
 
 // ============================================================================
 // FONCTIONS
@@ -135,9 +140,9 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		const admin = await TestData.profile().withRole('admin').create();
 		const teacher = await TestData.profile().withRole('teacher').create();
 		const student = await TestData.profile().withRole('student').create();
-		adminId = admin.id;
-		adminClient = await signedIn(admin.email);
+		teacherId = teacher.id;
 		teacherClient = await signedIn(teacher.email);
+		adminClient = await signedIn(admin.email);
 		studentClient = await signedIn(student.email);
 	});
 
@@ -155,9 +160,12 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 
 	// La reprise du fichier (20261012153000), puis les ajouts par migration (20261016090300),
 	// puis les verbes de consigne jamais soulignés (20261116205041),
-	// puis les 14 exemples du chantier seo (20261121221131), puis les 42 du lot 2 (20261123093203)
-	const EXPECTED = withSeoExamplesLot2(
-		withSeoExamples(withConsigneVerbs([...REFERENCE_DICTIONARY, ...READING_WORDS_2026_10_11]))
+	// puis les 14 exemples du chantier seo (20261121221131), puis les 42 du lot 2 (20261123093203),
+	// puis les thèmes lisibles (20261219202810)
+	const EXPECTED = withReadableThemes(
+		withSeoExamplesLot2(
+			withSeoExamples(withConsigneVerbs([...REFERENCE_DICTIONARY, ...READING_WORDS_2026_10_11]))
+		)
 	);
 
 	it('reprend les entrées du fichier puis les ajouts, une à une, dans le même ordre', async () => {
@@ -231,12 +239,12 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		expect((data ?? []).map((r) => r.id)).toEqual([visible.id]);
 	});
 
-	it('un élève ne voit pas les entrées masquées ; l’admin, si', async () => {
+	it('un élève ne voit pas les entrées masquées ; le prof, si', async () => {
 		const hidden = await seedEntry('masquée pour élève', true);
 		const eleve = await studentClient.from('dictionary_entries').select('id').eq('id', hidden.id);
 		expect(eleve.data ?? []).toEqual([]);
-		const admin = await adminClient.from('dictionary_entries').select('id').eq('id', hidden.id);
-		expect((admin.data ?? []).map((r) => r.id)).toEqual([hidden.id]);
+		const prof = await teacherClient.from('dictionary_entries').select('id').eq('id', hidden.id);
+		expect((prof.data ?? []).map((r) => r.id)).toEqual([hidden.id]);
 	});
 
 	// --------------------------------------------------------------------------
@@ -250,9 +258,9 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		expect(error?.code).toBe('42501');
 	});
 
-	it('un élève et le prof sans élévation ne modifient rien', async () => {
+	it('un élève et l’admin ne modifient rien', async () => {
 		const entry = await seedEntry('protégée');
-		for (const client of [studentClient, teacherClient]) {
+		for (const client of [studentClient, adminClient]) {
 			const { data } = await client
 				.from('dictionary_entries')
 				.update({ term: `${TAG} piratée` })
@@ -268,28 +276,28 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		expect(await readTerm(entry.id)).toBe(`${TAG} protégée`);
 	});
 
-	it('l’admin modifie une entrée, et la version précédente est gardée', async () => {
+	it('le prof modifie une entrée, et la version précédente est gardée', async () => {
 		const entry = await seedEntry('à corriger');
-		const { data, error } = await adminClient
+		const { data, error } = await teacherClient
 			.from('dictionary_entries')
 			.update({ term: `${TAG} corrigée` })
 			.eq('id', entry.id)
 			.select('id, updated_by');
 		expect(error).toBeNull();
-		expect(data).toEqual([{ id: entry.id, updated_by: adminId }]);
-		const versions = await adminClient
+		expect(data).toEqual([{ id: entry.id, updated_by: teacherId }]);
+		const versions = await teacherClient
 			.from('dictionary_entry_versions')
 			.select('entry, saved_by')
 			.eq('entry_id', entry.id);
 		expect(versions.data).toHaveLength(1);
 		expect(versions.data?.[0]).toMatchObject({
 			entry: { term: `${TAG} à corriger` },
-			saved_by: adminId
+			saved_by: teacherId
 		});
 	});
 
-	it('l’admin ajoute une entrée', async () => {
-		const { data, error } = await adminClient
+	it('le prof ajoute une entrée', async () => {
+		const { data, error } = await teacherClient
 			.from('dictionary_entries')
 			.insert({ position: 100001, term: `${TAG} nouvelle`, grade: '5', tags: ['transversal'] })
 			.select('term');
@@ -297,16 +305,16 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		expect(data).toEqual([{ term: `${TAG} nouvelle` }]);
 	});
 
-	it('personne ne supprime une entrée, pas même l’admin (42501)', async () => {
+	it('personne ne supprime une entrée, pas même le prof (42501)', async () => {
 		const entry = await seedEntry('indélébile');
-		const { error } = await adminClient.from('dictionary_entries').delete().eq('id', entry.id);
+		const { error } = await teacherClient.from('dictionary_entries').delete().eq('id', entry.id);
 		expect(error?.code).toBe('42501');
 		expect(await readTerm(entry.id)).toBe(`${TAG} indélébile`);
 	});
 
 	it('l’historique est fermé aux élèves', async () => {
 		const entry = await seedEntry('historique');
-		await adminClient.from('dictionary_entries').update({ history: 'note' }).eq('id', entry.id);
+		await teacherClient.from('dictionary_entries').update({ history: 'note' }).eq('id', entry.id);
 		const { data } = await studentClient
 			.from('dictionary_entry_versions')
 			.select('id')
@@ -318,12 +326,12 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 
 	// Revue sécurité du 2026-10-10
 
-	it('le prof sans élévation ne lit ni les entrées masquées ni l’historique', async () => {
-		const hidden = await seedEntry('masquée pour prof', true);
-		await adminClient.from('dictionary_entries').update({ history: 'trace' }).eq('id', hidden.id);
-		const entries = await teacherClient.from('dictionary_entries').select('id').eq('id', hidden.id);
+	it('l’admin ne lit ni les entrées masquées ni l’historique', async () => {
+		const hidden = await seedEntry('masquée pour admin', true);
+		await teacherClient.from('dictionary_entries').update({ history: 'trace' }).eq('id', hidden.id);
+		const entries = await adminClient.from('dictionary_entries').select('id').eq('id', hidden.id);
 		expect(entries.data ?? []).toEqual([]);
-		const versions = await teacherClient
+		const versions = await adminClient
 			.from('dictionary_entry_versions')
 			.select('id')
 			.eq('entry_id', hidden.id);
@@ -345,26 +353,26 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 		expect(versions ?? []).toEqual([]);
 	});
 
-	it('personne ne fabrique une version, pas même l’admin avec un autre auteur', async () => {
+	it('personne ne fabrique une version, pas même le prof avec un autre auteur', async () => {
 		const entry = await seedEntry('version forgée');
-		for (const client of [studentClient, teacherClient]) {
+		for (const client of [studentClient, adminClient]) {
 			const { error } = await client
 				.from('dictionary_entry_versions')
-				.insert({ entry_id: entry.id, entry: { term: 'faux' }, saved_by: adminId });
+				.insert({ entry_id: entry.id, entry: { term: 'faux' }, saved_by: teacherId });
 			expect(error).not.toBeNull();
 		}
-		const forged = await adminClient
+		const forged = await teacherClient
 			.from('dictionary_entry_versions')
 			.insert({ entry_id: entry.id, entry: { term: 'faux' }, saved_by: entry.id });
 		expect(forged.error?.code).toBe('42501');
 	});
 
-	// Audit du 2026-10-10 (PR #1036) : seul le trigger écrit l'historique, même pour l'admin
-	it('l’admin ne fabrique pas de version à son nom ; le trigger, si', async () => {
+	// Audit du 2026-10-10 (PR #1036) : seul le trigger écrit l'historique, même pour le prof
+	it('le prof ne fabrique pas de version à son nom ; le trigger, si', async () => {
 		const entry = await seedEntry('version à son nom');
-		const forged = await adminClient
+		const forged = await teacherClient
 			.from('dictionary_entry_versions')
-			.insert({ entry_id: entry.id, entry: { term: 'faux' }, saved_by: adminId });
+			.insert({ entry_id: entry.id, entry: { term: 'faux' }, saved_by: teacherId });
 		expect(forged.error?.code).toBe('42501');
 		const { data: none } = await service
 			.from('dictionary_entry_versions')
@@ -372,24 +380,24 @@ describe('Dictionnaire en base (dictionary_entries, dictionary_entry_versions)',
 			.eq('entry_id', entry.id);
 		expect(none ?? []).toEqual([]);
 
-		await adminClient.from('dictionary_entries').update({ history: 'vraie' }).eq('id', entry.id);
+		await teacherClient.from('dictionary_entries').update({ history: 'vraie' }).eq('id', entry.id);
 		const { data } = await service
 			.from('dictionary_entry_versions')
 			.select('saved_by, entry')
 			.eq('entry_id', entry.id);
 		expect(data).toHaveLength(1);
-		expect(data?.[0].saved_by).toBe(adminId);
+		expect(data?.[0].saved_by).toBe(teacherId);
 		expect((data?.[0].entry as { term: string }).term).toBe(`${TAG} version à son nom`);
 	});
 
-	it('l’auteur d’une modification est toujours l’admin réel', async () => {
+	it('l’auteur d’une modification est toujours le prof réel', async () => {
 		const entry = await seedEntry('auteur');
-		const { data } = await adminClient
+		const { data } = await teacherClient
 			.from('dictionary_entries')
 			.update({ history: 'note', updated_by: entry.id })
 			.eq('id', entry.id)
 			.select('updated_by');
-		expect(data).toEqual([{ updated_by: adminId }]);
+		expect(data).toEqual([{ updated_by: teacherId }]);
 	});
 
 	it('un lien « Voir aussi » hors du Cabinet Noir ou une image externe : refusés (23514)', async () => {

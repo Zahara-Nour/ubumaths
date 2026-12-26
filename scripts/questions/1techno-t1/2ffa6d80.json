@@ -174,5 +174,8 @@
 			"description": "Erreur : un tour de moins",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

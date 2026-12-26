@@ -1,0 +1,218 @@
+{
+	"id": "705ac6e1-a617-40c0-ab4b-f2bb59c32c66",
+	"title": "Hauteur d’un triangle au compas, avec le moins de traits possible",
+	"description": "Épure : construire une hauteur d’un triangle (angles aigus, côté oblique, angle obtus) à la règle et au compas, sans équerre ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["5"],
+	"level": 8,
+	"delay": 240,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1.5, 4, etiquette=\"bas-gauche\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "l",
+					"expression": "7..8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+					"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+		},
+		{
+			"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1, {{eval:4-h/2;d}}, etiquette=\"bas\")\nC = point(8, {{eval:4+h/2;d}}, etiquette=\"droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "h",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+					"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+		},
+		{
+			"statement": "Le triangle $ABC$ a un angle obtus en $B$. À la règle et au compas, construis la hauteur issue de $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 6.5)\nB = point(4, 4, etiquette=\"bas\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "l",
+					"expression": "8..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+					"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Ici, elle coupe le côté $[BC]$ prolongé, en dehors du triangle."
+				]
+			},
+			"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Triangle, trois angles aigus : deux cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)"]
+		},
+		{
+			"description": "Triangle, trois angles aigus : hauteur bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(4;7;4;4)"]
+		},
+		{
+			"description": "Triangle, trois angles aigus : médiane à la place",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(1.5;4;8;4)|cercle(8;4;1.5;4)|droite(4.75;9.62916512459885;4.75;-1.62916512459885)|droite(4;7;4.75;4)"
+			]
+		},
+		{
+			"description": "Un trait de trop : juste quand même",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)|droite(1.5;4;8;4)"]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"l": "8"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Triangle, [BC] oblique : deux cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"h": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(1;3;4;7)|cercle(8;5;4;7)|droite(4;7;5.66037735849057;1.18867924528302)"]
+		},
+		{
+			"description": "Triangle, [BC] oblique : hauteur bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(4;7;4.83018867924528;4.09433962264151)"]
+		},
+		{
+			"description": "Triangle, [BC] oblique : médiane à la place",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"h": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(1;3;8;5)|cercle(8;5;1;3)|droite(2.76794919243112;10.06217782649107;6.23205080756888;-2.06217782649107)|droite(4;7;4.5;4)"
+			]
+		},
+		{
+			"description": "Triangle, angle obtus en B : deux cercles et la droite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"l": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["cercle(4;4;1;6.5)|cercle(8;4;1;6.5)|droite(1;6.5;1;1.5)"]
+		},
+		{
+			"description": "Triangle, angle obtus en B : hauteur bien placée, mais à l’œil",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"l": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(1;6.5;1;4)"]
+		},
+		{
+			"description": "Triangle, angle obtus en B : médiane à la place",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"l": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4;4;8;4)|cercle(8;4;4;4)|droite(6;7.46410161513775;6;0.53589838486225)|droite(1;6.5;6;4)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "5-131"
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"id": "c0474592-e450-4cb9-8acd-536c271e96b7",
+	"title": "Relecture — automatismes, probabilités (2de), 7 modèles publiés complétés",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 2de auxquels le chantier automatismes-lycee-probabilites a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Loi d'un dé truqué",
+			"templateId": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+			"quantity": 1,
+			"delay": 180
+		},
+		{
+			"modele": "Méthode : un pourcentage, quelle probabilité ?",
+			"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+			"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Probabilité conditionnelle sur un arbre",
+			"templateId": "d7507e78-4041-441a-82fc-40de926f92cc",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Probabilité d'un chemin dans un arbre pondéré",
+			"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Tableau croisé : probabilités conditionnelles sachant A",
+			"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Urne numérotée : dénombrer, retrouver un effectif",
+			"templateId": "52796a6c-7be5-49f7-a01b-489c646db95e",
+			"quantity": 1,
+			"delay": 180
+		}
+	]
+}

@@ -1,0 +1,72 @@
+{
+	"id": "b409c04c-81ff-477e-a7fd-f1dc1548e39b",
+	"title": "Convertir des durées",
+	"description": "HMS en minutes (2)",
+	"grades": ["6"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60+b}}"
+				}
+			],
+			"statement": "Convertis.\n\n${{a}}~\\unit{h}\\,{{b}}~\\unit{min} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..59"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{h}\\,{{b}}~\\unit{min} = {{a}} \\times 60~\\unit{min} + {{b}}~\\unit{min} = {{eval:a*60+b}}~\\unit{min}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["176"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "heure comptée pour 100 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["119"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "59"
+			},
+			"description": "borne 1 h 59",
+			"variationIndex": 0
+		}
+	]
+}

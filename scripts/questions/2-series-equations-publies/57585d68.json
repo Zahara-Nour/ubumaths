@@ -1,0 +1,370 @@
+{
+	"id": "57585d68-65d1-42ce-b146-99b924b517b3",
+	"title": "Ajouter des inégalités",
+	"description": "Encadrer a + b, puis a − b = a + (−b), à partir de deux encadrements",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)+(r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)+(s)}}",
+							"message": "Pour une somme, on ajoute les petits côtés ensemble et les grands côtés ensemble.",
+							"label": "Bornes croisées"
+						},
+						{
+							"answer": "{{eval:(q)+(s)}}",
+							"message": "Tu as échangé les bornes : celle de gauche est la plus petite.",
+							"label": "Bornes échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(q)+(s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q)+(r)}}",
+							"message": "Pour une somme, on ajoute les petits côtés ensemble et les grands côtés ensemble.",
+							"label": "Bornes croisées"
+						},
+						{
+							"answer": "{{eval:(p)+(r)}}",
+							"message": "Tu as échangé les bornes : celle de gauche est la plus petite.",
+							"label": "Bornes échangées"
+						}
+					]
+				}
+			],
+			"statement": "On sait que ${{p}}\\leqslant a\\leqslant {{q}}$ et ${{r}}\\leqslant b\\leqslant {{s}}$.\n\nEncadre $a+b$.\n\n$$?\\leqslant a+b\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-3..6"
+				},
+				{
+					"name": "dq",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(dq)"
+				},
+				{
+					"name": "r",
+					"expression": "-6..3"
+				},
+				{
+					"name": "ds",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(r)+(ds)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**On peut ajouter membre à membre deux inégalités de même sens.**",
+					"$$\\begin{aligned}{{p}}&\\leqslant a\\leqslant {{q}}\\\\{{r}}&\\leqslant b\\leqslant {{s}}\\end{aligned}$$",
+					"$${{p}}+({{r}})\\leqslant a+b\\leqslant {{q}}+({{s}})$$",
+					"$$\\textcolor{{{color:primary.0}}}{{{eval:(p)+(r)}}}\\leqslant a+b\\leqslant \\textcolor{{{color:primary.1}}}{{{eval:(q)+(s)}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p)-(s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)-(r)}}",
+							"message": "Pour $a-b$, encadre d'abord $-b$ : multiplier par $-1$ change le sens, donc les bornes de $b$ s'échangent.",
+							"label": "Bornes non croisées"
+						},
+						{
+							"answer": "{{eval:(q)-(r)}}",
+							"message": "Tu as échangé les bornes : celle de gauche est la plus petite.",
+							"label": "Bornes échangées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(q)-(r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q)-(s)}}",
+							"message": "Pour $a-b$, encadre d'abord $-b$ : multiplier par $-1$ change le sens, donc les bornes de $b$ s'échangent.",
+							"label": "Bornes non croisées"
+						},
+						{
+							"answer": "{{eval:(p)-(s)}}",
+							"message": "Tu as échangé les bornes : celle de gauche est la plus petite.",
+							"label": "Bornes échangées"
+						}
+					]
+				}
+			],
+			"statement": "On sait que ${{p}}\\leqslant a\\leqslant {{q}}$ et ${{r}}\\leqslant b\\leqslant {{s}}$.\n\nEncadre $a-b$.\n\n$$?\\leqslant a-b\\leqslant ?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-3..6"
+				},
+				{
+					"name": "dq",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:(p)+(dq)"
+				},
+				{
+					"name": "r",
+					"expression": "-6..3"
+				},
+				{
+					"name": "ds",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:(r)+(ds)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**On ne soustrait pas deux inégalités membre à membre.** On écrit $a-b=a+(-b)$ et on encadre d'abord $-b$ : multiplier par $-1$ **change le sens** des inégalités.",
+					"$${{r}}\\leqslant b\\leqslant {{s}}\\quad\\text{donne}\\quad {{eval:-(s)}}\\leqslant -b\\leqslant {{eval:-(r)}}$$",
+					"On ajoute membre à membre avec ${{p}}\\leqslant a\\leqslant {{q}}$ :",
+					"$$\\textcolor{{{color:primary.0}}}{{{eval:(p)-(s)}}}\\leqslant a-b\\leqslant \\textcolor{{{color:primary.1}}}{{{eval:(q)-(r)}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1", "8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"description": "a + b : 1 ⩽ a + b ⩽ 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"description": "Erreur : bornes inversées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"description": "Erreur : produit des bornes (−2 ; 15)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1", "6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"description": "a − b : −1 ⩽ a − b ⩽ 6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"description": "Erreur : soustraction membre à membre (3 ; 2)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : p + s",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les petits côtés ensemble et les grands côtés ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : q + s",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : celle de gauche est la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : q + r",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une somme, on ajoute les petits côtés ensemble et les grands côtés ensemble."
+			}
+		},
+		{
+			"description": "Erreur prévue : p + r",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : celle de gauche est la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : p − r",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $a - b$, encadre d'abord $-b$ : multiplier par $-1$ change le sens, donc les bornes de $b$ s'échangent."
+			}
+		},
+		{
+			"description": "Erreur prévue : q − r",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : celle de gauche est la plus petite."
+			}
+		},
+		{
+			"description": "Erreur prévue : q − s",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $a - b$, encadre d'abord $-b$ : multiplier par $-1$ change le sens, donc les bornes de $b$ s'échangent."
+			}
+		},
+		{
+			"description": "Erreur prévue : p − s",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"r": "-1",
+				"s": "3",
+				"dq": "3",
+				"ds": "4"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les bornes : celle de gauche est la plus petite."
+			}
+		}
+	]
+}

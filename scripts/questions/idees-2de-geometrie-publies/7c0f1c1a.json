@@ -1,0 +1,555 @@
+{
+	"id": "7c0f1c1a-e415-499c-97ac-cb6060f99105",
+	"title": "Équation cartésienne d'une droite",
+	"description": "Point sur une droite ax + by + c = 0 ? ; c pour qu'un point soit sur la droite ; équation cartésienne tirée d'une réduite, pente entière ou fractionnaire (pièges : coordonnées échangées, signe de c, membre droit non nul)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(w)}}"
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour équation ${{a}}x{{b;+}}y{{c;+}}=0$.\n\nLe point $M({{xm}}\\,;\\,{{ym}})$ appartient-il à la droite $d$ ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "xm",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ym",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-((a)*(xm)+(b)*(ym))+(1-(w))*(s)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ appartient à $d$ si et seulement si ses coordonnées vérifient l'équation : on remplace $x$ par ${{xm}}$ et $y$ par ${{ym}}$.",
+					"$${{a}}\\times{{xm;()}}{{b;+}}\\times{{ym;()}}{{c;+}}={{eval:(a)*(xm)+(b)*(ym)+(c)}}$$",
+					"{{if:w==1|On trouve $0$ : **$M$ appartient à $d$**.|On ne trouve pas $0$ : **$M$ n'appartient pas à $d$**.}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-((a)*(xm)+(b)*(ym))}}"
+				}
+			],
+			"statement": "Dans un repère du plan, on considère la droite $d$ d'équation ${{a}}x{{b;+}}y+c=0$, où $c$ est un nombre réel.\n\nDétermine $c$ pour que le point $M({{xm}}\\,;\\,{{ym}})$ appartienne à $d$.\n\n$c=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "xm",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ym",
+					"expression": "-5..5!0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ appartient à $d$ si et seulement si ses coordonnées vérifient l'équation :",
+					"$${{a}}\\times{{xm;()}}{{b;+}}\\times{{ym;()}}+c=0\\quad\\text{soit}\\quad{{eval:(a)*(xm)+(b)*(ym)}}+c=0$$",
+					"donc $c=\\textcolor{{{color:primary.0}}}{{{eval:-((a)*(xm)+(b)*(ym))}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"requiredForm": "cartesienne",
+					"expectedAnswer": "{{m}}x-y{{p;+}}=0"
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour équation $y={{m}}x{{p;+}}$.\n\nDonne une **équation cartésienne** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une équation cartésienne s'écrit $ax+by+c=0$ : on passe tous les termes dans le même membre.",
+					"$$y={{if:m==1|x}}{{if:m==-1|-x}}{{if:m>1|{{m}}x}}{{if:m< -1|{{m}}x}}{{if:p>0|+{{p}}}}{{if:p< 0|{{p}}}}\\iff\\textcolor{{{color:primary.0}}}{{{if:m==1|x}}{{if:m==-1|-x}}{{if:m>1|{{m}}x}}{{if:m< -1|{{m}}x}}-y{{if:p>0|+{{p}}}}{{if:p< 0|{{p}}}}=0}$$",
+					"Toute équation proportionnelle est aussi juste, par exemple ${{eval:-(m)}}x+y{{eval:-(p);+}}=0$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "equation",
+					"requiredForm": "cartesienne",
+					"expectedAnswer": "{{n}}x{{eval:-(q);+}}y{{eval:(q)*(p);+}}=0"
+				}
+			],
+			"statement": "Dans un repère du plan, la droite $d$ a pour équation $y={{if:n<0|-}}\\dfrac{ {{eval:abs(n)}} }{ {{q}} }x{{p;+}}$.\n\nDonne une **équation cartésienne** de la droite $d$.\n\n$?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "n",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "qp",
+					"expression": "eval:(q)*(p)"
+				}
+			],
+			"conditions": ["mod(n, q) != 0"],
+			"correction": {
+				"steps": [
+					"On multiplie les deux membres par ${{q}}$, puis on passe tous les termes dans le même membre :",
+					"$${{q}}y={{if:n==1|x}}{{if:n==-1|-x}}{{if:n>1|{{n}}x}}{{if:n< -1|{{n}}x}}{{if:qp>0|+{{qp}}}}{{if:qp< 0|{{qp}}}}\\iff\\textcolor{{{color:primary.0}}}{{{if:n==1|x}}{{if:n==-1|-x}}{{if:n>1|{{n}}x}}{{if:n< -1|{{n}}x}}-{{q}}y{{if:qp>0|+{{qp}}}}{{if:qp< 0|{{qp}}}}=0}$$",
+					"Toute équation proportionnelle est aussi juste."
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère du plan, on considère les droites $d : {{a}}x{{b;+}}y{{c;+}}=0$ et $d' : {{a2}}x{{b2;+}}y{{c2;+}}=0$, et le point $M({{xm}}\\,;\\,{{ym}})$.\n\nOù se trouve le point $M$ ?\n\n```choix\nmelanger: non\n- sur $d$ seulement\n- sur $d'$ seulement\n- sur les deux droites\n- sur aucune des deux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a2",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b2",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "xm",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "ym",
+					"expression": "-5..5!0"
+				},
+				{
+					"name": "w1",
+					"expression": "0|1"
+				},
+				{
+					"name": "w2",
+					"expression": "0|1"
+				},
+				{
+					"name": "s1",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s2",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:-((a)*(xm)+(b)*(ym))+(1-(w1))*(s1)"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:-((a2)*(xm)+(b2)*(ym))+(1-(w2))*(s2)"
+				}
+			],
+			"conditions": ["(a)*(b2) - (a2)*(b) != 0", "c != 0", "c2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3-3*(w1)-2*(w2)+4*(w1)*(w2)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ appartient à une droite si et seulement si ses coordonnées vérifient son équation : on remplace $x$ par ${{xm}}$ et $y$ par ${{ym}}$ dans chacune.",
+					"Pour $d$ : $${{a}}\\times{{xm;()}}{{b;+}}\\times{{ym;()}}{{c;+}}={{eval:(a)*(xm)+(b)*(ym)+(c)}}$$ {{if:w1==1|on trouve $0$ : $M$ est sur $d$.|on ne trouve pas $0$ : $M$ n'est pas sur $d$.}}",
+					"Pour $d'$ : $${{a2}}\\times{{xm;()}}{{b2;+}}\\times{{ym;()}}{{c2;+}}={{eval:(a2)*(xm)+(b2)*(ym)+(c2)}}$$ {{if:w2==1|on trouve $0$ : $M$ est sur $d'$.|on ne trouve pas $0$ : $M$ n'est pas sur $d'$.}}",
+					"Donc $M$ est **{{if:w1==1|{{if:w2==1|sur les deux droites|sur $d$ seulement}}|{{if:w2==1|sur $d'$ seulement|sur aucune des deux}}}}**."
+				]
+			},
+			"hint": "Remplace $x$ et $y$ par les coordonnées de $M$ dans chaque équation : $M$ est sur la droite quand on trouve $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "6",
+				"s": "1",
+				"w": "1",
+				"xm": "3",
+				"ym": "4"
+			},
+			"description": "M(3 ; 4) sur 2x − 3y + 6 = 0 : « Oui »",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "8",
+				"s": "2",
+				"w": "0",
+				"xm": "3",
+				"ym": "4"
+			},
+			"description": "2x − 3y + 8 = 0 : « Non »",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "8",
+				"s": "2",
+				"w": "0",
+				"xm": "3",
+				"ym": "4"
+			},
+			"description": "« Oui » faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"xm": "1",
+				"ym": "-2"
+			},
+			"description": "2x − 3y + c = 0, M(1 ; −2) → −8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"xm": "1",
+				"ym": "-2"
+			},
+			"description": "Erreur : signe (8)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3x-y-2=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "3",
+				"p": "-2"
+			},
+			"description": "y = 3x − 2 → 3x − y − 2 = 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-3x+y+2=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "3",
+				"p": "-2"
+			},
+			"description": "Proportionnelle −3x + y + 2 = 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["y=3x-2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"m": "3",
+				"p": "-2"
+			},
+			"description": "Forme réduite refusée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3x-y=2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"m": "3",
+				"p": "-2"
+			},
+			"description": "Membre droit non nul refusé",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3x-y+2=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "3",
+				"p": "-2"
+			},
+			"description": "Erreur : signe de c (3x − y + 2 = 0)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2x-3y+3=0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"description": "y = 2/3 x + 1 → 2x − 3y + 3 = 0",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2x-3y+1=0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"description": "Erreur : p non multiplié (2x − 3y + 1 = 0)",
+			"variationIndex": 3
+		},
+		{
+			"description": "M(1 ; 2) sur 2x − 3y + 4 = 0, pas sur 3x + 2y − 5 = 0 : sur d seulement",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "1",
+				"w2": "0",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « sur les deux » (d' non vérifiée)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "1",
+				"w2": "0",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Intersection : sur les deux droites",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "1",
+				"w2": "1",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « sur d seulement » (d' non vérifiée)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "1",
+				"w2": "1",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Sur aucune des deux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "0",
+				"w2": "0",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : « sur les deux » à l'œil",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "0",
+				"w2": "0",
+				"s1": "1",
+				"s2": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Sur d' seulement",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "0",
+				"w2": "1",
+				"s1": "-2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : d et d' confondues dans la réponse",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"a2": "3",
+				"b2": "2",
+				"xm": "1",
+				"ym": "2",
+				"w1": "0",
+				"w2": "1",
+				"s1": "-2",
+				"s2": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		}
+	]
+}

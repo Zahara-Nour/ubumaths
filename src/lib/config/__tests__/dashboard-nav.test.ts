@@ -38,9 +38,9 @@ describe('getNavLinks', () => {
 			expect(labels(links)).not.toContain('Cours');
 		});
 
-		it('ajoute "Cahier de textes" pointant vers /dashboard/student/cahier-texte', () => {
+		it('ajoute "Cahier de texte" pointant vers /dashboard/student/cahier-texte', () => {
 			const links = getNavLinks('student');
-			const cahier = links.find((l) => l.label === 'Cahier de textes');
+			const cahier = links.find((l) => l.label === 'Cahier de texte');
 			expect(cahier).toBeDefined();
 			expect(cahier?.href).toBe('/dashboard/student/cahier-texte');
 		});
@@ -49,6 +49,17 @@ describe('getNavLinks', () => {
 			const chatterie = getNavLinks('student').find((l) => l.label === 'La Chatterie');
 			expect(chatterie?.href).toBe('/dashboard/student/chatterie');
 			expect(labels(getNavLinks('teacher'))).not.toContain('La Chatterie');
+		});
+
+		it('mène à la messagerie privée, juste avant les amis et le chat (V104)', () => {
+			for (const role of ['student', 'teacher'] as const) {
+				const links = getNavLinks(role);
+				const index = links.findIndex((l) => l.label === 'Messages');
+				expect(links[index]?.href).toBe('/messages');
+				expect(links[index + 1]?.href).toBe('/dashboard/friends');
+				expect(links[index + 2]?.href).toBe('/dashboard/chat');
+			}
+			expect(labels(getNavLinks('admin'))).not.toContain('Messages');
 		});
 
 		it('expose Boutique uniquement quand marketplaceEnabled=true', () => {
@@ -73,6 +84,12 @@ describe('getNavLinks', () => {
 	});
 
 	describe('teacher', () => {
+		it("inclut « Accueil » en premier, pas le « Cabinet » de l'élève (V303)", () => {
+			const links = getNavLinks('teacher');
+			expect(links[0].label).toBe('Accueil');
+			expect(labels(links)).not.toContain(lore.nav.dashboard);
+		});
+
 		it('renomme Contenu → "Mes contenus", Python → "Mes exercices Python", Gamification → "Récompenses"', () => {
 			const lbls = labels(getNavLinks('teacher'));
 			expect(lbls).toContain('Mes contenus');
@@ -82,9 +99,23 @@ describe('getNavLinks', () => {
 			expect(lbls).not.toContain('Gamification');
 		});
 
-		it('ajoute "Cahier de textes" pointant vers /dashboard/teacher/cahier-texte', () => {
+		it('mène à l’aide à l’écriture, juste après « Mes contenus »', () => {
 			const links = getNavLinks('teacher');
-			const cahier = links.find((l) => l.label === 'Cahier de textes');
+			const i = links.findIndex((l) => l.href === '/aide-ecriture');
+			expect(links[i]?.label).toBe('Aide à l’écriture');
+			expect(links[i - 1]?.label).toBe('Mes contenus');
+		});
+
+		// L'espace est refusé à l'élève et au vrai compte admin (`reservedAreasHandle`)
+		it('ne mène pas l’élève ni l’admin à l’aide à l’écriture', () => {
+			for (const role of ['student', 'admin']) {
+				expect(getNavLinks(role).some((l) => l.href === '/aide-ecriture')).toBe(false);
+			}
+		});
+
+		it('ajoute "Cahier de texte" pointant vers /dashboard/teacher/cahier-texte', () => {
+			const links = getNavLinks('teacher');
+			const cahier = links.find((l) => l.label === 'Cahier de texte');
 			expect(cahier).toBeDefined();
 			expect(cahier?.href).toBe('/dashboard/teacher/cahier-texte');
 		});
@@ -94,9 +125,28 @@ describe('getNavLinks', () => {
 			expect(exportLink?.href).toBe('/dashboard/teacher/competences/export');
 		});
 
+		it('affiche le nombre de messages non lus sur « Messages » (V104)', () => {
+			for (const role of ['student', 'teacher'] as const) {
+				const messages = getNavLinks(role, 0, false, 4).find((l) => l.label === 'Messages');
+				expect(messages?.badge).toBe(4);
+				expect(messages?.badgeLabel).toBe('4 messages non lus');
+			}
+			const un = getNavLinks('student', 0, false, 1).find((l) => l.label === 'Messages');
+			expect(un?.badgeLabel).toBe('1 message non lu');
+		});
+
+		it("n'affiche pas de pastille sur « Messages » quand tout est lu", () => {
+			for (const role of ['student', 'teacher'] as const) {
+				const messages = getNavLinks(role, 0, false, 0).find((l) => l.label === 'Messages');
+				expect(messages?.badge).toBeUndefined();
+				expect(messages?.badgeLabel).toBeUndefined();
+			}
+		});
+
 		it('expose le badge "Récompenses" quand pendingVipRequestsCount > 0', () => {
 			const recompenses = getNavLinks('teacher', 3).find((l) => l.label === 'Récompenses');
 			expect(recompenses?.badge).toBe(3);
+			expect(recompenses?.badgeLabel).toBe('3 demandes en attente');
 		});
 
 		it("n'expose pas de badge quand pendingVipRequestsCount = 0", () => {
@@ -112,25 +162,31 @@ describe('getNavLinks', () => {
 	});
 
 	describe('admin', () => {
-		it('ne touche pas aux items techniques (Schools, Users, etc.)', () => {
+		it('nomme ses pages en français (V303)', () => {
 			const lbls = labels(getNavLinks('admin'));
 			[
-				'Schools',
-				'Users',
+				'Écoles',
+				'Utilisateurs',
 				'Classes',
-				'Dictionnaire',
-				'VIP Cards',
-				'CRON Jobs',
-				'Debug',
-				'Settings'
+				'Cartes VIP',
+				'Signalements de bugs',
+				'Tâches planifiées',
+				'Débogage',
+				'Réglages'
 			].forEach((label) => {
 				expect(lbls).toContain(label);
 			});
 		});
 
-		it('inclut Tableau de bord en premier et footer en dernier', () => {
+		// Écart D43 : le dictionnaire est au prof (onglet de « Mes contenus »)
+		it('ne mène plus au dictionnaire', () => {
+			const hrefs = getNavLinks('admin').map((link) => link.href);
+			expect(hrefs.some((href) => href.includes('dictionnaire'))).toBe(false);
+		});
+
+		it("inclut « Accueil » en premier (pas le « Cabinet » de l'élève) et footer en dernier", () => {
 			const links = getNavLinks('admin');
-			expect(links[0].label).toBe(lore.nav.dashboard);
+			expect(links[0].label).toBe('Accueil');
 			expect(links[links.length - 1].label).toBe(lore.nav.logout);
 		});
 	});
@@ -158,6 +214,23 @@ describe('isNavLinkActive', () => {
 		]) {
 			expect(isNavLinkActive('/dashboard/student/work', pathname), pathname).toBe(true);
 		}
+	});
+
+	it('surligne « Mon travail » sur Mes révisions, qui s’ouvre depuis lui (D54)', () => {
+		for (const pathname of [
+			'/dashboard/revisions',
+			'/dashboard/revisions/decks/programme',
+			'/dashboard/revisions/decks/00000000-0000-4000-8000-0000000000a1/study'
+		]) {
+			expect(isNavLinkActive('/dashboard/student/work', pathname), pathname).toBe(true);
+		}
+	});
+
+	it('surligne « Messages » sur toute la messagerie (V104)', () => {
+		for (const pathname of ['/messages', '/messages/inbox', '/messages/compose']) {
+			expect(isNavLinkActive('/messages', pathname), pathname).toBe(true);
+		}
+		expect(isNavLinkActive('/messages', '/dashboard/chat')).toBe(false);
 	});
 
 	it('ne surligne pas « Mon travail » ailleurs dans l’espace élève', () => {

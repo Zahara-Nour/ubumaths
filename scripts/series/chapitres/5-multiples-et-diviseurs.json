@@ -1,0 +1,464 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Tester une division sans la poser : multiples et diviseurs",
+		"id": "b1e8fdbd-da42-4e04-a6d6-e32867ec9289"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["6", "CM2"],
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "f0418fe7-74e4-4faa-8f6d-db46156c295c",
+			"title": "5e · Multiple, diviseur, divisible · Cours",
+			"series_type": "course",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Multiple, diviseur, divisible",
+			"part_name": "Multiples et diviseurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la division euclidienne",
+					"templateId": "7048083d-c33b-4275-a1f8-1ec91e961f2d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : multiple, diviseur, divisible",
+					"templateId": "66a5e797-1693-4abc-838c-74cc1d4cc80a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux, multiple de ou diviseur de ?",
+					"templateId": "b1d0472c-b4cc-4c07-b379-6db1a48b393a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "427de7c0-a735-406a-8a27-3eb047d0343a",
+			"title": "5e · Multiple, diviseur, divisible · Méthodes",
+			"series_type": "methods",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Multiple, diviseur, divisible",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si un nombre en divise un autre",
+					"templateId": "c05f73ee-4ac2-474c-8014-71db02d37ab6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prouver qu'un nombre n'est pas un multiple",
+					"templateId": "4f7df9fc-a725-4297-929c-1488fa04b724",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a8d7ade6-d3fc-4ad4-badb-37f9a43c9604",
+			"title": "5e · Multiple, diviseur, divisible · Applications",
+			"series_type": "applications",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Multiple, diviseur, divisible",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiples et diviseurs",
+					"templateId": "faf57d3b-a954-4a3e-bd80-5ce4f5ee908c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître les multiples d'un nombre",
+					"templateId": "9c69a637-1c74-4789-82a5-addab3ec775f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Écrire un multiple comme un produit",
+					"templateId": "cd896868-a7fa-4b15-85fc-55b569de6666",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le multiple juste avant, le multiple juste après",
+					"templateId": "138cc6f8-0e40-41b5-af77-124f25a1895a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0b3737c5-964b-46d7-9796-f9c2c4a9a857",
+			"title": "5e · Lister des diviseurs et des multiples · Méthodes",
+			"series_type": "methods",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Lister des diviseurs et des multiples",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour écrire tous les diviseurs",
+					"templateId": "8cf8128d-56c7-4430-85bf-3a11506cd1a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver un multiple commun",
+					"templateId": "967a9f5b-d319-4b36-bfdc-2a87ea099d2a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "00a29a86-22af-41a3-8264-197ccad2e522",
+			"title": "5e · Lister des diviseurs et des multiples · Applications",
+			"series_type": "applications",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Lister des diviseurs et des multiples",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Des diviseurs d'un nombre",
+					"templateId": "d2be01f6-bc9c-47a7-a2dd-80e090544146",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Diviseurs communs à deux nombres",
+					"templateId": "2c8eb424-e415-486b-9dbc-cef505d47c49",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiples communs à deux nombres",
+					"templateId": "84749b7b-839d-46f2-aae3-796549146c33",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Combien de diviseurs ?",
+					"templateId": "815f1426-2dd0-43b0-b095-0bbe145eb735",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9b1597c8-30b1-47c0-b4bb-354637bead12",
+			"title": "5e · Problèmes de multiples et de diviseurs · Problèmes",
+			"series_type": "problems",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Problèmes de multiples et de diviseurs",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : partager sans reste",
+					"templateId": "57519bba-20e1-4245-acdb-92d49ea396dd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand se retrouvent-ils ?",
+					"templateId": "80eeb48a-6d66-479e-b8fe-c6da59baff27",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "253e92ca-df7a-4b01-8379-0af9d2a8109e",
+			"title": "5e · Multiples et diviseurs avec un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": "Multiples et diviseurs avec un programme",
+			"part_name": "Multiples et diviseurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Diviseurs et multiples avec un programme",
+					"templateId": "d01396e6-9123-481c-9143-d8452c7ff1fe",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "915d3efe-a22d-48b2-b1b8-58ecebbf35f3",
+			"title": "5e · Multiples et diviseurs · Bilan",
+			"series_type": "review",
+			"notion": "multiples et diviseurs",
+			"notion_node_id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+			"group_name": null,
+			"part_name": "Multiples et diviseurs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Multiples et diviseurs",
+					"templateId": "faf57d3b-a954-4a3e-bd80-5ce4f5ee908c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux, multiple de ou diviseur de ?",
+					"templateId": "b1d0472c-b4cc-4c07-b379-6db1a48b393a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si un nombre en divise un autre",
+					"templateId": "c05f73ee-4ac2-474c-8014-71db02d37ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : prouver qu'un nombre n'est pas un multiple",
+					"templateId": "4f7df9fc-a725-4297-929c-1488fa04b724",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un multiple comme un produit",
+					"templateId": "cd896868-a7fa-4b15-85fc-55b569de6666",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le multiple juste avant, le multiple juste après",
+					"templateId": "138cc6f8-0e40-41b5-af77-124f25a1895a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver un multiple commun",
+					"templateId": "967a9f5b-d319-4b36-bfdc-2a87ea099d2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Combien de diviseurs ?",
+					"templateId": "815f1426-2dd0-43b0-b095-0bbe145eb735",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : partager sans reste",
+					"templateId": "57519bba-20e1-4245-acdb-92d49ea396dd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand se retrouvent-ils ?",
+					"templateId": "80eeb48a-6d66-479e-b8fe-c6da59baff27",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f3aef297-6ddc-4bc9-b2d3-a6fe4969497a",
+			"title": "5e · Critères de divisibilité par 3 et par 9 · Cours",
+			"series_type": "course",
+			"notion": "critères de divisibilité",
+			"notion_node_id": "476ce05e-94d1-496f-9d16-d1ec12ce562b",
+			"group_name": "Critères de divisibilité par 3 et par 9",
+			"part_name": "Critères de divisibilité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : critères de divisibilité par 3 et par 9",
+					"templateId": "08b91440-6996-492b-85e8-1b0907b879ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les critères par 3 et par 9",
+					"templateId": "bf4f020c-d4d3-4315-9aa4-a4fd1a1abe67",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ace35e3a-4e03-416e-a086-20a5af0707a3",
+			"title": "5e · Critères de divisibilité par 3 et par 9 · Méthodes",
+			"series_type": "methods",
+			"notion": "critères de divisibilité",
+			"notion_node_id": "476ce05e-94d1-496f-9d16-d1ec12ce562b",
+			"group_name": "Critères de divisibilité par 3 et par 9",
+			"part_name": "Critères de divisibilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel critère de divisibilité regarder ?",
+					"templateId": "3dcfdeca-abc1-440d-9587-ade09ced94e2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du critère par 3 ou par 9",
+					"templateId": "ed3523ac-d8a3-4f32-bdfd-6920dab08881",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3ac31f9f-e16c-4a82-ba59-f1d138a68005",
+			"title": "5e · Critères de divisibilité par 3 et par 9 · Applications",
+			"series_type": "applications",
+			"notion": "critères de divisibilité",
+			"notion_node_id": "476ce05e-94d1-496f-9d16-d1ec12ce562b",
+			"group_name": "Critères de divisibilité par 3 et par 9",
+			"part_name": "Critères de divisibilité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "e81493f7-38fe-4028-a265-872329534ae3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "9c03423a-38ce-44e3-ab44-20b4e90659b7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le chiffre manquant pour être divisible",
+					"templateId": "895f8f40-e30a-4693-85b0-38eba4cc9094",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Par quels nombres est-il divisible ?",
+					"templateId": "3d0ef077-13a4-4a7e-8f94-43619063317e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b92bb7d2-735d-478e-8cc4-6e7ae96ac346",
+			"title": "5e · Critères de divisibilité · Bilan",
+			"series_type": "review",
+			"notion": "critères de divisibilité",
+			"notion_node_id": "476ce05e-94d1-496f-9d16-d1ec12ce562b",
+			"group_name": null,
+			"part_name": "Critères de divisibilité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "e81493f7-38fe-4028-a265-872329534ae3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "9c03423a-38ce-44e3-ab44-20b4e90659b7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les critères par 3 et par 9",
+					"templateId": "bf4f020c-d4d3-4315-9aa4-a4fd1a1abe67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel critère de divisibilité regarder ?",
+					"templateId": "3dcfdeca-abc1-440d-9587-ade09ced94e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du critère par 3 ou par 9",
+					"templateId": "ed3523ac-d8a3-4f32-bdfd-6920dab08881",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le chiffre manquant pour être divisible",
+					"templateId": "895f8f40-e30a-4693-85b0-38eba4cc9094",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Par quels nombres est-il divisible ?",
+					"templateId": "3d0ef077-13a4-4a7e-8f94-43619063317e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "da9c6795-9537-4740-8ffb-43dfcb5adbae",
+			"title": "5e · Préparation · Multiples, diviseurs et division euclidienne en CM et en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Est-ce un multiple ?",
+					"templateId": "5dbcc8dd-861a-4d4d-ba98-735fb7418c3d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Est-ce un diviseur ?",
+					"templateId": "6dbea912-4647-4021-91e8-18e6f9dc36b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "16056d25-3fb3-489c-bab1-f833f5de007c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "d6e49340-e465-4228-8c37-306398c71ccb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser un critère de divisibilité",
+					"templateId": "58cf29a1-7110-4882-b514-dcaf6bf4efef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'égalité de la division euclidienne",
+					"templateId": "c04b78f8-04ab-46e9-b8c9-cc330fb84b19",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}

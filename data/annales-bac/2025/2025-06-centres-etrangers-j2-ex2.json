@@ -1,0 +1,33 @@
+{
+	"title": "Taux d'équipement en réfrigérateurs",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"exponentielle",
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"primitives",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-468",
+		"TSPE-487",
+		"TSPE-493",
+		"TCOMP-233",
+		"TCOMP-351",
+		"TCOMP-277"
+	],
+	"tags": [],
+	"official": "25-MATJ2G11",
+	"notes": [
+		"Le PDF comparé (version en caractères agrandis) donne un énoncé adapté : variable x, pas d'introduction sur les réfrigérateurs, A.1 « valeur approchée de f(10) », A.2 « interprétation graphique », pas d'interprétation en B.4, pas de phrase d'introduction en partie C. Sa partie B parle pourtant du « taux d'équipement en réfrigérateurs », jamais défini. On a gardé le texte complet de la source de travail (variable t, contexte).",
+		"B.4 : « encadrement du réel a » corrigé en « du réel α », comme dans le PDF.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice.",
+		"Courbe : fenêtre et grille du PDF officiel ; droite (AB) en gris, car les noms A et B tombent sur elle (place fixe en haut à droite dans le bloc courbe)."
+	]
+}

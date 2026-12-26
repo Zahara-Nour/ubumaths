@@ -41,7 +41,13 @@
 		ConstraintMode,
 		TestSpec
 	} from '#lib/questions/types.ts';
-	import { COMPLEX_FORMS, EQUATION_FORMS, getQuestionType } from '#lib/questions/types.ts';
+	import {
+		COMPLEX_FORMS,
+		EQUATION_FORMS,
+		PRIME_FACTOR_FORMS,
+		EXACT_FORMS,
+		getQuestionType
+	} from '#lib/questions/types.ts';
 	import type { DisplayOptions } from '#lib/ubumark/parameterization/display-options.ts';
 	import { questionTemplateSchema } from '#lib/questions/template-schema.ts';
 	import {
@@ -60,14 +66,17 @@
 	import { CONSTRAINT_IDS } from '#lib/questions/constraint-constants.ts';
 	import {
 		ACCEPTABLE_PLACEHOLDER,
+		FORM_MESSAGE_PLACEHOLDER,
 		REQUIRED_FORM_OPTIONS,
 		acceptableOf,
-		customRequiredForm
+		customRequiredForm,
+		messageOf
 	} from '#lib/questions/form-options.ts';
 	import {
-		applyCourseQuestionOption,
-		readCourseQuestionOption
-	} from '#lib/questions/course-question.ts';
+		applyIntentOption,
+		readIntent,
+		type TemplateIntent
+	} from '#lib/questions/template-intent.ts';
 	import { GRADE_CODES, GRADES } from '#lib/types/grades.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -80,7 +89,13 @@
 	import AnswerEditor from './AnswerEditor.svelte';
 	import MySelect from './MySelect.svelte';
 	import MyCheckbox from './MyCheckbox.svelte';
-	import CourseQuestionToggle from './CourseQuestionToggle.svelte';
+	import IntentSelect from './IntentSelect.svelte';
+	import CalculatorOptionEditor from './calculator/CalculatorOptionEditor.svelte';
+	import {
+		applyCalculatorOption,
+		readCalculatorOption,
+		type CalculatorOption
+	} from '#lib/calculator/question.ts';
 	import PrecisionEditor from './PrecisionEditor.svelte';
 	import { templateMarkdown, type TemplateMarkdown } from '#lib/ubumark/index.ts';
 	import ClassificationNodePicker from './questions/ClassificationNodePicker.svelte';
@@ -111,9 +126,12 @@
 		ChevronDown,
 		CircleQuestionMark,
 		Braces,
-		FlaskConical
+		FlaskConical,
+		BookOpen
 	} from '@lucide/svelte';
 	import QuestionTemplateHelpDialogs from './QuestionTemplateHelpDialogs.svelte';
+	import { page } from '$app/state';
+	import { resolvePath } from '#lib/navigation/resolve-path.ts';
 	import DisplayOptionsEditor from './DisplayOptionsEditor.svelte';
 	import ValidationOptionsEditor from './ValidationOptionsEditor.svelte';
 	import SharedFieldsEditor from './SharedFieldsEditor.svelte';
@@ -206,7 +224,7 @@
 
 	async function loadJsonEditor() {
 		if (!loadedComponents.jsonEditor) {
-			const module = await import('#lib/constructions/components/JsonEditor.svelte');
+			const module = await import('#lib/components/JsonEditor.svelte');
 			JsonEditorComponent = module.default;
 			loadedComponents.jsonEditor = true;
 		}
@@ -247,8 +265,12 @@
 
 	// Template options state
 	let optOrderIndependent = $state(initialTemplate?.options?.orderIndependent ?? false);
-	// Question de cours (Q110 b) : marqueur d'intention, forcé pour une carte de cours
-	let optCourseQuestion = $state(readCourseQuestionOption(initialTemplate?.options));
+	// Intention (ADR 0057) : `null` pour une application ; Cours ou Méthode pour une carte de cours
+	let optIntent = $state<TemplateIntent | null>(readIntent({ options: initialTemplate?.options }));
+	// Calculatrice (chantier calculatrice, K3) : préréglage et applications, `null` sans elle
+	let optCalculator = $state<CalculatorOption | null>(
+		readCalculatorOption(initialTemplate?.options)
+	);
 	let optAllowBracketsInFirstNegativeTerm = $state(
 		initialTemplate?.options?.constraints?.allowBracketsInFirstNegativeTerm ?? false
 	);
@@ -308,6 +330,7 @@
 			: ''
 	);
 	let sharedRequiredFormAcceptable = $state(acceptableOf(initialTemplate?.shared?.requiredForm));
+	let sharedRequiredFormMessage = $state(messageOf(initialTemplate?.shared?.requiredForm));
 	let sharedBlankPrecision = $state(
 		initialTemplate?.shared?.blankDefaults?.precision ?? { type: 'none' as const }
 	);
@@ -326,6 +349,9 @@
 	);
 	let sharedBlankRequiredFormAcceptable = $state(
 		acceptableOf(initialTemplate?.shared?.blankDefaults?.requiredForm)
+	);
+	let sharedBlankRequiredFormMessage = $state(
+		messageOf(initialTemplate?.shared?.blankDefaults?.requiredForm)
 	);
 	let sharedBlankUnitExpected = $state(
 		initialTemplate?.shared?.blankDefaults?.unit?.expected ?? false
@@ -346,6 +372,9 @@
 	);
 	let sharedBlankAcceptCombinatorial = $state(
 		initialTemplate?.shared?.blankDefaults?.acceptCombinatorialNotation ?? false
+	);
+	let sharedBlankAcceptPercent = $state(
+		initialTemplate?.shared?.blankDefaults?.acceptPercent ?? false
 	);
 	let sharedBlankIntervals = $state(
 		initialTemplate?.shared?.blankDefaults?.answerKind === 'intervalles'
@@ -404,9 +433,12 @@
 		'sum',
 		'additionOnly',
 		'fraction',
+		'reducedFraction',
 		'power',
 		...EQUATION_FORMS,
-		...COMPLEX_FORMS
+		...COMPLEX_FORMS,
+		...PRIME_FACTOR_FORMS,
+		...EXACT_FORMS
 	] as const;
 
 	// Help dialog states
@@ -417,6 +449,8 @@
 	let categorizationHelpOpen = $state(false);
 	let variationsHelpOpen = $state(false);
 	let statementHelpOpen = $state(false);
+	// L'aide à l'écriture est réservée au prof (`reservedAreasHandle`) : un vrai admin y serait refusé
+	let isTeacher = $derived(page.data.profile?.role === 'teacher');
 	let answerHelpOpen = $state(false);
 	let correctionHelpOpen = $state(false);
 
@@ -487,6 +521,7 @@
 		requiredFormSelect: string;
 		requiredFormPattern: string;
 		requiredFormAcceptable: string;
+		requiredFormMessage: string;
 		overridesOpen: boolean;
 	}
 
@@ -497,6 +532,7 @@
 		requiredFormSelect: '',
 		requiredFormPattern: '',
 		requiredFormAcceptable: '',
+		requiredFormMessage: '',
 		overridesOpen: false
 	};
 
@@ -513,6 +549,7 @@
 			requiredFormPattern:
 				v.requiredForm && typeof v.requiredForm === 'object' ? v.requiredForm.pattern : '',
 			requiredFormAcceptable: acceptableOf(v.requiredForm),
+			requiredFormMessage: messageOf(v.requiredForm),
 			overridesOpen: false
 		})) || [{ ...DEFAULT_VARIATION_EXTRA }]
 	);
@@ -649,8 +686,10 @@
 			const cleaned: QuestionVariation = {
 				...(variation.statement?.trim() ? { statement: variation.statement } : {}),
 				...(filteredVars && filteredVars.length > 0 ? { variables: filteredVars } : {}),
+				// Copie profonde : elle lit chaque champ des cases (bonne réponse comprise), donc
+				// l'aperçu se recalcule quand seule une bonne réponse change (écart E101)
 				...(questionType === 'fill_in_blanks' && variation.blanks && variation.blanks.length > 0
-					? { blanks: variation.blanks }
+					? { blanks: $state.snapshot(variation.blanks) as QuestionVariation['blanks'] }
 					: {}),
 				...(cleanedBlankDefaults ? { blankDefaults: cleanedBlankDefaults } : {}),
 				// Coup de pouce (idée 5) : la case « première étape » l'emporte sur un texte resté
@@ -672,7 +711,8 @@
 				if (extra.requiredFormSelect === 'custom' && extra.requiredFormPattern.trim()) {
 					cleaned.requiredForm = customRequiredForm(
 						extra.requiredFormPattern,
-						extra.requiredFormAcceptable
+						extra.requiredFormAcceptable,
+						extra.requiredFormMessage
 					);
 				} else if (
 					VALID_REQUIRED_FORMS.includes(
@@ -720,7 +760,8 @@
 			if (sharedRequiredFormSelect === 'custom' && sharedRequiredFormPattern.trim()) {
 				shared.requiredForm = customRequiredForm(
 					sharedRequiredFormPattern,
-					sharedRequiredFormAcceptable
+					sharedRequiredFormAcceptable,
+					sharedRequiredFormMessage
 				);
 			} else if (
 				VALID_REQUIRED_FORMS.includes(
@@ -738,7 +779,8 @@
 			if (sharedBlankRequiredFormSelect === 'custom' && sharedBlankRequiredFormPattern.trim()) {
 				blankDefaults.requiredForm = customRequiredForm(
 					sharedBlankRequiredFormPattern,
-					sharedBlankRequiredFormAcceptable
+					sharedBlankRequiredFormAcceptable,
+					sharedBlankRequiredFormMessage
 				);
 			} else if (
 				VALID_REQUIRED_FORMS.includes(
@@ -757,6 +799,7 @@
 		if (sharedBlankAcceptDecimal) blankDefaults.acceptDecimal = true;
 		if (sharedBlankAngleModulo) blankDefaults.angleModulo = '2pi';
 		if (sharedBlankAcceptCombinatorial) blankDefaults.acceptCombinatorialNotation = true;
+		if (sharedBlankAcceptPercent) blankDefaults.acceptPercent = true;
 		// Une seule nature de réponse : « intervalles » l'emporte si les deux sont cochées
 		if (sharedBlankIntervals) {
 			blankDefaults.answerKind = 'intervalles';
@@ -825,8 +868,10 @@
 		if (Object.keys(constraints).length > 0) options.constraints = constraints;
 		// Carte de cours : marqueur explicite, lu par getQuestionType()
 		if (questionType === 'course_card') options.courseCard = true;
-		// Question de cours : case cochée, ou carte de cours (forcée)
-		applyCourseQuestionOption(options, { checked: optCourseQuestion, questionType });
+		// Intention : celle du menu (carte de cours : Cours ou Méthode) ; plus d'ancien marqueur
+		applyIntentOption(options, { intent: optIntent, isCourseCard: questionType === 'course_card' });
+		// Calculatrice : case cochée seulement
+		applyCalculatorOption(options, optCalculator);
 		// Hypothèses de l'énoncé : lignes telles quelles, le schéma refuse les invalides
 		const answerAssumptions = rowsToAssumptions(assumptionRows);
 		if (answerAssumptions) options.answerAssumptions = answerAssumptions;
@@ -881,7 +926,8 @@
 
 		// Validation options
 		optOrderIndependent = t.options?.orderIndependent ?? false;
-		optCourseQuestion = readCourseQuestionOption(t.options);
+		optIntent = readIntent({ options: t.options });
+		optCalculator = readCalculatorOption(t.options);
 		optAllowBracketsInFirstNegativeTerm =
 			t.options?.constraints?.allowBracketsInFirstNegativeTerm ?? false;
 		optSpacesFromFourDigits = t.options?.constraints?.spacesFromFourDigits ?? false;
@@ -905,6 +951,7 @@
 				? t.shared.requiredForm.pattern
 				: '';
 		sharedRequiredFormAcceptable = acceptableOf(t.shared?.requiredForm);
+		sharedRequiredFormMessage = messageOf(t.shared?.requiredForm);
 		sharedBlankPrecision = t.shared?.blankDefaults?.precision ?? { type: 'none' as const };
 		sharedBlankRequiredFormSelect = t.shared?.blankDefaults?.requiredForm
 			? typeof t.shared.blankDefaults.requiredForm === 'string'
@@ -917,12 +964,14 @@
 				? t.shared.blankDefaults.requiredForm.pattern
 				: '';
 		sharedBlankRequiredFormAcceptable = acceptableOf(t.shared?.blankDefaults?.requiredForm);
+		sharedBlankRequiredFormMessage = messageOf(t.shared?.blankDefaults?.requiredForm);
 		sharedBlankUnitExpected = t.shared?.blankDefaults?.unit?.expected ?? false;
 		sharedBlankUnitRequired = t.shared?.blankDefaults?.unit?.required || '';
 		sharedBlankRulesSuffice = t.shared?.blankDefaults?.rulesSuffice ?? false;
 		sharedBlankAcceptDecimal = t.shared?.blankDefaults?.acceptDecimal ?? false;
 		sharedBlankAngleModulo = t.shared?.blankDefaults?.angleModulo === '2pi';
 		sharedBlankAcceptCombinatorial = t.shared?.blankDefaults?.acceptCombinatorialNotation ?? false;
+		sharedBlankAcceptPercent = t.shared?.blankDefaults?.acceptPercent ?? false;
 		sharedBlankIntervals = t.shared?.blankDefaults?.answerKind === 'intervalles';
 		sharedBlankOpenableBounds = t.shared?.blankDefaults?.openableBounds === true;
 		sharedBlankEquation = t.shared?.blankDefaults?.answerKind === 'equation';
@@ -968,6 +1017,7 @@
 			requiredFormPattern:
 				v.requiredForm && typeof v.requiredForm === 'object' ? v.requiredForm.pattern : '',
 			requiredFormAcceptable: acceptableOf(v.requiredForm),
+			requiredFormMessage: messageOf(v.requiredForm),
 			overridesOpen: false
 		})) || [{ ...DEFAULT_VARIATION_EXTRA }];
 
@@ -1464,10 +1514,9 @@
 			</div>
 		</div>
 
-		<CourseQuestionToggle
-			bind:checked={optCourseQuestion}
-			isCourseCard={questionType === 'course_card'}
-		/>
+		<IntentSelect bind:intent={optIntent} isCourseCard={questionType === 'course_card'} />
+
+		<CalculatorOptionEditor bind:option={optCalculator} {grades} />
 
 		<!-- Rangement -->
 		<!--
@@ -1666,15 +1715,18 @@
 			bind:sharedRequiredFormSelect
 			bind:sharedRequiredFormPattern
 			bind:sharedRequiredFormAcceptable
+			bind:sharedRequiredFormMessage
 			bind:sharedBlankPrecision
 			bind:sharedBlankRequiredFormSelect
 			bind:sharedBlankRequiredFormPattern
 			bind:sharedBlankRequiredFormAcceptable
+			bind:sharedBlankRequiredFormMessage
 			bind:sharedBlankUnitExpected
 			bind:sharedBlankUnitRequired
 			bind:sharedBlankAcceptDecimal
 			bind:sharedBlankAngleModulo
 			bind:sharedBlankAcceptCombinatorial
+			bind:sharedBlankAcceptPercent
 			bind:sharedBlankIntervals
 			bind:sharedBlankOpenableBounds
 			bind:sharedBlankEquation
@@ -1785,6 +1837,18 @@
 										</Collapsible.Trigger>
 										<Collapsible.Content>
 											<Card.Content>
+												{#if isTeacher}
+													<!-- Nouvel onglet : le modèle en cours d'écriture reste ouvert -->
+													<a
+														href={resolvePath('/aide-ecriture/blocs')}
+														target="_blank"
+														rel="noopener"
+														class="mb-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+													>
+														<BookOpen class="h-4 w-4" />
+														Aide à l’écriture : les blocs et les outils (nouvel onglet)
+													</a>
+												{/if}
 												<MarkdownEditor
 													bind:value={variation.statement}
 													showParameterization={true}
@@ -2002,6 +2066,12 @@
 															type="text"
 															bind:value={variationExtras[index].requiredFormAcceptable}
 															placeholder={ACCEPTABLE_PLACEHOLDER}
+														/>
+														<Input
+															type="text"
+															bind:value={variationExtras[index].requiredFormMessage}
+															placeholder={FORM_MESSAGE_PLACEHOLDER}
+															aria-label="Message si la forme n’est pas respectée"
 														/>
 													{/if}
 												</div>

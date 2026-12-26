@@ -51,3 +51,5 @@ vocabulaire). `pattern/rule-sets/index.ts` le dit : « The `simplify()` pipeline
 - Le décideur n'est **pas** concerné (chemin propre, cf. ADR 0006) : la fusion ne peut pas casser la
   validation des réponses.
 - Nom envisagé en dernier : `rewrite(node, { toward: 'reduced' | 'expanded' | 'factored' | 'cleanest' })`.
+  **Fait le 2026-12-13** (chantier fusion-moteurs) : l'entrée du moteur pédagogique porte ce nom ;
+  le moteur de règles bas niveau qui l'avait est devenu `rewriteToFixpoint`.

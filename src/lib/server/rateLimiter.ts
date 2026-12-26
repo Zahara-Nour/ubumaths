@@ -11,15 +11,11 @@
  * - Fail-open on database errors (prevents DoS from DB issues)
  *
  * CONFIGURATION:
- * - Login attempts: 5 per 15 minutes per IP
- * - Login attempts: 3 per 15 minutes per email (stricter)
+ * - Login attempts: 100 per 15 minutes per IP (shared school networks)
+ * - Login attempts: 3 per 15 minutes per email (stricter), reset on success
  * - Signup attempts: 3 per hour per IP
  * - OAuth attempts: 100 per 15 minutes per IP (high limit for shared school networks)
  * - Chatbot requests: 5 per 15 minutes per user
- * - Notification creation (teachers): 10 per hour per user
- * - Notification creation (admins): 50 per hour per user
- * - Notification deletion (teachers): 20 per hour per user
- * - Notification deletion (admins): 100 per hour per user
  * - Notification mark-read: 30 per 15 minutes per user
  *
  * MIGRATION FROM REDIS:
@@ -33,6 +29,7 @@ import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { rateLimitSubject, wideRateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { config } from 'dotenv';
 
 // Load environment variables from .env file
@@ -55,14 +52,16 @@ const logger = createServerLogger('rateLimiter');
  * - Critical fix for timeout issues (was creating client per request)
  *
  * **Why Service Role?**
- * - The `rate_limits` table has RLS enabled with policies that allow all operations
- * - However, the table grants are restricted to `service_role` only
+ * - The `rate_limits` table has RLS enabled; its policies are `TO service_role` only
+ *   and anon/authenticated have no grant (20260902095000_security_rate_limits_table.sql)
  * - Using the anon client (from `locals.supabase`) causes permission errors
  * - Service role bypasses RLS and has full table access
  *
  * **Security**:
  * - Rate limiting is a server-side system operation (not user-initiated)
- * - No user data or PII is stored in rate_limits table (only counters)
+ * - rate_limits keys contain personal data: IP addresses and emails
+ *   (e.g. `ratelimit:login:ip:<ip>`, `ratelimit:login:email:<email>`), next to a counter
+ *   and an expiry date
  * - Table is never exposed to client-side code
  *
  * **Performance**:
@@ -136,13 +135,14 @@ export interface RateLimitResult {
 	retryAfter?: number;
 }
 
-type UserRole = Database['public']['Enums']['user_role'];
-
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
 const ELEVATION_UNAVAILABLE_MESSAGE = 'Élévation indisponible. Réessayer plus tard.';
+
+/** Seuil du compteur /48 d'un plafond par adresse : dix fois celui du /64 (L224, David, 2026-12-19). */
+const WIDE_PREFIX_FACTOR = 10;
 
 // ============================================================================
 // CORE RATE LIMITING LOGIC
@@ -247,6 +247,54 @@ async function checkRateLimitWithMessage(
 	return { allowed: true };
 }
 
+/**
+ * Plafond par adresse (L152, L224). Un compteur par sujet ({@link rateLimitSubject} : IPv4
+ * entière, IPv6 par /64) ; en IPv6, un second compteur par /48, au seuil
+ * {@link WIDE_PREFIX_FACTOR} fois plus large : un /48 (tunnel gratuit) contient 65 536 blocs
+ * /64, donc autant de compteurs /64. Large, car un opérateur mobile range beaucoup d'abonnés
+ * différents dans un même /48.
+ *
+ * Le /48 n'est compté que si le /64 a laissé passer : un essai déjà refusé ne l'use pas. En
+ * cas de panne, le /48 suit la conduite du /64 (`failClosed`).
+ *
+ * @param prefix - Début de la clé (`ratelimit:login:ip`) ; clé /48 : `<prefix>/48:<préfixe>`
+ * @returns La clé /64 (pour les journaux) et le résultat
+ */
+async function checkAddressRateLimit(
+	prefix: string,
+	ip: string,
+	maxAttempts: number,
+	windowSeconds: number,
+	message: string,
+	failClosed = false
+): Promise<{ key: string; result: RateLimitResult }> {
+	const subject = rateLimitSubject(ip);
+	const key = `${prefix}:${subject}`;
+	const result = await checkRateLimitWithMessage(
+		key,
+		maxAttempts,
+		windowSeconds,
+		message,
+		failClosed
+	);
+	const wide = wideRateLimitSubject(subject);
+	if (!result.allowed || wide === null) return { key, result };
+
+	const wideKey = `${prefix}/48:${wide}`;
+	const wideResult = await checkRateLimitWithMessage(
+		wideKey,
+		maxAttempts * WIDE_PREFIX_FACTOR,
+		windowSeconds,
+		message,
+		failClosed
+	);
+	if (!wideResult.allowed) {
+		// `maskKey` ne garde que le dernier groupe : dire ici que le refus vient du /48
+		logger.warn('Address rate limit exceeded by /48 prefix', { prefix });
+	}
+	return { key: wideResult.allowed ? key : wideKey, result: wideResult };
+}
+
 // ============================================================================
 // UTILITY FUNCTIONS
 // ============================================================================
@@ -302,16 +350,22 @@ function maskKey(key: string): string {
 // PUBLIC API
 // ============================================================================
 
+/** Connexions par IP et par 15 minutes : une classe entière se connecte depuis le réseau de l'établissement. */
+export const LOGIN_IP_LIMIT = 100;
+
 /**
  * Check login rate limit by IP address
  *
  * Prevents brute force attacks by limiting login attempts from a single IP address.
  * This is the first line of defense - checked before email-based rate limiting.
  *
- * **Rate Limit**: 5 attempts per 15 minutes per IP
+ * **Rate Limit**: 100 attempts per 15 minutes per IP
  *
  * **Security Considerations**:
- * - Shared IPs (schools, offices): Multiple users behind NAT may hit this limit
+ * - Shared IPs (schools, offices): a whole class, its teacher and the class next door log in
+ *   from ONE school IP. The former cap (5) locked out a teacher in front of a class
+ *   (2026-12-11). 100 lets two classes through; guessing a password stays bounded by the
+ *   per-email limit (3 per 15 min, {@link checkLoginRateLimitByEmail}).
  * - VPN/Proxy: Attackers can bypass by rotating IPs, hence email-based limit is also used
  * - Fail-open: If database is unavailable, allows requests (prevents DoS)
  *
@@ -354,10 +408,10 @@ export async function checkLoginRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open rather than blocking legitimate users
 	}
 
-	const key = `ratelimit:login:ip:${ip}`;
-	const result = await checkRateLimitWithMessage(
-		key,
-		5,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:login:ip',
+		ip,
+		LOGIN_IP_LIMIT,
 		900, // 15 minutes
 		'Trop de tentatives de connexion. Réessayer dans 15 minutes.'
 	);
@@ -450,9 +504,36 @@ export async function checkLoginRateLimitByEmail(email: string): Promise<RateLim
 }
 
 /**
+ * Remet à zéro le compteur de connexion d'une adresse, après une connexion réussie.
+ *
+ * Ainsi seuls les échecs CONSÉCUTIFS comptent : un élève qui se connecte plusieurs fois sans
+ * se tromper n'est jamais bloqué (2026-12-11 : des élèves l'étaient au 4e essai en 15 min).
+ * Trois échecs de suite bloquent toujours l'adresse 15 min. Le compteur par IP n'est pas
+ * touché. Ne lève jamais : la connexion a déjà réussi, une panne ne doit pas la faire échouer.
+ */
+export async function clearLoginRateLimitByEmail(email: string): Promise<void> {
+	if (!email) return;
+	await clearRateLimit(`ratelimit:login:email:${email.toLowerCase().trim()}`);
+}
+
+/** Efface le compteur d'une clé. Ne lève jamais : une panne laisse le compteur tel quel. */
+async function clearRateLimit(key: string): Promise<void> {
+	try {
+		const { error } = await getServiceRoleClient()
+			.from('rate_limits')
+			.delete()
+			.eq('key', key)
+			.select('key');
+		if (error) logger.error('Rate limit reset failed', { key: maskKey(key) });
+	} catch (error) {
+		logger.error('Rate limit reset error:', error);
+	}
+}
+
+/**
  * Check admin-elevation rate limit by IP address
  *
- * Mirrors {@link checkLoginRateLimitByIP} (same 5 / 15 min threshold) but uses a
+ * Mirrors {@link checkLoginRateLimitByIP} (threshold kept at 5 / 15 min) but uses a
  * DISTINCT bucket (`ratelimit:elevate:ip:*`) so that failed admin-elevation
  * attempts never consume the `/auth/login` budget. Sharing the login bucket
  * would let a fat-fingered admin password lock the admin out of the real login
@@ -474,9 +555,9 @@ export async function checkElevationRateLimitByIP(ip: string): Promise<RateLimit
 		return { allowed: false, message: ELEVATION_UNAVAILABLE_MESSAGE }; // Fermé (B8)
 	}
 
-	const key = `ratelimit:elevate:ip:${ip}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:elevate:ip',
+		ip,
 		5,
 		900, // 15 minutes
 		'Trop de tentatives. Réessayer dans 15 minutes.',
@@ -532,6 +613,9 @@ export async function checkElevationRateLimitByEmail(email: string): Promise<Rat
 	return result;
 }
 
+/** Inscriptions permises par adresse IP et par heure (classe de 35 élèves et ses essais ratés). */
+export const SIGNUP_IP_LIMIT = 100;
+
 /**
  * Check signup rate limit by IP address
  *
@@ -582,13 +666,14 @@ export async function checkSignupRateLimitByIP(ip: string): Promise<RateLimitRes
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:signup:${ip}`;
-	// A whole class typically self-registers together from ONE shared school IP, so the
-	// per-IP cap is generous (a class-sized burst). Abuse is bounded further by the
-	// per-email limit (checkSignupRateLimitByEmail) and by GoTrue's native signup limit.
-	const result = await checkRateLimitWithMessage(
-		key,
-		40,
+	// Toute une classe (jusqu'à 35 élèves) s'inscrit en même temps depuis UNE adresse IP
+	// d'établissement, avec des envois ratés (code de classe mal tapé, nouvel essai) : la
+	// limite par IP est large. L'abus reste borné par la limite par adresse
+	// (checkSignupRateLimitByEmail) et par celle de GoTrue.
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:signup',
+		ip,
+		SIGNUP_IP_LIMIT,
 		3600, // 1 hour
 		"Trop d'inscriptions depuis ce réseau. Réessayer dans 1 heure."
 	);
@@ -701,6 +786,39 @@ export async function checkPrivateLessonInvitationRateLimit(
 }
 
 /**
+ * Lien d'inscription d'une classe (`/auth/register?code=…`) : lectures par réseau.
+ *
+ * Ouvrir le lien affiche le nom de la classe et celui de l'école (décision de David du
+ * 2026-12-08) : sans plafond, la page servirait à essayer des codes au hasard. Une classe
+ * entière ouvre le lien depuis le même réseau du lycée, parfois deux classes dans l'heure, et
+ * sans JavaScript la page se relit après chaque envoi raté (avec JavaScript, `enhance` ne
+ * relit pas la page après un refus) : 200 par heure. Fermé en cas de panne : on ne montre
+ * rien qu'on n'a pas pu compter.
+ */
+export async function checkClassSignupLinkRateLimitByIP(ip: string): Promise<RateLimitResult> {
+	const message = 'Trop de tentatives depuis ce réseau. Réessayer dans 1 heure.';
+	if (!ip) {
+		logger.warn('Missing IP address for class signup link rate limit check');
+		return { allowed: false, message };
+	}
+
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:signup-link',
+		ip,
+		200,
+		3600,
+		message,
+		true
+	);
+
+	if (!result.allowed) {
+		logger.warn('Class signup link rate limit exceeded by IP', { ip: maskKey(key) });
+	}
+
+	return result;
+}
+
+/**
  * « J'inscris mon enfant » : plafond par classe (M1 bis, David, 2026-10-21).
  *
  * Au plus 5 inscriptions par classe et par 24 h : un code de classe qui circule n'ouvre pas une
@@ -781,9 +899,9 @@ export async function checkPasswordResetRateLimitByIP(ip: string): Promise<RateL
 	if (!ip) {
 		return { allowed: true }; // Fail open
 	}
-	const key = `ratelimit:pwreset:ip:${ip}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:pwreset:ip',
+		ip,
 		20,
 		3600,
 		'Trop de demandes de réinitialisation. Réessayer plus tard.'
@@ -858,9 +976,9 @@ export async function checkOAuthRateLimitByIP(ip: string): Promise<RateLimitResu
 		return { allowed: true }; // Fail open
 	}
 
-	const key = `ratelimit:oauth:${ip}`;
-	const result = await checkRateLimitWithMessage(
-		key,
+	const { key, result } = await checkAddressRateLimit(
+		'ratelimit:oauth',
+		ip,
 		100, // High limit for shared school networks
 		900, // 15 minutes
 		'Trop de tentatives OAuth. Réessayer dans 15 minutes.'
@@ -950,193 +1068,6 @@ export async function checkChatbotRateLimit(userId: string): Promise<RateLimitRe
 
 	if (!result.allowed) {
 		logger.warn('Chatbot rate limit exceeded', { userId: maskKey(key) });
-	}
-
-	return result;
-}
-
-/**
- * Check notification creation rate limit by user ID and role
- *
- * Prevents notification spam by limiting how many notifications a user can create.
- * Different limits apply based on user role:
- * - Teachers: Can create 10 notifications per hour (for class announcements)
- * - Admins: Can create 50 notifications per hour (for system-wide announcements)
- *
- * **Rate Limits**:
- * - Teachers: 10 notifications per hour
- * - Admins: 50 notifications per hour
- *
- * **Why Role-Based Limits?**
- * - Teachers typically send notifications to their classes (smaller audience)
- * - Admins may need to send system-wide notifications (larger audience, more urgent)
- * - Higher admin limit accommodates emergency situations and system maintenance
- *
- * **Security Considerations**:
- * - Prevents notification spam to students
- * - Protects database from excessive notification records
- * - Fail-open: Allows requests if database is unavailable
- *
- * @param userId - User ID from authenticated session
- * @param role - User role ('teacher' or 'admin')
- * @returns Rate limit result object
- * @returns result.allowed - `true` if notification creation allowed, `false` if rate limited
- * @returns result.message - User-friendly French error message (only if `allowed: false`)
- * @returns result.retryAfter - Seconds until rate limit resets (only if `allowed: false`)
- *
- * @example In notification creation action (teacher)
- * ```typescript
- * export const actions = {
- *   create: async ({ locals: { user } }) => {
- *     // Get user role from database
- *     const { data: profile } = await supabase
- *       .from('profiles')
- *       .select('role')
- *       .eq('id', user.id)
- *       .single();
- *
- *     // Check rate limit
- *     const rateLimit = await checkNotificationCreateRateLimit(user.id, profile.role);
- *     if (!rateLimit.allowed) {
- *       return fail(429, { error: rateLimit.message });
- *     }
- *
- *     // Create notification...
- *   }
- * };
- * ```
- *
- * @example In API endpoint with retry header
- * ```typescript
- * const rateLimit = await checkNotificationCreateRateLimit(userId, 'teacher');
- * if (!rateLimit.allowed) {
- *   return json(
- *     { error: rateLimit.message },
- *     {
- *       status: 429,
- *       headers: {
- *         'Retry-After': rateLimit.retryAfter?.toString() || '3600'
- *       }
- *     }
- *   );
- * }
- * ```
- */
-export async function checkNotificationCreateRateLimit(
-	userId: string,
-	role: UserRole
-): Promise<RateLimitResult> {
-	if (!userId) {
-		logger.warn('Missing user ID for notification create rate limit check');
-		return { allowed: true }; // Fail open
-	}
-
-	const maxAttempts = role === 'admin' ? 50 : 10; // Teachers default to 10
-	const windowSeconds = 3600; // 1 hour
-
-	const key = `notification_create:${userId}`;
-	const result = await checkRateLimitWithMessage(
-		key,
-		maxAttempts,
-		windowSeconds,
-		'Limite de création de notifications atteinte. Réessayer plus tard.'
-	);
-
-	if (!result.allowed) {
-		logger.warn('Notification creation rate limit exceeded', {
-			userId: maskKey(key),
-			role,
-			maxAttempts
-		});
-	}
-
-	return result;
-}
-
-/**
- * Check notification deletion rate limit by user ID and role
- *
- * Prevents spam deletion by limiting deletes per user.
- * Higher limits than creation to allow bulk cleanup and testing.
- *
- * Rate Limits:
- * - Teachers: 20 deletions per hour
- * - Admins: 100 deletions per hour
- *
- * **Why Higher Than Creation Limits?**
- * - Bulk cleanup operations may require deleting many notifications
- * - Testing and development workflows need more deletions
- * - Deletes are less risky than creates (no spam impact)
- *
- * **Security Considerations**:
- * - Prevents automated deletion spam
- * - Protects database from excessive write operations
- * - Fail-open: Allows requests if database is unavailable
- *
- * @param userId - User ID from authenticated session
- * @param role - User role ('teacher' or 'admin')
- * @returns Rate limit result object
- * @returns result.allowed - `true` if deletion allowed, `false` if rate limited
- * @returns result.message - User-friendly French error message (only if `allowed: false`)
- * @returns result.retryAfter - Seconds until rate limit resets (only if `allowed: false`)
- *
- * @example In notification deletion action (teacher)
- * ```typescript
- * export const actions = {
- *   delete: async ({ locals: { user } }) => {
- *     // Check rate limit
- *     const rateLimit = await checkNotificationDeleteRateLimit(user.id, 'teacher');
- *     if (!rateLimit.allowed) {
- *       return fail(429, { error: rateLimit.message });
- *     }
- *
- *     // Delete notification...
- *   }
- * };
- * ```
- *
- * @example In API endpoint with retry header
- * ```typescript
- * const rateLimit = await checkNotificationDeleteRateLimit(userId, 'admin');
- * if (!rateLimit.allowed) {
- *   return json(
- *     { error: rateLimit.message },
- *     {
- *       status: 429,
- *       headers: {
- *         'Retry-After': rateLimit.retryAfter?.toString() || '3600'
- *       }
- *     }
- *   );
- * }
- * ```
- */
-export async function checkNotificationDeleteRateLimit(
-	userId: string,
-	role: UserRole
-): Promise<RateLimitResult> {
-	if (!userId) {
-		logger.warn('Missing user ID for notification delete rate limit check');
-		return { allowed: true }; // Fail open
-	}
-
-	const maxAttempts = role === 'admin' ? 100 : 20; // 2x higher than create
-	const windowSeconds = 3600; // 1 hour
-
-	const key = `notification_delete:${userId}`;
-	const result = await checkRateLimitWithMessage(
-		key,
-		maxAttempts,
-		windowSeconds,
-		'Limite de suppression de notifications atteinte. Réessayer plus tard.'
-	);
-
-	if (!result.allowed) {
-		logger.warn('Notification deletion rate limit exceeded', {
-			userId: maskKey(key),
-			role,
-			maxAttempts
-		});
 	}
 
 	return result;
@@ -1337,4 +1268,9 @@ export async function checkEndpointRateLimit(
 	windowSeconds: number
 ): Promise<RateLimitResult> {
 	return checkRateLimitWithMessage(key, maxRequests, windowSeconds, 'Trop de requêtes.');
+}
+
+/** Efface le compteur d'un endpoint (`checkEndpointRateLimit`). Ne lève jamais. */
+export async function clearEndpointRateLimit(key: string): Promise<void> {
+	await clearRateLimit(key);
 }

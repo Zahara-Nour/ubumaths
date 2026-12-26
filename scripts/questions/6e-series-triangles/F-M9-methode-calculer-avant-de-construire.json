@@ -1,0 +1,103 @@
+{
+	"id": "f4f9235d-30d3-4beb-8caa-0117834d2a9d",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-176"
+	},
+	"title": "Méthode : calculer un angle avant de construire",
+	"description": "Choix de la démarche : avant de construire, calculer l'angle en B avec la somme des angles (mesures tirées ; pièges : tracer c en A, en B, impossible)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{l}}\\,\\text{cm}$, $\\widehat{BAC}={{a}}^\\circ$ et $\\widehat{ACB}={{c}}^\\circ$. Par quoi commencer ?\n\n```choix\n- Calculer $\\widehat{ABC}$ avec la somme des angles\n- Tracer en $A$ un angle de ${{c}}^\\circ$\n- Tracer en $B$ un angle de ${{c}}^\\circ$\n- Rien : on ne peut pas construire ce triangle\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "5..7"
+				},
+				{
+					"name": "a",
+					"expression": "30..70"
+				},
+				{
+					"name": "c",
+					"expression": "40..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour construire à partir de $[AB]$, il faut les angles **en $A$ et en $B$**. L'angle en $C$ n'est pas au bout de $[AB]$.",
+					"On le calcule : $\\widehat{ABC}=180^\\circ-{{a}}^\\circ-{{c}}^\\circ=\\textcolor{{{color:primary.0}}}{{{eval:180-a-c}}^\\circ}$, puis on construit comme avec un côté et deux angles."
+				]
+			},
+			"hint": "Pour construire à partir de $[AB]$, de quels angles a-t-on besoin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "calculer l'angle en B",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6",
+				"a": "50",
+				"c": "70"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : angle de c en A",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6",
+				"a": "50",
+				"c": "70"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : angle de c en B",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6",
+				"a": "50",
+				"c": "70"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6",
+				"a": "50",
+				"c": "70"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

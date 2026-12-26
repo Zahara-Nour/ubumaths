@@ -1,0 +1,558 @@
+{
+	"id": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+	"title": "Mettre un problème en inéquation",
+	"description": "« Au plus », « au moins » : choisir l'inéquation qui traduit la situation, puis la valeur entière extrême",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:floor(((m)-(f))/(a))}}"
+				}
+			],
+			"statement": "Une course de taxi coûte ${{f}}~\\unit{€}$ de prise en charge, puis ${{a}}~\\unit{€}$ par kilomètre. Léo dispose d'**au plus** ${{m}}~\\unit{€}$. On note $x$ la distance parcourue, en km.\n\nQuelle inéquation traduit la situation ?\n\n```choix\n- ${{f}}+{{a}}x\\leqslant {{m}}$\n- ${{f}}+{{a}}x<{{m}}$\n- ${{f}}+{{a}}x\\geqslant {{m}}$\n- ${{a}}+{{f}}x\\leqslant {{m}}$\n```\n\nQuelle distance entière maximale, en km, Léo peut-il parcourir ?\n\n$$?~\\unit{km}$$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "25..60"
+				}
+			],
+			"conditions": ["f != a"],
+			"correction": {
+				"steps": [
+					"« **Au plus** $m$ » se traduit par « $\\leqslant m$ » (l'égalité est permise) ; le prix est ${{f}}+{{a}}x$.",
+					"$$\\textcolor{{{color:primary.0}}}{{{f}}+{{a}}x\\leqslant {{m}}}\\iff {{a}}x\\leqslant {{eval:(m)-(f)}}\\iff x\\leqslant \\dfrac{ {{eval:(m)-(f)}} }{ {{a}} }$$",
+					"La plus grande distance entière est $\\textcolor{{{color:primary.1}}}{{{eval:floor(((m)-(f))/(a))}}}~\\unit{km}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:-floor(-((m)+(f))/(a))}}"
+				}
+			],
+			"statement": "Une association vend des billets à ${{a}}~\\unit{€}$ ; la salle lui coûte ${{f}}~\\unit{€}$. Elle veut un bénéfice d'**au moins** ${{m}}~\\unit{€}$. On note $x$ le nombre de billets vendus.\n\nQuelle inéquation traduit la situation ?\n\n```choix\n- ${{a}}x-{{f}}\\geqslant {{m}}$\n- ${{a}}x-{{f}}>{{m}}$\n- ${{a}}x-{{f}}\\leqslant {{m}}$\n- ${{a}}x+{{f}}\\geqslant {{m}}$\n```\n\nCombien de billets doit-elle vendre au minimum ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..12"
+				},
+				{
+					"name": "f",
+					"expression": "50..200"
+				},
+				{
+					"name": "m",
+					"expression": "100..400"
+				}
+			],
+			"conditions": ["mod((m)+(f), a) != 0"],
+			"correction": {
+				"steps": [
+					"Le bénéfice est la recette moins le coût : ${{a}}x-{{f}}$. « **Au moins** $m$ » se traduit par « $\\geqslant m$ ».",
+					"$$\\textcolor{{{color:primary.0}}}{{{a}}x-{{f}}\\geqslant {{m}}}\\iff {{a}}x\\geqslant {{eval:(m)+(f)}}\\iff x\\geqslant \\dfrac{ {{eval:(m)+(f)}} }{ {{a}} }$$",
+					"Le plus petit nombre entier de billets est $\\textcolor{{{color:primary.1}}}{{{eval:-floor(-((m)+(f))/(a))}}}$."
+				]
+			}
+		},
+		{
+			"statement": "Une salle de sport propose deux formules. **Tarif A** : un abonnement de ${{f}}~\\unit{€}$, puis ${{a}}~\\unit{€}$ par séance. **Tarif B** : ${{b}}~\\unit{€}$ par séance, sans abonnement. On note $x$ le nombre de séances.\n\nLéo veut que le tarif A {{if:w==0|soit **strictement moins cher** que|ne coûte **pas plus cher** que}} le tarif B.\n\nQuelle inéquation traduit la situation ?\n\n```choix\n- ${{f}}+{{a}}x{{if:w==0|<|\\leqslant }}{{b}}x$\n- ${{f}}+{{a}}x{{if:w==0|\\leqslant |<}}{{b}}x$\n- ${{f}}+{{a}}x{{if:w==0|>|\\geqslant }}{{b}}x$\n- ${{f}}+{{b}}x{{if:w==0|<|\\leqslant }}{{a}}x$\n```\n\nCombien de séances faut-il faire au minimum ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "g",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(g)"
+				},
+				{
+					"name": "m",
+					"expression": "4..14"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(g)*(m)+(t)*(j)"
+				},
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{if:w==0|{{eval:floor((f)/(g))+1}}|{{eval:-floor(-(f)/(g))}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|{{eval:-floor(-(f)/(g))}}|{{eval:floor((f)/(g))+1}}}}",
+							"message": "Regarde si l'inégalité est stricte ou large : le nombre où les deux tarifs sont égaux est-il lui-même solution ?",
+							"label": "Inégalité stricte et large confondues"
+						},
+						{
+							"answer": "{{eval:floor((f)/(g))}}",
+							"message": "Tu as arrondi du mauvais côté : le nombre de séances doit vérifier l'inégalité de l'énoncé.",
+							"label": "Arrondi à l'entier inférieur"
+						},
+						{
+							"answer": "{{if:w==0|{{eval:floor((f)/(a))+1}}|{{eval:-floor(-(f)/(a))}}}}",
+							"message": "Les termes en $x$ sont des deux côtés : regroupe-les avant de diviser, par la différence des deux prix par séance.",
+							"label": "Division par le prix du tarif A seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le tarif A coûte ${{f}}+{{a}}x$ et le tarif B ${{b}}x$. {{if:w==0|« **Strictement moins cher** » se traduit par « $<$ ».|« Ne coûte **pas plus cher** » se traduit par « $\\leqslant$ » (l'égalité est permise).}}",
+					"$$\\textcolor{{{color:primary.0}}}{{{f}}+{{a}}x{{if:w==0|<|\\leqslant }}{{b}}x}\\iff {{f}}{{if:w==0|<|\\leqslant }}{{g}}x\\iff x{{if:w==0|>|\\geqslant }}\\dfrac{ {{f}} }{ {{g}} }$$",
+					"On divise par ${{g}}$, un nombre positif : le sens ne change pas. Le plus petit nombre entier de séances qui convient est $\\textcolor{{{color:primary.1}}}{{{if:w==0|{{eval:floor((f)/(g))+1}}|{{eval:-floor(-(f)/(g))}}}}}$."
+				]
+			},
+			"hint": "Écris le prix de chaque tarif en fonction de $x$, puis demande-toi si « moins cher » et « pas plus cher » désignent la même inégalité."
+		},
+		{
+			"statement": "Un rectangle a pour côtés $x$ et $x+{{a}}$, en cm. Son périmètre {{if:w==0|ne doit **pas dépasser**|doit être **strictement inférieur à**}} ${{P}}~\\unit{cm}$.\n\nQuelle inéquation traduit la situation ?\n\n```choix\n- $2x+2(x+{{a}}){{if:w==0|\\leqslant |<}}{{P}}$\n- $2x+2(x+{{a}}){{if:w==0|<|\\leqslant }}{{P}}$\n- $x+(x+{{a}}){{if:w==0|\\leqslant |<}}{{P}}$\n- $x(x+{{a}}){{if:w==0|\\leqslant |<}}{{P}}$\n```\n\nQuelle est la plus grande valeur entière de $x$, en cm ?\n\n$$?~\\unit{cm}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "6..15"
+				},
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "P",
+					"expression": "eval:2*(a)+4*(m)+(t)*(j)"
+				},
+				{
+					"name": "w",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{if:w==0|{{eval:floor(((P)-2*(a))/4)}}|{{eval:-floor(-((P)-2*(a))/4)-1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w==0|{{eval:-floor(-((P)-2*(a))/4)-1}}|{{eval:floor(((P)-2*(a))/4)}}}}",
+							"message": "Regarde si l'inégalité est stricte ou large : la valeur où le périmètre est égal à la limite est-elle solution ?",
+							"label": "Inégalité stricte et large confondues"
+						},
+						{
+							"answer": "{{eval:-floor(-((P)-2*(a))/4)}}",
+							"message": "Tu as arrondi du mauvais côté : la valeur de $x$ doit vérifier l'inégalité de l'énoncé.",
+							"label": "Arrondi à l'entier supérieur"
+						},
+						{
+							"answer": "{{if:w==0|{{eval:floor(((P)-(a))/2)}}|{{eval:-floor(-((P)-(a))/2)-1}}}}",
+							"message": "Tu as résolu avec le demi-périmètre : le périmètre compte chaque côté du rectangle deux fois.",
+							"label": "Demi-périmètre (le 2 oublié)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre est la somme des quatre côtés : $x+(x+{{a}})+x+(x+{{a}})=2x+2(x+{{a}})$. {{if:w==0|« Ne doit pas dépasser » se traduit par « $\\leqslant$ ».|« Strictement inférieur » se traduit par « $<$ ».}}",
+					"$$\\textcolor{{{color:primary.0}}}{2x+2(x+{{a}}){{if:w==0|\\leqslant |<}}{{P}}}\\iff 4x+{{eval:2*(a)}}{{if:w==0|\\leqslant |<}}{{P}}\\iff 4x{{if:w==0|\\leqslant |<}}{{eval:(P)-2*(a)}}\\iff x{{if:w==0|\\leqslant |<}}\\dfrac{ {{eval:(P)-2*(a)}} }{4}$$",
+					"On divise par $4$, un nombre positif : le sens ne change pas. La plus grande valeur entière de $x$ est $\\textcolor{{{color:primary.1}}}{{{if:w==0|{{eval:floor(((P)-2*(a))/4)}}|{{eval:-floor(-((P)-2*(a))/4)-1}}}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Le périmètre d'un rectangle compte chaque côté deux fois. Attention : « ne pas dépasser » et « strictement inférieur » ne donnent pas la même inégalité."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0", "11"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"f": "5",
+				"m": "40"
+			},
+			"description": "5 + 3x ⩽ 40 : 11 km",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "11"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"f": "5",
+				"m": "40"
+			},
+			"description": "Erreur : inégalité stricte",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"f": "5",
+				"m": "40"
+			},
+			"description": "Erreur : arrondi au-dessus (12)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "32"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"f": "100",
+				"m": "150"
+			},
+			"description": "8x − 100 ⩾ 150 : 32 billets",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "32"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"f": "100",
+				"m": "150"
+			},
+			"description": "Erreur : coût ajouté",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "31"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"f": "100",
+				"m": "150"
+			},
+			"description": "Erreur : arrondi en dessous (31)",
+			"variationIndex": 1
+		},
+		{
+			"description": "F8a : 42 + 5x < 12x : 7 séances",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "42",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "7"]
+		},
+		{
+			"description": "F8a : 40 + 5x < 12x : 6 séances",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "40",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "6"]
+		},
+		{
+			"description": "F8a : 42 + 5x ⩽ 12x : 6 séances",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "42",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "6"]
+		},
+		{
+			"description": "F8a : égalité comptée pour une inégalité stricte",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "42",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : le nombre où les deux tarifs sont égaux est-il lui-même solution ?"
+			},
+			"answers": ["0", "6"]
+		},
+		{
+			"description": "F8a : inégalité large lue comme stricte",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "42",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : le nombre où les deux tarifs sont égaux est-il lui-même solution ?"
+			},
+			"answers": ["0", "7"]
+		},
+		{
+			"description": "F8a : arrondi à l'entier inférieur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "40",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi du mauvais côté : le nombre de séances doit vérifier l'inégalité de l'énoncé."
+			},
+			"answers": ["0", "5"]
+		},
+		{
+			"description": "F8a : division par a seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "40",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes en $x$ sont des deux côtés : regroupe-les avant de diviser, par la différence des deux prix par séance."
+			},
+			"answers": ["0", "9"]
+		},
+		{
+			"description": "F8a : inégalité de sens inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "40",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "6"]
+		},
+		{
+			"description": "F8a : tarifs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"g": "7",
+				"f": "40",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "6"]
+		},
+		{
+			"description": "F8b : 4x + 6 ⩽ 50 : x = 11",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "11"]
+		},
+		{
+			"description": "F8b : 4x + 6 < 50 : x = 10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "10"]
+		},
+		{
+			"description": "F8b : 4x + 8 ⩽ 45 : x = 9",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"P": "45",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "9"]
+		},
+		{
+			"description": "F8b : strict sans égalité : 9",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"P": "45",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "9"]
+		},
+		{
+			"description": "F8b : « ne pas dépasser » lu comme strict",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la valeur où le périmètre est égal à la limite est-elle solution ?"
+			},
+			"answers": ["0", "10"]
+		},
+		{
+			"description": "F8b : « strictement inférieur » lu comme large",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : la valeur où le périmètre est égal à la limite est-elle solution ?"
+			},
+			"answers": ["0", "11"]
+		},
+		{
+			"description": "F8b : arrondi à l'entier supérieur",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"P": "45",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as arrondi du mauvais côté : la valeur de $x$ doit vérifier l'inégalité de l'énoncé."
+			},
+			"answers": ["0", "10"]
+		},
+		{
+			"description": "F8b : demi-périmètre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as résolu avec le demi-périmètre : le périmètre compte chaque côté du rectangle deux fois."
+			},
+			"answers": ["0", "23"]
+		},
+		{
+			"description": "F8b : sans le 2 dans l'inéquation",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2", "11"]
+		},
+		{
+			"description": "F8b : aire au lieu du périmètre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"P": "50",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3", "11"]
+		}
+	]
+}

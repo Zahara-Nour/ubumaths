@@ -1,0 +1,24 @@
+{
+  "duree_min": 55,
+  "description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie ; compléter le tableau de valeurs et tracer la droite sur le sujet.",
+  "fiches": [
+    {
+      "sujet": "A",
+      "title": "Évaluation 2 : fonctions affines (sujet A)",
+      "exercises": [
+        { "key": "A1", "title": "Trois questions de cours (évaluation 2, sujet A)" },
+        { "key": "A2", "title": "Une fonction affine, puis deux droites (évaluation 2, sujet A)" },
+        { "key": "A3", "title": "Le remplissage d'une cuve (évaluation 2, sujet A)" }
+      ]
+    },
+    {
+      "sujet": "B",
+      "title": "Évaluation 2 : fonctions affines (sujet B)",
+      "exercises": [
+        { "key": "B1", "title": "Trois questions de cours (évaluation 2, sujet B)" },
+        { "key": "B2", "title": "Une fonction affine, puis deux droites (évaluation 2, sujet B)" },
+        { "key": "B3", "title": "Le chauffe-eau (évaluation 2, sujet B)" }
+      ]
+    }
+  ]
+}

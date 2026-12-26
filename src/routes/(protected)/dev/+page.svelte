@@ -42,6 +42,18 @@
 			description: 'Le composant de roue de tirage au sort.'
 		},
 		{
+			href: '/dev/czar-demo',
+			title: 'Démonstration du Czar',
+			description:
+				'La Bataille contre le Czar au tableau, avec des élèves imaginaires : sons et effets, sans compte d’élève.'
+		},
+		{
+			href: '/dev/grand-prix-demo',
+			title: 'Démonstration du Grand Prix',
+			description:
+				'Le Grand Prix de Phynances au tableau, avec des élèves imaginaires : course, foule et sons, sans compte d’élève.'
+		},
+		{
 			href: '/dev/champ-math',
 			title: 'Champ de saisie MathLive',
 			description: 'Le champ mathématique, ses options et ce qu’il produit.'
@@ -56,6 +68,12 @@
 			title: 'Cadres arrondis',
 			description:
 				'Banc de contrôle des cadres autour d’une formule, à chaque mise à jour de MathLive.'
+		},
+		{
+			href: '/dev/banc-trace',
+			title: 'Banc des courbes difficiles',
+			description:
+				'Notre tracé à côté de celui du simulateur NumWorks : sin(1/x), ln x, √x, tan x, morceaux…'
 		},
 		{
 			href: '/dev/polices',
@@ -98,6 +116,16 @@
 			href: '/dev/latex-vers-ubumark',
 			title: 'LaTeX vers ubumark',
 			description: 'Traduction d’un texte LaTeX en ubumark.'
+		},
+		{
+			href: '/dev/correction-simple',
+			title: 'Correction simple',
+			description: 'Lignes à case et « Ta réponse » : dos de flash-card et liste de résultats.'
+		},
+		{
+			href: '/dev/resultat-attendu',
+			title: 'Résultat attendu',
+			description: 'Les réponses seules, sorte d’énoncé par sorte d’énoncé.'
 		},
 		{
 			href: '/dev/carte-question',

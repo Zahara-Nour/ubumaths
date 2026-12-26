@@ -1,0 +1,80 @@
+{
+	"id": "7f0fbff0-88ee-41b7-962c-8ddeb3880a9d",
+	"title": "Calculer un quotient",
+	"description": "Un nombre décimal par un entier",
+	"grades": ["6"],
+	"level": 5,
+	"delay": 15,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:a*b/10;d}}:{{b}}"
+				},
+				{
+					"name": "expression1",
+					"expression": "c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a*b/10;d}} \\div {{b}} = {{solution}} $ car $ {{eval:c;d}} \\times {{b}} = {{eval:a*b/10;d}}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "6,3 : 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "oubli de la virgule : 7",
+			"variationIndex": 0
+		}
+	]
+}

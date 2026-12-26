@@ -1,0 +1,1128 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Choisir la bonne écriture : le calcul algébrique",
+		"id": "b84ee4d9-a6f8-4549-992a-9708bfeb47f4"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "601b5a75-e1d0-4fb4-b2f3-b99fcdbb7eca",
+			"title": "2nde · Règles de calcul sur les puissances · Cours",
+			"series_type": "course",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Règles de calcul sur les puissances",
+			"part_name": "Puissances et racines carrées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les règles de calcul sur les puissances",
+					"templateId": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le produit ou le quotient de deux puissances",
+					"templateId": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances",
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les exposants négatifs",
+					"templateId": "97ca2ef8-f842-4077-bf86-ab5ba8a30924",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une puissance",
+					"templateId": "f6d63dfa-94a6-4be7-b19e-367405c574b6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be298e8d-412f-4de6-8e2c-a02c8c1dc4de",
+			"title": "2nde · Règles de calcul sur les puissances · Méthodes",
+			"series_type": "methods",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Règles de calcul sur les puissances",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : changer de base, factoriser une puissance",
+					"templateId": "206df04e-0c24-4938-be2a-079889e04cf5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle règle de calcul utiliser",
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire un calcul de puissances sous une seule puissance, étape par étape",
+					"templateId": "69b33e85-7007-4b80-babd-2dd5178c73ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un produit de puissances de même exposant sans calculatrice",
+					"templateId": "58e55361-f06b-441f-9372-2a4b4ea03483",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f014cffe-049a-4d1b-9982-097d36cf8054",
+			"title": "2nde · Règles de calcul sur les puissances · Applications",
+			"series_type": "applications",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Règles de calcul sur les puissances",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur d'une puissance",
+					"templateId": "8fb1a23a-6e98-4b58-8745-caf5fec3dc88",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un nombre comme une puissance",
+					"templateId": "747d5773-0e0d-4094-9c3b-11daef5e2463",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire sous la forme d'une seule puissance",
+					"templateId": "634b55b8-c626-4689-96e0-4fce37a14218",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un produit",
+					"templateId": "04b1cc7f-8630-4ff2-981c-95c2f57d1161",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un quotient",
+					"templateId": "73514cdb-b018-4aa9-b379-586fa8cd1d74",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire une expression avec des puissances",
+					"templateId": "777c5d31-83df-4b8f-90dd-f6baa3fb6b1f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3, 4, 5]
+				},
+				{
+					"modele": "Puissances : bases cachées",
+					"templateId": "fa0dd978-a74e-4488-bcfd-026aef0288cc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0b63492b-dcb5-41d1-ad4d-6feefe058688",
+			"title": "2nde · Puissances de 10 et écriture scientifique · Applications",
+			"series_type": "applications",
+			"notion": "Puissances : calculs",
+			"notion_node_id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+			"group_name": "Puissances de 10 et écriture scientifique",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer avec des puissances de 10",
+					"templateId": "0369c9ac-5e72-4175-b40b-a23617f23615",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Écriture scientifique",
+					"templateId": "a80f1a52-d7ad-414e-ad42-6f0f2fe4e761",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Préfixes et puissances de 10",
+					"templateId": "204ac445-03a6-4c17-b4a3-67704cf664fd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c60c70b-e8a8-4b32-8c0a-d61d8e90cf72",
+			"title": "2nde · Première puissance qui dépasse un seuil · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "boucle non bornée",
+			"notion_node_id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+			"group_name": "Première puissance qui dépasse un seuil",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Première puissance qui dépasse un seuil, en Python",
+					"templateId": "bcc687bb-7552-408e-9577-b5393aedb465",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Boucle non bornée (while)",
+					"templateId": "3cacefc5-59a1-498e-a453-fc25369110f9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "aa211cb3-adf4-4843-8fb5-199d20935bb5",
+			"title": "2nde · Racines carrées · Cours",
+			"series_type": "course",
+			"notion": "Racines carrées : calculs",
+			"notion_node_id": "256f3dec-faad-4447-889f-553fd4096453",
+			"group_name": "Racines carrées",
+			"part_name": "Puissances et racines carrées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : racines carrées, les règles de calcul",
+					"templateId": "9408c663-7a6a-4b82-9b81-2a15c4334d6e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou Faux : racines et opérations",
+					"templateId": "0d2edda7-1d90-46ee-b07d-792ebbd43849",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Une racine carrée existe-t-elle ?",
+					"templateId": "516273a4-899d-4e12-8fe6-6cc1fa055442",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7db11729-5ab1-4a30-8c30-d6ed10878c98",
+			"title": "2nde · Racines carrées · Méthodes",
+			"series_type": "methods",
+			"notion": "Racines carrées : calculs",
+			"notion_node_id": "256f3dec-faad-4447-889f-553fd4096453",
+			"group_name": "Racines carrées",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : réduire une racine, l'ôter du dénominateur",
+					"templateId": "674a756e-8bdf-426f-b354-758f3a28b1ba",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c725e977-e5ff-4f64-8100-c124a2de7bb2",
+			"title": "2nde · Racines carrées · Applications",
+			"series_type": "applications",
+			"notion": "Racines carrées : calculs",
+			"notion_node_id": "256f3dec-faad-4447-889f-553fd4096453",
+			"group_name": "Racines carrées",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculs directs avec des racines",
+					"templateId": "4c79b893-f663-4e49-9e33-9fd3bacb7e3b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Racine d'un carré parfait",
+					"templateId": "5ddd58db-f08b-44d4-bc9c-67ee47250ace",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier la racine carrée d'un carré",
+					"templateId": "37ef27bc-d17f-4dd2-8825-2a655032b676",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire une racine carrée",
+					"templateId": "b1e27739-f316-47b0-b820-989d5b94af10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire une expression avec des racines carrées",
+					"templateId": "f57c0a5a-c76f-402d-8c94-49718f112ac2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des racines",
+					"templateId": "db1834a6-3374-47bd-94c9-87c9aa263604",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Rationaliser un dénominateur",
+					"templateId": "96ede34c-259b-43f0-b920-d9e90003576e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier l'égalité de deux expressions comportant des racines carrées",
+					"templateId": "498d6d3e-f7bc-4146-934e-b35184a99d8d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dad269c5-46b3-4ef9-b915-f804a4f6d3b3",
+			"title": "2nde · Racines carrées · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Racines carrées : calculs",
+			"notion_node_id": "256f3dec-faad-4447-889f-553fd4096453",
+			"group_name": "Racines carrées",
+			"part_name": "Puissances et racines carrées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que √(ab) = √a × √b",
+					"templateId": "efd6bdb4-5347-455d-9293-1ede6b1cebfe",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d6871212-d12d-40a1-8a3a-bdc0b64642a1",
+			"title": "2nde · Puissances et racines carrées · Bilan",
+			"series_type": "review",
+			"notion": "Nombres et calculs",
+			"notion_node_id": "ba60d71a-751d-42f2-96ab-ef3d1780351e",
+			"group_name": null,
+			"part_name": "Puissances et racines carrées",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : changer de base, factoriser une puissance",
+					"templateId": "206df04e-0c24-4938-be2a-079889e04cf5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : réduire une racine, l'ôter du dénominateur",
+					"templateId": "674a756e-8bdf-426f-b354-758f3a28b1ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul des puissances",
+					"templateId": "31f959ed-0147-4aea-be5b-979e81d9214a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une puissance",
+					"templateId": "f6d63dfa-94a6-4be7-b19e-367405c574b6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle règle de calcul utiliser",
+					"templateId": "78029184-b834-443c-b7ad-21ea8f095816",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'une puissance",
+					"templateId": "8fb1a23a-6e98-4b58-8745-caf5fec3dc88",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire sous la forme d'une seule puissance",
+					"templateId": "634b55b8-c626-4689-96e0-4fce37a14218",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un produit",
+					"templateId": "04b1cc7f-8630-4ff2-981c-95c2f57d1161",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Puissance d'un quotient",
+					"templateId": "73514cdb-b018-4aa9-b379-586fa8cd1d74",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire une expression avec des puissances",
+					"templateId": "777c5d31-83df-4b8f-90dd-f6baa3fb6b1f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3, 4, 5]
+				},
+				{
+					"modele": "Puissances : bases cachées",
+					"templateId": "fa0dd978-a74e-4488-bcfd-026aef0288cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des puissances de 10",
+					"templateId": "0369c9ac-5e72-4175-b40b-a23617f23615",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écriture scientifique",
+					"templateId": "a80f1a52-d7ad-414e-ad42-6f0f2fe4e761",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou Faux : racines et opérations",
+					"templateId": "0d2edda7-1d90-46ee-b07d-792ebbd43849",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une racine carrée existe-t-elle ?",
+					"templateId": "516273a4-899d-4e12-8fe6-6cc1fa055442",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculs directs avec des racines",
+					"templateId": "4c79b893-f663-4e49-9e33-9fd3bacb7e3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simplifier la racine carrée d'un carré",
+					"templateId": "37ef27bc-d17f-4dd2-8825-2a655032b676",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réduire une racine carrée",
+					"templateId": "b1e27739-f316-47b0-b820-989d5b94af10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer avec des racines",
+					"templateId": "db1834a6-3374-47bd-94c9-87c9aa263604",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Rationaliser un dénominateur",
+					"templateId": "96ede34c-259b-43f0-b920-d9e90003576e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d805fa93-5933-442a-a2ba-06aa40d1cedf",
+			"title": "2nde · Développer et réduire · Cours",
+			"series_type": "course",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Développer et réduire",
+			"part_name": "Calcul littéral",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les identités remarquables, (a + b + c)² et (a + b)³",
+					"templateId": "5aeb9eb4-8e64-4488-b45e-de69dfc1bdcd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les identités et les puissances d'une expression",
+					"templateId": "2aa118c4-51f6-4ec6-a74b-1886bbb1feef",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b+c)^2$",
+					"templateId": "f44a9209-32b5-467a-a2c2-2569b00f787d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Développer $(a+b)^3$",
+					"templateId": "f5cc8558-5bca-437a-beef-e79d0f141b88",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "3d4f0c98-a09b-48d2-ac59-90a26f6ff0a1",
+			"title": "2nde · Développer et réduire · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Développer et réduire",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Opposé d'une expression",
+					"templateId": "34e569e7-7834-456f-8e48-65b2a1183030",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Calcul littéral multiplicatif",
+					"templateId": "36a37542-6efd-473d-9d2b-37227e1bcc2f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4, 5, 6, 7]
+				},
+				{
+					"modele": "Développer avec une identité remarquable : coefficients négatifs ou fractions",
+					"templateId": "a1f649aa-265e-4dfa-8cc4-f88b978c4140",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer et réduire une somme de produits et de carrés",
+					"templateId": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b+c)^2$",
+					"templateId": "f44a9209-32b5-467a-a2c2-2569b00f787d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Développer $(a+b)^3$",
+					"templateId": "f5cc8558-5bca-437a-beef-e79d0f141b88",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "c2860eaf-de5b-4974-8386-cca9d06ae3d7",
+			"title": "2nde · Factoriser · Méthodes",
+			"series_type": "methods",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Factoriser",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : facteur commun ou identité remarquable pour factoriser",
+					"templateId": "1ea30a49-f068-42fd-b34b-ed556cc691ea",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "de61303f-7f17-4a91-be2e-28da2caddb4f",
+			"title": "2nde · Factoriser · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Factoriser",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Factoriser une expression du second degré",
+					"templateId": "d1648508-035e-4a2f-abce-87592365038f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [2, 3, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "ed6518b8-5c97-49fa-af73-01a04408d3e7",
+			"title": "2nde · Expressions fractionnaires · Cours",
+			"series_type": "course",
+			"notion": "expressions fractionnaires",
+			"notion_node_id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"group_name": "Expressions fractionnaires",
+			"part_name": "Calcul littéral",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : calculer avec des quotients",
+					"templateId": "3614ae45-eb16-4c52-8188-cb21a4e58b94",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les calculs avec des quotients",
+					"templateId": "29b31405-0ec6-4ca4-b6a6-31415d032ce9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme et différence de fractions",
+					"templateId": "aece0612-6686-46f6-883f-7326cfecd506",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				}
+			]
+		},
+		{
+			"id": "b8d4fcfc-0b6e-4e70-9fe2-a7ef40a16184",
+			"title": "2nde · Expressions fractionnaires · Méthodes",
+			"series_type": "methods",
+			"notion": "expressions fractionnaires",
+			"notion_node_id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"group_name": "Expressions fractionnaires",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : écrire une expression en un seul quotient, par quoi commencer",
+					"templateId": "d7064d62-6e2e-4012-8e9b-c53f71d4c4ca",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1046fbb7-3d02-4e7f-b9d1-5fa77dcd5fe5",
+			"title": "2nde · Expressions fractionnaires · Applications",
+			"series_type": "applications",
+			"notion": "expressions fractionnaires",
+			"notion_node_id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"group_name": "Expressions fractionnaires",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme et différence de fractions",
+					"templateId": "aece0612-6686-46f6-883f-7326cfecd506",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Produit de fractions, en simplifiant avant",
+					"templateId": "3e4a8f6c-55fe-49d1-bf7d-0ae352e1451a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient de fractions",
+					"templateId": "7b4a0268-8d79-455c-b8f4-0af1b84a96f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculs de fractions avec priorités",
+					"templateId": "a5f9a809-4f1e-4b40-a340-13540500cf3f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Entier + fraction plus petite que 1",
+					"templateId": "9882dc64-40cd-48ce-9681-4e7a3be923c8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des écritures fractionnaires",
+					"templateId": "33d8874a-8443-4323-8a87-000f0a8dba41",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une expression en un seul quotient",
+					"templateId": "f3665dda-3b8e-498f-a46d-2c2e60b97450",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9dd23fd1-c1eb-4139-aac2-c5e1e57d6339",
+			"title": "2nde · Expressions fractionnaires · Problèmes",
+			"series_type": "problems",
+			"notion": "expressions fractionnaires",
+			"notion_node_id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+			"group_name": "Expressions fractionnaires",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : fraction faite, fraction restante",
+					"templateId": "502e4f97-26fa-42e1-b247-e9c57b96f664",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une fraction du reste",
+					"templateId": "46b95c39-fc13-4e8d-a013-50799dbfd666",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0aa0fcab-2c13-446b-8e0c-f819d89c8a52",
+			"title": "2nde · Formules : isoler une variable · Méthodes",
+			"series_type": "methods",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Formules : isoler une variable",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : isoler une grandeur dans une formule, quelles opérations",
+					"templateId": "0b4fdef6-e457-43b5-98f7-41fe84d2820c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "55199fd5-c776-4130-a998-d45a2404637a",
+			"title": "2nde · Formules : isoler une variable · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Formules : isoler une variable",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Application numérique d'une formule",
+					"templateId": "c1c9cfc3-ff82-4d7d-9df8-d32853a59bee",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Isoler une grandeur dans une formule",
+					"templateId": "ec690625-2ca4-443e-ac1f-563c99219df6",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une variable en fonction de l'autre",
+					"templateId": "d7aa3f33-53fb-4529-98da-c8a64a3f0281",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Isoler une lettre dans une somme d'inverses",
+					"templateId": "304f7238-a67b-43ba-b615-c8982f92a8f3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1afc79c4-06cd-44eb-8183-20a44a206681",
+			"title": "2nde · Choisir la forme adaptée · Méthodes",
+			"series_type": "methods",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Choisir la forme adaptée",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : forme développée ou factorisée, laquelle choisir",
+					"templateId": "6f01d6c8-15f7-4dd0-b023-387a6d998643",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6059fd75-5e57-43fb-bd03-8356274cc4c5",
+			"title": "2nde · Choisir la forme adaptée · Applications",
+			"series_type": "applications",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Choisir la forme adaptée",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Choisir la forme adaptée d'une expression",
+					"templateId": "610a25fb-c317-4790-857b-6f9dd3b91648",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression pour une valeur donnée",
+					"templateId": "3c235b93-5ef5-43fd-aedb-01dd6445bc6d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ad11ad50-a424-46a4-a525-871c7eecfb53",
+			"title": "2nde · Choisir la forme adaptée · Problèmes",
+			"series_type": "problems",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": "Choisir la forme adaptée",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmes de calcul équivalents",
+					"templateId": "bfbd40fc-0d37-4af1-9c4f-4fe5c793a74c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fa9403ff-b632-4b56-bbab-34af66d91140",
+			"title": "2nde · Variables et affectations en Python · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables et instructions",
+			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
+			"group_name": "Variables et affectations en Python",
+			"part_name": "Calcul littéral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Type d'une variable Python",
+					"templateId": "b7785962-b3a1-491b-988d-fcff7707ef29",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir le type d'une variable",
+					"templateId": "b3db9b3c-67e3-4031-8489-80836c988654",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Affectation en langage naturel et en Python",
+					"templateId": "1bb39e2d-4b9c-4fe2-b434-bfc06894f871",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Séquence d'instructions",
+					"templateId": "bfdb42c0-5157-458b-b3f9-00e4deac849c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une affectation",
+					"templateId": "3f4c0e5f-d2dc-4004-a471-bab7e6350514",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une formule en Python",
+					"templateId": "c84a1b13-294a-4f13-b4cd-01fda1b981ff",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une suite d'instructions en Python",
+					"templateId": "9d41aaa0-a54c-4b29-85ba-212aac7e77d4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a644c87b-fb80-4ea7-b387-4f746c9cb826",
+			"title": "2nde · Calcul littéral · Bilan",
+			"series_type": "review",
+			"notion": "Calcul littéral",
+			"notion_node_id": "ce9818ba-e994-4b63-bd17-80833260506d",
+			"group_name": null,
+			"part_name": "Calcul littéral",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les identités et les puissances d'une expression",
+					"templateId": "2aa118c4-51f6-4ec6-a74b-1886bbb1feef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les calculs avec des quotients",
+					"templateId": "29b31405-0ec6-4ca4-b6a6-31415d032ce9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : facteur commun ou identité remarquable pour factoriser",
+					"templateId": "1ea30a49-f068-42fd-b34b-ed556cc691ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire une expression en un seul quotient, par quoi commencer",
+					"templateId": "d7064d62-6e2e-4012-8e9b-c53f71d4c4ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : isoler une grandeur dans une formule, quelles opérations",
+					"templateId": "0b4fdef6-e457-43b5-98f7-41fe84d2820c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : forme développée ou factorisée, laquelle choisir",
+					"templateId": "6f01d6c8-15f7-4dd0-b023-387a6d998643",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b+c)^2$",
+					"templateId": "f44a9209-32b5-467a-a2c2-2569b00f787d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Opposé d'une expression",
+					"templateId": "34e569e7-7834-456f-8e48-65b2a1183030",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Calcul littéral multiplicatif",
+					"templateId": "36a37542-6efd-473d-9d2b-37227e1bcc2f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4, 5, 6, 7]
+				},
+				{
+					"modele": "Développer avec une identité remarquable : coefficients négatifs ou fractions",
+					"templateId": "a1f649aa-265e-4dfa-8cc4-f88b978c4140",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer et réduire une somme de produits et de carrés",
+					"templateId": "9c51a729-917d-41e7-b410-9e5a7fae160d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Développer $(a+b)^3$",
+					"templateId": "f5cc8558-5bca-437a-beef-e79d0f141b88",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Factoriser une expression du second degré",
+					"templateId": "d1648508-035e-4a2f-abce-87592365038f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Somme et différence de fractions",
+					"templateId": "aece0612-6686-46f6-883f-7326cfecd506",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Calculs de fractions avec priorités",
+					"templateId": "a5f9a809-4f1e-4b40-a340-13540500cf3f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des écritures fractionnaires",
+					"templateId": "33d8874a-8443-4323-8a87-000f0a8dba41",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une expression en un seul quotient",
+					"templateId": "f3665dda-3b8e-498f-a46d-2c2e60b97450",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : fraction faite, fraction restante",
+					"templateId": "502e4f97-26fa-42e1-b247-e9c57b96f664",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une fraction du reste",
+					"templateId": "46b95c39-fc13-4e8d-a013-50799dbfd666",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Application numérique d'une formule",
+					"templateId": "c1c9cfc3-ff82-4d7d-9df8-d32853a59bee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Isoler une grandeur dans une formule",
+					"templateId": "ec690625-2ca4-443e-ac1f-563c99219df6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une variable en fonction de l'autre",
+					"templateId": "d7aa3f33-53fb-4529-98da-c8a64a3f0281",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir la forme adaptée d'une expression",
+					"templateId": "610a25fb-c317-4790-857b-6f9dd3b91648",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression pour une valeur donnée",
+					"templateId": "3c235b93-5ef5-43fd-aedb-01dd6445bc6d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "195dd303-8317-4ec7-90bd-230fa55bc580",
+			"title": "2nde · Préparation · Puissances (3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : puissance d'exposant négatif",
+					"templateId": "a2aefb40-7f2b-4fbf-bb12-65a26aa2a264",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les règles de calcul sur les puissances",
+					"templateId": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition d'une puissance à exposant négatif",
+					"templateId": "15368b02-73cc-4f0d-b978-fa0d0848eb03",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Multiplier $2$ puissances d'un même nombre.",
+					"templateId": "bb9cff7b-f2c7-40ce-af3c-249970ad0a9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Puissances de 10 d'exposant négatif et écriture décimale",
+					"templateId": "9fd3475d-e275-4a79-a497-3f663cd1591f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "29f1eb3b-b3f5-45b3-9fc6-b7d9d13c1354",
+			"title": "2nde · Préparation · Développer et réduire (3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : développer une expression",
+					"templateId": "2c1401ae-7418-4a63-9264-bba3e775083d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : factoriser une expression",
+					"templateId": "0bac8c02-eb7f-446a-a6a0-004512eccb26",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enlever les parenthèses",
+					"templateId": "c32ebff9-7e10-400e-bc06-c376f6991ea8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3, 4]
+				},
+				{
+					"modele": "Développer et réduire une expression",
+					"templateId": "8c291e87-ce64-48e6-aae6-2405b1e17de2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Développer (a + b)² et (a − b)²",
+					"templateId": "18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [5]
+				},
+				{
+					"modele": "Factoriser a² + 2ab + b² et a² − 2ab + b²",
+					"templateId": "eef988e6-95ca-4336-8b9c-2ea1afa18054",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

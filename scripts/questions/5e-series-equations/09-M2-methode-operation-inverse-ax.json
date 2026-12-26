@@ -1,0 +1,241 @@
+{
+	"id": "4cefea04-512b-43f9-9181-c46ba5e44ff9",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax = b",
+		"point": "5-126"
+	},
+	"title": "Méthode : l'opération inverse pour résoudre ax = c",
+	"description": "Choisir sans calculer l'opération inverse qui résout ax = c, x ÷ a = c, x × a = c",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation ${{a}}x = {{c}}$, on calcule…\n\n```choix\n- ${{c}} \\div {{a}}$\n- ${{c}} - {{a}}$\n- ${{c}} \\times {{a}}$\n- ${{a}} \\div {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x$ veut dire ${{a}} \\times x$ : on défait « multiplier par ${{a}}$ » en divisant par ${{a}}$, donc $x = {{c}} \\div {{a}}$."
+				]
+			},
+			"hint": "Que veut dire ${{a}}x$ ? Quelle opération la défait ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $x \\div {{a}} = {{c}}$, on calcule…\n\n```choix\n- ${{c}} \\times {{a}}$\n- ${{c}} \\div {{a}}$\n- ${{c}} - {{a}}$\n- ${{a}} \\div {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre qu'on divise par ${{a}}$ pour obtenir ${{c}}$ : on défait « diviser par ${{a}}$ » en multipliant par ${{a}}$, donc $x = {{c}} \\times {{a}}$."
+				]
+			},
+			"hint": "Quelle opération défait « diviser par ${{a}}$ » ?"
+		},
+		{
+			"statement": "Pour résoudre l'équation $x \\times {{a}} = {{c}}$, on calcule…\n\n```choix\n- ${{c}} \\div {{a}}$\n- ${{a}} \\div {{c}}$\n- ${{c}} \\times {{a}}$\n- ${{c}} - {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x \\times {{a}}$ et ${{a}}x$ sont égaux : on divise ${{c}}$ par ${{a}}$, donc $x = {{c}} \\div {{a}}$.",
+					"${{a}} \\div {{c}}$ est le quotient dans l'autre sens : un autre nombre."
+				]
+			},
+			"hint": "Quel nombre faut-il diviser, et par quoi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "c ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a ÷ c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c × a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c ÷ a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a ÷ c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "c ÷ a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a ÷ c",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

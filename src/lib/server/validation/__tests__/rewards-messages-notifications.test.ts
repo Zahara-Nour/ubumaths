@@ -13,7 +13,6 @@ import {
 	saveDraftSchema,
 	messageResponseSchema,
 	sendMessageResponseSchema,
-	searchMessagesQuerySchema,
 	updateMessageSchema,
 	inboxMessagesQuerySchema,
 	sentMessagesQuerySchema,
@@ -135,6 +134,30 @@ describe('rewards, messages, notifications validation schemas', () => {
 	// ============================================================================
 
 	describe('sendMessageSchema', () => {
+		it('compte une seule fois un destinataire en double (écart L134)', () => {
+			const id = '550e8400-e29b-41d4-a716-446655440000';
+			const result = sendMessageSchema.safeParse({
+				recipientIds: [id, id],
+				subject: 'Sujet',
+				content: {
+					type: 'doc',
+					content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bonjour' }] }]
+				}
+			});
+			expect(result.success && result.data.recipientIds).toEqual([id]);
+		});
+
+		/** Le document de l'éditeur riche pour un paragraphe de texte (ce que la page envoie). */
+		const doc = (text: string) => ({
+			type: 'doc',
+			content: [{ type: 'paragraph', content: [{ type: 'text', text }] }]
+		});
+
+		it('refuse une chaîne à la place du document (écart V130)', () => {
+			const result = sendMessageSchema.safeParse({ subject: 'Test', content: 'Bonjour' });
+			expect(result.success).toBe(false);
+		});
+
 		it('should accept valid message', () => {
 			const data = {
 				recipientIds: [
@@ -142,7 +165,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 					'6ba7b810-9dad-11d1-80b4-00c04fd430c8'
 				],
 				subject: 'Important Update',
-				content: 'This is the message content.',
+				content: doc('This is the message content.'),
 				isGroupMessage: false,
 				classId: null,
 				parentMessageId: null
@@ -155,7 +178,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should use default isGroupMessage', () => {
 			const data = {
 				subject: 'Test',
-				content: 'Content'
+				content: doc('Content')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -168,7 +191,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should accept group message with classId', () => {
 			const data = {
 				subject: 'Class Announcement',
-				content: 'Message to entire class',
+				content: doc('Message to entire class'),
 				isGroupMessage: true,
 				classId: '550e8400-e29b-41d4-a716-446655440000'
 			};
@@ -181,7 +204,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 			const data = {
 				recipientIds: ['550e8400-e29b-41d4-a716-446655440000'],
 				subject: 'Re: Original Subject',
-				content: 'Reply content',
+				content: doc('Reply content'),
 				parentMessageId: '6ba7b810-9dad-11d1-80b4-00c04fd430c8'
 			};
 
@@ -192,7 +215,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should reject empty subject', () => {
 			const data = {
 				subject: '   ',
-				content: 'Content'
+				content: doc('Content')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -202,7 +225,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should reject subject exceeding max length', () => {
 			const data = {
 				subject: 'a'.repeat(201),
-				content: 'Content'
+				content: doc('Content')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -212,7 +235,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should reject empty content', () => {
 			const data = {
 				subject: 'Subject',
-				content: ''
+				content: doc('')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -222,7 +245,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 		it('should reject content exceeding max length', () => {
 			const data = {
 				subject: 'Subject',
-				content: 'a'.repeat(10001)
+				content: doc('a'.repeat(10001))
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -236,7 +259,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 					(_, i) => `550e8400-e29b-41d4-a716-44665544${String(i).padStart(4, '0')}`
 				),
 				subject: 'Subject',
-				content: 'Content'
+				content: doc('Content')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -247,7 +270,7 @@ describe('rewards, messages, notifications validation schemas', () => {
 			const data = {
 				recipientIds: ['not-a-uuid'],
 				subject: 'Subject',
-				content: 'Content'
+				content: doc('Content')
 			};
 
 			const result = sendMessageSchema.safeParse(data);
@@ -304,6 +327,29 @@ describe('rewards, messages, notifications validation schemas', () => {
 
 			const result = saveDraftSchema.safeParse(data);
 			expect(result.success).toBe(false);
+		});
+
+		// Écart L129 : la limite comptait le HTML de l'éditeur, pas le texte
+		it('accepte un brouillon très mis en forme dont le texte tient dans la limite', () => {
+			const content = `<p>${'<strong>a</strong>'.repeat(5000)}</p>`;
+			expect(content.length).toBeGreaterThan(10000);
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(true);
+		});
+
+		it('compte une entité HTML pour un caractère', () => {
+			const content = `<p>${'&amp;'.repeat(10000)}</p>`;
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(true);
+		});
+
+		it('refuse un brouillon dont le texte dépasse la limite, balises retirées', () => {
+			const content = `<p>${'a'.repeat(10001)}</p>`;
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(false);
+		});
+
+		it('refuse un brouillon trop lourd, même au texte court', () => {
+			const content = `<p>${'<em>a</em>'.repeat(10001)}</p>`;
+			expect(content.length).toBeGreaterThan(100000);
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(false);
 		});
 	});
 
@@ -376,191 +422,6 @@ describe('rewards, messages, notifications validation schemas', () => {
 
 			const result = sendMessageResponseSchema.safeParse(data);
 			expect(result.success).toBe(false);
-		});
-	});
-
-	describe('searchMessagesQuerySchema', () => {
-		it('should accept valid search query', () => {
-			const data = {
-				q: 'important meeting',
-				searchIn: 'inbox',
-				hasAttachments: 'true',
-				senderName: 'John Doe',
-				dateFrom: '2025-01-01T00:00:00Z',
-				dateTo: '2025-12-31T23:59:59Z',
-				limit: 50,
-				offset: 0
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-		});
-
-		it('should use default values', () => {
-			const data = {
-				q: 'test'
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(result.data.searchIn).toBe('all');
-				expect(result.data.limit).toBe(50);
-				expect(result.data.offset).toBe(0);
-			}
-		});
-
-		it('should accept all searchIn values', () => {
-			['inbox', 'sent', 'all'].forEach((searchIn) => {
-				const data = {
-					q: 'test',
-					searchIn
-				};
-
-				const result = searchMessagesQuerySchema.safeParse(data);
-				expect(result.success).toBe(true);
-			});
-		});
-
-		it('should transform hasAttachments string to boolean', () => {
-			const testCases = [
-				{ input: 'true', expected: true },
-				{ input: 'false', expected: false },
-				{ input: 'invalid', expected: undefined }
-			];
-
-			testCases.forEach(({ input, expected }) => {
-				const data = {
-					q: 'test',
-					hasAttachments: input
-				};
-
-				const result = searchMessagesQuerySchema.safeParse(data);
-				expect(result.success).toBe(true);
-				if (result.success) {
-					expect(result.data.hasAttachments).toBe(expected);
-				}
-			});
-		});
-
-		it('should coerce limit to number', () => {
-			const data = {
-				q: 'test',
-				limit: '25'
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(result.data.limit).toBe(25);
-				expect(typeof result.data.limit).toBe('number');
-			}
-		});
-
-		it('should coerce offset to number', () => {
-			const data = {
-				q: 'test',
-				offset: '10'
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
-			if (result.success) {
-				expect(result.data.offset).toBe(10);
-				expect(typeof result.data.offset).toBe('number');
-			}
-		});
-
-		it('should reject empty query', () => {
-			const data = {
-				q: '   '
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject query exceeding max length', () => {
-			const data = {
-				q: 'a'.repeat(201)
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject invalid searchIn value', () => {
-			const data = {
-				q: 'test',
-				searchIn: 'invalid'
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject senderName exceeding max length', () => {
-			const data = {
-				q: 'test',
-				senderName: 'a'.repeat(201)
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject invalid dateFrom format', () => {
-			const data = {
-				q: 'test',
-				dateFrom: '2025-01-01' // Missing time
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject invalid dateTo format', () => {
-			const data = {
-				q: 'test',
-				dateTo: 'invalid-date'
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject limit exceeding max', () => {
-			const data = {
-				q: 'test',
-				limit: 101
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should reject negative offset', () => {
-			const data = {
-				q: 'test',
-				offset: -5
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(false);
-		});
-
-		it('should accept optional fields as undefined', () => {
-			const data = {
-				q: 'test',
-				searchIn: undefined,
-				hasAttachments: undefined,
-				senderName: undefined,
-				dateFrom: undefined,
-				dateTo: undefined
-			};
-
-			const result = searchMessagesQuerySchema.safeParse(data);
-			expect(result.success).toBe(true);
 		});
 	});
 

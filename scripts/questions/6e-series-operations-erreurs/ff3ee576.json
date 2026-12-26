@@ -1,0 +1,142 @@
+{
+	"id": "ff3ee576-e032-4c82-a428-9f49f046c313",
+	"title": "Calculer une somme",
+	"description": "Partie entière et partie décimale à $1$ chiffre (avec retenues)",
+	"grades": ["CM2"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10*(a+d)+b+f-10)/10;d}}",
+							"message": "Tu as oublié la retenue : 10 dixièmes font 1 unité.",
+							"label": "Retenue oubliée"
+						},
+						{
+							"answer": "{{eval:(100*(a+d)+b+f)/100;d}}",
+							"message": "Tu as additionné les chiffres après la virgule comme un nombre entier : aligne les virgules, les dixièmes sous les dixièmes.",
+							"label": "Parties décimales additionnées comme des entiers"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "a.b"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:10-a}}..9"
+				},
+				{
+					"name": "f",
+					"expression": "{{eval:10-b}}..9"
+				},
+				{
+					"name": "g",
+					"expression": "d.f"
+				},
+				{
+					"name": "expression1",
+					"expression": "c+g"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Additionner des décimaux.** On additionne rang par rang : les unités avec les unités, les dixièmes avec les dixièmes, les centièmes avec les centièmes. $10$ dixièmes font $1$ unité.",
+					"Unités : $\\textcolor{{{color:primary.0}}}{{{a}}} + \\textcolor{{{color:primary.0}}}{{{d}}} = {{eval:a+d}}$. Dixièmes : $\\textcolor{{{color:primary.0}}}{{{b}}} + \\textcolor{{{color:primary.0}}}{{{f}}} = {{eval:b+f}}$ dixièmes{{if:b+f>=10|, soit $\\textcolor{{{color:primary.1}}}{1}$ unité et ${{eval:b+f-10}}$ dixième{{if:b+f-10>1|s|}}|}}.",
+					"$$\\begin{align} {{c}} + {{g}} &= \\left( \\textcolor{{{color:primary.0}}}{{{a}}} + \\textcolor{{{color:primary.0}}}{{{d}}} \\right) + \\left( \\textcolor{{{color:primary.0}}}{{{eval:b/10;d}}} + \\textcolor{{{color:primary.0}}}{{{eval:f/10;d}}} \\right) \\\\ &= {{eval:a+d}} + \\textcolor{{{color:primary.1}}}{{{eval:(b+f)/10;d}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["15{,}2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "7",
+				"f": "3"
+			},
+			"description": "7,9 + 7,3 = 15,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15.2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "7",
+				"f": "3"
+			},
+			"description": "15.2 au point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["14{,}12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"d": "7",
+				"f": "3"
+			},
+			"description": "retenues oubliées : 14,12",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la retenue : 10 dixièmes font 1 unité.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"d": "8",
+				"f": "6"
+			},
+			"answers": ["11{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la retenue : 10 dixièmes font 1 unité."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les chiffres après la virgule comme un nombre entier : aligne les virgules, les dixièmes sous les dixièmes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"d": "8",
+				"f": "6"
+			},
+			"answers": ["11{,}13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les chiffres après la virgule comme un nombre entier : aligne les virgules, les dixièmes sous les dixièmes."
+			}
+		}
+	]
+}

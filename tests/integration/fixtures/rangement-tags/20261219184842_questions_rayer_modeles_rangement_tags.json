@@ -1,0 +1,61 @@
+{
+	"migration": "supabase/migrations/20261219184842_questions_rayer_modeles_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f3f832f3-8e73-4430-9777-2caa0e92b932",
+			"title": "Grille à rayer : des entiers (petite grille)",
+			"fichier": "01-rayer-entiers-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "fadac55b-e47e-43e3-a03a-579cc4b3d169",
+			"title": "Grille à rayer : des entiers (grande grille)",
+			"fichier": "02-rayer-entiers-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : addition et soustraction",
+			"sousNotion": null,
+			"points": []
+		},
+		{
+			"id": "92c614f3-388f-404d-b979-d646654953e7",
+			"title": "Grille à rayer : des décimaux (petite grille)",
+			"fichier": "03-rayer-decimaux-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "967b47ac-be33-4b92-954a-6c4a00b7bd91",
+			"title": "Grille à rayer : des décimaux (grande grille)",
+			"fichier": "04-rayer-decimaux-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "addition",
+			"points": ["6-114"]
+		},
+		{
+			"id": "d891f0d5-41c3-4508-9878-1d5d7f5aed78",
+			"title": "Grille à rayer : des relatifs (petite grille)",
+			"fichier": "05-rayer-relatifs-petite.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-019"]
+		},
+		{
+			"id": "2ac906cb-2d06-4651-844e-01eed5eebd4a",
+			"title": "Grille à rayer : des relatifs (grande grille)",
+			"fichier": "06-rayer-relatifs-grande.json",
+			"branche": "Nombres et calculs",
+			"notion": "Relatifs : calculs",
+			"sousNotion": "sommes",
+			"points": ["5-019"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

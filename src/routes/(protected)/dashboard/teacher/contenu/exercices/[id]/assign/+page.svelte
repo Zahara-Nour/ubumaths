@@ -6,8 +6,7 @@
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
-	import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
-	import * as Tabs from '#lib/components/ui/tabs/index.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
@@ -24,22 +23,9 @@
 	let studentDeadline = $state<string>('');
 	let studentNotes = $state<string>('');
 
-	// State for class assignment
-	let selectedClasses = $state<string[]>([]);
-	let classDeadline = $state<string>('');
-	let classNotes = $state<string>('');
-
-	// State for public assignment
-	let publicNotes = $state<string>('');
-
 	// Loading state
 	let loading = $state(false);
 	let assignmentsLoading = $state(false);
-
-	// Check if exercise is already public
-	let hasPublicAssignment = $derived(
-		data.assignments.some((a: { assigned_to_type: string }) => a.assigned_to_type === 'public')
-	);
 
 	// Confirm dialog state
 	let deleteDialogOpen = $state(false);
@@ -53,17 +39,6 @@
 			selectedStudents = selectedStudents.filter((id) => id !== studentId);
 		} else {
 			selectedStudents = [...selectedStudents, studentId];
-		}
-	}
-
-	/**
-	 * Toggle class selection
-	 */
-	function toggleClass(classId: string) {
-		if (selectedClasses.includes(classId)) {
-			selectedClasses = selectedClasses.filter((id) => id !== classId);
-		} else {
-			selectedClasses = [...selectedClasses, classId];
 		}
 	}
 
@@ -101,86 +76,6 @@
 			selectedStudents = [];
 			studentDeadline = '';
 			studentNotes = '';
-
-			// Reload data
-			await refreshAll();
-		} catch (err) {
-			toaster.error(formatUserError(err));
-		} finally {
-			loading = false;
-		}
-	}
-
-	/**
-	 * Assign to selected classes
-	 */
-	async function assignToClasses() {
-		if (selectedClasses.length === 0) {
-			toaster.error(`Sélectionnez au moins un ${lore.entities.class}`);
-			return;
-		}
-
-		loading = true;
-
-		try {
-			const response = await fetch(`/api/exercises/${data.exercise.id}/assign`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					classes: selectedClasses,
-					optional_deadline: classDeadline || null,
-					notes: classNotes || null
-				})
-			});
-
-			const result = await response.json();
-
-			if (!response.ok) {
-				throw new Error(result.error || "Échec de l'assignation");
-			}
-
-			toaster.success(`${result.count} assignation(s) créée(s)`);
-
-			// Reset form
-			selectedClasses = [];
-			classDeadline = '';
-			classNotes = '';
-
-			// Reload data
-			await refreshAll();
-		} catch (err) {
-			toaster.error(formatUserError(err));
-		} finally {
-			loading = false;
-		}
-	}
-
-	/**
-	 * Make exercise public
-	 */
-	async function makePublic() {
-		loading = true;
-
-		try {
-			const response = await fetch(`/api/exercises/${data.exercise.id}/assign`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					make_public: true,
-					notes: publicNotes || null
-				})
-			});
-
-			const result = await response.json();
-
-			if (!response.ok) {
-				throw new Error(result.error || 'Échec de publication');
-			}
-
-			toaster.success(`${lore.learning.exercise} rendue publique`);
-
-			// Reset form
-			publicNotes = '';
 
 			// Reload data
 			await refreshAll();
@@ -245,7 +140,7 @@
 </script>
 
 <svelte:head>
-	<title>Assigner la {lore.learning.exercise} - Chiphre</title>
+	<title>Donner la {lore.learning.exercise} - Chiphre</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-7xl px-4 py-8">
@@ -256,7 +151,7 @@
 			label={`Retour à la ${lore.learning.exercise}`}
 		/>
 		<div class="flex-1">
-			<h1 class="text-3xl font-bold tracking-tight">Assigner la {lore.learning.exercise}</h1>
+			<h1 class="text-3xl font-bold tracking-tight">Donner la {lore.learning.exercise}</h1>
 			<p class="mt-2 text-muted-foreground">{data.exercise.title || '(Sans titre)'}</p>
 		</div>
 	</div>
@@ -264,233 +159,89 @@
 	<div class="grid gap-6 lg:grid-cols-2">
 		<!-- Assignment Creation Panel -->
 		<div>
-			<Tabs.Root value="students">
-				<Tabs.List class="grid w-full grid-cols-3">
-					<Tabs.Trigger value="students">
-						<User class="mr-2 h-4 w-4" />
-						{lore.entities.student}s
-					</Tabs.Trigger>
-					<Tabs.Trigger value="classes">
-						<Users class="mr-2 h-4 w-4" />
-						{lore.entities.class}s
-					</Tabs.Trigger>
-					<Tabs.Trigger value="public">
-						<Globe class="mr-2 h-4 w-4" />
-						Public
-					</Tabs.Trigger>
-				</Tabs.List>
-
-				<!-- Students Tab -->
-				<Tabs.Content value="students">
-					<Card.Root>
-						<Card.Header>
-							<Card.Title>Assigner à des {lore.entities.student}s</Card.Title>
-							<Card.Description>
-								Sélectionnez les {lore.entities.student}s qui auront accès à cette {lore.learning
-									.exercise}
-							</Card.Description>
-						</Card.Header>
-						<Card.Content>
-							<div class="space-y-4">
-								<!-- Student selection -->
-								<div>
-									<Label class="mb-2 block text-sm font-medium">
-										{lore.entities.student}s ({data.students.length} disponibles)
-									</Label>
-									{#if data.students.length === 0}
-										<div
-											class="rounded-md border border-dashed p-8 text-center text-muted-foreground"
-										>
-											<Users class="mx-auto mb-2 h-8 w-8 opacity-50" />
-											<p>Aucun {lore.entities.student} trouvé</p>
-											<p class="mt-1 text-sm">
-												Ajoutez des {lore.entities.student}s à vos {lore.entities.class}s
-											</p>
-										</div>
-									{:else}
-										<div class="max-h-60 overflow-y-auto rounded-md border">
-											{#each data.students as student (student.id)}
-												<button
-													type="button"
-													class="flex w-full cursor-pointer items-center gap-3 border-b p-3 text-left transition-colors last:border-b-0 hover:bg-accent"
-													onclick={() => toggleStudent(student.id)}
-													aria-label="Sélectionner le {lore.entities.student} {student.full_name}"
-												>
-													<Checkbox checked={selectedStudents.includes(student.id)} />
-													<div class="flex-1">
-														<div class="font-medium">{student.full_name}</div>
-														<div class="text-xs text-muted-foreground">{student.email}</div>
-													</div>
-												</button>
-											{/each}
-										</div>
-									{/if}
-								</div>
-
-								<!-- Deadline -->
-								<div>
-									<Label for="student-deadline" class="mb-2 block text-sm font-medium">
-										Échéance (optionnelle)
-									</Label>
-									<Input id="student-deadline" type="datetime-local" bind:value={studentDeadline} />
-								</div>
-
-								<!-- Notes -->
-								<div>
-									<Label for="student-notes" class="mb-2 block text-sm font-medium">
-										Notes pour les {lore.entities.student}s
-									</Label>
-									<Textarea
-										id="student-notes"
-										bind:value={studentNotes}
-										rows={3}
-										placeholder="Instructions ou remarques..."
-									/>
-								</div>
-							</div>
-						</Card.Content>
-						<Card.Footer>
-							<Button
-								onclick={assignToStudents}
-								disabled={loading || selectedStudents.length === 0}
-								class="w-full"
-							>
-								{loading
-									? 'Assignation...'
-									: `Assigner à ${selectedStudents.length} ${lore.entities.student}(s)`}
-							</Button>
-						</Card.Footer>
-					</Card.Root>
-				</Tabs.Content>
-
-				<!-- Classes Tab -->
-				<Tabs.Content value="classes">
-					<Card.Root>
-						<Card.Header>
-							<Card.Title>Assigner à des {lore.entities.class}s</Card.Title>
-							<Card.Description>
-								Sélectionnez les {lore.entities.class}s qui auront accès à cette {lore.learning
-									.exercise}
-							</Card.Description>
-						</Card.Header>
-						<Card.Content>
-							<div class="space-y-4">
-								<!-- Class selection -->
-								<div>
-									<Label class="mb-2 block text-sm font-medium">
-										{lore.entities.class}s ({data.classes.length} disponibles)
-									</Label>
-									{#if data.classes.length === 0}
-										<div
-											class="rounded-md border border-dashed p-8 text-center text-muted-foreground"
-										>
-											<Users class="mx-auto mb-2 h-8 w-8 opacity-50" />
-											<p>Aucun {lore.entities.class} trouvé</p>
-											<p class="mt-1 text-sm">Créez un {lore.entities.class} pour commencer</p>
-										</div>
-									{:else}
-										<div class="space-y-2">
-											{#each data.classes as classItem (classItem.id)}
-												<button
-													type="button"
-													class="flex w-full cursor-pointer items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-accent"
-													onclick={() => toggleClass(classItem.id)}
-													aria-label="Sélectionner le {lore.entities.class} {classItem.name}"
-												>
-													<Checkbox checked={selectedClasses.includes(classItem.id)} />
-													<div class="flex-1">
-														<div class="font-medium">{classItem.name}</div>
-														<div class="text-xs text-muted-foreground">
-															{classItem.student_count}
-															{lore.entities.student}{classItem.student_count > 1 ? 's' : ''}
-														</div>
-													</div>
-												</button>
-											{/each}
-										</div>
-									{/if}
-								</div>
-
-								<!-- Deadline -->
-								<div>
-									<Label for="class-deadline" class="mb-2 block text-sm font-medium">
-										Échéance (optionnelle)
-									</Label>
-									<Input id="class-deadline" type="datetime-local" bind:value={classDeadline} />
-								</div>
-
-								<!-- Notes -->
-								<div>
-									<Label for="class-notes" class="mb-2 block text-sm font-medium">
-										Notes pour les {lore.entities.student}s
-									</Label>
-									<Textarea
-										id="class-notes"
-										bind:value={classNotes}
-										rows={3}
-										placeholder="Instructions ou remarques..."
-									/>
-								</div>
-							</div>
-						</Card.Content>
-						<Card.Footer>
-							<Button
-								onclick={assignToClasses}
-								disabled={loading || selectedClasses.length === 0}
-								class="w-full"
-							>
-								{loading ? 'Assignation...' : `Assigner à ${selectedClasses.length} classe(s)`}
-							</Button>
-						</Card.Footer>
-					</Card.Root>
-				</Tabs.Content>
-
-				<!-- Public Tab -->
-				<Tabs.Content value="public">
-					<Card.Root>
-						<Card.Header>
-							<Card.Title>Rendre public</Card.Title>
-							<Card.Description>
-								Tous les {lore.entities.student}s de la plateforme pourront accéder à cette {lore
-									.learning.exercise}
-							</Card.Description>
-						</Card.Header>
-						<Card.Content>
-							{#if hasPublicAssignment}
-								<div
-									class="rounded-md bg-green-50 p-4 text-green-800 dark:bg-green-950 dark:text-green-100"
-								>
-									<div class="flex items-center gap-2">
-										<Globe class="h-5 w-5" />
-										<p class="font-medium">Cette {lore.learning.exercise} est déjà publique</p>
-									</div>
+			<!-- Toute la classe : par le cahier de texte (ADR 0053 ; mon-travail PR 8, point 4) -->
+			<p class="mb-4 text-sm text-muted-foreground" data-testid="donner-classe-par-le-cahier">
+				Pour la donner à tout un {lore.entities.class.toLowerCase()} : « Ajouter au cahier de texte »
+				sur sa page.
+			</p>
+			<Card.Root>
+				<Card.Header>
+					<Card.Title>Donner à des {lore.entities.student}s</Card.Title>
+					<Card.Description>
+						Sélectionnez les {lore.entities.student}s qui auront accès à cette {lore.learning
+							.exercise}
+					</Card.Description>
+				</Card.Header>
+				<Card.Content>
+					<div class="space-y-4">
+						<!-- Student selection -->
+						<div>
+							<Label class="mb-2 block text-sm font-medium">
+								{lore.entities.student}s ({data.students.length} disponibles)
+							</Label>
+							{#if data.students.length === 0}
+								<div class="rounded-md border border-dashed p-8 text-center text-muted-foreground">
+									<Users class="mx-auto mb-2 h-8 w-8 opacity-50" />
+									<p>Aucun {lore.entities.student} trouvé</p>
+									<p class="mt-1 text-sm">
+										Ajoutez des {lore.entities.student}s à vos {lore.entities.class}s
+									</p>
 								</div>
 							{:else}
-								<div class="space-y-4">
-									<div>
-										<Label for="public-notes" class="mb-2 block text-sm font-medium">
-											Notes pour les {lore.entities.student}s
-										</Label>
-										<Textarea
-											id="public-notes"
-											bind:value={publicNotes}
-											rows={3}
-											placeholder="Informations pour tous les {lore.entities.student}s..."
-										/>
-									</div>
+								<div class="max-h-60 overflow-y-auto rounded-md border">
+									{#each data.students as student (student.id)}
+										<label
+											class="flex w-full cursor-pointer items-center gap-3 border-b p-3 text-left transition-colors last:border-b-0 hover:bg-accent"
+										>
+											<MyCheckbox
+												checked={selectedStudents.includes(student.id)}
+												onchange={() => toggleStudent(student.id)}
+												aria-label="Sélectionner le {lore.entities.student} {student.full_name}"
+											/>
+											<div class="flex-1">
+												<div class="font-medium">{student.full_name}</div>
+												<div class="text-xs text-muted-foreground">{student.email}</div>
+											</div>
+										</label>
+									{/each}
 								</div>
 							{/if}
-						</Card.Content>
-						{#if !hasPublicAssignment}
-							<Card.Footer>
-								<Button onclick={makePublic} disabled={loading} class="w-full">
-									{loading ? 'Création...' : 'Rendre public'}
-								</Button>
-							</Card.Footer>
-						{/if}
-					</Card.Root>
-				</Tabs.Content>
-			</Tabs.Root>
+						</div>
+
+						<!-- Deadline -->
+						<div>
+							<Label for="student-deadline" class="mb-2 block text-sm font-medium">
+								Échéance (optionnelle)
+							</Label>
+							<Input id="student-deadline" type="datetime-local" bind:value={studentDeadline} />
+						</div>
+
+						<!-- Notes -->
+						<div>
+							<Label for="student-notes" class="mb-2 block text-sm font-medium">
+								Notes pour les {lore.entities.student}s
+							</Label>
+							<Textarea
+								id="student-notes"
+								bind:value={studentNotes}
+								rows={3}
+								placeholder="Instructions ou remarques..."
+							/>
+						</div>
+					</div>
+				</Card.Content>
+				<Card.Footer>
+					<Button
+						onclick={assignToStudents}
+						disabled={loading || selectedStudents.length === 0}
+						class="w-full"
+					>
+						{loading
+							? 'Assignation...'
+							: `Donner à ${selectedStudents.length} ${lore.entities.student}(s)`}
+					</Button>
+				</Card.Footer>
+			</Card.Root>
 		</div>
 
 		<!-- Current Assignments Panel -->

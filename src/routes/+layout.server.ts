@@ -12,7 +12,7 @@
  *
  * SECURITY:
  * - The session and user are VERIFIED by safeGetSession() via getUser()
- * - Profile is loaded in the server hook with getUserProfile()
+ * - Profile is loaded in the server hook (userProfileHandle, loadUserProfile())
  * - This data is safe to use throughout the app
  *
  * USED BY:

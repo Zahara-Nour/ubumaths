@@ -2,7 +2,8 @@
  * Admin Exercise Backup/Restore Functions
  *
  * Handles exporting and importing complete exercise backups including:
- * - exercises
+ * - exercises, with their versions, tags and placement (notions, themes, curriculum points, exam
+ *   paper, source type: `exercise-backup-placement.ts`)
  * - exercise_templates
  * - exercise_favorites
  * - exercise_share_tokens
@@ -29,9 +30,33 @@ import {
 } from '#lib/server/validation/backup.ts';
 import { fetchTagNamesForResources, syncResourceTags } from '#lib/server/resource-tags.ts';
 import { consistentSearchIndexed } from '#lib/server/exercise-search-indexed.ts';
+import { fetchAllPages } from '#lib/server/admin/backup-pages.ts';
+import {
+	createPlacementRestorer,
+	emptyPlacement,
+	fetchAllPlacements,
+	linksSQL,
+	sourceColumnsSQL,
+	type PlacementRestorer
+} from '#lib/server/admin/exercise-backup-placement.ts';
+import { asExerciseFormat } from '#lib/types/exercise-row.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	fetchAllOffProgrammeNotes,
+	offProgrammeSQL,
+	restoreOffProgramme
+} from '#lib/server/exercise-off-programme.ts';
 
 const logger = createServerLogger('server/admin/exercise-backup');
+
+/** Contenu d'un exercice sans version (incohérence de la base) */
+const NO_CONTENT = { variations: null, shared: null, generic_functions: null } as const;
+
+/** `.update()` refusé par la RLS : zéro ligne, sans erreur. À compter en échec. */
+const NOT_UPDATED = 'Ligne non modifiée par la base';
+
+/** Note de la version créée par la restauration d'une sauvegarde antérieure aux versions */
+const RESTORED_NOTE = 'Restaurée depuis une sauvegarde antérieure aux versions';
 
 /**
  * `.single()` traite « zéro ligne » comme une erreur (`PGRST116`). Pendant une
@@ -98,7 +123,7 @@ async function attachBackupTags(
 /**
  * Get backup statistics for all exercise tables
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @returns Record counts for all tables
  */
 export async function getBackupStats(supabase: SupabaseClientType): Promise<BackupStats> {
@@ -155,7 +180,7 @@ export async function getBackupStats(supabase: SupabaseClientType): Promise<Back
 /**
  * Export all exercise data to JSON backup format
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param adminEmail - Email of admin performing the backup (for audit trail)
  * @returns Complete backup object
  */
@@ -163,86 +188,72 @@ export async function exportBackupJSON(
 	supabase: SupabaseClientType,
 	adminEmail: string
 ): Promise<ExerciseBackup> {
-	// Les tags viennent de `resource_tags`, lue en une requête groupée après
+	// Les tags viennent de `resource_tags`, lue en requêtes groupées après
 	// celle-ci. Le format de sauvegarde continue d'émettre `tags: string[]` pour
 	// rester portable ; seule la source a changé.
-	const { data: exercises, error: exercisesError } = await supabase
-		.from('exercises')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (exercisesError) {
-		throw new Error(`Impossible de charger les exercices : ${exercisesError.message}`);
-	}
+	const exercises = await fetchAllPages('Impossible de charger les exercices', (from, to) =>
+		supabase
+			.from('exercises')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Toutes les versions de tous les exercices (ADR 0044), par numéro croissant
 	const versionsByExercise = await fetchAllVersions(supabase);
 
-	// Tags depuis `resource_tags`, en une requête groupée pour tout l'export.
-	const tagsByExercise = await fetchTagNamesForResources(
+	// Notions, thèmes et points du programme
+	const placements = await fetchAllPlacements(supabase);
+	const offProgrammeNotes = await fetchAllOffProgrammeNotes(supabase);
+
+	// Tags depuis `resource_tags`, en requêtes groupées.
+	const tagsByExercise = await fetchAllTagNames(
 		supabase,
-		'exercise',
-		(exercises ?? []).map((ex) => (ex as { id: string }).id)
+		exercises.map((ex) => ex.id)
 	);
 
 	// Fetch all templates with creator emails
-	const { data: templates, error: templatesError } = await supabase
-		.from('exercise_templates')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (templatesError) {
-		throw new Error(`Impossible de charger les modèles : ${templatesError.message}`);
-	}
+	const templates = await fetchAllPages('Impossible de charger les modèles', (from, to) =>
+		supabase
+			.from('exercise_templates')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Fetch all favorites with user emails
-	const { data: favorites, error: favoritesError } = await supabase
-		.from('exercise_favorites')
-		.select(
-			`
-			*,
-			profiles:user_id (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (favoritesError) {
-		throw new Error(`Impossible de charger les favoris : ${favoritesError.message}`);
-	}
+	const favorites = await fetchAllPages('Impossible de charger les favoris', (from, to) =>
+		supabase
+			.from('exercise_favorites')
+			.select('*, profiles:user_id (email)')
+			.order('created_at')
+			.order('user_id')
+			.order('exercise_id')
+			.range(from, to)
+	);
 
 	// Fetch all share tokens with creator emails
-	const { data: tokens, error: tokensError } = await supabase
-		.from('exercise_share_tokens')
-		.select(
-			`
-			*,
-			profiles:created_by (email)
-		`
-		)
-		.order('created_at', { ascending: true });
-
-	if (tokensError) {
-		throw new Error(`Impossible de charger les liens de partage : ${tokensError.message}`);
-	}
+	const tokens = await fetchAllPages('Impossible de charger les liens de partage', (from, to) =>
+		supabase
+			.from('exercise_share_tokens')
+			.select('*, profiles:created_by (email)')
+			.order('created_at')
+			.order('id')
+			.range(from, to)
+	);
 
 	// Transform to backup format
-	const exerciseRecords: ExerciseBackupRecord[] = (exercises ?? []).map((ex) => {
+	const exerciseRecords: ExerciseBackupRecord[] = exercises.map((ex) => {
 		const profile = ex.profiles as { email: string } | null;
 		// Contenu de premier niveau = la DERNIÈRE version (lecteurs de l'ancien format) ; toutes
 		// les versions suivent dans `versions` (ADR 0044).
 		const versions = versionsByExercise.get(ex.id) ?? [];
-		const latest = versions.at(-1);
-		if (!latest) throw new Error(`Exercice ${ex.id} sans version`);
+		// Exercice sans version (incohérence de la base) : sauvegardé quand même, sans contenu,
+		// plutôt que d'interrompre toute la sauvegarde
+		const latest = versions.at(-1) ?? NO_CONTENT;
+		if (versions.length === 0) logger.error(`[export] Exercice ${ex.id} sans version`);
 		// Note: statement_md and solution_md are now in variations, but backup format preserves them for compatibility
 		// We extract from the first variation if available, or use empty strings
 		const variations = latest.variations as Array<{
@@ -256,15 +267,16 @@ export async function exportBackupJSON(
 			title: ex.title,
 			source: ex.source,
 			category: ex.category,
+			format: asExerciseFormat(ex.format),
 			tags: tagsByExercise.get(ex.id) ?? [],
 			statement_md: firstVariation?.statement_md || '',
 			solution_md: firstVariation?.solution_md || '',
-			grades: ex.grades,
-			topic: ex.topic,
+			extra_grades: ex.extra_grades,
+			off_programme: ex.off_programme,
+			off_programme_note: offProgrammeNotes.get(ex.id) ?? null,
 			is_public: ex.is_public,
 			search_indexed: ex.search_indexed,
 			distribution_mode: ex.distribution_mode,
-			variables: ex.variables,
 			variations: latest.variations,
 			shared: latest.shared,
 			resources: ex.resources,
@@ -274,11 +286,15 @@ export async function exportBackupJSON(
 			updated_at: ex.updated_at,
 			created_by: ex.created_by,
 			_created_by_email: profile?.email,
-			versions
+			versions,
+			exam_paper_id: ex.exam_paper_id,
+			exam_exercise_number: ex.exam_exercise_number,
+			source_type_id: ex.source_type_id,
+			...(placements.get(ex.id) ?? emptyPlacement())
 		};
 	});
 
-	const templateRecords: TemplateBackupRecord[] = (templates ?? []).map((t) => {
+	const templateRecords: TemplateBackupRecord[] = templates.map((t) => {
 		const profile = t.profiles as { email: string } | null;
 		return {
 			id: t.id,
@@ -293,7 +309,7 @@ export async function exportBackupJSON(
 		};
 	});
 
-	const favoriteRecords: FavoriteBackupRecord[] = (favorites ?? []).map((f) => {
+	const favoriteRecords: FavoriteBackupRecord[] = favorites.map((f) => {
 		const profile = f.profiles as { email: string } | null;
 		return {
 			user_id: f.user_id,
@@ -303,7 +319,7 @@ export async function exportBackupJSON(
 		};
 	});
 
-	const tokenRecords: TokenBackupRecord[] = (tokens ?? []).map((t) => {
+	const tokenRecords: TokenBackupRecord[] = tokens.map((t) => {
 		const profile = t.profiles as { email: string } | null;
 		return {
 			id: t.id,
@@ -327,6 +343,9 @@ export async function exportBackupJSON(
 		metadata: {
 			tables_included: [
 				'exercises',
+				'exercise_classifications',
+				'exercise_theme_links',
+				'exercise_curriculum_points',
 				'exercise_templates',
 				'exercise_favorites',
 				'exercise_share_tokens'
@@ -352,7 +371,7 @@ export async function exportBackupJSON(
 /**
  * Export all exercise data to SQL dump format
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param adminEmail - Email of admin performing the backup (for audit trail)
  * @returns SQL dump string
  */
@@ -397,27 +416,31 @@ export async function exportBackupSQL(
 			// Note: statement_md and solution_md are deprecated in DB schema but preserved in backup for compatibility.
 			// Tags are NOT written on the exercises row anymore (legacy `tags` column dropped by the
 			// tag-normalization migration); they are emitted as exercise_tags junction rows below.
+			// Le contenu (variations, shared, generic_functions) ne vit plus sur `exercises` : il part dans
+			// les INSERT INTO exercise_versions qui suivent (ADR 0044).
+			const sourceColumns = sourceColumnsSQL(ex, escapeSQL);
 			lines.push(`INSERT INTO exercises (
-  id, slug, title, source, category,
-  grades, topic, is_public, search_indexed, distribution_mode, variables, variations,
-  shared, resources, generic_functions, translations, created_at, updated_at, created_by
+  id, slug, title, source, category, format,
+  extra_grades, off_programme, is_public, search_indexed, distribution_mode,
+  resources, translations, exam_paper_id, exam_exercise_number, source_type_id,
+  created_at, updated_at, created_by
 ) VALUES (
   ${escapeSQL(ex.id)},
   ${escapeSQL(ex.slug)},
   ${escapeSQL(ex.title)},
   ${escapeSQL(ex.source)},
   ${escapeSQL(ex.category)},
-  ${escapeSQL(ex.grades)},
-  ${escapeSQL(ex.topic)},
+  ${escapeSQL(asExerciseFormat(ex.format))},
+  ${escapeTextArray(ex.extra_grades ?? [])},
+  FALSE,
   ${ex.is_public},
   ${consistentSearchIndexed(ex.is_public, ex.search_indexed)},
   ${escapeSQL(ex.distribution_mode)},
-  ${escapeSQL(ex.variables)},
-  ${escapeSQL(ex.variations)},
-  ${escapeSQL(ex.shared)},
   ${escapeSQL(ex.resources)},
-  ${escapeTextArray(ex.generic_functions)},
   ${escapeSQL(ex.translations ?? null)},
+  ${sourceColumns.exam_paper_id},
+  ${sourceColumns.exam_exercise_number},
+  ${sourceColumns.source_type_id},
   ${escapeSQL(ex.created_at)},
   ${escapeSQL(ex.updated_at)},
   ${escapeSQL(ex.created_by)}
@@ -426,17 +449,17 @@ export async function exportBackupSQL(
   title = EXCLUDED.title,
   source = EXCLUDED.source,
   category = EXCLUDED.category,
-  grades = EXCLUDED.grades,
-  topic = EXCLUDED.topic,
+  format = EXCLUDED.format,
+  extra_grades = EXCLUDED.extra_grades,
+  off_programme = EXCLUDED.off_programme,
   is_public = EXCLUDED.is_public,
   search_indexed = EXCLUDED.search_indexed,
   distribution_mode = EXCLUDED.distribution_mode,
-  variables = EXCLUDED.variables,
-  variations = EXCLUDED.variations,
-  shared = EXCLUDED.shared,
   resources = EXCLUDED.resources,
-  generic_functions = EXCLUDED.generic_functions,
   translations = EXCLUDED.translations,
+  exam_paper_id = EXCLUDED.exam_paper_id,
+  exam_exercise_number = EXCLUDED.exam_exercise_number,
+  source_type_id = EXCLUDED.source_type_id,
   updated_at = EXCLUDED.updated_at;`);
 			lines.push('');
 
@@ -462,6 +485,14 @@ export async function exportBackupSQL(
   updated_at = EXCLUDED.updated_at;`);
 				lines.push('');
 			}
+
+			// Notions, points du programme, thèmes
+			lines.push(linksSQL(ex, escapeSQL));
+			lines.push('');
+
+			// Hors programme : recoché après les points, que la base refuse avec la case
+			lines.push(offProgrammeSQL(ex, escapeSQL));
+			lines.push('');
 
 			// Tags via the exercise_tags junction (source of truth since the
 			// tag-normalization migration). For each tag name we: (1) ensure the
@@ -558,7 +589,7 @@ ON CONFLICT (user_id, exercise_id) DO NOTHING;`);
   ${escapeSQL(t.created_at)}
 ) ON CONFLICT (id) DO UPDATE SET
   expires_at = EXCLUDED.expires_at,
-  is_active = EXCLUDED.is_active,
+  is_active = EXCLUDED.is_active AND exercise_share_tokens.is_active,
   access_count = EXCLUDED.access_count,
   last_accessed_at = EXCLUDED.last_accessed_at;`);
 			lines.push('');
@@ -579,7 +610,7 @@ ON CONFLICT (user_id, exercise_id) DO NOTHING;`);
 /**
  * Restore exercise data from a backup
  *
- * @param supabase - Supabase client with admin privileges
+ * @param supabase - Client rendu par `requireBackupAdmin` (la RLS cacherait les lignes privées)
  * @param backupData - Backup data (will be validated)
  * @param options - Restore options
  * @returns Restore result with statistics
@@ -649,27 +680,26 @@ export async function restoreFromBackup(
 	// enregistrement restauré. Une panne les vidait : TOUS les enregistrements
 	// étaient alors jugés invalides, et la restauration s'annonçait réussie avec
 	// zéro ligne écrite.
-	const { data: existingUsers, error: existingUsersError } = await supabase
-		.from('profiles')
-		.select('id');
-	if (existingUsersError) {
-		logger.error('[restore] Comptes illisibles :', existingUsersError);
-		throw new Error(existingUsersError.message);
-	}
-	const validUserIds = new Set((existingUsers ?? []).map((u) => u.id));
+	const existingUsers = await fetchAllPages('Comptes illisibles', (from, to) =>
+		supabase
+			.from('profiles')
+			.select('id')
+			// Jamais un élève : l'auteur lit l'exercice et ses corrigés, et peut le partager
+			.in('role', ['teacher', 'admin'])
+			.order('id')
+			.range(from, to)
+	);
+	const validUserIds = new Set(existingUsers.map((u) => u.id));
 
 	// 1. Restore exercises (no FK dependencies in backup scope)
-	await restoreExercises(supabase, backup.data.exercises, opts, validUserIds, result);
+	const placement = createPlacementRestorer(supabase, result);
+	await restoreExercises(supabase, backup.data.exercises, opts, validUserIds, placement, result);
 
 	// Get existing exercise IDs after restore
-	const { data: existingExercises, error: existingExercisesError } = await supabase
-		.from('exercises')
-		.select('id');
-	if (existingExercisesError) {
-		logger.error('[restore] Exercices illisibles :', existingExercisesError);
-		throw new Error(existingExercisesError.message);
-	}
-	const validExerciseIds = new Set((existingExercises ?? []).map((e) => e.id));
+	const existingExercises = await fetchAllPages('Exercices illisibles', (from, to) =>
+		supabase.from('exercises').select('id').order('id').range(from, to)
+	);
+	const validExerciseIds = new Set(existingExercises.map((e) => e.id));
 
 	// 2. Restore templates
 	await restoreTemplates(supabase, backup.data.exercise_templates, opts, validUserIds, result);
@@ -700,34 +730,44 @@ export async function restoreFromBackup(
 	return result;
 }
 
-/**
- * Restore exercises table
- */
-/** Lecture page par page : PostgREST plafonne une lecture non bornée */
-const VERSIONS_PAGE_SIZE = 1000;
+/** Identifiants par lecture des étiquettes : ils partent dans l'adresse, dont la taille est bornée */
+const TAGS_BATCH_SIZE = 50;
+
+/** Les étiquettes de tous les exercices, par lots d'identifiants. */
+async function fetchAllTagNames(
+	supabase: SupabaseClientType,
+	exerciseIds: string[]
+): Promise<Map<string, string[]>> {
+	const byExercise = new Map<string, string[]>();
+	for (let start = 0; start < exerciseIds.length; start += TAGS_BATCH_SIZE) {
+		const batch = exerciseIds.slice(start, start + TAGS_BATCH_SIZE);
+		const names = await fetchTagNamesForResources(supabase, 'exercise', batch);
+		for (const [id, tags] of names) byExercise.set(id, tags);
+	}
+	return byExercise;
+}
 
 /** Toutes les versions de tous les exercices, rangées par exercice, numéro croissant. */
 async function fetchAllVersions(
 	supabase: SupabaseClientType
 ): Promise<Map<string, ExerciseVersionBackupRecord[]>> {
-	const byExercise = new Map<string, ExerciseVersionBackupRecord[]>();
-	for (let from = 0; ; from += VERSIONS_PAGE_SIZE) {
-		const { data, error } = await supabase
+	const rows = await fetchAllPages('Impossible de charger les versions', (from, to) =>
+		supabase
 			.from('exercise_versions')
 			.select(
 				'exercise_id, number, note, variations, shared, generic_functions, created_at, updated_at'
 			)
 			.order('exercise_id')
 			.order('number')
-			.range(from, from + VERSIONS_PAGE_SIZE - 1);
-		if (error) throw new Error(`Impossible de charger les versions : ${error.message}`);
-		for (const { exercise_id, ...version } of data ?? []) {
-			const list = byExercise.get(exercise_id) ?? [];
-			list.push(version);
-			byExercise.set(exercise_id, list);
-		}
-		if ((data ?? []).length < VERSIONS_PAGE_SIZE) return byExercise;
+			.range(from, to)
+	);
+	const byExercise = new Map<string, ExerciseVersionBackupRecord[]>();
+	for (const { exercise_id, ...version } of rows) {
+		const list = byExercise.get(exercise_id) ?? [];
+		list.push(version);
+		byExercise.set(exercise_id, list);
 	}
+	return byExercise;
 }
 
 /**
@@ -750,9 +790,13 @@ function backupVersions(record: ExerciseBackupRecord): ExerciseVersionBackupReco
 }
 
 /**
- * Écrit les versions d'un exercice restauré, par numéro (une version déjà en base au même numéro
- * est remplacée ; une version plus récente que la sauvegarde reste). `.select()` : un refus RLS
- * rend zéro ligne, sans erreur.
+ * Écrit les versions d'un exercice restauré.
+ * - Sauvegarde avec versions : par numéro (une version déjà en base au même numéro est remplacée ;
+ *   une version plus récente que la sauvegarde reste).
+ * - Sauvegarde antérieure aux versions : son contenu devient la version 1 d'un exercice qui n'en a
+ *   pas ; un exercice qui en a déjà reçoit une NOUVELLE version (jamais la v1 qu'une fiche pointe
+ *   peut-être), sauf si son contenu est déjà celui de la dernière.
+ * `.select()` : un refus RLS rend zéro ligne, sans erreur.
  */
 async function restoreVersions(
 	supabase: SupabaseClientType,
@@ -760,6 +804,40 @@ async function restoreVersions(
 	createdBy: string,
 	result: RestoreResult
 ): Promise<void> {
+	const fail = (error: string) =>
+		result.errors.push({ table: 'exercise_versions', record_id: record.id, error });
+
+	// `versions` absent : sauvegarde antérieure aux versions. `[]` : exercice exporté sans version
+	// (incohérence de la base) — rien à restaurer s'il en a, sinon une v1 de son contenu.
+	const legacy = record.versions === undefined;
+	if (!record.versions || record.versions.length === 0) {
+		const { data: existing, error: readError } = await supabase
+			.from('exercise_versions')
+			.select('number, variations, shared, generic_functions')
+			.eq('exercise_id', record.id)
+			.order('number', { ascending: false })
+			.limit(1);
+		if (readError) return void fail(readError.message);
+		const latest = existing?.[0];
+		if (latest) {
+			if (!legacy || sameContent(latest, record)) return;
+			const { data, error } = await supabase
+				.from('exercise_versions')
+				.insert({
+					exercise_id: record.id,
+					number: latest.number + 1,
+					note: RESTORED_NOTE,
+					variations: (record.variations ?? null) as Json | null,
+					shared: (record.shared ?? null) as Json | null,
+					generic_functions: record.generic_functions,
+					created_by: createdBy
+				})
+				.select('id');
+			if (error || (data ?? []).length !== 1) fail(error?.message ?? 'version non écrite');
+			return;
+		}
+	}
+
 	const rows = backupVersions(record).map((v) => ({
 		exercise_id: record.id,
 		number: v.number,
@@ -776,19 +854,39 @@ async function restoreVersions(
 		.upsert(rows, { onConflict: 'exercise_id,number' })
 		.select('id');
 	if (error || (data ?? []).length !== rows.length) {
-		result.errors.push({
-			table: 'exercise_versions',
-			record_id: record.id,
-			error: error?.message ?? `${(data ?? []).length} version(s) écrite(s) sur ${rows.length}`
-		});
+		fail(error?.message ?? `${(data ?? []).length} version(s) écrite(s) sur ${rows.length}`);
 	}
 }
 
+/** Même contenu (comparaison JSON : jsonb rend les clés dans son propre ordre, on les trie) */
+function sameContent(
+	a: { variations: unknown; shared: unknown; generic_functions: string[] | null },
+	b: { variations?: unknown; shared?: unknown; generic_functions: string[] | null }
+): boolean {
+	return (
+		stableJson(a.variations) === stableJson(b.variations ?? null) &&
+		stableJson(a.shared) === stableJson(b.shared ?? null) &&
+		stableJson(a.generic_functions) === stableJson(b.generic_functions)
+	);
+}
+
+function stableJson(value: unknown): string {
+	return JSON.stringify(value, (_key, v: unknown) =>
+		v && typeof v === 'object' && !Array.isArray(v)
+			? Object.fromEntries(Object.entries(v).sort(([x], [y]) => x.localeCompare(y)))
+			: v
+	);
+}
+
+/**
+ * Restore exercises table
+ */
 async function restoreExercises(
 	supabase: SupabaseClientType,
 	records: ExerciseBackupRecord[],
 	options: RestoreOptions,
 	validUserIds: Set<string>,
+	placement: PlacementRestorer,
 	result: RestoreResult
 ): Promise<void> {
 	for (const record of records) {
@@ -803,7 +901,7 @@ async function restoreExercises(
 					result.errors.push({
 						table: 'exercises',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -835,41 +933,51 @@ async function restoreExercises(
 					continue;
 				}
 
+				const sourceColumns = await placement.sourceColumns(record);
+
 				// Replace - Note: statement_md and solution_md are no longer in DB schema.
 				// Tags are NOT written here; they go through the junction below.
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercises')
 					.update({
 						slug: record.slug,
 						title: record.title,
 						source: record.source,
 						category: record.category,
-						grades: record.grades,
-						topic: record.topic,
+						// Sauvegarde antérieure à la colonne : le format en place reste
+						...(record.format !== undefined && { format: record.format }),
+						// Sauvegarde antérieure à la colonne : l'exception en place reste
+						...(record.extra_grades !== undefined && { extra_grades: record.extra_grades }),
+						// Décochée ici, avant les points ; recochée après eux (`restoreOffProgramme`)
+						...(record.off_programme === false && { off_programme: false }),
 						is_public: record.is_public,
 						// Même écriture que is_public : la base refuse « privé + Google »,
 						// et une sauvegarde ne coche jamais Google implicitement.
 						search_indexed: consistentSearchIndexed(record.is_public, record.search_indexed),
 						distribution_mode: record.distribution_mode,
-						variables: record.variables as NonNullable<Json>,
-						variations: record.variations as Json | null,
-						shared: record.shared as Json | null,
 						resources: record.resources as Json | null,
-						generic_functions: record.generic_functions,
 						// Sauvegarde antérieure à la colonne : le titre anglais en place reste
 						...(record.translations !== undefined && {
 							translations: record.translations as Json | null
 						}),
+						...sourceColumns,
 						updated_at: new Date().toISOString()
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercises.failed++;
-					result.errors.push({ table: 'exercises', record_id: record.id, error: error.message });
+					result.errors.push({
+						table: 'exercises',
+						record_id: record.id,
+						error: error?.message ?? NOT_UPDATED
+					});
 				} else {
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
+					await placement.restoreLinks(record);
+					await restoreOffProgramme(supabase, record, result);
 					result.stats.exercises.replaced++;
 				}
 			} else {
@@ -882,17 +990,14 @@ async function restoreExercises(
 					title: record.title,
 					source: record.source,
 					category: record.category,
-					grades: record.grades,
-					topic: record.topic,
+					...(record.format !== undefined && { format: record.format }),
+					...(record.extra_grades !== undefined && { extra_grades: record.extra_grades }),
 					is_public: record.is_public,
 					search_indexed: consistentSearchIndexed(record.is_public, record.search_indexed),
 					distribution_mode: record.distribution_mode,
-					variables: record.variables as Json,
-					variations: record.variations as Json | null,
-					shared: record.shared as Json | null,
 					resources: record.resources as Json | null,
-					generic_functions: record.generic_functions,
 					translations: (record.translations ?? null) as Json | null,
+					...(await placement.sourceColumns(record)),
 					created_at: record.created_at,
 					updated_at: record.updated_at,
 					created_by: createdBy
@@ -905,6 +1010,8 @@ async function restoreExercises(
 				} else {
 					await restoreVersions(supabase, record, createdBy, result);
 					await attachBackupTags(supabase, record.id, recordTags, result, record.id);
+					await placement.restoreLinks(record);
+					await restoreOffProgramme(supabase, record, result);
 					result.stats.exercises.imported++;
 				}
 			}
@@ -937,7 +1044,7 @@ async function restoreTemplates(
 					result.errors.push({
 						table: 'exercise_templates',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -965,7 +1072,7 @@ async function restoreTemplates(
 				}
 
 				// Replace
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercise_templates')
 					.update({
 						title: record.title,
@@ -974,14 +1081,15 @@ async function restoreTemplates(
 						is_system: record.is_system,
 						updated_at: new Date().toISOString()
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercise_templates.failed++;
 					result.errors.push({
 						table: 'exercise_templates',
 						record_id: record.id,
-						error: error.message
+						error: error?.message ?? NOT_UPDATED
 					});
 				} else {
 					result.stats.exercise_templates.replaced++;
@@ -1039,7 +1147,7 @@ async function restoreFavorites(
 				result.errors.push({
 					table: 'exercise_favorites',
 					record_id: recordId,
-					error: `L’utilisateur ${record.user_id} n’existe pas`
+					error: `L’utilisateur ${record.user_id} n’existe pas, ou n’est ni prof ni admin`
 				});
 				continue;
 			}
@@ -1123,7 +1231,7 @@ async function restoreTokens(
 					result.errors.push({
 						table: 'exercise_share_tokens',
 						record_id: record.id,
-						error: `L’utilisateur ${createdBy} n’existe pas`
+						error: `L’utilisateur ${createdBy} n’existe pas, ou n’est ni prof ni admin`
 					});
 					continue;
 				}
@@ -1142,7 +1250,7 @@ async function restoreTokens(
 			// Check if token exists
 			const { data: existing, error: existingError } = await supabase
 				.from('exercise_share_tokens')
-				.select('id')
+				.select('id, is_active')
 				.eq('id', record.id)
 				.single();
 
@@ -1161,22 +1269,24 @@ async function restoreTokens(
 				}
 
 				// Replace
-				const { error } = await supabase
+				const { data: updated, error } = await supabase
 					.from('exercise_share_tokens')
 					.update({
 						expires_at: record.expires_at,
-						is_active: record.is_active,
+						// Un lien révoqué depuis la sauvegarde le reste
+						is_active: record.is_active && existing.is_active,
 						access_count: record.access_count,
 						last_accessed_at: record.last_accessed_at
 					})
-					.eq('id', record.id);
+					.eq('id', record.id)
+					.select('id');
 
-				if (error) {
+				if (error || updated.length !== 1) {
 					result.stats.exercise_share_tokens.failed++;
 					result.errors.push({
 						table: 'exercise_share_tokens',
 						record_id: record.id,
-						error: error.message
+						error: error?.message ?? NOT_UPDATED
 					});
 				} else {
 					result.stats.exercise_share_tokens.replaced++;

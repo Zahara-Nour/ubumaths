@@ -33,7 +33,8 @@ interface NumInterval {
 export interface NumSet {
 	readonly intervals: readonly NumInterval[];
 	readonly excluded: readonly number[];
-	readonly periodic: { readonly base: number; readonly period: number } | null;
+	/** Des familles base + k·period (ADR 0047 : plusieurs bases, une période commune). */
+	readonly periodic: { readonly bases: readonly number[]; readonly period: number } | null;
 }
 
 const BOUND_TOLERANCE = 1e-9;
@@ -60,12 +61,19 @@ function bound(text: string): number {
 export function parseExpected(expected: string): NumSet {
 	const text = expected.trim();
 	if (text === '∅') return { intervals: [], excluded: [], periodic: null };
-	const periodic = /^R \\ \{(.+) \+ k (.+)\}$/.exec(text);
+	// `R \ {1 ; \frac{\pi}{2} + k \pi}` : des points isolés, puis des familles de même période
+	const periodic = /^R \\ \{(.+ \+ k .+)\}$/.exec(text);
 	if (periodic) {
+		const members = periodic[1].split(' ; ');
+		const families = members.filter((m) => m.includes(' + k '));
+		const periods = families.map((m) => bound(m.split(' + k ')[1]));
+		if (periods.some((t) => !sameNumber(t, periods[0]))) {
+			throw new Error(`Familles de périodes différentes dans l'attendu : ${text}`);
+		}
 		return {
 			intervals: [{ lo: -Infinity, loClosed: false, hi: Infinity, hiClosed: false }],
-			excluded: [],
-			periodic: { base: bound(periodic[1]), period: bound(periodic[2]) }
+			excluded: members.filter((m) => !m.includes(' + k ')).map(bound),
+			periodic: { bases: families.map((m) => bound(m.split(' + k ')[0])), period: periods[0] }
 		};
 	}
 	const [main, excludedPart] = text.split(' \\ ');
@@ -116,19 +124,22 @@ export function domainToNumSet(domain: Domain): NumSet | null {
 				periodic: null
 			};
 		case 'periodic_exclusion':
+			// Plusieurs bases et des points isolés (ADR 0047)
 			return {
 				intervals: [{ lo: -Infinity, loClosed: false, hi: Infinity, hiClosed: false }],
-				excluded: [],
-				periodic: { base: nodeValue(domain.basePoint), period: nodeValue(domain.period) }
+				excluded: domain.isolatedPoints.map(nodeValue),
+				periodic: { bases: domain.basePoints.map(nodeValue), period: nodeValue(domain.period) }
 			};
 		default:
 			return null;
 	}
 }
 
-function onPeriodic(x: number, p: { base: number; period: number }): boolean {
-	const k = Math.round((x - p.base) / p.period);
-	return Math.abs(x - (p.base + k * p.period)) < BOUND_TOLERANCE;
+function onPeriodic(x: number, p: { bases: readonly number[]; period: number }): boolean {
+	return p.bases.some((base) => {
+		const k = Math.round((x - base) / p.period);
+		return Math.abs(x - (base + k * p.period)) < BOUND_TOLERANCE;
+	});
 }
 
 export function contains(set: NumSet, x: number): boolean {
@@ -149,7 +160,9 @@ function specialPoints(set: NumSet): number[] {
 		if (Number.isFinite(i.hi)) points.push(i.hi);
 	}
 	if (set.periodic) {
-		for (let k = -8; k <= 8; k++) points.push(set.periodic.base + k * set.periodic.period);
+		for (const base of set.periodic.bases) {
+			for (let k = -8; k <= 8; k++) points.push(base + k * set.periodic.period);
+		}
 	}
 	return points;
 }
@@ -248,7 +261,10 @@ function sameSet(rawA: NumSet, rawB: NumSet): boolean {
 	if (!a.periodic !== !b.periodic) return false;
 	if (a.periodic && b.periodic) {
 		if (!sameNumber(a.periodic.period, b.periodic.period)) return false;
-		if (!onPeriodic(b.periodic.base, a.periodic)) return false;
+		if (a.periodic.bases.length !== b.periodic.bases.length) return false;
+		const [pa, pb] = [a.periodic, b.periodic];
+		if (!pb.bases.every((base) => onPeriodic(base, pa))) return false;
+		if (!pa.bases.every((base) => onPeriodic(base, pb))) return false;
 	}
 	return true;
 }
@@ -261,7 +277,7 @@ function inexactBounds(domain: Domain, entry: DomainEntry): string[] {
 		for (const i of domain.intervals) nodes.push(i.lower.value, i.upper.value);
 		for (const p of domain.excludedPoints ?? []) nodes.push(p.value);
 	} else if (domain.kind === 'periodic_exclusion') {
-		nodes.push(domain.basePoint, domain.period);
+		nodes.push(...domain.basePoints, domain.period, ...domain.isolatedPoints);
 	}
 	return nodes
 		.flatMap((n) => findNodes(n, (m) => m.type === 'number' && m.value.includes('.')))

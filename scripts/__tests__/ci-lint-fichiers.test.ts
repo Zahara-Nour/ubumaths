@@ -160,6 +160,35 @@ describe('ci-lint-fichiers', () => {
 		}
 	});
 
+	it('commit de version : ce qui a changé depuis la version en prod, avec les importeurs', () => {
+		git('branch', 'production');
+		pr(['src/a.ts', 'src/lib/types/carte.ts']);
+		ecrire('package.json', '{\n  "version": "1.1.0"\n}\n');
+		git('commit', '-q', '-m', 'chore(release): 1.1.0');
+		const version = { GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'production' };
+		expect(liste(version).sort()).toEqual([
+			'src/a.ts',
+			'src/autre-chose-sur-main.ts',
+			'src/lib/Carte.svelte',
+			'src/lib/Voisin.svelte',
+			'src/lib/types/carte.ts'
+		]);
+	});
+
+	it('commit de version : config ESLint, dépendances, .d.ts changés → pas tout l’arbre', () => {
+		git('branch', 'production');
+		pr(['eslint.config.js', 'pnpm-lock.yaml', 'src/app.d.ts', 'src/a.ts']);
+		expect(liste({ GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'production' }).sort()).toEqual(
+			['src/a.ts', 'src/autre-chose-sur-main.ts', 'src/app.d.ts', 'eslint.config.js'].sort()
+		);
+		// Sur la PR elle-même, la règle reste : tout l'arbre
+		expect(liste()).toEqual(['.']);
+	});
+
+	it('commit de version : version en prod illisible → tout l’arbre', () => {
+		expect(liste({ GITHUB_EVENT_NAME: 'push', CI_LINT_BASE: 'pas-une-branche' })).toEqual(['.']);
+	});
+
 	it('hors PR (push, nuit) ou sans commit de merge : tout l’arbre', () => {
 		pr(['src/a.ts']);
 		expect(liste({ GITHUB_EVENT_NAME: 'push' })).toEqual(['.']);

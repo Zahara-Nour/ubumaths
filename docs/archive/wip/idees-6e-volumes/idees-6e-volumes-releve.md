@@ -1,0 +1,17 @@
+# Relevé — idées reprises d'ailleurs, 6e, rubrique « Volumes » (6M3)
+
+_Relevé le 2026-11-29, dans le code de la copie locale (3 exercices, sans les anciennes versions)._
+Bornes de 6e (`docs/systeme/programmes/bornes/cycle3.md`) : 6-153 cm³ **seulement** (volume d'un cube
+d'arête 1 cm) ; 6-154 comparer des volumes (assemblages de cubes identiques) ; 6-155 volume par
+dénombrement d'assemblages de cubes d'arête 1 cm. La formule du pavé (L × l × h en unités) est en 5e
+(`0761124d`, « Volume d'un cube ou d'un pavé droit », 5e).
+
+| Exercice | Ce qu'on demande                                                                                                                                                                                                                    | Forme chez eux                           | Nos modèles (prod)                                                                                                                                | Verdict                                                                                                        |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 6M3A     | Compléter « 1 cm³ est **le volume** d'un **cube** de **1 cm** de côté » (1 à 3 listes déroulantes ; intrus : l'aire, le périmètre, la longueur ; carré, rectangle, pavé, triangle ; 1 mm/1 dm/1 m ; 1 mm²…). En 6e : cm³ seulement. | Listes déroulantes                       | `5db370fc` « Connaître le centimètre cube » (6-153) : QCM « volume d'un cube de 1 cm d'arête ? », n cubes → n cm³, unité adaptée                  | 🟡 la définition à compléter manque : variation **texte à trous** (` ```trous `, étiquettes + intrus)          |
+| 6M3B     | Un empilement irrégulier et un **pavé droit** de volume proche (± 5 cubes) : lequel a le plus petit volume ? (ou le même)                                                                                                           | QCM à 3 choix, deux vues de l'empilement | `0464c3f6` « Comparer les volumes de deux assemblages de cubes » (6-154) : deux assemblages 2 × 3 (hauteurs ≤ 3), le même volume, cubes à ajouter | 🟡 manque l'assemblage **face à un pavé** de forme différente et de volume proche, et « le plus petit »        |
+| 6M3C     | Nombre de petits cubes d'un **pavé** l 5–10, p 2–5, h 3–6 (barres → plaques → étages : l × p × h)                                                                                                                                   | Saisie d'un nombre                       | `650dcfc6` « Volume d'un assemblage de cubes » (6-155) v2 : pavé l 2–4, p 2–3, h 1–3 (≤ 36 cubes), v3 pavé écorné ; `ce3c4e11` (6-209) compter    | 🟡 pavé plus grand (cubes cachés, il faut multiplier) : variation, dans la limite du bloc (6 × 6, hauteur ≤ 6) |
+
+Ce que leur format fait et pas le nôtre : la vue 3D tournante (option) et deux angles de vue du même
+empilement ; notre bloc ` ```cubes ` a `vue:` (perspective, face, dessus, droite, gauche) : deux blocs
+du même assemblage sous deux vues suffisent. Rien à ajouter à `outils-manquants.md`.

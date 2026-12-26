@@ -13,11 +13,17 @@ import {
 	getTeacherSeries,
 	SeriesError
 } from '#lib/server/series.ts';
+import { loadGrandPrixClasses } from '#lib/server/grand-prix/launch-classes.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
-	const { user } = await requireRoles(locals, ['teacher', 'admin']);
+	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 	try {
-		return { series: await getTeacherSeries(locals.supabase, user.id) };
+		const [series, grandPrixClasses] = await Promise.all([
+			getTeacherSeries(locals.supabase, user.id),
+			// Grand Prix : lancé par le prof, pour une de ses classes (ADR 0051) ; pas l'admin
+			profile.role === 'teacher' ? loadGrandPrixClasses(locals, user.id) : null
+		]);
+		return { series, grandPrixClasses };
 	} catch (e) {
 		if (e instanceof SeriesError) throw error(e.status, e.message);
 		throw e;

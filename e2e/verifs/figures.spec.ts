@@ -53,7 +53,14 @@ test('#1341 figures : erreur de script, aperçu, enregistrement, filtre, page pu
 	// Le menu « Figures » mène à la liste
 	await page.goto('/dashboard');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: 'Figures', exact: true }).first().click();
+	// Au téléphone, le menu est replié derrière « Ouvrir le menu » : on l'ouvre comme le doigt
+	const menu = page.getByRole('button', { name: 'Ouvrir le menu' }).locator('visible=true');
+	if ((await menu.count()) > 0) await menu.first().click();
+	await page
+		.getByRole('link', { name: 'Figures', exact: true })
+		.locator('visible=true')
+		.first()
+		.click();
 	await expect(page).toHaveURL(/\/dashboard\/teacher\/figures$/);
 	await page.getByRole('link', { name: 'Nouvelle figure' }).click();
 	await expect(page).toHaveURL(/\/figures\/new$/);
@@ -85,9 +92,9 @@ test('#1341 figures : erreur de script, aperçu, enregistrement, filtre, page pu
 	await page.keyboard.press('Escape');
 	await page.getByRole('button', { name: 'Ajouter des tags' }).click();
 	await page.getByPlaceholder(/tag/i).first().fill(TAG);
-	await expect(page.getByRole('button', { name: 'Creer le tag' })).toBeEnabled();
-	await page.getByRole('button', { name: 'Creer le tag' }).click();
-	await expect(page.getByText(`Tag "${TAG}" cree`)).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Créer le tag' })).toBeEnabled();
+	await page.getByRole('button', { name: 'Créer le tag' }).click();
+	await expect(page.getByText(`Tag "${TAG}" créé`)).toBeVisible();
 	await page.getByRole('button', { name: 'Sceller' }).click();
 	await expect(page.locator('#contenu-principal').getByText(TAG, { exact: true })).toBeVisible();
 
@@ -100,9 +107,13 @@ test('#1341 figures : erreur de script, aperçu, enregistrement, filtre, page pu
 	await expect(row.getByText('6ème')).toBeVisible();
 
 	// Filtre par niveau et par tag (adresse : ?grade=…&tag=…)
+	// Chaque adresse laissée au repos avant la suivante : sous WebKit, la page resynchronise ses
+	// filtres par une navigation qui interrompait le `goto` suivant (nuit du 2026-12-16)
 	await page.goto(`/dashboard/teacher/figures?tag=${TAG}`);
+	await page.waitForLoadState('networkidle');
 	await expect(page.locator('li', { hasText: TITLE })).toBeVisible();
 	await page.goto('/dashboard/teacher/figures?tag=verifs-tag-absent');
+	await page.waitForLoadState('networkidle');
 	await expect(page.getByText('Aucune figure ne correspond à ces filtres.')).toBeVisible();
 	await page.goto('/dashboard/teacher/figures');
 	await page.waitForLoadState('networkidle');

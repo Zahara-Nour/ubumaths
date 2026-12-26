@@ -10,6 +10,11 @@
  * déclarée) ; il ignore qu'un carré est positif ou nul et que `eˣ` est
  * positif (mesuré le 2026-10-23), d'où la lecture de structure ci-dessous.
  *
+ * Quand la structure ne conclut pas, les bornes de sin et cos (entre −1 et 1)
+ * peuvent le faire : `sin(x) + 2 > 0`, `cos(x) − 3 ≠ 0`, `1 − sin(x) ≥ 0`
+ * (chantier registre-reference, 2026-11-29 : une condition toujours vraie ne
+ * se dit pas).
+ *
  * @module mathAST/tidy/sign
  */
 
@@ -22,6 +27,30 @@ import { hashMathNode } from '../normal/hash';
 import { findNodes, getChildren } from '../transforms';
 import { isVariable } from '../guards';
 import { add, func, number, subtract } from '../factory';
+import {
+	exactBounds,
+	hasStrictSign,
+	isNonNegative as boundsNonNegative,
+	isStrictlyPositive
+} from './bounds';
+
+/** Les bornes de sin et cos prouvent un signe strict : `sin(x) + 2`, `cos(x) − 3`. */
+function boundedAwayFromZero(node: MathNode): boolean {
+	const bounds = exactBounds(node);
+	return bounds !== null && hasStrictSign(bounds);
+}
+
+/** Les bornes prouvent `node > 0`. */
+function boundedPositive(node: MathNode): boolean {
+	const bounds = exactBounds(node);
+	return bounds !== null && isStrictlyPositive(bounds);
+}
+
+/** Les bornes prouvent `node ≥ 0` : `1 − sin(x)`, `cos(x) + 1`. */
+function boundedNonNegative(node: MathNode): boolean {
+	const bounds = exactBounds(node);
+	return bounds !== null && boundsNonNegative(bounds);
+}
 
 /** La base ne vaut 0 en aucun point où elle est définie. */
 export function cannotVanish(node: MathNode, typeCtx: TypeContext | undefined): boolean {
@@ -49,71 +78,89 @@ export function cannotVanish(node: MathNode, typeCtx: TypeContext | undefined): 
 			}
 			break;
 		case 'addition':
-			return isPositive(node, typeCtx);
+			return isPositive(node, typeCtx) || boundedAwayFromZero(node);
 		default:
 			break;
 	}
-	return isNonzeroType(node, typeCtx);
+	return isNonzeroType(node, typeCtx) || boundedAwayFromZero(node);
 }
+
+/** Ce que la structure (ou les bornes) prouve d'un signe : rien, ≥ 0, ou > 0. */
+type ProvenSign = 0 | 1 | 2;
+
+const UNPROVEN: ProvenSign = 0;
+const NON_NEGATIVE: ProvenSign = 1;
+const POSITIVE: ProvenSign = 2;
 
 /** Strictement positif partout où c'est défini. */
 function isPositive(node: MathNode, typeCtx: TypeContext | undefined): boolean {
-	switch (node.type) {
-		case 'number': {
-			const value = extractRational(node);
-			return value !== null && value.n > 0n;
-		}
-		case 'delimiter':
-			return isPositive(node.content, typeCtx);
-		case 'multiplication':
-			return isPositive(node.left, typeCtx) && isPositive(node.right, typeCtx);
-		case 'division':
-			return isPositive(node.numerator, typeCtx) && isPositive(node.denominator, typeCtx);
-		case 'superscript':
-			return isPositive(node.base, typeCtx);
-		case 'function':
-			if (node.name === 'exp') return true;
-			break;
-		case 'addition':
-			// Une somme de termes positifs ou nuls dont l'un est strictement positif.
-			return (
-				isNonNegative(node.left, typeCtx) &&
-				isNonNegative(node.right, typeCtx) &&
-				(isPositive(node.left, typeCtx) || isPositive(node.right, typeCtx))
-			);
-		default:
-			break;
-	}
-	return isPositiveType(node, typeCtx);
+	return provenSign(node, typeCtx) === POSITIVE;
 }
 
 /** Positif ou nul partout où c'est défini. */
 function isNonNegative(node: MathNode, typeCtx: TypeContext | undefined): boolean {
-	if (isPositive(node, typeCtx)) return true;
+	return provenSign(node, typeCtx) >= NON_NEGATIVE;
+}
+
+/**
+ * Le signe prouvé d'un nœud, en UN passage : chaque enfant est lu une fois.
+ * (V163, 2026-12-01 : « positif » et « positif ou nul » se relisaient l'un
+ * l'autre à chaque étage d'une somme — `(n+1)^100` développé, 101 termes, ne
+ * rendait pas la main.) La structure d'abord, les bornes de sin et cos sinon.
+ */
+function provenSign(node: MathNode, typeCtx: TypeContext | undefined): ProvenSign {
+	const structure = signByStructure(node, typeCtx);
+	if (structure === POSITIVE || boundedPositive(node)) return POSITIVE;
+	if (structure === NON_NEGATIVE || boundedNonNegative(node)) return NON_NEGATIVE;
+	return UNPROVEN;
+}
+
+function signByStructure(node: MathNode, typeCtx: TypeContext | undefined): ProvenSign {
 	switch (node.type) {
 		case 'number': {
 			const value = extractRational(node);
-			return value !== null && value.n >= 0n;
+			if (value === null || value.n < 0n) return UNPROVEN;
+			return value.n > 0n ? POSITIVE : NON_NEGATIVE;
 		}
 		case 'delimiter':
-			return isNonNegative(node.content, typeCtx);
-		case 'multiplication':
-			return isNonNegative(node.left, typeCtx) && isNonNegative(node.right, typeCtx);
+			return provenSign(node.content, typeCtx);
+		case 'multiplication': {
+			// Positif si les deux le sont ; positif ou nul si les deux le sont.
+			const left = provenSign(node.left, typeCtx);
+			if (left === UNPROVEN) return UNPROVEN;
+			const right = provenSign(node.right, typeCtx);
+			return left < right ? left : right;
+		}
+		case 'division':
+			if (isPositive(node.numerator, typeCtx) && isPositive(node.denominator, typeCtx)) {
+				return POSITIVE;
+			}
+			return isNonNegativeType(node, typeCtx) ? NON_NEGATIVE : UNPROVEN;
 		case 'superscript': {
+			const base = provenSign(node.base, typeCtx);
+			if (base !== UNPROVEN) return base;
 			// Une puissance paire : `x²`, `(x+1)⁴`.
 			const exponent = extractRational(node.superscript);
-			if (exponent !== null && exponent.d === 1n && exponent.n % 2n === 0n) return true;
-			return isNonNegative(node.base, typeCtx);
+			const even = exponent !== null && exponent.d === 1n && exponent.n % 2n === 0n;
+			return even ? NON_NEGATIVE : UNPROVEN;
 		}
 		case 'function':
-			if (node.name === 'sqrt' || node.name === 'abs') return true;
-			break;
-		case 'addition':
-			return isNonNegative(node.left, typeCtx) && isNonNegative(node.right, typeCtx);
+			if (node.name === 'exp') return POSITIVE;
+			if (isPositiveType(node, typeCtx)) return POSITIVE;
+			if (node.name === 'sqrt' || node.name === 'abs') return NON_NEGATIVE;
+			return isNonNegativeType(node, typeCtx) ? NON_NEGATIVE : UNPROVEN;
+		case 'addition': {
+			// Une somme de termes positifs ou nuls ; positive si l'un l'est strictement.
+			const left = provenSign(node.left, typeCtx);
+			if (left === UNPROVEN) return UNPROVEN;
+			const right = provenSign(node.right, typeCtx);
+			if (right === UNPROVEN) return UNPROVEN;
+			return left === POSITIVE || right === POSITIVE ? POSITIVE : NON_NEGATIVE;
+		}
 		default:
-			break;
+			if (isPositiveType(node, typeCtx)) return POSITIVE;
+			return isNonNegativeType(node, typeCtx) ? NON_NEGATIVE : UNPROVEN;
 	}
-	return isNonNegativeType(node, typeCtx);
 }
 
 /**
@@ -414,6 +461,8 @@ export function domainConditions(
 			// `tan u` existe là où `cos u ≠ 0` ; `arcsin u`, `arccos u` pour −1 ≤ u ≤ 1
 			// (tidy-conditions § 5, L3)
 			else if (node.args.length === 1 && node.name === 'tan') need(func('cos', [arg]), 'nonzero');
+			// `cot u` existe là où `sin u ≠ 0` (L64 : `cot(x)·sin(x) = cos(x)`, pour sin(x) ≠ 0)
+			else if (node.args.length === 1 && node.name === 'cot') need(func('sin', [arg]), 'nonzero');
 			else if (node.args.length === 1 && BOUNDED_BY_ONE.has(node.name)) {
 				need(add(arg, number(1)), 'nonnegative');
 				need(subtract(number(1), arg), 'nonnegative');

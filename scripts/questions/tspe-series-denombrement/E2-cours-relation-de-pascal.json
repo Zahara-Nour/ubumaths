@@ -1,0 +1,148 @@
+{
+	"id": "9b11c40f-2f6f-4247-afc9-313d489d720a",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TSPE-316"
+	},
+	"title": "Cours : reconnaître la relation de Pascal",
+	"description": "Relation de Pascal : la bonne égalité, la case du triangle qu'elle donne",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour $0\\leqslant k\\leqslant n-1$, laquelle de ces égalités est la relation de Pascal ?\n\n```choix\n- $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$\n- $\\dbinom{n}{k}\\times\\dbinom{n}{k+1}=\\dbinom{n+1}{k+1}$\n- $\\dbinom{n}{k}+\\dbinom{n}{k+1}=\\dbinom{n+1}{k}$\n- $\\dbinom{n}{k}+\\dbinom{n+1}{k}=\\dbinom{n+1}{k+1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Exemple : $\\dbinom{3}{1}+\\dbinom{3}{2}=3+3=6=\\dbinom{4}{2}$.",
+					"Deux coefficients voisins de la ligne $n$, d'indices $k$ et $k+1$, donnent celui d'indice $k+1$ de la ligne $n+1$."
+				]
+			},
+			"hint": "On ajoute deux coefficients voisins d'une même ligne : le résultat est sur la ligne suivante."
+		},
+		{
+			"statement": "Dans le triangle de Pascal, on ajoute $\\dbinom{ {{n}} }{ {{k}} }$ et $\\dbinom{ {{n}} }{ {{eval:k+1}} }$. Quel coefficient obtient-on ?\n\n```choix\n- $\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }$\n- $\\dbinom{ {{eval:n+1}} }{ {{k}} }$\n- $\\dbinom{ {{eval:2*n}} }{ {{eval:2*k+1}} }$\n- $\\dbinom{ {{n}} }{ {{eval:k+2}} }$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..{{eval:n-3}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Pascal : $\\dbinom{ {{n}} }{ {{k}} }+\\dbinom{ {{n}} }{ {{eval:k+1}} }=\\textcolor{{{color:primary.0}}}{\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} } }$.",
+					"Dans le triangle, c'est la case de la ligne ${{eval:n+1}}$ sous $\\dbinom{ {{n}} }{ {{eval:k+1}} }$."
+				]
+			},
+			"hint": "On ajoute deux coefficients voisins d'une même ligne : le résultat est sur la ligne suivante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Pascal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indice du bas k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : lignes mélangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n+1 parmi k+1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n+1 parmi k",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sommes des indices",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même ligne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

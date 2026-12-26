@@ -1,0 +1,220 @@
+{
+	"id": "1338d0cc-c70f-4543-9879-d6a86c1612a5",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Problème : l'échelle et le toboggan",
+	"description": "Hauteur atteinte par une échelle (L × sin a), longueur d'une glissière (h ÷ sin a), au centimètre (erreurs : cosinus, × et ÷ échangés, radians)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une échelle de ${{lo}}$ m est posée contre un mur vertical. Elle fait un angle de ${{a}}^\\circ$ avec le sol horizontal. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Mur vertical [SH] posé sur le sol horizontal ; échelle [PH] du point P du sol au point H du mur ; angle droit en S, angle en P marqué.\n---\nP = point(2, 1, etiquette=\"bas\")\nS = point(7.5, 1, etiquette=\"bas\")\nH = point(7.5, 5.8, etiquette=\"droite\")\nG1 = point(0.5, 1, visible=faux)\nG2 = point(9.5, 1, visible=faux)\nM1 = point(7.5, 6.3, visible=faux)\nsegment(G1, G2, couleur=\"marron\")\nsegment(S, M1, couleur=\"gris\", epaisseur=3)\nsegment(P, H, epaisseur=3)\ntexte(8.6, 3.4, \"mur\")\ntexte(4.2, 3.9, \"échelle\")\nangle(P, S, H, marque=\"carre\")\nangle(H, P, S)\n```\n\nArrondie au centimètre, la hauteur atteinte par l'échelle est $SH\\approx ?~\\unit{m}$.",
+			"variables": [
+				{
+					"name": "lo",
+					"expression": "3..7"
+				},
+				{
+					"name": "a",
+					"expression": "60..80"
+				}
+			],
+			"conditions": [
+				"round(100*(lo*sin(a*\\pi/180))) != round(100*(lo*cos(a*\\pi/180)))",
+				"round(100*(lo*sin(a*\\pi/180))) != round(100*(lo/sin(a*\\pi/180)))",
+				"round(100*(lo*sin(a*\\pi/180))) != round(100*(lo*sin(a)))",
+				"round(100*(lo*cos(a*\\pi/180))) != round(100*(lo/sin(a*\\pi/180)))",
+				"round(100*(lo*cos(a*\\pi/180))) != round(100*(lo*sin(a)))",
+				"round(100*(lo/sin(a*\\pi/180))) != round(100*(lo*sin(a)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(lo*sin(a*\\pi/180)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(lo*cos(a*\\pi/180)))/100;d}}",
+							"message": "Le cosinus relie le côté adjacent et l'hypoténuse. Ici, la hauteur est le côté **opposé** à l'angle : c'est le sinus.",
+							"label": "Cosinus au lieu du sinus"
+						},
+						{
+							"answer": "{{eval:round(100*(lo/sin(a*\\pi/180)))/100;d}}",
+							"message": "La hauteur est au numérateur du sinus : on **multiplie** la longueur de l'échelle par le sinus, on ne divise pas.",
+							"label": "Division au lieu de multiplication"
+						},
+						{
+							"answer": "{{eval:round(100*(lo*sin(a)))/100;d}}",
+							"message": "Ta calculatrice est en radians : règle-la en **degrés** avant de calculer.",
+							"label": "Calculatrice en radians"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $PSH$ rectangle en $S$, $[SH]$ est le côté opposé à l'angle $\\widehat{SPH}$ et $[PH]$ l'hypoténuse : $\\sin\\widehat{SPH}=\\dfrac{SH}{PH}$.",
+					"$SH={{lo}}\\times\\sin({{a}}^\\circ)\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(100*(lo*sin(a*\\pi/180)))/100;d}}~\\unit{m}}$ (calculatrice en degrés)."
+				]
+			},
+			"hint": "La hauteur est-elle le côté adjacent ou le côté opposé à l'angle marqué ?"
+		},
+		{
+			"statement": "L'échelle $[AB]$ d'un toboggan est verticale et mesure ${{eval:hd/10;d}}$ m. La glissière va du haut $A$ de l'échelle jusqu'au point $C$ du sol, et fait un angle de ${{a}}^\\circ$ avec le sol horizontal. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Échelle verticale [AB] du toboggan ; glissière [AC] du haut A de l'échelle jusqu'au point C du sol ; angle droit en B, angle en C marqué.\n---\nA = point(2, 5.6, etiquette=\"haut\")\nB = point(2, 1, etiquette=\"bas\")\nC = point(9, 1, etiquette=\"bas\")\nG1 = point(0.5, 1, visible=faux)\nG2 = point(9.6, 1, visible=faux)\nsegment(G1, G2, couleur=\"marron\")\nsegment(A, B, epaisseur=3)\nsegment(A, C, couleur=\"bleu\", epaisseur=3)\ntexte(6.3, 3.7, \"glissière\")\nangle(A, B, C, marque=\"carre\")\nangle(B, C, A)\n```\n\nArrondie au centimètre, la longueur de la glissière est $AC\\approx ?~\\unit{m}$.",
+			"variables": [
+				{
+					"name": "hd",
+					"expression": "15..35"
+				},
+				{
+					"name": "a",
+					"expression": "25..45"
+				}
+			],
+			"conditions": [
+				"round(100*(hd/10/sin(a*\\pi/180))) != round(100*(hd/10/cos(a*\\pi/180)))",
+				"round(100*(hd/10/sin(a*\\pi/180))) != round(100*(hd/10*sin(a*\\pi/180)))",
+				"round(100*(hd/10/sin(a*\\pi/180))) != round(100*(hd/10/sin(a)))",
+				"round(100*(hd/10/cos(a*\\pi/180))) != round(100*(hd/10*sin(a*\\pi/180)))",
+				"round(100*(hd/10/cos(a*\\pi/180))) != round(100*(hd/10/sin(a)))",
+				"round(100*(hd/10*sin(a*\\pi/180))) != round(100*(hd/10/sin(a)))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(hd/10/sin(a*\\pi/180)))/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(hd/10/cos(a*\\pi/180)))/100;d}}",
+							"message": "Le cosinus relie le côté adjacent et l'hypoténuse. Ici, la hauteur de l'échelle est le côté **opposé** à l'angle : c'est le sinus.",
+							"label": "Cosinus au lieu du sinus"
+						},
+						{
+							"answer": "{{eval:round(100*(hd/10*sin(a*\\pi/180)))/100;d}}",
+							"message": "La longueur de la glissière est l'hypoténuse, au dénominateur du sinus : on **divise** la hauteur par le sinus, on ne multiplie pas.",
+							"label": "Multiplication au lieu de division"
+						},
+						{
+							"answer": "{{eval:round(100*(hd/10/sin(a)))/100;d}}",
+							"message": "Ta calculatrice est en radians : règle-la en **degrés** avant de calculer.",
+							"label": "Calculatrice en radians"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le triangle $ABC$ rectangle en $B$, $[AB]$ est le côté opposé à l'angle $\\widehat{ACB}$ et $[AC]$ l'hypoténuse : $\\sin\\widehat{ACB}=\\dfrac{AB}{AC}$.",
+					"$AC=\\dfrac{ {{eval:hd/10;d}} }{\\sin({{a}}^\\circ)}\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(100*(hd/10/sin(a*\\pi/180)))/100;d}}~\\unit{m}}$ (calculatrice en degrés)."
+				]
+			},
+			"hint": "La glissière est l'hypoténuse : quel rapport relie l'hypoténuse et le côté opposé à l'angle marqué ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : échelle 5 m, 70°",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "5",
+				"a": "70"
+			},
+			"answers": ["4{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "5",
+				"a": "70"
+			},
+			"answers": ["1{,}71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus relie le côté adjacent et l'hypoténuse. Ici, la hauteur est le côté **opposé** à l'angle : c'est le sinus."
+			}
+		},
+		{
+			"description": "Erreur : division",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "5",
+				"a": "70"
+			},
+			"answers": ["5{,}32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur est au numérateur du sinus : on **multiplie** la longueur de l'échelle par le sinus, on ne divise pas."
+			}
+		},
+		{
+			"description": "Erreur : radians",
+			"variationIndex": 0,
+			"variables": {
+				"lo": "5",
+				"a": "70"
+			},
+			"answers": ["3{,}87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est en radians : règle-la en **degrés** avant de calculer."
+			}
+		},
+		{
+			"description": "v1 : toboggan 2,5 m, 30°",
+			"variationIndex": 1,
+			"variables": {
+				"hd": "25",
+				"a": "30"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"hd": "25",
+				"a": "30"
+			},
+			"answers": ["2{,}89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus relie le côté adjacent et l'hypoténuse. Ici, la hauteur de l'échelle est le côté **opposé** à l'angle : c'est le sinus."
+			}
+		},
+		{
+			"description": "Erreur : multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"hd": "25",
+				"a": "30"
+			},
+			"answers": ["1{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur de la glissière est l'hypoténuse, au dénominateur du sinus : on **divise** la hauteur par le sinus, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Erreur : radians",
+			"variationIndex": 1,
+			"variables": {
+				"hd": "25",
+				"a": "30"
+			},
+			"answers": ["-2{,}53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta calculatrice est en radians : règle-la en **degrés** avant de calculer."
+			}
+		}
+	]
+}

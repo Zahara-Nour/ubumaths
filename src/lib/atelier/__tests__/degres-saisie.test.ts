@@ -15,7 +15,8 @@ import { evaluate } from '#lib/mathAST/eval/index.ts';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
 import { number } from '#lib/mathAST/factory.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { graphLatexOf } from '../engine';
 import { readableText } from '../copy-text';
 import { calcTextOf } from '../natural-input';
@@ -208,7 +209,7 @@ describe('une variable en degrés', () => {
 
 	it('f(x) = cos(x°) : le tracé du Graphe est cos(πx/180), sans unité', () => {
 		const { s } = typed('f(x) = cos(x°)');
-		const drawn = graphLatexOf(s.atelier, 'f') ?? '';
+		const drawn = graphLatexOf(s.atelier.memory, 'f') ?? '';
 		expect(drawn).not.toContain('unit');
 		expect(drawn).not.toContain('circ');
 		const ast = parseLatexSafe(drawn).ast;

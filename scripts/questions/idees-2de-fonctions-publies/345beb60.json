@@ -1,0 +1,468 @@
+{
+	"id": "345beb60-d98f-4392-8470-cfe1414a6e03",
+	"title": "Lire l'ensemble de définition sur une courbe",
+	"description": "Ensemble de définition lu sur la courbe : intervalle fermé, semi-ouvert (disque vide), réunion de deux intervalles (pièges : crochets inversés, ordonnées lues au lieu des abscisses)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "[{{a}};{{b}}]"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:(a)-1}} ; {{eval:(b)+1}}\ny: {{eval:min(-1,(m)-1)}} ; {{eval:max(1,(m)+5)}}\ngrille: 1 ; 1\nf(x) = {{m}}+0.25*(x-({{a}})/2-({{b}})/2)^2 sur [{{a}} ; {{b}}]   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, d'abscisses allant de {{a}} à {{b}}, extrémités comprises (disques pleins).\n```\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "-3..0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est définie pour les abscisses des points de la courbe : on lit les abscisses de ses extrémités. Disque plein : la borne est **comprise** (crochet tourné vers le nombre) ; disque vide : elle est **exclue**.",
+					"Ici les deux extrémités, d'abscisses ${{a}}$ et ${{b}}$, sont des disques pleins : $\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\left[{{a}}\\,;{{b}}\\right]}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:g==0|[|]}}{{a}};{{b}}{{if:g==0|[|]}}"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:(a)-1}} ; {{eval:(b)+1}}\ny: {{eval:min(-1,(m)-1)}} ; {{eval:max(1,(m)+5)}}\ngrille: 1 ; 1\nf(x) = {{m}}+0.25*(x-({{a}})/2-({{b}})/2)^2 sur {{if:g==0|[|]}}{{a}} ; {{b}}{{if:g==0|[|]}}   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, d'abscisses allant de {{a}} à {{b}} ; {{if:g==0|disque plein en {{a}}, disque vide en {{b}}|disque vide en {{a}}, disque plein en {{b}}}}.\n```\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "-3..0"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est définie pour les abscisses des points de la courbe : on lit les abscisses de ses extrémités. Disque plein : la borne est **comprise** (crochet tourné vers le nombre) ; disque vide : elle est **exclue**.",
+					"{{if:g==0|En ${{a}}$ le disque est plein, en ${{b}}$ il est vide|En ${{a}}$ le disque est vide, en ${{b}}$ il est plein}} : $\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\left{{if:g==0|[|]}}{{a}}\\,;{{b}}\\right{{if:g==0|[|]}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "[{{a}};{{b}}]\\cup]{{c}};{{d}}]"
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:(a)-1}} ; {{eval:(d)+1}}\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 0.5*x+3 sur [{{a}} ; {{b}}]   bleu\ng(x) = 2-x sur ]{{c}} ; {{d}}]   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f en deux morceaux : de {{a}} à {{b}}, disques pleins aux deux bouts ; de {{c}} à {{d}}, disque vide en {{c}} et plein en {{d}}.\n```\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..-4"
+				},
+				{
+					"name": "b",
+					"expression": "-2..-1"
+				},
+				{
+					"name": "c",
+					"expression": "0..2"
+				},
+				{
+					"name": "d",
+					"expression": "4..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est définie pour les abscisses des points de la courbe : on lit les abscisses de ses extrémités. Disque plein : la borne est **comprise** (crochet tourné vers le nombre) ; disque vide : elle est **exclue**.",
+					"La courbe a deux morceaux : $f$ est définie sur la **réunion** des deux intervalles.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\left[{{a}}\\,;{{b}}\\right]\\cup\\left]{{c}}\\,;{{d}}\\right]}$."
+				]
+			}
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:(a)-2}} ; 6\ny: {{eval:min(-1,(m)-1)}} ; {{eval:max(1,(m)+5)}}\ngrille: 1 ; 1\nf(x) = {{m}}+sqrt(x-({{a}})) sur [{{a}} ; 50]   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f qui part d'un disque plein d'abscisse {{a}} et continue vers la droite au-delà du bord du repère.\n```\n\nLa courbe continue sans fin vers la droite, au-delà du bord du repère.\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\nUn disque plein est un point de la courbe ; un disque vide est un point exclu.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..2"
+				},
+				{
+					"name": "m",
+					"expression": "-3..1"
+				}
+			],
+			"conditions": ["m != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};+\\infty[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[{{m}};+\\infty[",
+							"message": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses.",
+							"label": "Ordonnées au lieu des abscisses"
+						},
+						{
+							"answer": "]{{a}};+\\infty[",
+							"message": "Le disque en ${{a}}$ est plein : ${{a}}$ est compris, le crochet est tourné vers lui.",
+							"label": "Borne comprise exclue"
+						},
+						{
+							"answer": "[{{a}};6]",
+							"message": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin, la borne de droite est $+\\infty$.",
+							"label": "Bord du repère pris pour une borne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est définie pour les abscisses des points de la courbe : on lit les abscisses de ses extrémités. Disque plein : la borne est **comprise** (crochet tourné vers le nombre) ; disque vide : elle est **exclue**.",
+					"À gauche, la courbe part d'un disque plein d'abscisse ${{a}}$ : ${{a}}$ est compris. À droite, elle continue sans fin : la borne est $+\\infty$, toujours exclue.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\left[{{a}}\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Lis les abscisses des points de la courbe, de gauche à droite : où commence-t-elle, et s'arrête-t-elle vraiment ?"
+		},
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$.\n\n```courbe\nx: {{eval:(a)-5}} ; {{eval:(a)+5}}\ny: {{eval:(c)-5}} ; {{eval:(c)+5}}\ngrille: 1 ; 1\nf(x) = 1/(x-({{a}}))+({{c}})   bleu   nom=C_f\nasymptotes: x={{a}}\ntaille: moyenne\ndescription: Courbe d'une fonction f en deux branches, de part et d'autre de la droite d'équation x = {{a}} tracée en pointillés, qu'elles ne coupent pas.\n```\n\nLa courbe ne coupe jamais la droite en pointillés, d'équation $x={{a}}$ ; ses deux branches continuent sans fin.\n\nSur quel ensemble la fonction $f$ est-elle définie ?\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["c != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[\\cup]{{a}};+\\infty[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"message": "La courbe n'a aucun point d'abscisse ${{a}}$ : ${{a}}$ n'appartient pas à l'ensemble de définition.",
+							"label": "Valeur exclue oubliée"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{c}} \\}",
+							"message": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses.",
+							"label": "Ordonnées au lieu des abscisses"
+						},
+						{
+							"answer": "]{{a}};+\\infty[",
+							"message": "La branche de gauche compte aussi : $f$ est définie de part et d'autre de la droite en pointillés.",
+							"label": "Une seule branche"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est définie pour les abscisses des points de la courbe.",
+					"La courbe a deux branches, de part et d'autre de la droite en pointillés d'équation $x={{a}}$, qu'aucune ne coupe : ${{a}}$ est **exclu**. Vers la gauche et vers la droite, les branches continuent sans fin.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\left]-\\infty\\,;{{a}}\\right[\\cup\\left]{{a}}\\,;+\\infty\\right[}$, c'est-à-dire $\\mathbb{R}\\setminus\\{ {{a}} \\}$."
+				]
+			},
+			"hint": "Quelles abscisses ont un point sur la courbe ? Regarde ce qui se passe le long de la droite en pointillés."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[-3;4]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"m": "-1"
+			},
+			"description": "[−3 ; 4]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-3;4["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"m": "-1"
+			},
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3;4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4",
+				"m": "-1"
+			},
+			"description": "Erreur : sans crochets",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-2;3["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"g": "0",
+				"m": "0"
+			},
+			"description": "[−2 ; 3[",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-2;3]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"g": "0",
+				"m": "0"
+			},
+			"description": "Erreur : borne exclue comprise",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["]-2;3]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"g": "1",
+				"m": "0"
+			},
+			"description": "]−2 ; 3]",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-2;3["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"g": "1",
+				"m": "0"
+			},
+			"description": "Erreur : crochets inversés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-5;-2]\\cup]1;4]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"c": "1",
+				"d": "4"
+			},
+			"description": "[−5 ; −2] ∪ ]1 ; 4]",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["[-5;4]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"c": "1",
+				"d": "4"
+			},
+			"description": "Erreur : un seul intervalle [−5 ; 4]",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["[-5;-2]\\cup[1;4]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-2",
+				"c": "1",
+				"d": "4"
+			},
+			"description": "Erreur : 1 compris",
+			"variationIndex": 2
+		},
+		{
+			"description": "Départ en −2 → [−2 ; +∞[",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"m": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["[-2;+\\infty["]
+		},
+		{
+			"description": "Erreur : ordonnées [1 ; +∞[",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"m": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses."
+			},
+			"answers": ["[1;+\\infty["]
+		},
+		{
+			"description": "Erreur : ]−2 ; +∞[",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"m": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le disque en $-2$ est plein : $-2$ est compris, le crochet est tourné vers lui."
+			},
+			"answers": ["]-2;+\\infty["]
+		},
+		{
+			"description": "Erreur : bord du repère [−2 ; 6]",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"m": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne s'arrête pas au bord du repère : elle continue sans fin, la borne de droite est $+\\infty$."
+			},
+			"answers": ["[-2;6]"]
+		},
+		{
+			"description": "Asymptote x = 2 → ]−∞ ; 2[ ∪ ]2 ; +∞[",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;2[\\cup]2;+\\infty["]
+		},
+		{
+			"description": "Écrit ℝ \\ {2}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{2\\}"]
+		},
+		{
+			"description": "Erreur : ℝ",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'a aucun point d'abscisse $2$ : $2$ n'appartient pas à l'ensemble de définition."
+			},
+			"answers": ["\\mathbb{R}"]
+		},
+		{
+			"description": "Erreur : ℝ \\ {−1}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu les ordonnées : l'ensemble de définition se lit sur l'axe des abscisses."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{-1\\}"]
+		},
+		{
+			"description": "Erreur : une seule branche",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La branche de gauche compte aussi : $f$ est définie de part et d'autre de la droite en pointillés."
+			},
+			"answers": ["]2;+\\infty["]
+		},
+		{
+			"description": "Erreur : 2 compris",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"c": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["]-\\infty;2]\\cup]2;+\\infty["]
+		}
+	]
+}

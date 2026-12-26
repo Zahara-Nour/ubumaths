@@ -1,7 +1,10 @@
 /**
  * SRS Review API - Due Cards
  *
- * GET /api/srs/review/due?deck_id=X[&states=relearning][&all=true]
+ * GET /api/srs/review/due?deck_id=X[&states=relearning][&all=true][&mode=qcm]
+ *
+ * `mode=qcm` (chantier `revision-qcm`) : chaque question tirée en QCM quand elle
+ * le peut (`generateSRSInstance`, `asChoice`), sinon en saisie.
  *
  * Refonte 2026-06-10 (Phase 3) : ajout du filtre `states` pour permettre
  * aux sections du deck Programme de lancer une session ciblée
@@ -40,7 +43,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 	const queryRaw = {
 		deck_id: url.searchParams.get('deck_id'),
 		states: url.searchParams.get('states') ?? undefined,
-		all: url.searchParams.get('all') ?? undefined
+		all: url.searchParams.get('all') ?? undefined,
+		mode: url.searchParams.get('mode') ?? undefined
 	};
 	const validation = dueCardsQuerySchema.safeParse(queryRaw);
 
@@ -48,7 +52,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		return Response.json({ error: validation.error.issues[0].message }, { status: 400 });
 	}
 
-	const { deck_id: deckId, states, all: revisionForcee } = validation.data;
+	const { deck_id: deckId, states, all: revisionForcee, mode: asChoice } = validation.data;
 
 	// `states` est déjà parsé+validé par Zod (undefined si pas de filtre valide)
 	const allowedStates: Set<CardState> | null = states ? new Set(states as CardState[]) : null;
@@ -160,8 +164,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					}
 
 					logger.info(`[SRS] Generating instance for template ${dueCard.template_id}`);
-					// Generate new instance with random seed
-					const result = generateSRSInstance(toQuestionTemplate(template));
+					// Generate new instance with random seed (en QCM si la séance l'est)
+					const result = generateSRSInstance(toQuestionTemplate(template), { asChoice });
 
 					if (!result.success) {
 						logger.error(

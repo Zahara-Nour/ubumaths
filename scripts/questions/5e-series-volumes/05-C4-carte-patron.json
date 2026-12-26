@@ -1,0 +1,34 @@
+{
+	"id": "b9a77de1-40cd-4527-ac17-df02d700cd38",
+	"rangement": {
+		"noeud": "Géométrie > Solides > patrons",
+		"point": "5-049"
+	},
+	"title": "Cours : le patron d'un solide",
+	"description": "Carte de cours : le patron du pavé, du prisme droit et du cylindre (rectangle : hauteur et périmètre du disque)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le **patron** d'un solide ? De quoi est formé celui d'un pavé, d'un prisme droit, d'un cylindre ?\n\n```patron\nsolide: cylindre 1 3\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un patron est un dessin à plat qui, découpé et plié, donne le solide, sans trou et sans que deux faces se recouvrent.",
+					"**Pavé droit** : $6$ rectangles, deux à deux identiques.",
+					"**Prisme droit** : les $2$ bases, et un rectangle pour chaque côté de la base.",
+					"**Cylindre** : $2$ disques et un rectangle. Un côté du rectangle est la hauteur du cylindre, l'autre est le **périmètre** du disque, car il s'enroule autour."
+				]
+			},
+			"hint": "Imagine que tu déplies chaque solide face par face."
+		}
+	],
+	"testSpecs": []
+}

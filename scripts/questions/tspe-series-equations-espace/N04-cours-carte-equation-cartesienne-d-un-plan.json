@@ -1,0 +1,47 @@
+{
+	"id": "b20b85a4-aa36-4133-b11b-8c7c7847267b",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-364"
+	},
+	"title": "Cours : vecteur normal et équation cartésienne d'un plan",
+	"description": "Carte de cours : plan de vecteur normal n(a ; b ; c) ↔ ax + by + cz + d = 0, réciproque, plans x = k, y = k, z = k",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la forme d'une équation cartésienne d'un plan de vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$ ? Comment trouve-t-on la constante ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, un plan $\\mathcal{P}$ de vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$ a une équation de la forme $ax+by+cz+d=0$ : $M\\in\\mathcal{P}$ si et seulement si $\\overrightarrow{AM}\\cdot\\vec{n}=0$, avec $A$ un point du plan.",
+					"**Réciproquement**, si $\\left(a\\,;\\,b\\,;\\,c\\right)\\neq\\left(0\\,;\\,0\\,;\\,0\\right)$, l'ensemble des points tels que $ax+by+cz+d=0$ est un plan de vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$.",
+					"On trouve $d$ en écrivant qu'un point connu du plan vérifie l'équation.",
+					"Cas particuliers : $z=k$ est un plan parallèle au plan $\\left(xOy\\right)$ (normal $\\vec{k}$) ; de même $x=k$ et $y=k$."
+				]
+			},
+			"hint": "Traduis $\\overrightarrow{AM}\\cdot\\vec{n}=0$ en coordonnées."
+		},
+		{
+			"statement": "Que représente l'ensemble des points $M\\left(x\\,;\\,y\\,;\\,z\\right)$ tels que $ax+by+cz+d=0$ ? Et celui des points tels que $z=3$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un repère orthonormé, un plan $\\mathcal{P}$ de vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$ a une équation de la forme $ax+by+cz+d=0$ : $M\\in\\mathcal{P}$ si et seulement si $\\overrightarrow{AM}\\cdot\\vec{n}=0$, avec $A$ un point du plan.",
+					"**Réciproquement**, si $\\left(a\\,;\\,b\\,;\\,c\\right)\\neq\\left(0\\,;\\,0\\,;\\,0\\right)$, l'ensemble des points tels que $ax+by+cz+d=0$ est un plan de vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$.",
+					"On trouve $d$ en écrivant qu'un point connu du plan vérifie l'équation.",
+					"Cas particuliers : $z=k$ est un plan parallèle au plan $\\left(xOy\\right)$ (normal $\\vec{k}$) ; de même $x=k$ et $y=k$."
+				]
+			},
+			"hint": "Les coefficients de $x$, $y$, $z$ donnent un vecteur normal."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,469 @@
+{
+	"id": "51192dc4-78df-4d5d-b6be-7062f456cef3",
+	"title": "Représenter la somme de deux vecteurs",
+	"description": "Tracer u + v depuis A quand u = AB et v = AC, dessinés, ont la même origine (règle du parallélogramme) (pièges : u − v, v − u, u seul, la diagonale BC)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans le repère ci-dessous, les vecteurs $\\vec{u}=\\overrightarrow{AB}$ et $\\vec{v}=\\overrightarrow{AC}$ sont tracés.\n\nTrace le représentant d'origine $A$ du vecteur $\\vec{u}+\\vec{v}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{xa}} ; {{ya}}), B({{eval:(xa)+(a)}} ; {{eval:(ya)+(b)}}), C({{eval:(xa)+(c)}} ; {{eval:(ya)+(d)}})\nvecteurs: u = AB, v = AC\ntracer: vecteur u + v depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A, B et C, les flèches u (de A à B) et v (de A à C).\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ya",
+					"expression": "-3..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": [
+				"(a)*(d)-(b)*(c) != 0",
+				"abs((xa)+(a)) <= 5",
+				"abs((ya)+(b)) <= 5",
+				"abs((xa)+(c)) <= 5",
+				"abs((ya)+(d)) <= 5",
+				"abs((xa)+(a)+(c)) <= 5",
+				"abs((ya)+(b)+(d)) <= 5"
+			],
+			"correction": {
+				"steps": [
+					"**Règle du parallélogramme** : $\\vec{u}$ et $\\vec{v}$ ont la même origine $A$ ; on complète le parallélogramme $ABDC$ (en pointillés sur le repère). Alors $\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{AD}$ : la somme est la **diagonale** issue de $A$.",
+					"En coordonnées, on ajoute les déplacements : $\\vec{u}+\\vec{v}$ avance de ${{a}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:(a)+(c)}}}$ horizontalement et de ${{b}}{{eval:d;+}}=\\textcolor{{{color:primary.1}}}{{{eval:(b)+(d)}}}$ verticalement : $D(\\textcolor{{{color:primary.0}}}{{{eval:(xa)+(a)+(c)}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{eval:(ya)+(b)+(d)}}})$."
+				]
+			}
+		},
+		{
+			"statement": "Dans le repère ci-dessous, les vecteurs $\\vec{u}=\\overrightarrow{PQ}$ et $\\vec{v}=\\overrightarrow{RS}$ sont tracés.\n\nTrace le représentant d'origine $A$ du vecteur $\\vec{u}+\\vec{v}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{xa}} ; {{ya}}), P({{px}} ; {{py}}), Q({{eval:(px)+(a)}} ; {{eval:(py)+(b)}}), R({{rx}} ; {{ry}}), S({{eval:(rx)+(c)}} ; {{eval:(ry)+(d)}})\nvecteurs: u = PQ, v = RS\ntracer: vecteur u + v depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; le point A, les flèches u (de P à Q) et v (de R à S), loin de A.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "px",
+					"expression": "-5..5"
+				},
+				{
+					"name": "py",
+					"expression": "-5..5"
+				},
+				{
+					"name": "rx",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ry",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [
+				"(a)*(d)-(b)*(c) != 0",
+				"abs((xa)+(a)+(c)) <= 5",
+				"abs((ya)+(b)+(d)) <= 5",
+				"abs((px)+(a)) <= 5",
+				"abs((py)+(b)) <= 5",
+				"abs((px)-(xa))+abs((py)-(ya)) >= 3",
+				"abs((rx)+(c)) <= 5",
+				"abs((ry)+(d)) <= 5",
+				"abs((rx)-(xa))+abs((ry)-(ya)) >= 3",
+				"abs((xa)-(px))+abs((ya)-(py)) > 0",
+				"abs((xa)-((px)+(a)))+abs((ya)-((py)+(b))) > 0",
+				"abs((xa)-(rx))+abs((ya)-(ry)) > 0",
+				"abs((xa)-((rx)+(c)))+abs((ya)-((ry)+(d))) > 0",
+				"abs((px)-((px)+(a)))+abs((py)-((py)+(b))) > 0",
+				"abs((px)-(rx))+abs((py)-(ry)) > 0",
+				"abs((px)-((rx)+(c)))+abs((py)-((ry)+(d))) > 0",
+				"abs(((px)+(a))-(rx))+abs(((py)+(b))-(ry)) > 0",
+				"abs(((px)+(a))-((rx)+(c)))+abs(((py)+(b))-((ry)+(d))) > 0",
+				"abs((rx)-((rx)+(c)))+abs((ry)-((ry)+(d))) > 0",
+				"abs(((xa)+(a)+(c))-(px))+abs(((ya)+(b)+(d))-(py)) > 0",
+				"abs(((xa)+(a)+(c))-((px)+(a)))+abs(((ya)+(b)+(d))-((py)+(b))) > 0",
+				"abs(((xa)+(a)+(c))-(rx))+abs(((ya)+(b)+(d))-(ry)) > 0",
+				"abs(((xa)+(a)+(c))-((rx)+(c)))+abs(((ya)+(b)+(d))-((ry)+(d))) > 0"
+			],
+			"correction": {
+				"steps": [
+					"Les flèches données ne partent pas de $A$. **Relation de Chasles** : on reproduit $\\vec{u}$ depuis $A$, puis $\\vec{v}$ depuis l'extrémité obtenue ; la somme va de $A$ au bout du second déplacement.",
+					"En coordonnées, on ajoute les déplacements : $\\vec{u}+\\vec{v}$ avance de ${{a}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:(a)+(c)}}}$ horizontalement et de ${{b}}{{eval:d;+}}=\\textcolor{{{color:primary.1}}}{{{eval:(b)+(d)}}}$ verticalement : $D(\\textcolor{{{color:primary.0}}}{{{eval:(xa)+(a)+(c)}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{eval:(ya)+(b)+(d)}}})$."
+				]
+			},
+			"hint": "Reproduis $\\vec{u}$ depuis $A$ (même déplacement que de $P$ à $Q$), puis $\\vec{v}$ depuis l'extrémité obtenue."
+		},
+		{
+			"statement": "Dans le repère ci-dessous, les vecteurs $\\vec{u}=\\overrightarrow{PQ}$ et $\\vec{v}=\\overrightarrow{AC}$ sont tracés.\n\nTrace le représentant d'origine $A$ du vecteur $\\vec{u}+\\vec{v}$ : place son extrémité.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\npoints: A({{xa}} ; {{ya}}), C({{eval:(xa)+(c)}} ; {{eval:(ya)+(d)}}), P({{px}} ; {{py}}), Q({{eval:(px)+(a)}} ; {{eval:(py)+(b)}})\nvecteurs: u = PQ, v = AC\ntracer: vecteur u + v depuis A\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 ; les points A et C, la flèche v (de A à C) et la flèche u (de P à Q), loin de A.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "px",
+					"expression": "-5..5"
+				},
+				{
+					"name": "py",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [
+				"(a)*(d)-(b)*(c) != 0",
+				"abs((xa)+(a)+(c)) <= 5",
+				"abs((ya)+(b)+(d)) <= 5",
+				"abs((px)+(a)) <= 5",
+				"abs((py)+(b)) <= 5",
+				"abs((px)-(xa))+abs((py)-(ya)) >= 3",
+				"abs((xa)+(c)) <= 5",
+				"abs((ya)+(d)) <= 5",
+				"abs((xa)-((xa)+(c)))+abs((ya)-((ya)+(d))) > 0",
+				"abs((xa)-(px))+abs((ya)-(py)) > 0",
+				"abs((xa)-((px)+(a)))+abs((ya)-((py)+(b))) > 0",
+				"abs(((xa)+(c))-(px))+abs(((ya)+(d))-(py)) > 0",
+				"abs(((xa)+(c))-((px)+(a)))+abs(((ya)+(d))-((py)+(b))) > 0",
+				"abs((px)-((px)+(a)))+abs((py)-((py)+(b))) > 0",
+				"abs(((xa)+(a)+(c))-(px))+abs(((ya)+(b)+(d))-(py)) > 0",
+				"abs(((xa)+(a)+(c))-((px)+(a)))+abs(((ya)+(b)+(d))-((py)+(b))) > 0"
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{v}$ part déjà de $A$, mais pas $\\vec{u}$. On reproduit $\\vec{u}$ depuis $A$, puis on complète le **parallélogramme** (ou l'on reproduit $\\vec{u}$ depuis $C$ : **relation de Chasles**, $\\overrightarrow{AC}+\\vec{u}$) ; la somme est la diagonale issue de $A$.",
+					"En coordonnées, on ajoute les déplacements : $\\vec{u}+\\vec{v}$ avance de ${{a}}{{eval:c;+}}=\\textcolor{{{color:primary.0}}}{{{eval:(a)+(c)}}}$ horizontalement et de ${{b}}{{eval:d;+}}=\\textcolor{{{color:primary.1}}}{{{eval:(b)+(d)}}}$ verticalement : $D(\\textcolor{{{color:primary.0}}}{{{eval:(xa)+(a)+(c)}}}\\,;\\,\\textcolor{{{color:primary.1}}}{{{eval:(ya)+(b)+(d)}}})$."
+				]
+			},
+			"hint": "Reproduis $\\vec{u}$ (même déplacement que de $P$ à $Q$) depuis l'extrémité $C$ de $\\vec{v}$, ou complète un parallélogramme depuis $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-2;-1/2;3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "AD, D(2 ; 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;-1/0;-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "Erreur : u − v, extrémité (0 ; −3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;-1/-4;1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "Erreur : v − u, extrémité (−4 ; 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;-1/1;0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "Erreur : u seul, extrémité B",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;-1/0;1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "Erreur : milieu de [BC]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2;-1/"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"xa": "-2",
+				"ya": "-1"
+			},
+			"description": "Erreur : extrémité non posée",
+			"variationIndex": 0
+		},
+		{
+			"description": "u + v depuis A : D(0 ; 2)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"px": "1",
+				"py": "2",
+				"rx": "-4",
+				"ry": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-3;-2/0;2"]
+		},
+		{
+			"description": "Erreur : u seul",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"px": "1",
+				"py": "2",
+				"rx": "-4",
+				"ry": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3;-2/-1;-1"]
+		},
+		{
+			"description": "Erreur : v seul",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"px": "1",
+				"py": "2",
+				"rx": "-4",
+				"ry": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3;-2/-2;1"]
+		},
+		{
+			"description": "Erreur : u − v",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"px": "1",
+				"py": "2",
+				"rx": "-4",
+				"ry": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3;-2/-2;-4"]
+		},
+		{
+			"description": "Erreur : extrémité non posée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "-2",
+				"a": "2",
+				"b": "1",
+				"c": "1",
+				"d": "3",
+				"px": "1",
+				"py": "2",
+				"rx": "-4",
+				"ry": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-3;-2/"]
+		},
+		{
+			"description": "u + v depuis A : D(0 ; −1)",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "-2",
+				"ya": "-3",
+				"a": "3",
+				"b": "0",
+				"c": "-1",
+				"d": "2",
+				"px": "1",
+				"py": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["-2;-3/0;-1"]
+		},
+		{
+			"description": "Erreur : v seul (C)",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "-2",
+				"ya": "-3",
+				"a": "3",
+				"b": "0",
+				"c": "-1",
+				"d": "2",
+				"px": "1",
+				"py": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-2;-3/-3;-1"]
+		},
+		{
+			"description": "Erreur : u seul",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "-2",
+				"ya": "-3",
+				"a": "3",
+				"b": "0",
+				"c": "-1",
+				"d": "2",
+				"px": "1",
+				"py": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-2;-3/1;-3"]
+		},
+		{
+			"description": "Erreur : u − v",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "-2",
+				"ya": "-3",
+				"a": "3",
+				"b": "0",
+				"c": "-1",
+				"d": "2",
+				"px": "1",
+				"py": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["-2;-3/2;-5"]
+		}
+	]
+}

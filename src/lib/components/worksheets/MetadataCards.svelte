@@ -45,7 +45,7 @@
 	import {
 		WORKSHEET_TYPE_LABELS,
 		WORKSHEET_TYPE_OPTIONS,
-		formatDuration
+		formatMinutes
 	} from '#lib/utils/worksheet-constants.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -480,7 +480,7 @@
 							contentProps={{
 								// La colonne est étroite : le menu prend la largeur de ses noms
 								class:
-									'z-[200] max-h-96 w-max min-w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md'
+									'z-[200] max-h-[min(24rem,var(--bits-select-content-available-height))] w-max min-w-[var(--bits-select-anchor-width)] overflow-hidden rounded-md border bg-popover p-1 shadow-md'
 							}}
 						/>
 					{/if}
@@ -527,7 +527,7 @@
 							onclick={() => startEdit('duration')}
 							disabled={!isEditable}
 						>
-							{formatDuration(worksheet.estimated_duration_minutes)}
+							{formatMinutes(worksheet.estimated_duration_minutes)}
 						</button>
 					{:else}
 						<div class="flex items-center gap-1">

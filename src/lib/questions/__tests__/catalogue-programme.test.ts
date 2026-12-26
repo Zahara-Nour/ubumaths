@@ -184,3 +184,76 @@ describe('buildProgramme — questions sous un point (lecture A)', () => {
 		expect(chapterTemplateCount(chapter)).toBe(2);
 	});
 });
+
+describe('buildProgramme — filtre « Intention » (journal intention-modele, F6 et F9)', () => {
+	const methode = (id: string, nodeId: string) =>
+		({ ...modele(id, nodeId), options: { intent: 'method' } }) as QuestionTemplate;
+	const keepMethods = (t: QuestionTemplate) =>
+		(t.options as { intent?: string } | undefined)?.intent === 'method';
+
+	it('point dont les questions rattachées sont d’une autre intention : pas de repli sur sa notion, point masqué', () => {
+		const points = [
+			point('lie', 'Nombres > Fractions', 1),
+			point('libre', 'Nombres > Fractions', 2)
+		];
+		const templates = [modele('app-lie', 'n-frac'), methode('meth-notion', 'n-frac')];
+
+		const parts = buildProgramme(
+			points,
+			'5',
+			templates,
+			{ 'app-lie': ['lie'] },
+			NODES,
+			keepMethods
+		);
+
+		const chapter = parts[0].chapters[0];
+		expect(chapter.points.map((p) => p.id)).toEqual(['libre']);
+		expect(ids(chapter.points[0].templates)).toEqual(['meth-notion']);
+		expect(chapter.points[0].fallbackNodeName).toBe('Fractions');
+	});
+
+	it('chapitre sans question de l’intention : gardé, sans point, compté 0', () => {
+		const points = [
+			point('p1', 'Nombres > Fractions', 1),
+			point('p2', 'Nombres > Relatifs', 2, 'n-rel')
+		];
+		const templates = [modele('app', 'n-frac'), methode('meth', 'n-rel')];
+
+		const parts = buildProgramme(points, '5', templates, {}, NODES, keepMethods);
+
+		expect(parts[0].chapters.map((c) => c.name)).toEqual(['Fractions', 'Relatifs']);
+		expect(parts[0].chapters[0].points).toEqual([]);
+		expect(chapterTemplateCount(parts[0].chapters[0])).toBe(0);
+		expect(ids(parts[0].chapters[1].points[0].templates)).toEqual(['meth']);
+	});
+
+	it('point rattaché à une méthode et à une application : la méthode seule', () => {
+		const points = [point('p', 'Nombres > Fractions', 1)];
+		const templates = [modele('app', 'n-frac'), methode('meth', 'n-frac')];
+
+		const parts = buildProgramme(
+			points,
+			'5',
+			templates,
+			{ app: ['p'], meth: ['p'] },
+			NODES,
+			keepMethods
+		);
+
+		expect(ids(parts[0].chapters[0].points[0].templates)).toEqual(['meth']);
+		expect(parts[0].chapters[0].points[0].fallbackNodeName).toBeNull();
+	});
+
+	it('sans filtre : point sans question gardé (« Pas encore de question »)', () => {
+		const parts = buildProgramme(
+			[point('vide', 'Nombres > Fractions', 1, 'n-absent')],
+			'5',
+			[],
+			{},
+			NODES
+		);
+
+		expect(parts[0].chapters[0].points.map((p) => p.id)).toEqual(['vide']);
+	});
+});

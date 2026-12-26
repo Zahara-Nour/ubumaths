@@ -1,0 +1,164 @@
+{
+	"id": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Méthode : les issues ont-elles autant de chances ?",
+	"description": "Choix : peut-on calculer a/b ? Roue aux parts égales (oui), inégales (non), somme de deux dés (non)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une roue est partagée en ${{n}}$ parts **égales**, numérotées de $1$ à ${{n}}$. Peut-on dire que chaque numéro a une probabilité de $\\dfrac{1}{ {{n}} }$ ?\n\n```choix\nmelanger: non\n- Oui : les issues ont toutes autant de chances.\n- Non : les issues n'ont pas toutes autant de chances.\n- On ne peut jamais calculer une probabilité.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les parts sont égales : chaque numéro a autant de chances.",
+					"Chaque numéro a donc une probabilité de $\\dfrac{1}{ {{n}} }$."
+				]
+			},
+			"hint": "Les parts ont-elles la même taille ?"
+		},
+		{
+			"statement": "Une roue est partagée en $4$ parts : une grande part bleue, qui couvre la moitié de la roue, et trois petites parts. Peut-on dire que chaque part a une probabilité de $\\dfrac{1}{4}$ ?\n\n```choix\nmelanger: non\n- Oui : les issues ont toutes autant de chances.\n- Non : les issues n'ont pas toutes autant de chances.\n- On ne peut jamais calculer une probabilité.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La grande part couvre la moitié de la roue : elle a plus de chances que les petites.",
+					"Les issues n'ont pas autant de chances : on ne peut pas dire $\\dfrac{1}{4}$ (la part bleue a une chance sur deux)."
+				]
+			},
+			"hint": "Les parts ont-elles la même taille ?"
+		},
+		{
+			"statement": "On lance deux dés et on ajoute les deux nombres. Les sommes possibles vont de $2$ à $12$ : il y en a $11$. Peut-on dire que chaque somme a une probabilité de $\\dfrac{1}{11}$ ?\n\n```choix\nmelanger: non\n- Oui : les issues ont toutes autant de chances.\n- Non : les issues n'ont pas toutes autant de chances.\n- On ne peut jamais calculer une probabilité.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme $2$ ne s'obtient que par $1 + 1$ ; la somme $7$ s'obtient par $1 + 6$, $2 + 5$, $3 + 4$, $4 + 3$, $5 + 2$ et $6 + 1$.",
+					"La somme $7$ sort bien plus souvent : les sommes n'ont pas autant de chances."
+				]
+			},
+			"hint": "De combien de façons obtient-on $2$ ? Et $7$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Parts égales : oui",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Parts inégales : non",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Somme de deux dés : non",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

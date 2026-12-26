@@ -287,6 +287,13 @@ describe('carnet de liaison (base locale)', () => {
 		// retard pour B.
 		const avant = (jours: number) => new Date(Date.now() - jours * 86_400_000).toISOString();
 		const apres = new Date(Date.now() + 5 * 86_400_000).toISOString();
+		// Il y a une minute, sauf dans la première minute après minuit à Paris, où ce
+		// serait la veille, donc un retard (écart L189) : on prend alors maintenant.
+		const UNE_MINUTE = 60_000;
+		const ilYAUneMinute = new Date(Date.now() - UNE_MINUTE);
+		const maintenant = new Date();
+		const echueAujourdhui =
+			jourDeParis(ilYAUneMinute) === jourDeParis(maintenant) ? ilYAUneMinute : maintenant;
 		const carte = (user: string, n: number, next: string, last: string | null) => ({
 			user_id: user,
 			card_reference_type: 'custom',
@@ -305,7 +312,7 @@ describe('carnet de liaison (base locale)', () => {
 			carte(eleveA.id, 1, apres, avant(1)),
 			carte(eleveA.id, 0, avant(2), null),
 			// Échéance passée AUJOURD'HUI (jour de Paris) : pas encore un retard
-			carte(eleveA.id, 2, new Date(Date.now() - 60_000).toISOString(), avant(4)),
+			carte(eleveA.id, 2, echueAujourdhui.toISOString(), avant(4)),
 			carte(eleveB.id, 1, avant(4), avant(8)),
 			carte(eleveB.id, 1, avant(4), avant(8)),
 			carte(eleveB.id, 1, avant(4), avant(8))

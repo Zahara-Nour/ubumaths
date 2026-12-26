@@ -1,0 +1,24 @@
+{
+	"fiche": "Tableaux croisés · Pour aller plus loin",
+	"fiche_en": "Two-way tables · Going further",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Au-delà du programme",
+			"position": 1,
+			"en": "Beyond the syllabus"
+		}
+	],
+	"exercises": [
+		{
+			"key": "P01",
+			"section": "S1",
+			"title": "Le test du χ² : l'écart est-il dû au hasard ?",
+			"en_title": "The χ² test: is the difference due to chance?",
+			"category": "recherche",
+			"noeuds": ["croises", "frequences", "simulation", "fluctuation"],
+			"themes": ["Statistiques à deux variables", "Échantillonnage"],
+			"note": "Test d'indépendance du χ² : au programme d'aucune classe de lycée. L'énoncé explique le tableau attendu, le calcul de l'indicateur et le seuil 3.84, justifié par une simulation dont les résultats sont donnés ; le reste se fait avec les tableaux croisés et les fréquences de 2de."
+		}
+	]
+}

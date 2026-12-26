@@ -118,12 +118,12 @@ export function figurePropertiesOf(atelier: Atelier, name: string): readonly Pro
 // =============================================================================
 
 function pointProperties(atelier: Atelier, name: string): readonly PropertyRow[] {
-	const outcome = pointOutcome(atelier, { kind: 'ref', name });
+	const outcome = pointOutcome(atelier.memory, { kind: 'ref', name });
 	if (!outcome.ok) return [];
 	const object = atelier.get(name);
 	let nature = POINT_NATURES.point;
 	if (object !== undefined && isConstruction(object)) {
-		const built = constructionOf(atelier, name);
+		const built = constructionOf(atelier.memory, name);
 		if (!built.ok) return [];
 		nature = POINT_NATURES[built.call.word] ?? 'point';
 	}
@@ -135,7 +135,7 @@ function pointProperties(atelier: Atelier, name: string): readonly PropertyRow[]
 // =============================================================================
 
 function constructedCurveProperties(atelier: Atelier, name: string): readonly PropertyRow[] {
-	const outcome = constructionOf(atelier, name);
+	const outcome = constructionOf(atelier.memory, name);
 	if (!outcome.ok) return [];
 	const { built } = outcome;
 	switch (built.shape) {
@@ -157,7 +157,7 @@ function equationCurveProperties(atelier: Atelier, name: string): readonly Prope
 	const nature = curveNatureOf(atelier, name);
 	if (nature === null) return [];
 	if (nature.label === 'droite') {
-		const line = lineOutcome(atelier, { kind: 'ref', name });
+		const line = lineOutcome(atelier.memory, { kind: 'ref', name });
 		return line.ok ? lineProperties(line.from, line.to) : [natureRow(nature.label)];
 	}
 	if (nature.label === 'cercle') {
@@ -262,7 +262,7 @@ function circleOfEquation(
 	atelier: Atelier,
 	name: string
 ): { readonly center: GeoPoint; readonly radius: GeoValue } | null {
-	const substituted = substitutedAstOf(atelier, name);
+	const substituted = substitutedAstOf(atelier.memory, name);
 	if (!substituted.ok) return null;
 	const shape = quadraticOrImplicit(expandedEquation(equationExpression(substituted.ast)));
 	if (shape.kind !== 'quadratic') return null;

@@ -1,0 +1,123 @@
+{
+	"id": "e4978a40-0616-4397-9da4-f9984eef23c4",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "6-204"
+	},
+	"title": "Méthode : ranger des fractions et des nombres mixtes",
+	"description": "Choix : écrire chaque nombre comme entier + fraction < 1 et comparer les entiers (pièges : dénominateurs, somme, numérateurs)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour ranger ${{q}}+\\frac{1}{{{m}}}$ ; $\\frac{{{n}}}{{{d}}}$ ; ${{q}}+\\frac{1}{{{p}}}$ dans l'ordre croissant, par quoi commencer ?\n\n```choix\n- Écrire chaque nombre comme un entier plus une fraction plus petite que $1$, puis comparer les entiers\n- Comparer les dénominateurs\n- Ajouter tous les nombres\n- Comparer les numérateurs\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(q-1)*d+r"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:m+1}}..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\frac{{{n}}}{{{d}}}={{eval:q-1}}+\\frac{{{r}}}{{{d}}}$ : sa partie entière est ${{eval:q-1}}$, plus petite que ${{q}}$. C'est le plus petit.",
+					"Les deux autres ont la même partie entière ${{q}}$ : on compare $\\frac{1}{{{m}}}$ et $\\frac{1}{{{p}}}$. Ordre : $\\frac{{{n}}}{{{d}}}\\textcolor{{{color:primary.0}}}{<}{{q}}+\\frac{1}{{{p}}}\\textcolor{{{color:primary.0}}}{<}{{q}}+\\frac{1}{{{m}}}$."
+				]
+			},
+			"hint": "Quelle est la partie entière de chaque nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "parties entières",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"d": "4",
+				"r": "3",
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"d": "4",
+				"r": "3",
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"d": "4",
+				"r": "3",
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"d": "4",
+				"r": "3",
+				"m": "3",
+				"p": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

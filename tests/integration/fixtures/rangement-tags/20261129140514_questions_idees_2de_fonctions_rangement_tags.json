@@ -1,0 +1,65 @@
+{
+	"migration": "supabase/migrations/20261129140514_questions_idees_2de_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "852e04db-97e4-43e9-885c-4f5018a444d9",
+			"title": "Comparer des images avec un tableau de variations",
+			"fichier": "idees-2de-fonctions-neufs/n1-comparer-images-tableau-variations.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "variations",
+			"points": ["2-473"]
+		},
+		{
+			"id": "70828a15-57bc-414c-8855-0299e3c704bc",
+			"title": "Encadrer le carré d'un nombre",
+			"fichier": "idees-2de-fonctions-neufs/n2-encadrer-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "variations",
+			"points": ["2-355"]
+		},
+		{
+			"id": "2d014bcb-a938-4674-b221-33225a7ef903",
+			"title": "Modéliser une situation par une fonction affine",
+			"fichier": "idees-2de-fonctions-neufs/n3-modeliser-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["2-495"]
+		},
+		{
+			"id": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
+			"title": "Calculer f(n + 1)",
+			"fichier": "idees-2de-fonctions-neufs/n4-calculer-f-n-plus-1.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		}
+	],
+	"niveaux": [
+		{
+			"id": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+			"title": "Tableau de signes d'une expression du premier degré",
+			"fichier": "idees-2de-fonctions-publies/0f673c27.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "2"]
+		},
+		{
+			"id": "7f82d15a-1c46-4bd5-81bc-a9f5e21048ed",
+			"title": "Dresser le tableau de variations d'une fonction lu sur sa courbe",
+			"fichier": "idees-2de-fonctions-publies/7f82d15a.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "2"]
+		},
+		{
+			"id": "95ee57c8-4e16-4554-add5-cb8f72ee6f28",
+			"title": "Résoudre graphiquement une inéquation f(x) < k sur une courbe",
+			"fichier": "idees-2de-fonctions-publies/95ee57c8.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "2"]
+		}
+	],
+	"tags": []
+}

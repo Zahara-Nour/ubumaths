@@ -1,0 +1,443 @@
+{
+	"id": "f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0",
+	"title": "Espace : bilinéarité du produit scalaire",
+	"description": "Produit scalaire d'une combinaison linéaire, à droite et à gauche, et de deux vecteurs multipliés par des réels (pièges : coefficient oublié, coefficients additionnés)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p+b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+b*q}}",
+							"message": "Le coefficient devant $\\vec{v}$ sort aussi du produit scalaire : $\\vec{u}\\cdot(a\\vec{v})=a\\,(\\vec{u}\\cdot\\vec{v})$.",
+							"label": "Coefficient de v oublié"
+						},
+						{
+							"answer": "{{eval:a*p}}",
+							"message": "On développe les deux termes : le produit scalaire avec $\\vec{w}$ compte aussi.",
+							"label": "Terme en w oublié"
+						},
+						{
+							"answer": "{{eval:a*p-b*q}}",
+							"message": "Regarde le signe devant $\\vec{w}$ : il se retrouve devant $\\vec{u}\\cdot\\vec{w}$.",
+							"label": "Signe du second terme"
+						}
+					]
+				}
+			],
+			"statement": "Dans l'espace, $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ sont trois vecteurs tels que $\\vec{u}\\cdot\\vec{v}={{p}}$ et $\\vec{u}\\cdot\\vec{w}={{q}}$.\n\nCalcule $\\vec{u}\\cdot\\left({{if:a==1|\\vec{v}}}{{if:a==-1|-\\vec{v}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{v}}}{{if:b==1|+\\vec{w}}}{{if:b==-1|-\\vec{w}}}{{if:b>1|+{{eval:b}}\\vec{w}}}{{if:b< -1|{{eval:b}}\\vec{w}}}\\right)$.\n\n$\\vec{u}\\cdot\\left({{if:a==1|\\vec{v}}}{{if:a==-1|-\\vec{v}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{v}}}{{if:b==1|+\\vec{w}}}{{if:b==-1|-\\vec{w}}}{{if:b>1|+{{eval:b}}\\vec{w}}}{{if:b< -1|{{eval:b}}\\vec{w}}}\\right)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est **bilinéaire** : $\\vec{u}\\cdot\\left(a\\vec{v}+b\\vec{w}\\right)=a\\,(\\vec{u}\\cdot\\vec{v})+b\\,(\\vec{u}\\cdot\\vec{w})$.",
+					"$\\vec{u}\\cdot\\left({{if:a==1|\\vec{v}}}{{if:a==-1|-\\vec{v}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{v}}}{{if:b==1|+\\vec{w}}}{{if:b==-1|-\\vec{w}}}{{if:b>1|+{{eval:b}}\\vec{w}}}{{if:b< -1|{{eval:b}}\\vec{w}}}\\right)={{a}}\\times{{eval:p;()}}+{{eval:b;()}}\\times{{eval:q;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*p+b*q}} }$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b*p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p}}",
+							"message": "Les deux coefficients sortent du produit scalaire et se multiplient : $(a\\vec{u})\\cdot(b\\vec{v})=ab\\,(\\vec{u}\\cdot\\vec{v})$.",
+							"label": "Coefficient de v oublié"
+						},
+						{
+							"answer": "{{eval:b*p}}",
+							"message": "Les deux coefficients sortent du produit scalaire et se multiplient : $(a\\vec{u})\\cdot(b\\vec{v})=ab\\,(\\vec{u}\\cdot\\vec{v})$.",
+							"label": "Coefficient de u oublié"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "Les coefficients ne disparaissent pas : ils sortent du produit scalaire.",
+							"label": "Coefficients oubliés"
+						}
+					]
+				}
+			],
+			"statement": "Dans l'espace, $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs tels que $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\nCalcule $\\left({{a}}\\vec{u}\\right)\\cdot\\left({{b}}\\vec{v}\\right)$.\n\n$\\left({{a}}\\vec{u}\\right)\\cdot\\left({{b}}\\vec{v}\\right)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par **bilinéarité**, les coefficients sortent du produit scalaire : $\\left(a\\vec{u}\\right)\\cdot\\left(b\\vec{v}\\right)=ab\\,(\\vec{u}\\cdot\\vec{v})$.",
+					"$\\left({{a}}\\vec{u}\\right)\\cdot\\left({{b}}\\vec{v}\\right)={{a}}\\times{{eval:b;()}}\\times{{eval:p;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b*p}} }$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p+b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+b*q}}",
+							"message": "Le coefficient devant $\\vec{u}$ sort aussi du produit scalaire : $(a\\vec{u})\\cdot\\vec{w}=a\\,(\\vec{u}\\cdot\\vec{w})$.",
+							"label": "Coefficient de u oublié"
+						},
+						{
+							"answer": "{{eval:a*p}}",
+							"message": "On développe les deux termes : le produit scalaire de $\\vec{v}$ avec $\\vec{w}$ compte aussi.",
+							"label": "Terme en v oublié"
+						},
+						{
+							"answer": "{{eval:a*p-b*q}}",
+							"message": "Regarde le signe devant $\\vec{v}$ : il se retrouve devant $\\vec{v}\\cdot\\vec{w}$.",
+							"label": "Signe du second terme"
+						}
+					]
+				}
+			],
+			"statement": "Dans l'espace, $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ sont trois vecteurs tels que $\\vec{u}\\cdot\\vec{w}={{p}}$ et $\\vec{v}\\cdot\\vec{w}={{q}}$.\n\nCalcule $\\left({{if:a==1|\\vec{u}}}{{if:a==-1|-\\vec{u}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{u}}}{{if:b==1|+\\vec{v}}}{{if:b==-1|-\\vec{v}}}{{if:b>1|+{{eval:b}}\\vec{v}}}{{if:b< -1|{{eval:b}}\\vec{v}}}\\right)\\cdot\\vec{w}$.\n\n$\\left({{if:a==1|\\vec{u}}}{{if:a==-1|-\\vec{u}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{u}}}{{if:b==1|+\\vec{v}}}{{if:b==-1|-\\vec{v}}}{{if:b>1|+{{eval:b}}\\vec{v}}}{{if:b< -1|{{eval:b}}\\vec{v}}}\\right)\\cdot\\vec{w}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est **bilinéaire** : $\\left(a\\vec{u}+b\\vec{v}\\right)\\cdot\\vec{w}=a\\,(\\vec{u}\\cdot\\vec{w})+b\\,(\\vec{v}\\cdot\\vec{w})$.",
+					"$\\left({{if:a==1|\\vec{u}}}{{if:a==-1|-\\vec{u}}}{{if:a!=1 && a!=-1|{{eval:a}}\\vec{u}}}{{if:b==1|+\\vec{v}}}{{if:b==-1|-\\vec{v}}}{{if:b>1|+{{eval:b}}\\vec{v}}}{{if:b< -1|{{eval:b}}\\vec{v}}}\\right)\\cdot\\vec{w}={{a}}\\times{{eval:p;()}}+{{eval:b;()}}\\times{{eval:q;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*p+b*q}} }$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"description": "v0 : 2×3 + (-1)×4 = 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"description": "v0 : b oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"description": "v0 : coefficients oubliés",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"description": "v1 : 3×(-2)×5 = -30",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"description": "v1 : coefficients additionnés",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"description": "v1 : un seul coefficient",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"description": "v2 : -3×2 + 2×(-5) = -16",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"description": "v2 : a oublié",
+			"variationIndex": 2
+		},
+		{
+			"description": "v0 : erreur prévue « Coefficient de v oublié » ({'a': 2, 'b': -1, 'p': 3, 'q': 4})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient devant $\\vec{v}$ sort aussi du produit scalaire : $\\vec{u}\\cdot(a\\vec{v})=a\\,(\\vec{u}\\cdot\\vec{v})$."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Terme en w oublié » ({'a': 2, 'b': -1, 'p': 3, 'q': 4})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On développe les deux termes : le produit scalaire avec $\\vec{w}$ compte aussi."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Signe du second terme » ({'a': 2, 'b': -1, 'p': 3, 'q': 4})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe devant $\\vec{w}$ : il se retrouve devant $\\vec{u}\\cdot\\vec{w}$."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Coefficient de v oublié » ({'a': 3, 'b': -2, 'p': 5})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux coefficients sortent du produit scalaire et se multiplient : $(a\\vec{u})\\cdot(b\\vec{v})=ab\\,(\\vec{u}\\cdot\\vec{v})$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Coefficient de u oublié » ({'a': 3, 'b': -2, 'p': 5})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux coefficients sortent du produit scalaire et se multiplient : $(a\\vec{u})\\cdot(b\\vec{v})=ab\\,(\\vec{u}\\cdot\\vec{v})$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Coefficients oubliés » ({'a': 3, 'b': -2, 'p': 5})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients ne disparaissent pas : ils sortent du produit scalaire."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2",
+				"p": "5"
+			},
+			"answers": ["-30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Coefficient de u oublié » ({'a': -3, 'b': 2, 'p': 2, 'q': -5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient devant $\\vec{u}$ sort aussi du produit scalaire : $(a\\vec{u})\\cdot\\vec{w}=a\\,(\\vec{u}\\cdot\\vec{w})$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Terme en v oublié » ({'a': -3, 'b': 2, 'p': 2, 'q': -5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On développe les deux termes : le produit scalaire de $\\vec{v}$ avec $\\vec{w}$ compte aussi."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Signe du second terme » ({'a': -3, 'b': 2, 'p': 2, 'q': -5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe devant $\\vec{v}$ : il se retrouve devant $\\vec{v}\\cdot\\vec{w}$."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"p": "2",
+				"q": "-5"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

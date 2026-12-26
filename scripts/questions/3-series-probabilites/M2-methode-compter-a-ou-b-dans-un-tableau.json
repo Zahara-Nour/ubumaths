@@ -1,0 +1,127 @@
+{
+	"id": "d6143143-a7c9-444e-85c0-4c5aaf6ab839",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Méthode : compter les issues de « A ou B » dans un tableau",
+	"description": "Compter les issues de « A ou B » dans un tableau à double entrée, la case commune une fois (pièges : ligne + colonne, case commune seule, tout le tableau)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une volière, on a compté les oiseaux selon leur espèce et leur sexe.\n\n```tableau-croise\nlignes: Perruches ; Canaris\ncolonnes: Mâles ; Femelles\nPerruches = 12 ; 9\nCanaris = 7 ; 14\n```\n\nPour compter les oiseaux qui sont des perruches **ou** des mâles, on additionne :\n\n```choix\n- les cases « Perruches, Mâles », « Perruches, Femelles » et « Canaris, Mâles »\n- le total de la ligne « Perruches » et le total de la colonne « Mâles »\n- la seule case « Perruches, Mâles »\n- toutes les cases du tableau\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un oiseau convient s'il est une perruche, ou un mâle, ou les deux : ce sont $\\textcolor{{{color:primary.0}}}{\\text{trois cases}}$.",
+					"Le total de la ligne plus le total de la colonne compte deux fois la case « Perruches, Mâles » ; la seule case commune, c'est « perruche **et** mâle »."
+				]
+			},
+			"hint": "Une issue qui est dans les deux à la fois ne doit être comptée qu'une fois."
+		},
+		{
+			"statement": "Dans une classe, on a relevé le régime des élèves.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Demi-pensionnaires ; Externes\nFilles = 10 ; 4\nGarçons = 8 ; 6\n```\n\nPour compter les élèves qui sont des filles **ou** des externes, on additionne :\n\n```choix\n- les cases « Filles, Demi-pensionnaires », « Filles, Externes » et « Garçons, Externes »\n- le total de la ligne « Filles » et le total de la colonne « Externes »\n- la seule case « Filles, Externes »\n- toutes les cases du tableau\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un élève convient s'il est une fille, ou externe, ou les deux : ce sont $\\textcolor{{{color:primary.0}}}{\\text{trois cases}}$.",
+					"Ligne plus colonne compte deux fois la case « Filles, Externes » : c'est la soustraction de $P(A \\cap B)$ dans la relation."
+				]
+			},
+			"hint": "Une issue qui est dans les deux à la fois ne doit être comptée qu'une fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "trois cases",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne + colonne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : case commune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois cases",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ligne + colonne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : case commune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

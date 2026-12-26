@@ -1,0 +1,75 @@
+{
+  "fiche": "Continuité · Pour aller plus loin",
+  "fiche_en": "Continuity · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Démontrer le théorème des valeurs intermédiaires par dichotomie",
+      "en_title": "Proving the intermediate value theorem by bisection",
+      "category": "recherche",
+      "noeuds": [
+        "tvi",
+        "monotone",
+        "raisonnement"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Limites de suites",
+        "Récurrence"
+      ],
+      "note": "Démonstration du théorème des valeurs intermédiaires : approfondissement possible du programme de Terminale spécialité (TSPE-435), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Les fonctions continues telles que f(x + y) = f(x) + f(y)",
+      "en_title": "Continuous functions such that f(x + y) = f(x) + f(y)",
+      "category": "recherche",
+      "noeuds": [
+        "continuite",
+        "lineaire",
+        "reels",
+        "raisonnement"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Récurrence",
+        "Nombres réels et intervalles"
+      ],
+      "note": "Équation fonctionnelle de Cauchy : approfondissement possible du programme de Terminale spécialité (TSPE-436), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "Une fonction discontinue partout",
+      "en_title": "A function that is continuous nowhere",
+      "category": "recherche",
+      "noeuds": [
+        "enUnPoint",
+        "reels",
+        "absurde"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Logique et raisonnement",
+        "Nombres réels et intervalles"
+      ],
+      "note": "Fonction de Dirichlet : hors programme du lycée ; la démonstration n'utilise que l'image d'une suite convergente par une fonction continue."
+    }
+  ]
+}

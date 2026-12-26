@@ -1,0 +1,60 @@
+{
+	"id": "3cbce98e-705d-4087-a5fd-109d383a48a4",
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle",
+		"point": "3-023"
+	},
+	"title": "Méthode : les étapes pour écrire le cosinus d'un angle",
+	"description": "Étapes à ranger : hypoténuse, côté adjacent, choix du rapport, quotient",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. On veut écrire $\\cos\\widehat{ABC}$. Remets les étapes dans l'ordre.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```ranger\nsigne: aucun\n- L'angle droit est en $A$ : l'hypoténuse est $[BC]$, le côté en face.\n- Le côté adjacent à $\\widehat{ABC}$ est $[AB]$ : il touche l'angle et ce n'est pas l'hypoténuse.\n- Le cosinus est le quotient du côté adjacent par l'hypoténuse.\n- $\\cos\\widehat{ABC}=\\dfrac{AB}{BC}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère d'abord l'hypoténuse, puis le côté adjacent à l'angle.",
+					"On écrit enfin le quotient : $\\cos\\widehat{ABC}=\\textcolor{{{color:primary.0}}}{\\dfrac{AB}{BC}}$."
+				]
+			},
+			"hint": "Avant d'écrire un quotient, il faut savoir quels côtés y mettre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

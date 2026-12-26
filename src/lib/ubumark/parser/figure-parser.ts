@@ -49,9 +49,10 @@ import type {
 	FigureSize,
 	FigureWindow
 } from '../types/figure';
-import { FIGURE_LIMITS, FIGURE_RENDER_MODES, FIGURE_SIZES } from '../types/figure';
+import { FIGURE_LIMITS, FIGURE_PAPERS, FIGURE_RENDER_MODES, FIGURE_SIZES } from '../types/figure';
 import type { FigureInteractiveSettings, FigureRenderWord } from '../types/figure';
 import { normalizeCourbeExpression } from './courbe-parser';
+import { isTriangularPaper, latticeSpans, paperName } from '../utils/figure-lattice';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 
@@ -77,14 +78,15 @@ const KNOWN_KEYS = [
 	'description',
 	'axes',
 	'grille',
-	'graduations'
+	'graduations',
+	'papier'
 ] as const;
 
 /** Réglages interactifs : la figure s'affiche dans la toile */
 const INTERACTIVE_KEYS = ['deplacable', 'déplaçable', 'rendu'] as const;
 
 /** Clés citées dans les messages (sans la variante accentuée) */
-const CONSTRUCTION_KEYS_HINT = 'fenetre, taille, description, axes, grille, graduations';
+const CONSTRUCTION_KEYS_HINT = 'fenetre, taille, description, axes, grille, papier, graduations';
 const KEYS_HINT = `${CONSTRUCTION_KEYS_HINT}, deplacable, rendu`;
 
 /** Nom de la figure dans les refus de `deplacable:` / `rendu:` */
@@ -258,11 +260,19 @@ function parseStep(value: string, key: string): FigureStep {
 }
 
 /** Trop de lignes de grille ou de graduations pour la fenêtre ? */
-function tooManyLines(step: FigureStep, w: FigureWindow): boolean {
-	return (
-		(w.xMax - w.xMin) / step.x > FIGURE_LIMITS.gridLines ||
-		(w.yMax - w.yMin) / step.y > FIGURE_LIMITS.gridLines
-	);
+function tooManyLines(
+	step: FigureStep,
+	w: FigureWindow,
+	max: number = FIGURE_LIMITS.gridLines
+): boolean {
+	return (w.xMax - w.xMin) / step.x > max || (w.yMax - w.yMin) / step.y > max;
+}
+
+/** Trop de points pour la fenêtre (papier pointé, triangulaire, hexagonal) ? */
+function tooManyDots(header: FigureHeader, w: FigureWindow): boolean {
+	if (!header.grid) return false;
+	const spans = latticeSpans(header.grid, header.paper, w);
+	return spans.x > FIGURE_LIMITS.gridDots || spans.y > FIGURE_LIMITS.gridDots;
 }
 
 // ============================================================================
@@ -288,10 +298,11 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 		description: null,
 		axes: false,
 		grid: null,
+		paper: 'quadrille',
 		ticks: null
 	};
 	/** Ligne de chaque clé du repère, pour les erreurs qui dépendent de la fenêtre */
-	const keyLines: { grille?: number; graduations?: number } = {};
+	const keyLines: { grille?: number; graduations?: number; papier?: number } = {};
 
 	const separator = findFigureSeparator(lines);
 	const headerLines = separator === -1 ? lines : lines.slice(0, separator);
@@ -354,6 +365,15 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 				keyLines.grille = line;
 				const on = yesNo(value);
 				header.grid = on === null ? parseStep(value, 'grille') : on ? { x: 1, y: 1 } : null;
+			} else if (key === 'papier') {
+				keyLines.papier = line;
+				const word = value.toLowerCase();
+				if (!Object.hasOwn(FIGURE_PAPERS, word)) {
+					throw new LineError(
+						`papier « ${value} » inconnu : écrire quadrillé, pointé, triangulaire ou hexagonal`
+					);
+				}
+				header.paper = FIGURE_PAPERS[word as keyof typeof FIGURE_PAPERS];
 			} else if (key === 'graduations') {
 				keyLines.graduations = line;
 				// `oui` : le pas par défaut (celui de la grille, sinon 1)
@@ -371,6 +391,22 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 	// Repère : cohérence entre clés, et nombre de lignes une fois la fenêtre connue
 	const located = (line: number, message: string) =>
 		errors.push({ message: `Ligne ${line} : ${message}`, line });
+	const dotted = header.paper !== 'quadrille';
+	if (keyLines.papier !== undefined && dotted && header.grid === null) {
+		located(keyLines.papier, `${paperName(header.paper)} sans grille : ajouter « grille: 1 »`);
+	}
+	// Outil 111 : le réseau en triangles n'a qu'un pas (la distance entre deux points voisins)
+	if (
+		keyLines.papier !== undefined &&
+		isTriangularPaper(header.paper) &&
+		header.grid &&
+		header.grid.x !== header.grid.y
+	) {
+		located(
+			keyLines.papier,
+			`${paperName(header.paper)} : un seul pas (par exemple « grille: 1 »)`
+		);
+	}
 	if (keyLines.graduations !== undefined && header.ticks && !header.axes) {
 		located(keyLines.graduations, 'graduations sans axes : ajouter « axes: oui »');
 	}
@@ -379,6 +415,12 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
 		const tooSmall = `pas trop petit pour la fenêtre (plus de ${FIGURE_LIMITS.gridLines} lignes par axe)`;
 		if (keyLines.grille !== undefined && header.grid && tooManyLines(header.grid, w)) {
 			located(keyLines.grille, `grille : ${tooSmall}`);
+		} else if (keyLines.papier !== undefined && dotted && header.grid && tooManyDots(header, w)) {
+			const per = isTriangularPaper(header.paper) ? 'par rangée et de rangées' : 'par axe';
+			located(
+				keyLines.papier,
+				`${paperName(header.paper)} : au plus ${FIGURE_LIMITS.gridDots} points ${per} (un pas plus grand ou une fenêtre plus petite)`
+			);
 		}
 		if (keyLines.graduations !== undefined && header.ticks && tooManyLines(header.ticks, w)) {
 			located(keyLines.graduations, `graduations : ${tooSmall}`);
@@ -411,7 +453,7 @@ export function parseFigureContent(source: string, options: FigureParseOptions =
  * Bloc ```figure-a-completer ou ```figure-de-travail : ses lignes propres lues à part, le reste analysé
  * comme une figure ; le texte du bloc reste celui écrit (aller-retour).
  */
-function parseConstructionBody(source: string, work: boolean): FigureNode {
+export function parseConstructionFigureContent(source: string, work: boolean): FigureNode {
 	const { figureSource, spec, errors } = readConstructionHeader(source, { work });
 	const node = parseFigureContent(figureSource, { construction: work ? 'travail' : 'a-completer' });
 	return {
@@ -429,7 +471,7 @@ export function parseFigure(lines: string[], startIndex: number, endIndex: numbe
 	const closed = endIndex > startIndex && BLOCK_END_REGEX.test(lines[endIndex]);
 	const body = lines.slice(startIndex + 1, closed ? endIndex : endIndex + 1);
 	const node = isConstructionBlockStart(lines[startIndex])
-		? parseConstructionBody(body.join('\n'), isWorkFigureBlockStart(lines[startIndex]))
+		? parseConstructionFigureContent(body.join('\n'), isWorkFigureBlockStart(lines[startIndex]))
 		: parseFigureContent(body.join('\n'));
 	if (closed) return node;
 	return {

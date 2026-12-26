@@ -1,0 +1,538 @@
+{
+	"id": "6bf0a792-4b71-4117-af9d-1fcbce1ca65c",
+	"title": "Le troisième angle d'un triangle",
+	"description": "Utiliser la somme des angles d'un triangle (180°) : deux angles de 40° et 65°, le troisième mesure 75° ; cas du triangle isocèle, rectangle, équilatéral",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"options": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(a+b-90)*(2*a+b-180)*(a+2*b-180)!=0|{{eval:a+b}}|{{eval:180-a}}}}",
+							"message": "{{if:(a+b-90)*(2*a+b-180)*(a+2*b-180)!=0|Tu as additionné les deux angles connus : le troisième angle est ce qu'il reste de 180 degrés.|Tu n'as retiré de 180 degrés que l'angle en A : retire aussi l'angle en B.}}",
+							"label": "a + b"
+						},
+						{
+							"answer": "{{eval:180-a}}",
+							"message": "Tu n'as retiré de 180 degrés que l'angle en A : retire aussi l'angle en B.",
+							"label": "180 − a"
+						},
+						{
+							"answer": "{{eval:180-b}}",
+							"message": "Tu n'as retiré de 180 degrés que l'angle en B : retire aussi l'angle en A.",
+							"label": "180 − b"
+						}
+					]
+				}
+			],
+			"statement": "Dans un triangle $ABC$, $\\widehat{A} = {{a}}^{\\circ}$ et $\\widehat{B} = {{b}}^{\\circ}$.\n\nCombien mesure $\\widehat{C}$ ?\n\n$\\widehat{C} = ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..110"
+				},
+				{
+					"name": "b",
+					"expression": "15..100"
+				},
+				{
+					"name": "c",
+					"expression": "eval:180-a-b"
+				}
+			],
+			"conditions": ["c>=10", "a!=b", "b!=c", "a!=c"],
+			"correction": {
+				"steps": [
+					"**Somme des angles.** Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"$\\widehat{C} = 180 - {{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{c}}^{\\circ}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-s}}",
+							"message": "Tu as oublié de partager en deux : les angles en B et en C sont égaux, ils se partagent ce qui reste de 180 degrés.",
+							"label": "180 − s"
+						},
+						{
+							"answer": "{{if:s!=90|{{s}}|{{eval:180-s}}}}",
+							"message": "{{if:s!=90|Les trois angles ne sont pas égaux : seuls les angles à la base, en B et en C, sont égaux.|Tu as oublié de partager en deux : les angles en B et en C sont égaux, ils se partagent ce qui reste de 180 degrés.}}",
+							"label": "s recopié"
+						},
+						{
+							"answer": "{{if:s<90|{{eval:180-2*s}}|{{eval:180-s}}}}",
+							"message": "{{if:s<90|Tu as retiré deux fois l'angle en A : c'est l'angle au sommet, il n'y en a qu'un. Les deux angles égaux sont en B et en C.|Tu as oublié de partager en deux : les angles en B et en C sont égaux, ils se partagent ce qui reste de 180 degrés.}}",
+							"label": "180 − 2s"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $ABC$ est **isocèle** en $A$, et $\\widehat{A} = {{s}}^{\\circ}$.\n\nCombien mesure $\\widehat{B}$ ?\n\n$\\widehat{B} = ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "20..140"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(180-s)/2"
+				}
+			],
+			"conditions": ["mod(s,2)==0", "s!=60"],
+			"correction": {
+				"steps": [
+					"**Somme des angles.** Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"Le triangle est isocèle en $A$ : ses angles $\\widehat{B}$ et $\\widehat{C}$ sont égaux.",
+					"Ensemble, ils mesurent $180 - {{s}} = {{eval:180-s}}$, donc $\\widehat{B} = {{eval:180-s}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{b}}^{\\circ}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-b}}",
+							"message": "Tu n'as retiré qu'un angle à la base : les angles en B et en C sont égaux, retire les deux.",
+							"label": "180 − b"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Tu as recopié l'angle en B : l'angle au sommet est ce qu'il reste quand on retire les deux angles à la base.",
+							"label": "b recopié"
+						},
+						{
+							"answer": "{{eval:(180-b)/2}}",
+							"message": "Tu as partagé en deux : on cherche l'angle au sommet, qui est ce qu'il reste quand on retire les deux angles égaux.",
+							"label": "(180 − b) ÷ 2"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $ABC$ est **isocèle** en $A$, et $\\widehat{B} = {{b}}^{\\circ}$.\n\nCombien mesure $\\widehat{A}$ ?\n\n$\\widehat{A} = ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20..80"
+				},
+				{
+					"name": "s",
+					"expression": "eval:180-2*b"
+				}
+			],
+			"conditions": ["b!=60"],
+			"correction": {
+				"steps": [
+					"**Somme des angles.** Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"Le triangle est isocèle en $A$ : $\\widehat{C} = \\widehat{B} = {{b}}^{\\circ}$.",
+					"$\\widehat{A} = 180 - {{b}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{s}}^{\\circ}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-b}}",
+							"message": "Tu as oublié l'angle droit : il mesure 90 degrés, retire-le aussi de 180 degrés.",
+							"label": "180 − b"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Les deux angles aigus ne sont pas égaux ici : ensemble, ils font 90 degrés.",
+							"label": "b recopié"
+						},
+						{
+							"answer": "{{eval:90+b}}",
+							"message": "Tu as ajouté l'angle à 90 degrés : on le retire, les deux angles aigus font ensemble 90 degrés.",
+							"label": "90 + b"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $ABC$ est **rectangle** en $A$, et $\\widehat{B} = {{b}}^{\\circ}$.\n\nCombien mesure $\\widehat{C}$ ?\n\n$\\widehat{C} = ?^{\\circ}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "10..80"
+				},
+				{
+					"name": "c",
+					"expression": "eval:90-b"
+				}
+			],
+			"conditions": ["b!=45"],
+			"correction": {
+				"steps": [
+					"**Somme des angles.** Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"Rectangle en $A$ : $\\widehat{A} = 90^\\circ$.",
+					"$\\widehat{C} = 180 - 90 - {{b}} = \\textcolor{{{color:primary.0}}}{{{c}}^{\\circ}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "60",
+					"expectedErrors": [
+						{
+							"answer": "180",
+							"message": "Tu as donné la somme des trois angles : chacun en est le tiers.",
+							"label": "180"
+						},
+						{
+							"answer": "90",
+							"message": "Un triangle équilatéral n'a pas d'angle droit : ses trois angles égaux font 180 degrés en tout.",
+							"label": "90"
+						},
+						{
+							"answer": "120",
+							"message": "Tu as partagé 360 degrés en trois : la somme des angles d'un triangle est 180 degrés.",
+							"label": "120"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $ABC$ est **équilatéral**.\n\nCombien mesure $\\widehat{A}$ ?\n\n$\\widehat{A} = ?^{\\circ}$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Somme des angles.** Dans un triangle, la somme des trois angles vaut $180^\\circ$.",
+					"Ses trois angles sont égaux : $\\widehat{A} = 180 \\div 3 = \\textcolor{{{color:primary.0}}}{60^{\\circ}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "40",
+				"b": "65",
+				"c": "75"
+			},
+			"description": "40 et 65 : 75",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["105"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "65",
+				"c": "75"
+			},
+			"description": "Erreur : 105 (40 + 65)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "70",
+				"s": "40"
+			},
+			"description": "Isocèle, sommet 40 : 70",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "70",
+				"s": "40"
+			},
+			"description": "Erreur : 140 (sans diviser par 2)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "70",
+				"s": "40"
+			},
+			"description": "Erreur : 40 (l'angle recopié)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "50",
+				"s": "80"
+			},
+			"description": "Isocèle, base 50 : 80",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "50",
+				"s": "80"
+			},
+			"description": "Erreur : 130 (180 − 50)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["55"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "35",
+				"c": "55"
+			},
+			"description": "Rectangle, 35 : 55",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "35",
+				"c": "55"
+			},
+			"description": "Erreur : 145 (180 − 35)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Équilatéral : 60",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 180",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue (a + b) : 35",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15",
+				"c": "145"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux angles connus : le troisième angle est ce qu'il reste de 180 degrés."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − a) : 160",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15",
+				"c": "145"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180 degrés que l'angle en A : retire aussi l'angle en B."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − b) : 165",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "15",
+				"c": "145"
+			},
+			"answers": ["165"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de 180 degrés que l'angle en B : retire aussi l'angle en A."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − s) : 160",
+			"variationIndex": 1,
+			"variables": {
+				"s": "20",
+				"b": "80"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de partager en deux : les angles en B et en C sont égaux, ils se partagent ce qui reste de 180 degrés."
+			}
+		},
+		{
+			"description": "Erreur prévue (s recopié) : 20",
+			"variationIndex": 1,
+			"variables": {
+				"s": "20",
+				"b": "80"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois angles ne sont pas égaux : seuls les angles à la base, en B et en C, sont égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − 2s) : 140",
+			"variationIndex": 1,
+			"variables": {
+				"s": "20",
+				"b": "80"
+			},
+			"answers": ["140"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois l'angle en A : c'est l'angle au sommet, il n'y en a qu'un. Les deux angles égaux sont en B et en C."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − b) : 160",
+			"variationIndex": 2,
+			"variables": {
+				"b": "20",
+				"s": "140"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'un angle à la base : les angles en B et en C sont égaux, retire les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (b recopié) : 20",
+			"variationIndex": 2,
+			"variables": {
+				"b": "20",
+				"s": "140"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'angle en B : l'angle au sommet est ce qu'il reste quand on retire les deux angles à la base."
+			}
+		},
+		{
+			"description": "Erreur prévue ((180 − b) ÷ 2) : 80",
+			"variationIndex": 2,
+			"variables": {
+				"b": "20",
+				"s": "140"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé en deux : on cherche l'angle au sommet, qui est ce qu'il reste quand on retire les deux angles égaux."
+			}
+		},
+		{
+			"description": "Erreur prévue (180 − b) : 170",
+			"variationIndex": 3,
+			"variables": {
+				"b": "10",
+				"c": "80"
+			},
+			"answers": ["170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'angle droit : il mesure 90 degrés, retire-le aussi de 180 degrés."
+			}
+		},
+		{
+			"description": "Erreur prévue (b recopié) : 10",
+			"variationIndex": 3,
+			"variables": {
+				"b": "10",
+				"c": "80"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux angles aigus ne sont pas égaux ici : ensemble, ils font 90 degrés."
+			}
+		},
+		{
+			"description": "Erreur prévue (90 + b) : 100",
+			"variationIndex": 3,
+			"variables": {
+				"b": "10",
+				"c": "80"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'angle à 90 degrés : on le retire, les deux angles aigus font ensemble 90 degrés."
+			}
+		},
+		{
+			"description": "Erreur prévue (180) : 180",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois angles : chacun en est le tiers."
+			}
+		},
+		{
+			"description": "Erreur prévue (90) : 90",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un triangle équilatéral n'a pas d'angle droit : ses trois angles égaux font 180 degrés en tout."
+			}
+		},
+		{
+			"description": "Erreur prévue (120) : 120",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé 360 degrés en trois : la somme des angles d'un triangle est 180 degrés."
+			}
+		}
+	]
+}

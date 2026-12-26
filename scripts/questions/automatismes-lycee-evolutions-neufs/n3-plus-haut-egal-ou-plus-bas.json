@@ -1,0 +1,789 @@
+{
+	"id": "2b2fe947-9b44-432e-bfcb-38868a9da9c6",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Deux évolutions : plus haut, égal ou plus bas ?",
+	"description": "Deux évolutions successives en pourcentage : le prix final est-il plus haut, égal ou plus bas que le prix de départ, sans calcul du prix ? Hausse puis baisse du même taux, évolutions réciproques (− 20 % puis + 25 %), taux proches du réciproque.",
+	"grades": ["2"],
+	"level": 13,
+	"delay": 30,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le prix d'un article {{if:o==1|augmente de $ {{t}}\\,\\% $ puis baisse de $ {{t}}\\,\\% $|baisse de $ {{t}}\\,\\% $ puis augmente de $ {{t}}\\,\\% $}}.\n\nSans connaître le prix de départ, que peut-on dire du prix final ?\n\n```choix\nmelanger: non\n- Le prix final est plus haut que le prix de départ.\n- Le prix final est égal au prix de départ.\n- Le prix final est plus bas que le prix de départ.\n- On ne peut pas savoir sans connaître le prix de départ.\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10..90"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:max(-1,min(1,(100+t)*(100-t)-10000))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:sg==1|0|{{if:sg==0|1|2}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une hausse de $ {{t}}\\,\\% $ multiplie par $ {{eval:(100+t)/100;d}} $ et une baisse de $ {{t}}\\,\\% $ par $ {{eval:(100-t)/100;d}} $, quel que soit l'ordre.",
+					"Le coefficient global est $ {{eval:(100+t)/100;d}}\\times{{eval:(100-t)/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(100+t)*(100-t)/10000;d}}} $, {{if:sg==1|plus grand que $1$ : le prix final est **plus haut** que le prix de départ|{{if:sg==0|égal à $1$ : le prix final est **égal** au prix de départ|plus petit que $1$ : le prix final est **plus bas** que le prix de départ}}}}. Les deux taux ne se compensent pas : ils ne s'appliquent pas à la même valeur."
+				]
+			},
+			"hint": "Chaque taux s'applique à la valeur obtenue juste avant, pas au prix de départ. Pour t'en convaincre, essaie avec un prix de départ de $100$ €, puis compare le coefficient total à $1$."
+		},
+		{
+			"statement": "Le prix d'un article {{if:g==0|baisse de $20\\,\\%$ puis augmente de $ {{t}}\\,\\% $|augmente de $25\\,\\%$ puis baisse de $ {{t}}\\,\\% $}}.\n\nRappel : {{if:g==0|une baisse de $20\\,\\%$ se compense par une hausse de $25\\,\\%$|une hausse de $25\\,\\%$ se compense par une baisse de $20\\,\\%$}}.\n\nQue peut-on dire du prix final ?\n\n```choix\nmelanger: non\n- Le prix final est plus haut que le prix de départ.\n- Le prix final est égal au prix de départ.\n- Le prix final est plus bas que le prix de départ.\n- On ne peut pas savoir sans connaître le prix de départ.\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "t1",
+					"expression": "20..30"
+				},
+				{
+					"name": "t2",
+					"expression": "15..25"
+				},
+				{
+					"name": "t",
+					"expression": "eval:(1-g)*t1+g*t2"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:-20+45*g"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:(1-g)*t1-g*t2"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:max(-1,min(1,(100+fa)*(100+fb)-10000))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:sg==1|0|{{if:sg==0|1|2}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de la première évolution est $ {{eval:(100+fa)/100;d}} $, celui de la seconde $ {{eval:(100+fb)/100;d}} $.",
+					"Le coefficient global est $ {{eval:(100+fa)/100;d}}\\times{{eval:(100+fb)/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(100+fa)*(100+fb)/10000;d}}} $, {{if:sg==1|plus grand que $1$ : le prix final est **plus haut** que le prix de départ|{{if:sg==0|égal à $1$ : le prix final est **égal** au prix de départ|plus petit que $1$ : le prix final est **plus bas** que le prix de départ}}}}."
+				]
+			},
+			"hint": "Chaque taux s'applique à la valeur obtenue juste avant, pas au prix de départ. Pour t'en convaincre, essaie avec un prix de départ de $100$ €, puis compare le coefficient total à $1$."
+		},
+		{
+			"statement": "Le prix d'un article {{if:o==1|baisse de $ {{ta}}\\,\\% $ puis augmente de $ {{tb}}\\,\\% $|augmente de $ {{ta}}\\,\\% $ puis baisse de $ {{tb}}\\,\\% $}}.\n\nQue peut-on dire du prix final ?\n\n```choix\nmelanger: non\n- Le prix final est plus haut que le prix de départ.\n- Le prix final est égal au prix de départ.\n- Le prix final est plus bas que le prix de départ.\n- On ne peut pas savoir sans connaître le prix de départ.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..2"
+				},
+				{
+					"name": "o",
+					"expression": "0..1"
+				},
+				{
+					"name": "dd",
+					"expression": "0..10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:dd-5"
+				},
+				{
+					"name": "mb",
+					"expression": "eval:50-30*(k-1)"
+				},
+				{
+					"name": "mh",
+					"expression": "eval:100-75*(k-1)"
+				},
+				{
+					"name": "ta",
+					"expression": "eval:o*mb+(1-o)*mh"
+				},
+				{
+					"name": "tr",
+					"expression": "eval:o*mh+(1-o)*mb"
+				},
+				{
+					"name": "tb",
+					"expression": "eval:tr+d"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:o*(0-mb)+(1-o)*mh"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:o*tb-(1-o)*tb"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:max(-1,min(1,(100+fa)*(100+fb)-10000))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:sg==1|0|{{if:sg==0|1|2}}}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de la première évolution est $ {{eval:(100+fa)/100;d}} $, celui de la seconde $ {{eval:(100+fb)/100;d}} $.",
+					"Le coefficient global est $ {{eval:(100+fa)/100;d}}\\times{{eval:(100+fb)/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(100+fa)*(100+fb)/10000;d}}} $, {{if:sg==1|plus grand que $1$ : le prix final est **plus haut** que le prix de départ|{{if:sg==0|égal à $1$ : le prix final est **égal** au prix de départ|plus petit que $1$ : le prix final est **plus bas** que le prix de départ}}}}."
+				]
+			},
+			"hint": "Chaque taux s'applique à la valeur obtenue juste avant, pas au prix de départ. Pour t'en convaincre, essaie avec un prix de départ de $100$ €, puis compare le coefficient total à $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Hausse puis baisse de 20 % : plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Réponse vide",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « égal » pour un résultat plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : « on ne peut pas savoir » pour un résultat plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "20",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Baisse puis hausse de 50 % : plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "50",
+				"o": "0",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Hausse puis baisse de 85 % : plus bas",
+			"variationIndex": 0,
+			"variables": {
+				"t": "85",
+				"o": "1",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "− 20 % puis + 25 % : égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "25",
+				"t2": "20",
+				"t": "25",
+				"fa": "-20",
+				"fb": "25",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "25",
+				"t2": "20",
+				"t": "25",
+				"fa": "-20",
+				"fb": "25",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « plus bas » pour un résultat égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "25",
+				"t2": "20",
+				"t": "25",
+				"fa": "-20",
+				"fb": "25",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "− 20 % puis + 22 % : plus bas",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "22",
+				"t2": "20",
+				"t": "22",
+				"fa": "-20",
+				"fb": "22",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat plus bas",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "22",
+				"t2": "20",
+				"t": "22",
+				"fa": "-20",
+				"fb": "22",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "− 20 % puis + 28 % : plus haut",
+			"variationIndex": 1,
+			"variables": {
+				"g": "0",
+				"t1": "28",
+				"t2": "20",
+				"t": "28",
+				"fa": "-20",
+				"fb": "28",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "+ 25 % puis − 20 % : égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t1": "25",
+				"t2": "20",
+				"t": "20",
+				"fa": "25",
+				"fb": "-20",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t1": "25",
+				"t2": "20",
+				"t": "20",
+				"fa": "25",
+				"fb": "-20",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « plus bas » pour un résultat égal",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t1": "25",
+				"t2": "20",
+				"t": "20",
+				"fa": "25",
+				"fb": "-20",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "+ 25 % puis − 16 % : plus haut",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t1": "25",
+				"t2": "16",
+				"t": "16",
+				"fa": "25",
+				"fb": "-16",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "+ 25 % puis − 24 % : plus bas",
+			"variationIndex": 1,
+			"variables": {
+				"g": "1",
+				"t1": "25",
+				"t2": "24",
+				"t": "24",
+				"fa": "25",
+				"fb": "-24",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "− 50 % puis + 100 % : égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "100",
+				"fa": "-50",
+				"fb": "100",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Réponse vide",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "100",
+				"fa": "-50",
+				"fb": "100",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "100",
+				"fa": "-50",
+				"fb": "100",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « plus bas » pour un résultat égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "100",
+				"fa": "-50",
+				"fb": "100",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « on ne peut pas savoir » pour un résultat égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "100",
+				"fa": "-50",
+				"fb": "100",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "+ 100 % puis − 50 % : égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "0",
+				"dd": "5",
+				"d": "0",
+				"mb": "50",
+				"mh": "100",
+				"ta": "100",
+				"tr": "50",
+				"tb": "50",
+				"fa": "100",
+				"fb": "-50",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "− 20 % puis + 25 % : égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"o": "1",
+				"dd": "5",
+				"d": "0",
+				"mb": "20",
+				"mh": "25",
+				"ta": "20",
+				"tr": "25",
+				"tb": "25",
+				"fa": "-20",
+				"fb": "25",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "+ 25 % puis − 20 % : égal",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"o": "0",
+				"dd": "5",
+				"d": "0",
+				"mb": "20",
+				"mh": "25",
+				"ta": "25",
+				"tr": "20",
+				"tb": "20",
+				"fa": "25",
+				"fb": "-20",
+				"sg": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "− 50 % puis + 97 % : plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "2",
+				"d": "-3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "97",
+				"fa": "-50",
+				"fb": "97",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "2",
+				"d": "-3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "97",
+				"fa": "-50",
+				"fb": "97",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « égal » pour un résultat plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "1",
+				"dd": "2",
+				"d": "-3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "50",
+				"tr": "100",
+				"tb": "97",
+				"fa": "-50",
+				"fb": "97",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "+ 100 % puis − 53 % : plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "0",
+				"dd": "8",
+				"d": "3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "100",
+				"tr": "50",
+				"tb": "53",
+				"fa": "100",
+				"fb": "-53",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « plus haut » pour un résultat plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "0",
+				"dd": "8",
+				"d": "3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "100",
+				"tr": "50",
+				"tb": "53",
+				"fa": "100",
+				"fb": "-53",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : « égal » pour un résultat plus bas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"o": "0",
+				"dd": "8",
+				"d": "3",
+				"mb": "50",
+				"mh": "100",
+				"ta": "100",
+				"tr": "50",
+				"tb": "53",
+				"fa": "100",
+				"fb": "-53",
+				"sg": "-1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "− 20 % puis + 30 % : plus haut",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"o": "1",
+				"dd": "10",
+				"d": "5",
+				"mb": "20",
+				"mh": "25",
+				"ta": "20",
+				"tr": "25",
+				"tb": "30",
+				"fa": "-20",
+				"fb": "30",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "+ 25 % puis − 15 % : plus haut",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"o": "0",
+				"dd": "0",
+				"d": "-5",
+				"mb": "20",
+				"mh": "25",
+				"ta": "25",
+				"tr": "20",
+				"tb": "15",
+				"fa": "25",
+				"fb": "-15",
+				"sg": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		}
+	]
+}

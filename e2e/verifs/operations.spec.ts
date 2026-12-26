@@ -446,7 +446,8 @@ test('#1748 — 0,05 × 0,3 : « _ _ , _ 1 5 » incomplète, case des dixièmes 
 	await typeIn(page, 'résultat', 1, ',');
 	const incomplete = await validate(page);
 	expect(incomplete).toContain('Faux');
-	expect(incomplete).toContain('rien répondu');
+	// E113 : grille commencée, le verso le dit (pas « rien répondu », pas « …… »)
+	expect(incomplete).toContain('Ta réponse : incomplète');
 	expect(await invalidCells(page)).toEqual(['Résultat, case 3 sur 5 en partant de la droite']);
 	await shot(page, '1748-incomplete');
 

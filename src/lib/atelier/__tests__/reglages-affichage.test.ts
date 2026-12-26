@@ -8,6 +8,7 @@
  * réglage fait dans la carte serait écrasé à la synchronisation suivante.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, vi } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
@@ -47,7 +48,7 @@ function withPlotted(definition = 'x^2'): Atelier {
 function displayOf(atelier: Atelier, name: string) {
 	const object = atelier.get(name);
 	if (!object || !isFunction(object)) throw new Error(`${name} n'est pas une fonction`);
-	return object.display;
+	return pouchOf(object).display;
 }
 
 /** La seule courbe posée dans le grapheur. */
@@ -209,7 +210,7 @@ describe('réglages d’affichage — rangés avec l’objet', () => {
 		if (loaded.kind === 'loaded') fresh.restore(loaded.state);
 
 		expect(displayOf(fresh, 'f')).toEqual(displayOf(atelier, 'f'));
-		expect(fresh.get('f')?.plotted).toBe(true);
+		expect(pouchOf(fresh.get('f')).plotted).toBe(true);
 	});
 
 	it('ne coûtent rien à une fonction qui n’en a pas', () => {

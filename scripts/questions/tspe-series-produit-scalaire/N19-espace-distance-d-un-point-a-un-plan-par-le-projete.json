@@ -1,0 +1,502 @@
+{
+	"id": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-562"
+	},
+	"title": "Espace : distance d'un point au plan donné par un point et un vecteur normal",
+	"description": "Distance d'un point au plan passant par A de vecteur normal n, sans équation : MH = t n, AH·n = 0 donne t, puis MH = |t| ‖n‖ (pièges : signe de t, norme oubliée, MA au lieu de MH)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, $\\mathcal{P}$ est le plan passant par $A\\left({{xa}}\\,;\\,{{ya}}\\,;\\,{{za}}\\right)$ de vecteur normal $\\vec{n}\\begin{pmatrix}{{n1}}\\\\{{n2}}\\\\{{n3}}\\end{pmatrix}$, et $M\\left({{xm}}\\,;\\,{{ym}}\\,;\\,{{zm}}\\right)$ est un point. On note $H$ le projeté orthogonal de $M$ sur $\\mathcal{P}$ : $\\overrightarrow{MH}=t\\,\\vec{n}$ pour un réel $t$.\n\nCalcule $t$ : $t=?$\n\nCalcule la distance du point $M$ au plan $\\mathcal{P}$ (valeur exacte) : $MH=?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ya",
+					"expression": "-3..3"
+				},
+				{
+					"name": "za",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n1",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "n2",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "n3",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "t0",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "nn",
+					"expression": "{{eval:n1^2+n2^2+n3^2}}"
+				},
+				{
+					"name": "ux",
+					"expression": "{{eval:n2-t0*n1}}"
+				},
+				{
+					"name": "uy",
+					"expression": "{{eval:-n1-t0*n2}}"
+				},
+				{
+					"name": "uz",
+					"expression": "{{eval:-t0*n3}}"
+				},
+				{
+					"name": "xm",
+					"expression": "{{eval:xa+ux}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:ya+uy}}"
+				},
+				{
+					"name": "zm",
+					"expression": "{{eval:za+uz}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:-t0*nn}}"
+				}
+			],
+			"conditions": ["n1^2+n2^2+n3^2 == 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-t0}}",
+							"message": "Attention au signe : $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$ donne $t=-\\dfrac{\\overrightarrow{AM}\\cdot\\vec{n}}{\\|\\vec{n}\\|^2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:t0*nn}}",
+							"message": "Il manque la division : $t\\,\\|\\vec{n}\\|^2=-\\overrightarrow{AM}\\cdot\\vec{n}$, divise par $\\|\\vec{n}\\|^2$.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{eval:t0*sqrt(nn)}}",
+							"message": "Divise par $\\vec{n}\\cdot\\vec{n}=\\|\\vec{n}\\|^2$, pas par $\\|\\vec{n}\\|$.",
+							"label": "Norme au lieu du carré"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(t0)*sqrt(nn)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(t0)}}",
+							"message": "C'est $\\left| t \\right|$. Or $\\overrightarrow{MH}=t\\,\\vec{n}$, donc $MH=|t|\\times\\|\\vec{n}\\|$.",
+							"label": "Norme oubliée"
+						},
+						{
+							"answer": "{{eval:sqrt(n1^2+n2^2+t0^2*nn)}}",
+							"message": "C'est la distance $MA$ : $A$ est un point du plan, mais pas le plus proche de $M$.",
+							"label": "Distance MA"
+						},
+						{
+							"answer": "{{eval:abs(t0)*nn}}",
+							"message": "Tu as multiplié par $\\|\\vec{n}\\|^2$ : $MH=|t|\\times\\|\\vec{n}\\|$, sans le carré.",
+							"label": "Norme au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\begin{pmatrix}{{ux}}\\\\{{uy}}\\\\{{uz}}\\end{pmatrix}$ et $\\overrightarrow{AH}=\\overrightarrow{AM}+\\overrightarrow{MH}=\\overrightarrow{AM}+t\\,\\vec{n}$.",
+					"$H\\in\\mathcal{P}$, donc $\\overrightarrow{AH}\\cdot\\vec{n}=0$, soit $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}={{ux}}\\times{{eval:n1;()}}+{{eval:uy;()}}\\times{{eval:n2;()}}+{{eval:uz;()}}\\times{{eval:n3;()}}={{p}}$ et $\\|\\vec{n}\\|^2={{nn}}$ : ${{p}}+{{nn}}\\,t=0$, donc $t=\\textcolor{{{color:primary.0}}}{ {{t0}} }$.",
+					"$MH=\\|t\\,\\vec{n}\\|=|t|\\times\\|\\vec{n}\\|={{eval:abs(t0)}}\\times\\sqrt{ {{nn}} }=\\textcolor{{{color:primary.0}}}{ {{eval:abs(t0)*sqrt(nn)}} }$."
+				]
+			},
+			"hint": "Écris $\\overrightarrow{AH}=\\overrightarrow{AM}+t\\,\\vec{n}$, puis traduis que $H$ est dans le plan : $\\overrightarrow{AH}\\cdot\\vec{n}=0$."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, $\\mathcal{P}$ est le plan passant par $A\\left({{xa}}\\,;\\,{{ya}}\\,;\\,{{za}}\\right)$ de vecteur normal $\\vec{n}\\begin{pmatrix}{{n1}}\\\\{{n2}}\\\\{{n3}}\\end{pmatrix}$, et $M\\left({{xm}}\\,;\\,{{ym}}\\,;\\,{{zm}}\\right)$ est un point. On note $H$ le projeté orthogonal de $M$ sur $\\mathcal{P}$ : $\\overrightarrow{MH}=t\\,\\vec{n}$ pour un réel $t$.\n\nCalcule $t$ : $t=?$\n\nCalcule la distance du point $M$ au plan $\\mathcal{P}$ (valeur exacte) : $MH=?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ya",
+					"expression": "-3..3"
+				},
+				{
+					"name": "za",
+					"expression": "-3..3"
+				},
+				{
+					"name": "n1",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "n2",
+					"expression": "-2..2"
+				},
+				{
+					"name": "n3",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "t0",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "nn",
+					"expression": "{{eval:n1^2+n2^2+n3^2}}"
+				},
+				{
+					"name": "ux",
+					"expression": "{{eval:n2-t0*n1}}"
+				},
+				{
+					"name": "uy",
+					"expression": "{{eval:-n1-t0*n2}}"
+				},
+				{
+					"name": "uz",
+					"expression": "{{eval:-t0*n3}}"
+				},
+				{
+					"name": "xm",
+					"expression": "{{eval:xa+ux}}"
+				},
+				{
+					"name": "ym",
+					"expression": "{{eval:ya+uy}}"
+				},
+				{
+					"name": "zm",
+					"expression": "{{eval:za+uz}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:-t0*nn}}"
+				}
+			],
+			"conditions": ["n1^2+n2^2+n3^2 != 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-t0}}",
+							"message": "Attention au signe : $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$ donne $t=-\\dfrac{\\overrightarrow{AM}\\cdot\\vec{n}}{\\|\\vec{n}\\|^2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:t0*nn}}",
+							"message": "Il manque la division : $t\\,\\|\\vec{n}\\|^2=-\\overrightarrow{AM}\\cdot\\vec{n}$, divise par $\\|\\vec{n}\\|^2$.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{eval:t0*sqrt(nn)}}",
+							"message": "Divise par $\\vec{n}\\cdot\\vec{n}=\\|\\vec{n}\\|^2$, pas par $\\|\\vec{n}\\|$.",
+							"label": "Norme au lieu du carré"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(t0)*sqrt(nn)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(t0)}}",
+							"message": "C'est $\\left| t \\right|$. Or $\\overrightarrow{MH}=t\\,\\vec{n}$, donc $MH=|t|\\times\\|\\vec{n}\\|$.",
+							"label": "Norme oubliée"
+						},
+						{
+							"answer": "{{eval:sqrt(n1^2+n2^2+t0^2*nn)}}",
+							"message": "C'est la distance $MA$ : $A$ est un point du plan, mais pas le plus proche de $M$.",
+							"label": "Distance MA"
+						},
+						{
+							"answer": "{{eval:abs(t0)*nn}}",
+							"message": "Tu as multiplié par $\\|\\vec{n}\\|^2$ : $MH=|t|\\times\\|\\vec{n}\\|$, sans le carré.",
+							"label": "Norme au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\begin{pmatrix}{{ux}}\\\\{{uy}}\\\\{{uz}}\\end{pmatrix}$ et $\\overrightarrow{AH}=\\overrightarrow{AM}+\\overrightarrow{MH}=\\overrightarrow{AM}+t\\,\\vec{n}$.",
+					"$H\\in\\mathcal{P}$, donc $\\overrightarrow{AH}\\cdot\\vec{n}=0$, soit $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}={{ux}}\\times{{eval:n1;()}}+{{eval:uy;()}}\\times{{eval:n2;()}}+{{eval:uz;()}}\\times{{eval:n3;()}}={{p}}$ et $\\|\\vec{n}\\|^2={{nn}}$ : ${{p}}+{{nn}}\\,t=0$, donc $t=\\textcolor{{{color:primary.0}}}{ {{t0}} }$.",
+					"$MH=\\|t\\,\\vec{n}\\|=|t|\\times\\|\\vec{n}\\|={{eval:abs(t0)}}\\times\\sqrt{ {{nn}} }=\\textcolor{{{color:primary.0}}}{ {{eval:abs(t0)*sqrt(nn)}} }$."
+				]
+			},
+			"hint": "$H$ est dans le plan : $\\overrightarrow{AH}\\cdot\\vec{n}=0$, avec $\\overrightarrow{AH}=\\overrightarrow{AM}+t\\,\\vec{n}$. Pense à développer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["-2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$ donne $t=-\\dfrac{\\overrightarrow{AM}\\cdot\\vec{n}}{\\|\\vec{n}\\|^2}$."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["18", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la division : $t\\,\\|\\vec{n}\\|^2=-\\overrightarrow{AM}\\cdot\\vec{n}$, divise par $\\|\\vec{n}\\|^2$."
+			}
+		},
+		{
+			"description": "Erreur : norme au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par $\\vec{n}\\cdot\\vec{n}=\\|\\vec{n}\\|^2$, pas par $\\|\\vec{n}\\|$."
+			}
+		},
+		{
+			"description": "Erreur : norme oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\left| t \\right|$. Or $\\overrightarrow{MH}=t\\,\\vec{n}$, donc $MH=|t|\\times\\|\\vec{n}\\|$."
+			}
+		},
+		{
+			"description": "Erreur : distance MA",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["2", "\\sqrt{41}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $MA$ : $A$ est un point du plan, mais pas le plus proche de $M$."
+			}
+		},
+		{
+			"description": "Erreur : norme au carré",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"za": "-1",
+				"n1": "1",
+				"n2": "2",
+				"n3": "-2",
+				"t0": "2"
+			},
+			"answers": ["2", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $\\|\\vec{n}\\|^2$ : $MH=|t|\\times\\|\\vec{n}\\|$, sans le carré."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-1", "\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["1", "\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : $\\overrightarrow{AM}\\cdot\\vec{n}+t\\,\\|\\vec{n}\\|^2=0$ donne $t=-\\dfrac{\\overrightarrow{AM}\\cdot\\vec{n}}{\\|\\vec{n}\\|^2}$."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-6", "\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la division : $t\\,\\|\\vec{n}\\|^2=-\\overrightarrow{AM}\\cdot\\vec{n}$, divise par $\\|\\vec{n}\\|^2$."
+			}
+		},
+		{
+			"description": "Erreur : norme au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-\\sqrt{6}", "\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par $\\vec{n}\\cdot\\vec{n}=\\|\\vec{n}\\|^2$, pas par $\\|\\vec{n}\\|$."
+			}
+		},
+		{
+			"description": "Erreur : norme oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\left| t \\right|$. Or $\\overrightarrow{MH}=t\\,\\vec{n}$, donc $MH=|t|\\times\\|\\vec{n}\\|$."
+			}
+		},
+		{
+			"description": "Erreur : distance MA",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-1", "2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $MA$ : $A$ est un point du plan, mais pas le plus proche de $M$."
+			}
+		},
+		{
+			"description": "Erreur : norme au carré",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "0",
+				"ya": "1",
+				"za": "2",
+				"n1": "1",
+				"n2": "-1",
+				"n3": "2",
+				"t0": "-1"
+			},
+			"answers": ["-1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $\\|\\vec{n}\\|^2$ : $MH=|t|\\times\\|\\vec{n}\\|$, sans le carré."
+			}
+		}
+	]
+}

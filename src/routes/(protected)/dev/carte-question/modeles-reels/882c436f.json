@@ -1,0 +1,93 @@
+{
+	"id": "882c436f-d74c-41df-a449-5175533cdf9c",
+	"title": "Ajouter 10",
+	"description": "Ajouter une dizaine à un nombre",
+	"grades": ["CP"],
+	"level": 19,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+10}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..90"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{n}}+10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ajouter $10$, c'est ajouter une dizaine : le chiffre des dizaines augmente de $1$, le chiffre des unités ne change pas.",
+					"$${{n}}+10={{solution}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "34"
+			},
+			"description": "34 + 10 = 44",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "nombre à un chiffre : 4 + 10 = 14",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "90"
+			},
+			"description": "borne : 90 + 10 = 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "34"
+			},
+			"description": "Erreur : ajoute 1 (35)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["044"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"n": "34"
+			},
+			"description": "Zéro inutile 044",
+			"variationIndex": 0
+		}
+	]
+}

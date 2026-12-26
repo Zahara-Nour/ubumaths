@@ -1,0 +1,799 @@
+{
+	"id": "39b4823d-0241-408b-b04e-1fb6620b1951",
+	"title": "Calculer le tout connaissant une partie",
+	"description": "Effectif total ou masse totale à partir d'une partie et de sa proportion (fraction, décimal ou pourcentage)",
+	"grades": ["2"],
+	"level": 6,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"hint": "Partie $=$ proportion $\\times$ tout. Tu connais la partie et la proportion : quelle opération te redonne le tout ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b)*(m)}}",
+					"expectedErrors": [
+						{
+							"label": "Partie multipliée par la proportion",
+							"answer": "{{eval:(a)*(a)*(m)/(b)}}",
+							"message": "Tu as multiplié la partie par la proportion : le tout doit être plus grand que la partie."
+						},
+						{
+							"label": "Multiplié par le dénominateur, sans diviser par le numérateur",
+							"answer": "{{eval:(a)*(m)*(b)}}",
+							"message": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+						},
+						{
+							"label": "Divisé par le dénominateur seulement",
+							"answer": "{{eval:(a)*(m)/(b)}}",
+							"message": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+						}
+					]
+				}
+			],
+			"statement": "${{eval:(a)*(m)}}$ adhérents d'un club ont moins de $18$ ans, ce qui représente ${{if:f==0|\\dfrac{ {{a}} }{ {{b}} }|{{if:f==1|{{eval:(a)/(b);d}}|{{eval:100*(a)/(b);d}}\\,\\%}}}}$ des adhérents.\n\nCombien le club compte-t-il d'adhérents ?\n\n$?$ adhérents",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4|5|8|10|20"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..12"
+				},
+				{
+					"name": "f",
+					"expression": "0|1|2"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1"],
+			"correction": {
+				"steps": [
+					"Partie $=$ proportion $\\times$ tout, donc tout $=\\dfrac{\\text{partie}}{\\text{proportion}}$.",
+					"Ici la proportion vaut $\\dfrac{ {{a}} }{ {{b}} }$ : $\\dfrac{ {{eval:(a)*(m)}} }{ \\frac{ {{a}} }{ {{b}} } }={{eval:(a)*(m)}}\\times\\dfrac{ {{b}} }{ {{a}} }=\\textcolor{{{color:primary.0}}}{{{eval:(b)*(m)}}}$ adhérents.",
+					"Vérification : $\\dfrac{ {{eval:(a)*(m)}} }{ {{eval:(b)*(m)}} }=\\dfrac{ {{a}} }{ {{b}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Partie $=$ proportion $\\times$ tout. Tu connais la partie et la proportion : quelle opération te redonne le tout ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b)*(m)}}",
+					"expectedErrors": [
+						{
+							"label": "Partie multipliée par la proportion",
+							"answer": "{{eval:(a)*(a)*(m)/(b)}}",
+							"message": "Tu as multiplié la partie par la proportion : le tout doit être plus grand que la partie."
+						},
+						{
+							"label": "Multiplié par le dénominateur, sans diviser par le numérateur",
+							"answer": "{{eval:(a)*(m)*(b)}}",
+							"message": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+						},
+						{
+							"label": "Divisé par le dénominateur seulement",
+							"answer": "{{eval:(a)*(m)/(b)}}",
+							"message": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+						}
+					]
+				}
+			],
+			"statement": "{{if:a==1|Le|Les}} $\\dfrac{ {{a}} }{ {{b}} }$ d'un gâteau {{if:a==1|pèse|pèsent}} ${{eval:(a)*(m)}}~\\unit{g}$.\n\nCombien pèse le gâteau entier ?\n\n$?~\\unit{g}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3|4|5|6|8"
+				},
+				{
+					"name": "a",
+					"expression": "1..7"
+				},
+				{
+					"name": "m",
+					"expression": "20|25|30|40|50|60|75|100|150"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1"],
+			"correction": {
+				"steps": [
+					"Partie $=$ proportion $\\times$ tout, donc tout $=\\dfrac{\\text{partie}}{\\text{proportion}}$.",
+					"$\\dfrac{ {{eval:(a)*(m)}} }{ \\frac{ {{a}} }{ {{b}} } }={{eval:(a)*(m)}}\\times{{if:a==1|{{b}}|\\dfrac{ {{b}} }{ {{a}} }}}=\\textcolor{{{color:primary.0}}}{{{eval:(b)*(m)}}}~\\unit{g}$.",
+					"Vérification : $\\dfrac{ {{a}} }{ {{b}} }\\times{{eval:(b)*(m)}}={{eval:(a)*(m)}}$."
+				]
+			}
+		},
+		{
+			"statement": "{{if:g==0|${{p}}\\,\\%$ des élèves d'un collège sont demi-pensionnaires ; les autres, soit ${{v}}$ élèves, sont externes.\n\nCombien le collège compte-t-il d'élèves ?\n\n$?$ élèves|${{p}}\\,\\%$ d'un trajet se fait en train ; il reste ${{v}}~\\unit{km}$ à parcourir en bus.\n\nQuelle est la longueur du trajet ?\n\n$?~\\unit{km}$}}",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0..1"
+				},
+				{
+					"name": "p",
+					"expression": "60|70|75|80|90"
+				},
+				{
+					"name": "m",
+					"expression": "2..15"
+				},
+				{
+					"name": "T",
+					"expression": "eval:20*(m)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:100-(p)"
+				},
+				{
+					"name": "v",
+					"expression": "eval:(T)*(q)/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:100*(v)}} }{ {{p}} }",
+							"message": "Tu as divisé par le pourcentage donné, mais ce nombre n'est pas celui de la quantité connue : cherche d'abord quel pourcentage elle représente.",
+							"label": "Divisé par le mauvais pourcentage"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(v)*(p)}} }{100}",
+							"message": "Tu as calculé un pourcentage de la quantité connue, qui n'est pas le tout.",
+							"label": "Pourcentage de la quantité connue"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(v)*(p)}} }{ {{q}} }",
+							"message": "Tu as calculé la partie qui représente le pourcentage donné : la question demande le tout.",
+							"label": "Partie au lieu du tout"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{v}}$ {{if:g==0|élèves sont externes|~\\unit{km} restent à parcourir}} : ils ne représentent pas ${{p}}\\,\\%$ du total, mais $100-{{p}}={{q}}\\,\\%$.",
+					"Partie $=$ proportion $\\times$ tout, donc tout $=\\dfrac{\\text{partie}}{\\text{proportion}}$.",
+					"$\\dfrac{ {{v}} }{ {{eval:(q)/100;d}} }={{v}}\\times\\dfrac{100}{ {{q}} }=\\textcolor{{{color:primary.0}}}{{{T}}}$.",
+					"Vérification : ${{q}}\\,\\%$ de ${{T}}$ font ${{v}}$."
+				]
+			},
+			"hint": "Attention : le pourcentage donné n'est pas celui de la quantité connue. Quel pourcentage du total cette quantité représente-t-elle ?"
+		},
+		{
+			"statement": "{{if:s==0|Un article est soldé : la réduction de ${{p}}\\,\\%$ représente ${{r}}~\\unit{€}$.\n\nQuel était le prix de l'article avant la réduction ?|Un abonnement augmente : la hausse de ${{p}}\\,\\%$ représente ${{r}}~\\unit{€}$.\n\nQuel était le prix de l'abonnement avant la hausse ?}}\n\n$?~\\unit{€}$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "m",
+					"expression": "2..15"
+				},
+				{
+					"name": "X",
+					"expression": "eval:20*(m)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(X)*(p)/100"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100-(p)+2*(p)*(s)"
+				}
+			],
+			"conditions": ["min(abs(p-50),1) + s > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{X}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:(r)*(p)}} }{100}",
+							"message": "Tu as calculé un pourcentage du montant donné : ce montant est une partie du prix avant.",
+							"label": "Pourcentage du montant"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:100*(r)}} }{ {{k}} }",
+							"message": "Tu as pris ce montant pour le prix après le changement de prix : c'est seulement la part qui a été enlevée ou ajoutée.",
+							"label": "Montant pris pour le prix après"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(r)*(k)}} }{ {{p}} }",
+							"message": "Tu as calculé le prix après le changement de prix : la question demande le prix avant.",
+							"label": "Prix après au lieu du prix avant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le montant de {{if:s==0|la réduction|la hausse}} est une partie du **prix avant** : il en représente ${{p}}\\,\\%$.",
+					"Partie $=$ proportion $\\times$ tout, donc tout $=\\dfrac{\\text{partie}}{\\text{proportion}}$.",
+					"$\\dfrac{ {{r}} }{ {{eval:(p)/100;d}} }={{r}}\\times\\dfrac{100}{ {{p}} }=\\textcolor{{{color:primary.0}}}{{{X}}}~\\unit{€}$.",
+					"Vérification : ${{p}}\\,\\%$ de ${{X}}$ font ${{r}}$."
+				]
+			},
+			"hint": "Le montant donné est une partie du prix avant : quel pourcentage du prix avant représente-t-il ?"
+		},
+		{
+			"statement": "Dans un collège, ${{v}}$ élèves représentent ${{p1}}\\,\\%$ des élèves.\n\nCombien d'élèves représentent ${{p2}}\\,\\%$ des élèves du collège ?\n\n$?$ élèves",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "10|20|25|30|40"
+				},
+				{
+					"name": "k2",
+					"expression": "3|4|5|6"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:(p1)*(k2)/2"
+				},
+				{
+					"name": "t",
+					"expression": "3..30"
+				},
+				{
+					"name": "T",
+					"expression": "eval:20*(t)"
+				},
+				{
+					"name": "v",
+					"expression": "eval:(T)*(p1)/100"
+				},
+				{
+					"name": "R",
+					"expression": "eval:(T)*(p2)/100"
+				}
+			],
+			"conditions": ["mod(p1*k2,2) == 0", "p2 <= 90", "T != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:(v)*(p2)}} }{100}",
+							"message": "Tu as calculé un pourcentage de la valeur donnée : cette valeur est déjà une partie.",
+							"label": "Pourcentage de la valeur donnée"
+						},
+						{
+							"answer": "{{eval:(v)+(p2)-(p1)}}",
+							"message": "Tu as ajouté l'écart entre les deux pourcentages : les quantités sont proportionnelles aux pourcentages, on multiplie.",
+							"label": "Écart ajouté"
+						},
+						{
+							"answer": "\\dfrac{ {{eval:(v)*(p1)}} }{ {{p2}} }",
+							"message": "Tu as inversé le rapport des pourcentages : il faut multiplier par $\\dfrac{p_2}{p_1}$.",
+							"label": "Rapport inversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p2}}\\,\\%$ est {{if:k2==4|le double|$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$ fois}} ${{p1}}\\,\\%$ : on multiplie la valeur par ce rapport.",
+					"$\\dfrac{ {{p2}} }{ {{p1}} }={{eval:(k2)/2;d}}$, donc ${{v}}\\times{{eval:(k2)/2;d}}=\\textcolor{{{color:primary.0}}}{{{R}}}$ élèves.",
+					"Autre méthode : ${{p1}}\\,\\%$ font ${{v}}$, donc $1\\,\\%$ fait $\\dfrac{ {{v}} }{ {{p1}} }$ ; on le multiplie par ${{p2}}$."
+				]
+			},
+			"hint": "Les quantités sont proportionnelles aux pourcentages : par quel nombre faut-il multiplier le premier pourcentage pour obtenir le second ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "0",
+				"m": "6"
+			},
+			"description": "18 = 3/8 du club : 48",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la partie par la proportion : le tout doit être plus grand que la partie."
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "0",
+				"m": "6"
+			},
+			"description": "Erreur : partie × proportion (6,75)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24.75"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "0",
+				"m": "6"
+			},
+			"description": "Erreur : 18 + 3/8 de 18",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "1",
+				"m": "6"
+			},
+			"description": "18 = 0,375 : 48",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "20",
+				"f": "2",
+				"m": "3"
+			},
+			"description": "21 = 35 % : 60",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7.35"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "20",
+				"f": "2",
+				"m": "3"
+			},
+			"description": "Erreur : 35 % de 21",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["450"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "150"
+			},
+			"description": "Les 2/3 pèsent 300 g : 450 g",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la partie par la proportion : le tout doit être plus grand que la partie."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "150"
+			},
+			"description": "Erreur : 2/3 de 300 (200)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "150"
+			},
+			"description": "Erreur : 300 × 3 (900)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1\\,200"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "8",
+				"m": "150"
+			},
+			"description": "Les 5/8 pèsent 750 g : 1 200 g",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "0",
+				"m": "6"
+			},
+			"description": "Erreur prévue : 18 × 8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"m": "150"
+			},
+			"description": "Erreur prévue : 300 ÷ 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé qu'un des deux nombres de la fraction dans ton calcul."
+			},
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"f": "0",
+				"m": "6"
+			},
+			"description": "Erreur prévue : 18 ÷ 8",
+			"variationIndex": 0
+		},
+		{
+			"description": "Part complémentaire : 80 % en train, 20 km restent : 100 km",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Même réponse avec un zéro inutile : ½ point",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["100{,}0"]
+		},
+		{
+			"description": "Même réponse en fraction non réduite : ½ point",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{200}{2}"]
+		},
+		{
+			"description": "Collège : 90 % demi-pensionnaires, 6 externes : 60 élèves",
+			"variationIndex": 2,
+			"variables": {
+				"g": "0",
+				"p": "90",
+				"m": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Erreur : 20 × 100 / 80 = 25",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le pourcentage donné, mais ce nombre n'est pas celui de la quantité connue : cherche d'abord quel pourcentage elle représente."
+			},
+			"answers": ["25"]
+		},
+		{
+			"description": "Erreur : 80 % de 20 = 16",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé un pourcentage de la quantité connue, qui n'est pas le tout."
+			},
+			"answers": ["16"]
+		},
+		{
+			"description": "Erreur : partie qui représente 80 % (80)",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la partie qui représente le pourcentage donné : la question demande le tout."
+			},
+			"answers": ["80"]
+		},
+		{
+			"description": "Autre mauvaise réponse (120)",
+			"variationIndex": 2,
+			"variables": {
+				"g": "1",
+				"p": "80",
+				"m": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["120"]
+		},
+		{
+			"description": "Réduction de 25 % = 20 € : prix avant 80 €",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["80"]
+		},
+		{
+			"description": "Même réponse avec un zéro inutile : ½ point",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"answers": ["80{,}00"]
+		},
+		{
+			"description": "Hausse de 20 % = 12 € : prix avant 60 €",
+			"variationIndex": 3,
+			"variables": {
+				"s": "1",
+				"p": "20",
+				"m": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Hausse de 50 % = 50 € : prix avant 100 €",
+			"variationIndex": 3,
+			"variables": {
+				"s": "1",
+				"p": "50",
+				"m": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "Erreur : 25 % de 20 = 5",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé un pourcentage du montant donné : ce montant est une partie du prix avant."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Erreur : 20 × 100 / 75",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris ce montant pour le prix après le changement de prix : c'est seulement la part qui a été enlevée ou ajoutée."
+			},
+			"answers": ["\\frac{80}{3}"]
+		},
+		{
+			"description": "Erreur : prix après (60)",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le prix après le changement de prix : la question demande le prix avant."
+			},
+			"answers": ["60"]
+		},
+		{
+			"description": "Autre mauvaise réponse (100)",
+			"variationIndex": 3,
+			"variables": {
+				"s": "0",
+				"p": "25",
+				"m": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["100"]
+		},
+		{
+			"description": "20 % → 30 % : 24 élèves, 36",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "20",
+				"k2": "3",
+				"t": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Même réponse en fraction non réduite : ½ point",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "20",
+				"k2": "3",
+				"t": "6"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{72}{2}"]
+		},
+		{
+			"description": "25 % → 50 % : 15 élèves, 30",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "25",
+				"k2": "4",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Rapport demi-entier : 10 % → 25 % de 120 : 12 élèves, 30",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "10",
+				"k2": "5",
+				"t": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["30"]
+		},
+		{
+			"description": "Erreur : 30 % de 24 = 7,2",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "20",
+				"k2": "3",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé un pourcentage de la valeur donnée : cette valeur est déjà une partie."
+			},
+			"answers": ["7{,}2"]
+		},
+		{
+			"description": "Erreur : 24 + 30 − 20 = 34",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "20",
+				"k2": "3",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'écart entre les deux pourcentages : les quantités sont proportionnelles aux pourcentages, on multiplie."
+			},
+			"answers": ["34"]
+		},
+		{
+			"description": "Erreur : rapport inversé 24 × 20 / 30 = 16",
+			"variationIndex": 4,
+			"variables": {
+				"p1": "20",
+				"k2": "3",
+				"t": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le rapport des pourcentages : il faut multiplier par $\\dfrac{p_2}{p_1}$."
+			},
+			"answers": ["16"]
+		}
+	]
+}

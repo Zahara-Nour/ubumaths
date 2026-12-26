@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261214192740_questions_tspe_series_trigo_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "afcd7307-a371-4a2c-9b21-0c5c66860adf",
+			"title": "Carte : les fonctions sinus et cosinus",
+			"fichier": "N01-cours-carte-fonctions-sinus-cosinus.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": null,
+			"points": ["TSPE-453"]
+		},
+		{
+			"id": "607676a3-a6b6-4bdf-b8fb-8ff28c5089ff",
+			"title": "Cours : vrai ou faux sur les fonctions sinus et cosinus",
+			"fichier": "N02-cours-vrai-faux-fonctions-sinus-cosinus.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": null,
+			"points": ["TSPE-599"]
+		},
+		{
+			"id": "470692f2-f803-4155-8e8c-d927f8bb7c2e",
+			"title": "Carte : parité et périodicité de sinus et cosinus",
+			"fichier": "N03-cours-carte-parite-periodicite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "parité et périodicité",
+			"points": ["TSPE-597"]
+		},
+		{
+			"id": "ead812f4-3814-4577-81d1-0b3600fbb904",
+			"title": "Cours : vrai ou faux sur la parité et la périodicité de sinus et cosinus",
+			"fichier": "N04-cours-vrai-faux-parite-periodicite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "parité et périodicité",
+			"points": ["TSPE-456"]
+		},
+		{
+			"id": "9b071956-f47a-4c5d-935a-8224ecf40b18",
+			"title": "Méthode : parité ou périodicité, quelle démarche ?",
+			"fichier": "N05-methode-parite-periodicite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "parité et périodicité",
+			"points": ["TSPE-598"]
+		},
+		{
+			"id": "fa9e2ffc-90b2-4f8f-9473-5172b09da829",
+			"title": "Carte : dérivées et variations de sinus et cosinus",
+			"fichier": "N06-cours-carte-derivees-variations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "dérivées et variations",
+			"points": ["TSPE-454"]
+		},
+		{
+			"id": "d0c8bbd0-d5d7-44fc-9148-37a4e7e2ebf9",
+			"title": "Cours : vrai ou faux sur les dérivées et variations de sinus et cosinus",
+			"fichier": "N07-cours-vrai-faux-derivees-variations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "dérivées et variations",
+			"points": ["TSPE-600"]
+		},
+		{
+			"id": "0a20accf-94bd-4879-aac9-c612df28147a",
+			"title": "Méthode : étudier une fonction trigonométrique, quelle démarche ?",
+			"fichier": "N08-methode-etudier-fonction-trigonometrique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "dérivées et variations",
+			"points": ["TSPE-459"]
+		},
+		{
+			"id": "9e76b2de-e823-4d6f-8b70-8dd43398ba77",
+			"title": "Carte : équations et inéquations trigonométriques",
+			"fichier": "N09-cours-carte-equations-inequations.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "équations",
+			"points": ["TSPE-457"]
+		},
+		{
+			"id": "cb5b9507-9f8e-4da9-a4bd-9f95d849048b",
+			"title": "Cours : vrai ou faux sur les équations cos x = a et sin x = a",
+			"fichier": "N10-cours-vrai-faux-equations-trigonometriques.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "équations",
+			"points": ["TSPE-457"]
+		},
+		{
+			"id": "e1f0eaa6-e6a4-4196-8d10-0ec9e2f26589",
+			"title": "Méthode : résoudre cos x = a ou sin x = a sur le cercle",
+			"fichier": "N11-methode-etapes-equation-trigonometrique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "équations",
+			"points": ["TSPE-457"]
+		},
+		{
+			"id": "00b50ada-9be6-4bf6-b816-2ddde0e1db5b",
+			"title": "Méthode : résoudre une inéquation trigonométrique sur le cercle",
+			"fichier": "N12-methode-etapes-inequation-trigonometrique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "inéquations",
+			"points": ["TSPE-458"]
+		},
+		{
+			"id": "3633f315-c671-4648-8539-c8cfe32ed385",
+			"title": "Problème : trapèze d'aire maximale dans un demi-cercle",
+			"fichier": "N13-probleme-trapeze-aire-maximale.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "dérivées et variations",
+			"points": ["TSPE-459"]
+		},
+		{
+			"id": "139d80f0-18e5-463d-8cfd-11aa698162d1",
+			"title": "Problème : modéliser un phénomène périodique",
+			"fichier": "N14-probleme-phenomene-periodique.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions trigonométriques",
+			"sousNotion": "dérivées et variations",
+			"points": ["TSPE-459"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

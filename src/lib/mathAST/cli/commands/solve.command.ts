@@ -19,6 +19,8 @@
  * - --quiet or -q: Show only result
  */
 
+import { piecewiseEquationOf, solveOnPieces } from '../core/piecewise-solve';
+import { piecewiseCommandMessage } from '../core/context-pieces';
 import { BaseCommand, type OptionDefinition } from './base-command';
 import type { CommandContext, CommandResult, ErrorCode } from '../types';
 import { toCustom } from '../../custom-generator';
@@ -27,35 +29,65 @@ import {
 	solutionsApproximationLatex,
 	periodicSolutionsText,
 	inequalitySolutionLatex,
+	approximateInequalitySet,
+	approximateSetLatex,
+	approximateSetText,
+	hasApproximateSolution,
+	solutionQuantities,
+	intervalSolutionQuantities,
 	inequalityThresholdText,
 	logarithmicExactLatex,
 	logarithmicBounds,
 	withRealLineWritten,
 	solutionValueLatex,
 	domainWritten,
+	degreeValues,
+	approximateDegreeValues,
 	solutionsSetText,
 	approximateSolutionsText,
 	type SolutionWriting
 } from './solve-latex';
 import {
 	anglesAsTyped,
+	degreeBoundInRadians,
 	familyInDegrees,
+	radiansInTrigonometry,
 	remarkableValuesInTrigonometry
 } from '../core/angle-radians';
-import { parameterSolveRefusal } from '../core/parameter-refusal';
+import { parameterIntervalRefusal, parameterSolveRefusal } from '../core/parameter-refusal';
 import { hasDecimalLiteral } from '../../tidy/decimal';
-// La virgule décimale lue comme dans l'Atelier (registre-reference, PR 2c, Q3)
-import { decimalCommaInput } from '#lib/atelier/decimal-comma.ts';
 import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
+import { explicitSequenceBody, isExplicitSequence } from '../core/session-sequences';
+import {
+	OTHER_LETTERS_ON_RANKS,
+	RANK,
+	rankSetting,
+	sequencesCalledAtRank,
+	solveOnRanks
+} from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
-import { isSolverFailure } from '../../solve/types';
-import { isRelation, isMultiplication, isOpposite, isVariable } from '../../guards';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
+import {
+	isFunction,
+	isInfinity,
+	isRelation,
+	isMultiplication,
+	isOpposite,
+	isVariable
+} from '../../guards';
 import type { MathNode, RelationNode } from '../../types';
-import { preprocess } from '../../normal';
+import { canonicalForm, preprocess } from '../../normal';
 import { number, opposite, add, subtract } from '../../factory';
-import { findZerosWithStatus } from '../../sign/helpers/zeros';
+import { findZerosWithStatus, getDomainBounds } from '../../sign/helpers/zeros';
+import type { ZeroInfo } from '../../sign/types';
+import { findNumericRoots, NUM_SAMPLES } from '../../analysis/roots';
+import { annulsFunction } from '../../analysis/critical-points';
+import { compile } from '../../eval/compile';
+import { numericNode } from '../../common/numeric';
+import { solutionPoints } from './solve-points';
+import { solveSystem, systemEquations } from './solve-system';
 import { closedEndpoint, interval, intervalSet, openEndpoint } from '../../domain/factory';
 import { intersect, isEmpty } from '../../domain/algebra';
 import { normalizeExcludedPoints } from '../../domain/compute';
@@ -64,6 +96,7 @@ import { parseStudentDomain } from '../../domain/validation/parse-student-domain
 import { toLatex } from '../../latex-generator';
 
 import { flattenSumShallow, unflattenSum } from '../../flatten';
+import { findNodes } from '../../transforms';
 import { getVariables, substitute } from '../../eval/substitute';
 import { exactValueToShow } from '../../eval/exact-value';
 import { evaluate } from '../../eval/evaluate';
@@ -96,6 +129,24 @@ export const EQUATION_UNSOLVED = 'EQUATION_UNSOLVED' satisfies ErrorCode;
 /** Ce qu'on dit alors, au lieu de « Type d'equation non supporte: unknown ». */
 export const EQUATION_UNSOLVED_MESSAGE = 'Je ne sais pas encore résoudre cette équation.';
 
+/**
+ * L'équation que le moteur ne sait pas résoudre exactement, SANS intervalle (PR
+ * C10b-1, Q-C10b-2 (a) de David, 2026-12-04) : la méthode approchée cherche dans
+ * un intervalle borné — une fenêtre choisie en douce oublierait les solutions
+ * hors d'elle. La ligne à taper (`typed`), en langue interne : la porte en écrit
+ * les décimaux à la française.
+ */
+export function unsolvedWithoutIntervalMessage(typed: string): string {
+	return `Je ne sais pas la résoudre exactement : donne un intervalle pour des valeurs approchées, comme ${keywordCommandLabel('solve')} ${typed} dans [-10 ; 10].`;
+}
+
+/**
+ * La méthode approchée n'a rien trouvé sur l'intervalle (PR C10b-1) : le
+ * balayage ne GARANTIT pas l'absence de solution (une racine double entre deux
+ * échantillons lui échappe) — on dit ce qu'on sait, jamais « Pas de solution ».
+ */
+export const NOTHING_FOUND_MESSAGE = 'Je n’ai trouvé aucune solution dans cet intervalle.';
+
 /** Une famille périodique sur un ensemble non borné : les solutions ne s'énumèrent pas. */
 const INFINITELY_MANY_MESSAGE =
 	"Une infinité de solutions sur cet ensemble : elles ne s'énumèrent que sur un intervalle borné (dans [0 ; 10]).";
@@ -103,6 +154,148 @@ const INFINITELY_MANY_MESSAGE =
 /** Une solution qui dépendrait de paramètres (`u_0·q^n = 10` en n). */
 function parameterMessage(letters: readonly string[]): string {
 	return `La solution dépend de ${letters.join(', ')} : je ne sais pas encore résoudre avec un paramètre.`;
+}
+
+/**
+ * Un ensemble tapé en degrés, bornes converties en nombres de radians (V129) :
+ * `[0 ; 360]` → `[0 ; 2π]`. `null` s'il ne se lit pas en degrés — une borne
+ * porte π, ou ce n'est pas une réunion d'intervalles.
+ */
+function domainOfDegrees(domain: Domain): Domain | null {
+	if (domain.kind !== 'interval_set') return null;
+	let readable = true;
+	const value = (node: MathNode): MathNode => {
+		if (isInfinity(node)) return node;
+		const radians = degreeBoundInRadians(node);
+		if (radians === null) readable = false;
+		return radians ?? node;
+	};
+	const converted: Domain = {
+		...domain,
+		intervals: domain.intervals.map((i) => ({
+			...i,
+			lower: { ...i.lower, value: value(i.lower.value) },
+			upper: { ...i.upper, value: value(i.upper.value) }
+		})),
+		excludedPoints: domain.excludedPoints.map((p) => ({ ...p, value: value(p.value) }))
+	};
+	return readable ? converted : null;
+}
+
+/** L'inconnue est-elle un angle : figure-t-elle dans un sin, cos ou tan ? */
+/** En deçà, |f(borne)| est tenue pour nulle : la borne fermée est une solution. */
+const ENDPOINT_ROOT_TOLERANCE = 1e-12;
+
+/** Écart relatif à la largeur sous lequel un zéro trouvé tombe SUR une borne. */
+const ENDPOINT_RELATIVE_GAP = 1e-9;
+
+/**
+ * Le balayage complète l'exact sur UN intervalle borné (PR C10b-1, revue) : ses
+ * zéros, plus ceux que l'exact n'a pas (`sin(x²)` : l'exact rend √π seul,
+ * `cos(1/x)` : 2/π seul), bornes ouvertes ou fermées respectées. Un zéro du
+ * balayage à moins d'un DEMI-PAS d'un zéro exact est celui-là (un zéro double
+ * n'est vu qu'à l'échantillon le plus proche). Un candidat qui n'annule pas
+ * l'expression à l'échelle de ses voisines est un saut, pas un zéro
+ * (`floor(x) = 0.5`, `annulsFunction`). `added` : le balayage a trouvé un zéro
+ * que l'exact n'avait pas — l'ensemble ne se présente plus comme complet.
+ * `null` : pas un seul intervalle borné (réunion, borne infinie), ou
+ * l'expression ne se calcule pas.
+ */
+function completedZeros(
+	difference: MathNode,
+	variable: string,
+	domain: Domain,
+	exactZeros: readonly ZeroInfo[]
+): { readonly zeros: ZeroInfo[]; readonly added: boolean } | null {
+	if (domain.kind !== 'interval_set') return null;
+	if (domain.intervals.length !== 1 || domain.excludedPoints.length > 0) return null;
+	const bounds = getDomainBounds(domain);
+	if (bounds === null || bounds.lower === null || bounds.upper === null) return null;
+	const { lower, upper } = bounds;
+	if (!Number.isFinite(lower) || !Number.isFinite(upper) || !(lower < upper)) return null;
+	let compiled: ReturnType<typeof compile>;
+	try {
+		compiled = compile(difference);
+	} catch {
+		return null;
+	}
+	const gap = ENDPOINT_RELATIVE_GAP * Math.max(1, upper - lower);
+	// Strictement à l'intérieur : une borne se décide à part, ouverte ou fermée
+	const inside = findNumericRoots(compiled, variable, lower, upper)
+		.map((root) => root.x)
+		.filter((x) => x - lower > gap && upper - x > gap);
+	const onBound = (x: number, inclusive: boolean) =>
+		inclusive && Math.abs(compiled({ [variable]: x })) < ENDPOINT_ROOT_TOLERANCE ? [x] : [];
+	const approximate = [
+		...onBound(lower, bounds.lowerInclusive),
+		...inside,
+		...onBound(upper, bounds.upperInclusive)
+	].filter((x) => annulsFunction(compiled, variable, x));
+	const sameZero = (upper - lower) / NUM_SAMPLES / 2;
+	const merged: ZeroInfo[] = [...exactZeros];
+	let added = false;
+	for (const x of approximate) {
+		const known = merged.some(
+			(zero) => zero.approximate !== undefined && Math.abs(zero.approximate - x) < sameZero
+		);
+		if (known) continue;
+		merged.push({ value: numericNode(x), approximate: x, exact: false });
+		added = true;
+	}
+	return {
+		zeros: merged.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0)),
+		added
+	};
+}
+
+/** Les facteurs d'un produit (`(x − 1)(eˣ − x − 2)` → les deux parenthèses). */
+function productFactors(node: MathNode): MathNode[] {
+	return isMultiplication(node)
+		? [...productFactors(node.left), ...productFactors(node.right)]
+		: [node];
+}
+
+/**
+ * Un produit nul que le solveur ne résout pas en entier (`(x − 1)(eˣ − x − 2) = 0`) :
+ * les zéros exacts des facteurs qu'il sait résoudre, là où l'expression entière
+ * s'annule (définie : `x·ln(x)` n'a pas 0). Ils restent exacts dans la réponse
+ * approchée (PR C10b-1, revue).
+ */
+function exactFactorZeros(equation: RelationNode, variable: string, domain: Domain): ZeroInfo[] {
+	if (!isZeroNumber(equation.right)) return [];
+	const factors = productFactors(equation.left);
+	if (factors.length < 2) return [];
+	let compiled: ReturnType<typeof compile>;
+	try {
+		compiled = compile(equation.left);
+	} catch {
+		return [];
+	}
+	return factors.flatMap((factor) =>
+		findZerosWithStatus(factor, variable, domain).zeros.filter(
+			(zero) =>
+				zero.exact &&
+				zero.approximate !== undefined &&
+				annulsFunction(compiled, variable, zero.approximate)
+		)
+	);
+}
+
+/** Le nombre 0 écrit. */
+function isZeroNumber(node: MathNode): boolean {
+	return node.type === 'number' && Number(node.value) === 0;
+}
+
+function isAngleUnknown(equation: MathNode, variable: string): boolean {
+	return (
+		findNodes(
+			equation,
+			(node) =>
+				isFunction(node) &&
+				(node.name === 'sin' || node.name === 'cos' || node.name === 'tan') &&
+				getVariables(node).has(variable)
+		).length > 0
+	);
 }
 
 /**
@@ -596,10 +789,10 @@ function extractQuadraticCoeffsForDisplay(
 
 		if (degree === 2) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 2);
-			aStr = aStr === '0' ? coeff : `${aStr}+${coeff}`;
+			aStr = aStr === '0' ? coeff : `${aStr}+(${coeff})`;
 		} else if (degree === 1) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 1);
-			bStr = bStr === '0' ? coeff : `${bStr}+${coeff}`;
+			bStr = bStr === '0' ? coeff : `${bStr}+(${coeff})`;
 		} else if (getVariables(signedTerm).has(variable)) {
 			// Terme en x de forme non reconnue (`(x^2-3x)`) : le compter dans c
 			// affichait a = 0, b = 0, c = (x^2-3x). Pas d'étapes plutôt que des
@@ -607,11 +800,13 @@ function extractQuadraticCoeffsForDisplay(
 			return null;
 		} else {
 			const termStr = toCustom(signedTerm);
-			cStr = cStr === '0' ? termStr : `${cStr}+${termStr}`;
+			cStr = cStr === '0' ? termStr : `${cStr}+(${termStr})`;
 		}
 	}
 
-	// Simplify coefficient strings
+	// Simplify coefficient strings. Chaque terme ajouté entre parenthèses : `1+-3`
+	// (x² − 4x + 1 = 3) ne se relit pas, l'exception devenait « Écriture non
+	// reconnue » (V189)
 	aStr = toCustom(evalSimplify(parse(aStr).ast!));
 	bStr = toCustom(evalSimplify(parse(bStr).ast!));
 	cStr = toCustom(evalSimplify(parse(cStr).ast!));
@@ -694,6 +889,34 @@ function extractQuadraticCoeff(term: MathNode, variable: string, degree: number)
 }
 
 /**
+ * Les deux premières étapes du second degré quand un paramètre s'appelle a, b
+ * ou c (V96) : coefficients nommés par leur rôle, Δ calculé avec leurs
+ * valeurs. Le signe de Δ dépend alors du paramètre : on s'arrête à Δ, comme
+ * pour tout Δ littéral.
+ */
+function quadraticStepsWithoutLetterNames(
+	standardExpr: MathNode,
+	variable: string,
+	{ a, b, c }: { a: string; b: string; c: string }
+): PedagogicalStep[] {
+	const formula = `(${b})^2 - 4*(${a})*(${c})`;
+	const parsed = parse(formula).ast;
+	const value = parsed ? toCustom(canonicalForm(parsed)) : null;
+	return [
+		{
+			description: 'On identifie les coefficients',
+			transformation: `${toCustom(standardExpr)} = 0`,
+			result: `coefficient de ${variable}^2 : ${a}, coefficient de ${variable} : ${b}, terme constant : ${c}`
+		},
+		{
+			description: 'On calcule le discriminant',
+			transformation: `Delta = ${formula}`,
+			result: value === null ? `Delta = ${formula}` : `Delta = ${formula} = ${value}`
+		}
+	];
+}
+
+/**
  * Generate pedagogical steps for a quadratic equation.
  * Shows: identify coefficients, compute discriminant, interpret, apply formula.
  */
@@ -715,6 +938,15 @@ function generateQuadraticPedagogicalSteps(
 	if (!coeffs) return steps;
 
 	const { a, b, c } = coeffs;
+
+	// V96 : un paramètre qui s'appelle a, b ou c (x² − ab = 0) se confondrait
+	// avec les coefficients (« a = 1, b = 0, c = -ab ») : on les nomme alors par
+	// leur rôle, et Δ s'écrit avec leurs valeurs, jamais avec les lettres.
+	const parameters = getVariables(standardExpr);
+	parameters.delete(variable);
+	if (['a', 'b', 'c'].some((letter) => parameters.has(letter))) {
+		return quadraticStepsWithoutLetterNames(standardExpr, variable, { a, b, c });
+	}
 
 	// Step 1: Identify coefficients
 	steps.push({
@@ -867,16 +1099,18 @@ export class SolveCommand extends BaseCommand {
 	private solveInput(ctx: CommandContext): CommandResult {
 		const options = this.parseOptions(ctx);
 		const { verbosity } = options;
-		// `2x = 0,6` : la virgule entre deux chiffres est décimale (règle de #983)
-		const input = decimalCommaInput(options.input);
+		// Langue interne (ADR 0046) : la virgule décimale est traduite par la porte
+		const input = options.input;
 
 		if (!input) {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'No equation to solve. Usage: .solve <equation>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message:
+						'Rien à résoudre : écris une équation après « résoudre », comme résoudre x^2-3x+1=0.'
 				}
 			};
 		}
@@ -900,14 +1134,24 @@ export class SolveCommand extends BaseCommand {
 				error: { code: 'COMMAND_SYNTAX', message: reading.message }
 			};
 		}
+		// Deux équations, séparées par « et » ou « ; » : un système (K9b). Ses
+		// inconnues sont ses deux lettres libres : une variable tapée est ignorée
+		const system = systemEquations(reading.args.expression);
+		if (system !== null) return solveSystem(system, reading.args.interval, ctx);
 		const { variable: explicitVariable } = reading.args;
 		// `<-` est l'affectation du terminal (`x <- 5`, lue par le REPL avant le
 		// parseur) : dans une inéquation, c'est « < » suivi d'un moins. Sans ça,
 		// `sqrt(x)<-1` répondait « Je n'ai pas su lire » (2026-10-08).
 		const expression = reading.args.expression.replace(/<-/g, '< -');
 
+		// Une fonction par morceaux de l'appelant : morceau par morceau, ou le refus (PR C6a)
+		const onPieces = this.solveOnPiecewise(expression, reading.args.interval, ctx);
+		if (onPieces !== null) return onPieces;
+
 		// Parse the expression with state-aware parser options
-		const parserOptions = ctx.evalState ? { evalState: ctx.evalState } : undefined;
+		const parserOptions = ctx.evalState
+			? { evalState: ctx.evalState, expandFunctions: true }
+			: undefined;
 		const parseResult = parse(expression, parserOptions);
 
 		if (parseResult.errors.length > 0 || !parseResult.ast) {
@@ -931,9 +1175,10 @@ export class SolveCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Un refus écrit pour l'élève, montré tel quel par la conduite (V216)
 				error: {
-					code: 'PARSE_ERROR',
-					message: "L'entree doit etre une equation (ex: 2x + 3 = 0)"
+					code: 'INPUT_REFUSED',
+					message: 'L’entrée doit être une équation, comme 2x + 3 = 0.'
 				}
 			};
 		}
@@ -952,11 +1197,25 @@ export class SolveCommand extends BaseCommand {
 			label: keywordCommandLabel('solve')
 		});
 		if (!chosen.ok) {
-			return {
-				success: false,
-				output: '',
-				error: { code: 'AMBIGUOUS_VARIABLE', message: chosen.message }
-			};
+			// Une suite appelée au rang n, et une autre lettre (`u(n) > b`) : « précise la
+			// variable … pour n » menait au refus des rangs — on le dit tout de suite
+			const state = ctx.evalState;
+			const onRanks =
+				explicitVariable === null &&
+				state !== undefined &&
+				sequencesCalledAtRank(expression, (name) => isExplicitSequence(state, name)).length > 0;
+			return onRanks
+				? {
+						success: false,
+						output: '',
+						error: { code: EQUATION_UNSOLVED, message: OTHER_LETTERS_ON_RANKS },
+						onRanks: true
+					}
+				: {
+						success: false,
+						output: '',
+						error: { code: 'AMBIGUOUS_VARIABLE', message: chosen.message }
+					};
 		}
 		// Variable tapée absente d'une équation qui en contient d'autres : on ne
 		// résout pas « en t » ce qui n'a pas de t (revue #962)
@@ -990,14 +1249,105 @@ export class SolveCommand extends BaseCommand {
 			// E54 : la ligne TAPÉE (`cos(60°)` y est encore un angle en degrés)
 			degrees: familyInDegrees(parseResult.ast, relation)
 		};
-		const solved = this.solveRead(relation, chosen.variable, reading.args.interval, {
+		// Le solveur calcule en radians (V127) : il lisait la valeur de `cos(20°)`
+		// comme le cosinus de 20 radians — `cos(x) = 2cos(20°)` avait des solutions.
+		// L'écriture (`writing`) rend ensuite aux angles leurs degrés
+		const inRadians = radiansInTrigonometry(relation);
+		const solvable: RelationNode = isRelation(inRadians) ? inRadians : relation;
+		// Une ligne qui appelle une suite explicite (`u(n) = 11`, `u_n > 100`) : n est
+		// un rang entier (PR « n entier ») ; `null` — la réponse sur ℝ, comme avant
+		// Décidé par la ligne (une suite appelée au rang n), pas par la lettre devinée :
+		// `u(n) = 5` avec u constante n'a plus de lettre
+		const ranked =
+			explicitVariable === null || explicitVariable === RANK
+				? this.solveOnSequenceRanks(expression, solvable, reading.args.interval, ctx)
+				: null;
+		if (ranked !== null) return ranked;
+		const solved = this.solveRead(solvable, chosen.variable, reading.args.interval, {
 			parserOptions,
 			verbosity,
 			ctx,
 			hint,
-			writing
+			writing,
+			typed: explicitVariable === null ? expression : `${expression} ; ${explicitVariable}`
 		});
-		return this.refusedForParameter(solved, relation, chosen.variable, ctx);
+		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
+			inInterval: reading.args.interval !== null
+		});
+	}
+
+	/**
+	 * `.résoudre f(x) = 4` quand f est par morceaux chez l'appelant : la réponse,
+	 * morceau par morceau (`piecewise-solve.ts`), ou le refus de ce qui ne se résout
+	 * pas ainsi ; `null` : la ligne ne cite aucune fonction par morceaux.
+	 */
+	private solveOnPiecewise(
+		expression: string,
+		interval: string | null,
+		ctx: CommandContext
+	): CommandResult | null {
+		const piecewise = ctx.evalState?.piecewise;
+		if (piecewise === undefined) return null;
+		const label = keywordCommandLabel('solve');
+		const typed = interval === null ? expression : `${expression} dans ${interval}`;
+		const equation = piecewiseEquationOf(piecewise, typed, label);
+		if (equation.kind === 'none') return null;
+		const refused = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: EQUATION_UNSOLVED, message }
+		});
+		if (equation.kind === 'refusal') return refused(equation.message);
+		const pieces = piecewise.get(equation.name)?.pieces;
+		const tree = parse(expression, { evalState: ctx.evalState }).ast;
+		if (pieces === undefined || tree === undefined) {
+			return refused(piecewiseCommandMessage({ name: equation.name, itself: true }, label));
+		}
+		const solved = solveOnPieces(tree, equation, pieces, EQUATION_UNSOLVED_MESSAGE);
+		if (!solved.ok) return refused(solved.message);
+		return { success: true, output: solved.solved.text, latex: solved.solved.latex };
+	}
+
+	/**
+	 * `.résoudre` d'une ligne qui appelle une suite explicite de la session, sur
+	 * les rangs entiers (`integer-ranks.ts`, partagé avec l'Atelier) ; `null` pour
+	 * toute autre ligne, ou quand la réponse du moteur reste (seuil en ln, refus).
+	 */
+	private solveOnSequenceRanks(
+		typed: string,
+		relation: RelationNode,
+		interval: string | null,
+		ctx: CommandContext
+	): CommandResult | null {
+		const state = ctx.evalState;
+		if (state === undefined) return null;
+		const sequences = sequencesCalledAtRank(typed, (name) => isExplicitSequence(state, name)).map(
+			(name) => ({ name, body: explicitSequenceBody(state, name) })
+		);
+		if (sequences.length === 0) return null;
+		const refused = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: EQUATION_UNSOLVED, message },
+			onRanks: true
+		});
+		const bodies = sequences.flatMap(({ name, body }) =>
+			body === null ? [] : [{ name, body, startsAt: state.firstRanks?.get(name) ?? 0 }]
+		);
+		const setting = rankSetting(bodies, interval);
+		if (!setting.ok) return refused(setting.message);
+		const answer = solveOnRanks(relation, setting.value);
+		// Un seuil en ln : la réponse (ou le refus) du moteur
+		if (answer === 'threshold') return null;
+		if (answer === 'letters') return refused(OTHER_LETTERS_ON_RANKS);
+		if (!answer.ok) return refused(answer.message);
+		return {
+			success: true,
+			onRanks: true,
+			output: answer.text,
+			latex: answer.latex,
+			...(answer.note !== undefined && { note: answer.note })
+		};
 	}
 
 	/** La relation lue, résolue : dans un intervalle, inéquation, équation. */
@@ -1011,9 +1361,11 @@ export class SolveCommand extends BaseCommand {
 			readonly ctx: CommandContext;
 			readonly hint: string | null;
 			readonly writing: SolutionWriting;
+			/** L'équation tapée (variable comprise), citée par le refus sans intervalle */
+			readonly typed: string;
 		}
 	): CommandResult {
-		const { parserOptions, verbosity, ctx, hint, writing } = how;
+		const { parserOptions, verbosity, ctx, hint, writing, typed } = how;
 		// `dans [a ; b]` : les solutions dans l'intervalle (décision de David, 2026-10-08)
 		if (interval !== null) {
 			return this.solveInInterval(relation, variable, interval, parserOptions, writing);
@@ -1041,7 +1393,8 @@ export class SolveCommand extends BaseCommand {
 					output: '',
 					error: {
 						code: EQUATION_UNSOLVED,
-						message: letters.length > 0 ? parameterMessage(letters) : EQUATION_UNSOLVED_MESSAGE
+						message:
+							letters.length > 0 ? parameterMessage(letters) : unsolvedWithoutIntervalMessage(typed)
 					}
 				};
 			}
@@ -1063,10 +1416,24 @@ export class SolveCommand extends BaseCommand {
 			const latex = solutionsLatex(result, writing);
 			// Leurs valeurs approchées, pour le bouton ≈ de l'atelier
 			const approximateLatex = latex === null ? null : solutionsApproximationLatex(result);
+			// Les solutions rangées, à pleine précision (C10a-N4)
+			const quantities = latex === null ? null : solutionQuantities(result);
+			// Et leurs points, abscisse et ordonnée (C10b-1) : un ensemble fini, comme
+			// les grandeurs ; pas en degrés (l'abscisse calculée est en radians)
+			const points =
+				quantities === null || writing.degrees === true
+					? null
+					: solutionPoints(relation, variable, result.solutions, writing.decimal);
 			return this.withHint(
 				latex === null
 					? formatted
-					: { ...formatted, latex, ...(approximateLatex !== null && { approximateLatex }) },
+					: {
+							...formatted,
+							latex,
+							...(approximateLatex !== null && { approximateLatex }),
+							...(quantities !== null && { quantities }),
+							...(points !== null && { points })
+						},
 				hint
 			);
 		} catch (err) {
@@ -1099,11 +1466,19 @@ export class SolveCommand extends BaseCommand {
 		result: CommandResult,
 		relation: RelationNode,
 		variable: string,
-		ctx: CommandContext
+		ctx: CommandContext,
+		where: { readonly inInterval: boolean }
 	): CommandResult {
 		if (!result.success && result.error?.code !== INEQUALITY_UNSOLVED) return result;
 		if (isRelation(relation.left)) return result;
 		const parameters = parameterLetters(relation, variable, ctx.evalState?.bindings.keys());
+		// Dans un intervalle : une solution qui dépend d'un paramètre ne s'y place pas
+		const placed = where.inInterval
+			? parameterIntervalRefusal(relation, variable, parameters)
+			: null;
+		if (placed !== null) {
+			return { success: false, output: '', error: { code: PARAMETER_DEPENDS, message: placed } };
+		}
 		const message = parameterSolveRefusal(
 			relation,
 			variable,
@@ -1133,6 +1508,16 @@ export class SolveCommand extends BaseCommand {
 		try {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
+			// Une borne seulement approchée : l'ensemble en valeurs décimales (V190)
+			const approximate = approximateInequalitySet(
+				result.solution,
+				result.signTable?.zeros ?? [],
+				variable,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const latex = inequalitySolutionLatex(result.solution, variable, writing);
 			if (latex === null) return unsolved;
 			// Un seuil en ln (`0.8^n < 0.1`) : `n > ln(0.1)/ln(0.8) ≈ 10.32`, comme le LaTeX
@@ -1153,7 +1538,7 @@ export class SolveCommand extends BaseCommand {
 	 * `.résoudre 0,8^n < 0,1 dans [0 ; 100]` : l'ensemble de l'inéquation (celui
 	 * de `solveInequalityRelation`) intersecté avec l'intervalle. Une borne en
 	 * ln reçoit sa valeur approchée, comme un seuil (#980) :
-	 * `S = ]\dfrac{\ln(0{,}1)}{\ln(0{,}8)} ; 100] \text{ avec } … \approx 10{,}32`.
+	 * `S = ]\dfrac{\ln(0.1)}{\ln(0.8)} ; 100] \text{ avec } … \approx 10.32`.
 	 */
 	private solveInequalityInInterval(
 		inequality: RelationNode,
@@ -1170,6 +1555,16 @@ export class SolveCommand extends BaseCommand {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
 			const restricted = intersect(result.solution, domain);
+			// Une borne seulement approchée : en valeurs décimales (V190, revue de C10a)
+			const approximate = approximateInequalitySet(
+				restricted,
+				result.signTable?.zeros ?? [],
+				undefined,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const set = inequalitySolutionLatex(restricted, undefined, writing);
 			if (set === null) return unsolved;
 			if (isEmpty(restricted)) {
@@ -1186,10 +1581,18 @@ export class SolveCommand extends BaseCommand {
 		}
 	}
 
-	/** Le solveur trouve-t-il une famille périodique de solutions ? */
-	private hasPeriodicSolutions(equation: RelationNode, variable: string): boolean {
+	/**
+	 * Le solveur a trouvé une famille périodique, gardée ou écartée (`cos x/√x`) :
+	 * ses solutions ne se cherchent pas par balayage (PR C10b-1), ni ne
+	 * s'énumèrent sur un ensemble non borné (`√(x − 2) cos x = 0 dans
+	 * [0 ; +∞[` rendait {2 ; 3π/2}, revue de la PR 2 d'ecarts-mathast-solveur).
+	 */
+	private hasPeriodicFamily(equation: RelationNode, variable: string): boolean {
 		try {
-			return solve(equation, { variable }).periodicSolutions !== undefined;
+			const result = solve(equation, { variable });
+			return (
+				result.periodicSolutions !== undefined || result.droppedPeriodicSolutions !== undefined
+			);
 		} catch {
 			return false;
 		}
@@ -1203,7 +1606,7 @@ export class SolveCommand extends BaseCommand {
 	 * `docs/archive/wip/atelier-intervalle-phase0.md`).
 	 */
 	private readSolvingDomain(
-		text: string,
+		asked: string,
 		variable: string,
 		parserOptions: Parameters<typeof parse>[1]
 	):
@@ -1216,6 +1619,18 @@ export class SolveCommand extends BaseCommand {
 				bounded: boolean;
 		  }
 		| { ok: false; message: string } {
+		const text = asked;
+		const typed = asked.trim();
+		// Langue interne (ADR 0046) : le point est décimal et « ; » sépare les bornes.
+		// Une virgule COLLÉE entre deux chiffres n'est ni l'un ni l'autre — le parseur
+		// des ensembles d'élève, plus bas, la lirait à la française. Suivie d'une
+		// espace (`[0, 2]`), elle sépare : même règle que la virgule décimale de la porte
+		if (/\d,\d/.test(text)) {
+			return {
+				ok: false,
+				message: `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « ${typed} ».`
+			};
+		}
 		const written = /^([[\]])\s*(.+?)\s*;\s*(.+?)\s*([[\]])$/s.exec(text.trim());
 		const lower = written === null ? undefined : parse(written[2], parserOptions).ast;
 		const upper = written === null ? undefined : parse(written[3], parserOptions).ast;
@@ -1249,8 +1664,8 @@ export class SolveCommand extends BaseCommand {
 				ok: false,
 				message:
 					written === null
-						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2\\pi], pas « ${text} ».`
-						: `Les bornes de l'intervalle doivent être des nombres : « ${text} ».`
+						? `Écris l'intervalle avec des crochets et « ; » : dans [0 ; 2π], pas « ${typed} ».`
+						: `Les bornes de l'intervalle doivent être des nombres : « ${typed} ».`
 			};
 		}
 		const lowerNumber = evaluate(lower, { mode: 'decimal' });
@@ -1286,7 +1701,7 @@ export class SolveCommand extends BaseCommand {
 	private solveInInterval(
 		equation: RelationNode,
 		variable: string,
-		text: string,
+		asked: string,
 		parserOptions: Parameters<typeof parse>[1],
 		writing: SolutionWriting
 	): CommandResult {
@@ -1295,9 +1710,20 @@ export class SolveCommand extends BaseCommand {
 			output: '',
 			error: { code: 'COMMAND_SYNTAX', message }
 		});
-		const read = this.readSolvingDomain(text, variable, parserOptions);
+		const read = this.readSolvingDomain(asked, variable, parserOptions);
 		if (!read.ok) return fail(read.message);
-		const { domain, intervalLatex, intervalText, bounded } = read;
+		const { intervalLatex, intervalText, bounded } = read;
+		// V129 (David, 2026-11-26) : quand la réponse s'écrit en degrés, l'intervalle
+		// se lit en degrés lui aussi — `dans [0;360]` est un tour, pas 360 radians.
+		// Le calcul reste en radians : les bornes y sont converties
+		// Seulement si l'inconnue est un angle (dans un sin, cos, tan) : `x^2 =
+		// cos(20°) dans [0;5]` cherche un nombre entre 0 et 5. Une équation seulement :
+		// l'ensemble d'une inéquation s'écrit en radians, son intervalle se lit de même
+		const degreeDomain =
+			writing.degrees === true && equation.relation === '=' && isAngleUnknown(equation, variable)
+				? domainOfDegrees(read.domain)
+				: null;
+		const domain = degreeDomain ?? read.domain;
 		// Une inéquation : son ensemble solution, restreint à l'intervalle
 		if (equation.relation !== '=') {
 			return this.solveInequalityInInterval(equation, variable, domain, writing);
@@ -1348,27 +1774,83 @@ export class SolveCommand extends BaseCommand {
 		// Une famille périodique sur un ensemble NON borné (`sin(x) = 0` sur
 		// [0 ; +∞[) : `findZeros` n'en rendrait que les premiers termes — une
 		// réponse finie, donc fausse (revue du lot 2 de l'intervalle)
-		if (!bounded && this.hasPeriodicSolutions(equation, variable)) {
+		if (!bounded && this.hasPeriodicFamily(equation, variable)) {
 			return {
 				success: false,
 				output: '',
 				error: { code: EQUATION_UNSOLVED, message: INFINITELY_MANY_MESSAGE }
 			};
 		}
-		const { zeros, resolved } = findZerosWithStatus(
-			subtract(equation.left, equation.right),
-			variable,
-			domain
-		);
-		// Un échec de RÉSOLUTION, pas de lecture : le même refus que sans `dans` —
-		// l'atelier changeait ce PARSE_ERROR en « Je n'ai pas su lire cette
-		// expression » (revue, 2026-10-09)
-		if (!resolved) {
+		const difference = subtract(equation.left, equation.right);
+		const found = findZerosWithStatus(difference, variable, domain);
+		let zeros: readonly ZeroInfo[] = found.zeros;
+		// Une lettre libre (`a e^x = x + 2`) : le refus du paramètre, comme sans
+		// `dans` ; le balayage n'y verrait que des NaN (revue de C10b-1)
+		const letters = parameterLetters(equation, variable);
+		// Sur UN intervalle borné, le balayage complète toujours l'exact (PR
+		// C10b-1) ; en degrés, sur une réunion, un intervalle non borné, avec un
+		// paramètre : la réponse ou le refus d'avant. Une famille périodique trop
+		// nombreuse (énumération tronquée) : 200 échantillons n'en verraient
+		// qu'une partie. Un échec de RÉSOLUTION, pas de lecture — l'atelier
+		// changeait un PARSE_ERROR en « Je n'ai pas su lire cette expression »
+		const completed =
+			degreeDomain !== null ||
+			letters.length > 0 ||
+			(!found.resolved && this.hasPeriodicFamily(equation, variable))
+				? null
+				: completedZeros(
+						difference,
+						variable,
+						domain,
+						found.resolved
+							? found.zeros
+							: [...found.zeros, ...exactFactorZeros(equation, variable, domain)]
+					);
+		if (!found.resolved && completed === null) {
 			return {
 				success: false,
 				output: '',
-				error: { code: EQUATION_UNSOLVED, message: EQUATION_UNSOLVED_MESSAGE }
+				error: {
+					code: EQUATION_UNSOLVED,
+					message: letters.length > 0 ? parameterMessage(letters) : EQUATION_UNSOLVED_MESSAGE
+				}
 			};
+		}
+		// L'ensemble ne se dit complet que si l'exact l'a résolu ET que le
+		// balayage n'y a rien ajouté
+		const approached = completed !== null && (!found.resolved || completed.added);
+		if (completed !== null) {
+			if (!found.resolved && completed.zeros.length === 0) {
+				return {
+					success: false,
+					output: '',
+					error: { code: EQUATION_UNSOLVED, message: NOTHING_FOUND_MESSAGE }
+				};
+			}
+			zeros = completed.zeros;
+		}
+		// Les points de la réponse (C10b-1) : pas en degrés, comme sans `dans`
+		const points =
+			degreeDomain === null ? solutionPoints(equation, variable, zeros, writing.decimal) : null;
+		// Et les solutions rangées (K9, demande de la calculatrice) : un ensemble
+		// fini, en radians comme les points, sans lettre libre
+		const quantities =
+			degreeDomain === null && letters.length === 0
+				? intervalSolutionQuantities(zeros, variable)
+				: null;
+		const withPoints = (result: CommandResult): CommandResult => ({
+			...result,
+			...(points !== null && { points }),
+			...(quantities !== null && { quantities })
+		});
+		// Un zéro seulement approché, ou trouvé par la méthode approchée : l'ensemble
+		// en valeurs décimales, comme sans `dans` (V190, revue de la PR C10a)
+		if (degreeDomain === null && (approached || hasApproximateSolution(zeros))) {
+			const latex = approximateSetLatex(zeros);
+			const text = approximateSetText(zeros);
+			if (latex !== null && text !== null) {
+				return withPoints({ success: true, output: text, latex });
+			}
 		}
 		const values = [...zeros]
 			.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0))
@@ -1376,6 +1858,27 @@ export class SolveCommand extends BaseCommand {
 		// Les solutions en ln : décimaux gardés, comme sans `dans` ; l'ensemble des
 		// solutions toujours (Q2), la valeur approchée au bouton ≈
 		const written = (v: MathNode) => logarithmicExactLatex(v) ?? solutionValueLatex(v, writing);
+		// Intervalle lu en degrés : solutions en degrés (tout ou rien, comme une famille)
+		const inDegrees =
+			degreeDomain === null || values.length === 0 ? null : degreeValues(values, writing);
+		if (inDegrees !== null) {
+			return {
+				success: true,
+				output: `S = {${inDegrees.text.join(' ; ')}}`,
+				latex: `S = \\left\\{ ${inDegrees.latex.join(' \\,;\\, ')} \\right\\}`
+			};
+		}
+		// Pas de mesure simple en degrés (`arcsin(2sin(10°))`) : l'intervalle est en
+		// degrés, la réponse aussi, approchée (V136, David, 2026-12-04)
+		const approximated =
+			degreeDomain === null || values.length === 0 ? null : approximateDegreeValues(values);
+		if (approximated !== null) {
+			return {
+				success: true,
+				output: `S ≈ {${approximated.text.join(' ; ')}}`,
+				latex: `S \\approx \\left\\{ ${approximated.latex.join(' \\,;\\, ')} \\right\\}`
+			};
+		}
 		const latex =
 			values.length === 0
 				? 'S = \\emptyset'
@@ -1386,7 +1889,12 @@ export class SolveCommand extends BaseCommand {
 				: `S = {${values.map((v) => toCustom(exactValueToShow(writing.angles(v), { decimal: writing.decimal }))).join(' ; ')}}`;
 		// Leurs valeurs approchées, pour le bouton ≈ de l'atelier
 		const approximateLatex = approximateSolutionsLatex(values);
-		return { success: true, output, latex, ...(approximateLatex !== null && { approximateLatex }) };
+		return withPoints({
+			success: true,
+			output,
+			latex,
+			...(approximateLatex !== null && { approximateLatex })
+		});
 	}
 
 	/**
@@ -1522,6 +2030,16 @@ export class SolveCommand extends BaseCommand {
 				const exactSet = solutionsSetText(result.solutions, writing);
 				const approximateSet = approximateSolutionsText(result.solutions);
 				const periodicText = periodicSolutionsText(result, writing);
+				// Une famille qui ne s'écrit pas (`sin x / (x − π)` : kπ privé de π)
+				// n'est pas la liste d'une période : `S = {0}` passait pour toutes
+				// les solutions (V149). Refus honnête, l'intervalle borné les énumère.
+				if (periodicText === null && hasPeriodicFamily(result)) {
+					return {
+						success: false,
+						output: '',
+						error: { code: EQUATION_UNSOLVED, message: INFINITELY_MANY_MESSAGE }
+					};
+				}
 				const exactText = periodicText ?? exactSet;
 				const decimalText = periodicText ?? approximateSet ?? exactSet;
 				const canToggle = periodicText === null && approximateSet !== null;

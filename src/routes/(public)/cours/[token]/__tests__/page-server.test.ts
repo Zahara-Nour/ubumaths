@@ -27,6 +27,11 @@ vi.mock('#lib/server/course-share-tokens.ts', async (importOriginal) => ({
 	resolveCourseDocumentByShareToken: (...a: unknown[]) => resolveDocument(...a)
 }));
 
+const readNotions = vi.fn();
+vi.mock('#lib/server/chapter-series.ts', () => ({
+	readSeriesNotions: (...a: unknown[]) => readNotions(...a)
+}));
+
 const createSignedUrl = vi.fn();
 const storageFrom = vi.fn(() => ({ createSignedUrl }));
 const tableFrom = vi.fn();
@@ -74,6 +79,8 @@ beforeEach(() => {
 	createSignedUrl.mockReset();
 	storageFrom.mockClear();
 	tableFrom.mockReset();
+	readNotions.mockReset();
+	readNotions.mockResolvedValue(new Map());
 });
 
 describe('/cours/[token]', () => {
@@ -100,6 +107,56 @@ describe('/cours/[token]', () => {
 		expect(data.course.className).toBe('4e B');
 		expect(data.token).toBe(JETON);
 		expect(headers['X-Robots-Tag']).toMatch(/noindex/);
+	});
+
+	it('bloc du chapitre : notions lues avec le client de la requête (sans compte), série rangée sous elles', async () => {
+		const NOTION = '66666666-6666-4666-8666-666666666666';
+		resolveCourse.mockResolvedValue({
+			class_name: '1SPE 1',
+			class_grade: '1_SPE',
+			chapters: [
+				{
+					id: ID,
+					title: 'Probabilités',
+					description: null,
+					color: null,
+					icon: null,
+					display_order: 0,
+					sections: [],
+					documents: [],
+					worksheets: [],
+					checklist_items: [],
+					series: [
+						{
+							id: 'cs-1',
+							series_id: 's-1',
+							title: 'Série',
+							description: null,
+							items: null,
+							form: 'typing',
+							series_type: 'applications',
+							notion_node_id: NOTION,
+							group_name: null,
+							part_name: null,
+							section_id: null,
+							section_order: 0,
+							display_order: 0
+						}
+					]
+				}
+			]
+		});
+		readNotions.mockResolvedValue(
+			new Map([[NOTION, { id: NOTION, name: 'Espérance', part: null }]])
+		);
+		const { ev } = evenement<CoursEvent>({ token: JETON });
+		const data = (await loadCours(ev)) as {
+			course: { chapters: { plan: unknown[]; checkBlock: { groups: { title: string }[] }[] }[] };
+		};
+		expect(readNotions).toHaveBeenCalledWith([NOTION], { marque: 'requete' });
+		const ch = data.course.chapters[0];
+		expect(ch.plan).toEqual([]);
+		expect(ch.checkBlock[0].groups.map((g) => g.title)).toEqual(['Espérance']);
 	});
 });
 

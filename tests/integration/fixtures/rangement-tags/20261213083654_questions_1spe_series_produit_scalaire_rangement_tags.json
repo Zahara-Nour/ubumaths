@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261213083654_questions_1spe_series_produit_scalaire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0ebecd18-cb12-4c00-a855-7f834fc1a254",
+			"title": "Carte : produit scalaire par la projection et par le cosinus",
+			"fichier": "A1-carte-projection-et-cosinus.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "2459c177-aa53-4f92-9fab-33e3f4d46f05",
+			"title": "Cours : le signe du produit scalaire",
+			"fichier": "A2-cours-signe-du-produit-scalaire.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-412"]
+		},
+		{
+			"id": "22a2d052-2950-476b-ae12-eebc4a742170",
+			"title": "Carte : produit scalaire en base orthonormée",
+			"fichier": "B1-carte-produit-scalaire-en-base-orthonormee.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-313"]
+		},
+		{
+			"id": "f89bd36f-092c-4293-9eda-c41253b06c02",
+			"title": "Cours : règles de calcul du produit scalaire",
+			"fichier": "C1-cours-regles-de-calcul.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-312"]
+		},
+		{
+			"id": "697cb2b9-7a3a-4497-a47b-1cb5952f414f",
+			"title": "Carte : symétrie et bilinéarité du produit scalaire",
+			"fichier": "C2-carte-symetrie-et-bilinearite.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-413"]
+		},
+		{
+			"id": "5e286aae-842c-4922-91e9-d3955eb656fc",
+			"title": "Carte : orthogonalité et produit scalaire",
+			"fichier": "D1-carte-orthogonalite.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-311"]
+		},
+		{
+			"id": "042b5afc-b8fe-41ab-acd9-41d4a6f51f4b",
+			"title": "Méthode : démontrer une perpendicularité",
+			"fichier": "D2-methode-demontrer-une-perpendicularite.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "31af88ed-8603-47fe-bf20-527fdcca6d6d",
+			"title": "Méthode : triangle rectangle par les coordonnées",
+			"fichier": "D3-methode-triangle-rectangle-par-les-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "a8ea6500-593a-4791-a058-723756adba20",
+			"title": "Cours : produit scalaire à partir des normes",
+			"fichier": "E1-cours-produit-scalaire-a-partir-des-normes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-416"]
+		},
+		{
+			"id": "11218e79-7d10-45c9-b2bc-cf75f02791f2",
+			"title": "Carte : carré d'une somme de vecteurs, produit scalaire et normes",
+			"fichier": "E2-carte-carre-scalaire-et-normes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-315"]
+		},
+		{
+			"id": "99cc647a-0d0c-4f85-9f20-dff3f81955f0",
+			"title": "Méthode : choisir l'expression du produit scalaire",
+			"fichier": "F1-methode-choisir-l-expression-du-produit-scalaire.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "008c9e6d-67c0-4188-8d77-c07dd4a484f4",
+			"title": "Carte : formule d'Al-Kashi et angle de deux vecteurs",
+			"fichier": "G1-carte-al-kashi-et-angle-de-deux-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-316"]
+		},
+		{
+			"id": "78573563-7bb4-40c8-81c0-066990b35308",
+			"title": "Méthode : que calculer dans un triangle, et avec quoi ?",
+			"fichier": "G2-methode-que-calculer-dans-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-319"]
+		},
+		{
+			"id": "4ef1f870-7da7-4b8f-91ae-fd184df25707",
+			"title": "Méthode : mesurer un angle à partir des coordonnées",
+			"fichier": "G3-methode-mesurer-un-angle-par-les-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-319"]
+		},
+		{
+			"id": "1a9dabc1-a0d9-495a-8e97-95163eba5f9e",
+			"title": "Cours : transformation de MA·MB et cercle de diamètre [AB]",
+			"fichier": "H1-cours-transformation-de-ma-mb.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "d61b12bb-7f0a-4080-a985-701ddf009f1a",
+			"title": "Carte : MA·MB et cercle de diamètre [AB]",
+			"fichier": "H2-carte-cercle-de-diametre-ab.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "04fd3737-eade-4815-852a-e4c91158ef3c",
+			"title": "Problème : le travail d'une force",
+			"fichier": "J1-probleme-travail-d-une-force.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "4df68d0d-5e90-44aa-9730-21de33f336da",
+			"title": "Problème : l'angle d'une charpente",
+			"fichier": "J2-probleme-angle-d-une-charpente.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

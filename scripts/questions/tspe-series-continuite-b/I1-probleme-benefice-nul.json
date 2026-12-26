@@ -1,0 +1,212 @@
+{
+	"id": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Problème : pour quelles productions le bénéfice est-il nul ?",
+	"description": "Bénéfice cubique sur [0 ; 5], tableau de variations donné : nombre de solutions de B(x) = 0 ou B(x) = k, intervalle par intervalle.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique chaque jour entre $0$ et $500$ objets. Son bénéfice, en milliers d'euros, pour $x$ centaines d'objets fabriqués est $B(x)=-x^3+3x^2+9x-{{c}}$, avec $x\\in\\left[0\\,;5\\right]$. La fonction $B$ est continue ; son tableau de variations est le suivant.\n\n```variation\nvariable: x\ndomain: 0, 3, 5\n\nvariation: B(x)\n  0: {{b0}}, bottom\n  3: {{b3}}, top\n  5: {{b5}}, bottom\n```\n\nPour combien de quantités d'objets fabriqués le bénéfice est-il nul ?\n\n$?$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "12..26"
+				},
+				{
+					"name": "c",
+					"expression": "{{c0}}"
+				},
+				{
+					"name": "b0",
+					"expression": "{{eval:-c}}"
+				},
+				{
+					"name": "b3",
+					"expression": "{{eval:27-c}}"
+				},
+				{
+					"name": "b5",
+					"expression": "{{eval:-5-c}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "$B$ change de sens de variation en $3$ : applique le théorème sur $\\left[0\\,;3\\right]$, puis sur $\\left[3\\,;5\\right]$.",
+							"label": "Un seul intervalle traité"
+						},
+						{
+							"answer": "0",
+							"message": "$B \\left( 0 \\right)$ et $B \\left( 5 \\right)$ sont négatifs, mais $B$ devient positif entre les deux : découpe $\\left[0\\,;5\\right]$ en deux intervalles.",
+							"label": "Bornes seules regardées"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[0\\,;3\\right]$, $B$ est continue et strictement croissante de ${{b0}}$ à ${{b3}}$ : $0$ est compris entre ces valeurs, donc $B(x)=0$ a une unique solution.",
+					"Sur $\\left[3\\,;5\\right]$, $B$ est continue et strictement décroissante de ${{b3}}$ à ${{b5}}$ : de même, une unique solution.",
+					"Le bénéfice est nul pour $\\textcolor{{{color:primary.0}}}{2}$ quantités d'objets fabriqués."
+				]
+			},
+			"hint": "Applique le corollaire du théorème des valeurs intermédiaires sur chaque intervalle où $B$ est strictement monotone."
+		},
+		{
+			"statement": "Une entreprise fabrique chaque jour entre $0$ et $500$ objets. Son bénéfice, en milliers d'euros, pour $x$ centaines d'objets fabriqués est $B(x)=-x^3+3x^2+9x-{{c}}$, avec $x\\in\\left[0\\,;5\\right]$. La fonction $B$ est continue ; son tableau de variations est le suivant.\n\n```variation\nvariable: x\ndomain: 0, 3, 5\n\nvariation: B(x)\n  0: {{b0}}, bottom\n  3: {{b3}}, top\n  5: {{b5}}, bottom\n```\n\nPour combien de quantités d'objets fabriqués le bénéfice vaut-il ${{k}}$ milliers d'euros ?\n\n$?$",
+			"variables": [
+				{
+					"name": "c0",
+					"expression": "15..26"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "{{c0}}"
+				},
+				{
+					"name": "b0",
+					"expression": "{{eval:-c}}"
+				},
+				{
+					"name": "b3",
+					"expression": "{{eval:27-c}}"
+				},
+				{
+					"name": "b5",
+					"expression": "{{eval:-5-c}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:1+sign(27-c-k)}}"
+				}
+			],
+			"conditions": ["27-c != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2-n}}",
+							"message": "Compare ${{k}}$ au bénéfice maximal ${{b3}}$, atteint pour $x=3$.",
+							"label": "Maximum mal lu"
+						},
+						{
+							"answer": "1",
+							"message": "$B$ change de sens de variation en $3$ : applique le théorème sur $\\left[0\\,;3\\right]$, puis sur $\\left[3\\,;5\\right]$.",
+							"label": "Un seul intervalle traité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le bénéfice maximal est $B(3)={{b3}}$.",
+					"{{if:n==2|${{k}}$ est compris entre ${{b0}}$ et ${{b3}}$ et entre ${{b5}}$ et ${{b3}}$ : une solution sur $\\left[0\\,;3\\right]$, une sur $\\left[3\\,;5\\right]$, soit $\\textcolor{{{color:primary.0}}}{2}$ quantités.|${{k}}$ est plus grand que le bénéfice maximal ${{b3}}$ : $\\textcolor{{{color:primary.0}}}{0}$ quantité ne convient.}}"
+				]
+			},
+			"hint": "Compare la valeur cherchée aux valeurs du tableau, intervalle par intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "c = 21 : deux quantités",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "21"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "21"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ change de sens de variation en $3$ : applique le théorème sur $\\left[0\\,;3\\right]$, puis sur $\\left[3\\,;5\\right]$."
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {
+				"c0": "21"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B \\left( 0 \\right)$ et $B \\left( 5 \\right)$ sont négatifs, mais $B$ devient positif entre les deux : découpe $\\left[0\\,;5\\right]$ en deux intervalles."
+			}
+		},
+		{
+			"description": "c = 21, k = 3 : deux quantités",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "21",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "c = 24, k = 5 : aucune",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "24",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "21",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ change de sens de variation en $3$ : applique le théorème sur $\\left[0\\,;3\\right]$, puis sur $\\left[3\\,;5\\right]$."
+			}
+		},
+		{
+			"description": "Erreur : aucune au lieu de deux",
+			"variationIndex": 1,
+			"variables": {
+				"c0": "21",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $3$ au bénéfice maximal $6$, atteint pour $x = 3$."
+			}
+		}
+	]
+}

@@ -169,3 +169,45 @@ describe('InboxWidget - empty state', () => {
 		await expect.element(page.getByText(/Devoir/)).not.toBeInTheDocument();
 	});
 });
+
+// =============================================================================
+// 5. Travaux du cahier sans échéance (ADR 0053)
+// =============================================================================
+
+describe('InboxWidget - travaux du cahier sans échéance', () => {
+	function homework(content: string): WorkItem {
+		return makeItem('homework', {
+			title: content,
+			content,
+			dueAt: null,
+			via: 'class',
+			className: '3e A',
+			href: ''
+		});
+	}
+
+	it('montre une ligne du cahier sans échéance, mais pas les autres sources sans échéance', async () => {
+		const inbox: StudentWorkInbox = {
+			...emptyInbox(),
+			noDeadline: [homework('Réviser le cours de géométrie'), makeItem('python', { dueAt: null })]
+		};
+		await render(InboxWidget, { props: { inbox } });
+
+		await expect.element(page.getByText('Réviser le cours de géométrie')).toBeVisible();
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByText('Devoir python')).not.toBeInTheDocument();
+	});
+
+	it('les place après « en retard » et « cette semaine », dans la limite de maxItems', async () => {
+		const inbox: StudentWorkInbox = {
+			...emptyInbox(),
+			thisWeek: [makeItem('exercise', { title: 'Exercice urgent' })],
+			noDeadline: [homework('Ligne A du cahier'), homework('Ligne B du cahier')]
+		};
+		await render(InboxWidget, { props: { inbox, maxItems: 2 } });
+
+		await expect.element(page.getByText('Exercice urgent')).toBeVisible();
+		await expect.element(page.getByText('Ligne A du cahier')).toBeVisible();
+		await expect.element(page.getByText('Ligne B du cahier')).not.toBeInTheDocument();
+	});
+});

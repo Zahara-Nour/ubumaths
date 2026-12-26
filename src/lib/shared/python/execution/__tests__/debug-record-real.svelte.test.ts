@@ -27,9 +27,6 @@ class RecordingExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
 	}
-	isPersistentContext(): boolean {
-		return false;
-	}
 	protected onExecutionComplete(_duration: number): void {}
 	protected onExecutionError(_message: string, _line?: number): void {}
 

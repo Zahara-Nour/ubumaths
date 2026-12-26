@@ -1,0 +1,156 @@
+{
+	"id": "a395f569-1fa7-4d07-a85d-5c2a45edde3c",
+	"title": "Calculer un quotient",
+	"description": "Division d'un entier par une fraction",
+	"grades": ["4"],
+	"level": 5,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a*b}}}{{{c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{{{eval:a*c}}}{{{eval:b}}}",
+							"message": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse.",
+							"label": "Sans renverser"
+						},
+						{
+							"answer": "\\frac{{{eval:c}}}{{{eval:a*b}}}",
+							"message": "Tu as divisé dans le mauvais sens : c'est l'entier qu'on divise par la fraction.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "\\frac{{{eval:a}}}{{{eval:b*c}}}",
+							"message": "Tu as multiplié le dénominateur : diviser par une fraction, c'est multiplier par son inverse, qui se renverse.",
+							"label": "Dénominateur multiplié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(a),cd(b)"
+				},
+				{
+					"name": "expression1",
+					"expression": "a/{c/b}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\dfrac{{{a}}}{\\textcolor{{{color:primary.0}}}{\\dfrac{{{c}}}{{{b}}}}} \t\t\t\t\t\t\t\t&= {{a}}  \\textcolor{{{color:primary.0}}}{\\times \\dfrac{{{b}}}{{{c}}}} \\\\ \t\t\t\t\t\t\t\t&= \\dfrac{{{a}} \\times {{b}}}{{{c}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{12}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{81}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{10}{6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "oubli de l’inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{24}{10}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : sans renverser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sans renverser : diviser par une fraction, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : c'est l'entier qu'on divise par la fraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["\\frac{2}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le dénominateur : diviser par une fraction, c'est multiplier par son inverse, qui se renverse."
+			}
+		}
+	]
+}

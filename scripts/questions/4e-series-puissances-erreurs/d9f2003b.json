@@ -1,0 +1,576 @@
+{
+	"id": "d9f2003b-d028-4bcb-b5ab-2fe93933c5b4",
+	"title": "Traduire un produit en puissance",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "a|b|c|x|y|2|3|4|5|6|7|8|9|10"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^2",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=2|2*{{a}}|{{a}}}}",
+							"message": "{{if:a!=2|Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.|Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.}}",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{3}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{2}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{2}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^3",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=3|3*{{a}}|{{a}}^{2}}}",
+							"message": "{{if:a!=3|Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.|Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.}}",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}^{2}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{4}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{3}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{3}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^4",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=2|4*{{a}}|{{a}}^{3}}}",
+							"message": "{{if:a!=2|Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.|Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.}}",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}^{3}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{5}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{4}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{4}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^5",
+					"expectedErrors": [
+						{
+							"answer": "5*{{a}}",
+							"message": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}^{4}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{6}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{5}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{5}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^6",
+					"expectedErrors": [
+						{
+							"answer": "6*{{a}}",
+							"message": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}^{5}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{7}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "a*a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{6}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{6}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^7",
+					"expectedErrors": [
+						{
+							"answer": "7*{{a}}",
+							"message": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs.",
+							"label": "Confusion avec une somme"
+						},
+						{
+							"answer": "{{a}}^{6}",
+							"message": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications.",
+							"label": "Signes × comptés"
+						},
+						{
+							"answer": "{{a}}^{8}",
+							"message": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs.",
+							"label": "Un facteur de trop"
+						}
+					]
+				}
+			],
+			"statement": "Réécris cette expression à l'aide d'une puissance\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "a*a*a*a*a*a*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Définition d'une puissance.** Pour un entier $n \\geq 2$, $a^n = a \\times a \\times \\cdots \\times a$ : le nombre $a$ est multiplié $n$ fois par lui-même ($n$ facteurs).",
+					"Le facteur $\\textcolor{{{color:primary.0}}}{{{a}}}$ est écrit $\\textcolor{{{color:primary.1}}}{7}$ fois : c’est ${{a}}^{\\textcolor{{{color:primary.1}}}{7}}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} \\times \\textcolor{{{color:primary.0}}}{{{a}}} &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6^{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^2 attendu",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6^{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^3 attendu",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6^{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^4 attendu",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6^{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^5 attendu",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6^{6}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^6 attendu",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["6^{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "6^7 attendu",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["c^4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "c|c"
+			},
+			"description": "lettre : c^4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "valeur calculée 36 : forme refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2^6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6"
+			},
+			"description": "confusion base/exposant 2^6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c\\times c^3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["products", "form"]
+			},
+			"variables": {
+				"a": "c|c"
+			},
+			"description": "c×c^3 : pas une seule puissance",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2\\times5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3\\times5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "x|x"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "x|x"
+			},
+			"answers": ["x^{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "x|x"
+			},
+			"answers": ["x^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5\\times5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5^{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 4,
+			"variables": {
+				"a": "y|y"
+			},
+			"answers": ["6y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 4,
+			"variables": {
+				"a": "y|y"
+			},
+			"answers": ["y^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 4,
+			"variables": {
+				"a": "y|y"
+			},
+			"answers": ["y^{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : confusion avec une somme",
+			"variationIndex": 5,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["7\\times4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé comme pour une somme : un produit de facteurs égaux s'écrit avec un exposant, qui compte les facteurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : signes × comptés",
+			"variationIndex": 5,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4^{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les signes $\\times$ : l'exposant compte les facteurs, pas les multiplications."
+			}
+		},
+		{
+			"description": "Erreur prévue : un facteur de trop",
+			"variationIndex": 5,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["4^{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté un facteur de trop : l'exposant est le nombre de facteurs."
+			}
+		}
+	]
+}

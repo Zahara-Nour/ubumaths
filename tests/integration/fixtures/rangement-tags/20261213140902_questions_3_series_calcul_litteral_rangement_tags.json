@@ -1,0 +1,196 @@
+{
+	"migration": "supabase/migrations/20261213140902_questions_3_series_calcul_litteral_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9282919f-5f38-4978-b3a5-cd60025fbf50",
+			"title": "Simplifier un quotient d'expressions littérales",
+			"fichier": "A1-simplifier-un-quotient.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "écriture simplifiée",
+			"points": ["3-012"]
+		},
+		{
+			"id": "df63e462-502a-4d91-b9a1-2a39e9579e55",
+			"title": "Cours : vrai ou faux sur l'écriture simplifiée d'un produit ou d'une somme",
+			"fichier": "C1-cours-vrai-faux-ecriture-simplifiee.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "écriture simplifiée",
+			"points": ["3-012"]
+		},
+		{
+			"id": "cd6f36e3-3145-4aae-95cf-a0551d51c111",
+			"title": "Cours : vrai ou faux sur l'opposé d'une expression",
+			"fichier": "C2-cours-vrai-faux-oppose-d-une-expression.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "opposé d'une expression",
+			"points": ["3-011"]
+		},
+		{
+			"id": "2c1401ae-7418-4a63-9264-bba3e775083d",
+			"title": "Cours : développer une expression",
+			"fichier": "C3-cours-carte-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "7017fb8b-19b9-4c5a-a449-3dc059d1d5f6",
+			"title": "Cours : vrai ou faux sur la double distributivité",
+			"fichier": "C4-cours-vrai-faux-double-distributivite.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "0bac8c02-eb7f-446a-a6a0-004512eccb26",
+			"title": "Cours : factoriser une expression",
+			"fichier": "C5-cours-carte-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "1708007c-30d5-469b-8084-9c5afbd71e02",
+			"title": "Cours : vrai ou faux sur la factorisation",
+			"fichier": "C6-cours-vrai-faux-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "e5c75a82-6e6d-46f7-9589-905a84a4f8af",
+			"title": "Cours : les trois identités remarquables",
+			"fichier": "C7-cours-carte-identites-remarquables.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "9480a395-03c4-4ef4-afe4-93306be51564",
+			"title": "Cours : vrai ou faux sur les identités remarquables",
+			"fichier": "C8-cours-vrai-faux-identites-remarquables.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "793d322e-3feb-40a3-b409-1a5facfd875f",
+			"title": "Programme Scratch : la valeur d'une variable comme expression de x",
+			"fichier": "G1-programme-scratch-et-expression.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": "variables et affectation",
+			"points": ["3-047"]
+		},
+		{
+			"id": "839cc34b-57cc-4bba-9794-79b6025dacd0",
+			"title": "Méthode : les produits à calculer pour développer (a + b)(c + d)",
+			"fichier": "M1-methode-quels-produits-calculer.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "152d379c-a007-455b-99f7-5f76b1059724",
+			"title": "Méthode : un signe moins devant un produit, par quoi commencer",
+			"fichier": "M2-methode-signe-moins-devant-un-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "47c6c1b7-b418-46af-b428-a7fc53b388c1",
+			"title": "Méthode : développer et réduire, étape par étape",
+			"fichier": "M3-methode-ranger-developper-et-reduire.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "développement",
+			"points": ["3-013"]
+		},
+		{
+			"id": "c86f2b5e-30aa-46e3-88fa-ce11e2b68e74",
+			"title": "Méthode : repérer le facteur commun",
+			"fichier": "M4-methode-quel-facteur-commun.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "50b73c29-9542-459c-a655-d039837e6f73",
+			"title": "Méthode : factoriser par un facteur commun, étape par étape",
+			"fichier": "M5-methode-ranger-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "factorisation",
+			"points": ["3-054"]
+		},
+		{
+			"id": "66de03a6-eb4f-4fb4-9de1-e287eb18f17e",
+			"title": "Méthode : quelle identité remarquable pour développer",
+			"fichier": "M6-methode-quelle-identite-pour-developper.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "70b88da1-d65a-4d84-bb99-8c86a62b2a54",
+			"title": "Méthode : quelle identité remarquable pour factoriser",
+			"fichier": "M7-methode-quelle-identite-pour-factoriser.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "60720d45-ea02-4399-aaa3-743fa051c542",
+			"title": "Méthode : vérifier le double produit avant de factoriser",
+			"fichier": "M8-methode-verifier-le-double-produit.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "8def23f0-2a6a-4d23-b444-f5f44f3be26f",
+			"title": "Problème : de combien l'aire d'un carré change-t-elle ?",
+			"fichier": "P1-probleme-aire-d-un-carre-agrandi.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-016"]
+		},
+		{
+			"id": "b3df9a4b-9cd5-4744-b830-a3553e97ad79",
+			"title": "Problème : l'aire d'une allée autour d'une pelouse",
+			"fichier": "P2-probleme-allee-autour-d-une-pelouse.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		},
+		{
+			"id": "59ab65d6-94d9-4cb7-be78-48c5184262f5",
+			"title": "Problème : factoriser avec l'identité de Sophie Germain",
+			"fichier": "S1-probleme-identite-de-sophie-germain.json",
+			"branche": "Algèbre",
+			"notion": "Calcul littéral",
+			"sousNotion": "identités remarquables",
+			"points": ["3-058"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

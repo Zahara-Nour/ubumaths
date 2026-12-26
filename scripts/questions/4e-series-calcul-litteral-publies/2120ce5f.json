@@ -1,0 +1,368 @@
+{
+	"id": "2120ce5f-57f3-45cb-bd76-dcf8f8b41e52",
+	"title": "Factoriser",
+	"description": "Cas général - avec des carrés",
+	"grades": ["4"],
+	"level": 11,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "1..9"
+			},
+			{
+				"name": "c",
+				"expression": "1..9!b"
+			},
+			{
+				"name": "d",
+				"expression": "x|y|z"
+			},
+			{
+				"name": "f",
+				"expression": "{{eval:gcd(a*c, a*b)}}"
+			},
+			{
+				"name": "g",
+				"expression": "{{eval:a*b/f}}"
+			},
+			{
+				"name": "h",
+				"expression": "{{eval:a*c/f}}"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}{{d}}({{eval:g*d}}+{{eval:h}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b*d^2}}+{{eval:a*c*d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d^2}}+{{eval:a*c*d}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:g*d}} + \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:h}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times ({{eval:g*d}} + {{eval:h}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}{{d}}({{eval:g}}+{{eval:h*d}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:a*b*d}}+{{eval:a*c*d^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d}}+{{eval:a*c*d^2}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:g}} + \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:h*d}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times ({{eval:g}} + {{eval:h*d}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}{{d}}({{eval:g*d}}-{{eval:h}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{eval:a*b*d^2}}-{{eval:a*c*d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d^2}} - {{eval:a*c*d}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:g*d}} - \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:h}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times ({{eval:g*d}} - {{eval:h}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}{{d}}({{eval:g}}-{{eval:h*d}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{eval:a*b*d}}-{{eval:a*c*d^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d}} - {{eval:a*c*d^2}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:g}} - \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times {{eval:h*d}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}{{d}}} \\times ({{eval:g}} - {{eval:h*d}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f}}({{eval:g*d^2}}+{{eval:h}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "{{eval:a*b*d^2}}+{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d^2}}+{{eval:a*c}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:g*d^2}} + \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:h}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times ({{eval:g*d^2}} + {{eval:h}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f}}({{eval:g}}+{{eval:h*d^2}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "{{eval:a*b}}+{{eval:a*c*d^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b}}+{{eval:a*c*d^2}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:g}} + \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:h*d^2}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times ({{eval:g}} + {{eval:h*d^2}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f}}({{eval:g*d^2}}-{{eval:h}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression7}}$$",
+			"variables": [
+				{
+					"name": "expression7",
+					"expression": "{{eval:a*b*d^2}}-{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b*d^2}} - {{eval:a*c}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:g*d^2}} - \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:h}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times ({{eval:g*d^2}} - {{eval:h}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f}}({{eval:g}}-{{eval:h*d^2}})"
+				}
+			],
+			"statement": "Factorise le plus possible.\n\n$${{expression8}}$$",
+			"variables": [
+				{
+					"name": "expression8",
+					"expression": "{{eval:a*b}}-{{eval:a*c*d^2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a*b}} - {{eval:a*c*d^2}}               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:g}} - \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times {{eval:h*d^2}} \\\\               &= \\textcolor{{{color:primary.0}}}{{{eval:f}}} \\times ({{eval:g}} - {{eval:h*d^2}}) \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7y(9y+2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7y(9+2y)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7y(9y-2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7y(9-2y)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7(9y^2+2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v4 bonne réponse",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["7(9+2y^2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v5 bonne réponse",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["7(9y^2-2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v6 bonne réponse",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["7(9-2y^2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "v7 bonne réponse",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["7y(9y+2)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "7y(9y+2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7(9y^2+2y)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "factorisation partielle 7(9y^2+2y)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y(63y+14)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "y(63y+14)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63y^2+14y"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "y|y"
+			},
+			"description": "développé",
+			"variationIndex": 0
+		}
+	]
+}

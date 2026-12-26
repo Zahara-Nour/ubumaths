@@ -1,0 +1,159 @@
+{
+	"id": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+	"title": "Déterminer la raison d'une suite arithmétique",
+	"description": "À partir de deux termes consécutifs",
+	"grades": ["1_SPE", "1_TECHNO", "1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(d)}}",
+							"message": "Vérifie le signe : la raison est $u_{ {{b}} } - u_{ {{a}} }$, le terme suivant moins le précédent.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:(c)+2*(d)!=0|{{eval:(c)+(d)}}|{{eval:-(d)}}}}",
+							"message": "Tu as donné le terme $u_{ {{b}} }$ : la raison est l'écart entre deux termes consécutifs.",
+							"label": "Terme donné au lieu de la raison"
+						},
+						{
+							"answer": "{{if:((c)-(d))*((c)+(d))!=0|{{c}}|{{eval:-(d)}}}}",
+							"message": "Tu as donné le terme $u_{ {{a}} }$ : la raison est l'écart entre deux termes consécutifs.",
+							"label": "Premier terme donné"
+						}
+					]
+				}
+			],
+			"statement": "Détermine la raison de cette suite arithmétique.\n\n$u_{{a}}={{c}}$ et $u_{{b}}={{eval:c+(d)}}$\n\nLa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+1"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $u_{{a}}={{c}}$ et $u_{{b}}={{eval:c+(d)}}$, alors la raison est $r = u_{{b}}-u_{{a}} = {{eval:c+(d)}}-{{eval:c;()}}={{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "u_3=5, u_4=12 → 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-3",
+				"d": "-5"
+			},
+			"description": "u_2=-3, u_3=-8 → -5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-3",
+				"d": "-5"
+			},
+			"description": "soustraction à l'envers refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "7"
+			},
+			"description": "somme des termes refusée",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : −d",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la raison est $u_4 - u_3$, le terme suivant moins le précédent."
+			}
+		},
+		{
+			"description": "Erreur prévue : c + d",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le terme $u_4$ : la raison est l'écart entre deux termes consécutifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le terme $u_3$ : la raison est l'écart entre deux termes consécutifs."
+			}
+		}
+	]
+}

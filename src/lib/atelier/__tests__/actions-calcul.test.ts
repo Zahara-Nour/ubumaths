@@ -9,7 +9,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runAction, type CalcSession } from '../calcul';
+import { runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { actionsFor } from '../actions';
 
 function withFunction(definition = 'x^2-3x+1'): CalcSession {
@@ -155,15 +156,6 @@ describe('ce que le panneau propose désormais', () => {
 			expect(reason(id)).toBeUndefined();
 		}
 	});
-
-	it('laisse les autres annoncer leur lot', () => {
-		const atelier = new Atelier();
-		atelier.create({ kind: 'value', name: 'L', definition: '12[km]' });
-
-		const actions = actionsFor(atelier.get('L')!);
-
-		expect(actions.find((a) => a.id === 'convert')?.disabledReason).toBeTruthy();
-	});
 });
 
 // Q4 (David, 2026-10-14) : les boutons de la carte d'une fonction à paramètre
@@ -217,7 +209,7 @@ describe('fonction à paramètre : les boutons alignés sur les commandes', () =
 	});
 
 	it('`.dériver f` crée f′ sans note d’attente', async () => {
-		const { runInput } = await import('../calcul');
+		const { runInput } = await import('#lib/conduite/line.ts');
 		const s = withParameter();
 
 		const result = runInput(s, '.dériver f');

@@ -1,11 +1,12 @@
 <!--
 	Widget F — Grille élève × 6 compétences math (famille B).
 
-	Cellules : niveau visuel (◯ insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne).
+	Cellules : niveau visuel (🔴 insuffisante / 🟠 fragile / 🟢 satisfaisante / ✨ très bonne).
 	Chip de fraîcheur "dernière saisie il y a X jours".
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -36,12 +37,20 @@
 	interface Props {
 		classId: string;
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, anonymized = false, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let data = $state<GridData | null>(null);
+	// En projection, lignes rangées par numéro : l'ordre alphabétique trahirait qui est qui
+	const rows = $derived(
+		anonymized
+			? sortByProjection(data?.students ?? [], (s) => s.id, projectionNumbers)
+			: (data?.students ?? [])
+	);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
 
@@ -70,7 +79,7 @@
 	});
 
 	function displayName(s: ClassStudent, idx: number): string {
-		return anonymized ? `${lore.entities.student} ${idx + 1}` : s.display_name;
+		return anonymized ? projectionName(projectionNumbers, s.id, idx) : s.display_name;
 	}
 
 	function freshnessLabel(iso: string | null): string {
@@ -88,7 +97,7 @@
 			<div>
 				<Card.Title>Grille compétences math × {lore.entities.student}s</Card.Title>
 				<Card.Description
-					>Niveaux famille B saisis par le {lore.entities.teacher} (6 compétences).</Card.Description
+					>Niveaux des 6 compétences, saisis par vous. « – » : pas encore saisi.</Card.Description
 				>
 			</div>
 			{#if data}
@@ -108,7 +117,7 @@
 			<p class="text-sm text-destructive">⚠ {error}</p>
 		{:else if !data || data.students.length === 0}
 			<p class="py-8 text-center text-sm text-muted-foreground">
-				Aucun {lore.entities.student} dans cette classe.
+				Aucun {lore.entities.student} dans ce {lore.entities.class}.
 			</p>
 		{:else}
 			<div class="overflow-x-auto">
@@ -135,7 +144,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each data.students as student, idx (student.id)}
+						{#each rows as student, idx (student.id)}
 							<tr class="border-b border-border/50">
 								<td
 									class="sticky left-0 z-10 max-w-[10rem] truncate bg-background px-2 py-2 font-medium"
@@ -152,7 +161,7 @@
 											class="text-lg"
 											aria-label={lvl ? formatMathCompetenceLevel(lvl) : 'Non saisi'}
 										>
-											{lvl ? getMathCompetenceLevelVisual(lvl) : '◯'}
+											{lvl ? getMathCompetenceLevelVisual(lvl) : '–'}
 										</span>
 									</td>
 								{/each}

@@ -1,0 +1,126 @@
+{
+  "fiche": "Continuité · Grands classiques",
+  "fiche_en": "Continuity · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Prouver qu'un instant ou un lieu existe",
+      "position": 1,
+      "en": "Proving that a moment or a place exists"
+    },
+    {
+      "id": "S2",
+      "title": "Racines et points fixes",
+      "position": 2,
+      "en": "Roots and fixed points"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le randonneur et le sentier",
+      "en_title": "The hiker and the path",
+      "category": "application",
+      "noeuds": [
+        "tvi",
+        "encadrement"
+      ],
+      "themes": [
+        "Continuité et TVI"
+      ],
+      "points": [
+        "TSPE-428",
+        "TSPE-429",
+        "TSPE-430",
+        "TSPE-431"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Deux points opposés de l'équateur à la même température",
+      "en_title": "Two opposite points on the equator with the same temperature",
+      "category": "application",
+      "noeuds": [
+        "tvi",
+        "enUnPoint",
+        "contreExemple"
+      ],
+      "themes": [
+        "Continuité et TVI"
+      ],
+      "points": [
+        "TSPE-428",
+        "TSPE-430",
+        "TSPE-425"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "La table bancale",
+      "en_title": "The wobbly table",
+      "category": "application",
+      "noeuds": [
+        "tvi"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Fonctions trigonométriques"
+      ],
+      "points": [
+        "TSPE-428",
+        "TSPE-430"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Tout polynôme de degré impair a une racine",
+      "en_title": "Every polynomial of odd degree has a root",
+      "category": "application",
+      "noeuds": [
+        "tvi",
+        "encadrement",
+        "limitesFonctions"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Limites de fonctions"
+      ],
+      "points": [
+        "TSPE-428",
+        "TSPE-430",
+        "TSPE-431",
+        "TSPE-433",
+        "TSPE-583"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Une fonction continue de [0 ; 1] dans [0 ; 1] a un point fixe",
+      "en_title": "A continuous function from [0 ; 1] to [0 ; 1] has a fixed point",
+      "category": "application",
+      "noeuds": [
+        "tvi",
+        "encadrement",
+        "pointFixe",
+        "contreExemple"
+      ],
+      "themes": [
+        "Continuité et TVI",
+        "Suites"
+      ],
+      "points": [
+        "TSPE-428",
+        "TSPE-429",
+        "TSPE-430",
+        "TSPE-431",
+        "TSPE-427",
+        "TSPE-432"
+      ]
+    }
+  ]
+}

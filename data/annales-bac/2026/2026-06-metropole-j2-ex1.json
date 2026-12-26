@@ -1,0 +1,19 @@
+{
+	"title": "Un tétraèdre, puis un sommet qui se déplace sur un axe",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-355",
+		"TSPE-562",
+		"TSPE-567",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "26-MATJ2ME1",
+	"notes": []
+}

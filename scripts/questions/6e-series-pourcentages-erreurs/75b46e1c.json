@@ -1,0 +1,164 @@
+{
+	"id": "75b46e1c-a819-40c0-9774-69b64ec45719",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$20\\%$-$40\\%$ d'un multiple de $10$",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a%*b*10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*b-a}}",
+							"message": "Tu as soustrait le pourcentage : prendre un pourcentage d'un nombre, c'est le multiplier par une fraction sur cent.",
+							"label": "Pourcentage soustrait"
+						},
+						{
+							"answer": "{{eval:a*b*10}}",
+							"message": "Tu as multiplié par le pourcentage sans diviser par cent.",
+							"label": "Division par cent oubliée"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "Tu as seulement calculé dix pour cent du nombre : multiplie encore ce résultat pour obtenir le pourcentage demandé.",
+							"label": "Dix pour cent"
+						}
+					]
+				}
+			],
+			"statement": "Calcule ${{a}}\\%$ de ${{eval:b*10}}$.\n\n${{a}}\\%$ de ${{eval:b*10}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "b",
+					"expression": "1..40"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10\\%$ de ${{eval:b*10}}$ représente ${{b}}$ donc ${{a}}\\%$ représente ${{eval:a:10}} \\times {{b}} = {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["152"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"description": "juste a=40, b=38",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "1"
+			},
+			"description": "juste a=20, b=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["160"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "40",
+				"b": "40"
+			},
+			"description": "juste a=40, b=40",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "30",
+				"b": "7"
+			},
+			"description": "juste a=30, b=7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"description": "seulement 10 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15{,}2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"description": "décalage de virgule",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait le pourcentage : prendre un pourcentage d'un nombre, c'est le multiplier par une fraction sur cent.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"answers": ["340"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le pourcentage : prendre un pourcentage d'un nombre, c'est le multiplier par une fraction sur cent."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par le pourcentage sans diviser par cent.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"answers": ["15\\,200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le pourcentage sans diviser par cent."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as seulement calculé dix pour cent du nombre : multiplie encore ce résultat pour obtenir le pourcentage demandé.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "38"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement calculé dix pour cent du nombre : multiplie encore ce résultat pour obtenir le pourcentage demandé."
+			}
+		}
+	]
+}

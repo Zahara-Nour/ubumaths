@@ -1,0 +1,420 @@
+{
+	"id": "3d3327df-4f2c-4fca-869b-e7514705b61d",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-372"
+	},
+	"title": "Problème : temps d'attente et loi uniforme",
+	"description": "Modéliser une attente par une loi uniforme : bus toutes les N min, P(attendre plus de s min) ; retard uniforme sur [0 ; 20], P(c ⩽ X ⩽ d) ; arrivée entre 8 h et 8 h 30, P(avant 8 h k) ; attente moyenne → intervalle → probabilité",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un bus passe à un arrêt toutes les ${{N}}$ minutes, à intervalles réguliers. Léo arrive à l'arrêt à un instant pris au hasard, sans connaître les horaires. On note $X$ son temps d'attente, en minutes.\n\nQuelle est la probabilité que Léo attende plus de ${{s}}$ minutes ?\n\n$P(X>{{s}})=?$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "10|12|15|20|30"
+				},
+				{
+					"name": "s",
+					"expression": "1..{{eval:N-1}}"
+				}
+			],
+			"conditions": ["2*s != N", "N*(N-s) != 60*s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(N-s)/N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s/N}}",
+							"message": "Tu as calculé la probabilité d'attendre **moins** de ${{s}}$ minutes. Attendre plus de ${{s}}$ minutes, c'est l'intervalle qui va de ${{s}}$ à ${{N}}$.",
+							"label": "Événement contraire"
+						},
+						{
+							"answer": "{{eval:N-s}}",
+							"message": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, ${{N}}$ minutes.",
+							"label": "Longueur sans division"
+						},
+						{
+							"answer": "{{eval:(N-s)/60}}",
+							"message": "Tu as divisé par $60$, comme si l'attente durait au plus une heure. Le bus passe toutes les ${{N}}$ minutes : l'attente est entre $0$ et ${{N}}$ minutes.",
+							"label": "Divisé par 60 (heure)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Léo arrive au hasard : son attente $X$ prend n'importe quelle valeur entre $0$ et ${{N}}$ minutes, aucune n'étant privilégiée. $X$ suit la **loi uniforme** sur $[0\\,;{{N}}]$.",
+					"Attendre plus de ${{s}}$ minutes, c'est l'intervalle $]{{s}}\\,;{{N}}]$, de longueur ${{eval:N-s}}$ : $P(X>{{s}})=\\dfrac{ {{N}}-{{s}} }{ {{N}}-0 }=\\textcolor{{{color:primary.0}}}{{{eval:(N-s)/N}}}$."
+				]
+			},
+			"hint": "Le temps prend n'importe quelle valeur d'un intervalle, aucune n'étant privilégiée : quelle loi ? Une probabilité est alors un rapport de longueurs."
+		},
+		{
+			"statement": "Le retard d'un train, en minutes, peut prendre n'importe quelle valeur entre $0$ et $20$, sans qu'aucune ne soit privilégiée. On note $X$ ce retard.\n\nQuelle est la probabilité que le retard soit compris entre ${{c}}$ et ${{d}}$ minutes ?\n\n$P({{c}}\\leqslant X\\leqslant {{d}})=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:c+3}}..18"
+				}
+			],
+			"conditions": ["d - c != 10", "c != 2*d - 20"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(d-c)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/20}}",
+							"message": "Tu as divisé ${{d}}$ par $20$, comme si l'intervalle partait de $0$. On divise la longueur de l'intervalle, de ${{c}}$ à ${{d}}$, par $20$.",
+							"label": "d/b au lieu de (d − c)/(b − a)"
+						},
+						{
+							"answer": "{{eval:d-c}}",
+							"message": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, $20$.",
+							"label": "Longueur sans division"
+						},
+						{
+							"answer": "{{eval:1-(d-c)/20}}",
+							"message": "Tu as calculé la probabilité que le retard ne soit **pas** entre ${{c}}$ et ${{d}}$ minutes : c'est l'événement contraire.",
+							"label": "Événement contraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi uniforme** sur $[0\\,;20]$.",
+					"$P({{c}}\\leqslant X\\leqslant {{d}})=\\dfrac{ {{d}}-{{c}} }{ 20-0 }=\\textcolor{{{color:primary.0}}}{{{eval:(d-c)/20}}}$ : la longueur de l'intervalle sur la longueur totale."
+				]
+			},
+			"hint": "Le temps prend n'importe quelle valeur d'un intervalle, aucune n'étant privilégiée : quelle loi ? Une probabilité est alors un rapport de longueurs."
+		},
+		{
+			"statement": "Nora arrive à la gare à un instant pris au hasard entre 8 h et 8 h 30. On note $X$ le nombre de minutes écoulées depuis 8 h à son arrivée.\n\nQuelle est la probabilité que Nora arrive avant 8 h {{k}} ?\n\n$P(X<{{k}})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "10..28"
+				}
+			],
+			"conditions": ["k != 15", "k != 20"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/30}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(30-k)/30}}",
+							"message": "Tu as calculé la probabilité d'arriver **après** 8 h {{k}}. Arriver avant 8 h {{k}}, c'est arriver dans les ${{k}}$ premières minutes.",
+							"label": "Événement contraire"
+						},
+						{
+							"answer": "{{eval:k/60}}",
+							"message": "Tu as divisé par $60$, comme si Nora arrivait entre 8 h et 9 h. Elle arrive dans une demi-heure : divise par $30$.",
+							"label": "Minutes et heures mélangées"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as donné une durée, ${{k}}$ minutes, pas une probabilité : divise-la par la longueur de l'intervalle, $30$ minutes.",
+							"label": "Longueur sans division"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre 8 h et 8 h 30, il s'écoule $30$ minutes : $X$ suit la **loi uniforme** sur $[0\\,;30]$.",
+					"Arriver avant 8 h {{k}}, c'est $X<{{k}}$, l'intervalle $[0\\,;{{k}}[$ : $P(X<{{k}})=\\dfrac{ {{k}}-0 }{ 30-0 }=\\textcolor{{{color:primary.0}}}{{{eval:k/30}}}$."
+				]
+			},
+			"hint": "Compte les minutes depuis 8 h : sur quel intervalle X prend-il ses valeurs ?"
+		},
+		{
+			"statement": "À un guichet, le temps d'attente $X$, en minutes, suit une loi uniforme sur un intervalle $[0\\,;b]$. Le temps d'attente moyen est de ${{m}}$ minutes.\n\nQuelle est la probabilité d'attendre plus de ${{t}}$ minutes ?\n\n$P(X>{{t}})=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "t",
+					"expression": "1..{{eval:m-1}}"
+				}
+			],
+			"conditions": ["3*t != 2*m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(2*m-t)/(2*m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m-t)/m}}",
+							"message": "Tu as pris la loi uniforme sur $[0\\,;{{m}}]$. Le temps moyen est le **milieu** de l'intervalle : l'attente va de $0$ à ${{eval:2*m}}$ minutes.",
+							"label": "Loi sur [0 ; moyenne]"
+						},
+						{
+							"answer": "{{eval:t/(2*m)}}",
+							"message": "Tu as calculé la probabilité d'attendre **moins** de ${{t}}$ minutes : c'est l'événement contraire.",
+							"label": "Événement contraire"
+						},
+						{
+							"answer": "{{eval:2*m-t}}",
+							"message": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, ${{eval:2*m}}$ minutes.",
+							"label": "Longueur sans division"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi uniforme sur $[0\\,;b]$, $E(X)=\\dfrac{0+b}{2}$ : le temps moyen est le milieu de l'intervalle. Donc $\\dfrac{b}{2}={{m}}$, $b={{eval:2*m}}$.",
+					"$P(X>{{t}})=\\dfrac{ {{eval:2*m}}-{{t}} }{ {{eval:2*m}} }=\\textcolor{{{color:primary.0}}}{{{eval:(2*m-t)/(2*m)}}}$.",
+					"Remarque : attendre plus que le temps moyen, c'est la moitié droite de l'intervalle : $P(X>{{m}})=\\dfrac{1}{2}$, quel que soit l'intervalle."
+				]
+			},
+			"hint": "Le temps moyen d'une loi uniforme est le milieu de l'intervalle : trouve d'abord b."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bus toutes les 15 min, plus de 10 min",
+			"variationIndex": 0,
+			"variables": {
+				"N": "15",
+				"s": "10"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"N": "15",
+				"s": "10"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'attendre **moins** de $10$ minutes. Attendre plus de $10$ minutes, c'est l'intervalle qui va de $10$ à $15$."
+			}
+		},
+		{
+			"description": "Longueur sans division",
+			"variationIndex": 0,
+			"variables": {
+				"N": "15",
+				"s": "10"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, $15$ minutes."
+			}
+		},
+		{
+			"description": "Divisé par 60",
+			"variationIndex": 0,
+			"variables": {
+				"N": "15",
+				"s": "10"
+			},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $60$, comme si l'attente durait au plus une heure. Le bus passe toutes les $15$ minutes : l'attente est entre $0$ et $15$ minutes."
+			}
+		},
+		{
+			"description": "Retard entre 5 et 10 min",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"d": "10"
+			},
+			"answers": ["0{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Retard : fraction",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"d": "10"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "d/b",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"d": "10"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $10$ par $20$, comme si l'intervalle partait de $0$. On divise la longueur de l'intervalle, de $5$ à $10$, par $20$."
+			}
+		},
+		{
+			"description": "Longueur sans division",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"d": "10"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, $20$."
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"d": "10"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que le retard ne soit **pas** entre $5$ et $10$ minutes : c'est l'événement contraire."
+			}
+		},
+		{
+			"description": "Avant 8 h 10",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'arriver **après** 8 h 10. Arriver avant 8 h 10, c'est arriver dans les $10$ premières minutes."
+			}
+		},
+		{
+			"description": "Divisé par 60",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $60$, comme si Nora arrivait entre 8 h et 9 h. Elle arrive dans une demi-heure : divise par $30$."
+			}
+		},
+		{
+			"description": "Longueur sans division",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une durée, $10$ minutes, pas une probabilité : divise-la par la longueur de l'intervalle, $30$ minutes."
+			}
+		},
+		{
+			"description": "Moyenne 5 min, plus de 2 min",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne 5 min : 0,8",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"t": "2"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi sur [0 ; moyenne]",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la loi uniforme sur $[0\\,;5]$. Le temps moyen est le **milieu** de l'intervalle : l'attente va de $0$ à $10$ minutes."
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'attendre **moins** de $2$ minutes : c'est l'événement contraire."
+			}
+		},
+		{
+			"description": "Longueur sans division",
+			"variationIndex": 3,
+			"variables": {
+				"m": "5",
+				"t": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle, pas une probabilité : divise-la par la longueur totale, $10$ minutes."
+			}
+		}
+	]
+}

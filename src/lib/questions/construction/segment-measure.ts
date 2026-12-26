@@ -32,6 +32,9 @@ const ZERO_AT_END = 0.05;
 
 type Unit = SegmentMeasureCheck['unit'];
 
+/** Un nombre à la française : 3,4 (outil n° 97 : la longueur se tape au mm, en cm) */
+const decimal = (value: number) => String(value).replace('.', ',');
+
 export const missingSegmentMeasureFeedback = (name: string, unit: Unit) =>
 	`Tape la longueur du segment [${name}], en ${unit}.`;
 export const wrongSegmentMeasureFeedback = (
@@ -39,7 +42,7 @@ export const wrongSegmentMeasureFeedback = (
 	typed: number,
 	expected: number,
 	unit: Unit
-) => `Le segment [${name}] mesure ${expected} ${unit}, pas ${typed} ${unit}.`;
+) => `Le segment [${name}] mesure ${decimal(expected)} ${unit}, pas ${decimal(typed)} ${unit}.`;
 export const segmentMeasureZeroFeedback = (
 	name: string,
 	typed: number,

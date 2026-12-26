@@ -58,6 +58,17 @@ describe('handleError (client)', () => {
 		expect(loggedBody().severity).toBe('error');
 	});
 
+	it('coupure réseau : marquée « connexion perdue », journalisée en avertissement', async () => {
+		const result = await handleError({
+			kind: 'unknown',
+			error: new TypeError('Failed to fetch'),
+			event
+		});
+
+		expect(result).toEqual({ message: 'Connexion perdue', connexionPerdue: true });
+		expect(loggedBody().severity).toBe('warning');
+	});
+
 	it('erreur voulue (`error(...)`) : rien de journalisé, message gardé', async () => {
 		const result = await handleError({
 			kind: 'app',

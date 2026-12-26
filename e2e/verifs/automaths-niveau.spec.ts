@@ -64,7 +64,7 @@ async function openCatalogue(page: Page, reload = false): Promise<Catalogue> {
 	await page.route('**/api/questions/templates/all', handler);
 	try {
 		if (reload) await page.reload();
-		else await page.goto('/automaths');
+		else await page.goto('/automaths/catalogue');
 		await expect.poll(() => received !== null, { timeout: 30_000 }).toBe(true);
 		await page.waitForLoadState('networkidle');
 	} finally {

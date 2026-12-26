@@ -128,7 +128,9 @@ async function call(
 }
 
 function due(person: Person | null, chapterId: string) {
-	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId } } as never));
+	// `url` : la route lit `?mode=qcm` (chantier `revision-qcm`) ; séance ordinaire ici
+	const url = new URL(`http://localhost/api/srs/chapters/${chapterId}/due`);
+	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId }, url } as never));
 }
 
 function submit(person: Person | null, chapterId: string, body: unknown) {
@@ -232,7 +234,7 @@ describe('paquet de révision calculé du chapitre', () => {
 		const { error: templatesError } = await service
 			.from('question_templates')
 			.insert([
-				templateRow(T.course, 1, 'published', { courseQuestion: true }),
+				templateRow(T.course, 1, 'published', { intent: 'course' }),
 				templateRow(T.regular, 2, 'published'),
 				templateRow(T.draft, 1, 'draft'),
 				templateRow(T.other, 2, 'published'),
@@ -443,12 +445,12 @@ describe('paquet de révision calculé du chapitre', () => {
 		});
 
 		it('L6 : question de cours révisée dans le chapitre, jamais ajoutée au Programme', async () => {
-			const { status } = await submit(student, chapterVisible, { templateId: T.course, grade: 4 });
+			const { status } = await submit(student, chapterVisible, { templateId: T.course, grade: 3 });
 			expect(status).toBe(200);
 			expect((await memory(student.id, T.course))?.total_reviews).toBe(1);
 			// Trace comme au Programme (Q113 ne porte que sur l'entrée dans le paquet)
 			expect(await attempts(student.id, T.course)).toEqual([
-				{ success: true, grade: 4, source: 'student_self', place: 'review', with_help: false }
+				{ success: true, grade: 3, source: 'student_self', place: 'review', with_help: false }
 			]);
 
 			const { data: cards, error } = await service

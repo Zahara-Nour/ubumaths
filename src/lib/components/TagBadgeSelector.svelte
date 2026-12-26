@@ -195,10 +195,10 @@
 			// Clear input
 			newTagName = '';
 
-			toaster.success(`Tag "${newTag.name}" cree`);
+			toaster.success(`Tag "${newTag.name}" créé`);
 		} catch (err) {
 			console.error('Error creating tag:', err);
-			toaster.error('Impossible de creer le tag');
+			toaster.error('Impossible de créer le tag');
 		} finally {
 			isCreating = false;
 		}
@@ -350,10 +350,10 @@
 <Dialog.Root open={isModalOpen} onOpenChange={handleOpenChange}>
 	<Dialog.Content class="max-w-md">
 		<Dialog.Header>
-			<Dialog.Title>Selectionner les tags</Dialog.Title>
+			<Dialog.Title>Sélectionner les tags</Dialog.Title>
 			{#if maxSelections !== undefined}
 				<Dialog.Description>
-					{pendingSelection.length} / {maxSelections} tags selectionnes
+					{pendingSelection.length} / {maxSelections} tags sélectionnés
 				</Dialog.Description>
 			{/if}
 		</Dialog.Header>
@@ -376,7 +376,7 @@
 						size="icon"
 						onclick={createTag}
 						disabled={!canCreateTag}
-						aria-label="Creer le tag"
+						aria-label="Créer le tag"
 					>
 						{#if isCreating}
 							<Loader2 class="h-4 w-4 animate-spin" />
@@ -387,11 +387,11 @@
 				</div>
 				{#if newTagName.trim() && tagAlreadyExists}
 					<p class="text-xs text-muted-foreground">
-						Ce tag existe deja, cliquez pour le selectionner
+						Ce tag existe déjà, cliquez pour le sélectionner
 					</p>
 				{:else if newTagName.trim() && canCreateTag}
 					<p class="text-xs text-muted-foreground">
-						Appuyez sur Entree ou cliquez + pour creer ce tag
+						Appuyez sur Entrée ou cliquez + pour créer ce tag
 					</p>
 				{/if}
 			</div>
@@ -404,14 +404,14 @@
 			{:else if loadError}
 				<div class="py-4 text-center text-sm text-destructive">
 					{loadError}
-					<Button variant="link" size="sm" onclick={fetchTags} class="ml-2">Reessayer</Button>
+					<Button variant="link" size="sm" onclick={fetchTags} class="ml-2">Réessayer</Button>
 				</div>
 			{:else if filteredTags.length === 0}
 				<div class="py-4 text-center text-sm text-muted-foreground">
 					{#if newTagName.trim()}
-						Aucun tag correspondant. Creez-en un nouveau!
+						Aucun tag correspondant. Créez-en un nouveau !
 					{:else}
-						Aucun tag disponible. Creez le premier!
+						Aucun tag disponible. Créez le premier !
 					{/if}
 				</div>
 			{:else}
@@ -433,7 +433,7 @@
 								disabled={!canSelect}
 								class="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 								aria-pressed={selected}
-								aria-label="{selected ? 'Deselectionner' : 'Selectionner'} {tag.name}"
+								aria-label="{selected ? 'Désélectionner' : 'Sélectionner'} {tag.name}"
 							>
 								<Badge
 									variant={selected ? 'default' : 'outline'}

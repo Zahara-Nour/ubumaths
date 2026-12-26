@@ -1,0 +1,128 @@
+{
+	"id": "672ea377-97ba-4d75-9821-97654b524b96",
+	"title": "Cours : vrai ou faux sur la médiatrice d'un segment",
+	"description": "Vrai ou faux : la médiatrice passe par le milieu, perpendiculaire ne suffit pas, c'est une droite",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Relis la définition : quels sont les deux mots-clés ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La médiatrice du segment $[{{if:k==0|AB|EF}}]$ passe par le milieu de $[{{if:k==0|AB|EF}}]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La médiatrice est perpendiculaire au segment **et passe par son milieu** : c'est sa définition."
+				]
+			}
+		},
+		{
+			"hint": "La définition de la médiatrice a deux conditions.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Toute droite perpendiculaire au segment $[AB]$ est la médiatrice de $[AB]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il y a beaucoup de droites perpendiculaires à $[AB]$, mais **une seule** passe par son milieu : c'est la médiatrice."
+				]
+			}
+		},
+		{
+			"hint": "La médiatrice s'arrête-t-elle quelque part ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La médiatrice d'un segment est un segment.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La médiatrice est une **droite** : elle n'a pas d'extrémités, on la prolonge des deux côtés."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

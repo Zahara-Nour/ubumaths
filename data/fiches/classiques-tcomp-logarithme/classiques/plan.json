@@ -1,0 +1,113 @@
+{
+	"fiche": "Logarithmes · Grands classiques",
+	"fiche_en": "Logarithms · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Aux origines du logarithme",
+			"position": 1,
+			"en": "The origins of the logarithm"
+		},
+		{
+			"id": "S2",
+			"title": "Le logarithme dans les sciences",
+			"position": 2,
+			"en": "The logarithm in science"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Neper : changer les multiplications en additions",
+			"en_title": "Napier: turning multiplications into additions",
+			"category": "application",
+			"noeuds": [
+				"algebre",
+				"logarithmes",
+				"geometriques",
+				"seuil",
+				"derivee",
+				"composees",
+				"caracterisations",
+				"usuelles"
+			],
+			"themes": [
+				"Logarithme",
+				"Suites",
+				"Dérivation"
+			],
+			"points": [
+				"TCOMP-226",
+				"TCOMP-236",
+				"TCOMP-239",
+				"TCOMP-227",
+				"TCOMP-342",
+				"TCOMP-341",
+				"TCOMP-261",
+				"TCOMP-338"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S2",
+			"title": "La fusée de Tsiolkovski",
+			"en_title": "Tsiolkovsky's rocket",
+			"category": "application",
+			"noeuds": [
+				"equations",
+				"logarithmes",
+				"algebre",
+				"composees",
+				"extremums",
+				"limites",
+				"operations"
+			],
+			"themes": [
+				"Logarithme",
+				"Optimisation",
+				"Limites de fonctions"
+			],
+			"points": [
+				"TCOMP-236",
+				"TCOMP-238",
+				"TCOMP-345",
+				"TCOMP-342",
+				"TCOMP-229",
+				"TCOMP-231",
+				"TCOMP-378"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "La loi de Weber et Fechner : la sensation et le stimulus",
+			"en_title": "The Weber–Fechner law: sensation and stimulus",
+			"category": "application",
+			"noeuds": [
+				"algebre",
+				"logarithmes",
+				"equations",
+				"geometriques",
+				"seuil",
+				"derivee",
+				"convexite",
+				"caracterisations"
+			],
+			"themes": [
+				"Logarithme",
+				"Suites",
+				"Convexité"
+			],
+			"points": [
+				"TCOMP-236",
+				"TCOMP-226",
+				"TCOMP-238",
+				"TCOMP-239",
+				"TCOMP-227",
+				"TCOMP-265",
+				"TCOMP-352"
+			]
+		}
+	]
+}

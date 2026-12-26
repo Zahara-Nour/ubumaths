@@ -21,7 +21,8 @@
  * Sans aucun lien (`- élément ->` partout), le bloc se lit sans réponse : l'énoncé
  * d'une instance, ou un geste libre dans un cours (une question l'exige complet).
  *
- * Un élément peut contenir un bloc ```courbe (lot 2) : sa suite est en retrait de
+ * Un élément peut contenir un bloc d'affichage (```courbe au lot 2, puis ```figure,
+ * ```variation, diagrammes… à l'outil 27 : `ASSOCIER_ITEM_BLOCKS`) : sa suite est en retrait de
  * 2 espaces (comme ```choix), le lien `-> étiquette` sur sa dernière ligne, et le
  * bloc associer se ferme par ```` :
  *
@@ -33,8 +34,8 @@
  * - -> $x \mapsto x^2$
  * ````
  *
- * Seulement à gauche, seulement ```courbe, sans geste (`placer:`, `tracer:`), et au
- * plus 6 éléments dès qu'un élément contient un bloc.
+ * Seulement à gauche, sans rien à demander à l'élève (pas de case dans le bloc), et
+ * au plus 6 éléments dès qu'un élément contient un bloc.
  *
  * `geste: relier` (défaut : l'élève trace un trait d'un point à l'autre) ou
  * `geste: étiquettes` (il pose une étiquette sur la place de chaque élément), en tête.
@@ -49,7 +50,9 @@
 
 import { unnestedLine } from './nested-line';
 import type { AssocierGesture, AssocierNode, AssocierSpec } from '../types/associer';
+import { ASSOCIER_ITEM_GESTURE_MESSAGE, associerItemAsksSomething } from './associer-item-gesture';
 import {
+	ASSOCIER_ITEM_BLOCKS,
 	ASSOCIER_MAX_ITEMS,
 	ASSOCIER_MAX_LABELS,
 	ASSOCIER_MIN_ITEMS,
@@ -82,8 +85,9 @@ const INNER_FENCE_REGEX = /^(`{3,})(\S*)\s*$/;
 const CONTINUATION_INDENT = '  ';
 /** Réglage d'une courbe à geste : elle porterait une case */
 const COURBE_GESTURE_REGEX = /^\s*(placer|tracer)\s*:/i;
-/** Langage du seul bloc admis dans un élément */
-const ITEM_BLOCK_LANGUAGE = 'courbe';
+/** La courbe : sa garde de geste a son propre message */
+const COURBE_LANGUAGE = 'courbe';
+const ITEM_BLOCKS: readonly string[] = ASSOCIER_ITEM_BLOCKS;
 
 export const ASSOCIER_BLOCK_UNCLOSED_MESSAGE = 'bloc non fermé (ajouter ``` à la fin)';
 export const ASSOCIER_FENCE_MESSAGE =
@@ -245,7 +249,7 @@ function readContinuation(
 		if (inner) {
 			content.push(line);
 			if (fence && fence[2] === '' && fence[1].length >= inner.fence.length) inner = null;
-			else if (inner.language === ITEM_BLOCK_LANGUAGE && COURBE_GESTURE_REGEX.test(line)) {
+			else if (inner.language === COURBE_LANGUAGE && COURBE_GESTURE_REGEX.test(line)) {
 				errors.push(
 					'une courbe dans un élément : pas de placer: ni de tracer: (pas de case dedans)'
 				);
@@ -265,9 +269,9 @@ function readContinuation(
 		}
 		if (fence && fence[2] !== '') {
 			inner = { fence: fence[1], language: fence[2] };
-			if (fence[2] !== ITEM_BLOCK_LANGUAGE) {
+			if (!ITEM_BLOCKS.includes(fence[2])) {
 				errors.push(
-					`seul un bloc \`\`\`${ITEM_BLOCK_LANGUAGE} peut aller dans un élément (pas \`\`\`${fence[2]})`
+					`seul un bloc d’affichage (\`\`\`figure, \`\`\`courbe, \`\`\`variation…) peut aller dans un élément (pas \`\`\`${fence[2]})`
 				);
 			}
 		}
@@ -275,7 +279,9 @@ function readContinuation(
 	}
 	if (inner) errors.push('bloc non fermé dans un élément (ajouter ``` en retrait)');
 	while (content.length > 0 && content[content.length - 1].trim() === '') content.pop();
-	return { content: content.join('\n').trim(), link, errors };
+	const text = content.join('\n').trim();
+	if (associerItemAsksSomething(text)) errors.push(ASSOCIER_ITEM_GESTURE_MESSAGE);
+	return { content: text, link, errors };
 }
 
 /** Lit le corps d'un bloc associer (lignes entre les clôtures) */
@@ -372,7 +378,7 @@ export function parseAssocierBody(body: readonly string[]): AssocierSpec {
 		const lines = [content, ...continuation];
 		if (!lines.some((text) => INNER_FENCE_REGEX.test(text.trim()))) {
 			errors.push(
-				`ligne « ${line} » : seul un bloc \`\`\`${ITEM_BLOCK_LANGUAGE} peut suivre un élément, en retrait (un élément de texte tient sur une ligne)`
+				`ligne « ${line} » : seul un bloc d’affichage peut suivre un élément, en retrait (un élément de texte tient sur une ligne)`
 			);
 			continue;
 		}

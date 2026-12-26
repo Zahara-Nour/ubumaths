@@ -924,7 +924,7 @@ async function openFlash(page: Page, templateId: string, seed: number): Promise<
 	return card;
 }
 
-test('#1825 — collection à construire en entraînement : 32 → copie corrigée = consigne, plan VERROUILLÉ sans réserve avec la construction posée, « Ta collection vaut 32. », une construction juste ; 34 → cadre vert, pas de correction', async ({
+test('#1825 — collection à construire en entraînement : 32 → consigne absente du verso, plan VERROUILLÉ sans réserve avec la construction posée, « Ta collection vaut 32. », une construction juste ; 34 → cadre vert, pas de correction', async ({
 	page
 }) => {
 	test.setTimeout(240_000);
@@ -938,8 +938,8 @@ test('#1825 — collection à construire en entraînement : 32 → copie corrig�
 	await addTimes(card, 'Ajouter un cube', 2);
 	expect(await chooseValidate(page, card)).toBe('Faux');
 
-	// La consigne seule, le plan verrouillé (sans réserve visible) avec la construction posée
-	await expect(card.locator('.flip-card-back').getByText('Construis 34.')).toBeVisible();
+	// La consigne n'est jamais répétée au verso ; le plan verrouillé (sans réserve visible) avec la construction posée
+	await expect(card.locator('.flip-card-back').getByText('Construis 34.')).toHaveCount(0);
 	const locked = card.locator('.flip-card-back .construire-plan-verrouille');
 	await expect(locked.first()).toBeVisible();
 	await expect(locked.first().locator('g.collection-objet')).toHaveCount(5);
@@ -1008,7 +1008,7 @@ test('#1825 — monnaie à construire en entraînement : 32 € → plan verroui
 	await expect(right.getByText('Correction', { exact: true })).toHaveCount(0);
 });
 
-test('#1825 — flash-card à construire retournée : la construction juste seule (ni plan à remplir, ni réserve)', async ({
+test('#1825 — flash-card à construire retournée : la construction juste seule, sans la consigne (ni plan à remplir, ni réserve)', async ({
 	page
 }) => {
 	test.setTimeout(180_000);
@@ -1020,9 +1020,9 @@ test('#1825 — flash-card à construire retournée : la construction juste seul
 	const card = await openFlash(page, id, 1);
 	await expect(card.getByText('Construis 34.').first()).toBeVisible();
 	await card.getByRole('button', { name: 'Voir la correction' }).click();
-	// Le dos : la consigne et la construction juste seule (3 barres + 4 cubes), ni plan à remplir ni réserve
+	// Le dos : la construction juste seule (3 barres + 4 cubes), ni plan à remplir ni réserve ; la consigne n'y est pas répétée
 	const back = card.locator('.flip-card-back');
-	await expect(back.getByText('Construis 34.')).toBeVisible();
+	await expect(back.getByText('Construis 34.')).toHaveCount(0);
 	await expect(
 		back
 			.getByRole('img', { name: "Collection d'objets", exact: true })
@@ -1060,9 +1060,10 @@ const SOMMES_DIFFERENCES_CE2 = [
 	'de71495c-b88c-4b42-9cd7-3562847aedfc'
 ];
 
-/** Valide sans répondre : la correction s'affiche ; rend ses formules sans espaces. */
+/** Valide sans répondre, ouvre « Correction » (le verso montre d'abord la réponse) ; rend ses formules sans espaces. */
 async function correctionFormulas(card: Locator): Promise<string> {
 	await card.getByRole('button', { name: 'Valider' }).click();
+	await card.getByTestId('verso-toggle').click();
 	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
 	const all = await card.locator('math-span, math-div').allTextContents();
 	// Sans espaces, ni alignement (&), ni gras / couleur du facteur : « 13\times7=10\times7+3\times7 »

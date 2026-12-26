@@ -1,0 +1,34 @@
+{
+	"id": "9408c663-7a6a-4b82-9b81-2a15c4334d6e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > propriétés",
+		"point": "2-261"
+	},
+	"title": "Cours : racines carrées, les règles de calcul",
+	"description": "Carte de cours : (√a)² = a, √(a²) = |a|, √(ab) = √a√b, √(a/b) = √a/√b, √(a + b) ≠ √a + √b",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que vaut $\\left(\\sqrt{a}\\right)^2$ ? Et $\\sqrt{a^2}$ ? Que valent $\\sqrt{ab}$, $\\sqrt{\\dfrac{a}{b}}$ et $\\sqrt{a+b}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $a\\geqslant0$, $\\sqrt{a}$ est le nombre **positif** dont le carré vaut $a$ : $\\left(\\sqrt{a}\\right)^2=a$.",
+					"Pour tout réel $a$ : $\\sqrt{a^2}=|a|$. Par exemple $\\sqrt{(-5)^2}=\\sqrt{25}=5$.",
+					"Pour $a\\geqslant0$ et $b\\geqslant0$ : $\\sqrt{ab}=\\sqrt{a}\\times\\sqrt{b}$ ; pour $b>0$ : $\\sqrt{\\dfrac{a}{b}}=\\dfrac{\\sqrt{a}}{\\sqrt{b}}$.",
+					"Pas de règle pour une somme : $\\sqrt{9+16}=\\sqrt{25}=5$, mais $\\sqrt{9}+\\sqrt{16}=3+4=7$. En général, $\\sqrt{a+b}\\neq\\sqrt{a}+\\sqrt{b}$."
+				]
+			},
+			"hint": "Pense à la définition : le nombre positif dont le carré vaut …"
+		}
+	],
+	"testSpecs": []
+}

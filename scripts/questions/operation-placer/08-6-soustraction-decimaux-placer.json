@@ -1,0 +1,377 @@
+{
+	"id": "01bdf786-3813-4281-a45e-15fd6d11c87b",
+	"title": "Place les nombres et calcule une soustraction de décimaux (jusqu’aux millièmes)",
+	"description": "Soustraction posée de décimaux (cassage) où l’élève place les nombres et la virgule : 125,4 − 3,75 ; 25,06 − 7,3 ; 47 − 3,85 ; 12,345 − 6,7 ; 30 − 4,85",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{eval:A/10;d}} − {{eval:B/100;d}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "B",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule juste après son chiffre des unités.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, les virgules l’une sous l’autre.",
+					"On calcule colonne par colonne, en partant de la droite ; la virgule du résultat se pose sous les autres virgules.",
+					"```operation\ncalcul: {{eval:A/10;d}} − {{eval:B/100;d}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{eval:A/10;d}} - {{eval:B/100;d}} = \\textcolor{{{color:primary.0}}}{{{eval:(A/10) - (B/100);d}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{eval:A/100;d}} − {{eval:B/10;d}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule juste après son chiffre des unités.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, les virgules l’une sous l’autre.",
+					"On calcule colonne par colonne, en partant de la droite ; la virgule du résultat se pose sous les autres virgules.",
+					"```operation\ncalcul: {{eval:A/100;d}} − {{eval:B/10;d}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{eval:A/100;d}} - {{eval:B/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:(A/100) - (B/10);d}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{n}} − {{eval:B/100;d}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..99"
+				},
+				{
+					"name": "B",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(B,10) != 0"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule juste après son chiffre des unités.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule, qu’on n’écrit pas, juste après son chiffre des unités.",
+					"On calcule colonne par colonne, en partant de la droite ; la virgule du résultat se pose sous les autres virgules.",
+					"```operation\ncalcul: {{n}} − {{eval:B/100;d}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{n}} - {{eval:B/100;d}} = \\textcolor{{{color:primary.0}}}{{{eval:n - (B/100);d}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{eval:A/1000;d}} − {{eval:B/10;d}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "10001..99999"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule juste après son chiffre des unités.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, les virgules l’une sous l’autre.",
+					"On calcule colonne par colonne, en partant de la droite ; la virgule du résultat se pose sous les autres virgules.",
+					"```operation\ncalcul: {{eval:A/1000;d}} − {{eval:B/10;d}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{eval:A/1000;d}} - {{eval:B/10;d}} = \\textcolor{{{color:primary.0}}}{{{eval:(A/1000) - (B/10);d}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{n}} − {{eval:B/100;d}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..90"
+				},
+				{
+					"name": "B",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(B,10) != 0", "mod(n,10) == 0"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule juste après son chiffre des unités.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, les virgules l’une sous l’autre. Un nombre entier a sa virgule, qu’on n’écrit pas, juste après son chiffre des unités.",
+					"On calcule colonne par colonne, en partant de la droite ; la virgule du résultat se pose sous les autres virgules.",
+					"```operation\ncalcul: {{n}} − {{eval:B/100;d}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{n}} - {{eval:B/100;d}} = \\textcolor{{{color:primary.0}}}{{{eval:n - (B/100);d}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "125,4 − 3,75 = 121,65, bien placés",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["121,65"]
+		},
+		{
+			"description": "125,4 − 3,75 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["121,65@0;-1"]
+		},
+		{
+			"description": "125,4 − 3,75 : bien placés, résultat faux (131,65)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["131,65"]
+		},
+		{
+			"description": "125,4 − 3,75 : virgule oubliée (12165)",
+			"variationIndex": 0,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["12165"]
+		},
+		{
+			"description": "25,06 − 7,3 = 17,76, bien placés",
+			"variationIndex": 1,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["17,76"]
+		},
+		{
+			"description": "25,06 − 7,3 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["17,76@0;-1"]
+		},
+		{
+			"description": "25,06 − 7,3 : bien placés, résultat faux (27,76)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["27,76"]
+		},
+		{
+			"description": "25,06 − 7,3 : virgule oubliée (1776)",
+			"variationIndex": 1,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1776"]
+		},
+		{
+			"description": "47 − 3,85 = 43,15, bien placés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "47",
+				"B": "385"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["43,15"]
+		},
+		{
+			"description": "47 − 3,85 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "47",
+				"B": "385"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["43,15@0;-1"]
+		},
+		{
+			"description": "47 − 3,85 : bien placés, résultat faux (53,15)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "47",
+				"B": "385"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["53,15"]
+		},
+		{
+			"description": "47 − 3,85 : virgule oubliée (4315)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "47",
+				"B": "385"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4315"]
+		},
+		{
+			"description": "12,345 − 6,7 = 5,645, bien placés",
+			"variationIndex": 3,
+			"variables": {
+				"A": "12345",
+				"B": "67"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["5,645"]
+		},
+		{
+			"description": "12,345 − 6,7 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 3,
+			"variables": {
+				"A": "12345",
+				"B": "67"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5,645@0;-1"]
+		},
+		{
+			"description": "12,345 − 6,7 : bien placés, résultat faux (15,645)",
+			"variationIndex": 3,
+			"variables": {
+				"A": "12345",
+				"B": "67"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["15,645"]
+		},
+		{
+			"description": "12,345 − 6,7 : virgule oubliée (5645)",
+			"variationIndex": 3,
+			"variables": {
+				"A": "12345",
+				"B": "67"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5645"]
+		},
+		{
+			"description": "30 − 4,85 = 25,15, bien placés",
+			"variationIndex": 4,
+			"variables": {
+				"n": "30",
+				"B": "485"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["25,15"]
+		},
+		{
+			"description": "30 − 4,85 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 4,
+			"variables": {
+				"n": "30",
+				"B": "485"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["25,15@0;-1"]
+		},
+		{
+			"description": "30 − 4,85 : bien placés, résultat faux (35,15)",
+			"variationIndex": 4,
+			"variables": {
+				"n": "30",
+				"B": "485"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["35,15"]
+		},
+		{
+			"description": "30 − 4,85 : virgule oubliée (2515)",
+			"variationIndex": 4,
+			"variables": {
+				"n": "30",
+				"B": "485"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2515"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > soustraction",
+		"point": "6-198"
+	}
+}

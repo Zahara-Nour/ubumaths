@@ -55,8 +55,7 @@ function message(overrides: Partial<PrivateMessage>): PrivateMessage {
 		recipient_count: 1,
 		has_attachments: false,
 		attachment_count: 0,
-		parent_message_id: null,
-		thread_root_id: null,
+		in_conversation: false,
 		...overrides
 	};
 }

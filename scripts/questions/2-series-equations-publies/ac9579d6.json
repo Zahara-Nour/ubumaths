@@ -1,0 +1,1006 @@
+{
+	"id": "ac9579d6-7d48-4b88-8d2f-e8c5319867db",
+	"title": "Résoudre une équation x² = a",
+	"description": "Ensemble des solutions de x² = a : carré parfait, racine non entière, a = 0 ou a < 0, racine à simplifier (x² = 12)",
+	"grades": ["2"],
+	"level": 6,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{n}} ; {{n}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{n}} \\}",
+							"message": "Deux nombres opposés ont le même carré : il y a une autre solution.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:(n)^2/2}} \\}",
+							"message": "$x^2$ n'est pas $2x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée.",
+							"label": "Divisé par 2"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $x^2={{eval:(n)^2}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres dont le carré vaut $a>0$ sont $\\sqrt{a}$ et $-\\sqrt{a}$ : **deux** solutions. Si $a=0$, une seule ($0$) ; si $a<0$, aucune (un carré est positif).",
+					"${{eval:(n)^2}}>0$ et $\\sqrt{ {{eval:(n)^2}} }={{n}}$ : $x^2={{eval:(n)^2}}\\iff x={{n}} \\text{ ou } x=-{{n}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ -{{n}} ; {{n}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -\\sqrt{ {{a}} } ; \\sqrt{ {{a}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ \\sqrt{ {{a}} } \\}",
+							"message": "Deux nombres opposés ont le même carré : il y a une autre solution.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:(a)/2}} \\}",
+							"message": "$x^2$ n'est pas $2x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée.",
+							"label": "Divisé par 2"
+						},
+						{
+							"answer": "\\{ -{{a}} ; {{a}} \\}",
+							"message": "Tu as gardé le nombre tel quel : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $x^2={{a}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..23"
+				}
+			],
+			"conditions": ["mod(a,4) != 0", "mod(a,9) != 0"],
+			"correction": {
+				"steps": [
+					"Les nombres dont le carré vaut $a>0$ sont $\\sqrt{a}$ et $-\\sqrt{a}$ : **deux** solutions. Si $a=0$, une seule ($0$) ; si $a<0$, aucune (un carré est positif).",
+					"${{a}}>0$ : $x^2={{a}}\\iff x=\\sqrt{ {{a}} } \\text{ ou } x=-\\sqrt{ {{a}} }$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ -\\sqrt{ {{a}} } ; \\sqrt{ {{a}} } \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\{ 0 \\}|\\varnothing}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ -\\sqrt{ {{n}} } ; \\sqrt{ {{n}} } \\}}}",
+							"message": "{{if:t==0|$x^2=0$ a une solution : le nombre dont le carré est $0$.|Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal.}}",
+							"label": "Cas x² = 0 ou x² négatif mal traité"
+						},
+						{
+							"answer": "{{if:t==0|\\varnothing|\\{ -\\sqrt{ {{n}} } \\}}}",
+							"message": "Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal.",
+							"label": "Racine d’un nombre négatif"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $x^2={{eval:-(t)*(n)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "1..20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres dont le carré vaut $a>0$ sont $\\sqrt{a}$ et $-\\sqrt{a}$ : **deux** solutions. Si $a=0$, une seule ($0$) ; si $a<0$, aucune (un carré est positif).",
+					"{{if:t==0|$x^2=0\\iff x=0$ : une seule solution.|${{eval:-(n)}}<0$ et un carré n'est jamais négatif : aucune solution.}}",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:t==0|\\{ 0 \\}|\\varnothing}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{k}}\\sqrt{ {{m}} } ; {{k}}\\sqrt{ {{m}} } \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}}\\sqrt{ {{m}} } \\}",
+							"message": "Deux nombres opposés ont le même carré : il y a une autre solution.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:-(k)*(m)}} ; {{eval:(k)*(m)}} \\}",
+							"message": "Simplifie la racine en sortant le carré parfait : $\\sqrt{k^2m}=k\\sqrt{m}$, la racine reste sur $m$.",
+							"label": "Racine de m oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:(k)^2*(m)/2}} \\}",
+							"message": "$x^2$ n'est pas $2x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée.",
+							"label": "Divisé par 2"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $x^2={{eval:(k)^2*(m)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|6|7"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les nombres dont le carré vaut $a>0$ sont $\\sqrt{a}$ et $-\\sqrt{a}$ : **deux** solutions. Si $a=0$, une seule ($0$) ; si $a<0$, aucune (un carré est positif).",
+					"${{eval:(k)^2*(m)}}>0$ : $x=\\sqrt{ {{eval:(k)^2*(m)}} }$ ou $x=-\\sqrt{ {{eval:(k)^2*(m)}} }$.",
+					"On simplifie la racine : $\\sqrt{ {{eval:(k)^2*(m)}} }=\\sqrt{ {{eval:(k)^2}}\\times{{m}} }=\\sqrt{ {{eval:(k)^2}} }\\times\\sqrt{ {{m}} }={{k}}\\sqrt{ {{m}} }$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ -{{k}}\\sqrt{ {{m}} } ; {{k}}\\sqrt{ {{m}} } \\}}$."
+				]
+			}
+		},
+		{
+			"hint": "Commence par isoler $x^2$ dans un membre : il faut passer le nombre de l'autre côté, puis diviser par le coefficient de $x^2$.",
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ -{{p}} ; {{p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{p}} \\}",
+							"message": "Deux nombres opposés ont le même carré : il y a une autre solution.",
+							"label": "Solution négative oubliée"
+						},
+						{
+							"answer": "\\varnothing",
+							"message": "Vérifie le signe : quand le nombre change de membre, il change de signe.",
+							"label": "Signe du nombre déplacé"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:a*x^2-(b)}}=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*p^2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ : ${{eval:a*x^2-(b)}}=0\\iff {{eval:a*x^2}}={{b}}\\iff x^2={{eval:p^2}}$.",
+					"Les nombres dont le carré vaut ${{eval:p^2}}>0$ sont $\\sqrt{ {{eval:p^2}} }={{p}}$ et $-{{p}}$ : **deux** solutions.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ -{{p}} ; {{p}} \\}}$."
+				]
+			}
+		},
+		{
+			"hint": "Isole $x^2$, puis regarde le signe du nombre obtenu : un carré ne peut pas être négatif.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|\\{ -{{p}} ; {{p}} \\}|{{if:m==1|\\{ 0 \\}|\\varnothing}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|\\{ {{p}} \\}|{{if:m==1|\\varnothing|\\{ -\\sqrt{\\frac{ {{r}} }{ {{a}} }} ; \\sqrt{\\frac{ {{r}} }{ {{a}} }} \\}}}}}",
+							"message": "{{if:m==0|Deux nombres opposés ont le même carré : il y a une autre solution.|{{if:m==1|$x^2=0$ a une solution : le nombre dont le carré est $0$.|Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal.}}}}",
+							"label": "Cas mal traité (deux, une ou aucune solution)"
+						},
+						{
+							"answer": "{{if:m==0|\\varnothing|{{if:m==1|\\varnothing|\\{ -\\sqrt{\\frac{ {{r}} }{ {{a}} }} ; \\sqrt{\\frac{ {{r}} }{ {{a}} }} \\}}}}}",
+							"message": "Vérifie le signe : quand le nombre change de membre, il change de signe.",
+							"label": "Signe du nombre déplacé"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:a*x^2+(b)}}=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "z0",
+					"expression": "eval:(1-m)*(2-m)/2"
+				},
+				{
+					"name": "z2",
+					"expression": "eval:m*(m-1)/2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-z0*a*p^2+z2*r"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ : ${{eval:a*x^2+(b)}}=0\\iff {{eval:a*x^2}}={{eval:-(b)}}\\iff {{if:m==0|x^2={{eval:p^2}}|{{if:m==1|x^2=0|x^2={{eval:-(b)/(a)}}}}}}$.",
+					"{{if:m==0|Les nombres dont le carré vaut ${{eval:p^2}}>0$ sont ${{p}}$ et $-{{p}}$ : **deux** solutions.|{{if:m==1|Le seul nombre dont le carré est nul est $0$ : **une** solution.|${{eval:-(b)/(a)}}<0$ et un carré n'est jamais négatif : **aucune** solution.}}}}",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:m==0|\\{ -{{p}} ; {{p}} \\}|{{if:m==1|\\{ 0 \\}|\\varnothing}}}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Un carré égal à un nombre : regarde d'abord le signe de ce nombre. S'il est positif, la quantité entre parenthèses peut valoir deux nombres opposés.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|\\{ {{eval:c-p}} ; {{eval:c+p}} \\}|{{if:m==1|\\{ {{c}} \\}|\\varnothing}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|\\{ {{eval:(c)+(p)}} \\}|{{if:m==1|\\varnothing|\\{ {{c}}-\\sqrt{ {{r}} } ; {{c}}+\\sqrt{ {{r}} } \\}}}}}",
+							"message": "{{if:m==0|Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres.|{{if:m==1|Un carré peut valoir $0$ : la parenthèse est alors nulle.|Un carré n'est jamais négatif : regarde le signe du nombre auquel il est égal.}}}}",
+							"label": "Cas mal traité (deux, une ou aucune solution)"
+						},
+						{
+							"answer": "{{if:m==0|\\{ {{eval:-(c)-(p)}} ; {{eval:-(c)+(p)}} \\}|{{if:m==1|\\{ {{eval:-(c)}} \\}|\\{ {{c}}-\\sqrt{ {{r}} } ; {{c}}+\\sqrt{ {{r}} } \\}}}}}",
+							"message": "Tu as trouvé les valeurs de la parenthèse : vérifie le signe quand tu en déduis $x$, en remplaçant $x$ par ta valeur.",
+							"label": "Signe de c"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $(x{{eval:-(c);+}})^2={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(1-m)*(2-m)/2*p^2-m*(m-1)/2*r"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{if:m==0|$(x{{eval:-(c);+}})^2={{k}}>0$ : $x{{eval:-(c);+}}={{eval:sqrt(k)}}$ ou $x{{eval:-(c);+}}=-{{eval:sqrt(k)}}$.|{{if:m==1|$(x{{eval:-(c);+}})^2=0$ : le seul nombre dont le carré est nul est $0$, donc $x{{eval:-(c);+}}=0$.|${{k}}<0$ et un carré n'est jamais négatif : l'équation n'a **aucune** solution.}}}}",
+					"{{if:m==0|$x={{c}}+{{p}}={{eval:c+p}}$ ou $x={{c}}-{{p}}={{eval:c-p}}$.|{{if:m==1|$x={{c}}$.|Aucun nombre ne convient.}}}}",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:m==0|\\{ {{eval:c-p}} ; {{eval:c+p}} \\}|{{if:m==1|\\{ {{c}} \\}|\\varnothing}}}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-7;7\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "7"
+			},
+			"description": "x² = 49 : S = {−7 ; 7}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-24{,}5;24{,}5\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "7"
+			},
+			"description": "Erreur : a/2 {−24,5 ; 24,5}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\sqrt{11};\\sqrt{11}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "11"
+			},
+			"description": "x² = 11 : S = {−√11 ; √11}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "5",
+				"t": "0"
+			},
+			"description": "x² = 0 : S = {0}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "5",
+				"t": "1"
+			},
+			"description": "x² = −5 : S = ∅",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{-2\\sqrt{3};2\\sqrt{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"m": "3"
+			},
+			"description": "x² = 12 : S = {−2√3 ; 2√3}",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\{-\\sqrt{12};\\sqrt{12}\\}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["intervalForm"]
+			},
+			"variables": {
+				"k": "2",
+				"m": "3"
+			},
+			"description": "Racine non simplifiée {−√12 ; √12}",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\{-3;3\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"x": "x|x"
+			},
+			"description": "F6 ax²−b : 2x² − 18 = 0 : S = {−3 ; 3}",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"x": "x|x"
+			},
+			"description": "F6 ax²−b : une seule solution",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\{-3\\sqrt{2};3\\sqrt{2}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"x": "x|x"
+			},
+			"description": "F6 ax²−b : non divisé par a : ±3√2",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\{-9;9\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"x": "x|x"
+			},
+			"description": "F6 ax²−b : x = b/a : {−9 ; 9}",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\{-5;5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"p": "5",
+				"x": "x|x"
+			},
+			"description": "F6 ax²−b : x² − 25 = 0 : S = {−5 ; 5}",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : 3x² − 12 = 0 : S = {−2 ; 2}",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : 3x² − 12 = 0 : une seule",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"m": "1",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : 4x² = 0 : S = {0}",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"m": "1",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : 4x² = 0 : ∅ au lieu de {0}",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"m": "2",
+				"p": "2",
+				"r": "8",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : 2x² + 8 = 0 : S = ∅",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"m": "2",
+				"p": "2",
+				"r": "8",
+				"x": "x|x"
+			},
+			"description": "F6 ax²+b : des solutions quand il n'y en a pas",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\{1;5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x − 3)² = 4 : S = {1 ; 5}",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{5\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : seule c + √k",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : c oublié : {−2 ; 2}",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{-5;-1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : signe de c : {−5 ; −1}",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{-7;-1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-4",
+				"m": "0",
+				"p": "3",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x + 4)² = 9 : S = {−7 ; −1}",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5",
+				"m": "1",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x − 5)² = 0 : S = {5}",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5",
+				"m": "1",
+				"p": "2",
+				"r": "1",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x − 5)² = 0 : ∅",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "2",
+				"r": "4",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x − 2)² = −4 : S = ∅",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\{0;4\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "2",
+				"r": "4",
+				"x": "x|x"
+			},
+			"description": "F6 (x−c)² : (x − 2)² = −4 : une solution donnée",
+			"variationIndex": 6
+		},
+		{
+			"description": "Erreur prévue : {n}",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{7\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il y a une autre solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : {n²/2}",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["\\{\\frac{49}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas $2 x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : {√a}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["\\{\\sqrt{11}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il y a une autre solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : {a/2}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["\\{\\frac{11}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas $2 x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : {−a ; a}",
+			"variationIndex": 1,
+			"variables": {
+				"a": "11"
+			},
+			"answers": ["\\{-11;11\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le nombre tel quel : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ (t = 0)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"t": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 = 0$ a une solution : le nombre dont le carré est $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {±√n} (t = 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"t": "1"
+			},
+			"answers": ["\\{-\\sqrt{5};\\sqrt{5}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal."
+			}
+		},
+		{
+			"description": "Erreur prévue : {−√n} (t = 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"t": "1"
+			},
+			"answers": ["\\{-\\sqrt{5}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k√m}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"m": "3"
+			},
+			"answers": ["\\{2\\sqrt{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il y a une autre solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : {−km ; km}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"m": "3"
+			},
+			"answers": ["\\{-6;6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Simplifie la racine en sortant le carré parfait : $\\sqrt{k^2m}=k\\sqrt{m}$, la racine reste sur $m$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k²m/2}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2",
+				"m": "3"
+			},
+			"answers": ["\\{6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas $2 x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : {p}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il y a une autre solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand le nombre change de membre, il change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : {p} (m = 0)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : il y a une autre solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ (m = 1)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "4",
+				"m": "1",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 = 0$ a une solution : le nombre dont le carré est $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : {±√(r/a)} (m = 2)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"m": "2",
+				"p": "2",
+				"r": "8"
+			},
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du nombre auquel $x^2$ est égal."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ (m = 0)",
+			"variationIndex": 5,
+			"variables": {
+				"a": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : quand le nombre change de membre, il change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : {c + p} (m = 0)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\{5\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ont le même carré : la parenthèse peut valoir deux nombres."
+			}
+		},
+		{
+			"description": "Erreur prévue : ∅ (m = 1)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"m": "1",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré peut valoir $0$ : la parenthèse est alors nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : {c ± √r} (m = 2)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "2",
+				"m": "2",
+				"p": "2",
+				"r": "4"
+			},
+			"answers": ["\\{0;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : regarde le signe du nombre auquel il est égal."
+			}
+		},
+		{
+			"description": "Erreur prévue : {−c ± p} (m = 0)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "3",
+				"m": "0",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\{-5;-1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé les valeurs de la parenthèse : vérifie le signe quand tu en déduis $x$, en remplaçant $x$ par ta valeur."
+			}
+		},
+		{
+			"description": "Erreur prévue : {−c} (m = 1)",
+			"variationIndex": 6,
+			"variables": {
+				"c": "5",
+				"m": "1",
+				"p": "2",
+				"r": "1"
+			},
+			"answers": ["\\{-5\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé les valeurs de la parenthèse : vérifie le signe quand tu en déduis $x$, en remplaçant $x$ par ta valeur."
+			}
+		}
+	]
+}

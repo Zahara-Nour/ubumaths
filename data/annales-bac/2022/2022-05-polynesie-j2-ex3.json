@@ -1,0 +1,13 @@
+{
+	"title": "Une colonie d'oiseaux observée depuis 2021",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["TSPE-387", "1SPE-377", "1SPE-287", "TSPE-386", "TSPE-385", "TSPE-432", "TSPE-392"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Q3.b : virgule ajoutée après « u_{n+1} = f(u_n) »."
+	]
+}

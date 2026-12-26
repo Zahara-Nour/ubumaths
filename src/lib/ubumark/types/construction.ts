@@ -31,7 +31,14 @@ export const CONSTRUCTION_TOOLS = [
 	'compas',
 	'report',
 	'rapporteur',
-	'regle'
+	'regle',
+	// Outil n° 82 (chantier `outil-colorier-region`) : un toucher colore la zone fermée qui l'entoure
+	'colorier',
+	// Outil n° 86 : poser les noms des sommets, poser les codes (traits, angle droit)
+	'noms',
+	'codes',
+	// Outil n° 85 (`outil-demi-droite`) : l'origine, puis un point de passage
+	'demidroite'
 ] as const;
 export type ConstructionTool = (typeof CONSTRUCTION_TOOLS)[number];
 
@@ -69,7 +76,12 @@ export const PLAIN_PAPER_TOOLS: Partial<Record<ConstructionCheckKind, Constructi
 	// Chantier `regle-graduee` (ADR 0036) : segment de longueur donnée, papier uni seulement
 	segment: ['regle', 'segment'],
 	// N° 26 (`amelioration`) : mesurer un segment, la règle graduée seule
-	mesure_segment: ['regle']
+	mesure_segment: ['regle'],
+	// Outil n° 83 (`outil-compas-arcs`) : reports bout à bout, papier uni seulement ; ni règle
+	// graduée (on mesurerait au lieu de reporter), ni compas libre
+	segment_somme: ['report', 'segment'],
+	// Chantier `epures-achras`, lot 3 : comme le triangle, papier uni (épure) seulement
+	regulier: ['segment', 'compas', 'report', 'droite']
 };
 
 /** `bissectrice(A, O, B)` : trois points nommés, le sommet au milieu (lot 9, § 25) */
@@ -80,6 +92,123 @@ const BISSECTRICE_REGEX =
 export function bissectriceOf(expression: string): [string, string, string] | null {
 	const match = BISSECTRICE_REGEX.exec(expression.trim());
 	return match ? [match[1], match[2], match[3]] : null;
+}
+
+/** `mediatrice(A, B)` / `milieu(A, B)` : deux points nommés */
+const RULER_MIDPOINT_REGEX = {
+	droite: /^m[eé]diatrice\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)$/,
+	point: /^milieu\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)$/
+} as const;
+
+/**
+ * Outil n° 38 (chantier `outil-equerre-uni`) : une vérification dont le milieu peut se
+ * marquer à la règle graduée, `droite m = mediatrice(A, B)` ou `point M = milieu(A, B)` :
+ * ses deux points ; null sinon
+ */
+export function rulerMidpointOf(check: ConstructionCheck): [string, string] | null {
+	if (check.kind !== 'droite' && check.kind !== 'point') return null;
+	const match = RULER_MIDPOINT_REGEX[check.kind].exec(check.expression.trim());
+	return match ? [match[1], match[2]] : null;
+}
+
+/** Image d'un point par une rotation : l'antécédent, le centre, l'angle (degrés, + = sens trigonométrique) */
+export interface PointRotation {
+	source: string;
+	center: string;
+	angle: number;
+}
+
+const ROTATION_REGEX =
+	/^rotation\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*(centre|angle)\s*=\s*([^,()]+?)\s*,\s*(centre|angle)\s*=\s*([^,()]+?)\s*\)$/;
+
+/**
+ * Outil n° 71a : `rotation(A, centre=O, angle=50)` (arguments nommés dans un ordre
+ * ou l'autre) ; null pour une autre expression. L'angle peut ne pas être un nombre
+ * (NaN) : l'erreur d'auteur le dit.
+ */
+export function rotationOf(expression: string): PointRotation | null {
+	const match = ROTATION_REGEX.exec(expression.trim());
+	if (!match || match[2] === match[4]) return null;
+	const [center, angle] = match[2] === 'centre' ? [match[3], match[5]] : [match[5], match[3]];
+	if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(center)) return null;
+	return { source: match[1], center, angle: Number(angle) };
+}
+
+/** Image d'un point par une homothétie : l'antécédent, le centre, le rapport */
+export interface PointHomothety {
+	source: string;
+	center: string;
+	ratio: number;
+}
+
+const HOMOTHETY_REGEX =
+	/^homothetie\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*(centre|rapport)\s*=\s*([^,()]+?)\s*,\s*(centre|rapport)\s*=\s*([^,()]+?)\s*\)$/;
+
+/**
+ * Outil n° 71b : `homothetie(A, centre=O, rapport=1.5)` (arguments nommés dans un ordre
+ * ou l'autre) ; null pour une autre expression. Le rapport peut ne pas être un nombre
+ * (NaN) : l'erreur d'auteur le dit.
+ */
+export function homothetyOf(expression: string): PointHomothety | null {
+	const match = HOMOTHETY_REGEX.exec(expression.trim());
+	if (!match || match[2] === match[4]) return null;
+	const [center, ratio] = match[2] === 'centre' ? [match[3], match[5]] : [match[5], match[3]];
+	if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(center)) return null;
+	return { source: match[1], center, ratio: Number(ratio) };
+}
+
+/** Image d'un point par une translation : l'antécédent, et le vecteur de `from` vers `to` */
+export interface PointTranslation {
+	source: string;
+	from: string;
+	to: string;
+}
+
+const TRANSLATION_REGEX =
+	/^translation\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*vecteur\s*=\s*\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)\s*\)$/;
+
+/**
+ * Outil n° 71c : `translation(M, vecteur=(A, B))` ; null pour une autre expression
+ * (un vecteur nommé, `vecteur=v`, n'est pas pris)
+ */
+export function translationOf(expression: string): PointTranslation | null {
+	const match = TRANSLATION_REGEX.exec(expression.trim());
+	return match ? { source: match[1], from: match[2], to: match[3] } : null;
+}
+
+/**
+ * Palette des points sur papier uni : celle de `PLAIN_PAPER_TOOLS`, plus le rapporteur
+ * quand un point est l'image par une rotation (outil n° 71a), la règle graduée quand
+ * il est l'image par une homothétie (outil n° 71b)
+ */
+export function plainPaperPointTools(checks: readonly ConstructionCheck[]): ConstructionTool[] {
+	const tools = [...(PLAIN_PAPER_TOOLS.point ?? [])];
+	const points = checks.filter((c) => c.kind === 'point');
+	if (points.some((c) => rotationOf(c.expression) !== null)) tools.push('rapporteur');
+	if (points.some((c) => homothetyOf(c.expression) !== null)) tools.push('regle');
+	return tools;
+}
+
+/**
+ * Perpendiculaire ou parallèle à un trait droit par un point (outil n° 40, chantier
+ * `outil-equerre-uni`) : `perpendiculaire(A, d)`, `parallele(A, d)` ; à l'équerre
+ * sur papier uni
+ */
+export interface ThroughLine {
+	kind: 'perpendiculaire' | 'parallele';
+	point: string;
+	line: string;
+}
+
+const THROUGH_LINE_REGEX =
+	/^(perpendiculaire|parall[eè]le)\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_']*)\s*\)$/;
+
+/** Le point et le trait d'une perpendiculaire ou d'une parallèle ; null pour une autre expression */
+export function throughLineOf(expression: string): ThroughLine | null {
+	const match = THROUGH_LINE_REGEX.exec(expression.trim());
+	if (!match) return null;
+	const kind = match[1] === 'perpendiculaire' ? 'perpendiculaire' : 'parallele';
+	return { kind, point: match[2], line: match[3] };
 }
 
 /**
@@ -141,14 +270,21 @@ export const LINE_GRID_TOOLS: ConstructionTool[] = ['droite', 'equerre', 'compas
  * Compas avec l'angle
  */
 export function triangleTools(
-	check: Pick<TriangleCheck, 'angles' | 'lengths'>,
+	check: Pick<TriangleCheck, 'angles' | 'lengths' | 'model'>,
 	grid = false
 ): ConstructionTool[] {
+	// Triangle à reproduire (n° 47) : sur quadrillage, au segment seul
+	if (check.model) return ['segment'];
 	// Triangle rectangle (n° 20) : l'équerre et le Report sur papier uni, le segment seul sur quadrillage
 	if (rightAngleOf(check)) {
 		if (grid) return ['segment'];
-		// Côté coté en cm (PR 4 de `regle-graduee`) : la règle graduée à la place du Report
-		if (check.lengths.some(isRuledLength)) return ['segment', 'equerre', 'regle'];
+		// Côté coté en cm (PR 4 de `regle-graduee`) : la règle graduée à la place du Report ;
+		// l'hypoténuse en cm (outil n° 96) : le compas piqué au bout de [AB], ouvert sur la règle
+		if (check.lengths.some(isRuledLength)) {
+			return hypotenuseOf(check)
+				? ['segment', 'equerre', 'compas', 'regle']
+				: ['segment', 'equerre', 'regle'];
+		}
 		return check.lengths.length > 0 ? ['segment', 'equerre', 'report'] : ['segment', 'equerre'];
 	}
 	// Triangle quelconque coté en cm (chantier `triangle-cote-cm`, décision de David du
@@ -176,7 +312,21 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	'angle',
 	'mesure',
 	'segment',
-	'mesure_segment'
+	'mesure_segment',
+	'segment_par',
+	'arc',
+	'segment_somme',
+	'colorier',
+	'codes',
+	'demidroite_par',
+	'point_sur',
+	'pave',
+	// Outil n° 106 : losange à construire (`LosangeCheck`)
+	'losange',
+	// Outil n° 1 (§ 1b) : image par une translation (`TranslationCheck`)
+	'translation',
+	// Épure (chantier `epures-achras`, lot 3) : polygone régulier (`RegularCheck`)
+	'regulier'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -261,7 +411,63 @@ export const DIAGONAL_RECTANGLE_TOOLS: ConstructionTool[] = ['segment', 'compas'
 export function isDiagonalRectangleCheck(
 	check: ConstructionCheck
 ): check is DiagonalRectangleCheck {
-	return 'diagonal' in check;
+	return check.kind === 'rectangle' && 'diagonal' in check;
+}
+
+/**
+ * Losange à construire (outil n° 106, phase 0 validée par David le 2026-11-30,
+ * `docs/wip/outil-triangle-losange-progress.md` § 2), papier uni, seul dans la figure :
+ * - `losange A ; B ; C ; D : AB = 5 cm ; AC = 8 cm` : la diagonale [AC] est tracée,
+ *   l'élève construit B et D au compas (Segment · Compas · Règle graduée) ;
+ * - `losange A ; B ; C ; D : DAB = 60` : le côté [AB] est tracé (sa longueur est le
+ *   côté du losange), l'élève construit D au rapporteur, puis C au compas
+ *   (Segment · Rapporteur · Compas · Règle graduée).
+ */
+export interface LosangeCheck {
+	kind: 'losange';
+	points: [string, string, string, string];
+	construction:
+		| {
+				by: 'diagonale';
+				/** Longueur du côté [AB] (le côté du losange) */
+				side: { length: number; unit: LengthUnit };
+				/** Longueur de la diagonale [AC], tracée dans la figure */
+				diagonal: { length: number; unit: LengthUnit };
+		  }
+		| {
+				by: 'angle';
+				/** Mesure de l'angle DAB, en degrés entiers de 1 à 179 */
+				measure: number;
+		  };
+	line: number;
+}
+
+/** Nombre de côtés d'un polygone régulier à construire (les épures du lot 3) */
+export const REGULAR_SIDES = [3, 4, 6] as const;
+export type RegularSides = (typeof REGULAR_SIDES)[number];
+
+/**
+ * Polygone régulier à construire, dans une épure seulement (chantier `epures-achras`, lot 3) :
+ * - `regulier 4 sur A ; B` : de côté [AB], déjà tracé, d'un côté ou de l'autre de (AB) ;
+ * - `regulier 6 dans O ; A` : inscrit dans le cercle de centre O, de sommet A.
+ */
+export interface RegularCheck {
+	kind: 'regulier';
+	sides: RegularSides;
+	by: 'cote' | 'centre';
+	/** A et B (côté), ou O et A (centre, sommet) */
+	points: [string, string];
+	line: number;
+}
+
+/** Palette du losange par la diagonale : Segment · Compas · Règle graduée */
+export const LOSANGE_DIAGONAL_TOOLS: ConstructionTool[] = ['segment', 'compas', 'regle'];
+/** Palette du losange par un angle : Segment · Rapporteur · Compas · Règle graduée */
+export const LOSANGE_ANGLE_TOOLS: ConstructionTool[] = ['segment', 'rapporteur', 'compas', 'regle'];
+
+/** La palette d'un losange à construire, selon ce qui est donné */
+export function losangeTools(check: LosangeCheck): ConstructionTool[] {
+	return check.construction.by === 'diagonale' ? LOSANGE_DIAGONAL_TOOLS : LOSANGE_ANGLE_TOOLS;
 }
 
 /**
@@ -279,8 +485,44 @@ export interface SymetriqueCheck {
 	line: number;
 }
 
+/**
+ * `pave A ; B ; C ; D ; E` (outil n° 102, chantier `outil-perspective-tracer`, phase 0
+ * validée par David le 2026-11-30) : la perspective cavalière d'un pavé (ou d'un cube)
+ * à compléter sur quadrillage. La face de devant ABCD (un rectangle aux bords du
+ * quadrillage, sommets dans l'ordre) et la fuyante [AE] sont tracées ; l'élève trace
+ * les sept autres arêtes au segment, les cachées en tirets. `back` : les noms de F, G,
+ * H (derrière B, C, D), absents de la figure, pour les messages et la correction ;
+ * sans eux, les messages disent où est l'arête. Seule dans la figure.
+ */
+export interface PaveCheck {
+	kind: 'pave';
+	points: [string, string, string, string, string];
+	back?: [string, string, string];
+	line: number;
+}
+
+/**
+ * `translation de A vers B` (outil n° 1, chantier `outil-figure-controles`, phase 0
+ * validée par David le 2026-11-30, § 1b) : l'élève trace au segment, sur quadrillage,
+ * l'image de tout ce qui est tracé (sauf le vecteur) par la translation qui transforme
+ * A en B ; `translation E ; F ; G de A vers B` : seulement les traits entre ces points.
+ */
+export interface TranslationCheck {
+	kind: 'translation';
+	/** A : le point de départ du vecteur */
+	from: string;
+	/** B : son point d'arrivée */
+	to: string;
+	/** Points listés (forme facultative) ; absent : tout le tracé */
+	points?: string[];
+	line: number;
+}
+
+/** Image d'une figure par une transformation (jugée par `symmetry.ts`) */
+export type ImageCheck = SymetriqueCheck | TranslationCheck;
+
 /** Vérifications qui jugent l'ensemble des segments : une seule par figure */
-export type SegmentFigureCheck = PolygonCheck | SymetriqueCheck;
+export type SegmentFigureCheck = PolygonCheck | ImageCheck;
 
 /**
  * `point A' = symetrie(A, axe=d)` : l'élève place un point là où l'expression
@@ -358,6 +600,19 @@ export function rightAngleOf(check: Pick<TriangleCheck, 'angles'>): TriangleAngl
 }
 
 /**
+ * Triangle rectangle dont l'hypoténuse est donnée (outil n° 96, `CAB = 90 ; BC = 5 cm`) :
+ * la longueur donnée est celle du côté opposé à l'angle droit, partie de l'autre bout
+ * de [AB] ; null sinon
+ */
+export function hypotenuseOf(
+	check: Pick<TriangleCheck, 'angles' | 'lengths'>
+): TriangleLength | null {
+	const right = rightAngleOf(check);
+	const [length] = check.lengths;
+	return right && length && length.side[0] === right.base ? length : null;
+}
+
+/**
  * Un angle donné d'un triangle (lot 7) : `CAB = 40` — `vertex` (A ou B) est
  * son sommet, `base` l'autre bout de [AB] ; mesure entière en degrés, 1..179
  */
@@ -365,6 +620,11 @@ export interface TriangleAngle {
 	vertex: string;
 	base: string;
 	measure: number;
+	/**
+	 * Outil n° 1, § 1c : l'angle en C donné par l'auteur (`ACB = 75`), d'où celui-ci
+	 * est calculé (180 − l'autre angle − l'angle en C) ; absent sinon
+	 */
+	thirdAngle?: number;
 }
 
 /**
@@ -377,12 +637,16 @@ export interface TriangleAngle {
  * Triangle rectangle (n° 20) : un angle de 90° (construit à l'équerre), seul ou
  * avec la longueur du côté qui le porte (`CAB = 90 ; AC = u`, `AC = 3 carreaux`,
  * ou `AC = 4 cm` à la règle graduée, PR 4 de `regle-graduee`).
+ * À reproduire sur quadrillage (outil n° 47) : `reproduit DEF`, le modèle, seule
+ * donnée (`lengths` et `angles` vides) ; l'élève trace ABC, DEF déplacé.
  */
 export interface TriangleCheck {
 	kind: 'triangle';
 	points: [string, string, string];
 	lengths: TriangleLength[];
 	angles: TriangleAngle[];
+	/** Outil n° 47 : le triangle modèle à reproduire (A ↔ D, B ↔ E, C ↔ F) */
+	model?: [string, string, string];
 	line: number;
 }
 
@@ -481,11 +745,187 @@ export interface SegmentLengthCheck {
 	line: number;
 }
 
+/**
+ * `segment [AC]` (outil n° 45, chantier `outil-equerre-uni`) : l'élève trace le
+ * segment qui joint deux points (les diagonales d'un carré). Dans une figure
+ * composée seulement ; A et C sont des points de la figure ou construits à une
+ * étape d'avant.
+ */
+export interface SegmentThroughCheck {
+	kind: 'segment_par';
+	points: [string, string];
+	line: number;
+}
+
+/**
+ * Région à colorier (outil n° 82, chantier `outil-colorier-region`, phase 0 validée
+ * par David le 2026-11-29) : `colorier disque(O, rayon=3 cm)`, ou la partie commune
+ * d'un disque et d'un polygone de la figure, `colorier disque(P, rayon=4 cm) dans
+ * polygone(A, B, C, D)` (la chèvre dans son enclos). L'élève trace le cercle au
+ * compas (jugé comme `cercle(O, rayon=…)`), puis colorie au pot de peinture.
+ */
+export interface RegionCheck {
+	kind: 'colorier';
+	/** Le cercle du disque, jugé par `judgeCircles` : nom interne, jamais affiché */
+	disc: CircleCheck;
+	/**
+	 * Couronne (`sauf disque(O, rayon=2 cm)`, demandée par David le 2026-11-29) : le petit
+	 * disque retiré, même centre, rayon plus petit, même façon de donner le rayon
+	 */
+	hole?: CircleCheck;
+	/** Sommets du polygone (`dans polygone(…)`), tracé dans la figure ; absent : le disque seul */
+	within?: string[];
+	line: number;
+}
+
+/** Nom interne du cercle d'une région (pas un nom de point : jamais écrit par l'auteur) */
+export const REGION_DISC_NAME = '__disque';
+/** Nom interne du petit cercle d'une couronne */
+export const REGION_HOLE_NAME = '__trou';
+
+/** Les cercles à tracer d'une région : le disque, puis le petit disque d'une couronne */
+export function regionCircles(check: RegionCheck): CircleCheck[] {
+	return check.hole ? [check.disc, check.hole] : [check.disc];
+}
+
+/**
+ * `demidroite [CD)` (outil n° 85, chantier `outil-demi-droite`) : l'élève trace, à l'outil
+ * demi-droite, la demi-droite d'origine C qui passe par D. Dans une figure composée
+ * seulement (seule, elle en fait une d'une étape).
+ */
+export interface RayThroughCheck {
+	kind: 'demidroite_par';
+	/** L'origine, puis le point de passage */
+	points: [string, string];
+	line: number;
+}
+
+/** Une droite (AB), un segment [AB] ou une demi-droite [AB) de la figure, par deux points */
+export interface StraightRef {
+	kind: 'droite' | 'segment' | 'demidroite';
+	points: [string, string];
+}
+
+/** `(AB)`, `[AB]`, `[AB)` : comment l'écrire */
+export function straightRefText(ref: StraightRef): string {
+	const [a, b] = ref.points;
+	if (ref.kind === 'droite') return `(${a}${b})`;
+	return ref.kind === 'segment' ? `[${a}${b}]` : `[${a}${b})`;
+}
+
+/**
+ * `point F sur (AB) hors de [AB]` (outil n° 85) : l'élève place un point qui remplit une
+ * condition (sur un trait droit, et facultativement hors d'un autre), pas à une place
+ * exacte ; sur quadrillage seulement (un nœud qui la remplit), dans une figure composée.
+ */
+export interface PointOnCheck {
+	kind: 'point_sur';
+	name: string;
+	on: StraightRef;
+	off?: StraightRef;
+	line: number;
+}
+
+/**
+ * `arc(A, O, B)` (outil n° 84, chantier `outil-compas-arcs`, phase 0 validée par David le
+ * 2026-11-29) : l'élève trace au compas l'arc de centre O, de A à B dans le sens
+ * trigonométrique (la convention de `arc(A, O, B)` du langage des figures). `points` : A,
+ * O, B, dans l'ordre de l'auteur (les messages les disent ainsi). Plusieurs arcs forment
+ * une forme, jugée d'un bloc ; seuls dans la figure, au compas seul (quadrillage ou
+ * papier uni).
+ */
+export interface ArcCheck {
+	kind: 'arc';
+	points: [string, string, string];
+	line: number;
+}
+
+/**
+ * `segment AB = DE + EF + FD sur [Ax)` (outil n° 83, chantier `outil-compas-arcs`, phase 0
+ * validée par David le 2026-11-29) : l'élève reporte au Report les segments `sides` à la
+ * suite sur la demi-droite [Ax) (`ray`), puis trace [AB]. Juste : B construit et AB = la
+ * somme des longueurs, dans n'importe quel ordre. Deux segments au moins, chacun par deux
+ * points de la figure ; seul dans la figure, papier uni, Report · Segment. Un genre à part
+ * de `SegmentLengthCheck` : celui-là est lié à la règle graduée (longueur en mm, palette,
+ * figure composée), aucune de ses branches ne vaut ici.
+ */
+export interface SegmentSumCheck {
+	kind: 'segment_somme';
+	point: string;
+	end: string;
+	sides: [string, string][];
+	ray: string;
+	line: number;
+}
+
+/** L'écriture d'un segment bout à bout dans les messages : `segment AB = DE + EF + FD sur [Ax)` */
+export function segmentSumText(
+	check: Pick<SegmentSumCheck, 'point' | 'end' | 'sides' | 'ray'>
+): string {
+	const sum = check.sides.map((side) => side.join('')).join(' + ');
+	return `segment ${check.point}${check.end} = ${sum} sur [${check.point}${check.ray})`;
+}
+
+/** L'écriture d'un arc dans les messages à l'auteur : `arc(A, O, B)` */
+export function arcText(points: readonly [string, string, string]): string {
+	return `arc(${points.join(', ')})`;
+}
+
+/**
+ * `codes AB = AC ; angle droit A` (outil n° 86, chantier `outil-figure-codes`, phase 0
+ * validée par David le 2026-11-29) : les faits de l'énoncé sur un polygone tracé. Avec
+ * l'outil `codes`, l'élève les code (traits de longueurs égales, petit carré de l'angle
+ * droit) ; avec l'outil `noms`, il nomme les sommets, et les faits doivent être vrais
+ * sur le dessin avec SES noms. Un code juste que l'énoncé ne demande pas est accepté ;
+ * seul un code faux fait perdre. `equal` : groupes de côtés de même longueur, chaque côté
+ * par ses deux bouts ; `rightAngles` : les sommets des angles droits ; `equalAngles`
+ * (outil n° 91, `angle B = angle C`) : groupes d'angles de même mesure, chaque angle par son
+ * sommet (un coin de deux côtés), codés de petits arcs. Outil n° 92 : un angle d'un sommet de
+ * plusieurs coins (pied d'une hauteur) s'écrit par trois lettres, le sommet au milieu (`AHB`),
+ * dans `rightAngles` comme dans `equalAngles`. Seul dans la figure.
+ *
+ * Outil n° 94 (`codes symetrique A ; B par d`, chantier `outil-codes-symetrique`) : la
+ * construction du symétrique de chaque point par l'axe, donnée sur la figure (A', [AA']) ;
+ * l'élève code l'angle droit au pied de [AA'] et ses deux moitiés. Seul sur la ligne : les
+ * trois listes de faits sont alors vides.
+ */
+export interface CodesCheck {
+	kind: 'codes';
+	equal: [string, string][][];
+	equalAngles: string[][];
+	rightAngles: string[];
+	/** Outil n° 94 : les points (une lettre, l'image est la lettre et un prime) et l'axe */
+	symmetric?: { points: string[]; by: string };
+	line: number;
+}
+
+/** L'écriture des faits dans les messages à l'auteur : `codes AB = AC ; angle B = angle C ; angle droit A` */
+export function codesText(
+	check: Pick<CodesCheck, 'equal' | 'equalAngles' | 'rightAngles' | 'symmetric'>
+): string {
+	if (check.symmetric) {
+		return `codes symetrique ${check.symmetric.points.join(' ; ')} par ${check.symmetric.by}`;
+	}
+	const facts = [
+		...check.equal.map((group) => group.map((side) => side.join('')).join(' = ')),
+		...check.equalAngles.map((group) => group.map((vertex) => `angle ${vertex}`).join(' = ')),
+		...check.rightAngles.map((vertex) => `angle droit ${vertex}`)
+	];
+	return `codes ${facts.join(' ; ')}`;
+}
+
 export type ConstructionCheck =
+	| RegionCheck
 	| DroiteParCheck
+	| CodesCheck
+	| ArcCheck
+	| SegmentThroughCheck
+	| RayThroughCheck
+	| PointOnCheck
 	| SegmentFigureCheck
 	| RuledPolygonCheck
 	| DiagonalRectangleCheck
+	| LosangeCheck
 	| PointCheck
 	| LineCheck
 	| CircleCheck
@@ -493,7 +933,10 @@ export type ConstructionCheck =
 	| AngleCheck
 	| MeasureCheck
 	| SegmentLengthCheck
-	| SegmentMeasureCheck;
+	| SegmentSumCheck
+	| SegmentMeasureCheck
+	| PaveCheck
+	| RegularCheck;
 
 /** L'outil avec lequel se trace chaque vérification */
 export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
@@ -510,8 +953,202 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	mesure: 'rapporteur',
 	// Le segment est exigé aussi (cohérence du parseur) ; la règle graduée est l'outil de départ
 	segment: 'regle',
-	mesure_segment: 'regle'
+	mesure_segment: 'regle',
+	segment_par: 'segment',
+	arc: 'compas',
+	// Le segment est exigé aussi (cohérence du parseur) ; le Report est l'outil de départ
+	segment_somme: 'report',
+	colorier: 'colorier',
+	codes: 'codes',
+	demidroite_par: 'demidroite',
+	point_sur: 'point',
+	pave: 'segment',
+	losange: 'segment',
+	translation: 'segment',
+	regulier: 'segment'
 };
+
+/** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
+export function regionTools(check: RegionCheck): ConstructionTool[] {
+	const centered = centeredCircleOf(check.disc.expression);
+	return [...(centered ? centeredCircleTools(centered) : (['compas'] as const)), 'colorier'];
+}
+
+/**
+ * Figure composée (outil n° 45, chantier `outil-equerre-uni`, phase 0 validée par
+ * David le 2026-11-28) : la famille de chaque vérification ; deux familles dans
+ * une figure en font un programme de construction, une étape par `verifier:`.
+ * `null` : une vérification qui ne se mêle pas à une figure composée.
+ */
+export type CompositeFamily =
+	| 'segment'
+	| 'polygone'
+	| 'segment_par'
+	| 'cercle'
+	| 'point'
+	| 'droite_par'
+	| 'demidroite_par'
+	| 'point_sur'
+	| 'droite'
+	| 'triangle';
+
+export function compositeFamilyOf(check: ConstructionCheck): CompositeFamily | null {
+	if (check.kind === 'segment' || check.kind === 'segment_par') return check.kind;
+	// Outil n° 85 : la droite (AB), la demi-droite [CD), le point sous condition
+	if (check.kind === 'droite_par' || check.kind === 'demidroite_par') return check.kind;
+	if (check.kind === 'point_sur') return check.kind;
+	if (check.kind === 'cercle' || check.kind === 'point') return check.kind;
+	// Outil n° 99 : une droite à construire (médiatrice…), reprise par son nom à une étape d'après
+	if (check.kind === 'droite') return check.kind;
+	// Outil n° 98 : un triangle de papier uni, son sommet C repris aux étapes d'après (le
+	// triangle à reproduire sur quadrillage, n° 47, reste seul)
+	if (check.kind === 'triangle' && !check.model) return check.kind;
+	if (isRuledPolygonCheck(check)) return 'polygone';
+	return null;
+}
+
+/** Ce qui fait une famille au sens de la figure composée (le genre de vérification) */
+function familyKey(check: ConstructionCheck): string {
+	return compositeFamilyOf(check) ?? `autre:${check.kind}`;
+}
+
+/**
+ * Figure composée : une vérification `segment [AC]`, ou au moins deux familles, toutes
+ * d'une figure composée. Les autres mélanges (une droite, un triangle…) gardent leurs
+ * messages d'avant (« … ne se mêle pas à d'autres vérifications »).
+ */
+export function isCompositeFigure(checks: readonly ConstructionCheck[]): boolean {
+	// Outil n° 85 : la demi-droite et le point sous condition n'existent que dans une figure
+	// composée (seuls, ils en font une d'une étape)
+	if (checks.some((c) => c.kind === 'segment_par' || c.kind === 'demidroite_par')) return true;
+	if (checks.some((c) => c.kind === 'point_sur')) return true;
+	if (new Set(checks.map(familyKey)).size < 2) return false;
+	return checks.every((c) => compositeFamilyOf(c) !== null);
+}
+
+/** Les outils dont une étape d'une figure composée peut se servir */
+export function compositeStepPalette(check: ConstructionCheck): ConstructionTool[] {
+	if (check.kind === 'segment') return ['regle', 'segment'];
+	if (check.kind === 'segment_par') return ['segment'];
+	if (check.kind === 'droite_par') return ['droite'];
+	if (check.kind === 'demidroite_par') return ['demidroite'];
+	if (check.kind === 'point_sur') return ['point'];
+	if (isRuledPolygonCheck(check)) return [...RULED_POLYGON_TOOLS];
+	// Outil n° 98 : la palette du triangle seul (papier uni)
+	if (check.kind === 'triangle') return triangleTools(check);
+	if (check.kind === 'cercle') {
+		const centered = centeredCircleOf(check.expression);
+		return centered ? centeredCircleTools(centered) : [...(PLAIN_PAPER_TOOLS.cercle ?? [])];
+	}
+	if (check.kind === 'point') {
+		const tools = [...(PLAIN_PAPER_TOOLS.point ?? [])];
+		return rulerMidpointOf(check) ? [...tools, 'regle'] : tools;
+	}
+	// Outil n° 99 : la palette de la droite seule ; le rapporteur pour une bissectrice, la
+	// règle graduée et le point pour une médiatrice (milieu marqué, outil n° 38)
+	if (check.kind === 'droite') {
+		const tools = [...(PLAIN_PAPER_TOOLS.droite ?? [])];
+		if (bissectriceOf(check.expression)) return [...tools, 'rapporteur'];
+		return rulerMidpointOf(check) ? [...tools, 'regle', 'point'] : tools;
+	}
+	return [];
+}
+
+/**
+ * Les points qu'une étape d'une figure composée construit (B de `segment AB = 6 cm`, C et
+ * D d'un carré coté, le point placé) : ils n'ont pas à être nommés dans la figure
+ */
+export function compositeBuiltNames(check: ConstructionCheck): string[] {
+	if (check.kind === 'segment') return [check.end];
+	if (isRuledPolygonCheck(check)) return check.points.slice(2);
+	if (check.kind === 'triangle') return [check.points[2]];
+	if (check.kind === 'point' || check.kind === 'point_sur') return [check.name];
+	return [];
+}
+
+/** Les outils de `outils:` qui servent à cette étape (dans l'ordre de `outils:`) */
+export function compositeStepTools(
+	check: ConstructionCheck,
+	tools: readonly ConstructionTool[]
+): ConstructionTool[] {
+	const palette = compositeStepPalette(check);
+	// Outil n° 99 : la règle graduée et le point d'une médiatrice servent au milieu marqué, à
+	// l'équerre ensuite ; sans les trois, la règle ou le point sont ceux d'une autre étape
+	// (revue : `segment AB = 4,5 cm` puis la médiatrice au compas)
+	const ruled =
+		check.kind !== 'droite' ||
+		['regle', 'point', 'equerre'].every((t) => tools.some((u) => u === t));
+	return tools.filter((t) => palette.includes(t) && ((t !== 'point' && t !== 'regle') || ruled));
+}
+
+/** Le trait d'une ligne `tracer:` d'une épure, par les points nommés qui le portent */
+export type EpureTrace =
+	| { kind: 'droite' | 'segment'; points: [string, string] }
+	| { kind: 'cercle'; center: string; through: string }
+	| { kind: 'report'; center: string; from: string; to: string };
+
+/** Une ligne `tracer: nom = expression` ; `trace` null : un croisement nommé, pas un geste */
+export interface EpureStep {
+	name: string;
+	expression: string;
+	trace: EpureTrace | null;
+	line: number;
+}
+
+/** Épure (chantier `epures-achras`) : `gestes: N` et la solution de l'auteur */
+export interface EpureSpec {
+	budget: number;
+	steps: EpureStep[];
+	/** `nommer: P, R` : les points que le texte de la correction cite, nommés au corrigé (V366) */
+	named: string[];
+}
+
+/** Budget d'une épure : au plus la place d'une réponse (`CONSTRUCTION_ANSWER_LIMITS.objects`) */
+export const EPURE_MAX_GESTURES = 20;
+
+/** Règle et compas seuls (Q5 de David, 2026-12-22) ; le point se place, il ne construit rien */
+export const EPURE_TOOLS: readonly ConstructionTool[] = [
+	'droite',
+	'segment',
+	'point',
+	'compas',
+	'report'
+];
+
+/** Les constructions qu'une épure peut demander (lot 1 : les classiques ; lot 3 : `regulier`) */
+export const EPURE_CHECK_KINDS: readonly ConstructionCheckKind[] = [
+	'droite',
+	'point',
+	'cercle',
+	'triangle',
+	'regulier'
+];
+
+const EPURE_NAME = '([A-Za-z][A-Za-z0-9_]*)';
+const EPURE_STRAIGHT_REGEX = new RegExp(
+	`^(droite|segment)\\(\\s*${EPURE_NAME}\\s*,\\s*${EPURE_NAME}\\s*\\)$`
+);
+const EPURE_CROSSING_REGEX = new RegExp(
+	`^intersection\\(\\s*${EPURE_NAME}\\s*,\\s*${EPURE_NAME}\\s*(?:,\\s*[12]\\s*)?\\)$`
+);
+
+/** Ce que trace une ligne `tracer:` ; null : croisement ; undefined : ni l'un ni l'autre */
+export function epureTraceOf(expression: string): EpureTrace | null | undefined {
+	const text = expression.trim();
+	const straight = EPURE_STRAIGHT_REGEX.exec(text);
+	if (straight) {
+		return { kind: straight[1] as 'droite' | 'segment', points: [straight[2], straight[3]] };
+	}
+	if (EPURE_CROSSING_REGEX.test(text)) return null;
+	const circle = centeredCircleOf(text);
+	if (circle?.kind === 'passant') {
+		return { kind: 'cercle', center: circle.center, through: circle.through };
+	}
+	if (circle?.kind === 'rayon') {
+		return { kind: 'report', center: circle.center, from: circle.from, to: circle.to };
+	}
+	return undefined;
+}
 
 export interface ConstructionSpec {
 	tools: ConstructionTool[];
@@ -528,4 +1165,124 @@ export interface ConstructionSpec {
 	 * `checks` vide ; refusé dans un modèle
 	 */
 	masked?: true;
+	/**
+	 * `solution: oui` : corrigé d'une série d'automatismes (outil 112), la construction
+	 * attendue dessinée en vert, à l'écran comme au PDF ; jamais avec `case:`
+	 */
+	solution?: true;
+	/**
+	 * `vraie-grandeur: oui` : série d'automatismes (outil 112, décision A), imprimée à
+	 * 1 unité = 1 cm si elle tient dans la place disponible
+	 */
+	realSize?: true;
+	/** `gestes: N` et `tracer: …` : une épure, à la règle et au compas (`epures-achras`) */
+	epure?: EpureSpec;
+}
+
+/** Une mesure à taper sous la figure : un angle (`mesure AOB`) ou un segment (`mesure AB`) */
+export type FigureMeasureCheck = MeasureCheck | SegmentMeasureCheck;
+
+export function isFigureMeasureCheck(check: ConstructionCheck): check is FigureMeasureCheck {
+	return check.kind === 'mesure' || check.kind === 'mesure_segment';
+}
+
+/** Outil n° 97 : trois mesures au plus après le triangle */
+export const TRIANGLE_MEASURES_MAX = 3;
+
+/** Le texte d'auteur d'une mesure : `mesure MC`, `mesure MC en mm`, `mesure ACB` */
+export function measureText(check: FigureMeasureCheck): string {
+	const name = check.points.join('');
+	return check.kind === 'mesure_segment' && check.unit === 'mm'
+		? `mesure ${name} en mm`
+		: `mesure ${name}`;
+}
+
+/**
+ * Outil n° 97 (« construire puis mesurer sa figure », phase 0 validée par David le
+ * 2026-11-29) : un triangle à construire suivi de ses mesures, dans le même
+ * `verifier:` (`triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC`). Le triangle
+ * (null dans l'énoncé masqué, `verifier: ? · mesure MC`) et les mesures ; null hors de
+ * ce cas (`mesure AB` seul garde son juge à lui).
+ */
+export function triangleMeasuresOf(spec: {
+	checks: readonly ConstructionCheck[];
+	masked?: true;
+}): { triangle: TriangleCheck | null; measures: FigureMeasureCheck[] } | null {
+	const measures = spec.checks.filter(isFigureMeasureCheck);
+	if (measures.length === 0) return null;
+	if (spec.masked) return { triangle: null, measures };
+	const triangle = spec.checks.find((c): c is TriangleCheck => c.kind === 'triangle');
+	return triangle ? { triangle, measures } : null;
+}
+
+/** Outil n° 97 : la palette du triangle, plus la règle graduée et le rapporteur des mesures */
+export function triangleMeasureTools(
+	triangle: TriangleCheck,
+	measures: readonly FigureMeasureCheck[],
+	grid = false
+): ConstructionTool[] {
+	const tools = triangleTools(triangle, grid);
+	const extra: ConstructionTool[] = [
+		...(measures.some((m) => m.kind === 'mesure_segment') ? (['regle'] as const) : []),
+		...(measures.some((m) => m.kind === 'mesure') ? (['rapporteur'] as const) : [])
+	];
+	return [...tools, ...extra.filter((t) => !tools.includes(t))];
+}
+
+/** Un nom de droite d'une vérification (`m`, `m'`, `m''`) */
+const LINE_NAME = String.raw`([A-Za-z][A-Za-z0-9_]*'*)`;
+/** `intersection(m, m')` : le croisement de deux droites nommées (outil n° 99) */
+const NAMED_LINES_INTERSECTION_REGEX = new RegExp(
+	String.raw`^intersection\(\s*${LINE_NAME}\s*,\s*${LINE_NAME}\s*\)$`
+);
+
+/**
+ * Outil n° 99 (chantier `outil-figure-composee-plus`) : les deux noms de
+ * `point O = intersection(m, m')` ; null pour une autre expression
+ */
+export function namedLinesIntersectionOf(expression: string): [string, string] | null {
+	const match = NAMED_LINES_INTERSECTION_REGEX.exec(expression.trim());
+	return match ? [match[1], match[2]] : null;
+}
+
+/**
+ * `intersection(m, m')` avec les droites des étapes d'avant (`lines` : nom → expression)
+ * → `intersection(mediatrice(A, B), mediatrice(A, C))` ; l'expression telle quelle sinon
+ */
+export function resolveNamedLines(expression: string, lines: ReadonlyMap<string, string>): string {
+	const names = namedLinesIntersectionOf(expression);
+	if (!names || !names.every((name) => lines.has(name))) return expression;
+	const [first, second] = names.map((name) => lines.get(name));
+	return `intersection(${first}, ${second})`;
+}
+
+/** Une droite à construire sur papier uni : médiatrice, bissectrice, perpendiculaire, parallèle */
+function isConstructedLine(expression: string): boolean {
+	const text = expression.trim();
+	return (
+		RULER_MIDPOINT_REGEX.droite.test(text) ||
+		bissectriceOf(text) !== null ||
+		throughLineOf(text) !== null
+	);
+}
+
+/**
+ * Outil n° 99 : `intersection(mediatrice(A, B), mediatrice(A, C))` (les noms des droites
+ * déjà remplacés, `resolveNamedLines`) → les deux droites ; null pour une autre expression
+ */
+export function constructedLinesIntersectionOf(expression: string): [string, string] | null {
+	const match = /^intersection\((.*)\)$/.exec(expression.trim());
+	if (!match) return null;
+	// La virgule qui sépare les deux droites : hors de toute parenthèse
+	let depth = 0;
+	const inner = match[1];
+	for (let i = 0; i < inner.length; i++) {
+		if (inner[i] === '(') depth++;
+		else if (inner[i] === ')') depth--;
+		else if (inner[i] === ',' && depth === 0) {
+			const parts: [string, string] = [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
+			return parts.every(isConstructedLine) ? parts : null;
+		}
+	}
+	return null;
 }

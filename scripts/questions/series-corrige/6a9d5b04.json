@@ -1,0 +1,156 @@
+{
+	"id": "6a9d5b04-bb64-4f45-a916-e9ec916ae452",
+	"title": "Cours : vrai ou faux sur la symétrie centrale",
+	"description": "Vrai ou faux : O milieu donc symétrique, symétrique de O, OA = OA' ne suffit pas, toujours alignés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Relis la définition du symétrique d'un point par rapport à un point.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $O$ est le milieu du segment $[AA']$, alors $A'$ est le symétrique de $A$ par rapport à $O$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la définition : $A'$ est le symétrique de $A$ par rapport à $O$ quand $O$ est le milieu de $[AA']$."
+				]
+			}
+		},
+		{
+			"hint": "Que devient le centre quand on fait un demi-tour autour de lui ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le symétrique du point $O$ par rapport au point $O$ est le point $O$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un demi-tour autour de $O$ ne déplace pas $O$.",
+					"$O$ est le milieu du « segment » $[OO]$ : son symétrique est lui-même."
+				]
+			}
+		},
+		{
+			"hint": "Combien de points sont à la même distance de $O$ que $A$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si $OA = OA'$, alors $A'$ est le symétrique de $A$ par rapport à $O$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $OA = OA'$ ne suffit pas : tous les points du cercle de centre $O$ qui passe par $A$ sont à la même distance de $O$.",
+					"Il faut aussi que $A$, $O$ et $A'$ soient alignés, c'est-à-dire que $O$ soit le milieu de $[AA']$."
+				]
+			}
+		},
+		{
+			"hint": "Où est le milieu d'un segment ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un point $A$, le centre $O$ et le symétrique $A'$ de $A$ par rapport à $O$ ne sont pas toujours alignés.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $O$ est le milieu de $[AA']$ : il est sur le segment $[AA']$.",
+					"$A$, $O$ et $A'$ sont donc toujours alignés."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

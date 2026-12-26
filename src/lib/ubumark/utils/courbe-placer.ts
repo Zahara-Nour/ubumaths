@@ -18,8 +18,7 @@
  * @module ubumark/utils/courbe-placer
  */
 
-import type { CourbeSpec } from '../types/courbe';
-import { courbeGridSteps, multiples } from './courbe-scene';
+import { courbeGridSteps, multiples, type CourbeGridSpec } from './courbe-scene';
 import { decimalString } from './number-line-placer';
 
 export { courbeGridSteps };
@@ -27,7 +26,7 @@ export { courbeGridSteps };
 // Types
 
 /** Ce qu'il faut du bloc pour connaître ses nœuds */
-export type CourbeGridSpec = Pick<CourbeSpec, 'window' | 'grid' | 'size'>;
+export type { CourbeGridSpec };
 
 /** Un point du repère, en coordonnées mathématiques */
 export interface CourbePlacedPoint {

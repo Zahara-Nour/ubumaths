@@ -55,9 +55,16 @@ export interface DecoratorTriple {
  *   No arc is drawn ; only the compass moves and opens. Typically inserted
  *   BEFORE a `compass-draw` sub-step to show "I measure |AB|, then I draw
  *   an arc of this radius at a different center".
+ * - `instrument-move` : un autre instrument (équerre, règle, rapporteur,
+ *   crayon) se place ou glisse, sans rien tracer : déplacement puis pause.
  */
 export type SubStepKind =
-	'compass-measure' | 'compass-draw' | 'ruler-trace' | 'point-fade-in' | 'line-fade-in';
+	| 'compass-measure'
+	| 'instrument-move'
+	| 'compass-draw'
+	| 'ruler-trace'
+	| 'point-fade-in'
+	| 'line-fade-in';
 
 /**
  * A single sub-step of a decorated statement's choreography.
@@ -159,6 +166,12 @@ export interface ChoreographyProduced {
 	 * (e.g. compass arcs that show the construction gesture).
 	 */
 	readonly hiddenSupport?: readonly string[];
+	/**
+	 * Principal déclaré caché par le script (`visible=faux`) et que la
+	 * chorégraphie ne montre pas (G3 : premier arc d'un croisement). Sans ce
+	 * drapeau, le principal est toujours visible à la fin.
+	 */
+	readonly principalHidden?: boolean;
 }
 
 /**
@@ -208,7 +221,13 @@ export interface ChoreographyCtx {
 	readonly args: {
 		readonly ids: readonly string[];
 		readonly coords: readonly { readonly x: number; readonly y: number }[];
-		readonly named?: ReadonlyMap<string, unknown>;
+		/**
+		 * Arguments nommés de l'appel (`longueur=distance(B, C)`, `direction=D`,
+		 * `rayon=3`), lus dans le script : la clé est toujours présente, `id` /
+		 * `call` seulement quand l'argument nomme un élément ou appelle une
+		 * fonction sur des noms. Les valeurs se lisent sur la figure.
+		 */
+		readonly named?: ReadonlyMap<string, NamedArgRef>;
 		/**
 		 * Forme `parallele(P, d)` / `perpendiculaire(P, d)` : nom affiché de d,
 		 * que les consignes écrivent à la place de « (AB) ». Absent sinon, ou
@@ -240,6 +259,17 @@ export interface ChoreographyCtx {
 		subPrincipalId: string,
 		decorators: DecoratorTriple
 	) => ChoreographyResult;
+}
+
+/** Argument nommé d'un appel, vu par une chorégraphie (cf. `ChoreographyCtx.args.named`). */
+export interface NamedArgRef {
+	/** Id de l'élément quand l'argument est un nom (`direction=D`) ; null sinon. */
+	readonly id: string | null;
+	/**
+	 * Appel `f(X, Y)` (`longueur=distance(B, C)`) : nom de la fonction et id de
+	 * chaque argument positionnel (null quand ce n'est pas un nom) ; null sinon.
+	 */
+	readonly call: { readonly name: string; readonly ids: readonly (string | null)[] } | null;
 }
 
 /** A choreography function builds animation steps + classifies produced elements. */

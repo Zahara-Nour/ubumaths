@@ -41,13 +41,20 @@
 	import favicon from '#lib/assets/images/favicon.png';
 	import Header from '#lib/components/Header.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
-	import { theme } from '#lib/stores/theme.svelte.ts';
-	import { fontSize } from '#lib/stores/fontSize.svelte.ts';
-	import { easyReading } from '#lib/stores/easyReading.svelte.ts';
+	// Chargés pour leur effet : à leur création, ces réglages s'appliquent à la page
+	// (thème, taille du texte, lecture facilitée lus dans le navigateur), sur toutes les pages.
+	// Déclarés dans `scripts/side-effect-modules.ts`, sinon le build les élague.
+	import '#lib/stores/theme.svelte.ts';
+	import '#lib/stores/fontSize.svelte.ts';
+	import '#lib/stores/easyReading.svelte.ts';
 	import { initializeTemplates } from '#lib/stores/vipCardTemplates.svelte.ts';
 	import { page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
-	import { noteWebVitalsRoute } from '#lib/utils/errorMonitoring.ts';
+	import {
+		noteNavigationEnd,
+		noteNavigationStart,
+		noteWebVitalsRoute
+	} from '#lib/utils/errorMonitoring.ts';
 	import { shouldReloadOnNavigate } from '#lib/utils/app-version.ts';
 	import { showsInfoButton } from '#lib/utils/footer.ts';
 	import InfoPanel from '#lib/components/InfoPanel.svelte';
@@ -63,7 +70,9 @@
 	import ModalStackRenderer from '#lib/components/modals/ModalStackRenderer.svelte';
 	import MathKeyboardClose from '#lib/components/MathKeyboardClose.svelte';
 	import { provideReaderGrade } from '#lib/dictionary/reader-grade.ts';
-	import type { Component } from 'svelte';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
+	import { untrack, type Component } from 'svelte';
+	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
 
 	let { children, data }: { children: import('svelte').Snippet; data: LayoutData } = $props();
 
@@ -86,9 +95,16 @@
 	});
 
 	// Mesures de performance : la page affichée, par son identifiant de route (jamais son
-	// adresse réelle), à l'arrivée et à chaque navigation interne
-	afterNavigate(({ to }) => {
+	// adresse réelle), à l'arrivée et à chaque navigation interne ; et la fin du
+	// chronomètre d'un changement de page
+	afterNavigate(({ from, to }) => {
 		noteWebVitalsRoute(to?.route.id ?? null);
+		noteNavigationEnd(to?.route.id ?? null, from?.url.pathname ?? null, to?.url.pathname ?? null);
+	});
+
+	// Temps des changements de page (`NAV`) : le chronomètre part au début de chacun
+	beforeNavigate(({ from, to, willUnload }) => {
+		noteNavigationStart(from?.url.pathname ?? null, to?.url.pathname ?? null, willUnload);
 	});
 
 	// Check if we're in a dashboard route
@@ -106,14 +122,6 @@
 	// Determine which skeleton variant to show based on current route
 	let skeletonType = $derived(getSkeletonType(page.url.pathname));
 
-	// Initialize theme, fontSize and easyReading stores (ensures DOM updates on mode/size changes)
-	$effect(() => {
-		// Access to ensure reactivity
-		void theme.dark;
-		void fontSize.size;
-		void easyReading.enabled;
-	});
-
 	// Palotin de l'élève connecté (maison, écusson, passages : chantier `palotins`).
 	// Chargé à la demande : ni le visiteur ni le professeur ne téléchargent son code,
 	// et le module d'entrée reste léger (Safari TDZ, cf. +layout.ts).
@@ -124,6 +132,18 @@
 		import('#lib/components/buddy/PalotinPresence.svelte')
 			.then((module) => (PalotinPresence = module.default))
 			.catch((e) => console.debug('[Palotin] Chargement impossible :', e));
+	});
+
+	// Panneau « Un souci ? » : chargé d'avance pour un compte connecté (une connexion coupée ne
+	// doit pas empêcher de l'ouvrir), jamais pour un visiteur
+	let ReportProblemPanel = $state<Component | null>(null);
+	const isConnected = $derived(Boolean(data.user));
+	$effect(() => {
+		if (!browser || !isConnected) return;
+		untrack(() => void bugReportsConfigStore.load());
+		import('#lib/components/bug-reports/ReportProblemPanel.svelte')
+			.then((module) => (ReportProblemPanel = module.default))
+			.catch((e) => console.debug('[Un souci ?] Chargement impossible :', e));
 	});
 
 	// Bouton « signaler » : serveur de dev seulement. `import.meta.env.DEV` est remplacé par
@@ -192,11 +212,6 @@
 <!-- « Fermer le clavier » au-dessus du clavier virtuel MathLive, tant qu'il est ouvert -->
 <MathKeyboardClose />
 
-<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît -->
-{#if PalotinPresence && isStudent}
-	<PalotinPresence />
-{/if}
-
 <!-- Bouton « signaler » : serveur de dev seulement -->
 {#if SignalerButton}
 	<SignalerButton account={feedbackAccount} />
@@ -223,6 +238,7 @@
 			class="relative flex-1 focus:outline-none"
 			class:overflow-y-auto={!isWhiteboardRoute && !isDashboardRoute}
 			class:overflow-hidden={isWhiteboardRoute || isDashboardRoute}
+			{@attach barreAuBord}
 		>
 			<!-- Always render children so page can load -->
 			<div
@@ -250,11 +266,23 @@
 		</main>
 	</div>
 
-	<!-- Pied de page réduit au bouton « Infos et confidentialité » : accueil seulement, dans le
-	     coin inférieur droit (centré, il collait à la dépêche du Shtam) -->
+	<!-- Bouton « Infos et confidentialité » : accueil seulement, icône flottante dans le coin
+	     inférieur droit, sans bande de pied de page (centré, il collait à la dépêche du Shtam) -->
 	{#if infoButtonShown}
-		<footer class="flex justify-end bg-background px-2 py-2">
+		<div class="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30">
 			<InfoPanel />
-		</footer>
+		</div>
 	{/if}
 </div>
+
+<!-- « Un souci ? » : panneau unique, ouvert par le bouton de la barre du haut ou d'une séance -->
+{#if ReportProblemPanel && isConnected}
+	<ReportProblemPanel />
+{/if}
+
+<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît. Après la page dans le
+     DOM : en séance (z-50, à égalité), il passe devant le calque plein écran (V346) et
+     derrière les fenêtres et menus, rendus à la fin du `body` -->
+{#if PalotinPresence && isStudent}
+	<PalotinPresence />
+{/if}

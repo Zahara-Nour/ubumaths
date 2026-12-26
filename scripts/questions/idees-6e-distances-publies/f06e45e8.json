@@ -1,0 +1,1081 @@
+{
+	"id": "f06e45e8-45f3-48f7-8bd2-2a16ae86958f",
+	"title": "Construire un triangle",
+	"description": "Construire un triangle à partir de trois longueurs (compas, segments à reporter ou longueurs en cm à la règle graduée), de deux côtés et de l'angle compris, ou d'un côté et de ses deux angles adjacents (rapporteur) ; savoir si trois longueurs permettent de construire un triangle",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"statement": "Construis le triangle $ABC$ : le côté $[AB]$ est tracé. Le côté $[AC]$ doit être aussi long que le segment $u$, et le côté $[BC]$ aussi long que le segment $v$. Reporte les longueurs, puis trace les côtés $[AC]$ et $[BC]$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: triangle ABC : AC = u ; BC = v\n---\nA = point(3.5, 2.5, etiquette=\"bas\")\nB = point(8.5, 2.5, etiquette=\"bas\")\nsegment(A, B)\n{{if:k==1|u = segment(point(0.5, 8.2, visible=faux), point(5, 8.2, visible=faux), couleur=\"gris\")\ntexte(2.75, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")\nv = segment(point(6.5, 8.2, visible=faux), point(10, 8.2, visible=faux), couleur=\"gris\")\ntexte(8.25, 7.749999999999999, \"v\", dx=0, dy=0, ancre=\"centre\")|{{if:k==2|u = segment(point(0.5, 8.2, visible=faux), point(3.5, 8.2, visible=faux), couleur=\"gris\")\ntexte(2, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")\nv = segment(point(6.5, 8.2, visible=faux), point(11, 8.2, visible=faux), couleur=\"gris\")\ntexte(8.75, 7.749999999999999, \"v\", dx=0, dy=0, ancre=\"centre\")|u = segment(point(0.5, 8.2, visible=faux), point(4.5, 8.2, visible=faux), couleur=\"gris\")\ntexte(2.5, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")\nv = segment(point(6.5, 8.2, visible=faux), point(10.5, 8.2, visible=faux), couleur=\"gris\")\ntexte(8.5, 7.749999999999999, \"v\", dx=0, dy=0, ancre=\"centre\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Reporter $u$ depuis $A$** : un arc de centre $A$, ouvert de la longueur de $u$. Le point $C$ est sur cet arc.",
+					"**Reporter $v$ depuis $B$** : un arc de centre $B$, ouvert de la longueur de $v$. Les deux arcs se coupent en $\\textcolor{{{color:primary.0}}}{C}$ ; on trace $[AC]$ et $[BC]$."
+				]
+			}
+		},
+		{
+			"statement": "Construis le triangle $ABC$ : le côté $[AB]$ est tracé. L'angle $\\widehat{CAB}$ doit mesurer ${{a}}^\\circ$, et le côté $[AC]$ doit être aussi long que le segment $u$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: triangle ABC : AC = u ; CAB = {{a}}\n---\nA = point(3.5, 2.5, etiquette=\"bas\")\nB = point(8.5, 2.5, etiquette=\"bas\")\nsegment(A, B)\n{{if:k==1|u = segment(point(0.5, 8.2, visible=faux), point(5, 8.2, visible=faux), couleur=\"gris\")\ntexte(2.75, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")|{{if:k==2|u = segment(point(0.5, 8.2, visible=faux), point(4, 8.2, visible=faux), couleur=\"gris\")\ntexte(2.25, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")|u = segment(point(0.5, 8.2, visible=faux), point(4.5, 8.2, visible=faux), couleur=\"gris\")\ntexte(2.5, 7.749999999999999, \"u\", dx=0, dy=0, ancre=\"centre\")}}}}\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "30..120"
+				}
+			],
+			"conditions": ["a!=90"],
+			"correction": {
+				"steps": [
+					"**L'angle en $A$** : rapporteur centré en $A$, base sur $[AB]$ ; un repère à ${{a}}^\\circ$ (en partant du $0$ qui est sur $[AB]$), puis la demi-droite de $A$ au repère.",
+					"**La longueur** : un arc de centre $A$, ouvert de la longueur de $u$, coupe cette demi-droite en $\\textcolor{{{color:primary.0}}}{C}$ ; on trace $[AC]$ et $[BC]$."
+				]
+			}
+		},
+		{
+			"statement": "Construis le triangle $ABC$ : le côté $[AB]$ est tracé. L'angle $\\widehat{CAB}$ doit mesurer ${{a}}^\\circ$ et l'angle $\\widehat{ABC}$ doit mesurer ${{b}}^\\circ$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: triangle ABC : CAB = {{a}} ; ABC = {{b}}\n---\nA = point(3.5, 2.5, etiquette=\"bas\")\nB = point(8.5, 2.5, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..65"
+				},
+				{
+					"name": "b",
+					"expression": "30..65"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**L'angle en $A$** : rapporteur centré en $A$, base sur $[AB]$, repère à ${{a}}^\\circ$, demi-droite de $A$ au repère.",
+					"**L'angle en $B$**, du même côté de $[AB]$ : rapporteur centré en $B$, base sur $[BA]$, repère à ${{b}}^\\circ$, demi-droite de $B$ au repère.",
+					"Les deux demi-droites se coupent en $\\textcolor{{{color:primary.0}}}{C}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Peut-on construire un triangle dont les côtés mesurent {{if:k==1|$5\\,\\text{cm}$, $6\\,\\text{cm}$ et $9\\,\\text{cm}$|{{if:k==2|$3\\,\\text{cm}$, $4\\,\\text{cm}$ et $8\\,\\text{cm}$|{{if:k==3|$4\\,\\text{cm}$, $7\\,\\text{cm}$ et $10\\,\\text{cm}$|$2\\,\\text{cm}$, $5\\,\\text{cm}$ et $9\\,\\text{cm}$}}}}}} ?\n\n```choix\nmelanger: non\n- oui\n- non\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "j",
+					"expression": "eval:(1)*(k-1)*(k-3)*(k-4)/(2)+(1)*(k-1)*(k-2)*(k-3)/(6)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le plus long côté** doit être plus court que la somme des deux autres : sinon, les deux arcs ne se coupent pas.",
+					"{{if:k==1|Les deux plus petits côtés : $5\\,\\text{cm} + 6\\,\\text{cm} = 11\\,\\text{cm}$ ; le plus grand : $9\\,\\text{cm}$, et $9 < 11$|{{if:k==2|Les deux plus petits côtés : $3\\,\\text{cm} + 4\\,\\text{cm} = 7\\,\\text{cm}$ ; le plus grand : $8\\,\\text{cm}$, et $8 > 7$|{{if:k==3|Les deux plus petits côtés : $4\\,\\text{cm} + 7\\,\\text{cm} = 11\\,\\text{cm}$ ; le plus grand : $10\\,\\text{cm}$, et $10 < 11$|Les deux plus petits côtés : $2\\,\\text{cm} + 5\\,\\text{cm} = 7\\,\\text{cm}$ ; le plus grand : $9\\,\\text{cm}$, et $9 > 7$}}}}}} : {{if:j==0|$\\textcolor{{{color:primary.0}}}{\\text{oui}}$, on peut construire le triangle.|$\\textcolor{{{color:primary.0}}}{\\text{non}}$, le plus grand côté est trop long.}}"
+				]
+			}
+		},
+		{
+			"statement": "Construis le triangle $ABC$ : le côté $[AB]$, de $5\\,\\text{cm}$, est tracé. Le côté $[AC]$ doit mesurer ${{l}}\\,\\text{cm}$, et le côté $[BC]$ ${{m}}\\,\\text{cm}$. Prends les longueurs sur la règle graduée avec le compas, puis trace les côtés $[AC]$ et $[BC]$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: triangle ABC : AC = {{l}} cm ; BC = {{m}} cm\n---\nA = point(3.5, 2.5, etiquette=\"bas\")\nB = point(8.5, 2.5, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..6"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**${{l}}\\,\\text{cm}$ depuis $A$** : la règle posée le $0$ en $A$, le compas piqué en $A$ et ouvert sur la graduation ${{l}}\\,\\text{cm}$ ; un arc de centre $A$. Le point $C$ est sur cet arc.",
+					"**${{m}}\\,\\text{cm}$ depuis $B$** : de même, le compas piqué en $B$ et ouvert à ${{m}}\\,\\text{cm}$. Les deux arcs se coupent en $\\textcolor{{{color:primary.0}}}{C}$ ; on trace $[AC]$ et $[BC]$."
+				]
+			}
+		},
+		{
+			"statement": "Construis le triangle $ABC$ : le côté $[AB]$, de $5\\,\\text{cm}$, est tracé. L'angle $\\widehat{CAB}$ doit mesurer ${{a}}^\\circ$, et le côté $[AC]$ ${{l}}\\,\\text{cm}$.\n\n```figure-a-completer\nfenetre: 0 ; 12 ; 0 ; 9\nverifier: triangle ABC : CAB = {{a}} ; AC = {{l}} cm\n---\nA = point(3.5, 2.5, etiquette=\"bas\")\nB = point(8.5, 2.5, etiquette=\"bas\")\nsegment(A, B)\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..120"
+				},
+				{
+					"name": "l",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["a!=90"],
+			"correction": {
+				"steps": [
+					"**L'angle en $A$** : rapporteur centré en $A$, base sur $[AB]$ ; un repère à ${{a}}^\\circ$ (en partant du $0$ qui est sur $[AB]$), puis le côté de $A$ au repère.",
+					"**La longueur** : la règle posée le $0$ en $A$ le long de ce côté ; $\\textcolor{{{color:primary.0}}}{C}$ est sur la graduation ${{l}}\\,\\text{cm}$ (ou à l'arc du compas ouvert à ${{l}}\\,\\text{cm}$ sur la règle). On trace $[AC]$ et $[BC]$."
+				]
+			}
+		},
+		{
+			"statement": "On a placé deux points $K$ et $L$ tels que $KL = {{n}}~\\unit{cm}$. Coche les paires de longueurs qui permettent de placer un point $J$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $KJ = {{A1}}~\\unit{cm}$ et $LJ = {{B1}}~\\unit{cm}$\n- $KJ = {{A2}}~\\unit{cm}$ et $LJ = {{B2}}~\\unit{cm}$\n- $KJ = {{A3}}~\\unit{cm}$ et $LJ = {{B3}}~\\unit{cm}$\n- $KJ = {{A4}}~\\unit{cm}$ et $LJ = {{B4}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..8"
+				},
+				{
+					"name": "k1",
+					"expression": "0..2"
+				},
+				{
+					"name": "d1",
+					"expression": "2..{{eval:min(4, n-4)}}"
+				},
+				{
+					"name": "x1",
+					"expression": "2..{{eval:n-d1-2}}"
+				},
+				{
+					"name": "e1",
+					"expression": "2..{{eval:min(4, 10-n)}}"
+				},
+				{
+					"name": "y1",
+					"expression": "2..{{eval:12-n-e1}}"
+				},
+				{
+					"name": "s1",
+					"expression": "0..1"
+				},
+				{
+					"name": "u1",
+					"expression": "2..12"
+				},
+				{
+					"name": "w1",
+					"expression": "{{eval:max(2, abs(n-u1)+1)}}..{{eval:min(12, n+u1-1)}}"
+				},
+				{
+					"name": "A1",
+					"expression": "eval:(u1)*(1-min(abs(k1-0),1))+(x1)*(1-min(abs(k1-1),1))+((1-s1)*(y1+n+e1)+s1*y1)*(1-min(abs(k1-2),1))"
+				},
+				{
+					"name": "B1",
+					"expression": "eval:(w1)*(1-min(abs(k1-0),1))+(n-d1-x1)*(1-min(abs(k1-1),1))+(s1*(y1+n+e1)+(1-s1)*y1)*(1-min(abs(k1-2),1))"
+				},
+				{
+					"name": "M1",
+					"expression": "eval:max(n, A1, B1)"
+				},
+				{
+					"name": "S1",
+					"expression": "eval:n+A1+B1-M1"
+				},
+				{
+					"name": "z1",
+					"expression": "eval:1-min(k1, 1)"
+				},
+				{
+					"name": "k2",
+					"expression": "0..2"
+				},
+				{
+					"name": "d2",
+					"expression": "2..{{eval:min(4, n-4)}}"
+				},
+				{
+					"name": "x2",
+					"expression": "2..{{eval:n-d2-2}}"
+				},
+				{
+					"name": "e2",
+					"expression": "2..{{eval:min(4, 10-n)}}"
+				},
+				{
+					"name": "y2",
+					"expression": "2..{{eval:12-n-e2}}"
+				},
+				{
+					"name": "s2",
+					"expression": "0..1"
+				},
+				{
+					"name": "u2",
+					"expression": "2..12"
+				},
+				{
+					"name": "w2",
+					"expression": "{{eval:max(2, abs(n-u2)+1)}}..{{eval:min(12, n+u2-1)}}"
+				},
+				{
+					"name": "A2",
+					"expression": "eval:(u2)*(1-min(abs(k2-0),1))+(x2)*(1-min(abs(k2-1),1))+((1-s2)*(y2+n+e2)+s2*y2)*(1-min(abs(k2-2),1))"
+				},
+				{
+					"name": "B2",
+					"expression": "eval:(w2)*(1-min(abs(k2-0),1))+(n-d2-x2)*(1-min(abs(k2-1),1))+(s2*(y2+n+e2)+(1-s2)*y2)*(1-min(abs(k2-2),1))"
+				},
+				{
+					"name": "M2",
+					"expression": "eval:max(n, A2, B2)"
+				},
+				{
+					"name": "S2",
+					"expression": "eval:n+A2+B2-M2"
+				},
+				{
+					"name": "z2",
+					"expression": "eval:1-min(k2, 1)"
+				},
+				{
+					"name": "k3",
+					"expression": "0..2"
+				},
+				{
+					"name": "d3",
+					"expression": "2..{{eval:min(4, n-4)}}"
+				},
+				{
+					"name": "x3",
+					"expression": "2..{{eval:n-d3-2}}"
+				},
+				{
+					"name": "e3",
+					"expression": "2..{{eval:min(4, 10-n)}}"
+				},
+				{
+					"name": "y3",
+					"expression": "2..{{eval:12-n-e3}}"
+				},
+				{
+					"name": "s3",
+					"expression": "0..1"
+				},
+				{
+					"name": "u3",
+					"expression": "2..12"
+				},
+				{
+					"name": "w3",
+					"expression": "{{eval:max(2, abs(n-u3)+1)}}..{{eval:min(12, n+u3-1)}}"
+				},
+				{
+					"name": "A3",
+					"expression": "eval:(u3)*(1-min(abs(k3-0),1))+(x3)*(1-min(abs(k3-1),1))+((1-s3)*(y3+n+e3)+s3*y3)*(1-min(abs(k3-2),1))"
+				},
+				{
+					"name": "B3",
+					"expression": "eval:(w3)*(1-min(abs(k3-0),1))+(n-d3-x3)*(1-min(abs(k3-1),1))+(s3*(y3+n+e3)+(1-s3)*y3)*(1-min(abs(k3-2),1))"
+				},
+				{
+					"name": "M3",
+					"expression": "eval:max(n, A3, B3)"
+				},
+				{
+					"name": "S3",
+					"expression": "eval:n+A3+B3-M3"
+				},
+				{
+					"name": "z3",
+					"expression": "eval:1-min(k3, 1)"
+				},
+				{
+					"name": "k4",
+					"expression": "0..2"
+				},
+				{
+					"name": "d4",
+					"expression": "2..{{eval:min(4, n-4)}}"
+				},
+				{
+					"name": "x4",
+					"expression": "2..{{eval:n-d4-2}}"
+				},
+				{
+					"name": "e4",
+					"expression": "2..{{eval:min(4, 10-n)}}"
+				},
+				{
+					"name": "y4",
+					"expression": "2..{{eval:12-n-e4}}"
+				},
+				{
+					"name": "s4",
+					"expression": "0..1"
+				},
+				{
+					"name": "u4",
+					"expression": "2..12"
+				},
+				{
+					"name": "w4",
+					"expression": "{{eval:max(2, abs(n-u4)+1)}}..{{eval:min(12, n+u4-1)}}"
+				},
+				{
+					"name": "A4",
+					"expression": "eval:(u4)*(1-min(abs(k4-0),1))+(x4)*(1-min(abs(k4-1),1))+((1-s4)*(y4+n+e4)+s4*y4)*(1-min(abs(k4-2),1))"
+				},
+				{
+					"name": "B4",
+					"expression": "eval:(w4)*(1-min(abs(k4-0),1))+(n-d4-x4)*(1-min(abs(k4-1),1))+(s4*(y4+n+e4)+(1-s4)*y4)*(1-min(abs(k4-2),1))"
+				},
+				{
+					"name": "M4",
+					"expression": "eval:max(n, A4, B4)"
+				},
+				{
+					"name": "S4",
+					"expression": "eval:n+A4+B4-M4"
+				},
+				{
+					"name": "z4",
+					"expression": "eval:1-min(k4, 1)"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(1-z1)*(z2+(1-z2)*(2*z3+3*(1-z3)))"
+				},
+				{
+					"name": "c1",
+					"expression": "eval:z1*0+(1-z1)*f"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:z2*1+(1-z2)*f"
+				},
+				{
+					"name": "c3",
+					"expression": "eval:z3*2+(1-z3)*f"
+				},
+				{
+					"name": "c4",
+					"expression": "eval:z4*3+(1-z4)*f"
+				}
+			],
+			"conditions": [
+				"k1*k2*k3*k4 == 0",
+				"k1+k2+k3+k4 > 0",
+				"A1 != A2 || B1 != B2",
+				"A1 != A3 || B1 != B3",
+				"A1 != A4 || B1 != B4",
+				"A2 != A3 || B2 != B3",
+				"A2 != A4 || B2 != B4",
+				"A3 != A4 || B3 != B4"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c1}};{{c2}};{{c3}};{{c4}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ doit être à la fois sur l'arc de centre $K$ de rayon $KJ$ et sur l'arc de centre $L$ de rayon $LJ$ (tracés au compas) : on peut placer $J$ seulement si ces deux arcs se coupent, c'est-à-dire si le plus long des trois segments $KL$, $KJ$ et $LJ$ est plus court que les deux autres mis bout à bout.",
+					"**$KJ = {{A1}}~\\unit{cm}$ et $LJ = {{B1}}~\\unit{cm}$** : {{if:k1==0|le plus long des trois segments mesure ${{M1}}~\\unit{cm}$, les deux autres ensemble ${{S1}}~\\unit{cm}$ : c'est plus. Les deux arcs se coupent, $\\textcolor{{{color:primary.0}}}{\\text{on peut placer J}}$.|{{if:k1==1|$KJ + LJ = {{S1}}~\\unit{cm}$, moins que $KL = {{n}}~\\unit{cm}$ : les deux arcs sont trop courts pour se rejoindre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.|le plus long, ${{if:s1==0|KJ|LJ}} = {{M1}}~\\unit{cm}$, dépasse les deux autres mis bout à bout (${{S1}}~\\unit{cm}$) : un cercle reste à l'intérieur de l'autre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.}}}}\n\n```figure\nfenetre: {{eval:min(-A1, n-B1)-1}} ; {{eval:max(A1, n+B1)+1}} ; {{eval:-max(A1, B1)-1}} ; {{eval:max(A1, B1)+1}}\ntaille: petite\ndescription: Le segment [KL], le cercle de centre K de rayon KJ et le cercle de centre L de rayon LJ.\n---\nK = point(0, 0, etiquette=\"bas-gauche\")\nL = point({{n}}, 0, etiquette=\"bas-droite\")\nsegment(K, L, epaisseur=2)\nc1 = cercle(K, rayon={{A1}}, couleur=\"bleu\", trait=\"tirets\")\nc2 = cercle(L, rayon={{B1}}, couleur=\"rouge\", trait=\"tirets\")\n{{if:k1==0|J = intersection(c1, c2, 1, etiquette=\"haut\", couleur=\"vert\")|}}\n```",
+					"**$KJ = {{A2}}~\\unit{cm}$ et $LJ = {{B2}}~\\unit{cm}$** : {{if:k2==0|le plus long des trois segments mesure ${{M2}}~\\unit{cm}$, les deux autres ensemble ${{S2}}~\\unit{cm}$ : c'est plus. Les deux arcs se coupent, $\\textcolor{{{color:primary.0}}}{\\text{on peut placer J}}$.|{{if:k2==1|$KJ + LJ = {{S2}}~\\unit{cm}$, moins que $KL = {{n}}~\\unit{cm}$ : les deux arcs sont trop courts pour se rejoindre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.|le plus long, ${{if:s2==0|KJ|LJ}} = {{M2}}~\\unit{cm}$, dépasse les deux autres mis bout à bout (${{S2}}~\\unit{cm}$) : un cercle reste à l'intérieur de l'autre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.}}}}\n\n```figure\nfenetre: {{eval:min(-A2, n-B2)-1}} ; {{eval:max(A2, n+B2)+1}} ; {{eval:-max(A2, B2)-1}} ; {{eval:max(A2, B2)+1}}\ntaille: petite\ndescription: Le segment [KL], le cercle de centre K de rayon KJ et le cercle de centre L de rayon LJ.\n---\nK = point(0, 0, etiquette=\"bas-gauche\")\nL = point({{n}}, 0, etiquette=\"bas-droite\")\nsegment(K, L, epaisseur=2)\nc1 = cercle(K, rayon={{A2}}, couleur=\"bleu\", trait=\"tirets\")\nc2 = cercle(L, rayon={{B2}}, couleur=\"rouge\", trait=\"tirets\")\n{{if:k2==0|J = intersection(c1, c2, 1, etiquette=\"haut\", couleur=\"vert\")|}}\n```",
+					"**$KJ = {{A3}}~\\unit{cm}$ et $LJ = {{B3}}~\\unit{cm}$** : {{if:k3==0|le plus long des trois segments mesure ${{M3}}~\\unit{cm}$, les deux autres ensemble ${{S3}}~\\unit{cm}$ : c'est plus. Les deux arcs se coupent, $\\textcolor{{{color:primary.0}}}{\\text{on peut placer J}}$.|{{if:k3==1|$KJ + LJ = {{S3}}~\\unit{cm}$, moins que $KL = {{n}}~\\unit{cm}$ : les deux arcs sont trop courts pour se rejoindre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.|le plus long, ${{if:s3==0|KJ|LJ}} = {{M3}}~\\unit{cm}$, dépasse les deux autres mis bout à bout (${{S3}}~\\unit{cm}$) : un cercle reste à l'intérieur de l'autre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.}}}}\n\n```figure\nfenetre: {{eval:min(-A3, n-B3)-1}} ; {{eval:max(A3, n+B3)+1}} ; {{eval:-max(A3, B3)-1}} ; {{eval:max(A3, B3)+1}}\ntaille: petite\ndescription: Le segment [KL], le cercle de centre K de rayon KJ et le cercle de centre L de rayon LJ.\n---\nK = point(0, 0, etiquette=\"bas-gauche\")\nL = point({{n}}, 0, etiquette=\"bas-droite\")\nsegment(K, L, epaisseur=2)\nc1 = cercle(K, rayon={{A3}}, couleur=\"bleu\", trait=\"tirets\")\nc2 = cercle(L, rayon={{B3}}, couleur=\"rouge\", trait=\"tirets\")\n{{if:k3==0|J = intersection(c1, c2, 1, etiquette=\"haut\", couleur=\"vert\")|}}\n```",
+					"**$KJ = {{A4}}~\\unit{cm}$ et $LJ = {{B4}}~\\unit{cm}$** : {{if:k4==0|le plus long des trois segments mesure ${{M4}}~\\unit{cm}$, les deux autres ensemble ${{S4}}~\\unit{cm}$ : c'est plus. Les deux arcs se coupent, $\\textcolor{{{color:primary.0}}}{\\text{on peut placer J}}$.|{{if:k4==1|$KJ + LJ = {{S4}}~\\unit{cm}$, moins que $KL = {{n}}~\\unit{cm}$ : les deux arcs sont trop courts pour se rejoindre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.|le plus long, ${{if:s4==0|KJ|LJ}} = {{M4}}~\\unit{cm}$, dépasse les deux autres mis bout à bout (${{S4}}~\\unit{cm}$) : un cercle reste à l'intérieur de l'autre, $\\textcolor{{{color:primary.0}}}{\\text{on ne peut pas placer J}}$.}}}}\n\n```figure\nfenetre: {{eval:min(-A4, n-B4)-1}} ; {{eval:max(A4, n+B4)+1}} ; {{eval:-max(A4, B4)-1}} ; {{eval:max(A4, B4)+1}}\ntaille: petite\ndescription: Le segment [KL], le cercle de centre K de rayon KJ et le cercle de centre L de rayon LJ.\n---\nK = point(0, 0, etiquette=\"bas-gauche\")\nL = point({{n}}, 0, etiquette=\"bas-droite\")\nsegment(K, L, epaisseur=2)\nc1 = cercle(K, rayon={{A4}}, couleur=\"bleu\", trait=\"tirets\")\nc2 = cercle(L, rayon={{B4}}, couleur=\"rouge\", trait=\"tirets\")\n{{if:k4==0|J = intersection(c1, c2, 1, etiquette=\"haut\", couleur=\"vert\")|}}\n```",
+					"À retenir (tu le reverras en 5e) : on peut construire un triangle quand son plus long côté est plus court que la somme des deux autres."
+				]
+			},
+			"hint": "Pour chaque paire, imagine les deux arcs tracés au compas depuis $K$ et depuis $L$ : peuvent-ils se rencontrer ?"
+		},
+		{
+			"statement": "On a placé deux points $K$ et $L$ tels que $KL = {{n}}~\\unit{cm}$. Peut-on placer un point $J$ tel que $KJ = {{a}}~\\unit{cm}$ et $LJ = {{b}}~\\unit{cm}$ ?\n\n```choix\nmelanger: non\n- Oui, les deux arcs de cercle se coupent.\n- Non, $KL$ est trop long.\n- Non, $KJ$ est trop long.\n- Non, $LJ$ est trop long.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "x",
+					"expression": "3..{{eval:9-d}}"
+				},
+				{
+					"name": "y",
+					"expression": "3..{{eval:12-d-x}}"
+				},
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "u",
+					"expression": "3..12"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:max(3, abs(m-u)+1)}}..{{eval:min(12, m+u-1)}}"
+				},
+				{
+					"name": "g",
+					"expression": "eval:x+y+d"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(m)*(1-min(abs(k-0),1))+(g)*(1-min(abs(k-1),1))+(x)*(1-min(abs(k-2),1))+(x)*(1-min(abs(k-3),1))"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(u)*(1-min(abs(k-0),1))+(x)*(1-min(abs(k-1),1))+(g)*(1-min(abs(k-2),1))+(y)*(1-min(abs(k-3),1))"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(w)*(1-min(abs(k-0),1))+(y)*(1-min(abs(k-1),1))+(y)*(1-min(abs(k-2),1))+(g)*(1-min(abs(k-3),1))"
+				},
+				{
+					"name": "M",
+					"expression": "eval:max(n, a, b)"
+				},
+				{
+					"name": "S",
+					"expression": "eval:n+a+b-M"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ doit être à la fois sur l'arc de centre $K$ de rayon $KJ$ et sur l'arc de centre $L$ de rayon $LJ$ (tracés au compas) : on peut placer $J$ seulement si ces deux arcs se coupent, c'est-à-dire si le plus long des trois segments $KL$, $KJ$ et $LJ$ est plus court que les deux autres mis bout à bout.",
+					"Le plus long des trois est {{if:k==0|${{M}}~\\unit{cm}$, et les deux autres ensemble font ${{S}}~\\unit{cm}$ : c'est plus. Les deux arcs se coupent : $\\textcolor{{{color:primary.0}}}{\\text{oui}}$, on peut placer $J$ (il y a deux places, une de chaque côté de $(KL)$).|{{if:k==1|$KL = {{n}}~\\unit{cm}$ ; or $KJ + LJ = {{a}}~\\unit{cm} + {{b}}~\\unit{cm} = {{S}}~\\unit{cm}$ : mis bout à bout, $KJ$ et $LJ$ ne vont pas de $K$ à $L$ : les deux arcs ne se rejoignent pas. $\\textcolor{{{color:primary.0}}}{\\text{KL est trop long}}$.|{{if:k==2|$KJ = {{a}}~\\unit{cm}$ ; or $KL + LJ = {{n}}~\\unit{cm} + {{b}}~\\unit{cm} = {{S}}~\\unit{cm}$ : le cercle de centre $L$ reste à l'intérieur de celui de centre $K$. $\\textcolor{{{color:primary.0}}}{\\text{KJ est trop long}}$.|$LJ = {{b}}~\\unit{cm}$ ; or $KL + KJ = {{n}}~\\unit{cm} + {{a}}~\\unit{cm} = {{S}}~\\unit{cm}$ : le cercle de centre $K$ reste à l'intérieur de celui de centre $L$. $\\textcolor{{{color:primary.0}}}{\\text{LJ est trop long}}$.}}}}}}\n\n```figure\nfenetre: {{eval:min(-a, n-b)-1}} ; {{eval:max(a, n+b)+1}} ; {{eval:-max(a, b)-1}} ; {{eval:max(a, b)+1}}\ntaille: petite\ndescription: Le segment [KL], le cercle de centre K de rayon KJ et le cercle de centre L de rayon LJ.\n---\nK = point(0, 0, etiquette=\"bas-gauche\")\nL = point({{n}}, 0, etiquette=\"bas-droite\")\nsegment(K, L, epaisseur=2)\nc1 = cercle(K, rayon={{a}}, couleur=\"bleu\", trait=\"tirets\")\nc2 = cercle(L, rayon={{b}}, couleur=\"rouge\", trait=\"tirets\")\n{{if:k==0|J = intersection(c1, c2, 1, etiquette=\"haut\", couleur=\"vert\")|}}\n```",
+					"À retenir (tu le reverras en 5e) : on peut construire un triangle quand son plus long côté est plus court que la somme des deux autres."
+				]
+			},
+			"hint": "Imagine les deux arcs tracés au compas, l'un depuis $K$, l'autre depuis $L$ : peuvent-ils se rencontrer ? Compare le plus long des trois segments aux deux autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": [
+				"report(3.5;2.5;0.5;8.2;5;8.2)|report(8.5;2.5;6.5;8.2;10;8.2)|segment(3.5;2.5;6.8;5.559411708155672)|segment(8.5;2.5;6.8;5.559411708155672)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1"
+			},
+			"description": "Trois longueurs, cas 1 : reportées, C au-dessus",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"report(3.5;2.5;0.5;8.2;3.5;8.2)|report(8.5;2.5;6.5;8.2;11;8.2)|segment(3.5;2.5;4.875;-0.1663411259626928)|segment(8.5;2.5;4.875;-0.1663411259626928)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Trois longueurs, cas 2 : C au-dessous",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"report(3.5;2.5;0.5;8.2;4.5;8.2)|report(8.5;2.5;6.5;8.2;10.5;8.2)|segment(3.5;2.5;6;5.622498999199199)|segment(8.5;2.5;6;5.622498999199199)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Trois longueurs, cas 3 : isocèle",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"report(3.5;2.5;6.5;8.2;10;8.2)|report(8.5;2.5;0.5;8.2;5;8.2)|segment(3.5;2.5;5.2;5.559411708155671)|segment(8.5;2.5;5.2;5.559411708155671)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1"
+			},
+			"description": "Erreur : u reporté en B et v en A",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"segment(3.5;2.5;5.175;4.966341125962693)|segment(8.5;2.5;5.175;4.966341125962693)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2"
+			},
+			"description": "Erreur : C placé à l'œil",
+			"variationIndex": 0
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;50;1)|droite(3.5;2.5;5.524780970512599;4.91303999582478)|report(3.5;2.5;0.5;8.2;5;8.2)|segment(3.5;2.5;6.392544243589428;5.947199994035401)|segment(8.5;2.5;6.392544243589428;5.947199994035401)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"k": "1"
+			},
+			"description": "Deux côtés et l'angle compris : 50°",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;110;-1)|droite(3.5;2.5;2.4226365485241437;-0.46003175547561126)|report(3.5;2.5;0.5;8.2;4;8.2)|segment(3.5;2.5;2.3029294983601596;-0.7889241727506793)|segment(8.5;2.5;2.3029294983601596;-0.7889241727506793)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "110",
+				"k": "2"
+			},
+			"description": "Deux côtés et l'angle compris : 110°, au-dessous",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;130;1)|droite(3.5;2.5;1.475219029487401;4.91303999582478)|report(3.5;2.5;0.5;8.2;5;8.2)|segment(3.5;2.5;0.6074557564105727;5.947199994035401)|segment(8.5;2.5;0.6074557564105727;5.947199994035401)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"k": "1"
+			},
+			"description": "Erreur : 130° au lieu de 50° (mauvaise graduation)",
+			"variationIndex": 1
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;40;1)|droite(3.5;2.5;5.91303999582478;4.524780970512598)|repere(8.5;2.5;3.5;2.5;3.15;55;-1)|droite(8.5;2.5;6.693234225494205;5.0803289395103235)|segment(3.5;2.5;6.649519229519841;5.142760423875849)|segment(8.5;2.5;6.649519229519841;5.142760423875849)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "40",
+				"b": "55"
+			},
+			"description": "Un côté et deux angles : 40° et 55°",
+			"variationIndex": 2
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;65;-1)|droite(3.5;2.5;4.831247524483203;-0.35486952916544734)|repere(8.5;2.5;3.5;2.5;3.15;30;1)|droite(8.5;2.5;5.772019978079018;0.9250000000000007)|segment(3.5;2.5;4.560581487108501;0.2255756611314994)|segment(8.5;2.5;4.560581487108501;0.2255756611314994)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "65",
+				"b": "30"
+			},
+			"description": "Un côté et deux angles : 65° et 30°, au-dessous",
+			"variationIndex": 2
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;55;1)|droite(3.5;2.5;5.306765774505795;5.0803289395103235)|repere(8.5;2.5;3.5;2.5;3.15;40;-1)|droite(8.5;2.5;6.08696000417522;4.5247809705126)|segment(3.5;2.5;5.350480770480159;5.142760423875851)|segment(8.5;2.5;5.350480770480159;5.142760423875851)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "55"
+			},
+			"description": "Erreur : angles échangés",
+			"variationIndex": 2
+		},
+		{
+			"answers": [
+				"segment(3.5;2.5;7.0495192295198414;5.442760423875849)|segment(8.5;2.5;7.0495192295198414;5.442760423875849)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "40",
+				"b": "55"
+			},
+			"description": "Erreur : C placé à l'œil",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0",
+				"k": "1"
+			},
+			"description": "5, 6, 9 : oui",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "1",
+				"k": "2"
+			},
+			"description": "3, 4, 8 : non",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "1",
+				"k": "4"
+			},
+			"description": "Erreur : oui pour 2, 5, 9",
+			"variationIndex": 3
+		},
+		{
+			"answers": [
+				"regle(3.5;2.5;3.5;8.5;1)|cercle(3.5;2.5;3.5;6.5)|regle(8.5;2.5;3.5;2.5;1)|cercle(8.5;2.5;5.5;2.5)|segment(3.5;2.5;6.7;4.8999999999999995)|segment(8.5;2.5;6.7;4.8999999999999995)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "4",
+				"m": "3"
+			},
+			"description": "Trois longueurs en cm : 4 et 3, C au-dessus",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"regle(3.5;2.5;3.5;8.5;1)|cercle(3.5;2.5;3.5;5.5)|regle(8.5;2.5;3.5;2.5;1)|cercle(8.5;2.5;5.5;2.5)|segment(3.5;2.5;6;0.8416876048223003)|segment(8.5;2.5;6;0.8416876048223003)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "3",
+				"m": "3"
+			},
+			"description": "Trois longueurs en cm : 3 et 3, C au-dessous",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"regle(3.5;2.5;3.5;8.5;1)|cercle(3.5;2.5;3.5;8.5)|regle(8.5;2.5;3.5;2.5;1)|cercle(8.5;2.5;2.5;2.5)|segment(3.5;2.5;6;7.954356057317857)|segment(8.5;2.5;6;7.954356057317857)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "6",
+				"m": "6"
+			},
+			"description": "Trois longueurs en cm : 6 et 6",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"regle(3.5;2.5;3.5;8.5;1)|cercle(3.5;2.5;3.5;5.5)|regle(8.5;2.5;3.5;2.5;1)|cercle(8.5;2.5;3.5;2.5)|segment(3.5;2.5;4.4;5.361817604250836)|segment(8.5;2.5;4.4;5.361817604250836)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "5",
+				"m": "3"
+			},
+			"description": "Erreur (cm) : longueurs échangées",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"cercle(3.5;2.5;5.9;5.7)|cercle(8.5;2.5;5.5;6.5)|segment(3.5;2.5;5.1;6.1660605559646715)|segment(8.5;2.5;5.1;6.1660605559646715)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "4",
+				"m": "5"
+			},
+			"description": "Erreur (cm) : compas ouvert à l'œil",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"segment(3.5;2.5;5.3999999999999995;5.966060555964671)|segment(8.5;2.5;5.3999999999999995;5.966060555964671)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "4",
+				"m": "5"
+			},
+			"description": "Erreur (cm) : C placé à l'œil",
+			"variationIndex": 4
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;50;1)|regle(3.5;2.5;5.524780970512599;4.91303999582478;1)|segment(3.5;2.5;6.071150438746157;5.564177772475912)|segment(8.5;2.5;6.071150438746157;5.564177772475912)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"l": "4"
+			},
+			"description": "Angle et côté en cm : 50°, 4 cm, C sur la graduation",
+			"variationIndex": 5
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;110;1)|segment(3.5;2.5;1.447879140045988;8.13815572471545)|regle(3.5;2.5;8.5;2.5;1)|cercle(3.5;2.5;8.5;2.5)|segment(8.5;2.5;1.7898992833716567;7.198463103929542)"
+			],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "110",
+				"l": "5"
+			},
+			"description": "Angle et côté en cm : 110°, 5 cm, C à l'arc du compas",
+			"variationIndex": 5
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;130;1)|regle(3.5;2.5;1.475219029487401;4.91303999582478;1)|segment(3.5;2.5;0.9288495612538425;5.564177772475912)|segment(8.5;2.5;0.9288495612538425;5.564177772475912)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"l": "4"
+			},
+			"description": "Erreur (cm) : 130° au lieu de 50°",
+			"variationIndex": 5
+		},
+		{
+			"answers": [
+				"repere(3.5;2.5;8.5;2.5;3.15;50;1)|regle(3.5;2.5;5.524780970512599;4.91303999582478;1)|segment(3.5;2.5;5.94259291680885;5.4109688838521155)|segment(8.5;2.5;5.94259291680885;5.4109688838521155)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"l": "4"
+			},
+			"description": "Erreur (cm) : 3,8 cm au lieu de 4 cm",
+			"variationIndex": 5
+		},
+		{
+			"answers": [
+				"segment(3.5;2.5;5.168080573302675;6.458770483143634)|segment(8.5;2.5;5.168080573302675;6.458770483143634)"
+			],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "70",
+				"l": "4"
+			},
+			"description": "Erreur (cm) : C placé à l'œil",
+			"variationIndex": 5
+		},
+		{
+			"description": "KL = 7 : les paires 1 et 4",
+			"variationIndex": 6,
+			"variables": {
+				"n": "7",
+				"k1": "0",
+				"A1": "5",
+				"B1": "4",
+				"k2": "1",
+				"A2": "2",
+				"B2": "3",
+				"k3": "2",
+				"A3": "11",
+				"B3": "2",
+				"k4": "0",
+				"A4": "6",
+				"B4": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0;3"]
+		},
+		{
+			"description": "Une seule des deux paires possibles : la moitié",
+			"variationIndex": 6,
+			"variables": {
+				"n": "7",
+				"k1": "0",
+				"A1": "5",
+				"B1": "4",
+				"k2": "1",
+				"A2": "2",
+				"B2": "3",
+				"k3": "2",
+				"A3": "11",
+				"B3": "2",
+				"k4": "0",
+				"A4": "6",
+				"B4": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : KL comparé au seul KJ = 11 cm (la paire 3 cochée)",
+			"variationIndex": 6,
+			"variables": {
+				"n": "7",
+				"k1": "0",
+				"A1": "5",
+				"B1": "4",
+				"k2": "1",
+				"A2": "2",
+				"B2": "3",
+				"k3": "2",
+				"A3": "11",
+				"B3": "2",
+				"k4": "0",
+				"A4": "6",
+				"B4": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;2;3"]
+		},
+		{
+			"description": "Erreur : on peut toujours placer J (tout coché)",
+			"variationIndex": 6,
+			"variables": {
+				"n": "7",
+				"k1": "0",
+				"A1": "5",
+				"B1": "4",
+				"k2": "1",
+				"A2": "2",
+				"B2": "3",
+				"k3": "2",
+				"A3": "11",
+				"B3": "2",
+				"k4": "0",
+				"A4": "6",
+				"B4": "8"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0;1;2;3"]
+		},
+		{
+			"description": "KL = 8 : la seule paire 2",
+			"variationIndex": 6,
+			"variables": {
+				"n": "8",
+				"k1": "1",
+				"A1": "2",
+				"B1": "4",
+				"k2": "0",
+				"A2": "9",
+				"B2": "3",
+				"k3": "2",
+				"A3": "2",
+				"B3": "12",
+				"k4": "1",
+				"A4": "3",
+				"B4": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : KL comparé au seul LJ = 12 cm (la paire 3 cochée)",
+			"variationIndex": 6,
+			"variables": {
+				"n": "8",
+				"k1": "1",
+				"A1": "2",
+				"B1": "4",
+				"k2": "0",
+				"A2": "9",
+				"B2": "3",
+				"k3": "2",
+				"A3": "2",
+				"B3": "12",
+				"k4": "1",
+				"A4": "3",
+				"B4": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1;2"]
+		},
+		{
+			"description": "KL = 6, KJ = 4, LJ = 5 : oui",
+			"variationIndex": 7,
+			"variables": {
+				"k": "0",
+				"n": "6",
+				"a": "4",
+				"b": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "KL = 10, KJ = 4, LJ = 9 : oui (KL plus long que KJ, sans être trop long)",
+			"variationIndex": 7,
+			"variables": {
+				"k": "0",
+				"n": "10",
+				"a": "4",
+				"b": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : KL comparé au seul KJ (KL dit trop long)",
+			"variationIndex": 7,
+			"variables": {
+				"k": "0",
+				"n": "10",
+				"a": "4",
+				"b": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "KL = 11, KJ = 3, LJ = 5 : KL trop long",
+			"variationIndex": 7,
+			"variables": {
+				"k": "1",
+				"n": "11",
+				"a": "3",
+				"b": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : on peut toujours placer J",
+			"variationIndex": 7,
+			"variables": {
+				"k": "1",
+				"n": "11",
+				"a": "3",
+				"b": "5"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "KL = 4, KJ = 10, LJ = 3 : KJ trop long",
+			"variationIndex": 7,
+			"variables": {
+				"k": "2",
+				"n": "4",
+				"a": "10",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : KL désigné au lieu de KJ",
+			"variationIndex": 7,
+			"variables": {
+				"k": "2",
+				"n": "4",
+				"a": "10",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "KL = 3, KJ = 5, LJ = 12 : LJ trop long",
+			"variationIndex": 7,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"a": "5",
+				"b": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Erreur : KJ désigné au lieu de LJ",
+			"variationIndex": 7,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"a": "5",
+				"b": "12"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

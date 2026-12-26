@@ -1,0 +1,52 @@
+{
+  "fiche": "Équations de droites · Pour aller plus loin",
+  "fiche_en": "Equations of lines · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La programmation linéaire : le meilleur bénéfice",
+      "en_title": "Linear programming: the best profit",
+      "category": "recherche",
+      "noeuds": [
+        "equations",
+        "reperee",
+        "intersection",
+        "inequations"
+      ],
+      "themes": [
+        "Optimisation",
+        "Géométrie avec coordonnées",
+        "Équations et inéquations"
+      ],
+      "note": "Programmation linéaire (optimiser une quantité du premier degré sous des contraintes du premier degré) : au programme d'aucune classe de lycée. L'énoncé explique comment une inégalité partage le plan et comment les droites de même bénéfice se déplacent ; le reste se fait avec les équations de droites de 2de."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "Le théorème de Pick",
+      "en_title": "Pick's theorem",
+      "category": "recherche",
+      "noeuds": [
+        "airesQuadrillage",
+        "equations",
+        "aireTriangle",
+        "absurde"
+      ],
+      "themes": [
+        "Géométrie plane",
+        "Géométrie : mesures",
+        "Logique et raisonnement"
+      ],
+      "note": "Théorème de Pick (aire d'un polygone dont les sommets sont sur un quadrillage) : au programme d'aucune classe de lycée. L'énoncé donne la formule et guide la démonstration avec des aires de collège et une équation de droite ; le découpage de tout polygone en morceaux simples est admis, et l'exercice le dit."
+    }
+  ]
+}

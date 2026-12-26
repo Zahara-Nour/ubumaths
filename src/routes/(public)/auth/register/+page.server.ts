@@ -37,6 +37,8 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { checkSignupRateLimitByIP, checkSignupRateLimitByEmail } from '#lib/server/rateLimiter.ts';
 import { validateFormData, registerFormSchema } from '#lib/server/validation/index.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import { lookupClassSignupLink } from '#lib/server/class-signup-link.ts';
+import { CLASS_SIGNUP_CODE_PARAM } from '#lib/utils/class-signup-link.ts';
 
 const logger = createServerLogger('auth/register/+page.server.ts');
 
@@ -45,12 +47,29 @@ const CURRENT_TERMS_VERSION = 'cgu-2026-08';
 
 /**
  * Redirect already-authenticated users away from the registration page.
+ *
+ * Lien d'inscription d'une classe (`?code=…`, chantier `lien-inscription-classe`) : la page
+ * montre le nom de la classe et celui de l'école, et cache le champ du code. La réponse dépend
+ * du code : jamais de cache partagé.
  */
-export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
+export const load: PageServerLoad = async ({
+	locals: { safeGetSession },
+	url,
+	getClientAddress,
+	setHeaders
+}) => {
 	const { user } = await safeGetSession();
 	if (user) {
 		throw redirect(303, '/dashboard');
 	}
+
+	const rawCode = url.searchParams.get(CLASS_SIGNUP_CODE_PARAM);
+	if (rawCode === null) {
+		return { classLink: null };
+	}
+
+	setHeaders({ 'cache-control': 'private, no-store' });
+	return { classLink: await lookupClassSignupLink(rawCode, getClientAddress()) };
 };
 
 export const actions = {

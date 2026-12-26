@@ -7,14 +7,18 @@
  * méthodes HTTP, et l'y déclarer casse le build.
  *
  * Les URL partent du domaine canonique (`SITE_URL`), même servies depuis une
- * préproduction. Seuls les articles du Shtam (date de parution) et les exercices
- * (date de dernière modification) portent un `lastmod` : dater les pages fixes
- * du jour de la requête apprend à Google à ignorer ce signal.
+ * préproduction. Seules les pages qui ont une vraie date portent un `lastmod` :
+ * articles du Shtam (date de parution), exercices, termes du glossaire et
+ * constructions (date de dernière modification). Dater les pages fixes du jour
+ * de la requête apprend à Google à ignorer ce signal.
  *
  * Villes du Royaume : une page par ville (`/royaume/<ville>`), liste fixe du code, sans date.
  *
  * Glossaire : une page par terme visible (`/glossaire/<slug>`), datée de la dernière
  * modification de l'entrée ; les renvois nus, qui redirigent, n'y sont pas.
+ *
+ * Constructions : les publiées (`/constructions/<id>`), lues avec un client ANONYME par
+ * `get_public_constructions`, datées de leur dernière modification ; une panne les retire.
  *
  * Exercices : seuls ceux que leur auteur a cochés « Afficher sur Google »
  * (`is_public AND search_indexed`), lus avec un client ANONYME. Une panne de la
@@ -33,6 +37,7 @@ import { todayIsoInParis } from '#lib/server/shtam/present.ts';
 import { createAnonymousSupabase } from '#lib/server/anonymous-supabase.ts';
 import { fetchIndexedExercises } from '#lib/server/sitemap-exercises.ts';
 import { fetchGlossaryPages } from '#lib/server/sitemap-glossary.ts';
+import { fetchPublicConstructionPages } from '#lib/server/sitemap-constructions.ts';
 import type { RequestHandler } from './$types';
 
 interface Entry {
@@ -75,6 +80,16 @@ export const GET: RequestHandler = async () => {
 		lastmod: g.lastmod
 	}));
 
+	// Constructions publiées ; liste vide en cas de panne
+	const constructions: Entry[] = (
+		await fetchPublicConstructionPages(createAnonymousSupabase())
+	).map((c) => ({
+		path: c.path,
+		priority: 0.5,
+		changefreq: 'monthly',
+		lastmod: c.lastmod
+	}));
+
 	// Villes du Royaume : liste fixe, dans le code
 	const cities: Entry[] = CITIES.map((c) => ({
 		path: cityPath(c.slug),
@@ -84,7 +99,7 @@ export const GET: RequestHandler = async () => {
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...SITEMAP_PAGES, ...cities, ...articles, ...glossary, ...exercises].map(toXml).join('\n')}
+${[...SITEMAP_PAGES, ...cities, ...articles, ...glossary, ...constructions, ...exercises].map(toXml).join('\n')}
 </urlset>
 `;
 

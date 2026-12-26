@@ -19,7 +19,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { commandCatalog, stageExampleSetup } from '../commands';
 
 function session(): CalcSession {
@@ -68,9 +69,12 @@ describe('le catalogue tranche, y compris à l’exécution', () => {
 				// refus en français (« Il n'y a pas de grandeur à convertir ») est juste
 				if (command.name === 'convert') runInput(s, '12[km]+300[m]');
 				const result = runInput(s, `.${alias} ${argument}`);
-				expect(result.kind, `.${alias}`).toBe('commande');
+				// `.somme` (K10b) se répond comme un calcul : exacte, approchée, « Garder »
+				expect(result.kind, `.${alias}`).toBe(command.name === 'sum' ? 'calcul' : 'commande');
 				const vide =
-					result.kind === 'commande' && result.output.trim() === '' && result.latex === undefined;
+					(result.kind === 'commande' || result.kind === 'calcul') &&
+					result.output.trim() === '' &&
+					result.latex === undefined;
 				expect(vide, `« .${alias} ${argument} » rend une ligne vide`).toBe(false);
 			}
 		}

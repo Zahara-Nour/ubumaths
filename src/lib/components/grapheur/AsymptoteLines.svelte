@@ -14,7 +14,7 @@
 
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
-	// L'instance de l'atelier qui nous contient, ou celle par défaut.
+	// L'instance de l'atelier qui nous contient (aucun repli : grapheur-context.ts).
 	const grapheurStore = useGrapheurStore();
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import type {
@@ -65,6 +65,21 @@
 			grapheurStore.viewport
 		);
 	});
+
+	/**
+	 * Le pointeur en coordonnées SVG : au-delà de trois étiquettes, seule celle
+	 * de l'asymptote survolée s'affiche (V178).
+	 */
+	const cursorSvg = $derived(
+		grapheurStore.cursor
+			? transformer.mathToSvg(grapheurStore.cursor.x, grapheurStore.cursor.y)
+			: null
+	);
+
+	/** Les étiquettes à poser, recalculées seulement quand l'une de leurs entrées change. */
+	const labels = $derived(
+		placeAsymptoteLabels(analyses, transformer, { width, height }, { cursor: cursorSvg })
+	);
 
 	/**
 	 * Get function color by ID
@@ -188,7 +203,7 @@
 	<!-- Étiquettes : le <title> SVG ne pouvait pas s'afficher, la couche étant
 	     en pointer-events="none" comme toutes les décorations du grapheur.
 	     Le placement vit dans #lib/grapheur/asymptote-labels, où il est testé. -->
-	{#each placeAsymptoteLabels(analyses, transformer, { width, height }) as label, idx (`l-${idx}`)}
+	{#each labels as label, idx (`l-${idx}`)}
 		<GraphLabel
 			x={label.x}
 			y={label.y}

@@ -1,0 +1,45 @@
+{
+	"id": "92f57b40-46df-4a33-8b3f-8b28c22505f1",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-245"
+	},
+	"title": "Cours : valeur absolue et distance",
+	"description": "Carte de cours : |a| distance à 0, |a − b| distance, |x − a| ⩽ r intervalle centré",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que représente $|a|$ ? et $|a-b|$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$|a|$ est la **distance** entre $a$ et $0$ : $|a|=a$ si $a\\geqslant0$, et $|a|=-a$ si $a<0$. Par exemple, $|-3|=3$.",
+					"$|a-b|$ est la distance entre $a$ et $b$ : $|2-7|=5$.",
+					"$|x-a|\\leqslant r$ : la distance entre $x$ et $a$ est au plus $r$, donc $x\\in[a-r\\,;a+r]$, l'intervalle de centre $a$ et de rayon $r$."
+				]
+			},
+			"hint": "Une valeur absolue est toujours une distance sur la droite graduée."
+		},
+		{
+			"statement": "Que veut dire $|x-a|\\leqslant r$ ? Quel intervalle décrit-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$|a|$ est la **distance** entre $a$ et $0$ : $|a|=a$ si $a\\geqslant0$, et $|a|=-a$ si $a<0$. Par exemple, $|-3|=3$.",
+					"$|a-b|$ est la distance entre $a$ et $b$ : $|2-7|=5$.",
+					"$|x-a|\\leqslant r$ : la distance entre $x$ et $a$ est au plus $r$, donc $x\\in[a-r\\,;a+r]$, l'intervalle de centre $a$ et de rayon $r$."
+				]
+			},
+			"hint": "Lis $|x-a|$ comme une distance entre deux nombres."
+		}
+	],
+	"testSpecs": []
+}

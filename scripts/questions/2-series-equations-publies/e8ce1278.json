@@ -1,0 +1,240 @@
+{
+	"id": "e8ce1278-4f9c-4be5-9e45-e6323239a42b",
+	"title": "Résoudre une équation ax + b = 0",
+	"description": "Ensemble des solutions de ax + b = 0 : solution entière, solution fractionnaire",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-(b)/(a)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(b)/(a)}} \\}",
+							"message": "En passant le nombre de l'autre côté, change son signe ; puis divise par le coefficient de $x$ sans changer de signe.",
+							"label": "Signe oublié en changeant de membre"
+						},
+						{
+							"answer": "\\{ {{eval:-(b)}} \\}",
+							"message": "Tu as isolé le terme en $x$ : il reste à diviser les deux membres par le coefficient de $x$.",
+							"label": "Division par a oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:(a)*x+(b)}}=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a)*(k)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $x$ : on {{if:b>0|soustrait ${{b}}$|ajoute ${{eval:-(b)}}$}} aux deux membres, puis on divise par ${{a}}$, qui n'est pas nul.",
+					"$${{eval:(a)*x+(b)}}=0\\iff {{eval:(a)*x}}={{eval:-(b)}}\\iff x=\\frac{ {{eval:-(b)}} }{ {{a}} }\\iff x={{eval:-(b)/(a)}}$$",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-(b)/(a)}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-(b)/(a)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:(b)/(a)}} \\}",
+							"message": "En passant le nombre de l'autre côté, change son signe ; puis divise par le coefficient de $x$ sans changer de signe.",
+							"label": "Signe oublié en changeant de membre"
+						},
+						{
+							"answer": "\\{ {{eval:-(a)/(b)}} \\}",
+							"message": "Tu as inversé la division : c'est le second membre qu'on divise par le coefficient de $x$.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "\\{ {{eval:-(b)-(a)}} \\}",
+							"message": "Le coefficient multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas.",
+							"label": "Soustrait au lieu de divisé"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\mathbb{R}$ l'équation ${{eval:(a)*x+(b)}}=0$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(b,a) != 0"],
+			"correction": {
+				"steps": [
+					"On isole $x$ : on {{if:b>0|soustrait ${{b}}$|ajoute ${{eval:-(b)}}$}} aux deux membres, puis on divise par ${{a}}$, qui n'est pas nul.",
+					"$${{eval:(a)*x+(b)}}=0\\iff {{eval:(a)*x}}={{eval:-(b)}}\\iff x=\\frac{ {{eval:-(b)}} }{ {{a}} }\\iff x={{eval:-(b)/(a)}}$$",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-(b)/(a)}} \\}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-4\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "12",
+				"k": "-4"
+			},
+			"description": "3x + 12 = 0 : S = {−4}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\frac{1}{4}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "12",
+				"k": "-4"
+			},
+			"description": "Erreur : −a/b ({−1/4})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{3}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"description": "4x − 6 = 0 : S = {3/2}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{1{,}5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"description": "Écriture décimale {1,5}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{6}{4}\\}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["intervalForm"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"description": "Fraction non simplifiée (6/4)",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : b/a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "12",
+				"k": "-4"
+			},
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant le nombre de l'autre côté, change son signe ; puis divise par le coefficient de $x$ sans changer de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "12",
+				"k": "-4"
+			},
+			"answers": ["\\{-12\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as isolé le terme en $x$ : il reste à diviser les deux membres par le coefficient de $x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : b/a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"answers": ["\\{-\\frac{3}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant le nombre de l'autre côté, change son signe ; puis divise par le coefficient de $x$ sans changer de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : −a/b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"answers": ["\\{\\frac{2}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la division : c'est le second membre qu'on divise par le coefficient de $x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-6"
+			},
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie $x$ : on divise les deux membres par lui, on ne le soustrait pas."
+			}
+		}
+	]
+}

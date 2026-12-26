@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261219205813_questions_4_series_programmes_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b51c5017-4ee0-49fd-8613-cb2458902f7f",
+			"title": "Cours : appliquer un programme de calcul (carte)",
+			"fichier": "01-C1-carte-appliquer.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-060"]
+		},
+		{
+			"id": "640789d4-3871-4cd3-b640-0d0146d40fbd",
+			"title": "Cours : vrai ou faux sur l'application d'un programme de calcul",
+			"fichier": "02-C2-vrai-faux-appliquer.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-081"]
+		},
+		{
+			"id": "e75e03f3-2c1d-4405-a772-24ca601cab18",
+			"title": "Méthode : traduire un programme de calcul",
+			"fichier": "03-M1-methode-appliquer.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-060"]
+		},
+		{
+			"id": "df27b508-93ac-4866-bb10-edf2455841dd",
+			"title": "Cours : remonter un programme de calcul (carte)",
+			"fichier": "04-C3-carte-remonter.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-061"]
+		},
+		{
+			"id": "b1fb554f-ee24-42ba-a9a6-f2f68f324af4",
+			"title": "Cours : vrai ou faux pour remonter un programme de calcul",
+			"fichier": "05-C4-vrai-faux-remonter.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-061"]
+		},
+		{
+			"id": "3578f8fa-448a-4835-8f38-6e20baef2551",
+			"title": "Méthode : quel calcul pour remonter un programme ?",
+			"fichier": "06-M2-methode-remonter.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-061"]
+		},
+		{
+			"id": "b7d93332-8926-448c-9762-bd092c165226",
+			"title": "Cours : une formule qui relie deux grandeurs (carte)",
+			"fichier": "07-C5-carte-formule.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-062"]
+		},
+		{
+			"id": "3c733c7f-7515-4e03-9ff9-cbf7a50c926e",
+			"title": "Cours : vrai ou faux sur une formule P(n)",
+			"fichier": "08-C6-vrai-faux-formule.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-062"]
+		},
+		{
+			"id": "2c7c2bc1-7130-4aa5-8591-4e80c0b1621b",
+			"title": "Méthode : écrire une formule à partir d'une situation",
+			"fichier": "09-M3-methode-formule.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-062"]
+		},
+		{
+			"id": "2a739ed3-6723-47bf-bad8-ad191f868a18",
+			"title": "Cours : formule, tableau et graphique (carte)",
+			"fichier": "10-C7-carte-formule-tableau-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-064"]
+		},
+		{
+			"id": "c1f7b7ab-0def-43f9-9d40-a4aa89e2a4f7",
+			"title": "Cours : vrai ou faux sur formule, tableau et graphique",
+			"fichier": "11-C8-vrai-faux-formule-tableau-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-064"]
+		},
+		{
+			"id": "7be3e611-e075-40a9-9347-899d8a29b752",
+			"title": "Méthode : passer d'une formule à un tableau ou un graphique",
+			"fichier": "12-M4-methode-tableau-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["4-063"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

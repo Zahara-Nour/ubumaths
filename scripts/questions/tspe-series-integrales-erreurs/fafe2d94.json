@@ -1,0 +1,324 @@
+{
+	"id": "fafe2d94-06f5-43b4-b720-611708835b2b",
+	"title": "Majorer une intégrale par une autre fonction",
+	"description": "Intégrer une inégalité f ⩽ g pour majorer ou minorer une intégrale qu'on ne sait pas calculer : xⁿeˣ ⩽ e·xⁿ, ln(1 + x) ⩽ x, e^(−x²) ⩾ 1 − x² (pièges : majorant non intégré, borne oubliée)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{e}{{{eval:n+1}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{e}{{{eval:n}}}",
+							"message": "On divise par le nouvel exposant, pas par l'ancien : dérive ta primitive pour vérifier.",
+							"label": "Divisé par l'ancien exposant"
+						},
+						{
+							"answer": "e",
+							"message": "Tu as majoré aussi la puissance de x par 1 : garde-la et intègre e fois cette puissance.",
+							"label": "Puissance majorée par 1"
+						},
+						{
+							"answer": "\\dfrac{1}{{{eval:n+1}}}",
+							"message": "Tu as oublié le facteur e : on intègre e fois la puissance de x.",
+							"label": "Facteur e oublié"
+						}
+					]
+				}
+			],
+			"statement": "Pour tout $x$ de $\\left[0\\,;1\\right]$, on admet que $0\\leqslant x^{{{n}}}e^{x}\\leqslant e\\,x^{{{n}}}$.\n\nOn note $I=\\displaystyle\\int_{0}^{1}x^{{{n}}}e^{x}\\,\\mathrm{d}x$. Complète le majorant de $I$ que l'on en déduit.\n\n$I\\leqslant ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre l'inégalité sur $\\left[0\\,;1\\right]$ (bornes dans le bon ordre) : $I\\leqslant\\displaystyle\\int_{0}^{1}e\\,x^{{{n}}}\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{0}^{1}e\\,x^{{{n}}}\\,\\mathrm{d}x=e\\left[\\dfrac{x^{{{eval:n+1}}}}{{{eval:n+1}}}\\right]_0^1=\\dfrac{e}{{{eval:n+1}}}$.",
+					"Donc $I\\leqslant\\textcolor{{{color:primary.0}}}{\\dfrac{e}{{{eval:n+1}}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^2/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b^2}}",
+							"message": "Tu as oublié de diviser par 2 : une primitive de x est x au carré sur 2.",
+							"label": "Division par 2 oubliée"
+						},
+						{
+							"answer": "{{if:b!=2|{{eval:b}}|{{eval:b^2}}}}",
+							"message": "Tu as intégré 1 au lieu de x : une primitive de x est x au carré sur 2.",
+							"label": "Intégré 1 au lieu de x"
+						},
+						{
+							"answer": "{{eval:(b+1)^2/2}}",
+							"message": "C'est x qui majore le logarithme de 1 + x : intègre x, pas 1 + x.",
+							"label": "Intégré 1 + x"
+						}
+					]
+				}
+			],
+			"statement": "Pour tout $x\\geqslant 0$, on admet que $\\ln(1+x)\\leqslant x$.\n\nOn note $I=\\displaystyle\\int_{0}^{{{b}}}\\ln(1+x)\\,\\mathrm{d}x$. Complète le majorant de $I$ que l'on en déduit.\n\n$I\\leqslant ?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|6"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre l'inégalité sur $\\left[0\\,;{{b}}\\right]$ : $I\\leqslant\\displaystyle\\int_{0}^{{{b}}}x\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{0}^{{{b}}}x\\,\\mathrm{d}x=\\left[\\dfrac{x^2}{2}\\right]_0^{{{b}}}=\\dfrac{{{eval:b^2}}}{2}$.",
+					"Donc $I\\leqslant\\textcolor{{{color:primary.0}}}{{{eval:b^2/2}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{2}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{3}",
+							"message": "Tu as oublié d'intégrer le 1 : on intègre 1 moins x au carré.",
+							"label": "Le 1 oublié"
+						},
+						{
+							"answer": "\\dfrac{4}{3}",
+							"message": "Attention au signe : on retranche l'intégrale de x au carré, on ne l'ajoute pas.",
+							"label": "Signe"
+						},
+						{
+							"answer": "0",
+							"message": "Tu as oublié de diviser par 3 : une primitive de x au carré est x au cube sur 3.",
+							"label": "Division par 3 oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Pour tout réel $x$, on admet que $e^{-x^2}\\geqslant 1-x^2$.\n\nOn note $I=\\displaystyle\\int_{0}^{1}e^{-x^2}\\,\\mathrm{d}x$. Complète le minorant de $I$ que l'on en déduit.\n\n$?\\leqslant I$",
+			"correction": {
+				"steps": [
+					"On intègre l'inégalité sur $\\left[0\\,;1\\right]$ : $I\\geqslant\\displaystyle\\int_{0}^{1}(1-x^2)\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{0}^{1}(1-x^2)\\,\\mathrm{d}x=\\left[x-\\dfrac{x^3}{3}\\right]_0^1=1-\\dfrac{1}{3}=\\dfrac{2}{3}$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{\\dfrac{2}{3}}\\leqslant I$ (on ne sait pas calculer $I$, mais on l'a minorée)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\dfrac{e}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "v0 : e/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["e"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "v0 : e",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\dfrac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "v0 : 1/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\dfrac{e}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "v0 : e/3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "4"
+			},
+			"description": "v1 : 8",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "4"
+			},
+			"description": "v1 : b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "4"
+			},
+			"description": "v1 : b²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\dfrac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "v2 : 2/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "v2 : 1",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : On divise par le nouvel exposant, pas par l'ancien : dérive ta primitive pour vérifier.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{e}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le nouvel exposant, pas par l'ancien : dérive ta primitive pour vérifier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as majoré aussi la puissance de x par 1 : garde-la et intègre e fois cette puissance.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["e"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as majoré aussi la puissance de x par 1 : garde-la et intègre e fois cette puissance."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié le facteur e : on intègre e fois la puissance de x.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le facteur e : on intègre e fois la puissance de x."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : une primitive de x est x au carré sur 2.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : une primitive de x est x au carré sur 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as intégré 1 au lieu de x : une primitive de x est x au carré sur 2.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré 1 au lieu de x : une primitive de x est x au carré sur 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : C'est x qui majore le logarithme de 1 + x : intègre x, pas 1 + x.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est x qui majore le logarithme de 1 + x : intègre x, pas 1 + x."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié d'intégrer le 1 : on intègre 1 moins x au carré.",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'intégrer le 1 : on intègre 1 moins x au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : Attention au signe : on retranche l'intégrale de x au carré, on ne l'ajoute pas.",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : on retranche l'intégrale de x au carré, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 3 : une primitive de x au carré est x au cube sur 3.",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 3 : une primitive de x au carré est x au cube sur 3."
+			}
+		}
+	]
+}

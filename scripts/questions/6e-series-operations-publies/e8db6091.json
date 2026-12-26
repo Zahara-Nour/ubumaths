@@ -1,0 +1,147 @@
+{
+	"id": "e8db6091-2d87-4f76-aab4-af17aa3071f3",
+	"title": "Multiplier par $1.5$",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..20"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "a*1.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 1.5 &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\times 0.5 \\\\ &= {{a}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "1.5*a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} 1.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} + 0.5 \\times \\bold{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ &= {{a}} + {{eval:0.5*a;d}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["22.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "15 × 1,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["22{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2"
+			},
+			"description": "borne 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "v1 borne 20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v1 virgule",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "seulement la moitié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15{,}5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "a + 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["30{,}0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "zéro inutile",
+			"variationIndex": 1
+		}
+	]
+}

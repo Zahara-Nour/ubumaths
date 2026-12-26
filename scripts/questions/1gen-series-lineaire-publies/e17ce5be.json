@@ -1,0 +1,476 @@
+{
+	"id": "e17ce5be-7beb-4773-b267-7910d6c8a86b",
+	"title": "Lire sur la représentation graphique d'une fonction affine",
+	"description": "Lire une image, un antécédent, l'expression f(x) = ax + b, le sens de variation",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*(c)+(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "Tu as lu l'ordonnée à l'origine : l'image de ${{c}}$ est l'ordonnée du point d'abscisse ${{c}}$.",
+							"label": "Ordonnée à l’origine"
+						},
+						{
+							"answer": "{{if:((c)-(b)-(a)*((a)*(c)+(b)))*((c)-(b)-(a)*(b))!=0|{{eval:((c)-(b))/(a)}}|{{if:((a)*(c)+(b))*(((a)*(c)+(b))+(b))!=0|{{eval:-((a)*(c)+(b))}}|{{b}}}}}}",
+							"message": "{{if:((c)-(b)-(a)*((a)*(c)+(b)))*((c)-(b)-(a)*(b))!=0|Tu as cherché l'antécédent de ${{c}}$ : son image est l'ordonnée du point d'abscisse ${{c}}$.|Vérifie le signe de l'ordonnée lue.}}",
+							"label": "Antécédent lu (a = −1 : signe de l’image)"
+						},
+						{
+							"answer": "{{if:(b)*((a)*(c)-(b))*((a)*(a)*(c)-(c)+(b))*(2*(a)*(c)+(b))!=0|{{eval:(a)*(c)}}|{{b}}}}",
+							"message": "Tu as oublié l'ordonnée à l'origine de la droite.",
+							"label": "Ordonnée à l’origine oubliée"
+						}
+					]
+				}
+			],
+			"statement": "La droite $\\mathcal{C}_f$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant la fonction affine f dans un repère gradué de 1 en 1, de −6 à 6 sur les deux axes ; elle passe par (0 ; {{b}}) et (1 ; {{eval:(a)+(b)}}).\n```\n\nLis l'image de ${{c}}$ par $f$.\n\n$f({{c}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-4..4"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3;!0"
+				}
+			],
+			"conditions": ["abs((a)+(b)) <= 5", "abs((b)-(a)) <= 5", "abs((a)*(c)+(b)) <= 5"],
+			"correction": {
+				"steps": [
+					"L'image de ${{c}}$ est l'ordonnée du point de $\\mathcal{C}_f$ d'abscisse ${{c}}$.",
+					"Ce point est $({{c}}\\,;{{eval:(a)*(c)+(b)}})$, donc $f({{c}})=\\textcolor{{{color:primary.0}}}{{{eval:(a)*(c)+(b)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(a)*((a)*(c)+(b))+(b)-(c)!=0|{{eval:(a)*((a)*(c)+(b))+(b)}}|{{eval:((a)*(c)+(b))}}}}",
+							"message": "{{if:(a)*((a)*(c)+(b))+(b)-(c)!=0|Tu as lu une image : l'antécédent est l'abscisse du point d'ordonnée ${{eval:a*c+b}}$.|Tu as recopié le nombre donné : l'antécédent est l'abscisse du point d'ordonnée ${{eval:a*c+b}}$.}}",
+							"label": "Image lue (sinon nombre donné recopié)"
+						},
+						{
+							"answer": "{{if:(c)*((c)+(a)*((a)*(c)+(b))+(b))*((c)+((a)*(c)+(b)))!=0|{{eval:-(c)}}|{{eval:((a)*(c)+(b))}}}}",
+							"message": "{{if:(c)*((c)+(a)*((a)*(c)+(b))+(b))*((c)+((a)*(c)+(b)))!=0|Vérifie le signe de l'abscisse lue.|Tu as recopié le nombre donné : l'antécédent est l'abscisse du point d'ordonnée ${{eval:a*c+b}}$.}}",
+							"label": "Signe (sinon nombre donné recopié)"
+						},
+						{
+							"answer": "{{if:((b)-(c))*((b)+(c))*((a)*(c)+(b))*(c)!=0|{{b}}|{{eval:((a)*(c)+(b))}}}}",
+							"message": "{{if:((b)-(c))*((b)+(c))*((a)*(c)+(b))*(c)!=0|Tu as lu l'ordonnée à l'origine : l'antécédent est l'abscisse du point d'ordonnée ${{eval:a*c+b}}$.|Tu as recopié le nombre donné : l'antécédent est l'abscisse du point d'ordonnée ${{eval:a*c+b}}$.}}",
+							"label": "Ordonnée à l’origine (sinon nombre donné recopié)"
+						}
+					]
+				}
+			],
+			"statement": "La droite $\\mathcal{C}_f$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant la fonction affine f dans un repère gradué de 1 en 1, de −6 à 6 sur les deux axes ; elle passe par (0 ; {{b}}) et (1 ; {{eval:(a)+(b)}}).\n```\n\nLis l'antécédent de ${{eval:(a)*(c)+(b)}}$ par $f$.\n\nL'antécédent est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-4..4"
+				},
+				{
+					"name": "c",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"abs((a)+(b)) <= 5",
+				"abs((b)-(a)) <= 5",
+				"abs((a)*(c)+(b)) <= 5",
+				"(a)*(c)+(b) != c"
+			],
+			"correction": {
+				"steps": [
+					"Un antécédent de ${{eval:(a)*(c)+(b)}}$ est l'abscisse d'un point de $\\mathcal{C}_f$ d'ordonnée ${{eval:(a)*(c)+(b)}}$.",
+					"Ce point est $({{c}}\\,;{{eval:(a)*(c)+(b)}})$ : l'antécédent est $\\textcolor{{{color:primary.0}}}{{{c}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*x+(b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}x{{eval:a;+}}",
+							"message": "Tu as échangé : le coefficient directeur multiplie $x$, l'ordonnée à l'origine est le terme constant.",
+							"label": "a et b échangés"
+						},
+						{
+							"answer": "{{eval:-(a)}}x{{eval:b;+}}",
+							"message": "Vérifie le signe du coefficient directeur : regarde si la droite monte ou descend.",
+							"label": "Signe de a"
+						},
+						{
+							"answer": "{{a}}x{{eval:-(b);+}}",
+							"message": "Vérifie le signe de l'ordonnée à l'origine : lis où la droite coupe l'axe des ordonnées.",
+							"label": "Signe de b"
+						}
+					]
+				}
+			],
+			"statement": "La droite $\\mathcal{C}_f$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant la fonction affine f dans un repère gradué de 1 en 1, de −6 à 6 sur les deux axes ; elle passe par (0 ; {{b}}) et (1 ; {{eval:(a)+(b)}}).\n```\n\nLis l'ordonnée à l'origine et le coefficient directeur de $\\mathcal{C}_f$, puis écris $f(x)$.\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": ["abs((a)+(b)) <= 5", "abs((b)-(a)) <= 5", "b != 0", "abs(a) != abs(b)"],
+			"correction": {
+				"steps": [
+					"$f(x)=ax+b$ : $b$ est l'**ordonnée à l'origine**, là où la droite coupe l'axe des ordonnées ; $a$ est le **coefficient directeur**, le taux d'accroissement $\\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$, le même entre deux points quelconques.",
+					"La droite coupe l'axe des ordonnées en $(0\\,;{{b}})$ : $b={{b}}$.",
+					"De $(0\\,;{{b}})$ à $(1\\,;{{eval:(a)+(b)}})$, elle {{if:a>0|monte|descend}} de ${{eval:abs(a)}}$ quand $x$ augmente de $1$ : $a=\\dfrac{{{eval:(a)+(b)}}-{{b;()}}}{1-0}={{a}}$.",
+					"Donc $f(x)=\\textcolor{{{color:primary.0}}}{{{eval:(a)*x+(b)}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-a/abs(a))/2}}"
+				}
+			],
+			"statement": "La droite $\\mathcal{C}_f$ ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{a}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant la fonction affine f dans un repère gradué de 1 en 1, de −6 à 6 sur les deux axes ; elle passe par (0 ; {{b}}) et (1 ; {{eval:(a)+(b)}}).\n```\n\nQuel est le sens de variation de $f$ ?\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": ["abs((a)+(b)) <= 5", "abs((b)-(a)) <= 5"],
+			"correction": {
+				"steps": [
+					"Une fonction affine $x\\mapsto ax+b$ est croissante si $a>0$, décroissante si $a<0$.",
+					"Ici la droite {{if:a>0|monte|descend}} quand $x$ augmente : $a={{a}}$ est {{if:a>0|positif|négatif}}, $f$ est **{{if:a>0|croissante|décroissante}}**."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"description": "f(x) = 2x − 1 : f(2) = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"description": "Erreur : antécédent lu (1,5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"description": "f(x) = 2x − 1 : antécédent de 3 = 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"description": "Erreur : image lue (f(3) = 5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"description": "f(x) = −2x + 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3-2x"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"description": "f(x) = 3 − 2x accepté",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"description": "Erreur : a et b échangés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"description": "Erreur : signe de a",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1"
+			},
+			"description": "a = 2 : croissante",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "-1"
+			},
+			"description": "Erreur : décroissante",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "2"
+			},
+			"description": "a = −1 : décroissante",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée à l'origine : l'image de $2$ est l'ordonnée du point d'abscisse $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : (c − b)/a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché l'antécédent de $2$ : son image est l'ordonnée du point d'abscisse $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : a = −1, antécédent = image : −f(c)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée lue."
+			}
+		},
+		{
+			"description": "Erreur prévue : ac",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'ordonnée à l'origine de la droite."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(y0)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une image : l'antécédent est l'abscisse du point d'ordonnée $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : f(y0) = c : y0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "0",
+				"c": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre donné : l'antécédent est l'abscisse du point d'ordonnée $-3$."
+			}
+		},
+		{
+			"description": "Erreur prévue : −c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'abscisse lue."
+			}
+		},
+		{
+			"description": "Erreur prévue : b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée à l'origine : l'antécédent est l'abscisse du point d'ordonnée $5$."
+			}
+		},
+		{
+			"description": "Erreur prévue : bx + a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé : le coefficient directeur multiplie $x$, l'ordonnée à l'origine est le terme constant."
+			}
+		},
+		{
+			"description": "Erreur prévue : −ax + b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du coefficient directeur : regarde si la droite monte ou descend."
+			}
+		},
+		{
+			"description": "Erreur prévue : ax − b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["-2x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de l'ordonnée à l'origine : lis où la droite coupe l'axe des ordonnées."
+			}
+		}
+	]
+}

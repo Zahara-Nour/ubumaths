@@ -10,8 +10,8 @@
 import { z } from 'zod';
 import { uuidSchema } from './common';
 
-/** Miroir de `chapter_series_form_check` : flash-cards (défaut) ou entraînement. */
-export const CHAPTER_SERIES_FORMS = ['flash', 'interactive'] as const;
+/** Miroir de `chapter_series_form_check` : flash-cards (défaut), Contrôle blanc ou Saisie. */
+export const CHAPTER_SERIES_FORMS = ['flash', 'interactive', 'typing'] as const;
 
 export const chapterSeriesFormSchema = z.enum(CHAPTER_SERIES_FORMS);
 

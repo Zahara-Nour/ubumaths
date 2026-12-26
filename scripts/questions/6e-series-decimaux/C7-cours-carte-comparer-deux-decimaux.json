@@ -1,0 +1,45 @@
+{
+	"id": "492da5aa-74a8-4518-bf40-aedeaea54168",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > ordre",
+		"point": "6-109"
+	},
+	"title": "Cours : comparer deux nombres décimaux rang par rang",
+	"description": "Carte de cours : parties entières puis rang par rang, zéros à droite, piège de la partie décimale lue comme un entier",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment comparer deux nombres décimaux ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compare d'abord les **parties entières**. Si elles sont égales, on compare les chiffres **rang par rang** : dixièmes, puis centièmes, puis millièmes.",
+					"Des **zéros ajoutés à droite** de la partie décimale ne changent pas le nombre : $2.5=2.50$. Cela permet de comparer $4.7=4.70$ et $4.25$.",
+					"⚠️ On ne compare pas les parties décimales comme des entiers : $3.9>3.15$, même si $15>9$."
+				]
+			},
+			"hint": "Commence par les parties entières."
+		},
+		{
+			"statement": "Peut-on ajouter des zéros à droite d'un décimal ? À quoi cela sert-il pour comparer ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compare d'abord les **parties entières**. Si elles sont égales, on compare les chiffres **rang par rang** : dixièmes, puis centièmes, puis millièmes.",
+					"Des **zéros ajoutés à droite** de la partie décimale ne changent pas le nombre : $2.5=2.50$. Cela permet de comparer $4.7=4.70$ et $4.25$.",
+					"⚠️ On ne compare pas les parties décimales comme des entiers : $3.9>3.15$, même si $15>9$."
+				]
+			},
+			"hint": "Pense à $2.5$ et $2.50$."
+		}
+	],
+	"testSpecs": []
+}

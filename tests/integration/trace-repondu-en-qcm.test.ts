@@ -10,7 +10,13 @@
  *   Saisie, Contrôle blanc, Course aux nombres ou contrôle (un élève insère ses
  *   traces directement par PostgREST, le Zod de l'API ne le protège pas).
  *
- * DOIVENT échouer sans la migration `…_trace_repondu_en_qcm.sql`.
+ * - Révision en QCM (chantier `revision-qcm`, Q6 tranchée par David le
+ *   2026-12-17) : vrai aussi pour une révision (`student_self`, lieu `review`),
+ *   la note déjà ramenée à « Difficile » par le serveur. Une révision `auto`,
+ *   ou une autre trace auto-évaluée, reste refusée.
+ *
+ * DOIVENT échouer sans la migration `…_trace_repondu_en_qcm.sql` ; le test
+ * « en révision » sans `…_trace_qcm_en_revision.sql`.
  *
  * `pnpm db:start` puis `pnpm test:integration tests/integration/trace-repondu-en-qcm.test.ts`.
  */
@@ -148,6 +154,19 @@ describe('trace « répondu en QCM » : formes acceptées', () => {
 		expect(code).toBeNull();
 	});
 
+	it('en QCM accepté en révision (auto-évaluée, lieu review : chantier revision-qcm)', async () => {
+		const { studentId, client, templateId } = await studentWithTemplate();
+		const { id, code } = await insertTrace(client, studentId, templateId, {
+			place: 'review',
+			source: 'student_self',
+			answered_as_choice: true
+		});
+		expect(code).toBeNull();
+		expect(await readTraces(client, id!)).toEqual([
+			{ id, place: 'review', answered_as_choice: true }
+		]);
+	});
+
 	it('en QCM accepté en contrôle (écrit par le serveur)', async () => {
 		const { studentId, templateId } = await studentWithTemplate();
 		const { code } = await insertTrace(service, studentId, templateId, {
@@ -161,7 +180,7 @@ describe('trace « répondu en QCM » : formes acceptées', () => {
 describe('trace « répondu en QCM » : formes refusées (CHECK, 23514)', () => {
 	const refused: Array<[string, TraceColumns]> = [
 		['en Flash-cards', { place: 'flash_cards', answered_as_choice: true }],
-		['en révision', { place: 'review', answered_as_choice: true }],
+		['en révision corrigée par l’application', { place: 'review', answered_as_choice: true }],
 		['sans lieu', { place: null, answered_as_choice: true }],
 		['auto-évaluée', { place: 'typing', source: 'student_self', answered_as_choice: true }]
 	];

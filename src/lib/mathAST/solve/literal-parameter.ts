@@ -30,7 +30,7 @@
 
 import type { FunctionNode, MathNode, RelationNode, RelationType } from '../types';
 import type { Solution, SolveOptions, SolveResult, EquationType } from './types';
-import { isSolverFailure } from './types';
+import { hasPeriodicFamily, isSolverFailure } from './types';
 import {
 	divide,
 	equals,
@@ -46,10 +46,10 @@ import {
 	superscript,
 	variable as variableNode
 } from '../factory';
-import { isFunction, isInfinity, isLogical, isRelation, isVariable } from '../guards';
+import { isFunction, isGreek, isInfinity, isLogical, isRelation, isVariable } from '../guards';
 import { toCustom } from '../custom-generator';
 import { logarithmBase } from './solvers/transcendental';
-import { mapNode } from '../transforms';
+import { findNodes, mapNode } from '../transforms';
 import { flattenSumShallow, unflattenSum, flattenRelationChain } from '../flatten';
 import type { SignedTerm } from '../flatten';
 import { getVariables } from '../eval/substitute';
@@ -97,6 +97,9 @@ const MAX_LAYERS = 6;
 
 /** Lettres neuves pour f⁻¹(c) dans l'équation suivante. */
 const FRESH_NAMES = ['k', 'K', 'm', 'M', 'q', 'Q'] as const;
+
+/** Nom de variable qui tient la place d'une lettre grecque le temps de résoudre une condition. */
+const GREEK_PLACEHOLDER = '__lettre_grecque__';
 
 const COMPARISONS: ReadonlySet<RelationType> = new Set(['<', '>', '<=', '>=', '!=']);
 
@@ -179,23 +182,45 @@ export function parameterCondition(
 	const letters = new Set([...atoms, ...restricted].flatMap((node) => [...getVariables(node)]));
 	const comparable = atoms.every((a) => isRelation(a) && COMPARISONS.has(a.relation));
 	if (letters.size === 1 && comparable) {
-		const [letter] = letters;
+		const [name] = letters;
+		// Une lettre GRECQUE (x² − 4α = 0) n'est pas une variable pour le signe :
+		// `solveInequality(16α ⩾ 0)` restait partiel et la condition non réduite
+		// (V93, « si 16α ⩾ 0 »). Elle est résolue sous un nom de variable, puis
+		// rendue dans la condition écrite.
+		const greekNode = [...atoms, ...restricted]
+			.flatMap((node) => findNodes(node, (n) => isGreek(n) && n.letter === name))
+			.find(isGreek);
+		const letter = greekNode === undefined ? name : GREEK_PLACEHOLDER;
+		const asVariable = (node: MathNode): MathNode =>
+			greekNode === undefined
+				? node
+				: mapNode(node, (n) => (isGreek(n) && n.letter === name ? variableNode(letter) : n));
+		const restoreGreek = (condition: ParameterCondition): ParameterCondition =>
+			greekNode === undefined || condition.kind !== 'when'
+				? condition
+				: {
+						kind: 'when',
+						node: mapNode(condition.node, (n) =>
+							isVariable(n) && n.name === letter ? greekNode : n
+						)
+					};
 		let domain: Domain = { kind: 'universal' };
 		try {
 			for (const node of restricted) {
-				const definition = computeDomain(node, letter);
+				const definition = computeDomain(asVariable(node), letter);
 				if (definition.unresolved !== undefined && definition.unresolved.length > 0) {
 					throw new Error('domaine non résolu');
 				}
 				domain = intersect(domain, definition.domain);
 			}
 			for (const atom of atoms) {
-				if (!isRelation(atom)) throw new Error('relation attendue');
-				const solved = solveInequality(atom, { variable: letter, strictMode: true });
+				const plain = asVariable(atom);
+				if (!isRelation(plain)) throw new Error('relation attendue');
+				const solved = solveInequality(plain, { variable: letter, strictMode: true });
 				domain = intersect(domain, solved.solution);
 			}
 			const simplified = intervalCondition(domain, letter);
-			if (simplified !== null) return simplified;
+			if (simplified !== null) return restoreGreek(simplified);
 		} catch {
 			// Inéquation non résolue : la condition reste écrite telle quelle
 		}
@@ -377,7 +402,8 @@ export function tryLiteralParameter(
 	} finally {
 		layerDepth--;
 	}
-	if (isSolverFailure(inner) || inner.status === 'infinite' || inner.periodicSolutions) return null;
+	if (isSolverFailure(inner) || inner.status === 'infinite' || hasPeriodicFamily(inner))
+		return null;
 
 	const recorder = createStepRecorder();
 	recorder.recordStep('inverse-function', layer.description, equation, next, 'summarized');
@@ -392,7 +418,15 @@ export function tryLiteralParameter(
 		// La valeur elle-même doit exister : e/a (ln(ax) = 1) exige a ≠ 0
 		const condition = parameterCondition(conditions, [value]);
 		if (condition === null) return null;
-		if (condition.kind === 'never') continue;
+		if (condition.kind === 'never') {
+			// La condition des couches seule (√u = −1 : c ⩾ 0 jamais) : pas de
+			// solution. Sinon c'est la VALEUR qui n'existe pas pour ce second
+			// membre : la formule générale ne s'applique pas — `√(x/(x + a)) = 1`,
+			// x = −ak/(k − 1) en k = 1, alors que tout x ≠ 0 convient si a = 0
+			// (revue de V141). Refus, jamais ∅.
+			if (parameterCondition(conditions)?.kind === 'never') continue;
+			return null;
+		}
 		solutions.push({
 			value,
 			exact: solution.exact,

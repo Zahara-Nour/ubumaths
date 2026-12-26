@@ -20,7 +20,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, runAction, type CalcSession } from '../calcul';
+import { runInput, runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 

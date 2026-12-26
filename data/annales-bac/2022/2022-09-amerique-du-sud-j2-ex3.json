@@ -1,0 +1,22 @@
+{
+	"title": "Une espèce menacée réintroduite dans une réserve",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-387",
+		"TSPE-392",
+		"TSPE-577",
+		"TSPE-596",
+		"1SPE-225",
+		"1SPE-375",
+		"1SPE-377"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ2AS1",
+	"notes": [
+		"6.b : « Dans le programme Python ci-contre » devenu « ci-dessous » ; numéros de ligne du programme retirés, le texte ne les cite pas."
+	]
+}

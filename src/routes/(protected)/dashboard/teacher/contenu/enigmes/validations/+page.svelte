@@ -122,11 +122,13 @@
 								{formatAttemptNumber(attempt.attempt_number)} tentative
 							</div>
 							<span>•</span>
+							<!-- Valeur pour le record de la semaine : l'élève reçoit au plus 1 gidouille
+								 par jour pour les énigmes (écart L203) -->
 							<div>
-								{calculateGidouilles(
+								vaut {calculateGidouilles(
 									asRiddleDifficulty(attempt.riddle.difficulty),
 									attempt.attempt_number
-								)} gidouilles si validé
+								)} gidouilles pour le record de la semaine
 							</div>
 						</div>
 

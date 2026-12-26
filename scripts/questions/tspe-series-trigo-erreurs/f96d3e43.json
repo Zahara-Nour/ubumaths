@@ -1,0 +1,261 @@
+{
+	"id": "f96d3e43-ada2-48e5-a6a8-dc2482a4b650",
+	"title": "Lire un maximum ou un minimum sur une courbe",
+	"description": "Extremum d'une fonction sur [−π ; 2π], lu sur sa courbe",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 45,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(a)+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-abs(a)}}",
+							"message": "C'est le minimum : le maximum est l'ordonnée du point le plus haut de la courbe.",
+							"label": "Minimum donné"
+						},
+						{
+							"answer": "{{if:a>0|\\frac{\\pi}{2}|\\frac{3\\pi}{2}}}",
+							"message": "On demande une valeur de $f$, lue sur l'axe des ordonnées, pas l'abscisse où elle est atteinte.",
+							"label": "Abscisse donnée"
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -pi ; 2*pi\ny: {{eval:-abs(a)-abs(b)-1}} ; {{eval:abs(a)+abs(b)+1}}\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+({{b}})   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée dans un repère pour x de −π à 2π.\n```\n\nLis sur le graphique le maximum de $f$ sur l'intervalle $\\left[-\\pi\\,;2\\pi\\right]$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[-\\pi\\,;2\\pi\\right]$, le maximum est l'ordonnée des points les plus hauts de la courbe, par exemple le point $M$.",
+					"```courbe\nx: -pi ; 2*pi\ny: {{eval:-abs(a)-abs(b)-1}} ; {{eval:abs(a)+abs(b)+1}}\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+({{b}})   bleu   nom=C_f\npoints: M({{eval:2-a/abs(a)}}*pi/2 ; f({{eval:2-a/abs(a)}}*pi/2))\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée dans un repère pour x de −π à 2π.\n```",
+					"Le maximum de $f$ sur $\\left[-\\pi\\,;2\\pi\\right]$ est $\\textcolor{{{color:primary.0}}}{{{eval:abs(a)+b}} }$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-abs(a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(a)+b}}",
+							"message": "C'est le maximum : le minimum est l'ordonnée du point le plus bas de la courbe.",
+							"label": "Maximum donné"
+						},
+						{
+							"answer": "{{if:a>0|\\pi|2\\pi}}",
+							"message": "On demande une valeur de $f$, lue sur l'axe des ordonnées, pas l'abscisse où elle est atteinte.",
+							"label": "Abscisse donnée"
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -pi ; 2*pi\ny: {{eval:-abs(a)-abs(b)-1}} ; {{eval:abs(a)+abs(b)+1}}\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(x)+({{b}})   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée dans un repère pour x de −π à 2π.\n```\n\nLis sur le graphique le minimum de $f$ sur l'intervalle $\\left[-\\pi\\,;2\\pi\\right]$.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[-\\pi\\,;2\\pi\\right]$, le minimum est l'ordonnée des points les plus bas de la courbe, par exemple le point $M$.",
+					"```courbe\nx: -pi ; 2*pi\ny: {{eval:-abs(a)-abs(b)-1}} ; {{eval:abs(a)+abs(b)+1}}\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(x)+({{b}})   bleu   nom=C_f\npoints: M({{eval:(1+a/abs(a))/2}}*pi ; f({{eval:(1+a/abs(a))/2}}*pi))\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée dans un repère pour x de −π à 2π.\n```",
+					"Le minimum de $f$ sur $\\left[-\\pi\\,;2\\pi\\right]$ est $\\textcolor{{{color:primary.0}}}{{{eval:b-abs(a)}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"description": "variation 0 : f(x)=−2sin x+1 : maximum 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"description": "variation 0 : minimum au lieu du maximum : −1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3\\pi}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"description": "variation 0 : abscisse du maximum : 3π/2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2+1"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"description": "variation 0 : calcul non terminé : 2+1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"description": "variation 1 : f(x)=cos x+2 : minimum 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"description": "variation 1 : maximum au lieu du minimum : 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"description": "variation 1 : −1 (minimum de cos)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2-1"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "1",
+				"b": "2"
+			},
+			"description": "variation 1 : calcul non terminé : 2−1",
+			"variationIndex": 1
+		},
+		{
+			"description": "v0 : erreur prévue « Minimum donné » ({'a': -2, 'b': 1})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le minimum : le maximum est l'ordonnée du point le plus haut de la courbe."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Abscisse donnée » ({'a': -2, 'b': 1})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["\\frac{3\\pi}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande une valeur de $f$, lue sur l'axe des ordonnées, pas l'abscisse où elle est atteinte."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Maximum donné » ({'a': 2, 'b': 1})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le maximum : le minimum est l'ordonnée du point le plus bas de la courbe."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Abscisse donnée » ({'a': 2, 'b': 1})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande une valeur de $f$, lue sur l'axe des ordonnées, pas l'abscisse où elle est atteinte."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

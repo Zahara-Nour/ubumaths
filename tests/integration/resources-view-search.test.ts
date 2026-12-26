@@ -25,7 +25,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
-	latestTestVersionId
+	latestTestVersionId,
+	newTestLine
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -77,13 +78,10 @@ function exercise(id: string, title: string | null, isPublic: boolean, createdBy
 		id,
 		title,
 		slug: title === null ? 'exo-sans-titre-zz1' : null,
-		topic: 'Nombres et calculs',
-		category: 'automatisme',
+		category: 'technique',
 		is_public: isPublic,
 		created_by: createdBy,
-		grades: ['6'],
-		variables: [],
-		variations: [{ label: 'default', statement_md: 'Combien font 2+2 ?', solution_md: '4' }]
+		extra_grades: ['6']
 	};
 }
 
@@ -160,7 +158,7 @@ describe('vue resources + recherche globale', () => {
 		expect(wsError).toBeNull();
 
 		const { error: wsExError } = await service.from('worksheet_exercises').insert({
-			id: WS_EXERCISE,
+			...(await newTestLine(WORKSHEET, WS_EXERCISE)),
 			worksheet_id: WORKSHEET,
 			exercise_id: EX_PUBLIC,
 			exercise_version_id: await latestTestVersionId(EX_PUBLIC),
@@ -485,7 +483,7 @@ describe('vue resources + recherche globale', () => {
 		// chapitre n'a jamais de niveau ; certains exercices non plus.
 		const { error: clearError } = await service
 			.from('exercises')
-			.update({ grades: null })
+			.update({ extra_grades: [] })
 			.eq('id', EX_PERCENT);
 		expect(clearError).toBeNull();
 
@@ -499,7 +497,7 @@ describe('vue resources + recherche globale', () => {
 
 		await service
 			.from('exercises')
-			.update({ grades: ['6'] })
+			.update({ extra_grades: ['6'] })
 			.eq('id', EX_PERCENT);
 	});
 

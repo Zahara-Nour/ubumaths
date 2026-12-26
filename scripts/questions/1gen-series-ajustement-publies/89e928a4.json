@@ -1,0 +1,588 @@
+{
+	"id": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+	"title": "Compléter un tableau croisé par les effectifs",
+	"description": "Cases cachées d'un tableau croisé retrouvées par sommes et différences",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 150,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{f3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t3}}",
+							"message": "Tu as donné le total des internes : retranches-en les garçons internes.",
+							"label": "Total des internes"
+						},
+						{
+							"answer": "{{if:(g3)-(f2)!=0|{{eval:(tf)-(f1)}}|{{t3}}}}",
+							"message": "Tu n'as retranché qu'une case : retranche du total des filles les deux autres cases.",
+							"label": "Une seule case retranchée"
+						},
+						{
+							"answer": "{{if:((g3)-(f3))*((g3)-(f2)-(f3))!=0|{{g3}}|{{t3}}}}",
+							"message": "Tu as donné les garçons internes : on demande les filles internes.",
+							"label": "Garçons internes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{tg}}",
+					"expectedErrors": [
+						{
+							"answer": "{{nt}}",
+							"message": "Tu as donné l'effectif total : le total des garçons est la somme de la ligne Garçons.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:(g1)+(g2)}}",
+							"message": "Tu as oublié une case : le total des garçons est la somme des trois cases de sa ligne.",
+							"label": "Deux cases"
+						},
+						{
+							"answer": "{{if:((tf)-(tg))*((tf)-(g1)-(g2))!=0|{{tf}}|{{nt}}}}",
+							"message": "Tu as donné le total des filles : on demande celui des garçons.",
+							"label": "Total des filles"
+						}
+					]
+				}
+			],
+			"statement": "Le tableau ci-dessous donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Interne ; Garçons/Total\n```\n\nComplète les cases cachées.\n\nFilles internes : $?$\n\nNombre total de garçons : $?$",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "8..60"
+				},
+				{
+					"name": "f2",
+					"expression": "8..60"
+				},
+				{
+					"name": "f3",
+					"expression": "8..60"
+				},
+				{
+					"name": "g1",
+					"expression": "8..60"
+				},
+				{
+					"name": "g2",
+					"expression": "8..60"
+				},
+				{
+					"name": "g3",
+					"expression": "8..60"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:(f1)+(f2)+(f3)"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:(g1)+(g2)+(g3)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:(f1)+(g1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:(f2)+(g2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:(f3)+(g3)"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:(tf)+(tg)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque total est la **somme** de sa ligne ou de sa colonne : une case inconnue s'obtient par **différence**.",
+					"Filles internes : total des filles moins les autres filles : ${{tf}}-{{f1}}-{{f2}}=\\textcolor{{{color:primary.0}}}{{{f3}}}$ (ou ${{t3}}-{{g3}}$).",
+					"Garçons : effectif total moins les filles : ${{nt}}-{{tf}}=\\textcolor{{{color:primary.0}}}{{{tg}}}$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{tf}}",
+					"expectedErrors": [
+						{
+							"answer": "{{nt}}",
+							"message": "Tu as donné l'effectif total : le total des filles est la somme de la ligne Filles.",
+							"label": "Effectif total"
+						},
+						{
+							"answer": "{{eval:(f1)+(f2)}}",
+							"message": "Tu as oublié une case : le total des filles est la somme des trois cases de sa ligne.",
+							"label": "Deux cases"
+						},
+						{
+							"answer": "{{if:((tg)-(tf))*((tg)-(f1)-(f2))!=0|{{tg}}|{{nt}}}}",
+							"message": "Tu as donné le total des garçons : on demande celui des filles.",
+							"label": "Total des garçons"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{g1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{tg}}",
+							"message": "Tu as donné le total des garçons : retranches-en les deux autres cases de la ligne.",
+							"label": "Total des garçons"
+						},
+						{
+							"answer": "{{eval:(tg)-(g2)}}",
+							"message": "Tu n'as retranché qu'une case : retranche du total des garçons les deux autres cases.",
+							"label": "Une seule case retranchée"
+						},
+						{
+							"answer": "{{if:((f1)-(g1))*((f1)-(g1)-(g3))*((f1)-(tg))!=0|{{f1}}|{{tg}}}}",
+							"message": "Tu as donné les filles externes : on demande les garçons externes.",
+							"label": "Filles externes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{f1}}",
+							"message": "Tu as compté les filles externes seulement : ajoute les garçons externes.",
+							"label": "Filles externes seules"
+						},
+						{
+							"answer": "{{eval:(nt)-(t2)}}",
+							"message": "Tu n'as retranché qu'une colonne : retranche de l'effectif total les deux autres colonnes.",
+							"label": "Une seule colonne retranchée"
+						},
+						{
+							"answer": "{{if:((tf)-(t1))*((tf)-(nt)+(t2))!=0|{{tf}}|{{f1}}}}",
+							"message": "Tu as donné le total des filles : on demande le total de la colonne Externe.",
+							"label": "Total des filles"
+						}
+					]
+				}
+			],
+			"statement": "Le tableau ci-dessous donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\nmasquer: Filles/Total ; Garçons/Externe ; Total/Externe\n```\n\nComplète les cases cachées.\n\nNombre total de filles : $?$\n\nGarçons externes : $?$\n\nNombre total d'externes : $?$",
+			"variables": [
+				{
+					"name": "f1",
+					"expression": "8..60"
+				},
+				{
+					"name": "f2",
+					"expression": "8..60"
+				},
+				{
+					"name": "f3",
+					"expression": "8..60"
+				},
+				{
+					"name": "g1",
+					"expression": "8..60"
+				},
+				{
+					"name": "g2",
+					"expression": "8..60"
+				},
+				{
+					"name": "g3",
+					"expression": "8..60"
+				},
+				{
+					"name": "tf",
+					"expression": "eval:(f1)+(f2)+(f3)"
+				},
+				{
+					"name": "tg",
+					"expression": "eval:(g1)+(g2)+(g3)"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:(f1)+(g1)"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:(f2)+(g2)"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:(f3)+(g3)"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:(tf)+(tg)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque total est la **somme** de sa ligne ou de sa colonne : une case inconnue s'obtient par **différence**.",
+					"Filles : ${{nt}}-{{tg}}=\\textcolor{{{color:primary.0}}}{{{tf}}}$.",
+					"Garçons externes : ${{tg}}-{{g2}}-{{g3}}=\\textcolor{{{color:primary.0}}}{{{g1}}}$.",
+					"Externes : ${{f1}}+{{g1}}=\\textcolor{{{color:primary.0}}}{{{t1}}}$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{f1}} ; {{f2}} ; {{f3}}\nGarçons = {{g1}} ; {{g2}} ; {{g3}}\ncoin: Sexe \\ Régime\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["15", "100"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"nt": "210",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"tf": "110",
+				"tg": "100"
+			},
+			"description": "Filles internes 15, garçons 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["35", "100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"nt": "210",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"tf": "110",
+				"tg": "100"
+			},
+			"description": "Erreur : t3 au lieu de f3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["110", "35", "75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"nt": "210",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"tf": "110",
+				"tg": "100"
+			},
+			"description": "Filles 110, garçons externes 35, externes 75",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["110", "35", "40"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20",
+				"nt": "210",
+				"t1": "75",
+				"t2": "100",
+				"t3": "35",
+				"tf": "110",
+				"tg": "100"
+			},
+			"description": "Erreur : externes = filles externes",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : total des internes",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["35", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des internes : retranches-en les garçons internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des filles − une case",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["70", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retranché qu'une case : retranche du total des filles les deux autres cases."
+			}
+		},
+		{
+			"description": "Erreur prévue : garçons internes",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["20", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les garçons internes : on demande les filles internes."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["15", "210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : le total des garçons est la somme de la ligne Garçons."
+			}
+		},
+		{
+			"description": "Erreur prévue : deux cases",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["15", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une case : le total des garçons est la somme des trois cases de sa ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des filles",
+			"variationIndex": 0,
+			"variables": {
+				"f1": "40",
+				"f2": "55",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["15", "110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des filles : on demande celui des garçons."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["205", "35", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif total : le total des filles est la somme de la ligne Filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : deux cases",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["90", "35", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une case : le total des filles est la somme des trois cases de sa ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des garçons",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["100", "35", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des garçons : on demande celui des filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des garçons",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "100", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des garçons : retranches-en les deux autres cases de la ligne."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des garçons − une case",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "55", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retranché qu'une case : retranche du total des garçons les deux autres cases."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "40", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné les filles externes : on demande les garçons externes."
+			}
+		},
+		{
+			"description": "Erreur prévue : filles externes seules",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "35", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les filles externes seulement : ajoute les garçons externes."
+			}
+		},
+		{
+			"description": "Erreur prévue : effectif total − une colonne",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "35", "110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retranché qu'une colonne : retranche de l'effectif total les deux autres colonnes."
+			}
+		},
+		{
+			"description": "Erreur prévue : total des filles",
+			"variationIndex": 1,
+			"variables": {
+				"f1": "40",
+				"f2": "50",
+				"f3": "15",
+				"g1": "35",
+				"g2": "45",
+				"g3": "20"
+			},
+			"answers": ["105", "35", "105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le total des filles : on demande le total de la colonne Externe."
+			}
+		}
+	]
+}

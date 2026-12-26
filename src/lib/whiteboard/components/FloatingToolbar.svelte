@@ -64,10 +64,10 @@
 		{ id: 'line', icon: Minus, shortcut: 'L', label: 'Ligne' },
 		{ id: 'rectangle', icon: Square, shortcut: 'R', label: 'Rectangle' },
 		{ id: 'circle', icon: Circle, shortcut: 'C', label: 'Cercle' },
-		{ id: 'arrow', icon: MoveRight, shortcut: 'A', label: 'Fleche' },
+		{ id: 'arrow', icon: MoveRight, shortcut: 'A', label: 'Flèche' },
 		{ id: 'pentagon', icon: Pentagon, shortcut: '', label: 'Pentagone' },
 		{ id: 'hexagon', icon: Hexagon, shortcut: '', label: 'Hexagone' },
-		{ id: 'star', icon: Star, shortcut: '', label: 'Etoile' }
+		{ id: 'star', icon: Star, shortcut: '', label: 'Étoile' }
 	];
 
 	const INSTRUMENT_TOOLS: { id: InstrumentType; icon: typeof Ruler; label: string }[] = [
@@ -364,8 +364,8 @@
 		tabindex="-1"
 		onpointerdown={handleDragStart}
 		ondblclick={handleDragDoubleClick}
-		title="Glisser pour deplacer (double-clic pour reinitialiser)"
-		aria-label="Deplacer la barre d'outils"
+		title="Glisser pour déplacer (double-clic pour réinitialiser)"
+		aria-label="Déplacer la barre d'outils"
 	>
 		<GripVertical class="h-4 w-4 text-muted-foreground" />
 	</div>
@@ -395,14 +395,14 @@
 		<ToolButton
 			icon={MousePointer2}
 			active={toolState.toolType === 'select'}
-			label="Selection"
+			label="Sélection"
 			shortcut="V"
 			onclick={() => handleToolSelect('select')}
 		/>
 		<ToolButton
 			icon={Hand}
 			active={toolState.toolType === 'pan'}
-			label="Deplacer la vue"
+			label="Déplacer la vue"
 			shortcut="Espace"
 			onclick={() => handleToolSelect('pan')}
 		/>
@@ -423,7 +423,7 @@
 		<ToolButton
 			icon={Sparkles}
 			active={isLaserTool && laserMode === 'trail'}
-			label="Laser trainee"
+			label="Laser traînée"
 			shortcut=""
 			onclick={() => {
 				whiteboardStore.setLaserMode('trail');
@@ -577,7 +577,7 @@
 						{...props}
 						type="button"
 						class="flex h-9 items-center gap-1.5 rounded-md px-2 text-sm transition-colors hover:bg-accent"
-						aria-label="Parametres de page"
+						aria-label="Paramètres de page"
 						title="Page"
 					>
 						<Grid3x3 class="h-4 w-4" />
@@ -707,7 +707,7 @@
 								>
 							</div>
 							<div class="flex items-center gap-2">
-								<span class="w-20 text-xs text-muted-foreground">Intensite</span>
+								<span class="w-20 text-xs text-muted-foreground">Intensité</span>
 								<Slider
 									type="single"
 									value={[currentGridOpacity]}
@@ -716,7 +716,7 @@
 									max={1}
 									step={0.05}
 									class="flex-1"
-									aria-label="Intensite: {Math.round(currentGridOpacity * 100)}%"
+									aria-label="Intensité : {Math.round(currentGridOpacity * 100)}%"
 								/>
 								<span class="w-10 text-right text-xs text-muted-foreground"
 									>{Math.round(currentGridOpacity * 100)}%</span

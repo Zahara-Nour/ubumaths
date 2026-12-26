@@ -15,12 +15,18 @@ def spec(desc, vi, variables_, status, answers):
             'expected': {'status': status}, 'answers': answers}
 
 
-def modele(title, description, theme, domain, subdomain, level, delay, variations, specs):
+def modele(title, description, theme, domain, subdomain, level, delay, variations, specs,
+           instruction=None):
     # theme / domain / subdomain : ancien quadruplet, plus écrit (ADR 0035, refusé par
     # create-questions) ; arguments gardés pour les appels du lot. Le rangement (nœud du point)
     # est posé par la migration. Réécrire un lot déjà créé efface l'`id` des fichiers : le remettre.
-    return {'title': title, 'description': description, 'grades': ['CP'], 'level': level,
-            'delay': delay, 'status': 'draft', 'variations': variations, 'testSpecs': specs}
+    # instruction : consigne d'exercice commune (liste fermée de docs/pratiques/enonces-redaction.md,
+    # « Calcule. », « Résous. »…) ; l'énoncé ne garde alors que la formule
+    m = {'title': title, 'description': description, 'grades': ['CP'], 'level': level,
+         'delay': delay, 'status': 'draft', 'variations': variations, 'testSpecs': specs}
+    if instruction:
+        m['exerciseInstruction'] = instruction
+    return m
 
 
 def bloc(nom, *lignes):

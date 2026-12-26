@@ -9,12 +9,10 @@
   - user: Verified user from server (safe to display)
   - supabase: Supabase client for making authenticated requests
 
-  UI BEHAVIOR:
-  1. When logged OUT: Shows "Login" button
-  2. When logged IN: Shows user avatar with popup menu containing:
-     - User email
-     - Dashboard link
-     - Logout button
+  AFFICHAGE :
+  1. Déconnecté : bouton de connexion
+  2. Connecté : l'avatar est un lien direct vers /dashboard (Mon cabinet), sans menu ;
+     sur mobile, le menu latéral a une section « Compte » (Mon cabinet + déconnexion)
 
   REACTIVITY:
   - Props automatically update when auth state changes
@@ -26,14 +24,11 @@
   - Session and user have been authenticated via getUser()
   - Safe to trust and display to the user
 
-  LOGOUT FLOW:
-  1. POST /auth/logout (src/lib/utils/auth.ts): server-side signOut(), and the admin
-     elevation cookie is revoked and cleared
-  2. Call invalidate('supabase:auth') to trigger server re-verification
-  3. Navigate to home page
-  4. The invalidate triggers the reactive chain:
-     - +layout.ts re-runs → +layout.server.ts re-runs → safeGetSession() → returns null
-     - Updated props flow to this component → Login button appears
+  DÉCONNEXION (submitLogoutForm, src/lib/utils/auth.ts) :
+  1. Efface les données de travail du localStorage (tablette partagée, T17)
+  2. Soumet un vrai formulaire POST /auth/logout : signOut() côté serveur, cookie
+     d'élévation admin révoqué, puis redirection
+  3. Le navigateur recharge la page avec la nouvelle session : pas d'invalidate()
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
@@ -42,16 +37,19 @@
 	import * as Sheet from '#lib/components/ui/sheet/index.ts';
 	import { theme } from '#lib/stores/theme.svelte.ts';
 	import { fontSize } from '#lib/stores/fontSize.svelte.ts';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import type { User } from '@supabase/supabase-js';
 	import type { Profile } from '#lib/types/database-helpers.ts';
-	import type { LucideIcon } from '@lucide/svelte';
+	import {
+		PUBLIC_NAV_ITEMS,
+		groupNavItems,
+		isNavItemActive,
+		navItemsForRole,
+		type NavItem
+	} from '#lib/navigation/public-nav-items.ts';
 	import {
 		Menu,
-		FlaskConical,
-		Zap,
-		Newspaper,
-		KeyRound,
 		LogIn,
 		LogOut,
 		LayoutDashboard,
@@ -60,15 +58,7 @@
 		Minus,
 		Plus,
 		Maximize,
-		Minimize,
-		Home,
-		Gamepad2,
-		Terminal,
-		Turtle,
-		Blocks,
-		Calculator,
-		PenTool,
-		Laugh
+		Minimize
 	} from '@lucide/svelte';
 	import gidouille from '#lib/assets/images/gidouille.png';
 	import { resolve } from '$app/paths';
@@ -104,50 +94,13 @@
 		};
 	});
 
-	// Navigation item type
-	type NavItem = { label: string; href: string; icon: LucideIcon; roles?: string[] };
-
 	// Props received from parent layout (+layout.svelte)
 	// These are automatically reactive in Svelte 5
 	let {
 		title = 'Chiphre',
 		user = null,
 		profile = null,
-		sidebarItems = [
-			{ label: 'Accueil', href: '/', icon: Home },
-			// D14 (décision de David, 2026-10-12) : les deux pages publiques les plus vivantes
-			{ label: 'Automaths', href: '/automaths', icon: Zap },
-			{ label: 'Jeux', href: '/games', icon: Gamepad2 },
-			{
-				label: 'Python',
-				href: '/python',
-				icon: Terminal,
-				roles: ['student', 'teacher']
-			},
-			// La Tortue (chantier blockly, PR 3) : publique, aucune donnée serveur
-			{ label: 'La Tortue', href: '/tortue', icon: Turtle },
-			// Programmes de calcul (chantier blockly) : publique, aucune donnée serveur
-			{ label: 'Programmes de calcul', href: '/programmes-de-calcul', icon: Blocks },
-			{ label: 'Upsilon', href: '/upsilon', icon: Calculator },
-			// Sans `roles` : ni l'atelier, ni Automaths, ni le Shtam ne lisent de
-			// donnée serveur réservée, ils sont donc ouverts, y compris hors connexion.
-			// G1 : l'atelier est l'entrée unique (`/grapheur` y mène encore).
-			{ label: 'Atelier', href: '/atelier', icon: FlaskConical },
-			// Le Cabinet Noir de Turingrad : public, aucune donnée serveur
-			{ label: 'Chiffrement', href: '/chiffrement', icon: KeyRound },
-			{ label: 'Le Shtam', href: '/shtam', icon: Newspaper },
-			{
-				label: 'Whiteboard',
-				href: '/whiteboard',
-				icon: PenTool,
-				roles: ['teacher']
-			},
-			{
-				label: 'Zygomatics',
-				href: '/presques-evaluations',
-				icon: Laugh
-			}
-		]
+		sidebarItems = PUBLIC_NAV_ITEMS
 	}: {
 		title?: string;
 		user?: User | null; // Verified user from server
@@ -156,22 +109,16 @@
 	} = $props();
 
 	// Filter items based on user role
-	let visibleItems = $derived(
-		sidebarItems.filter((item) => {
-			// If no roles specified, show to everyone
-			if (!item.roles) return true;
-			// If roles specified, check if user has one of the required roles
-			if (!profile) return false;
-			return item.roles.includes(profile.role);
-		})
-	);
+	// Liens réservés filtrés, adresse propre au rôle (Automaths : catalogue pour le prof)
+	let visibleItems = $derived(navItemsForRole(sidebarItems, profile?.role ?? null));
+	// Mêmes groupes que la barre latérale, un trait entre deux groupes
+	let groups = $derived(groupNavItems(visibleItems));
+	// Adresses surlignables du menu : le lien le plus précis l'emporte (« Exercices Blocs »)
+	let liensActifs = $derived(groups.flat().map((item) => item.activeHref ?? item.href));
 
-	// Check if a link is active
+	// Lien surligné : même règle que la barre latérale (écart V75)
 	function isActive(href: string): boolean {
-		const pathname = page.url.pathname;
-		if (pathname === href) return true;
-		if (href !== '/' && pathname.startsWith(href + '/')) return true;
-		return false;
+		return isNavItemActive(href, page.url.pathname, liensActifs);
 	}
 
 	// Mobile menu state
@@ -185,7 +132,7 @@
 	const handleLogout = submitLogoutForm;
 </script>
 
-<header class="border-b border-border bg-background shadow-sm">
+<header class="border-b border-border bg-background">
 	<div class="flex h-16 items-center gap-4 px-4">
 		<!-- Hamburger menu - visible only on mobile (md:hidden) -->
 		<button
@@ -215,6 +162,7 @@
 			<!-- Auth section: avatar links directly to /dashboard (Mon cabinet).
 				 Dropdown menu was removed in Phase 3 of the sidebar reorganization;
 				 logout + GDPR features moved to /dashboard/profile. -->
+			<ReportProblemButton place="header" />
 			{#if user}
 				<div class="border-l pl-2">
 					<a
@@ -233,7 +181,15 @@
 					</a>
 				</div>
 			{:else}
-				<Button href="/auth/login" size="sm" variant="destructive" aria-label="Se connecter">
+				<!-- Contour dans la couleur d'accent ; texte en couleur normale (l'orange en texte serait
+					 trop peu contrasté sur fond clair) -->
+				<Button
+					href="/auth/login"
+					size="sm"
+					variant="outline"
+					class="border-primary hover:border-primary hover:bg-primary/10"
+					aria-label="Se connecter"
+				>
 					<LogIn class="h-4 w-4 sm:mr-2" />
 					<span class="hidden sm:inline">Connexion</span>
 				</Button>
@@ -318,19 +274,24 @@
 		</Sheet.Header>
 
 		<nav class="flex flex-1 flex-col py-2" aria-label="Navigation principale">
-			{#each visibleItems as item (item.href)}
-				<a
-					href={resolvePath(item.href)}
-					data-sveltekit-preload-data="tap"
-					onclick={handleNavClick}
-					class="flex items-center gap-3 px-4 py-3 text-base transition-colors
-						{isActive(item.href)
-						? 'bg-primary/10 font-medium text-primary'
-						: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
-				>
-					<item.icon class="h-5 w-5 shrink-0" />
-					<span class="flex-1">{item.label}</span>
-				</a>
+			{#each groups as group, index (group[0].href)}
+				{#if index > 0}
+					<hr class="mx-4 my-1 border-t border-border" />
+				{/if}
+				{#each group as item (item.href)}
+					<a
+						href={resolvePath(item.href)}
+						data-sveltekit-preload-data="tap"
+						onclick={handleNavClick}
+						class="flex items-center gap-3 px-4 py-3 text-base transition-colors
+						{isActive(item.activeHref ?? item.href)
+							? 'bg-primary/10 font-medium text-primary'
+							: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80'}"
+					>
+						<item.icon class="h-5 w-5 shrink-0" />
+						<span class="flex-1">{item.label}</span>
+					</a>
+				{/each}
 			{/each}
 		</nav>
 

@@ -1,0 +1,187 @@
+{
+	"id": "21d4c670-9657-462e-9b3f-adc301a8fcb2",
+	"title": "Cours : produit par un réel et colinéarité, vrai ou faux",
+	"description": "Vrai ou faux : sens de -2u, longueur de 3u, colinéaires ≠ égaux, vecteur nul, -u",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Vrai ou faux : le vecteur $-2\\vec{u}$ a le même sens que $\\vec{u}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $-2<0$ : $-2\\vec{u}$ a la direction de $\\vec{u}$, mais le $\\textcolor{{{color:primary.0}}}{\\text{sens contraire}}$."
+				]
+			}
+		},
+		{
+			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : $\\|3\\vec{u}\\|=3\\|\\vec{u}\\|$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La longueur de $k\\vec{u}$ est $|k|\\times\\|\\vec{u}\\|$, ici $\\textcolor{{{color:primary.0}}}{3\\|\\vec{u}\\|}$."
+				]
+			}
+		},
+		{
+			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Vrai ou faux : deux vecteurs colinéaires sont égaux.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Colinéaires veut dire « même direction » seulement : $\\vec{u}$ et $2\\vec{u}$ sont colinéaires, mais pas égaux (si $\\vec{u}\\neq\\vec{0}$)."
+				]
+			}
+		},
+		{
+			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : le vecteur nul est colinéaire à tout vecteur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\vec{0}=\\textcolor{{{color:primary.0}}}{0}\\times\\vec{u}$ pour tout vecteur $\\vec{u}$."
+				]
+			}
+		},
+		{
+			"hint": "k u a la direction de u ; son sens dépend du signe de k, sa longueur de |k|.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Vrai ou faux : si $\\vec{v}=-\\vec{u}$, alors $\\vec{u}$ et $\\vec{v}$ sont colinéaires.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\vec{v}=\\textcolor{{{color:primary.0}}}{(-1)}\\,\\vec{u}$ : ils ont la même direction (sens contraires)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 4
+		}
+	]
+}

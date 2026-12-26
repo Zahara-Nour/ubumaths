@@ -72,8 +72,8 @@ function toRow(fields: string[]): string {
 	return fields.map(escapeCsvField).join(DELIMITER);
 }
 
-/** Sort students by "Nom Prénom" using French collation. */
-function sortStudents(rows: ExportStudentRow[]): ExportStudentRow[] {
+/** Sort students by "Nom Prénom" using French collation (aperçu et fichier, V306). */
+export function sortStudents(rows: ExportStudentRow[]): ExportStudentRow[] {
 	return [...rows].sort((a, b) =>
 		`${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`, 'fr')
 	);

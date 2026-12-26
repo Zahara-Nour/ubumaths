@@ -22,8 +22,8 @@
 	let {
 		svg,
 		generating = false,
-		generatingMessage = 'Generation du PDF...',
-		emptyMessage = 'Cliquez sur "Rafraichir" pour generer un apercu'
+		generatingMessage = 'Génération du PDF…',
+		emptyMessage = 'Cliquez sur « Rafraîchir » pour générer un aperçu'
 	}: Props = $props();
 
 	/**

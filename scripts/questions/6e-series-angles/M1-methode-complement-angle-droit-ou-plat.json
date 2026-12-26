@@ -1,0 +1,153 @@
+{
+	"id": "816e2b9a-44fb-4016-8704-a90e5d143ad9",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "6-168"
+	},
+	"title": "Méthode : quel calcul pour l'angle qui reste dans un angle droit ou plat",
+	"description": "Choix de la démarche : dans un angle droit, 90 − x ; dans un angle plat, 180 − x (mesure tirée ; pièges : l'autre soustraction, x + 90, le rapporteur)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La demi-droite $[AD)$ partage l'angle **droit** $\\widehat{BAC}$ en deux angles. On sait que $\\widehat{BAD}={{x}}^\\circ$. Comment trouver $\\widehat{DAC}$ ?\n\n```choix\n- Calculer $90^\\circ-{{x}}^\\circ$\n- Calculer $180^\\circ-{{x}}^\\circ$\n- Calculer ${{x}}^\\circ+90^\\circ$\n- Le mesurer au rapporteur sur la figure\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux angles $\\widehat{BAD}$ et $\\widehat{DAC}$ forment ensemble l'angle droit : $\\widehat{BAD}+\\widehat{DAC}=90^\\circ$.",
+					"Donc $\\widehat{DAC}=\\textcolor{{{color:primary.0}}}{90^\\circ-{{x}}^\\circ}$. $180^\\circ$ irait pour un angle plat ; on n'ajoute pas, puisque $\\widehat{DAC}$ est une partie de l'angle droit."
+				]
+			},
+			"hint": "Les deux angles mis ensemble forment l'angle droit : combien mesure-t-il ?"
+		},
+		{
+			"statement": "Les points $B$, $A$ et $C$ sont alignés : l'angle $\\widehat{BAC}$ est **plat**. La demi-droite $[AD)$ le partage en deux angles, et $\\widehat{BAD}={{x}}^\\circ$. Comment trouver $\\widehat{DAC}$ ?\n\n```choix\n- Calculer $180^\\circ-{{x}}^\\circ$\n- Calculer $90^\\circ-{{x}}^\\circ$\n- Calculer ${{x}}^\\circ+90^\\circ$\n- Le mesurer au rapporteur sur la figure\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..160"
+				}
+			],
+			"conditions": ["x!=90"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux angles $\\widehat{BAD}$ et $\\widehat{DAC}$ forment ensemble l'angle plat : $\\widehat{BAD}+\\widehat{DAC}=180^\\circ$ (ils sont supplémentaires).",
+					"Donc $\\widehat{DAC}=\\textcolor{{{color:primary.0}}}{180^\\circ-{{x}}^\\circ}$. $90^\\circ$ irait pour un angle droit."
+				]
+			},
+			"hint": "Trois points alignés : combien mesure l'angle plat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "90 − x",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 180 − x",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x + 90",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "180 − x",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 90 − x",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x + 90",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur",
+			"variationIndex": 1,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

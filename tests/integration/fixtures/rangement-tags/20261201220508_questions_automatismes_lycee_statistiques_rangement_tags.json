@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261201220508_questions_automatismes_lycee_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "10559df3-81ca-4497-87ee-a242b76cd8fc",
+			"title": "Deux séries : même moyenne, même médiane ?",
+			"fichier": "n1-deux-series-moyenne-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["4-040"]
+		},
+		{
+			"id": "45c55dcc-182d-468a-8c08-d0aef417b62a",
+			"title": "Lire un taux d'évolution sur un graphique",
+			"fichier": "n2-lire-un-taux-d-evolution-sur-un-graphique.json",
+			"branche": "Proportionnalité",
+			"notion": "Évolutions",
+			"sousNotion": "variations en pourcentage",
+			"points": ["2-367"]
+		},
+		{
+			"id": "77305937-aeed-4544-98eb-effb67cbc4e4",
+			"title": "Histogramme à classes inégales",
+			"fichier": "n3-histogramme-classes-inegales.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "histogrammes",
+			"points": []
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

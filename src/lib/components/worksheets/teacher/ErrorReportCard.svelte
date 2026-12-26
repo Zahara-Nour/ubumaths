@@ -104,10 +104,10 @@
 					<span class="text-muted-foreground">•</span>
 					<div class="flex items-center gap-1.5 text-sm text-muted-foreground">
 						<Hash class="h-4 w-4" />
-						<!-- Numéro dans la copie de l'élève (D6) ; 0 : inconnu -->
+						<!-- Numéro dans la copie de l'élève (D6, « 3+ » dans une déclinaison) ; null : inconnu -->
 						<span
 							>{lore.learning.exercise}
-							{report.exercise_position > 0 ? report.exercise_position : '—'}</span
+							{report.exercise_position ?? '—'}</span
 						>
 					</div>
 				</div>

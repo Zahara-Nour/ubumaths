@@ -1,0 +1,245 @@
+{
+	"id": "a2fa5453-4248-40c5-a2cf-64c562157795",
+	"title": "Cours : vrai ou faux sur les priorités opératoires",
+	"description": "Vrai ou faux : × avant +, deux soustractions de gauche à droite, ÷ puis × de gauche à droite, parenthèse d'abord ; la correction refait le calcul dans le bon ordre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Laquelle des deux opérations passe en premier ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{a}} + {{b}} \\times {{c}} = {{eval:(a+b)*c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On fait d'abord la multiplication, puis l'addition.",
+					"$${{a}} + {{b}} \\times {{c}} = {{a}} + {{eval:b*c}} = {{eval:a+b*c}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Dans quel sens fait-on deux soustractions qui se suivent ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{a}} - {{b}} - {{c}} = {{eval:a-b+c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15..30"
+				},
+				{
+					"name": "b",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite.",
+					"$${{a}} - {{b}} - {{c}} = {{eval:a-b}} - {{c}} = {{eval:a-b-c}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Une division et une multiplication ont la même priorité : dans quel sens les fait-on ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{a}} \\div {{b}} \\times {{c}} = {{eval:k*c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:b*k}}"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. À priorité égale, on calcule de gauche à droite.",
+					"$${{a}} \\div {{b}} \\times {{c}} = {{k}} \\times {{c}} = {{eval:k*c}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Calcule chaque membre dans le bon ordre, puis compare.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{b}} + {{c}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On calcule d'abord la parenthèse.",
+					"À gauche : ${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{eval:b+c}} = {{eval:a*(b+c)}}$. À droite : ${{a}} \\times {{b}} + {{c}} = {{eval:a*b}} + {{c}} = {{eval:a*b+c}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "4"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "8",
+				"c": "2"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "20",
+				"b": "8",
+				"c": "2"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"b": "4",
+				"c": "2",
+				"k": "6"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

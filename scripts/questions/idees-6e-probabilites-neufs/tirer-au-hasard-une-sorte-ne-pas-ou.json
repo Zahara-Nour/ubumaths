@@ -1,0 +1,485 @@
+{
+	"id": "cc4bd4ba-a833-4bc7-aa16-2a2b81d9b36d",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Tirer au hasard : une sorte, ne pas, ou",
+	"description": "Quatre sortes d'effectifs différents : probabilité de tirer une sorte, de ne pas la tirer, de tirer une sorte ou une autre ; pièges : diviser par les autres, une chance sur quatre sortes, additionner les dénominateurs",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "{{if:q==0|Un paquet contient ${{a}}$ bonbons à la fraise, ${{b}}$ au citron, ${{c}}$ à la menthe et ${{d}}$ à l'orange. On prend un bonbon au hasard dans le paquet.|Un sac contient ${{a}}$ billes rouges, ${{b}}$ bleues, ${{c}}$ vertes et ${{d}}$ jaunes. On tire une bille au hasard dans le sac.}}\n\n{{if:q==0|Quelle est la probabilité de prendre un bonbon à la fraise ?|Quelle est la probabilité de prendre une bille rouges ?}}\n\n$?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "eval:a+b+c+d"
+				}
+			],
+			"conditions": ["a+b+c+d <= 24", "a != b", "4*a != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{a}}}{{{t}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{a}}}{{{eval:t-a}}}",
+							"message": "{{if:q==0|Tu as divisé par le nombre des **autres** bonbons : il faut diviser par le nombre **total**.|Tu as divisé par le nombre des **autres** billes : il faut diviser par le nombre **total**.}}",
+							"label": "Divisé par les autres"
+						},
+						{
+							"answer": "\\dfrac{1}{4}",
+							"message": "{{if:q==0|Il y a $4$ sortes, mais elles n'ont pas le même nombre de bonbons : chaque sorte n'a pas une chance sur $4$.|Il y a $4$ sortes, mais elles n'ont pas le même nombre de billes : chaque sorte n'a pas une chance sur $4$.}}",
+							"label": "Une chance sur quatre sortes"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "{{if:q==0|Tu as donné un nombre de bonbons, pas une probabilité.|Tu as donné un nombre de billes, pas une probabilité.}}",
+							"label": "Nombre au lieu d'une probabilité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:q==0|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ bonbons, et chacun a la même chance d'être pris.|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ billes, et chacune a la même chance d'être prise.}}",
+					"{{if:q==0|${{a}}$ d'entre eux sont à la fraise : ${{a}}$ chances sur ${{t}}$.|${{a}}$ d'entre elles sont rouges : ${{a}}$ chances sur ${{t}}$.}} La probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{t}}}}$."
+				]
+			},
+			"hint": "{{if:q==0|Compte tous les bonbons : chacun a la même chance d'être pris.|Compte tous les billes : chacune a la même chance d'être prise.}}"
+		},
+		{
+			"statement": "{{if:q==0|Un paquet contient ${{a}}$ bonbons à la fraise, ${{b}}$ au citron, ${{c}}$ à la menthe et ${{d}}$ à l'orange. On prend un bonbon au hasard dans le paquet.|Un sac contient ${{a}}$ billes rouges, ${{b}}$ bleues, ${{c}}$ vertes et ${{d}}$ jaunes. On tire une bille au hasard dans le sac.}}\n\n{{if:q==0|Quelle est la probabilité de **ne pas** prendre un bonbon à la fraise ?|Quelle est la probabilité de **ne pas** prendre une bille rouges ?}}\n\n$?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "eval:a+b+c+d"
+				}
+			],
+			"conditions": ["a+b+c+d <= 24", "a != b", "4*a != t"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:t-a}}}{{{t}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{a}}}{{{t}}}",
+							"message": "{{if:q==0|C'est la probabilité de prendre un bonbon à la fraise : on demande de **ne pas** en prendre.|C'est la probabilité de prendre une bille rouges : on demande de **ne pas** en prendre.}}",
+							"label": "Probabilité de la sorte elle-même"
+						},
+						{
+							"answer": "\\dfrac{3}{4}",
+							"message": "{{if:q==0|Il y a $3$ autres sortes sur $4$, mais elles n'ont pas le même nombre de bonbons : compte les bonbons.|Il y a $3$ autres sortes sur $4$, mais elles n'ont pas le même nombre de billes : compte les billes.}}",
+							"label": "Trois sortes sur quatre"
+						},
+						{
+							"answer": "{{eval:t-a}}",
+							"message": "{{if:q==0|Tu as donné un nombre de bonbons, pas une probabilité.|Tu as donné un nombre de billes, pas une probabilité.}}",
+							"label": "Nombre au lieu d'une probabilité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:q==0|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ bonbons, et chacun a la même chance d'être pris.|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ billes, et chacune a la même chance d'être prise.}}",
+					"{{if:q==0|Ne pas prendre un bonbon à la fraise, c'est prendre un des autres : il y en a ${{t}} - {{a}} = {{eval:t-a}}$.|Ne pas prendre une bille rouges, c'est prendre une des autres : il y en a ${{t}} - {{a}} = {{eval:t-a}}$.}} La probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:t-a}}}{{{t}}}}$."
+				]
+			},
+			"hint": "{{if:q==0|Ne pas prendre un bonbon à la fraise, c'est prendre un des autres : combien y en a-t-il ?|Ne pas prendre une bille rouges, c'est prendre une des autres : combien y en a-t-il ?}}"
+		},
+		{
+			"statement": "{{if:q==0|Un paquet contient ${{a}}$ bonbons à la fraise, ${{b}}$ au citron, ${{c}}$ à la menthe et ${{d}}$ à l'orange. On prend un bonbon au hasard dans le paquet.|Un sac contient ${{a}}$ billes rouges, ${{b}}$ bleues, ${{c}}$ vertes et ${{d}}$ jaunes. On tire une bille au hasard dans le sac.}}\n\n{{if:q==0|Quelle est la probabilité de prendre un bonbon à la fraise **ou** au citron ?|Quelle est la probabilité de prendre une bille rouges **ou** bleues ?}}\n\n$?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..8"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "t",
+					"expression": "eval:a+b+c+d"
+				}
+			],
+			"conditions": ["a+b+c+d <= 24", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{eval:a+b}}}{{{t}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{a}}}{{{t}}}",
+							"message": "{{if:q==0|Tu n'as compté que les bonbons à la fraise : il faut aussi compter les bonbons au citron.|Tu n'as compté que les billes rouges : il faut aussi compter les billes bleues.}}",
+							"label": "Une seule sorte comptée"
+						},
+						{
+							"answer": "\\dfrac{{{b}}}{{{t}}}",
+							"message": "{{if:q==0|Tu n'as compté que les bonbons au citron : il faut aussi compter les bonbons à la fraise.|Tu n'as compté que les billes bleues : il faut aussi compter les billes rouges.}}",
+							"label": "L'autre sorte seule"
+						},
+						{
+							"answer": "\\dfrac{{{eval:a+b}}}{{{eval:2*t}}}",
+							"message": "{{if:q==0|Tu as aussi additionné les dénominateurs : le nombre total de bonbons ne change pas, il est toujours ${{t}}$.|Tu as aussi additionné les dénominateurs : le nombre total de billes ne change pas, il est toujours ${{t}}$.}}",
+							"label": "Dénominateurs additionnés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:q==0|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ bonbons, et chacun a la même chance d'être pris.|Il y a ${{a}} + {{b}} + {{c}} + {{d}} = {{t}}$ billes, et chacune a la même chance d'être prise.}}",
+					"{{if:q==0|Les bonbons qui conviennent sont ceux à la fraise et ceux au citron|Les billes qui conviennent sont celles rouges et celles bleues}} : il y en a ${{a}} + {{b}} = {{eval:a+b}}$. La probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a+b}}}{{{t}}}}$."
+				]
+			},
+			"hint": "{{if:q==0|Compte les bonbons qui conviennent : ceux à la fraise et ceux au citron.|Compte les billes qui conviennent : celles rouges et celles bleues.}}"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3 fraises sur 16",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{16}"]
+		},
+		{
+			"description": "Décimal exact 0,1875 accepté",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}1875"]
+		},
+		{
+			"description": "4 billes rouges sur 18 : 2/9 réduite acceptée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1",
+				"a": "4",
+				"b": "2",
+				"c": "7",
+				"d": "5",
+				"t": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{9}"]
+		},
+		{
+			"description": "Erreur prévue : 3/13",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre des **autres** bonbons : il faut diviser par le nombre **total**."
+			},
+			"answers": ["\\frac{3}{13}"]
+		},
+		{
+			"description": "Erreur prévue : 1/4",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $4$ sortes, mais elles n'ont pas le même nombre de bonbons : chaque sorte n'a pas une chance sur $4$."
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Erreur prévue : 3",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de bonbons, pas une probabilité."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Ne pas fraise : 13/16",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{13}{16}"]
+		},
+		{
+			"description": "Ne pas rouge : 14/18 non réduite",
+			"variationIndex": 1,
+			"variables": {
+				"q": "1",
+				"a": "4",
+				"b": "2",
+				"c": "7",
+				"d": "5",
+				"t": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{14}{18}"]
+		},
+		{
+			"description": "Erreur prévue : 3/16 (la sorte elle-même)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de prendre un bonbon à la fraise : on demande de **ne pas** en prendre."
+			},
+			"answers": ["\\frac{3}{16}"]
+		},
+		{
+			"description": "Erreur prévue : 3/4",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $3$ autres sortes sur $4$, mais elles n'ont pas le même nombre de bonbons : compte les bonbons."
+			},
+			"answers": ["\\frac{3}{4}"]
+		},
+		{
+			"description": "Erreur prévue : 13",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné un nombre de bonbons, pas une probabilité."
+			},
+			"answers": ["13"]
+		},
+		{
+			"description": "Fraise ou citron : 8/16",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{8}{16}"]
+		},
+		{
+			"description": "Fraise ou citron : 1/2 réduite",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{2}"]
+		},
+		{
+			"description": "Rouge ou bleue : 6/18",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1",
+				"a": "4",
+				"b": "2",
+				"c": "7",
+				"d": "5",
+				"t": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{6}{18}"]
+		},
+		{
+			"description": "Erreur prévue : 3/16 (une seule sorte)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les bonbons à la fraise : il faut aussi compter les bonbons au citron."
+			},
+			"answers": ["\\frac{3}{16}"]
+		},
+		{
+			"description": "Erreur prévue : 5/16 (l'autre sorte)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les bonbons au citron : il faut aussi compter les bonbons à la fraise."
+			},
+			"answers": ["\\frac{5}{16}"]
+		},
+		{
+			"description": "Erreur prévue : 8/32 (dénominateurs additionnés)",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0",
+				"a": "3",
+				"b": "5",
+				"c": "2",
+				"d": "6",
+				"t": "16"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as aussi additionné les dénominateurs : le nombre total de bonbons ne change pas, il est toujours $16$."
+			},
+			"answers": ["\\frac{8}{32}"]
+		}
+	]
+}

@@ -1,0 +1,74 @@
+{
+	"id": "2a37e79d-e9f7-4989-ac10-291b5385cec0",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Méthode : ce qu'il faut vérifier pour prouver qu'un point est un milieu",
+	"description": "Choix de la démarche : prouver un milieu, I sur [AB] et IA = IB (pièges : une seule des deux conditions, IA = AB)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour prouver que le point $I$ est le milieu du segment $[AB]$, que faut-il vérifier ?\n\n```choix\n- $I$ est sur $[AB]$ et $IA=IB$\n- Seulement $IA=IB$\n- Seulement que $I$ est sur $[AB]$\n- $IA=AB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu de $[AB]$ est le point **du segment** $[AB]$ qui est **à la même distance** de $A$ et de $B$.",
+					"Il faut donc vérifier les deux : $\\textcolor{{{color:primary.0}}}{I\\in[AB]}$ et $\\textcolor{{{color:primary.0}}}{IA=IB}$."
+				]
+			},
+			"hint": "Relis la définition du milieu : combien de conditions contient-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux conditions",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : IA = IB seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur [AB] seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : IA = AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

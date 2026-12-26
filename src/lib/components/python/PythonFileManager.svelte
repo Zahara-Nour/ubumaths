@@ -6,7 +6,7 @@
 	 * Provides tabs for:
 	 * - My Files: User's own saved Python files
 	 * - Assigned Files: Files assigned by teachers (for students)
-	 * - Student Files: View student files (for teachers)
+	 * - Library: built-in example programs
 	 */
 
 	// Imports

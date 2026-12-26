@@ -1,0 +1,19 @@
+{
+	"title": "Menu végétarien au restaurant universitaire",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "suites", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-386",
+		"TSPE-387",
+		"TSPE-577",
+		"1SPE-239",
+		"1SPE-377"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ1AS1",
+	"notes": ["Les numéros de ligne des trois programmes ne sont pas repris (aucune question ne s'en sert)."]
+}

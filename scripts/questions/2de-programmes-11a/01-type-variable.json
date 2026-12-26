@@ -246,5 +246,8 @@
 				"status": "unoptimal_form"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -1,0 +1,318 @@
+{
+	"id": "1d08a237-b33a-498b-9dad-e27602c7b984",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-055"
+	},
+	"title": "Rayon, périmètre et aire de l'image par une symétrie centrale",
+	"description": "Saisie : rayon du cercle image, périmètre du triangle image, aire du rectangle image ; erreurs : diamètre, distance OC, côté oublié, doublé, produit, périmètre au lieu de l'aire",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cercle a pour centre le point $C$ et pour rayon ${{r}}$ cm. Le point $C$ est à ${{d}}$ cm du point $O$. On construit le symétrique de ce cercle par rapport à $O$.\n\nLe rayon du cercle obtenu mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["d!=r", "d!=2*r", "2*d!=r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*r}}",
+							"message": "Tu as donné le diamètre : la symétrie centrale conserve les longueurs, le rayon ne change pas.",
+							"label": "diamètre"
+						},
+						{
+							"answer": "{{eval:r/2}}",
+							"message": "Le demi-tour ne réduit pas le cercle : la symétrie centrale conserve les longueurs.",
+							"label": "moitié du rayon"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "Tu as donné la distance du centre C au point O : le rayon du cercle image est celui du cercle de départ.",
+							"label": "distance OC"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale conserve les longueurs : le cercle obtenu a le même rayon que le cercle de départ.",
+					"Son centre est le symétrique de $C$, à ${{d}}$ cm de $O$ de l'autre côté ; son rayon mesure $\\textcolor{{{color:primary.0}}}{{{r}}}$ cm."
+				]
+			},
+			"hint": "Le demi-tour change-t-il la taille du cercle ?"
+		},
+		{
+			"statement": "Le triangle $A'B'C'$ est le symétrique du triangle $ABC$ par rapport au point $O$. On sait que $AB = {{p}}$ cm, $BC = {{q}}$ cm et $AC = {{s}}$ cm.\n\nLe périmètre du triangle $A'B'C'$ mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				},
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [
+				"p!=q",
+				"q!=s",
+				"p!=s",
+				"s<p+q",
+				"p<q+s",
+				"q<p+s",
+				"p*q!=p+q+s",
+				"p*q!=2*(p+q+s)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+q+s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q}}",
+							"message": "Il manque un côté : le périmètre du triangle image est la somme de ses trois côtés, qui ont les mêmes longueurs que ceux de ABC.",
+							"label": "un côté oublié"
+						},
+						{
+							"answer": "{{eval:2*(p+q+s)}}",
+							"message": "Tu as doublé le périmètre : le triangle image a les mêmes côtés que ABC, donc le même périmètre.",
+							"label": "périmètre doublé"
+						},
+						{
+							"answer": "{{eval:p*q}}",
+							"message": "Le périmètre est une somme de longueurs, pas un produit.",
+							"label": "produit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale conserve les longueurs : $A'B' = {{p}}$ cm, $B'C' = {{q}}$ cm et $A'C' = {{s}}$ cm.",
+					"Le périmètre de $A'B'C'$ est ${{p}} + {{q}} + {{s}} = \\textcolor{{{color:primary.0}}}{{{eval:p+q+s}}}$ cm, le même que celui de $ABC$."
+				]
+			},
+			"hint": "Quelles sont les longueurs des côtés du triangle image ?"
+		},
+		{
+			"statement": "Le rectangle $A'B'C'D'$ est le symétrique du rectangle $ABCD$ par rapport au point $O$. On sait que $AB = {{L}}$ cm et $BC = {{l}}$ cm.\n\nL'aire du rectangle $A'B'C'D'$ mesure $?$ cm².",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "L",
+					"expression": "3..12"
+				}
+			],
+			"conditions": ["l<L", "l*L!=2*(l+L)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:l*L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(l+L)}}",
+							"message": "Tu as calculé le périmètre : l'aire d'un rectangle est le produit de sa longueur et de sa largeur.",
+							"label": "périmètre"
+						},
+						{
+							"answer": "{{eval:2*l*L}}",
+							"message": "Tu as doublé l'aire : la symétrie centrale conserve les aires.",
+							"label": "aire doublée"
+						},
+						{
+							"answer": "{{eval:l+L}}",
+							"message": "Tu as additionné la longueur et la largeur : l'aire d'un rectangle est leur produit.",
+							"label": "somme des côtés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie centrale conserve les longueurs : $A'B' = {{L}}$ cm et $B'C' = {{l}}$ cm.",
+					"L'aire de $A'B'C'D'$ est ${{L}} \\times {{l}} = \\textcolor{{{color:primary.0}}}{{{eval:l*L}}}$ cm², la même que celle de $ABCD$."
+				]
+			},
+			"hint": "Quelles sont la longueur et la largeur du rectangle image ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 6",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"d": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (diamètre) : 4",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"d": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le diamètre : la symétrie centrale conserve les longueurs, le rayon ne change pas."
+			}
+		},
+		{
+			"description": "Erreur prévue (moitié du rayon) : 1",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"d": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le demi-tour ne réduit pas le cercle : la symétrie centrale conserve les longueurs."
+			}
+		},
+		{
+			"description": "Erreur prévue (distance OC) : 3",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"d": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la distance du centre C au point O : le rayon du cercle image est celui du cercle de départ."
+			}
+		},
+		{
+			"description": "Réponse juste : 23",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "8",
+				"s": "9"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (un côté oublié) : 7",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"s": "6"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un côté : le périmètre du triangle image est la somme de ses trois côtés, qui ont les mêmes longueurs que ceux de ABC."
+			}
+		},
+		{
+			"description": "Erreur prévue (périmètre doublé) : 26",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"s": "6"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé le périmètre : le triangle image a les mêmes côtés que ABC, donc le même périmètre."
+			}
+		},
+		{
+			"description": "Erreur prévue (produit) : 12",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "4",
+				"s": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre est une somme de longueurs, pas un produit."
+			}
+		},
+		{
+			"description": "Réponse juste : 48",
+			"variationIndex": 2,
+			"variables": {
+				"l": "4",
+				"L": "12"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (périmètre) : 10",
+			"variationIndex": 2,
+			"variables": {
+				"l": "2",
+				"L": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le périmètre : l'aire d'un rectangle est le produit de sa longueur et de sa largeur."
+			}
+		},
+		{
+			"description": "Erreur prévue (aire doublée) : 12",
+			"variationIndex": 2,
+			"variables": {
+				"l": "2",
+				"L": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé l'aire : la symétrie centrale conserve les aires."
+			}
+		},
+		{
+			"description": "Erreur prévue (somme des côtés) : 5",
+			"variationIndex": 2,
+			"variables": {
+				"l": "2",
+				"L": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné la longueur et la largeur : l'aire d'un rectangle est leur produit."
+			}
+		}
+	]
+}

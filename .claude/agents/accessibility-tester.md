@@ -1,6 +1,6 @@
 ---
 name: accessibility-tester
-description: Use this agent when you need to audit code, components, or pages for accessibility (a11y) compliance and WCAG standards. Trigger this agent after implementing new UI components, forms, interactive elements, or pages to ensure they meet accessibility requirements. Also use when refactoring existing components to improve accessibility or when preparing for accessibility compliance reviews.
+description: Use this agent when you need to audit code, components, or pages for accessibility (a11y) compliance and WCAG standards. Use it when an accessibility audit is requested, or when a change affects keyboard navigation, focus, modals or form structure; small UI changes do not need it.
 model: sonnet
 color: cyan
 ---
@@ -28,7 +28,7 @@ Composants et inventaire : [composants-ui.md](../../docs/pratiques/composants-ui
 
 ## Méthode
 
-Structure (titres, landmarks, labels) → clavier (ordre de tabulation, focus visible, Échap, piège de focus des modales et restauration) → ARIA (préférer le HTML sémantique) → contraste (4,5:1 texte, 3:1 grand texte et éléments d'interface) → contenu dynamique (annonces). Vérifier dans le code, et dans le navigateur si possible (`pnpm dev --port 5175 --strictPort`).
+Structure (titres, landmarks, labels) → clavier (ordre de tabulation, focus visible, Échap, piège de focus des modales et restauration) → ARIA (préférer le HTML sémantique) → contraste (4,5:1 texte, 3:1 grand texte et éléments d'interface) → contenu dynamique (annonces). Vérifier dans le code, et dans le navigateur si possible (`pnpm dev --port 5176 --strictPort`, dans un worktree (port libre à partir de 5176)).
 
 ## Rapport
 

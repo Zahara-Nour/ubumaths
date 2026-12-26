@@ -34,10 +34,15 @@ export interface RootResult {
 // Constants
 // =============================================================================
 
-const NUM_SAMPLES = 200;
+/** Échantillons du balayage : son pas est la largeur de l'intervalle divisée par ce nombre. */
+export const NUM_SAMPLES = 200;
 const BISECTION_ITERATIONS = 50;
 const BISECTION_TOLERANCE = 1e-12;
 const DEDUP_TOLERANCE = 1e-8;
+/** Dichotomie du bord du domaine : jusqu'à la précision des flottants. */
+const EDGE_ITERATIONS = 100;
+/** Près d'un bord, |f| relatif sous lequel le point trouvé est un zéro (sinon un saut). */
+const EDGE_ZERO_TOLERANCE = 1e-6;
 /** Skip symbolic solve() for expressions above this complexity threshold.
  *  Prevents solve() from hanging on deeply nested ASTs (e.g., from courbe() + intersectLF). */
 const MAX_SOLVE_COMPLEXITY = 30;
@@ -59,7 +64,7 @@ export function findRoots(
 	xMin: number,
 	xMax: number
 ): RootResult[] {
-	const exactRoots = solveExactRoots(expression, variable, xMin, xMax);
+	const exactRoots = solveExactRoots(expression, variable, xMin, xMax, compiledFn);
 	const numericRoots = findNumericRoots(compiledFn, variable, xMin, xMax);
 	return deduplicateRoots(exactRoots, numericRoots);
 }
@@ -72,7 +77,8 @@ function solveExactRoots(
 	expression: MathNode,
 	variable: string,
 	xMin: number,
-	xMax: number
+	xMax: number,
+	compiledFn: CompiledFn
 ): RootResult[] {
 	// Skip symbolic solving for overly complex ASTs (e.g., from intersectLF with float coefficients).
 	// solve() can hang on deeply nested expressions with non-integer number nodes.
@@ -106,9 +112,14 @@ function solveExactRoots(
 			roots.push({ x: xNum, exact: sol.exact });
 		}
 
-		// Periodic solutions (e.g., sin(x) = 0 -> x = k*pi)
-		if (result.periodicSolutions) {
-			const { baseSolutions, periodNumeric } = result.periodicSolutions;
+		// Periodic solutions (e.g., sin(x) = 0 -> x = k*pi). Une famille écartée
+		// (`√x sin x` : membres hors du domaine) s'énumère aussi, en ne gardant
+		// que les membres où la fonction est définie : le balayage numérique
+		// ne voit pas une racine double (`(√x sin x)²`).
+		const dropped = result.periodicSolutions === undefined;
+		const family = result.periodicSolutions ?? result.droppedPeriodicSolutions;
+		if (family) {
+			const { baseSolutions, periodNumeric } = family;
 			for (const base of baseSolutions) {
 				const baseNum = base.approximate ?? evaluateToNumber(base.value);
 				if (baseNum === null) continue;
@@ -119,6 +130,7 @@ function solveExactRoots(
 					const xNum = baseNum + k * periodNumeric;
 					if (xNum < xMin - DEDUP_TOLERANCE || xNum > xMax + DEDUP_TOLERANCE) continue;
 					if (roots.some((r) => Math.abs(r.x - xNum) < DEDUP_TOLERANCE)) continue;
+					if (dropped && !definedZero(compiledFn, variable, xNum)) continue;
 
 					roots.push({ x: xNum, exact: false });
 				}
@@ -129,6 +141,15 @@ function solveExactRoots(
 	} catch {
 		return [];
 	}
+}
+
+/** Écart sous lequel la valeur d'un membre d'une famille écartée compte pour nulle. */
+const DROPPED_MEMBER_TOLERANCE = 1e-9;
+
+/** La fonction est définie en x, et nulle (membre d'une famille écartée). */
+function definedZero(compiledFn: CompiledFn, variable: string, x: number): boolean {
+	const y = compiledFn({ [variable]: x });
+	return Number.isFinite(y) && Math.abs(y) < DROPPED_MEMBER_TOLERANCE;
 }
 
 function evaluateToNumber(node: MathNode): number | null {
@@ -146,7 +167,14 @@ function evaluateToNumber(node: MathNode): number | null {
 // Phase 2: Numeric fallback (sign-change + bisection)
 // =============================================================================
 
-function findNumericRoots(
+/**
+ * Les racines de h(x) = 0 dans [xMin ; xMax] par le seul balayage numérique
+ * (changement de signe puis dichotomie, plus les échantillons où la courbe
+ * touche l'axe) — la méthode approchée de `.résoudre … dans I` (PR C10b-1).
+ * Toutes `exact: false`, triées. ⚠️ Rien ne garantit qu'il n'en manque pas :
+ * une racine double hors des 200 échantillons échappe au balayage.
+ */
+export function findNumericRoots(
 	compiledFn: CompiledFn,
 	variable: string,
 	xMin: number,
@@ -175,6 +203,14 @@ function findNumericRoots(
 				if (!roots.some((r) => Math.abs(r.x - rootX) < DEDUP_TOLERANCE)) {
 					roots.push({ x: rootX, exact: false });
 				}
+			}
+		}
+		// Un bord du domaine dans le pas (ln en 0) : le changement de signe se
+		// cherche entre le bord et l'échantillon défini (V223)
+		else if (Number.isFinite(prevY) !== Number.isFinite(y)) {
+			const rootX = rootNearDomainEdge(compiledFn, variable, prevX, x);
+			if (rootX !== null && !roots.some((r) => Math.abs(r.x - rootX) < DEDUP_TOLERANCE)) {
+				roots.push({ x: rootX, exact: false });
 			}
 		}
 
@@ -213,13 +249,55 @@ function bisect(
 	return (lo + hi) / 2;
 }
 
+/**
+ * Un zéro dans un pas dont une extrémité est hors du domaine (`ln(x) − x + 3`
+ * entre 0 et 0,1) : le bord se cherche par dichotomie sur « défini ou non »,
+ * puis le changement de signe entre le point défini le plus proche du bord et
+ * l'échantillon défini. Un seul zéro par pas, comme le balayage.
+ */
+function rootNearDomainEdge(
+	compiledFn: CompiledFn,
+	variable: string,
+	a: number,
+	b: number
+): number | null {
+	const defined = (t: number) => Number.isFinite(compiledFn({ [variable]: t }));
+	// inside : défini ; outside : hors du domaine
+	let inside = defined(a) ? a : b;
+	let outside = inside === a ? b : a;
+	for (let i = 0; i < EDGE_ITERATIONS && Math.abs(inside - outside) > 0; i++) {
+		const mid = (inside + outside) / 2;
+		if (mid === inside || mid === outside) break;
+		if (defined(mid)) inside = mid;
+		else outside = mid;
+	}
+	const sample = defined(a) ? a : b;
+	if (inside === sample) return null;
+	const yEdge = compiledFn({ [variable]: inside });
+	const ySample = compiledFn({ [variable]: sample });
+	if (!(yEdge * ySample < 0)) return null;
+	const [lo, hi] = inside < sample ? [inside, sample] : [sample, inside];
+	const rootX = bisect(compiledFn, variable, lo, hi);
+	if (rootX === null) return null;
+	// Un vrai zéro, pas un saut : près d'un trou isolé (`(eˣ − 1)/x` en 0),
+	// l'arrondi des flottants simule un changement de signe là où f vaut ~0,9
+	if (
+		Math.abs(compiledFn({ [variable]: rootX })) >
+		EDGE_ZERO_TOLERANCE * Math.max(1, Math.abs(ySample))
+	)
+		return null;
+	// Sonde de l'asymptote plus courte que la distance au bord : 1e-4 sortirait du domaine
+	const probe = Math.min(1e-4, Math.abs(rootX - inside) / 2);
+	return isAsymptote(compiledFn, variable, rootX, probe) ? null : rootX;
+}
+
 /** Filter out false positives from asymptotes (like 1/x crossing zero axis). */
-function isAsymptote(compiledFn: CompiledFn, variable: string, x: number): boolean {
+function isAsymptote(compiledFn: CompiledFn, variable: string, x: number, probe = 1e-4): boolean {
 	const y = compiledFn({ [variable]: x });
 	if (!Number.isFinite(y)) return true;
 
-	const yLeft = compiledFn({ [variable]: x - 1e-4 });
-	const yRight = compiledFn({ [variable]: x + 1e-4 });
+	const yLeft = compiledFn({ [variable]: x - probe });
+	const yRight = compiledFn({ [variable]: x + probe });
 	if (!Number.isFinite(yLeft) || !Number.isFinite(yRight)) return true;
 
 	if (yLeft * yRight < 0 && Math.abs(yLeft) > 1000 && Math.abs(yRight) > 1000) return true;

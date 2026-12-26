@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -134,7 +134,7 @@ describe('tracer: — la case et sa réponse', () => {
 describe('résultat attendu', () => {
 	it('une ligne « build » solide, la réponse de l’élève', () => {
 		const instance = generate(template({ statement: solide(...CUBE, 'tracer: vecteur AB') }));
-		const { lines } = buildExpectedResult(instance, { values: ['A/C'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['A/C'] });
 		expect(lines.find((l) => l.kind === 'build')).toMatchObject({
 			kind: 'build',
 			buildKind: 'solide',
@@ -147,7 +147,7 @@ describe('résultat attendu', () => {
 	it('rien posé', () => {
 		const instance = generate(template({ statement: solide(...CUBE, 'tracer: vecteur AB') }));
 		expect(
-			buildExpectedResult(instance, { values: [''] }).lines.find((l) => l.kind === 'empty')
+			buildSimpleCorrection(instance, { values: [''] }).lines.find((l) => l.kind === 'empty')
 		).toMatchObject({ text: 'Il faut placer l’origine et l’extrémité.' });
 	});
 
@@ -156,7 +156,7 @@ describe('résultat attendu', () => {
 			template({ statement: solide(...CUBE, 'tracer: vecteur AB depuis A') })
 		);
 		expect(
-			buildExpectedResult(instance, { values: [''] }).lines.find((l) => l.kind === 'empty')
+			buildSimpleCorrection(instance, { values: [''] }).lines.find((l) => l.kind === 'empty')
 		).toMatchObject({ text: 'Il faut placer l’extrémité.' });
 	});
 });

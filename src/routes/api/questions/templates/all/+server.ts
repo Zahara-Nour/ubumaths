@@ -11,15 +11,23 @@
  * (`templatePoints`, ids ; la recherche y lit leurs intitulés). Leur lecture en
  * échec ne prive pas du catalogue : il est servi sans eux.
  *
- * Gardée 5 min par Vercel (`s-maxage=300`), puis servie périmée pendant qu'il
- * la relit en arrière-plan : la base n'est plus relue à chaque visite. Un
+ * Gardée 5 min par Vercel (`Vercel-CDN-Cache-Control`), puis servie périmée
+ * pendant qu'il la relit en arrière-plan : la base n'est plus relue à chaque
+ * visite. Le navigateur, lui, la relit toujours (`max-age=0`, rien d'autre :
+ * un `stale-while-revalidate` dans `Cache-Control` lui resservait une liste
+ * périmée, E85 ; Vercel le retirait en prod, pas le serveur de dev). Un
  * modèle tout juste publié (ou dépublié) l'est pour les élèves en 5 à 10 min ;
  * l'onglet qui vient de l'éditer contourne le cache (`?frais=…`, cf.
  * `questionTemplatesCache.invalidate()`).
  *
  * ⚠️ Une réponse en cache est servie à TOUS les visiteurs : elle est lue par un
  * client ANONYME, jamais par la session de l'appelant. Un échec répond 500,
- * sans en-tête de cache (une liste vide ne doit pas être servie 5 min).
+ * sans en-tête de cache (une liste vide ne doit pas être servie 5 min) ; Vercel
+ * sert alors la dernière liste bonne, 24 h au plus (V318).
+ *
+ * Modèles lus par pages de 250 : lignes lourdes (variations), et le compte
+ * anonyme est coupé à 3 s ; par 1000, une page dépassait le délai quand la
+ * base était chargée (V318, 2026-12-18).
  *
  * Les cas de test des modèles (`test_specs`, ~31 % du poids) ne sont pas lus :
  * seul l'éditeur s'en sert, et il charge le modèle complet par son id. Type de
@@ -32,7 +40,11 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { readAllRows } from '#lib/server/read-all-rows.ts';
 import { createAnonymousSupabase } from '#lib/server/anonymous-supabase.ts';
 import { TEMPLATE_COLUMNS } from '#lib/server/question-template-columns.ts';
+import { PUBLIC_TEMPLATES_CACHE_HEADERS } from '#lib/server/templates-cache-headers.ts';
 import type { CatalogueProgrammePoint } from '#lib/questions/catalogue-programme.ts';
+
+/** Modèles par page : chaque lecture reste sous le délai du compte anonyme (V318) */
+const TEMPLATES_PAGE_SIZE = 250;
 
 /** Colonnes de l'arbre dont le catalogue a besoin (`CatalogueNode`) */
 const NODE_COLUMNS = 'id, kind, name, parent_id, position';
@@ -47,12 +59,6 @@ interface Programme {
 }
 
 const logger = createServerLogger('api/questions/templates/all/+server');
-
-/**
- * 5 min chez Vercel, puis servie périmée (5 min au plus) pendant la relecture :
- * un modèle dépublié (réponse fausse…) disparaît en 10 min au pire.
- */
-const CACHE_CONTROL = 'public, max-age=0, s-maxage=300, stale-while-revalidate=300';
 
 export const GET: RequestHandler = async ({ setHeaders }) => {
 	const supabase = createAnonymousSupabase();
@@ -73,7 +79,8 @@ export const GET: RequestHandler = async ({ setHeaders }) => {
 						.eq('status', 'published')
 						.order('id')
 						.range(from, to),
-				'des modèles publiés'
+				'des modèles publiés',
+				TEMPLATES_PAGE_SIZE
 			),
 			readAllRows(
 				(from, to) =>
@@ -95,7 +102,7 @@ export const GET: RequestHandler = async ({ setHeaders }) => {
 	const publishedIds = new Set(templates.flatMap((row: unknown) => rowId(row) ?? []));
 	const { points, templatePoints } = await readProgramme(supabase, publishedIds);
 
-	setHeaders({ 'cache-control': CACHE_CONTROL });
+	setHeaders({ ...PUBLIC_TEMPLATES_CACHE_HEADERS });
 	return Response.json({ templates, nodes, points, templatePoints });
 };
 

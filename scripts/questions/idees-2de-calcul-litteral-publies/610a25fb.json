@@ -1,0 +1,501 @@
+{
+	"id": "610a25fb-c317-4790-857b-6f9dd3b91648",
+	"title": "Choisir la forme adaptée d'une expression",
+	"description": "f(x) = (x − p)(x − q) = x² − (p + q)x + pq : quelle forme pour f(0), f(x) = 0, f(x) = pq ?",
+	"grades": ["2"],
+	"level": 13,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				},
+				{
+					"expectedAnswer": "{{eval:(p)*(q)}}"
+				}
+			],
+			"statement": "Pour tout réel $x$, $f(x)=(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $=x^2{{eval:-(p)-(q);+}}x{{eval:(p)*(q);+}}$ (forme développée réduite).\n\nPour calculer $f(0)$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\n$f(0)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"correction": {
+				"steps": [
+					"Dans la **forme développée**, $f(0)$ est le **terme constant** : on le lit sans calcul.",
+					"$$f(0)=\\textcolor{{{color:primary.0}}}{{{eval:(p)*(q)}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{p}} ; {{q}} \\}"
+				}
+			],
+			"statement": "Pour tout réel $x$, $f(x)=(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $=x^2{{eval:-(p)-(q);+}}x{{eval:(p)*(q);+}}$ (forme développée réduite).\n\nPour résoudre $f(x)=0$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\nL'ensemble des solutions de $f(x)=0$ est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"correction": {
+				"steps": [
+					"Avec la **forme factorisée**, on reconnaît une **équation produit nul** :",
+					"$$(x{{eval:-(p);+}})(x{{eval:-(q);+}})=0\\iff x={{p}}\\ \\text{ou}\\ x={{q}}$$",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} ; {{q}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; {{eval:(p)+(q)}} \\}"
+				}
+			],
+			"statement": "Pour tout réel $x$, $f(x)=(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $=x^2{{eval:-(p)-(q);+}}x{{eval:(p)*(q);+}}$ (forme développée réduite).\n\nPour résoudre $f(x)={{eval:(p)*(q)}}$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\nL'ensemble des solutions de $f(x)={{eval:(p)*(q)}}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"correction": {
+				"steps": [
+					"Avec la **forme développée**, le terme constant ${{eval:(p)*(q)}}$ disparaît des deux membres :",
+					"$$x^2{{eval:-(p)-(q);+}}x{{eval:(p)*(q);+}}={{eval:(p)*(q)}}\\iff x^2{{eval:-(p)-(q);+}}x=0\\iff x(x{{eval:-(p)-(q);+}})=0$$",
+					"Produit nul : $x=0$ ou $x={{eval:(p)+(q)}}$, $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:(p)+(q)}} \\}}$."
+				]
+			}
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)={{a}}(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $={{a}}x^2{{eval:-(a)*((p)+(q));+}}x{{eval:(a)*(p)*(q);+}}$ (forme développée réduite).\n\nPour calculer $f(0)$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\n$f(0)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				},
+				{
+					"expectedAnswer": "{{eval:(a)*(p)*(q)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p)*(q)}}",
+							"message": "N'oublie pas le facteur ${{a}}$ devant les parenthèses : il multiplie tout le produit.",
+							"label": "Facteur a oublié"
+						},
+						{
+							"answer": "{{eval:-(a)*((p)+(q))}}",
+							"message": "Tu as lu le coefficient de $x$ : la valeur en $0$ est le terme constant, celui qui ne porte pas de $x$.",
+							"label": "Coefficient de x lu à la place du terme constant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la **forme développée**, $f(0)$ est le **terme constant** : on le lit sans calcul.",
+					"$$f(0)=\\textcolor{{{color:primary.0}}}{{{eval:(a)*(p)*(q)}}}$$"
+				]
+			},
+			"hint": "Remplace $x$ par $0$ dans chaque forme : laquelle est la plus rapide à lire ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)={{a}}(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $={{a}}x^2{{eval:-(a)*((p)+(q));+}}x{{eval:(a)*(p)*(q);+}}$ (forme développée réduite).\n\nPour résoudre $f(x)=0$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\nL'ensemble des solutions de $f(x)=0$ est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "\\{ {{p}} ; {{q}} \\}",
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la **forme factorisée**, on reconnaît une **équation produit nul** (le facteur ${{a}}$ n'est jamais nul) :",
+					"$${{a}}(x{{eval:-(p);+}})(x{{eval:-(q);+}})=0\\iff x={{p}}\\ \\text{ou}\\ x={{q}}$$",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{p}} ; {{q}} \\}}$."
+				]
+			},
+			"hint": "Pour résoudre une équation dont le second membre est $0$, quelle écriture permet de conclure directement ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, $f(x)={{a}}(x{{eval:-(p);+}})(x{{eval:-(q);+}})$ (forme factorisée) $={{a}}x^2{{eval:-(a)*((p)+(q));+}}x{{eval:(a)*(p)*(q);+}}$ (forme développée réduite).\n\nPour résoudre $f(x)={{eval:(a)*(p)*(q)}}$, la forme la plus adaptée est :\n\n```choix\nmelanger: non\n- la forme factorisée\n- la forme développée réduite\n```\n\nL'ensemble des solutions de $f(x)={{eval:(a)*(p)*(q)}}$ est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±!p"
+				}
+			],
+			"conditions": ["(p)+(q) != 0", "(p)*(q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				},
+				{
+					"expectedAnswer": "\\{ 0 ; {{eval:(p)+(q)}} \\}",
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec la **forme développée**, le terme constant ${{eval:(a)*(p)*(q)}}$ disparaît des deux membres :",
+					"$${{a}}x^2{{eval:-(a)*((p)+(q));+}}x{{eval:(a)*(p)*(q);+}}={{eval:(a)*(p)*(q)}}\\iff {{a}}x^2{{eval:-(a)*((p)+(q));+}}x=0\\iff {{a}}x(x{{eval:-((p)+(q));+}})=0$$",
+					"Produit nul : $x=0$ ou $x={{eval:(p)+(q)}}$, $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:(p)+(q)}} \\}}$."
+				]
+			},
+			"hint": "Compare avec la valeur de $f(0)$ : que devient l'équation quand tu retranches le terme constant aux deux membres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1", "-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "f(0) = −3 par la forme développée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "Erreur : forme factorisée choisie",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "\\{1;-3\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "f(x) = 0 : forme factorisée, S = {1 ; −3}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "\\{-1;3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "Erreur : solutions de signe opposé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "\\{0;-2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "f(x) = −3 : forme développée, S = {0 ; −2}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0", "\\{0;-2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "Erreur : forme factorisée choisie",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1", "\\{-2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "-3"
+			},
+			"description": "Erreur : x = 0 oublié",
+			"variationIndex": 2
+		},
+		{
+			"description": "F14a : f(0) = −6 par la forme développée",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "-6"]
+		},
+		{
+			"description": "F14a : a négatif, f(0) = −30",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "-30"]
+		},
+		{
+			"description": "F14a : forme factorisée choisie",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "-6"]
+		},
+		{
+			"description": "F14a : facteur a oublié (−3)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $2$ devant les parenthèses : il multiplie tout le produit."
+			},
+			"answers": ["1", "-3"]
+		},
+		{
+			"description": "F14a : facteur a oublié, a négatif",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $-3$ devant les parenthèses : il multiplie tout le produit."
+			},
+			"answers": ["1", "10"]
+		},
+		{
+			"description": "F14a : coefficient de x lu (4)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coefficient de $x$ : la valeur en $0$ est le terme constant, celui qui ne porte pas de $x$."
+			},
+			"answers": ["1", "4"]
+		},
+		{
+			"description": "F14b : f(x) = 0 : forme factorisée, S = {1 ; −3}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "\\{1;-3\\}"]
+		},
+		{
+			"description": "F14b : a négatif, S = {2 ; 5}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0", "\\{2;5\\}"]
+		},
+		{
+			"description": "F14b : solutions de signe opposé",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "\\{-1;3\\}"]
+		},
+		{
+			"description": "F14b : forme développée choisie",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "\\{1;-3\\}"]
+		},
+		{
+			"description": "F14c : f(x) = −6 : forme développée, S = {0 ; −2}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "\\{0;-2\\}"]
+		},
+		{
+			"description": "F14c : a négatif, f(x) = −30 : S = {0 ; 7}",
+			"variationIndex": 5,
+			"variables": {
+				"a": "-3",
+				"p": "2",
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1", "\\{0;7\\}"]
+		},
+		{
+			"description": "F14c : forme factorisée choisie",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0", "\\{0;-2\\}"]
+		},
+		{
+			"description": "F14c : x = 0 oublié",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "\\{-2\\}"]
+		},
+		{
+			"description": "F14c : solutions de f(x) = 0 données",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"p": "1",
+				"q": "-3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1", "\\{1;-3\\}"]
+		}
+	]
+}

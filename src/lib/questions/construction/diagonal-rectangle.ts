@@ -209,7 +209,7 @@ export function assertDiagonalRectangle(
  * l'autre bout (construit) et sa direction vers un point construit, devient un
  * point construit. Une règle posée à l'œil ne construit rien.
  */
-function builtPredicate(
+export function builtPredicate(
 	objects: readonly DrawnObject[],
 	base: readonly Position[],
 	figureTraits: readonly Trait[],

@@ -1,0 +1,180 @@
+{
+	"id": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-544"
+	},
+	"title": "Cours : associer les parties d'un ensemble à des mots binaires",
+	"description": "Compter les parties d'un ensemble à n éléments : mots binaires, chemins d'un arbre, issues de n épreuves de Bernoulli",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E=\\{a\\,;b\\,;c\\,;d\\,;f\\}$ a $5$ éléments. Pour compter ses parties, à quoi peut-on associer chaque partie de $E$ ?\n\n```choix\n- à un mot de $5$ chiffres $0$ ou $1$ : $1$ si l'élément est dans la partie, $0$ sinon\n- à un mot de $5$ lettres toutes différentes\n- à un nombre entier compris entre $1$ et $5$\n- à une façon de ranger les $5$ éléments\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par exemple, $\\{b\\,;d\\}$ correspond au mot 01010, et la partie vide au mot 00000.",
+					"Ce lien est une bijection : il y a autant de parties que de mots binaires de longueur $5$, soit $2^5=\\textcolor{{{color:primary.0}}}{32}$."
+				]
+			},
+			"hint": "Pour chacun des $5$ éléments, une partie répond à une seule question : est-il dedans ou non ?"
+		},
+		{
+			"statement": "$E=\\{a\\,;b\\,;c\\,;d\\,;f\\}$. On dessine un arbre à $5$ niveaux : au niveau $1$, on décide si $a$ est dans la partie ou non, au niveau $2$ si $b$ y est, etc. Combien l'arbre a-t-il de chemins, et que représentent-ils ?\n\n```choix\n- $2^5=32$ chemins : chacun donne une partie de $E$, et chaque partie a un seul chemin\n- $5\\times2=10$ chemins : un par élément et par choix\n- $5!\\,=120$ chemins : un par façon de ranger les éléments\n- $2^5=32$ chemins : certaines parties ont plusieurs chemins\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque niveau a $2$ branches (dedans, dehors) : $2\\times2\\times2\\times2\\times2=2^5$ chemins.",
+					"Un chemin dit, pour chaque élément, s'il est dans la partie : il donne une seule partie, et chaque partie a un seul chemin."
+				]
+			},
+			"hint": "Pour chacun des $5$ éléments, une partie répond à une seule question : est-il dedans ou non ?"
+		},
+		{
+			"statement": "On répète $5$ fois, de façon indépendante, une épreuve de Bernoulli. Une issue est une liste de $5$ résultats, succès ($S$) ou échec ($\\overline{S}$). À quoi correspondent ces issues ?\n\n```choix\n- aux parties de $\\{1\\,;2\\,;3\\,;4\\,;5\\}$ : l'ensemble des rangs des succès\n- aux éléments de $\\{1\\,;2\\,;3\\,;4\\,;5\\}$ : le nombre de succès\n- aux façons de ranger $\\{1\\,;2\\,;3\\,;4\\,;5\\}$\n- aux nombres de succès possibles, de $0$ à $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par exemple, l'issue $(S\\,;\\overline{S}\\,;\\overline{S}\\,;S\\,;S)$ correspond à la partie $\\{1\\,;4\\,;5\\}$ : les rangs des succès.",
+					"Il y a donc autant d'issues que de parties : $2^5=32$."
+				]
+			},
+			"hint": "Pour chaque rang de $1$ à $5$, l'issue dit une seule chose : succès ou échec."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "mot binaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : lettres différentes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rangement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "32 chemins, une partie chacun",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 10",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 120",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plusieurs chemins",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rangs des succès",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombre de succès",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rangements",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 à 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -61,11 +61,36 @@ describe('ClassCurriculumPointGrid', () => {
 		await expect.element(page.getByText('Fractions')).toBeVisible();
 	});
 
+	it('V299 : légende des icônes sous le titre, sans jargon FSRS', async () => {
+		mockFetch(sampleGrid);
+		const { container } = await render(ClassCurriculumPointGrid, { classId: 'class-1' });
+		const legend = page.getByRole('list', { name: 'Légende' });
+		await expect.element(legend).toBeVisible();
+		const items = [...container.querySelectorAll('ul[aria-label="Légende"] li')].map((li) =>
+			(li.textContent ?? '').trim()
+		);
+		expect(items).toEqual([
+			'À remédier',
+			'À renforcer',
+			'En apprentissage',
+			'Acquise',
+			'Non commencée'
+		]);
+		await expect
+			.element(
+				page.getByText(
+					`Où en est chaque ${lore.entities.student} sur chaque point, d’après ses révisions.`
+				)
+			)
+			.toBeVisible();
+		expect(container.textContent ?? '').not.toMatch(/FSRS/);
+	});
+
 	it('shows empty state when class has no students', async () => {
 		mockFetch({ students: [], points: [], cells: {}, columnStats: {} });
 		await render(ClassCurriculumPointGrid, { classId: 'class-1' });
 		await expect
-			.element(page.getByText(`Aucun ${lore.entities.student} dans cette classe.`))
+			.element(page.getByText(`Aucun ${lore.entities.student} dans ce ${lore.entities.class}.`))
 			.toBeVisible();
 	});
 
@@ -116,5 +141,22 @@ describe('ClassCurriculumPointGrid', () => {
 		} as Response);
 		await render(ClassCurriculumPointGrid, { classId: 'class-1' });
 		await expect.element(page.getByText('⚠ Internal')).toBeVisible();
+	});
+
+	it('V298 : projection, numéros de la page et infobulles sans vrai nom', async () => {
+		mockFetch(sampleGrid);
+		await render(ClassCurriculumPointGrid, {
+			classId: 'class-1',
+			anonymized: true,
+			projectionNumbers: new Map([
+				['s1', 4],
+				['s2', 7]
+			])
+		});
+		await expect.element(page.getByText(`${lore.entities.student} 4`)).toBeVisible();
+		await expect.element(page.getByText(`${lore.entities.student} 7`)).toBeVisible();
+		const titles = [...document.querySelectorAll('[title]')].map((e) => e.getAttribute('title'));
+		expect(titles.some((t) => t?.startsWith(`${lore.entities.student} 4 — `))).toBe(true);
+		expect(titles.filter((t) => /Alice|Bob/.test(t ?? ''))).toEqual([]);
 	});
 });

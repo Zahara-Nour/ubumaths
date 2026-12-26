@@ -26,11 +26,18 @@ import type {
 	CourbeSpec,
 	CourbeWindow
 } from '../types/courbe';
-import { COURBE_LIMITS, courbeRangeProblem } from '../types/courbe';
+import {
+	COURBE_DATA_COLOR,
+	COURBE_LIMITS,
+	COURBE_RIGHT_DATA_COLOR,
+	courbeRangeProblem
+} from '../types/courbe';
 import type { ContentLocale } from '#lib/types/locale.ts';
 import { createSafeEvaluator } from '#lib/mathAST/eval/compile.ts';
 import { sampleFunction } from '#lib/geometry-core/viewport/sampler.ts';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
+import { fitCourbeFrame, type CourbeFrameSpec } from './courbe-frame';
+import { placePointNames, type PointNamePlace } from './courbe-point-names';
 import { computeCobwebPath, createRecurrenceFunctionEvaluator } from '#lib/grapheur/sequence.ts';
 
 // ============================================================================
@@ -70,6 +77,8 @@ export interface SceneStaircase {
 	guides: { from: ScenePoint; to: ScenePoint }[];
 	/** Option `termes` : étiquettes u_k sous l'axe, sans chevauchement */
 	termLabels: { n: number; x: number }[];
+	/** Escalier à construire (`construire N`) : u₀ marqué sur l'axe, d'où l'élève part */
+	start?: ScenePoint;
 }
 
 /** Suite : un disque par terme visible (n ; u_n), points non reliés — ou un escalier */
@@ -97,26 +106,44 @@ export interface SceneTick {
 
 export interface CourbeScene {
 	window: CourbeWindow;
-	/** Dimensions nominales du dessin à l'écran, en px (rapport 4:3) */
+	/** Dimensions nominales du dessin à l'écran, en px (rapport 4:3, ou celui de la fenêtre si orthonormé) */
 	pixelSize: { width: number; height: number };
 	grid: { xStep: number; yStep: number; xs: number[]; ys: number[] };
-	/** Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche */
-	axes: { xAxisY: number; yAxisX: number };
+	/**
+	 * Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche.
+	 * `xLabelsY` : ordonnée où s'écrivent les nombres des abscisses, l'axe lui-même ou, pour
+	 * une courbe de données dont l'axe n'est pas au bas du cadre, le bas du cadre (outil 116).
+	 */
+	axes: { xAxisY: number; yAxisX: number; xLabelsY: number };
 	/** Origine visible : étiquette « O » */
 	originVisible: boolean;
 	ticks: { x: SceneTick[]; y: SceneTick[] };
 	curves: SceneCurve[];
 	endpoints: SceneEndpoint[];
 	sequences: SceneSequence[];
-	points: { name: string; x: number; y: number }[];
+	/** Points nommés, avec la place de leur nom (coin libre, ou contour) */
+	points: ({ name: string; x: number; y: number } & PointNamePlace)[];
 	/** Vecteurs donnés (`vecteurs:`) : flèches entre points de la fenêtre, nom '' sans nom */
 	vectors: { name: string; from: ScenePoint; to: ScenePoint }[];
 	asymptotes: { from: ScenePoint; to: ScenePoint }[];
-	areas: { color: CourbeColor; polygon: ScenePoint[] }[];
+	areas: { color: CourbeColor; polygon: ScenePoint[]; hatched?: boolean }[];
 	tangents: SceneTangent[];
 	/** Courbe de données (`données:`) : ligne brisée découpée à la fenêtre, repères des points visibles */
 	data: { polylines: ScenePoint[][]; marks: ScenePoint[] };
-	curveLabels: { label: CourbeLabel; x: number; y: number; color: CourbeColor }[];
+	/** Couleur de la courbe de données (et de l'axe de gauche quand il y a un axe de droite) */
+	dataColor: CourbeColor;
+	/**
+	 * Axe de droite (`droite:`, outil 115) : au bord droit du cadre, de la couleur de sa série ;
+	 * graduations et série ramenées à l'échelle de gauche (`value`, `y` : ordonnées de gauche)
+	 */
+	rightAxis: {
+		color: CourbeColor;
+		ticks: SceneTick[];
+		polylines: ScenePoint[][];
+		marks: ScenePoint[];
+	} | null;
+	/** `below` : courbe montante, le nom s'écrit sous l'ancre (au-dessus, il serait sur la courbe) */
+	curveLabels: { label: CourbeLabel; x: number; y: number; color: CourbeColor; below?: boolean }[];
 	ariaLabel: string;
 	warnings: CourbeIssue[];
 }
@@ -130,22 +157,25 @@ export interface CourbeSceneOptions {
 // CONSTANTES
 // ============================================================================
 
-/** Largeur à l'écran par taille, en px ; la hauteur suit en 4:3. */
+/** Largeur à l'écran par taille, en px ; la hauteur suit (`fitCourbeFrame`). */
 export const COURBE_PIXEL_WIDTH: Record<CourbeSize, number> = {
 	petite: 280,
 	moyenne: 400,
 	grande: 560
 };
 
-const ASPECT_RATIO = 3 / 4;
-
 /** Marge autour du cadre à l'écran, en px, pour les graduations et les titres d'axes */
 export const COURBE_PAD = 26;
 
+/** Ce qui décide des nœuds de la grille */
+export type CourbeGridSpec = Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'orthonormal'>;
+
 /** Cadre de la figure à l'écran, en px (la fenêtre de l'auteur le remplit) */
-export function courbeFrame(size: CourbeSize): { width: number; height: number } {
-	const width = COURBE_PIXEL_WIDTH[size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	return { width, height: width * ASPECT_RATIO };
+export function courbeFrame(spec: CourbeFrameSpec & Pick<CourbeSpec, 'size'>): {
+	width: number;
+	height: number;
+} {
+	return fitCourbeFrame(COURBE_PIXEL_WIDTH[spec.size] ?? COURBE_PIXEL_WIDTH.moyenne, spec);
 }
 
 /** Écart visé entre deux lignes de grille automatiques, en px */
@@ -230,12 +260,11 @@ function piTickLabel(k: number, ratio: { p: number; q: number }): string {
  * calculé sur la taille FIXE de la figure (jamais sur sa largeur à l'écran) :
  * les nœuds où l'élève pose ses points (`placer:`) sont les mêmes partout.
  */
-export function courbeGridSteps(spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>): {
+export function courbeGridSteps(spec: CourbeGridSpec): {
 	x: number;
 	y: number;
 } {
-	const width = COURBE_PIXEL_WIDTH[spec.size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	const height = width * ASPECT_RATIO;
+	const { width, height } = courbeFrame(spec);
 	const w = spec.window;
 	return {
 		x:
@@ -260,6 +289,68 @@ export function multiples(step: number, min: number, max: number): number[] {
 	const values: number[] = [];
 	for (let k = first; k <= last; k++) values.push(clean(k * step));
 	return values;
+}
+
+// ============================================================================
+// AXE DE DROITE (outil 115)
+// ============================================================================
+
+/** Plus de deux décimales : la graduation de droite n'est pas un nombre « simple » */
+function isSimpleTick(value: number): boolean {
+	const hundredths = value * 100;
+	return Math.abs(hundredths - Math.round(hundredths)) < 1e-6 * Math.max(1, Math.abs(hundredths));
+}
+
+/** Valeur de droite en face de l'ordonnée y de gauche (correspondance affine des deux fenêtres) */
+function rightValueAt(spec: Pick<CourbeSpec, 'window' | 'droite'>, y: number): number {
+	const w = spec.window;
+	const d = spec.droite as NonNullable<CourbeSpec['droite']>;
+	return clean(d.min + ((y - w.yMin) / (w.yMax - w.yMin)) * (d.max - d.min));
+}
+
+/** Ordonnée de gauche où se dessine la valeur v de droite */
+function leftValueOf(spec: Pick<CourbeSpec, 'window' | 'droite'>, v: number): number {
+	const w = spec.window;
+	const d = spec.droite as NonNullable<CourbeSpec['droite']>;
+	return w.yMin + ((v - d.min) / (d.max - d.min)) * (w.yMax - w.yMin);
+}
+
+/** Lignes de la grille de gauche qui portent une graduation (une sur `stride` au-delà de 12) */
+function labelledYs(spec: CourbeGridSpec): number[] {
+	const step = courbeGridSteps(spec).y;
+	const ys = multiples(step, spec.window.yMin, spec.window.yMax);
+	const stride = Math.max(1, Math.ceil(ys.length / MAX_LABELS_PER_AXIS));
+	return ys.filter((v) => Math.round(v / step) % stride === 0);
+}
+
+/**
+ * Graduations de l'axe de droite : en face des graduations de gauche (Q2 de
+ * l'outil 115), `value` = ordonnée de gauche, `label` = valeur de droite.
+ */
+export function rightAxisTicks(
+	spec: CourbeGridSpec & Pick<CourbeSpec, 'droite'>,
+	locale: ContentLocale = 'fr'
+): SceneTick[] {
+	if (!spec.droite) return [];
+	return labelledYs(spec).map((y) => ({
+		value: y,
+		label: formatTick(rightValueAt(spec, y), locale)
+	}));
+}
+
+/**
+ * Graduation de droite qui ne tombe pas sur un nombre simple (plus de deux
+ * décimales) : message d'erreur, sinon null.
+ */
+export function rightAxisProblem(spec: CourbeGridSpec & Pick<CourbeSpec, 'droite'>): string | null {
+	if (!spec.droite) return null;
+	for (const y of labelledYs(spec)) {
+		const value = rightValueAt(spec, y);
+		if (!isSimpleTick(value)) {
+			return `les graduations de droite ne tombent pas sur des nombres simples (en face de y = ${formatTick(y)}, ${formatTick(Number(value.toPrecision(6)))}…) : choisis une fenêtre droite: qui se partage comme la grille de gauche`;
+		}
+	}
+	return null;
 }
 
 // ============================================================================
@@ -412,28 +503,66 @@ const LABEL_POSITIONS = [0.8, 0.9, 0.65, 0.2, 0.35, 0.5] as const;
 /** Écart minimal à un point nommé, en fraction de la fenêtre sur chaque axe */
 const LABEL_CLEARANCE = 0.08;
 
+/** Pente (fenêtre ramenée à un carré) à partir de laquelle le nom passe sous la courbe */
+const LABEL_BELOW_SLOPE = 0.15;
+
+/** Centre du nom par rapport à l'ancre, et demi-largeur / demi-hauteur à garder libres */
+const LABEL_BOX = { dx: 0.04, dy: 0.04, halfWidth: 0.04, halfHeight: 0.035 };
+
 /**
  * Ancre du nom de courbe : vers la droite du plus long morceau visible, à
- * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent).
+ * l'écart des points nommés (sinon « B » et « 𝒞f » se superposent) et, si une
+ * position le permet, des axes (courbe qui tend vers 0) et des autres courbes.
+ * Courbe montante : le nom passe dessous (`below`), sinon elle le traverserait.
  */
 function labelAnchor(
 	polylines: ScenePoint[][],
 	avoid: { x: number; y: number }[],
-	w: CourbeWindow
-): ScenePoint | null {
+	w: CourbeWindow,
+	others: ScenePoint[][] = []
+): (ScenePoint & { below: boolean }) | null {
 	let longest: ScenePoint[] | null = null;
 	for (const poly of polylines)
 		if (longest === null || poly.length > longest.length) longest = poly;
 	if (longest === null) return null;
 	const line = longest;
-	const at = (t: number) => line[Math.floor((line.length - 1) * t)];
-	const clear = (p: ScenePoint) =>
+	const width = w.xMax - w.xMin;
+	const height = w.yMax - w.yMin;
+	const at = (t: number) => {
+		const i = Math.floor((line.length - 1) * t);
+		const before = line[Math.max(0, i - 1)];
+		const after = line[Math.min(line.length - 1, i + 1)];
+		const run = (after.x - before.x) / width;
+		const slope = run > 0 ? (after.y - before.y) / height / run : 0;
+		return { x: line[i].x, y: line[i].y, below: slope > LABEL_BELOW_SLOPE };
+	};
+	type Candidate = ReturnType<typeof at>;
+	const clear = (p: Candidate) =>
 		avoid.every(
 			(q) =>
-				Math.abs(p.x - q.x) / (w.xMax - w.xMin) > LABEL_CLEARANCE ||
-				Math.abs(p.y - q.y) / (w.yMax - w.yMin) > LABEL_CLEARANCE
+				Math.abs(p.x - q.x) / width > LABEL_CLEARANCE ||
+				Math.abs(p.y - q.y) / height > LABEL_CLEARANCE
 		);
-	return LABEL_POSITIONS.map(at).find(clear) ?? at(LABEL_POSITIONS[0]);
+	const offAxes = (p: Candidate) =>
+		Math.abs(p.x) / width > LABEL_CLEARANCE && Math.abs(p.y) / height > LABEL_CLEARANCE;
+	const offCurves = (p: Candidate) => {
+		const cx = p.x + LABEL_BOX.dx * width;
+		const cy = p.y + (p.below ? -1 : 1) * LABEL_BOX.dy * height;
+		return others.every((poly) =>
+			poly.every(
+				(q) =>
+					Math.abs(q.x - cx) / width > LABEL_BOX.halfWidth ||
+					Math.abs(q.y - cy) / height > LABEL_BOX.halfHeight
+			)
+		);
+	};
+	const candidates = LABEL_POSITIONS.map(at);
+	return (
+		candidates.find((p) => clear(p) && offAxes(p) && offCurves(p)) ??
+		candidates.find((p) => clear(p) && offAxes(p)) ??
+		candidates.find(clear) ??
+		candidates[0]
+	);
 }
 
 // ============================================================================
@@ -453,7 +582,8 @@ function staircaseOf(
 	size: CourbeSize,
 	withDiagonal: boolean,
 	relationColor: CourbeColor,
-	inside: (x: number, y: number) => boolean
+	inside: (x: number, y: number) => boolean,
+	building: boolean
 ): { staircase: SceneStaircase; clipped: boolean } {
 	const relation = seq.staircase!.relation;
 	// Le chemin du grapheur part de (u0 ; 0) : ici, de l'axe tel qu'il est dessiné
@@ -495,7 +625,8 @@ function staircaseOf(
 			diagonal,
 			steps: clipPolyline(path, w),
 			guides,
-			termLabels
+			termLabels,
+			...(building && path.length > 0 && { start: path[0] })
 		},
 		clipped: path.some((p) => !inside(p.x, p.y))
 	};
@@ -505,19 +636,33 @@ function staircaseOf(
 // AIRES
 // ============================================================================
 
-function areaPolygon(fn: CourbeFunction, a: number, b: number, w: CourbeWindow): ScenePoint[] {
-	const evaluate = evaluatorOf(fn);
+/** Aire entre `fn` et l'axe des abscisses, ou entre `fn` et `second`, coupée aux bords de la fenêtre */
+function areaPolygon(
+	fn: CourbeFunction,
+	second: CourbeFunction | undefined,
+	a: number,
+	b: number,
+	w: CourbeWindow
+): ScenePoint[] {
 	if (!(a < b)) return [];
 	const base = Math.min(Math.max(0, w.yMin), w.yMax);
 	const clampY = (y: number) => Math.min(w.yMax, Math.max(w.yMin, y));
-	const top: ScenePoint[] = [];
-	for (let i = 0; i <= AREA_SAMPLES; i++) {
-		const x = a + ((b - a) * i) / AREA_SAMPLES;
-		const y = evaluate(x);
-		if (y === null) continue;
-		top.push({ x, y: clampY(y) });
-	}
+	const sample = (f: CourbeFunction): ScenePoint[] => {
+		const evaluate = evaluatorOf(f);
+		const line: ScenePoint[] = [];
+		for (let i = 0; i <= AREA_SAMPLES; i++) {
+			const x = a + ((b - a) * i) / AREA_SAMPLES;
+			const y = evaluate(x);
+			if (y !== null) line.push({ x, y: clampY(y) });
+		}
+		return line;
+	};
+	const top = sample(fn);
 	if (top.length < 2) return [];
+	if (second) {
+		const bottom = sample(second);
+		return bottom.length < 2 ? [] : [...top, ...bottom.reverse()];
+	}
 	return [{ x: a, y: base }, ...top, { x: b, y: base }];
 }
 
@@ -542,6 +687,14 @@ function defaultAriaLabel(spec: CourbeSpec): string {
 		const given = spec.donnees.points.slice(0, COURBE_LIMITS.dataPoints);
 		const values = given.map((p) => `(${formatTick(p.x)} ; ${formatTick(p.y)})`).join(', ');
 		parts.push(`courbe de données de ${given.length} points : ${values}`);
+	}
+	if (spec.donneesDroite && spec.droite) {
+		const given = spec.donneesDroite.points.slice(0, COURBE_LIMITS.dataPoints);
+		const values = given.map((p) => `(${formatTick(p.x)} ; ${formatTick(p.y)})`).join(', ');
+		const range = `de ${formatTick(spec.droite.min)} à ${formatTick(spec.droite.max)}`;
+		parts.push(
+			`courbe de données lue sur l'axe de droite, ${range}, de ${given.length} points : ${values}`
+		);
 	}
 	if (names.length > 0) {
 		parts.push(`${names.length === 1 ? 'courbe de' : 'courbes de'} ${joinNames(names)}`);
@@ -575,7 +728,7 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
 		window: { xMin: 0, xMax: 1, yMin: 0, yMax: 1 },
 		pixelSize: { width, height },
 		grid: { xStep: 0, yStep: 0, xs: [], ys: [] },
-		axes: { xAxisY: 0, yAxisX: 0 },
+		axes: { xAxisY: 0, yAxisX: 0, xLabelsY: 0 },
 		originVisible: false,
 		ticks: { x: [], y: [] },
 		curves: [],
@@ -587,6 +740,8 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
 		areas: [],
 		tangents: [],
 		data: { polylines: [], marks: [] },
+		dataColor: COURBE_DATA_COLOR,
+		rightAxis: null,
 		curveLabels: [],
 		ariaLabel: spec.description ?? 'Figure indisponible',
 		warnings: [{ message }]
@@ -600,11 +755,14 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
  */
 export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions = {}): CourbeScene {
 	const locale = options.locale ?? 'fr';
-	const width = COURBE_PIXEL_WIDTH[input.size] ?? COURBE_PIXEL_WIDTH.moyenne;
-	const height = width * ASPECT_RATIO;
 	const w = input.window;
 	const problem = courbeRangeProblem(w.xMin, w.xMax) ?? courbeRangeProblem(w.yMin, w.yMax);
-	if (problem) return emptyScene(input, width, height, `Fenêtre inutilisable : ${problem}`);
+	if (problem) {
+		// Fenêtre inutilisable : sa forme ne veut rien dire, cadre par défaut
+		const frame = courbeFrame({ window: w, size: input.size });
+		return emptyScene(input, frame.width, frame.height, `Fenêtre inutilisable : ${problem}`);
+	}
+	const { width, height } = courbeFrame(input);
 
 	const spec: CourbeSpec = {
 		...input,
@@ -615,7 +773,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	};
 	const warnings: CourbeIssue[] = [];
 
-	// Grille : donnée par l'auteur, sinon calculée par axe (repère anisotrope).
+	// Grille : donnée par l'auteur, sinon calculée par axe (même pas si orthonormé).
 	const { x: xStep, y: yStep } = courbeGridSteps(spec);
 	const xs = multiples(xStep, w.xMin, w.xMax);
 	const ys = multiples(yStep, w.yMin, w.yMax);
@@ -623,18 +781,29 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	const xAxisY = w.yMin <= 0 && 0 <= w.yMax ? 0 : w.yMin > 0 ? w.yMin : w.yMax;
 	const yAxisX = w.xMin <= 0 && 0 <= w.xMax ? 0 : w.xMin > 0 ? w.xMin : w.xMax;
 	const originVisible = xAxisY === 0 && yAxisX === 0;
+	// Courbe de données dont l'axe des abscisses coupe le cadre (valeurs sous 0, outil 116) :
+	// ses nombres s'écrivent sous le cadre, pour ne pas se mêler à la courbe
+	const xLabelsY = input.donnees && xAxisY !== w.yMin ? w.yMin : xAxisY;
 
-	const ticksFor = (values: number[], step: number, axisCross: number): SceneTick[] => {
+	const ticksFor = (
+		values: number[],
+		step: number,
+		axisCross: number,
+		besideOrigin = true
+	): SceneTick[] => {
 		const stride = Math.max(1, Math.ceil(values.length / MAX_LABELS_PER_AXIS));
 		// Pas multiple de π (`grille: pi/2`) : graduations en π, pas « 1,5707963… »
 		const ratio = piRatio(step);
-		return values
-			.filter((v) => !originVisible || Math.abs(v - axisCross) > EPSILON)
-			.filter((v) => Math.round(v / step) % stride === 0)
-			.map((value) => ({
-				value,
-				label: ratio ? piTickLabel(Math.round(value / step), ratio) : formatTick(value, locale)
-			}));
+		return (
+			values
+				// Le « O » remplace le 0 près de l'origine, pas un 0 écrit sous le cadre
+				.filter((v) => !originVisible || !besideOrigin || Math.abs(v - axisCross) > EPSILON)
+				.filter((v) => Math.round(v / step) % stride === 0)
+				.map((value) => ({
+					value,
+					label: ratio ? piTickLabel(Math.round(value / step), ratio) : formatTick(value, locale)
+				}))
+		);
 	};
 
 	const curves: SceneCurve[] = [];
@@ -658,7 +827,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		y >= w.yMin - EPSILON &&
 		y <= w.yMax + EPSILON;
 
-	const points: CourbeScene['points'] = [];
+	const points: { name: string; x: number; y: number }[] = [];
 	for (const p of spec.points) {
 		if (inside(p.x, p.y)) {
 			points.push({ name: p.name, x: clean(p.x), y: clean(p.y) });
@@ -684,8 +853,9 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	const placed = () => [...points, ...curveLabels.map((l) => ({ x: l.x, y: l.y }))];
 	spec.functions.forEach((fn, index) => {
 		if (!fn.label) return;
-		const anchor = labelAnchor(curves[index].polylines, placed(), w);
-		if (anchor) curveLabels.push({ label: fn.label, x: anchor.x, y: anchor.y, color: fn.color });
+		const others = curves.filter((_, i) => i !== index).flatMap((c) => c.polylines);
+		const anchor = labelAnchor(curves[index].polylines, placed(), w, others);
+		if (anchor) curveLabels.push({ label: fn.label, ...anchor, color: fn.color });
 	});
 
 	// Suites : termes tronqués aux plafonds (spécification forgée), puis à la fenêtre.
@@ -707,7 +877,8 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 				input.size,
 				withDiagonal,
 				severalStaircases ? seq.color : 'noir',
-				inside
+				inside,
+				seq.staircase.build === true
 			);
 			if (staircase.curve.length === 0) {
 				warnings.push({
@@ -727,8 +898,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 			if (seq.label && anchor)
 				curveLabels.push({
 					label: seq.label,
-					x: anchor.x,
-					y: anchor.y,
+					...anchor,
 					color: staircase.relationColor
 				});
 			continue;
@@ -780,23 +950,25 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	for (const area of spec.areas) {
 		const fn = spec.functions.find((f) => f.name === area.functionName);
 		if (!fn) continue;
-		// Aire restreinte à [a ; b] ∩ domaine de f ∩ fenêtre
-		const from = Math.max(area.from, fn.domain?.min ?? -Infinity);
-		const to = Math.min(area.to, fn.domain?.max ?? Infinity);
+		const second = spec.functions.find((f) => f.name === area.secondName);
+		// Aire restreinte à [a ; b] ∩ domaine de f (et de g) ∩ fenêtre
+		const from = Math.max(area.from, fn.domain?.min ?? -Infinity, second?.domain?.min ?? -Infinity);
+		const to = Math.min(area.to, fn.domain?.max ?? Infinity, second?.domain?.max ?? Infinity);
+		const names = second ? `${fn.name} et ${second.name}` : fn.name;
 		if (!(from < to)) {
 			warnings.push({
-				message: `Ligne ${area.line} : l'aire est hors du domaine de ${fn.name}, elle n'est pas dessinée`,
+				message: `Ligne ${area.line} : l'aire est hors du domaine de ${names}, elle n'est pas dessinée`,
 				line: area.line
 			});
 			continue;
 		}
 		if (from > area.from || to < area.to) {
 			warnings.push({
-				message: `Ligne ${area.line} : aire restreinte au domaine de ${fn.name}, de ${formatTick(from, locale)} à ${formatTick(to, locale)}`,
+				message: `Ligne ${area.line} : aire restreinte au domaine de ${names}, de ${formatTick(from, locale)} à ${formatTick(to, locale)}`,
 				line: area.line
 			});
 		}
-		const polygon = areaPolygon(fn, Math.max(from, w.xMin), Math.min(to, w.xMax), w);
+		const polygon = areaPolygon(fn, second, Math.max(from, w.xMin), Math.min(to, w.xMax), w);
 		if (polygon.length === 0) {
 			warnings.push({
 				message: `Ligne ${area.line} : aire invisible dans la fenêtre`,
@@ -804,7 +976,7 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 			});
 			continue;
 		}
-		areas.push({ color: fn.color, polygon });
+		areas.push({ color: fn.color, polygon, ...(area.hatched ? { hatched: true } : {}) });
 	}
 
 	// Tangentes : point de contact dans la fenêtre, droite découpée aux bords
@@ -849,22 +1021,121 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		}
 	}
 
+	// Axe de droite : la série de droite ramenée à l'échelle de gauche, puis découpée
+	let rightAxis: CourbeScene['rightAxis'] = null;
+	if (
+		input.droite &&
+		input.donneesDroite &&
+		!courbeRangeProblem(input.droite.min, input.droite.max)
+	) {
+		const right = input.donneesDroite;
+		const d = input.droite;
+		const given = right.points.slice(0, COURBE_LIMITS.dataPoints);
+		const mapped = given.map((p) => ({ x: p.x, y: leftValueOf(input, p.y) }));
+		const marks = given
+			.filter((p) => p.x >= w.xMin - EPSILON && p.x <= w.xMax + EPSILON)
+			.filter((p) => p.y >= d.min - EPSILON && p.y <= d.max + EPSILON)
+			.map((p) => ({ x: clean(p.x), y: clean(leftValueOf(input, p.y)) }));
+		if (marks.length < given.length) {
+			const hidden = given.length - marks.length;
+			warnings.push({
+				message:
+					hidden === 1
+						? `Ligne ${right.line} : 1 point de la série de droite est hors de la fenêtre, la courbe est coupée au bord`
+						: `Ligne ${right.line} : ${hidden} points de la série de droite sont hors de la fenêtre, la courbe est coupée au bord`,
+				line: right.line
+			});
+		}
+		rightAxis = {
+			color: right.color ?? COURBE_RIGHT_DATA_COLOR,
+			ticks: rightAxisTicks(input, locale),
+			polylines: clipPolyline(mapped, w),
+			marks
+		};
+	}
+
+	const ticks: CourbeScene['ticks'] = {
+		x: ticksFor(xs, xStep, yAxisX, xLabelsY === xAxisY),
+		y: ticksFor(ys, yStep, xAxisY)
+	};
+
+	// Noms des points : le premier coin que rien ne traverse
+	const staircases = sequences.flatMap((s) => s.staircase ?? []);
+	const names = placePointNames(
+		points,
+		{
+			lines: [
+				[
+					{ x: w.xMin, y: xAxisY },
+					{ x: w.xMax, y: xAxisY }
+				],
+				[
+					{ x: yAxisX, y: w.yMin },
+					{ x: yAxisX, y: w.yMax }
+				],
+				...curves.flatMap((c) => c.polylines),
+				...tangents.flatMap((t) => t.line),
+				...asymptotes.map((a) => [a.from, a.to]),
+				...vectors.map((v) => [v.from, v.to]),
+				...data.polylines,
+				...(rightAxis?.polylines ?? []),
+				...staircases.flatMap((s) => [
+					...s.curve,
+					...s.diagonal,
+					...s.steps,
+					...s.guides.map((g) => [g.from, g.to])
+				])
+			],
+			discs: [
+				...points,
+				...endpoints,
+				...tangents.map((t) => t.point),
+				...data.marks,
+				...(rightAxis?.marks ?? []),
+				...sequences.flatMap((s) => s.terms),
+				...staircases.flatMap((s) => s.start ?? [])
+			],
+			numbers: [
+				...ticks.x.map((t) => ({
+					x: t.value,
+					y: xLabelsY,
+					text: t.label,
+					side: 'below' as const
+				})),
+				...ticks.y.map((t) => ({ x: yAxisX, y: t.value, text: t.label, side: 'left' as const })),
+				...(originVisible ? [{ x: 0, y: 0, text: 'O', side: 'corner' as const }] : []),
+				...staircases.flatMap((s) =>
+					s.termLabels.map((l) => ({ x: l.x, y: xAxisY, text: `u${l.n}`, side: 'rank' as const }))
+				)
+			],
+			curveNames: curveLabels.map((l) => ({
+				x: l.x,
+				y: l.y,
+				text: `${l.label.base}${l.label.sub ?? ''}`,
+				below: l.below
+			}))
+		},
+		input
+	);
+
 	return {
 		window: { ...w },
 		pixelSize: { width, height },
 		grid: { xStep, yStep, xs, ys },
-		axes: { xAxisY, yAxisX },
+		axes: { xAxisY, yAxisX, xLabelsY },
 		originVisible,
-		ticks: { x: ticksFor(xs, xStep, yAxisX), y: ticksFor(ys, yStep, xAxisY) },
+		ticks,
 		curves,
 		endpoints,
 		sequences,
-		points,
+		points: points.map((p, i) => ({ ...p, ...names[i] })),
 		vectors,
 		asymptotes,
 		areas,
 		tangents,
 		data,
+		dataColor: input.donnees?.color ?? COURBE_DATA_COLOR,
+		rightAxis,
 		curveLabels,
 		ariaLabel: spec.description ?? defaultAriaLabel(spec),
 		warnings

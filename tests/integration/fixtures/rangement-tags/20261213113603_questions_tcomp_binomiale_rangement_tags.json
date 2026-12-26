@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261213113603_questions_tcomp_binomiale_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "530a04b2-45f2-4f4b-8448-e333340e006b",
+			"title": "Cours : la loi de Bernoulli (complémentaires)",
+			"fichier": "A1-cours-carte-loi-de-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-286"]
+		},
+		{
+			"id": "a5fd6528-d325-4d65-8416-44861d3b6142",
+			"title": "Écart type d'une loi de Bernoulli",
+			"fichier": "A2-application-ecart-type-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TCOMP-359"]
+		},
+		{
+			"id": "e52215b0-7d0c-4576-99b1-052669373672",
+			"title": "Cours : la loi uniforme sur {1, …, n}",
+			"fichier": "B1-cours-carte-loi-uniforme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "37ae6b00-5853-4b69-8f23-7dad6f03a924",
+			"title": "Loi uniforme ou non ?",
+			"fichier": "B2-cours-loi-uniforme-ou-non.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi uniforme discrète",
+			"points": ["TCOMP-285"]
+		},
+		{
+			"id": "3ec6b828-53b3-4b8c-a25c-fcb06ce284a5",
+			"title": "Cours : les coefficients binomiaux et le triangle de Pascal (complémentaires)",
+			"fichier": "C1-cours-carte-coefficients-binomiaux.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TCOMP-288"]
+		},
+		{
+			"id": "2985426d-9ee3-426d-a79e-a3f7c8889bb7",
+			"title": "Cours : la loi binomiale B(n ; p) (complémentaires)",
+			"fichier": "D1-cours-carte-loi-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": null,
+			"points": ["TCOMP-289"]
+		},
+		{
+			"id": "50fec39e-6250-4f7c-a9a6-e5fc691bd687",
+			"title": "Méthode : justifier qu'une variable suit une loi binomiale (étapes)",
+			"fichier": "D2-methode-justifier-loi-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": null,
+			"points": ["TCOMP-367"]
+		},
+		{
+			"id": "f7aa89d4-5796-4782-a1df-853104293678",
+			"title": "Méthode : quel calcul pour cette probabilité binomiale ?",
+			"fichier": "D3-methode-quel-calcul-loi-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TCOMP-297"]
+		},
+		{
+			"id": "480b58aa-ac4c-4bdb-896c-bd053f0c6337",
+			"title": "Problème : décider avec l'espérance d'une loi binomiale",
+			"fichier": "E1-probleme-decider-avec-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["TCOMP-300"]
+		},
+		{
+			"id": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+			"title": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)",
+			"fichier": "F1-methode-intervalle-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TCOMP-299"]
+		},
+		{
+			"id": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
+			"title": "Problème : surréservation, stock, test d'une pièce avec une table",
+			"fichier": "F2-probleme-surreservation-test-piece.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TCOMP-299"]
+		},
+		{
+			"id": "37737e58-8804-42e8-af6d-9c232af33696",
+			"title": "Cours : la formule de Bayes, inverser le conditionnement",
+			"fichier": "G1-cours-carte-formule-de-bayes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TCOMP-302"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

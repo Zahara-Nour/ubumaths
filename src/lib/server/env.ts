@@ -72,7 +72,6 @@ const envSchema = z
 			.string()
 			.url('Invalid Groq API URL')
 			.default('https://api.groq.com/openai/v1/chat/completions'),
-		GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
 
 		// Legacy OpenAI support (optional, if migrating)
 		OPENAI_API_KEY: z.string().min(1, 'OpenAI API key required').optional(),
@@ -131,15 +130,17 @@ const envSchema = z
 		// ====================================================================
 		// Security Configuration
 		// ====================================================================
-		SESSION_SECRET: z.string().min(32, 'Session secret must be at least 32 characters').optional(),
-		CSRF_SECRET: z.string().min(32, 'CSRF secret must be at least 32 characters').optional(),
-
 		// Cron job authentication
 		CRON_SECRET: z.string().min(16, 'Cron secret must be at least 16 characters').optional(),
 
 		// Relevé des mesures de performance (GET /api/web-vitals/releve) : jeton dédié,
 		// le seul secret que reçoit le workflow GitHub `web-vitals.yml`.
 		WEB_VITALS_RELEVE_TOKEN: releveTokenEnvSchema,
+
+		// Webhook de Brevo (POST /api/webhooks/brevo, écart L78) : secret posé dans
+		// l'en-tête `Authorization` à la déclaration du webhook. Même règle que le jeton
+		// du relevé : mal saisi = absent (la route répond 503), le site démarre.
+		BREVO_WEBHOOK_SECRET: releveTokenEnvSchema,
 
 		// ====================================================================
 		// File Uploads Configuration
@@ -168,11 +169,6 @@ const envSchema = z
 		// Email service (if using)
 		EMAIL_FROM: z.string().email('Invalid from email').optional(),
 		EMAIL_SERVICE_API_KEY: z.string().optional(),
-
-		// ====================================================================
-		// Monitoring & Error Tracking
-		// ====================================================================
-		SENTRY_DSN: z.string().url('Invalid Sentry DSN').optional(),
 
 		// ====================================================================
 		// Vercel Deployment (auto-populated by Vercel)
@@ -288,7 +284,6 @@ export function initEnv(): Env {
 	logger.info(`   - AI Chatbot: ${env.ENABLE_AI_CHATBOT ? 'enabled' : 'disabled'}`);
 	if (env.ENABLE_AI_CHATBOT) {
 		logger.info(`     - API Key: ${env.GROQ_API_KEY ? 'configured' : 'MISSING'}`);
-		logger.info(`     - Model: ${env.GROQ_MODEL}`);
 	}
 	logger.info(`   - WebSocket: ${env.ENABLE_WEBSOCKET ? 'enabled' : 'disabled'}`);
 	logger.info(`   - Error Logging: ${env.ENABLE_ERROR_LOGGING ? 'enabled' : 'disabled'}`);

@@ -1,0 +1,71 @@
+{
+	"id": "30122acc-1b30-4182-8810-59904e412743",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Méthode : placer le milieu d'un segment à la règle graduée",
+	"description": "Étapes à ranger : mesurer AB, calculer la moitié, placer I sur [AB] (longueur tirée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut placer le milieu $I$ d'un segment $[AB]$ de ${{eval:h/5;d}}~\\unit{cm}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Mesurer $AB$ : ${{eval:h/5;d}}~\\unit{cm}$\n- Calculer la moitié : ${{eval:h/5;d}}\\div2={{eval:h/10;d}}$\n- Placer $I$ sur $[AB]$, à ${{eval:h/10;d}}~\\unit{cm}$ de $A$\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "20..75"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On mesure d'abord la longueur du segment, puis on en prend la moitié.",
+					"On place enfin $I$ **sur** le segment, à $\\textcolor{{{color:primary.0}}}{{{eval:h/10;d}}}~\\unit{cm}$ de $A$ : il est alors aussi à ${{eval:h/10;d}}~\\unit{cm}$ de $B$."
+				]
+			},
+			"hint": "On ne peut pas placer le point avant de savoir à quelle distance de $A$ il se trouve."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "37"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

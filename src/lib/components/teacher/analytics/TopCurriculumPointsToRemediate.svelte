@@ -14,6 +14,7 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
 	import PointDetailsModal from './PointDetailsModal.svelte';
+	import { projectionName, sortByProjection, type ProjectionNumbers } from './projection-names.ts';
 
 	interface StudentRef {
 		student_id: string;
@@ -25,15 +26,19 @@
 		point_name: string;
 		notion_name: string | null;
 		students_concerned: StudentRef[];
+		students_total: number;
 		remediate_pct: number;
 	}
 
 	interface Props {
 		classId: string;
+		/** Mode projection : la fenêtre « Voir » ne nomme personne (V298) */
+		anonymized?: boolean;
+		projectionNumbers?: ProjectionNumbers;
 		refreshNonce?: number;
 	}
 
-	let { classId, refreshNonce = 0 }: Props = $props();
+	let { classId, anonymized = false, projectionNumbers, refreshNonce = 0 }: Props = $props();
 
 	let rows = $state<TopRow[]>([]);
 	let loading = $state(false);
@@ -42,7 +47,20 @@
 	let modalOpen = $state(false);
 	let modalTitle = $state('');
 	let modalPointId = $state('');
-	let modalStudents = $state<{ student_id: string; display_name: string; caption?: string }[]>([]);
+	let modalRow = $state<TopRow | null>(null);
+	// Dérivée de la ligne ouverte : basculer la projection renomme aussi la fenêtre
+	const modalStudents = $derived(
+		(anonymized
+			? sortByProjection(modalRow?.students_concerned ?? [], (s) => s.student_id, projectionNumbers)
+			: (modalRow?.students_concerned ?? [])
+		).map((s, idx) => ({
+			student_id: s.student_id,
+			display_name: anonymized
+				? projectionName(projectionNumbers, s.student_id, idx)
+				: s.display_name,
+			caption: badgeLabel(s.badge)
+		}))
+	);
 
 	async function load() {
 		loading = true;
@@ -74,11 +92,7 @@
 	function openModal(row: TopRow) {
 		modalTitle = row.point_name;
 		modalPointId = row.point_id;
-		modalStudents = row.students_concerned.map((s) => ({
-			student_id: s.student_id,
-			display_name: s.display_name,
-			caption: badgeLabel(s.badge)
-		}));
+		modalRow = row;
 		modalOpen = true;
 	}
 
@@ -133,9 +147,8 @@
 								</div>
 								<Progress value={row.remediate_pct} class="mt-2 h-2" />
 								<p class="mt-1 text-xs text-muted-foreground">
-									{row.remediate_pct}% des {lore.entities.student}s concernés ({row
-										.students_concerned.length}
-									{lore.entities.student}{row.students_concerned.length > 1 ? 's' : ''})
+									{row.remediate_pct} % des {lore.entities.student}s ({row.students_concerned
+										.length} sur {row.students_total})
 								</p>
 							</div>
 							<Button variant="outline" size="sm" onclick={() => openModal(row)}>
@@ -157,5 +170,6 @@
 		pointId={modalPointId}
 		title={modalTitle}
 		students={modalStudents}
+		{anonymized}
 	/>
 {/key}

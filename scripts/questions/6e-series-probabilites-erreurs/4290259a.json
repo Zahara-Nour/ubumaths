@@ -1,0 +1,442 @@
+{
+	"id": "4290259a-df97-4cd9-a932-a1c22dbf12e7",
+	"title": "Fréquence",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:c!=a|\\frac{{{a}}}{{{c}}}|{{c}}}}",
+							"message": "{{if:c!=a|Tu as écrit la fraction à l'envers : le nombre de fois où le nombre sort va en haut.|Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers.}}",
+							"label": "Tu as écrit la fraction à l'envers"
+						},
+						{
+							"answer": "{{if:c*c!=a|{{c}}|{{if:c!=a|\\frac{{{a}}}{{{c}}}|{{c}}}}}}",
+							"message": "{{if:c*c!=a|Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers.|{{if:c!=a|Tu as écrit la fraction à l'envers : le nombre de fois où le nombre sort va en haut.|Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers.}}}}",
+							"label": "Tu as donné le nombre de fois où le nombre sort"
+						},
+						{
+							"answer": "{{if:a!=b|\\frac{{{c}}}{{{b}}}|{{if:c!=a|\\frac{{{a}}}{{{c}}}|{{c}}}}}}",
+							"message": "{{if:a!=b|Tu as divisé par le nombre de faces : la fréquence se calcule sur le nombre de lancers.|{{if:c!=a|Tu as écrit la fraction à l'envers : le nombre de fois où le nombre sort va en haut.|Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers.}}}}",
+							"label": "Tu as divisé par le nombre de faces"
+						}
+					]
+				}
+			],
+			"statement": "Je lance ${{a}}$ fois un dé à ${{b}}$ faces. J'obtiens ${{c}}$ fois le nombre ${{d}}$.\n\nCalcule la fréquence d'apparition du nombre ${{d}}$.\n\nLa fréquence d'apparition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "6|8|10|12|20"
+				},
+				{
+					"name": "c",
+					"expression": "1..a"
+				},
+				{
+					"name": "d",
+					"expression": "1..b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:gcd({{c}}, {{a}})=1|Le nombre ${{d}}$ apparaît ${{c}}$ fois sur ${{a}}$ lancers : sa fréquence d'apparition est ${{solution:0}}$.|Le nombre ${{d}}$ apparaît ${{c}}$ fois sur ${{a}}$ lancers : sa fréquence d'apparition est $\\frac{{{c}}}{{{a}}}={{solution:0}}$.}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:b!=a|\\frac{{{a}}}{{{b}}}|{{b}}}}",
+							"message": "{{if:b!=a|Tu as écrit la fraction à l'envers : le nombre de « face » va en haut.|Tu as donné le nombre de « face » : divise-le par le nombre de lancers.}}",
+							"label": "Tu as écrit la fraction à l'envers"
+						},
+						{
+							"answer": "{{if:b*b!=a|{{b}}|{{if:b!=a|\\frac{{{a}}}{{{b}}}|{{b}}}}}}",
+							"message": "{{if:b*b!=a|Tu as donné le nombre de « face » : divise-le par le nombre de lancers.|{{if:b!=a|Tu as écrit la fraction à l'envers : le nombre de « face » va en haut.|Tu as donné le nombre de « face » : divise-le par le nombre de lancers.}}}}",
+							"label": "Tu as donné le nombre de « face »"
+						},
+						{
+							"answer": "{{if:a!=2*b|\\frac{1}{2}|{{if:b!=a|\\frac{{{a}}}{{{b}}}|{{b}}}}}}",
+							"message": "{{if:a!=2*b|Une chance sur deux, c'est la probabilité : la fréquence se calcule à partir des lancers.|{{if:b!=a|Tu as écrit la fraction à l'envers : le nombre de « face » va en haut.|Tu as donné le nombre de « face » : divise-le par le nombre de lancers.}}}}",
+							"label": "Une chance sur deux, c'est la probabilité"
+						}
+					]
+				}
+			],
+			"statement": "Je lance ${{a}}$ fois une pièce de monnaie. J'obtiens ${{b}}$ fois le côté face.\n\nCalcule la fréquence d'apparition du côté face.\n\nLa fréquence d'apparition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:gcd({{b}}, {{a}})=1|Le côté face apparaît ${{b}}$ fois sur ${{a}}$ lancers : sa fréquence d'apparition est ${{solution:0}}$.|Le côté face apparaît ${{b}}$ fois sur ${{a}}$ lancers : sa fréquence d'apparition est $\\frac{{{b}}}{{{a}}}={{solution:0}}$.}}"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a-b)/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=2*b|\\frac{{{b}}}{{{a}}}|{{eval:a-b}}}}",
+							"message": "{{if:a!=2*b|Tu as calculé la fréquence de « face » : on demande celle de « pile ».|Tu as donné le nombre de « pile » : divise-le par le nombre de lancers.}}",
+							"label": "Tu as calculé la fréquence de « face »"
+						},
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "Tu as donné le nombre de « pile » : divise-le par le nombre de lancers.",
+							"label": "Tu as donné le nombre de « pile »"
+						},
+						{
+							"answer": "{{if:(a-b)*(a-b)!=a|\\frac{{{a}}}{{{eval:a-b}}}|{{if:a!=2*b|\\frac{{{b}}}{{{a}}}|{{eval:a-b}}}}}}",
+							"message": "{{if:(a-b)*(a-b)!=a|Tu as écrit la fraction à l'envers : le nombre de « pile » va en haut.|{{if:a!=2*b|Tu as calculé la fréquence de « face » : on demande celle de « pile ».|Tu as donné le nombre de « pile » : divise-le par le nombre de lancers.}}}}",
+							"label": "Tu as écrit la fraction à l'envers"
+						}
+					]
+				}
+			],
+			"statement": "Je lance ${{a}}$ fois une pièce de monnaie. J'obtiens ${{b}}$ fois le côté face.\n\nCalcule la fréquence d'apparition du côté pile.\n\nLa fréquence d'apparition est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..{{eval:a-1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté pile apparaît ${{a}}-{{b}}={{eval:a-b}}$ fois sur ${{a}}$ lancers.",
+					"{{if:gcd({{a}}-{{b}}, {{a}})=1|Sa fréquence d'apparition est donc ${{solution:0}}$.|Sa fréquence d'apparition est donc $\\frac{{{eval:a-b}}}{{{a}}}={{solution:0}}$.}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "2 fois sur 5 : 2/5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "décimal exact 0,4 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{10}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "4/10 non réduite acceptée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "division par le nombre de faces 2/6 refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"c": "2",
+				"d": "3"
+			},
+			"description": "fraction renversée 5/2 (>1) refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "20",
+				"c": "8",
+				"d": "13"
+			},
+			"description": "borne c=a : fréquence 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2"
+			},
+			"description": "face 2 fois sur 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2"
+			},
+			"description": "face : fréquence de pile 7/9 refusée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}22"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2"
+			},
+			"description": "face : arrondi 0,22 refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2"
+			},
+			"description": "pile : 7/9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9",
+				"b": "2"
+			},
+			"description": "pile : fréquence de face 2/9 refusée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "7"
+			},
+			"description": "pile borne b=a-1 : 1/8 ou 0,125",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{6}{8}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"description": "pile : 6/8 non réduite acceptée",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la fraction à l'envers : le nombre de fois où le nombre sort va en haut.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "1",
+				"d": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la fraction à l'envers : le nombre de fois où le nombre sort va en haut."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "1",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de fois où le nombre sort : divise-le par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par le nombre de faces : la fréquence se calcule sur le nombre de lancers.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "1",
+				"d": "1"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de faces : la fréquence se calcule sur le nombre de lancers."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la fraction à l'envers : le nombre de « face » va en haut.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la fraction à l'envers : le nombre de « face » va en haut."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le nombre de « face » : divise-le par le nombre de lancers.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de « face » : divise-le par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une chance sur deux, c'est la probabilité : la fréquence se calcule à partir des lancers.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une chance sur deux, c'est la probabilité : la fréquence se calcule à partir des lancers."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la fréquence de « face » : on demande celle de « pile ».",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la fréquence de « face » : on demande celle de « pile »."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le nombre de « pile » : divise-le par le nombre de lancers.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de « pile » : divise-le par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la fraction à l'envers : le nombre de « pile » va en haut.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la fraction à l'envers : le nombre de « pile » va en haut."
+			}
+		}
+	]
+}

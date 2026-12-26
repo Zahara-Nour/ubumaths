@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261213203132_questions_6e_series_division_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0842eebd-ab82-4104-a3e4-2e4c28c9b8ea",
+			"title": "Cours : la division euclidienne et ses quatre nombres",
+			"fichier": "C1-cours-carte-division-euclidienne.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-123"]
+		},
+		{
+			"id": "7048083d-c33b-4275-a1f8-1ec91e961f2d",
+			"title": "Cours : vrai ou faux sur la division euclidienne",
+			"fichier": "C2-cours-vrai-faux-division-euclidienne.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-123"]
+		},
+		{
+			"id": "9d8abf2a-b78d-4050-bb25-d098fd372e97",
+			"title": "Cours : diviser un nombre décimal par un nombre entier",
+			"fichier": "C3-cours-carte-diviser-decimal-par-entier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-121"]
+		},
+		{
+			"id": "f94749ab-1eb4-4eca-9ffc-d8fa7c5cf707",
+			"title": "Cours : vrai ou faux sur la division décimale",
+			"fichier": "C4-cours-vrai-faux-division-decimale.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-121"]
+		},
+		{
+			"id": "a077fd29-19aa-4d11-8d65-a39d08cb065f",
+			"title": "Méthode : prévoir le nombre de chiffres du quotient avant de poser",
+			"fichier": "M1-methode-chiffres-du-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-123"]
+		},
+		{
+			"id": "595b954a-8134-44b2-922c-9d2077acb694",
+			"title": "Méthode : vérifier le résultat d'une division euclidienne",
+			"fichier": "M2-methode-verifier-division-euclidienne.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-123"]
+		},
+		{
+			"id": "1f76360a-d863-4f76-9e94-0dd6ecea7e66",
+			"title": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste",
+			"fichier": "M3-methode-quotient-ou-reste.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-124"]
+		},
+		{
+			"id": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
+			"title": "Méthode : reconnaître une division euclidienne dans un problème",
+			"fichier": "M4-methode-quelle-division.json",
+			"branche": "Nombres et calculs",
+			"notion": "Entiers : division",
+			"sousNotion": "division euclidienne",
+			"points": ["6-124"]
+		},
+		{
+			"id": "37e0a7f4-d4d1-400d-89cc-9a73e1077455",
+			"title": "Méthode : continuer une division après la virgule",
+			"fichier": "M5-methode-continuer-apres-la-virgule.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-121"]
+		},
+		{
+			"id": "33ea5b73-012f-44b8-92e9-62941e9cf552",
+			"title": "Méthode : les étapes de la division d'un décimal par un entier",
+			"fichier": "M6-methode-etapes-division-decimale.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-121"]
+		},
+		{
+			"id": "65422e1d-d7e2-46fa-86b0-b82df875717a",
+			"title": "Méthode : vérifier un quotient par une multiplication",
+			"fichier": "M7-methode-verifier-un-quotient.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-121"]
+		},
+		{
+			"id": "62178135-7893-49e3-82e3-08eff3ca312a",
+			"title": "Méthode : choisir entre division euclidienne et division décimale",
+			"fichier": "M8-methode-euclidienne-ou-decimale.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-122"]
+		},
+		{
+			"id": "521c3ec8-d21c-4dde-b156-8436ab7d4038",
+			"title": "Méthode : diviser ou multiplier dans un problème de prix",
+			"fichier": "M9-methode-diviser-ou-multiplier.json",
+			"branche": "Nombres et calculs",
+			"notion": "Décimaux : calculs",
+			"sousNotion": "division",
+			"points": ["6-122"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

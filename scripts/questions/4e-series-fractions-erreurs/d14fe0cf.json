@@ -1,0 +1,156 @@
+{
+	"id": "d14fe0cf-cbbf-4349-a32d-4fd30de05c7f",
+	"title": "Simplifier une fraction",
+	"description": "Simplifier par $2$, $3$ ou $5$",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{b}}}{{{c}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{b}}}{{{eval:a*c}}}",
+							"message": "Tu as divisé le numérateur par ${{a}}$, mais pas le dénominateur : on divise les deux par le même nombre.",
+							"label": "Numérateur seul divisé"
+						},
+						{
+							"answer": "\\dfrac{{{eval:a*b}}}{{{c}}}",
+							"message": "Tu as divisé le dénominateur par ${{a}}$, mais pas le numérateur : on divise les deux par le même nombre.",
+							"label": "Dénominateur seul divisé"
+						},
+						{
+							"answer": "\\dfrac{{{c}}}{{{b}}}",
+							"message": "Tu as inversé la fraction : le numérateur reste au numérateur.",
+							"label": "Fraction inversée"
+						}
+					]
+				}
+			],
+			"statement": "Simplifie cette fraction par $2$ ; $3$ ou $5$.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9!cd(a)"
+				},
+				{
+					"name": "c",
+					"expression": "2..9!cd(a),cd(b)"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b}}/{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{eval:a*b}}}{{{eval:a*c}}} &= \\dfrac{{{eval:a*b}} \\textcolor{{{color:primary.0}}}{\\div {{a}}}}{{{eval:a*c}} \\textcolor{{{color:primary.0}}}{\\div {{a}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "1",
+				"c": "9"
+			},
+			"description": "5/45 → 1/9 (b=1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "21/12 → 7/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{21}{12}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "non simplifiée : perfectible",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"description": "inverse faux",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : numérateur seul divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le numérateur par $3$, mais pas le dénominateur : on divise les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur seul divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{21}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le dénominateur par $3$, mais pas le numérateur : on divise les deux par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "4"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé la fraction : le numérateur reste au numérateur."
+			}
+		}
+	]
+}

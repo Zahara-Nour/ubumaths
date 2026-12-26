@@ -23,6 +23,7 @@ import {
 	arcToSVG,
 	sectorToSVG,
 	annulusToSVG,
+	zoneToSVG,
 	angleToSVG,
 	segmentMarkToSVG,
 	textToSVG,
@@ -30,6 +31,7 @@ import {
 	type ImageSVG
 } from './svg-primitives';
 import { computeGridStep } from '../viewport/grid';
+import { splitPrimes } from './label-primes';
 import rough from 'roughjs';
 import type { RoughSVG } from 'roughjs/bin/svg';
 import {
@@ -40,6 +42,8 @@ import {
 	roughCircle,
 	roughArc,
 	roughPolygon,
+	roughZone,
+	zoneRoughOptions,
 	roughAngle,
 	roughSegmentMark,
 	roughVectorHTML
@@ -162,6 +166,24 @@ export function exportToSVG(
 		lines.push(
 			`  <image href="${escapeXml(svg.url)}" x="${r(svg.x)}" y="${r(svg.y)}" width="${r(svg.width)}"${heightAttr} opacity="${sty.opacity ?? 1}" preserveAspectRatio="xMidYMid meet"${imageTransformAttr(svg)} />`
 		);
+	}
+
+	// Pass 0b: zones (`zone(...)`) — remplies, sans bord, sous les traits
+	for (const el of elements) {
+		if (!el.visible || el.type !== 'zone') continue;
+		const sty = resolvePrintStyle(el, figure.defaults);
+		const svg = zoneToSVG(el.id, figure, transformer);
+		if (!svg) continue;
+		if (useRough(sty, el.type)) {
+			const opacity = sty.roughFillStyle === 'solid' ? sty.opacity * sty.fillOpacity : sty.opacity;
+			const opts = zoneRoughOptions(roughOpts(el.id, sty), sty);
+			lines.push(roughHTML(roughZone(rc!, svg.path, opts), opacity));
+		} else {
+			const opacityAttr = sty.opacity < 1 ? ` opacity="${sty.opacity}"` : '';
+			lines.push(
+				`  <path d="${svg.path}" stroke="none" fill="${sty.fillColor ?? sty.color}" fill-opacity="${sty.fillOpacity}"${opacityAttr} />`
+			);
+		}
 	}
 
 	// Pass 1: segments, lines, rays
@@ -411,7 +433,7 @@ export function exportToSVG(
 			const lx = svg.cx + (el.labelOffset?.dx ?? sty.pointSize + 4);
 			const ly = svg.cy + (el.labelOffset?.dy ?? -(sty.pointSize + 2));
 			lines.push(
-				`  <text x="${r(lx)}" y="${r(ly)}" fill="${sty.color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" font-family="KaTeX_Main, serif">${escapeXml(el.label)}</text>`
+				`  <text x="${r(lx)}" y="${r(ly)}" fill="${sty.color}" stroke="white" stroke-width="3" paint-order="stroke" font-size="14" font-family="KaTeX_Main, serif">${labelSvgContent(el.label)}</text>`
 			);
 		}
 	}
@@ -459,6 +481,13 @@ function r(n: number): string {
 // inside double-quoted attribute values (e.g. `href="${escapeXml(url)}"`); without
 // escaping `"` a value could break out of the attribute (CodeQL
 // js/incomplete-html-attribute-sanitization). Harmless in text-content contexts too.
+/** Nom d'un point dans l'export : primes de fin en vrais « ′ », comme à l'écran (`PrimedLabel.svelte`). */
+function labelSvgContent(label: string): string {
+	const { base, primes } = splitPrimes(label);
+	if (!primes) return escapeXml(label);
+	return `${escapeXml(base)}<tspan font-size="0.8em" baseline-shift="35%">${primes}</tspan>`;
+}
+
 function escapeXml(s: string): string {
 	return s
 		.replace(/&/g, '&amp;')

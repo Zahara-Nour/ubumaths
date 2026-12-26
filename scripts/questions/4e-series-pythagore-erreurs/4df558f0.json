@@ -1,0 +1,360 @@
+{
+	"id": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
+	"title": "Carré et racine carrée",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..50"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(sqrt(a))^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\left(\\sqrt{{{a}}}\\right)^2 = {{a}}$$",
+					"Pour tout nombre $a \\geqslant 0$, $\\left(\\sqrt{a}\\right)^2 = a$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"message": "Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré.",
+							"label": "Carré au lieu de la racine"
+						},
+						{
+							"answer": "{{if:a!=2|{{eval:a^2/2;d}}|{{eval:a^2}}}}",
+							"message": "{{if:a!=2|La racine carrée n'est pas la moitié : c'est l'opération qui défait le carré.|Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré.}}",
+							"label": "Racine prise pour la moitié"
+						},
+						{
+							"answer": "{{if:(a-2)*(a-4)!=0|{{eval:2*a}}|{{eval:a^2}}}}",
+							"message": "{{if:(a-2)*(a-4)!=0|La racine carrée n'est pas le double : c'est l'opération qui défait le carré.|Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré.}}",
+							"label": "Racine prise pour le double"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "sqrt(a^2)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\sqrt{{{a}}^2} = \\sqrt{{{eval:a^2}}} = {{a}}$$",
+					"Pour tout nombre $a \\geqslant 0$, $\\sqrt{a^2} = a$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Une racine carrée n'est jamais négative.",
+							"label": "Résultat négatif"
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"message": "Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré.",
+							"label": "Carré au lieu de la racine"
+						},
+						{
+							"answer": "{{if:a!=2|{{eval:a^2/2;d}}|{{eval:-a}}}}",
+							"message": "{{if:a!=2|La racine carrée n'est pas la moitié : c'est l'opération qui défait le carré.|Une racine carrée n'est jamais négative.}}",
+							"label": "Racine prise pour la moitié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "sqrt((-a)^2)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\sqrt{\\left(-{{a}}\\right)^2} = \\sqrt{{{eval:a^2}}} = {{a}}$$",
+					"Une racine carrée n'est jamais négative : le résultat est ${{a}}$, et non $-{{a}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "sqrt(a)*sqrt(a)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\sqrt{{{a}}} \\times \\sqrt{{{a}}} = \\left(\\sqrt{{{a}}}\\right)^2 = {{a}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "(√a)² = a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "(√a)² : borne 50",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "(√a)² : le carré a² est faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√(a²) = a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "√(a²) : borne 50",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√(a²) : le carré a² est faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√((-a)²) = a",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "√((-a)²) : borne 50",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√((-a)²) : le carré a² est faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√a×√a = a",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "√a×√a : borne 50",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√a×√a : le carré a² est faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "√((-a)²) : -a est faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\left(\\sqrt{7}\\right)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "(√a)² recopié refusé",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v1, carré au lieu de la racine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, racine prise pour la moitié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["24{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est pas la moitié : c'est l'opération qui défait le carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, racine prise pour le double",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est pas le double : c'est l'opération qui défait le carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, résultat négatif",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée n'est jamais négative."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, carré au lieu de la racine",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le carré : la racine carrée fait l'inverse, elle défait le carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, racine prise pour la moitié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["24{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée n'est pas la moitié : c'est l'opération qui défait le carré."
+			}
+		}
+	]
+}

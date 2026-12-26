@@ -1,0 +1,596 @@
+{
+	"id": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+	"title": "Ensemble de définition d'un quotient",
+	"description": "Valeurs interdites d'une fonction quotient : dénominateur x − c, ax + b (valeur fractionnaire), produit (x − p)(x − q) ; ℝ privé des valeurs interdites (pièges : signe de la valeur, numérateur annulé, {3} au lieu de ℝ \\ {3})",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{c}} \\}"
+				}
+			],
+			"statement": "On considère la fonction $f$ définie par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{x{{eval:-(c);+}}}$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["(a)*(c)+(b) != 0"],
+			"correction": {
+				"steps": [
+					"Un quotient n'existe que si son **dénominateur n'est pas nul** : on cherche les valeurs interdites.",
+					"$$x{{eval:-(c);+}}=0\\iff x={{c}}$$",
+					"${{c}}$ est la seule valeur interdite : $\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\{ {{c}} \\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:-(d)/(a)}} \\}"
+				}
+			],
+			"statement": "On considère la fonction $f$ définie par $f(x)=\\dfrac{x{{b;+}} }{ {{a}}x{{d;+}} }$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(d, a) != 0", "(b)*(a) != (d)"],
+			"correction": {
+				"steps": [
+					"Un quotient n'existe que si son **dénominateur n'est pas nul** : on cherche les valeurs interdites.",
+					"$${{a}}x{{d;+}}=0\\iff{{a}}x={{eval:-(d)}}\\iff x={{eval:-(d)/(a)}}$$",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\left\\{ {{eval:-(d)/(a)}} \\right\\}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{p}} ; {{q}} \\}"
+				}
+			],
+			"statement": "On considère la fonction $f$ définie par $f(x)=\\dfrac{ {{k}} }{(x{{eval:-(p);+}})(x{{eval:-(q);+}})}$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "-6..6!0"
+				},
+				{
+					"name": "q",
+					"expression": "-6..6!0"
+				}
+			],
+			"conditions": ["p != q"],
+			"correction": {
+				"steps": [
+					"Un quotient n'existe que si son **dénominateur n'est pas nul** : on cherche les valeurs interdites.",
+					"Le dénominateur est un produit : il est nul si et seulement si l'un de ses facteurs est nul.",
+					"$$(x{{eval:-(p);+}})(x{{eval:-(q);+}})=0\\iff x={{p}}\\ \\text{ou}\\ x={{q}}$$",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\{ {{eval:min(p,q)}} ; {{eval:max(p,q)}} \\}}$."
+				]
+			}
+		},
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)=\\dfrac{ {{k}} }{x^2-{{eval:(a)^2}}}$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}\\setminus\\{ {{eval:-(a)}} ; {{a}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{a}} \\}",
+							"message": "N'oublie pas $-{{a}}$ : $(-{{a}})^2={{eval:(a)^2}}$ aussi, il y a deux valeurs interdites.",
+							"label": "Valeur interdite négative oubliée"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:(a)^2}} \\}",
+							"message": "$x^2={{eval:(a)^2}}$ donne $x=-{{a}}$ ou $x={{a}}$ : il faut prendre la racine carrée.",
+							"label": "Racine carrée oubliée"
+						},
+						{
+							"answer": "\\{ {{eval:-(a)}} ; {{a}} \\}",
+							"message": "Ce sont les valeurs interdites : l'ensemble de définition est $\\mathbb{R}$ privé de ces valeurs.",
+							"label": "Valeurs interdites à la place de l'ensemble"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient n'existe que si son **dénominateur n'est pas nul** : on cherche les valeurs interdites.",
+					"$$x^2-{{eval:(a)^2}}=0\\iff x^2={{eval:(a)^2}}\\iff x=-{{a}}\\ \\text{ou}\\ x={{a}}$$",
+					"On peut aussi factoriser : $x^2-{{eval:(a)^2}}=(x-{{a}})(x+{{a}})$, nul si l'un des facteurs est nul.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}\\setminus\\{ -{{a}} ; {{a}} \\}}$."
+				]
+			},
+			"hint": "Cherche les valeurs de $x$ qui annulent le dénominateur : combien de nombres ont pour carré ${{eval:(a)^2}}$ ?"
+		},
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)=\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}x{{b;+}} }{x^2+{{c}}}$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["(b) != (a)*(c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-(c)}} \\}",
+							"message": "$x^2+{{c}}=0$ donne $x^2=-{{c}}$, pas $x=-{{c}}$ : et un carré n'est jamais négatif.",
+							"label": "x² = −c lu comme x = −c"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{ {{eval:-(b)/(a)}} \\}",
+							"message": "C'est le numérateur qui s'annule en ${{eval:-(b)/(a)}}$ ; seul le dénominateur crée des valeurs interdites.",
+							"label": "Valeur qui annule le numérateur"
+						},
+						{
+							"answer": "\\varnothing",
+							"message": "Aucune valeur n'est interdite : $f$ est définie pour tous les réels, son ensemble de définition est $\\mathbb{R}$.",
+							"label": "∅ au lieu de ℝ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient n'existe que si son **dénominateur n'est pas nul** : on cherche les valeurs interdites.",
+					"Pour tout réel $x$, $x^2\\geqslant0$, donc $x^2+{{c}}\\geqslant{{c}}>0$ : le dénominateur n'est **jamais nul**.",
+					"Il n'y a aucune valeur interdite : $\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$."
+				]
+			},
+			"hint": "Le dénominateur peut-il valoir $0$ ? Pense au signe d'un carré."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)={{if:g==0|{{a}}x^2{{b;+}}x{{c;+}}|{{a}}x^3{{b;+}}x^2{{c;+}}}}$.\n\nDétermine l'ensemble de définition de $f$.\n\n$\\mathcal{D}_f=?$",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[0;+\\infty[",
+							"message": "Il n'y a pas de racine carrée ici : $f\\left( x \\right)$ se calcule aussi pour $x$ négatif.",
+							"label": "Confusion avec la racine carrée"
+						},
+						{
+							"answer": "\\mathbb{R}\\setminus\\{0\\}",
+							"message": "Il n'y a pas de quotient : $x=0$ n'est pas interdit, $f(0)={{c}}$.",
+							"label": "Confusion avec l'inverse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est un **polynôme** : ni quotient, ni racine carrée. On peut calculer $f(x)$ pour n'importe quel réel $x$.",
+					"$\\mathcal{D}_f=\\textcolor{{{color:primary.0}}}{\\mathbb{R}}$."
+				]
+			},
+			"hint": "Existe-t-il une valeur de $x$ pour laquelle on ne peut pas calculer $f(x)$ ? Cherche un quotient ou une racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{3\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"description": "(2x + 1)/(x − 3) → ℝ \\ {3}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;3[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"description": "Réunion ]−∞ ; 3[ ∪ ]3 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{-3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"description": "Erreur : signe (ℝ \\ {−3})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"description": "Erreur : la valeur interdite seule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"description": "Erreur : ℝ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{\\frac{5}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"d": "-5"
+			},
+			"description": "(x + 1)/(2x − 5) → ℝ \\ {5/2}",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{-1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"d": "-5"
+			},
+			"description": "Erreur : valeur du numérateur (ℝ \\ {−1})",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{-2;1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "4",
+				"p": "-2",
+				"q": "1"
+			},
+			"description": "4/((x + 2)(x − 1)) → ℝ \\ {−2 ; 1}",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"p": "-2",
+				"q": "1"
+			},
+			"description": "Erreur : une seule valeur",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\mathbb{R}\\setminus\\{2;-1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "4",
+				"p": "-2",
+				"q": "1"
+			},
+			"description": "Erreur : signes (ℝ \\ {2 ; −1})",
+			"variationIndex": 2
+		},
+		{
+			"description": "5/(x² − 9) → ℝ \\ {−3 ; 3}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{-3;3\\}"]
+		},
+		{
+			"description": "Réunion de trois intervalles",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-3[\\cup]-3;3[\\cup]3;+\\infty["]
+		},
+		{
+			"description": "Dans l'autre ordre",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{3;-3\\}"]
+		},
+		{
+			"description": "Erreur : −3 oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $-3$ : $\\left( -3 \\right)^2 = 9$ aussi, il y a deux valeurs interdites."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{3\\}"]
+		},
+		{
+			"description": "Erreur : ℝ \\ {9}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 = 9$ donne $x = -3$ ou $x = 3$ : il faut prendre la racine carrée."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{9\\}"]
+		},
+		{
+			"description": "Erreur : les valeurs interdites seules",
+			"variationIndex": 3,
+			"variables": {
+				"k": "5",
+				"a": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs interdites : l'ensemble de définition est $\\mathbb{R}$ privé de ces valeurs."
+			},
+			"answers": ["\\{-3;3\\}"]
+		},
+		{
+			"description": "−2/(x² − 1) → ℝ \\ {−1 ; 1}",
+			"variationIndex": 3,
+			"variables": {
+				"k": "-2",
+				"a": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{-1;1\\}"]
+		},
+		{
+			"description": "(2x − 3)/(x² + 4) → ℝ",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}"]
+		},
+		{
+			"description": "Intervalle ]−∞ ; +∞[",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;+\\infty["]
+		},
+		{
+			"description": "Erreur : ℝ \\ {−4}",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 + 4 = 0$ donne $x^2 = -4$, pas $x = -4$ : et un carré n'est jamais négatif."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{-4\\}"]
+		},
+		{
+			"description": "Erreur : valeur du numérateur",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui s'annule en $\\dfrac{3}{2}$ ; seul le dénominateur crée des valeurs interdites."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{\\frac{3}{2}\\}"]
+		},
+		{
+			"description": "Erreur : ∅",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune valeur n'est interdite : $f$ est définie pour tous les réels, son ensemble de définition est $\\mathbb{R}$."
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "2x² − 3x + 5 → ℝ",
+			"variationIndex": 5,
+			"variables": {
+				"g": "0",
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\mathbb{R}"]
+		},
+		{
+			"description": "Erreur : [0 ; +∞[",
+			"variationIndex": 5,
+			"variables": {
+				"g": "0",
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de racine carrée ici : $f\\left( x \\right)$ se calcule aussi pour $x$ négatif."
+			},
+			"answers": ["[0;+\\infty["]
+		},
+		{
+			"description": "Erreur : ℝ \\ {0}",
+			"variationIndex": 5,
+			"variables": {
+				"g": "0",
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de quotient : $x = 0$ n'est pas interdit, $f\\left( 0 \\right) = 5$."
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"]
+		},
+		{
+			"description": "−x³ + 4x² − 2 → ℝ",
+			"variationIndex": 5,
+			"variables": {
+				"g": "1",
+				"a": "-1",
+				"b": "4",
+				"c": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;+\\infty["]
+		}
+	]
+}

@@ -65,17 +65,27 @@ import { generateStatChartTypst } from './stat-chart-typst';
 import type { RangerNode } from '../types/ranger';
 import { displayedLabels } from '../utils/ranger';
 import type { AssocierNode } from '../types/associer';
-import { displayedAssocierLabels } from '../utils/associer';
+import { associerItemIsWide, displayedAssocierLabels } from '../utils/associer';
 import { associerItemHasBlock } from '../parser/associer-parser';
 import type { TrousNode } from '../types/trous';
 import { displayedTrousLabels, TROUS_RESERVE_COLUMNS } from '../utils/trous';
 import { generateQrTypst } from './qr-typst';
+import { generateEngrenagesTypst } from './engrenages-typst';
+import { generateTriTypst } from './tri-typst';
 import { generateScratchTypst } from './scratch-typst';
 import { generateHorlogeTypst } from './horloge-typst';
 import { generateTortueTypst } from './tortue-typst';
 import { generateRobotTypst } from './robot-typst';
 import { generateLabyrintheTypst } from './labyrinthe-typst';
+import { generateRayerTypst } from './rayer-typst';
+import { generateTraverserTypst } from './traverser-typst';
+import { generateYohakuTypst } from './yohaku-typst';
+import { generateTableurTypst } from './tableur-typst';
+import { generateEchiquierTypst } from './echiquier-typst';
+import { generateMotifTypst } from './motif-typst';
 import { generateCalculTypst } from './calcul-typst';
+import { CODE_TYPST_DEFINITIONS, codeBlockTypst } from './code-typst';
+import { generatePythonAEcrireTypst } from './python-a-ecrire-typst';
 import { generatePartageTypst } from './partage-typst';
 import { generateEspaceTypst } from './espace-typst';
 import { generateOperationTypst } from './operation-typst';
@@ -240,8 +250,12 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    `w` = numéro le plus large de la liste, dont la place est réservée (comme `enum`) ;
  *    `tete` = premier paragraphe collé au bloc qui le suit, numéro compris (sinon
  *    le numéro resterait seul sur sa ligne, au-dessus du bloc collé) ;
+ *    `avant` = numéros des questions qui commencent par cet item (« 3) a) … »), du
+ *    plus extérieur au plus proche, avec leur largeur réservée : écrits à gauche du
+ *    sien, sur la même ligne de base (une fraction la fait descendre, V387) ;
  *  - `ubu-item-bloc` : item qui commence par un bloc (formule centrée, cercle…),
- *    numéro posé (`place`) à gauche de ce bloc, à sa hauteur ;
+ *    numéro posé (`place`) à gauche de ce bloc, à sa hauteur ; numéro vide si le
+ *    premier sous-item le porte (`avant`) ;
  *  - un titre d'exercice collé à l'énoncé ne suit le début de l'énoncé, parti sur
  *    la page suivante, que si le premier morceau de l'énoncé est VIDE (Typst 0.13,
  *    mesuré au compilateur de prod, chantier coupures-pdf § 5). Un `block` qui
@@ -259,13 +273,20 @@ export function generateTypst(ast: DocumentNode, options: TypstTranspilerOptions
  *    coupures-pdf, David, 2026-11-09) : vrai quand le dernier marqueur de coupure
  *    (`TYPST_BREAK_MARKER`, posé avant la chaîne collée) est dans la dernière
  *    colonne de sa page — x + 2 × largeur dépasse la largeur de la page. Une seule
- *    colonne : toujours vrai. Pas encore de marqueur (premier passage) : vrai.
+ *    colonne : toujours vrai. Pas encore de marqueur (premier passage) : vrai ;
+ *  - `ubu-calcul(it)` : calcul sur plusieurs lignes, insécable tant qu'il tient dans 55 %
+ *    de la hauteur de page (paysage et grande taille compris). Plus haut, il pourrait ne
+ *    tenir dans aucune colonne et déborderait : il se coupe. Mesuré à la largeur de la
+ *    colonne quand un marqueur `<ubu-coupure>` la donne.
+ *  - `ubu-code` : ligne de code trop large repliée en retrait (cf. code-typst.ts).
  */
 const PDF_READABILITY_HEADER = [
 	'#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")',
 	'#let ubu-colle() = { let m = query(selector(<ubu-coupure>).before(here())); if m.len() == 0 { return true }; let d = m.last(); let w = if page.flipped { page.height } else { page.width }; type(w) != length or d.location().position().x + 2 * d.value > w }',
-	'#let ubu-item(num, body, w: "a)", tete: none) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let ligne(x) = [#h(-n)#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
+	'#let ubu-calcul(it) = context { let m = query(selector(<ubu-coupure>).before(here())); let t = if m.len() == 0 { measure(it) } else { measure(width: m.last().value, it) }; let h = if page.flipped { page.width } else { page.height }; block(breakable: type(h) == length and t.height > 0.55 * h, it) }',
+	'#let ubu-item(num, body, w: "a)", tete: none, avant: ()) = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; let d = 0.5em; let devant = []; for (m, l) in avant.rev() { let r = d + measure(m).width; devant = [#h(-r)#m#h(d)] + devant; d += measure(l).width + 0.5em }; let ligne(x) = [#h(-n)#devant#box(width: n - 0.5em, align(end, num))#h(0.5em)#x]; pad(left: n, if tete == none { ligne(body) } else { block(sticky: ubu-colle(), ligne(tete)); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
 	'#let ubu-item-bloc(num, body, w: "a)") = { block(sticky: true, above: 1.5em, below: 0pt); v(0pt, weak: true); context { let n = measure(w).width + 0.5em; pad(left: n, { block(sticky: true, above: 0pt, below: 0pt, place(top + left, dx: -n, box(width: n - 0.5em, align(end, num)))); v(0pt, weak: true); body }) }; v(0pt, weak: true); block(above: 0pt, below: 1.5em) }',
+	...CODE_TYPST_DEFINITIONS,
 	'// ubumark: fin de l’en-tête',
 	''
 ].join('\n');
@@ -537,6 +558,12 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 
 		case 'qr':
 			return generateQrTypst(node);
+		case 'engrenages':
+			// Engrenages : la figure à l'arrêt (l'animation est réservée au corrigé à l'écran)
+			return generateEngrenagesTypst(node);
+		case 'tri':
+			// Tri animé : les barres dans l'ordre de départ
+			return generateTriTypst(node);
 		case 'scratch':
 			return generateScratchTypst(node);
 		case 'horloge':
@@ -554,13 +581,14 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'schema-barres':
 			return generateSchemaBarresTypst(node);
 		case 'choice':
-			// Bloc ```choix (case « choix ») : « A) … » par choix, chaque choix rendu en markdown
+			// Bloc ```choix (case « choix ») : une case à cocher par choix (forme par défaut des QCM,
+			// décision de David 2026-12-17 ; avant : « A) … »), chaque choix rendu en markdown
 			return node.choices
-				.map((content, index) => {
+				.map((content) => {
 					const body = parseMarkdown(content)
 						.children.map((block) => generateBlock(block, options))
 						.join('\n\n');
-					return `*${String.fromCharCode(65 + index)})* ${body}`;
+					return `${CASE_VIDE_TYPST} ${body}`;
 				})
 				.join('\n\n');
 
@@ -576,12 +604,33 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'calcul':
 			// Programme de calcul : « À faire sur Chiphre » (la consigne est dans l'énoncé)
 			return generateCalculTypst(node);
+		case 'python-a-ecrire':
+			// Programme Python : le départ en bloc de code (sans éditeur), jamais la solution
+			return generatePythonAEcrireTypst(node);
 		case 'robot':
 			// Robot : le quadrillage ; à produire, « Écris le code : » et 15 cases vides
 			return generateRobotTypst(node);
 		case 'labyrinthe':
 			// Labyrinthe : la grille, l'entrée et les sorties ; en solution, le bon chemin teinté
 			return generateLabyrintheTypst(node);
+		case 'rayer':
+			// Grille à rayer : les nombres et leurs totaux ; en solution, les cases rayées barrées
+			return generateRayerTypst(node);
+		case 'traverser':
+			// Grille à traverser : le départ, les cases, la valeur demandée ; en solution, le chemin teinté
+			return generateTraverserTypst(node);
+		case 'tableur':
+			// Feuille de tableur : cellules ? vides encadrées ; en solution, la formule de l'auteur
+			return generateTableurTypst(node);
+		case 'yohaku':
+			// Grille yohaku : cases à remplir vides, totaux au bord ; en solution, la solution écrite
+			return generateYohakuTypst(node);
+		case 'echiquier':
+			// Échiquier : le tableau de l'auteur ; à construire, un tableau vide et les listes
+			return generateEchiquierTypst(node);
+		case 'motif':
+			// Motif : les étapes données, la grille vide ; en solution, l'étape attendue dessinée
+			return generateMotifTypst(node);
 
 		default:
 			return '';
@@ -683,7 +732,8 @@ function generateInline(node: InlineNode, options: ResolvedTypstTranspilerOption
 			//
 			// Future: When Typst fixes bug #4796, we can reconsider using box().
 			// ============================================================================
-			return wrapInlineDetail(wrapInlineColor(`$${typstMath}$`, node.color), node.detail);
+			const formula = node.bold ? boldFormula(typstMath) : `$${typstMath}$`;
+			return wrapInlineDetail(wrapInlineColor(formula, node.color), node.detail);
 		}
 
 		case 'line-break':
@@ -788,6 +838,19 @@ function widestLabel(pattern: string, first: number, last: number): string {
 }
 
 /**
+ * L'élément commence-t-il par une liste dont la première ligne est du texte
+ * (« 3) a) … », à toute profondeur) ? Son numéro s'écrit alors dans cette ligne.
+ */
+function startsWithSubItemLine(item: ListItemNode): boolean {
+	const first = item.children[0];
+	if (first?.type !== 'list') return false;
+	const subItem = first.items[0];
+	return (
+		subItem?.children[0]?.type === 'paragraph' || (!!subItem && startsWithSubItemLine(subItem))
+	);
+}
+
+/**
  * Generate list node with depth tracking for proper numbering
  *
  * Uses numbered lists for ordered, bullet lists for unordered.
@@ -797,6 +860,8 @@ function widestLabel(pattern: string, first: number, last: number): string {
  * @param options - Generator options
  * @param enumerateDepth - Current enumerate depth (only increments for ordered lists)
  * @param afterItem - Posé à la fin de chaque élément (questions, `afterQuestion`)
+ * @param outerNumbers - Numéros (et largeurs, en Typst) des éléments qui commencent par
+ *   cette liste, écrits dans la première ligne de son premier élément
  * @returns Typst list
  */
 function generateList(
@@ -805,7 +870,8 @@ function generateList(
 	enumerateDepth: number = 0,
 	afterItem?: (index: number) => string,
 	stickyLast = false,
-	chained = false
+	chained = false,
+	outerNumbers: string[] = []
 ): string {
 	// Calculate new depth: only ordered lists increment enumerate depth
 	const newDepth = node.ordered ? enumerateDepth + 1 : enumerateDepth;
@@ -818,7 +884,12 @@ function generateList(
 		? widestLabel(pattern, startNumber, startNumber + node.items.length - 1)
 		: '•';
 	const items = node.items.map((item: ListItemNode, index: number) => {
-		const label = `${node.ordered ? `numbering("${pattern}", ${startNumber + index})` : '[•]'}, w: "${widest}"`;
+		const number = node.ordered ? `numbering("${pattern}", ${startNumber + index})` : '[•]';
+		const outer = index === 0 ? outerNumbers : [];
+		// Numéro confié au premier sous-élément, avec ceux déjà reçus
+		const delegated = startsWithSubItemLine(item);
+		const label = `${delegated ? '[]' : number}, w: "${widest}"`;
+		const before = !delegated && outer.length > 0 ? `, avant: (${outer.join(', ')},)` : '';
 		// Fin de l'élément, après ses sous-éléments (cadre de réponse d'une question)
 		const after = afterItem?.(index) ?? '';
 		// Le cadre n'est jamais séparé de ce qui le précède : élément d'un seul bloc,
@@ -829,13 +900,20 @@ function generateList(
 		const head = keepsWithNext(first, second)
 			? `, tete: [${generateParagraph(first as ParagraphNode, options)}]`
 			: '';
-		const itemContent = generateListItemContent(
+		const rawContent = generateListItemContent(
 			head ? { ...item, children: item.children.slice(1) } : item,
 			options,
 			newDepth,
 			after !== '' && !unbreakable,
-			head !== ''
+			head !== '',
+			delegated ? [...outer, `(${number}, "${widest}")`] : []
 		);
+		// Élément qui commence par une chaîne (sous-question « 1) a) … », titre) : son
+		// numéro est collé à elle, le marqueur de la chaîne passe donc devant l'élément.
+		// Entre les deux, il partirait avec la chaîne et la décision de `ubu-colle()`
+		// s'inverserait à chaque passage : mise en page qui ne converge pas (V385)
+		const opensChain = rawContent.startsWith(`${TYPST_BREAK_MARKER}\n`);
+		const itemContent = opensChain ? rawContent.slice(TYPST_BREAK_MARKER.length + 1) : rawContent;
 		const content = after ? `${itemContent}\n${after}` : itemContent;
 		// Item qui commence par un bloc (formule centrée, cercle…) : numéro à côté du bloc
 		const helper =
@@ -844,8 +922,8 @@ function generateList(
 		// Numéro et première phrase collés au bloc qui suit (`tete`) : marqueur de
 		// coupure devant l'élément, sauf pour le premier d'une liste qui continue
 		// une chaîne (liste collée au paragraphe qui l'introduit)
-		const marker = head !== '' && !(index === 0 && chained);
-		return { helper, num: label + head, content, unbreakable, sticky, marker };
+		const marker = (head !== '' || opensChain) && !(index === 0 && chained);
+		return { helper, num: label + before + head, content, unbreakable, sticky, marker };
 	});
 
 	// `:colonnes N` : grille lue en lignes (a) b) / c) d)). `columns()` de Typst ne se
@@ -882,7 +960,8 @@ function generateListItemContent(
 	options: ResolvedTypstTranspilerOptions,
 	currentDepth: number,
 	stickyLast = false,
-	afterHead = false
+	afterHead = false,
+	outerNumbers: string[] = []
 ): string {
 	const blocks: string[] = [];
 
@@ -900,7 +979,15 @@ function generateListItemContent(
 
 		if (child.type === 'list') {
 			// Nested list - generate with current depth
-			const listContent = generateList(child, options, currentDepth, undefined, sticky, chained);
+			const listContent = generateList(
+				child,
+				options,
+				currentDepth,
+				undefined,
+				sticky,
+				chained,
+				i === 0 ? outerNumbers : []
+			);
 			// Add blank line before nested list if there's content before it
 			if (blocks.length > 0) {
 				blocks.push('\n' + listContent);
@@ -1292,13 +1379,15 @@ function generateAlignedGrid(rows: string[], relationEnColonne = false): string 
 		}
 	}
 
-	return `#align(center)[#grid(
+	return centeredCalculation(
+		`#grid(
   columns: (auto, auto, auto, auto),
   column-gutter: 0.5em,
   row-gutter: 1em,
   align: (right + horizon, center + horizon, left + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)]`;
+)`
+	);
 }
 
 /**
@@ -1321,13 +1410,23 @@ function generateSimpleAlignGrid(rows: string[]): string {
 		}
 	}
 
-	return `#align(center)[#grid(
+	return centeredCalculation(
+		`#grid(
   columns: (auto, auto),
   column-gutter: 0.5em,
   row-gutter: 1em,
   align: (right + horizon, left + horizon),
 ${gridRows.join(',\n')}
-)]`;
+)`
+	);
+}
+
+/**
+ * Calcul sur plusieurs lignes, centré, jamais coupé entre deux colonnes ou pages (V400).
+ * `ubu-calcul` (en-tête de lisibilité) le mesure : trop haut, il se coupe comme avant.
+ */
+function centeredCalculation(grid: string): string {
+	return `#align(center)[#ubu-calcul[${grid}]]`;
 }
 
 // ============================================================================
@@ -1582,6 +1681,16 @@ function wrapInlineColor(content: string, color: NamedColor | undefined): string
 	return `#text(fill: ${namedColorTypst(color)})[${content}];`;
 }
 
+/**
+ * Formule écrite dans du gras (V401). Le `*…*` de Typst ne touche pas une formule : la
+ * règle choisit la police mathématique grasse (New Computer Modern, Chiphre Math), signes
+ * compris ; `math.bold` met lettres et chiffres en gras quand la police n'en a pas (Luciole
+ * Math, repli sans la police grasse). `;` final : voir `wrapInlineDetail`.
+ */
+function boldFormula(typstMath: string): string {
+	return `#{ show math.equation: set text(weight: "bold"); math.bold($${typstMath}$) };`;
+}
+
 function wrapInlineDetail(content: string, kind: DetailKind | undefined): string {
 	if (!kind) return content;
 	if (kind === 'calculation') return `#text(fill: rgb("${CALCULATION_GRAY}"))[${content}];`;
@@ -1595,7 +1704,7 @@ function wrapInlineDetail(content: string, kind: DetailKind | undefined): string
 /**
  * Generate code block node
  *
- * Uses Typst's raw block with language specification.
+ * Typst raw block ; une ligne trop large est repliée en retrait (`ubu-code`, V382).
  *
  * @param node - Code block node
  * @returns Typst raw block
@@ -1604,7 +1713,7 @@ function generateCodeBlock(node: CodeBlockNode): string {
 	// Don't include language to avoid syntax highlighting in PDF output
 	// Unescape markdown escape sequences (handles multiple levels like \\*)
 	const cleanedCode = unescapeMarkdown(node.code);
-	return '```\n' + cleanedCode + '\n```';
+	return codeBlockTypst(cleanedCode);
 }
 
 // ============================================================================
@@ -1780,10 +1889,14 @@ function convertTextcolorCommand(str: string): string {
 
 			const rawColor = result.slice(colorOpenBrace + 1, colorCloseIndex).trim();
 			// Couleur hexadécimale (`{{color:primary.0}}` → `#FF5722`) : `fill: #FF5722` ne compile
-			// pas en Typst, une seule erreur fait échouer tout le PDF
+			// pas en Typst, une seule erreur fait échouer tout le PDF. Toute autre forme qu'un nom
+			// de couleur (`red`, `blue.darken`) est recopiée dans du code Typst : `red)#panic(1)//`
+			// y était évalué (T38). Elle laisse le contenu en noir.
 			const color = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(rawColor)
 				? `rgb("${rawColor}")`
-				: rawColor;
+				: /^[a-zA-Z]+(?:\.[a-zA-Z]+)?$/.test(rawColor)
+					? rawColor
+					: 'black';
 
 			// Look for the second argument (content) immediately after
 			const afterColor = result.slice(colorCloseIndex + 1);
@@ -2511,6 +2624,11 @@ function addImplicitMultiplicationSpaces(str: string): string {
 	// `Delta` (majuscule puis minuscules) n'est pas touché ; `sinA` devient `sin A`.
 	protected_ = protected_.replace(/([a-z])(?=[A-Z])/g, '$1 ');
 
+	// Majuscule devant une majuscule suivie d'une minuscule : deux facteurs (`AOy`, angle de
+	// sommet O = `A Oy`, puis `A O y` ci-dessous ; `ADelta` = `A Delta`). Sans cette coupure,
+	// `[A-Z]{2,}` prenait `AO` et laissait `Oy`, variable inconnue → PDF en échec.
+	protected_ = protected_.replace(/([A-Z])(?=[A-Z][a-z])/g, '$1 ');
+
 	// Apply implicit multiplication to remaining content
 	// Match 2+ lowercase letters, uppercase+lowercase (e.g., Delta, Gamma),
 	// or 2+ uppercase letters (e.g., AB, MI - common in geometry)
@@ -2783,6 +2901,27 @@ function protectLrArguments(text: string): string {
 	return out;
 }
 
+/** Couleur hexadécimale de `\textcolor{#FF5722}{…}`, lue par convertTextcolorCommand */
+const TEXTCOLOR_HEX = /\\textcolor\s*\{\s*$/;
+const HEX_COLOR_END = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*\}\s*\{/;
+
+/**
+ * Chaque `#` de l'auteur → `<<<HASH>>>`, rendu `\#` à la fin de
+ * convertLatexToTypstMath (T38), comme chaque `\#`. Les antislashs sont lus par
+ * paires : le `#` de `\\#` (saut de ligne puis dièse) est protégé lui aussi.
+ * Seule exception : la couleur hexadécimale d'un `\textcolor{#FF5722}{…}`.
+ */
+function protectAuthorHashes(latex: string): string {
+	return latex.replace(/\\[\s\S]|#/g, (token, offset: number) => {
+		// `\#` aussi : collé à un `\\`, il perdait son antislash (`\\\#` → `\\#`)
+		if (token === '\\#') return '<<<HASH>>>';
+		if (token !== '#') return token;
+		const hexColor =
+			TEXTCOLOR_HEX.test(latex.slice(0, offset)) && HEX_COLOR_END.test(latex.slice(offset));
+		return hexColor ? token : '<<<HASH>>>';
+	});
+}
+
 export function convertLatexToTypstMath(latex: string): string {
 	let result = latex;
 
@@ -2826,6 +2965,20 @@ export function convertLatexToTypstMath(latex: string): string {
 		unitPlaceholders.push(unitWritingToTypst(unit));
 		return ` thin <<<UNIT${unitPlaceholders.length - 1}>>>`;
 	});
+
+	// ========================================================================
+	// DIÈSE (Étape 1 sur 2)
+	// ========================================================================
+	// En maths Typst, `#` ouvre du code : `$#panic(1)$` dans un titre d'exercice
+	// était évalué à la compilation et le PDF ne compilait plus (T38). Un `#` de
+	// l'auteur reste un caractère ; mis de côté APRÈS les textes et les unités
+	// (déjà en chaînes Typst) et AVANT les règles qui écrivent `#none`. Sauf la
+	// couleur hexadécimale de `\textcolor{#FF5722}`, que convertTextcolorCommand lit.
+	result = protectAuthorHashes(result);
+
+	// Factorielle suivie d'un égal (`4!=24`) : Typst lit `!=` comme « différent de » et
+	// imprimait « 4 ≠ 24 ». AVANT la conversion de `\neq` en `!=`, seule source légitime.
+	result = result.replace(/!=/g, '! =');
 
 	// ========================================================================
 	// DOUBLE QUOTE AS DOUBLE PRIME (Step 1 of 2)
@@ -2981,7 +3134,9 @@ export function convertLatexToTypstMath(latex: string): string {
 			);
 		const idx = matPrefixes.length;
 		matPrefixes.push(`mat(delim: ${delim}, `);
-		const mat = `<<<mat${idx}>>>${rows.join('; ')})`;
+		// Fin de ligne par un marqueur, rendu `;` à la fin : entre deux lignes à crochets
+		// (`[a] ; [b]`), la règle des intervalles y lisait le `;` de `[a ; b]` (V365)
+		const mat = `<<<mat${idx}>>>${rows.join('<<<MATROW>>> ')})`;
 		return display ? `display(${mat})` : mat;
 	};
 	for (const [env, delim] of Object.entries(matrixDelimiters)) {
@@ -3151,9 +3306,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	}
 
 	// Ellipsis (dots) - MUST be before \cdot conversion
-	result = result.replace(/\\cdots/g, 'dots.c');
-	result = result.replace(/\\vdots/g, 'dots.v');
-	result = result.replace(/\\ddots/g, 'dots.down');
+	// Collés à une commande (`\times\cdots`), ils formaient `\timesdots.c` (V364)
+	result = replaceLatexCmd(result, 'cdots', 'dots.c');
+	result = replaceLatexCmd(result, 'vdots', 'dots.v');
+	result = replaceLatexCmd(result, 'ddots', 'dots.down');
 	result = result.replace(/\\ldots/g, '...');
 	// \dots (et \dotsc, \dotsb, \dotsm d'amsmath) : sortait en texte « dots »
 	result = result.replace(/\\dots[cbmio]?(?![a-zA-Z])/g, '...');
@@ -3433,6 +3589,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Add spaces around to prevent merging with adjacent letters (e.g., "a\:n" -> "a med n", not "amedn")
 	result = result.replace(/\\qquad/g, ' wide ');
 	result = result.replace(/\\quad/g, ' quad ');
+	// Apostrophe après une espace (`\vec{u}\,'`) : sans base, Typst l'imprime en grand sur la
+	// ligne. Une chaîne vide lui en donne une, et l'apostrophe reste en exposant.
+	result = result.replace(/(\\[,:;])\s*(?=')/g, '$1""');
 	result = result.replace(/\\,/g, ' thin ');
 	result = result.replace(/\\:/g, ' med ');
 	result = result.replace(/\\;/g, ' thick ');
@@ -3588,12 +3747,10 @@ export function convertLatexToTypstMath(latex: string): string {
 	// Fix: replace brackets with Typst symbol names (bracket.l / bracket.r)
 	// which render identically but are NOT parsed as delimiters.
 	// Detect interval patterns by the semicolon separator (French notation).
+	// Les lignes d'une matrice sont encore séparées par <<<MATROW>>>, pas par `;`.
 	result = result.replace(
 		/([[\]])\s*([^[\]]*?)\s*;\s*([^[\]]*?)\s*([[\]])/g,
-		(match: string, open: string, left: string, right: string, close: string) => {
-			// Une matrice entre `]` et `[` (ses lignes sont séparées par `;`) n'est pas un
-			// intervalle : ses crochets sont convertis plus bas, un par un
-			if (match.includes('<<<mat')) return match;
+		(_match: string, open: string, left: string, right: string, close: string) => {
 			const openSym = open === '[' ? 'bracket.l' : 'bracket.r';
 			const closeSym = close === '[' ? 'bracket.l' : 'bracket.r';
 			// Leading/trailing spaces prevent variable fusion (e.g., "xbracket.l")
@@ -3664,6 +3821,13 @@ export function convertLatexToTypstMath(latex: string): string {
 	// MATRIX PLACEHOLDER RESTORATION
 	// ========================================================================
 	result = result.replace(/<<<mat(\d+)>>>/g, (_, idx) => matPrefixes[parseInt(idx)]);
+	result = result.replace(/<<<MATROW>>>/g, ';');
+
+	// DIÈSE (Étape 2 sur 2). Un `\` juste devant est le saut de ligne d'un `\\` (règle 10) :
+	// collé, il échapperait l'antislash du dièse (`\\#`) et `#` ouvrirait du code
+	result = result.replace(/(\\?)<<<HASH>>>/g, (_m, lineBreak: string) =>
+		lineBreak ? '\\ \\#' : '\\#'
+	);
 
 	// UNITÉS (Étape 2 sur 2)
 	result = result.replace(/<<<UNIT(\d+)>>>/g, (_, idx) => unitPlaceholders[parseInt(idx)]);
@@ -3680,6 +3844,16 @@ export function convertLatexToTypstMath(latex: string): string {
 // ============================================================================
 // UTILITIES
 // ============================================================================
+
+/**
+ * Case à cocher d'un QCM sur papier (choix en cases des séries figées, `buildSerie`) :
+ * le caractère ☐ est trop petit pour être coché au stylo, une boîte de 0,85 em le remplace ;
+ * ☑ (corrigé) : la même boîte avec une coche. Sans crochets : le texte du corrigé repasse
+ * par un échappement des crochets, qui casserait un `[…]`.
+ */
+const CASE_REGLAGES = 'width: 0.85em, height: 0.85em, stroke: 0.6pt, baseline: 0.1em';
+export const CASE_VIDE_TYPST = `#box(${CASE_REGLAGES})`;
+export const CASE_COCHEE_TYPST = `#box(${CASE_REGLAGES}, align(center + horizon, text(size: 0.8em, "✓")))`;
 
 /**
  * Escape special Typst characters
@@ -3703,7 +3877,15 @@ export function escapeTypst(text: string): string {
 		'>': '\\>'
 	};
 
-	return text.replace(/[\\#$@*_`<>]/g, (match) => replacements[match] || match);
+	return (
+		text
+			.replace(/[\\#$@*_`<>]/g, (match) => replacements[match] || match)
+			// `//` et `/*` ouvrent un commentaire Typst : la fin de la ligne disparaissait (L85).
+			// Sauf après `:` : `https://…` est un lien pour Typst, pas un commentaire
+			.replace(/(?<!:)\/(?=[/*\\])/g, '\\/')
+			.replace(/☐/g, CASE_VIDE_TYPST)
+			.replace(/☑/g, CASE_COCHEE_TYPST)
+	);
 }
 
 /** Formule réduite à une case en pointillés : `\text{……}` (points de suspension ou points) */
@@ -3713,11 +3895,15 @@ const TABLE_CELL_BLANK = /^\s*\\text\{\s*([….]+)\s*\}\s*$/;
  * Texte d'une cellule : échappé, sauf le gras markdown `**…**` rendu en
  * `#strong[…]` (la réponse d'une case texte au corrigé, `**0,3**`, s'affichait
  * avec ses astérisques).
+ * Crochets compris : la cellule (ou le titre d'exercice) est posée dans un bloc
+ * `[…]`, qu'un `]` du texte fermait, et le PDF ne compilait plus (L140).
  */
 function escapeTableCellText(text: string): string {
 	return text
 		.split(/\*\*([^*\n]+)\*\*/)
-		.map((part, i) => (i % 2 === 1 ? `#strong[${escapeTypstBrackets(part)}]` : escapeTypst(part)))
+		.map((part, i) =>
+			i % 2 === 1 ? `#strong[${escapeTypstBrackets(part)}]` : escapeTypstBrackets(part)
+		)
 		.join('');
 }
 
@@ -3763,12 +3949,44 @@ function customInlineMathToTypst(
  * est lu d'abord, de gauche à droite : le `~` d'espace insécable à l'intérieur
  * d'un `$…$` (`1~\unit{h}`) n'ouvre pas de formule. `\~` reste du texte.
  *
+ * Code `` `…` `` (V367, V368) : mis de côté avant tout le reste, donc jamais lu comme
+ * une formule, un gras ou un marquage, puis reposé en texte brut Typst.
+ *
  * @param language - Langue du document (`en` : point décimal ; sinon virgule)
  * @param genericFunctions - Fonctions déclarées de l'exercice (formules `~…~`)
  * @param capitalPairs - Sens de `AB` de l'exercice (formules `~…~`) ; absent : produit
  * @returns Processed content safe for Typst tables
  */
 export function processTableCellContent(
+	content: string,
+	language?: string,
+	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
+	capitalPairs?: ResolvedTypstTranspilerOptions['capitalPairs']
+): string {
+	const codes: string[] = [];
+	const withoutCode = content.replace(CELL_CODE_OR_MATH, (span: string, code?: string) => {
+		if (code === undefined || codes.length >= CELL_CODE_MARKS) return span;
+		// `\~` : tilde littéral, ré-échappé par `restoreCellContent` du parseur
+		codes.push(`\`${unescapeMarkdown(code.replace(/\\~/g, '~'))}\``);
+		return String.fromCodePoint(CELL_CODE_BASE + codes.length - 1);
+	});
+	const typst = cellContentWithoutCode(withoutCode, language, genericFunctions, capitalPairs);
+	if (codes.length === 0) return typst;
+	return typst.replace(
+		/[\u{f0000}-\u{f0fff}]/gu,
+		(mark) => codes[(mark.codePointAt(0) ?? 0) - CELL_CODE_BASE] ?? mark
+	);
+}
+
+/** Une formule (laissée en place) ou un code (capturé), le premier ouvert l'emporte */
+const CELL_CODE_OR_MATH = /\$[^$\n]+\$|(?<![\\~])~(?!~)[^~\n]+~(?!~)|`([^`\n]+)`/g;
+
+/** Repères des codes mis de côté : un caractère à usage privé par code (4096 au plus) */
+const CELL_CODE_BASE = 0xf0000;
+const CELL_CODE_MARKS = 0x1000;
+
+/** Contenu d'une cellule dont les codes sont remplacés par leurs repères. */
+function cellContentWithoutCode(
 	content: string,
 	language?: string,
 	genericFunctions?: ResolvedTypstTranspilerOptions['genericFunctions'],
@@ -3790,7 +4008,7 @@ export function processTableCellContent(
 		);
 		const inner = content.slice(open + 2, close);
 		parts.push(
-			`#strong[${processTableCellContent(inner, language, genericFunctions, capitalPairs)}]`
+			`#strong[${masked.slice(open, close) === content.slice(open, close) ? '' : BOLD_MATH_RULE}${cellContentWithoutCode(inner, language, genericFunctions, capitalPairs)}]`
 		);
 		lastIndex = close + 2;
 	}
@@ -3840,7 +4058,7 @@ function cellMarkedContent(
 		parts.push(
 			cellPlainContent(content.slice(lastIndex, start), language, genericFunctions, capitalPairs)
 		);
-		const rendered = processTableCellContent(inner, language, genericFunctions, capitalPairs);
+		const rendered = cellContentWithoutCode(inner, language, genericFunctions, capitalPairs);
 		// Classe inconnue : texte normal (le message au prof n'est qu'à l'écran)
 		parts.push(wrapInlineDetail(wrapInlineColor(rendered, classes.color), classes.detail));
 		lastIndex = start + match[0].length;
@@ -3848,6 +4066,9 @@ function cellMarkedContent(
 	parts.push(cellPlainContent(content.slice(lastIndex), language, genericFunctions, capitalPairs));
 	return parts.join('');
 }
+
+/** Dans un gras de cellule qui contient une formule : police mathématique grasse (V401) */
+const BOLD_MATH_RULE = '#show math.equation: set text(weight: "bold");';
 
 /** Formules d'une cellule (`$…$`, `~…~`), masquées avant de chercher un marquage */
 const CELL_MATH_SPANS = /\$[^$\n]+\$|(?<![\\~])~(?!~)[^~\n]+~(?!~)/g;
@@ -3990,6 +4211,23 @@ function inlineUbumarkTypst(text: string, options: ResolvedTypstTranspilerOption
 	return `#"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
 
+/** Largeur au plus d'un bloc dans un élément d'associer (celle d'une courbe `petite`) */
+const ASSOCIER_BLOCK_WIDTH = '4.5cm';
+/** Bloc large (tableau de variation, droite graduée…) : lisible à cette largeur */
+const ASSOCIER_WIDE_BLOCK_WIDTH = '7cm';
+
+/**
+ * Ramène le contenu d'un élément d'associer à `width` au plus : mesuré à la
+ * compilation, réduit d'un même facteur en largeur et en hauteur (texte compris),
+ * jamais agrandi. `reflow` : la place prise est celle du bloc réduit. Un bloc qui
+ * prend la largeur qu'on lui donne (tableau de variation : `block(width: 100%)`) se
+ * mesure nul : il reçoit une boîte de `width`, sinon il élargirait la colonne et
+ * éloignerait son numéro.
+ */
+function fitAssocierBlockTypst(body: string, width: string): string {
+	return `#context { let body = [${body}]; let w = measure(body).width; if w > ${width} { let r = ${width} / w * 100%; scale(x: r, y: r, reflow: true, body) } else if w == 0pt { box(width: ${width}, body) } else { body } }`;
+}
+
 /**
  * Bloc ```associer : deux colonnes à relier au crayon. À gauche les éléments, un
  * point « • » au bout de chacun ; à droite les étiquettes, dans l'ordre où l'élève
@@ -4001,22 +4239,25 @@ function generateAssocierTypst(
 	options: ResolvedTypstTranspilerOptions
 ): string {
 	if (node.errors.length > 0) return '';
-	// Un élément contient un bloc (```courbe, lot 2) : éléments numérotés (le corrigé
-	// d'une série dit « 1 → étiquette »), courbe en petit
+	// Un élément contient un bloc d'affichage (courbe, figure, tableau… : outil 27) :
+	// éléments numérotés (le corrigé d'une série dit « 1 → étiquette »), bloc en petit
 	const numbered = node.items.some(associerItemHasBlock);
 	const items = node.items.map((item, k) => {
 		if (!numbered) return inlineUbumarkTypst(item, options);
 		const body = associerItemHasBlock(item)
-			? parseMarkdown(item)
-					.children.map((block) =>
-						generateBlock(
-							block.type === 'courbe' && block.spec
-								? { ...block, spec: { ...block.spec, size: 'petite' } }
-								: block,
-							options
+			? fitAssocierBlockTypst(
+					parseMarkdown(item)
+						.children.map((block) =>
+							generateBlock(
+								block.type === 'courbe' && block.spec
+									? { ...block, spec: { ...block.spec, size: 'petite' } }
+									: block,
+								options
+							)
 						)
-					)
-					.join('\n\n')
+						.join('\n\n'),
+					associerItemIsWide(item) ? ASSOCIER_WIDE_BLOCK_WIDTH : ASSOCIER_BLOCK_WIDTH
+				)
 			: inlineUbumarkTypst(item, options);
 		return `#grid(columns: 2, column-gutter: 0.4em, align: horizon, [*${k + 1}.*], [${body}])`;
 	});

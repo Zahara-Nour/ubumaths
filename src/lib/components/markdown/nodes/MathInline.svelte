@@ -37,6 +37,9 @@
 	import { splitLatexAtBreaks } from '#lib/utils/latex-break-points.ts';
 	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 	import { stripSpeechMarkup } from '#lib/utils/formula-speech/speech-markup.ts';
+	import { hasMeasuredFrame } from '#lib/utils/measured-frame-latex.ts';
+	import { measuredFrames } from '../measured-frame';
+	import { boldFormula } from '../mathlive-bold';
 
 	interface Props {
 		expression: string;
@@ -44,9 +47,19 @@
 		class?: string;
 		/** Configuration for generic function names (f, g, h, P, Q, etc.) */
 		genericFunctions?: GenericFunctionConfig | null;
+		/** Formule dans du gras `**…**` (V401) */
+		bold?: boolean;
 	}
 
-	let { expression, syntax, class: className = '', genericFunctions }: Props = $props();
+	let {
+		expression,
+		syntax,
+		class: className = '',
+		genericFunctions,
+		bold = false
+	}: Props = $props();
+
+	let fontWeight = $derived(bold ? 'bold' : undefined);
 
 	// Langue du contenu (séparateur décimal), posée par MarkdownRenderer
 	const contentLocale = readContentLocale();
@@ -104,6 +117,12 @@
 	onMount(() => {
 		mounted = true;
 	});
+
+	// Solution encadrée (`framedLatex`) : cadre arrondi mesuré et dessiné par-dessus
+	// (`measured-frame.ts`) ; les autres formules n'ont rien à mesurer
+	function frames(source: string) {
+		return (host: HTMLElement) => (hasMeasuredFrame(source) ? measuredFrames(host) : undefined);
+	}
 </script>
 
 {#if unsafe}
@@ -118,12 +137,19 @@
 				lang={english ? 'en' : undefined}
 				>{#each pieces as piece, i (i)}{#if i > 0}<wbr />{/if}<math-span
 						class="inline-math-static {className}"
-						aria-hidden="true">{piece}</math-span
+						aria-hidden="true"
+						style:font-weight={fontWeight}
+						{@attach bold && boldFormula}
+						{@attach frames(piece)}>{piece}</math-span
 					>{/each}</span
 			>
 		{:else}
-			<math-span class="inline-math-static {className}" lang={english ? 'en' : undefined}
-				>{latex}</math-span
+			<math-span
+				class="inline-math-static {className}"
+				lang={english ? 'en' : undefined}
+				style:font-weight={fontWeight}
+				{@attach bold && boldFormula}
+				{@attach frames(latex)}>{latex}</math-span
 			>
 		{/if}
 	{/key}

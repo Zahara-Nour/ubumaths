@@ -13,6 +13,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import BuddyWidget from '../BuddyWidget.svelte';
+import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { BUBBLE_DURATION, GREETING_DELAY } from '../buddy-timing';
 import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
 import { buddyMessages } from '#lib/config/buddy-messages.ts';
@@ -38,7 +39,9 @@ const buddy: BuddyState = {
 	change_count: 0,
 	equipped_skin_id: null,
 	constance_week_start: null,
-	constance_days_this_week: 0
+	constance_days_this_week: 0,
+	chosen_at: '2026-10-01T00:00:00.000Z',
+	choice_reminder_dismissed_at: null
 };
 const RETURN = buddyMessages.pile.return_after_pause;
 /** Début de l'annonce de la Chatterie (suivie du lien « Aller à la Chatterie ») */
@@ -67,6 +70,8 @@ function avatarSrc(): string {
 }
 
 beforeEach(() => {
+	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
+	forgetChatterieAnnouncement();
 	pageState.url = new URL('http://localhost:5175/dashboard');
 	studentCache.hydrateBuddy(buddy);
 });

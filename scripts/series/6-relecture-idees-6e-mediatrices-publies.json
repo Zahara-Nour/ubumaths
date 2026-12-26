@@ -1,0 +1,20 @@
+{
+	"id": "96912504-1b3d-4198-b84f-b953b8bb474f",
+	"title": "Relecture — médiatrices de 6e, 2 modèles publiés complétés",
+	"grade": "6",
+	"description": "Relecture dans /dev/modeles des 2 modèles publiés de 6e auxquels le chantier idees-6e-mediatrices a ajouté 5 variations (1 à la construction, 4 à la propriété caractéristique).",
+	"items": [
+		{
+			"modele": "Construire la médiatrice d'un segment",
+			"templateId": "ed444b1d-6cba-402a-99f7-6dee2f5fc1dd",
+			"quantity": 1,
+			"delay": 180
+		},
+		{
+			"modele": "Propriété caractéristique de la médiatrice",
+			"templateId": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+			"quantity": 1,
+			"delay": 120
+		}
+	]
+}

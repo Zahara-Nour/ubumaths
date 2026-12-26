@@ -1,0 +1,507 @@
+{
+	"id": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
+	"title": "Augmentation",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"statement": "Un article qui coûtait initialement ${{eval:a}}$ Qr voit son prix augmenter de ${{b}}\\%$. Calcule son nouveau prix.\n\nLe nouveau prix est de $?$ Qr.",
+		"correction": {
+			"steps": [
+				"L'augmentation est de ${{b}}\\% \\times {{eval:a}} = {{eval:b%*a}}$ Qr. Le nouveau prix est donc ${{eval:a}} + {{eval:b%*a}} = {{solution}}$ Qr. "
+			]
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1+b/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"message": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ.",
+							"label": "Montant de la hausse seul"
+						},
+						{
+							"answer": "{{if:a==100|{{eval:a*b/100}}|{{eval:a+b}}}}",
+							"message": "Tu as ajouté ${{b}}$ comme un nombre : il faut ajouter ${{b}}~\\%$ de ${{a}}$.",
+							"label": "Pourcentage ajouté comme un nombre"
+						},
+						{
+							"answer": "{{eval:a*(1-b/100)}}",
+							"message": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ.",
+							"label": "Baisse au lieu de hausse"
+						}
+					]
+				}
+			],
+			"statement": "Un article qui coûtait initialement ${{eval:a}}$ Qr voit son prix augmenter de ${{b}}\\%$. Calcule son nouveau prix.\n\nLe nouveau prix est de $?$ Qr.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "2..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*10"
+				},
+				{
+					"name": "b",
+					"expression": "10"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1+b/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"message": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ.",
+							"label": "Montant de la hausse seul"
+						},
+						{
+							"answer": "{{if:a==100|{{eval:a*b/100}}|{{eval:a+b}}}}",
+							"message": "Tu as ajouté ${{b}}$ comme un nombre : il faut ajouter ${{b}}~\\%$ de ${{a}}$.",
+							"label": "Pourcentage ajouté comme un nombre"
+						},
+						{
+							"answer": "{{eval:a*(1-b/100)}}",
+							"message": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ.",
+							"label": "Baisse au lieu de hausse"
+						}
+					]
+				}
+			],
+			"statement": "Un article qui coûtait initialement ${{eval:a}}$ Qr voit son prix augmenter de ${{b}}\\%$. Calcule son nouveau prix.\n\nLe nouveau prix est de $?$ Qr.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "2..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*10"
+				},
+				{
+					"name": "b",
+					"expression": "20"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1+b/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"message": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ.",
+							"label": "Montant de la hausse seul"
+						},
+						{
+							"answer": "{{if:a==100|{{eval:a*b/100}}|{{eval:a+b}}}}",
+							"message": "Tu as ajouté ${{b}}$ comme un nombre : il faut ajouter ${{b}}~\\%$ de ${{a}}$.",
+							"label": "Pourcentage ajouté comme un nombre"
+						}
+					]
+				}
+			],
+			"statement": "Un article qui coûtait initialement ${{eval:a}}$ Qr voit son prix augmenter de ${{b}}\\%$. Calcule son nouveau prix.\n\nLe nouveau prix est de $?$ Qr.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "2..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*10"
+				},
+				{
+					"name": "b",
+					"expression": "50"
+				}
+			]
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(1+b/100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"message": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ.",
+							"label": "Montant de la hausse seul"
+						},
+						{
+							"answer": "{{if:a==100|{{eval:a*b/100}}|{{eval:a+b}}}}",
+							"message": "Tu as ajouté ${{b}}$ comme un nombre : il faut ajouter ${{b}}~\\%$ de ${{a}}$.",
+							"label": "Pourcentage ajouté comme un nombre"
+						},
+						{
+							"answer": "{{eval:a*(1-b/100)}}",
+							"message": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ.",
+							"label": "Baisse au lieu de hausse"
+						}
+					]
+				}
+			],
+			"statement": "Un article qui coûtait initialement ${{eval:a}}$ Qr voit son prix augmenter de ${{b}}\\%$. Calcule son nouveau prix.\n\nLe nouveau prix est de $?$ Qr.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "2..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:a1*10"
+				},
+				{
+					"name": "b",
+					"expression": "100"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["165"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "150",
+				"b": "10",
+				"a1": "15"
+			},
+			"description": "v0 10 % de 150",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "10",
+				"a1": "2"
+			},
+			"description": "v0 10 % de 20",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["220"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "200",
+				"b": "10",
+				"a1": "20"
+			},
+			"description": "v0 10 % de 200",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["180"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "150",
+				"b": "20",
+				"a1": "15"
+			},
+			"description": "v1 20 % de 150",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "20",
+				"a1": "2"
+			},
+			"description": "v1 20 % de 20",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["240"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "200",
+				"b": "20",
+				"a1": "20"
+			},
+			"description": "v1 20 % de 200",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["225"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "150",
+				"b": "50",
+				"a1": "15"
+			},
+			"description": "v2 50 % de 150",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "50",
+				"a1": "2"
+			},
+			"description": "v2 50 % de 20",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "200",
+				"b": "50",
+				"a1": "20"
+			},
+			"description": "v2 50 % de 200",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "150",
+				"b": "100",
+				"a1": "15"
+			},
+			"description": "v3 100 % de 150",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20",
+				"b": "100",
+				"a1": "2"
+			},
+			"description": "v3 100 % de 20",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["400"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "200",
+				"b": "100",
+				"a1": "20"
+			},
+			"description": "v3 100 % de 200",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "150",
+				"b": "10",
+				"a1": "15"
+			},
+			"description": "seulement la variation",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "200",
+				"b": "50",
+				"a1": "20"
+			},
+			"description": "augmentation seule",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 150 + 10",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "10"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $10$ comme un nombre : il faut ajouter $10~\\%$ de $150$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 hausse seule",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "10"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 baisse",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "10"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 150 + 20",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "20"
+			},
+			"answers": ["170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $20$ comme un nombre : il faut ajouter $20~\\%$ de $150$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 hausse seule",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "20"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 baisse",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "20"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 150 + 50",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "50"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $50$ comme un nombre : il faut ajouter $50~\\%$ de $150$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 hausse seule",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "50"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 150 + 100",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "100"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $100$ comme un nombre : il faut ajouter $100~\\%$ de $150$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 hausse seule",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "100"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'augmentation seule : il faut encore l'ajouter au prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3 baisse",
+			"variationIndex": 3,
+			"variables": {
+				"a1": "15",
+				"a": "150",
+				"b": "100"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une baisse : le prix augmente, l'augmentation s'ajoute au prix de départ."
+			}
+		}
+	]
+}

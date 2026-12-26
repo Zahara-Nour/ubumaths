@@ -1,0 +1,70 @@
+{
+	"migration": "supabase/migrations/20261214224523_questions_tspe_series_equa_diff_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "589323f2-cf61-438a-975f-29f55d441bb4",
+			"title": "Carte : primitives de sinus et cosinus",
+			"fichier": "N1-cours-carte-primitives-sinus-cosinus.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "primitives des fonctions de référence",
+			"points": ["TSPE-605"]
+		},
+		{
+			"id": "f7e861ae-fdef-417b-b766-e20cf1ef292d",
+			"title": "Carte : primitives de la forme (v′∘u)×u′",
+			"fichier": "N2-cours-carte-forme-v-rond-u-fois-u-prime.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "118082b2-b12d-4fa9-90b0-24e6bd25e319",
+			"title": "Méthode : quelle forme (v′∘u)×u′ reconnaître ?",
+			"fichier": "N3-methode-quelle-forme-v-rond-u-fois-u-prime.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = f",
+			"sousNotion": "forme (v′∘u)×u′",
+			"points": ["TSPE-468"]
+		},
+		{
+			"id": "f0c7b948-e743-4e0c-9ba3-b914d7c37a8b",
+			"title": "Carte : solutions de y′ = ay + f",
+			"fichier": "N4-cours-carte-solutions-y-prime-egal-ay-plus-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "b562ee4f-4f3f-4cbe-bad3-64765b6c649c",
+			"title": "Cours : les solutions de y′ = ay + f",
+			"fichier": "N5-cours-solutions-y-prime-egal-ay-plus-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "7e2d43f5-e6e7-4690-89fb-e35f3a48ade1",
+			"title": "Méthode : résoudre y′ = ay + f avec une solution particulière",
+			"fichier": "N6-methode-resoudre-y-prime-egal-ay-plus-f.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		},
+		{
+			"id": "87a4e46a-a45e-4c7f-b4a9-46ab0e5e0055",
+			"title": "Solution particulière de y′ = ay + f de forme donnée",
+			"fichier": "N7-application-solution-particuliere-de-forme-donnee.json",
+			"branche": "Équations différentielles",
+			"notion": "y′ = ay + f",
+			"sousNotion": null,
+			"points": ["TSPE-470"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

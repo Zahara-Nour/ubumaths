@@ -2,7 +2,7 @@
 dans scripts/questions/2de-algorithmes-5/.
 
 Phase 0 validée par David le 2026-11-08 (D3 du journal
-« docs/wip/questions-2de-demonstrations-progress.md », § 9) : un point par modèle, chacun sur la
+« docs/archive/wip/questions-2de-demonstrations-progress.md », § 9) : un point par modèle, chacun sur la
 sous-notion existante de son point, niveau après ceux déjà présents (relevé prod du 2026-11-08) :
 
 | # | Point | Titre                                                    | Niv. | Nœud du modèle                          |

@@ -1,3 +1,12 @@
+## En clair
+
+Les **bornes** des points du programme de l'enseignement scientifique de 1re : pour chaque point, **jusqu'où peut aller une
+question** qu'on y rattache sans sortir du programme. Par exemple : pas de discriminant : les racines d'un trinôme se lisent sur sa forme factorisée. Chaque borne cite sa
+source (le BO, un document d'accompagnement, une lecture expliquée, ou une décision de David).
+Elles servent à écrire un modèle de questions neuf et à vérifier qu'un modèle existant peut
+être rattaché au point. Vue d'ensemble : [L'arbre des notions et les points des
+programmes](../../arbre-des-notions.md).
+
 # Bornes des points de première, mathématiques de l'enseignement scientifique
 
 Objectif : pour chaque point de programme actif du programme de mathématiques intégré à l'enseignement scientifique de 1re générale (`grade` = `1_GEN`), dire jusqu'où vont les questions qu'on peut y rattacher (« seulement »). Ces bornes serviront à juger qu'un modèle de question reste **entièrement** dans le point. 64 points lus dans `points-lycee.csv` (base locale, empreinte identique à la prod le 2026-10-22).

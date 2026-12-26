@@ -6,7 +6,7 @@
  *   - getClassTopObservablesToConsolidate → Widget G (top observables % minus)
  *
  * Performance : approche batchée (1-3 queries par fonction).
- * Cf. `docs/systeme/analytique-prof.md` §4.
+ * Cf. `docs/systeme/analytique-prof.md` § Les widgets.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -53,6 +53,8 @@ export interface TopObservableToConsolidate {
 		display_name: string;
 		last_attempt_at: string | null;
 	}[];
+	/** Base du pourcentage : les élèves observés sur l'observable (« 3 sur 4 », V299). */
+	students_total: number;
 	minus_pct: number;
 }
 
@@ -303,6 +305,7 @@ export async function getClassTopObservablesToConsolidate(
 			subdimension_name: sk.math_competence_subdimensions?.name ?? null,
 			competence_code: sk.math_competence_subdimensions?.math_competences?.code ?? null,
 			students_concerned: concerned,
+			students_total: observedCount,
 			minus_pct: observedCount > 0 ? Math.round((minusList.length / observedCount) * 100) : 0
 		};
 	});

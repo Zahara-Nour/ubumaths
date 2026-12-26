@@ -1,0 +1,30 @@
+{
+	"title": "Une suite et un logarithme qui ne se rencontrent jamais",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"logarithme",
+		"continuite-tvi"
+	],
+	"points": [
+		"TSPE-386",
+		"TSPE-402",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-444",
+		"1SPE-224"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"3 : « pour tout ∈ ℕ » (n manquant dans une des transcriptions) écrit « pour tout n ∈ ℕ » ; 3.a : « la suite v » écrit « la suite (vn) ».",
+		"Tableau de variations : ligne nommée g(x) au lieu de « Variations de g », trop long sur un téléphone."
+	]
+}

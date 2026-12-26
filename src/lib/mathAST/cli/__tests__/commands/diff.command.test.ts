@@ -538,7 +538,11 @@ describe('DiffCommand', () => {
 
 			const result = command.execute(ctx);
 			expect(result.success).toBe(false);
-			expect(result.error?.code).toBe('PARSE_ERROR');
+			// V217 : un refus écrit pour l'élève
+			expect(result.error?.code).toBe('INPUT_REFUSED');
+			expect(result.error?.message).toBe(
+				'Rien à dériver : écris une expression après « dériver », comme dériver x^3.'
+			);
 		});
 
 		it('returns error for invalid expression', () => {

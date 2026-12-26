@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	assignEvaluationSchema,
-	classIdsFieldSchema,
+	assignTargetsFieldSchema,
 	createEvaluationFormSchema,
 	createSeriesSchema,
 	evaluationSettingsSchema,
@@ -83,6 +83,67 @@ describe('updateSeriesSchema', () => {
 	it('description vide fournie : effacée (null)', () => {
 		const result = updateSeriesSchema.safeParse({ title: 'Nouveau', description: '  ' });
 		expect(result.success && result.data.description).toBeNull();
+	});
+});
+
+describe('notion et type de série (bilan-chapitre)', () => {
+	const NOTION = '7d3b8c40-5e6f-4a01-9c2d-3e4f5a6b7c8d';
+	const valid = { title: 'Arbres', grade: '1_SPE', items: [ITEM] };
+
+	it('facultatifs : une série sans notion ni type reste valide', () => {
+		const result = createSeriesSchema.safeParse(valid);
+		expect(result.success && result.data.series_type).toBeUndefined();
+	});
+
+	it('accepte une notion et un type connus, ou null pour les effacer', () => {
+		expect(
+			createSeriesSchema.safeParse({ ...valid, notion_node_id: NOTION, series_type: 'review' })
+				.success
+		).toBe(true);
+		expect(
+			createSeriesSchema.safeParse({ ...valid, notion_node_id: null, series_type: null }).success
+		).toBe(true);
+	});
+
+	it.each(['bilan', 'Cours', '', 'quiz'])('refuse le type « %s »', (series_type) => {
+		expect(createSeriesSchema.safeParse({ ...valid, series_type }).success).toBe(false);
+	});
+
+	it('refuse une notion qui n’est pas un UUID', () => {
+		expect(createSeriesSchema.safeParse({ ...valid, notion_node_id: 'arbres' }).success).toBe(
+			false
+		);
+	});
+
+	it('une modification du type seul suffit (série verrouillée comprise)', () => {
+		expect(updateSeriesSchema.safeParse({ series_type: 'course' }).success).toBe(true);
+		expect(updateSeriesSchema.safeParse({ notion_node_id: null }).success).toBe(true);
+	});
+});
+
+describe('nom de groupe et partie (bilan-chapitre, PR 2)', () => {
+	const valid = { title: 'Arbres', grade: '1_SPE', items: [ITEM] };
+
+	it('espaces en trop retirés, vide → null (effacé)', () => {
+		const result = createSeriesSchema.safeParse({
+			...valid,
+			group_name: '  Arbres   pondérés ',
+			part_name: '   '
+		});
+		expect(result.success && result.data.group_name).toBe('Arbres pondérés');
+		expect(result.success && result.data.part_name).toBeNull();
+	});
+
+	it('refuse plus de 80 caractères', () => {
+		expect(createSeriesSchema.safeParse({ ...valid, group_name: 'x'.repeat(81) }).success).toBe(
+			false
+		);
+		expect(updateSeriesSchema.safeParse({ part_name: 'x'.repeat(81) }).success).toBe(false);
+	});
+
+	it('une modification du nom de groupe ou de la partie seule suffit', () => {
+		expect(updateSeriesSchema.safeParse({ group_name: 'Arbres' }).success).toBe(true);
+		expect(updateSeriesSchema.safeParse({ part_name: null }).success).toBe(true);
 	});
 });
 
@@ -189,10 +250,21 @@ describe('assignations', () => {
 		expect(assignEvaluationSchema.safeParse({ class_ids: [CLASS_ID] }).success).toBe(true);
 	});
 
-	it('classIdsFieldSchema relit la liste sérialisée', () => {
-		expect(classIdsFieldSchema.safeParse(JSON.stringify([CLASS_ID])).success).toBe(true);
-		expect(classIdsFieldSchema.safeParse('[]').success).toBe(false);
-		expect(classIdsFieldSchema.safeParse('pas du json').success).toBe(false);
+	it('assignTargetsFieldSchema relit classes et élèves sérialisés (D23)', () => {
+		const read = (class_ids: string | null, student_ids: string | null) =>
+			assignTargetsFieldSchema.safeParse({ class_ids, student_ids });
+		expect(read(JSON.stringify([CLASS_ID]), null).data).toEqual({
+			class_ids: [CLASS_ID],
+			student_ids: []
+		});
+		expect(read(null, JSON.stringify([CLASS_ID])).data).toEqual({
+			class_ids: [],
+			student_ids: [CLASS_ID]
+		});
+		expect(read('[]', '[]').success).toBe(false);
+		expect(read(null, null).success).toBe(false);
+		expect(read('pas du json', null).success).toBe(false);
+		expect(read(null, JSON.stringify(['pas-un-uuid'])).success).toBe(false);
 	});
 });
 

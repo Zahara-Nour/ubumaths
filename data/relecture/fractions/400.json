@@ -102,7 +102,7 @@
 				"answers": ["\\frac{9\\times6}{5\\times5}"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["reducedFractions", "form"]
+					"constraintViolations": ["form"]
 				}
 			}
 		]

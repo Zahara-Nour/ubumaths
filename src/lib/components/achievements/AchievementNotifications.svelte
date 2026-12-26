@@ -24,7 +24,7 @@
 	  let { data } = $props();
 	</script>
 
-	<AchievementNotifications supabase={data.supabase} userId={data.session.user.id} />
+	<AchievementNotifications supabase={data.supabase} userId={data.user.id} />
 	```
 -->
 

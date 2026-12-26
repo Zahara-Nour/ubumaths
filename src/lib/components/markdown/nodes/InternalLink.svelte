@@ -69,7 +69,13 @@
 			label,
 			context: {
 				classId: rawClassId && UUID.test(rawClassId) ? rawClassId : undefined,
-				shareToken: shareToken ?? fromContext.shareToken
+				shareToken: shareToken ?? fromContext.shareToken,
+				worksheetLinks: fromContext.worksheetLinks,
+				blocklyLinks: fromContext.blocklyLinks,
+				assessmentLinks: fromContext.assessmentLinks,
+				exerciseLinks: fromContext.exerciseLinks,
+				pythonLinks: fromContext.pythonLinks,
+				constructionLinks: fromContext.constructionLinks
 			}
 		});
 	});

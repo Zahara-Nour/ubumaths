@@ -1,0 +1,29 @@
+{
+	"title": "Vrai ou faux : variations, limite, primitive et intégrale",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"derivation",
+		"continuite-tvi",
+		"limites-fonctions",
+		"primitives",
+		"equations-differentielles",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-430",
+		"TSPE-580",
+		"TSPE-462",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"« ci- dessous » corrigé en « ci-dessous ».",
+		"Tableau de l'affirmation A : la ligne « variations de f » s'appelle f(x) dans notre bloc.",
+		"Affirmation E : on vérifie seulement qu'une fonction est solution ; aucun point TSPE ne dit ce geste. Thème « équations différentielles » gardé car la question entière porte dessus."
+	]
+}

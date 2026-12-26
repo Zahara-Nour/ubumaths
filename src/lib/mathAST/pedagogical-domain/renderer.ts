@@ -152,8 +152,14 @@ function singleIntervalToLatex(interval: Interval): string {
 
 function periodicToLatex(domain: PeriodicExclusion): string {
 	const multiple = periodMultipleToLatex(domain.period);
-	const isZeroBase = numericValue(domain.basePoint) === 0;
-	const points = isZeroBase ? multiple : `${valueToLatex(domain.basePoint)}+${multiple}`;
+	// Comme le solveur écrit ses solutions (ADR 0047) : les points isolés
+	// d'abord, puis une écriture par point de base, dans le même ensemble :
+	// ℝ ∖ {1 ; π/2 + kπ, k ∈ ℤ}
+	const isolated = sortByValue(domain.isolatedPoints).map(valueToLatex);
+	const families = domain.basePoints.map((basePoint) =>
+		numericValue(basePoint) === 0 ? multiple : `${valueToLatex(basePoint)}+${multiple}`
+	);
+	const points = [...isolated, ...families].join(' \\,;\\, ');
 	return `\\mathbb{R}\\setminus\\left\\{${points},\\ k\\in\\mathbb{Z}\\right\\}`;
 }
 

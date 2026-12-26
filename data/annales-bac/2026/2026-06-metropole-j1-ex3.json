@@ -1,0 +1,28 @@
+{
+	"title": "Le chauffage d'une pièce, entre 18 °C et 20 °C",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-445",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-577",
+		"TSPE-387",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ1ME1",
+	"notes": [
+		"B.5 : « la température de la pièce, est inférieure » (virgule en trop dans le sujet officiel) corrigé en « la température de la pièce est inférieure ».",
+		"B.5.a : les numéros de ligne du programme sont écrits en commentaires, le bloc de code ne les affichant pas."
+	]
+}

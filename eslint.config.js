@@ -20,6 +20,15 @@ const svelteConfig = loadedSvelteConfig && { ...loadedSvelteConfig, version: und
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
+// `canonicalForm` au lieu de `denormalize(normalize(…))` : partagée par les deux
+// blocs `no-restricted-syntax` ci-dessous.
+const CANONICAL_FORM_RULE = {
+	selector:
+		"CallExpression[callee.name='denormalize'] > CallExpression.arguments[callee.name='normalize']",
+	message:
+		'Écrire `canonicalForm(…)` (`#lib/mathAST/normal/canonical-form.ts`) au lieu de `denormalize(normalize(…))`.'
+};
+
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 	{
@@ -98,6 +107,28 @@ export default defineConfig(
 			'supabase/require-error-check': 'error'
 		}
 	},
+	// `use:enhance` passe par celui du projet (`#lib/utils/enhance.ts`) : sur une
+	// coupure réseau, il garde la page et la saisie au lieu d'afficher « 500 ».
+	// Un import direct de SvelteKit ferait retomber le formulaire dans le piège.
+	{
+		files: ['src/**/*.ts', 'src/**/*.svelte'],
+		ignores: ['src/lib/utils/enhance.ts'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							name: '$app/forms',
+							importNames: ['enhance', 'applyAction'],
+							message:
+								"Importer `enhance` et `applyAction` depuis '#lib/utils/enhance.ts' : ils gardent la page et la saisie quand la connexion est perdue."
+						}
+					]
+				}
+			]
+		}
+	},
 	// La forme canonique d'une expression a un nom : `canonicalForm`
 	// (`#lib/mathAST/normal/canonical-form.ts`). Écrit en ligne, l'appel se
 	// recopie sans qu'on sache qu'il sert à comparer ou à calculer, pas à
@@ -107,13 +138,31 @@ export default defineConfig(
 		files: ['src/**/*.ts', 'src/**/*.svelte'],
 		ignores: ['src/**/__tests__/**', 'src/**/*.test.ts', 'src/**/*.spec.ts'],
 		rules: {
+			'no-restricted-syntax': ['error', CANONICAL_FORM_RULE]
+		}
+	},
+	// Règle 2 de CLAUDE.md : `MySelect` / `MyCheckbox`, jamais `<select>` ni
+	// `<input type="checkbox">` natifs (style du site, 44 px au doigt). Le bloc
+	// redonne la règle `canonicalForm` : un second `no-restricted-syntax`
+	// remplace le premier au lieu de s'y ajouter. Hors garde : les briques de
+	// Shadcn (`ui/`, le calendrier y garde ses listes natives) et les pages `/dev/`.
+	{
+		files: ['src/**/*.svelte'],
+		ignores: ['src/**/__tests__/**', 'src/lib/components/ui/**', 'src/routes/**/dev/**'],
+		rules: {
 			'no-restricted-syntax': [
 				'error',
+				CANONICAL_FORM_RULE,
+				{
+					selector: "SvelteElement[kind='html'][name.name='select']",
+					message:
+						'Liste déroulante : `MySelect` (`#lib/components/MySelect.svelte`), jamais `<select>` natif (règle 2 de CLAUDE.md).'
+				},
 				{
 					selector:
-						"CallExpression[callee.name='denormalize'] > CallExpression.arguments[callee.name='normalize']",
+						"SvelteElement[kind='html'][name.name='input'] > SvelteStartTag > SvelteAttribute[key.name='type'] > SvelteLiteral[value='checkbox']",
 					message:
-						'Écrire `canonicalForm(…)` (`#lib/mathAST/normal/canonical-form.ts`) au lieu de `denormalize(normalize(…))`.'
+						'Case à cocher : `MyCheckbox` (`#lib/components/MyCheckbox.svelte`), jamais `<input type="checkbox">` natif (règle 2 de CLAUDE.md).'
 				}
 			]
 		}

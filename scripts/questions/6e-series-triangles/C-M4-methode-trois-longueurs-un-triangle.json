@@ -1,0 +1,103 @@
+{
+	"id": "ec60179c-9ad7-4876-901a-8f52ee888d31",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Méthode : trois longueurs donnent-elles un triangle ?",
+	"description": "Choix de la démarche : comparer la plus grande longueur à la somme des deux autres (longueurs tirées ; pièges : les deux petites, la somme des trois, 10 cm)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Peut-on construire un triangle de côtés ${{a}}\\,\\text{cm}$, ${{b}}\\,\\text{cm}$ et ${{c}}\\,\\text{cm}$ ? Pour le savoir sans le construire, que faire ?\n\n```choix\n- Comparer la plus grande longueur à la somme des deux autres\n- Comparer les deux plus petites longueurs entre elles\n- Ajouter les trois longueurs\n- Regarder si une des longueurs dépasse $10\\,\\text{cm}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "4..7"
+				},
+				{
+					"name": "c",
+					"expression": "8..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace le plus long côté ; les deux arcs, de rayons les deux autres longueurs, ne se rejoignent que si ces deux longueurs **réunies** dépassent la plus grande.",
+					"Ici : ${{a}}+{{b}}={{eval:a+b}}$, à comparer à ${{c}}$. Le total des trois, ou la comparaison des deux petites, ne disent rien des arcs."
+				]
+			},
+			"hint": "Imagine le plus long côté tracé, et les deux arcs à ses bouts."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "plus grande contre somme des deux autres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux petites entre elles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des trois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus de 10 cm",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

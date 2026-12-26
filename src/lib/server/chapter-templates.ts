@@ -40,6 +40,7 @@ import {
 } from './template-content';
 import { createServiceRoleClient } from './serviceRoleClient';
 import { DEFAULT_SECTION_TITLES } from './chapter-sections';
+import { nextChapterDisplayOrder } from './chapters';
 import {
 	LINKED_TABLES_SECTIONS_LAST,
 	adoptMappedRows,
@@ -541,7 +542,8 @@ export async function listChapterTemplates(
 				checklistItemCount: counts.checklistItemCount,
 				exerciseCount: counts.exerciseCount,
 				worksheetCount: counts.worksheetCount,
-				seriesCount: counts.seriesCount
+				seriesCount: counts.seriesCount,
+				blocklyCount: counts.blocklyCount
 			};
 		});
 
@@ -694,6 +696,10 @@ export async function instantiateTemplate(
 			};
 		}
 
+		// En dernier dans la classe, comme un chapitre créé à la main.
+		const next = await nextChapterDisplayOrder(input.classId, supabase);
+		if (next.error) return { data: null, error: next.error };
+
 		const { data: chapter, error: chapterError } = await supabase
 			.from('class_chapters')
 			.insert({
@@ -703,7 +709,7 @@ export async function instantiateTemplate(
 				is_visible: input.isVisible ?? false,
 				color: template.color,
 				icon: template.icon,
-				display_order: 0 // Will be updated by trigger or manually
+				display_order: next.displayOrder
 			})
 			.select()
 			.single();

@@ -98,6 +98,21 @@ describe('executor — step durations', () => {
 		executor.load('@instrument("regle")');
 		expect(executor.stepDurations[0]).toBe(0);
 	});
+
+	// L186 : les durées minimales se divisent aussi par la vitesse.
+	it('@vitesse(5) raccourcit vraiment un petit cercle tracé au compas', () => {
+		const durationOf = (prefix: string) => {
+			const executor = new ConstructionExecutor();
+			executor.load(`${prefix}O = point(0, 0)\ncercle(O, 0.1)`);
+			const durations = executor.stepDurations;
+			return durations[durations.length - 1];
+		};
+		const normal = durationOf('');
+		const fast = durationOf('@vitesse(5)\n');
+		expect(fast).toBeLessThan(normal / 2);
+		// Une vitesse < 1 n'allonge pas les planchers (revue : plafond de 5 s dépassé sinon)
+		expect(durationOf('@vitesse(0.1)\n')).toBeLessThan(15_000);
+	});
 });
 
 // ─── Instrument movement consistency ────────────────────────

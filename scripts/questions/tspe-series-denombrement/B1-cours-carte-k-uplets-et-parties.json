@@ -1,0 +1,45 @@
+{
+	"id": "bf7c214c-5096-4fe3-9cc7-1b4edac9fd33",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > k-uplets",
+		"point": "TSPE-307"
+	},
+	"title": "Cours : nombre de k-uplets et de parties d'un ensemble",
+	"description": "Carte de cours : n puissance k k-uplets, 2 puissance n parties",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E$ a $n$ éléments. Combien y a-t-il de $k$-uplets d'éléments de $E$ ? de parties de $E$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $E$ un ensemble à $n$ éléments et $k$ un entier naturel non nul.",
+					"Un **$k$-uplet** d'éléments de $E$ est une liste ordonnée $(x_1\\,;\\ldots\\,;x_k)$ d'éléments de $E$, distincts ou non. Il y en a $n^k$.",
+					"Une **partie** de $E$ est un ensemble d'éléments de $E$ (sans ordre). $E$ a $2^n$ parties, la partie vide et $E$ comprises."
+				]
+			},
+			"hint": "Pour chaque terme du $k$-uplet, combien de choix ? Pour chaque élément de $E$, est-il dans la partie ou non ?"
+		},
+		{
+			"statement": "Qu'est-ce qu'un $k$-uplet d'un ensemble $E$ ? Combien $E$ en a-t-il s'il a $n$ éléments ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $E$ un ensemble à $n$ éléments et $k$ un entier naturel non nul.",
+					"Un **$k$-uplet** d'éléments de $E$ est une liste ordonnée $(x_1\\,;\\ldots\\,;x_k)$ d'éléments de $E$, distincts ou non. Il y en a $n^k$.",
+					"Une **partie** de $E$ est un ensemble d'éléments de $E$ (sans ordre). $E$ a $2^n$ parties, la partie vide et $E$ comprises."
+				]
+			},
+			"hint": "L'ordre compte, les répétitions sont permises."
+		}
+	],
+	"testSpecs": []
+}

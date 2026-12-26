@@ -1,7 +1,9 @@
+import { throwServerError } from '#lib/server/utils/error-handler.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { classStudentsQuerySchema } from '#lib/server/validation/admin.ts';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
+import { activeClassIds } from '#lib/server/admin-user-classes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/class-students/+server');
@@ -24,7 +26,8 @@ const logger = createServerLogger('api/admin/class-students/+server');
  *
  * RETURNS:
  * Object with users array: { users: [...] }
- * Each user has: id, firstname, lastname, email, role, avatar_url, schools, class_members, class_ids
+ * Each user has: id, firstname, lastname, email, role, status, avatar_url, schools, class_members, class_ids
+ * (`status` : la fiche ne montre « Réinitialiser le mot de passe » qu'à un élève approuvé, V320)
  *
  * @example
  * fetch('/api/admin/class-students?class_id=abc-123')
@@ -69,10 +72,11 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 					email,
 					avatar_url,
 					role,
+					status,
 					school_id,
 					is_test,
 					schools (name),
-					class_members (class_id)
+					class_members (class_id, status)
 				)
 			`
 			)
@@ -80,8 +84,11 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			.eq('status', 'active');
 
 		if (queryError) {
-			logger.error('[GET /api/admin/class-students] Error fetching students:', queryError);
-			throw error(500, `Impossible de charger les élèves de la classe : ${queryError.message}`);
+			throwServerError(
+				'api/admin/class-students',
+				queryError,
+				'Impossible de charger les élèves de la classe'
+			);
 		}
 
 		// Transform the nested structure to flat user objects
@@ -95,8 +102,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 
 				return {
 					...profile,
-					// Transform class_members array to class_ids array for easier use
-					class_ids: profile.class_members?.map((cm: { class_id: string }) => cm.class_id) || []
+					// Classes d'aujourd'hui : une classe quittée garde son inscription, archivée
+					class_ids: activeClassIds(profile.class_members)
 				};
 			})
 			.filter((user) => user !== null)

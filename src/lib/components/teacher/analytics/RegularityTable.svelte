@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
+	import { projectionName, type ProjectionNumbers } from './projection-names.ts';
 
 	// Types
 
@@ -26,6 +27,8 @@
 		weeks: RegularityWeek[];
 		students: RegularityStudent[];
 		anonymized?: boolean;
+		/** Numéros du mode projection, communs à la page (V298) */
+		projectionNumbers?: ProjectionNumbers;
 		/** Libellé de la colonne des noms */
 		label?: string;
 		/** Colonne des noms ; sans elle, une case se lit sans nom (carnet : le prénom est en titre) */
@@ -78,6 +81,7 @@
 		weeks,
 		students,
 		anonymized = false,
+		projectionNumbers,
 		label = lore.entities.student,
 		showNames = true,
 		unit = 'actif',
@@ -148,7 +152,7 @@
 	}
 
 	function studentDisplay(s: RegularityStudent, idx: number): string {
-		return anonymized ? `${lore.entities.student} ${idx + 1}` : s.display_name;
+		return anonymized ? projectionName(projectionNumbers, s.id, idx) : s.display_name;
 	}
 
 	/** Nom en tête du texte d'une case ; aucun sans colonne de noms */

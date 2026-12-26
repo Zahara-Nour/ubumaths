@@ -1,0 +1,402 @@
+{
+	"id": "59ab65d6-94d9-4cb7-be78-48c5184262f5",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Problème : factoriser avec l'identité de Sophie Germain",
+	"description": "Pour aller plus loin : x⁴ + 4 et x⁴ + 64 écrits comme différence de deux carrés, puis factorisés (erreurs : double produit, carré au lieu du nombre, signes des facteurs)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'identité de Sophie Germain permet de factoriser certaines expressions qui ne semblent pas factorisables. On veut factoriser $A=x^4+4$.\n\n1. Développe $(x^2+2)^2$ (forme réduite).\n\n$?$\n\n2. Complète : $A$ est une différence de deux carrés, $A=(x^2+2)^2-(?)^2$.\n\n3. Factorise $A$ avec l'identité $a^2-b^2$, en factorisant le plus possible.\n\n$?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^4+4x^2+4",
+					"expectedErrors": [
+						{
+							"answer": "x^4+4",
+							"message": "Tu as oublié le double produit $2ab$.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "x^4+2x^2+4",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "x^4+4x+4",
+							"message": "Le double produit est $2\\times x^2\\times {{b}}$ : il contient $x^2$, pas $x$.",
+							"label": "x au lieu de x²"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2x",
+					"expectedErrors": [
+						{
+							"answer": "4x^2",
+							"message": "On cherche le nombre dont le carré vaut ${{eval:4*c^2}}x^2$ : c'est la quantité entre parenthèses, avant le carré.",
+							"label": "Le carré au lieu du nombre"
+						},
+						{
+							"answer": "4x",
+							"message": "Le carré doit valoir ${{eval:4*c^2}}x^2$ : ta réponse au carré ne donne pas cela.",
+							"label": "Racine du nombre oubliée"
+						},
+						{
+							"answer": "2",
+							"message": "Tu as oublié la lettre : le carré doit valoir ${{eval:4*c^2}}x^2$.",
+							"label": "Lettre oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "(x^2-2x+2)(x^2+2x+2)",
+					"expectedErrors": [
+						{
+							"answer": "(x^2+2-4x^2)(x^2+2+4x^2)",
+							"message": "Dans $a^2-b^2=(a-b)(a+b)$, $b$ est ${{eval:2*c}}x$, pas son carré ${{eval:4*c^2}}x^2$.",
+							"label": "b² au lieu de b"
+						},
+						{
+							"answer": "(x^2-2x+2)^2",
+							"message": "Les deux facteurs de $a^2-b^2$ sont $a-b$ et $a+b$ : un « $-$ » et un « $+$ ».",
+							"label": "Deux fois le même signe"
+						},
+						{
+							"answer": "(x^2-2x+2)(x^2+2x-2)",
+							"message": "Seul $b={{eval:2*c}}x$ change de signe d'un facteur à l'autre ; $a=x^2+{{b}}$ reste le même.",
+							"label": "Signe du nombre changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x^2+2)^2=(x^2)^2+2\\times x^2\\times 2+2^2=\\textcolor{{{color:primary.0}}}{x^4+4x^2+4}$.",
+					"Donc $A=x^4+4=(x^2+2)^2-4x^2$, et $4x^2=(\\textcolor{{{color:primary.0}}}{2x})^2$.",
+					"Avec $a=x^2+2$ et $b=2x$ : $A=(x^2+2-2x)(x^2+2+2x)=\\textcolor{{{color:primary.0}}}{(x^2-2x+2)(x^2+2x+2)}$."
+				]
+			},
+			"hint": "Compare $(x^2+2)^2$ et $A$ : que faut-il retrancher pour retrouver $A$ ?"
+		},
+		{
+			"statement": "L'identité de Sophie Germain permet de factoriser certaines expressions qui ne semblent pas factorisables. On veut factoriser $A=x^4+64$.\n\n1. Développe $(x^2+8)^2$ (forme réduite).\n\n$?$\n\n2. Complète : $A$ est une différence de deux carrés, $A=(x^2+8)^2-(?)^2$.\n\n3. Factorise $A$ avec l'identité $a^2-b^2$, en factorisant le plus possible.\n\n$?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2"
+				},
+				{
+					"name": "b",
+					"expression": "8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x^4+16x^2+64",
+					"expectedErrors": [
+						{
+							"answer": "x^4+64",
+							"message": "Tu as oublié le double produit $2ab$.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "x^4+8x^2+64",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "x^4+16x+64",
+							"message": "Le double produit est $2\\times x^2\\times {{b}}$ : il contient $x^2$, pas $x$.",
+							"label": "x au lieu de x²"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "4x",
+					"expectedErrors": [
+						{
+							"answer": "16x^2",
+							"message": "On cherche le nombre dont le carré vaut ${{eval:4*c^2}}x^2$ : c'est la quantité entre parenthèses, avant le carré.",
+							"label": "Le carré au lieu du nombre"
+						},
+						{
+							"answer": "16x",
+							"message": "Le carré doit valoir ${{eval:4*c^2}}x^2$ : ta réponse au carré ne donne pas cela.",
+							"label": "Racine du nombre oubliée"
+						},
+						{
+							"answer": "4",
+							"message": "Tu as oublié la lettre : le carré doit valoir ${{eval:4*c^2}}x^2$.",
+							"label": "Lettre oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "(x^2-4x+8)(x^2+4x+8)",
+					"expectedErrors": [
+						{
+							"answer": "(x^2+8-16x^2)(x^2+8+16x^2)",
+							"message": "Dans $a^2-b^2=(a-b)(a+b)$, $b$ est ${{eval:2*c}}x$, pas son carré ${{eval:4*c^2}}x^2$.",
+							"label": "b² au lieu de b"
+						},
+						{
+							"answer": "(x^2-4x+8)^2",
+							"message": "Les deux facteurs de $a^2-b^2$ sont $a-b$ et $a+b$ : un « $-$ » et un « $+$ ».",
+							"label": "Deux fois le même signe"
+						},
+						{
+							"answer": "(x^2-4x+8)(x^2+4x-8)",
+							"message": "Seul $b={{eval:2*c}}x$ change de signe d'un facteur à l'autre ; $a=x^2+{{b}}$ reste le même.",
+							"label": "Signe du nombre changé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x^2+8)^2=(x^2)^2+2\\times x^2\\times 8+8^2=\\textcolor{{{color:primary.0}}}{x^4+16x^2+64}$.",
+					"Donc $A=x^4+64=(x^2+8)^2-16x^2$, et $16x^2=(\\textcolor{{{color:primary.0}}}{4x})^2$.",
+					"Avec $a=x^2+8$ et $b=4x$ : $A=(x^2+8-4x)(x^2+8+4x)=\\textcolor{{{color:primary.0}}}{(x^2-4x+8)(x^2+4x+8)}$."
+				]
+			},
+			"hint": "Compare $(x^2+8)^2$ et $A$ : que faut-il retrancher pour retrouver $A$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : x⁴ + 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2x", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : facteurs dans l'autre ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2x", "(x^2+2x+2)(x^2-2x+2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : double produit oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4", "2x", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit $2 a b$."
+			}
+		},
+		{
+			"description": "Erreur : facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+2x^2+4", "2x", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur : x au lieu de x²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x+4", "2x", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit est $2\\times x^2\\times 2$ : il contient $x^2$, pas $x$."
+			}
+		},
+		{
+			"description": "Erreur : le carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "4x^2", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche le nombre dont le carré vaut $4 x^2$ : c'est la quantité entre parenthèses, avant le carré."
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "4x", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré doit valoir $4 x^2$ : ta réponse au carré ne donne pas cela."
+			}
+		},
+		{
+			"description": "Erreur : lettre oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2", "(x^2-2x+2)(x^2+2x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : le carré doit valoir $4 x^2$."
+			}
+		},
+		{
+			"description": "Erreur : b² au lieu de b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2x", "(x^2+2-4x^2)(x^2+2+4x^2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $a^2 - b^2 = \\left( a - b \\right) \\left( a + b \\right)$, $b$ est $2 x$, pas son carré $4 x^2$."
+			}
+		},
+		{
+			"description": "Erreur : même signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2x", "(x^2-2x+2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs de $a^2 - b^2$ sont $a - b$ et $a + b$ : un « $-$ » et un « $+$ »."
+			}
+		},
+		{
+			"description": "Erreur : signe du nombre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x^4+4x^2+4", "2x", "(x^2-2x+2)(x^2+2x-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $b = 2 x$ change de signe d'un facteur à l'autre ; $a = x^2 + 2$ reste le même."
+			}
+		},
+		{
+			"description": "v1 : x⁴ + 64",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4x", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : facteurs dans l'autre ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4x", "(x^2+4x+8)(x^2-4x+8)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : double produit oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+64", "4x", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit $2 a b$."
+			}
+		},
+		{
+			"description": "Erreur : facteur 2 oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+8x^2+64", "4x", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur : x au lieu de x²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x+64", "4x", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le double produit est $2\\times x^2\\times 8$ : il contient $x^2$, pas $x$."
+			}
+		},
+		{
+			"description": "Erreur : le carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "16x^2", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche le nombre dont le carré vaut $16 x^2$ : c'est la quantité entre parenthèses, avant le carré."
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "16x", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré doit valoir $16 x^2$ : ta réponse au carré ne donne pas cela."
+			}
+		},
+		{
+			"description": "Erreur : lettre oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4", "(x^2-4x+8)(x^2+4x+8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : le carré doit valoir $16 x^2$."
+			}
+		},
+		{
+			"description": "Erreur : b² au lieu de b",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4x", "(x^2+8-16x^2)(x^2+8+16x^2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $a^2 - b^2 = \\left( a - b \\right) \\left( a + b \\right)$, $b$ est $4 x$, pas son carré $16 x^2$."
+			}
+		},
+		{
+			"description": "Erreur : même signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4x", "(x^2-4x+8)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs de $a^2 - b^2$ sont $a - b$ et $a + b$ : un « $-$ » et un « $+$ »."
+			}
+		},
+		{
+			"description": "Erreur : signe du nombre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x^4+16x^2+64", "4x", "(x^2-4x+8)(x^2+4x-8)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $b = 4 x$ change de signe d'un facteur à l'autre ; $a = x^2 + 8$ reste le même."
+			}
+		}
+	]
+}

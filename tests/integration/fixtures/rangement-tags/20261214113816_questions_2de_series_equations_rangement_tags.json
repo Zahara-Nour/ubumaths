@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261214113816_questions_2de_series_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1474f433-2eb1-447d-acd9-6f6362bcc369",
+			"title": "Cours : équations du premier degré",
+			"fichier": "2-series-equations/C1-cours-carte-equations-premier-degre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["2-265"]
+		},
+		{
+			"id": "e7cb67d5-c4a7-4337-9859-47a4b740bccf",
+			"title": "Cours : inéquations du premier degré, vrai ou faux",
+			"fichier": "2-series-equations/C10-cours-vrai-faux-inequations-premier-degre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["2-266"]
+		},
+		{
+			"id": "bb72d7d0-302b-45ed-8cc8-4721f4abeab5",
+			"title": "Cours : équations du premier degré, vrai ou faux",
+			"fichier": "2-series-equations/C2-cours-vrai-faux-equations-premier-degre.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = c",
+			"points": ["2-265"]
+		},
+		{
+			"id": "4e9660ad-1647-4a30-9685-c984fc8d6720",
+			"title": "Cours : implication et équivalence",
+			"fichier": "2-series-equations/C3-cours-carte-implication-et-equivalence.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-409"]
+		},
+		{
+			"id": "1a96717f-8473-4eac-8859-75d9db3289e8",
+			"title": "Cours : implication et équivalence, vrai ou faux",
+			"fichier": "2-series-equations/C4-cours-vrai-faux-implication-et-equivalence.json",
+			"branche": "Logique",
+			"notion": "Implication et équivalence",
+			"sousNotion": null,
+			"points": ["2-410"]
+		},
+		{
+			"id": "0d18da49-17d3-4e30-8dbf-c5506bd82f2e",
+			"title": "Cours : équation produit nul et équation x² = a",
+			"fichier": "2-series-equations/C5-cours-carte-produit-nul-et-x2-egal-a.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["2-281"]
+		},
+		{
+			"id": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+			"title": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+			"fichier": "2-series-equations/C6-cours-vrai-faux-produit-nul-et-x2-egal-a.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "d0510908-6863-436b-8007-7bd79116a66d",
+			"title": "Cours : règles de calcul sur les inégalités",
+			"fichier": "2-series-equations/C7-cours-carte-regles-inegalites.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-263"]
+		},
+		{
+			"id": "97d09fda-64a6-4f9d-9077-784eec9ce10f",
+			"title": "Cours : règles de calcul sur les inégalités, vrai ou faux",
+			"fichier": "2-series-equations/C8-cours-vrai-faux-regles-inegalites.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "1ddb8d9c-6596-4c27-91b2-e69b1aab25a4",
+			"title": "Cours : inéquations du premier degré",
+			"fichier": "2-series-equations/C9-cours-carte-inequations-premier-degre.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		},
+		{
+			"id": "70e48e00-fefa-4bfb-a9f6-dc8a0902044e",
+			"title": "Méthode : équation du premier degré, quelle première étape ?",
+			"fichier": "2-series-equations/M1-methode-equation-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": "ax + b = cx + d",
+			"points": ["2-279"]
+		},
+		{
+			"id": "13bd1001-788c-4244-9a94-9bde9d72c173",
+			"title": "Méthode : quelle équation, quelle démarche ?",
+			"fichier": "2-series-equations/M2-methode-quelle-equation-quelle-demarche.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["2-267"]
+		},
+		{
+			"id": "57ed76c5-f865-408f-86db-6645c0637a0f",
+			"title": "Méthode : comment encadrer une expression ?",
+			"fichier": "2-series-equations/M3-methode-comment-encadrer.json",
+			"branche": "Algèbre",
+			"notion": "Inégalités",
+			"sousNotion": "règles de calcul",
+			"points": ["2-424"]
+		},
+		{
+			"id": "2f757541-8874-473c-84ec-92abc974e92d",
+			"title": "Méthode : inéquation du premier degré, quelle étape et quel sens ?",
+			"fichier": "2-series-equations/M4-methode-inequation-etape-et-sens.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": null,
+			"points": ["2-280"]
+		}
+	],
+	"niveaux": [],
+	"tags": [
+		{
+			"id": "911fab6d-e392-4789-a819-29666ed9c082",
+			"title": "Raisonner sans tout résoudre",
+			"fichier": "2-series-equations-ajouts/911fab6d.json",
+			"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+			"avant": [],
+			"ajoutes": ["2-265"]
+		}
+	]
+}

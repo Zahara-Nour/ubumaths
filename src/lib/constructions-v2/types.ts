@@ -83,6 +83,8 @@ export interface DrawAnimationState {
 /** Drawable element types that should be animated. */
 export const DRAWABLE_TYPES = new Set([
 	'segment',
+	// Vecteur `vecteur(A, B)` : tracé comme le segment [AB], pointe à l'arrivée (D28)
+	'vectorByPoints',
 	'arcByAngles',
 	'arcByPoints',
 	'circleByRadius',

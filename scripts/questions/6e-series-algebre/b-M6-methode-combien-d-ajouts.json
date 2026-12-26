@@ -1,0 +1,103 @@
+{
+	"id": "a2997652-6f0e-40c6-893f-640194659856",
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Méthode : combien d'ajouts jusqu'à l'étape n ?",
+	"description": "Choix de la démarche : n − 1 ajouts à l'étape 1 pour atteindre l'étape n (valeurs tirées, étape 1 > ajout ; pièges : n fois, n fois depuis 0, étape 1 × n)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un motif d'allumettes compte ${{a}}$ allumettes à l'étape $1$, et on ajoute ${{b}}$ allumettes à chaque étape. Pour trouver le nombre d'allumettes de l'étape ${{n}}$, combien de fois ajoute-t-on ${{b}}$ allumettes ?\n\n```choix\n- ${{eval:n-1}}$ fois, aux ${{a}}$ allumettes de l'étape $1$\n- ${{n}}$ fois, aux ${{a}}$ allumettes de l'étape $1$\n- ${{n}}$ fois, en partant de $0$ allumette\n- Aucune fois : on multiplie ${{a}}$ par ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "n",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'étape $1$ est le départ ; un ajout mène à l'étape $2$, un deuxième à l'étape $3$… Jusqu'à l'étape ${{n}}$, on ajoute $\\textcolor{{{color:primary.0}}}{{{eval:n-1}}}$ fois : ${{a}} + {{eval:n-1}} \\times {{b}} = {{eval:a+(n-1)*b}}$ allumettes.",
+					"${{n}}$ ajouts, c'est un de trop : l'étape $1$ n'a pas d'ajout. Partir de $0$ oublie que l'étape $1$ compte ${{a}}$ allumettes, pas ${{b}}$. Multiplier ${{a}}$ par ${{n}}$ recopie l'étape $1$ entière à chaque étape, alors qu'on n'ajoute que ${{b}}$ allumettes."
+				]
+			},
+			"hint": "Compte les ajouts sur un petit exemple : de l'étape $1$ à l'étape $3$, combien d'ajouts ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n − 1 ajouts",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"n": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n ajouts",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"n": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n ajouts depuis 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"n": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étape 1 × n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"n": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

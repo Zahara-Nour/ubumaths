@@ -1,0 +1,252 @@
+{
+	"id": "ce6c3465-9f48-4a95-a0eb-457e54e9095b",
+	"title": "Carré d'une racine",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "digits:2"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{a}} }",
+							"message": "Tu as recopié la racine : il reste à l'élever au carré.",
+							"label": "Racine recopiée"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Le carré n'est pas le double : $\\left( \\sqrt{a} \\right)^2$ veut dire $\\sqrt{a} \\times \\sqrt{a}$.",
+							"label": "Le double"
+						},
+						{
+							"answer": "{{eval:a*a}}",
+							"message": "Tu as élevé ${{a}}$ au carré, mais c'est $\\sqrt{ {{a}} }$ qui est au carré.",
+							"label": "Le carré du nombre sous la racine"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(sqrt(a))^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{expression1}} = {{a}}$, car par définition, $\\sqrt{{{a}}}$ est le nombre positif dont le carré est ${{a}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{a}} }",
+							"message": "Tu as recopié un seul facteur : il reste à le multiplier par l'autre.",
+							"label": "Racine recopiée"
+						},
+						{
+							"answer": "{{eval:2*a}}",
+							"message": "Multiplier un nombre par lui-même ne donne pas son double.",
+							"label": "Le double"
+						},
+						{
+							"answer": "{{eval:a*a}}",
+							"message": "Tu as calculé ${{a}} \\times {{a}}$, mais on multiplie $\\sqrt{ {{a}} }$ par lui-même.",
+							"label": "Le carré du nombre sous la racine"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "sqrt(a)*sqrt(a)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{expression2}} = {{a}}$, car par définition, $\\sqrt{{{a}}}$ est le nombre positif dont le carré est ${{a}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["47"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v0 a=47 : 47",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["99"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "99"
+			},
+			"description": "v0 borne 99",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2\\,209"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v0 2 209 (47^2) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v0 94 (2×47) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["47"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v1 a=47 : 47",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["99"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "99"
+			},
+			"description": "v1 borne 99",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2\\,209"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v1 2 209 (47^2) refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "47"
+			},
+			"description": "v1 94 (2×47) refusé",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : v0, racine recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["\\sqrt{47}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la racine : il reste à l'élever au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, le double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas le double : $\\left( \\sqrt{a} \\right)^2$ veut dire $\\sqrt{a} \\times \\sqrt{a}$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 47 au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["2209"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé $47$ au carré, mais c'est $\\sqrt{47}$ qui est au carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, racine recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["\\sqrt{47}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un seul facteur : il reste à le multiplier par l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, le double",
+			"variationIndex": 1,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier un nombre par lui-même ne donne pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, 47 au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "47"
+			},
+			"answers": ["2209"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $47 \\times 47$, mais on multiplie $\\sqrt{47}$ par lui-même."
+			}
+		}
+	]
+}

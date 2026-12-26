@@ -41,3 +41,7 @@ export const INLINE_DETAIL_CLASSES: Record<DetailKind, string> = {
 export function inlineDetailClass(kind: DetailKind | undefined): string {
 	return kind ? `detail-inline ${INLINE_DETAIL_CLASSES[kind]}` : '';
 }
+
+/** Encadrés d'activité du cahier : une seule couleur d'accent, pas d'icône. */
+export const ACTIVITY_CALLOUT_CLASSES = 'border-primary bg-primary/5';
+export const ACTIVITY_LABEL_CLASSES = 'text-primary';

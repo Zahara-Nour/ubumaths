@@ -121,8 +121,8 @@ export function resolveVariableConditionals(
 					// Condition illisible : faute du modèle ; non calculable pour CE tirage
 					// (division par zéro) : erreur ordinaire, le tirage est relancé
 					throw error instanceof ConditionSyntaxError
-						? new AuthorExpressionError(message)
-						: new Error(message);
+						? new AuthorExpressionError(message, { cause: error })
+						: new Error(message, { cause: error });
 				}
 				// Condition côté élève : conservée
 			}

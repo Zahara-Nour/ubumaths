@@ -23,7 +23,7 @@
 		plain,
 		type AtelierCommand
 	} from '#lib/atelier/commands.ts';
-	import { tick } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import { MediaQuery, SvelteMap } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
@@ -32,8 +32,17 @@
 	import { insertProposal, proposalsFor, type Proposal } from '#lib/atelier/completion.ts';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import ScatterDragView from './ScatterDragView.svelte';
+	import SampleMeansView from './SampleMeansView.svelte';
+	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
+	import { forgetLineStates } from '#lib/components/markdown/law-handle-state.svelte.ts';
+	import { forgetLineCursors } from '#lib/components/markdown/nodes/LawCdfPair.svelte';
+	import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
+	import ChiSquaredTable from './ChiSquaredTable.svelte';
+	import MosaicChart from './MosaicChart.svelte';
+	import ConfidenceIntervalsChart from './ConfidenceIntervalsChart.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
 	import {
 		readStepsVerbosity,
@@ -74,6 +83,19 @@
 		 */
 		mathLatex?: string;
 	} = $props();
+
+	/**
+	 * « Écrire » sous les poignées de l'aire (L1g, Q-G-2) : la probabilité
+	 * trouvée, en bas de l'historique, comme tapée — si la loi que lira la ligne
+	 * est encore celle du dessin (sinon `P(…)` lirait une autre loi). Une loi qui
+	 * suit un curseur (L1h, Q-H-2) : celle du moment.
+	 */
+	provideLawWriter({
+		canWrite: (variable, head) => desk.currentLawOf(variable) === head,
+		write: (line) => {
+			desk.write(line);
+		}
+	});
 
 	let field = $state<HTMLInputElement | null>(null);
 	let root = $state<HTMLDivElement | null>(null);
@@ -160,6 +182,53 @@
 		lineVerbosity.set(id, { verbosity, chosen: true });
 		lastVerbosity = verbosity;
 		writeStepsVerbosity(stepsStorage(), verbosity);
+	}
+
+	/**
+	 * Le bouton « Répartition » d'une ligne de loi (L1f-b, phase 0 § 6f) : F à côté
+	 * de la loi, ou repliée. Au départ, ce que dit la scène (`.uniforme [a ; b]`,
+	 * `.exponentielle` : montrée). Non persisté : une ligne rechargée n'a plus de
+	 * dessin (`history-storage.ts`).
+	 */
+	const lineCdf = new SvelteMap<number, boolean>();
+
+	/** Le dessin d'une ligne de loi peut-il montrer F ? */
+	function hasCdf(chart: StatChartScene): boolean {
+		return chart.kind === 'loi' && chart.cdfChart !== undefined;
+	}
+
+	function cdfShownOf(entry: Entry): boolean {
+		return lineCdf.get(entry.id) ?? (entry.chart?.kind === 'loi' && entry.chart.cdfHidden !== true);
+	}
+
+	function toggleCdf(entry: Entry) {
+		lineCdf.set(entry.id, !cdfShownOf(entry));
+	}
+
+	/**
+	 * Le bouton « Mosaïque » d'un tableau croisé (L2f, Q-L2-7) : la mosaïque sous
+	 * le tableau, ou repliée (au départ). Non persisté, comme « Répartition ».
+	 */
+	const lineMosaic = new SvelteMap<number, boolean>();
+
+	function mosaicShownOf(entry: Entry): boolean {
+		return lineMosaic.get(entry.id) ?? false;
+	}
+
+	function toggleMosaic(entry: Entry) {
+		lineMosaic.set(entry.id, !mosaicShownOf(entry));
+	}
+
+	/**
+	 * Le dessin de la ligne, F montrée ou repliée selon son bouton ; une loi porte
+	 * sa ligne (`lineKey`, L1h) : quand elle suit un curseur, ses poignées et le
+	 * curseur de F restent où on les a laissés
+	 */
+	function shownChart(chart: StatChartScene, entry: Entry): StatChartScene {
+		if (chart.kind !== 'loi') return chart;
+		const lineKey = `${uid}-ligne-${entry.id}`;
+		if (chart.cdfChart === undefined) return { ...chart, lineKey };
+		return { ...chart, lineKey, cdfHidden: !cdfShownOf(entry) };
 	}
 
 	/** Les étapes à montrer : le résumé seulement si la ligne en a un. */
@@ -380,6 +449,13 @@
 
 	/** Préfixe des ids : deux vues Calcul montées ne doivent pas se confondre. */
 	const uid = $props.id();
+
+	// Les poignées et le curseur de F de chaque ligne de loi sont gardés par clé
+	// `${uid}-ligne-…` (L1h) : la vue démontée, ses clés ne reviendront pas
+	onDestroy(() => {
+		forgetLineStates(`${uid}-ligne-`);
+		forgetLineCursors(`${uid}-ligne-`);
+	});
 
 	/**
 	 * La liste des commandes au clavier (phase 0 `atelier-cas-phase0.md`, PR 1).
@@ -863,9 +939,123 @@
 				<!-- Le graphique d'une simulation (Q80) : sous la ligne, à côté des
 				     nombres qu'il illustre -->
 				{#if entry.chart !== undefined}
-					<div class="tableau">
-						<StatChart scene={entry.chart} />
-					</div>
+					<!-- Une loi qui cite des valeurs suit leurs curseurs (L1h, Q-H-1) : le
+					     dessin seul, la réponse de la ligne reste -->
+					{@const followed = desk.followedLaw(entry)}
+					{@const chart = followed?.ok === true ? followed.chart : entry.chart}
+					{@const said =
+						followed === null
+							? ''
+							: !followed.ok
+								? followed.message
+								: followed.sentence !== entry.text
+									? followed.text
+									: ''}
+					<!-- Toujours montée pour une loi : un lecteur d'écran n'annonce que ce qui
+					     change dans une zone déjà là ; au relâchement du curseur, pas à chaque
+					     cran (`aria-busy`). Une valeur interdite (`s` glissé à 0) : le refus, à
+					     la place du dessin -->
+					{#if entry.chart.kind === 'loi'}
+						<p
+							class="suivi"
+							class:refus={followed?.ok === false}
+							class:vide={said === ''}
+							aria-live="polite"
+							aria-busy={desk.atelier.sliding}
+						>
+							{said}
+						</p>
+					{/if}
+					{#if followed === null || followed.ok}
+						<div class="tableau">
+							{#if hasCdf(chart)}
+								<!-- « Répartition » (L1f-b) : F à côté de la loi, avec son curseur -->
+								<div class="redaction">
+									<button
+										type="button"
+										class="choix"
+										aria-pressed={cdfShownOf(entry)}
+										onclick={() => toggleCdf(entry)}
+										><span class="coche" aria-hidden="true">✓</span>Répartition</button
+									>
+								</div>
+							{/if}
+							{#if chart.kind === 'densite' && chart.test?.chiTable}
+								<!-- Khi-deux (L2e) : observé, attendu, contributions, avant le dessin -->
+								<ChiSquaredTable table={chart.test.chiTable} />
+							{/if}
+							{#if chart.kind === 'tableau-croise' && chart.independenceLine}
+								<!-- « Tester l'indépendance » (L2e, phase 0 § 4) : la ligne écrite dans
+								     l'historique et jouée, rejouable comme toute ligne -->
+								{@const line = chart.independenceLine}
+								<div class="redaction">
+									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
+										>Tester l’indépendance</button
+									>
+									{#if chart.mosaic}
+										<!-- « Mosaïque » (L2f, Q-L2-7) : sous le tableau, à la demande -->
+										<button
+											type="button"
+											class="choix"
+											aria-pressed={mosaicShownOf(entry)}
+											onclick={() => toggleMosaic(entry)}
+											><span class="coche" aria-hidden="true">✓</span>Mosaïque</button
+										>
+									{/if}
+								</div>
+							{/if}
+							{#if (chart.kind === 'densite' || chart.kind === 'barres') && chart.test}
+								<!-- « Ouvrir la loi » (L2d, Q-L2-6) : le dessin du test n'a pas de curseur ;
+								     la loi sous H₀ et la p-valeur, définies dans l'Atelier, en ont
+								     (bâtons de B(n ; p₀) du test exact : L2d-bis) -->
+								{@const line = chart.test.openLine}
+								<div class="redaction">
+									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
+										>Ouvrir la loi</button
+									>
+								</div>
+							{/if}
+							{#if chart.kind === 'intervalles'}
+								<!-- Cent intervalles (L2h, phase 0 § 6) : « Retirer » écrit la même ligne,
+								     rejouée avec une autre graine ; l'historique garde le tirage d'avant -->
+								{@const line = chart.redrawLine}
+								<div class="redaction">
+									<button
+										type="button"
+										class="choix"
+										title="Nouveau tirage : {line}"
+										onclick={() => desk.write(line)}>Retirer</button
+									>
+								</div>
+								<ConfidenceIntervalsChart scene={chart} />
+							{:else if chart.kind === 'nuage' && chart.drag}
+								<!-- Le nuage aux points qu'on déplace (L3e, Q-L3-5) : « Écrire » ajoute
+								     `.ajustement` avec les valeurs du dessin, la ligne reste -->
+								{#key chart.drag}
+									<ScatterDragView scene={chart} write={(line) => desk.write(line)} />
+								{/key}
+							{:else if chart.kind === 'histogramme' && chart.samples}
+								<!-- Théorème central limite (L3g, Q-L3-7) : courbe N(μ ; σ²/n) et curseur n,
+								     « Écrire » ajoute `.échantillons` au n du curseur, la ligne reste -->
+								{#key chart.samples}
+									<SampleMeansView
+										scene={chart}
+										samples={chart.samples}
+										write={(line) => desk.write(line)}
+									/>
+								{/key}
+							{:else}
+								<StatChart scene={shownChart(chart, entry)} />
+							{/if}
+							{#if chart.kind === 'tableau-croise' && chart.mosaic && mosaicShownOf(entry)}
+								<MosaicChart mosaic={chart.mosaic} />
+							{/if}
+							{#if chart.kind === 'densite' && chart.test?.mosaic}
+								<!-- Khi-deux d'indépendance (L2f, Q-L2-7) : la mosaïque d'office, sous le dessin -->
+								<MosaicChart mosaic={chart.test.mosaic} />
+							{/if}
+						</div>
+					{/if}
 				{/if}
 			</li>
 		{/each}
@@ -1123,6 +1313,18 @@
 		flex-basis: 100%;
 		font-size: 0.8125rem;
 		color: var(--color-muted-foreground);
+	}
+
+	/* La loi refaite avec les valeurs du moment (L1h) : « Avec m = 11 : … » */
+	.suivi {
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+	}
+	.suivi.vide {
+		margin: 0;
+	}
+	.suivi.refus {
+		color: var(--color-destructive);
 	}
 
 	/* Un tableau déborde en largeur bien plus qu'une formule : il défile dans

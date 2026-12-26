@@ -1,0 +1,484 @@
+{
+	"id": "ebd55761-821b-42bb-8f09-dc9c59d609f4",
+	"title": "Que dit le diagramme circulaire ?",
+	"description": "Moyens de transport des élèves : le plus utilisé, le moins utilisé (case choix, secteurs bien distincts), combien d'élèves de plus en bus qu'à pied (effectifs de la légende), plus de la moitié des élèves en bus ? (oui / non, à l'œil)",
+	"grades": ["CM2"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"statement": "Ce diagramme montre comment les élèves de l'école viennent le matin.\n\n```circulaire\ntitre: Venir à l'école\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: aucune\n```\n\nQuel moyen de transport est le plus utilisé ?\n\n```choix\nmelanger: non\n- À pied\n- Vélo\n- Bus\n- Voiture\n```",
+			"variables": [
+				{
+					"name": "w0",
+					"expression": "2..5"
+				},
+				{
+					"name": "w1",
+					"expression": "2..5"
+				},
+				{
+					"name": "w2",
+					"expression": "2..5"
+				},
+				{
+					"name": "w3",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "9..12"
+				},
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(w0)+((t)-(w0))*((k-1)*(k-2)*(k-3))/(-6)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(w1)+((t)-(w1))*((k-0)*(k-2)*(k-3))/(2)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(w2)+((t)-(w2))*((k-0)*(k-1)*(k-3))/(-2)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(w3)+((t)-(w3))*((k-0)*(k-1)*(k-2))/(6)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plus utilisé : le plus grand secteur.",
+					"C'est « {{if:k==0|À pied|{{if:k==1|Vélo|{{if:k==2|Bus|Voiture}}}}}} »."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"statement": "Ce diagramme montre comment les élèves de l'école viennent le matin.\n\n```circulaire\ntitre: Venir à l'école\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: aucune\n```\n\nQuel moyen de transport est le moins utilisé ?\n\n```choix\nmelanger: non\n- À pied\n- Vélo\n- Bus\n- Voiture\n```",
+			"variables": [
+				{
+					"name": "w0",
+					"expression": "5..9"
+				},
+				{
+					"name": "w1",
+					"expression": "5..9"
+				},
+				{
+					"name": "w2",
+					"expression": "5..9"
+				},
+				{
+					"name": "w3",
+					"expression": "5..9"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "0..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(w0)+((t)-(w0))*((k-1)*(k-2)*(k-3))/(-6)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(w1)+((t)-(w1))*((k-0)*(k-2)*(k-3))/(2)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(w2)+((t)-(w2))*((k-0)*(k-1)*(k-3))/(-2)"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(w3)+((t)-(w3))*((k-0)*(k-1)*(k-2))/(6)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le moins utilisé : le plus petit secteur.",
+					"C'est « {{if:k==0|À pied|{{if:k==1|Vélo|{{if:k==2|Bus|Voiture}}}}}} »."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}"
+				}
+			],
+			"statement": "Ce diagramme montre comment les élèves de l'école viennent le matin.\n\n```circulaire\ntitre: Venir à l'école\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: effectifs\n```\n\nCombien d'élèves de plus viennent en bus qu'à pied ?\n\n$?$ élèves de plus",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..40"
+				},
+				{
+					"name": "b",
+					"expression": "5..30"
+				},
+				{
+					"name": "c",
+					"expression": "20..60"
+				},
+				{
+					"name": "d",
+					"expression": "5..30"
+				},
+				{
+					"name": "n",
+					"expression": "eval:c-a"
+				}
+			],
+			"conditions": ["c > a"],
+			"correction": {
+				"steps": [
+					"La légende donne les effectifs : en bus ${{c}}$ élèves, à pied ${{a}}$ élèves.",
+					"« Combien de plus » : l'écart, ${{c}} - {{a}} = \\textcolor{{{color:primary.0}}}{{{n}}}$ élèves."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}"
+				}
+			],
+			"statement": "Ce diagramme montre comment les élèves de l'école viennent le matin.\n\n```circulaire\ntitre: Venir à l'école\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: aucune\n```\n\nPlus de la moitié des élèves viennent-ils en bus ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..1"
+				},
+				{
+					"name": "o",
+					"expression": "13..15"
+				},
+				{
+					"name": "l",
+					"expression": "5..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "eval:o*(1-q)+l*q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:20-a-b-c"
+				}
+			],
+			"conditions": ["d >= 1"],
+			"correction": {
+				"steps": [
+					"La moitié du disque, c'est un demi-disque : on regarde si le secteur « Bus » dépasse un demi-disque.",
+					"{{if:q==0|Le secteur « Bus » fait plus d'un demi-disque : $\\textcolor{{{color:primary.0}}}{\\text{oui}}$.|Le secteur « Bus » fait moins d'un demi-disque : $\\textcolor{{{color:primary.0}}}{\\text{non}}$.}}"
+				]
+			}
+		},
+		{
+			"statement": "Ce diagramme montre comment les élèves d'une classe viennent au collège le matin. Le disque entier représente tous les élèves de la classe.\n\n```circulaire\ntitre: Venir au collège\nÀ pied = {{a}}\nVélo = {{b}}\nBus = {{c}}\nVoiture = {{d}}\nétiquettes: aucune\n```\n\nLes élèves qui viennent en bus sont-ils plus de la moitié, moins de la moitié, ou exactement la moitié de la classe ?\n\n```choix\nmelanger: non\n- Plus de la moitié\n- Moins de la moitié\n- Exactement la moitié\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "13..15"
+				},
+				{
+					"name": "l",
+					"expression": "6..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(o)*(1-min(abs(q-0),1))+(l)*(1-min(abs(q-1),1))+(10)*(1-min(abs(q-2),1))"
+				},
+				{
+					"name": "d",
+					"expression": "eval:20-a-b-c"
+				}
+			],
+			"conditions": ["d >= 1", "c > a", "c > b", "c > d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moitié de la classe, c'est un **demi-disque** : ses deux bords forment une ligne droite qui passe par le centre.",
+					"{{if:q==0|Le secteur « Bus » dépasse le demi-disque : $\\textcolor{{{color:primary.0}}}{\\text{plus de la moitié}}$.|{{if:q==1|Le secteur « Bus » est le plus grand, mais il n'atteint pas le demi-disque : $\\textcolor{{{color:primary.0}}}{\\text{moins de la moitié}}$.|Les deux bords du secteur « Bus » forment une ligne droite : c'est un demi-disque, $\\textcolor{{{color:primary.0}}}{\\text{exactement la moitié}}$.}}}}"
+				]
+			},
+			"hint": "Compare le secteur « Bus » à un demi-disque : ses deux bords forment-ils une ligne droite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "10",
+				"d": "4",
+				"k": "2",
+				"t": "10",
+				"w0": "3",
+				"w1": "5",
+				"w2": "2",
+				"w3": "4"
+			},
+			"description": "Le plus utilisé : le bus",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "10",
+				"d": "4",
+				"k": "2",
+				"t": "10",
+				"w0": "3",
+				"w1": "5",
+				"w2": "2",
+				"w3": "4"
+			},
+			"description": "Erreur : le vélo",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "5",
+				"d": "1",
+				"k": "3",
+				"t": "1",
+				"w0": "6",
+				"w1": "8",
+				"w2": "5",
+				"w3": "7"
+			},
+			"description": "Le moins utilisé : la voiture",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19",
+				"b": "12",
+				"c": "34",
+				"d": "9",
+				"n": "15"
+			},
+			"description": "Bus 34, à pied 19 : 15",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "19",
+				"b": "12",
+				"c": "34",
+				"d": "9",
+				"n": "15"
+			},
+			"description": "Erreur : la somme (53)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "14",
+				"d": "1",
+				"l": "6",
+				"o": "14",
+				"q": "0"
+			},
+			"description": "Bus 14 sur 20 : oui",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6",
+				"d": "9",
+				"l": "6",
+				"o": "14",
+				"q": "1"
+			},
+			"description": "Bus 6 sur 20 : non",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "6",
+				"d": "9",
+				"l": "6",
+				"o": "14",
+				"q": "1"
+			},
+			"description": "Erreur : oui avec 6 sur 20",
+			"variationIndex": 3
+		},
+		{
+			"description": "Bus 14 sur 20 : plus de la moitié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "0",
+				"o": "14",
+				"l": "7",
+				"a": "2",
+				"b": "3",
+				"c": "14",
+				"d": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Bus 7 sur 20, la plus grande part : moins de la moitié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "1",
+				"o": "14",
+				"l": "7",
+				"a": "4",
+				"b": "5",
+				"c": "7",
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : la plus grande part prise pour plus de la moitié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "1",
+				"o": "14",
+				"l": "7",
+				"a": "4",
+				"b": "5",
+				"c": "7",
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Bus 10 sur 20 : exactement la moitié",
+			"variationIndex": 4,
+			"variables": {
+				"q": "2",
+				"o": "14",
+				"l": "7",
+				"a": "3",
+				"b": "4",
+				"c": "10",
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : moins de la moitié pour un demi-disque",
+			"variationIndex": 4,
+			"variables": {
+				"q": "2",
+				"o": "14",
+				"l": "7",
+				"a": "3",
+				"b": "4",
+				"c": "10",
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		}
+	]
+}

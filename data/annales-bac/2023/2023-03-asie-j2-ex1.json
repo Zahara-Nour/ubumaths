@@ -1,0 +1,21 @@
+{
+	"title": "Deux cubes accolés et l'aire du triangle IGB",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "23-MATJ2JA1",
+	"notes": [
+		"Défaut du sujet : la lettre L désigne à la fois un sommet du second cube et l'intersection de d avec (BIG) ; énoncé gardé, remarque dans la correction.",
+		"L'officiel n'a pas le titre « Partie A » de la source."
+	]
+}

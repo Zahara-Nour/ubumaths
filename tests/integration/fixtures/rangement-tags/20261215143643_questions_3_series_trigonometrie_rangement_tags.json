@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261215143643_questions_3_series_trigonometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1044ba78-db92-45f5-9af9-6bcb36f8708d",
+			"title": "Carte : cosinus, sinus et tangente dans le triangle rectangle",
+			"fichier": "C1-cours-carte-cosinus-sinus-tangente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "a8802c98-df94-4df1-8b36-f87e607c7ad1",
+			"title": "Cours : hypoténuse, côté adjacent, côté opposé",
+			"fichier": "C2-cours-hypotenuse-adjacent-oppose.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+			"title": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+			"fichier": "C3-cours-vrai-faux-cosinus-sinus-tangente.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "9e4abbae-0083-420f-9ff9-e8b63882d8e6",
+			"title": "Carte : calculer un angle avec la calculatrice",
+			"fichier": "C4-cours-carte-angle-a-la-calculatrice.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "2e48a11b-3c35-4206-95ad-8453ed0272d3",
+			"title": "Cours : vrai ou faux sur le calcul d'un angle",
+			"fichier": "C5-cours-vrai-faux-calcul-d-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "3cbce98e-705d-4087-a5fd-109d383a48a4",
+			"title": "Méthode : les étapes pour écrire le cosinus d'un angle",
+			"fichier": "M1-methode-ranger-ecrire-un-cosinus.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-023"]
+		},
+		{
+			"id": "999d2751-d7be-42c0-bd1c-b727b942bf6d",
+			"title": "Méthode : quel rapport relie ces deux côtés ?",
+			"fichier": "M2-methode-quel-rapport-relie-deux-cotes.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": null,
+			"points": ["3-061"]
+		},
+		{
+			"id": "a81d1cdc-866c-446a-8f49-9ea6a1b0ff29",
+			"title": "Méthode : Pythagore ou trigonométrie ?",
+			"fichier": "M3-methode-pythagore-ou-trigonometrie.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "7b3c989e-2d96-4008-9335-3c111db1b44e",
+			"title": "Méthode : les étapes pour calculer une longueur par la trigonométrie",
+			"fichier": "M4-methode-ranger-calculer-une-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "158b4daf-fc13-4687-9c16-18f201c68b55",
+			"title": "Méthode : de la valeur du cosinus à l'angle",
+			"fichier": "M5-methode-de-la-valeur-du-rapport-a-l-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "a79ffbc3-60d7-49eb-a17c-c6924d13bc0a",
+			"title": "Méthode : les étapes pour calculer un angle par la trigonométrie",
+			"fichier": "M6-methode-ranger-calculer-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		},
+		{
+			"id": "1338d0cc-c70f-4543-9879-d6a86c1612a5",
+			"title": "Problème : l'échelle et le toboggan",
+			"fichier": "P1-probleme-echelle-et-toboggan.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": ["3-061"]
+		},
+		{
+			"id": "4e11c2b2-944c-48f6-b4f8-0686bfba5db8",
+			"title": "Problème : pente d'une route et rampe d'accès",
+			"fichier": "P2-probleme-pente-et-rampe-d-acces.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul d'angles",
+			"points": ["3-061"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

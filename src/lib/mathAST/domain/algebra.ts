@@ -18,6 +18,11 @@ import { ZERO_TOLERANCE } from '../common';
 import { subtract, divide } from '#lib/mathAST/factory.ts';
 import { numericNode } from '../common/numeric';
 import { tidyPeriodicMember } from '../common/periodic-member';
+import {
+	commonPeriodicPoints,
+	excludeIsolatedPoints,
+	mergePeriodicFamilies
+} from './periodic-families';
 import type { Endpoint, IntervalDomain } from '#lib/math/intervals/types.ts';
 import {
 	isEmptyInterval as intervalsIsEmpty,
@@ -38,7 +43,8 @@ import {
 	intervalDomain,
 	intervalSet,
 	excludedPoint as createExcludedPoint,
-	closedInterval
+	closedInterval,
+	periodicExclusionPoints
 } from './factory';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -50,13 +56,22 @@ import { compareNumericNodes } from '../eval/compare-numeric';
 
 /**
  * Check if a value is excluded by a periodic exclusion domain.
- * Returns true if value = basePoint + k*period for some integer k.
+ * Returns true if value = basePoint + k*period for some base point and some
+ * integer k, or if value is one of the isolated excluded points.
  */
 function isExcludedByPeriodic(pe: PeriodicExclusion, value: number): boolean {
+	return (
+		pe.basePoints.some((basePoint) => isOnPeriodicFamily(basePoint, pe.period, value)) ||
+		pe.isolatedPoints.some((point) => isSameValue(point, value))
+	);
+}
+
+/** value = basePoint + k·period pour un entier k (approché). */
+function isOnPeriodicFamily(basePoint: MathNode, periodNode: MathNode, value: number): boolean {
 	// Try to evaluate basePoint and period to numbers
 	try {
-		const base = evaluateNodeToApproximatedNumber(pe.basePoint);
-		const period = evaluateNodeToApproximatedNumber(pe.period);
+		const base = evaluateNodeToApproximatedNumber(basePoint);
+		const period = evaluateNodeToApproximatedNumber(periodNode);
 
 		if (!isFinite(base) || !isFinite(period) || period === 0) {
 			return false;
@@ -69,6 +84,16 @@ function isExcludedByPeriodic(pe: PeriodicExclusion, value: number): boolean {
 		return Math.abs(k - Math.round(k)) < tolerance;
 	} catch {
 		// Cannot evaluate symbolically - conservatively assume not excluded
+		return false;
+	}
+}
+
+/** Un point isolé exclu vaut-il `value` (approché) ? */
+function isSameValue(point: MathNode, value: number): boolean {
+	try {
+		const x = evaluateNodeToApproximatedNumber(point);
+		return isFinite(x) && Math.abs(x - value) < ZERO_TOLERANCE;
+	} catch {
 		return false;
 	}
 }
@@ -430,7 +455,8 @@ function symbolicContainsNode(d: IntervalSet, value: MathNode): boolean {
 
 /**
  * Check if a value is excluded by a periodic exclusion domain (symbolic version).
- * Returns true if value = basePoint + k*period for some integer k.
+ * Returns true if value = basePoint + k*period for some base point and some
+ * integer k, or if value is one of the isolated excluded points.
  *
  * Uses two approaches for robustness:
  * 1. Pure numeric: evaluate all three to numbers and compute ratio directly
@@ -438,10 +464,19 @@ function symbolicContainsNode(d: IntervalSet, value: MathNode): boolean {
  * 2. Symbolic: compute (value - basePoint) / period as MathNode then evaluate
  */
 function isExcludedByPeriodicNode(pe: PeriodicExclusion, value: MathNode): boolean {
+	if (pe.basePoints.some((basePoint) => isOnPeriodicFamilyNode(basePoint, pe.period, value))) {
+		return true;
+	}
+	const valNum = evaluateNodeToApproximatedNumber(value);
+	return isFinite(valNum) && pe.isolatedPoints.some((point) => isSameValue(point, valNum));
+}
+
+/** value = basePoint + k·period pour un entier k (numérique, puis symbolique). */
+function isOnPeriodicFamilyNode(basePoint: MathNode, period: MathNode, value: MathNode): boolean {
 	// Try pure numeric approach first (more precise for literal number nodes)
 	const valNum = evaluateNodeToApproximatedNumber(value);
-	const baseNum = evaluateNodeToApproximatedNumber(pe.basePoint);
-	const periodNum = evaluateNodeToApproximatedNumber(pe.period);
+	const baseNum = evaluateNodeToApproximatedNumber(basePoint);
+	const periodNum = evaluateNodeToApproximatedNumber(period);
 
 	if (isFinite(valNum) && isFinite(baseNum) && isFinite(periodNum) && periodNum !== 0) {
 		const k = (valNum - baseNum) / periodNum;
@@ -449,10 +484,10 @@ function isExcludedByPeriodicNode(pe: PeriodicExclusion, value: MathNode): boole
 	}
 
 	// Fallback: symbolic approach (handles cases where nodes share structure)
-	const diff = subtract(value, pe.basePoint);
+	const diff = subtract(value, basePoint);
 	// displayStyle is irrelevant here: `ratio` is only evaluated numerically
 	// (never rendered), so 'inline' is a no-op for the computed value.
-	const ratio = divide(diff, pe.period, 'inline');
+	const ratio = divide(diff, period, 'inline');
 	const ratioVal = evaluateNodeToApproximatedNumber(ratio);
 	if (!isFinite(ratioVal)) return false;
 	return Math.abs(ratioVal - Math.round(ratioVal)) < ZERO_TOLERANCE;
@@ -494,49 +529,63 @@ export function containsNode(d: Domain, value: MathNode): boolean {
 
 /**
  * Compute the intersection of two domains.
+ *
+ * Quand le résultat ne s'écrit pas (deux familles périodiques hors du calcul
+ * exact ou sans commune mesure, une famille et un point qui ne s'écrit pas
+ * c + qπ, une famille sur un ensemble non borné), rend une APPROXIMATION :
+ * l'un des deux domaines. `intersectExact` dit `null` dans ces cas-là.
  */
 export function intersect(a: Domain, b: Domain): Domain {
-	// Handle ConditionDomain cases - try to convert to intervals first
+	// Condition non convertible : repli sûr
 	if (a.kind === 'condition_domain') {
 		const converted = tryConvertConditionToInterval(a);
-		if (converted) {
-			return intersect(converted, b);
-		}
-		// Cannot convert - return safe fallback
-		return EMPTY_SET;
+		return converted ? intersect(converted, b) : EMPTY_SET;
 	}
 	if (b.kind === 'condition_domain') {
 		const converted = tryConvertConditionToInterval(b);
-		if (converted) {
-			return intersect(a, converted);
-		}
-		return EMPTY_SET;
+		return converted ? intersect(a, converted) : EMPTY_SET;
+	}
+	const exact = intersectExact(a, b);
+	if (exact !== null) return exact;
+
+	// Approximations connues (L119) : la première famille quand leur réunion
+	// n'est pas exacte, ou l'ensemble d'intervalles tel quel à côté d'une
+	// famille (tan x sur [0 ; +∞[)
+	if (a.kind === 'periodic_exclusion') {
+		if (b.kind === 'periodic_exclusion') return a;
+		return intervalsIsUniversal(b) ? a : b;
+	}
+	if (b.kind === 'periodic_exclusion') return intervalsIsUniversal(a) ? b : a;
+	return EMPTY_SET;
+}
+
+/**
+ * L'intersection de deux domaines quand elle s'écrit EXACTEMENT, `null` sinon.
+ *
+ * - deux familles périodiques : leurs points réunis sur une période commune
+ *   (ℝ ∖ {kπ} ∩ ℝ ∖ {π/2 + kπ} = ℝ ∖ {kπ/2} ; kπ et π/4 + kπ/2 →
+ *   {−π/4 ; 0 ; π/4} + kπ), `null` hors du calcul exact (ADR 0047) ;
+ * - une famille et ℝ privé de points : les points hors de la famille
+ *   deviennent des points isolés (ℝ ∖ {3 ; π/2 + kπ}), `null` pour un point
+ *   qui ne s'écrit pas c + qπ ;
+ * - une famille et un ensemble borné : ses membres deviennent des points exclus ;
+ *   sur un ensemble non borné autre que ℝ privé de points : `null`.
+ */
+export function intersectExact(a: Domain, b: Domain): Domain | null {
+	if (a.kind === 'condition_domain') {
+		const converted = tryConvertConditionToInterval(a);
+		return converted ? intersectExact(converted, b) : null;
+	}
+	if (b.kind === 'condition_domain') {
+		const converted = tryConvertConditionToInterval(b);
+		return converted ? intersectExact(a, converted) : null;
 	}
 
-	// Handle PeriodicExclusion cases
-	if (a.kind === 'periodic_exclusion' && b.kind === 'periodic_exclusion') {
-		// Two periodic exclusions - return the first as approximation
-		// (proper handling would need LCM of periods and combined base points)
-		return a;
-	}
 	if (a.kind === 'periodic_exclusion') {
-		// PeriodicExclusion ∩ IntervalSet (b is non-periodic: the both-periodic
-		// case returned above).
-		// If b is universal (ℝ), the result is the PeriodicExclusion
-		if (b.kind !== 'periodic_exclusion' && intervalsIsUniversal(b)) {
-			return a;
-		}
-		return restrictPeriodicExclusion(a, b);
+		if (b.kind === 'periodic_exclusion') return mergePeriodicFamilies(a, b);
+		return intersectPeriodicExact(a, b);
 	}
-	if (b.kind === 'periodic_exclusion') {
-		// Same logic: if a is universal, return the PeriodicExclusion
-		// (a is non-periodic: the both-periodic case returned above).
-		// `a` is already narrowed to non-periodic here (the a-periodic cases returned above).
-		if (intervalsIsUniversal(a)) {
-			return b;
-		}
-		return restrictPeriodicExclusion(b, a);
-	}
+	if (b.kind === 'periodic_exclusion') return intersectPeriodicExact(b, a);
 
 	// Extract excludedPoints before delegating to intervals
 	const aExcluded = getExcludedPoints(a);
@@ -545,6 +594,61 @@ export function intersect(a: Domain, b: Domain): Domain {
 
 	const result = intervalsIntersect(a, b);
 	return wrapWithExcludedPoints(result, allExcluded);
+}
+
+/** Une famille périodique ∩ un domaine sans famille, `null` quand le résultat ne s'écrit pas. */
+function intersectPeriodicExact(
+	pe: PeriodicExclusion,
+	other: Exclude<Domain, PeriodicExclusion | ConditionDomain>
+): Domain | null {
+	if (other.kind === 'empty') return EMPTY_SET;
+	if (other.kind === 'universal') return pe;
+	const holes = realLineHoles(other);
+	if (holes !== null) {
+		// ℝ privé de points : ceux qui ne sont pas déjà des membres de la
+		// famille deviennent des points isolés (tan x + 1/(x − 3)), en calcul
+		// exact ; un point qui ne s'écrit pas c + qπ fait refuser (x − √2)
+		const outside = holes.filter((hole) => !isExcludedByPeriodic(pe, hole.value));
+		if (outside.length === 0) return pe;
+		return excludeIsolatedPoints(
+			pe,
+			outside.map((hole) => hole.node)
+		);
+	}
+	return restrictPeriodicExclusion(pe, other);
+}
+
+/**
+ * Les points qui manquent à ℝ quand `d` est ℝ privé d'un nombre fini de points
+ * (`ℝ ∖ {3}`, `]−∞ ; π[ ∪ ]π ; +∞[`), `null` pour tout autre ensemble.
+ */
+function realLineHoles(d: IntervalSet): { node: MathNode; value: number }[] | null {
+	const pieces = d.intervals
+		.map((int) => ({
+			lo: endpointToNumber(int.lower.value),
+			hi: endpointToNumber(int.upper.value),
+			node: int.upper.value,
+			loClosed: int.lower.type === 'closed',
+			hiClosed: int.upper.type === 'closed'
+		}))
+		.sort((x, y) => x.lo - y.lo);
+	if (pieces.length === 0 || pieces.some((p) => Number.isNaN(p.lo) || Number.isNaN(p.hi))) {
+		return null;
+	}
+	if (pieces[0].lo !== -Infinity || pieces[pieces.length - 1].hi !== Infinity) return null;
+	const holes: { node: MathNode; value: number }[] = [];
+	for (let i = 0; i + 1 < pieces.length; i++) {
+		const left = pieces[i];
+		const right = pieces[i + 1];
+		if (Math.abs(left.hi - right.lo) >= ZERO_TOLERANCE) return null;
+		if (!left.hiClosed && !right.loClosed) holes.push({ node: left.node, value: left.hi });
+	}
+	for (const point of d.excludedPoints ?? []) {
+		const value = endpointToNumber(point.value);
+		if (!Number.isFinite(value)) return null;
+		holes.push({ node: point.value, value });
+	}
+	return holes;
 }
 
 /** Au-delà, les valeurs interdites d'un ensemble borné ne sont pas énumérées. */
@@ -561,28 +665,45 @@ const MAX_PERIODIC_EXCLUSIONS = 1000;
  * (approximation connue ; l'étude des variations coupe elle-même aux valeurs
  * interdites, voir `variations/compute.ts`).
  */
-function restrictPeriodicExclusion(pe: PeriodicExclusion, other: Domain): Domain {
-	if (other.kind !== 'interval_set') return other;
-	const base = evaluateNodeToApproximatedNumber(pe.basePoint);
+function restrictPeriodicExclusion(pe: PeriodicExclusion, other: IntervalSet): Domain | null {
 	const period = evaluateNodeToApproximatedNumber(pe.period);
-	if (!isFinite(base) || !isFinite(period) || period <= 0) return other;
+	if (!isFinite(period) || period <= 0) return null;
+	// Chaque famille (une par point de base) et les points isolés (ADR 0047)
+	const families: { node: MathNode; value: number }[] = [];
+	for (const basePoint of pe.basePoints) {
+		const value = evaluateNodeToApproximatedNumber(basePoint);
+		if (!isFinite(value)) return null;
+		families.push({ node: basePoint, value });
+	}
+	const isolated: { node: MathNode; value: number }[] = [];
+	for (const point of pe.isolatedPoints) {
+		const value = evaluateNodeToApproximatedNumber(point);
+		if (!isFinite(value)) return null;
+		isolated.push({ node: point, value });
+	}
 
 	// Un membre sur une borne l'OUVRE (tan ∩ ]−π/2 ; π/2[ reste ]−π/2 ; π/2[,
 	// pas « \\ {−π/2 ; π/2} ») ; seuls les membres intérieurs sont exclus.
 	const members: MathNode[] = [];
 	const intervals: Interval[] = [];
-	const onMember = (x: number) => {
-		const k = (x - base) / period;
-		return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
-	};
+	const onMember = (x: number) =>
+		families.some(({ value: base }) => {
+			const k = (x - base) / period;
+			return Math.abs(k - Math.round(k)) < ZERO_TOLERANCE;
+		}) || isolated.some(({ value }) => Math.abs(x - value) < ZERO_TOLERANCE);
 	for (const int of other.intervals) {
 		const lo = endpointToNumber(int.lower.value);
 		const hi = endpointToNumber(int.upper.value);
-		if (!isFinite(lo) || !isFinite(hi)) return other;
-		const kMin = Math.floor((lo - base) / period + ZERO_TOLERANCE) + 1;
-		const kMax = Math.ceil((hi - base) / period - ZERO_TOLERANCE) - 1;
-		if (kMax - kMin > MAX_PERIODIC_EXCLUSIONS) return other;
-		for (let k = kMin; k <= kMax; k++) members.push(tidyPeriodicMember(pe.basePoint, k, pe.period));
+		if (!isFinite(lo) || !isFinite(hi)) return null;
+		for (const { node: basePoint, value: base } of families) {
+			const kMin = Math.floor((lo - base) / period + ZERO_TOLERANCE) + 1;
+			const kMax = Math.ceil((hi - base) / period - ZERO_TOLERANCE) - 1;
+			if (kMax - kMin > MAX_PERIODIC_EXCLUSIONS) return null;
+			for (let k = kMin; k <= kMax; k++) members.push(tidyPeriodicMember(basePoint, k, pe.period));
+		}
+		for (const { node, value } of isolated) {
+			if (value > lo + ZERO_TOLERANCE && value < hi - ZERO_TOLERANCE) members.push(node);
+		}
 		const lower: Endpoint = onMember(lo) ? { ...int.lower, type: 'open' } : int.lower;
 		const upper: Endpoint = onMember(hi) ? { ...int.upper, type: 'open' } : int.upper;
 		if (lo === hi && (lower.type === 'open' || upper.type === 'open')) continue;
@@ -616,6 +737,13 @@ export function union(a: Domain, b: Domain): Domain {
 			return union(a, converted);
 		}
 		return b;
+	}
+
+	// (ℝ ∖ A) ∪ (ℝ ∖ B) = ℝ ∖ (A ∩ B) : les points communs aux deux familles (L119)
+	if (a.kind === 'periodic_exclusion' && b.kind === 'periodic_exclusion') {
+		const common = commonPeriodicPoints(a, b);
+		if (common === 'none') return UNIVERSAL_SET;
+		if (common !== null) return common;
 	}
 
 	// Handle PeriodicExclusion cases - conservative fallback
@@ -730,10 +858,7 @@ export function excludePoints(d: Domain, values: MathNode[]): Domain {
 		// Cannot add excluded points to condition domain easily
 		return d;
 	}
-	if (d.kind === 'periodic_exclusion') {
-		// Already has infinite exclusions, adding finite more doesn't change structure
-		return d;
-	}
+	if (d.kind === 'periodic_exclusion') return excludePointsFromPeriodic(d, values);
 	if (d.kind === 'empty') return EMPTY_SET;
 
 	const newExcluded = values.map((v) => createExcludedPoint(v));
@@ -748,6 +873,30 @@ export function excludePoints(d: Domain, values: MathNode[]): Domain {
 	}
 
 	return d;
+}
+
+/**
+ * Une exclusion périodique privée en plus de `values` (V138) : chaque point
+ * qui n'est pas déjà un membre de la famille devient un point isolé (calcul
+ * exact par la brique). Un point qui ne s'écrit pas c + qπ (√2) est ajouté
+ * tel quel, sauf s'il tombe sur la famille ou sur un point isolé à 10⁻¹⁰
+ * près : l'ensemble reste juste, seule son écriture n'est pas réduite.
+ */
+function excludePointsFromPeriodic(d: PeriodicExclusion, values: MathNode[]): PeriodicExclusion {
+	const outside = values.filter((value) => {
+		const x = evaluateNodeToApproximatedNumber(value);
+		return !isFinite(x) || !isExcludedByPeriodic(d, x);
+	});
+	if (outside.length === 0) return d;
+	const exact = excludeIsolatedPoints(d, outside);
+	if (exact !== null) return exact;
+	const added: MathNode[] = [];
+	for (const value of outside) {
+		const x = evaluateNodeToApproximatedNumber(value);
+		if (isFinite(x) && added.some((point) => isSameValue(point, x))) continue;
+		added.push(value);
+	}
+	return periodicExclusionPoints(d.basePoints, d.period, [...d.isolatedPoints, ...added]);
 }
 
 /**

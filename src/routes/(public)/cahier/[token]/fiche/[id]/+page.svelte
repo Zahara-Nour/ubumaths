@@ -11,8 +11,10 @@
 	le lecteur n'a pas de compte, et rien n'a besoin d'être calculé pour lui.
 
 	`variant="reader"` : voir et télécharger, rien d'autre. Ce n'est pas qu'une
-	question d'encombrement — le mode « correction » serait une fuite, et les
-	onglets de source n'ont aucun sens pour une famille.
+	question d'encombrement — choisir le mode « correction » serait une fuite, et
+	les onglets de source n'ont aucun sens pour une famille. La correction ne
+	vient que pour un sujet d'évaluation passée (`correction_visible`, décidé en
+	base, cahier de texte PR 5).
 -->
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -46,7 +48,12 @@
 
 	<Card.Root>
 		<Card.Content class="p-4">
-			<PdfPreview {worksheet} variant="reader" />
+			<!-- Correction : sujet d'évaluation passée seulement, décidé en base -->
+			<PdfPreview
+				{worksheet}
+				variant="reader"
+				withCorrection={data.worksheet.correction_visible === true}
+			/>
 		</Card.Content>
 	</Card.Root>
 

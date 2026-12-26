@@ -10,7 +10,7 @@
  * La garde mesure l'ÉCRITURE (aucun parse, aucune évaluation) et refuse avant
  * toute correction ce qui dépasse des limites LARGES : ×3 au moins le maximum
  * observé dans tout le corpus (réponses attendues et réponses de specs), cf.
- * `__tests__/answer-complexity-corpus.test.ts`. Statut `incorrect` (0 point),
+ * `__tests__/answer-complexity-corpus.ts` (contrôlé en 8 morceaux). Statut `incorrect` (0 point),
  * pas `empty` : une case vide vaut ½ quand elle est minoritaire, et « tu n'as
  * rien répondu » serait faux.
  *

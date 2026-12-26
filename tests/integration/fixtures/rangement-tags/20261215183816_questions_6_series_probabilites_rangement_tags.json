@@ -1,0 +1,277 @@
+{
+	"migration": "supabase/migrations/20261215183816_questions_6_series_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "8435e844-9a25-415e-b34d-b036b2cd5470",
+			"title": "Cours : lire un tableau, un diagramme, une courbe",
+			"fichier": "A-C1-cours-carte-lire-tableau-diagramme-courbe.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["CM2-108"]
+		},
+		{
+			"id": "bc331c81-f11e-4289-b411-909be31c4438",
+			"title": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+			"fichier": "A-C2-vrai-faux-lire-tableau-diagramme-courbe.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["CM2-108"]
+		},
+		{
+			"id": "df574c92-c53c-48f3-89f8-29b47cc96c02",
+			"title": "Méthode : trouver le pas d'une graduation",
+			"fichier": "A-M1-methode-pas-d-une-graduation.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["CM2-108"]
+		},
+		{
+			"id": "89e9b458-22f6-40ba-99fc-f246baf29a7d",
+			"title": "Cours : les étapes d'une enquête",
+			"fichier": "B-C3-cours-carte-etapes-d-une-enquete.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["6-182"]
+		},
+		{
+			"id": "8549a96e-b880-43bc-9a6f-6d14a72e598d",
+			"title": "Vrai ou faux : mener une enquête",
+			"fichier": "B-C4-vrai-faux-mener-une-enquete.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["6-182"]
+		},
+		{
+			"id": "211cec71-590b-45e7-b33e-148ceccc9ccf",
+			"title": "Méthode : ranger les étapes d'une enquête",
+			"fichier": "B-M2-methode-etapes-d-une-enquete.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["6-182"]
+		},
+		{
+			"id": "ba455fa4-860d-42af-8044-8c89280231eb",
+			"title": "Méthode : quelle question poser dans une enquête ?",
+			"fichier": "B-M3-methode-quelle-question-poser.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["6-182"]
+		},
+		{
+			"id": "08011b93-78c1-4f4a-bd1c-bd23315c97d5",
+			"title": "Méthode : qui interroger dans une enquête ?",
+			"fichier": "B-M4-methode-qui-interroger.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["6-182"]
+		},
+		{
+			"id": "a38a7852-58eb-4e4a-a9d5-bb27689a155f",
+			"title": "Cours : présenter des données dans un tableau",
+			"fichier": "C-C5-cours-carte-presenter-des-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-184"]
+		},
+		{
+			"id": "6eb3a906-05de-4d36-85af-8849bc5e9230",
+			"title": "Vrai ou faux : présenter des données dans un tableau",
+			"fichier": "C-C6-vrai-faux-presenter-des-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-184"]
+		},
+		{
+			"id": "b2dfda8a-2e8a-4999-825a-7142b1c92c1a",
+			"title": "Méthode : ranger des réponses dans un tableau",
+			"fichier": "C-M5-methode-ranger-des-reponses.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-184"]
+		},
+		{
+			"id": "1d4622b5-7670-4f0d-a2e8-49b340b6c8ae",
+			"title": "Méthode : le total ne tombe pas juste",
+			"fichier": "C-M6-methode-le-total-ne-tombe-pas-juste.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-184"]
+		},
+		{
+			"id": "790ff0c0-20a3-470c-a027-0a4be2220e65",
+			"title": "Méthode : filtrer selon un critère",
+			"fichier": "D-M7-methode-filtrer-selon-un-critere.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-185"]
+		},
+		{
+			"id": "91833186-7c2d-41af-8366-70e5fdd5c63d",
+			"title": "Méthode : filtrer selon deux critères",
+			"fichier": "D-M8-methode-filtrer-selon-deux-criteres.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-185"]
+		},
+		{
+			"id": "219c8028-97f5-445c-bbe3-fef8b43f7588",
+			"title": "Problème : choisir une sortie",
+			"fichier": "D-P1-probleme-choisir-une-sortie.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-185"]
+		},
+		{
+			"id": "87c59d92-30cb-4ba8-ae5b-938aec3bc516",
+			"title": "Problème : le trajet le moins cher qui arrive à l'heure",
+			"fichier": "D-P2-probleme-le-trajet-le-moins-cher-a-l-heure.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "tableaux",
+			"points": ["6-185"]
+		},
+		{
+			"id": "c1da3261-7fc4-4678-9966-3e47aa03a87c",
+			"title": "Cours : une probabilité est un nombre de 0 à 1",
+			"fichier": "E-C7-cours-carte-probabilite-de-0-a-1.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["6-186"]
+		},
+		{
+			"id": "8cda0456-c560-4c0c-8e89-af3da1b40c2b",
+			"title": "Vrai ou faux : une probabilité, de 0 à 1",
+			"fichier": "E-C8-vrai-faux-probabilite-de-0-a-1.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "probabilité simple",
+			"points": ["6-186"]
+		},
+		{
+			"id": "7a0b61c7-c858-4fd2-83d5-e31f0fbde58b",
+			"title": "Vrai ou faux : calculer une probabilité",
+			"fichier": "F-C10-vrai-faux-calculer-une-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "9507c1eb-1aaf-4570-9bb4-604e722707e8",
+			"title": "Cours : calculer une probabilité",
+			"fichier": "F-C9-cours-carte-calculer-une-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+			"title": "Méthode : les issues ont-elles autant de chances ?",
+			"fichier": "F-M10-methode-autant-de-chances.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+			"title": "Méthode : calculer une probabilité, que divise-t-on ?",
+			"fichier": "F-M9-methode-que-divise-t-on.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "174b0da9-c305-473d-84fe-668ed125f900",
+			"title": "Problème : on ajoute des boules",
+			"fichier": "F-P3-probleme-on-ajoute-des-boules.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "41892930-ab67-4a1a-8ce5-81f6b8da0d28",
+			"title": "Problème : la roue de la kermesse",
+			"fichier": "F-P4-probleme-la-roue-de-la-kermesse.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "a6f6629a-29ec-4938-8d5c-5acc52ec1579",
+			"title": "Problème : quel sac choisir ?",
+			"fichier": "F-P5-probleme-quel-sac-choisir.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "équiprobabilité",
+			"points": ["6-187"]
+		},
+		{
+			"id": "42d192c4-ff98-4965-8cc5-a2cc9f9a6698",
+			"title": "Comparer une fréquence à la probabilité",
+			"fichier": "G-A1-comparer-frequence-et-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["6-188"]
+		},
+		{
+			"id": "ee4f1c09-e79f-453b-8fe7-8b888d810a2b",
+			"title": "Cours : fréquence et probabilité",
+			"fichier": "G-C11-cours-carte-frequence-et-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["6-188"]
+		},
+		{
+			"id": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+			"title": "Vrai ou faux : fréquence et probabilité",
+			"fichier": "G-C12-vrai-faux-frequence-et-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["6-188"]
+		},
+		{
+			"id": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+			"title": "Méthode : le dé est-il truqué ?",
+			"fichier": "G-M11-methode-le-de-est-il-truque.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["6-188"]
+		},
+		{
+			"id": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+			"title": "Problème : le dé de la classe",
+			"fichier": "G-P6-probleme-le-de-de-la-classe.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["6-188"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

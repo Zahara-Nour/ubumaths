@@ -44,7 +44,7 @@ interface WorksheetReportView {
 	assignment_title: string | null;
 	assignment_class_names: string[];
 	worksheet_exercise_id: string;
-	exercise_position: number;
+	exercise_position: string | null;
 	student_id: string;
 	student_first_name: string | null;
 	student_last_name: string | null;
@@ -259,7 +259,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				? await fetchCopyNumbering(
 						locals.supabase,
 						worksheetId,
-						(reports ?? []).map((r) => r.assignment_id)
+						(reports ?? []).map((r) => r.assignment_id),
+						'teacher'
 					)
 				: null;
 
@@ -275,13 +276,13 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				assignment_title: assignmentInfo?.title ?? null,
 				assignment_class_names: assignmentInfo?.class_names ?? [],
 				worksheet_exercise_id: report.worksheet_exercise_id,
-				// 0 : numéro inconnu (fiche illisible), jamais un numéro faux
+				// null : numéro inconnu (fiche illisible), jamais un numéro faux
 				exercise_position:
 					numbering?.numberOf(
 						report.assignment_id,
 						report.student_id,
 						report.worksheet_exercise_id
-					) ?? 0,
+					) ?? null,
 				student_id: report.student_id,
 				student_first_name: (student as { firstname?: string })?.firstname ?? null,
 				student_last_name: (student as { lastname?: string })?.lastname ?? null,

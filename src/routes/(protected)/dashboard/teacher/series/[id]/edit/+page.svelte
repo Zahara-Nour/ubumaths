@@ -3,10 +3,14 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { page } from '$app/state';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import AddSeriesToJournalDialog from '#lib/components/journal/AddSeriesToJournalDialog.svelte';
+	import SeriesPlacementFields from '#lib/components/series/SeriesPlacementFields.svelte';
 	import { Clock, Minus, Plus, Trash2 } from '@lucide/svelte';
 	import TooShortMark from '#lib/components/series/TooShortMark.svelte';
 	import ObservedDelayHint from '#lib/components/series/ObservedDelayHint.svelte';
@@ -22,6 +26,9 @@
 
 	let { data }: { data: PageData } = $props();
 
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
+
 	const gradeItems = getGradeSelectItems();
 
 	// Copie de travail : la page n'écrit qu'à l'enregistrement
@@ -30,6 +37,10 @@
 	let title = $state(initial.title);
 	let grade = $state(initial.grade);
 	let description = $state(initial.description ?? '');
+	let notionNodeId = $state<string | null>(initial.notion_node_id);
+	let seriesType = $state(initial.series_type);
+	let groupName = $state(initial.group_name ?? '');
+	let partName = $state(initial.part_name ?? '');
 	let items = $state<SeriesItem[]>(initial.items.map((item) => ({ ...item })));
 	let isSaving = $state(false);
 
@@ -78,6 +89,10 @@
 			formData.set('grade', grade);
 			formData.set('description', description.trim());
 			formData.set('items', JSON.stringify(items));
+			formData.set('notion_node_id', notionNodeId ?? '');
+			formData.set('series_type', seriesType ?? '');
+			formData.set('group_name', groupName.trim());
+			formData.set('part_name', partName.trim());
 			const outcome = await submitAction('', formData);
 			if (!outcome.ok) {
 				toaster.error(outcome.message);
@@ -97,8 +112,17 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<div class="mb-8">
-		<BackLink href="/dashboard/teacher/series" label="Retour aux séries" />
-		<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+		<BackLink
+			href={previewReturn?.href ?? '/dashboard/teacher/series'}
+			label={previewReturn?.label ?? 'Retour aux séries'}
+		/>
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+			<!-- « Ajouter au cahier de texte » (mon-travail PR 10) : sa propre série seulement -->
+			{#if data.canAddToJournal}
+				<AddSeriesToJournalDialog seriesId={data.series.id} />
+			{/if}
+		</div>
 	</div>
 
 	<form
@@ -127,6 +151,17 @@
 					<Label for="description">Description (facultative)</Label>
 					<Textarea id="description" bind:value={description} rows={3} maxlength={2000} />
 				</div>
+				{#if data.nodes.length > 0}
+					<SeriesPlacementFields
+						nodes={data.nodes}
+						bind:notionNodeId
+						bind:seriesType
+						bind:groupName
+						bind:partName
+						groupNames={data.placementNames.groupNames}
+						partNames={data.placementNames.partNames}
+					/>
+				{/if}
 			</Card.Content>
 		</Card.Root>
 

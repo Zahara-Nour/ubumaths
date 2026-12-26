@@ -1,0 +1,586 @@
+{
+	"id": "4f887f53-263e-4ef3-b497-b3b50d83ec59",
+	"title": "Comparer des images par le sens de variation",
+	"description": "Comparer f(u) et f(v) sans calculer, pour f carré, inverse ou valeur absolue, par le sens de variation ou la distance à 0 (pièges : ordre conservé pour une fonction décroissante, (−0,7)² < (−0,3)² « car −0,7 < −0,3 », 1/u et 1/v rangés comme u et v)",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$. On pose $u={{eval:(p)/10;d}}$ et $v={{eval:(q)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dans $\\left[0\\,;+\\infty\\right[$, où la fonction carré est **croissante** : les images sont dans le même ordre.",
+					"$u<v$ donc $\\textcolor{{{color:primary.0}}}{f(u)<f(v)}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$. On pose $u={{eval:-(q)/10;d}}$ et $v={{eval:-(p)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dans $\\left]-\\infty\\,;0\\right]$, où la fonction carré est **décroissante** : les images sont dans l'ordre contraire.",
+					"$u<v$ donc $\\textcolor{{{color:primary.0}}}{f(u)>f(v)}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:(p)/10;d}}$ et $v={{eval:(q)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dans $\\left]0\\,;+\\infty\\right[$, où la fonction inverse est **décroissante** : les images sont dans l'ordre contraire.",
+					"$u<v$ donc $\\textcolor{{{color:primary.0}}}{f(u)>f(v)}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "On note $f$ la fonction inverse : $f(x)=\\dfrac{1}{x}$. On pose $u={{eval:-(q)/10;d}}$ et $v={{eval:-(p)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ sont dans $\\left]-\\infty\\,;0\\right[$, où la fonction inverse est **décroissante** : les images sont dans l'ordre contraire.",
+					"$u<v$ donc $\\textcolor{{{color:primary.0}}}{f(u)>f(v)}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"statement": "On note $f$ la fonction valeur absolue : $f(x)=\\lvert x\\rvert$. On pose $u={{eval:-(q)/10;d}}$ et $v={{eval:(p)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ ne sont pas du même côté de $0$ : on compare leurs **distances à $0$**.",
+					"$\\lvert u\\rvert={{eval:(q)/10;d}}$ et $\\lvert v\\rvert={{eval:(p)/10;d}}$, donc $\\textcolor{{{color:primary.0}}}{f(u)>f(v)}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$. On pose $u={{eval:-(p)/10;d}}$ et $v={{eval:(q)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..19!10"
+				},
+				{
+					"name": "q",
+					"expression": "1..19!10"
+				}
+			],
+			"conditions": ["p < q"],
+			"correction": {
+				"steps": [
+					"$u$ et $v$ ne sont pas du même côté de $0$ : la fonction carré n'est pas monotone sur un intervalle qui les contient. On compare leurs **distances à $0$** : $(-a)^2=a^2$.",
+					"$f(u)=f({{eval:(p)/10;d}})$ et ${{eval:(p)/10;d}}<{{eval:(q)/10;d}}$ dans $\\left[0\\,;+\\infty\\right[$, donc $\\textcolor{{{color:primary.0}}}{f(u)<f(v)}$."
+				]
+			}
+		},
+		{
+			"statement": "On note $f$ la fonction affine définie par $f(x)={{eval:(p)/10;d}}x{{b;+}}$. On pose $u={{eval:(U)/10;d}}$ et $v={{eval:(V)/10;d}}$.\n\nSans calculer les images, compare $f(u)$ et $f(v)$.\n\n```choix\nmelanger: non\n- $f(u)<f(v)$\n- $f(u)=f(v)$\n- $f(u)>f(v)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "U",
+					"expression": "-25..25"
+				},
+				{
+					"name": "d",
+					"expression": "1..19"
+				},
+				{
+					"name": "V",
+					"expression": "eval:U+d"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p>0|0|2}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est affine de coefficient directeur ${{eval:(p)/10;d}}$, {{if:p>0|positif : $f$ est **croissante** sur $\\mathbb{R}$, les images sont dans le même ordre que les nombres|négatif : $f$ est **décroissante** sur $\\mathbb{R}$, les images sont dans l'ordre contraire}}.",
+					"$u<v$ donc $\\textcolor{{{color:primary.0}}}{f(u){{if:p>0|<|>}}f(v)}$."
+				]
+			},
+			"hint": "Le sens de variation d'une fonction affine se lit sur le signe de son coefficient directeur."
+		},
+		{
+			"statement": "Sans calculer, compare ${{if:o==0|{{eval:(10*(t)+(r))/100;d}}|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}}}^2$ et ${{if:o==0|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}|{{eval:(10*(t)+(r))/100;d}}}}^2$.\n\n```choix\nmelanger: non\n- ${{if:o==0|{{eval:(10*(t)+(r))/100;d}}|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}}}^2<{{if:o==0|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}|{{eval:(10*(t)+(r))/100;d}}}}^2$\n- ${{if:o==0|{{eval:(10*(t)+(r))/100;d}}|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}}}^2={{if:o==0|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}|{{eval:(10*(t)+(r))/100;d}}}}^2$\n- ${{if:o==0|{{eval:(10*(t)+(r))/100;d}}|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}}}^2>{{if:o==0|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}|{{eval:(10*(t)+(r))/100;d}}}}^2$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10..99"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "g",
+					"expression": "1|2"
+				},
+				{
+					"name": "z",
+					"expression": "1|-1"
+				},
+				{
+					"name": "o",
+					"expression": "0|1"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(z)*(1-2*(o))}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux nombres sont positifs, et la fonction carré est **croissante** sur $\\left[0\\,;+\\infty\\right[$ : leurs carrés sont rangés dans le même ordre qu'eux.",
+					"Avec trois décimales : ${{eval:(10*(t)+(r))/100;d}}0{{if:z>0|<|>}}{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}$ (écart de ${{eval:(g)/1000;d}}$, les deux nombres ne sont pas égaux).",
+					"Donc $\\textcolor{{{color:primary.0}}}{{{if:o==0|{{eval:(10*(t)+(r))/100;d}}|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}}}^2{{if:z*(1-2*o)>0|<|>}}{{if:o==0|{{eval:(100*(t)+10*(r)+(z)*(g))/1000;d}}|{{eval:(10*(t)+(r))/100;d}}}}^2}$."
+				]
+			},
+			"hint": "Les deux nombres sont positifs : sur $\\left[0\\,;+\\infty\\right[$, la fonction carré est croissante. Compare d'abord les deux nombres."
+		},
+		{
+			"statement": "Sans calculer, compare ${{if:o==0|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2}}$ et ${{if:o==0|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}}$.\n\n```choix\nmelanger: non\n- ${{if:o==0|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2}}<{{if:o==0|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}}$\n- ${{if:o==0|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2}}={{if:o==0|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}}$\n- ${{if:o==0|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2}}>{{if:o==0|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..8"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:q+w"
+				},
+				{
+					"name": "o",
+					"expression": "0|1"
+				}
+			],
+			"conditions": ["r <= 9", "gcd(p, q) == 1", "gcd(p, r) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2-2*(o)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même numérateur : la fraction qui a le plus grand dénominateur est la plus petite (on partage en plus de parts) : $\\dfrac{ {{p}} }{ {{r}} }<\\dfrac{ {{p}} }{ {{q}} }$.",
+					"Les deux fractions sont positives, et la fonction carré est **croissante** sur $\\left[0\\,;+\\infty\\right[$ : $\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2<\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{{{if:o==0|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2}}{{if:o==0|>|<}}{{if:o==0|\\left(\\dfrac{ {{p}} }{ {{r}} }\\right)^2|\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^2}}}$."
+				]
+			},
+			"hint": "Compare d'abord les deux fractions, qui ont le même numérateur ; puis pense au sens de variation de la fonction carré sur $\\left[0\\,;+\\infty\\right[$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "0,3² < 0,7²",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "(−0,7)² > (−0,3)²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "Erreur : ordre conservé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "1/0,3 > 1/0,7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "Erreur : 1/0,3 < 1/0,7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "1/(−0,7) > 1/(−0,3)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "|−0,7| > |0,3|",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "Erreur : |−0,7| < |0,3| « car négatif »",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "3",
+				"q": "7"
+			},
+			"description": "(−0,3)² < 0,7²",
+			"variationIndex": 5
+		},
+		{
+			"description": "f(x) = −0,4x + 3 ; u = 1,3 < v = 2,7 : f(u) > f(v)",
+			"variationIndex": 6,
+			"variables": {
+				"p": "-4",
+				"b": "3",
+				"U": "13",
+				"d": "14",
+				"V": "27"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : ordre gardé pour une affine décroissante",
+			"variationIndex": 6,
+			"variables": {
+				"p": "-4",
+				"b": "3",
+				"U": "13",
+				"d": "14",
+				"V": "27"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "f(x) = 0,7x − 2 ; u = −1,5 < v = 0,4 : f(u) < f(v)",
+			"variationIndex": 6,
+			"variables": {
+				"p": "7",
+				"b": "-2",
+				"U": "-15",
+				"d": "19",
+				"V": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : ordre inversé pour une affine croissante",
+			"variationIndex": 6,
+			"variables": {
+				"p": "7",
+				"b": "-2",
+				"U": "-15",
+				"d": "19",
+				"V": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "3,142² > 3,14²",
+			"variationIndex": 7,
+			"variables": {
+				"t": "31",
+				"r": "4",
+				"g": "2",
+				"z": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : « = » (nombres très proches)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "31",
+				"r": "4",
+				"g": "2",
+				"z": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : 3,142² < 3,14²",
+			"variationIndex": 7,
+			"variables": {
+				"t": "31",
+				"r": "4",
+				"g": "2",
+				"z": "1",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "5,27² > 5,269² (plus de décimales n'est pas plus grand)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "52",
+				"r": "7",
+				"g": "1",
+				"z": "-1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : 5,27² < 5,269² (plus de chiffres)",
+			"variationIndex": 7,
+			"variables": {
+				"t": "52",
+				"r": "7",
+				"g": "1",
+				"z": "-1",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "(3/7)² > (3/8)²",
+			"variationIndex": 8,
+			"variables": {
+				"p": "3",
+				"q": "7",
+				"w": "1",
+				"r": "8",
+				"o": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : dénominateurs comparés ((3/7)² < (3/8)² car 7 < 8)",
+			"variationIndex": 8,
+			"variables": {
+				"p": "3",
+				"q": "7",
+				"w": "1",
+				"r": "8",
+				"o": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "(5/7)² < (5/3)²",
+			"variationIndex": 8,
+			"variables": {
+				"p": "5",
+				"q": "3",
+				"w": "4",
+				"r": "7",
+				"o": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : (5/7)² > (5/3)² car 7 > 3",
+			"variationIndex": 8,
+			"variables": {
+				"p": "5",
+				"q": "3",
+				"w": "4",
+				"r": "7",
+				"o": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

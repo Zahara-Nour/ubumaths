@@ -1,0 +1,47 @@
+{
+	"id": "04527f11-398f-4484-926b-295f19b39a7c",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1GEN-010"
+	},
+	"title": "Cours : répéter une épreuve à deux issues (carte)",
+	"description": "Carte de cours : épreuve de Bernoulli (succès p, échec 1 − p) répétée n ⩽ 4 fois, identique et indépendante ; arbre à n niveaux ; produit le long d'un chemin, somme des chemins ; au moins un succès par le contraire",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On répète plusieurs fois, de façon indépendante, une même épreuve à deux issues. Comment calculer la probabilité d'une suite d'issues ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès $S$, de probabilité $p$, et l'échec $\\overline{S}$, de probabilité $1-p$.",
+					"On la répète $n$ fois ($n\\leqslant4$), **à l'identique** et de façon **indépendante** : on représente l'expérience par un **arbre** à $n$ niveaux, qui porte à chaque niveau les mêmes probabilités $p$ et $1-p$.",
+					"La probabilité d'une suite d'issues est le **produit** des probabilités des branches de son chemin : par exemple $\\textcolor{{{color:primary.0}}}{P(S\\,\\overline{S}\\,S)=p\\,(1-p)\\,p}$.",
+					"La probabilité d'un évènement est la **somme** des probabilités des chemins qui le réalisent ; « au moins un succès » se calcule par le contraire : $1-(1-p)^n$."
+				]
+			},
+			"hint": "On multiplie le long d'un chemin de l'arbre."
+		},
+		{
+			"statement": "Comment représenter par un arbre la répétition de $n$ épreuves de Bernoulli identiques et indépendantes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès $S$, de probabilité $p$, et l'échec $\\overline{S}$, de probabilité $1-p$.",
+					"On la répète $n$ fois ($n\\leqslant4$), **à l'identique** et de façon **indépendante** : on représente l'expérience par un **arbre** à $n$ niveaux, qui porte à chaque niveau les mêmes probabilités $p$ et $1-p$.",
+					"La probabilité d'une suite d'issues est le **produit** des probabilités des branches de son chemin : par exemple $\\textcolor{{{color:primary.0}}}{P(S\\,\\overline{S}\\,S)=p\\,(1-p)\\,p}$.",
+					"La probabilité d'un évènement est la **somme** des probabilités des chemins qui le réalisent ; « au moins un succès » se calcule par le contraire : $1-(1-p)^n$."
+				]
+			},
+			"hint": "Les mêmes probabilités à chaque niveau."
+		}
+	],
+	"testSpecs": []
+}

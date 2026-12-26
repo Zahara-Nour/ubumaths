@@ -35,9 +35,6 @@ class CheckpointTestExecutor extends BasePythonExecutor {
 	getContextId(): string {
 		return TEST_CONTEXT_ID;
 	}
-	isPersistentContext(): boolean {
-		return true;
-	}
 	protected onExecutionComplete(_duration: number): void {
 		// no-op
 	}

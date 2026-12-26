@@ -1,0 +1,169 @@
+{
+	"id": "a422a3b9-3c85-4d84-ab7b-e44cb5261496",
+	"rangement": {
+		"noeud": "Équations différentielles > Généralités > méthode d'Euler",
+		"point": "TCOMP-258"
+	},
+	"title": "Méthode d'Euler à la main : deux pas",
+	"description": "Deux pas de la méthode d'Euler, h = 0,1 : y′ = 2y − 1 avec y(0) = 1 ; y′ = x + 1 avec y(0) = 0",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est la solution de l'équation différentielle $y'=2y-1$ telle que $f(0)=1$. On cherche une valeur approchée de $f(0{,}2)$ par la méthode d'Euler, avec un pas $h=0{,}1$ :\n\n$x_0=0$, $y_0=1$, et à chaque pas $x_{n+1}=x_n+h$, $y_{n+1}=y_n+h\\times(2y_n-1)$.\n\nFais deux pas. Valeur approchée de $f(0{,}2)$ : $y_2=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1.22",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Tu as oublié de multiplier la pente par le pas : $y_{n+1}=y_n+h\\times(\\ldots)$, avec $h=0{,}1$.",
+							"label": "h oublié"
+						},
+						{
+							"answer": "1.1",
+							"message": "C'est $y_1$, une valeur approchée de $f(0{,}1)$. Pour $f(0{,}2)$, il faut faire un deuxième pas.",
+							"label": "Un seul pas"
+						},
+						{
+							"answer": "0.82",
+							"message": "Tu as mis $x_n$ à la place de $y_n$ dans la pente : ici, elle se calcule avec $y_n$.",
+							"label": "x et y échangés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier pas : $y_1=1+0{,}1\\times(2\\times1-1)=1{,}1$, en $x_1=0{,}1$.",
+					"Deuxième pas : $y_2=1{,}1+0{,}1\\times(2\\times1{,}1-1)=1{,}1+0{,}12=\\textcolor{{{color:primary.0}}}{1{,}22}$.",
+					"Donc $f(0{,}2)\\approx1{,}22$."
+				]
+			},
+			"hint": "Un pas : $x_{n+1}=x_n+0{,}1$ et $y_{n+1}=y_n+0{,}1\\times(\\text{pente en }(x_n\\,;y_n))$."
+		},
+		{
+			"statement": "$f$ est la solution de l'équation différentielle $y'=x+1$ telle que $f(0)=0$. On cherche une valeur approchée de $f(0{,}2)$ par la méthode d'Euler, avec un pas $h=0{,}1$ :\n\n$x_0=0$, $y_0=0$, et à chaque pas $x_{n+1}=x_n+h$, $y_{n+1}=y_n+h\\times(x_n+1)$.\n\nFais deux pas. Valeur approchée de $f(0{,}2)$ : $y_2=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.21",
+					"expectedErrors": [
+						{
+							"answer": "2.1",
+							"message": "Tu as oublié de multiplier la pente par le pas : $y_{n+1}=y_n+h\\times(\\ldots)$, avec $h=0{,}1$.",
+							"label": "h oublié"
+						},
+						{
+							"answer": "0.1",
+							"message": "C'est $y_1$, une valeur approchée de $f(0{,}1)$. Pour $f(0{,}2)$, il faut faire un deuxième pas.",
+							"label": "Un seul pas"
+						},
+						{
+							"answer": "0.23",
+							"message": "La pente se prend au point de départ du pas, $x_n$, pas au point d'arrivée $x_n+h$.",
+							"label": "Pente au point suivant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier pas : $y_1=0+0{,}1\\times(0+1)=0{,}1$, en $x_1=0{,}1$.",
+					"Deuxième pas : $y_2=0{,}1+0{,}1\\times(0{,}1+1)=0{,}1+0{,}11=\\textcolor{{{color:primary.0}}}{0{,}21}$.",
+					"Donc $f(0{,}2)\\approx0{,}21$ (la valeur exacte est $f(0{,}2)=0{,}22$)."
+				]
+			},
+			"hint": "Un pas : $x_{n+1}=x_n+0{,}1$ et $y_{n+1}=y_n+0{,}1\\times(\\text{pente en }(x_n\\,;y_n))$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1{,}22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "h oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier la pente par le pas : $y_{n+1}=y_n+h\\times(\\ldots)$, avec $h=0{,}1$."
+			}
+		},
+		{
+			"description": "Un seul pas",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $y_1$, une valeur approchée de $f(0{,}1)$. Pour $f(0{,}2)$, il faut faire un deuxième pas."
+			}
+		},
+		{
+			"description": "x et y échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis $x_n$ à la place de $y_n$ dans la pente : ici, elle se calcule avec $y_n$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "h oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier la pente par le pas : $y_{n+1}=y_n+h\\times(\\ldots)$, avec $h=0{,}1$."
+			}
+		},
+		{
+			"description": "Un seul pas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $y_1$, une valeur approchée de $f(0{,}1)$. Pour $f(0{,}2)$, il faut faire un deuxième pas."
+			}
+		},
+		{
+			"description": "Pente au point suivant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente se prend au point de départ du pas, $x_n$, pas au point d'arrivée $x_n + h$."
+			}
+		}
+	],
+	"options": {
+		"intent": "algorithm"
+	}
+}

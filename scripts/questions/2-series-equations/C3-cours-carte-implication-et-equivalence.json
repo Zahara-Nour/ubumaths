@@ -1,0 +1,35 @@
+{
+	"id": "4e9660ad-1647-4a30-9685-c984fc8d6720",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-409"
+	},
+	"title": "Cours : implication et équivalence",
+	"description": "Carte de cours : implication, équivalence, réciproque fausse (x² = 9), résoudre par équivalences, contre-exemple",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifient $P\\Rightarrow Q$ et $P\\Leftrightarrow Q$ ? Pourquoi résout-on une équation par équivalences ? Comment montrer qu'une implication est fausse ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$P\\Rightarrow Q$ se lit « si $P$, alors $Q$ » : chaque fois que $P$ est vraie, $Q$ l'est aussi.",
+					"$P\\Leftrightarrow Q$ (« $P$ si et seulement si $Q$ ») : $\\textcolor{{{color:primary.0}}}{P\\Rightarrow Q}$ **et** $\\textcolor{{{color:primary.0}}}{Q\\Rightarrow P}$. $P$ et $Q$ sont vraies ensemble ou fausses ensemble.",
+					"$x=3\\Rightarrow x^2=9$, mais la réciproque est fausse : $x=-3$ donne aussi $x^2=9$.",
+					"Résoudre une équation, c'est enchaîner des **équivalences** : on ne perd aucune solution et on n'en ajoute aucune.",
+					"Pour montrer qu'une implication est fausse, $\\textcolor{{{color:primary.0}}}{\\text{un contre-exemple suffit}}$."
+				]
+			},
+			"hint": "Pense à un exemple : « x = 3 » et « x² = 9 », qui entraîne l'autre ?"
+		}
+	],
+	"testSpecs": []
+}

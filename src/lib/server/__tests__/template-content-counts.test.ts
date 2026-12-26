@@ -61,7 +61,8 @@ describe('countTemplateContent', () => {
 			},
 			chapter_checklist_items: { data: [{ template_id: MODELE_A }], error: null },
 			chapter_worksheets: { data: [{ template_id: MODELE_B }], error: null },
-			chapter_series: { data: [{ template_id: MODELE_B }, { template_id: MODELE_B }], error: null }
+			chapter_series: { data: [{ template_id: MODELE_B }, { template_id: MODELE_B }], error: null },
+			chapter_blockly_exercises: { data: [{ template_id: MODELE_A }], error: null }
 		});
 
 		const { data, error } = await countTemplateContent([MODELE_A, MODELE_B], client);
@@ -72,14 +73,16 @@ describe('countTemplateContent', () => {
 			checklistItemCount: 1,
 			exerciseCount: 0,
 			worksheetCount: 0,
-			seriesCount: 0
+			seriesCount: 0,
+			blocklyCount: 1
 		});
 		expect(data?.get(MODELE_B)).toEqual({
 			documentCount: 1,
 			checklistItemCount: 0,
 			exerciseCount: 0,
 			worksheetCount: 1,
-			seriesCount: 2
+			seriesCount: 2,
+			blocklyCount: 0
 		});
 		// Un élément retiré du modèle ne compte plus : il n'est plus dans le plan.
 		for (const call of calls) {

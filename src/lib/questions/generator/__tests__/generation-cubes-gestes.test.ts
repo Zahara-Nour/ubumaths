@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 
 function template(variation: Omit<QuestionVariation, 'statement'> & { statement: string }) {
 	return {
@@ -144,7 +144,7 @@ describe('résultat attendu', () => {
 		const instance = generate(
 			template({ statement: `Colorie.\n\n${cubes('hauteurs: 2 1', 'dessiner: face')}` })
 		);
-		const { lines } = buildExpectedResult(instance, { values: ['0110'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['0110'] });
 		expect(lines.find((l) => l.kind === 'build')).toMatchObject({
 			kind: 'build',
 			buildKind: 'cubes',
@@ -156,7 +156,7 @@ describe('résultat attendu', () => {
 
 	it('rien colorié : « Tu n’as rien colorié. »', () => {
 		const instance = generate(template({ statement: cubes('hauteurs: 2 1', 'dessiner: face') }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(lines.find((l) => l.kind === 'empty')).toMatchObject({
 			text: expect.stringMatching(/rien colorié/)
 		});
@@ -164,7 +164,7 @@ describe('résultat attendu', () => {
 
 	it('retrouver:, rien rempli : « Tu n’as pas rempli toutes les cases. »', () => {
 		const instance = generate(template({ statement: cubes('hauteurs: 2 1', 'retrouver: face') }));
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(lines.find((l) => l.kind === 'empty')).toMatchObject({
 			text: expect.stringMatching(/pas rempli toutes les cases/)
 		});

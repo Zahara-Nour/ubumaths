@@ -206,7 +206,7 @@ describe('un historique JSON d’avant la refonte', () => {
 
 		expect(read).toEqual({
 			kind: 'error',
-			message: 'Ce fichier n’est pas un historique de Calcul.'
+			message: 'Ce fichier n’est pas un historique de la console.'
 		});
 	});
 });

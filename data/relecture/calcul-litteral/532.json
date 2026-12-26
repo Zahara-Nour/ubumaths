@@ -493,7 +493,7 @@
 				"answers": ["(-7-6x)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -522,7 +522,7 @@
 				"answers": ["(-6x-7)*9"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["products", "form"]
+					"constraintViolations": ["numberFirst", "form"]
 				}
 			},
 			{
@@ -551,7 +551,7 @@
 				"answers": ["(-7-6x)*(-9)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "form"]
 				}
 			},
 			{
@@ -580,7 +580,7 @@
 				"answers": ["(-6x-7)*(-9)"],
 				"expected": {
 					"status": "bad_form",
-					"constraintViolations": ["signs", "products", "form"]
+					"constraintViolations": ["signs", "numberFirst", "form"]
 				}
 			},
 			{

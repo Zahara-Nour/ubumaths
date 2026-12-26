@@ -3,6 +3,7 @@
  * l'objet, relu d'un ancien atelier, reporté vers le grapheur avec les
  * abscisses lues dans la console (lot 3 bis de la refonte de l'Atelier).
  */
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, expect, it } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
@@ -35,7 +36,7 @@ function withPlotted(): Atelier {
 function displayOf(atelier: Atelier, name: string) {
 	const object = atelier.get(name);
 	if (!object || !isFunction(object)) throw new Error(`${name} n'est pas une fonction`);
-	return object.display;
+	return pouchOf(object).display;
 }
 
 function onlyCurve(graph: GrapheurStore): ExplicitFunction {

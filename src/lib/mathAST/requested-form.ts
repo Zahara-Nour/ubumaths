@@ -27,7 +27,7 @@ import { findNodes } from './transforms';
 import { hasDecimalLiteral } from './tidy/decimal';
 import { isDelimiter, isDivision, isNumber, isOpposite } from './guards';
 import { hashMathNode } from './normal/hash';
-import { generatePedagogicalSimplifySteps } from './pedagogical-simplify/pipeline';
+import { rewrite } from './pedagogical-simplify/pipeline';
 import { tidy } from './tidy';
 import { factoredForm, withDecimalCoefficients, withTypedDecimals } from './variations/display';
 
@@ -108,12 +108,11 @@ function developedTerm(term: MathNode): MathNode {
 }
 
 /**
- * La politique `developper` (lycée). Son budget se compte en termes, pas en
+ * La politique `expanded` (lycée). Son budget se compte en termes, pas en
  * temps : dépassé, `expand` rend l'expression telle quelle.
  */
 function develop(node: MathNode): MathNode {
-	return generatePedagogicalSimplifySteps(node, { intent: 'developper', schoolLevel: 'lycee' })
-		.result;
+	return rewrite(node, { toward: 'expanded', schoolLevel: 'lycee' }).result;
 }
 
 function isSum(node: MathNode): boolean {

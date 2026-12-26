@@ -1,0 +1,45 @@
+{
+	"id": "37a02ba4-f68b-4177-86aa-1c69d435a882",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-111"
+	},
+	"title": "Cours : encadrer, arrondir et intercaler un nombre décimal",
+	"description": "Carte de cours : encadrement au dixième, arrondi (chiffre suivant, 5 ou plus), intercaler",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment encadrer un décimal au dixième ? Comment l'arrondir au dixième ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Encadrer au dixième** : $3.4<3.47<3.5$, deux dixièmes qui se suivent.",
+					"L'**arrondi** au dixième est la borne **la plus proche** : on regarde le chiffre suivant (les centièmes). S'il vaut $5$ ou plus, on prend la borne du dessus : l'arrondi de $3.47$ au dixième est $3.5$.",
+					"Entre deux décimaux différents, on peut toujours en **intercaler** un autre : entre $3.4=3.40$ et $3.5=3.50$, il y a $3.41$, $3.45$…"
+				]
+			},
+			"hint": "Deux dixièmes qui se suivent, puis le plus proche."
+		},
+		{
+			"statement": "Peut-on toujours trouver un nombre entre deux décimaux différents ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Encadrer au dixième** : $3.4<3.47<3.5$, deux dixièmes qui se suivent.",
+					"L'**arrondi** au dixième est la borne **la plus proche** : on regarde le chiffre suivant (les centièmes). S'il vaut $5$ ou plus, on prend la borne du dessus : l'arrondi de $3.47$ au dixième est $3.5$.",
+					"Entre deux décimaux différents, on peut toujours en **intercaler** un autre : entre $3.4=3.40$ et $3.5=3.50$, il y a $3.41$, $3.45$…"
+				]
+			},
+			"hint": "Ajoute des zéros à droite."
+		}
+	],
+	"testSpecs": []
+}

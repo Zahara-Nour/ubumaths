@@ -35,11 +35,18 @@ export const RESOURCE_KINDS = [
 	'worksheet_exercise',
 	'question',
 	'assessment',
+	// Une SÉRIE de questions (`series`) : ce qu'on travaille en Automatismes.
+	// Distincte du contrôle (`assessment`), qui l'utilise : la même série peut
+	// donc apparaître deux fois au catalogue, chacune étiquetée.
+	'series',
 	'chapter',
 	'python_exercise',
 	'python_notebook',
 	'construction',
-	'document'
+	'document',
+	// Un exercice BLOCS (`blockly_exercises`) : cité par un travail à faire, il
+	// arrive dans « Mon travail » (ADR 0053, mon-travail PR 4).
+	'blockly_exercise'
 ] as const;
 
 export type ResourceKind = (typeof RESOURCE_KINDS)[number];

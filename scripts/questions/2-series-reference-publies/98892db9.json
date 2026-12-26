@@ -1,0 +1,184 @@
+{
+	"id": "98892db9-7034-4883-89a5-1e64c8b1fc9a",
+	"title": "Résoudre graphiquement une équation x³ = k",
+	"description": "Équation x³ = k lue sur la courbe de la fonction cube : k ∈ {−8 ; −1 ; 1 ; 8}, une solution",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ -{{eval:abs(r)}} ; {{eval:abs(r)}} \\}",
+							"message": "La fonction cube est croissante sur $\\mathbb{R}$ : sa courbe ne coupe la droite d'équation $y={{k}}$ qu'en un point.",
+							"label": "{−r ; r}"
+						},
+						{
+							"answer": "{{if:abs(r)==1|\\{ -{{eval:abs(r)}} ; {{eval:abs(r)}} \\}|\\{ {{k}} \\} }}",
+							"message": "Tu as recopié ${{k}}$, l'ordonnée : la solution est l'abscisse du point de la courbe d'ordonnée ${{k}}$.",
+							"label": "k recopié"
+						},
+						{
+							"answer": "\\{ {{eval:(k)/3}} \\}",
+							"message": "Tu as divisé par $3$ : $x^3$ n'est pas $3x$. On cherche le nombre dont le cube vaut ${{k}}$.",
+							"label": "{k/3}"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction cube $f : x\\mapsto x^3$.\n\n```courbe\nx: -3 ; 3\ny: -9 ; 9\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction cube.\n```\n\nRésous graphiquement l'équation $x^3={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "k",
+					"expression": "eval:(r)^3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les solutions sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: -3 ; 3\ny: -9 ; 9\ngrille: 1 ; 1\nf(x) = x^3   bleu   nom=C_f\ng(x) = {{k}}   rouge   pointillé\npoints: A({{r}} ; {{k}}), A'({{r}} ; 0)\ntaille: moyenne\ndescription: Courbe de la fonction cube et droite horizontale en pointillé, qui la coupe en A. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe la courbe en un seul point, d'abscisse ${{r}}$. Contrairement à la fonction carré, il n'y a qu'une solution. $S=\\textcolor{{{color:primary.0}}}{\\{ {{r}} \\}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2"
+			},
+			"description": "x³ = 8 : S = {2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2"
+			},
+			"description": "Erreur : {−2 ; 2} (comme pour x²)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{8\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "8",
+				"r": "2"
+			},
+			"description": "Erreur : k recopié ({8})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-1",
+				"r": "-1"
+			},
+			"description": "x³ = −1 : S = {−1}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-1",
+				"r": "-1"
+			},
+			"description": "Erreur : ∅ (un cube serait positif)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-1",
+				"r": "-1"
+			},
+			"description": "Erreur : {1}",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : {−r ; r}",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"k": "1"
+			},
+			"answers": ["\\{ -1 ; 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est croissante sur $\\mathbb{R}$ : sa courbe ne coupe la droite d'équation $y = 1$ qu'en un point."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"k": "8"
+			},
+			"answers": ["\\{ 8 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié $8$, l'ordonnée : la solution est l'abscisse du point de la courbe d'ordonnée $8$."
+			}
+		},
+		{
+			"description": "Erreur prévue : k recopié (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"k": "1"
+			},
+			"answers": ["\\{ -1 ; 1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction cube est croissante sur $\\mathbb{R}$ : sa courbe ne coupe la droite d'équation $y = 1$ qu'en un point."
+			}
+		},
+		{
+			"description": "Erreur prévue : {k/3}",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"k": "1"
+			},
+			"answers": ["\\{ \\frac{1}{3} \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par $3$ : $x^3$ n'est pas $3 x$. On cherche le nombre dont le cube vaut $1$."
+			}
+		}
+	]
+}

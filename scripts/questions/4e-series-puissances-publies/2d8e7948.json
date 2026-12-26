@@ -1,0 +1,87 @@
+{
+	"id": "2d8e7948-bec8-4520-8d3d-4d6ac6d3d34c",
+	"title": "Puissances de 10",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule en écrivant le résultat sous forme décimale.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..5"
+				},
+				{
+					"name": "expression1",
+					"expression": "10^{a}"
+				}
+			]
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["100\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "10^5 = 100 000",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0"
+			},
+			"description": "10^0 = 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "10^3 = 1 000",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["100000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "sans espace des milliers",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10^5"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "recopie 10^5",
+			"variationIndex": 0
+		}
+	]
+}

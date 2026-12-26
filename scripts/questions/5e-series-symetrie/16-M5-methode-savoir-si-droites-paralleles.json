@@ -1,0 +1,127 @@
+{
+	"id": "1fb48163-7fce-449d-b84f-6041882bf4ee",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > perpendiculaires et parallèles",
+		"point": "5-057"
+	},
+	"title": "Méthode : savoir si deux droites sont parallèles",
+	"description": "Choix : comparer deux angles alternes-internes ou correspondants ; pièges : à l'œil, somme de 180°, un seul angle",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont coupées par une sécante. Pour savoir si elles sont parallèles :\n\n```choix\n- je compare deux angles alternes-internes : s'ils ont la même mesure, elles sont parallèles\n- je regarde si elles ont l'air parallèles sur la figure\n- j'additionne deux de ces angles : si la somme fait $180^\\circ$, elles sont parallèles\n- je mesure un seul angle entre $(d)$ et la sécante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une figure peut tromper : on ne conclut pas « à l'œil ».",
+					"Par la réciproque de la propriété, deux angles alternes-internes de même mesure prouvent que les droites sont parallèles. Un seul angle ne suffit pas : il faut en comparer deux."
+				]
+			},
+			"hint": "Quelle propriété parle de deux angles et de droites parallèles ?"
+		},
+		{
+			"statement": "Les droites $(d)$ et $(d')$ sont coupées par une sécante. Pour savoir si elles sont parallèles :\n\n```choix\n- je compare deux angles correspondants : s'ils ont la même mesure, elles sont parallèles\n- je regarde si elles ont l'air parallèles sur la figure\n- j'additionne deux de ces angles : si la somme fait $180^\\circ$, elles sont parallèles\n- je mesure un seul angle entre $(d)$ et la sécante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une figure peut tromper : on ne conclut pas « à l'œil ».",
+					"Par la réciproque de la propriété, deux angles correspondants de même mesure prouvent que les droites sont parallèles. Un seul angle ne suffit pas : il faut en comparer deux."
+				]
+			},
+			"hint": "Quelle propriété parle de deux angles et de droites parallèles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "comparer deux alternes-internes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme 180",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul angle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "comparer deux correspondants",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme 180",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul angle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

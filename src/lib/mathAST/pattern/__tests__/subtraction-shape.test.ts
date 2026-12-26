@@ -13,13 +13,17 @@ import { P } from '../builder';
 import { tryMatch, matches } from '../match';
 import { getBindingNode } from '../types';
 import type { MatchBindings } from '../types';
-import type { MathNode } from '../../types';
 import { parseCustom } from '../../parser/custom';
 import { parseLatex } from '../../parser';
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { add, opposite, variable } from '../../factory';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 /** Affirme l'appariement, puis lit une capture qui doit être un nœud. */
 function get(bindings: MatchBindings | undefined, name: string): MathNode {
@@ -31,8 +35,8 @@ function get(bindings: MatchBindings | undefined, name: string): MathNode {
 	return node;
 }
 
-const custom = (s: string) => toCustom(simplify(parseCustom(s)).result);
-const latex = (s: string) => toLatex(simplify(parseLatex(s)).result);
+const custom = (s: string) => toCustom(shown(parseCustom(s)));
+const latex = (s: string) => toLatex(shown(parseLatex(s)));
 
 describe('P.sub — les deux écritures d’une différence', () => {
 	const diff = P.sub(P._('a'), P._('b'));
@@ -70,7 +74,9 @@ describe('P.sub — les deux écritures d’une différence', () => {
 	});
 });
 
-describe('simplify — les règles « 1 − f² » tirent après normalizePass', () => {
+// Ces règles servaient d'abord à `simplify()`, retiré (chantier fusion-moteurs) :
+// elles vivent dans le moteur pédagogique, qui les applique à la même forme.
+describe('moteur pédagogique (`auto`) — les règles « 1 − f² » tirent', () => {
 	it('1 − sin²(x) → cos²(x) (syntaxe maison)', () => {
 		expect(custom('1-sin(x)^2')).toBe('cos(x)^2');
 	});
@@ -84,6 +90,12 @@ describe('simplify — les règles « 1 − f² » tirent après normalizePass',
 	});
 
 	it('cosh²(x) − sinh²(x) → 1 (§6.5 corrigé : l’identité passe avant la factorisation)', () => {
-		expect(custom('cosh(x)^2-sinh(x)^2')).toBe('1');
+		// Les identités hyperboliques ne sont chargées que sur demande (`enableHyperbolic`)
+		const result = rewrite(parseCustom('cosh(x)^2-sinh(x)^2'), {
+			toward: 'cleanest',
+			schoolLevel: 'lycee',
+			enableHyperbolic: true
+		}).result;
+		expect(toCustom(result)).toBe('1');
 	});
 });

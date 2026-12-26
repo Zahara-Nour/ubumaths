@@ -1,0 +1,378 @@
+{
+	"id": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = cx + d",
+		"point": "2-279"
+	},
+	"title": "Résoudre un problème par une équation",
+	"description": "Mettre en équation et résoudre jusqu'au nombre : deux salles de sport aux tarifs égaux (au bout de combien de séances ?), carré dont le côté augmente et l'aire aussi ((x + a)² − x² = A), longueur d'un rectangle de périmètre donné (pièges : réponse à une autre question, (x + a)² = x² + a², périmètre compté à moitié, abonnements additionnés)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Deux salles de sport proposent chacune un abonnement, puis un prix par séance.\n\n- Salle A : abonnement de ${{a1}}~\\unit{€}$, puis ${{p1}}~\\unit{€}$ par séance.\n- Salle B : abonnement de ${{a2}}~\\unit{€}$, puis ${{p2}}~\\unit{€}$ par séance.\n\nAu bout de combien de séances les deux salles coûtent-elles exactement le même prix ?\n\n$?$ séances.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "4..20"
+				},
+				{
+					"name": "dl",
+					"expression": "1..4"
+				},
+				{
+					"name": "a1",
+					"expression": "5..30"
+				},
+				{
+					"name": "a2",
+					"expression": "eval:(a1)+(dl)*(n)"
+				},
+				{
+					"name": "p2",
+					"expression": "2..8"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:(p2)+(dl)"
+				},
+				{
+					"name": "cout",
+					"expression": "eval:(a1)+(p1)*(n)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{cout}}",
+							"message": "Tu as trouvé le prix payé dans chaque salle : on demande le nombre de séances.",
+							"label": "Le prix au lieu du nombre de séances"
+						},
+						{
+							"answer": "{{eval:((a2)-(a1))/((p1)+(p2))}}",
+							"message": "Les prix par séance se retranchent : on calcule la différence des deux prix par séance, pas leur somme.",
+							"label": "Prix par séance additionnés"
+						},
+						{
+							"answer": "{{eval:((a1)+(a2))/((p1)-(p2))}}",
+							"message": "Les abonnements se retranchent : on calcule la différence des deux abonnements, pas leur somme.",
+							"label": "Abonnements additionnés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mise en équation.** On appelle $x$ le nombre de séances. Dans la salle A on paie ${{a1}}+{{p1}}x$, dans la salle B ${{a2}}+{{p2}}x$. Les deux prix sont égaux :",
+					"$$\\begin{align}{{a1}}+{{p1}}x&={{a2}}+{{p2}}x\\\\{{p1}}x-{{p2}}x&={{a2}}-{{a1}}\\\\{{eval:(dl)*x}}&={{eval:(a2)-(a1)}}\\\\x&=\\textcolor{{{color:primary.0}}}{{{n}}}\\end{align}$$",
+					"Vérification : ${{a1}}+{{p1}}\\times{{n}}={{cout}}$ et ${{a2}}+{{p2}}\\times{{n}}={{cout}}$ (en euros) : les deux prix sont bien égaux."
+				]
+			},
+			"hint": "Appelle $x$ le nombre de séances et écris le prix de chaque salle avec $x$ : abonnement + prix par séance fois $x$. Les deux prix sont égaux."
+		},
+		{
+			"statement": "On augmente de ${{a}}~\\unit{cm}$ le côté d'un carré : l'aire du carré augmente alors de ${{A}}~\\unit{cm^2}$.\n\nQuelle était la longueur du côté du carré de départ ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "3..15"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "A",
+					"expression": "eval:2*(a)*(x0)+(a)^2"
+				},
+				{
+					"name": "grand",
+					"expression": "eval:(x0)+(a)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{grand}}",
+							"message": "Tu as trouvé le côté du grand carré, après l'augmentation : on demande le côté du carré de départ.",
+							"label": "Côté du grand carré"
+						},
+						{
+							"answer": "{{eval:((A)-(a)^2)/(a)}}",
+							"message": "N'oublie pas le facteur 2 du double produit quand tu développes le carré de la somme.",
+							"label": "Le double produit sans le 2"
+						},
+						{
+							"answer": "{{eval:(A)/(2*(a))}}",
+							"message": "Développer le carré d'une somme ne donne pas seulement le double produit : le carré du nombre ajouté reste à retrancher.",
+							"label": "Le carré de la constante oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mise en équation.** Le nouveau côté mesure $x+{{a}}$. L'aire augmente de ${{A}}$ :",
+					"$$\\begin{align}(x+{{a}})^2-x^2&={{A}}\\\\x^2+{{eval:2*a}}x+{{eval:(a)^2}}-x^2&={{A}}\\\\{{eval:2*a}}x&={{eval:(A)-(a)^2}}\\\\x&=\\textcolor{{{color:primary.0}}}{{{x0}}}\\end{align}$$",
+					"Vérification : $({{x0}}+{{a}})^2-{{x0}}^2={{eval:((x0)+(a))^2}}-{{eval:(x0)^2}}={{A}}$."
+				]
+			},
+			"hint": "Appelle $x$ le côté de départ : l'aire de départ est $x^2$. Écris l'aire du nouveau carré, puis la différence des deux aires. Attention : $(x+a)^2 \\neq x^2+a^2$."
+		},
+		{
+			"statement": "Un rectangle a un périmètre de ${{P}}~\\unit{cm}$. Sa longueur dépasse sa largeur de ${{a}}~\\unit{cm}$.\n\nQuelle est la longueur de ce rectangle ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "3..15"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "P",
+					"expression": "eval:4*(l)+2*(a)"
+				},
+				{
+					"name": "L",
+					"expression": "eval:(l)+(a)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{l}}",
+							"message": "Tu as trouvé la largeur : on demande la longueur, qui dépasse la largeur.",
+							"label": "La largeur"
+						},
+						{
+							"answer": "{{eval:((P)+(a))/2}}",
+							"message": "Le périmètre compte deux largeurs et deux longueurs, pas une seule de chaque.",
+							"label": "Périmètre compté à moitié"
+						},
+						{
+							"answer": "{{eval:((P)-(a))/4+(a)}}",
+							"message": "Pense à multiplier aussi par 2 le nombre dont la longueur dépasse la largeur : on distribue le 2.",
+							"label": "Le 2 non distribué"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mise en équation.** On appelle $x$ la largeur, en cm. La longueur mesure $x+{{a}}$ et le périmètre vaut ${{P}}$ :",
+					"$$\\begin{align}2x+2(x+{{a}})&={{P}}\\\\4x+{{eval:2*a}}&={{P}}\\\\4x&={{eval:(P)-2*(a)}}\\\\x&={{l}}\\end{align}$$",
+					"La largeur mesure ${{l}}~\\unit{cm}$, donc la longueur mesure ${{l}}+{{a}}=\\textcolor{{{color:primary.0}}}{{{L}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Appelle $x$ la largeur : combien mesure la longueur ? Le périmètre est la somme des quatre côtés. Pense à répondre à la question posée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 12 + 5x = 28 + 3x → 8 séances",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"dl": "2",
+				"a1": "12",
+				"a2": "28",
+				"p2": "3",
+				"p1": "5",
+				"cout": "52"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "v0 : le prix au lieu du nombre de séances",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"dl": "2",
+				"a1": "12",
+				"a2": "28",
+				"p2": "3",
+				"p1": "5",
+				"cout": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le prix payé dans chaque salle : on demande le nombre de séances."
+			},
+			"answers": ["52"]
+		},
+		{
+			"description": "v0 : prix par séance additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"dl": "2",
+				"a1": "12",
+				"a2": "28",
+				"p2": "3",
+				"p1": "5",
+				"cout": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les prix par séance se retranchent : on calcule la différence des deux prix par séance, pas leur somme."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "v0 : abonnements additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"dl": "2",
+				"a1": "12",
+				"a2": "28",
+				"p2": "3",
+				"p1": "5",
+				"cout": "52"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les abonnements se retranchent : on calcule la différence des deux abonnements, pas leur somme."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "v1 : côté +3, aire +45 → 6",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "6",
+				"a": "3",
+				"A": "45",
+				"grand": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "v1 : côté du grand carré",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "6",
+				"a": "3",
+				"A": "45",
+				"grand": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le côté du grand carré, après l'augmentation : on demande le côté du carré de départ."
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "v1 : double produit sans le 2",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "6",
+				"a": "3",
+				"A": "45",
+				"grand": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur 2 du double produit quand tu développes le carré de la somme."
+			},
+			"answers": ["12"]
+		},
+		{
+			"description": "v1 : carré de la constante oublié",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "6",
+				"a": "3",
+				"A": "45",
+				"grand": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une somme ne donne pas seulement le double produit : le carré du nombre ajouté reste à retrancher."
+			},
+			"answers": ["\\frac{15}{2}"]
+		},
+		{
+			"description": "v2 : périmètre 36, longueur = largeur + 4 → 11",
+			"variationIndex": 2,
+			"variables": {
+				"l": "7",
+				"a": "4",
+				"P": "36",
+				"L": "11"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["11"]
+		},
+		{
+			"description": "v2 : la largeur",
+			"variationIndex": 2,
+			"variables": {
+				"l": "7",
+				"a": "4",
+				"P": "36",
+				"L": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la largeur : on demande la longueur, qui dépasse la largeur."
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "v2 : périmètre compté à moitié",
+			"variationIndex": 2,
+			"variables": {
+				"l": "7",
+				"a": "4",
+				"P": "36",
+				"L": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre compte deux largeurs et deux longueurs, pas une seule de chaque."
+			},
+			"answers": ["20"]
+		},
+		{
+			"description": "v2 : le 2 non distribué",
+			"variationIndex": 2,
+			"variables": {
+				"l": "7",
+				"a": "4",
+				"P": "36",
+				"L": "11"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense à multiplier aussi par 2 le nombre dont la longueur dépasse la largeur : on distribue le 2."
+			},
+			"answers": ["12"]
+		}
+	]
+}

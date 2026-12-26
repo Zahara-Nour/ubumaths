@@ -12,6 +12,7 @@ import type { ConicParams } from '../types/elements';
 import { isPointElement, isVector, type GeoImage } from '../types/elements';
 import { geoToNumber } from '../compute/to-number';
 import { circumcircle } from '../geometry/circumcircle';
+import { sampleZoneContour } from '../graph/zone-contour';
 import { resolvePrintStyle } from './svg-primitives';
 import { computeAngleGeometry, projectAngleEndpoints } from './angle-geometry-shared';
 import { extendLineToViewport, extendRayToViewport } from './viewport-clipping';
@@ -29,6 +30,8 @@ export interface TypstExportOptions {
 	showGrid?: boolean;
 	showAxes?: boolean;
 	showLabels?: boolean;
+	/** Noms des POINTS cachés, les autres étiquettes gardées (sommets à nommer, outil n° 86) */
+	hidePointLabels?: boolean;
 	showMeasures?: boolean;
 	/** Émettre `#import "@preview/cetz:…"` (défaut : oui ; non quand le document l'a déjà) */
 	includeImport?: boolean;
@@ -52,6 +55,12 @@ export interface TypstExportOptions {
 	 * en unités du repère : rapporteur posé d'une figure à compléter. Vide par défaut.
 	 */
 	overlay?: readonly string[];
+	/**
+	 * Lignes cetz dessinées AU-DESSUS des objets et découpées avec eux à la fenêtre
+	 * (`clipToViewport`) ; leurs textes (`  content(…)`) restent entiers, comme les noms.
+	 * Corrigé d'une figure à compléter (outil 112). Vide par défaut.
+	 */
+	clippedOverlay?: readonly string[];
 	/**
 	 * Découpe les objets à la fenêtre, comme l'écran (SVG `overflow: hidden`) :
 	 * traits et remplissages dans une boîte Typst `clip: true` aux dimensions de
@@ -96,16 +105,34 @@ function typstString(text: string): string {
 }
 
 /**
- * Texte d'auteur en Typst : chaîne littérale (`typstString`), sauf une lettre
- * surmontée d'un accent combinant (`n⃗`, carrés vides au PDF : la police du
- * texte n'a pas la flèche), écrite en mode math (`[#"vecteur "$arrow(u)$]`).
- * La lettre entre en mode math en CHAÎNE si ce n'est pas une lettre seule
+ * Minuscule grecque d'une étiquette. Le mu d'une unité (`μm`, `μΩ`) n'en est pas
+ * une : collé à une lettre latine ou à Ω, il reste dans le texte.
+ */
+const GREEK_LETTER = /(μ(?![A-Za-zΩ])|[α-λν-ω])/u;
+
+/** Morceau de texte simple : ses minuscules grecques en mode math, le reste en chaîne */
+function textRunToTypst(text: string): string {
+	return text
+		.split(GREEK_LETTER)
+		.filter((part) => part !== '')
+		.map((part) => (/^[α-ω]$/u.test(part) ? `$${part}$` : `#${typstString(part)}`))
+		.join('');
+}
+
+/**
+ * Texte d'auteur en Typst : chaîne littérale (`typstString`), sauf ce que la police
+ * du texte dessine mal, écrit en mode math :
+ * - une lettre surmontée d'un accent combinant (`n⃗`, carrés vides au PDF : pas de
+ *   flèche dans la police) : `[#"vecteur "$arrow(u)$]` ;
+ * - une minuscule grecque (`θ` s'imprimait ϑ alors que les formules impriment θ,
+ *   V390) : `[#"a + "$δ$]`.
+ * La lettre accentuée entre en mode math en CHAÎNE si ce n'est pas une lettre seule
  * latine ou grecque (jamais de variable inconnue).
  */
 function typstText(text: string): string {
-	if (!hasCombiningAccent(text)) return typstString(text);
+	if (!hasCombiningAccent(text) && !GREEK_LETTER.test(text)) return typstString(text);
 	const parts = splitCombiningAccents(text).map((run) => {
-		if (run.kind === 'text') return `#${typstString(run.text)}`;
+		if (run.kind === 'text') return textRunToTypst(run.text);
 		const base = /^[A-Za-z\u0391-\u03A9\u03B1-\u03C9]$/u.test(run.base)
 			? run.base
 			: typstString(run.base);
@@ -161,6 +188,7 @@ export function exportToTypst(
 	const showGrid = options?.showGrid ?? false;
 	const showAxes = options?.showAxes ?? false;
 	const showLabels = options?.showLabels ?? true;
+	const showPointLabels = showLabels && options?.hidePointLabels !== true;
 	const showMeasures = options?.showMeasures ?? true;
 	const annotate = options?.annotate ?? false;
 	/** Tailles fixes (en unités du repère), multipliées par `markScale` */
@@ -228,6 +256,20 @@ export function exportToTypst(
 		if (!el.visible || el.type !== 'image' || el.layer !== 'fond') continue;
 		const typst = imageToTypst(el, figure);
 		if (typst) lines.push(typst);
+	}
+
+	// Pass 0b: zones (`zone(...)`) — remplies, sans bord, sous les traits ; les
+	// arcs du tour sont échantillonnés (polygone fermé, au plus 2° par pas)
+	for (const el of elements) {
+		if (!el.visible || el.type !== 'zone') continue;
+		const contour = figure.getZoneContour(el.id);
+		if (!contour) continue;
+		const sty = resolvePrintStyle(el, figure.defaults);
+		const fill = fillExpr({ fillColor: sty.fillColor ?? sty.color, fillOpacity: sty.fillOpacity });
+		if (fill === 'none') continue;
+		const pts = sampleZoneContour(contour).map((p) => c(p.x, p.y));
+		tag(el.id);
+		lines.push(`  line(${pts.join(', ')}, close: true, stroke: none, fill: ${fill})`);
 	}
 
 	// Pass 1: segments, lines, rays
@@ -301,7 +343,9 @@ export function exportToTypst(
 		}
 	}
 
-	// Pass 2: circles
+	// Pass 2: circles, arcs, polygons — une seule passe, dans l'ordre du script
+	// comme à l'écran (`figure-svg.ts`) : un disque posé sur un polygone rempli
+	// reste visible.
 	for (const el of elements) {
 		if (!el.visible) continue;
 		const sty = resolvePrintStyle(el, figure.defaults);
@@ -317,7 +361,7 @@ export function exportToTypst(
 			const r = figure.resolveParam(el.radius);
 			tag(el.id);
 			lines.push(
-				`  circle(${c(geoToNumber(center.x), geoToNumber(center.y))}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(geoToNumber(center.x), geoToNumber(center.y))}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'circleByPoint') {
 			const center = figure.getPosition(el.centerId);
@@ -328,7 +372,7 @@ export function exportToTypst(
 			const r = Math.sqrt((geoToNumber(edge.x) - cx) ** 2 + (geoToNumber(edge.y) - cy) ** 2);
 			tag(el.id);
 			lines.push(
-				`  circle(${c(cx, cy)}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(cx, cy)}, radius: ${Math.round(r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'circleBy3Points') {
 			const p1 = figure.getPosition(el.point1Id);
@@ -346,80 +390,60 @@ export function exportToTypst(
 			if (!cc) continue;
 			tag(el.id);
 			lines.push(
-				`  circle(${c(cc.ux, cc.uy)}, radius: ${Math.round(cc.r * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(cc.ux, cc.uy)}, radius: ${Math.round(cc.r * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		} else if (el.type === 'osculatingCircle') {
 			const centre = figure.getPosition(el.id);
 			const radius = figure.getOsculatingCircleRadius(el.id);
 			if (!centre || radius === null || !Number.isFinite(radius)) continue;
 			lines.push(
-				`  circle(${c(geoToNumber(centre.x), geoToNumber(centre.y))}, radius: ${Math.round(radius * 1000) / 1000}, stroke: ${stroke}, fill: none)`
+				`  circle(${c(geoToNumber(centre.x), geoToNumber(centre.y))}, radius: ${Math.round(radius * 1000) / 1000}, stroke: ${stroke}, fill: ${fillExpr(sty)})`
+			);
+		} else if (el.type === 'arcByAngles' || el.type === 'arcByPoints') {
+			let cx: number, cy: number, r: number, startDeg: number, endDeg: number;
+
+			if (el.type === 'arcByAngles') {
+				const center = figure.getPosition(el.centerId);
+				if (!center) continue;
+				cx = geoToNumber(center.x);
+				cy = geoToNumber(center.y);
+				r = figure.resolveParam(el.radius);
+				startDeg = (figure.resolveParam(el.startAngle) * 180) / Math.PI;
+				endDeg = (figure.resolveParam(el.endAngle) * 180) / Math.PI;
+			} else {
+				const startPos = figure.getPosition(el.startId);
+				const centerPos = figure.getPosition(el.centerId);
+				const endPos = figure.getPosition(el.endId);
+				if (!startPos || !centerPos || !endPos) continue;
+				cx = geoToNumber(centerPos.x);
+				cy = geoToNumber(centerPos.y);
+				const sx = geoToNumber(startPos.x);
+				const sy = geoToNumber(startPos.y);
+				r = Math.sqrt((sx - cx) ** 2 + (sy - cy) ** 2);
+				startDeg = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
+				endDeg =
+					(Math.atan2(geoToNumber(endPos.y) - cy, geoToNumber(endPos.x) - cx) * 180) / Math.PI;
+			}
+
+			let sweep = endDeg - startDeg;
+			while (sweep < 0) sweep += 360;
+			while (sweep >= 360) sweep -= 360;
+			const start = Math.round(startDeg * 100) / 100;
+			const stop = Math.round((startDeg + sweep) * 100) / 100;
+
+			tag(el.id);
+			lines.push(
+				`  arc(${c(cx, cy)}, start: ${start}deg, stop: ${stop}deg, radius: ${Math.round(r * 1000) / 1000}, anchor: "origin", stroke: ${stroke})`
+			);
+		} else if (el.type === 'polygon') {
+			const verts = el.dependsOn.map((id) => figure.getPosition(id));
+			if (verts.some((p) => !p)) continue;
+			const pts = verts.map((p) => c(geoToNumber(p!.x), geoToNumber(p!.y)));
+			tag(el.id);
+			lines.push(
+				`  line(${pts.join(', ')}, close: true, stroke: ${stroke}, fill: ${fillExpr(sty)})`
 			);
 		}
-	}
-
-	// Pass 2a: arcs
-	for (const el of elements) {
-		if (!el.visible) continue;
-		if (el.type !== 'arcByAngles' && el.type !== 'arcByPoints') continue;
-		const sty = resolvePrintStyle(el, figure.defaults);
-		const stroke = strokeExpr(
-			sty.color,
-			sty.strokeWidth,
-			sty.dash !== 'solid' ? sty.dash : undefined
-		);
-
-		let cx: number, cy: number, r: number, startDeg: number, endDeg: number;
-
-		if (el.type === 'arcByAngles') {
-			const center = figure.getPosition(el.centerId);
-			if (!center) continue;
-			cx = geoToNumber(center.x);
-			cy = geoToNumber(center.y);
-			r = figure.resolveParam(el.radius);
-			startDeg = (figure.resolveParam(el.startAngle) * 180) / Math.PI;
-			endDeg = (figure.resolveParam(el.endAngle) * 180) / Math.PI;
-		} else {
-			const startPos = figure.getPosition(el.startId);
-			const centerPos = figure.getPosition(el.centerId);
-			const endPos = figure.getPosition(el.endId);
-			if (!startPos || !centerPos || !endPos) continue;
-			cx = geoToNumber(centerPos.x);
-			cy = geoToNumber(centerPos.y);
-			const sx = geoToNumber(startPos.x);
-			const sy = geoToNumber(startPos.y);
-			r = Math.sqrt((sx - cx) ** 2 + (sy - cy) ** 2);
-			startDeg = (Math.atan2(sy - cy, sx - cx) * 180) / Math.PI;
-			endDeg = (Math.atan2(geoToNumber(endPos.y) - cy, geoToNumber(endPos.x) - cx) * 180) / Math.PI;
-		}
-
-		let sweep = endDeg - startDeg;
-		while (sweep < 0) sweep += 360;
-		while (sweep >= 360) sweep -= 360;
-		const start = Math.round(startDeg * 100) / 100;
-		const stop = Math.round((startDeg + sweep) * 100) / 100;
-
-		tag(el.id);
-		lines.push(
-			`  arc(${c(cx, cy)}, start: ${start}deg, stop: ${stop}deg, radius: ${Math.round(r * 1000) / 1000}, anchor: "origin", stroke: ${stroke})`
-		);
-	}
-
-	// Pass 2b: polygons
-	for (const el of elements) {
-		if (!el.visible || el.type !== 'polygon') continue;
-		const sty = resolvePrintStyle(el, figure.defaults);
-		const stroke = strokeExpr(
-			sty.color,
-			sty.strokeWidth,
-			sty.dash !== 'solid' ? sty.dash : undefined
-		);
-		const verts = el.dependsOn.map((id) => figure.getPosition(id));
-		if (verts.some((p) => !p)) continue;
-		const pts = verts.map((p) => c(geoToNumber(p!.x), geoToNumber(p!.y)));
-		const fillPart = `, fill: ${fillExpr(sty)}`;
-		tag(el.id);
-		lines.push(`  line(${pts.join(', ')}, close: true, stroke: ${stroke}${fillPart})`);
 	}
 
 	// Pass 2c: quadratic curves (conics)
@@ -650,7 +674,7 @@ export function exportToTypst(
 			lines.push(`  rect(${c(x - s, y - s)}, ${c(x + s, y + s)}, fill: ${color}, stroke: none)`);
 		}
 
-		if (showLabels && el.label && !el.labelHidden && (!clip || inView(x, y))) {
+		if (showPointLabels && el.label && !el.labelHidden && (!clip || inView(x, y))) {
 			// Même table que l'écran du bloc figure (`label-placement.ts`) : le nom
 			// s'écrit du côté choisi, sa boîte posée contre le point par l'ancre cetz.
 			// Nom en TEXTE italique, jamais en mode math (`$AB$` : variable inconnue).
@@ -747,6 +771,7 @@ export function exportToTypst(
 		if (typst) lines.push(typst);
 	}
 
+	if (options?.clippedOverlay) lines.push(...options.clippedOverlay);
 	if (clip) {
 		const body = lines.splice(bodyStart);
 		lines.push(...clipToViewportLines(body, viewport, scale));

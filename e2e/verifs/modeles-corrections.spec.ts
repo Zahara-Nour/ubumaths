@@ -61,6 +61,8 @@ const MULTIPLIER_PAR_1000 = '19323604-1e27-4b0f-8a24-1eef76ab6e59';
 const RATIONALISER = '96ede34c-259b-43f0-b920-d9e90003576e';
 const FACTORISER_TRINOME = '604f83b7-4ed3-4b0f-b393-85e60ac353b4';
 const SUITE_ARITHMETIQUE_PRECEDENT = '337d31c3-5d6b-4bd0-b9da-f025ddb26145';
+/** Message de retour que le formulaire doit garder (#1691) */
+const FEEDBACK_1691 = 'Le terme précédent est {{answer}}.';
 // Préfixe propre à ce fichier : d'autres vérifications posent des modèles « Verifs3 … » qu'on ne supprime pas
 const PREFIXE = 'Verifs3 modc';
 
@@ -161,6 +163,10 @@ async function caseState(page: Page): Promise<string> {
 async function validateEmpty(card: Locator): Promise<void> {
 	await card.getByRole('button', { name: 'Valider' }).click();
 	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
+	// Le verso montre d'abord la réponse : « Correction » ouvre la correction écrite
+	const toggle = card.getByTestId('verso-toggle');
+	if ((await toggle.count()) > 0) await toggle.click();
+	await expect(card.getByTestId('verso-toggle').filter({ hasText: 'Correction' })).toHaveCount(0);
 }
 
 /** Choisit la réponse `index` (0 = A) puis « Valider » ; rend le texte de la carte. */
@@ -415,6 +421,9 @@ test('#1664 — « Vrai ou Faux : racines et opérations » : 4 formes se tirent
 		const text = await chooseAndValidate(page, card, isTrue ? 0 : 1);
 		expect(text, `graine ${seed} (${form})`).toContain('Juste');
 		if (form === '√a × √b = √(a+b)') {
+			// Le verso montre d'abord la réponse : « Correction » ouvre le corrigé
+			await card.getByTestId('verso-toggle').click();
+			await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
 			const rendered = await formulas(card);
 			const [a, b] = (product ?? []).slice(1).map(Number);
 			expect(rendered.join(' ')).toContain(`${a * b} \\neq ${a + b}`);
@@ -523,14 +532,26 @@ test('#1640 — « Conjecturer la limite d’une suite » : énoncé « Quelle s
 	expect(await page.locator('body').innerText()).not.toMatch(/limites? aux bornes/i);
 
 	// Brouillon `227f2c9c` : corrigé par e^(ax) × e^b, puis rendu dans l'énoncé
+	// Les variations 0 à 2 (f(x) = e^(u(x))) finissent par la formule a·e^(ax). La variation 3
+	// (f(x) = a·e^(kx) + bx + c, ajoutée le 2026-11-24 par `idees-1re-exponentielle`) se corrige
+	// avec les nombres tirés (« celle de 9e^{3x} est 9×3e^{3x} ») : la formule générale n'y est pas.
 	const decomposed: string[] = [];
+	let withNumbers = 0;
 	for (let seed = 1; seed <= 40; seed++) {
 		const instance = await generate(page, DERIVEE_EXP_AFFINE, seed);
 		const steps = (instance.correction?.steps ?? []).join('\n');
+		if (instance.selectedVariationIndex === 3) {
+			expect(steps, `graine ${seed} : dérivée de k·e^(kx) avec les nombres`).toMatch(
+				/La dérivée de \$x\\mapsto e\^\{ -?\d+x \}\$ est \$x\\mapsto -?\d+e\^\{ -?\d+x \}\$/
+			);
+			withNumbers++;
+			continue;
+		}
 		if (steps.includes('e^{-x}\\times e')) decomposed.push(steps);
 		expect(steps, `graine ${seed} : toute dérivée finit par a·e^(ax)`).toMatch(/a\\,e\^\{ax\}/);
 	}
 	expect(decomposed.length, 'un tirage avec b ≠ 0 corrigé par e^(ax)·e^b').toBeGreaterThan(0);
+	expect(withNumbers, 'un tirage de la variation 3').toBeGreaterThan(0);
 });
 
 // ============================================================================
@@ -1000,10 +1021,14 @@ test.describe('modèles d’essai', () => {
 		test.setTimeout(180_000);
 		const [copy] = await sql<{ id: string }>(
 			`insert into question_templates (type, title, description, grades, level, variations, status, shared, options, classification_node_id, created_by)
-			   select type, $2 || ' suite arithmétique', description, grades, level, variations, 'draft', shared, options, classification_node_id, created_by
+			   select type, $2 || ' suite arithmétique', description, grades, level,
+			          jsonb_set(variations, '{0,correction,feedback}', $3::jsonb),
+			          'draft', shared, options, classification_node_id, created_by
 			     from question_templates where id = $1
 			 returning id::text`,
-			[SUITE_ARITHMETIQUE_PRECEDENT, PREFIXE]
+			// Le message de retour posé sur la copie : le modèle publié ne l'a plus depuis la
+			// migration de contenu de ff23901399 (R1, chantier corrections-modeles)
+			[SUITE_ARITHMETIQUE_PRECEDENT, PREFIXE, JSON.stringify({ correct: FEEDBACK_1691 })]
 		);
 		await login(page, ADMIN.email, ADMIN.password);
 		await page.goto(`/dashboard/admin/questions/${copy.id}/edit`);
@@ -1030,7 +1055,7 @@ test.describe('modèles d’essai', () => {
 			})
 			.toEqual({
 				step: `${before} (essai)`,
-				feedback: 'Le terme précédent est {{answer}}.'
+				feedback: FEEDBACK_1691
 			});
 		createdIds.push(copy.id);
 	});

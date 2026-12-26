@@ -22,6 +22,7 @@
 
 import type { BlockquoteNode } from '../types';
 import { CALLOUT_MARKER_REGEX, parseCalloutKind, type CalloutKind } from '../utils/detail-kinds';
+import { parseActivityKind, type ActivityKind } from '../utils/activity-kinds';
 
 // ============================================================================
 // TYPES
@@ -280,19 +281,29 @@ export function extractBlockquoteContent(lines: string[]): string[] {
  * la ligne (s'il y en a) reste le début du contenu. Type inconnu : citation
  * ordinaire, lignes intactes.
  *
+ * Avec `activityCallouts` (le cahier de texte), les mots d'activité
+ * (`[!cours]`, `[!exercices]`…) donnent un encadré d'activité.
+ *
  * @param contentLines - Lignes de contenu (marqueurs `>` déjà retirés)
  */
-export function extractCalloutMarker(contentLines: string[]): {
+export function extractCalloutMarker(
+	contentLines: string[],
+	options: { activityCallouts?: boolean } = {}
+): {
 	callout?: CalloutKind;
+	activity?: ActivityKind;
 	lines: string[];
 } {
 	const first = contentLines[0];
 	const match = first?.match(CALLOUT_MARKER_REGEX);
-	const callout = match ? parseCalloutKind(match[1]) : null;
-	if (!match || !callout) return { lines: contentLines };
+	if (!match) return { lines: contentLines };
+	const callout = parseCalloutKind(match[1]);
+	const activity = !callout && options.activityCallouts ? parseActivityKind(match[1]) : null;
+	if (!callout && !activity) return { lines: contentLines };
 	const rest = match[2].trim();
 	return {
-		callout,
+		...(callout ? { callout } : {}),
+		...(activity ? { activity } : {}),
 		lines: rest ? [rest, ...contentLines.slice(1)] : contentLines.slice(1)
 	};
 }

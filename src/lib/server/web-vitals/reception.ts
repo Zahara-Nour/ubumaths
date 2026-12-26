@@ -15,6 +15,7 @@
 
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
 	isMeasuredRoute,
@@ -63,45 +64,27 @@ export const KNOWN_ROUTES: ReadonlySet<string> = new Set(
  * Mesures à écrire : bien formées, dans les bornes, d'une page du site qui est
  * comptée (ni admin ni `/dev`). Les autres sont écartées une à une : une valeur
  * absurde ne fait pas perdre le reste de l'envoi.
+ *
+ * **Une mesure par indicateur et par envoi** (la première valide) : c'est ce
+ * qu'envoie le navigateur (une visite, un envoi), et un client modifié ne peut pas
+ * glisser plusieurs `NAV`, donc un parcours, dans un même envoi.
  */
 export function keepValidSamples(
 	rawSamples: readonly unknown[],
 	knownRoutes: ReadonlySet<string> = KNOWN_ROUTES
 ): WebVitalSample[] {
 	const kept: WebVitalSample[] = [];
+	const seenMetrics = new Set<string>();
 	for (const raw of rawSamples) {
 		const parsed = sampleSchema.safeParse(raw);
 		if (!parsed.success) continue;
 		const { route, metric, value } = parsed.data;
 		if (!knownRoutes.has(route) || !isMeasuredRoute(route)) continue;
+		if (seenMetrics.has(metric)) continue;
+		seenMetrics.add(metric);
 		kept.push({ route, metric, value });
 	}
 	return kept;
-}
-
-/**
- * Ce qui compte pour un visiteur dans le compteur de débit : l'adresse IPv4 entière,
- * ou le préfixe /64 d'une adresse IPv6 (un abonné dispose de tout un /64 : compter
- * par adresse ne limiterait rien).
- */
-export function rateLimitSubject(clientAddress: string): string {
-	const address = clientAddress.toLowerCase();
-	const mapped = address.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-	if (mapped) return mapped[1];
-	if (!address.includes(':')) return address;
-
-	const [head, tail] = address.split('::');
-	const headGroups = head ? head.split(':') : [];
-	const tailGroups = tail ? tail.split(':') : [];
-	const missing = Math.max(8 - headGroups.length - tailGroups.length, 0);
-	const groups =
-		tail === undefined
-			? headGroups
-			: [...headGroups, ...Array<string>(missing).fill('0'), ...tailGroups];
-	return groups
-		.slice(0, 4)
-		.map((group) => group.replace(/^0+(?=.)/, ''))
-		.join(':');
 }
 
 /**

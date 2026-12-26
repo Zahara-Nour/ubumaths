@@ -6,6 +6,7 @@
  * « dériver ». Pas de sélecteur de niveau, pas de réglage.
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { actionsFor } from '../actions';
@@ -84,7 +85,7 @@ describe('curseur et unités', () => {
 		a.create({ kind: 'value', name: 'k', definition: '3' });
 		expect(ids('k')).not.toContain('slider');
 		const k = a.get('k');
-		expect(k && k.kind === 'value' && k.slider).toBeTruthy();
+		expect(k && k.kind === 'value' && pouchOf(k).slider).toBeTruthy();
 	});
 
 	// D4 — une grandeur n'est pas pilotable (la carte dit pourquoi)
@@ -92,7 +93,7 @@ describe('curseur et unités', () => {
 		a.create({ kind: 'value', name: 'd', definition: '12[km]' });
 
 		const d = a.get('d');
-		expect(d && d.kind === 'value' && d.slider).toBeFalsy();
+		expect(d && d.kind === 'value' && pouchOf(d).slider).toBeFalsy();
 	});
 
 	it('ne propose « convertir » que sur une grandeur', () => {
@@ -139,18 +140,14 @@ describe('objets qui ne peuvent rien produire (§3 L2)', () => {
 		expect(action('f', 'properties')?.disabledReason).toBeUndefined();
 	});
 
-	// ⚠️ Une action dont la vue n'existe pas encore est VISIBLE et désactivée
-	// avec sa raison — jamais un bouton qui ne répond pas. Cette liste se vide au
-	// fil des lots : ce test a rougi quand « Tracer » a été câblé, puis quand la
-	// vue Calcul a câblé « Dériver ». C'est le signal attendu, pas une régression.
-	it('dit qu’une action attend son lot, au lieu de ne rien faire', () => {
+	// « Convertir » était la dernière action qui attendait son lot : câblé le
+	// 2026-12-19 (V295), il prépare `.convertir` dans la console (convertir-carte.test.ts)
+	it('« Convertir » est câblé', () => {
 		a.create({ kind: 'value', name: 'L', definition: '12[km]' });
 
-		// « Renommer » est câblé depuis le panneau « Propriétés » (2026-10-23) :
-		// « Convertir » attend encore
 		const convertir = action('L', 'convert');
 		expect(convertir).toBeDefined();
-		expect(convertir?.disabledReason).toContain('prochain lot');
+		expect(convertir?.disabledReason).toBeUndefined();
 	});
 
 	// Lot 3 du tableur : « Tabuler » ouvre le formulaire de la carte

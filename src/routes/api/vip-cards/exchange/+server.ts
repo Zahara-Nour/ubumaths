@@ -12,7 +12,8 @@
  *
  * SÉCURITÉ :
  * - authentification requise : l'élève pour lui-même, ou le professeur / admin
- *   pour un élève de ses classes (contrôle `class_members`) ;
+ *   pour un élève de ses classes (contrôle `class_members`) ; l'élève doit
+ *   avoir le consentement parental (`requireConsent`, comme use-card et sell) ;
  * - entrée validée par une union discriminée Zod ;
  * - la requête doit correspondre à la configuration de la carte d'action
  *   (`exchange_cards`, même mode, même cible, même nombre de cartes) ;
@@ -32,9 +33,11 @@
  *   par les fonctions SQL elles-mêmes.
  */
 
+import { throwServerError } from '#lib/server/utils/error-handler.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { requireConsent } from '#lib/server/middleware/consent.ts';
 import {
 	exchangeCardsSchema,
 	type ExchangeCardsInput
@@ -58,9 +61,6 @@ import {
 	grantVipCardsAfterAction,
 	restoreActionCard
 } from '#lib/server/vip-card-grants.ts';
-import { createServerLogger } from '#lib/utils/logger.ts';
-
-const logger = createServerLogger('api/vip-cards/exchange/+server');
 
 // ============================================================================
 // TYPES
@@ -114,6 +114,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	} else if (!isStudent) {
 		// Ni professeur, ni l'élève lui-même
 		throw error(403, 'Échange de cartes VIP réservé à l’élève concerné ou à son professeur');
+	} else {
+		// L'élève pour lui-même : consentement parental, comme use-card et sell (écart L172)
+		requireConsent(profile, 'purchase_items');
 	}
 	// Pour l'élève, l'approbation de la carte est vérifiée après sa lecture
 
@@ -125,8 +128,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		.single();
 
 	if (fetchError) {
-		logger.error('[exchange] Error fetching student profile:', fetchError);
-		throw error(500, `Impossible de charger le profil de l’élève : ${fetchError.message}`);
+		throwServerError(
+			'api/vip-cards/exchange/profil',
+			fetchError,
+			'Impossible de charger le profil de l’élève'
+		);
 	}
 
 	const vipCards = asStudentVipCards(studentProfile.vip_cards);
@@ -227,8 +233,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	});
 
 	if (useError) {
-		logger.error('[exchange] RPC use_vip_card error:', useError);
-		throw error(500, `Impossible d’utiliser la carte d’action : ${useError.message}`);
+		throwServerError(
+			'api/vip-cards/exchange/use_vip_card',
+			useError,
+			'Impossible d’utiliser la carte d’action'
+		);
 	}
 
 	// `usedAt` : posé par `use_vip_card` quand la carte n'a plus d'usage (sinon

@@ -1,0 +1,353 @@
+{
+	"id": "70d4c0d5-b3df-4072-9d46-73d9643ec72b",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > pyramide et cône",
+		"point": "4-029"
+	},
+	"title": "Problème : pyramide du Louvre, tour et tente",
+	"description": "Volumes en situation : la pyramide du Louvre, une tour formée d'un pavé et d'un toit en pyramide, une tente dont la hauteur se trouve par Pythagore",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La pyramide du Louvre, à Paris, a une base carrée d'environ $35~\\unit{m}$ de côté et une hauteur d'environ $21{,}6~\\unit{m}$.\n\nAvec ces mesures, son volume est $?~\\unit{m^3}$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:8820;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:26460;d}}",
+							"message": "Tu as oublié de diviser par $3$ : c'est le volume du pavé de même base et de même hauteur.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:13230;d}}",
+							"message": "On divise par $3$, pas par $2$ : la pyramide est le tiers du pavé.",
+							"label": "Divisé par 2"
+						},
+						{
+							"answer": "{{eval:1008;d}}",
+							"message": "Tu as pris le périmètre de la base : la formule utilise son aire, $35 \\times 35$.",
+							"label": "Périmètre de la base"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire de la base : $35 \\times 35 = 1\\,225~\\unit{m^2}$.",
+					"Volume : $\\dfrac{1\\,225 \\times 21{,}6}{3} = \\textcolor{{{color:primary}}}{8\\,820}~\\unit{m^3}$."
+				]
+			},
+			"hint": "Commence par l'aire de la base."
+		},
+		{
+			"statement": "Une tour est formée d'un pavé droit surmonté d'un toit en forme de pyramide. La base est un carré de ${{a}}~\\unit{m}$ de côté. Le pavé mesure ${{p}}~\\unit{m}$ de haut, et la hauteur du toit est ${{h}}~\\unit{m}$.\n\n```solide\nforme: assemblage carre {{a}}\netages: prisme {{p}}, pyramide {{h}}\n```\n\nLe volume de la tour est $?~\\unit{m^3}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "p",
+					"expression": "7..12"
+				},
+				{
+					"name": "h",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["(a*a*h) % 3 == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*a*p+a*a*h/3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*(p+h);d}}",
+							"message": "Tu as compté le toit comme un pavé : son volume est à diviser par $3$.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:a*a*p;d}}",
+							"message": "C'est le volume du pavé : ajoute celui du toit.",
+							"label": "Pavé seul"
+						},
+						{
+							"answer": "{{eval:a*a*h/3;d}}",
+							"message": "C'est le volume du toit : ajoute celui du pavé.",
+							"label": "Toit seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aire de la base : ${{a}} \\times {{a}} = {{eval:a*a}}~\\unit{m^2}$.",
+					"Pavé : ${{eval:a*a}} \\times {{p}} = {{eval:a*a*p}}~\\unit{m^3}$. Toit : $\\dfrac{{{eval:a*a}} \\times {{h}}}{3} = {{eval:a*a*h/3}}~\\unit{m^3}$.",
+					"En tout : ${{eval:a*a*p}} + {{eval:a*a*h/3}} = \\textcolor{{{color:primary}}}{{{eval:a*a*p+a*a*h/3}}}~\\unit{m^3}$."
+				]
+			},
+			"hint": "Calcule séparément le volume du pavé et celui du toit."
+		},
+		{
+			"statement": "Une tente a la forme d'une pyramide régulière $SABCD$, de hauteur $[SO]$. Sa base est un carré d'aire ${{B}}~\\unit{dm^2}$. On sait que $SA = {{c}}~\\unit{dm}$ et $OA = {{d}}~\\unit{dm}$.\n\n```solide\nforme: pyramide carree 4.2 4\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO], [OA]\nangles-droits: SOA\n```\n\nLa hauteur $SO$ mesure $?~\\unit{dm}$.\n\nLe volume de la tente est $?~\\unit{dm^3}$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:3*k"
+				},
+				{
+					"name": "h",
+					"expression": "eval:4*k"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*k"
+				},
+				{
+					"name": "B",
+					"expression": "eval:18*k*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-d;d}}",
+							"message": "Tu as soustrait les longueurs : avec Pythagore, on soustrait leurs **carrés**.",
+							"label": "Différence des longueurs"
+						},
+						{
+							"answer": "{{eval:c*c-d*d;d}}",
+							"message": "C'est le **carré** de la hauteur : il reste à prendre sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:c*c+d*d;d}}",
+							"message": "Tu as ajouté les carrés : l'arête latérale est l'hypoténuse, on soustrait. Et il reste à prendre la racine carrée.",
+							"label": "Carrés ajoutés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:B*h/3;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B*h;d}}",
+							"message": "Tu as oublié de diviser par $3$.",
+							"label": "Tiers oublié"
+						},
+						{
+							"answer": "{{eval:B*c/3;d}}",
+							"message": "Tu as utilisé l'arête latérale : la formule demande la hauteur de la pyramide.",
+							"label": "Arête prise pour la hauteur"
+						},
+						{
+							"answer": "{{eval:B*h/2;d}}",
+							"message": "On divise par $3$, pas par $2$ : la pyramide est le tiers du prisme.",
+							"label": "Divisé par 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle $SOA$ est rectangle en $O$, d'hypoténuse $[SA]$. D'après le théorème de Pythagore : $SO^2 = SA^2 - OA^2 = {{eval:c*c}} - {{eval:d*d}} = {{eval:h*h}}$, donc $SO = \\textcolor{{{color:primary}}}{{{h}}}~\\unit{dm}$.",
+					"Volume : $\\dfrac{{{B}} \\times {{h}}}{3} = \\textcolor{{{color:primary}}}{{{eval:B*h/3}}}~\\unit{dm^3}$."
+				]
+			},
+			"hint": "Le triangle $SOA$ est rectangle en $O$ : quel théorème donne $SO$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8820"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["26460"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $3$ : c'est le volume du pavé de même base et de même hauteur."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 2 (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["13230"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $3$, pas par $2$ : la pyramide est le tiers du pavé."
+			}
+		},
+		{
+			"description": "Erreur : Périmètre de la base (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1008"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le périmètre de la base : la formule utilise son aire, $35 \\times 35$."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"p": "7",
+				"h": "3"
+			},
+			"answers": ["288"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"p": "7",
+				"h": "3"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le toit comme un pavé : son volume est à diviser par $3$."
+			}
+		},
+		{
+			"description": "Erreur : Pavé seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"p": "7",
+				"h": "3"
+			},
+			"answers": ["252"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du pavé : ajoute celui du toit."
+			}
+		},
+		{
+			"description": "Erreur : Toit seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"p": "7",
+				"h": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du toit : ajoute celui du pavé."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12", "648"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Différence des longueurs (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6", "648"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les longueurs : avec Pythagore, on soustrait leurs **carrés**."
+			}
+		},
+		{
+			"description": "Erreur : Racine oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["144", "648"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le **carré** de la hauteur : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Carrés ajoutés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["306", "648"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les carrés : l'arête latérale est l'hypoténuse, on soustrait. Et il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : Tiers oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12", "1944"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $3$."
+			}
+		},
+		{
+			"description": "Erreur : Arête prise pour la hauteur (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12", "810"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé l'arête latérale : la formule demande la hauteur de la pyramide."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par 2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["12", "972"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $3$, pas par $2$ : la pyramide est le tiers du prisme."
+			}
+		}
+	]
+}

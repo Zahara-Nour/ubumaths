@@ -12,12 +12,9 @@
 
 import type { Extensions, EditorOptions } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
-import TextAlign from '@tiptap/extension-text-align';
 import { TextStyle } from '@tiptap/extension-text-style';
 import Color from '@tiptap/extension-color';
 import Highlight from '@tiptap/extension-highlight';
-import Subscript from '@tiptap/extension-subscript';
-import Superscript from '@tiptap/extension-superscript';
 import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
 import { TableRow } from '@tiptap/extension-table';
@@ -38,6 +35,9 @@ import {
 import { BlankField } from '#lib/extensions/blank-extension.ts';
 import { Hashtag } from '#lib/extensions/hashtag-extension.ts';
 import { ResourceLink } from '#lib/extensions/resource-link-extension.ts';
+import { ActivityCallout } from '#lib/extensions/activity-callout-extension.ts';
+import { CurriculumPoint } from '#lib/extensions/curriculum-point-extension.ts';
+import { ReferencePoints } from '#lib/extensions/reference-points-extension.ts';
 import { Mention } from '#lib/extensions/mention-extension.ts';
 import { MarkdownPaste } from './markdown-paste-extension';
 import { CustomCode, CustomCodeBlock } from '#lib/extensions/code-extension.ts';
@@ -49,7 +49,7 @@ import { TrigCircleExtension } from '#lib/extensions/trig-circle-extension.ts';
 import { CustomListItem } from '#lib/extensions/list-item-extension.ts';
 import { ListColumns } from '#lib/extensions/list-columns-extension.ts';
 
-// Note: Underline is included in StarterKit v3
+// Note: Underline is included in StarterKit v3 and disabled (V322: ubumark cannot write it)
 // Link is disabled in StarterKit and replaced with CustomLink to preserve title attribute
 // Code and CodeBlock are disabled and replaced with CustomCode/CustomCodeBlock for input rules
 // Strike is disabled and replaced with CustomStrike for ==text== input rule
@@ -76,7 +76,7 @@ const extensionsCache = new Map<string, Extensions>();
  * Updated cache key to invalidate old editor instances after markdown paste extension fixed
  */
 function getCacheKey(headingLevels: number): string {
-	return `h${headingLevels}-v30`; // v30: Added ProbabilityTree + TrigCircle
+	return `h${headingLevels}-v33`; // v33: pastilles automatiques (ReferencePoints)
 }
 
 /**
@@ -89,7 +89,7 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 	)[];
 
 	return [
-		// Core editing features (StarterKit v3 includes Link and Underline)
+		// Core editing features (StarterKit v3 includes Link; Underline disabled)
 		StarterKit.configure({
 			heading: {
 				levels
@@ -102,8 +102,9 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 			// Disable StarterKit's Strike - we use CustomStrike for ==text== input rule
 			strike: false,
 			// Disable StarterKit's ListItem - we use CustomListItem for Mod+Enter paragraph support
-			listItem: false
-			// Underline uses default configuration
+			listItem: false,
+			// Pas de souligné : ubumark ne sait pas l'écrire (écart V322)
+			underline: false
 		}),
 
 		// Custom ListItem with Mod+Enter to create new paragraph in same item
@@ -134,15 +135,6 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 			multicolor: true
 		}),
 
-		// Paragraph features
-		TextAlign.configure({
-			types: ['heading', 'paragraph']
-		}),
-
-		// Subscript and superscript
-		Subscript.configure({}),
-		Superscript.configure({}),
-
 		// Task lists
 		TaskList.configure({
 			HTMLAttributes: {
@@ -167,6 +159,12 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 		Hashtag.configure({}),
 		// `[[` ouvre la recherche de ressources et insère la syntaxe ubumark.
 		ResourceLink.configure({}),
+		ActivityCallout,
+		// Pastille `[[point:…]]` : dans tous les éditeurs, pour que l'import réussisse partout.
+		CurriculumPoint,
+		// Pastilles automatiques derrière une référence : décorations, inertes sans
+		// le calcul que pose la page (cahier de texte seulement).
+		ReferencePoints,
 		Mention.configure({}),
 
 		// Markdown paste support - converts pasted Markdown to rich text

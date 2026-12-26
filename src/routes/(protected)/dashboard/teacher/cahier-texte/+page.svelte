@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	/**
-	 * Teacher Class Journal (Cahier de Texte) Main Page
+	 * Teacher Class Journal (Cahier de texte) Main Page
 	 * ==================================================
 	 *
 	 * Weekly view of journal entries for the teacher's classes.
@@ -20,7 +20,7 @@
 	import JournalDatePicker from '#lib/components/journal/JournalDatePicker.svelte';
 	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
 	import { BookOpen, GraduationCap, Calendar, Link2, Copy, Check } from '@lucide/svelte';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { stayOnPage } from '#lib/utils/enhance-stay-on-page.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { GRADES, type GradeCode } from '#lib/types/grades.ts';
@@ -144,7 +144,7 @@
 </script>
 
 <svelte:head>
-	<title>Cahier de Texte | Chiphre</title>
+	<title>Cahier de texte | Chiphre</title>
 </svelte:head>
 
 <main class="container mx-auto max-w-6xl px-4 py-8">
@@ -155,8 +155,8 @@
 				<BookOpen class="h-6 w-6 text-primary" />
 			</div>
 			<div>
-				<h1 class="text-3xl font-bold tracking-tight">Cahier de Texte</h1>
-				<p class="text-muted-foreground">Gerez le contenu des seances et les Corvées Domestiques</p>
+				<h1 class="text-3xl font-bold tracking-tight">Cahier de texte</h1>
+				<p class="text-muted-foreground">Gérez le contenu des séances et le travail à faire</p>
 			</div>
 		</div>
 	</div>
@@ -168,10 +168,10 @@
 				<GraduationCap class="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
 				<h2 class="text-xl font-semibold">Aucun {lore.entities.class}</h2>
 				<p class="mt-2 text-muted-foreground">
-					Vous devez d'abord creer un {lore.entities.class} pour utiliser le cahier de texte.
+					Vous devez d'abord créer un {lore.entities.class} pour utiliser le cahier de texte.
 				</p>
 				<Button href="/dashboard/teacher/classes" class="mt-4"
-					>Gerer les {lore.entities.class}s</Button
+					>Gérer les {lore.entities.class}s</Button
 				>
 			</Card.Content>
 		</Card.Root>
@@ -186,7 +186,7 @@
 					value={data.selectedClassId || ''}
 					items={classItems}
 					onValueChange={handleClassChange}
-					placeholder="Selectionner un {lore.entities.class}"
+					placeholder="Sélectionner un {lore.entities.class}"
 				/>
 			</div>
 
@@ -205,9 +205,8 @@
 			<h2 class="text-lg font-semibold">{formatWeekRange(data.weekStart)}</h2>
 			{#if data.weekView}
 				<p class="text-sm text-muted-foreground">
-					{data.weekView.className}{#if data.weekView.classGrade}
-						- {GRADES[data.weekView.classGrade as GradeCode]?.displayName ??
-							data.weekView.classGrade}{/if}
+					{data.weekView
+						.className}{#if data.weekView.classGrade}{` - ${GRADES[data.weekView.classGrade as GradeCode]?.displayName ?? data.weekView.classGrade}`}{/if}
 				</p>
 			{/if}
 		</div>
@@ -285,7 +284,7 @@
 				<Card.Content class="py-12 text-center">
 					<Calendar class="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
 					<p class="text-muted-foreground">
-						Selectionnez un {lore.entities.class} pour voir le cahier de texte
+						Sélectionnez un {lore.entities.class} pour voir le cahier de texte
 					</p>
 				</Card.Content>
 			</Card.Root>

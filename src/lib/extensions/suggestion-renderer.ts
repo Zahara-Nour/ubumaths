@@ -35,7 +35,7 @@ export interface SuggestionItem {
  */
 export interface SuggestionRendererConfig {
 	/** Type of suggestion (affects styling) */
-	type: 'hashtag' | 'mention' | 'resource';
+	type: 'hashtag' | 'mention' | 'resource' | 'activity';
 	/** Prefix character shown before each item */
 	prefix: string;
 	/** CSS class for the popup container */
@@ -126,7 +126,9 @@ export function createSuggestionRenderer(config: SuggestionRendererConfig) {
 				? 'Suggestions de hashtags'
 				: type === 'mention'
 					? 'Suggestions de mentions'
-					: 'Suggestions de ressources'
+					: type === 'activity'
+						? 'Types d’encadré'
+						: 'Suggestions de ressources'
 		);
 		return el;
 	}

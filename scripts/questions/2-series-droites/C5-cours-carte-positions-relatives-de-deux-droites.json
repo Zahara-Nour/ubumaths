@@ -1,0 +1,34 @@
+{
+	"id": "062fb5ea-a772-40ed-9143-478071d97509",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-318"
+	},
+	"title": "Cours : positions relatives de deux droites",
+	"description": "Carte de cours : parallèles (vecteurs directeurs colinéaires, même pente), confondues, sécantes, point d'intersection par mx + p = m'x + p'",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand deux droites $d$ et $d'$ sont-elles parallèles ? Et sinon, comment trouver leur point d'intersection ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$d$ et $d'$ sont **parallèles** si et seulement si leurs vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$ (déterminant nul).",
+					"Si elles ne sont pas parallèles à l'axe des ordonnées : parallèles si et seulement si elles ont la $\\textcolor{{{color:primary.0}}}{\\text{même pente}}$. **Confondues** : parallèles avec un point commun (même équation réduite).",
+					"Sinon, elles sont **sécantes** en un seul point $I$, dont les coordonnées vérifient les deux équations.",
+					"Pour $y=mx+p$ et $y=m'x+p'$ : on résout $\\textcolor{{{color:primary.0}}}{mx+p=m'x+p'}$, ce qui donne $x_I$, puis on calcule $y_I$ avec l'une des équations."
+				]
+			},
+			"hint": "Pense aux vecteurs directeurs, ou aux pentes : que doit-il se passer pour que les droites ne se coupent pas ?"
+		}
+	],
+	"testSpecs": []
+}

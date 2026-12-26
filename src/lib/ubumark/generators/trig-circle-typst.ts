@@ -13,7 +13,8 @@
  * - Value table (optional)
  * - Math expressions converted from LaTeX to Typst
  * - Points à placer (`placer:`) : le cercle sans les points, avec ses 24
- *   graduations sans étiquette ; l'élève fait ses croix
+ *   graduations sans étiquette ; l'élève fait ses croix. Avec `solution: oui` (corrigé
+ *   d'une série imprimée, outil 24), les points justes en vert sur ce cercle
  *
  * @module ubumark/generators/trig-circle-typst
  */
@@ -45,6 +46,9 @@ const UNAVAILABLE =
 
 /** Décalage (cm) d'un nom de point posé sur un axe, pour l'écarter du trait */
 const NAME_NUDGE = 0.08;
+
+/** Couleur des points justes d'un cercle résolu (`solution: oui`), celle des autres corrigés */
+const SOLUTION_COLOR = 'vert';
 
 const DEFAULT_OPTIONS: Required<TrigCircleTypstOptions> = {
 	radius: 2.5,
@@ -129,6 +133,11 @@ export function generateTrigCircleTypst(
 		// Points nommés : le point, puis son nom (même avec `labels: false`)
 		if (namedPoints.length > 0) {
 			parts.push(generateNamedPoints(namedPoints, node.config.color, opts));
+		}
+
+		// Corrigé (`solution: oui`, outil 24) : les points à placer, justes, en vert
+		if (node.solved && node.placer !== undefined && node.placer.length > 0) {
+			parts.push(generateNamedPoints(node.placer, SOLUTION_COLOR, opts));
 		}
 
 		// Valeurs des angles, sauf celle d'un angle qui porte un point nommé :

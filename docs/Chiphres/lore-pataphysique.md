@@ -467,6 +467,7 @@ Pour chaque province, on définit une **capitale** (toponyme du chef-lieu, utile
   4. **Le Pont du Torrent** : pont de pierre sur la Vistule naissante.
   5. **L'enceinte** à douze côtés, une tour à chaque angle.
   - **Couleur** : Vert chandelle `#1F9346`.
+- **Les Épures d'Achras** 🟡 (décision de David, 2026-12-23) : jeu de l'Arène des Polonais. Achras n'aime pas le gâchis de crayon ; l'élève construit chaque figure à la règle et au compas, avec le moins de gestes possible.
 
 #### Yoyolande — _Fonctions_
 
@@ -610,6 +611,7 @@ Dans Chiphre, **la pataphysique est l'art de chercher en se trompant**. C'est-à
 - **Tics de langage** : Plus posée, plus lettrée. « Mon ami, voyez comme cette transaction est avantageuse… », « Que voulez-vous, Père Ubu ne sait pas compter mais moi si. »
 - **Motivation** : Faire fructifier les phynances en douce.
 - **Quand elle intervient** : marketplace, boutique, tutoriels d'achat, recommandations.
+- **Les Comptes de Mère Ubu** 🟡 (décision de David, 2026-12-19) : jeu de l'Arène des Polonais. Elle a trouvé des écritures falsifiées dans les registres d'Empoche-les-Bains ; l'élève raye les nombres en trop jusqu'à ce que chaque ligne et chaque colonne tombe juste.
 
 #### ⚔️ Capitaine Bordure — _Sergent-Recruteur de l'Académie Pataphysique des Chiphres_
 
@@ -1600,7 +1602,7 @@ Les Chiphre parlent avec **cinq voix superposables**, jamais en concurrence. Cha
 - **Rédaction** 🟡 (validée par David, 2026-10-05) : **Cotice** (Palotin lettré et bavard) rédacteur en chef ; **Giron**, **Pile** et **Merdranpo** reporters. Chaque article est signé.
 - **Datation** : chaque article porte sa **date de l'Almanach** (« 14 Auroral »), calculée depuis sa date réelle de publication.
 - **Le vrai du faux** : chaque article se termine **obligatoirement** par un encadré séparé, **voix de l'Académie**, qui rétablit le fait mathématique réel (« π est transcendant tous les jours. Cela veut dire… »). Le lecteur a de 11 à 18 ans : un faux fait énoncé avec aplomb peut rester. L'encadré fait de chaque blague un mini-cours. Deux voix, deux blocs : la règle stricte des voix est respectée.
-- **Qui peut-on parodier** : les personnages du Royaume et les **mathématiciens morts** (Pythagore, Euler, Fermat…). **Jamais une personne vivante, jamais une institution réelle nommée** (diffamation, site pour mineurs).
+- **Qui peut-on parodier** : les personnages du Royaume et les **mathématiciens morts** (Pythagore, Euler, Fermat…). **Jamais une personne vivante, jamais une institution réelle nommée** (diffamation, site pour mineurs). Une personne vivante peut seulement être **citée dans « Le vrai du faux »**, pour un fait exact (ex. : l'étude des cigognes de Robert Matthews) ; jamais mise en scène ni parodiée.
 - **Rien du Collège de 'Pataphysique** : ni ses fêtes, ni son calendrier, ni ses publications.
 - **Écrire un article** : format du fichier, formules, vérifications → `docs/pratiques/shtam-articles.md`.
 

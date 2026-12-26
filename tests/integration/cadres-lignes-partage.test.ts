@@ -70,7 +70,7 @@ const WORKSHEET_KEYS = [
 	'type'
 ];
 
-/** Clés d'un exercice rendu : celles d'avant, plus `answer_frame_lines` SEULEMENT */
+/** Clés d'un exercice rendu : celles d'avant, plus `answer_frame_lines` et `line_id` (ADR 0050) SEULEMENT */
 const EXERCISE_KEYS = [
 	'answer_frame_lines',
 	'custom_instructions',
@@ -78,6 +78,8 @@ const EXERCISE_KEYS = [
 	'exercise_id',
 	'id',
 	'is_essential',
+	// Référence fixe de la ligne d'une version à l'autre (ADR 0050) : la copie en dépend
+	'line_id',
 	'points',
 	'position',
 	'section_id',
@@ -88,8 +90,8 @@ const EXERCISE_KEYS = [
 	'worksheet_id'
 ];
 
-/** Clés du contenu de l'exercice (énoncé ET corrigé) : inchangées */
-const CONTENT_KEYS = ['generic_functions', 'id', 'shared', 'title', 'variables', 'variations'];
+/** Clés de l'exercice : son identité seulement, le serveur remplit l'énoncé lui-même (L237) */
+const CONTENT_KEYS = ['generic_functions', 'id', 'title'];
 
 // ============================================================================
 // TYPES
@@ -185,8 +187,9 @@ async function viaCourse(token = COURSE_TOKEN): Promise<SharedWorksheet | null> 
 }
 
 const OPEN = [
-	['cahier de texte', viaJournal],
-	['cours partagé', viaCourse]
+	// Lien du cahier : plus `correction_visible` (sujet d'évaluation passée, PR 5)
+	['cahier de texte', viaJournal, [...WORKSHEET_KEYS, 'correction_visible'].sort()],
+	['cours partagé', viaCourse, WORKSHEET_KEYS]
 ] as const;
 
 // ============================================================================
@@ -286,7 +289,7 @@ describe('plafond : 25 lignes par cadre', () => {
 	});
 });
 
-describe.each(OPEN)('par le lien du %s', (_, open) => {
+describe.each(OPEN)('par le lien du %s', (_, open, worksheetKeys) => {
 	beforeAll(async () => {
 		await setInDb(firstRowId, FIRST_LINES);
 		await setInDb(secondRowId, SECOND_LINES);
@@ -315,7 +318,7 @@ describe.each(OPEN)('par le lien du %s', (_, open) => {
 	it('aucune autre clé nouvelle : fiche, exercice et contenu', async () => {
 		const fiche = await open();
 
-		expect(Object.keys(fiche ?? {}).sort()).toEqual(WORKSHEET_KEYS);
+		expect(Object.keys(fiche ?? {}).sort()).toEqual(worksheetKeys);
 		expect(fiche?.exercises).toHaveLength(2);
 		for (const exercise of fiche?.exercises ?? []) {
 			expect(Object.keys(exercise).sort()).toEqual(EXERCISE_KEYS);
@@ -323,9 +326,9 @@ describe.each(OPEN)('par le lien du %s', (_, open) => {
 		}
 	});
 
-	it('le corrigé suit les mêmes règles qu’avant : le contenu de l’exercice tel qu’en base', async () => {
+	it('l’identité de l’exercice telle qu’en base, sans son contenu', async () => {
 		const [stored] = await sql(
-			`select e.id, e.title, e.variables, v.shared, v.variations, v.generic_functions
+			`select e.id, e.title, v.generic_functions
 			 from public.exercises e
 			 join public.exercise_versions v on v.exercise_id = e.id
 			 where e.id = $1 and v.number = 1`,
@@ -333,6 +336,7 @@ describe.each(OPEN)('par le lien du %s', (_, open) => {
 		);
 		const fiche = await open();
 
+		expect(fiche?.exercises.length).toBeGreaterThan(0);
 		for (const exercise of fiche?.exercises ?? []) {
 			expect(exercise.exercise).toEqual(stored);
 		}

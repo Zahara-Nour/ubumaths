@@ -1,0 +1,255 @@
+{
+	"id": "37ae6b00-5853-4b69-8f23-7dad6f03a924",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Loi uniforme ou non ?",
+	"description": "Reconnaître une loi uniforme sur {1, …, n} : dé équilibré, jetons numérotés (oui) ; somme de deux dés, dé truqué (non)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à ${{n}}$ faces numérotées de $1$ à ${{n}}$, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1, 2, \\ldots, n\\}$ ?\n\n```choix\n- Oui : $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : $X$ ne prend pas les valeurs $1$, $2$, …, $n$.\n- Non : c'est une loi de Bernoulli.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{n}}$ faces sont équiprobables : $P(X=k)=\\dfrac{1}{ {{n}} }$ pour $k$ de $1$ à ${{n}}$. C'est la loi uniforme sur $\\{1, \\ldots, {{n}}\\}$."
+				]
+			},
+			"hint": "Deux conditions : les valeurs sont 1, 2, …, n, et elles ont toutes la même probabilité."
+		},
+		{
+			"statement": "On lance deux dés équilibrés à six faces, et $X$ est la somme des deux numéros.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1, 2, \\ldots, n\\}$ ?\n\n```choix\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Oui : $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$.\n- Non : $X$ ne prend pas les valeurs $1$, $2$, …, $n$.\n- Non : c'est une loi de Bernoulli.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ prend les valeurs $2$ à $12$, mais pas avec la même probabilité : $P(X=7)=\\dfrac{6}{36}$ alors que $P(X=2)=\\dfrac{1}{36}$."
+				]
+			},
+			"hint": "Deux conditions : les valeurs sont 1, 2, …, n, et elles ont toutes la même probabilité."
+		},
+		{
+			"statement": "On lance un dé à six faces **truqué**, qui donne $6$ une fois sur deux, et $X$ est le numéro obtenu.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1, 2, \\ldots, n\\}$ ?\n\n```choix\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Oui : $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$.\n- Non : $X$ ne prend pas les valeurs $1$, $2$, …, $n$.\n- Non : c'est une loi de Bernoulli.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=6)=\\dfrac{1}{2}$ et les cinq autres faces se partagent l'autre moitié : les probabilités ne sont pas égales."
+				]
+			},
+			"hint": "Deux conditions : les valeurs sont 1, 2, …, n, et elles ont toutes la même probabilité."
+		},
+		{
+			"statement": "Un sac contient ${{n}}$ jetons numérotés de $1$ à ${{n}}$. On en tire un au hasard, et $X$ est son numéro.\n\nLa variable $X$ suit-elle une loi uniforme sur un ensemble $\\{1, 2, \\ldots, n\\}$ ?\n\n```choix\n- Oui : $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, n\\}$.\n- Non : les valeurs n'ont pas toutes la même probabilité.\n- Non : $X$ ne prend pas les valeurs $1$, $2$, …, $n$.\n- Non : c'est une loi de Bernoulli.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque jeton a la même chance d'être tiré : $P(X=k)=\\dfrac{1}{ {{n}} }$ pour $k$ de $1$ à ${{n}}$."
+				]
+			},
+			"hint": "Deux conditions : les valeurs sont 1, 2, …, n, et elles ont toutes la même probabilité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dé équilibré : oui",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bernoulli",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme : non",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bernoulli",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "truqué : non",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bernoulli",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "jetons : oui",
+			"variationIndex": 3,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non",
+			"variationIndex": 3,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeurs",
+			"variationIndex": 3,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Bernoulli",
+			"variationIndex": 3,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

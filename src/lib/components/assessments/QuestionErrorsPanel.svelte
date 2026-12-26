@@ -13,13 +13,14 @@
 
 	Props:
 	- errors: erreurs d'une question, déjà lues (statut `ok`)
+	- hideNames: mode projection de l'analytique (V298) : le nombre d'élèves, sans leurs noms
 -->
 
 <script lang="ts">
 	import CorrectionCard from '#lib/components/questions/CorrectionCard.svelte';
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
 	import { blankErrorKindLabel } from '#lib/questions/error-kinds.ts';
-	import { remarkSegments } from '#lib/questions/expected-result-markdown.ts';
+	import { remarkSegments } from '#lib/questions/simple-correction-markdown.ts';
 	import type {
 		EvaluationQuestionErrors,
 		QuestionErrorGroup
@@ -28,9 +29,10 @@
 
 	interface Props {
 		errors: Extract<EvaluationQuestionErrors, { status: 'ok' }>;
+		hideNames?: boolean;
 	}
 
-	let { errors }: Props = $props();
+	let { errors, hideNames = false }: Props = $props();
 
 	function answerResultOf(group: QuestionErrorGroup): TestAnswerResult {
 		return {
@@ -100,10 +102,16 @@
 			{#each errors.groups as group, index (index)}
 				<div class="space-y-2">
 					<p class="text-sm font-medium">
-						{#if group.students.length > 1}
-							{group.students.length} élèves ont répondu ainsi :
+						{#if hideNames}
+							{group.students.length > 1
+								? `${group.students.length} élèves ont répondu ainsi.`
+								: '1 élève a répondu ainsi.'}
+						{:else}
+							{#if group.students.length > 1}
+								{group.students.length} élèves ont répondu ainsi :
+							{/if}
+							{group.students.join(', ')}
 						{/if}
-						{group.students.join(', ')}
 					</p>
 					{#if group.errorKinds.length > 0 || group.asChoice}
 						<div class="flex flex-wrap gap-1">

@@ -1,0 +1,128 @@
+{
+	"id": "b409c04c-81ff-477e-a7fd-f1dc1548e39b",
+	"title": "Convertir des durées",
+	"description": "HMS en minutes (2)",
+	"grades": ["6"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*a+b}}",
+							"message": "Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min.",
+							"label": "Les durées se comptent par 60, pas par 100"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as ajouté les heures et les minutes sans convertir les heures : une heure, c'est $60$ min.",
+							"label": "Tu as ajouté les heures et les minutes sans convertir…"
+						},
+						{
+							"answer": "{{if:a+b!=60*a|{{eval:60*a}}|{{eval:100*a+b}}}}",
+							"message": "{{if:a+b!=60*a|Tu n'as converti que les heures : ajoute aussi les minutes.|Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min.}}",
+							"label": "Tu n'as converti que les heures"
+						}
+					]
+				}
+			],
+			"statement": "Convertis.\n\n${{a}}~\\unit{h}\\,{{b}}~\\unit{min} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..59"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}~\\unit{h}\\,{{b}}~\\unit{min} = {{a}} \\times 60~\\unit{min} + {{b}}~\\unit{min} = {{eval:a*60+b}}~\\unit{min}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["176"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "56"
+			},
+			"description": "heure comptée pour 100 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["119"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "59"
+			},
+			"description": "borne 1 h 59",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["101"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les durées se comptent par $60$, pas par $100$ : une heure, c'est $60$ min."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as ajouté les heures et les minutes sans convertir les heures : une heure, c'est $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les heures et les minutes sans convertir les heures : une heure, c'est $60$ min."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as converti que les heures : ajoute aussi les minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as converti que les heures : ajoute aussi les minutes."
+			}
+		}
+	]
+}

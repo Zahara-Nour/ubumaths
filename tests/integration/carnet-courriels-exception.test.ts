@@ -863,6 +863,69 @@ describe('carnet de liaison — courriels d’exception (base locale)', () => {
 		});
 	});
 
+	describe('changement de classe en cours d’année (D39)', () => {
+		/** Ancienne adhésion : arrivée il y a `arrive` jours, quittée il y a `parti` jours */
+		async function ancienneClasse(eleve: string, arrive: number, parti: number) {
+			const classe = await nouvelleClasse();
+			const id = await insertId('class_members', {
+				class_id: classe,
+				student_id: eleve,
+				status: 'active',
+				joined_at: ilYA(arrive)
+			});
+			// Le trigger date le départ à maintenant ; on l'avance (permis, jamais repoussé).
+			const { data: archivee, error: e1 } = await service
+				.from('class_members')
+				.update({ status: 'archived' })
+				.eq('id', id)
+				.select('id');
+			if (e1 || archivee?.length !== 1) throw new Error(`archivage : ${e1?.message}`);
+			const { data: datee, error: e2 } = await service
+				.from('class_members')
+				.update({ left_at: ilYA(parti) })
+				.eq('id', id)
+				.select('left_at');
+			if (e2 || datee?.length !== 1) throw new Error(`left_at : ${e2?.message}`);
+		}
+
+		function lundiDe(jour: string): string {
+			return plusJours(jour, -((new Date(`${jour}T12:00:00Z`).getUTCDay() + 6) % 7));
+		}
+
+		async function semaines(jeton: string): Promise<string[]> {
+			const { data, error } = await service.rpc('get_carnet_by_token', { p_token: jeton });
+			if (error) throw new Error(error.message);
+			return (data as { weeks: { week_start: string }[] }).weeks.map((w) => w.week_start);
+		}
+
+		it('carnet : les cases partent de la rentrée, pas de l’arrivée dans la nouvelle classe', async () => {
+			const classe = await nouvelleClasse({}, (await nouvelleEcole(80)).ecole);
+			const eleve = await nouvelEleve('Samuel', classe, 10);
+			await ancienneClasse(eleve.id, 400, 10);
+			const p = await parentConfirme(eleve.id, `p-samuel@${DOMAINE}`);
+			const cases = await semaines(p.jeton);
+			expect(cases[0]).toBe(lundiDe(plusJours(aujourdhui(), -80)));
+		});
+
+		it('témoin : une classe quittée avant la rentrée ne compte pas (arrivée de l’extérieur)', async () => {
+			const classe = await nouvelleClasse({}, (await nouvelleEcole(80)).ecole);
+			const eleve = await nouvelEleve('Salome', classe, 10);
+			await ancienneClasse(eleve.id, 400, 100);
+			const p = await parentConfirme(eleve.id, `p-salome@${DOMAINE}`);
+			const cases = await semaines(p.jeton);
+			expect(cases[0]).toBe(lundiDe(jourDeParis(new Date(Date.now() - 10 * JOUR))));
+		});
+
+		it('inactivité : le changement de classe ne remet pas le compte à zéro ; évaluation échue avant l’arrivée : rien', async () => {
+			const classe = await nouvelleClasse({}, (await nouvelleEcole(80)).ecole);
+			const eleve = await nouvelEleve('Sacha', classe, 5);
+			await ancienneClasse(eleve.id, 400, 5);
+			await parentConfirme(eleve.id, `p-sacha@${DOMAINE}`);
+			await evaluation('Échue avant l’arrivée de Sacha', ilYA(6), { class_id: classe });
+			expect((await exceptions(eleve.id)).map((e) => e.reason)).toEqual(['inactivity']);
+		});
+	});
+
 	describe('message trimestriel (E4, Q34)', () => {
 		async function trimestriel(contactId: string): Promise<QuarterlyRow | undefined> {
 			const { data, error } = await service.rpc('carnet_quarterly_plan');

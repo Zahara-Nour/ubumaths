@@ -24,7 +24,19 @@ import type {
 } from '../types';
 import { getPolynomialDegree } from '../classify';
 import { realQuarticRoots } from '../../common/quartic-roots';
-import { number, opposite, equals, variable as varNode, fraction } from '../../factory';
+import {
+	number,
+	opposite,
+	equals,
+	variable as varNode,
+	fraction,
+	add,
+	multiply,
+	power,
+	func
+} from '../../factory';
+import { quadraticSolver } from './quadratic';
+import { createStepRecorder } from '../step-recorder';
 import { numericNode } from '../../common/numeric';
 import { canonicalForm, coefficientsByDegree } from '../../normal/canonical-form';
 import {
@@ -197,6 +209,61 @@ function buildSolution(value: number): Solution {
 	return { value: simplified, exact, approximate: value };
 }
 
+/**
+ * Les racines EXACTES de a·t² + b·t + c = 0 (coefficients numériques), par le
+ * solveur du second degré — `null` s'il ne les rend pas toutes exactes. Les
+ * bicarrées passaient par des flottants : `x⁴ − 2x² = 0` répondait une fraction
+ * géante au lieu de ±√2 (V190, PR C10a du chantier `registre-reference`).
+ */
+function exactQuadraticRoots(
+	a: MathNode,
+	b: MathNode,
+	c: MathNode,
+	variable: string,
+	options: SolverOptions
+): Solution[] | null {
+	const t = varNode(variable);
+	const expr = add(
+		add(multiply(a, power(t, number('2')), 'implicit'), multiply(b, t, 'implicit')),
+		c
+	);
+	let result: SolveResult;
+	try {
+		result = quadraticSolver.solve(expr, variable, options, createStepRecorder());
+	} catch {
+		return null;
+	}
+	if (result.status === 'no-real-solution') return [];
+	if (result.status !== 'unique' && result.status !== 'multiple') return null;
+	if (result.solutions.some((s) => !s.exact || s.approximate === undefined)) return null;
+	return [...result.solutions];
+}
+
+/**
+ * x = ±√u pour chaque racine u ⩾ 0, exactes (`±√2`, `±√((3+√5)/2)`) ; une racine
+ * u nulle donne 0 une seule fois.
+ */
+function squareRootsOf(uRoots: readonly Solution[]): Solution[] {
+	const solutions: Solution[] = [];
+	for (const u of uRoots) {
+		const value = u.approximate ?? Number.NaN;
+		if (value < -EPSILON) continue;
+		if (Math.abs(value) < EPSILON) {
+			solutions.push({ value: number('0'), exact: true, approximate: 0 });
+			continue;
+		}
+		const root = canonicalForm(func('sqrt', [u.value]));
+		const approximate = Math.sqrt(value);
+		solutions.push({
+			value: canonicalForm(opposite(root)),
+			exact: true,
+			approximate: -approximate
+		});
+		solutions.push({ value: root, exact: true, approximate });
+	}
+	return solutions;
+}
+
 // =============================================================================
 // Biquadratic Solver (symbolic path)
 // =============================================================================
@@ -269,6 +336,10 @@ function solveBiquadratic(
 		};
 	}
 
+	// u exactes d'abord (`u = 2` → x = ±√2) ; les flottants seulement à défaut
+	const exactU = exactQuadraticRoots(a, c, e, variable, options);
+	const exactSolutions = exactU === null ? null : squareRootsOf(exactU);
+
 	const sqrtDisc = Math.sqrt(Math.max(0, disc));
 	const uRoots: number[] = [];
 
@@ -280,9 +351,9 @@ function solveBiquadratic(
 	}
 
 	// Back-substitute: x = ±√u for positive u
-	const solutions: Solution[] = [];
+	const solutions: Solution[] = exactSolutions ?? [];
 
-	for (const u of uRoots) {
+	for (const u of exactSolutions === null ? uRoots : []) {
 		if (u < -EPSILON) continue; // skip negative u
 
 		if (Math.abs(u) < EPSILON) {
@@ -386,7 +457,13 @@ function solveQuarticCommonFactor(
 		const bVal = computeNumericValue(b);
 		const cVal = computeNumericValue(c);
 
-		if (aVal !== null && bVal !== null && cVal !== null) {
+		const exactRoots = exactQuadraticRoots(a, b, c, variable, options);
+		if (exactRoots !== null) {
+			for (const root of exactRoots) {
+				// Don't duplicate x=0
+				if (Math.abs(root.approximate ?? 0) > EPSILON) solutions.push(root);
+			}
+		} else if (aVal !== null && bVal !== null && cVal !== null) {
 			const quadRoots = solveQuadraticNumeric(aVal, bVal, cVal);
 			for (const root of quadRoots) {
 				if (Math.abs(root) > EPSILON) {

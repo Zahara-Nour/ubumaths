@@ -73,7 +73,7 @@ interface ReportRow {
 	id: string;
 	worksheet_title: string | null;
 	assignment_title: string | null;
-	exercise_position: number | null;
+	exercise_position: string | null;
 	response: string | null;
 	status: string;
 }
@@ -203,7 +203,7 @@ describe('un élève archivé et ses propres signalements d’erreur', () => {
 
 	it('un élève actif lit le numéro de sa copie, pas la position', async () => {
 		const reports = await reportsOf(activeStudentId, activeStudent);
-		expect(reports[0]?.exercise_position).toBe(1);
+		expect(reports[0]?.exercise_position).toBe('1');
 	});
 
 	it('un élève ne voit jamais les signalements d’un autre', async () => {

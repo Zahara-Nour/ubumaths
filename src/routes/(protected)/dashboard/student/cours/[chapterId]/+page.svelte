@@ -17,9 +17,11 @@
 
 	import { refreshAll } from '$app/navigation';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { studentExerciseHref } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import {
 		ChapterProgressIndicator,
+		ChapterCheckBlock,
 		ChapterRevisionButton,
 		ChapterSeriesCard,
 		ChecklistSection
@@ -49,7 +51,7 @@
 	 * des blocs. Même rendu que le lien de consultation.
 	 */
 	function isRow(item: PlanItem): boolean {
-		return item.kind === 'document' || item.kind === 'exercise';
+		return item.kind === 'document' || item.kind === 'exercise' || item.kind === 'blockly';
 	}
 
 	/** Comme `DocumentCard` : fichier servi par `/api/documents`, Drive en lien externe. */
@@ -60,7 +62,7 @@
 	}
 
 	/** Le plan est vide tant que rien n'est publié — pas quand rien n'existe. */
-	let planVide = $derived(data.plan.length === 0);
+	let planVide = $derived(data.plan.length === 0 && data.checkBlock.length === 0);
 
 	$effect(() => {
 		if (form?.success) {
@@ -154,7 +156,14 @@
 										<ResourceRow
 											title={item.title}
 											kind="exercise"
-											href="/dashboard/student/exercises/{item.exerciseId}"
+											href={studentExerciseHref(item.exerciseId, data.chapter.id)}
+										/>
+									{:else if item.kind === 'blockly'}
+										<ResourceRow
+											title={item.blockly.title}
+											kind="blocks"
+											href={item.blockly.href}
+											done={item.blockly.solved}
 										/>
 									{/if}
 								{/each}
@@ -169,6 +178,10 @@
 					{/each}
 				</section>
 			{/each}
+			<!-- Les séries typées, en bas : l'élève vérifie après avoir travaillé. -->
+			{#if data.checkBlock.length > 0}
+				<ChapterCheckBlock parts={data.checkBlock} mastery={data.checkMastery} />
+			{/if}
 		</div>
 	{/if}
 </main>

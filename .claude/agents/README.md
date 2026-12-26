@@ -22,7 +22,7 @@
 | `svelte-expert`       | Sémantique des runes (`$derived` vs `$effect`, `$bindable`, snippets, `untrack`) | [svelte-typescript.md](../../docs/pratiques/svelte-typescript.md)                                     |
 | `supabase-expert`     | Schéma, migrations, RLS, Supabase Auth                                       | [base-de-donnees.md](../../docs/pratiques/base-de-donnees.md), [systeme/base-de-donnees.md](../../docs/systeme/base-de-donnees.md) |
 
-## Famille 3 — Qualité (proactif après code)
+## Famille 3 — Qualité (selon le risque)
 
 | Agent                  | Quand                                                              |
 | ---------------------- | ------------------------------------------------------------------ |
@@ -33,7 +33,7 @@
 | `performance-optimizer`| Lenteur prouvée, requêtes lourdes                                  |
 | `accessibility-tester` | Audit a11y formulaires / navigation / modales (dette SVG : ne pas re-signaler les `svelte-ignore` de [warning-svelte.md](../../docs/pratiques/warning-svelte.md)) |
 
-Modèles (frontmatter, à ne pas surcharger sans raison — cf. `CLAUDE.md` § Quand utiliser un agent) : Opus pour `security-auditor`, `debugger`, `supabase-expert`, `mathast-expert`, `geometry-expert`, `pedagogy-expert` ; Sonnet pour les autres.
+Modèles (frontmatter, à ne pas surcharger sans raison — cf. `CLAUDE.md` § Quand utiliser un agent) : Opus pour `security-auditor`, `debugger`, `supabase-expert`, `mathast-expert`, `geometry-expert`, `pedagogy-expert` ; Sonnet pour les autres. Exception voulue (David, 2026-12-22) : `pedagogy-expert` en Sonnet pour le gros lot de la skill `automatismes`, seulement là.
 
 ## Agents intégrés
 
@@ -48,4 +48,4 @@ Modèles (frontmatter, à ne pas surcharger sans raison — cf. `CLAUDE.md` § Q
 
 ## Socle commun (renvois, pas de copie)
 
-Tous les agents suivent **CLAUDE.md §Règles de code** (règles 0 à 6 : fichiers non suivis, Zod, MySelect/MyCheckbox, runes, pas d'`any`, `pnpm svelte:autofix`, types dérivés dans `database-helpers.ts`) et **§Gros process** (typecheck = `pnpm check:incremental`, 0 erreur ; tests ciblés). Git, commits et mise en prod : CLAUDE.md §Git Workflow et [git-workflow.md](../../docs/pratiques/git-workflow.md). Commandes : [commandes.md](../../docs/pratiques/commandes.md).
+Tous les agents suivent **CLAUDE.md §Règles de code** (règles 0 à 7 : fichiers non suivis, Zod, MySelect/MyCheckbox, runes, pas d'`any`, `pnpm svelte:autofix`, types dérivés dans `database-helpers.ts`, `BackLink`) et **§Gros process** (typecheck = `pnpm check:incremental`, 0 erreur ; tests ciblés). Git, commits et mise en prod : CLAUDE.md §Git Workflow et [git-workflow.md](../../docs/pratiques/git-workflow.md). Commandes : [commandes.md](../../docs/pratiques/commandes.md).

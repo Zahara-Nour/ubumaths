@@ -15,6 +15,7 @@ import type { ScalarParam } from '#lib/geometry-core/types/geo-value.ts';
 import { isScalarRef, isInfinityParam } from '#lib/geometry-core/types/geo-value.ts';
 import {
 	isSegment,
+	isVectorByPoints,
 	isArcByAngles,
 	isArcByPoints,
 	isCircleByRadius,
@@ -67,7 +68,7 @@ export function partialSegmentSVG(
 	progress: number
 ): PartialLineSVG | null {
 	const el = figure.getElementById(id);
-	if (!el || !isSegment(el)) return null;
+	if (!el || (!isSegment(el) && !isVectorByPoints(el))) return null;
 
 	const p1 = figure.getPosition(el.startId);
 	const p2 = figure.getPosition(el.endId);
@@ -199,7 +200,7 @@ export function drawingTipPosition(
 		const el = figure.getElementById(id);
 		if (!el) continue;
 
-		if (isSegment(el)) {
+		if (isSegment(el) || isVectorByPoints(el)) {
 			const p1 = figure.getPosition(el.startId);
 			const p2 = figure.getPosition(el.endId);
 			if (!p1 || !p2) continue;

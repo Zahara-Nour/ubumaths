@@ -59,8 +59,25 @@ const EXCLUDED = {
 		'school_id',
 		'title'
 	],
-	worksheet_sections: ['id', 'created_at', 'updated_at', 'worksheet_id'],
-	worksheet_exercises: ['id', 'created_at', 'updated_at', 'worksheet_id', 'section_id']
+	// Version et référence fixe (ADR 0050) : la copie est une fiche neuve, sa v1 et ses propres
+	// références
+	worksheet_sections: [
+		'id',
+		'created_at',
+		'updated_at',
+		'worksheet_id',
+		'worksheet_version_id',
+		'line_id'
+	],
+	worksheet_exercises: [
+		'id',
+		'created_at',
+		'updated_at',
+		'worksheet_id',
+		'section_id',
+		'worksheet_version_id',
+		'line_id'
+	]
 } as const;
 
 // ============================================================================
@@ -168,7 +185,11 @@ afterAll(async () => {
 describe('dupliquer une fiche recopie tout son contenu', () => {
 	it('fiche, sections et exercices identiques colonne par colonne (hors exclusions)', async () => {
 		const id = await seedWorksheet();
-		const response = await duplicateWorksheet({ locals, params: { id } } as never);
+		const response = await duplicateWorksheet({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		expect(response.status).toBe(201);
 		const { worksheet } = await response.json();
 		const copyId = worksheet.id as string;
@@ -234,7 +255,11 @@ describe('dupliquer une fiche recopie tout son contenu', () => {
 			[id, nodeIds[1], nodeIds[0]]
 		);
 
-		const response = await duplicateWorksheet({ locals, params: { id } } as never);
+		const response = await duplicateWorksheet({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		expect(response.status).toBe(201);
 		const copyId = ((await response.json()) as { worksheet: { id: string } }).worksheet.id;
 

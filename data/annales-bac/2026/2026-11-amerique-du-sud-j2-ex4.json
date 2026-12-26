@@ -1,0 +1,14 @@
+{
+	"title": "Cinq questions : tétraèdre dans un cube, plan, droite, angle",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-625", "TSPE-367", "TSPE-365", "TSPE-551", "TSPE-354"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Q2 : majuscule ajoutée à « Le plan » ; coordonnées du vecteur normal écrites en ligne, et non en colonne.",
+		"Q5 : « d.d. » (lettre doublée dans la source) corrigé."
+	]
+}

@@ -52,7 +52,13 @@ import { addRational, divRational, mulRational, subRational } from '../normal/ra
 import { decimalString } from '../tidy/decimal';
 import { durationParts, isCompositeDuration } from '../tidy/duration';
 import { rationalOf, valueIn } from '../eval/evaluate-with-modifiers';
-import { approximateDigitsOf, approximationNode, approximationText } from './approximation';
+import {
+	approximateDigitsOf,
+	approximationNode,
+	approximationText,
+	fullPrecisionDigitsOf,
+	type ApproximateDigits
+} from './approximation';
 
 // =============================================================================
 // Types
@@ -239,15 +245,36 @@ function decimalOf(node: MathNode): { node: MathNode; text: string; exact: boole
 	const value = quantity.negative ? opposite(quantity.unit.expression) : quantity.unit.expression;
 	const digits = approximateDigitsOf(value);
 	if (digits === null) return null;
+	const unit = quantity.unit.unit;
+	return {
+		node: quantityWriting(digits, unit),
+		text: `${approximationText(digits)} ${unitWriting(unit)}`,
+		exact: digits.exact
+	};
+}
+
+/**
+ * L'écriture décimale à pleine précision d'une grandeur seule
+ * (`3.33333333333333 km`, K0 du chantier calculatrice), sur demande seulement :
+ * sa borne d'erreur coûte une évaluation par flottant. `null` sans écriture sûre.
+ */
+export function fullDecimalWritingOf(node: MathNode): DecimalWriting | null {
+	const quantity = quantityOf(node);
+	if (quantity === null) return null;
+	const value = quantity.negative ? opposite(quantity.unit.expression) : quantity.unit.expression;
+	const digits = fullPrecisionDigitsOf(value);
+	return digits === null
+		? null
+		: { node: quantityWriting(digits, quantity.unit.unit), exact: digits.exact };
+}
+
+/** Une valeur décimale munie de son unité, le signe devant : `-3.3333 km`. */
+function quantityWriting(digits: ApproximateDigits, unit: Unit): MathNode {
 	// Hors de [10⁻⁶ ; 10⁹[, la notation scientifique (`9.4607*10^15 m`, décision a)
 	const negative = digits.digits.startsWith('-');
 	const magnitude = approximationNode({ ...digits, digits: digits.digits.replace(/^-/, '') });
-	const written = withUnit(magnitude, quantity.unit.unit);
-	return {
-		node: negative ? opposite(written) : written,
-		text: `${approximationText(digits)} ${unitWriting(quantity.unit.unit)}`,
-		exact: digits.exact
-	};
+	const written = withUnit(magnitude, unit);
+	return negative ? opposite(written) : written;
 }
 
 /** Une grandeur exacte et sa version décimale (`≈` dans le texte si elle n'est pas exacte). */

@@ -239,5 +239,8 @@
 			"description": "Erreur : de 0 à m − 1",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

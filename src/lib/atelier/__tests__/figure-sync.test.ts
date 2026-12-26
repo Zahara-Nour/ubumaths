@@ -116,7 +116,7 @@ function lineThrough(figure: Figure, el: GeoElement | undefined, x: number, y: n
 
 function synced(atelier: Atelier): AtelierFigure {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	return target;
 }
 
@@ -241,7 +241,7 @@ describe('syncFigure — les courbes', () => {
 		expect(lineThrough(target.figure, shown(target.figure, 'T'), 3, 8)).toBe(true);
 
 		atelier.update('f', 'x^3', 'text');
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		expect(lineThrough(target.figure, shown(target.figure, 'T'), 2, 8)).toBe(true);
 		expect(lineThrough(target.figure, shown(target.figure, 'T'), 3, 20)).toBe(true);
@@ -260,7 +260,7 @@ describe('syncFigure — F5 : un objet qui ne peut rien produire n’est pas des
 		expect(shown(target.figure, 'C')).toBeUndefined();
 
 		atelier.create({ kind: 'value', name: 'b', definition: '2' }, 'text');
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		expect(drawing(target.figure, shown(target.figure, 'C'))).not.toBeNull();
 	});
@@ -307,9 +307,9 @@ describe('syncFigure — idempotent, à sens unique', () => {
 		]);
 		const target = new AtelierFigure();
 
-		expect(syncFigure(atelier, target)).toBe('rebuilt');
+		expect(syncFigure(atelier.memory, target)).toBe('rebuilt');
 		const figure = target.figure;
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 		expect(target.figure).toBe(figure);
 	});
 
@@ -319,7 +319,7 @@ describe('syncFigure — idempotent, à sens unique', () => {
 
 		atelier.update('d', 'y = -x', 'text');
 
-		expect(syncFigure(atelier, target)).toBe('rebuilt');
+		expect(syncFigure(atelier.memory, target)).toBe('rebuilt');
 		expect(lineThrough(target.figure, shown(target.figure, 'd'), 1, -1)).toBe(true);
 	});
 
@@ -332,7 +332,7 @@ describe('syncFigure — idempotent, à sens unique', () => {
 		const target = synced(atelier);
 		target.figure.moveSlider(target.sliderOf('a')!, 5);
 		target.figure.recompute();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		expect(atelier.revision).toBe(before);
 		expect(atelier.get('a')?.definition).toBe('2');
@@ -373,7 +373,7 @@ describe('syncFigure — les curseurs partagés', () => {
 
 		atelier.slideTo('a', 3);
 
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		expect(target.figure).toBe(figure);
 		expect(coordinates(figure, shown(figure, 'M'))).toEqual([3, 6]);
 		const circle = shown(figure, 'C');
@@ -393,7 +393,7 @@ describe('syncFigure — les curseurs partagés', () => {
 
 		atelier.slideTo('a', 3);
 
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 		expect(coordinates(target.figure, shown(target.figure, 'M'))).toEqual([6, 0]);
 	});
 
@@ -411,7 +411,7 @@ describe('syncFigure — les curseurs partagés', () => {
 		expect(lineThrough(figure, shown(figure, 'd'), 1, 3)).toBe(true);
 
 		atelier.slideTo('a', 3);
-		expect(syncFigure(atelier, target)).toBe('moved');
+		expect(syncFigure(atelier.memory, target)).toBe('moved');
 
 		expect(lineThrough(figure, shown(figure, 'd'), 1, 4)).toBe(true);
 		// Le tracé est JUSTE pour a = 3 : y = 3x² passe par (1 ; 3) ; y² = x³ − 3x par (2 ; √2)
@@ -431,11 +431,11 @@ describe('syncFigure — les curseurs partagés', () => {
 		const graph = new GrapheurStore();
 		const target = new AtelierFigure();
 		syncPlots(atelier, graph);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		atelier.slideTo('a', 3);
 		syncPlots(atelier, graph);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		const parabola = graph.functions[0];
 		expect(isExplicitFunction(parabola) && parabola.latex).toContain('3');
@@ -452,7 +452,7 @@ describe('syncFigure — les curseurs partagés', () => {
 
 		atelier.setSlider('a', { max: 50 });
 
-		expect(syncFigure(atelier, target)).toBe('rebuilt');
+		expect(syncFigure(atelier.memory, target)).toBe('rebuilt');
 		const slider = target.figure.getElementById(target.sliderOf('a')!);
 		expect(slider?.type === 'slider' && slider.max).toBe(50);
 	});
@@ -501,7 +501,7 @@ describe('syncFigure — retours de revue', () => {
 		expect(drawnAtAll(target.figure, 'H')).toBe(true);
 
 		atelier.slideTo('a', 0);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		expect(passesNear(target.figure, 'H', 3, 3)).toBe(true);
 		expect(passesNear(target.figure, 'H', 3, -3)).toBe(true);
@@ -556,11 +556,11 @@ describe('syncFigure — retours de revue', () => {
 		const target = synced(atelier);
 
 		atelier.slideTo('a', 0);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		expect(passesNear(target.figure, 'C', 0, 0)).toBe(true);
 
 		atelier.slideTo('a', 2);
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 		expect(passesNear(target.figure, 'C', 0, 0)).toBe(false);
 		expect(passesNear(target.figure, 'C', 2, 0)).toBe(true);
 	});
@@ -571,10 +571,10 @@ describe('syncFigure — retours de revue', () => {
 			['point', 'M', '(a ; 0)']
 		]);
 		const target = new AtelierFigure();
-		syncFigure(atelier, target);
+		syncFigure(atelier.memory, target);
 
 		expect(shown(target.figure, 'M')).toBeUndefined();
-		expect(syncFigure(atelier, target)).toBe('unchanged');
+		expect(syncFigure(atelier.memory, target)).toBe('unchanged');
 	});
 
 	it('une pose qui échoue à mi-chemin ne laisse aucune aide cachée dans la figure', () => {

@@ -130,24 +130,30 @@ export interface ConditionDomain {
 // =============================================================================
 
 /**
- * Represents a domain with periodic exclusions.
- * Used for functions like tan (excludes π/2 + kπ for all integers k).
+ * ℝ privé d'un ensemble de points périodiques (ADR 0047) : des points de base
+ * répétés avec une période commune, et à côté des points isolés.
  *
- * The excluded points form an infinite set: basePoint + k * period for all k ∈ ℤ
+ * Les points exclus : `b + k·period` pour chaque b de `basePoints` et tout
+ * k ∈ ℤ, plus chaque point de `isolatedPoints`.
  *
  * @example
- * // tan: ℝ \ {π/2 + kπ : k ∈ ℤ}
- * { kind: 'periodic_exclusion', basePoint: π/2, period: π }
+ * // tan : ℝ \ {π/2 + kπ : k ∈ ℤ}
+ * { kind: 'periodic_exclusion', basePoints: [π/2], period: π, isolatedPoints: [] }
  *
- * // cot, csc: ℝ \ {kπ : k ∈ ℤ}
- * { kind: 'periodic_exclusion', basePoint: 0, period: π }
+ * // 1/((x − 1) cos x) : ℝ \ ({1} ∪ {π/2 + kπ})
+ * { kind: 'periodic_exclusion', basePoints: [π/2], period: π, isolatedPoints: [1] }
+ *
+ * Un lecteur qui ne sait lire qu'une famille sans point isolé passe par
+ * `singlePeriodicFamily` (`periodic-families.ts`) et REFUSE le reste.
  */
 export interface PeriodicExclusion {
 	readonly kind: 'periodic_exclusion';
-	/** The base exclusion point (smallest positive excluded value or 0) */
-	readonly basePoint: MathNode;
-	/** The period between consecutive excluded points */
+	/** Les points de base (au moins un), distincts modulo la période */
+	readonly basePoints: readonly [MathNode, ...MathNode[]];
+	/** La période commune des points de base */
 	readonly period: MathNode;
+	/** Les points exclus hors de la famille (souvent aucun) */
+	readonly isolatedPoints: readonly MathNode[];
 }
 
 // =============================================================================

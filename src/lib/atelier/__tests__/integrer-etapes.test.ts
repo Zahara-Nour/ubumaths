@@ -78,7 +78,8 @@ describe('.intégrer : étapes montrées quand elles disent vrai', () => {
 		// Hors terminale, montrés (décision de David) : IPP cyclique, éléments simples
 		[
 			'.intégrer e^x\\sin(x)',
-			'\\dfrac{1}{2} \\exponentialE^x \\sin\\left( x \\right) - \\dfrac{1}{2} \\cos\\left( x \\right) \\exponentialE^x + C'
+			// V17 : ½ et eˣ mis en facteur une seule fois
+			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x + C'
 		],
 		// ln|u| écrit comme dans les étapes : `\\ln\\left| u \\right|` (revue du 2026-10-13)
 		[

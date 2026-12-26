@@ -1,0 +1,127 @@
+{
+	"id": "e5cf940b-0b97-41ba-8667-839c44c3e029",
+	"title": "Calculer une expression sans parenthèses",
+	"description": "Même priorité",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b}}:{{a}}*{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a*b}}\\div {{a}}} \\times {{c}} \t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{b}}} \\times {{c}}\\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:a+1}}..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "c-a+b"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{c}} - {{a}}} + {{b}}  \t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{eval:c-a}}} + {{b}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "63:7×9 = 81",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Erreur : 63:(7×9)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "9−6+9 = 12",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Erreur : 9−(6+9)",
+			"variationIndex": 1
+		}
+	]
+}

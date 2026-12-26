@@ -5,7 +5,7 @@
  * Avant : `tidyTerms`, numérateur d'un quotient réduit — `x²/(x+1)` donnait
  * `(x² + 2x)/(x + 1)²`, `x³/3 − 2x` donnait `x² − 2` : l'élève devait encore
  * factoriser pour lire le signe. Désormais : la forme finale de `.dériver`
- * (lot 5a), puis la politique `factoriser` (numérateur seul pour un quotient,
+ * (lot 5a), puis la politique `factored` (numérateur seul pour un quotient,
  * l'expression entière sinon). Rien ne se factorise (Δ < 0) : la forme de 5a.
  */
 

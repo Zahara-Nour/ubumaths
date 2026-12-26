@@ -35,16 +35,33 @@ const ERROR_MARK = /Unexpected|textcolor\{red\}|fill: red/;
 /** Saisies qu'une formule `~…~` peut contenir (ni `~`, ni retour à la ligne) */
 const INPUTS = CORPUS.inputs.filter((input) => !input.includes('~') && !input.includes('\n'));
 
-function typstOf(input: string, capitalPairs?: CapitalPairs): string {
-	const markdown = `Soit ~${input}~.\n\n~~${input}~~`;
-	return generateTypst(parseMarkdown(markdown), {
-		includeSetup: false,
-		...(capitalPairs && { capitalPairs })
-	});
+/** Rendu calculé une seule fois par saisie et par sens : le corpus entier est lent en CI (L262) */
+function oncePerInput(render: (input: string, capitalPairs?: CapitalPairs) => string) {
+	const done = new Map<string, string>();
+	return (input: string, capitalPairs?: CapitalPairs): string => {
+		const key = `${capitalPairs ?? 'sans option'}\n${input}`;
+		let rendering = done.get(key);
+		if (rendering === undefined) {
+			rendering = render(input, capitalPairs);
+			done.set(key, rendering);
+		}
+		return rendering;
+	};
 }
 
+const typstOf = oncePerInput((input, capitalPairs) =>
+	generateTypst(parseMarkdown(`Soit ~${input}~.\n\n~~${input}~~`), {
+		includeSetup: false,
+		...(capitalPairs && { capitalPairs })
+	})
+);
+
+const latexOf = oncePerInput((input, capitalPairs) =>
+	expressionToLatex(input, 'custom', undefined, 'fr', capitalPairs)
+);
+
 function renderingOf(input: string, capitalPairs?: CapitalPairs): string {
-	return `${typstOf(input, capitalPairs)}\n${expressionToLatex(input, 'custom', undefined, 'fr', capitalPairs)}`;
+	return `${typstOf(input, capitalPairs)}\n${latexOf(input, capitalPairs)}`;
 }
 
 describe('PDF et écran des exercices : empreinte du corpus de la syntaxe maison', () => {

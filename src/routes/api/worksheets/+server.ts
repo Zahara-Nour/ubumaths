@@ -7,7 +7,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
-import { syncResourceTags, fetchTagNamesForResources } from '#lib/server/resource-tags.ts';
+import { fetchTagNamesForResources, tagNewResourceOrUndo } from '#lib/server/resource-tags.ts';
 import {
 	validateListWorksheetsQuery,
 	validateCreateWorksheet,
@@ -40,10 +40,13 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 	const { page, limit, status, type, search } = queryValidation.data;
 
-	// Build query - include exercise count via relation
+	// Build query - include exercise count via relation : par version (ADR 0050), celle de la
+	// dernière version est retenue plus bas (celle qu'ouvre l'éditeur)
 	let query = locals.supabase
 		.from('worksheets')
-		.select('*, worksheet_exercises(count)', { count: 'exact' })
+		.select('*, versions:worksheet_versions(number, lines:worksheet_exercises(count))', {
+			count: 'exact'
+		})
 		.order('created_at', { ascending: false });
 
 	// Filter by creator (teachers see their own, admins see all from their school)
@@ -96,15 +99,14 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		(worksheets ?? []).map((w) => w.id)
 	);
 
-	// Transform worksheets to include exercise_count
+	// Transform worksheets to include exercise_count : celui de la dernière version
 	const worksheetsWithCount = (worksheets ?? []).map((w) => {
-		const { worksheet_exercises, ...rest } = w as typeof w & {
-			worksheet_exercises: { count: number }[];
-		};
+		const { versions, ...rest } = w;
+		const latest = [...(versions ?? [])].sort((a, b) => b.number - a.number)[0];
 		return {
 			...rest,
 			tags: tagsByWorksheet.get(w.id) ?? [],
-			exercise_count: worksheet_exercises?.[0]?.count ?? 0
+			exercise_count: latest?.lines?.[0]?.count ?? 0
 		};
 	});
 
@@ -186,7 +188,19 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	}
 
 	// Les tags vivent dans `resource_tags`, plus dans une colonne de la fiche.
-	await syncResourceTags(locals.supabase, 'worksheet', worksheet.id, data.tags ?? []);
+	const tagsOutcome = await tagNewResourceOrUndo(
+		locals.supabase,
+		'worksheet',
+		'worksheets',
+		worksheet.id,
+		data.tags ?? []
+	);
+	if (tagsOutcome === 'undone') {
+		throw error(500, 'Impossible d’enregistrer les tags : la fiche n’a pas été créée');
+	}
+	if (tagsOutcome === 'kept') {
+		throw error(500, 'La fiche existe déjà, mais ses tags n’ont pas été enregistrés');
+	}
 
 	// Validate response
 	const validated = validateJsonResponse(

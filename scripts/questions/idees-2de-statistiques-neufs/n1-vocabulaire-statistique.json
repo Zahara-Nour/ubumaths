@@ -1,0 +1,298 @@
+{
+	"id": "7c28efae-186e-4248-931a-8ed79b5776a5",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": null
+	},
+	"title": "Vocabulaire statistique : population, caractère",
+	"description": "Dans une enquête décrite en une phrase, choisir la population étudiée, le caractère étudié, puis dire si le caractère est qualitatif, quantitatif discret ou quantitatif continu ; pièges : le caractère pris pour la population, une valeur prise pour le caractère, une pointure dite continue",
+	"grades": ["2"],
+	"level": 7,
+	"delay": 45,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "{{if:q==0|On a demandé leur pointure aux $28$ élèves d'une classe de 2de.|{{if:q==1|Une médiathèque note le genre de chacun des livres empruntés ce samedi : roman, BD, documentaire…|{{if:q==2|Une boulangerie pèse chacune des baguettes sorties du four ce matin.|{{if:q==3|On a demandé à $500$ habitants d'une ville comment ils vont au travail.|{{if:q==4|Un club de football compte les buts marqués à chacun de ses matchs de la saison.|L'infirmière du lycée mesure la taille de chaque élève de 2de.}}}}}}}}}}\n\nQuelle est la population étudiée ?\n\n```choix\n- {{if:q==0|les $28$ élèves de la classe|{{if:q==1|les livres empruntés ce samedi|{{if:q==2|les baguettes sorties du four ce matin|{{if:q==3|les $500$ habitants interrogés|{{if:q==4|les matchs de la saison|les élèves de 2de du lycée}}}}}}}}}}\n- {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}}\n- {{if:q==0|$38$|{{if:q==1|BD|{{if:q==2|$251$ g|{{if:q==3|le bus|{{if:q==4|$2$ buts|$1{,}68$ m}}}}}}}}}}\n- {{if:q==0|tous les élèves du lycée|{{if:q==1|tous les livres de la médiathèque|{{if:q==2|toutes les baguettes vendues en France|{{if:q==3|tous les habitants du pays|{{if:q==4|les joueurs du club|tous les adolescents de France}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La **population** est l'ensemble des individus sur lesquels porte l'étude : ici, chaque individu est l'un de {{if:q==0|les $28$ élèves de la classe|{{if:q==1|les livres empruntés ce samedi|{{if:q==2|les baguettes sorties du four ce matin|{{if:q==3|les $500$ habitants interrogés|{{if:q==4|les matchs de la saison|les élèves de 2de du lycée}}}}}}}}}}.",
+					"« {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}} » est le caractère, « {{if:q==0|$38$|{{if:q==1|BD|{{if:q==2|$251$ g|{{if:q==3|le bus|{{if:q==4|$2$ buts|$1{,}68$ m}}}}}}}}}} » une valeur qu'il peut prendre, et « {{if:q==0|tous les élèves du lycée|{{if:q==1|tous les livres de la médiathèque|{{if:q==2|toutes les baguettes vendues en France|{{if:q==3|tous les habitants du pays|{{if:q==4|les joueurs du club|tous les adolescents de France}}}}}}}}}} » ne sont pas ceux sur qui porte l'étude.",
+					"La population étudiée : {{if:q==0|les $28$ élèves de la classe|{{if:q==1|les livres empruntés ce samedi|{{if:q==2|les baguettes sorties du four ce matin|{{if:q==3|les $500$ habitants interrogés|{{if:q==4|les matchs de la saison|les élèves de 2de du lycée}}}}}}}}}}."
+				]
+			},
+			"hint": "La population, ce sont les individus sur lesquels porte l'étude : qui, ou quoi, a-t-on interrogé, pesé ou compté ?"
+		},
+		{
+			"statement": "{{if:q==0|On a demandé leur pointure aux $28$ élèves d'une classe de 2de.|{{if:q==1|Une médiathèque note le genre de chacun des livres empruntés ce samedi : roman, BD, documentaire…|{{if:q==2|Une boulangerie pèse chacune des baguettes sorties du four ce matin.|{{if:q==3|On a demandé à $500$ habitants d'une ville comment ils vont au travail.|{{if:q==4|Un club de football compte les buts marqués à chacun de ses matchs de la saison.|L'infirmière du lycée mesure la taille de chaque élève de 2de.}}}}}}}}}}\n\nQuel est le caractère étudié ?\n\n```choix\n- {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}}\n- {{if:q==0|les $28$ élèves de la classe|{{if:q==1|les livres empruntés ce samedi|{{if:q==2|les baguettes sorties du four ce matin|{{if:q==3|les $500$ habitants interrogés|{{if:q==4|les matchs de la saison|les élèves de 2de du lycée}}}}}}}}}}\n- {{if:q==0|$38$|{{if:q==1|BD|{{if:q==2|$251$ g|{{if:q==3|le bus|{{if:q==4|$2$ buts|$1{,}68$ m}}}}}}}}}}\n- {{if:q==0|l'âge des élèves|{{if:q==1|le nombre de pages|{{if:q==2|le prix d'une baguette|{{if:q==3|la durée du trajet|{{if:q==4|le nombre de spectateurs|la masse des élèves}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le **caractère** est ce que l'on observe ou mesure sur chaque individu : ici, {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}}.",
+					"« {{if:q==0|les $28$ élèves de la classe|{{if:q==1|les livres empruntés ce samedi|{{if:q==2|les baguettes sorties du four ce matin|{{if:q==3|les $500$ habitants interrogés|{{if:q==4|les matchs de la saison|les élèves de 2de du lycée}}}}}}}}}} » est la population, « {{if:q==0|$38$|{{if:q==1|BD|{{if:q==2|$251$ g|{{if:q==3|le bus|{{if:q==4|$2$ buts|$1{,}68$ m}}}}}}}}}} » une valeur du caractère, et « {{if:q==0|l'âge des élèves|{{if:q==1|le nombre de pages|{{if:q==2|le prix d'une baguette|{{if:q==3|la durée du trajet|{{if:q==4|le nombre de spectateurs|la masse des élèves}}}}}}}}}} » n'est pas relevé dans cette enquête.",
+					"Le caractère étudié : {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}}."
+				]
+			},
+			"hint": "Le caractère, c'est ce que l'on relève sur chaque individu, pas les individus eux-mêmes ni une des réponses."
+		},
+		{
+			"statement": "{{if:q==0|On a demandé leur pointure aux $28$ élèves d'une classe de 2de.|{{if:q==1|Une médiathèque note le genre de chacun des livres empruntés ce samedi : roman, BD, documentaire…|{{if:q==2|Une boulangerie pèse chacune des baguettes sorties du four ce matin.|{{if:q==3|On a demandé à $500$ habitants d'une ville comment ils vont au travail.|{{if:q==4|Un club de football compte les buts marqués à chacun de ses matchs de la saison.|L'infirmière du lycée mesure la taille de chaque élève de 2de.}}}}}}}}}}\n\nLe caractère étudié, {{if:q==0|la pointure|{{if:q==1|le genre du livre|{{if:q==2|la masse d'une baguette|{{if:q==3|le moyen de transport|{{if:q==4|le nombre de buts marqués|la taille}}}}}}}}}}, est :\n\n```choix\nmelanger: non\n- qualitatif\n- quantitatif discret\n- quantitatif continu\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0..5"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1)*(1-min(abs(q-0),1))+(0)*(1-min(abs(q-1),1))+(2)*(1-min(abs(q-2),1))+(0)*(1-min(abs(q-3),1))+(1)*(1-min(abs(q-4),1))+(2)*(1-min(abs(q-5),1))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{z}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un caractère est **qualitatif** quand ses valeurs sont des mots (une couleur, un genre…), **quantitatif** quand ce sont des nombres. Un caractère quantitatif est **discret** s'il ne prend que des valeurs isolées, **continu** s'il peut prendre toutes les valeurs d'un intervalle.",
+					"Ici, {{if:q==0|une pointure est un nombre, et elle ne prend que des valeurs isolées ($37$, $37{,}5$, $38$… mais jamais $37{,}2$)|{{if:q==1|un genre est un mot, pas un nombre|{{if:q==2|une masse est un nombre qui peut prendre toutes les valeurs d'un intervalle ($250{,}3$ g, $250{,}35$ g…)|{{if:q==3|un moyen de transport est un mot, pas un nombre|{{if:q==4|un nombre de buts est un nombre entier : $0$, $1$, $2$…|une taille est un nombre qui peut prendre toutes les valeurs d'un intervalle ($1{,}681$ m, $1{,}6815$ m…)}}}}}}}}}} : le caractère est $\\textcolor{{{color:primary.0}}}{\\text{{{if:q==0|quantitatif discret|{{if:q==1|qualitatif|{{if:q==2|quantitatif continu|{{if:q==3|qualitatif|{{if:q==4|quantitatif discret|quantitatif continu}}}}}}}}}}}}$."
+				]
+			},
+			"hint": "Ses valeurs sont-elles des mots ou des nombres ? Si ce sont des nombres, peut-on en trouver un entre deux valeurs aussi proches qu'on veut ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Pointure : les 28 élèves",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : le caractère pris pour la population",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : une valeur (38) prise pour la population",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : tous les élèves du lycée (trop large)",
+			"variationIndex": 0,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Baguettes : celles du matin",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Livres : le genre",
+			"variationIndex": 1,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : la population prise pour le caractère",
+			"variationIndex": 1,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : BD (une valeur) prise pour le caractère",
+			"variationIndex": 1,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : un autre caractère (nombre de pages)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Buts : le nombre de buts",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Genre : qualitatif",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Erreur : genre dit quantitatif",
+			"variationIndex": 2,
+			"variables": {
+				"q": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Pointure : quantitatif discret",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Erreur : pointure dite continue",
+			"variationIndex": 2,
+			"variables": {
+				"q": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Masse : quantitatif continu",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Erreur : masse dite discrète",
+			"variationIndex": 2,
+			"variables": {
+				"q": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Transport : qualitatif",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Buts : quantitatif discret",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Taille : quantitatif continu",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"title": "Un module d'escalade en forme de tétraèdre",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-355",
+		"TSPE-625",
+		"TSPE-369",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-354"
+	],
+	"tags": [],
+	"official": "26-MATJ2AG1",
+	"notes": [
+		"Figure refaite d'après le PDF officiel (la source de travail y plaçait C en (4,5 ; 3 ; 0)).",
+		"A.1 : « ci-contre » devient « ci-dessous » (mise en page). Coordonnées de n écrites en ligne et non en colonne.",
+		"Les trois points B, C et D sont écrits sur une ligne à part, dans la phrase du sujet. Figures : droite Δ, vecteurs et angle droit en couleur, noirs dans le sujet."
+	]
+}

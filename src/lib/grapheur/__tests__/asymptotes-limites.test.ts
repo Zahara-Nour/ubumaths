@@ -317,10 +317,28 @@ describe('limites horizontales : le symbolique en renfort', () => {
 
 	it('garde le numérique là où le symbolique ne sait pas (arctan)', () => {
 		const found = analyze('\\arctan(x)');
-		expect(found.map((a) => a.y.toFixed(4))).toEqual(['1.5708', '-1.5708']);
+		// L'ordre est celui du registre (−∞ puis +∞, C10b-4) : seul compte l'ensemble
+		expect(found.map((a) => a.y.toFixed(4)).sort()).toEqual(['-1.5708', '1.5708']);
 	});
 
 	it("ne pose pas d'asymptote sur une constante", () => {
 		expect(analyze('3')).toEqual([]);
+	});
+});
+
+describe('limite lente en +∞ (L61)', () => {
+	it('(ln x)²/√x a une asymptote horizontale y = 0 à droite seulement', () => {
+		const parsed = parseFunction('\\frac{\\ln(x)^{2}}{\\sqrt{x}}');
+		if (!parsed.ast) throw new Error('illisible');
+		const wide = { xMin: -580, xMax: 600, yMin: -130, yMax: 480 };
+		const found = analyzeFunction(
+			cachedEvaluator(parsed.ast),
+			wide,
+			'f',
+			buildAnalysisAST(parsed.ast)
+		).horizontalAsymptotes;
+
+		expect(found.map((a) => a.direction)).toEqual(['right']);
+		expect(found[0].y).toBeCloseTo(0, 6);
 	});
 });

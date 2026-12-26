@@ -7,6 +7,7 @@
  * PUT - Review an error report (mark as fixed/rejected with optional response)
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { error } from '@sveltejs/kit';
 import {
 	WORKSHEET_LINE_VERSION,
@@ -127,7 +128,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					exercise:exercises!worksheet_exercises_exercise_id_fkey (
 						id,
 						slug,
-						topic
+						${EXERCISE_THEME_LINKS}
 					),
 					${WORKSHEET_LINE_VERSION}
 				)
@@ -181,11 +182,18 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		// Step 3: le numéro de l'exercice DANS LA COPIE de l'élève (D6), celui
 		// qu'il a lu et cite dans son signalement — ordre mélangé compris.
-		// Inconnu (fiche illisible) : 0, jamais un numéro faux.
-		const numbering = await fetchCopyNumbering(locals.supabase, worksheetId, [assignmentId]);
-		const copyNumber =
-			numbering.numberOf(assignmentId, reportData.student_id, reportData.worksheet_exercise_id) ??
-			0;
+		// Inconnu (fiche illisible) : null, jamais un numéro faux.
+		const numbering = await fetchCopyNumbering(
+			locals.supabase,
+			worksheetId,
+			[assignmentId],
+			'teacher'
+		);
+		const copyNumber = numbering.numberOf(
+			assignmentId,
+			reportData.student_id,
+			reportData.worksheet_exercise_id
+		);
 
 		// L'auteur est-il encore destinataire de l'affectation ? Sinon, l'aperçu
 		// « vue élève » ne peut pas montrer sa copie : la page ne propose pas le
@@ -239,8 +247,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				}>) ?? [],
 			shared: exercise.shared ?? null,
 			generic_functions: (exercise.generic_functions as string[]) ?? null,
-			// Thème : décide du sens de `AB` dans l'aperçu (Q-J). Page du prof seulement.
-			topic: (exercise.topic as string | null) ?? null
+			// Sens de `AB` dans l'aperçu, d'après les thèmes (Q-J)
+			capital_pairs: exercise.capital_pairs
 		};
 
 		const responseData = {
@@ -402,7 +410,8 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		const numbering = await fetchCopyNumbering(
 			locals.supabase,
 			worksheetExerciseData.worksheet_id,
-			[assignmentId]
+			[assignmentId],
+			'teacher'
 		);
 		const displayNumber = numbering.numberOf(
 			assignmentId,
@@ -601,7 +610,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 			id: updatedReport.id,
 			assignment_id: updatedReport.assignment_id,
 			worksheet_exercise_id: updatedReport.worksheet_exercise_id,
-			exercise_position: displayNumber ?? 0,
+			exercise_position: displayNumber,
 			student_id: updatedReport.student_id,
 			student_first_name: student?.firstname ?? null,
 			student_last_name: student?.lastname ?? null,

@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261129095002_questions_idees_6e_distances_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "050cfad9-4d34-4a39-8e6c-5b0be9dbbffc",
+			"title": "Choisir la figure bien codée",
+			"fichier": "n1-choisir-la-figure-bien-codee.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "propriétés",
+			"points": ["CM2-088"]
+		},
+		{
+			"id": "7685b599-f582-4c84-93c8-13f164cacfb6",
+			"title": "Droite, segment, demi-droite",
+			"fichier": "n2-droite-segment-demi-droite.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "propriétés",
+			"points": ["CM2-088"]
+		},
+		{
+			"id": "5110b71f-a5dd-4714-a734-f9d091c475d7",
+			"title": "Reconnaître deux figures symétriques",
+			"fichier": "n3-reconnaitre-deux-figures-symetriques.json",
+			"branche": "Géométrie",
+			"notion": "Symétrie axiale",
+			"sousNotion": null,
+			"points": ["6-180"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

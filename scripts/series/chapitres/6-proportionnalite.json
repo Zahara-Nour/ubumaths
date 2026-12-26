@@ -1,0 +1,674 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Passer d'une quantité à l'autre : la proportionnalité",
+		"id": "11034122-b23d-4abd-b109-c49c6d21d34d"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "ec6c6c7f-b2dc-444a-9145-28569df329ab",
+			"title": "6e · Définition de la proportionnalité · Cours",
+			"series_type": "course",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Définition de la proportionnalité",
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Reconnaître la proportionnalité par son effet",
+					"templateId": "c26597b4-c2c6-463c-a5ca-b18cae5e1662",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Reconnaître les grandeurs d'une situation",
+					"templateId": "376e7768-db5f-4631-9824-2769b6dec423",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : deux grandeurs proportionnelles",
+					"templateId": "e39bbc4f-e688-4c8a-a9b8-611df16966cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : « prix au kilo », « par minute », « par personne »",
+					"templateId": "1843ccd9-0469-4e52-873a-da7cf5c0e52c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : la définition de la proportionnalité",
+					"templateId": "223de1d8-014a-468c-84e5-9f88c303f094",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b578c5d0-f924-4ad0-a79d-58da53e307b3",
+			"title": "6e · Définition de la proportionnalité · Applications",
+			"series_type": "applications",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Définition de la proportionnalité",
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Reconnaître les grandeurs d'une situation",
+					"templateId": "376e7768-db5f-4631-9824-2769b6dec423",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "9f92284c-d2ba-4f24-9b9c-9626f185650a",
+			"title": "6e · Proportionnel ou pas ? · Cours",
+			"series_type": "course",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Proportionnel ou pas ?",
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : reconnaître une situation de proportionnalité",
+					"templateId": "73f8782c-16ff-4252-9a31-fa1fe35a3f43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : reconnaître une situation de proportionnalité",
+					"templateId": "e289a547-cf8e-4c24-95d3-5fdef24c2dc2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ff5c5989-37af-4ffb-a82a-331a5714a849",
+			"title": "6e · Proportionnel ou pas ? · Méthodes",
+			"series_type": "methods",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Proportionnel ou pas ?",
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si un tableau est un tableau de proportionnalité",
+					"templateId": "c1ff646a-30be-49f4-9165-ed48a36f3995",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une situation n'est pas de proportionnalité",
+					"templateId": "521bb830-e068-4ec8-8116-54344551a8c5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "705386a7-e1d0-4524-8899-5fade9859624",
+			"title": "6e · Proportionnel ou pas ? · Applications",
+			"series_type": "applications",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Proportionnel ou pas ?",
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Peut-on le calculer ?",
+					"templateId": "5600e665-fd64-41e6-94d9-a51f638d2fd1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des situations de proportionnalité",
+					"templateId": "06df72fd-21ad-4c0e-9f3b-13dcfa03a015",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Reconnaître si un tableau est un tableau de proportionnalité",
+					"templateId": "496ac62e-9ff1-44e5-b85d-0a16752cfcda",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "77adfb24-792a-481c-8748-c81caff1055d",
+			"title": "6e · Reconnaître une situation de proportionnalité · Bilan",
+			"series_type": "review",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": null,
+			"part_name": "Reconnaître une situation de proportionnalité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître la proportionnalité par son effet",
+					"templateId": "c26597b4-c2c6-463c-a5ca-b18cae5e1662",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comprendre « prix au kilo » et « par minute »",
+					"templateId": "d960edfb-120f-44ba-a118-cfbcd629caf3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Reconnaître les grandeurs d'une situation",
+					"templateId": "376e7768-db5f-4631-9824-2769b6dec423",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Peut-on le calculer ?",
+					"templateId": "5600e665-fd64-41e6-94d9-a51f638d2fd1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître des situations de proportionnalité",
+					"templateId": "06df72fd-21ad-4c0e-9f3b-13dcfa03a015",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Reconnaître si un tableau est un tableau de proportionnalité",
+					"templateId": "496ac62e-9ff1-44e5-b85d-0a16752cfcda",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Vrai ou faux : la définition de la proportionnalité",
+					"templateId": "223de1d8-014a-468c-84e5-9f88c303f094",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : reconnaître une situation de proportionnalité",
+					"templateId": "e289a547-cf8e-4c24-95d3-5fdef24c2dc2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si un tableau est un tableau de proportionnalité",
+					"templateId": "c1ff646a-30be-49f4-9165-ed48a36f3995",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une situation n'est pas de proportionnalité",
+					"templateId": "521bb830-e068-4ec8-8116-54344551a8c5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b5de02d0-8756-4418-ac9a-4b3720578813",
+			"title": "6e · Double, moitié, tiers, quart · Cours",
+			"series_type": "course",
+			"notion": "triple et tiers",
+			"notion_node_id": "0b3a8645-fb75-4635-9864-68c6b38cd859",
+			"group_name": "Double, moitié, tiers, quart",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Repérer double, moitié, quadruple, quart et tiers",
+					"templateId": "7981dab0-c1f9-4e87-961f-91be61e698dc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : double, triple, moitié, tiers, quart",
+					"templateId": "fdbadfda-16d4-41e9-8605-8651752ef58f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "34373e70-029e-4a4b-99d8-f22f42286149",
+			"title": "6e · Double, moitié, tiers, quart · Applications",
+			"series_type": "applications",
+			"notion": "triple et tiers",
+			"notion_node_id": "0b3a8645-fb75-4635-9864-68c6b38cd859",
+			"group_name": "Double, moitié, tiers, quart",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Repérer double, moitié, quadruple, quart et tiers",
+					"templateId": "7981dab0-c1f9-4e87-961f-91be61e698dc",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "d743df92-52c7-4311-84aa-5e56afe85117",
+			"title": "6e · Tableau de proportionnalité · Cours",
+			"series_type": "course",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Tableau de proportionnalité",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le tableau de proportionnalité",
+					"templateId": "5465dec6-d0a8-4b09-9a81-3d3ca3cd9905",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : le tableau de proportionnalité",
+					"templateId": "2a8958d3-b5d7-4909-9c9a-30c5f7661074",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "727831bb-38ed-48db-bdf6-2ebb536bb592",
+			"title": "6e · Tableau de proportionnalité · Applications",
+			"series_type": "applications",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Tableau de proportionnalité",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "4b080eed-cd49-4e7a-a017-532153d25e66",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Compléter un tableau de proportionnalité",
+					"templateId": "33d2cad7-dbc4-43e5-80df-a95fd7bd6e48",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fff3dbe8-2e04-47e9-9740-88a981a5abbd",
+			"title": "6e · Choisir une procédure · Cours",
+			"series_type": "course",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Choisir une procédure",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : trois procédures pour la proportionnalité",
+					"templateId": "dabfc4a5-3ce0-4bba-b21d-00e84f130062",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : les procédures de la proportionnalité",
+					"templateId": "6755bb84-6e38-4532-b7cf-212ad2d546de",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a1f40343-e21a-4fa3-a74b-b84574aff8fa",
+			"title": "6e · Choisir une procédure · Méthodes",
+			"series_type": "methods",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Choisir une procédure",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir une procédure de proportionnalité d'après les nombres",
+					"templateId": "d1aac3e8-66aa-4f29-b366-15efebfd4688",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du retour à l'unité",
+					"templateId": "17eefe40-52ff-435d-8bae-c60cdf72d539",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b9d385cd-ac52-437d-9c25-90dc0ef7faef",
+			"title": "6e · Choisir une procédure · Applications",
+			"series_type": "applications",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": "Choisir une procédure",
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre un problème par le retour à l'unité",
+					"templateId": "3cfccd63-1627-4ba5-9243-033aabb651a0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Résoudre un problème par la linéarité additive",
+					"templateId": "057a1424-a50a-41d2-9164-a67e721d3f40",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Résoudre un petit exercice de proportionnalité",
+					"templateId": "e0ccaf84-14b4-4422-8dc0-f5da48c87c42",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "77cd49a1-35d7-4045-a5f9-bd1a3c8e0496",
+			"title": "6e · Calculer avec la proportionnalité · Bilan",
+			"series_type": "review",
+			"notion": "Situations de proportionnalité",
+			"notion_node_id": "4c009853-c441-4457-9496-e7c20b5b45b7",
+			"group_name": null,
+			"part_name": "Calculer avec la proportionnalité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Repérer double, moitié, quadruple, quart et tiers",
+					"templateId": "7981dab0-c1f9-4e87-961f-91be61e698dc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Représenter une situation de proportionnalité par un tableau",
+					"templateId": "3838457d-87ce-4b1e-a19e-a59ad2cd0c98",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "4b080eed-cd49-4e7a-a017-532153d25e66",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Compléter un tableau de proportionnalité",
+					"templateId": "33d2cad7-dbc4-43e5-80df-a95fd7bd6e48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème par le retour à l'unité",
+					"templateId": "3cfccd63-1627-4ba5-9243-033aabb651a0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Résoudre un problème par la linéarité additive",
+					"templateId": "057a1424-a50a-41d2-9164-a67e721d3f40",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Résoudre un petit exercice de proportionnalité",
+					"templateId": "e0ccaf84-14b4-4422-8dc0-f5da48c87c42",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [6]
+				},
+				{
+					"modele": "Vrai ou faux : le tableau de proportionnalité",
+					"templateId": "2a8958d3-b5d7-4909-9c9a-30c5f7661074",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : les procédures de la proportionnalité",
+					"templateId": "6755bb84-6e38-4532-b7cf-212ad2d546de",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir une procédure de proportionnalité d'après les nombres",
+					"templateId": "d1aac3e8-66aa-4f29-b366-15efebfd4688",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du retour à l'unité",
+					"templateId": "17eefe40-52ff-435d-8bae-c60cdf72d539",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1a6e7e2d-91ca-4d4e-a4e4-3817d5761441",
+			"title": "6e · Échelle d'une carte · Cours",
+			"series_type": "course",
+			"notion": "Échelle d'une carte",
+			"notion_node_id": "059b0190-891b-41a0-9c73-ed91bd94b48e",
+			"group_name": "Échelle d'une carte",
+			"part_name": "Les échelles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'échelle d'un plan ou d'une carte",
+					"templateId": "2a976308-5e11-4d85-9c27-93433fc64217",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : l'échelle d'une carte",
+					"templateId": "7ca80535-4b54-42ca-a93a-303cbe8d9d72",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e33a3393-d931-4f8f-b001-f2682f33ee78",
+			"title": "6e · Échelle d'une carte · Méthodes",
+			"series_type": "methods",
+			"notion": "Échelle d'une carte",
+			"notion_node_id": "059b0190-891b-41a0-9c73-ed91bd94b48e",
+			"group_name": "Échelle d'une carte",
+			"part_name": "Les échelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : multiplier ou diviser avec l'échelle d'une carte",
+					"templateId": "0875dd5f-5b54-44ab-afc7-f29bfba7e6f0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire les longueurs dans la même unité avec une échelle",
+					"templateId": "c4c39f2c-6d90-4764-bc72-cc5f5a5d730d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9e5e17bf-4130-4e47-9a9f-faef3ef67c2f",
+			"title": "6e · Échelle d'une carte · Applications",
+			"series_type": "applications",
+			"notion": "Échelle d'une carte",
+			"notion_node_id": "059b0190-891b-41a0-9c73-ed91bd94b48e",
+			"group_name": "Échelle d'une carte",
+			"part_name": "Les échelles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer la longueur réelle",
+					"templateId": "52bf3fb9-a815-4a94-9425-f524278fbbc1",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 4, 6]
+				},
+				{
+					"modele": "Calculer la longueur sur une carte",
+					"templateId": "5e4e5e9d-68df-43b4-ac6f-08c4ffd37325",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 4, 6]
+				}
+			]
+		},
+		{
+			"id": "8c9b777b-31ce-465a-9d54-d6b5dbc99c3d",
+			"title": "6e · Les échelles · Bilan",
+			"series_type": "review",
+			"notion": "Échelle d'une carte",
+			"notion_node_id": "059b0190-891b-41a0-9c73-ed91bd94b48e",
+			"group_name": null,
+			"part_name": "Les échelles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer la longueur réelle",
+					"templateId": "52bf3fb9-a815-4a94-9425-f524278fbbc1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 6]
+				},
+				{
+					"modele": "Calculer la longueur sur une carte",
+					"templateId": "5e4e5e9d-68df-43b4-ac6f-08c4ffd37325",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [4, 6]
+				},
+				{
+					"modele": "Vrai ou faux : l'échelle d'une carte",
+					"templateId": "7ca80535-4b54-42ca-a93a-303cbe8d9d72",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : multiplier ou diviser avec l'échelle d'une carte",
+					"templateId": "0875dd5f-5b54-44ab-afc7-f29bfba7e6f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire les longueurs dans la même unité avec une échelle",
+					"templateId": "c4c39f2c-6d90-4764-bc72-cc5f5a5d730d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4842a2e4-d2e9-40be-aa96-9edc82d66d41",
+			"title": "6e · Préparation · La proportionnalité au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Proportionnel ou pas ?",
+					"templateId": "833b120a-b1a7-456f-b8cd-c194865deed3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Est-ce une situation de proportionnalité ?",
+					"templateId": "90d6612d-948c-4dcc-8867-2928c18596a1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Problèmes de proportionnalité (linéarité)",
+					"templateId": "5343077e-3b0a-4bbe-980a-e584b216d45e",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Résoudre un problème de proportionnalité",
+					"templateId": "1dd68bdd-2c62-4dd5-8908-b82b6a013a7d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		}
+	]
+}

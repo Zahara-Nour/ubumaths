@@ -1,0 +1,30 @@
+{
+	"title": "Deux suites croisées avec exp(−x) et leur limite commune",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"limites-fonctions",
+		"derivation",
+		"exponentielle",
+		"logarithme",
+		"continuite-tvi",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-447"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ2LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"B.1 : les deux systèmes, sur une même ligne dans le sujet, sont écrits l'un sous l'autre."
+	]
+}

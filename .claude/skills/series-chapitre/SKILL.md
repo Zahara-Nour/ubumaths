@@ -1,0 +1,262 @@
+---
+name: series-chapitre
+description: Composer les séries « Je vérifie que j'ai compris » d'un chapitre (Cours, Méthodes, Applications, Problèmes, Algorithmes, Bilan), du découpage en notions à leur publication dans les chapitres des classes, comme pour « Quantifier le hasard » en 1re spé. Utiliser quand David tape /series-chapitre, dit « fais les séries du chapitre X », « le bloc Je vérifie que j'ai compris pour le chapitre Y », « refais la démarche du chapitre de probabilités pour un autre chapitre ». Exige le niveau et le chapitre.
+---
+
+# Les séries « Je vérifie que j'ai compris » d'un chapitre
+
+Modèle suivi : le chantier `bilan-chapitre`, qui a fait les 22 séries de « Quantifier le hasard - les
+probabilités » en 1re spé ([journal](../../../docs/archive/wip/bilan-chapitre-progress.md)).
+Ce que fait le code (bloc, rangement, maîtrise, tableau du prof) :
+[cours-et-chapitres.md](../../../docs/systeme/cours-et-chapitres.md) § « Bloc « Je vérifie que j'ai compris » ».
+Pour écrire des modèles, la démarche est celle de [`idees-rubrique`](../idees-rubrique/SKILL.md) § 2 bis à 5 et
+de [couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md). Ce skill ne les répète pas.
+
+Je fais tout. Je ne m'arrête que pour les **quatre validations** de David (découpage, composition, phase 0
+du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
+
+## Règles fixées par David (2026-12-01), à ne pas rediscuter
+
+- **Petites séries** : une notion × un type, **une dizaine de questions, ordre de grandeur et non limite ; pas de
+  minimum** (David, 2026-12-05 : un minimum force à meubler avec des questions sans intérêt ; quelques questions de
+  plus, bien choisies, valent mieux qu'un arrêt à 10). Une série de 2 ou 3 questions qui comptent vaut mieux
+  qu'une série remplie. On n'écrit un modèle que s'il vérifie quelque chose que la série ne vérifie pas encore,
+  après avoir lu **les variations** des modèles retenus : un modèle à 4 variations peut donner plusieurs questions
+  différentes (`quantity` > 1, le tirage ne répète pas). Un **Bilan** par partie : au moins une
+  question par notion, coupé en `Bilan 1`, `Bilan 2` au-delà de ~30 questions.
+- **Un Bilan ne contient ni algorithme ni démonstration** (David, 2026-12-09) : aucun modèle des séries
+  Algorithmes ou Démonstrations, ni aucun autre modèle qui demande de lire, compléter ou écrire un programme
+  (Python, Blockly) ou de rédiger une démonstration du BO. Le script refuse un bilan qui reprend un modèle
+  d'une série `algorithms` ou `proofs` du fichier ; les autres (modèle à code rangé ailleurs), c'est à moi de
+  les écarter en composant le bilan. Une question de Cours ou de Méthodes qui *parle* d'une démarche
+  (« démontrer qu'une suite est arithmétique : ranger les étapes », « seuil : par le calcul ou par un
+  algorithme ? ») reste permise : elle ne demande ni programme ni démonstration.
+- **Types**, dans cet ordre : Cours (`course`), Méthodes (`methods`), Démonstrations (`proofs`),
+  Algorithmes (`algorithms`, Python ou Blockly), Applications (`applications`), Problèmes (`problems`),
+  Bilan (`review`).
+  - **Cours** : questions de cours (choix, vrai/faux, petite case, quelques cartes à retourner).
+  - **Méthodes** : choisir la démarche **sans faire le calcul** (« On connaît P(A) et P_A(B). Que peut-on
+    calculer ? »), en choix ou en étapes à ranger.
+  - **Applications** : application directe. **Problèmes** : modéliser une situation en contexte.
+  - **Démonstrations** : seulement celles que le BO du chapitre liste.
+- **Intention** de chaque modèle neuf ([ADR 0057](../../../docs/adr/0057-intention-d-un-modele.md)) : dans ses
+  `options`, `"intent"` = `"course"` (Cours), `"method"` (Méthodes), `"proof"` (Démonstrations), `"algorithm"`
+  (Algorithmes) ; rien pour Applications et Problèmes. Plus jamais `"courseQuestion": true`.
+- **Forme** imposée par le type (`FORME_PAR_TYPE`, le script la vérifie) : Cours → Flash-cards (`flash`) ;
+  Bilan → Contrôle blanc (`interactive`) ; les autres → Saisie (`typing`).
+- **Un seul chapitre** avec des **parties**, au besoin. Les séries se rattachent au **modèle de chapitre**,
+  qui les diffuse dans tous les chapitres de classe qui lui sont liés.
+- **Champs de chaque série** : type ; **notion** = la plus petite notion de l'arbre qui contient tout ce que
+  couvre la série (une sous-notion → elle ; plusieurs sous-notions d'une notion → la notion ; rien de
+  commun → aucune) ; **nom de groupe** (facultatif, quand le groupe n'est pas une notion de l'arbre) ;
+  **partie** (facultative, vide → la notion de niveau notion).
+  Depuis l'Exponentielle (David, 2026-12-12) : la notion d'une série = **le rangement de son groupe** dans le
+  découpage validé (bilan : le nœud commun aux groupes de sa partie), même si un modèle emprunté est rangé
+  ailleurs ; plus de série sans notion.
+  Le nœud commun d'un bilan se **lit en base** (ancêtres de chaque nœud), jamais d'après les noms : « simplification »
+  n'est pas sous « Arithmétique » mais sous « Nombres et calculs › Fractions » (2de, 2026-12-13).
+- **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
+  court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
+  Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
+  titres identiques, que le script refuse : `<nom court> · <partie courte> · <groupe> · <type>` (Suites, 2026-12-05).
+- **Approfondissements possibles** du BO (David, 2026-12-12) : une série à part par partie, de type Problèmes
+  (ou Applications), nom de groupe « Pour aller plus loin », placée en fin de partie, **hors bilan** (le script ne
+  le vérifie pas : c'est à moi de ne pas les mettre dans le bilan). Les « Exemples d'algorithme », rangés eux
+  aussi en `approfondissement` dans l'arbre, vont dans la série Algorithmes comme avant.
+  Titre : `<nom court> · <partie> · Pour aller plus loin · <type>` — le titre sans partie existe déjà dans un autre
+  chapitre du niveau, et le script refuse un titre déjà en base (Dénombrement, 2026-12-13).
+- On peut prendre des modèles **des années antérieures** s'ils conviennent. Un modèle peut aller dans
+  plusieurs séries (sa maîtrise compte partout).
+
+## 0. Prendre le chapitre
+
+1. **Journal d'année** (`docs/wip/<niveau>-progress.md`, ex. `terminale-spe-progress.md`) : s'il existe, il
+   fixe l'ordre des chapitres (section « Chapitres de l'année ») et la **répartition des points du programme**
+   entre eux (reportée dans l'appli : les points reliés au modèle font foi, cf. § 1). Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
+   remarque sur elle se propose à David et se note dans ce journal).
+   Pas de journal d'année pour le niveau : proposer d'abord `/chapitres-niveau <niveau>`.
+   Sans niveau, ou sans chapitre et sans journal d'année : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
+   seule) : titre, id, chapitres de classe liés (`chapter_template_instantiations`, `is_detached = false`).
+2. Vérifier qu'il n'est pas déjà fait : `ls scripts/series/chapitres/`, `ls docs/wip/*-progress.md`, et les
+   séries typées déjà rattachées au modèle en prod.
+3. Sujet = `series-<niveau>-<chapitre court>` (ex. `series-1spe-suites`, `series-tspe-suites` ; le nom est
+   prévu dans le journal d'année quand il existe). Il nomme le worktree, le journal
+   `docs/wip/<sujet>-progress.md` (bloc « Reprendre ici ») et la session.
+4. Le découpage, l'inventaire et la composition se commitent dans le journal, directement sur `main`.
+   On ouvre le worktree au premier fichier hors `docs/` (lot de modèles ou fichier des séries).
+
+## 1. Découpage (validation 1)
+
+⚠️ **Avant de commencer, lire** le § 1 « Découpage et inventaire » de
+[series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md).
+
+- Les points du chapitre : ceux **reliés au modèle de chapitre** dans l'appli (`chapter_template_points`,
+  ADR 0055 ; bloc « Points du programme » de la page du modèle), lus en prod (MCP en lecture seule) :
+  `select p.code, p.name from chapter_template_points ctp join curriculum_points p on p.id = ctp.point_id
+  where ctp.template_id = '<id>' order by p.display_order, p.code`. Modèle sans point relié : la
+  répartition du journal d'année, sinon sa rubrique du BO, et proposer à David de les relier.
+- Lire les points du chapitre dans le BO (`src/lib/server/programmes/transcriptions/`, points de l'arbre en
+  prod) et le plan du modèle de chapitre.
+- Proposer, sous forme de liste : **parties** → **groupes** (un groupe = ce qu'un élève révise d'un coup)
+  → les **types** utiles pour chaque groupe, plus un bilan par partie. Pour chaque groupe, dire son
+  **rangement** dans l'arbre (règle de la plus petite notion) et s'il lui faut un nom de groupe.
+  Gabarit : le « Tableau final » du journal modèle (partie · groupe · rangement · types).
+- Ne pas mettre partout tous les types. Pas de Méthodes là où il n'y a pas de démarche à choisir ;
+  pas d'Algorithmes sans point du BO qui en parle.
+- Attendre la validation. Une question sans réponse n'est pas tranchée.
+
+- **Découpage et composition sur une seule page**, validés en une fois (validations 1 et 2 réunies) : essayé en
+  Terminale spé, gardé (Dénombrement, 3e fractions : un seul « oui » de David pour les deux).
+
+### Section « Préparation »
+
+Chaque modèle de chapitre a une section « Préparation » : les prérequis des niveaux antérieurs (ex. les suites de
+1re spé avant le chapitre de récurrence de Terminale). **Séries neuves, courtes, adaptées au chapitre** — jamais
+les séries du niveau antérieur rattachées telles quelles (David, 2026-12-12) : on ne reprend que ce qui sert
+le chapitre. Composées de modèles **publiés** du niveau antérieur ; les niveaux antérieurs ne sont pas encore
+complets en modèles (David, 2026-12-12) : proposer ce qui existe, puis noter dans le journal d'année
+(« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
+
+Dans le fichier du chapitre (outil n° 121) : `"niveauxPreparation": ["1_SPE"]` au niveau du fichier, et pour
+chaque série de Préparation `"section": "Préparation"`, **sans** type, notion, groupe ni partie (une série
+typée irait au bloc « Je vérifie… ») ; `form` facultative, Saisie par défaut. `creer-series-chapitre.ts` la
+range dans la section « Préparation » du modèle, à la suite, et refuse un modèle de chapitre qui n'a pas
+cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
+
+## 2. Inventaire des modèles existants
+
+⚠️ **Avant de commencer, lire** le § 1 « Découpage et inventaire » (déjà lu au découpage : le garder en tête) de
+[series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md).
+
+- En prod (lecture seule), **tous niveaux**, **publiés** seulement : modèles des points et des
+  sous-notions du chapitre, et ceux des années antérieures qui couvrent les mêmes notions.
+- Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
+  qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
+- Noter dans le tableau les modèles retenus **sans erreur prévue** (`pnpm question:specs --template <uuid>`
+  l'avertit) : ils seront complétés dans le lot (§ 4).
+- Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
+- **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
+  d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
+  à David de les **déplacer** sous le point du chapitre (l'élève les voit là où il les apprend). Le déplacement
+  se fait par une migration **écrite à la main** (`migration-rangement.ts` refuse un modèle déjà rangé), sur le
+  modèle de `questions_tcomp_0b` : ordre imposé par les triggers (tag retiré → nœud → tag posé), pas de « tout
+  ou rien » (la base locale n'a pas tous les modèles de la prod), chaque point retiré garde ≥ 2 modèles. Question
+  d'accès, test rouge sans la migration, `security-auditor`, puis `db:migrate` selon les 4 conditions de `CLAUDE.md`.
+
+## 3. Composition (validation 2)
+
+⚠️ **Avant de commencer, lire** le § 2 « Composition » de
+[series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md).
+
+- Page à cocher **par série** : `scripts/questions/page-a-cocher.ts` sur les modèles retenus, puis
+  réarrangée par série (script jetable, dans le scratchpad). Publiée en artefact.
+- Mes recommandations, écrites dans la page et dans le journal :
+  - chaque bilan relu modèle par modèle : aucun programme, aucune démonstration (règle ci-dessus) ;
+  - deux modèles qui se ressemblent ne sont pas forcément des doublons : « faire tourner un programme »
+    puis « l'écrire » forment une progression, et on garde les deux ;
+  - un « À savoir » à choix ou à phrase ↔ notation va en **Cours**, pas en Applications ;
+  - une série nettement plus longue qu'une dizaine de questions : dire pourquoi chaque question en plus vaut sa
+    place, ou proposer de la couper, sans le faire d'office ;
+  - la liste des modèles **à écrire**, série par série.
+- Attendre la validation.
+
+## 4. Lot des modèles manquants (validation 3, puis relecture)
+
+⚠️ **Pièges déjà rencontrés** : [series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md), à lire
+**au moment dit**, pas après coup :
+
+- § 3 « Phase 0 du lot » avant d'écrire la phase 0 ;
+- § 4 « Écrire les modèles » et § 5 « Erreurs prévues et specs » avant le premier modèle ;
+- § 6 « Essai local, aperçus et captures » avant l'essai ;
+- § 7 « Brouillons, rangement et publication » avant de donner une commande à David ou de lancer `db:migrate` ;
+- § 9 « Git, CI et machine » à l'ouverture du worktree.
+
+Phase 0 du lot : une ligne par modèle (ce qu'il demande, forme, **un point**), par série, comme la
+section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarche d'`idees-rubrique` § 2 bis
+à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
+worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
+
+**Énoncés et consignes** (David, 2026-12-15) : règles de
+[enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md), à annoncer dans la phase 0 du lot :
+phrase à trou au lieu d'une question ; consigne courte à l'impératif avec un point, prise dans la **liste fermée
+des consignes communes** et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+`Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` (une case, `answerKind: 'intervalles'`) dès la Seconde.
+Un modèle publié repris dans une série qui ne les suit pas est corrigé par le lot de reprise du chantier
+`corrections-modeles`, pas dans le lot du chapitre.
+
+**Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
+
+- **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
+  ([couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) § 5). Les annoncer dans la phase 0 du lot.
+- **Modèle publié repris dans une série** et qui n'en a pas : le compléter dans le même lot
+  (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David), en le disant dans la
+  phase 0. Les relever dès l'inventaire (§ 2).
+- `pnpm question:specs` le dit : « Avertissement : aucune erreur prévue : variation 1 (case 1)… ». Le lot part
+  sans cet avertissement, ou le journal dit pour chaque modèle pourquoi il reste (case où aucune erreur d'élève
+  ne se prévoit).
+
+## 5. Le fichier des séries
+
+⚠️ **Avant de commencer, lire** le § 8 « Fichier des séries » et le § 6 « Essai local, aperçus et captures » de
+[series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md).
+
+`scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
+dans `scripts/lib/series-chapitre.ts`, et l'exemple est
+[`1_SPE-quantifier-le-hasard.json`](../../../scripts/series/chapitres/1_SPE-quantifier-le-hasard.json) :
+
+- `modeleDeChapitre` (`titre`, `id` en prod) ; `grade` ; `niveauxAcceptes` = les niveaux des modèles
+  empruntés à d'autres années (chaque niveau validé par David) ; pas de `base` ni d'`id` de série : c'est
+  le script qui les écrit ;
+- une entrée par série, **dans l'ordre du bloc** : `title`, `series_type`, `notion` (nom lisible),
+  `notion_node_id`, `group_name`, `part_name`, `form`, `items` (`modele` = titre, `templateId` lu en
+  prod, `quantity: 1`, `delay: 0`, et au besoin `variations` : les numéros, depuis 0, des variations
+  retenues, comme le choix du prof dans l'appli). `variations` écarte d'un modèle emprunté les variations
+  hors programme à ce moment de l'année (ln avant son chapitre, cosinus en Tle comp.) ; `quantity` n'en
+  dépasse pas le nombre (Continuité de Tle comp., 2026-12-13).
+
+Générer le fichier à partir de la composition validée et des ids lus en prod, jamais à la main. Puis :
+
+1. **Simulation contre la prod** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier <f>` →
+   toutes les séries prêtes, 0 refus, les chapitres liés listés. Un modèle refusé (non publié, autre niveau)
+   → corriger la composition ou demander à David d'ajouter le niveau.
+2. **Essai en base locale**, sur une **copie** du fichier (ids de modèles gardés, sans `base` ni ids de série), dans le scratchpad
+   (`set -a; . ./.env.local; set +a`, `--modele-de-chapitre <modèle local>`, `--modeles-par-titre`) :
+   enregistrées, rattachées, publiées ; une relance n'écrit rien ; puis `pnpm voir` de la page du chapitre
+   avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. Pas de modèle de
+   chapitre du niveau en local : en créer un « (essai) » lié à un chapitre de la classe locale du niveau
+   (service role, base locale seulement) ; classe sans élève → page du chapitre côté prof (`--compte prof`). ⛔ Jamais
+   `--publier` en local sur le fichier du dépôt (le script refuse).
+3. **David lance l'écriture en prod** (`!`) sur le fichier **de ma branche**, avec des **chemins
+   absolus** vers le worktree. Le script écrit les ids et `base` dans ce fichier, donc sur ma branche :
+   `pnpm tsx /…/ubumaths-wt-<sujet>/scripts/series/creer-series-chapitre.ts --fichier /…/ubumaths-wt-<sujet>/<f> --publier`.
+   Ensuite, je vérifie `git status -sb` du dépôt principal : aucun de mes fichiers ne doit y apparaître.
+4. Vérifier en prod (lecture seule) : N séries, N rattachements au modèle, N × (chapitres liés)
+   publications, aucune série sans notion ni partie si le découpage en prévoyait.
+5. Commiter le fichier avec ses ids (et le journal), PR sans revue de code (ce sont des données), merge.
+
+Reprise après une panne : relancer, rien n'est fait deux fois. Si la panne est tombée entre le
+rattachement et la publication : `--publier --republier`. Une série déjà enregistrée n'est jamais modifiée
+par le script : une différence entre le fichier et la base est signalée, et se corrige dans l'appli.
+
+## 6. Finir
+
+⚠️ **Avant de commencer, lire** le § 10 « Finir » de
+[series-chapitre-pieges.md](../../../docs/pratiques/series-chapitre-pieges.md).
+
+- Journal archivé (`git mv` vers `docs/archive/wip/`) : ses liens relatifs `questions/…` cassent et le pre-push refuse
+  (`check-doc-links`) ; les réécrire en `../../wip/questions/…` avant le commit (Proportionnalité 6e, 2026-12-14).
+- Journal : « Reprendre ici » à jour, puis versement (rien de neuf dans `docs/systeme/` d'ordinaire : le
+  bloc est décrit une fois pour toutes ; un piège neuf suit la règle ci-dessous).
+- Ce que la démarche a appris qui vaudra pour le chapitre suivant : dans `series-chapitre-pieges.md`, à la section de
+  son étape, **jamais ici**. Le fondre dans le piège du même sujet (chercher d'abord) ; une ligne neuve seulement si
+  aucun ne le couvre, sans récit.
+- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir ».
+- **Préparations des autres années** (David, 2026-12-13) : relire le tableau « Préparations à revoir » des
+  journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
+  Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
+  avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
+  l'appli (outil n° 123) : ajouter les modèles dans ses `items` (Cours en tête), puis simulation, où la ligne
+  dit « à compléter : + n modèle(s) — … », et `--publier` par David. Seuls des ajouts sont écrits : un retrait,
+  un ordre ou un réglage changé reste signalé ; une série verrouillée par une évaluation commencée aussi.
+  Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
+- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».

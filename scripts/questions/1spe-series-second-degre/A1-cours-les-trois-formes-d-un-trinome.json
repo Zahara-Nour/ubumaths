@@ -1,0 +1,166 @@
+{
+	"id": "d5d54cf5-fd61-4d2b-be7a-04dc96a9f21c",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Cours : les trois formes d'une fonction du second degré",
+	"description": "Choix : reconnaître la forme canonique ; α = −b/(2a) ; f(0) = c sur la forme développée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'écriture $f(x)=a(x-\\alpha)^2+\\beta$ d'une fonction polynôme du second degré est sa forme :\n\n```choix\n- canonique\n- développée\n- factorisée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=a(x-\\alpha)^2+\\beta$ est la forme canonique ; $ax^2+bx+c$ est la forme développée, $a(x-x_1)(x-x_2)$ la forme factorisée."
+				]
+			},
+			"hint": "Un carré, puis une constante ajoutée : quelle forme s'écrit ainsi ?"
+		},
+		{
+			"statement": "Dans la forme canonique $f(x)=a(x-\\alpha)^2+\\beta$ de $f(x)=ax^2+bx+c$, on a :\n\n```choix\n- $\\alpha=-\\dfrac{b}{2a}$\n- $\\alpha=\\dfrac{b}{2a}$\n- $\\alpha=-\\dfrac{b}{a}$\n- $\\alpha=-\\dfrac{c}{2a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\alpha=-\\dfrac{b}{2a}$, et $\\beta=f(\\alpha)$."]
+			},
+			"hint": "Développe $a(x-\\alpha)^2$ : le coefficient de $x$ doit être égal à $b$."
+		},
+		{
+			"statement": "Pour $f(x)=ax^2+bx+c$ (forme développée), $f(0)=$\n\n```choix\n- $c$\n- $a$\n- $b$\n- $a+b+c$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=a\\times0^2+b\\times0+c=c$ : la forme développée donne directement $f(0)$."
+				]
+			},
+			"hint": "Remplace $x$ par $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "course"
+	}
+}

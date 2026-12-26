@@ -1,0 +1,204 @@
+{
+	"id": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+	"title": "Exprimer une proportion en pourcentage",
+	"description": "Exprimer une part en pourcentage quand le tout n'est ni un diviseur ni un multiple de 100 (6 voix sur 24 = 25 % ; 22 sur 40 = 55 %)",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}"
+				}
+			],
+			"statement": "Lors de l'élection des délégués, Malik a obtenu ${{n}}$ voix sur ${{t}}$.\n\nQuel pourcentage des voix a-t-il obtenu ?\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "24|30|36|40|48|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|30|40|60|70|75|80|90"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p*t/100"
+				}
+			],
+			"conditions": ["(p*t)%100==0"],
+			"correction": {
+				"steps": [
+					"**Proportion en pourcentage.** On écrit la proportion sous forme de fraction, on la calcule en nombre décimal, puis on lit le nombre de centièmes : $0{,}25 = \\dfrac{25}{100} = 25~\\%$.",
+					"$\\dfrac{{{n}}}{{{t}}} = {{n}} \\div {{t}} = {{eval:n/t;d}} = \\dfrac{{{p}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{p}}~\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}"
+				}
+			],
+			"statement": "À un questionnaire de ${{t}}$ questions, Jade a donné ${{n}}$ bonnes réponses.\n\nQuel pourcentage de bonnes réponses a-t-elle obtenu ?\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "24|30|36|40|48|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|30|40|60|70|75|80|90"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p*t/100"
+				}
+			],
+			"conditions": ["(p*t)%100==0"],
+			"correction": {
+				"steps": [
+					"**Proportion en pourcentage.** On écrit la proportion sous forme de fraction, on la calcule en nombre décimal, puis on lit le nombre de centièmes : $0{,}25 = \\dfrac{25}{100} = 25~\\%$.",
+					"$\\dfrac{{{n}}}{{{t}}} = {{n}} \\div {{t}} = {{eval:n/t;d}} = \\dfrac{{{p}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{p}}~\\%}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}"
+				}
+			],
+			"statement": "Un club de sport compte ${{t}}$ adhérents, dont ${{n}}$ font de la natation.\n\nQuel pourcentage des adhérents fait de la natation ?\n\n$?~\\%$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "24|30|36|40|48|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|30|40|60|70|75|80|90"
+				},
+				{
+					"name": "n",
+					"expression": "eval:p*t/100"
+				}
+			],
+			"conditions": ["(p*t)%100==0"],
+			"correction": {
+				"steps": [
+					"**Proportion en pourcentage.** On écrit la proportion sous forme de fraction, on la calcule en nombre décimal, puis on lit le nombre de centièmes : $0{,}25 = \\dfrac{25}{100} = 25~\\%$.",
+					"$\\dfrac{{{n}}}{{{t}}} = {{n}} \\div {{t}} = {{eval:n/t;d}} = \\dfrac{{{p}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{p}}~\\%}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "6",
+				"p": "25",
+				"t": "24"
+			},
+			"description": "6 sur 24 : 25 %",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "6",
+				"p": "25",
+				"t": "24"
+			},
+			"description": "Erreur : 6 (l'effectif)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "6",
+				"p": "25",
+				"t": "24"
+			},
+			"description": "Erreur : 0,25 (la proportion)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "6",
+				"p": "25",
+				"t": "24"
+			},
+			"description": "Erreur : 18 (les autres voix)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "18",
+				"p": "60",
+				"t": "30"
+			},
+			"description": "18 sur 30 : 60 %",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "18",
+				"p": "60",
+				"t": "30"
+			},
+			"description": "Erreur : 12 (30 − 18)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "28",
+				"p": "70",
+				"t": "40"
+			},
+			"description": "28 sur 40 : 70 %",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "28",
+				"p": "70",
+				"t": "40"
+			},
+			"description": "Erreur : 28",
+			"variationIndex": 2
+		}
+	]
+}

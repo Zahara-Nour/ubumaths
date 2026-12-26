@@ -1,0 +1,223 @@
+{
+	"id": "be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6",
+	"title": "Connaître les carrés",
+	"description": "Carrés des entiers de 0 à 12 (5² = 25, 12² = 144)",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==0|1|{{if:a==2|2|{{eval:2*a}}}}}}",
+							"message": "{{if:a*(a-2)==0|Le carré d'un nombre, c'est ce nombre multiplié par lui-même.|Le carré n'est pas le double : on multiplie le nombre par lui-même.}}",
+							"label": "Le double (0 : 1 ; 2 : 2)"
+						},
+						{
+							"answer": "{{if:a==2|22|{{eval:a+2}}}}",
+							"message": "{{if:a==2|Le carré d'un nombre, c'est ce nombre multiplié par lui-même.|Le carré n'est pas « plus $2$ » : on multiplie le nombre par lui-même.}}",
+							"label": "a + 2 (2 : 22)"
+						},
+						{
+							"answer": "{{if:a==0|20|{{if:a==10|1000|{{eval:10*a}}}}}}",
+							"message": "{{if:a*(a-10)==0|Le carré d'un nombre, c'est ce nombre multiplié par lui-même.|Le carré n'est pas $10$ fois le nombre : on multiplie le nombre par lui-même.}}",
+							"label": "10 fois a (0 : 20 ; 10 : 1 000)"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{a}}^2 = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Carré.** ${{a}}^2$ se lit « ${{a}}$ au carré » : c'est ${{a}} \\times {{a}}$.",
+					"$${{a}}^2 = {{a}} \\times {{a}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "5² = 25",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5"
+			},
+			"description": "Erreur : 5 × 2 = 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["144"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12"
+			},
+			"description": "12² = 144",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12"
+			},
+			"description": "Erreur : 12 × 2 = 24",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0"
+			},
+			"description": "0² = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "1² = 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "Erreur : 1² = 2",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : v0, le double",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas le double : on multiplie le nombre par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 0² = 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 2² = 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, a + 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas « plus $2$ » : on multiplie le nombre par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 2² = 22",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 10 fois a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas $10$ fois le nombre : on multiplie le nombre par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 0² = 20",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, 10² = 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même."
+			}
+		}
+	]
+}

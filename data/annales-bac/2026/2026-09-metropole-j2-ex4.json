@@ -1,0 +1,30 @@
+{
+	"title": "Le tétraèdre ARST et un point mobile sur une droite",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures",
+		"optimisation"
+	],
+	"points": [
+		"TSPE-567",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-352",
+		"TSPE-562",
+		"TSPE-625",
+		"TSPE-366",
+		"1SPE-402"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"3.a : « la point A » (une des transcriptions et l'image) corrigé en « le point A ».",
+		"Coordonnées du vecteur normal écrites en ligne au lieu d'une colonne ; les quatre points de la partie A mis en liste."
+	]
+}

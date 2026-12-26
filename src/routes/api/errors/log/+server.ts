@@ -5,21 +5,22 @@
 
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { logError, getUserContext, type LogErrorData } from '#lib/server/errorMonitoring.ts';
+import { logError, type LogErrorData } from '#lib/server/errorMonitoring.ts';
 import { logErrorSchema } from '#lib/server/validation/errors.ts';
 import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
+import { rateLimitSubject } from '#lib/server/rate-limit-subject.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/errors/log/+server');
 
 export const POST: RequestHandler = async ({ request, locals, getClientAddress }) => {
 	try {
-		// ✅ SECURITY: Rate limit by IP to prevent DoS
-		const clientIp = getClientAddress();
-		await rateLimit(`error-log:${clientIp}`, 20, 60000); // 20 errors per minute per IP
+		// ✅ SECURITY: Rate limit by IP to prevent DoS (IPv6 : par préfixe /64, L152)
+		await rateLimit(`error-log:${rateLimitSubject(getClientAddress())}`, 20, 60000); // 20 / min
 
 		// ✅ SECURITY: Validate input with Zod
-		const bodyRaw = await request.json();
+		// Corps illisible → null, que Zod refuse (400), au lieu d'une SyntaxError (500)
+		const bodyRaw: unknown = await request.json().catch(() => null);
 		const validation = logErrorSchema.safeParse(bodyRaw);
 
 		if (!validation.success) {
@@ -37,9 +38,12 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 		if (locals.profile?.status !== 'approved' && errorData.severity === 'critical') {
 			errorData.severity = 'error';
 		}
-		let userContext = {};
+		// Rôle déjà lu par le hook (`locals.profile`) : pas de second appel à la base
+		// pour chaque erreur reçue (écart L213, charge pendant un ralentissement)
+		const userContext: Pick<LogErrorData, 'user_id' | 'user_role'> = {};
 		if (user?.id) {
-			userContext = await getUserContext(locals.supabase, user.id);
+			userContext.user_id = user.id;
+			if (locals.profile?.id === user.id) userContext.user_role = locals.profile.role;
 		}
 
 		// Merge error data with user context

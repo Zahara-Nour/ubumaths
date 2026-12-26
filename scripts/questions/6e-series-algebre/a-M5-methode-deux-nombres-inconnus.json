@@ -1,0 +1,181 @@
+{
+	"id": "c69c5a4b-b504-45ce-8170-546f55d27caf",
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Méthode : deux nombres inconnus, par quoi commencer ?",
+	"description": "Choix de la démarche : deux nombres inconnus → comparer les deux achats, ou supposer que tous les billets valent 5 € (valeurs tirées ; pièges : diviser par le nombre d’objets, ajouter les totaux, diviser par 2)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$3$ stylos et $1$ cahier coûtent ${{A}}$ €. $1$ stylo et $1$ cahier coûtent ${{B}}$ €. Pour trouver le prix d'un stylo, par quoi faut-il commencer ?\n\n```choix\n- Comparer les deux achats : ${{A}} - {{B}}$ est le prix de $2$ stylos\n- Diviser ${{A}}$ par $4$, le nombre d'objets du premier achat\n- Ajouter les deux totaux, ${{A}}$ et ${{B}}$\n- Diviser chaque total par $2$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..9"
+				},
+				{
+					"name": "y",
+					"expression": "2..15"
+				},
+				{
+					"name": "A",
+					"expression": "eval:3*x+y"
+				},
+				{
+					"name": "B",
+					"expression": "eval:x+y"
+				}
+			],
+			"conditions": ["x<y"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux achats ont le **même cahier** : ce qui les sépare, ce sont **$2$ stylos de plus**. Leur prix est la différence des deux totaux, $\\textcolor{{{color:primary.0}}}{{{A}} - {{B}}}$ €.\n\n```schema-barres\nAchat 1 : S ; S ; S ; C (1,5) = {{A}} €\nAchat 2 : S ; C (1,5) = {{B}} €\n```\n\n",
+					"Diviser par $4$ fait comme si le cahier coûtait le prix d'un stylo. Ajouter les deux totaux mélange les achats sans rien faire disparaître. Diviser chaque total par $2$ suppose que stylo et cahier coûtent pareil."
+				]
+			},
+			"hint": "Place les deux achats l'un sous l'autre : qu'ont-ils en commun, et qu'est-ce qui les sépare ?"
+		},
+		{
+			"statement": "Léo a ${{n}}$ billets, des billets de $5$ € et des billets de $10$ €, pour ${{S}}$ € en tout. Pour trouver combien il a de billets de $10$ €, par quoi faut-il commencer ?\n\n```choix\n- Supposer que tous les billets sont des billets de $5$ €, puis comparer avec ${{S}}$ €\n- Diviser ${{S}}$ par ${{n}}$, le nombre de billets\n- Ajouter ${{S}}$ et ${{n}}$\n- Diviser ${{S}}$ par $2$ : moitié en billets de $5$ €, moitié en billets de $10$ €\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..15"
+				},
+				{
+					"name": "k",
+					"expression": "1..14"
+				},
+				{
+					"name": "S",
+					"expression": "eval:5*n+5*k"
+				}
+			],
+			"conditions": ["k<n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Si tous étaient des billets de $5$ €**, Léo aurait ${{n}} \\times 5 = {{eval:5*n}}$ €. Il en a ${{S}}$ : l'écart, $\\textcolor{{{color:primary.0}}}{{{S}} - {{eval:5*n}} = {{eval:S-5*n}}}$ €, vient des billets de $10$ €, qui valent chacun $5$ € de plus.",
+					"Diviser ${{S}}$ par ${{n}}$ fait comme si tous les billets valaient autant. Ajouter des euros et un nombre de billets n'a pas de sens. Rien ne dit qu'il y a autant de billets de chaque sorte : diviser par $2$ l'invente."
+				]
+			},
+			"hint": "Et si tous les billets étaient des billets de $5$ € ? Combien aurait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "comparer les deux achats",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ 4",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter les totaux",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chaque total ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"x": "4",
+				"y": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tous des billets de 5 €",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : S ÷ n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : S + n",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : S ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "10",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

@@ -1,0 +1,510 @@
+{
+	"id": "f95f05a0-4c66-409f-9ea3-0f9fcdd98759",
+	"title": "Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c",
+	"description": "Résoudre f(x) = c par factorisation par x, en déduire l'axe puis le sommet",
+	"grades": ["1_GEN", "1_TECHNO"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*al}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*al}}",
+							"message": "Attention au signe : en résolvant $ax+b=0$, le terme constant change de signe.",
+							"label": "Signe de la solution"
+						},
+						{
+							"answer": "{{if:((a)-1)*((a)+1)!=0|{{eval:-b}}|{{eval:-2*al}}}}",
+							"message": "Tu as oublié de diviser par le coefficient de $x$ en résolvant $ax+b=0$.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{al}}",
+							"message": "Tu as donné l'axe de symétrie : la seconde solution est le symétrique de $0$ par rapport à l'axe.",
+							"label": "Axe au lieu de la solution"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{al}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*al}}",
+							"message": "Tu as donné la seconde solution : l'axe passe par le milieu de $0$ et de cette solution.",
+							"label": "Milieu oublié"
+						},
+						{
+							"answer": "{{eval:-al}}",
+							"message": "Attention au signe : l'axe passe par le milieu de $0$ et de la seconde solution.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:((a)-1)*((a)+1)*((a)-2)!=0|{{eval:-b/2}}|{{eval:2*al}}}}",
+							"message": "Tu as divisé $-b$ par $2$ sans le coefficient de $x^2$ : l'axe passe par le milieu de $0$ et de la seconde solution.",
+							"label": "Coefficient oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{al}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*al}}",
+							"message": "Tu as donné la seconde solution : le sommet est sur l'axe, au milieu de $0$ et de cette solution.",
+							"label": "Milieu oublié"
+						},
+						{
+							"answer": "{{eval:-al}}",
+							"message": "Attention au signe : le sommet est sur l'axe, au milieu de $0$ et de la seconde solution.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:((a)-1)*((a)+1)*((a)-2)!=0|{{eval:-b/2}}|{{eval:2*al}}}}",
+							"message": "Tu as divisé $-b$ par $2$ sans le coefficient de $x^2$ : l'axe passe par le milieu de $0$ et de la seconde solution.",
+							"label": "Coefficient oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{be}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "Tu as donné l'image de $0$ : l'ordonnée du sommet est l'image de son abscisse.",
+							"label": "Image de 0"
+						},
+						{
+							"answer": "{{if:(be)*((a)*(al)^2-2*(c))!=0|{{eval:-be}}|{{c}}}}",
+							"message": "Attention au signe : calcule l'image de l'abscisse du sommet.",
+							"label": "Signe de l'ordonnée"
+						},
+						{
+							"answer": "{{if:c!=0|{{eval:c+a*al^2}}|{{c}}}}",
+							"message": "Tu as oublié le terme en $x$ : calcule l'image de l'abscisse du sommet avec ses trois termes.",
+							"label": "Terme en x oublié"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:ax^2+bx+c}}$.\n\nLes solutions de l'équation $f(x)={{c}}$ sont $0$ et $?$.\n\nL'axe de symétrie de la parabole a pour équation $x=?$.\n\nLe sommet de la parabole est $S\\left(\\,?\\,;\\,?\\,\\right)$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "al",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*al"
+				},
+				{
+					"name": "c",
+					"expression": "-6..6"
+				},
+				{
+					"name": "be",
+					"expression": "eval:c-a*al^2"
+				}
+			],
+			"conditions": ["be >= -9", "be <= 9"],
+			"correction": {
+				"steps": [
+					"$f(x)={{c}}\\iff {{eval:ax^2+bx}}=0\\iff x({{eval:ax+b}})=0$, donc $x=0$ ou $x={{eval:2*al}}$.",
+					"Les points d'abscisses $0$ et ${{eval:2*al}}$ ont la même image ${{c}}$ : ils sont symétriques par rapport à l'axe de la parabole, qui passe par leur milieu, $x=\\dfrac{0+{{if:al<0|({{eval:2*al}})|{{eval:2*al}}}}}{2}={{al}}$.",
+					"Le sommet est sur l'axe : $f({{al}})={{be}}$, donc $S\\left({{al}}\\,;{{be}}\\right)$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{al}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*al}}",
+							"message": "Tu as donné la seconde solution : l'axe passe par le milieu de $0$ et de cette solution.",
+							"label": "Milieu oublié"
+						},
+						{
+							"answer": "{{eval:-al}}",
+							"message": "Attention au signe : l'axe passe par le milieu de $0$ et de la seconde solution.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:((c)-(al))*((c)-2*(al))*((c)+(al))!=0|{{c}}|{{eval:2*al}}}}",
+							"message": "Tu as donné le terme constant : résous l'équation, puis prends le milieu de ses deux solutions.",
+							"label": "Terme constant"
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:ax^2+bx+c}}$.\n\nEn résolvant $f(x)={{c}}$, détermine l'axe de symétrie de la parabole qui représente $f$ : $x=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "al",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*al"
+				},
+				{
+					"name": "c",
+					"expression": "-6..6"
+				},
+				{
+					"name": "be",
+					"expression": "eval:c-a*al^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)={{c}}\\iff {{eval:ax^2+bx}}=0\\iff x({{eval:ax+b}})=0$, donc $x=0$ ou $x={{eval:2*al}}$.",
+					"Les points d'abscisses $0$ et ${{eval:2*al}}$ ont la même image ${{c}}$ : ils sont symétriques par rapport à l'axe de la parabole, qui passe par leur milieu, $x=\\dfrac{0+{{if:al<0|({{eval:2*al}})|{{eval:2*al}}}}}{2}={{al}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6", "3", "3", "-5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-6",
+				"c": "4",
+				"al": "3",
+				"be": "-5"
+			},
+			"description": "x²-6x+4 : 6, 3, S(3 ; -5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-6", "-3", "-3", "-5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-6",
+				"c": "4",
+				"al": "3",
+				"be": "-5"
+			},
+			"description": "Erreur : solution -6, axe -3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6", "3", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-6",
+				"c": "4",
+				"al": "3",
+				"be": "-5"
+			},
+			"description": "Erreur : ordonnée = c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "-8",
+				"c": "1",
+				"al": "-2",
+				"be": "9"
+			},
+			"description": "-2x²-8x+1 : axe x = -2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-2",
+				"b": "-8",
+				"c": "1",
+				"al": "-2",
+				"be": "9"
+			},
+			"description": "Erreur : axe = autre solution",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : signe de la solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["-2", "1", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : en résolvant $a x + b = 0$, le terme constant change de signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["-4", "1", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par le coefficient de $x$ en résolvant $a x + b = 0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : axe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["1", "1", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'axe de symétrie : la seconde solution est le symétrique de $0$ par rapport à l'axe."
+			}
+		},
+		{
+			"description": "Erreur prévue : seconde solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "2", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la seconde solution : l'axe passe par le milieu de $0$ et de cette solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de α",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "-1", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : l'axe passe par le milieu de $0$ et de la seconde solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b/2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "-2", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $-b$ par $2$ sans le coefficient de $x^2$ : l'axe passe par le milieu de $0$ et de la seconde solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : seconde solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la seconde solution : le sommet est sur l'axe, au milieu de $0$ et de cette solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de α",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "-1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : le sommet est sur l'axe, au milieu de $0$ et de la seconde solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : −b/2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "-2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $-b$ par $2$ sans le coefficient de $x^2$ : l'axe passe par le milieu de $0$ et de la seconde solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'image de $0$ : l'ordonnée du sommet est l'image de son abscisse."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de β",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "1", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : calcule l'image de l'abscisse du sommet."
+			}
+		},
+		{
+			"description": "Erreur prévue : terme en x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2", "1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le terme en $x$ : calcule l'image de l'abscisse du sommet avec ses trois termes."
+			}
+		},
+		{
+			"description": "Erreur prévue : seconde solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la seconde solution : l'axe passe par le milieu de $0$ et de cette solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé de α",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : l'axe passe par le milieu de $0$ et de la seconde solution."
+			}
+		},
+		{
+			"description": "Erreur prévue : terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"al": "1",
+				"b": "4",
+				"c": "3",
+				"be": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le terme constant : résous l'équation, puis prends le milieu de ses deux solutions."
+			}
+		}
+	]
+}

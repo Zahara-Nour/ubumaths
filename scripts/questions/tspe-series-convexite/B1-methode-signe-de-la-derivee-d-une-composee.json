@@ -1,0 +1,180 @@
+{
+	"id": "04493ccf-8595-4f73-94ac-f13eecb95fe3",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Méthode : de quoi dépend le signe de la dérivée d'une composée ?",
+	"description": "Choix, sans calculer : de quoi dépend le signe de f′ pour f = eᵘ, u³, √u",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ est une fonction dérivable sur $\\mathbb{R}$ et $f(x)=e^{u(x)}$. Pour étudier les variations de $f$, de quoi dépend le signe de $f'(x)$ ?\n\n```choix\n- Du signe de $u'(x)$ seulement, car $e^{u(x)}>0$\n- Du signe de $u(x)$\n- Du signe de $e^{u(x)}$\n- Du signe de $f(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=u'(x)\\,e^{u(x)}$ et $e^{u(x)}>0$ pour tout $x$.",
+					"Donc $f'(x)$ a le signe de $\\textcolor{{{color:primary.0}}}{u'(x)}$ : $f$ et $u$ ont les mêmes variations."
+				]
+			},
+			"hint": "Écris $f'$ avec la formule de la composée, puis regarde quels facteurs sont toujours positifs."
+		},
+		{
+			"statement": "$u$ est une fonction dérivable sur $\\mathbb{R}$ et $f(x)=\\big(u(x)\\big)^{3}$. Pour étudier les variations de $f$, de quoi dépend le signe de $f'(x)$ ?\n\n```choix\n- Du signe de $u'(x)$ seulement, car $\\big(u(x)\\big)^{2}\\geqslant 0$\n- Du signe de $u(x)$ seulement\n- Du signe de $\\big(u(x)\\big)^{3}$\n- Du signe de $3\\,u(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3\\,u'(x)\\big(u(x)\\big)^{2}$ et $\\big(u(x)\\big)^{2}\\geqslant 0$.",
+					"Donc $f'(x)$ a le signe de $\\textcolor{{{color:primary.0}}}{u'(x)}$ (et s'annule aussi où $u$ s'annule)."
+				]
+			},
+			"hint": "Écris $f'$ avec la formule de la composée, puis regarde quels facteurs sont toujours positifs."
+		},
+		{
+			"statement": "$u$ est une fonction dérivable et strictement positive sur $I$, et $f(x)=\\sqrt{u(x)}$. Pour étudier les variations de $f$ sur $I$, de quoi dépend le signe de $f'(x)$ ?\n\n```choix\n- Du signe de $u'(x)$ seulement, car $2\\sqrt{u(x)}>0$\n- Du signe de $u(x)$\n- Du signe de $\\sqrt{u(x)}$\n- De rien : $f$ est toujours croissante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{u'(x)}{2\\sqrt{u(x)}}$ et $2\\sqrt{u(x)}>0$ sur $I$.",
+					"Donc $f'(x)$ a le signe de $\\textcolor{{{color:primary.0}}}{u'(x)}$ : $f$ et $u$ ont les mêmes variations."
+				]
+			},
+			"hint": "Écris $f'$ avec la formule de la composée, puis regarde quels facteurs sont toujours positifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "signe de u′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de u",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de eᵘ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de u′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de u³",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de 3u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de u′",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de u",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de √u",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : toujours croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

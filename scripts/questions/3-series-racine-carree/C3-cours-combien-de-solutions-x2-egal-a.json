@@ -1,0 +1,186 @@
+{
+	"id": "f60a19d4-298c-4a78-847d-8506c4d9612e",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Cours : combien de solutions pour x² = a ?",
+	"description": "Nombre de solutions de x² = a sans calcul : a > 0, x² + c = c, x² + c = 0",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'équation $x^2={{a}}$ a :\n\n```choix\n- deux solutions\n- une seule solution\n- aucune solution\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}>0$ : l'équation a $\\textcolor{{{color:primary.0}}}{\\text{deux solutions}}$, $\\sqrt{ {{a}} }$ et $-\\sqrt{ {{a}} }$.",
+					"Un nombre et son opposé ont le même carré."
+				]
+			},
+			"hint": "Isole $x^2$ si besoin, puis regarde le signe du nombre de l'autre côté."
+		},
+		{
+			"statement": "L'équation $x^2+{{c}}={{c}}$ a :\n\n```choix\n- une seule solution\n- deux solutions\n- aucune solution\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ : $x^2=0$.",
+					"Seul $0$ a pour carré $0$ : l'équation a $\\textcolor{{{color:primary.0}}}{\\text{une seule solution}}$, $0$."
+				]
+			},
+			"hint": "Isole $x^2$ si besoin, puis regarde le signe du nombre de l'autre côté."
+		},
+		{
+			"statement": "L'équation $x^2+{{c}}=0$ a :\n\n```choix\n- aucune solution\n- deux solutions\n- une seule solution\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ : $x^2=-{{c}}$.",
+					"Un carré n'est jamais négatif : l'équation a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$."
+				]
+			},
+			"hint": "Isole $x^2$ si besoin, puis regarde le signe du nombre de l'autre côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x² = 10 : deux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {
+				"a": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x² + 5 = 5 : une",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x² + 3 = 0 : aucune",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

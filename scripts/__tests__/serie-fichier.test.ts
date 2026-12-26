@@ -52,6 +52,19 @@ describe('lireSerie', () => {
 		expect(versLigneSerie(serie().items[0])).toEqual({ templateId: M1, quantity: 2, delay: 60 });
 	});
 
+	it('garde les variations retenues et les variations en QCM de la ligne', () => {
+		const s = serie({
+			items: [{ templateId: M1, quantity: 2, delay: 0, variations: [3, 0], choiceVariations: [1] }]
+		});
+		expect(versLigneSerie(s.items[0])).toEqual({
+			templateId: M1,
+			quantity: 2,
+			delay: 0,
+			variations: [0, 3],
+			choiceVariations: [1]
+		});
+	});
+
 	it('refuse un JSON abîmé', () => {
 		expect(() => lireSerie(fichier('{ pas du json'))).toThrow(/illisible/);
 	});

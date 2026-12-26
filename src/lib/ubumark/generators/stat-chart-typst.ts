@@ -34,10 +34,13 @@ import {
 	type ComparisonScene,
 	type FrequencyTableScene,
 	type DensityScene,
+	type CdfScene,
 	type LawScene,
 	type SimulationScene,
 	type MeanScene,
 	type PieScene,
+	type SceneLayer,
+	type SceneLegendItem,
 	type ScatterScene,
 	type ScenePoint,
 	type SceneTick,
@@ -94,6 +97,15 @@ function textContent(text: string): string {
 }
 
 /**
+ * Ligne de légende d'un diagramme circulaire ; `étiquettes: fractions` (outil
+ * 44) : la part en étage, `$frac(1, 5)$`, comme en classe.
+ */
+function pieLegendContent(item: SceneLegendItem): string {
+	if (item.fraction === undefined) return textContent(item.text);
+	return `[#${typstString(`${item.label} — `)}$display(frac(${item.fraction.num}, ${item.fraction.den}))$]`;
+}
+
+/**
  * Le titre et la figure qui le suit, dans un bloc insécable : sinon le titre
  * peut rester seul en bas de colonne et la figure partir à la page suivante
  * (fiche compilée, lois à densité). Les lignes de texte dessous restent dehors.
@@ -122,7 +134,106 @@ function titleBlock(title: string | null): string {
 // BARRES
 // ============================================================================
 
+/** Remplissage Typst d'une couche empilée : `couche1`… pour les motifs (définis par `layerTilings`) */
+function layerFill(layer: SceneLayer, k: number): string {
+	return layer.motif === 'plein' ? TYPST_COLORS[layer.color] : `couche${k}`;
+}
+
+/** Motifs des couches hachurées (outil 114), dans leur teinte, sur fond blanc */
+function layerTilings(layers: readonly SceneLayer[]): string {
+	return layers
+		.map((layer, k) => {
+			const stroke = `stroke: 0.8pt + ${TYPST_COLORS[layer.color]}`;
+			const lines: Record<SceneLayer['motif'], string[]> = {
+				plein: [],
+				obliques: [`line(start: (0pt, 4pt), end: (4pt, 0pt), ${stroke})`],
+				horizontales: [`line(start: (0pt, 2pt), end: (4pt, 2pt), ${stroke})`],
+				croisillons: [
+					`line(start: (0pt, 4pt), end: (4pt, 0pt), ${stroke})`,
+					`line(start: (0pt, 0pt), end: (4pt, 4pt), ${stroke})`
+				]
+			};
+			if (layer.motif === 'plein') return '';
+			return `#let couche${k} = tiling(size: (4pt, 4pt))[${lines[layer.motif].map((l) => `#place(${l})`).join('')}]\n`;
+		})
+		.join('');
+}
+
+/** Barres empilées (outil 114) : un rectangle par morceau, la légende des couches */
+function stackedBarsTypst(
+	scene: BarScene,
+	layers: readonly SceneLayer[],
+	size: CourbeSize
+): string {
+	const W = WIDTH_CM[size];
+	const H = W * STAT_CHART_ASPECT_RATIO;
+	const n = scene.labels.length;
+	const X = (x: number) => fmt((x / n) * W);
+	const Y = (y: number) => fmt((y / scene.yMax) * H);
+	const lines: string[] = ['  import cetz.draw: *'];
+
+	lines.push('  // graduations');
+	for (const tick of scene.ticks) {
+		const y = Y(tick.value);
+		lines.push(`  line((0, ${y}), (${fmt(W)}, ${y}), stroke: 0.3pt + luma(215))`);
+		lines.push(`  line((-0.06, ${y}), (0, ${y}), stroke: 0.5pt)`);
+		lines.push(`  content((-0.1, ${y}), anchor: "east", text(size: 6.5pt)[${tick.label}])`);
+	}
+
+	for (const bar of scene.bars) {
+		const k = bar.layer ?? 0;
+		const layer = layers[k];
+		const base = bar.base ?? 0;
+		const top = base + bar.value;
+		// Un liseré de la teinte de la couche : deux morceaux voisins restent distincts
+		lines.push('  // couche');
+		lines.push(
+			`  rect((${X(bar.left)}, ${Y(base)}), (${X(bar.right)}, ${Y(top)}), fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]})`
+		);
+		// Morceau trop mince : la scène n'écrit pas sa valeur (`valueLabel` vide)
+		if (scene.showValues && bar.valueLabel !== '') {
+			// Au milieu du morceau, sur une pastille blanche lisible sur les hachures
+			lines.push(
+				`  content((${X((bar.left + bar.right) / 2)}, ${Y((base + top) / 2)}), box(fill: white, inset: 1pt, text(size: 5.5pt)${textContent(bar.valueLabel)}))`
+			);
+		}
+	}
+
+	for (const label of scene.labels) {
+		const center = X(label.center);
+		const text = `text(size: 6.5pt)${textContent(label.text)}`;
+		lines.push(
+			scene.rotateLabels
+				? `  content((${center}, -0.1), anchor: "east", angle: 45deg, ${text})`
+				: `  content((${center}, -0.1), anchor: "north", ${text})`
+		);
+	}
+
+	lines.push('  // axes');
+	lines.push(`  line((0, 0), (${fmt(W + 0.2)}, 0), stroke: 0.6pt)`);
+	lines.push(`  line((0, 0), (0, ${fmt(H + 0.35)}), stroke: 0.6pt, mark: (end: ">", fill: black))`);
+	lines.push(
+		`  content((0, ${fmt(H + 0.45)}), anchor: "south", text(size: 7pt)${textContent(scene.axisTitles.y)})`
+	);
+	if (scene.axisTitles.x !== null) {
+		const below = scene.rotateLabels ? 0.35 + scene.longestLabel * 0.085 : 0.5;
+		lines.push(
+			`  content((${fmt(W / 2)}, ${fmt(-below)}), anchor: "north", text(size: 7pt)${textContent(scene.axisTitles.x)})`
+		);
+	}
+
+	const items = layers.map(
+		(layer, k) =>
+			`#box(width: 8pt, height: 8pt, fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]}) #h(3pt) #${typstString(layer.name)}`
+	);
+	// La légende reste avec le dessin : sans elle, les couches ne se lisent pas
+	const legend = `\n// légende des couches\n#align(center, text(size: 7.5pt)[${items.join(' #h(10pt) ')}])`;
+	const figure = `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))${legend}`;
+	return `${CETZ_IMPORT}\n${layerTilings(layers)}\n#block(breakable: false, width: 100%)[\n${headOf(scene)}${figure}\n]`;
+}
+
 function barsTypst(scene: BarScene, size: CourbeSize): string {
+	if (scene.layers) return stackedBarsTypst(scene, scene.layers, size);
 	const W = WIDTH_CM[size];
 	const H = W * STAT_CHART_ASPECT_RATIO;
 	const n = scene.labels.length;
@@ -150,11 +261,12 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 	for (const bar of scene.bars) {
 		// Barre à construire (`placer:`) : sur la fiche, l'enfant la dessine
 		if (bar.toPlace) continue;
-		lines.push('  // barre');
+		// Barre attendue d'un corrigé (`solution: oui`, V109) : en vert
+		lines.push(bar.solved ? '  // barre solution' : '  // barre');
 		lines.push(
 			bar.series === 1 && second !== null
 				? `  rect((${X(bar.left)}, 0), (${X(bar.right)}, ${Y(bar.value)}), fill: hachures, stroke: 0.6pt + ${second})`
-				: `  rect((${X(bar.left)}, 0), (${X(bar.right)}, ${Y(bar.value)}), fill: ${bar.highlighted === false ? OUTSIDE_COLOR : color}, stroke: none)`
+				: `  rect((${X(bar.left)}, 0), (${X(bar.right)}, ${Y(bar.value)}), fill: ${bar.solved ? TYPST_COLORS.vert : bar.highlighted === false ? OUTSIDE_COLOR : color}, stroke: none)`
 		);
 		const center = X((bar.left + bar.right) / 2);
 		if (scene.showValues) {
@@ -162,6 +274,23 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 				`  content((${center}, ${fmt(Number(Y(bar.value)) + 0.06)}), anchor: "south", text(size: ${valueSize})${textContent(bar.valueLabel)})`
 			);
 		}
+		if (bar.mark !== undefined) {
+			// Quantile (L1c) : la flèche sur le bâton de k, son écriture au-dessus
+			const tip = Number(Y(bar.value)) + (scene.showValues ? 0.35 : 0.08);
+			lines.push('  // quantile');
+			lines.push(
+				`  line((${center}, ${fmt(tip + 0.45)}), (${center}, ${fmt(tip)}), stroke: 0.6pt, mark: (end: ">", fill: black))`,
+				`  content((${center}, ${fmt(tip + 0.5)}), anchor: "south", text(size: 6.5pt, weight: "semibold")${textContent(bar.mark)})`
+			);
+		}
+	}
+
+	// Une loi approchée par une loi à densité (L1d) : la courbe par-dessus les bâtons
+	if (scene.overlay !== undefined) {
+		const paint = TYPST_COLORS[scene.overlay.color];
+		const path = scene.overlay.points.map((p) => `(${X(p.x)}, ${Y(p.y)})`).join(', ');
+		lines.push('  // courbe de la loi qui approche');
+		lines.push(`  line(${path}, stroke: (paint: ${paint}, thickness: 1.1pt, join: "round"))`);
 	}
 
 	// Une étiquette par catégorie, au centre de sa bande (une ou deux barres)
@@ -189,10 +318,13 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 		);
 	}
 
+	const overlay = scene.overlay;
 	const legend =
-		scene.legend === null || second === null
-			? ''
-			: `\n// légende des séries\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 8pt, height: 8pt, fill: hachures, stroke: 0.6pt + ${second}) #h(3pt) #${typstString(scene.legend[1])}])`;
+		overlay !== undefined
+			? `\n// légende des deux lois\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(overlay.legend[0])} #h(10pt) #box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: 1.1pt + ${TYPST_COLORS[overlay.color]}))) #h(3pt) #${typstString(overlay.legend[1])}])`
+			: scene.legend === null || second === null
+				? ''
+				: `\n// légende des séries\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 8pt, height: 8pt, fill: hachures, stroke: 0.6pt + ${second}) #h(3pt) #${typstString(scene.legend[1])}])`;
 	const table =
 		scene.indicatorTable === null
 			? ''
@@ -236,11 +368,13 @@ function pieTypst(scene: PieScene, size: CourbeSize): string {
 
 	const legend = scene.legend.map(
 		(item) =>
-			`    // légende\n    [#box(width: 7pt, height: 7pt, fill: ${PIE_COLORS[item.colorIndex]}) #h(3pt) #text(size: 8pt, weight: "bold")[${item.marker}] #h(3pt) #text(size: 8pt)${textContent(item.text)}]`
+			`    // légende\n    [#box(width: 7pt, height: 7pt, fill: ${PIE_COLORS[item.colorIndex]}) #h(3pt) #text(size: 8pt, weight: "bold")[${item.marker}] #h(3pt) #text(size: 8pt)${pieLegendContent(item)}]`
 	);
 
 	const canvas = `cetz.canvas({\n${lines.join('\n')}\n  })`;
-	const stack = `align(left, stack(spacing: 4pt,\n${legend.join(',\n')}\n  ))`;
+	// Fractions en étage (outil 44) : plus d'air, sinon les lignes se chevauchent
+	const spacing = scene.legend.some((item) => item.fraction !== undefined) ? '10pt' : '4pt';
+	const stack = `align(left, stack(spacing: ${spacing},\n${legend.join(',\n')}\n  ))`;
 	return `${CETZ_IMPORT}\n\n${keptWithTitle(headOf(scene), `#align(center, grid(columns: 2, column-gutter: 14pt, align: horizon,\n  ${canvas},\n  ${stack}\n))`)}`;
 }
 
@@ -469,13 +603,106 @@ function densityTypst(
 	lines.push(
 		`  line(${path(scene.points)}, stroke: (paint: ${color}, thickness: 1.1pt, join: "round"))`
 	);
+	// Une loi approchée par une autre (L1d) : la seconde courbe en pointillés
+	const second = scene.second;
+	if (second !== undefined) {
+		lines.push('  // courbe de la loi qui approche');
+		lines.push(
+			`  line(${path(second.points)}, stroke: (paint: ${TYPST_COLORS[second.color]}, thickness: 1.1pt, dash: "dashed", join: "round"))`
+		);
+	}
+	if (scene.quantile !== undefined) {
+		// Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur
+		const { probability, marks } = scene.quantile;
+		const from = `(${X(probability.x)}, ${Y(probability.y)})`;
+		lines.push('  // quantile');
+		for (const mark of marks) {
+			const anchor = mark.side === 'right' ? 'south-west' : 'south-east';
+			const shift = mark.side === 'right' ? 0.08 : -0.08;
+			lines.push(
+				`  line(${from}, (${X(mark.x)}, 0), stroke: 0.6pt, mark: (end: ">", fill: black))`,
+				`  content((${fmt(Number(X(mark.x)) + shift)}, 0.06), anchor: "${anchor}", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(mark.text)}))`
+			);
+		}
+		lines.push(
+			`  content(${from}, box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(probability.text)}))`
+		);
+	}
 	lines.push(
 		...boundLabels(scene.xTicks, X),
 		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)
 	);
 	const hatch = `#let hachures = tiling(size: (4pt, 4pt))[#place(line(start: (0pt, 4pt), end: (4pt, 0pt), stroke: 0.8pt + ${color}))]\n`;
-	return `${CETZ_IMPORT}\n${hatch}\n${keptWithTitle(titleBlock(title), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}`;
+	const legend =
+		scene.legend === undefined || second === undefined
+			? ''
+			: `\n// légende des deux lois\n#align(center, text(size: 7.5pt)[#box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: 1.1pt + ${color}))) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: (paint: ${TYPST_COLORS[second.color]}, thickness: 1.1pt, dash: "dashed")))) #h(3pt) #${typstString(scene.legend[1])}])`;
+	return `${CETZ_IMPORT}\n${hatch}\n${keptWithTitle(titleBlock(title), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}${legend}`;
 }
+
+/**
+ * Fonction de répartition (L1f) : la courbe de F, ou l'escalier d'une loi
+ * discrète (point plein à gauche de chaque palier, ouvert à droite) ; la
+ * lecture du quantile en pointillés (§ 6e). Les mêmes points qu'à l'écran.
+ */
+function cdfTypst(scene: CdfScene, size: CourbeSize): string {
+	const { W, H, X, Y } = frame(size, scene.xMin, scene.xMax, scene.yMax);
+	const color = TYPST_COLORS[scene.color];
+	const lines: string[] = [
+		'  import cetz.draw: *',
+		'  // graduations',
+		...valueTicks(scene.ticks, W, Y),
+		'  // fonction de répartition'
+	];
+	if (scene.points !== null) {
+		const path = scene.points.map((p) => `(${X(p.x)}, ${Y(p.y)})`).join(', ');
+		lines.push(`  line(${path}, stroke: (paint: ${color}, thickness: 1.1pt, join: "round"))`);
+	}
+	if (scene.steps !== null) {
+		lines.push('  // paliers');
+		for (const step of scene.steps) {
+			const y = Y(step.y);
+			lines.push(
+				`  line((${X(step.from)}, ${y}), (${X(step.to)}, ${y}), stroke: 1.1pt + ${color})`
+			);
+			if (step.from > scene.xMin) {
+				lines.push(`  circle((${X(step.from)}, ${y}), radius: 0.05, fill: ${color}, stroke: none)`);
+			}
+			if (step.to < scene.xMax) {
+				lines.push(
+					`  circle((${X(step.to)}, ${y}), radius: 0.05, fill: white, stroke: 0.7pt + ${color})`
+				);
+			}
+		}
+	}
+	for (const reading of scene.readings ?? []) {
+		const level = Y(reading.level);
+		// Dans la moitié droite du cadre, l'écriture passe à gauche de a (sinon elle sort)
+		const right = reading.x > (scene.xMin + scene.xMax) / 2;
+		lines.push(
+			'  // lecture sur F',
+			`  line((0, ${level}), (${X(reading.x)}, ${level}), (${X(reading.x)}, 0), stroke: (paint: luma(60), thickness: 0.6pt, dash: "dashed"), mark: (end: ">", fill: luma(60)))`,
+			`  content((0.05, ${level}), anchor: "south-west", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(reading.levelText)}))`,
+			`  content((${fmt(Number(X(reading.x)) + (right ? -0.08 : 0.08))}, 0.06), anchor: "${right ? 'south-east' : 'south-west'}", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(reading.text)}))`
+		);
+	}
+	lines.push(
+		...boundLabels(scene.xTicks, X),
+		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)
+	);
+	return `${CETZ_IMPORT}\n#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`;
+}
+
+/**
+ * La loi et sa fonction de répartition côte à côte (L1f) : deux petits
+ * dessins dans une grille, pour tenir dans la largeur d'une colonne.
+ */
+function sideBySide(law: string, cdf: string): string {
+	return `// côte à côte : la loi, sa fonction de répartition\n#grid(columns: 2, column-gutter: 0.6cm, align: center + bottom,\n[\n${law}\n],\n[\n${cdf}\n]\n)`;
+}
+
+/** Côte à côte, chaque dessin est petit (L1f) */
+const SIDE_BY_SIDE_SIZE: CourbeSize = 'petite';
 
 /**
  * Moyenne des tirages selon n (atelier, Q81). Aucun bloc ne la produit : elle
@@ -488,16 +715,20 @@ function meanTypst(scene: MeanScene, size: CourbeSize): string {
 	const Y = (y: number) => fmt(((y - scene.yMin) / (scene.yMax - scene.yMin || 1)) * H);
 	const color = TYPST_COLORS[scene.color];
 	const path = scene.points.map((p) => `(${X(p.x)}, ${Y(p.y)})`).join(', ');
-	const reference = Y(scene.reference.value);
+	const reference = scene.reference === undefined ? null : Y(scene.reference.value);
 	const lines = [
 		'  import cetz.draw: *',
 		'  // graduations',
 		...valueTicks(scene.ticks, W, Y),
 		'  // courbe',
 		`  line(${path}, stroke: (paint: ${color}, thickness: 1pt, join: "round"))`,
-		'  // espérance',
-		`  line((0, ${reference}), (${fmt(W)}, ${reference}), stroke: (paint: luma(90), thickness: 0.6pt, dash: "dashed"))`,
-		`  content((${fmt(W)}, ${reference}), anchor: "south-east", text(size: 6.5pt)${textContent(scene.reference.label)})`,
+		...(scene.reference === undefined || reference === null
+			? []
+			: [
+					'  // espérance',
+					`  line((0, ${reference}), (${fmt(W)}, ${reference}), stroke: (paint: luma(90), thickness: 0.6pt, dash: "dashed"))`,
+					`  content((${fmt(W)}, ${reference}), anchor: "south-east", text(size: 6.5pt)${textContent(scene.reference.label)})`
+				]),
 		...boundLabels(scene.xTicks, X),
 		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)
 	];
@@ -836,18 +1067,41 @@ function figureTypst(scene: StatChartScene, size: CourbeSize): string {
 			return cumulativeTypst(scene, size);
 		case 'tableau-croise':
 			return crossTableTypst(scene);
-		case 'loi':
+		case 'loi': {
+			const note =
+				scene.chartNote === undefined
+					? ''
+					: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`;
+			// `répartition: oui` (L1f) : la loi et F côte à côte, sans curseur
+			if (scene.cdfChart !== undefined) {
+				const cdf = cdfTypst(scene.cdfChart, SIDE_BY_SIDE_SIZE);
+				if (scene.densityChart !== undefined) {
+					const law = densityTypst(scene.densityChart, SIDE_BY_SIDE_SIZE, null);
+					return `${keptWithTitle(titleBlock(scene.title ?? scene.accessibleTitle), sideBySide(law, cdf))}${note}`;
+				}
+				if (scene.chart !== undefined) {
+					return `${lawTypst(scene)}\n${sideBySide(barsTypst(scene.chart, SIDE_BY_SIDE_SIZE), cdf)}${note}`;
+				}
+			}
 			// Loi à densité (PR b) : le nom de la loi et la courbe, insécables
 			if (scene.densityChart !== undefined) {
-				return densityTypst(scene.densityChart, size, scene.title ?? scene.accessibleTitle);
+				// χ²(ν), ν < 2 : la mention de la courbe coupée dessous (L1b)
+				return `${densityTypst(scene.densityChart, size, scene.title ?? scene.accessibleTitle)}${
+					scene.chartNote === undefined
+						? ''
+						: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`
+				}`;
 			}
-			// `diagramme: oui` : les bâtons sous le tableau ; loi géométrique : la mention dessous
-			if (scene.chart === undefined) return lawTypst(scene);
-			return `${lawTypst(scene)}\n${barsTypst(scene.chart, size)}${
+			// `diagramme: oui` : les bâtons sous le tableau ; loi géométrique : la mention dessous ;
+			// approximation sans dessin (trop de valeurs) : la mention seule (L1d-bis)
+			return `${lawTypst(scene)}${
+				scene.chart === undefined ? '' : `\n${barsTypst(scene.chart, size)}`
+			}${
 				scene.chartNote === undefined
 					? ''
 					: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`
 			}`;
+		}
 		case 'simulation':
 			return simulationTypst(scene);
 		case 'comparaison':
@@ -858,10 +1112,15 @@ function figureTypst(scene: StatChartScene, size: CourbeSize): string {
 			return meanTypst(scene, size);
 		case 'densite':
 			return densityTypst(scene, size);
+		case 'repartition':
+			return cdfTypst(scene, size);
 		case 'nuage':
 			return scatterTypst(scene, size);
 		case 'boite-a-moustaches':
 			return boxPlotTypst(scene, size);
+		case 'intervalles':
+			// Seulement sous une ligne de l'Atelier (L2h), jamais dans un document : sa phrase
+			return `#align(center, text(size: 8pt, style: "italic")${textContent(scene.reading)})`;
 	}
 }
 

@@ -111,7 +111,7 @@ export const actions: Actions = {
 
 		if (dbError || !template) {
 			logger.error('Failed to create template:', dbError);
-			return fail(500, { message: 'Erreur lors de la creation du template' });
+			return fail(500, { message: 'Erreur lors de la création du template' });
 		}
 
 		throw redirect(303, `/dashboard/teacher/contenu/worksheets/templates/${template.id}`);
@@ -181,7 +181,7 @@ export const actions: Actions = {
 
 		if (dbError) {
 			logger.error('Failed to update template:', dbError);
-			return fail(500, { message: 'Erreur lors de la mise a jour du template' });
+			return fail(500, { message: 'Erreur lors de la mise à jour du template' });
 		}
 
 		// Le style du gabarit porte son nom dans le menu de la fiche (D10)
@@ -195,6 +195,6 @@ export const actions: Actions = {
 			});
 		}
 
-		return { success: true, message: 'Template mis a jour' };
+		return { success: true, message: 'Template mis à jour' };
 	}
 };

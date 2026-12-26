@@ -94,6 +94,83 @@ describe('dessinerBlocs', () => {
 		expect(r.markdown).not.toMatch(/aria-label="[^"]*cube/i);
 	});
 
+	it('patron à regarder : contour et plis, rien à signaler', () => {
+		const r = dessinerBlocs('```patron\nsolide: cube\nforme: 1\n```');
+		expect(r.nonDessines).toEqual([]);
+		expect(r.markdown).toContain('class="pat-dessin"');
+		expect(r.markdown).toContain('pat-pli');
+		expect(r.solutions).toEqual([]);
+		expect(r.avertissements).toEqual([]);
+	});
+
+	it('patron à désigner : la face attendue dans la solution, pas dans l’énoncé', () => {
+		const r = dessinerBlocs(
+			'```patron\nsolide: cube\nforme: 1\nmarquer: face 1\ndesigner: opposee\n```'
+		);
+		expect(r.nonDessines).toEqual([]);
+		expect(r.markdown).toContain('class="pat-dessin"');
+		expect(r.markdown).not.toContain('pat-attendue');
+		expect(r.solutions).toHaveLength(1);
+		expect(r.solutions[0].match(/class="pat-attendue"/g)).toHaveLength(1);
+		// Face marquée en haut de la croix, face opposée en bas
+		expect(r.markdown).toContain(
+			'class="pat-marquee" points="1.55,1.55 3.05,1.55 3.05,0.05 1.55,0.05"'
+		);
+		expect(r.solutions[0]).toContain(
+			'class="pat-attendue" points="1.55,3.05 3.05,3.05 3.05,4.55 1.55,4.55"'
+		);
+	});
+
+	it('patron à compléter : faces données et emplacements ; la solution pose la face qui manque', () => {
+		const r = dessinerBlocs('```patron\nsolide: cube\nforme: 1\ncompleter: 5\n```');
+		expect(r.nonDessines).toEqual([]);
+		expect(r.markdown.match(/class="pat-carre"/g)).toHaveLength(5);
+		expect(r.markdown).toContain('class="pat-emplacement"');
+		expect(r.solutions).toHaveLength(1);
+		expect(r.solutions[0].match(/class="pat-carre"/g)).toHaveLength(5);
+		expect(r.solutions[0].match(/class="pat-carre pat-pose"/g)).toHaveLength(1);
+		// La case 5 retirée de la croix : rangée 2, colonne 4 du quadrillage
+		expect(r.solutions[0]).toContain('class="pat-carre pat-pose" x="4.05" y="2.05"');
+		expect(r.solutions[0]).not.toContain('pat-emplacement');
+	});
+
+	it('robot seul : quadrillage et robot tourné dans son sens, sans solution', () => {
+		const r = dessinerBlocs(
+			'```robot\nquadrillage: 5 x 4\ncodage: avance-pivote\ndépart: 3, 3, droite\n```'
+		);
+		expect(r.nonDessines).toEqual([]);
+		expect(r.markdown).toContain('class="rb-dessin"');
+		expect(r.markdown.match(/class="rb-case"/g)).toHaveLength(20);
+		expect(r.markdown).toContain('rotate(90)');
+		expect(r.solutions).toEqual([]);
+	});
+
+	it('robot à produire : case verte, cases grises ; la solution trace un code le plus court', () => {
+		const r = dessinerBlocs(
+			'```robot\nquadrillage: 6 x 4\ndépart: 1, 1\narrivée: 4, 3\ninterdites: 2, 1\nproduire: oui\n```'
+		);
+		expect(r.markdown.match(/class="rb-arrivee"/g)).toHaveLength(1);
+		expect(r.markdown.match(/class="rb-grise"/g)).toHaveLength(1);
+		expect(r.markdown).not.toContain('rb-attendu');
+		expect(r.solutions).toHaveLength(1);
+		// 5 pas : 6 centres de case
+		const trace = r.solutions[0].match(/class="rb-attendu" points="([^"]*)"/);
+		const points = trace?.[1].split(' ');
+		expect(points).toHaveLength(6);
+		// (1, 1) en bas à gauche : départ en bas, arrivée colonne 4, ligne 3
+		expect(points?.[0]).toBe('0.5,3.5');
+		expect(points?.[5]).toBe('3.5,1.5');
+	});
+
+	it('robot à exécuter : le code en cartes, sans case verte ; la solution pose le robot à l’arrivée', () => {
+		const r = dessinerBlocs('```robot\nquadrillage: 5 x 5\ndépart: 1, 1\nexecuter: → → ↑\n```');
+		expect(r.markdown.match(/class="rb-carte"/g)).toHaveLength(3);
+		expect(r.markdown).not.toContain('rb-arrivee');
+		expect(r.solutions).toHaveLength(1);
+		// colonne 3, ligne 2 : coin haut gauche (2, 3) sur un quadrillage de 5 lignes
+		expect(r.solutions[0]).toContain('class="rb-arrivee" x="2" y="3"');
+	});
+
 	it('cubes : un cube seul = trois faces (dessus, devant, côté)', () => {
 		const r = dessinerBlocs('```cubes\nhauteurs: 1\n```');
 		expect(r.nonDessines).toEqual([]);
@@ -794,6 +871,21 @@ describe('exemplesDuModele', () => {
 	it('bloc non dessiné : signalé une fois pour le modèle', () => {
 		const r = exemplesDuModele(modele('07-addition-posee.json'));
 		expect(r.nonDessines).toEqual(['operation']);
+	});
+
+	it('robot : l’attendu se lit comme un code, ou comme une case', () => {
+		const [m] = lireLot('tests/fixtures/lot-questions-robot-patron').map((x) => x.modele);
+		const r = exemplesDuModele(m);
+		expect(r.nonDessines).toEqual([]);
+		expect(r.exemples.map((e) => e.answer)).toEqual(['↑ ↑ → → →', 'colonne 3, ligne 2']);
+		for (const e of r.exemples) expect(e.solution).not.toBe('');
+	});
+
+	it('patron : l’attendu dit la face, ou renvoie au dessin, jamais la grille', () => {
+		const [, m] = lireLot('tests/fixtures/lot-questions-robot-patron').map((x) => x.modele);
+		const r = exemplesDuModele(m);
+		expect(r.nonDessines).toEqual([]);
+		expect(r.exemples.map((e) => e.answer)).toEqual(['face 6', 'le patron complet, dessiné']);
 	});
 });
 

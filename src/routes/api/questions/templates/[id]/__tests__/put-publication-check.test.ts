@@ -8,19 +8,27 @@
  * `validateTemplate` : une question dont un tirage casse atteignait les élèves.
  *
  * Modèle de la forme réelle (#139, « Trouver le double »), cassé de façon que
- * `validateTemplate` ne voie rien : `sqrt(a-8)` n'existe pas pour a < 8, et
+ * `validateTemplate` ne voie rien : `sqrt(a-40)` n'existe pas pour a < 40, et
  * les specs (a = 40, 100, 13) restent vertes.
+ *
+ * Depuis l'écart L182 (décision de David du 2026-12-18), un tirage dont le calcul est
+ * impossible est refait : un modèle qui casse pour CERTAINES valeurs passe (l'élève ne
+ * voit jamais le tirage cassé). Le contrôle refuse le modèle dont les nouveaux essais
+ * s'épuisent : ici, `a` tiré dans 1..9, tous les tirages de la 1re variation cassent.
  */
 import { describe, it, expect } from 'vitest';
 import { callPost, callPut, fakeDb, FIXTURE, templateRow, type FakeDb } from './fake-templates-db';
 
-const BROKEN_ANSWER = '{{eval:2*a+sqrt(a-8)-sqrt(a-8)}}';
+const BROKEN_ANSWER = '{{eval:2*a+sqrt(a-40)-sqrt(a-40)}}';
+/** `a` tiré sous 40 : chaque tirage de la 1re variation casse */
+const BROKEN_SHARED = { variables: [{ name: 'a', expression: '1..9' }] };
 
 function breakFirstDraw(db: FakeDb) {
 	const variations = db.question_templates[0].variations as Array<{
 		blanks: Array<{ expectedAnswer: string }>;
 	}>;
 	variations[0].blanks[0].expectedAnswer = BROKEN_ANSWER;
+	db.question_templates[0].shared = structuredClone(BROKEN_SHARED);
 }
 
 describe('PUT : publication contrôlée par checkTemplate', () => {
@@ -34,6 +42,18 @@ describe('PUT : publication contrôlée par checkTemplate', () => {
 		expect(body.errors.join(' ')).toMatch(/tirage\(s\) en échec sur 100/);
 		expect(db.updates).toEqual([]);
 		expect(db.question_templates[0].status).toBe('draft');
+	});
+
+	it('L182 : tirages qui cassent pour CERTAINES valeurs (a < 8) → refaits, publication acceptée', async () => {
+		const db = fakeDb();
+		const variations = db.question_templates[0].variations as Array<{
+			blanks: Array<{ expectedAnswer: string }>;
+		}>;
+		variations[0].blanks[0].expectedAnswer = '{{eval:2*a+sqrt(a-8)-sqrt(a-8)}}';
+		const response = await callPut(db, { status: 'published' });
+
+		expect(response.status).toBe(200);
+		expect(db.question_templates[0].status).toBe('published');
 	});
 
 	it('brouillon dont une spec est rouge → publication refusée (400)', async () => {
@@ -65,7 +85,7 @@ describe('PUT : publication contrôlée par checkTemplate', () => {
 			blanks: Array<{ expectedAnswer: string }>;
 		}>;
 		variations[0].blanks[0].expectedAnswer = BROKEN_ANSWER;
-		const response = await callPut(db, { variations });
+		const response = await callPut(db, { variations, shared: structuredClone(BROKEN_SHARED) });
 
 		expect(response.status).toBe(400);
 		expect(db.updates).toEqual([]);
@@ -93,7 +113,7 @@ describe('PUT : publication contrôlée par checkTemplate', () => {
 			blanks: Array<{ expectedAnswer: string }>;
 		}>;
 		variations[0].blanks[0].expectedAnswer = BROKEN_ANSWER;
-		const response = await callPut(db, { variations });
+		const response = await callPut(db, { variations, shared: structuredClone(BROKEN_SHARED) });
 
 		expect(response.status).toBe(200);
 		expect(db.updates).toHaveLength(1);
@@ -119,7 +139,7 @@ describe('POST : créer directement publié passe le même contrôle', () => {
 	it('modèle dont des tirages cassent, créé publié → 400, rien inséré', async () => {
 		const db = fakeDb();
 		db.question_templates = [];
-		const body = createBody('published');
+		const body = { ...createBody('published'), shared: structuredClone(BROKEN_SHARED) };
 		(body.variations[0] as { blanks: Array<{ expectedAnswer: string }> }).blanks[0].expectedAnswer =
 			BROKEN_ANSWER;
 		const response = await callPost(db, body);
@@ -133,7 +153,7 @@ describe('POST : créer directement publié passe le même contrôle', () => {
 	it('le même modèle cassé reste créable en brouillon', async () => {
 		const db = fakeDb();
 		db.question_templates = [];
-		const body = createBody('draft');
+		const body = { ...createBody('draft'), shared: structuredClone(BROKEN_SHARED) };
 		(body.variations[0] as { blanks: Array<{ expectedAnswer: string }> }).blanks[0].expectedAnswer =
 			BROKEN_ANSWER;
 		const response = await callPost(db, body);

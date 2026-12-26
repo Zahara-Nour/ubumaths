@@ -1,0 +1,191 @@
+{
+	"id": "2495a25f-ed4d-4dac-b9af-9cadce544438",
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-248"
+	},
+	"title": "Cours : vrai ou faux sur les ensembles de nombres",
+	"description": "Vrai ou faux : entiers décimaux, décimaux rationnels, 1/3 non décimal, π irrationnel, √9 entier",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tout entier relatif est un nombre décimal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : un entier $n$ s'écrit $\\dfrac{n}{10^0}$, et $\\mathbb{Z}\\subset 𝔻$."
+				]
+			},
+			"hint": "Pense aux inclusions ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et cherche une écriture en fraction."
+		},
+		{
+			"statement": "Tout nombre décimal est un nombre rationnel.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : un décimal $\\dfrac{a}{10^n}$ est un quotient de deux entiers, et $𝔻\\subset\\mathbb{Q}$."
+				]
+			},
+			"hint": "Pense aux inclusions ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et cherche une écriture en fraction."
+		},
+		{
+			"statement": "$\\dfrac{1}{3}$ est un nombre décimal.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $\\dfrac{1}{3}$ est rationnel, mais il ne s'écrit pas $\\dfrac{a}{10^n}$ ; son écriture décimale $0{,}333\\ldots$ ne s'arrête pas."
+				]
+			},
+			"hint": "Pense aux inclusions ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et cherche une écriture en fraction."
+		},
+		{
+			"statement": "$\\pi$ est un nombre rationnel.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $\\pi$ est irrationnel. $\\dfrac{22}{7}$ et $3{,}14$ n'en sont que des valeurs approchées."
+				]
+			},
+			"hint": "Pense aux inclusions ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et cherche une écriture en fraction."
+		},
+		{
+			"statement": "$\\sqrt{9}$ est un nombre irrationnel.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $\\sqrt{9}=3$, un entier. Une racine carrée n'est pas toujours irrationnelle."
+				]
+			},
+			"hint": "Pense aux inclusions ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, et cherche une écriture en fraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

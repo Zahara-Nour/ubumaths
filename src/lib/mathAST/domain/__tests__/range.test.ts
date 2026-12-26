@@ -288,10 +288,18 @@ describe('computeRange()', () => {
 				expect(containsValue(rangeOf(result), -0.1)).toBe(false);
 			});
 
-			it('arctan(x) on ℝ returns null (exact range not computable)', () => {
+			it('arctan(x) sur ℝ : ]-π/2 ; π/2[ (limites exactes, V212)', () => {
 				const result = computeRange(func('arctan', [variable('x')]), 'x');
-				// arctan limits exist (±π/2) but solver may not handle arctan derivative
-				expect(result.range).toBeNull();
+				const halfPi = { type: 'division', numerator: { type: 'constant', constant: 'pi' } };
+				expect(result.range).toMatchObject({
+					kind: 'interval_set',
+					intervals: [
+						{
+							lower: { type: 'open', value: { type: 'opposite', operand: halfPi } },
+							upper: { type: 'open', value: halfPi }
+						}
+					]
+				});
 			});
 		});
 

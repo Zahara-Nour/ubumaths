@@ -1,0 +1,15 @@
+{
+	"title": "Poignées de main, podiums et parcours de natation",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"denombrement",
+		"variables-aleatoires",
+		"loi-binomiale",
+		"probabilites-conditionnelles"
+	],
+	"points": ["TSPE-318", "TSPE-319", "TSPE-507", "TSPE-518", "TSPE-616", "TSPE-619"],
+	"tags": [],
+	"official": "25-MATJ1AS1",
+	"notes": []
+}

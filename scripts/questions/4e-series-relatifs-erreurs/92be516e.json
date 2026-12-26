@@ -1,0 +1,329 @@
+{
+	"id": "92be516e-abb8-44a7-b628-f0db0fd3ce65",
+	"title": "Somme de deux opposés",
+	"description": "Savoir que la somme de deux nombres opposés est nulle : −7,5 + 7,5 = 0 ; −7,5 + ? = 0 ; −7,5 + 9 + 7,5",
+	"grades": ["4"],
+	"level": 8,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-X/5}}",
+							"message": "Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{eval:X/5}}",
+							"message": "Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle.",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$$-{{x}} + {{x}} = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..999"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				}
+			],
+			"conditions": ["mod(X,10)!=0"],
+			"correction": {
+				"steps": [
+					"**Nombres opposés.** Deux nombres opposés ont la même distance à zéro et des signes contraires : leur somme est égale à $0$.",
+					"$\\textcolor{{{color:primary.1}}}{-{{x}}}$ et $\\textcolor{{{color:primary.1}}}{{{x}}}$ sont opposés.",
+					"$$-{{x}} + {{x}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-X/10}}",
+							"message": "Le nombre cherché est l'opposé de celui qui est écrit : ajoute-le pour obtenir zéro.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "0",
+							"message": "Zéro est le résultat de la somme : le nombre cherché est celui qu'il faut ajouter pour l'obtenir.",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$$-{{x}} + ? = 0$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..999"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				}
+			],
+			"conditions": ["mod(X,10)!=0"],
+			"correction": {
+				"steps": [
+					"**Nombres opposés.** Deux nombres opposés ont la même distance à zéro et des signes contraires : leur somme est égale à $0$.",
+					"Le nombre qui, ajouté à $-{{x}}$, donne $0$ est l'opposé de $-{{x}}$ : $\\textcolor{{{color:primary.0}}}{{{x}}}$.",
+					"$$-{{x}} + \\textcolor{{{color:primary.0}}}{{{x}}} = 0$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-X/5}}",
+							"message": "Les deux nombres opposés s'annulent : il ne reste que l'autre terme.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{eval:b+X/5}}",
+							"message": "Les deux nombres opposés s'annulent : il ne reste que l'autre terme.",
+							"label": "Erreur prévue"
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"message": "Tu t'es trompé de signe : les deux nombres opposés s'annulent et il reste un nombre positif.",
+							"label": "Erreur prévue"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$$-{{x}} + {{b}} + {{x}} = ?$$",
+			"variables": [
+				{
+					"name": "X",
+					"expression": "1..999"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["mod(X,10)!=0"],
+			"correction": {
+				"steps": [
+					"**Nombres opposés.** Deux nombres opposés ont la même distance à zéro et des signes contraires : leur somme est égale à $0$.",
+					"On regroupe les opposés : $\\textcolor{{{color:primary.1}}}{-{{x}}}$ et $\\textcolor{{{color:primary.1}}}{{{x}}}$.",
+					"$$-{{x}} + {{b}} + {{x}} = \\textcolor{{{color:primary.1}}}{(-{{x}} + {{x}})} + {{b}} = \\textcolor{{{color:primary.1}}}{0} + {{b}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"description": "−7,5 + 7,5 = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"description": "Erreur : −15 (les deux nombres négatifs)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"description": "Erreur : 15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"description": "−7,5 + 7,5 = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"description": "Erreur : −7,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"description": "−7,5 + 9 + 7,5 = 9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"description": "Erreur : 9 − 15 = −6",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"description": "Erreur : 9 + 15 = 24",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle.",
+			"variationIndex": 0,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle.",
+			"variationIndex": 0,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux nombres opposés ne s'ajoutent pas en doublant : leur somme est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le nombre cherché est l'opposé de celui qui est écrit : ajoute-le pour obtenir zéro.",
+			"variationIndex": 1,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["-7,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre cherché est l'opposé de celui qui est écrit : ajoute-le pour obtenir zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : Zéro est le résultat de la somme : le nombre cherché est celui qu'il faut ajouter pour l'obtenir.",
+			"variationIndex": 1,
+			"variables": {
+				"X": "75",
+				"x": "7.5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro est le résultat de la somme : le nombre cherché est celui qu'il faut ajouter pour l'obtenir."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les deux nombres opposés s'annulent : il ne reste que l'autre terme.",
+			"variationIndex": 2,
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres opposés s'annulent : il ne reste que l'autre terme."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les deux nombres opposés s'annulent : il ne reste que l'autre terme.",
+			"variationIndex": 2,
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres opposés s'annulent : il ne reste que l'autre terme."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu t'es trompé de signe : les deux nombres opposés s'annulent et il reste un nombre positif.",
+			"variationIndex": 2,
+			"variables": {
+				"X": "75",
+				"b": "9",
+				"x": "7.5"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : les deux nombres opposés s'annulent et il reste un nombre positif."
+			}
+		}
+	]
+}

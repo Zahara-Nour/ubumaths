@@ -168,3 +168,21 @@ describe('tickLabelStride', () => {
 		expect(tickLabelStride(ticks(['0']), 200)).toBe(1);
 	});
 });
+
+// Outil 114 (revue) : les morceaux empilés sont l'un sur l'autre, une seule valeur de large
+describe('fitBarScene — barres empilées', () => {
+	it('valeurs: oui ne fait pas défiler un diagramme empilé qui tient sans elles', () => {
+		const source =
+			'couches: A ; B ; C\nX = 1200 ; 3400 ; 2100\nY = 1500 ; 2600 ; 1800\nZ = 1100 ; 3000 ; 2500';
+		const spec = (s: string) => parseStatChartContent('barres', s).spec!;
+		const rebuild = (withValues: boolean) => (width: number) =>
+			buildStatChartScene(spec(withValues ? `${source}\nvaleurs: oui` : source), {
+				plotWidth: width
+			}) as BarScene;
+		const natural = (withValues: boolean) =>
+			buildStatChartScene(spec(withValues ? `${source}\nvaleurs: oui` : source)) as BarScene;
+		const without = fitBarScene(natural(false), 320, rebuild(false));
+		const withValues = fitBarScene(natural(true), 320, rebuild(true));
+		expect(withValues.viewWidth).toBe(without.viewWidth);
+	});
+});

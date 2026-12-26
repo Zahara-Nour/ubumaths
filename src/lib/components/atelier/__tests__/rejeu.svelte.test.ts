@@ -147,7 +147,7 @@ describe('rejouer un historique', () => {
 		);
 
 		await vi.waitFor(() =>
-			expect(container.textContent).toContain('Ce fichier n’est pas un historique de Calcul.')
+			expect(container.textContent).toContain('Ce fichier n’est pas un historique de la console.')
 		);
 		expect(atelier.names).toEqual(['g']);
 	});

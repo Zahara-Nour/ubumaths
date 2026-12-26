@@ -1,0 +1,267 @@
+{
+	"id": "74faa0b3-b2c0-4705-815c-370b86faa17f",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Méthode : quels instruments pour construire un triangle ?",
+	"description": "Choix des instruments : trois longueurs → règle et compas ; deux longueurs et un angle, un côté et deux angles → règle et rapporteur (mesures tirées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{a}}\\,\\text{cm}$, $AC={{b}}\\,\\text{cm}$ et $BC={{c}}\\,\\text{cm}$. De quels instruments a-t-on besoin ?\n\n```choix\n- La règle graduée et le compas\n- La règle graduée et le rapporteur\n- Le compas seul\n- L'équerre seule\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît **trois longueurs** : on trace $[AB]$ à la règle, puis deux arcs de cercle au **compas**, de centres $A$ et $B$.",
+					"Le rapporteur sert à tracer des angles : ici, aucun angle n'est donné. Le compas seul ne trace pas le premier côté."
+				]
+			},
+			"hint": "Les données sont-elles des longueurs ou des angles ?"
+		},
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{a}}\\,\\text{cm}$, $AC={{b}}\\,\\text{cm}$ et $\\widehat{BAC}={{x}}^\\circ$. De quels instruments a-t-on besoin ?\n\n```choix\n- La règle graduée et le rapporteur\n- La règle graduée et le compas\n- Le rapporteur seul\n- L'équerre seule\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "x",
+					"expression": "35..75"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace $[AB]$ à la règle, puis l'angle de ${{x}}^\\circ$ en $A$ au **rapporteur**, et on reporte $AC={{b}}\\,\\text{cm}$ à la règle sur ce côté.",
+					"Sans rapporteur, on ne trace pas l'angle ; sans règle, on ne trace pas les côtés."
+				]
+			},
+			"hint": "Un angle est donné : quel instrument trace un angle ?"
+		},
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{a}}\\,\\text{cm}$, $\\widehat{BAC}={{x}}^\\circ$ et $\\widehat{ABC}={{y}}^\\circ$. De quels instruments a-t-on besoin ?\n\n```choix\n- La règle graduée et le rapporteur\n- La règle graduée et le compas\n- Le compas seul\n- L'équerre seule\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "x",
+					"expression": "30..60"
+				},
+				{
+					"name": "y",
+					"expression": "40..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace $[AB]$ à la règle, puis un angle au **rapporteur** à chaque bout : en $A$ ${{x}}^\\circ$, en $B$ ${{y}}^\\circ$.",
+					"Le compas reporte des longueurs : ici, on ne connaît qu'une longueur."
+				]
+			},
+			"hint": "Deux angles sont donnés : quel instrument trace un angle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "règle et compas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : règle et rapporteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équerre seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "règle et rapporteur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"x": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : règle et compas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"x": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rapporteur seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"x": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équerre seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"x": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "règle et rapporteur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : règle et compas",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : compas seul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équerre seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"x": "40",
+				"y": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

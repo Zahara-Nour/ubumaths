@@ -114,7 +114,7 @@ async function fillAssessmentConfig(
  */
 async function _addQuestionsToCart(page: Page, questionCount: number = 5): Promise<void> {
 	// Navigate to Automaths
-	await page.goto('/automaths');
+	await page.goto('/automaths/catalogue');
 	await page.waitForSelector('h1', { state: 'visible' });
 
 	// Add questions to cart (implementation depends on Automaths UI)

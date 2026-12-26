@@ -140,7 +140,7 @@ describe('CarnetView', () => {
 	it('liens du cahier et du cours de la classe', async () => {
 		const screen = await render(CarnetView, { carnet: carnet() });
 		await expect
-			.element(screen.getByRole('link', { name: 'Cahier de textes — 4e B' }))
+			.element(screen.getByRole('link', { name: 'Cahier de texte — 4e B' }))
 			.toHaveAttribute('href', '/cahier/AbCdEfGhJkMnPqRs');
 		await expect
 			.element(screen.getByRole('link', { name: 'Cours — 4e B' }))

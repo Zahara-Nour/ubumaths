@@ -1,0 +1,39 @@
+Bataille contre le Czar : ambiance sonore du tableau projeté
+============================================================
+
+Tous les enregistrements sont sous licence CC0 1.0 (domaine public,
+https://creativecommons.org/publicdomain/zero/1.0/), vérifiée sur la page de
+chaque son le 2026-12-19. Aucune attribution n'est exigée ; on cite quand même
+leurs auteurs, par courtoisie.
+
+Fichiers tirés des aperçus de Freesound, puis découpés, adoucis (fondus),
+normalisés, mis en mono et réencodés en AAC 64 kbit/s.
+
+  bouclier.m4a    « shield guard », nekoninja
+                  https://freesound.org/s/370203/
+  tambour.m4a     « Alfaia Hit », Sassaby
+                  https://freesound.org/s/509528/
+  cor.m4a         « war horn.wav », adharca
+                  https://freesound.org/s/539956/
+  coup.m4a        « Sword Impact », velcronator
+                  https://freesound.org/s/733887/
+  etoile.m4a      « Thin bell ding 1 », Khrinx
+                  https://freesound.org/s/333696/
+  tonnerre.m4a    « Short_Thunder_Mid.wav », SholeColtis
+                  https://freesound.org/s/683421/
+  grognement.m4a  « MonsterGrowl.mp3 », yatoimtop
+                  https://freesound.org/s/171178/
+  roulement.m4a   « drum roll », owowowwo
+                  https://freesound.org/s/197763/
+  fracas.m4a      « CrashingMetalObjects.wav », Sclolex
+                  https://freesound.org/s/178202/
+  ricanement.m4a  « Evil Laugh_1.wav », NinjaSharkStudios
+                  https://freesound.org/s/646307/
+  vent.m4a        « Wind__Artic__Cold.wav », cobratronik (bouclé en fondu enchaîné)
+                  https://freesound.org/s/117136/
+  tambours.m4a    « War Drum Loop », PearceWilsonKing (bouclé en fondu enchaîné)
+                  https://freesound.org/s/274223/
+
+La clameur et la fanfare de la victoire sont celles du Grand Prix
+(static/sounds/grand-prix/). Le tic-tac du sablier est synthétisé par le
+navigateur (Web Audio).

@@ -1,0 +1,27 @@
+{
+	"title": "Un basketteur aux lancers-francs : 16 tirs, puis 3",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires", "derivation", "continuite-tvi"],
+	"points": [
+		"TSPE-618",
+		"TSPE-526",
+		"TSPE-510",
+		"TSPE-619",
+		"1SPE-355",
+		"1SPE-283",
+		"TSPE-430",
+		"TSPE-431",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235"
+	],
+	"tags": [],
+	"official": "26-MATJ2JA1",
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

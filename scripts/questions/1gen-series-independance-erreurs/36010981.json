@@ -1,0 +1,469 @@
+{
+	"id": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+	"title": "Probabilité d'une réunion d'événements indépendants",
+	"description": "Calculer P(A∩B) = P(A)×P(B) pour A et B indépendants, puis P(A∪B) = P(A)+P(B)−P(A∩B)",
+	"grades": ["1_SPE", "1_TECHNO", "1_GEN"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10+b/10}}",
+							"message": "Tu as ajouté les probabilités : pour deux évènements indépendants, la probabilité que les deux se réalisent est le produit des deux probabilités.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:0}}",
+							"message": "Tu as confondu indépendants et incompatibles : $A$ et $B$ peuvent se réaliser ensemble, la probabilité de $A\\cap B$ est le produit des deux probabilités.",
+							"label": "Incompatibles"
+						},
+						{
+							"answer": "{{eval:min(a/10,b/10)}}",
+							"message": "Tu as pris la plus petite des deux probabilités : la probabilité de $A\\cap B$ est le produit des deux.",
+							"label": "Plus petite"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(10*a+10*b-a*b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10+b/10}}",
+							"message": "Tu as oublié de retirer la probabilité de $A\\cap B$ : elle est comptée deux fois dans la somme.",
+							"label": "Intersection pas retirée"
+						},
+						{
+							"answer": "{{eval:(a/10)*(b/10)}}",
+							"message": "C'est la probabilité de $A\\cap B$ : on demande celle de $A\\cup B$.",
+							"label": "Intersection"
+						},
+						{
+							"answer": "{{if:((10-a)*(10-b)-(10*a+10*b)+a*b)*((10-a)*(10-b)-(10*a+10*b))*((10-a)*(10-b)-a*b)!=0|{{eval:(1-a/10)*(1-b/10)}}|{{eval:a/10+b/10}}}}",
+							"message": "C'est la probabilité que ni $A$ ni $B$ ne se réalise : $A\\cup B$ en est le contraire.",
+							"label": "Ni A ni B"
+						}
+					]
+				}
+			],
+			"statement": "$A$ et $B$ sont deux événements **indépendants** tels que $P(A)={{eval:a/10;d}}$ et $P(B)={{eval:b/10;d}}$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$\n\n$P(A\\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["mod(a*b,10) != 0"],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ sont indépendants : $P(A\\cap B)=P(A)\\times P(B)={{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:a*b/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:a*b/100}} }$.",
+					"Pour toute réunion, $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)={{eval:a/10;d}}+{{eval:b/10;d}}-{{eval:a*b/100;d}}={{eval:(10*a+10*b-a*b)/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(10*a+10*b-a*b)/100}} }$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*r/(q*s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q+r/s}}",
+							"message": "Tu as ajouté les probabilités : pour deux évènements indépendants, la probabilité que les deux se réalisent est le produit des deux probabilités.",
+							"label": "Somme"
+						},
+						{
+							"answer": "{{eval:0}}",
+							"message": "Tu as confondu indépendants et incompatibles : $A$ et $B$ peuvent se réaliser ensemble, la probabilité de $A\\cap B$ est le produit des deux probabilités.",
+							"label": "Incompatibles"
+						},
+						{
+							"answer": "{{eval:min(p/q,r/s)}}",
+							"message": "Tu as pris la plus petite des deux probabilités : la probabilité de $A\\cap B$ est le produit des deux.",
+							"label": "Plus petite"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:p/q+r/s-p*r/(q*s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/q+r/s}}",
+							"message": "Tu as oublié de retirer la probabilité de $A\\cap B$ : elle est comptée deux fois dans la somme.",
+							"label": "Intersection pas retirée"
+						},
+						{
+							"answer": "{{eval:(p/q)*(r/s)}}",
+							"message": "C'est la probabilité de $A\\cap B$ : on demande celle de $A\\cup B$.",
+							"label": "Intersection"
+						},
+						{
+							"answer": "{{if:((q-p)*(s-r)-(p*s+r*q)+p*r)*((q-p)*(s-r)-(p*s+r*q))*((q-p)*(s-r)-p*r)!=0|{{eval:(1-p/q)*(1-r/s)}}|{{eval:p/q+r/s}}}}",
+							"message": "C'est la probabilité que ni $A$ ni $B$ ne se réalise : $A\\cup B$ en est le contraire.",
+							"label": "Ni A ni B"
+						}
+					]
+				}
+			],
+			"statement": "$A$ et $B$ sont deux événements **indépendants** tels que $P(A)=\\dfrac{ {{p}} }{ {{q}} }$ et $P(B)=\\dfrac{ {{r}} }{ {{s}} }$.\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$\n\n$P(A\\cup B)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "2..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["p < q", "r < s", "gcd(p,q) = 1", "gcd(r,s) = 1", "q != s"],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ sont indépendants : $P(A\\cap B)=P(A)\\times P(B)=\\dfrac{ {{p}} }{ {{q}} }\\times\\dfrac{ {{r}} }{ {{s}} }=\\textcolor{{{color:primary.0}}}{{{eval:p*r/(q*s)}} }$.",
+					"Pour toute réunion, $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.",
+					"$P(A\\cup B)=\\dfrac{ {{p}} }{ {{q}} }+\\dfrac{ {{r}} }{ {{s}} }-{{eval:p*r/(q*s)}}=\\textcolor{{{color:primary.0}}}{{{eval:p/q+r/s-p*r/(q*s)}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{3}{25}", "\\frac{29}{50}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : 0,3 et 0,4 → 3/25 et 29/50",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,12", "0,58"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : décimaux 0,12 et 0,58",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,12", "0,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : P(A∪B) = P(A) + P(B) = 0,7 (intersection oubliée)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,12", "0,12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : P(A∪B) pris pour P(A)×P(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0", "0,7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : P(A∩B) = 0 (incompatibles) puis 0,7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,12", "58\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "v0 : 58 % refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{12}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"r": "1",
+				"s": "4"
+			},
+			"description": "v1 : 1/3 et 1/4 → 1/12 et 1/2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{12}", "0,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"r": "1",
+				"s": "4"
+			},
+			"description": "v1 : 1/12 et 0,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{12}", "\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"r": "1",
+				"s": "4"
+			},
+			"description": "v1 : P(A∪B) = 1/3 + 1/4 = 7/12",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0,08", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"r": "1",
+				"s": "4"
+			},
+			"description": "v1 : 1/12 arrondi à 0,08 refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{1}{12}", "50\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"r": "1",
+				"s": "4"
+			},
+			"description": "v1 : 50 % refusé",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Somme (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0{,}4", "0{,}36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les probabilités : pour deux évènements indépendants, la probabilité que les deux se réalisent est le produit des deux probabilités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Incompatibles (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0", "0{,}36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu indépendants et incompatibles : $A$ et $B$ peuvent se réaliser ensemble, la probabilité de $A\\cap B$ est le produit des deux probabilités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus petite (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0{,}2", "0{,}36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la plus petite des deux probabilités : la probabilité de $A\\cap B$ est le produit des deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection pas retirée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0{,}04", "0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la probabilité de $A\\cap B$ : elle est comptée deux fois dans la somme."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0{,}04", "0{,}04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de $A\\cap B$ : on demande celle de $A\\cup B$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ni A ni B (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2"
+			},
+			"answers": ["0{,}04", "0{,}64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que ni $A$ ni $B$ ne se réalise : $A\\cup B$ en est le contraire."
+			}
+		},
+		{
+			"description": "Erreur prévue : Somme (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les probabilités : pour deux évènements indépendants, la probabilité que les deux se réalisent est le produit des deux probabilités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Incompatibles (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["0", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as confondu indépendants et incompatibles : $A$ et $B$ peuvent se réaliser ensemble, la probabilité de $A\\cap B$ est le produit des deux probabilités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus petite (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["\\frac{1}{3}", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la plus petite des deux probabilités : la probabilité de $A\\cap B$ est le produit des deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection pas retirée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la probabilité de $A\\cap B$ : elle est comptée deux fois dans la somme."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intersection (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de $A\\cap B$ : on demande celle de $A\\cup B$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ni A ni B (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"q": "2",
+				"p": "1",
+				"s": "3",
+				"r": "1"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que ni $A$ ni $B$ ne se réalise : $A\\cup B$ en est le contraire."
+			}
+		}
+	]
+}

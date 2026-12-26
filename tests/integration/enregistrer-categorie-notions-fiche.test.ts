@@ -132,7 +132,8 @@ async function stored(id: string): Promise<Stored> {
 
 /**
  * Ce que fait la route PUT : préparer (lecture, règle, titre composé), puis
- * appliquer (notions en trop retirées, fiche mise à jour, notions écrites).
+ * appliquer en une transaction (notions en trop retirées, fiche mise à jour,
+ * notions écrites).
  * Rend le message d'erreur 400, ou null.
  */
 async function save(
@@ -156,15 +157,8 @@ async function save(
 		...(request.type ? { type: request.type } : {}),
 		...plan.update
 	};
-	await applyClassification(teacherClient, id, plan, async () => {
-		const { data, error } = await teacherClient
-			.from('worksheets')
-			.update(update)
-			.eq('id', id)
-			.select('id');
-		if (error) throw new Error(`mise à jour refusée : ${error.code} ${error.message}`);
-		expect(data).toHaveLength(1);
-	});
+	const saved = await applyClassification(teacherClient, id, plan, update);
+	expect(saved.id).toBe(id);
 	return null;
 }
 
@@ -473,7 +467,12 @@ describe('route PUT puis GET /api/worksheets/[id]', () => {
 			body: JSON.stringify(body)
 		});
 		try {
-			const response = await PUT({ locals: locals(), params: { id }, request } as never);
+			const response = await PUT({
+				locals: locals(),
+				params: { id },
+				url: new URL('http://localhost/test'),
+				request
+			} as never);
 			return { status: response.status, json: await response.json() };
 		} catch (cause) {
 			if (isHttpError(cause)) return { status: cause.status, json: cause.body };
@@ -496,7 +495,11 @@ describe('route PUT puis GET /api/worksheets/[id]', () => {
 			}
 		});
 
-		const response = await GET({ locals: locals(), params: { id } } as never);
+		const response = await GET({
+			locals: locals(),
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		const { worksheet: read } = (await response.json()) as { worksheet: Record<string, unknown> };
 		expect(read).toMatchObject({
 			category: 'technical_practice',

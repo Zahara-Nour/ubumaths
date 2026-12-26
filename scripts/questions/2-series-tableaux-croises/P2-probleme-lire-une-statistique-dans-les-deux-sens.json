@@ -1,0 +1,937 @@
+{
+	"id": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-385"
+	},
+	"title": "Problème : lire une statistique dans les deux sens",
+	"description": "Titre de journal (« la plupart des blessés graves portaient leur ceinture », vaccin, alarme) et tableau croisé : part dans chaque groupe (au dixième), puis conclure ; pièges : part lue dans l'autre sens, divisé par l'effectif total, effectif au lieu de la part",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une étude porte sur ${{nt}}$ conducteurs accidentés. Un journal titre : « ${{eval:100*a/(a+b)}}\\,\\%$ des blessés graves portaient leur ceinture ».\n\n```tableau-croise\nlignes: Avec ceinture ; Sans ceinture\ncolonnes: Blessé grave ; Pas blessé grave\nAvec ceinture = {{a}} ; {{eval:na-a}}\nSans ceinture = {{b}} ; {{eval:nb-b}}\ncoin: Ceinture \\ Blessure\n```\n\nParmi les conducteurs avec ceinture, la part des blessés graves est $?\\,\\%$ (arrondie au dixième).\n\nParmi les conducteurs sans ceinture, elle est $?\\,\\%$ (arrondie au dixième).\n\nOn peut en conclure que :\n\n```choix\n- la ceinture protège : on est moins souvent blessé grave avec la ceinture\n- la ceinture ne protège pas : la plupart des blessés graves la portaient\n- la ceinture augmente le risque d'être blessé grave\n- on ne peut rien conclure de ces chiffres\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "3..9"
+				},
+				{
+					"name": "al",
+					"expression": "10..24"
+				},
+				{
+					"name": "be",
+					"expression": "11..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:7*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:3*u"
+				},
+				{
+					"name": "na",
+					"expression": "eval:50*al"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10*be"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:na+nb"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:round(1000*a/na)/10"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:round(1000*b/nb)/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de blessés graves : c'est la part des conducteurs avec ceinture parmi les blessés graves. On cherche l'inverse, la part des blessés graves parmi les conducteurs avec ceinture.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*a/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les conducteurs avec ceinture seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:a}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de conducteurs avec ceinture, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*b/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de blessés graves : c'est la part des conducteurs sans ceinture parmi les blessés graves. On cherche l'inverse, la part des blessés graves parmi les conducteurs sans ceinture.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*b/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les conducteurs sans ceinture seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de conducteurs sans ceinture, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les conducteurs avec ceinture, la part des blessés graves est $\\dfrac{ {{a}} }{ {{na}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pa;d}}\\,\\% }$ ; parmi les conducteurs sans ceinture, $\\dfrac{ {{b}} }{ {{nb}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pb;d}}\\,\\% }$.",
+					"La part des blessés graves est $\\textcolor{{{color:primary.0}}}{\\text{plus faible avec la ceinture}}$ : la ceinture protège.",
+					"Le titre du journal divise par le nombre de blessés graves : la plupart des blessés graves portaient leur ceinture parce que la plupart des conducteurs la portent. Ce n'est pas la part qui compare les deux groupes."
+				]
+			},
+			"hint": "Compare la part dans chaque ligne : divise chaque case par le total de sa ligne."
+		},
+		{
+			"statement": "Pendant une épidémie, une étude suit ${{nt}}$ personnes. Un journal titre : « ${{eval:100*a/(a+b)}}\\,\\%$ des malades étaient vaccinés ».\n\n```tableau-croise\nlignes: Vaccinées ; Non vaccinées\ncolonnes: Malade ; Non malade\nVaccinées = {{a}} ; {{eval:na-a}}\nNon vaccinées = {{b}} ; {{eval:nb-b}}\ncoin: Vaccin \\ Maladie\n```\n\nParmi les personnes vaccinées, la part des malades est $?\\,\\%$ (arrondie au dixième).\n\nParmi les personnes non vaccinées, elle est $?\\,\\%$ (arrondie au dixième).\n\nOn peut en conclure que :\n\n```choix\n- le vaccin protège : on est moins souvent malade quand on est vacciné\n- le vaccin ne protège pas : la plupart des malades étaient vaccinés\n- le vaccin rend malade\n- on ne peut rien conclure de ces chiffres\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..12"
+				},
+				{
+					"name": "al",
+					"expression": "10..24"
+				},
+				{
+					"name": "be",
+					"expression": "11..16"
+				},
+				{
+					"name": "a",
+					"expression": "eval:3*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:u"
+				},
+				{
+					"name": "na",
+					"expression": "eval:50*al"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10*be"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:na+nb"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:round(1000*a/na)/10"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:round(1000*b/nb)/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de malades : c'est la part des personnes vaccinées parmi les malades. On cherche l'inverse, la part des malades parmi les personnes vaccinées.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*a/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les personnes vaccinées seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:a}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de personnes vaccinées, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*b/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de malades : c'est la part des personnes non vaccinées parmi les malades. On cherche l'inverse, la part des malades parmi les personnes non vaccinées.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*b/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les personnes non vaccinées seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de personnes non vaccinées, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les personnes vaccinées, la part des malades est $\\dfrac{ {{a}} }{ {{na}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pa;d}}\\,\\% }$ ; parmi les personnes non vaccinées, $\\dfrac{ {{b}} }{ {{nb}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pb;d}}\\,\\% }$.",
+					"La part des malades est $\\textcolor{{{color:primary.0}}}{\\text{plus faible chez les vaccinés}}$ : le vaccin protège.",
+					"Le titre du journal divise par le nombre de malades : la plupart des malades étaient vaccinés parce que la plupart des personnes sont vaccinées. Ce n'est pas la part qui compare les deux groupes."
+				]
+			},
+			"hint": "Compare la part dans chaque ligne : divise chaque case par le total de sa ligne."
+		},
+		{
+			"statement": "Dans une ville, une assurance a suivi ${{nt}}$ maisons pendant un an. Un journal titre : « ${{eval:100*a/(a+b)}}\\,\\%$ des maisons cambriolées avaient une alarme ».\n\n```tableau-croise\nlignes: Avec alarme ; Sans alarme\ncolonnes: Cambriolée ; Non cambriolée\nAvec alarme = {{a}} ; {{eval:na-a}}\nSans alarme = {{b}} ; {{eval:nb-b}}\ncoin: Alarme \\ Cambriolage\n```\n\nParmi les maisons avec alarme, la part des maisons cambriolées est $?\\,\\%$ (arrondie au dixième).\n\nParmi les maisons sans alarme, elle est $?\\,\\%$ (arrondie au dixième).\n\nOn peut en conclure que :\n\n```choix\n- l'alarme protège : une maison est moins souvent cambriolée avec une alarme\n- l'alarme ne protège pas : la plupart des maisons cambriolées en avaient une\n- l'alarme attire les cambrioleurs\n- on ne peut rien conclure de ces chiffres\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..10"
+				},
+				{
+					"name": "al",
+					"expression": "10..24"
+				},
+				{
+					"name": "be",
+					"expression": "11..20"
+				},
+				{
+					"name": "a",
+					"expression": "eval:3*u"
+				},
+				{
+					"name": "b",
+					"expression": "eval:2*u"
+				},
+				{
+					"name": "na",
+					"expression": "eval:50*al"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10*be"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:na+nb"
+				},
+				{
+					"name": "pa",
+					"expression": "eval:round(1000*a/na)/10"
+				},
+				{
+					"name": "pb",
+					"expression": "eval:round(1000*b/nb)/10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:pa}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*a/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de maisons cambriolées : c'est la part des maisons avec alarme parmi les maisons cambriolées. On cherche l'inverse, la part des maisons cambriolées parmi les maisons avec alarme.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*a/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les maisons avec alarme seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:a}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de maisons avec alarme, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pb}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*b/(a+b))/10}}",
+							"message": "Tu as divisé par le nombre de maisons cambriolées : c'est la part des maisons sans alarme parmi les maisons cambriolées. On cherche l'inverse, la part des maisons cambriolées parmi les maisons sans alarme.",
+							"label": "Lue dans l'autre sens"
+						},
+						{
+							"answer": "{{eval:round(1000*b/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les maisons sans alarme seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:b}}",
+							"message": "Tu as donné l'effectif : divise-le par le nombre de maisons sans alarme, en pourcentage.",
+							"label": "Effectif au lieu de la part"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les maisons avec alarme, la part des maisons cambriolées est $\\dfrac{ {{a}} }{ {{na}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pa;d}}\\,\\% }$ ; parmi les maisons sans alarme, $\\dfrac{ {{b}} }{ {{nb}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pb;d}}\\,\\% }$.",
+					"La part des maisons cambriolées est $\\textcolor{{{color:primary.0}}}{\\text{plus faible avec une alarme}}$ : l'alarme protège.",
+					"Le titre du journal divise par le nombre de maisons cambriolées : la plupart des maisons cambriolées avaient une alarme parce que la plupart des maisons en ont une. Ce n'est pas la part qui compare les deux groupes."
+				]
+			},
+			"hint": "Compare la part dans chaque ligne : divise chaque case par le total de sa ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse : 4.4, 10, 0",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "10", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur, case 1 : lue dans l'autre sens (70)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["70", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de blessés graves : c'est la part des conducteurs avec ceinture parmi les blessés graves. On cherche l'inverse, la part des blessés graves parmi les conducteurs avec ceinture."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : divisé par l'effectif total (3.7)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["3.7", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les conducteurs avec ceinture seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : effectif au lieu de la part (35)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["35", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de conducteurs avec ceinture, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : lue dans l'autre sens (30)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "30", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de blessés graves : c'est la part des conducteurs sans ceinture parmi les blessés graves. On cherche l'inverse, la part des blessés graves parmi les conducteurs sans ceinture."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : divisé par l'effectif total (1.6)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "1.6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les conducteurs sans ceinture seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : effectif au lieu de la part (15)",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de conducteurs sans ceinture, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur : conclusion 1",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "10", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 2",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "10", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 3",
+			"variationIndex": 0,
+			"variables": {
+				"u": "5",
+				"a": "35",
+				"b": "15",
+				"al": "16",
+				"be": "15",
+				"na": "800",
+				"nb": "150",
+				"nt": "950",
+				"pa": "4.4",
+				"pb": "10"
+			},
+			"answers": ["4.4", "10", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse : 4, 5.3, 0",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "5.3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur, case 1 : lue dans l'autre sens (75)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["75", "5.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de malades : c'est la part des personnes vaccinées parmi les malades. On cherche l'inverse, la part des malades parmi les personnes vaccinées."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : divisé par l'effectif total (3.2)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["3.2", "5.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les personnes vaccinées seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : effectif au lieu de la part (24)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["24", "5.3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de personnes vaccinées, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : lue dans l'autre sens (25)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "25", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de malades : c'est la part des personnes non vaccinées parmi les malades. On cherche l'inverse, la part des malades parmi les personnes non vaccinées."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : divisé par l'effectif total (1.1)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "1.1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les personnes non vaccinées seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : effectif au lieu de la part (8)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de personnes non vaccinées, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur : conclusion 1",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "5.3", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 2",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "5.3", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 3",
+			"variationIndex": 1,
+			"variables": {
+				"u": "8",
+				"a": "24",
+				"b": "8",
+				"al": "12",
+				"be": "15",
+				"na": "600",
+				"nb": "150",
+				"nt": "750",
+				"pa": "4",
+				"pb": "5.3"
+			},
+			"answers": ["4", "5.3", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse : 1.8, 10, 0",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "10", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur, case 1 : lue dans l'autre sens (60)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["60", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de maisons cambriolées : c'est la part des maisons avec alarme parmi les maisons cambriolées. On cherche l'inverse, la part des maisons cambriolées parmi les maisons avec alarme."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : divisé par l'effectif total (1.6)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.6", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les maisons avec alarme seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 1 : effectif au lieu de la part (18)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["18", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de maisons avec alarme, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : lue dans l'autre sens (40)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "40", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de maisons cambriolées : c'est la part des maisons sans alarme parmi les maisons cambriolées. On cherche l'inverse, la part des maisons cambriolées parmi les maisons sans alarme."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : divisé par l'effectif total (1.1)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "1.1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les maisons sans alarme seulement."
+			}
+		},
+		{
+			"description": "Erreur, case 2 : effectif au lieu de la part (12)",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'effectif : divise-le par le nombre de maisons sans alarme, en pourcentage."
+			}
+		},
+		{
+			"description": "Erreur : conclusion 1",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "10", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 2",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "10", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conclusion 3",
+			"variationIndex": 2,
+			"variables": {
+				"u": "6",
+				"a": "18",
+				"b": "12",
+				"al": "20",
+				"be": "12",
+				"na": "1000",
+				"nb": "120",
+				"nt": "1120",
+				"pa": "1.8",
+				"pb": "10"
+			},
+			"answers": ["1.8", "10", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

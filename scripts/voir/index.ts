@@ -21,23 +21,28 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { chromium, devices, webkit, type Page } from 'playwright';
 import {
-	ACCOUNTS,
+	DESKTOP,
+	NAVIGATION_TIMEOUT,
+	assertLocalBase,
+	launchBrowser,
+	login,
+	keepOnServer,
+	waitUntilLoaded
+} from './navigateur';
+import {
 	VoirError,
 	assertLocalTarget,
 	captureHeight,
 	captureName,
 	formatName,
-	isLocalEnv,
-	isSameServer,
 	isLoginRedirect,
 	parseArgs,
 	pickPort,
 	resolveTarget,
 	slices,
-	type AccountName,
 	type VoirOptions
 } from './logique';
-import { listDevServers, readEnvFiles, readServerEnv, worktreeRoot } from './serveurs';
+import { listDevServers, worktreeRoot } from './serveurs';
 
 // Types
 
@@ -62,57 +67,9 @@ interface Report {
 // Constantes
 
 const OUT_DIR = '.captures/voir';
-const DESKTOP = { width: 1440, height: 900 };
-const NAVIGATION_TIMEOUT = 60_000;
-/** Attente du calme réseau : une page qui interroge sans cesse n'est pas en faute. */
-const IDLE_TIMEOUT = 10_000;
-const LOGIN_TIMEOUT = 15_000;
 const MAX_LISTED = 50;
 
 // Functions
-
-/** Connexion par la page de connexion, comme un utilisateur. Rend `false` si elle est refusée. */
-async function tryLogin(
-	page: Page,
-	origin: string,
-	email: string,
-	password: string
-): Promise<boolean> {
-	await page.goto(`${origin}/auth/login`);
-	// Saisie avant l'hydratation = champs vidés ensuite : attendre la page prête.
-	await page.waitForLoadState('networkidle');
-	await page.locator('input[name="email"]').fill(email);
-	await page.locator('input[type="password"]').fill(password);
-	await page.locator('button[type="submit"]').click();
-	try {
-		await page.waitForURL((url) => !url.pathname.startsWith('/auth/login'), {
-			timeout: LOGIN_TIMEOUT
-		});
-		return true;
-	} catch {
-		return false;
-	}
-}
-
-/** Connecte le premier compte fictif qui existe dans la base locale ; rend son adresse. */
-async function login(page: Page, origin: string, name: AccountName): Promise<string> {
-	for (const account of ACCOUNTS[name]) {
-		if (await tryLogin(page, origin, account.email, account.password)) return account.email;
-	}
-	throw new VoirError(
-		`Connexion refusée pour le compte ${name} (${ACCOUNTS[name].map((a) => a.email).join(', ')}) : ` +
-			'la base locale a-t-elle ses comptes fictifs (pnpm db:neuf) ?'
-	);
-}
-
-async function waitUntilLoaded(page: Page): Promise<void> {
-	try {
-		await page.waitForLoadState('networkidle', { timeout: IDLE_TIMEOUT });
-	} catch {
-		// Page qui interroge en continu : on prend l'image quand même
-	}
-	await page.evaluate(() => document.fonts.ready.then(() => undefined));
-}
 
 /**
  * Hauteur encore cachée sous l'écran, en pixels CSS : le plus grand reste à
@@ -142,38 +99,18 @@ async function look(options: VoirOptions): Promise<Report> {
 	const port = pickPort(servers, root, options.port);
 	const requested = resolveTarget(options.target, port);
 	const origin = new URL(requested).origin;
-	if (options.account) {
-		const serverEnv = readServerEnv(servers.find((server) => server.port === port)?.pid);
-		if (serverEnv === null || !isLocalEnv(readEnvFiles(root), serverEnv))
-			throw new VoirError(
-				'--compte refusé : rien ne prouve que le serveur de ce dossier vise la base locale ' +
-					'(.env.local absent, ou une adresse de Supabase distante dans ses fichiers .env ou ' +
-					'dans la commande qui l’a lancé). Jamais de connexion automatique hors base locale.'
-			);
-	}
+	if (options.account) assertLocalBase(root, servers, port, '--compte refusé');
 
 	const engine = options.chromium ? chromium : webkit;
 	const { defaultBrowserType: _ignored, ...phone } =
 		devices[options.small ? 'iPhone SE (3rd gen)' : 'iPhone 15'];
-	const browser = await engine.launch().catch((error: unknown) => {
-		// Playwright mis à jour sans son navigateur : dire quoi lancer, pas une pile d'appels
-		if (error instanceof Error && error.message.includes("Executable doesn't exist"))
-			throw new VoirError(
-				`Navigateur absent : pnpm exec playwright install ${options.chromium ? 'chromium' : 'webkit'}`
-			);
-		throw error;
-	});
+	const browser = await launchBrowser(engine, options.chromium ? 'chromium' : 'webkit');
 	try {
 		const context = await browser.newContext(options.desktop ? { viewport: DESKTOP } : phone);
 		context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 		// La page ne quitte pas le serveur local : une redirection vers un autre site
 		// est coupée (les ressources externes d'une page locale, elles, se chargent)
-		await context.route('**/*', (route) => {
-			const request = route.request();
-			if (request.isNavigationRequest() && !isSameServer(request.url(), origin))
-				return route.abort('blockedbyclient');
-			return route.continue();
-		});
+		await keepOnServer(context, origin);
 		let account: string | null = null;
 		if (options.account) {
 			const loginPage = await context.newPage();

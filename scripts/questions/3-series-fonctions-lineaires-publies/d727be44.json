@@ -1,0 +1,353 @@
+{
+	"id": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+	"title": "Le coefficient multiplicateur",
+	"description": "Définir le coefficient multiplicateur (arrivée ÷ départ) : de 80 € à 100 €, × 1,25 ; de 80 € à 60 €, × 0,75 ; multiplier par 0,9 est une diminution",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:K/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "C'est l'augmentation en euros : on cherche le nombre par lequel on multiplie le prix de départ.",
+							"label": "Augmentation en euros"
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{ {{b}} }",
+							"message": "Tu as divisé le prix de départ par le nouveau prix : le coefficient se calcule dans l'autre sens.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{K}}",
+							"message": "Tu as écrit le résultat en pourcentage : le coefficient multiplicateur est le quotient lui-même, sans le multiplier par $100$.",
+							"label": "Quotient multiplié par 100"
+						}
+					]
+				}
+			],
+			"statement": "Le prix d'un article passe de ${{a}}~\\unit{€}$ à ${{b}}~\\unit{€}$.\n\nPar quel nombre le prix a-t-il été multiplié ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "110|120|125|150|200"
+				},
+				{
+					"name": "j",
+					"expression": "2..12"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20*j"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*K/100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** C'est le nombre par lequel on multiplie la valeur de départ pour obtenir la valeur d'arrivée : $\\text{coefficient} = \\dfrac{\\text{valeur d'arrivée}}{\\text{valeur de départ}}$.",
+					"$$\\frac{{{b}}}{{{a}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Vérification : ${{a}} \\times {{solution}} = {{b}}$. Le coefficient est plus grand que $1$ : le prix a augmenté."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:K/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}",
+							"message": "C'est la baisse en euros : on cherche le nombre par lequel on multiplie le prix de départ.",
+							"label": "Baisse en euros"
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{ {{b}} }",
+							"message": "Tu as divisé le prix de départ par le nouveau prix : le coefficient se calcule dans l'autre sens.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{K}}",
+							"message": "Tu as écrit le résultat en pourcentage : le coefficient multiplicateur est le quotient lui-même, sans le multiplier par $100$.",
+							"label": "Quotient multiplié par 100"
+						}
+					]
+				}
+			],
+			"statement": "Le prix d'un article passe de ${{a}}~\\unit{€}$ à ${{b}}~\\unit{€}$.\n\nPar quel nombre le prix a-t-il été multiplié ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "K",
+					"expression": "50|60|75|80|90"
+				},
+				{
+					"name": "j",
+					"expression": "2..12"
+				},
+				{
+					"name": "a",
+					"expression": "eval:20*j"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*K/100"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** C'est le nombre par lequel on multiplie la valeur de départ pour obtenir la valeur d'arrivée : $\\text{coefficient} = \\dfrac{\\text{valeur d'arrivée}}{\\text{valeur de départ}}$.",
+					"$$\\frac{{{b}}}{{{a}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"Vérification : ${{a}} \\times {{solution}} = {{b}}$. Le coefficient est plus petit que $1$ : le prix a baissé."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"statement": "Multiplier un prix par ${{x}}$, c'est :\n\n```choix\nmelanger: non\n- une augmentation\n- une diminution\n- ni l'un ni l'autre\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "u",
+					"expression": "1..18"
+				},
+				{
+					"name": "x",
+					"expression": "eval:1+5*u*(1-k)*(2-k)/2/100-5*u*k*(2-k)/100;d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Coefficient multiplicateur.** C'est le nombre par lequel on multiplie la valeur de départ pour obtenir la valeur d'arrivée : $\\text{coefficient} = \\dfrac{\\text{valeur d'arrivée}}{\\text{valeur de départ}}$.",
+					"{{if:k==0|${{x}} > 1$ : le prix grandit, c'est $\\textcolor{{{color:primary.0}}}{\\text{une augmentation}}$.|{{if:k==1|${{x}} < 1$ : le prix diminue, c'est $\\textcolor{{{color:primary.0}}}{\\text{une diminution}}$.|Multiplier par $1$ ne change rien : $\\textcolor{{{color:primary.0}}}{\\text{ni l'un ni l'autre}}$.}}}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1,25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "125",
+				"a": "80",
+				"b": "100",
+				"j": "4"
+			},
+			"description": "80 € → 100 € : 1,25",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "125",
+				"a": "80",
+				"b": "100",
+				"j": "4"
+			},
+			"description": "Erreur : 80/100 = 0,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "125",
+				"a": "80",
+				"b": "100",
+				"j": "4"
+			},
+			"description": "Erreur : la hausse, 20",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"K": "75",
+				"a": "80",
+				"b": "60",
+				"j": "4"
+			},
+			"description": "80 € → 60 € : 0,75",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"K": "75",
+				"a": "80",
+				"b": "60",
+				"j": "4"
+			},
+			"description": "Erreur : 80/60 inversé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"u": "3",
+				"x": "1.15"
+			},
+			"description": "× 1,15 : augmentation",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"u": "2",
+				"x": "0.9"
+			},
+			"description": "× 0,9 : diminution",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"u": "2",
+				"x": "0.9"
+			},
+			"description": "Erreur : × 0,9 « augmentation »",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"u": "2",
+				"x": "1"
+			},
+			"description": "× 1 : ni l'un ni l'autre",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0 augmentation 20",
+			"variationIndex": 0,
+			"variables": {
+				"K": "125",
+				"j": "4",
+				"a": "80",
+				"b": "100"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'augmentation en euros : on cherche le nombre par lequel on multiplie le prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 80 ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"K": "125",
+				"j": "4",
+				"a": "80",
+				"b": "100"
+			},
+			"answers": ["0,8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le prix de départ par le nouveau prix : le coefficient se calcule dans l'autre sens."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0 125",
+			"variationIndex": 0,
+			"variables": {
+				"K": "125",
+				"j": "4",
+				"a": "80",
+				"b": "100"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le résultat en pourcentage : le coefficient multiplicateur est le quotient lui-même, sans le multiplier par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 baisse 20",
+			"variationIndex": 1,
+			"variables": {
+				"K": "75",
+				"j": "4",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la baisse en euros : on cherche le nombre par lequel on multiplie le prix de départ."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 80 ÷ 60",
+			"variationIndex": 1,
+			"variables": {
+				"K": "75",
+				"j": "4",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le prix de départ par le nouveau prix : le coefficient se calcule dans l'autre sens."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1 75",
+			"variationIndex": 1,
+			"variables": {
+				"K": "75",
+				"j": "4",
+				"a": "80",
+				"b": "60"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le résultat en pourcentage : le coefficient multiplicateur est le quotient lui-même, sans le multiplier par $100$."
+			}
+		}
+	]
+}

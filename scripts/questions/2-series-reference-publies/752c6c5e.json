@@ -1,0 +1,261 @@
+{
+	"id": "752c6c5e-8bb3-4e35-9d94-1447a07a2cf4",
+	"title": "Variations de la fonction valeur absolue",
+	"description": "Intervalles où |x| décroît et croît, minimum 0 en 0, tableau de variations à choisir (pièges : |x| croissante comme x, sens inversés)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]-\\infty;0]",
+					"expectedErrors": [
+						{
+							"answer": "[0;+\\infty[",
+							"message": "C'est l'intervalle où $f$ est croissante : à gauche de $0$, la courbe en V descend.",
+							"label": "Intervalles échangés"
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"message": "La fonction valeur absolue n'est pas décroissante sur $\\mathbb{R}$ : elle croît à droite de $0$.",
+							"label": "ℝ"
+						},
+						{
+							"answer": "]-\\infty;0[",
+							"message": "On demande le plus grand intervalle, bornes comprises : $0$ en fait partie.",
+							"label": "Borne ouverte"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction valeur absolue : $f(x)=\\lvert x\\rvert$.\n\nSur quel intervalle $f$ est-elle décroissante ? Donne le plus grand intervalle, bornes comprises.\n\n$I=?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ décroît jusqu'en $0$ puis croît : elle est décroissante sur $\\textcolor{{{color:primary.0}}}{\\left]-\\infty\\,;0\\right]}$.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: \\lvert x\\rvert\n  0: 0, bottom\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "[0;+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;0]",
+							"message": "C'est l'intervalle où $f$ est décroissante : à droite de $0$, la courbe en V monte.",
+							"label": "Intervalles échangés"
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"message": "La fonction valeur absolue n'est pas croissante sur $\\mathbb{R}$ : elle décroît à gauche de $0$.",
+							"label": "ℝ"
+						},
+						{
+							"answer": "]0;+\\infty[",
+							"message": "On demande le plus grand intervalle, bornes comprises : $0$ en fait partie.",
+							"label": "Borne ouverte"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction valeur absolue : $f(x)=\\lvert x\\rvert$.\n\nSur quel intervalle $f$ est-elle croissante ? Donne le plus grand intervalle, bornes comprises.\n\n$I=?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ décroît jusqu'en $0$ puis croît : elle est croissante sur $\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: \\lvert x\\rvert\n  0: 0, bottom\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On note $f$ la fonction valeur absolue : $f(x)=\\lvert x\\rvert$.\n\nQuel est le minimum de $f$ sur $\\mathbb{R}$ ?\n\n$m=?$\n\nEn quelle valeur est-il atteint ?\n\n$x=?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\lvert x\\rvert\\geqslant 0$ pour tout réel $x$, et $f(0)=0$ : le minimum est $\\textcolor{{{color:primary.0}}}{0}$, atteint en $x=\\textcolor{{{color:primary.1}}}{0}$.",
+					"```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: \\lvert x\\rvert\n  0: 0, bottom\n```"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On note $f$ la fonction valeur absolue, étudiée sur $\\left[-{{a}}\\,;{{a}}\\right]$.\n\nQuel est son tableau de variations ?\n\n````choix\n- ```variation\n  variable: x\n  domain: {{eval:-(a)}}, 0, {{a}}\n\n  variation: \\lvert x\\rvert\n    {{eval:-(a)}}: {{a}}, top\n    0: 0, bottom\n    {{a}}: {{a}}, top\n  ```\n- ```variation\n  variable: x\n  domain: {{eval:-(a)}}, 0, {{a}}\n\n  variation: \\lvert x\\rvert\n    {{eval:-(a)}}: -{{a}}, bottom\n    0: 0, top\n    {{a}}: -{{a}}, bottom\n  ```\n- ```variation\n  variable: x\n  domain: {{eval:-(a)}}, 0, {{a}}\n\n  variation: \\lvert x\\rvert\n    {{eval:-(a)}}: -{{a}}, bottom\n    0: 0, center\n    {{a}}: {{a}}, top\n  ```\n- ```variation\n  variable: x\n  domain: {{eval:-(a)}}, 0, {{a}}\n\n  variation: \\lvert x\\rvert\n    {{eval:-(a)}}: {{a}}, top\n    0: 0, center\n    {{a}}: -{{a}}, bottom\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-{{a}})=f({{a}})={{a}}$ et $f(0)=0$ : $f$ décroît de ${{a}}$ à $0$, puis croît de $0$ à ${{a}}$.",
+					"```courbe\nx: -6 ; 6\ny: -1 ; 7\ngrille: 1 ; 1\nf(x) = abs(x) sur [-{{a}} ; {{a}}]   bleu\ntaille: moyenne\ndescription: Courbe en V, pointe à l'origine.\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "]−∞ ; 0]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : [0 ; +∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "[0 ; +∞[",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : ℝ",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Minimum 0 en 0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Le bon tableau",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Erreur : ↗ ↘",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Erreur : croissante (comme x)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : Intervalles échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f$ est croissante : à gauche de $0$, la courbe en V descend."
+			}
+		},
+		{
+			"description": "Erreur prévue : ℝ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction valeur absolue n'est pas décroissante sur $\\mathbb{R}$ : elle croît à droite de $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Borne ouverte",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["]-\\infty;0["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande le plus grand intervalle, bornes comprises : $0$ en fait partie."
+			}
+		},
+		{
+			"description": "Erreur prévue : Intervalles échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f$ est décroissante : à droite de $0$, la courbe en V monte."
+			}
+		},
+		{
+			"description": "Erreur prévue : ℝ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction valeur absolue n'est pas croissante sur $\\mathbb{R}$ : elle décroît à gauche de $0$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Borne ouverte",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande le plus grand intervalle, bornes comprises : $0$ en fait partie."
+			}
+		}
+	]
+}

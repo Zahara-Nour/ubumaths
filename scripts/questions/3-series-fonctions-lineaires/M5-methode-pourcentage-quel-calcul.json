@@ -1,0 +1,180 @@
+{
+	"id": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Méthode : évolution en pourcentage, quel calcul ? (3e)",
+	"description": "Choisir le calcul d'une évolution sans le faire : hausse × 1,15, baisse × 0,85, taux par 92 ÷ 80 (pièges : × 0,15, + 15, écart pris pour un pourcentage)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le prix d'un article augmente de $15~\\%$. Pour obtenir le nouveau prix, que faut-il faire ?\n\n```choix\n- Multiplier l'ancien prix par $1{,}15$\n- Multiplier l'ancien prix par $0{,}15$\n- Ajouter $15$ à l'ancien prix\n- Multiplier l'ancien prix par $15$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de $15~\\%$, c'est multiplier par $1+\\dfrac{15}{100}=1{,}15$.",
+					"Multiplier par $0{,}15$ donnerait seulement le montant de la hausse."
+				]
+			},
+			"hint": "Le coefficient multiplicateur d'une évolution de $t~\\%$ est $1+\\dfrac{t}{100}$ ou $1-\\dfrac{t}{100}$."
+		},
+		{
+			"statement": "Le prix d'un article baisse de $15~\\%$. Pour obtenir le nouveau prix, que faut-il faire ?\n\n```choix\n- Multiplier l'ancien prix par $0{,}85$\n- Multiplier l'ancien prix par $0{,}15$\n- Multiplier l'ancien prix par $1{,}15$\n- Retrancher $15$ de l'ancien prix\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diminuer de $15~\\%$, c'est multiplier par $1-\\dfrac{15}{100}=0{,}85$.",
+					"Multiplier par $0{,}15$ donnerait seulement le montant de la baisse."
+				]
+			},
+			"hint": "Le coefficient multiplicateur d'une évolution de $t~\\%$ est $1+\\dfrac{t}{100}$ ou $1-\\dfrac{t}{100}$."
+		},
+		{
+			"statement": "Le prix d'un article passe de $80$ € à $92$ €. Pour trouver de quel pourcentage il a augmenté, que faut-il faire ?\n\n```choix\n- Calculer $92\\div 80=1{,}15$ : le prix a augmenté de $15~\\%$\n- Calculer $92-80=12$ : le prix a augmenté de $12~\\%$\n- Calculer $80\\div 92$ : c'est le pourcentage cherché\n- Le prix a augmenté de $92~\\%$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient multiplicateur est $92\\div 80=1{,}15=1+\\dfrac{15}{100}$.",
+					"La hausse est de $15~\\%$. L'écart $12$ € est un montant, pas un pourcentage."
+				]
+			},
+			"hint": "Le coefficient multiplicateur d'une évolution de $t~\\%$ est $1+\\dfrac{t}{100}$ ou $1-\\dfrac{t}{100}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× 1,15",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 0,15",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + 15",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 15",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "× 0,85",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 0,15",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 1,15",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : − 15",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "92 ÷ 80",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart 12 %",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 80 ÷ 92",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 92 %",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"intent": "method"
+	}
+}

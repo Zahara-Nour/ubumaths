@@ -1,0 +1,206 @@
+{
+	"id": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TCOMP-237"
+	},
+	"title": "Résoudre une équation exponentielle après transformation",
+	"description": "Équation e^(2x)·e^a = e^(x+b), e^x/e^(c−x) = e^d, (e^x)^n = e^(x+b) : regrouper avec l'équation fonctionnelle, puis comparer les exposants (sans ln)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\mathrm{e}^{2x}\\times\\mathrm{e}^{ {{a}} }=\\mathrm{e}^{x{{b;+}}}$.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+a}}",
+							"message": "$\\mathrm{e}^{2x}\\times\\mathrm{e}^{ {{a}} }=\\mathrm{e}^{2x{{a;+}}}$ : vérifie le signe en passant ${{a}}$ de l'autre côté.",
+							"label": "Signe de a"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{2x}\\times\\mathrm{e}^{ {{a}} }=\\mathrm{e}^{2x{{a;+}}}$, donc l'équation s'écrit $\\mathrm{e}^{2x{{a;+}}}=\\mathrm{e}^{x{{b;+}}}$.",
+					"$2x{{a;+}}=x{{b;+}}\\iff x=\\textcolor{{{color:primary.0}}}{ {{eval:b-a}} }$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ {{c}}-x}}=\\mathrm{e}^{ {{d}} }$.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..7"
+				},
+				{
+					"name": "d",
+					"expression": "1..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c+d)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-c}}",
+							"message": "$\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ {{c}}-x}}=\\mathrm{e}^{x-({{c}}-x)}=\\mathrm{e}^{2x-{{c}}}$ : le $-x$ change de signe.",
+							"label": "x oublié au dénominateur"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ {{c}}-x}}=\\mathrm{e}^{x-({{c}}-x)}=\\mathrm{e}^{2x-{{c}}}$.",
+					"$2x-{{c}}={{d}}\\iff x=\\textcolor{{{color:primary.0}}}{ {{eval:(c+d)/2}} }$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\left(\\mathrm{e}^{x}\\right)^{ {{n}} }=\\mathrm{e}^{x{{b;+}}}$.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"message": "$\\left(\\mathrm{e}^{x}\\right)^{ {{n}} }=\\mathrm{e}^{ {{n}}x}$, pas $\\mathrm{e}^{x}$.",
+							"label": "Puissance oubliée"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{x}\\right)^{ {{n}} }=\\mathrm{e}^{ {{n}}x}$, donc ${{n}}x=x{{b;+}}$.",
+					"${{eval:n-1}}x={{b}}\\iff x=\\textcolor{{{color:primary.0}}}{ {{eval:b/(n-1)}} }$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "e^{2x}e^{3} = e^{x+5} : x = 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{2x}\\times\\mathrm{e}^{ 3 }=\\mathrm{e}^{2x+3}$ : vérifie le signe en passant $3$ de l'autre côté."
+			}
+		},
+		{
+			"description": "e^x/e^{3−x} = e^4 : x = 7/2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["\\frac{7}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décimal 3,5 accepté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x oublié au dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{\\mathrm{e}^{x}}{\\mathrm{e}^{ 3-x}}=\\mathrm{e}^{x-(3-x)}=\\mathrm{e}^{2x-3}$ : le $-x$ change de signe."
+			}
+		},
+		{
+			"description": "(e^x)^3 = e^{x+4} : x = 2",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\mathrm{e}^{x}\\right)^{ 3 }=\\mathrm{e}^{ 3x}$, pas $\\mathrm{e}^{x}$."
+			}
+		}
+	]
+}

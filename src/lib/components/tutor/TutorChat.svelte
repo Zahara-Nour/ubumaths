@@ -617,7 +617,11 @@
 		</button>
 	</div>
 {:else}
-	<div class="flex h-full flex-col rounded-lg border border-border bg-card shadow-lg">
+	<!-- `data-capture` : une conversation n'est jamais sur l'image d'un signalement -->
+	<div
+		data-capture="exclude"
+		class="flex h-full flex-col rounded-lg border border-border bg-card shadow-lg"
+	>
 		<!-- Header -->
 		<div
 			class="flex items-center justify-between gap-3 rounded-t-lg border-b border-border bg-primary p-4 text-primary-foreground"

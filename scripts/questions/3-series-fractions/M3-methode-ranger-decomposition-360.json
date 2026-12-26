@@ -1,0 +1,61 @@
+{
+	"id": "6458af89-eee0-494c-bcc7-25bbd267aaaf",
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Méthode : décomposer 360 par divisions successives",
+	"description": "Étapes à ranger : décomposer 360 en divisant par le plus petit nombre premier possible",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On décompose $360$ en produit de facteurs premiers, en divisant chaque fois par le plus petit nombre premier possible. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $360=2\\times180$\n- $180=2\\times90$\n- $90=2\\times45$\n- $45=3\\times15$\n- $15=3\\times5$, et $5$ est premier\n- donc $360=2^3\\times3^2\\times5$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On divise par $2$ tant que c'est possible : $360$, $180$, $90$ sont pairs.",
+					"$45$ est impair : on divise par $3$, puis encore par $3$ ; il reste $5$, premier.",
+					"$360=2\\times2\\times2\\times3\\times3\\times5=\\textcolor{{{color:primary.0}}}{2^3\\times3^2\\times5}$."
+				]
+			},
+			"hint": "Commence par diviser $360$ par le plus petit nombre premier qui le divise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "1", "4", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

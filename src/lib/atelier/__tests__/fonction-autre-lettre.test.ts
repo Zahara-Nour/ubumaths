@@ -13,7 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
 import { syncPlots } from '../plot-sync';
 import { CalcDesk } from '../desk.svelte';
@@ -314,7 +314,7 @@ describe('f(t) = t^2 : les commandes répondent en t', () => {
 	};
 
 	it('.dériver f → 2t', () => {
-		expect(latexOf('.dériver f')).toBe('2t');
+		expect(latexOf('.dériver f')).toBe("f'\\left(t\\right)=2t");
 	});
 
 	it('.intégrer f → t³/3 + C', () => {

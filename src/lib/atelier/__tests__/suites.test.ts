@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { termsOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { isSequence } from '../types';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 
@@ -26,7 +26,7 @@ function sequenceOf(atelier: Atelier, name = 'u') {
 }
 
 function values(atelier: Atelier, name: string, last: number): number[] | string {
-	const result = termsOf(atelier, name, last);
+	const result = termsOf(atelier.memory, name, last);
 	return result.ok ? result.terms.map((t) => t.value) : result.message;
 }
 
@@ -102,7 +102,7 @@ describe('les termes', () => {
 		atelier.create({ kind: 'sequence', name: 'u', definition: '2u_n' }, 'text');
 		atelier.setSequence('u', { firstIndex: 1, firstTerm: '3' });
 
-		const result = termsOf(atelier, 'u', 3);
+		const result = termsOf(atelier.memory, 'u', 3);
 
 		expect(result.ok && result.terms).toEqual([
 			{ n: 1, value: 3 },
@@ -358,12 +358,14 @@ describe('revue du lot 5a', () => {
 		expect(output(calc(atelier, 'u(5000)'))).toContain('1000');
 	});
 
-	it('une suite qui diverge le dit', () => {
+	// V160 (décision (4) de David, 2026-12-01) : « trop grand pour être calculé »,
+	// plus « la suite diverge »
+	it('un terme hors de portée le dit', () => {
 		const atelier = new Atelier();
 		calc(atelier, 'u(n+1) = u(n)^2');
 		atelier.setSequence('u', { firstTerm: '10' });
 
-		expect(output(calc(atelier, 'u(20)'))).toContain('diverge');
+		expect(output(calc(atelier, 'u(20)'))).toBe('u(20) est trop grand pour être calculé.');
 	});
 
 	// C4 : refusé dès la définition, pas au premier calcul

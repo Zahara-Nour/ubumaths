@@ -1,0 +1,31 @@
+{
+  "fiche": "Loi géométrique · Grands classiques",
+  "fiche_en": "Geometric distribution · Great classics",
+  "sections": [
+    { "id": "S1", "title": "Attendre un succès", "position": 1, "en": "Waiting for a success" },
+    { "id": "S2", "title": "Évaluer un risque", "position": 2, "en": "Assessing a risk" }
+  ],
+  "exercises": [
+    {
+      "key": "C01", "section": "S1", "title": "Le collectionneur de vignettes", "en_title": "The sticker collector",
+      "category": "application",
+      "noeuds": ["geometrique", "memoire", "esperance", "esperanceSomme", "simulation"],
+      "themes": ["Loi géométrique", "Variables aléatoires"],
+      "points": ["TCOMP-368", "TCOMP-293", "TCOMP-364", "TCOMP-365", "TCOMP-298", "TCOMP-300", "TCOMP-301"]
+    },
+    {
+      "key": "C02", "section": "S1", "title": "Des naissances jusqu'à la première fille", "en_title": "Births until the first girl",
+      "category": "application",
+      "noeuds": ["geometrique", "loi", "esperance", "epreuves"],
+      "themes": ["Loi géométrique", "Variables aléatoires"],
+      "points": ["TCOMP-368", "TCOMP-364", "TCOMP-365", "TCOMP-366", "TCOMP-298", "TCOMP-300", "TCOMP-303"]
+    },
+    {
+      "key": "C03", "section": "S2", "title": "La crue centennale", "en_title": "The hundred-year flood",
+      "category": "application",
+      "noeuds": ["geometrique", "memoire", "expression", "seuil", "esperance", "epreuves"],
+      "themes": ["Loi géométrique", "Loi binomiale", "Logarithme"],
+      "points": ["TCOMP-368", "TCOMP-365", "TCOMP-298", "TCOMP-300", "TCOMP-301", "TCOMP-239", "TCOMP-297"]
+    }
+  ]
+}

@@ -11,7 +11,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function derive(input: string): { output: string; latex: string | undefined } {
 	const s: CalcSession = { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -51,10 +52,11 @@ describe('une fonction de l’atelier se dérive toujours en x', () => {
 		// que la ligne avait du LaTeX
 		expect(outcome).toMatchObject({
 			kind: 'commande',
-			latex: '0',
+			latex: "f'\\left( x \\right) = 0",
 			// L'expression de f, comme pour une fonction prête (V56) : le moteur
 			// recevait le symbole f, et `.dériver f` de `f(x) = a x` répondait 0
-			output: 'd/dx((k)) = 0'
+			// Une fonction citée par son nom garde son nom (David, 2026-11-30)
+			output: "f'(x) = 0"
 		});
 		// Q4 (David, 2026-10-14) : la carte f′ se crée, à paramètre comme f
 		expect(outcome.kind === 'commande' && outcome.note).toBeFalsy();

@@ -13,7 +13,8 @@
 	- Chargement impossible (réseau) : « Figure indisponible ».
 	- Budget du DOCUMENT épuisé (`render-budget.ts`) : cadre neutre.
 	- Case « figure » (```figure-a-completer, `answer` ou `showSolution`) : la
-	  vue de saisie (`FigureACompleterView`), chargée à la demande elle aussi.
+	  vue de saisie (`FigureACompleterView`), chargée à la demande elle aussi ;
+	  `solution: oui` (corrigé d'une série, outil 112) : comme `showSolution`.
 	- `deplacable: oui` ou `rendu: croquis|mixte` : la toile (`FigureCanvasView`),
 	  chargée à la demande ; au PDF, la figure reste statique.
 
@@ -60,10 +61,13 @@
 		return `${px + 2 * margin} / ${height + 2 * margin}`;
 	});
 
+	/**
+	 * Corrigé d'une série d'automatismes (`solution: oui`, outil 112) : la construction
+	 * attendue, comme en mode correction
+	 */
+	let solved = $derived(showSolution || node.construction?.solution === true);
 	/** Saisie ou correction d'une case « figure » ; sinon l'afficheur statique */
-	let completing = $derived(
-		node.construction !== undefined && (answer !== undefined || showSolution)
-	);
+	let completing = $derived(node.construction !== undefined && (answer !== undefined || solved));
 	/** Figure à manipuler ou dessinée à main levée : la toile */
 	let onCanvas = $derived(
 		node.interactive !== undefined &&
@@ -72,9 +76,13 @@
 	// Promesses créées au premier besoin seulement : rien n'est chargé pour l'autre vue
 	let staticView: Promise<typeof import('./FigureBlockView.svelte')> | undefined;
 	let completerView: Promise<typeof import('./FigureACompleterView.svelte')> | undefined;
+	let codesView: Promise<typeof import('./FigureCodesView.svelte')> | undefined;
 	let canvasView: Promise<typeof import('./FigureCanvasView.svelte')> | undefined;
 	const loadStaticView = () => (staticView ??= import('./FigureBlockView.svelte'));
 	const loadCompleterView = () => (completerView ??= import('./FigureACompleterView.svelte'));
+	const loadCodesView = () => (codesView ??= import('./FigureCodesView.svelte'));
+	/** Codes et noms à poser (outil n° 86) : leur vue, rien n'y est tracé */
+	let posingCodes = $derived(node.construction?.checks.some((c) => c.kind === 'codes') === true);
 	const loadCanvasView = () => (canvasView ??= import('./FigureCanvasView.svelte'));
 </script>
 
@@ -93,11 +101,19 @@
 {:else if !admitted}
 	<FigureErrors errors={[{ message: OVER_BUDGET_MESSAGE }]} {errorsVisible} class={className} />
 {:else}
-	{#if completing}
+	{#if completing && posingCodes}
+		{#await loadCodesView()}
+			{@render loading()}
+		{:then module}
+			<module.default {node} {errorsVisible} {answer} showSolution={solved} class={className} />
+		{:catch}
+			<FigureErrors errors={[]} errorsVisible={false} class={className} />
+		{/await}
+	{:else if completing}
 		{#await loadCompleterView()}
 			{@render loading()}
 		{:then module}
-			<module.default {node} {errorsVisible} {answer} {showSolution} class={className} />
+			<module.default {node} {errorsVisible} {answer} showSolution={solved} class={className} />
 		{:catch}
 			<FigureErrors errors={[]} errorsVisible={false} class={className} />
 		{/await}

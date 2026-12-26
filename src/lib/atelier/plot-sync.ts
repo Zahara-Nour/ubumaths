@@ -12,6 +12,7 @@
  * @module atelier/plot-sync
  */
 
+import { pouchOf } from '#lib/atelier/pouch.ts';
 import type { Atelier } from './atelier.svelte';
 import type { AtelierObject, CurveDisplay, SequenceDisplay, SequenceMode } from './types';
 import type { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
@@ -50,7 +51,7 @@ const posted = new WeakMap<Atelier, WeakMap<GrapheurStore, Map<string, string>>>
 const IDENTITY_LINE = 'y = x';
 
 /**
- * La droite y = x (décision (3) de David, 2026-10-13) : grise, en pointillés,
+ * La droite y = x (décision (3) de David, 2026-10-13) : grise, en tirets,
  * plus fine que les courbes. Un token, lisible en clair et en sombre ; la
  * couleur hors palette passe telle quelle (`curveColorValue`).
  */
@@ -144,7 +145,7 @@ function settingsDiff(current: ExplicitFunction, display: CurveDisplay): Partial
 }
 
 function wantedFor(atelier: Atelier, object: AtelierObject): Wanted | null {
-	if (object.kind !== 'function' || !object.plotted) return null;
+	if (object.kind !== 'function' || !pouchOf(object).plotted) return null;
 
 	// ⚠️ Le grapheur reçoit l'expression ENTIÈREMENT substituée — dérivées ET
 	// valeurs. Il ne connaît ni `f'`, ni `a` : ses propres `parameters` sont
@@ -162,14 +163,14 @@ function wantedFor(atelier: Atelier, object: AtelierObject): Wanted | null {
 	// ⚠️ En LaTeX, pas en notation « custom » : le grapheur parse du LaTeX, et
 	// les deux divergeaient sur les constantes — `\pix` lui était illisible,
 	// `f(x) = e^x` ne se traçait pas (retour de David, 2026-10-05)
-	const latex = graphLatexOf(atelier, object.name);
+	const latex = graphLatexOf(atelier.memory, object.name);
 	const restriction = plotRestrictionOf(object);
+	const display = isFunction(object) ? pouchOf(object).display : undefined;
 	return {
 		definition: latex ?? object.definition,
 		visible: object.status === 'ok',
 		// Décision f : la tangente ou l'aire hors de l'ensemble ne se dessine pas
-		...(isFunction(object) &&
-			object.display && { display: allowedDisplay(object, object.display) }),
+		...(isFunction(object) && display && { display: allowedDisplay(object, display) }),
 		...(restriction && { restriction })
 	};
 }
@@ -183,15 +184,15 @@ function wantedFor(atelier: Atelier, object: AtelierObject): Wanted | null {
  * le dit à l'élève au moment où elle la choisit.
  */
 function wantedScatterFor(atelier: Atelier, object: AtelierObject): WantedScatter | null {
-	if (!isList(object) || object.plotted !== true) return null;
+	if (!isList(object) || pouchOf(object).plotted !== true) return null;
 
 	const lists = atelier.objects.filter(isList);
 
 	// Le choix de l'élève d'abord : il a cliqué « Nuage avec N », pas « avec la
 	// suivante ». Le repli ne sert qu'aux ateliers à deux listes, où il n'y a
 	// qu'une réponse possible.
-	const chosen =
-		object.plottedWith === undefined ? undefined : lists.find((l) => l.name === object.plottedWith);
+	const plottedWith = pouchOf(object).plottedWith;
+	const chosen = plottedWith === undefined ? undefined : lists.find((l) => l.name === plottedWith);
 	const index = lists.findIndex((l) => l.name === object.name);
 	const partner = chosen ?? lists[index + 1] ?? (index === 0 ? undefined : lists[0]);
 	if (partner === undefined) return null;
@@ -228,7 +229,11 @@ function wantedReading(
 	current: ExplicitFunction,
 	readings: ReadonlyMap<string, readonly number[]> | undefined
 ): CurveReading | undefined {
-	if (object === undefined || !isFunction(object) || object.display?.showReading !== true) {
+	if (
+		object === undefined ||
+		!isFunction(object) ||
+		pouchOf(object).display?.showReading !== true
+	) {
 		return undefined;
 	}
 	const at =
@@ -342,7 +347,10 @@ export function syncPlots(
 /** Une fonction affichée dans le Graphe : tracée, et qui produit une courbe. */
 function isShown(object: AtelierObject | undefined): boolean {
 	return (
-		object !== undefined && isFunction(object) && object.plotted === true && object.status === 'ok'
+		object !== undefined &&
+		isFunction(object) &&
+		pouchOf(object).plotted === true &&
+		object.status === 'ok'
 	);
 }
 
@@ -405,16 +413,19 @@ interface WantedSequence {
 }
 
 function wantedSequenceFor(atelier: Atelier, object: AtelierObject): WantedSequence | null {
-	if (!isSequence(object) || !object.plotted || object.display === undefined) return null;
-	const latex = graphLatexOf(atelier, object.name);
-	const first = object.mode === 'recurrence' ? firstTermValue(atelier, object.firstTerm) : null;
+	if (!isSequence(object) || !pouchOf(object).plotted) return null;
+	const display = pouchOf(object).display;
+	if (display === undefined) return null;
+	const latex = graphLatexOf(atelier.memory, object.name);
+	const first =
+		object.mode === 'recurrence' ? firstTermValue(atelier.memory, object.firstTerm) : null;
 	return {
 		kind: 'sequence',
 		latex: latex ?? '',
 		mode: object.mode,
 		firstIndex: object.firstIndex,
 		firstTerm: typeof first === 'number' ? first : null,
-		display: object.display,
+		display,
 		visible: object.status === 'ok' && latex !== null && typeof first !== 'string'
 	};
 }

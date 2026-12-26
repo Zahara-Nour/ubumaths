@@ -101,12 +101,15 @@ export class AuthorExpressionError extends Error {}
 // `;sci` sur une durée `;hms` ou un calcul littéral : faute d'écriture du modèle
 const AUTHOR_EVALUATION_ERROR = /Unknown function|free variables|^;sci : /;
 
-/** Une erreur relancée avec un contexte garde sa nature (faute d'auteur ou non) */
+/**
+ * Une erreur relancée avec un contexte garde sa nature : faute d'auteur par sa classe, bug du
+ * générateur par `cause` (lu par `generateInstance`, écart L257).
+ */
 function rethrowWithContext(error: unknown, context: string): never {
 	const message = `${context}: ${error instanceof Error ? error.message : String(error)}`;
 	throw error instanceof AuthorExpressionError
-		? new AuthorExpressionError(message)
-		: new Error(message);
+		? new AuthorExpressionError(message, { cause: error })
+		: new Error(message, { cause: error });
 }
 
 /**
@@ -359,7 +362,9 @@ function parseAuthorExpression(expression: string): MathNode {
 	try {
 		return parseEvalAst(expression);
 	} catch (error) {
-		throw new AuthorExpressionError(error instanceof Error ? error.message : String(error));
+		throw new AuthorExpressionError(error instanceof Error ? error.message : String(error), {
+			cause: error
+		});
 	}
 }
 
@@ -659,7 +664,8 @@ export function resolveExpression(
 				result.slice(token.end);
 		} catch (error) {
 			throw new Error(
-				`Failed to generate random number in expression "${token.content}": ${error instanceof Error ? error.message : String(error)}`
+				`Failed to generate random number in expression "${token.content}": ${error instanceof Error ? error.message : String(error)}`,
+				{ cause: error }
 			);
 		}
 	}
@@ -675,7 +681,8 @@ export function resolveExpression(
 			result = result.slice(0, token.start) + generatedValue + result.slice(token.end);
 		} catch (error) {
 			throw new Error(
-				`Failed to generate digits number in expression "${token.content}": ${error instanceof Error ? error.message : String(error)}`
+				`Failed to generate digits number in expression "${token.content}": ${error instanceof Error ? error.message : String(error)}`,
+				{ cause: error }
 			);
 		}
 	}

@@ -168,5 +168,8 @@
 			"description": "500 → 2000 pile : n = 2",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

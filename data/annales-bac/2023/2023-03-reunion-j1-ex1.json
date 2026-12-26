@@ -1,0 +1,27 @@
+{
+	"title": "Vendre un produit par téléphone en deux appels",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-522",
+		"TSPE-509",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300",
+		"TCOMP-239"
+	],
+	"tags": [],
+	"official": "23-MATJ1LR1",
+	"notes": [
+		"Comparé à la version officielle en caractères agrandis (la seule trouvée).",
+		"A.1 : « ci-dessus » (« ci-contre » dans la source) devient « ci-dessous », selon la place de l'arbre.",
+		"Arbre à trois niveaux, plus large qu'un écran d'iPhone : il défile horizontalement."
+	]
+}

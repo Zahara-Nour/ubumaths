@@ -1,0 +1,254 @@
+{
+	"id": "abdbdf17-d90d-4ed6-9b62-02407936a7ab",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Problème : longueurs en géométrie, arrondies selon la précision de la mesure",
+	"description": "Diagonale d'un carré, hauteur d'un triangle équilatéral, périmètre d'un cercle, arrondis au nombre de chiffres significatifs de la mesure",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le côté d'un carré, mesuré à la règle, vaut ${{if:m==0|2{,}5|{{if:m==1|3{,}6|{{if:m==2|4{,}8|{{if:m==3|6{,}2|7{,}5}}}}}}}}$ cm (deux chiffres significatifs).\n\nDonne la longueur de sa diagonale en cm, arrondie au nombre de chiffres significatifs adapté.\n\n$$d\\approx?\\text{ cm}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|3.5|{{if:m==1|5.1|{{if:m==2|6.8|{{if:m==3|8.8|11}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|3.54|{{if:m==1|5.09|{{if:m==2|6.79|{{if:m==3|8.77|10.6}}}}}}}}",
+							"message": "Trop de chiffres : la mesure n'a que deux chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|5.0|{{if:m==1|7.2|{{if:m==2|9.6|{{if:m==3|12|15}}}}}}}}",
+							"message": "La diagonale n'est pas le double du côté : pense au théorème de Pythagore.",
+							"label": "Double du côté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La diagonale d'un carré de côté $c$ vaut $c\\sqrt{2}$ (théorème de Pythagore).",
+					"$$d={{if:m==0|2{,}5|{{if:m==1|3{,}6|{{if:m==2|4{,}8|{{if:m==3|6{,}2|7{,}5}}}}}}}}\\sqrt{2}\\approx{{if:m==0|3{,}536|{{if:m==1|5{,}091|{{if:m==2|6{,}788|{{if:m==3|8{,}768|10{,}61}}}}}}}}$$",
+					"Le côté n'a que **deux** chiffres significatifs : $d\\approx\\textcolor{{{color:primary.0}}}{ {{if:m==0|3{,}5|{{if:m==1|5{,}1|{{if:m==2|6{,}8|{{if:m==3|8{,}8|11}}}}}}}} }$ cm."
+				]
+			},
+			"hint": "Calcule d'abord la diagonale, puis compte les chiffres significatifs de la mesure."
+		},
+		{
+			"statement": "Le côté d'un triangle équilatéral, mesuré à la règle, vaut ${{if:m==0|2{,}5|{{if:m==1|3{,}6|{{if:m==2|4{,}8|{{if:m==3|6{,}2|7{,}5}}}}}}}}$ cm (deux chiffres significatifs).\n\nDonne la longueur de sa hauteur en cm, arrondie au nombre de chiffres significatifs adapté.\n\n$$h\\approx?\\text{ cm}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|2.2|{{if:m==1|3.1|{{if:m==2|4.2|{{if:m==3|5.4|6.5}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|2.17|{{if:m==1|3.12|{{if:m==2|4.16|{{if:m==3|5.37|6.50}}}}}}}}",
+							"message": "Trop de chiffres : la mesure n'a que deux chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|1.2|{{if:m==1|1.8|{{if:m==2|2.4|{{if:m==3|3.1|3.8}}}}}}}}",
+							"message": "Tu as pris la moitié du côté : la hauteur est plus longue que cela.",
+							"label": "Moitié du côté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur d'un triangle équilatéral de côté $c$ vaut $\\dfrac{c\\sqrt{3}}{2}$.",
+					"$$h=\\dfrac{ {{if:m==0|2{,}5|{{if:m==1|3{,}6|{{if:m==2|4{,}8|{{if:m==3|6{,}2|7{,}5}}}}}}}}\\sqrt{3} }{2}\\approx{{if:m==0|2{,}165|{{if:m==1|3{,}118|{{if:m==2|4{,}157|{{if:m==3|5{,}369|6{,}495}}}}}}}}$$",
+					"Le côté n'a que **deux** chiffres significatifs : $h\\approx\\textcolor{{{color:primary.0}}}{ {{if:m==0|2{,}2|{{if:m==1|3{,}1|{{if:m==2|4{,}2|{{if:m==3|5{,}4|6{,}5}}}}}}}} }$ cm."
+				]
+			},
+			"hint": "Le pied de la hauteur coupe le côté en deux : Pythagore donne la hauteur."
+		},
+		{
+			"statement": "Le diamètre d'un cercle, mesuré au pied à coulisse, vaut ${{if:m==0|15{,}2|{{if:m==1|8{,}40|{{if:m==2|21{,}6|{{if:m==3|4{,}75|9{,}65}}}}}}}}$ cm (trois chiffres significatifs).\n\nDonne son périmètre en cm, arrondi au nombre de chiffres significatifs adapté.\n\n$$P\\approx?\\text{ cm}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|47.8|{{if:m==1|26.4|{{if:m==2|67.9|{{if:m==3|14.9|30.3}}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|47.752|{{if:m==1|26.389|{{if:m==2|67.858|{{if:m==3|14.923|30.316}}}}}}}}",
+							"message": "Trop de chiffres : la mesure a trois chiffres significatifs, le résultat n'en garde pas plus.",
+							"label": "Trop précis"
+						},
+						{
+							"answer": "{{if:m==0|23.9|{{if:m==1|13.2|{{if:m==2|33.9|{{if:m==3|7.46|15.2}}}}}}}}",
+							"message": "Le périmètre d'un cercle est π fois le diamètre, pas π fois le rayon.",
+							"label": "π fois le rayon"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre d'un cercle de diamètre $D$ vaut $\\pi D$.",
+					"$$P=\\pi\\times{{if:m==0|15{,}2|{{if:m==1|8{,}40|{{if:m==2|21{,}6|{{if:m==3|4{,}75|9{,}65}}}}}}}}\\approx{{if:m==0|47{,}752|{{if:m==1|26{,}389|{{if:m==2|67{,}858|{{if:m==3|14{,}923|30{,}316}}}}}}}}$$",
+					"Le diamètre a **trois** chiffres significatifs : $P\\approx\\textcolor{{{color:primary.0}}}{ {{if:m==0|47{,}8|{{if:m==1|26{,}4|{{if:m==2|67{,}9|{{if:m==3|14{,}9|30{,}3}}}}}}}} }$ cm."
+				]
+			},
+			"hint": "Le diamètre est une mesure, $\\pi$ un nombre exact : c'est la mesure qui fixe la précision."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : c = 2,5 → 3,5",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : virgule",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["3,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["3.54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure n'a que deux chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		},
+		{
+			"description": "Erreur : double du côté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["5.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La diagonale n'est pas le double du côté : pense au théorème de Pythagore."
+			}
+		},
+		{
+			"description": "v0 : c = 7,5 → 11",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : c = 3,6 → 3,1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["3.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["3.12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure n'a que deux chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		},
+		{
+			"description": "Erreur : moitié du côté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["1.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié du côté : la hauteur est plus longue que cela."
+			}
+		},
+		{
+			"description": "v2 : D = 15,2 → 47,8",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["47.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop précis",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["47.752"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trop de chiffres : la mesure a trois chiffres significatifs, le résultat n'en garde pas plus."
+			}
+		},
+		{
+			"description": "Erreur : π fois le rayon",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["23.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre d'un cercle est π fois le diamètre, pas π fois le rayon."
+			}
+		}
+	]
+}

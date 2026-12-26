@@ -1,0 +1,37 @@
+{
+	"title": "Quand mettre les baguettes de pain en rayon ?",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"exponentielle",
+		"limites-fonctions",
+		"continuite-tvi",
+		"suites",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-469",
+		"TSPE-607",
+		"TSPE-416",
+		"TSPE-581",
+		"TSPE-430",
+		"TSPE-626",
+		"1SPE-229",
+		"TSPE-402",
+		"TCOMP-255",
+		"TCOMP-230",
+		"TCOMP-233",
+		"TCOMP-209"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice B du sujet (au choix du candidat, avec l'exercice A).",
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image.",
+		"« On donne en page suivante la représentation graphique » devient « ci-dessous ».",
+		"Le texte et le graphique placés à la fin de la question 3 sont sortis de la liste : ils servent à la question 4.",
+		"Graphique : même quadrillage que le sujet (0,1 h et 20 °C), températures écrites de 40 en 40 (place sur un téléphone).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}
