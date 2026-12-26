@@ -26,7 +26,7 @@ Source : H. Godwin, « Half-life of Radiocarbon », Nature, 1962.
 
    a. Compléter les pointillés, puis donner `age(0.53)`.
    b. Pourquoi un seul âge correspond-il à la proportion de ~53~ % ?
-5. En réalité, la mesure indique une proportion comprise entre ~52~ % et ~54~ %. Encadrer l'âge de la momie à l'aide du programme. Quelle est l'incertitude ?
+5. Une mesure n'est jamais exacte. On suppose maintenant que la proportion est comprise entre ~52~ % et ~54~ %. Encadrer l'âge de la momie à l'aide du programme. Quelle est l'incertitude ?
 6. Les limites de la méthode.
    a. Quelle proportion de carbone 14 reste-t-il au bout de ~50000~ ans ?
    b. Peut-on dater ainsi un fossile de dinosaure, vieux de ~66~ millions d'années ?
