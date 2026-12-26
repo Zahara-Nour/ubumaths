@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts accents-interface-2 (V415)
 date: 2026-12-26
-status: en cours
+status: clos (#4690)
 ---
 
 # Lot d'écarts `accents-interface-2`
 
 ## Reprendre ici
 
-- **État** : accents remis, vérifications puis PR.
-- **Prochaine action** : ouvrir et merger la PR, clore V415.
+- **État** : lot fini, #4690 mergée le 2026-12-26.
+- **Prochaine action** : aucune. Écrans restants : V420 au registre.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-accents-interface-2`, branche `fix/ecarts-accents-interface-2`.
+- **Worktree** : retiré.
 
 ## V415
 
