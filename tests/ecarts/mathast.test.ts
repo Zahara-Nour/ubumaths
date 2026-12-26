@@ -14,9 +14,8 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult } from '#lib/conduite/line.ts';
-import { toCustom, toLatex } from '#lib/mathAST/index.ts';
+import { toLatex } from '#lib/mathAST/index.ts';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
-import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
 import { tidy } from '#lib/mathAST/tidy/index.ts';
 import { normalize } from '#lib/mathAST/normal/normalize.ts';
 import { containsValue, excludePoints, intersect, union } from '#lib/mathAST/domain/algebra.ts';
@@ -235,16 +234,6 @@ describe('V96 — x² − ab = 0 : les coefficients ne s’appellent pas a et b'
 		// Aujourd'hui « On identifie les coefficients: a = 1, b = 0, c = -ab ».
 		expect(text).toContain('S = ');
 		expect(text).not.toContain('a = 1');
-	});
-});
-
-describe('V97 — l’écriture texte de (1/2)ˣ·eˣ se relit telle quelle', () => {
-	it('toCustom puis parseCustom rend la même expression', () => {
-		const node = parseLatex('\\left(\\frac{1}{2}\\right)^x e^x');
-		const text = toCustom(node);
-
-		// Aujourd'hui `(1/2)^xe^x`, relu comme (1/2) puissance « xe^x ».
-		expect(toLatex(parseCustom(text))).toBe(toLatex(node));
 	});
 });
 

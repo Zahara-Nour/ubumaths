@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts mathast-divers
 date: 2026-12-25
-status: en cours — PR 1 (#4640) mergée, V34, V79, V83, V87 codés, V97 attend David
+status: en cours — PR 1 (#4640) mergée, V34, V79, V83, V87, V97 codés, L67 attend David
 ---
 
 # Lot `mathast-divers`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-26._
 
-- **État** : PR 1 = #4640 mergée le 2026-12-25, M39, M80, L15, L25, L66, L72 barrés au registre. V34, V79, V83 et V87 codés sur `fix/ecarts-mathast-visibles`, pas encore relus ; V78 fermé (voulu). V102 et L68 déjà clos.
-- **Prochaine action** : V97 dès la réponse de David, puis L67, dans la même PR 2 ; revue Opus avant de l'ouvrir.
-- **En attente de David** : V97 : l'écriture texte met une espace après un exposant d'une lettre suivi d'une lettre (`2^x e^x`) ? Posée le 2026-12-25. Tranché le 2026-12-25 : V34, les termes sans i d'abord, avec des lettres aussi ; V78, voulu, rien ne change ; V79, la ligne garde `(√x)⁴`, le bouton donne `x²` pour x ⩾ 0 ; V83, `x(−eˣ)e` → `−x e^{x+1}` ; V87, l'ordre reste, l'étape dit « On range les nombres ».
+- **État** : PR 1 = #4640 mergée le 2026-12-25, M39, M80, L15, L25, L66, L72 barrés au registre. V34, V79, V83, V87 et V97 codés sur `fix/ecarts-mathast-visibles`, pas encore relus ; V78 fermé (voulu). V102 et L68 déjà clos.
+- **Prochaine action** : L67 dès la réponse de David, dans la même PR 2 ; revue Opus avant de l'ouvrir.
+- **En attente de David** : L67 : la ligne de `1/(1/x) + 1/(1/x)` devient-elle `2/(1/x)` ? Posée le 2026-12-26. Tranché le 2026-12-26 : V97, espace seulement après un exposant d'une lettre suivi d'une lettre (`2^x e^x`, `x^2y` inchangé) ; pas visible dans l'Atelier, dont les deux saisies lisent `2^xe^x`. Tranché le 2026-12-25 : V34, les termes sans i d'abord, avec des lettres aussi ; V78, voulu, rien ne change ; V79, la ligne garde `(√x)⁴`, le bouton donne `x²` pour x ⩾ 0 ; V83, `x(−eˣ)e` → `−x e^{x+1}` ; V87, l'ordre reste, l'étape dit « On range les nombres ».
 - **Pièges** : V87, l'ordre `√2 − 1 − √3` suit Q14 (décision du 2026-10-26), seule la phrase de l'étape est fausse ; V78, `x/x` gardé sur la ligne suit S3 (2026-10-23).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-visibles`, `fix/ecarts-mathast-visibles`.
 

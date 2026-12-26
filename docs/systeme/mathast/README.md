@@ -2418,7 +2418,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` 
     (L72, 2026-12-25, `pedagogical-simplify/rewrite-limit.ts`) ;
   - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
     (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
-  - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
+  - ~~`toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison~~ : corrigé le 2026-12-26 (V97), une
+    espace sépare un exposant d'UNE lettre de la lettre qui suit (`(1/2)^x e^x`, `a^b c`) ; `x^2y` et
+    `2^xsin(x)`, qui se relisaient, ne changent pas (`gluesExponentToLetter`).
 - Solveur du second degré à paramètre (relevé le 2026-10-26, revue de #1797, visible aussi au
   degré 3 par `x(ax² + bx + c) = 0`) : `x² − ab = 0` rendait `±√a·√b` si `4ab ≥ 0` (faux pour
   a, b < 0) — corrigé (V92, 2026-11-24) : un discriminant monôme (coefficient positif, constantes
