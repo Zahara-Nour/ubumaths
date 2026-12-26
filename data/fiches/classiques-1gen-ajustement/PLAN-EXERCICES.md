@@ -91,3 +91,16 @@ Contexte (seuls faits à donner) : depuis 1958, un observatoire installé sur le
    même erreur que la droite de 1990. (Fait à donner au corrigé : selon les émissions, les climatologues du GIEC attendent une hausse d'environ 30 cm à 1 m en 2100.) Éviter le double sens de x : nommer t les années depuis 1990 dans cette question.
 
 Autonome : droite de 1990 (méthode libre, coefficients redonnés) et prévision pour 2025, erreur expliquée ; droite 2000-2025 et 450 ppm ; océan : ajustement, 450 ppm, « l'alignement prouve-t-il la cause ? » ; prévision pour 2100, trop haute ou trop basse.
+
+## Sources à écrire (demande de David, 2026-12-26)
+
+Une ligne « Source : … » (« Sources : … » s'il y en a plusieurs) sous les données qu'elle justifie, dans **chaque** énoncé (guidé, autonome, deux langues : « Source: … ») ; au corrigé, seulement pour un fait qui n'est que là. Paragraphe à part, court, sans adresse web.
+Titres d'articles et d'organismes laissés dans leur langue.
+
+- C01, données : S. Dalal, E. Fowlkes et B. Hoadley, « Risk Analysis of the Space Shuttle », Journal of the American Statistical Association, 1989 ; températures converties en °C et arrondies.
+- C01, faits (contexte, conclusion de l'enquête) : rapport de la commission présidentielle sur l'accident de Challenger (commission Rogers), 1986.
+- C02, records : World Athletics, records du monde homologués (relevés sur Wikipédia, « Men's 100 metres world record progression »).
+- C02, question sur 2156 : A. Tatem, C. Guerra, P. Atkinson et S. Hay, « Momentous sprint at the 2156 Olympics? », Nature, 30 septembre 2004 ; droites recalculées à partir des temps des vainqueurs olympiques.
+- C03, CO₂ : NOAA, Global Monitoring Laboratory, moyennes annuelles à Mauna Loa.
+- C03, océans : NOAA, Laboratory for Satellite Altimetry ; moyennes annuelles calculées par rapport à 1993.
+- C03, rythmes de la hausse : Organisation météorologique mondiale, 2025. Corrigé, hausse attendue en 2100 : GIEC, sixième rapport d'évaluation, 2021.

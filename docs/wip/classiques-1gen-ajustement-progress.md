@@ -18,6 +18,7 @@ status: en cours
 
 - Contenu : [liste de la 1re générale](classiques-liste-1gen.md), en entier, sans ajout : trois classiques, une seule fiche (pas de « Pour aller plus loin »). Sources et plan : `data/fiches/classiques-1gen-ajustement/`.
 - « Les records du 100 mètres » finit par la prévision de Nature (2004) : les femmes plus rapides que les hommes en 2156.
+- Sources écrites dans les énoncés, sous les données (demande de David) ; règle ajoutée à la skill `/classiques-chapitre`.
 
 ## Sources des données (relevées le 2026-12-26)
 
