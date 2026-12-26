@@ -110,6 +110,14 @@
   [annales-bac-table-themes](../archive/wip/annales-bac-table-themes.md).
 - **Sujets de l'épreuve anticipée** (2026-12-23) : pour un même centre et un même mois, il y a trois sujets
   (spécialité, hors spécialité, technologique) que `exam_papers` ne distingue pas. À régler avant de les importer.
+- **Écrire les sources dans les « Grands classiques » déjà en base** (David, 2026-12-26). Données réelles
+  ou fait historique → une ligne « Source : … » sous les données, dans chaque énoncé (guidé, autonome,
+  deux langues). Fait d'office depuis `1gen-ajustement` (#4674) ; restent les fiches d'avant, soit 50
+  chapitres le 2026-12-26, dont 2 seulement citent une source sous cette forme (`tcomp-ajustement`,
+  `tcomp-convexite`). À faire : relever les exercices concernés, **retrouver et vérifier** chaque source
+  (les journaux archivés `docs/archive/wip/classiques-<lot>-progress.md` en gardent une partie), corriger
+  `data/fiches/classiques-<lot>/`, puis les exercices en base : `classiques:creer` ne fait que créer, il
+  faut un script de retouche, lancé par David. Règle : skill `/classiques-chapitre` § 3.
 
 ## Modèles de questions et programmes
 
