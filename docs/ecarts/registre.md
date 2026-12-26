@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V414 · L274 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V415 · L274 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -900,3 +900,4 @@ Derniers numéros : V414 · L274 · M82 · C72 · D64 · T62 · E125
 - V412 · bug visible · typst · Fiches PDF : une borne d'intégrale nommée d s'imprime en romain, comme le d de dx : \int_c^d f(x)\,\mathrm{d}x montre un d droit en haut du signe, à côté d'un d italique dans le reste de la phrase. Vu dans la fiche « Pour aller plus loin » des lois à densité ; contourné par les bornes r et s. Écran non regardé. · preuve : à la main · à faire
 - V413 · bug visible · interface · Accents manquants : dialogue d'enregistrement d'un fichier Python (PythonSaveDialog.svelte, « Fichier mis a jour », « Fichier sauvegarde ») et aperçu d'une affectation de fiche (assignments/[assignmentId]/preview, « Selectionnez un eleve... ») ; e2e/verifs/fiches.spec.ts et fiches-paquet9.spec.ts attendent ce dernier texte, à changer avec. Vu dans le lot fiches-accent, 2026-12-26 · preuve : commande `! grep -rqE --include='*.svelte' 'Fichier mis a jour|Fichier sauvegarde|Selectionnez un eleve' src` · à faire
 - V414 · bug visible · typst · Fiches PDF : `\!` (espace négative) dans une formule fait échouer tout le PDF (« unknown variable: negthin ») : la conversion écrit `negthin`, un nom que Typst ne connaît pas ; `P\!\left(A\right)` suffit. Reproduit avec compile-prod.mjs le 2026-12-26 (lot typst-formules-3) ; aucune formule du dépôt ne l’utilise · preuve : à la main · à faire
+- V415 · bug visible · interface · Accents manquants dans d'autres écrans, suite de V413 : choix d'élèves d'une affectation (MultiClassStudentSelector), exercice d'une fiche côté élève (ExerciseModal), échanges de cartes (CreateProposalModal, TradeOfferPanel), galerie d'images (ImageGalleryModal), gidouilles du prof (GidouillesTab), jeu 2048 (Game2048Controls), « Reessayer » de l'envoi d'image (e2e/exercises/image-upload.spec.ts l'attend, à changer avec). Vu dans le lot accents-interface, 2026-12-26 · preuve : commande `test -d src/lib && ! grep -rqE --include='*.svelte' 'Selectionnez|Reessayer' src` · à faire
