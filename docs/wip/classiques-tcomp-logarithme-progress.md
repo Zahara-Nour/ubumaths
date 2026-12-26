@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan (résultats vérifiés par le calcul) et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédaction par un agent, relecture des pages, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : fiche rédigée (3 exercices, 6 versions, deux langues), 40 pages relues, simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : après le merge, `git pull` dans le dépôt principal, puis `--publier` par David, contrôle en base et PDF, clôture du lot.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-logarithme --publier`.
 - **Pièges** : ni primitive, ni aire sous l'hyperbole (chapitres suivants) ; Briggs, décibels, pH, gamme : déjà en Terminale spécialité.
 - **Worktree** : `../ubumaths-wt-classiques-tcomp-logarithme`, branche `feat/classiques-tcomp-logarithme`.
 
@@ -27,7 +27,7 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction (3 exercices, 3 variantes autonomes), pages relues
-- [ ] Simulation, essai local
-- [ ] PR
+- [x] Rédaction (3 exercices, 3 variantes autonomes), pages relues
+- [x] Simulation, essai local
+- [x] PR
 - [ ] `--publier` par David, contrôle en base et PDF
