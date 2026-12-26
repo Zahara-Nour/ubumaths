@@ -6,10 +6,11 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 
 - **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
   52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
-- **Prochaine action** : selon la réponse de David sur la relecture ; puis publication, rangement dans les modèles de
-  chapitre et clôture (versement, archivage du journal, des listes et du tableau). Terminale expertes et techno : pas de
-  modèle de chapitre, donc pas de lot.
-- **En attente de David** : comment relire les 91 brouillons avant de les publier (question posée le 2026-12-26).
+- **Prochaine action** : lire les réponses de la page de relecture de 1re spé (78 exercices ; artefact
+  `745b0643-34c8-48b0-9f1d-73eec8e2e372`, <https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>, collection `avis`, un document par
+  exercice : `etat` ok ou revoir, `note`), corriger les « à revoir », puis même page pour le niveau suivant. Ensuite :
+  publication, rangement dans les modèles de chapitre, clôture (versement, archivage du journal, des listes et du tableau).
+- **En attente de David** : relire la page de 1re spé, un niveau à la fois.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
