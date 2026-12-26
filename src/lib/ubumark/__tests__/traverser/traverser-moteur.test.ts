@@ -67,7 +67,8 @@ function brute(g: GrilleTraverser) {
 			const pas = appliquer(codes[i], x);
 			x = pas.valeur;
 			passe &&= pas.passe;
-			plusLoin = Math.max(plusLoin, Math.abs(x));
+			// Au-delà d'un contrôle qui bloque, l'élève ne calcule plus
+			if (passe) plusLoin = Math.max(plusLoin, Math.abs(x));
 		}
 		return { chemin, x, passe, plusLoin };
 	});
@@ -227,6 +228,20 @@ describe('tirage', () => {
 		],
 		['4 x 3, multiple, détour', { ...BASE, colonnes: 4, controles: ['multiple'], detour: true }],
 		[
+			'4 x 3, distance, carré (2de)',
+			{
+				...BASE,
+				colonnes: 4,
+				operations: ['+', '-', '×', 'carré'],
+				controles: ['distance']
+			}
+		],
+		// Le réglage où le moins de tirages conviennent
+		[
+			'3 x 3, + × carré, distance, détour',
+			{ ...BASE, operations: ['+', '×', 'carré'], controles: ['distance'], detour: true }
+		],
+		[
 			'4 x 4, tout',
 			{
 				colonnes: 4,
@@ -250,6 +265,8 @@ describe('tirage', () => {
 				g!.chemin.map((c) => `${c.ligne},${c.col}`).join(' ')
 			);
 			expect(justes[0].plusLoin).toBeLessThanOrEqual(100);
+			// Les autres chemins restent calculables de tête (David, 2026-12-26)
+			expect(Math.max(...chemins.map((c) => c.plusLoin))).toBeLessThanOrEqual(200);
 			expect(g!.cible).not.toBe(g!.depart);
 			expect(g!.depart).not.toBe(0);
 			const codes = g!.cases.map(codeCase);
@@ -261,6 +278,8 @@ describe('tirage', () => {
 			else {
 				// Un contrôle sert : sans eux, un autre chemin donnerait aussi la valeur demandée
 				expect(chemins.some((c) => !c.passe && c.x === g!.cible)).toBe(true);
+				// Le bon chemin en traverse un (David, 2026-12-26)
+				expect(justes[0].chemin.some((i) => /^[<>|%]/.test(codes[i]))).toBe(true);
 				// Jamais dès l'entrée
 				expect(codes[0]).not.toMatch(/^[<>|%]/);
 			}

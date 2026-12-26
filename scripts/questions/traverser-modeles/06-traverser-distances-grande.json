@@ -1,0 +1,96 @@
+{
+	"title": "Grille à traverser : la valeur absolue comme distance, avec des carrés (grande grille)",
+	"description": "Trouver le chemin qui donne la valeur demandée avec des carrés et des contrôles comme |x − 2| < 5 (grilles 4 × 3, 4 × 4)",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche, passe d’une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque.\n\n```traverser\ngrille: 4 x 3\nopérations: +, −, ×, carré\ncontrôles: distance\ntraverser: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On calcule le nombre après chaque case, et on remonte depuis la sortie pour écarter des chemins.",
+					"**Un exemple.** La sortie demande $-4$ et la dernière case est « $+\\,5$ » : il faut y arriver avec $-9$, car $-9 + 5 = -4$.",
+					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$."
+				]
+			},
+			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est entre $-3$ et $7$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
+		},
+		{
+			"statement": "Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche, passe d’une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque.\n\n```traverser\ngrille: 4 x 4\nopérations: +, −, ×, carré\ncontrôles: distance\ntraverser: oui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**La méthode.** On calcule le nombre après chaque case, et on remonte depuis la sortie pour écarter des chemins.",
+					"**Un exemple.** La sortie demande $-4$ et la dernière case est « $+\\,5$ » : il faut y arriver avec $-9$, car $-9 + 5 = -4$.",
+					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$."
+				]
+			},
+			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est entre $-3$ et $7$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Grille 4 x 3 : le bon chemin",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 2,1 2,2 1,2 1,3 1,4 2,4 3,4"]
+		},
+		{
+			"description": "Grille 4 x 3 : le chemin s’arrête avant la sortie",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 2,1 2,2 1,2 1,3 1,4 2,4"]
+		},
+		{
+			"description": "Grille 4 x 3 : le chemin ne part pas de l’entrée",
+			"variationIndex": 0,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2,1 2,2 1,2 1,3 1,4 2,4 3,4"]
+		},
+		{
+			"description": "Grille 4 x 4 : le bon chemin",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1,1 2,1 2,2 3,2 4,2 4,3 3,3 3,4 4,4"]
+		},
+		{
+			"description": "Grille 4 x 4 : le chemin s’arrête avant la sortie",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1,1 2,1 2,2 3,2 4,2 4,3 3,3 3,4"]
+		},
+		{
+			"description": "Grille 4 x 4 : le chemin ne part pas de l’entrée",
+			"variationIndex": 1,
+			"variables": {},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2,1 2,2 3,2 4,2 4,3 3,3 3,4 4,4"]
+		}
+	],
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	}
+}

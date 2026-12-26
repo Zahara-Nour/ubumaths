@@ -11,7 +11,8 @@
  * ```
  *
  * - `grille: C x L` (obligatoire) : 2 à 4 colonnes, 2 à 4 lignes.
- * - `opérations:` (défaut `+, −, ×`) : au moins `+` ou `−`.
+ * - `opérations:` (défaut `+, −, ×`) : au moins `+` ou `−` ; `carré` sans contrôle : moins de
+ *   12 cases.
  * - `contrôles:` (défaut `aucun`) : `comparaison` (« > −4 »), `distance` (« |x − 2| < 5 »),
  *   `multiple` (« pair », « multiple de 3 ») ; au moins 6 cases.
  * - `détour: oui | non` (défaut `non`) : le bon chemin est plus long que le plus court ; au moins
@@ -24,7 +25,7 @@
  * - `case: N` : posée par le générateur (question seulement).
  *
  * Les tailles refusées sont celles où presque aucun tirage ne tient les règles ; pour toutes les
- * autres, au moins 1 tirage sur 100 convient (mesuré le 2026-12-26 sur les 1 212 réglages).
+ * autres, au moins 1 tirage sur 400 convient (mesuré le 2026-12-26 sur les 1 176 réglages).
  *
  * @module ubumark/parser/traverser-parser
  */
@@ -68,6 +69,9 @@ const GRAINE_MAX = 999_999;
 
 /** Cases, au moins, pour des contrôles ou un détour */
 const CASES_MIN = 6;
+
+/** Cases, au moins, où « au carré » demande un contrôle : sinon les nombres s'envolent */
+const CASES_CARRE_CONTROLE = 12;
 
 type Key =
 	'grille' | 'operations' | 'controles' | 'detour' | 'traverser' | 'solution' | 'graine' | 'case';
@@ -376,6 +380,15 @@ export function parseTraverserContent(source: string): TraverserNode {
 			fail(ligne, `grille trop petite pour un détour : ${conseil}`);
 		} else if (r.detour && r.controles.length > 0 && Math.min(r.colonnes, r.lignes) < 3) {
 			fail(ligne, 'détour et contrôles ensemble : au moins 3 colonnes et 3 lignes');
+		} else if (
+			r.operations.includes('carré') &&
+			r.controles.length === 0 &&
+			r.colonnes * r.lignes >= CASES_CARRE_CONTROLE
+		) {
+			fail(
+				seen.get('operations') ?? ligne,
+				'carré dans une grande grille : ajoute des contrôles, ou prends moins de 12 cases (sinon les nombres dépassent 200)'
+			);
 		}
 	}
 

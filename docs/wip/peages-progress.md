@@ -5,7 +5,8 @@
 _Mis à jour le 2026-12-26 : 6 modèles écrits, revue faite sans bloquant, deux questions à David avant la PR 2._
 
 - **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 **pas ouverte** : sur la branche, deux règles de
-  tirage de plus et 6 modèles en fichiers, pas en base. Dernières vérifications à relire ou relancer (types, tests).
+  tirage de plus et 6 modèles en fichiers, pas en base. Tout est commité et
+  poussé ; tests ciblés, types et garde de doc verts avant les corrections de la revue.
 - **En attente de David** : **Q13** et **Q14** (§ « Revue de la PR 2 »), une par une.
 - **Prochaine action** : ses réponses, les corrections de la revue, puis ouvrir et merger la PR 2.
 - **Ensuite** : `deploy:prod` (David) ; il crée les brouillons

@@ -2391,15 +2391,16 @@ le bon chemin est plus long que le plus court ; au moins 6 cases, et 3 x 3 avec 
 `graine: N` : posée par le générateur (`avecGrainesTraverser`, chaînée après celles du labyrinthe et de
 la grille à rayer : sans bloc à traverser, aucun tirage de plus) ; sans elle, tirée du texte du bloc
 (hors `case:`). Accents facultatifs dans les clés. Les tailles et opérations refusées sont celles où
-presque aucun tirage ne convient ; mesuré le 2026-12-26 sur les 1 212 autres réglages : au pire
-1 tirage sur 90 (3 x 3, + × carré, distance, détour), pour 3 000 essais.
+presque aucun tirage ne convient, `carré` sans contrôle dès 12 cases compris ; mesuré le 2026-12-26 sur
+les 1 176 autres réglages : au pire 1 tirage sur 370 (4 x 4, + × carré, comparaison), pour 10 000 essais.
 
 Moteur (`utils/traverser-moteur.ts`) : `tirerTraverser(réglages, graine)` tire les cases (+ et − de 1 à
 9 ; × par −3, −2, −1, 2 ou 3 ; un ou deux carrés ; jamais un contrôle à l'entrée, un quart des cases au
 plus), un départ de −9 à 9 sauf 0, puis suit **tous** les chemins (`cheminsDeLaGrille`, 184 en 4 x 4) et
 garde une valeur demandée : atteinte par un seul chemin, différente du départ, sans aucune valeur
-au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`), et, s'il y a des contrôles,
-qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
+au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`) ni de 200 sur les autres, jusqu'au
+contrôle qui bloque (`TRAVERSER_EXPLORATION_MAX`), et, s'il y a des contrôles, dont le chemin en traverse
+un au moins, et qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
 graine figée : le tirage ne doit pas changer (l'énoncé ne garde que la graine).
 
 Réponse (`utils/traverser-answer.ts`) : le chemin en texte, écrit comme celui du labyrinthe

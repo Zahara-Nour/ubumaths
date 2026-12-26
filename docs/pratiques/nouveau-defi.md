@@ -167,6 +167,10 @@ Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est pro
 - **Garde de complexité des réponses** (`answer-complexity-corpus`) : elle mesurait l'attendu
   d'une grille (JSON de 214 caractères), que l'élève n'écrit jamais. Un bloc à geste en est
   exclu, comme `motif` ; y penser **avant** la CI.
+- **Montrer d'abord un échantillon de grilles tirées au hasard** (vu avec `traverser`) : il a fait ajouter deux
+  règles au tirage (un contrôle sur le bon chemin, aucun nombre au-delà de 200 ailleurs). Changer le tirage n'est
+  sans danger que tant qu'aucun modèle n'emploie le bloc en prod ; refaire alors la mesure de **tous** les réglages.
+- Un tirage changé change les réponses des `testSpecs` : ne créer les brouillons en prod qu'une fois ce tirage en prod.
 - **Durée** du modèle : la vraie (2 à 5 min). C'est ce qui le range parmi les défis.
 - Les modèles restent **brouillons** tant que le bloc n'est pas en prod ; relecture de David dans
   `/dev/modeles`, puis publication.

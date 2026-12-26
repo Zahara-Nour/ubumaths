@@ -34,6 +34,9 @@ export const TRAVERSER_MAX = 4;
 /** Sur le bon chemin, aucune valeur plus loin de 0 */
 export const TRAVERSER_VALEUR_MAX = 100;
 
+/** Sur tout autre chemin, jusqu'au contrôle qui bloque : l'élève l'explore de tête */
+export const TRAVERSER_EXPLORATION_MAX = 200;
+
 /** Cases « au carré » d'une grille, au plus */
 export const TRAVERSER_CARRES_MAX = 2;
 

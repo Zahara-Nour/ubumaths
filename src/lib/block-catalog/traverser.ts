@@ -17,7 +17,7 @@ export const traverserEntry: BlockCatalogEntry = {
 	summary:
 		'Un nombre entre en haut à gauche et traverse des cases qui le changent (+ 4, × (−3), au carré) ou le contrôlent (passe si > 3). L’élève trouve le chemin qui donne la valeur demandée à la sortie.',
 	intro:
-		'Vous donnez la taille de la grille, les opérations et les contrôles ; le bloc tire lui-même les cases, le départ et la valeur demandée, tous entiers, et vérifie qu’un seul chemin convient. Avec traverser: oui, c’est une question : l’élève touche la première case, puis une case voisine, et ainsi de suite jusqu’à la sortie, chaque case une fois au plus. Pendant qu’il cherche, l’écran ne donne pas son nombre et les contrôles ne réagissent pas : c’est à lui de calculer. Faux, il apprend où son chemin casse : le contrôle qui bloque et ce que valait son nombre, ou la valeur obtenue à la sortie. Chaque élève a sa grille : elle est tirée avec la question. Le corrigé montre le bon chemin et le nombre après chaque case. Sur le bon chemin, aucun nombre ne dépasse 100 (ni −100), et un contrôle au moins est utile : sans lui, un autre chemin conviendrait. La consigne va dans l’énoncé, au-dessus ; le bloc affiche le départ et la valeur demandée. Sur la fiche PDF, l’élève trace au crayon.',
+		'Vous donnez la taille de la grille, les opérations et les contrôles ; le bloc tire lui-même les cases, le départ et la valeur demandée, tous entiers, et vérifie qu’un seul chemin convient. Avec traverser: oui, c’est une question : l’élève touche la première case, puis une case voisine, et ainsi de suite jusqu’à la sortie, chaque case une fois au plus. Pendant qu’il cherche, l’écran ne donne pas son nombre et les contrôles ne réagissent pas : c’est à lui de calculer. Faux, il apprend où son chemin casse : le contrôle qui bloque et ce que valait son nombre, ou la valeur obtenue à la sortie. Chaque élève a sa grille : elle est tirée avec la question. Le corrigé montre le bon chemin et le nombre après chaque case. Sur le bon chemin, aucun nombre ne dépasse 100 (ni −100) ; sur les autres, 200 (ni −200). Avec des contrôles, le bon chemin en traverse au moins un, et l’un d’eux au moins ferme un autre chemin qui conviendrait. La consigne va dans l’énoncé, au-dessus ; le bloc affiche le départ et la valeur demandée. Sur la fiche PDF, l’élève trace au crayon.',
 	settingGroups: [
 		{
 			settings: [
@@ -32,7 +32,7 @@ export const traverserEntry: BlockCatalogEntry = {
 					values: '+, −, ×, carré',
 					defaultValue: '+, −, ×',
 					description:
-						'Les cases qui changent le nombre, au moins + ou −. + et − : de 1 à 9. × : par −3, −2, −1, 2 ou 3. carré : une ou deux cases « au carré ». Une opération choisie peut, rarement, manquer dans une petite grille ; le carré jamais.'
+						'Les cases qui changent le nombre, au moins + ou −. + et − : de 1 à 9. × : par −3, −2, −1, 2 ou 3. carré : une ou deux cases « au carré ». Une opération choisie peut, rarement, manquer dans une petite grille ; le carré jamais. Carré sans contrôle : moins de 12 cases.'
 				},
 				{
 					key: 'contrôles',

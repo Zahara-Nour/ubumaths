@@ -77,7 +77,7 @@ describe('graine figée', () => {
 			'graine: 7'
 		).spec!;
 		expect(expectedTraverserAnswer(spec)).toMatchInlineSnapshot(
-			`"{"colonnes":3,"depart":3,"cible":72,"cases":["*3","|5|3","+7",">=1","*3","+9","+5","^2","*2"],"chemin":"1,1 2,1 2,2 2,3 3,3"}"`
+			`"{"colonnes":3,"depart":4,"cible":14,"cases":["*-3","+9","*-1","^2","|2|7","+6","|2|8","+6","-1"],"chemin":"1,1 1,2 2,2 2,1 3,1 3,2 3,3"}"`
 		);
 	});
 
@@ -90,7 +90,7 @@ describe('graine figée', () => {
 			'graine: 12'
 		).spec!;
 		expect(expectedTraverserAnswer(spec)).toMatchInlineSnapshot(
-			`"{"colonnes":4,"depart":-4,"cible":-37,"cases":["+1","-9","+1","*2","-7","^2","%2","*2","|-4|5","*-2","+9","-4","+2","-1","|4|2","+2"],"chemin":"1,1 1,2 1,3 1,4 2,4 2,3 3,3 3,4 4,4"}"`
+			`"{"colonnes":4,"depart":2,"cible":24,"cases":["*-2","+7","+2","-4","<-4","+3","<=6","*-1","|0|7","+6","+2","+2","^2","-7","-3","+9"],"chemin":"1,1 1,2 1,3 2,3 2,4 3,4 3,3 3,2 3,1 4,1 4,2 4,3 4,4"}"`
 		);
 	});
 });
@@ -112,6 +112,10 @@ describe('refus, en français', () => {
 		[
 			['grille: 4 x 2', 'détour: oui', 'contrôles: multiple'],
 			/détour et contrôles ensemble : au moins 3 colonnes et 3 lignes/
+		],
+		[
+			['grille: 4 x 3', 'opérations: +, carré'],
+			/Ligne 2 : carré dans une grande grille : ajoute des contrôles/
 		],
 		[['grille: 3 x 3', 'détour: peut-être'], /choisis oui ou non/],
 		[['grille: 3 x 3', 'traverser: oui', 'solution: oui'], /ne va pas avec traverser: oui/],
