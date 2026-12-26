@@ -234,3 +234,17 @@
 
   Reprendre quand : version stable annoncée, ou `pnpm check` devenu trop lent. Piège de l'essai :
   copier `node_modules/$app` au lieu de le lier, sinon des milliers de fausses erreurs `./$types`.
+
+- **Écritures Svelte dépassées et reformatage `prettier`** (David, 2026-12-26, suite de #4670). Rien
+  n'est cassé, mais Svelte 5.63 signale environ 1 900 avertissements. À faire **quand peu de
+  worktrees sont ouverts** (des centaines de fichiers touchés), une PR par étape :
+  1. **`prettier` 3.10 et `prettier-plugin-svelte` 4.2**, écartés de #4670 : environ 330 fichiers à
+     reformater. D'ici là, la PR Dependabot qui les contient reste rouge au lint ;
+  2. **`{@const x = …}` → `{const x = $derived(…)}`** : 1 343 dans 283 fichiers, conversion
+     automatique `npx sv migrate const`. Vérifier d'abord que `prettier` met bien en forme la
+     nouvelle écriture ;
+  3. **`class:nom={…}` → attribut `class` avec un objet ou un tableau** : 457 ;
+  4. **`use:` → `{@attach …}`** : 127, à la main. Surtout `use:enhance` : étendre d'abord notre
+     enveloppe (`src/lib/utils/enhance.ts`) à cette forme, et vérifier les formulaires de près.
+     `use:dndzone` (bibliothèque) par `fromAction`. Nos propres fonctions une par une : un
+     attachement est relancé en entier quand une donnée réactive qu'il lit change.
