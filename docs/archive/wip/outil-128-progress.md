@@ -1,21 +1,14 @@
 ---
 title: Outil 128 — un solide dans une boule
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26 (#4686)
 ---
 
 # Chantier outil-128 — cylindre, cône ou cube inscrit dans une boule (` ```solide `)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, code et tests écrits, rendu vu à l'écran (clair, sombre) et au PDF._
-
-- **État** : phase 0 validée par David le 2026-12-26 (ci-dessous). Code, tests, revue faits ; PR ouverte.
-- **Prochaine action** : merger la PR (CI verte), clore le lot 128, puis demander à David la mise en prod.
-- **En attente de David** : rien.
-- **Pièges** : l'exercice « Le plus grand cylindre dans une sphère » (chantier `aller-plus-loin`) ne se corrige en base
-  qu'**après** la mise en prod de l'outil.
-- **Worktree** : `../ubumaths-wt-outil-128`, branche `feat/outil-128`.
+_Mis à jour le 2026-12-26 : chantier clos, #4686 mergée. Suite (exercice du cylindre) : chantier `aller-plus-loin`._
 
 ## Phase 0 (validée le 2026-12-26)
 
@@ -31,5 +24,5 @@ _Mis à jour le 2026-12-26, code et tests écrits, rendu vu à l'écran (clair, 
 
 ## Journal
 
-- 2026-12-26 : revue `code-reviewer` sans défaut à corriger. Hauteur plafonnée à 1000 comme toute dimension du bloc (boule de rayon
-  > 500) : gardé, ce sont des proportions.
+- 2026-12-26 : revue `code-reviewer` sans défaut à corriger. Hauteur plafonnée à 1000 comme toute dimension du bloc (boule de
+  rayon supérieur à 500) : gardé, ce sont des proportions.

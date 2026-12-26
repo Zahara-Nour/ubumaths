@@ -17,7 +17,7 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
-_2026-12-26 : n° 128 ajouté._
+_2026-12-26 : n° 128 ajouté, fait le jour même (§ 4) ; aucun outil à faire._
 
 _2026-12-13 : n° 123 passé au § 4 ; aucun outil à faire._
 
@@ -27,9 +27,8 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                   | Points                                                                | Où c'est écrit                                 | État                                                                   |
-| --- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| 128 | Solide **inscrit dans une boule** dans ` ```solide ` : cylindre, cône ou cube (demandé par David le 2026-12-26) | aucun ; exercice « Le plus grand cylindre dans une sphère » (1re spé) | [aller-plus-loin](aller-plus-loin-progress.md) | Phase 0 en cours dans la session `aller-plus-loin` : ne pas le prendre |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -79,6 +78,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Solide **inscrit dans une boule** dans ` ```solide ` (ancien n° 128 : `forme: boule 6` puis `dedans: cylindre 9`, `cone 8` ou `cube`, le solide dont le bord touche la sphère ; `sommets:` O H A, S O H A ou les huit sommets, `marquer: triangle OHA` ; ni `cotes:`, ni `section:`, ni `tourner:`) — #4686, 2026-12-26.
 
 Bloc **« nombre aléatoire entre a et b »** du programme de calcul à écrire (ancien n° 125 : ` ```calcul `, `niveau: 3e`, `afficher nombre aléatoire entre 1 et 6` ; jugé sur tous les cas, mêmes résultats avec les mêmes chances ; beaucoup de lancers : `répéter nombre [ … ]` avec `essais: 1 ; 2` ; corrigé en tableau de chances ; aucun modèle ne s'en sert encore : 3-034, 3-051, modèles candidats dans [futurs-chantiers](futurs-chantiers.md) § Modèles de questions ; journal [archivé](../archive/wip/outil-125-progress.md)) — #4522, 2026-12-24.
 
