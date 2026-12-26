@@ -19,7 +19,13 @@ const ROOT = process.cwd();
 const LIB = join(ROOT, 'src/lib');
 
 /** Chargés par toutes les pages */
-const ENTRIES = ['src/routes/+layout.svelte', 'src/routes/+layout.ts', 'src/hooks.client.ts'];
+const ENTRIES = [
+	'src/routes/+layout.svelte',
+	'src/routes/+layout.ts',
+	// Chargée d'avance avec le layout racine
+	'src/routes/+error.svelte',
+	'src/hooks.client.ts'
+];
 
 const HEAVY_FOLDER = 'src/lib/mathAST/';
 const HEAVY_PACKAGES = ['mathlive', 'katex'];
@@ -43,8 +49,9 @@ function resolveLocal(from: string, specifier: string): string | undefined {
 		: resolve(dirname(from), specifier);
 	// `./normalize.js` désigne `normalize.ts` (imports de mathAST)
 	const candidates = [
-		`${base.replace(/\.js$/, '')}.ts`,
+		// L'extension écrite d'abord : `Foo.svelte` n'est pas `Foo.svelte.ts`
 		base,
+		`${base.replace(/\.js$/, '')}.ts`,
 		`${base}.ts`,
 		`${base}.svelte`,
 		`${base}.svelte.ts`,
@@ -66,7 +73,8 @@ function walk(entry: string): { heavy?: string; unresolved: string[]; visited: n
 		const here = [...trail, name];
 		if (name.startsWith(HEAVY_FOLDER)) return here;
 		for (const specifier of specifiersOf(file)) {
-			if (HEAVY_PACKAGES.includes(specifier)) return [...here, specifier];
+			if (HEAVY_PACKAGES.some((pkg) => specifier === pkg || specifier.startsWith(`${pkg}/`)))
+				return [...here, specifier];
 			if (!isLocal(specifier)) continue;
 			const next = resolveLocal(file, specifier);
 			if (!next) unresolved.push(`${name} → ${specifier}`);
