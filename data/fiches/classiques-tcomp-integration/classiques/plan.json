@@ -1,0 +1,133 @@
+{
+	"fiche": "Intégration · Grands classiques",
+	"fiche_en": "Integration · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Calculer une aire",
+			"position": 1,
+			"en": "Finding an area"
+		},
+		{
+			"id": "S2",
+			"title": "L'intégrale en économie",
+			"position": 2,
+			"en": "Integrals in economics"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "L'aire sous l'hyperbole",
+			"en_title": "The area under the hyperbola",
+			"category": "application",
+			"noeuds": [
+				"algebrique",
+				"rectangles",
+				"chasles",
+				"primitive",
+				"inegalites",
+				"logarithme",
+				"limites"
+			],
+			"themes": [
+				"Calcul intégral",
+				"Logarithme"
+			],
+			"points": [
+				"TCOMP-266",
+				"TCOMP-267",
+				"TCOMP-270",
+				"TCOMP-273",
+				"TCOMP-276",
+				"TCOMP-278",
+				"TCOMP-354",
+				"TCOMP-283",
+				"TCOMP-226",
+				"TCOMP-218"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Approcher π par des rectangles",
+			"en_title": "Approximating π with rectangles",
+			"category": "application",
+			"noeuds": [
+				"rectangles",
+				"algebrique",
+				"inegalites",
+				"disque",
+				"limites"
+			],
+			"themes": [
+				"Calcul intégral",
+				"Géométrie : mesures"
+			],
+			"points": [
+				"TCOMP-266",
+				"TCOMP-270",
+				"TCOMP-354",
+				"TCOMP-283",
+				"TCOMP-356",
+				"TCOMP-218"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "L'indice de Gini",
+			"en_title": "The Gini index",
+			"category": "application",
+			"noeuds": [
+				"entre",
+				"primitive",
+				"aire",
+				"rectangles",
+				"caracterisations",
+				"convexite"
+			],
+			"themes": [
+				"Calcul intégral",
+				"Convexité",
+				"Statistiques"
+			],
+			"points": [
+				"TCOMP-279",
+				"TCOMP-276",
+				"TCOMP-280",
+				"TCOMP-356",
+				"TCOMP-260",
+				"TCOMP-265"
+			]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "Le surplus du consommateur",
+			"en_title": "Consumer surplus",
+			"category": "application",
+			"noeuds": [
+				"entre",
+				"aire",
+				"primitive",
+				"integrale",
+				"extremums"
+			],
+			"themes": [
+				"Calcul intégral",
+				"Optimisation",
+				"Logarithme"
+			],
+			"points": [
+				"TCOMP-279",
+				"TCOMP-280",
+				"TCOMP-273",
+				"TCOMP-276",
+				"TCOMP-272",
+				"TCOMP-231"
+			]
+		}
+	]
+}
