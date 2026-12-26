@@ -16,7 +16,10 @@
     "inflexion": { "id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f", "nom": "point d'inflexion" },
     "triangleRectangle": { "id": "b480f7d5-642f-4b6e-b474-e2c7087023d5", "nom": "triangle rectangle" },
     "triangles": { "id": "892e4d01-7dce-4e31-9242-046c28a418e9", "nom": "triangles" },
-    "cercle": { "id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e", "nom": "cercle" }
+    "cercle": { "id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e", "nom": "cercle" },
+    "equationsExp": { "id": "9283c10f-aefc-4592-be61-71e1718ee07a", "nom": "équations et inéquations" },
+    "equationsLn": { "id": "ee6b005b-726d-4836-9a78-dc271e7259cf", "nom": "équations et inéquations" },
+    "echantillons": { "id": "b1201df6-de70-431c-9caa-2c2f7d7b3a18", "nom": "échantillons" }
   },
   "notions": ["uniforme", "exponentielle"],
   "deja_en_base": []
