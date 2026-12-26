@@ -5,9 +5,8 @@
 _Mis à jour le 2026-12-26 : bloc en prod, échantillon de grilles prêt, phase 0 des modèles ouverte._
 
 - **État** : étape 1 (le bloc ` ```traverser `, #4657) en prod depuis la 0.182.0. Aucun modèle ne s'en sert encore.
-- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », questions Q11 et suivantes, une par
-  une), puis tests, règles de tirage retenues, modèles.
-- **En attente de David** : **Q11**, le lot de 6 modèles (tableau proposé).
+- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », dernière question Q12), puis tests, règles de tirage retenues, modèles.
+- **En attente de David** : **Q12**, énoncé, coups de pouce et corrigé (textes proposés).
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -172,7 +171,7 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
   essais, 1 ms par grille au plus ; 4 × 4 avec carrés compris (2,6 %). Le plus dur (3 × 3, + × carré, distance,
   détour) tombe à 0,45 %, soit 2 échecs sur un million en 3 000 essais : refaire la mesure de tous les réglages,
   puis refuser ou augmenter les essais.
-- **Q11** (posée le 2026-12-26) : le lot.
+- **Q11** : le lot. → **Ces 6 modèles (David, 2026-12-26)** ; « multiple » dans aucun, plus tard.
 
   | Modèle                  | Niveau | Point | Variations   | Cases                  | Niv. | Durée |
   | ----------------------- | ------ | ----- | ------------ | ---------------------- | ---- | ----- |
@@ -183,4 +182,11 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
   | Distances, petite       | 2de    | 2-246 | 3 × 3, 4 × 3 | + − ×, distances       | 3    | 3 min |
   | Distances, grande       | 2de    | 2-246 | 4 × 3, 4 × 4 | + − × carré, distances | 4    | 5 min |
 
-- **Q12** (à poser) : énoncé, coups de pouce et corrigé.
+- **Q12** (posée le 2026-12-26) : les textes.
+  - Énoncé (les 6) : « Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche,
+    passe d'une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. » ; avec
+    contrôles, en plus : « Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque. »
+  - Coup de pouce sans contrôle : partir de la sortie (« quel nombre doit arriver dans la dernière case ? »).
+  - Avec comparaisons : le même, plus calculer son nombre avant d'entrer dans une case « passe si ».
+  - Avec distances : « |x − 2| < 5 » se lit « x est à moins de 5 de 2 », donc entre −3 et 7.
+  - Corrigé : la méthode, un exemple fixe, puis la grille résolue, ajoutée par le bloc.
