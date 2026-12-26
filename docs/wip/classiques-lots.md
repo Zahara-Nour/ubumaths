@@ -1,7 +1,7 @@
 ---
 title: Grands classiques et « Pour aller plus loin » — un chapitre par session
 date: 2026-12-24
-status: 51 chapitres du lycée écrits le 2026-12-24, 1re spé d'abord
+status: les 52 chapitres du tableau sont écrits, en brouillon, le 2026-12-26
 ---
 
 # Grands classiques : lots pour des sessions en parallèle
