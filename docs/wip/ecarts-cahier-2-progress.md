@@ -1,14 +1,14 @@
 ---
 title: Lot d'écarts cahier-2 (E107, L192)
 date: 2026-12-19
-status: en cours
+status: en veille (E107, attend un rouge de nuit)
 ---
 
 # Lot d'écarts `cahier-2`
 
 ## Reprendre ici
 
-- **État** : L192 fini, #4274 mergée le 2026-12-19, barré au registre. E107 ouvert : relevé d'Entrée dans `newLineAtEnd` (même PR), cinq passes Android vertes, pas reproduit.
+- **État** : en veille depuis le 2026-12-26, le lot ne compte plus parmi les lots en cours. L192 fini, #4274 mergée le 2026-12-19, barré au registre. E107 ouvert : relevé d'Entrée dans `newLineAtEnd` (même PR), cinq passes Android vertes, pas reproduit.
 - **Prochaine action** : E107, attendre un rouge de nuit de `cahier-*` avec « Entrée : … » dans le message, puis lire où Entrée se perd (`keydown` empêché ? pas de `beforeinput` ?).
 - **En attente de David** : rien. Migration `20261219061129` en prod le 2026-12-19 (passée par le `db:migrate` de `ecarts-rls-lecture`, vérifiée par `supabase migration list --linked`).
 - **Pièges** : E107 ne se reproduit qu'en suite (jamais seul) ; WebKit interdit dans `test:verifs`. L'éditeur de séance écrit sans vérification (hors lot, noté en doc).
