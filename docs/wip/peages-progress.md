@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
 
 - **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : après la validation de David, tests d'abord (moteur, juge), puis le bloc. Rien avant.
-- **En attente de David** : validation des comportements et du découpage (§ Comportements proposés).
+- **Prochaine action** : PR 1, tests d’abord (moteur, juge), puis le bloc, sur le patron de `rayer` (#4304).
+- **En attente de David** : rien.
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
@@ -82,7 +82,7 @@ Questions à David, une par une :
   bas à droite. Chaque case sert une fois au plus. » Les Péages : nom du jeu de récréation seulement.
 - **Q8** : le découpage ? → proposé ci-dessous, avec les comportements.
 
-## Comportements proposés (2026-12-26, à valider par David)
+## Comportements (validés par David le 2026-12-26)
 
 **Nominal**
 
