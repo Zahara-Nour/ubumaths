@@ -26,8 +26,9 @@ INDICES = {
     None: SORTIE,
     'comparaison': SORTIE + ' Avant d’entrer dans une case « passe si », calcule ton nombre et '
                             'vérifie qu’il passe.',
-    'distance': '$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est entre $-3$ et '
-                '$7$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe.',
+    'distance': '$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est strictement '
+                'entre $-3$ et $7$. Pour $|x + 3| < 5$ : $x + 3 = x - (-3)$, donc $x$ est à '
+                'moins de $5$ de $-3$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe.',
 }
 
 METHODE = ('**La méthode.** On calcule le nombre après chaque case, et on remonte depuis la sortie '
@@ -45,6 +46,8 @@ CORRIGES = {
         METHODE, EXEMPLE,
         '**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de '
         '$2$ ; $8$ est bloqué, car il est à $6$ de $2$.',
+        '**Avec un plus.** $x + 3 = x - (-3)$, donc $|x + 3| < 5$ se lit « $x$ est à moins de $5$ '
+        'de $-3$ » : $x$ est strictement entre $-8$ et $2$.',
     ],
 }
 

@@ -25,7 +25,7 @@
  * - `case: N` : posée par le générateur (question seulement).
  *
  * Les tailles refusées sont celles où presque aucun tirage ne tient les règles ; pour toutes les
- * autres, au moins 1 tirage sur 400 convient (mesuré le 2026-12-26 sur les 1 176 réglages).
+ * autres, au moins 1 tirage sur 1 000 convient (mesuré le 2026-12-26 sur les 1 176 réglages).
  *
  * @module ubumark/parser/traverser-parser
  */

@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : 6 modèles écrits, revue faite sans bloquant, deux questions à David avant la PR 2._
+_Mis à jour le 2026-12-26 : Q13 et Q14 tranchées et appliquées, PR 2 ouverte puis mergée si la CI est verte._
 
-- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 **pas ouverte** : sur la branche, deux règles de
-  tirage de plus et 6 modèles en fichiers, pas en base. Tout est commité et
-  poussé ; tests ciblés, types et garde de doc verts avant les corrections de la revue.
-- **En attente de David** : **Q13** et **Q14** (§ « Revue de la PR 2 »), une par une.
-- **Prochaine action** : ses réponses, les corrections de la revue, puis ouvrir et merger la PR 2.
-- **Ensuite** : `deploy:prod` (David) ; il crée les brouillons
-  (`pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`) ; migration de rangement ;
-  relecture dans `/dev/modeles` ; publication ; PR 3, la récréation.
+- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 (`feat/peages-modeles`) : règles de tirage de plus
+  et 6 modèles en fichiers (`scripts/questions/traverser-modeles/`), pas encore en base.
+- **En attente de David** : le `deploy:prod` qui livre la PR 2, **puis seulement** les brouillons :
+  `pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`.
+- **Prochaine action** (après les brouillons) : migration de rangement, relecture dans `/dev/modeles`, publication.
+  Sans attendre : phase 0 de la PR 3, la récréation (nouveau worktree).
 - **Pièges** : pas de brouillons avant cette mise en prod (l'ancien tirage donne d'autres grilles que les
   `testSpecs`) ; `test:verifs` : écrire `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-modeles`.
+- **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-modeles` (retirés au merge).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -209,13 +207,18 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
 
 ## Revue de la PR 2 (Opus, 2026-12-26) : aucun bloquant
 
-- **Q13 (à poser)** : coup de pouce et corrigé des distances n'expliquent que `|x − 2|`, alors que 63 à 86 % des
+- **Q13 → oui (David, 2026-12-26 : « je suis tes reco »)** : coup de pouce et corrigé des distances n'expliquent que `|x − 2|`, alors que 63 à 86 % des
   grilles de 2de ont une case comme `|x + 3| < 5`. Reco : ajouter « `|x + 3| < 5` : x + 3 = x − (−3), donc x est à
   moins de 5 de −3 : strictement entre −8 et 2 ». Textes validés en Q12, donc à David de trancher.
-- **Q14 (à poser)** : la limite de 200 ne compte pas les impasses (tracés qui ne peuvent plus atteindre la sortie).
+- **Q14 → oui (David, 2026-12-26)** : la limite de 200 ne compte pas les impasses (tracés qui ne peuvent plus atteindre la sortie).
   En comptant tout, elle est dépassée dans 63 grilles sur 300 (4 × 3) et 118 (4 × 4) du modèle 06, jusqu'à
   57 millions ; modèle 04 : 9 et 21. David avait dit oui à « tous les chemins ». Reco : borner aussi les impasses, si
   la mesure de tous les réglages le permet.
-- **À corriger** : « strictement entre −3 et 7 » (coup de pouce, 3e exemple du catalogue) ; dire l'exception des
+- **Corrigé** : « strictement entre −3 et 7 » (coup de pouce, 3e exemple du catalogue) ; dire l'exception des
   impasses dans le catalogue, `ubumark.md` et la JSDoc de `tirerTraverser` si elle reste ; pire réglage mal nommé : sur
   300 000 tirages, 0,29 % pour 4 × 4, + × carré, comparaison et multiple, détour.
+- **Appliqué (2026-12-26)** : `explorationTenue` borne à 200 tout ce que l'élève peut parcourir, impasses comprises.
+  Remesuré sur les 1 176 réglages : au pire 0,12 % des tirages conviennent (4 × 4, + × carré, comparaison, détour ;
+  200 000 tirages) → 20 000 essais au lieu de 10 000 (environ 70 ms au pire). 0 grille au-delà de 200 sur les 1 800 tirées
+  des modèles 03, 04 et 06. Coup de pouce et corrigé des distances expliquent `|x + 3| < 5`. Les 6 modèles vus en
+  375 px (grande grille de chacun, coup de pouce ouvert, corrigé) : rien ne déborde, 0 erreur console.

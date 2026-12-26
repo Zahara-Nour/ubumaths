@@ -14,10 +14,11 @@
 				"steps": [
 					"**La méthode.** On calcule le nombre après chaque case, et on remonte depuis la sortie pour écarter des chemins.",
 					"**Un exemple.** La sortie demande $-4$ et la dernière case est « $+\\,5$ » : il faut y arriver avec $-9$, car $-9 + 5 = -4$.",
-					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$."
+					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$.",
+					"**Avec un plus.** $x + 3 = x - (-3)$, donc $|x + 3| < 5$ se lit « $x$ est à moins de $5$ de $-3$ » : $x$ est strictement entre $-8$ et $2$."
 				]
 			},
-			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est entre $-3$ et $7$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
+			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est strictement entre $-3$ et $7$. Pour $|x + 3| < 5$ : $x + 3 = x - (-3)$, donc $x$ est à moins de $5$ de $-3$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
 		},
 		{
 			"statement": "Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche, passe d’une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque.\n\n```traverser\ngrille: 4 x 3\nopérations: +, −, ×\ncontrôles: distance\ntraverser: oui\n```",
@@ -27,10 +28,11 @@
 				"steps": [
 					"**La méthode.** On calcule le nombre après chaque case, et on remonte depuis la sortie pour écarter des chemins.",
 					"**Un exemple.** La sortie demande $-4$ et la dernière case est « $+\\,5$ » : il faut y arriver avec $-9$, car $-9 + 5 = -4$.",
-					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$."
+					"**Les contrôles.** Dans la case « passe si $|x - 2| < 5$ », $4$ passe, car il est à $2$ de $2$ ; $8$ est bloqué, car il est à $6$ de $2$.",
+					"**Avec un plus.** $x + 3 = x - (-3)$, donc $|x + 3| < 5$ se lit « $x$ est à moins de $5$ de $-3$ » : $x$ est strictement entre $-8$ et $2$."
 				]
 			},
-			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est entre $-3$ et $7$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
+			"hint": "$|x - 2| < 5$ se lit « $x$ est à moins de $5$ de $2$ » : $x$ est strictement entre $-3$ et $7$. Pour $|x + 3| < 5$ : $x + 3 = x - (-3)$, donc $x$ est à moins de $5$ de $-3$. Avant d’entrer dans une case « passe si », vérifie que ton nombre passe."
 		}
 	],
 	"testSpecs": [

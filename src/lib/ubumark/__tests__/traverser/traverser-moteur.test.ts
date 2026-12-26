@@ -74,6 +74,25 @@ function brute(g: GrilleTraverser) {
 	});
 }
 
+/** Le plus grand nombre rencontré, impasses comprises : on avance tant qu'aucun contrôle ne bloque */
+function plusLoinPartout(g: GrilleTraverser): number {
+	const codes = g.cases.map(codeCase);
+	const w = g.colonnes;
+	let max = Math.abs(g.depart);
+	const aller = (i: number, x: number, vues: number[]) => {
+		const pas = appliquer(codes[i], x);
+		if (!pas.passe) return;
+		max = Math.max(max, Math.abs(pas.valeur));
+		if (i === codes.length - 1) return;
+		const voisins = [i % w > 0 ? i - 1 : -1, i % w < w - 1 ? i + 1 : -1, i - w, i + w];
+		for (const v of voisins) {
+			if (v >= 0 && v < codes.length && !vues.includes(v)) aller(v, pas.valeur, [...vues, v]);
+		}
+	};
+	aller(0, g.depart, [0]);
+	return max;
+}
+
 const enTexte = (chemin: number[], w: number) =>
 	chemin.map((i) => `${Math.floor(i / w) + 1},${(i % w) + 1}`).join(' ');
 
@@ -265,8 +284,8 @@ describe('tirage', () => {
 				g!.chemin.map((c) => `${c.ligne},${c.col}`).join(' ')
 			);
 			expect(justes[0].plusLoin).toBeLessThanOrEqual(100);
-			// Les autres chemins restent calculables de tête (David, 2026-12-26)
-			expect(Math.max(...chemins.map((c) => c.plusLoin))).toBeLessThanOrEqual(200);
+			// Ailleurs aussi, impasses comprises, on calcule de tête (David, 2026-12-26)
+			expect(plusLoinPartout(g!)).toBeLessThanOrEqual(200);
 			expect(g!.cible).not.toBe(g!.depart);
 			expect(g!.depart).not.toBe(0);
 			const codes = g!.cases.map(codeCase);
