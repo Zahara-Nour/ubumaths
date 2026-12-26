@@ -55,6 +55,10 @@ relire. Format de `chapitre.json` et des `plan.json` : en-tête de `scripts/clas
 principale : nœuds de l'arbre (id **et** nom), thèmes (ADR 0058), points. Le `fiche` du plan est le titre **composé** par
 l'application (« Suites · Grands classiques ») ; les `notions` du chapitre le déterminent, la simulation le vérifie.
 
+**Les sources sont écrites dans l'exercice** (David, 2026-12-26) : données réelles ou fait historique → une ligne « Source : … »
+sous les données, dans chaque énoncé, deux langues ; au corrigé pour un fait qui n'est que là. Les textes exacts se fixent dans
+`PLAN-EXERCICES.md`. Le champ `source` de l'exercice reste réservé à sa provenance (sujet de bac…).
+
 `data/` est ignoré par git : `git add -f data/fiches/classiques-<lot>/…`, avec le `.gitignore` du pilote copié avant.
 
 ## 4. Vérifier

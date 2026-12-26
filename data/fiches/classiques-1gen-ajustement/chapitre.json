@@ -1,0 +1,35 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"deux": {
+			"id": "492d0ee4-d488-4a34-877d-6c569bbd881d",
+			"nom": "Statistique à deux variables"
+		},
+		"nuage": {
+			"id": "e3b66731-139d-42ef-9ba5-71cfa5bcc03c",
+			"nom": "nuage de points"
+		},
+		"moyen": {
+			"id": "18fac696-97b0-4c0f-9577-2491f4fb0262",
+			"nom": "point moyen"
+		},
+		"affine": {
+			"id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"nom": "ajustement affine"
+		},
+		"coefficient": {
+			"id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"nom": "coefficient directeur et ordonnée à l'origine"
+		},
+		"equations": {
+			"id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+			"nom": "ax + b = cx + d"
+		},
+		"seuil": {
+			"id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"nom": "seuil"
+		}
+	},
+	"notions": ["deux"],
+	"deja_en_base": []
+}
