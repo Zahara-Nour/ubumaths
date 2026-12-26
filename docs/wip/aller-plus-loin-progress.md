@@ -6,9 +6,8 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
 
 - **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
   52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
-- **Prochaine action** : (a) finir la PR des sources de 1re spé (branche ci-dessous, commitée et poussée, PR pas ouverte) : revue
-  `code-reviewer` de `scripts/classiques/corriger.ts` lancée le 2026-12-26, la relancer si son résultat est perdu ; PR, CI,
-  `pr:merger`, puis donner à David la commande de report (journal, « Sources des énoncés »). (b) Après le report, refaire les
+- **Prochaine action** : (a) PR des sources de 1re spé (branche ci-dessous) : revue faite et corrigée ; une fois mergée, David lance
+  le report (journal, « Sources des énoncés »). (b) Après le report, refaire les
   images de la page de relecture. (c) Lire ses réponses : artefact `745b0643-34c8-48b0-9f1d-73eec8e2e372`
   (<https://claude.ai/artifact/FNME3eeVyjGm6B4FWMH5gm>), collection `avis` (`etat` ok ou revoir, `note`), corriger, niveau suivant.
 - **En attente de David** : (1) relire la page de 1re spé, un niveau à la fois ; (2) lancer le report des lignes « Source » de
@@ -174,9 +173,9 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
 - La règle « les sources sont écrites dans l'exercice » date du 2026-12-26, après l'écriture de la 1re spé : 34 lignes
   « Source » ajoutées à 30 exercices, dans chaque version et les deux langues. Un simple nom (formule de Binet, flocon de
   Koch) n'est pas un fait à sourcer.
-- Report en base : `pnpm tsx scripts/classiques/corriger.ts --avant a28fbe09fe data/fiches/classiques-1spe-* --publier`.
+- Report en base : `pnpm tsx scripts/classiques/corriger.ts --avant f20126871c data/fiches/classiques-1spe-* --publier`.
   Simulation sur la prod : 30 à écrire, aucun retouché depuis sa création. Essai local : écriture, rejeu sans effet, refus
-  d'un texte retouché.
+  d'un texte retouché ou d'une fiche déjà donnée à des élèves (revue `code-reviewer`).
 - Les fiches de Terminale spé, de 2de et de Terminale comp. ont été écrites en grande partie avant la règle : même passage à
   faire à la relecture de chaque niveau.
 - Références confirmées en ligne en partie seulement. De mémoire, à vérifier : Kepler, L'Hôpital, Pappus, Robson, Delambre,

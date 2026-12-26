@@ -9,8 +9,10 @@
  * d'autre n'est écrit (ni titre, ni points, ni thèmes, ni fiche).
  *
  * Garde : le texte en base doit être celui du dossier au commit `--avant` (l'état créé). Un exercice
- * retouché depuis dans l'application, ou qui a plusieurs versions, arrête tout avant la première
- * écriture. Rejouable : un exercice déjà à jour est passé.
+ * retouché depuis dans l'application, qui a plusieurs versions, ou dont une fiche est déjà donnée à
+ * des élèves, arrête tout avant la première écriture. Le texte est relu juste avant chaque écriture :
+ * une retouche faite entre-temps arrête le script à cet exercice, les précédents restent écrits.
+ * Rejouable : un exercice déjà à jour est passé.
  *
  * Usage :
  *   pnpm tsx scripts/classiques/corriger.ts --avant <commit> <dossier>...               # simulation (prod)
@@ -65,8 +67,26 @@ function exercicesAvant(dossier: string, commit: string): Exercice[] {
 const pareilles = (a: unknown, b: Variation[]) =>
 	isDeepStrictEqual(a, JSON.parse(JSON.stringify(b)));
 
+/** Le commit `--avant`, vérifié : il existe, et la branche en descend */
+function commitAvant(commit: string): string {
+	const sha = execFileSync(
+		'git',
+		['rev-parse', '--verify', '--end-of-options', `${commit}^{commit}`],
+		{
+			encoding: 'utf8'
+		}
+	).trim();
+	execFileSync('git', ['merge-base', '--is-ancestor', sha, 'HEAD']);
+	return sha;
+}
+
 async function main(): Promise<void> {
-	if (!AVANT || DOSSIERS.length === 0 || (LOCAL && PUBLIER)) throw new Error(USAGE);
+	const inconnue = args.some(
+		(a) => a.startsWith('--') && !['--avant', '--local', '--publier'].includes(a)
+	);
+	if (!AVANT || AVANT.startsWith('-') || DOSSIERS.length === 0 || inconnue || (LOCAL && PUBLIER))
+		throw new Error(USAGE);
+	const avantSha = commitAvant(AVANT);
 	config({ path: LOCAL ? '.env.local' : '.env', override: true, quiet: true });
 	const url = process.env.PUBLIC_SUPABASE_URL ?? '';
 	const cle = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
@@ -79,11 +99,17 @@ async function main(): Promise<void> {
 	console.log(`${PUBLIER || LOCAL ? '✍️  ÉCRITURE' : '🔍 SIMULATION'} — ${url}\n`);
 
 	// Tout vérifier avant la première écriture
-	const aEcrire: { id: string; version: string; titre: string; variations: Variation[] }[] = [];
+	const aEcrire: {
+		id: string;
+		version: string;
+		titre: string;
+		ancien: Variation[];
+		variations: Variation[];
+	}[] = [];
 	const refus: string[] = [];
 	let dejaFaits = 0;
 	for (const dossier of DOSSIERS.map((d) => resolve(d))) {
-		const avant = new Map(exercicesAvant(dossier, AVANT).map((e) => [e.titre, e]));
+		const avant = new Map(exercicesAvant(dossier, avantSha).map((e) => [e.titre, e]));
 		const changes = exercicesDe(dossier).filter(
 			(e) => !isDeepStrictEqual(e.variations, avant.get(e.titre)?.variations)
 		);
@@ -108,9 +134,24 @@ async function main(): Promise<void> {
 					id: data[0].id,
 					version: versions[0].id,
 					titre: e.titre,
+					ancien: ancien.variations,
 					variations: e.variations
 				});
 		}
+	}
+	if (aEcrire.length + dejaFaits + refus.length === 0)
+		throw new Error(`Aucun texte n'a changé depuis ${AVANT} : mauvais commit \`--avant\` ?`);
+
+	// Une fiche déjà donnée : ses élèves verraient l'énoncé changer (ADR 0044, point 6)
+	for (const e of aEcrire) {
+		const { data: lignes, error } = await supabase
+			.from('worksheet_exercises')
+			.select('worksheets!worksheet_exercises_worksheet_id_fkey(title, worksheet_assignments(id))')
+			.eq('exercise_id', e.id);
+		if (error) throw new Error(`Fiches de « ${e.titre} » : ${error.message}`);
+		for (const { worksheets: w } of lignes)
+			if (w.worksheet_assignments.length > 0)
+				refus.push(`« ${e.titre} » est dans « ${w.title} », déjà donnée à des élèves`);
 	}
 	if (refus.length > 0) throw new Error(`Rien n'est écrit :\n  - ${refus.join('\n  - ')}`);
 
@@ -118,6 +159,15 @@ async function main(): Promise<void> {
 	for (const e of aEcrire) {
 		console.log(`  ${e.titre}`);
 		if (!PUBLIER && !LOCAL) continue;
+		const { data: relue, error } = await supabase
+			.from('exercise_versions')
+			.select('variations')
+			.eq('id', e.version)
+			.single();
+		if (error || !pareilles(relue.variations, e.ancien))
+			throw new Error(
+				`« ${e.titre} » : ${error?.message ?? 'retouché pendant l’écriture'} ; les exercices listés avant lui sont écrits`
+			);
 		const ecrite = await saveExerciseWithVersion(
 			supabase,
 			e.id,
