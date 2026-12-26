@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-1gen-lineaire — grands classiques de « Variation linéaire » (1re générale)
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-1gen-lineaire — grands classiques de « Ajouter la même quantité : la variation linéaire » (1re générale)
 
 ## Reprendre ici
 
-- **État** : #4661 mergée le 2026-12-26 ; rien n'est encore écrit en prod.
-- **Prochaine action** : après `--publier`, contrôle en base (4 exercices, 2 sections, brouillon, mention sur `189e10b2`), PDF, clôture du lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-lineaire --publier` depuis le dépôt principal.
+- **État** : clos. #4661 mergée, fiche écrite en prod en brouillon le 2026-12-26 : « Suites arithmétiques · Fonctions affines ·
+  Grands classiques » `f5bff102` (2 sections, 4 exercices) ; « Figures en allumettes » `189e10b2` marqué. 6 PDF régénérés depuis la base, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon.
 - **Pièges** : la somme des termes n'est pas au programme de 1re générale (l'énoncé fait trouver la méthode) ; notation `u(n)`.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la 1re générale](classiques-liste-1gen.md), en entier, sans ajout : quatre classiques, une seule fiche (pas de sujet « Pour aller plus
+- Contenu : [liste de la 1re générale](../../wip/classiques-liste-1gen.md), en entier, sans ajout : quatre classiques, une seule fiche (pas de sujet « Pour aller plus
   loin »). Sources et plan : `data/fiches/classiques-1gen-lineaire/`.
 - Barème de l'impôt simplifié et dit tel ; aide à seuil, marché et données : fictifs.
 
@@ -30,7 +31,7 @@ status: en cours
 - [x] Rédaction (4 exercices, 4 variantes autonomes), pages relues
 - [x] Simulation, essai local
 - [x] PR
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 

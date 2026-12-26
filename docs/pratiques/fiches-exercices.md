@@ -332,6 +332,10 @@ Primitives et équations différentielles, Terminale complémentaires (2026-12-2
 Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
 liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.
 
+Variation linéaire, 1re générale (2026-12-26, brouillon) : **« Suites arithmétiques · Fonctions affines · Grands classiques »**
+`f5bff102` (2 sections, 4 ex. : somme de Gauss, carré bordé, tranches d'impôt, offre et demande ; pas de « Pour aller plus loin »
+dans la liste) — sources dans `data/fiches/classiques-1gen-lineaire/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
