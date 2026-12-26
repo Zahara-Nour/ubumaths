@@ -789,7 +789,7 @@ class PythonPlaygroundStore {
 			if (!response.ok) {
 				const errorData = await response.json().catch(() => ({}));
 				const errorMessage =
-					errorData.message || `Erreur lors de la mise a jour (${response.status})`;
+					errorData.message || `Erreur lors de la mise à jour (${response.status})`;
 				this.cloudError = errorMessage;
 				return false;
 			}
@@ -801,7 +801,7 @@ class PythonPlaygroundStore {
 		} catch (err) {
 			console.error('Error updating cloud file:', err);
 			this.cloudError =
-				err instanceof Error ? err.message : 'Erreur inconnue lors de la mise a jour';
+				err instanceof Error ? err.message : 'Erreur inconnue lors de la mise à jour';
 			return false;
 		} finally {
 			this.isSaving = false;

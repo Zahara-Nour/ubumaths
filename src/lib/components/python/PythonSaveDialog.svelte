@@ -35,7 +35,7 @@
 	// Derived
 	let isEditing = $derived(pythonStore.currentFile !== null);
 	let dialogTitle = $derived(isEditing ? 'Modifier le fichier' : 'Sauvegarder le fichier');
-	let saveButtonText = $derived(isEditing ? 'Mettre a jour' : 'Sauvegarder');
+	let saveButtonText = $derived(isEditing ? 'Mettre à jour' : 'Sauvegarder');
 
 	// Initialize form when dialog opens
 	$effect(() => {
@@ -71,7 +71,7 @@
 			);
 
 			if (result) {
-				toaster.success(isEditing ? 'Fichier mis a jour' : 'Fichier sauvegarde');
+				toaster.success(isEditing ? 'Fichier mis à jour' : 'Fichier sauvegardé');
 				open = false;
 				onSaved?.();
 			} else if (pythonStore.cloudError) {
@@ -137,7 +137,7 @@
 				<div class="space-y-0.5">
 					<Label for="public-switch" class="cursor-pointer">Fichier public</Label>
 					<p class="text-xs text-muted-foreground">
-						Les fichiers publics peuvent etre vus par tous
+						Les fichiers publics peuvent être vus par tous
 					</p>
 				</div>
 				<Switch id="public-switch" bind:checked={isPublic} disabled={isSaving} />

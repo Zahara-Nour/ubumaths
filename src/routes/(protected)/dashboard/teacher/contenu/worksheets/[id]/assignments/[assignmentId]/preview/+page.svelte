@@ -365,10 +365,10 @@
 		);
 
 		if (result.success) {
-			toaster.success('PDF telecharge !');
+			toaster.success('PDF téléchargé !');
 			if (result.fallbackError) toaster.warning(fallbackWarning(result.fallbackError));
 		} else {
-			toaster.error(result.error || 'Erreur lors de la generation du PDF');
+			toaster.error(result.error || 'Erreur lors de la génération du PDF');
 		}
 
 		isPdfLoading = false;
@@ -466,7 +466,7 @@
 
 	function formatClosesAt(closesAt: string | null): { text: string; urgent: boolean } {
 		if (!closesAt) {
-			return { text: 'Disponible indefiniment', urgent: false };
+			return { text: 'Disponible indéfiniment', urgent: false };
 		}
 
 		const closes = new Date(closesAt);
@@ -611,7 +611,7 @@
 </script>
 
 <svelte:head>
-	<title>Previsualisation - {worksheet?.title ?? 'Chargement...'}</title>
+	<title>Prévisualisation - {worksheet?.title ?? 'Chargement...'}</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
@@ -627,7 +627,7 @@
 					Vue {lore.entities.teacher}
 				{:else}
 					<User class="h-3 w-3" />
-					Vue eleve
+					Vue élève
 				{/if}
 			</Badge>
 		</div>
@@ -648,13 +648,13 @@
 				<div class="flex flex-col gap-3 sm:flex-row sm:items-center">
 					<div class="flex shrink-0 items-center gap-2 text-sm font-medium">
 						<Users class="h-4 w-4 text-muted-foreground" />
-						Previsualiser comme :
+						Prévisualiser comme :
 					</div>
 					<MySelect
 						type="single"
 						bind:value={selectedStudentId}
 						items={studentOptions}
-						placeholder="Selectionnez un eleve..."
+						placeholder="Sélectionnez un élève..."
 						fitContent
 					/>
 					<!-- Inactif pendant le chargement : la taille affichée serait celle de l'élève précédent -->
@@ -742,7 +742,7 @@
 		<Card.Root class="border-destructive">
 			<Card.Content class="py-8 text-center">
 				<p class="text-destructive">{error}</p>
-				<Button variant="outline" class="mt-4" onclick={fetchPreview}>Reessayer</Button>
+				<Button variant="outline" class="mt-4" onclick={fetchPreview}>Réessayer</Button>
 			</Card.Content>
 		</Card.Root>
 	{:else if worksheet}
@@ -767,12 +767,12 @@
 						onclick={handlePdfClick}
 						variant="outline"
 						size="sm"
-						title="Telecharger en PDF"
+						title="Télécharger en PDF"
 						disabled={isPdfLoading}
 					>
 						{#if isPdfLoading}
 							<Loader2 class="h-4 w-4 animate-spin sm:mr-2" />
-							<span class="sr-only sm:not-sr-only">Generation...</span>
+							<span class="sr-only sm:not-sr-only">Génération...</span>
 						{:else}
 							<Download class="h-4 w-4 sm:mr-2" />
 							<span class="sr-only sm:not-sr-only">PDF</span>
@@ -1052,7 +1052,7 @@
 					{#if previewMode === 'student'}
 						<div class="mt-4 rounded-md border border-muted bg-muted/50 p-3">
 							<p class="text-sm text-muted-foreground">
-								Les corrections ne sont pas encore disponibles pour cet eleve.
+								Les corrections ne sont pas encore disponibles pour cet élève.
 							</p>
 						</div>
 					{/if}
@@ -1075,7 +1075,7 @@
 					aria-label="{lore.learning.exercise} precedente"
 				>
 					<ChevronLeft class="mr-1 h-4 w-4" />
-					Precedent
+					Précédent
 				</Button>
 
 				<span class="text-sm text-muted-foreground">
@@ -1101,7 +1101,7 @@
 <Dialog.Root bind:open={showPdfDialog}>
 	<Dialog.Content class="sm:max-w-md">
 		<Dialog.Header>
-			<Dialog.Title>Telecharger en PDF</Dialog.Title>
+			<Dialog.Title>Télécharger en PDF</Dialog.Title>
 			<Dialog.Description>
 				Ajouter à la fin les réponses seules, ou le corrigé détaillé ?
 			</Dialog.Description>

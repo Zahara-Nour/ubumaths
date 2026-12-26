@@ -32,7 +32,7 @@ const studentIdSchema = z.string().uuid();
 export const load: PageServerLoad = async ({ params, locals, fetch, url }) => {
 	const { user } = await locals.safeGetSession();
 	if (!user) {
-		throw error(401, 'Non authentifie');
+		throw error(401, 'Non authentifié');
 	}
 
 	const { id: worksheetId, assignmentId } = params;
@@ -43,9 +43,9 @@ export const load: PageServerLoad = async ({ params, locals, fetch, url }) => {
 	if (!studentsResponse.ok) {
 		// If we can't access students, user probably doesn't have permission
 		if (studentsResponse.status === 403 || studentsResponse.status === 404) {
-			throw error(studentsResponse.status, 'Assignation non trouvee ou acces refuse');
+			throw error(studentsResponse.status, 'Assignation non trouvée ou accès refusé');
 		}
-		throw error(500, 'Erreur lors du chargement des eleves');
+		throw error(500, 'Erreur lors du chargement des élèves');
 	}
 
 	const studentsData = await studentsResponse.json();

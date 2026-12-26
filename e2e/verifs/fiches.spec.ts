@@ -924,7 +924,7 @@ test('#1457 — prof : « Taille du texte » de l’aperçu d’une fiche (revie
 		`/dashboard/teacher/contenu/worksheets/${decor.wMixed}/assignments/${decor.aMixed}/preview`
 	);
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('combobox', { name: 'Selectionnez un eleve...' }).click();
+	await page.getByRole('combobox', { name: 'Sélectionnez un élève...' }).click();
 	await page
 		.getByRole('option', { name: new RegExp(`${who[0].firstname} ${who[0].lastname}`) })
 		.click();
@@ -1288,7 +1288,7 @@ test('#1352 — signalement d’une affectation individualisée : « Voir la cop
 	await copy.click();
 	await page.waitForURL(/\/preview/);
 	// L'aperçu « vue élève » est présélectionné sur cet élève
-	await expect(page.getByRole('combobox', { name: 'Selectionnez un eleve...' })).not.toHaveText(
+	await expect(page.getByRole('combobox', { name: 'Sélectionnez un élève...' })).not.toHaveText(
 		/Vue Capitaine/
 	);
 	await page.screenshot({ path: '.captures/verifs/fiches/signalement-copie.png' });
