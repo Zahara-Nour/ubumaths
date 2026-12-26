@@ -69,6 +69,8 @@
 				return { variant: 'outline', label: 'En attente' };
 			case 'expired':
 				return { variant: 'destructive', label: 'Expiré' };
+			case 'not_required':
+				return { variant: 'outline', label: 'Dispensé' };
 			default:
 				return { variant: 'outline', label: status };
 		}
@@ -385,8 +387,8 @@
 													</Button>
 												</div>
 
-												<!-- Send Email Button -->
-												{#if student.consent_status !== 'granted'}
+												<!-- « Envoyer » : seulement s'il y a un accord à demander -->
+												{#if student.consent_status !== 'granted' && student.consent_status !== 'not_required'}
 													<Button
 														size="sm"
 														variant={student.parent_email ? 'default' : 'outline'}

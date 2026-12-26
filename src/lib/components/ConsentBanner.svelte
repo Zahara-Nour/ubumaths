@@ -58,7 +58,7 @@
 			<ShieldAlert class="h-4 w-4" />
 			<Alert.Title>Accès limité</Alert.Title>
 			<Alert.Description>
-				Le consentement parental est requis pour utiliser toutes les fonctionnalités d'Chiphre. Tu
+				Le consentement parental est requis pour utiliser toutes les fonctionnalités de Chiphre. Tu
 				peux consulter tes cours et Corvées Domestiques, mais tu ne peux pas soumettre de réponses,
 				envoyer de messages ou jouer aux jeux. Contacte ton {lore.entities.teacher} pour qu'il envoie
 				un email à tes parents.
