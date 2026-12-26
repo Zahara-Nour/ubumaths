@@ -14,7 +14,7 @@ describe('V271 : .intégrer avec un paramètre', () => {
 		expect(result.latex?.replace(/\s/g, '')).toBe('2a');
 		const last = result.steps?.at(-1);
 		expect(last?.rule).toBe('simplify-bounds-result');
-		expect(last?.expressionLatex.replace(/\s/g, '')).toContain('&=2a');
+		expect(last?.expressionLatex?.replace(/\s/g, '')).toContain('&=2a');
 	});
 
 	it('.intégrer 1/x^{0,4} de -1 à 1 : refusée', () => {
