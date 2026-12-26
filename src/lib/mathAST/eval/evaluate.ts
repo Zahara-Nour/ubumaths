@@ -67,6 +67,7 @@ import { number, func, opposite, boolean as booleanNode } from '../factory';
 import { numericNode, rationalToNode } from '../common/numeric';
 import { normalize } from '../normal/normalize';
 import { denormalize } from '../normal/denormalize';
+import { canonicalForm } from '../normal/canonical-form';
 import { normalizeExtended } from '../normal/normalize-extended';
 import { denormalizeExtended } from '../normal/denormalize';
 import { findNodes, getChildren, mapNode, mapNodeTopDown } from '../transforms';
@@ -1472,12 +1473,11 @@ export function sureIntegerPart(
  */
 function exactAbsoluteValue(argument: MathNode): MathNode | null {
 	// Réduit d'abord : `√8 − 2√2` est un 0 exact, que ses flottants ne disent pas
-	const exact =
-		exactRationalOrNull(argument) ?? exactRationalOrNull(denormalize(normalize(argument)));
+	const exact = exactRationalOrNull(argument) ?? exactRationalOrNull(canonicalForm(argument));
 	if (exact !== null) return rationalToNode(exact.n < 0n ? { n: -exact.n, d: exact.d } : exact);
 	const sign = guaranteedSign(argument);
 	if (sign === null) return null;
-	return sign > 0 ? argument : denormalize(normalize(opposite(argument)));
+	return sign > 0 ? argument : canonicalForm(opposite(argument));
 }
 
 /** Le signe d'une constante non nulle, garanti par encadrement ; `null` s'il ne se tranche pas. */
@@ -1940,7 +1940,7 @@ export function evaluate(node: MathNode, options?: EvalOptions): EvalResult {
 				findNodes(simplifiedNode, (n) => isFunction(n) && n.name === 'abs').length > 0;
 			simplifiedNode = evaluateRoundingFunctions(simplifiedNode);
 			// `e^{−(3 − 1/e)}` : la valeur absolue ouverte se réduit avec ce qui l'entoure
-			if (hasAbsoluteValue) simplifiedNode = denormalize(normalize(simplifiedNode));
+			if (hasAbsoluteValue) simplifiedNode = canonicalForm(simplifiedNode);
 
 			return {
 				status: 'value',
