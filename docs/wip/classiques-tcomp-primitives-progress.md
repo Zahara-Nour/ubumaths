@@ -9,14 +9,14 @@ status: en cours
 ## Reprendre ici
 
 - **État** : fiche rédigée et relue page par page (français et anglais), simulation sur la prod et essai local réussis.
-  Pas encore écrite en prod.
+  #4650 mergée. Pas encore écrite en prod.
 - **Prochaine action** : après la commande de David, contrôler en base et régénérer les PDF
   (`scripts/fiches/regen-depuis-base.ts`), puis clore le lot dans [classiques-lots.md](classiques-lots.md).
-- **En attente de David** : après le merge, depuis le dépôt principal à jour,
+- **En attente de David** : depuis le dépôt principal,
   `! pnpm classiques:creer data/fiches/classiques-tcomp-primitives --publier`.
 - **Pièges** : ni intégrale ni aire (chapitre suivant), ni y′ = ay + f ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-primitives`, branche `feat/classiques-tcomp-primitives`.
+- **Worktree** : retiré ; la suite se fait dans le dépôt principal (doc seule).
 
 ## Décisions
 
@@ -33,7 +33,7 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4650)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
