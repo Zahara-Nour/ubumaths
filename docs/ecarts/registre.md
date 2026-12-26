@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V419 · L274 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V419 · L275 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -905,3 +905,4 @@ Derniers numéros : V419 · L274 · M82 · C72 · D64 · T62 · E125
 - V417 · bug visible · mathAST · Écriture exacte (exact-value.ts, hasDecimalOutsideLogarithm) : \ln(0,1)+0,5 rend 1/2 − ln 2 − ln 5 et 0,5\ln(0,1) rend −(ln 2 + ln 5)/2 ; le décimal du logarithme devrait rester (choix A de David pour L170, qui ne vaut que sans autre décimal à côté). Valeurs justes. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
 - V418 · bug visible · mathAST · Écriture exacte (exact-value.ts) : \log(0,02) rend −log 2 − 2 log 5 ; le choix A de L170 (garder le décimal tapé) ne traite que ln. Valeur juste. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
 - V419 · bug visible · mathAST · .intégrer 1/\sqrt[5]{x^2} de -1 à 1 rend −5/3 ⁵√((−1)³) + 5/3 au lieu de 10/3 : la racine cinquième d’un cube négatif n’est pas calculée. Valeur juste. Relevé pendant V271 (mathast-divers-2, #4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
+- L275 · bug latent · calculatrice · K7-N3 (`calculatrice.svelte.test.ts`) : la question « Remplacer f ? » ne paraît pas en 10 s après la seconde saisie `f(x)=0{Enter}` ; rouge au hasard en CI (run 51683385430, 2026-12-24, issue #4573), récidive de L206. #4607 (L266) attend le vrai focus avant la PREMIÈRE saisie seulement ; rien ne prouve que la seconde soit couverte. Chercher la cause, ne pas élargir l’attente · preuve : à la main · à faire
