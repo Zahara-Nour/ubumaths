@@ -23,6 +23,7 @@ couvre:
   - 'src/lib/server/admin/**'
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
+  - src/lib/utils/student-deletion.ts
   - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
@@ -288,9 +289,21 @@ de 2nde de répondre une fois à la question d'âge.
   La route refuse aussi elle-même un compte en attente ou refusé (409, L212), même par appel direct.
   Le panneau lit le **statut** du profil (`pending`, `approved`, `rejected`) pour choisir entre ce
   bouton et le bloc d'approbation : chaque source de la liste le rend donc. `search_users_unaccent`
-  ne le rend pas, `search-users` le lit à part dans `profiles` (une panne rend 500) ;
+  ne le rend pas, `search-users` le lit à part dans `profiles`, avec le nom complet (une panne rend 500) ;
   `class-students` le demande dans sa jointure. Sans lui, le bouton n'apparaissait jamais après une
   recherche (V320, 2026-12-18).
+- **Supprimer définitivement un élève** (David, 2026-11-25) : pour l'admin seulement (vrai
+  compte admin ou élévation, `canDeleteStudents` du `+page.server.ts`), un encadré rouge en bas
+  de la fiche de tout élève (`src/lib/components/admin/StudentDeletion.svelte`). La fenêtre dit ce
+  qui disparaît ; l'admin retape le nom affiché (« Prénom Nom », sinon nom complet, sinon
+  adresse : `src/lib/utils/student-deletion.ts`), bouton grisé sinon. Route
+  `src/routes/api/admin/users/[id]/delete/+server.ts` (DELETE) : admin, UUID, Zod, jamais
+  soi-même, 20 suppressions par heure et par admin, élève seulement (403 sinon, 404 s'il n'existe
+  plus), nom revérifié (400). Puis le déroulé de la page Profil (`deleteStudentAccount`,
+  [rgpd.md § 7.2](conformite/rgpd.md#72-droit-a-loubli)), l'admin noté dans
+  `account_deletion_audit.requested_by` ; si cette ligne ne s'écrit pas, 500 et rien n'est
+  supprimé (par l'élève lui-même, un journal en échec ne bloque pas). L'élève sort des listes, la fiche se ferme. Retirer un
+  élève d'une classe, lui, ne fait qu'archiver l'adhésion (ci-dessus).
 - **Import d'élèves** : `src/routes/(protected)/dashboard/admin/import-students/+page.server.ts`,
   action `import`. Les élèves vont dans `pending_students` (avec `class_ids` résolus depuis les
   codes de classe). Chaque élève est validé avant toute écriture (`importedStudentsSchema` :

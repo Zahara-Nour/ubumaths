@@ -1,0 +1,36 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"arithmetiques": {
+			"id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"nom": "Suites arithmétiques"
+		},
+		"definition": { "id": "6ae0c243-e5bc-4083-b739-d5886a99a8dd", "nom": "définition" },
+		"terme": { "id": "51c396af-438d-4b70-9e45-0dc7ffb39549", "nom": "terme général" },
+		"somme": { "id": "3890b49e-ea75-49dd-8ecf-8a82671a79f1", "nom": "somme des termes" },
+		"representation": {
+			"id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"nom": "représentation graphique"
+		},
+		"seuil": { "id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91", "nom": "seuil" },
+		"modeles": { "id": "2e8fffa8-99c2-4048-a96a-a3311925645f", "nom": "Modèles d'évolution" },
+		"motifs": { "id": "c330a893-8601-416f-8608-e2282da79fed", "nom": "suites de motifs" },
+		"reduction": { "id": "59d5a739-5752-479f-a98d-221acc3ae3f6", "nom": "réduction" },
+		"affines": { "id": "01303d39-dbe9-4183-b3bf-ed703598aec1", "nom": "Fonctions affines" },
+		"droite": { "id": "7e573da7-10dc-4ada-88bb-95d6efd9922b", "nom": "expression et droite" },
+		"coefficient": {
+			"id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"nom": "coefficient directeur et ordonnée à l'origine"
+		},
+		"variations": { "id": "8e239f0a-1c56-4f29-a3cd-870cb2787f0c", "nom": "variations et signe" },
+		"pourcentages": {
+			"id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"nom": "calculs de pourcentages"
+		},
+		"equations": { "id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3", "nom": "ax + b = cx + d" }
+	},
+	"notions": ["arithmetiques", "affines"],
+	"deja_en_base": [
+		{ "id": "189e10b2-4d73-44c9-8225-1f9e565ba58d", "titre": "Figures en allumettes" }
+	]
+}

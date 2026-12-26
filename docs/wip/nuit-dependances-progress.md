@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : code, tests et doc faits sur la branche ; revue faite (rien de bloquant, trois constats corrigés) ; PR #4660 ouverte, merge lancé.
-- **Prochaine action** : après le merge, lire le bilan de la nuit suivante (`pnpm nuit`, bloc « Mises à jour »).
+- **État** (2026-12-26) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat`, #3533 `dotenv`.
+- **Prochaine action** : lire le bilan de la nuit du 27 (`pnpm nuit`, bloc « Mises à jour ») ; s'il est bon, archiver ce journal.
+- **Hors de ce chantier** : #4201 (27 mises à jour groupées) a de vraies erreurs de types et un test de graphique rouge (`StatChart`), à traiter à part.
 - **En attente de David** : rien.
-- **Pièges** : `@dependabot rebase` peut mettre plusieurs minutes à agir, et se perd si plusieurs partent à la même seconde ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan.
-- **Worktree** : `ubumaths-wt-nuit-dependances` / `fix/nuit-dependances`.
+- **Pièges** : `@dependabot rebase` se perd si plusieurs partent à la même seconde ; la PR des failles n'est pas à Dependabot, elle n'est que nommée au bilan ; intégration rouge sur « port 54322 déjà pris » = panne de GitHub, relancer le contrôle.
+- **Worktree** : retiré.
 
 ## But
 

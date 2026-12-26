@@ -1,0 +1,26 @@
+{
+  "grade": "T_COMP",
+  "noeuds": {
+    "uniforme": { "id": "81dc08e8-71fe-4efa-a421-dc1d75fbd611", "nom": "loi uniforme continue" },
+    "exponentielle": { "id": "a91e2bf0-3a85-497e-9b85-08ca2f92f3a8", "nom": "loi exponentielle" },
+    "memoire": { "id": "e50f72be-53ba-4964-b05e-97e7bcb41f4b", "nom": "absence de mémoire" },
+    "densite": { "id": "dffd548b-4a55-4631-b468-8d2c3f5286b6", "nom": "densité et aire" },
+    "repartition": { "id": "c9e0c49a-85f8-4534-b0dc-d7d81f44f6fe", "nom": "fonction de répartition" },
+    "esperanceVar": { "id": "d3759728-d642-4de7-b01a-7c794281feed", "nom": "espérance et variance" },
+    "geometrique": { "id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855", "nom": "loi géométrique" },
+    "binomialeEsp": { "id": "aa1217ed-f9a7-4794-8329-f32797215ba8", "nom": "espérance et variance" },
+    "yay": { "id": "58838eda-abe1-4bc2-9dca-207f19d3e176", "nom": "y′ = ay" },
+    "simulation": { "id": "cf1c1205-9b37-4732-b98e-bec326c137a3", "nom": "simulation" },
+    "valeurMoyenne": { "id": "933094d2-56ef-4c43-9658-18b9e9294354", "nom": "Valeur moyenne" },
+    "primitive": { "id": "607fd944-ac11-49d9-9625-0ad246b63a54", "nom": "par une primitive" },
+    "inflexion": { "id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f", "nom": "point d'inflexion" },
+    "triangleRectangle": { "id": "b480f7d5-642f-4b6e-b474-e2c7087023d5", "nom": "triangle rectangle" },
+    "triangles": { "id": "892e4d01-7dce-4e31-9242-046c28a418e9", "nom": "triangles" },
+    "cercle": { "id": "2c566c85-ae7f-42cb-90cc-9dcdcee9219e", "nom": "cercle" },
+    "equationsExp": { "id": "9283c10f-aefc-4592-be61-71e1718ee07a", "nom": "équations et inéquations" },
+    "equationsLn": { "id": "ee6b005b-726d-4836-9a78-dc271e7259cf", "nom": "équations et inéquations" },
+    "echantillons": { "id": "b1201df6-de70-431c-9caa-2c2f7d7b3a18", "nom": "échantillons" }
+  },
+  "notions": ["uniforme", "exponentielle"],
+  "deja_en_base": []
+}

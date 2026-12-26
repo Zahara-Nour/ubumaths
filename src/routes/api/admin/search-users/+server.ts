@@ -43,21 +43,23 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		throw error(500, 'La recherche a échoué');
 	}
 
-	// `search_users_unaccent` ne rend pas le statut ; la fiche en a besoin : « Réinitialiser le
-	// mot de passe » n'apparaît que pour un élève approuvé (V320). Lu à part plutôt que de
+	// `search_users_unaccent` ne rend ni le statut ni le nom complet ; la fiche en a besoin :
+	// « Réinitialiser le mot de passe » n'apparaît que pour un élève approuvé (V320), et la
+	// suppression définitive fait retaper le nom complet d'un élève sans prénom ou sans nom
+	// (le serveur compare avec la même règle). Lus à part plutôt que de
 	// changer le type de retour de la fonction SQL (une migration pour une colonne).
 	const ids = (users ?? []).map((user: { id: string }) => user.id);
-	const statusById = new Map<string, string>();
+	const extraById = new Map<string, { status: string; full_name: string | null }>();
 	if (ids.length > 0) {
-		const { data: statuses, error: statusError } = await supabase
+		const { data: extras, error: extraError } = await supabase
 			.from('profiles')
-			.select('id, status')
+			.select('id, status, full_name')
 			.in('id', ids);
-		if (statusError) {
-			logger.error('Status lookup error:', statusError);
+		if (extraError) {
+			logger.error('Profile lookup error:', extraError);
 			throw error(500, 'La recherche a échoué');
 		}
-		for (const row of statuses ?? []) statusById.set(row.id, row.status);
+		for (const row of extras ?? []) extraById.set(row.id, row);
 	}
 
 	// Transform the result to match expected format
@@ -78,7 +80,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			class_ids: string[];
 		}) => ({
 			...user,
-			status: statusById.get(user.id) ?? null,
+			status: extraById.get(user.id)?.status ?? null,
+			full_name: extraById.get(user.id)?.full_name ?? null,
 			schools: user.school_name ? { name: user.school_name } : null
 		})
 	);

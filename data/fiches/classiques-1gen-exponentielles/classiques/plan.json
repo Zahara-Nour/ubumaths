@@ -1,0 +1,50 @@
+{
+	"fiche": "Fonction exponentielle · Évolutions · Grands classiques",
+	"fiche_en": "Exponential function · Percentage changes · Great classics",
+	"sections": [
+		{ "id": "S1", "title": "L'argent et le temps", "position": 1, "en": "Money and time" },
+		{ "id": "S2", "title": "Le corps et la mémoire", "position": 2, "en": "Body and memory" }
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "12 % par an, est-ce 1 % par mois ?",
+			"en_title": "Is 12% a year the same as 1% a month?",
+			"category": "application",
+			"noeuds": ["tauxMoyen", "puissances", "croissance", "successives", "seuil"],
+			"themes": ["Pourcentages et évolutions", "Exponentielle"],
+			"points": ["1GEN-032", "1GEN-033", "1GEN-034", "1GEN-036", "1GEN-037", "1GEN-040", "1GEN-042", "1GEN-056", "1GEN-061"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Manhattan acheté 24 dollars en 1626",
+			"en_title": "Manhattan bought for 24 dollars in 1626",
+			"category": "application",
+			"noeuds": ["croissance", "puissances", "tauxMoyen", "seuil"],
+			"themes": ["Exponentielle", "Pourcentages et évolutions"],
+			"points": ["1GEN-032", "1GEN-033", "1GEN-036", "1GEN-037", "1GEN-040", "1GEN-043", "1GEN-056", "1GEN-061"]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Le café du soir",
+			"en_title": "The evening coffee",
+			"category": "application",
+			"noeuds": ["croissance", "puissances", "terme", "seuil"],
+			"themes": ["Exponentielle", "Suites"],
+			"points": ["1GEN-029", "1GEN-032", "1GEN-033", "1GEN-035", "1GEN-036", "1GEN-038", "1GEN-042", "1GEN-056", "1GEN-061"]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "La courbe de l'oubli d'Ebbinghaus",
+			"en_title": "Ebbinghaus's forgetting curve",
+			"category": "application",
+			"noeuds": ["croissance", "tauxMoyen", "puissances", "seuil"],
+			"themes": ["Exponentielle", "Pourcentages et évolutions"],
+			"points": ["1GEN-032", "1GEN-036", "1GEN-037", "1GEN-038", "1GEN-040", "1GEN-056", "1GEN-061"]
+		}
+	]
+}
