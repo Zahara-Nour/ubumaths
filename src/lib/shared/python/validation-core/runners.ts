@@ -131,21 +131,41 @@ def _chiphre_coder(v):
 `;
 
 /**
- * Prépare la portée du générateur : les imports et constantes de la solution,
- * jamais ses fonctions ni ses classes (l'élève peut remonter d'un argument
- * jusqu'à cette portée).
+ * Remplit la portée du générateur : `random`, `math` et ce que la solution
+ * IMPORTE (modules, et noms qui sont le même objet dans leur module d'origine).
+ * Rien de ce qu'elle définit : cette portée vit pendant que l'élève tourne, et
+ * un `memo = {}`, une fonction `@lru_cache` ou une liste de fonctions lui
+ * donneraient les réponses par `gc.get_objects()` (L230).
  */
 const GENERATOR_SCOPE_PY = `
-_chiphre_gen_scope.update({
-    k: v for k, v in globals().items()
-    if not k.startswith('_')
-    and getattr(v, '__globals__', None) is not globals()
-    and not (isinstance(v, type) and v.__module__ in ('__main__', 'builtins') and k == v.__name__)
-})
+import math as _chiphre_math
+import random as _chiphre_random
+import sys as _chiphre_sys
+
+def _chiphre_importe(nom, v):
+    if isinstance(v, type(_chiphre_sys)):
+        return True
+    origine = getattr(v, '__module__', None)
+    if origine == '__main__':
+        return False
+    origine = _chiphre_sys.modules.get(origine) if isinstance(origine, str) else None
+    noms = (nom, getattr(v, '__name__', None))
+    return any(
+        isinstance(n, str) and m is not None and getattr(m, n, _chiphre_sys) is v
+        for m in (origine, _chiphre_math, _chiphre_sys.modules.get('numpy'))
+        for n in noms
+    )
+
+_chiphre_gen_scope['random'] = _chiphre_random
+_chiphre_gen_scope['math'] = _chiphre_math
+for _chiphre_nom, _chiphre_valeur in list(_chiphre_ref_globals.items()):
+    if not _chiphre_nom.startswith('_') and _chiphre_importe(_chiphre_nom, _chiphre_valeur):
+        _chiphre_gen_scope[_chiphre_nom] = _chiphre_valeur
 `;
 
 /**
- * Calcule tous les cas générés dans la portée de la solution. Les erreurs sont
+ * Calcule tous les cas générés, dans une portée à part : la solution peut avoir
+ * redéfini `str` ou `range` dans la sienne. Les erreurs sont
  * attrapées ici, pas en JS : l'interpréteur garde sinon la dernière exception,
  * dont la trace mène à la solution.
  */
@@ -166,12 +186,13 @@ for _chiphre_i in range(_chiphre_count):
         _chiphre_ref_args = _chiphre_copy.deepcopy(_chiphre_args)
         _chiphre_random.seed(_chiphre_seed + _chiphre_i)
         _chiphre_expected = _chiphre_ref_func(*_chiphre_ref_args)
+        _chiphre_stu_args = _chiphre_copy.deepcopy(_chiphre_args)
         _chiphre_cas.append({
             'argsRepr': _chiphre_args_repr,
             'expected': _chiphre_coder(_chiphre_expected),
             'expectedRepr': repr(_chiphre_expected),
         })
-        _chiphre_cas_args.append(_chiphre_args)
+        _chiphre_cas_args.append(_chiphre_stu_args)
     except BaseException:
         _chiphre_erreur = _chiphre_traceback.format_exc()
         break
@@ -1099,11 +1120,13 @@ async function prepareGeneratedCases(
 	refNs: PyProxy
 ): Promise<PreparedCases> {
 	const generatorScope = newPyDict(pyodide);
+	const workScope = newPyDict(pyodide);
 	const refFunc = refNs.get(fnName) as unknown;
 	let generatorFn: unknown = undefined;
 	try {
-		refNs.set('_chiphre_gen_scope', generatorScope);
-		await pyodide.runPythonAsync(GENERATOR_SCOPE_PY, { globals: refNs });
+		workScope.set('_chiphre_ref_globals', refNs);
+		workScope.set('_chiphre_gen_scope', generatorScope);
+		await pyodide.runPythonAsync(GENERATOR_SCOPE_PY, { globals: workScope });
 
 		try {
 			await pyodide.runPythonAsync(`def _chiphre_gen_inputs():\n    return ${generator.code}\n`, {
@@ -1119,12 +1142,14 @@ async function prepareGeneratedCases(
 		}
 		generatorFn = generatorScope.get('_chiphre_gen_inputs');
 
-		refNs.set('_chiphre_ref_func', refFunc);
-		refNs.set('_chiphre_gen_inputs', generatorFn);
-		refNs.set('_chiphre_count', generator.count);
-		refNs.set('_chiphre_seed', generator.seed);
-		await pyodide.runPythonAsync(CODER_PY, { globals: refNs });
-		const json = (await pyodide.runPythonAsync(PREPARE_CASES_PY, { globals: refNs })) as string;
+		workScope.set('_chiphre_ref_func', refFunc);
+		workScope.set('_chiphre_gen_inputs', generatorFn);
+		workScope.set('_chiphre_count', generator.count);
+		workScope.set('_chiphre_seed', generator.seed);
+		await pyodide.runPythonAsync(CODER_PY, { globals: workScope });
+		const json = (await pyodide.runPythonAsync(PREPARE_CASES_PY, {
+			globals: workScope
+		})) as string;
 		const { cases, teacherError } = JSON.parse(json) as {
 			cases: ReferenceCase[];
 			teacherError: string | null;
@@ -1132,12 +1157,18 @@ async function prepareGeneratedCases(
 		return {
 			cases,
 			...(teacherError !== null ? { teacherError } : {}),
-			argsList: refNs.get('_chiphre_cas_args') as PyProxy,
+			argsList: workScope.get('_chiphre_cas_args') as PyProxy,
 			generatorScope
 		};
+	} catch (error) {
+		clearPyDict(generatorScope);
+		destroyIfProxy(generatorScope);
+		throw error;
 	} finally {
 		destroyIfProxy(refFunc);
 		destroyIfProxy(generatorFn);
+		clearPyDict(workScope);
+		destroyIfProxy(workScope);
 	}
 }
 

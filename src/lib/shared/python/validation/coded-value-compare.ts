@@ -98,8 +98,10 @@ function numbersMatch(a: unknown[], b: unknown[], epsAbs: number, epsRel: number
 		if (exact === 0n) return true;
 		diff = Math.abs(Number(exact));
 	}
-	if (!Number.isFinite(diff)) return false;
-	return diff <= Math.max(epsAbs, epsRel * Math.max(Math.abs(x), Math.abs(y)));
+	const threshold = Math.max(epsAbs, epsRel * Math.max(Math.abs(x), Math.abs(y)));
+	// Entier trop grand pour un flottant : jamais « presque égal »
+	if (!Number.isFinite(diff) || !Number.isFinite(threshold)) return false;
+	return diff <= threshold;
 }
 
 function match(actual: unknown, expected: unknown, epsAbs: number, epsRel: number): boolean {

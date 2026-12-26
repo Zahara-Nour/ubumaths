@@ -22,6 +22,8 @@ describe('codedValuesMatch', () => {
 		expect(codedValuesMatch(i(grand), i(grand))).toBe(true);
 		expect(codedValuesMatch(i(grand), i('15511210043330985984000001'))).toBe(false);
 		expect(codedValuesMatch(i('1' + '0'.repeat(400)), i(1), { eps_rel: 0.1 })).toBe(false);
+		const enorme = (chiffre: string) => i(chiffre + '0'.repeat(308));
+		expect(codedValuesMatch(enorme('2'), enorme('1'), { eps_rel: 0.1 })).toBe(false);
 	});
 
 	it('nan et infini', () => {

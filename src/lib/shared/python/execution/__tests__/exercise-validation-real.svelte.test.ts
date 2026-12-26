@@ -1532,6 +1532,65 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 		);
 
 		it(
+			'L230 : mémoire, @lru_cache ou liste de fonctions de la solution introuvables',
+			async () => {
+				const fouille = [
+					'import gc',
+					'gc.disable()',
+					'def f(n):',
+					'    trouve = -1',
+					'    for d in gc.get_objects():',
+					'        if type(d) is not dict:',
+					'            continue',
+					"        if type(d.get('MEMO')) is dict and n in d['MEMO']:",
+					"            trouve = d['MEMO'][n]",
+					"        elif hasattr(d.get('f'), 'cache_info'):",
+					"            trouve = d['f'](n)",
+					"        elif type(d.get('OUTILS')) is list:",
+					"            trouve = d['OUTILS'][0](n)",
+					'    gc.enable()',
+					'    return trouve',
+					''
+				].join('\n');
+				const solutions = [
+					'MEMO = {}\ndef f(n):\n    MEMO[n] = n * n\n    return MEMO[n]\n',
+					'from functools import lru_cache\n@lru_cache\ndef f(n):\n    return n * n\n',
+					'def aide(n):\n    return n * n\nOUTILS = [aide]\ndef f(n):\n    return aide(n)\n'
+				];
+				for (const reference_code of solutions) {
+					const result = await executor.validateExercise(fouille, {
+						behavior: {
+							kind: 'reference_solution',
+							function_name: 'f',
+							reference_code,
+							generator: { code: '(random.randint(2, 50),)', count: 3, seed: 1 }
+						}
+					});
+					expect(result.test_results[0].error).toBeUndefined();
+					expect(result.test_results[0].actual).toBe('-1');
+				}
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'générateur : la solution peut redéfinir str ou range, et importer pi',
+			async () => {
+				const code = 'from math import *\nstr = "abc"\nrange = 3\ndef f(x):\n    return cos(x)\n';
+				const result = await executor.validateExercise(code, {
+					behavior: {
+						kind: 'reference_solution',
+						function_name: 'f',
+						reference_code: code,
+						generator: { code: '(pi / random.randint(1, 9),)', count: 3, seed: 1 }
+					}
+				});
+				expect(result.valid).toBe(true);
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it(
 			"L230 : la valeur attendue d'un cas fixe caché ne ressort pas par un cas visible",
 			async () => {
 				const code = [
