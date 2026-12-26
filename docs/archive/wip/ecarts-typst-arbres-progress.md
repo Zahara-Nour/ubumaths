@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts typst-arbres (V416)
 date: 2026-12-26
-status: corrigé, PR à merger
+status: clos (#4694, 2026-12-26)
 ---
 
 # Lot `typst-arbres` : l'arbre pondéré (V416)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, aucune PR._
+_Mis à jour le 2026-12-26, après #4694._
 
-- **État** : V416 corrigé (PDF et écran), vérifié au rendu, relecture puis PR.
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
+- **État** : lot clos, V416 corrigé (#4694, mergée).
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges en cours** : `debord.py` ne voit pas ce défaut ; juger au rendu, polices du corrigé (`node scripts/fiches/compile-prod.mjs --polices-corrige`) et standard.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-typst-arbres`, `fix/ecarts-typst-arbres`.
+- **Worktree / branche** : retirés.
 
 ## Constat (2026-12-26)
 
