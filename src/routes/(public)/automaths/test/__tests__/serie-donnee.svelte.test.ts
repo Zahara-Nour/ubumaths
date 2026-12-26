@@ -2,7 +2,7 @@
  * Série donnée par le prof (`?don=`, chantier `donner-serie`) : la fin du passage part au serveur ;
  * en échec, « Réessayer » renvoie LE MÊME passage. Sans `don`, rien ne part.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, beforeAll } from 'vitest';
 import { page as screen } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import { SERIES_LINK_PARAM, encodeSeriesParam } from '#lib/validation/series.ts';
@@ -24,6 +24,9 @@ vi.mock('$app/navigation', async () =>
 );
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+beforeAll(() => preloadSeriesCode(['typing']));
 
 const TEMPLATE_ID = '11111111-1111-4111-8111-111111111111';
 const DON = '22222222-2222-4222-8222-222222222222';

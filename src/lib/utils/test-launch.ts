@@ -15,7 +15,7 @@
  * jamais un plantage.
  */
 
-import { MAX_QUESTION_SEED } from '#lib/questions/series-items.ts';
+import { MAX_QUESTION_SEED } from '#lib/questions/series-limits.ts';
 import type { TestMode } from '#lib/types/test.ts';
 import {
 	ANCIEN_LIEN_PARAM,

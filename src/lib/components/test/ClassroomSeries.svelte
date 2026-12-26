@@ -29,7 +29,7 @@
 
 <script lang="ts">
 	import type { ActionReturn } from 'svelte/action';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import type { ClassroomItem } from '#lib/types/test.ts';
 	import type { QuestionInstance } from '#lib/questions/types.ts';
 	import type { DeckContext, SlideChangedEvent } from '#lib/slides/core/types.ts';
@@ -43,8 +43,10 @@
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
-	import SeriesStartScreen, { type StartHint } from './SeriesStartScreen.svelte';
-	import { seriesSummary } from './series-summary.ts';
+	import SeriesStartScreen from './SeriesStartScreen.svelte';
+	import { CLASSROOM_START_HINTS } from './classroom-hints.ts';
+	import { classroomSummary } from './series-summary.ts';
+	import { exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
 	import ClassroomSettingsPanel from './ClassroomSettingsPanel.svelte';
 	import {
 		classroomSettings,
@@ -74,6 +76,8 @@
 		onRestart: () => void;
 		/** Page d'origine (panier par défaut, « Mes séries ») et libellé du retour */
 		practice?: ReturnLink;
+		/** « C'est parti ! » déjà cliqué sur l'écran de la page : pas de second écran de départ */
+		autoStart?: boolean;
 	}
 
 	type Phase = 'ready' | 'slides' | 'questions' | 'corrections';
@@ -95,15 +99,9 @@
 	// Multivue : agrandissement du texte dans chaque case, selon le nombre de cases
 	// (une seule question : celui de la projection, 2)
 	const VIEW_FONT_SCALE: Record<number, number> = { 2: 1.6, 3: 1.3 };
-	const START_HINTS: StartHint[] = [
-		{ key: 'Espace', label: 'pause' },
-		{ key: 'F', label: 'plein écran' },
-		{ key: '← →', label: 'question précédente / suivante' },
-		{ key: '−5 s / +5 s', label: 'durée des questions du modèle' }
-	];
 
 	// Props
-	let { items, onBack, onRestart, practice = CART_RETURN }: Props = $props();
+	let { items, onBack, onRestart, practice = CART_RETURN, autoStart = false }: Props = $props();
 
 	// Variables
 	let phase = $state<Phase>('ready');
@@ -139,12 +137,7 @@
 
 	function buildSummary(): string {
 		const questionsSeconds = items.reduce((total, item) => total + delayOf(item), 0);
-		const correctionsSeconds = activeSettings.correctionAfterEach
-			? items.length * activeSettings.correctionSeconds
-			: 0;
-		return seriesSummary(items.length, questionsSeconds + correctionsSeconds, {
-			approximate: true
-		});
+		return classroomSummary(items.length, questionsSeconds, activeSettings);
 	}
 
 	/**
@@ -355,6 +348,8 @@
 	function handleEnd() {
 		settingsOpen = false;
 		resumeOnSettingsClose = false;
+		// Le Deck démonté quitte son plein écran ; celui de la page se quitte ici
+		exitBrowserFullscreen();
 		phase = 'questions';
 	}
 
@@ -363,13 +358,21 @@
 		run += 1;
 		onRestart();
 	}
+
+	// Une seule fois, au montage : « Recommencer » ramène à l'écran de départ d'ici
+	if (untrack(() => autoStart)) {
+		handleStart();
+		// Appui avant la fin du chargement : la page est déjà en plein écran, la projection l'occupe
+		// (style `html:fullscreen` plus bas), sans second niveau
+		if (document.fullscreenElement) fullscreenPending = false;
+	}
 </script>
 
 {#if phase === 'ready'}
 	<SeriesStartScreen
 		title="En classe"
 		{summary}
-		hints={START_HINTS}
+		hints={CLASSROOM_START_HINTS}
 		quitHref={practice.href}
 		onstart={handleStart}
 	>
@@ -708,6 +711,15 @@
 {/if}
 
 <style>
+	/* Plein écran de la page (appui avant la fin du chargement) : la projection prend tout l'écran */
+	:global(html:fullscreen) .classroom-projection {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		height: 100dvh;
+		background: var(--color-background);
+	}
+
 	/* Le Deck reçoit le focus pour ses raccourcis : pas de cadre autour de la projection */
 	.classroom-projection :global([role='application']:focus),
 	.classroom-projection :global([role='application']:focus-visible) {

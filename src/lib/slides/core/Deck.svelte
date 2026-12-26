@@ -77,6 +77,8 @@
 	let ready = $state(false);
 	// Plein écran réel (reflète `fullscreenchange`)
 	let nativeFullscreen = $state(false);
+	// La PAGE entière est en plein écran (`enterBrowserFullscreen`, avant le montage du Deck)
+	let pageFullscreen = $state(isPageFullscreen());
 
 	// Create store instance for this deck
 	const store = createDeckStore();
@@ -120,7 +122,7 @@
 		getAutoSlideDuration: () => autoSlideTimer.duration,
 		isAutoSlideRunning: () => autoSlideTimer.running,
 		toggleFullscreen,
-		isFullscreen: () => nativeFullscreen
+		isFullscreen: () => nativeFullscreen || pageFullscreen
 	};
 
 	setContext(DECK_CONTEXT_KEY, context);
@@ -200,6 +202,7 @@
 		// Plein écran réel : suivre les entrées / sorties (y compris Échap)
 		const handleFullscreenChange = () => {
 			nativeFullscreen = document.fullscreenElement === wrapperElement;
+			pageFullscreen = isPageFullscreen();
 		};
 		document.addEventListener('fullscreenchange', handleFullscreenChange);
 
@@ -301,13 +304,19 @@
 		}
 	}
 
+	function isPageFullscreen(): boolean {
+		return (
+			typeof document !== 'undefined' && document.fullscreenElement === document.documentElement
+		);
+	}
+
 	/**
-	 * Plein écran réel sur l'élément du Deck (API Fullscreen)
+	 * Plein écran réel sur l'élément du Deck (API Fullscreen) ; quitte aussi celui de la page
 	 */
 	async function toggleFullscreen(): Promise<void> {
 		if (!wrapperElement) return;
 		try {
-			if (document.fullscreenElement === wrapperElement) {
+			if (document.fullscreenElement === wrapperElement || isPageFullscreen()) {
 				await document.exitFullscreen();
 			} else {
 				await wrapperElement.requestFullscreen();

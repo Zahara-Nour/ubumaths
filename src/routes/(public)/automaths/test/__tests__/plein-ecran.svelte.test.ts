@@ -5,7 +5,7 @@
  * - niveau 1 (navigateur) : demandé dans le clic « C'est parti ! » ; quitté en
  *   quittant la page.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import { SERIES_LINK_PARAM, encodeSeriesParam } from '#lib/validation/series.ts';
@@ -41,6 +41,9 @@ vi.mock('#lib/utils/series-keyboard.ts', async (importOriginal) => ({
 }));
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+beforeAll(() => preloadSeriesCode(['display', 'interactive', 'course', 'flash', 'typing']));
 
 const TEMPLATE_ID = '11111111-1111-4111-8111-111111111111';
 const TEMPLATE = {

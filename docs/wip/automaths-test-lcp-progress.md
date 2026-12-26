@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, avant l'ouverture de la PR 1._
+_Mis à jour le 2026-12-26, avant l'ouverture de la PR 2._
 
-- **État** : PR 1 (socle du site allégé : « Un souci ? » ne tire plus le moteur de maths) prête sur `perf/automaths-test-lcp`
-- **Prochaine action** : étape 2, la page du test elle-même (pistes ci-dessous), après le choix de David
-- **En attente de David** : valider les pistes de l'étape 2 ; `deploy:prod` pour livrer la PR 1
-- **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute. Bloquer `/api/web-vitals` en mesurant la prod (le script le fait)
-- **Worktree / branche** : `../ubumaths-wt-automaths-test-lcp`, `perf/automaths-test-lcp`
+- **État** : PR 1 (#4678, socle du site allégé) mergée ; PR 2 (écran de départ avant le moteur) prête sur `perf/automaths-test-ecran-de-depart`
+- **Prochaine action** : après la mise en prod, relire les vraies mesures (`/automaths/test`, LCP mobile) une à deux semaines plus tard
+- **En attente de David** : `deploy:prod` ; décider s'il faut alléger le moteur lui-même (Saisie reste à 5,3 s en labo ; Flash-cards, même circuit, non mesurée)
+- **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute
+- **Worktree / branche** : `../ubumaths-wt-automaths-test-ecran`, `perf/automaths-test-ecran-de-depart`
 
 ## Constat (2026-12-26)
 
@@ -33,9 +33,19 @@ une question passe dans `question-work.ts`, importé par les cartes de question 
 
 Garde : `src/lib/utils/__tests__/socle-sans-moteur-de-maths.test.ts`, rouge avant le correctif.
 
-## Étape 2 — pistes pour la page du test (rien de décidé)
+## PR 2 — écran de départ avant le moteur (validé par David le 2026-12-26)
 
-- **Écran de départ envoyé par le serveur** : titre, forme, nombre de questions et « C'est parti ! »
-  s'affichent tout de suite ; le moteur se charge pendant que l'élève lit.
-- **Une forme à la fois** : ne charger que le code de la forme demandée, pas les cinq.
-- **Lire les modèles pendant le chargement du JS**, pas après.
+- Écran de départ rendu par le serveur (En classe, Contrôle blanc, Course) ; moteur, forme et modèles
+  chargés ensemble derrière ; appui trop tôt retenu. Détail : `docs/systeme/evaluations.md`.
+- Ajout à ce qui était décrit à David : « Préparation… » grisé aussi AVANT que la page soit branchée.
+
+| Labo, build local, médiane de 3              | Avant      | Après |
+| -------------------------------------------- | ---------- | ----- |
+| Contrôle blanc, LCP                          | 5,2 s      | 0,4 s |
+| En classe, LCP                               | non mesuré | 0,4 s |
+| Contrôle blanc, bouton utilisable            | 5,2 s      | 2,2 s |
+| Contrôle blanc, question 1 si appui immédiat | non mesuré | 5,1 s |
+| Saisie, LCP                                  | non mesuré | 5,3 s |
+
+**Ce qui n'a pas marché** : ne charger qu'une forme au lieu de cinq n'enlève presque rien (1 559 → 1 527 Ko).
+Le poids est dans le moteur et la carte de question, communs à toutes les formes.
