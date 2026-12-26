@@ -91,7 +91,7 @@ describe('revue : des réponses réduites jusqu’au bout', () => {
 		['\\sqrt{2}(\\sqrt{6}+1)', '2 \\sqrt{3} + \\sqrt{2}'],
 		// i² = −1
 		['(1+2i)(3-i)', '5 + 5 \\imaginaryI'],
-		['(x+i)^2', 'x^2 + 2 \\imaginaryI x - 1'],
+		['(x+i)^2', 'x^2 - 1 + 2 \\imaginaryI x'],
 		// Une puissance négative d'une base littérale est un quotient (Q1)
 		['x^{-1}(x+1)', '\\dfrac{x + 1}{x}'],
 		['(x+1)^{2}(x+1)^{-1}', '\\dfrac{x^2 + 2 x + 1}{x + 1}'],

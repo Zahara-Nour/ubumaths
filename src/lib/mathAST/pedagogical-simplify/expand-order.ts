@@ -3,7 +3,8 @@
  *
  * Puissances décroissantes de x, les autres lettres traitées comme des
  * coefficients ; sans x, l'ordre alphabétique, chaque lettre à sa plus haute
- * puissance d'abord (a² + 2ab + b², ax + ab) — tableau B de la phase 0
+ * puissance d'abord (a² + 2ab + b², ax + ab). Avec `i`, les termes sans i d'abord,
+ * cet ordre dans chaque groupe (x² − y² + 2ixy ; D64, David, 2026-12-26) — tableau B de la phase 0
  * `docs/archive/wip/atelier-developper-phase0.md`, décision de David du 2026-10-14.
  *
  * Le résultat de l'intention `expanded` (`expand.ts`) le prend déjà pour une
@@ -18,7 +19,8 @@ import type { MathNode } from '../types';
 import { toLatex } from '../latex-generator';
 import { add, divide, multiply, number, opposite, subtract } from '../factory';
 import { flattenProductShallow, flattenSumShallow, type SignedTerm } from '../flatten';
-import { mapNode } from '../transforms';
+import { isImaginaryUnit } from '../guards';
+import { findNodes, mapNode } from '../transforms';
 
 // =============================================================================
 // Constantes
@@ -51,9 +53,10 @@ function letterName(node: MathNode): string | null {
 /**
  * Un monôme : nombres (fractions et racines de nombres comprises), constantes,
  * lettres et puissances entières naturelles de lettres, multipliés entre eux
- * (`3x`, `2ab`, `x^2`, `\dfrac{1}{2}x`, `\sqrt{2}x`, `x_1`).
+ * (`3x`, `2ab`, `x^2`, `\dfrac{1}{2}x`, `\sqrt{2}x`, `x_1`), l'unité `i` comprise.
  */
 export function isMonomial(node: MathNode): boolean {
+	if (isImaginaryUnit(node)) return true;
 	switch (node.type) {
 		case 'number':
 		case 'constant':
@@ -197,6 +200,36 @@ export function sumOf(terms: readonly SignedTerm[]): MathNode {
 	return sum;
 }
 
+/** Le nœud contient-il l'unité `i`, où que ce soit ? */
+export function hasImaginaryUnit(node: MathNode): boolean {
+	return findNodes(node, isImaginaryUnit).length > 0;
+}
+
+/** `i` est-il un facteur du terme (`2ixy`, `\dfrac{ix}{2}`), pas ailleurs (`e^{ix}`) ? */
+function hasImaginaryFactor(term: MathNode): boolean {
+	switch (term.type) {
+		case 'opposite':
+		case 'positive':
+			return hasImaginaryFactor(term.operand);
+		case 'division':
+			return hasImaginaryFactor(term.numerator);
+		default:
+			return flattenProductShallow(term).some(({ factor }) => isImaginaryUnit(factor));
+	}
+}
+
+/** Les termes sans `i` puis ceux où il est en facteur ; l'ordre gardé si `i` est ailleurs. */
+function withoutImaginaryFirst(terms: readonly SignedTerm[], order: readonly number[]): number[] {
+	const imaginary = terms.map(({ term }) => hasImaginaryFactor(term));
+	if (terms.some(({ term }, index) => !imaginary[index] && hasImaginaryUnit(term))) {
+		return [...order];
+	}
+	return [
+		...order.filter((index) => !imaginary[index]),
+		...order.filter((index) => imaginary[index])
+	];
+}
+
 /**
  * Une somme dans l'ordre du manuel, ou la même somme si l'ordre est déjà le bon.
  *
@@ -208,21 +241,29 @@ export function sumOf(terms: readonly SignedTerm[]): MathNode {
 function orderSum(node: MathNode): MathNode {
 	if (node.type !== 'addition' && node.type !== 'subtraction') return node;
 	const terms: readonly SignedTerm[] = flattenSumShallow(node);
-	if (!terms.every(({ term }) => isMonomial(term))) return node;
+	const written = terms.map((_, index) => index);
+	const order = withoutImaginaryFirst(
+		terms,
+		terms.every(({ term }) => isMonomial(term)) ? byDegree(terms) : written
+	);
+	// ⚠️ Déjà dans l'ordre : on rend la somme telle quelle, sans la
+	// reconstruire — son écriture (`-2 x + 11`) ne doit pas changer pour rien
+	if (order.every((position, index) => position === index)) return node;
+
+	return sumOf(order.map((index) => terms[index]));
+}
+
+/** Les rangs des monômes : puissances décroissantes de x, sinon l'ordre alphabétique. */
+function byDegree(terms: readonly SignedTerm[]): number[] {
 	const exponents = terms.map(({ term }) => exponentsOf(term));
 	const others = [...new Set(exponents.flatMap((e) => [...e.keys()]))]
 		.filter((letter) => letter !== MAIN_VARIABLE)
 		.sort();
 	const letters = exponents.some((e) => e.has(MAIN_VARIABLE)) ? [MAIN_VARIABLE, ...others] : others;
 
-	const order = terms
+	return terms
 		.map((_, index) => index)
 		.sort((a, b) => compareTerms(exponents[a], exponents[b], letters) || a - b);
-	// ⚠️ Déjà dans l'ordre : on rend la somme telle quelle, sans la
-	// reconstruire — son écriture (`-2 x + 11`) ne doit pas changer pour rien
-	if (order.every((position, index) => position === index)) return node;
-
-	return sumOf(order.map((index) => terms[index]));
 }
 
 /** Toutes les sommes d'une expression dans l'ordre du manuel (`\dfrac{…}{…}` compris). */
