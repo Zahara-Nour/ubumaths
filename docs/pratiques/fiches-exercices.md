@@ -292,6 +292,10 @@ sources dans `data/fiches/classiques-2de-droites/`.
 Statistiques, Seconde (2026-12-25, brouillon) : **« Indicateurs · Grands classiques »** `4a203330` (2 sections, 5 ex. ; pas de
 « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-statistiques/`.
 
+Suites, Terminale complémentaires (2026-12-26, brouillons) : **« Suites · Grands classiques »** `1c18297d` (2 sections,
+4 ex.) et **« Suites · Pour aller plus loin »** `80671619` (1 section, 1 ex. : chaînes de Markov, points de Terminale
+expertes) — sources dans `data/fiches/classiques-tcomp-suites/`.
+
 Continuité, Terminale complémentaires (2026-12-26, brouillons) : **« Continuité · Grands classiques »** `5c401528`
 (1 section, 2 ex.) et **« Continuité · Pour aller plus loin »** `9c7fcec4` (1 section, 1 ex., hors programme) — sources
 dans `data/fiches/classiques-tcomp-continuite/`.
