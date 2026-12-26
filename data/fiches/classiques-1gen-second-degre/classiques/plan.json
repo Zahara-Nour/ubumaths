@@ -1,0 +1,129 @@
+{
+	"fiche": "Second degré · Grands classiques",
+	"fiche_en": "Quadratics · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Des paraboles autour de nous",
+			"position": 1,
+			"en": "Parabolas around us"
+		},
+		{
+			"id": "S2",
+			"title": "Chercher le meilleur prix, le meilleur taux",
+			"position": 2,
+			"en": "Looking for the best price, the best rate"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Le câble d'un pont suspendu",
+			"en_title": "The cable of a suspension bridge",
+			"category": "application",
+			"noeuds": [
+				"parabole",
+				"formes",
+				"variations",
+				"incompletes"
+			],
+			"themes": [
+				"Second degré"
+			],
+			"points": [
+				"1GEN-022",
+				"1GEN-024",
+				"1GEN-025",
+				"1GEN-052",
+				"1GEN-053",
+				"1GEN-054"
+			]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Le boulet de Galilée",
+			"en_title": "Galileo's cannonball",
+			"category": "application",
+			"noeuds": [
+				"parabole",
+				"racines",
+				"signe",
+				"variations"
+			],
+			"themes": [
+				"Second degré"
+			],
+			"points": [
+				"1GEN-022",
+				"1GEN-023",
+				"1GEN-024",
+				"1GEN-025",
+				"1GEN-026",
+				"1GEN-027",
+				"1GEN-052",
+				"1GEN-053",
+				"1GEN-054",
+				"1GEN-055"
+			]
+		},
+		{
+			"key": "C03",
+			"section": "S2",
+			"title": "Le prix qui rapporte le plus",
+			"en_title": "The price that brings in the most",
+			"category": "application",
+			"noeuds": [
+				"variations",
+				"racines",
+				"signe",
+				"extremums",
+				"parabole"
+			],
+			"themes": [
+				"Second degré",
+				"Optimisation"
+			],
+			"points": [
+				"1GEN-022",
+				"1GEN-023",
+				"1GEN-026",
+				"1GEN-027",
+				"1GEN-052",
+				"1GEN-053",
+				"1GEN-054",
+				"1GEN-055"
+			]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "La courbe de Laffer : un modèle et ses limites",
+			"en_title": "The Laffer curve: a model and its limits",
+			"category": "application",
+			"noeuds": [
+				"variations",
+				"racines",
+				"signe",
+				"extremums",
+				"parabole"
+			],
+			"themes": [
+				"Second degré",
+				"Optimisation"
+			],
+			"points": [
+				"1GEN-022",
+				"1GEN-023",
+				"1GEN-025",
+				"1GEN-026",
+				"1GEN-027",
+				"1GEN-052",
+				"1GEN-053",
+				"1GEN-054",
+				"1GEN-055"
+			]
+		}
+	]
+}

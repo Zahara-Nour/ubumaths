@@ -1,0 +1,18 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"secondDegre": { "id": "d5dc9b32-c6e7-4a02-959a-b659ba2cc494", "nom": "Second degré" },
+		"parabole": { "id": "0bd9281a-de1a-4990-8386-f01fad5e42c3", "nom": "parabole" },
+		"formes": { "id": "41026638-14a2-4b1c-8767-85e1ea185d3f", "nom": "formes" },
+		"racines": { "id": "b428ad5b-fde6-4ff5-a8c0-93844c22c1e9", "nom": "racines" },
+		"signe": { "id": "c0113c26-326a-42de-b261-1025cde739e1", "nom": "signe" },
+		"variations": { "id": "8445a032-09ce-4eb3-bf34-703bfc97fa5b", "nom": "variations" },
+		"incompletes": {
+			"id": "4f4657c2-1475-4503-a848-a5896eb80c5c",
+			"nom": "équations incomplètes"
+		},
+		"extremums": { "id": "7b98a5c5-2d80-4889-bcc5-ca81bac3575e", "nom": "extremums" }
+	},
+	"notions": ["secondDegre"],
+	"deja_en_base": []
+}
