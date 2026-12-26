@@ -435,7 +435,7 @@ _Vérifié le 2026-12-08._
   le compte admin. Un corps qui n'est pas du JSON rend 400 (`POST`, `PATCH`, et `api/errors/log`),
   jamais 500 (L177).
 - **`/api/bug-reports`** : `GET` (les siens ; tout pour l'admin), `POST` (crée, 10 par heure
-  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Titre absent : composé
+  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`, notification effacée si le compte de l'auteur est supprimé). Titre absent : composé
   (choix et titre de la page). Adresse : `reportPageUrl` ne garde la valeur que des
   réglages d'affichage connus (**liste blanche**, à compléter si un paramètre utile manque), masque
   le reste et les jetons des liens personnels, puis coupe à 500 caractères. Titre de la page : jamais

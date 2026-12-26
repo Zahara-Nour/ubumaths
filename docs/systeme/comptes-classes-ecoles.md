@@ -302,7 +302,9 @@ de 2nde de répondre une fois à la question d'âge.
   plus), nom revérifié (400). Puis le déroulé de la page Profil (`deleteStudentAccount`,
   [rgpd.md § 7.2](conformite/rgpd.md#72-droit-a-loubli)), l'admin noté dans
   `account_deletion_audit.requested_by` ; si cette ligne ne s'écrit pas, 500 et rien n'est
-  supprimé (par l'élève lui-même, un journal en échec ne bloque pas). L'élève sort des listes, la fiche se ferme. Retirer un
+  supprimé (par l'élève lui-même, un journal en échec ne bloque pas). L'élève sort des listes, la fiche se ferme. Chez les
+  autres, son nom devient « Élève supprimé » dans l'historique des échanges, et les notifications
+  qui le citent disparaissent (celle du prof à l'approbation comprise, `about_user_id`). Retirer un
   élève d'une classe, lui, ne fait qu'archiver l'adhésion (ci-dessus).
 - **Import d'élèves** : `src/routes/(protected)/dashboard/admin/import-students/+page.server.ts`,
   action `import`. Les élèves vont dans `pending_students` (avec `class_ids` résolus depuis les

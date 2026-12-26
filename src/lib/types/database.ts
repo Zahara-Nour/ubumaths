@@ -5935,6 +5935,7 @@ export type Database = {
 			gidouilles_activity: {
 				Row: {
 					class_id: string | null;
+					counterpart_id: string | null;
 					created_at: string;
 					created_by: string | null;
 					delta: number;
@@ -5945,6 +5946,7 @@ export type Database = {
 				ComputedFields: never;
 				Insert: {
 					class_id?: string | null;
+					counterpart_id?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					delta: number;
@@ -5954,6 +5956,7 @@ export type Database = {
 				};
 				Update: {
 					class_id?: string | null;
+					counterpart_id?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					delta?: number;
@@ -5962,6 +5965,27 @@ export type Database = {
 					student_id?: string;
 				};
 				Relationships: [
+					{
+						foreignKeyName: 'gidouilles_activity_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'gidouilles_activity_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'gidouilles_activity_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
 					{
 						foreignKeyName: 'gidouilles_history_class_id_fkey';
 						columns: ['class_id'];
@@ -9343,6 +9367,7 @@ export type Database = {
 			};
 			notifications: {
 				Row: {
+					about_user_id: string | null;
 					action_label: string | null;
 					action_url: string | null;
 					created_at: string;
@@ -9364,6 +9389,7 @@ export type Database = {
 				};
 				ComputedFields: never;
 				Insert: {
+					about_user_id?: string | null;
 					action_label?: string | null;
 					action_url?: string | null;
 					created_at?: string;
@@ -9384,6 +9410,7 @@ export type Database = {
 					type: string;
 				};
 				Update: {
+					about_user_id?: string | null;
 					action_label?: string | null;
 					action_url?: string | null;
 					created_at?: string;
@@ -9404,6 +9431,27 @@ export type Database = {
 					type?: string;
 				};
 				Relationships: [
+					{
+						foreignKeyName: 'notifications_about_user_id_fkey';
+						columns: ['about_user_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'notifications_about_user_id_fkey';
+						columns: ['about_user_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'notifications_about_user_id_fkey';
+						columns: ['about_user_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
 					{
 						foreignKeyName: 'notifications_created_by_fkey';
 						columns: ['created_by'];
@@ -11458,6 +11506,7 @@ export type Database = {
 				Row: {
 					amount: number | null;
 					class_id: string | null;
+					counterpart_id: string | null;
 					created_at: string;
 					created_by: string | null;
 					description: string;
@@ -11474,6 +11523,7 @@ export type Database = {
 				Insert: {
 					amount?: number | null;
 					class_id?: string | null;
+					counterpart_id?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					description: string;
@@ -11489,6 +11539,7 @@ export type Database = {
 				Update: {
 					amount?: number | null;
 					class_id?: string | null;
+					counterpart_id?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					description?: string;
@@ -11508,6 +11559,27 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'classes';
 						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'reward_events_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'reward_events_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'reward_events_counterpart_id_fkey';
+						columns: ['counterpart_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
 					},
 					{
 						foreignKeyName: 'reward_events_created_by_fkey';

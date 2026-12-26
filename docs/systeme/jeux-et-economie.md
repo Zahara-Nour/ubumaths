@@ -6,6 +6,7 @@ couvre:
   - 'src/lib/server/games/**'
   - 'src/lib/server/polonais-masque/**'
   - 'src/lib/server/marketplace/**'
+  - src/lib/server/trade-partner-names.ts
   - src/lib/server/reward-journal-balance.ts
   - 'src/lib/server/riddle-*.ts'
   - 'src/lib/server/vip-card-*.ts'
@@ -712,6 +713,14 @@ _Vérifié le 2026-12-08._
 - **`execute_trade` exige les quatre drapeaux** (validation et confirmation des deux côtés) ;
   chaque élève n'écrit que **sa** moitié de l'offre. Faille du 2026-10-04 (vol de cartes et de
   gidouilles) fermée par `supabase/migrations/20261004190000_echanges_garde_base.sql`.
+- **Le nom du partenaire n'est jamais recopié** (RGPD, David, 2026-12-26,
+  `supabase/migrations/20261226115638_echanges_sans_copie_du_nom.sql`) : `gidouilles_activity`,
+  `vip_cards_activity` et `reward_events` disent « un élève », et `counterpart_id` (journal et
+  gidouilles) désigne le compte. Les routes du journal et de l'historique mettent le nom à
+  l'affichage (`withTradePartnerNames`, `src/lib/server/trade-partner-names.ts`) ; compte supprimé →
+  clé vidée → « Élève supprimé ». L'export RGPD garde « un élève ». Un texte d'échange neuf se
+  déclare aussi dans `TRADE_TEXT` de ce fichier. Les lignes d'avant gardent le nom recopié jusqu'à
+  leur propre migration. Test : `tests/integration/suppression-traces-echanges.test.ts`.
 - **Validation dans le navigateur** : le store (`src/lib/stores/marketplace.svelte.ts`) et
   `MarketplaceSettings.svelte` valident avec `src/lib/validation/marketplace.ts` et affichent
   `issues[0].message` dans une notification. Zod y parle anglais (`src/lib/zod-locale.ts` ne

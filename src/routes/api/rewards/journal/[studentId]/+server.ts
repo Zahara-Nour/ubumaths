@@ -34,6 +34,7 @@ import {
 	studentIdParamSchema
 } from '#lib/server/validation/reward-journal.ts';
 import { attachGidouillesBalances } from '#lib/server/reward-journal-balance.ts';
+import { withTradePartnerNames } from '#lib/server/trade-partner-names.ts';
 import type { RewardEvent, RewardJournalResponse } from '#lib/types/reward-journal.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -123,7 +124,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 		const totalPages = Math.ceil(total / limit);
 		const hasMore = page < totalPages;
 
-		const eventsList = (events as RewardEvent[]) ?? [];
+		const eventsList = await withTradePartnerNames((events as RewardEvent[]) ?? [], 'description');
 		await attachGidouillesBalances(eventsList, studentId, supabase);
 
 		const response: RewardJournalResponse = {

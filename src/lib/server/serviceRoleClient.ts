@@ -150,6 +150,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'lib/server/marketplace/acceptance.ts',
 	// Marché : auteurs en lecture seule, masqués (A2 ; la fonction n'est pas exposée)
 	'lib/server/marketplace/hidden-creators.ts',
+	// Nom du partenaire d'un échange, lu à l'affichage : seulement pour les lignes
+	// d'historique que la RLS a déjà rendues à la personne
+	'lib/server/trade-partner-names.ts',
 	'/api/marketplace/proposals/[id]/',
 	// Game milestone awards (student_achievements RLS only allows service_role inserts)
 	'/api/games/2048/scores',

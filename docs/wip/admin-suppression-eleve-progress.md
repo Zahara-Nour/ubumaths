@@ -5,7 +5,8 @@
 _Mis à jour le 2026-12-26 : PR 1 mergée (#3152), migration `20261226105420` appliquée en prod._
 
 - **État** : PR 1 finie (bouton admin « Supprimer définitivement », page Users). Le code n'est **pas encore déployé** : il partira au prochain `deploy:prod`, sur demande de David ; la colonne `requested_by` est déjà en prod, l'ordre est donc bon.
-- **Prochaine action** : PR 2 = échanges (A) + notifications (C). Puis PR 3 = trace de suppression (B + les
+- **Prochaine action** : PR 2 = échanges (A) + notifications (C), codée et testée (migration `20261226115638`).
+  Puis PR 2 bis = noms déjà recopiés en base (efface des données : accord de David, après `deploy:prod`). Puis PR 3 = trace de suppression (B + les
   cinq points ci-dessous) + preuve d'accord des parents (D). Tests d'abord, `security-auditor` pour chacune.
 - **En attente de David** : rien. Phase 0 validée en entier le 2026-12-26 (§ Audit, « Reconfirmé »).
   Une migration qui efface des données déjà en base attend son accord, demandé à part, avant la prod.
@@ -140,3 +141,21 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   effacée elle aussi à 1 an.
 - C : notifications effacées ; `audit_logs` gardés mais l'identité de l'élève retirée.
 - D : oui, preuve minimale (date + empreinte), même durée bornée d'un an.
+
+## PR 2 : conception (2026-12-26)
+
+- Copie manquée par l'audit : `reward_events.description` et `.metadata` (déclencheurs `log_*`).
+- Texte stocké neutre (« Reçu d’un élève (échange #…) ») + `counterpart_id` ; nom mis à l'affichage
+  par `withTradePartnerNames` (client service, sur des lignes déjà rendues par la RLS).
+- `notifications.about_user_id` en cascade ; déclencheur sur `profiles` pour les notifications
+  adressées à l'élève seul (`target_user_ids` est un tableau, pas de clé étrangère).
+- L'export RGPD d'un élève dit « un élève » pour ses partenaires (donnée d'un tiers).
+- Preuve rouge sans la migration : 3 sur 3.
+- Revues du 2026-12-26 : `security-auditor` sans finding bloquant, personne ne gagne d'accès. Deux
+  notifications oubliées, corrigées : signalement d'erreur au prof (`create_error_report_notification`)
+  et compte en attente aux admins (`notifyAdminsOfPendingUser`). Preuve rouge refaite.
+- ⚠️ Ordre : `db:migrate` AVANT `deploy:prod` (le nouveau code écrit `about_user_id`).
+- Pour la PR 2 bis (anciennes lignes) : remplir `counterpart_id` depuis `metadata.traded_to` /
+  `received_from`, puis retirer aussi ces identifiants pour un compte disparu.
+- Limite acceptée : un nom tapé en texte libre (message d'une erreur critique) échappe à
+  `about_user_id` ; la notification expire en 30 jours.

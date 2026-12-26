@@ -55,6 +55,8 @@ export interface RewardEvent {
 	source_table: string;
 	source_id: string | null;
 	class_id: string | null;
+	/** Partenaire d'un échange ; null sur une ligne d'échange = compte supprimé. */
+	counterpart_id: string | null;
 	created_by: string | null;
 	created_at: string;
 	balance_after?: number | null;

@@ -75,6 +75,8 @@ export interface CreateSystemNotificationData {
 	target_roles?: string[];
 	target_class_ids?: string[];
 	target_user_ids?: string[];
+	/** Élève cité dans le message : la notification est effacée avec son compte (RGPD). */
+	about_user_id?: string;
 	action_label?: string;
 	action_url?: string;
 }
