@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : fiche rédigée, 34 pages relues, simulation et essai local passés ; PR ouverte.
-- **Prochaine action** : merge, puis `--publier` par David, contrôle en base, PDF, clôture du lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1gen-lineaire --publier` depuis le dépôt principal.
+- **État** : #4661 mergée le 2026-12-26 ; rien n'est encore écrit en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (4 exercices, 2 sections, brouillon, mention sur `189e10b2`), PDF, clôture du lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-lineaire --publier` depuis le dépôt principal.
 - **Pièges** : la somme des termes n'est pas au programme de 1re générale (l'énoncé fait trouver la méthode) ; notation `u(n)`.
-- **Worktree** : `../ubumaths-wt-classiques-1gen-lineaire`, branche `feat/classiques-1gen-lineaire`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
