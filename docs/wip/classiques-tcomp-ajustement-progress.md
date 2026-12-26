@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : fiche rédigée (6 exercices, 2 variantes, 2 langues), pages relues, simulation et essai local verts ; PR ouverte.
-- **Prochaine action** : merger, puis `--publier` par David, contrôle en base et PDF, clôture.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-ajustement --publier`.
+- **État** : #4665 mergée le 2026-12-26 (6 exercices, 2 variantes, 2 langues) ; rien en prod encore.
+- **Prochaine action** : après `--publier`, contrôler en base, tirer les PDF (`scripts/fiches/regen-depuis-base.ts`), clôturer le lot.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-ajustement --publier`, depuis le dépôt principal.
 - **Pièges** : pas de Σ ni de p-valeur ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES` ; ne jamais `git add -f` un dossier entier.
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-ajustement`, branche `feat/classiques-tcomp-ajustement`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -36,7 +36,7 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction, pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4665)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
