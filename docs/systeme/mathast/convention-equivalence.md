@@ -681,6 +681,12 @@ Limites connues : `\sqrt{1}` et `\sqrt{0}` restent justes (la règle part de √
 
 _Vérifié le 2026-12-08._
 
+### Ensemble de points faux
+
+Deux ensembles de points de même taille (V294, David, 2026-12-26) : « Une valeur de l'ensemble est
+incorrecte. », ou « La valeur de l'ensemble est incorrecte. » s'il n'y en a qu'une ; un intervalle
+garde « La valeur d'une borne est incorrecte. » (`mistakeFeedback`, `interval-answer.ts`).
+
 ### Constante e dans une borne
 
 Une borne est un **nombre**, jamais une expression en x : la lettre `e` y est **toujours** la

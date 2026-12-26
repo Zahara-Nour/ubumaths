@@ -677,7 +677,9 @@ _Vérifié le 2026-12-08._
   (`isExactPoint`, § 5 L2) : `ln(x) ≠ 0` → `x ≠ 1`, `x² − 1 ≠ 0` → `x ≠ −1 et x ≠ 1`,
   `4x² − 1 ≠ 0` → `x ≠ ±1/2`, `x² − 2 ≠ 0` → `x ≠ −√2 et x ≠ √2`, `x − √2 ≠ 0` → `x ≠ √2`,
   `arctan(x) − 1 ≠ 0` → `x ≠ tan(1)` (`inverseCircularZero` pour arctan, arcsin, arccos) ;
-  sans écriture exacte (`x³ − 2`) : la condition entière. Une condition seule non affine se dit
+  `a x³ + b ≠ 0` → `x ≠ ∛2` pour `x³ − 2` (`cubeRootOf`, V276, 2026-12-26 ; `∛2` se relit dans
+  `avec` / `dans`) ; sans écriture exacte (`x³ − x − 1`) : la condition entière. Un nombre non nul
+  ne demande rien : `x eˣ ≠ 0` → `x ≠ 0` (`isNonZeroConstant`). Une condition seule non affine se dit
   en intervalles (`describeAsIntervals` : `x² − 2 > 0` → « x < −√2 ou x > √2 »), `x ≥ −1` et
   `x ≤ 1` en « −1 ≤ x ≤ 1 », les inégalités avant les points exclus ; `cos u ≠ 0` n'est pas
   redit à côté de `tan u ≠ 0`, ni `sin u ≠ 0` à côté de `cot u ≠ 0` (`withoutImpliedExistence` ;
