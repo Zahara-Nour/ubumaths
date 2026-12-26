@@ -3123,6 +3123,18 @@ boule coupée : sans équateur. `cotes:` écrit la **distance du plan** (pavé :
 posés en tournant autour du point jusqu'à ne toucher aucune étiquette (`overlaps`). Nom accessible : « coupé
 par un plan », noms de la section et distance — **jamais la nature de la section** (réponse de 3e-020).
 
+**Solide dans une boule** (outil n° 128, `solide-inscrit.test.ts`) — `forme: boule R` + `dedans: cylindre h`, `cone h` ou
+`cube` (`SolideSpec.inside`, type `SolideInside`) : le solide dont le bord touche la sphère ; rayon de la base (`insideBaseRadius`)
+et côté du cube calculés. Lecture à part (`parseInside`) : seules `sommets:`, `marquer:`, `cachees:` vont avec (`cotes: non` et
+`tourner: non` tolérées). `sommets:` : cylindre O H A (H centre de la base du haut, A sur son bord) ; cône S O H A (H et A sur la
+base, en bas) ; cube, ses huit sommets puis le centre facultatif. `marquer: triangle OHA` (cylindre, cône ; ordre libre).
+Erreurs : hauteur ≥ diamètre, trop plat ou trop fin (`insideUnreadable`), O et H confondus (cône de hauteur R, les deux nommés).
+Géométrie pure dans `utils/solide-inscrit.ts`, mise en scène par `insideScene` (`espace-solides.ts`) : **aucune fuyante, hauteurs
+raccourcies** (œil incliné de asin 0,3, cube tourné comme dans la vue droite), sinon le solide sortirait du contour de la
+boule. `SolideLine.tone` : `equateur` (gris fin), `dedans` (bleu, `SOLIDE_INSIDE_STROKE`), `triangle` (orange ; l'intérieur
+passe par `SolideScene.section`). Nom accessible : « Solide dans une boule, en perspective », puis le triangle ; jamais le nom
+du solide.
+
 **Points déclarés et vecteurs donnés** (chantier [solide-vecteur](../archive/wip/solide-vecteur-progress.md), lot 1,
 `solide-vecteurs.test.ts`) — polyèdres seulement, sommets nommés (`sommets:`) exigés. `points: I milieu AE, O
 centre ABCD` (`SolideSpec.points`, type `SolidePoint` : `name`, `of` = indices dont il est l'isobarycentre,

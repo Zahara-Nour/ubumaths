@@ -46,6 +46,7 @@ import {
 	SOLIDE_ASSEMBLAGE_SIDES,
 	SOLIDE_POLYGON_SIDES,
 	type SolideForm,
+	type SolideInside,
 	type SolidePoint,
 	type SolidePolygon,
 	type SolideSpec
@@ -63,6 +64,7 @@ import {
 	type Point3,
 	type VueTilt
 } from './espace-vue';
+import { INSIDE_TRIANGLE, insideDrawing } from './solide-inscrit';
 
 export type { Point3 } from './espace-vue';
 
@@ -78,6 +80,11 @@ export interface SolideLine {
 	thick: boolean;
 	/** Ligne de renvoi d'une cote : trait fin, qu'on ne prend pas pour une arête */
 	thin?: boolean;
+	/**
+	 * Solide dans une boule (`dedans:`) : l'équateur (gris fin), le solide (bleu, plus
+	 * épais) ou le triangle marqué (orange). Absent : trait noir ordinaire
+	 */
+	tone?: 'equateur' | 'dedans' | 'triangle';
 }
 
 /**
@@ -117,7 +124,10 @@ export interface SolideScene {
 	drawingHeight: number;
 	/** Faces marquées (teintées), dessinées d'abord */
 	fills: EspacePoint[][];
-	/** Section (`section:`), teintée d'accent après les faces marquées ; null : aucune */
+	/**
+	 * Section (`section:`) ou triangle marqué d'un solide dans une boule, teinté
+	 * d'accent après les faces marquées ; null : aucun
+	 */
 	section: EspacePoint[] | null;
 	/** Tirets d'abord, puis traits pleins, puis arêtes marquées */
 	lines: SolideLine[];
@@ -208,9 +218,15 @@ export const SOLIDE_THICK_STROKE = 0.07;
 /** Épaisseur d'une ligne de renvoi (cote de la hauteur d'une pyramide), en cm */
 export const SOLIDE_LEADER_STROKE = 0.018;
 
+/** Épaisseur du solide dans une boule, en cm : plus que la boule, sans boucher ses tirets */
+export const SOLIDE_INSIDE_STROKE = 0.045;
+
 /** Épaisseur d'un trait, la même à l'écran et au PDF */
-export const solideLineStroke = (line: SolideLine) =>
-	line.thick ? SOLIDE_THICK_STROKE : line.thin ? SOLIDE_LEADER_STROKE : ESPACE_STROKE;
+export const solideLineStroke = (line: SolideLine) => {
+	if (line.thick) return SOLIDE_THICK_STROKE;
+	if (line.tone === 'dedans') return SOLIDE_INSIDE_STROKE;
+	return line.thin ? SOLIDE_LEADER_STROKE : ESPACE_STROKE;
+};
 
 /** Tirets d'une arête cachée, en cm (trait, blanc) */
 export const SOLIDE_DASH = [0.12, 0.08] as const;
@@ -274,6 +290,14 @@ const NAME_PLACES: { gap: number; turn: number }[] = [
 	[8]
 ].flatMap((turns) =>
 	[1, 1.35].flatMap((gap) => turns.map((k) => ({ gap, turn: (k * Math.PI) / 8 })))
+);
+
+/**
+ * Solide dans une boule : places de plus d'un sommet, quand son nom ne tient pas entre une arête
+ * et le contour de la boule — plus loin, donc hors de la boule
+ */
+const INSIDE_NAME_FAR: typeof NAME_PLACES = [1.7, 2.1, 2.5].flatMap((gap) =>
+	[0, 1, -1, 2, -2].map((k) => ({ gap, turn: (k * Math.PI) / 8 }))
 );
 
 /**
@@ -1952,7 +1976,93 @@ export function buildSolideScene(
 	vue?: EspaceVue,
 	held?: EspacePoint[]
 ): SolideScene {
+	// Un solide dans une boule ne se tourne pas : une seule vue
+	if (spec.inside !== undefined) return insideScene(spec, spec.inside);
 	return layoutSolide(spec, vue, held).scene;
+}
+
+/**
+ * Une boule et le solide qu'elle contient (`dedans:`, outil n° 128). Le nom d'un
+ * point se place vers l'extérieur, à l'opposé du centre de la boule ; O et H, sur
+ * l'axe, à gauche, hors du triangle OHA
+ */
+function insideScene(spec: SolideSpec, inside: SolideInside): SolideScene {
+	const [radius] = spec.dims;
+	const drawing = insideDrawing(inside, radius, spec.hidden);
+	const scale = SOLIDE_SIZE / (2 * radius);
+	const toScreen = (p: EspacePoint): EspacePoint => ({ x: p.x * scale, y: -p.y * scale });
+	const vertices = drawing.vertices.map(toScreen);
+	const names = spec.names ?? [];
+	const triangle =
+		inside.triangle !== undefined ? INSIDE_TRIANGLE[inside.solid].map((i) => vertices[i]) : null;
+
+	const line = (points: EspacePoint[], dashed: boolean, tone?: SolideLine['tone']): SolideLine => ({
+		points: points.map(toScreen),
+		dashed,
+		thick: false,
+		...(tone === 'equateur' && { thin: true }),
+		...(tone !== undefined && { tone })
+	});
+	// La boule derrière, puis le triangle, puis le solide
+	const lines: SolideLine[] = [
+		...drawing.equator.map((l) => line(l.points, l.dashed, 'equateur')),
+		line(arc(0, 0, radius, radius, 0, 2 * Math.PI), false),
+		...(triangle === null
+			? []
+			: [
+					{
+						points: [...triangle, triangle[0]],
+						dashed: false,
+						thick: false,
+						tone: 'triangle' as const
+					}
+				]),
+		...drawing.lines.map((l) => line(l.points, l.dashed, 'dedans'))
+	];
+	const dots = drawing.dotted.filter((i) => names[i] != null).map((i) => vertices[i]);
+
+	const segments = lines.flatMap((l) =>
+		l.points.slice(1).map((p, i): [EspacePoint, EspacePoint] => [l.points[i], p])
+	);
+	const labels: SolideLabel[] = [];
+	names.forEach((name, i) => {
+		if (name === null) return;
+		const p = vertices[i];
+		const dotted = drawing.dotted.includes(i);
+		const onAxis = Math.abs(p.x) < 1e-9 && dotted;
+		const away = onAxis ? Math.PI : Math.atan2(p.y, p.x);
+		// Un point marqué garde son nom tout près
+		const places = dotted ? NAME_PLACES : [...NAME_PLACES, ...INSIDE_NAME_FAR];
+		const candidates = places.map(({ gap, turn }) => ({
+			at: {
+				x: p.x + LABEL_GAP * gap * Math.cos(away + turn),
+				y: p.y + LABEL_GAP * gap * Math.sin(away + turn)
+			},
+			text: name
+		}));
+		// Un sommet sans point : une demi-lettre d'air de chaque côté, sinon E collait à son arête
+		const airy = dotted
+			? undefined
+			: candidates.find((c) => isFree({ ...c, text: `${name} ` }, labels, segments, dots));
+		labels.push(airy ?? firstFree(candidates, labels, segments, dots));
+	});
+
+	const all = bounds([...lines.flatMap((l) => l.points), ...labels.flatMap(labelBox)]);
+	const shift = (p: EspacePoint): EspacePoint => ({ x: p.x - all.minX, y: p.y - all.minY });
+	return {
+		width: all.maxX - all.minX,
+		height: all.maxY - all.minY,
+		drawingWidth: SOLIDE_SIZE,
+		drawingHeight: SOLIDE_SIZE,
+		fills: [],
+		section: triangle?.map(shift) ?? null,
+		lines: lines.map((l) => ({ ...l, points: l.points.map(shift) })),
+		dots: dots.map(shift),
+		labels: labels.map((l) => ({ ...l, at: shift(l.at) })),
+		vertices: vertices.map(shift),
+		points: [],
+		arrows: []
+	};
 }
 
 /**
@@ -2502,6 +2612,10 @@ function layoutSolide(
  * solide ») ; les marques et les cotes, qui sont dans l'énoncé, y sont lues.
  */
 export function solideLabel(spec: SolideSpec): string {
+	if (spec.inside !== undefined) {
+		const triangle = spec.inside.triangle;
+		return `Solide dans une boule, en perspective${triangle === undefined ? '' : `, triangle ${triangle} colorié`}`;
+	}
 	const [a, b, c] = spec.dims.map(frenchNumber);
 	const parts = isRepere(spec.form)
 		? [
