@@ -497,10 +497,9 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
   entier s'écrit `n ln p` (`ln 8 → 3 ln 2`, `ln 1000 → 3 ln 10`, `ln(1/8) → −3 ln 2`, `ln 4 + ln 2 → 3 ln 2`) ;
   sinon il reste tel quel (`ln 6`, `ln 2 + ln 3`), aucune décomposition en facteurs premiers — avec
   une `source` : sans elle, la valeur d'`evaluate` est la seule candidate (`ln 6 → ln 2 + ln 3`,
-  `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal écrit devait rester (`ln(0,1)`,
-  garde de `withLogarithmsOfPowers`) : la source décimale est écartée par la règle Q22 ci-dessus,
-  et `ln(0,1)` s'écrit `−ln 2 − ln 5` (`exactValueToShow` avec sa source, et la ligne `ln(0,1)` du
-  registre, mesuré le 2026-12-08). Un quotient de deux logarithmes — la borne d'un seuil — garde
+  `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal tapé reste (L170, choix A de David,
+  2026-12-26) : `ln(0,1)`, `ln(1,5)`, alors que `ln(1/10) → −ln 10` ; la règle Q22 ne vaut que hors
+  d'un `ln` (`hasDecimalOutsideLogarithm`). Un quotient de deux logarithmes — la borne d'un seuil — garde
   l'écriture de l'énoncé (« b » : `n > ln 1000 / ln 2`).
 - **Dénominateur commun** (Q23) : une somme dont tous les termes sont des fractions de même
   dénominateur s'écrit en une seule (`1/2 + √5/2 → (1 + √5)/2`).

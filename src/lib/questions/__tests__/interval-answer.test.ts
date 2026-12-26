@@ -108,7 +108,7 @@ describe('22 — bornes exactes', () => {
 	it('une borne irrationnelle arrondie est fausse', () => {
 		const verdict = judgeIntervalAnswer(']-\\infty;-0{,}41[', expected);
 		expect(verdict.status).toBe('incorrect');
-		expect(verdict.feedback).toBe('La valeur de la borne est incorrecte.');
+		expect(verdict.feedback).toBe("La valeur d'une borne est incorrecte.");
 	});
 
 	it('une borne non simplifiée (\\frac42) vaut ½', () => {
@@ -695,7 +695,7 @@ describe('ensemble de points faux : le message parle de valeur, pas de borne', (
 	it.each([
 		['\\left\\{-\\frac{4}{7}\\right\\}', '{-7/4}', "La valeur de l'ensemble est incorrecte."],
 		['\\{1;2\\}', '{1;3}', "Une valeur de l'ensemble est incorrecte."],
-		['[1;2]', '[1;3]', 'La valeur de la borne est incorrecte.']
+		['[1;2]', '[1;3]', "La valeur d'une borne est incorrecte."]
 	])('%s pour %s : %s', (answer, expected, message) => {
 		const verdict = judgeIntervalAnswer(answer, expected);
 		expect(verdict.status).toBe('incorrect');

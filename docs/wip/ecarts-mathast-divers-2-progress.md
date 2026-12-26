@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-26, avant la première PR._
 
-- **État** : L171, L181, C55, C60, C66, tous les écarts codés et testés sauf L170.
-- **Prochaine action** : L170 selon la réponse de David, finir la doc (`docs:check-a-jour`), revue Opus, PR.
-- **En attente de David** : L170, écriture de `ln(0,1)`.
+- **État** : L171, L181, C55, C60, C66, tous les écarts codés et testés.
+- **Prochaine action** : finir la doc (`docs:check-a-jour`), revue Opus, PR.
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
 
@@ -52,6 +52,7 @@ _Mis à jour le 2026-12-26, avant la première PR._
   court), pas d'étape « Valeur » qui recopie sa ligne, refus quand f n'existe pas sur toute une
   partie de [a ; b] (`undefinedStretch`) ; `x^{2/5}` et `⁵√(x²)`, définis sur ℝ, gardent leur valeur.
 - **V294** : validé, « Une valeur de l'ensemble est incorrecte. » ; une seule valeur : « La valeur de
-  l'ensemble est incorrecte. ».
+  l'ensemble est incorrecte. ». Pour un intervalle : « La valeur d'une borne est incorrecte. ».
+- **L170** : choix A, le décimal tapé reste (`ln(0,1)`).
 
 Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).
