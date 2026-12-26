@@ -74,7 +74,7 @@
 			chemin={attendu.chemin}
 			verdict={true}
 			valeurs={calculDuChemin(attendu).map((p) => p.valeur)}
-			label="Le bon chemin : {cheminDit(attendu)}"
+			label="Le bon chemin"
 		/>
 		<p class="text-center text-sm tabular-nums">{cheminDit(attendu)}</p>
 	</div>

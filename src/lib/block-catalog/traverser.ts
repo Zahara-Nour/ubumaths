@@ -32,7 +32,7 @@ export const traverserEntry: BlockCatalogEntry = {
 					values: '+, −, ×, carré',
 					defaultValue: '+, −, ×',
 					description:
-						'Les cases qui changent le nombre, au moins + ou −. + et − : de 1 à 9. × : par −3, −2, −1, 2 ou 3. carré : une ou deux cases « au carré ».'
+						'Les cases qui changent le nombre, au moins + ou −. + et − : de 1 à 9. × : par −3, −2, −1, 2 ou 3. carré : une ou deux cases « au carré ». Une opération choisie peut, rarement, manquer dans une petite grille ; le carré jamais.'
 				},
 				{
 					key: 'contrôles',

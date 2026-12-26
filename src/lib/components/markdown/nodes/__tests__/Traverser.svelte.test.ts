@@ -156,6 +156,11 @@ describe('grille à traverser : affichage et corrigé', () => {
 			.element(page.getByText(traverserAnswerVerdict(FAUX, expected).message!))
 			.toBeVisible();
 		await expect.element(page.getByText(cheminDit(spec), { exact: true })).toBeVisible();
+		// Lecteur d'écran : le chemin de l'élève, où il casse, puis le bon chemin
+		await expect
+			.element(page.getByRole('img', { name: /^Ton chemin\. Grille.*Chemin : ligne 1, colonne 1/ }))
+			.toHaveAccessibleName(/le chemin casse ici/);
+		await expect.element(page.getByRole('img', { name: /^Le bon chemin\. / })).toBeVisible();
 	});
 
 	it('bloc en erreur, erreurs montrées : la liste pour l’auteur', async () => {

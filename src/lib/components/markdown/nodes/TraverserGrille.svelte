@@ -33,7 +33,7 @@
 		/** Cases qui répondent au toucher ; absent : la grille est un dessin */
 		touchables?: readonly Case[] | null;
 		ontoucher?: (c: Case) => void;
-		/** Nom accessible ; défaut : la grille décrite */
+		/** Début du nom accessible (« Ton chemin ») ; suivent la grille et le chemin montré */
 		label?: string;
 	}
 
@@ -65,12 +65,26 @@
 		`Grille de ${grille.colonnes} colonnes et ${grille.lignes} lignes ; départ : ${ecrireNombre(grille.depart)}, en haut à gauche ; sortie en bas à droite, valeur demandée : ${ecrireNombre(grille.cible)}. Cases, ligne par ligne : ${grille.cases.map(ecrireCase).join(' ; ')}.`
 	);
 
+	/** Le chemin montré, en mots : ses cases, le nombre après chacune (corrigé), où il casse */
+	let cheminDecrit = $derived.by(() => {
+		if (chemin.length === 0) return '';
+		const cases = chemin.map((c, i) => {
+			const valeur = valeurs?.[i];
+			const nombre = valeur === undefined ? '' : `, ${ecrireNombre(valeur)}`;
+			const casse = faute !== null && cle(faute) === cle(c) ? ', le chemin casse ici' : '';
+			return `ligne ${c.ligne}, colonne ${c.col}${nombre}${casse}`;
+		});
+		return ` Chemin : ${cases.join(' ; ')}.`;
+	});
+
 	let racine = $state<HTMLDivElement>();
 
 	function caseDite(c: Case, rang: number): string {
 		const morceaux = [`ligne ${c.ligne}, colonne ${c.col} : ${ecrireCase(grille.cases[rang])}`];
 		if (rang === 0) morceaux.push('entrée');
 		if (rang === grille.cases.length - 1) morceaux.push('sortie');
+		if (faute !== null && cle(faute) === cle(c)) morceaux.push('ton chemin casse ici');
+		if (surAttendu.has(cle(c))) morceaux.push('sur le bon chemin');
 		return morceaux.join(', ');
 	}
 
@@ -126,7 +140,9 @@
 	class:traverser-faux={verdict === false}
 	style:--traverser-colonnes={grille.colonnes}
 	role={interactive ? 'group' : 'img'}
-	aria-label={label ?? description}
+	aria-label={interactive
+		? (label ?? description)
+		: `${label ? `${label}. ` : ''}${description}${cheminDecrit}`}
 >
 	<p class="traverser-bout" aria-hidden="true">
 		Départ <strong>{ecrireNombre(grille.depart)}</strong> ↓

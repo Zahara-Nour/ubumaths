@@ -129,3 +129,8 @@ Questions à David, une par une :
   `/aide-ecriture/blocs/traverser`, PDF.
 - **À regarder pour les modèles** : hors du bon chemin, un nombre peut dépasser 1 000 (deux carrés) ; un élève qui
   explore calcule alors de grands nombres. Écarter `carré` des premiers niveaux, ou borner aussi les autres chemins.
+- **Revue (Opus)** : aucun bloquant ; juge et tirage comparés à une force brute sur 7 272 grilles, 0 désaccord. Corrigés :
+  valeur sur « passe si » au PDF, chemin dit au lecteur d'écran, 2e grille figée, `labyrinthe-chemins.ts` étendu.
+- **À montrer à David avec l'échantillon (PR 2)** : dans la moitié des grilles à contrôles, le bon chemin ne traverse
+  aucun contrôle (celui-ci sert parce qu'il ferme un autre chemin). C'est la règle validée, mais pour « comparer des
+  relatifs » il vaudrait peut-être mieux en exiger un sur le bon chemin.

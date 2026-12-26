@@ -80,6 +80,19 @@ describe('graine figée', () => {
 			`"{"colonnes":3,"depart":3,"cible":72,"cases":["*3","|5|3","+7",">=1","*3","+9","+5","^2","*2"],"chemin":"1,1 2,1 2,2 2,3 3,3"}"`
 		);
 	});
+
+	it('la graine 12 en 4 x 4, tous les réglages', () => {
+		const spec = lire(
+			'grille: 4 x 4',
+			'opérations: +, −, ×, carré',
+			'contrôles: comparaison, distance, multiple',
+			'détour: oui',
+			'graine: 12'
+		).spec!;
+		expect(expectedTraverserAnswer(spec)).toMatchInlineSnapshot(
+			`"{"colonnes":4,"depart":-4,"cible":-37,"cases":["+1","-9","+1","*2","-7","^2","%2","*2","|-4|5","*-2","+9","-4","+2","-1","|4|2","+2"],"chemin":"1,1 1,2 1,3 1,4 2,4 2,3 3,3 3,4 4,4"}"`
+		);
+	});
 });
 
 describe('refus, en français', () => {

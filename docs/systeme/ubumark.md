@@ -2397,11 +2397,13 @@ arrêt de tabulation, flèches, Entrée ou Espace). Un contrôle a un bord en ti
 **Pendant la recherche, ni le nombre en cours ni la réaction d'un contrôle** (David, 2026-12-26) : les
 cases du chemin portent seulement leur rang. Après la validation : chemin vert ou rouge, la case où il
 casse en rouge vif, le bon chemin cerclé. Corrigé (`TraverserCorrige.svelte`) : le chemin faux et son
-message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne. Mesuré à 375 px
+message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne ; un lecteur
+d'écran entend la grille, le chemin et la case où il casse. Mesuré à 375 px
 (iPhone SE, dans la carte) : 4 colonnes font des cases de 65 x 64 px, aucun texte ne déborde.
 
 PDF (`traverser-typst.ts`) : départ, cases, sortie ; 4 colonnes = 8,7 cm ; `solution: oui` : les cases
-du chemin grisées, le nombre après chacune en petit dans son coin, le calcul dessous. Bloc en erreur :
+du chemin grisées, le nombre après chacune en petit dans son coin (un contrôle descend son texte
+dessous), le calcul dessous. Bloc en erreur :
 cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/traverser.ts`.
 
 **Grille jugée par ses contraintes, Yohaku** (outil n° 56, chantier [outil-yohaku](../archive/wip/outil-yohaku-progress.md))

@@ -59,9 +59,10 @@ export function generateTraverserTypst(node: TraverserNode): string {
 			valeur === undefined
 				? ''
 				: `#place(top + left, dx: ${estControle(c) ? 7 : 3}pt, dy: 3pt, ${texte(valeur, 'size: 7pt, weight: "bold"').slice(1)})`,
-			'#align(center + horizon)[',
+			// Un contrôle a deux lignes : elles descendent sous la valeur
+			`#pad(top: ${valeur !== undefined && estControle(c) ? 7 : 0}pt)[#align(center + horizon)[`,
 			avant === '' ? '' : `${texte(avant, 'size: 7.5pt')}#linebreak()`,
-			`${texte(principal, avant === '' ? 'size: 11pt' : 'size: 9pt')}]`
+			`${texte(principal, avant === '' ? 'size: 11pt' : 'size: 9pt')}]]`
 		].join('');
 		return `box(width: ${LARGEUR_CM}cm, height: ${HAUTEUR_CM}cm, radius: ${estControle(c) ? '8pt' : '0pt'}, fill: ${valeur === undefined ? 'white' : GRIS}, stroke: ${trait})[${contenu}]`;
 	});
