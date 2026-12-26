@@ -62,6 +62,8 @@
 		}
 
 		isSaving = true;
+		// Lu avant l'enregistrement : après, un fichier neuf est devenu le fichier courant
+		const wasEditing = isEditing;
 
 		try {
 			const result = await pythonStore.saveToCloud(
@@ -71,7 +73,7 @@
 			);
 
 			if (result) {
-				toaster.success(isEditing ? 'Fichier mis à jour' : 'Fichier sauvegardé');
+				toaster.success(wasEditing ? 'Fichier mis à jour' : 'Fichier sauvegardé');
 				open = false;
 				onSaved?.();
 			} else if (pythonStore.cloudError) {
