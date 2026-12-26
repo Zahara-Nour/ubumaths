@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-atelier-2
 date: 2026-12-26
-status: en cours — codé, revu, PR à merger
+status: terminé — lot clos (#4696, 2026-12-26)
 ---
 
 # Lot d'écarts `mathast-atelier-2`
@@ -10,11 +10,11 @@ status: en cours — codé, revu, PR à merger
 
 _Mis à jour le 2026-12-26._
 
-- **État** : les cinq écarts corrigés, preuves vertes, vus à l'écran dans l'Atelier ; doc à jour.
-- **Prochaine action** : revue traitée (8 constats corrigés) ; ouvrir la PR, merger, barrer les cinq lignes du registre et le lot.
+- **État** : lot clos, #4696 mergée, pas encore en prod.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : les preuves se jouent par `ECARTS_PREUVES=1 pnpm exec vitest run --project=ecarts` (pas `test:server`).
-- **Worktree** : `../ubumaths-wt-ecarts-mathast-atelier-2`, branche `fix/ecarts-mathast-atelier-2`.
+- **Worktree** : retiré.
 
 ## Vérification des écarts (2026-12-26, `pnpm math`)
 
