@@ -1,22 +1,22 @@
 ---
 title: Chantier classiques-tcomp-ajustement — grands classiques de l'ajustement (Terminale complémentaires)
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-tcomp-ajustement — grands classiques de l'ajustement (Terminale complémentaires)
 
 ## Reprendre ici
 
-- **État** : #4665 mergée le 2026-12-26 (6 exercices, 2 variantes, 2 langues) ; rien en prod encore.
-- **Prochaine action** : après `--publier`, contrôler en base, tirer les PDF (`scripts/fiches/regen-depuis-base.ts`), clôturer le lot.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-ajustement --publier`, depuis le dépôt principal.
+- **État** : clos. #4665 mergée ; fiche écrite en prod en brouillon le 2026-12-26 : `10a887e4` (6 exercices, 3 sections). 6 PDF tirés de la prod, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon (voir « À regarder à la relecture »).
 - **Pièges** : pas de Σ ni de p-valeur ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES` ; ne jamais `git add -f` un dossier entier.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la Terminale complémentaires](classiques-liste-tcomp.md), en entier : six classiques, aucun sujet « Pour aller plus loin », donc une seule fiche.
+- Contenu : [liste de la Terminale complémentaires](../../wip/classiques-liste-tcomp.md), en entier : six classiques, aucun sujet « Pour aller plus loin », donc une seule fiche.
 - Titre composé : « Statistique à deux variables · Grands classiques » (nom de la notion dans l'arbre).
 
 ## Sources des données
@@ -25,7 +25,7 @@ status: en cours
 - Hubble : table 1 de l'article de 1929, 24 lignes contrôlées sur le scan.
 - Zipf : comptage fait sur le texte Gutenberg n° 5097.
 - Galton : 928 couples, jeu `HistData::Galton`, convertis en cm.
-- Cigognes : table de Matthews (2000). Article non lisible en ligne ; les 17 lignes redonnent exactement les régressions publiées sur mpcm-evolution.com (dont celle à deux variables).
+- Cigognes : table de Matthews (2000). Article non lisible en ligne ; les 17 lignes, saisies de mémoire, redonnent exactement les régressions publiées sur mpcm-evolution.com (dont celle à deux variables).
 
 ## Relevé en base (prod, 2026-12-26)
 
@@ -37,7 +37,7 @@ status: en cours
 - [x] Rédaction, pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4665)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
 
