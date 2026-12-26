@@ -198,7 +198,7 @@ export async function generatePdfFromTypst(
 		logger.error('PDF generation failed', { error });
 		return {
 			success: false,
-			error: error instanceof Error ? error.message : 'Erreur lors de la generation du PDF'
+			error: error instanceof Error ? error.message : 'Erreur lors de la génération du PDF'
 		};
 	}
 }
@@ -222,7 +222,7 @@ export async function generatePdfFromTypst(
  * );
  *
  * if (success) {
- *   toaster.success('PDF telecharge !');
+ *   toaster.success('PDF téléchargé !');
  * } else {
  *   toaster.error('Erreur lors de la generation');
  * }

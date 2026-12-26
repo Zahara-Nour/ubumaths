@@ -841,7 +841,7 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 		);
 		const checkbox = page.getByRole('checkbox', { name: 'Lecture facilitée' });
 		await expect(checkbox).toBeVisible();
-		await pick(page, /^Selectionnez un eleve/, new RegExp(`^${nameOf('eleve21@local.test')}`));
+		await pick(page, /^Sélectionnez un élève/, new RegExp(`^${nameOf('eleve21@local.test')}`));
 		// Un élève qui l'a : la case est cochée ; la décocher la retire pour lui, la recocher la remet
 		await expect(checkbox).toBeChecked();
 		await checkbox.uncheck();
@@ -851,7 +851,7 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 		// Un autre élève (réglage éteint) : la case est décochée ; la cocher l'enregistre pour lui seul
 		await pick(
 			page,
-			/^(Selectionnez un eleve|Élève)/,
+			/^(Sélectionnez un élève|Élève)/,
 			new RegExp(`^${nameOf('eleve22@local.test')}`)
 		);
 		await expect(checkbox).not.toBeChecked();
