@@ -2,10 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, phase 0 de l'étape 1 commencée._
+_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, bloc codé, revue de la PR 1._
 
-- **État** : étape 1 (le bloc), phase 0. Rien n'est codé.
-- **Prochaine action** : PR 1, tests d’abord (moteur, juge), puis le bloc, sur le patron de `rayer` (#4304).
+- **État** : étape 1 (le bloc ` ```traverser `) codée et testée, PR 1 en cours de revue.
+- **Prochaine action** : merger la PR 1, puis PR 2, les modèles (sa propre phase 0 : niveaux, points du programme, coups
+  de pouce ; montrer d'abord un échantillon de grilles à David).
 - **En attente de David** : rien.
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
@@ -116,3 +117,15 @@ Questions à David, une par une :
 - **PR 1** : le bloc (tirage, juge, écran, corrigé, PDF, catalogue, éditeur), et son retrait des jeux de classe.
 - **PR 2** : les modèles, avec leur propre phase 0 (niveaux, points du programme, échantillon de grilles à regarder).
 - **PR 3** : la récréation « Les Péages d'Empoche-les-Bains », avec sa propre phase 0.
+
+## PR 1 : le bloc (2026-12-26)
+
+- **Mesure des réglages** (1 212 réglages, 7 s) : réussite d'un tirage, au pire 1,1 % (3 x 3, + × carré, distance, détour),
+  0,2 ms par grille gardée. Avec 3 000 essais, l'échec est négligeable. Refusés à l'écriture, car presque aucun
+  tirage n'y convient : ni + ni − ; moins de 6 cases avec contrôle ou détour ; moins de 3 x 3 avec les deux.
+- **Largeur** : 4 colonnes à 375 px, cases de 65 x 64 px, aucun débordement. Donc 4 x 4 permis partout (la limite prévue
+  au point 10 des comportements n'a pas lieu d'être).
+- **Vu à l'écran** : `/dev/carte-question?sorte=traverser` (modèle inventé, graine 51), fiche
+  `/aide-ecriture/blocs/traverser`, PDF.
+- **À regarder pour les modèles** : hors du bon chemin, un nombre peut dépasser 1 000 (deux carrés) ; un élève qui
+  explore calcule alors de grands nombres. Écarter `carré` des premiers niveaux, ou borner aussi les autres chemins.

@@ -60,7 +60,7 @@ fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
 - **collège** : droite graduée (avec zooms), figure de géométrie (à regarder, à compléter, ou pour
   tracer librement), diagrammes (barres, circulaire, histogramme, nuage de points, boîte à
   moustaches, effectifs…), schéma en barres, solides et patrons, assemblages de cubes,
-  programmes Scratch ou tortue, programme de calcul, Python, tableur ;
+  programmes Scratch ou tortue, programme de calcul, Python, tableur, grille à traverser ;
 - **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
   parts égales, robot sur un quadrillage, labyrinthe de nombres, grille à rayer, échiquier, motif
   à continuer, engrenages, Yohaku ;
@@ -651,6 +651,7 @@ code, Q64).
 - `robot` — Nœud (`type`) : `robot` · Parseur (`src/lib/ubumark/parser/`) : `robot-parser.ts` · Rendu écran : `RobotCode.svelte` (dessin `RobotQuadrillage.svelte` ; corrigé `RobotCorrige.svelte`) · Générateur PDF : `robot-typst.ts`
 - `labyrinthe` — Nœud (`type`) : `labyrinthe` · Parseur (`src/lib/ubumark/parser/`) : `labyrinthe-parser.ts` · Rendu écran : `Labyrinthe.svelte` (grille `LabyrintheGrille.svelte` ; corrigé `LabyrintheCorrige.svelte`) · Générateur PDF : `labyrinthe-typst.ts`
 - `rayer` — Nœud (`type`) : `rayer` · Parseur (`src/lib/ubumark/parser/`) : `rayer-parser.ts` · Rendu écran : `Rayer.svelte` (grille `RayerGrille.svelte` ; corrigé `RayerCorrige.svelte`) · Générateur PDF : `rayer-typst.ts`
+- `traverser` — Nœud (`type`) : `traverser` · Parseur (`src/lib/ubumark/parser/`) : `traverser-parser.ts` · Rendu écran : `Traverser.svelte` (grille `TraverserGrille.svelte` ; corrigé `TraverserCorrige.svelte`) · Générateur PDF : `traverser-typst.ts`
 - `yohaku` — Nœud (`type`) : `yohaku` · Parseur (`src/lib/ubumark/parser/`) : `yohaku-parser.ts` · Rendu écran : `Yohaku.svelte` (grille `YohakuGrille.svelte` ; corrigé `YohakuCorrige.svelte`) · Générateur PDF : `yohaku-typst.ts`
 - `tableur` — Nœud (`type`) : `tableur` · Parseur (`src/lib/ubumark/parser/`) : `tableur-parser.ts` · Rendu écran : `Tableur.svelte` (feuille `TableurGrille.svelte` ; corrigé `TableurCorrige.svelte`) · Générateur PDF : `tableur-typst.ts`
 - `echiquier` — Nœud (`type`) : `echiquier` · Parseur (`src/lib/ubumark/parser/`) : `echiquier-parser.ts` · Rendu écran : `Echiquier.svelte` (tableau `EchiquierTableau.svelte` ; corrigé `EchiquierCorrige.svelte`) · Générateur PDF : `echiquier-typst.ts`
@@ -2342,6 +2343,66 @@ long nombre ou total, réduites pour tenir dans 8,5 cm avec la colonne des totau
 les cases à rayer grisées et barrées en diagonale. Série d'automatismes (`grillesARayerAFiger`) :
 l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par
 grille. Bloc en erreur : cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/rayer.ts`.
+
+**Grille à traverser** (chantier `peages`, journal `docs/wip/peages-progress.md`, PR 1 : bloc, juge,
+écran, PDF) — `src/lib/ubumark/__tests__/traverser/` (`traverser-moteur`, `traverser-parser`,
+`traverser-typst`), `questions/generator/__tests__/generation-traverser.test.ts`,
+`components/markdown/nodes/__tests__/Traverser.svelte.test.ts` :
+
+````text
+```traverser
+grille: 3 x 3
+opérations: +, −, ×, carré
+contrôles: comparaison, distance, multiple
+détour: oui
+traverser: oui
+```
+````
+
+Un nombre de départ entre par la case en haut à gauche, passe de case voisine en case voisine (chaque
+case une fois au plus) et sort par la case en bas à droite avec la valeur demandée. Une case le change
+(« + 4 », « × (−3) », « au carré ») ou le contrôle (« passe si > 3 », « passe si |x − 2| < 5 »,
+« passe si pair ») : un contrôle bloque le nombre qui ne convient pas. `grille:` (obligatoire, 2 à
+4 colonnes, 2 à 4 lignes). `opérations:` (défaut `+, −, ×` ; `carré` en plus) : au moins + ou −.
+`contrôles:` (défaut `aucun`) : `comparaison`, `distance`, `multiple`, au moins 6 cases. `détour: oui` :
+le bon chemin est plus long que le plus court ; au moins 6 cases, et 3 x 3 avec des contrôles.
+`traverser: oui` : une question (`findGrillesATraverser`, `caseIndex` posé par le générateur).
+`solution: oui` : le bon chemin et ses valeurs, sans question (refusé avec `traverser: oui`).
+`graine: N` : posée par le générateur (`avecGrainesTraverser`, chaînée après celles du labyrinthe et de
+la grille à rayer : sans bloc à traverser, aucun tirage de plus) ; sans elle, tirée du texte du bloc
+(hors `case:`). Accents facultatifs dans les clés. Les tailles et opérations refusées sont celles où
+presque aucun tirage ne convient ; mesuré le 2026-12-26 sur les 1 212 autres réglages : au pire
+1 tirage sur 90 (3 x 3, + × carré, distance, détour), pour 3 000 essais.
+
+Moteur (`utils/traverser-moteur.ts`) : `tirerTraverser(réglages, graine)` tire les cases (+ et − de 1 à
+9 ; × par −3, −2, −1, 2 ou 3 ; un ou deux carrés ; jamais un contrôle à l'entrée, un quart des cases au
+plus), un départ de −9 à 9 sauf 0, puis suit **tous** les chemins (`cheminsDeLaGrille`, 184 en 4 x 4) et
+garde une valeur demandée : atteinte par un seul chemin, différente du départ, sans aucune valeur
+au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`), et, s'il y a des contrôles,
+qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
+graine figée : le tirage ne doit pas changer (l'énoncé ne garde que la graine).
+
+Réponse (`utils/traverser-answer.ts`) : le chemin en texte, écrit comme celui du labyrinthe
+(`1,1 2,1 2,2`) ; attendu = JSON `{colonnes, depart, cible, cases, chemin}`, cases codées (`+4`, `*-3`,
+`^2`, `>3`, `|2|5`, `%2` : `codeCase`). Juge (`traverserAnswerVerdict`) : il **refait le calcul**, sans
+comparer à la solution ; faux, il dit où ça casse : « La case « passe si > 3 » bloque ton nombre : il
+vaut −1. », « Tu sors avec 11, il fallait 6. », « Ton chemin n'arrive pas à la sortie. » ; tracé que
+l'écran ne permet pas ou réponse illisible : faux. `cheminDit` : « 5 → 9 → −18 ». Copie corrigée vide :
+« Tu n'as tracé aucun chemin. » (`EMPTY_PATH_TEXT`). Dans un item de liste ou un choix : nœud lu, sans
+case, signalé. Éditeur riche : bloc de code `traverser`, texte gardé.
+
+Écran (`Traverser.svelte`, dessin `TraverserGrille.svelte`) : le geste du labyrinthe (case en haut à
+gauche, puis une voisine de la dernière ; toucher la dernière l'efface ; « Tout effacer » ; un seul
+arrêt de tabulation, flèches, Entrée ou Espace). Un contrôle a un bord en tirets et des coins ronds.
+**Pendant la recherche, ni le nombre en cours ni la réaction d'un contrôle** (David, 2026-12-26) : les
+cases du chemin portent seulement leur rang. Après la validation : chemin vert ou rouge, la case où il
+casse en rouge vif, le bon chemin cerclé. Corrigé (`TraverserCorrige.svelte`) : le chemin faux et son
+message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne. Mesuré à 375 px
+(iPhone SE, dans la carte) : 4 colonnes font des cases de 65 x 64 px, aucun texte ne déborde.
+
+PDF (`traverser-typst.ts`) : départ, cases, sortie ; 4 colonnes = 8,7 cm ; `solution: oui` : les cases
+du chemin grisées, le nombre après chacune en petit dans son coin, le calcul dessous. Bloc en erreur :
+cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/traverser.ts`.
 
 **Grille jugée par ses contraintes, Yohaku** (outil n° 56, chantier [outil-yohaku](../archive/wip/outil-yohaku-progress.md))
 — `src/lib/ubumark/__tests__/yohaku/` (`yohaku-parser`, `yohaku-typst`),

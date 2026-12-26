@@ -96,7 +96,7 @@ avec elle : elle se fait en classe, à l'arrivée.
 1. Depuis « Mes séries » (bouton « Lancer ») ou le panier (« Commencer »), choisir la carte
    **« Grand Prix »**. Le panier part tel quel, sans être enregistré : la course s'appelle alors
    « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un panier qui n'a
-   que des cartes de cours ne peut pas lancer de course. Les **défis** (blocs `rayer`,
+   que des cartes de cours ne peut pas lancer de course. Les **défis** (blocs `rayer`, `traverser`,
    `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de `src/lib/class-game/rules.ts` ;
    et les épures, figures à compléter à budget de gestes),
    trop longs pour le rythme d'une course, ne sont jamais tirés ; une série de défis seuls est

@@ -75,7 +75,8 @@
 	}
 
 	/** Coupures permises : « |x − 2| / < 5 » (pas entre les barres), « multiple / de 5 » */
-	const sansCoupure = (texte: string) => texte.replace(/ (?=[^<]*\|)|(?<=de) /g, '\u00a0');
+	const sansCoupure = (texte: string) =>
+		texte.replace(/ (?=[^<]*\|)/g, '\u00a0').replace('de ', 'de\u00a0');
 
 	function onKeydown(event: KeyboardEvent, c: Case) {
 		const pas: Record<string, [number, number]> = {

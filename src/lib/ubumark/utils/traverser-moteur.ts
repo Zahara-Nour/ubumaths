@@ -306,7 +306,7 @@ export function essayerTraverser(
  * ⚠️ Seule la graine est gardée dans l'énoncé d'une instance, alors que le juge lit la grille
  * écrite dans la réponse attendue : toute modification du tirage (ici, `utils/random.ts`)
  * redessinerait une autre grille sur les copies existantes. Test « golden » :
- * `traverser-moteur.test.ts`.
+ * `traverser-parser.test.ts`, « graine figée ».
  */
 export function tirerTraverser(r: ReglagesTraverser, graine: number): GrilleTraverser | null {
 	const random = createRandomSource(graine);

@@ -57,6 +57,7 @@
 	};
 
 	// Variables
+	const inventedCount = REAL_CASES.filter((c) => c.invented).length;
 	const params = page.url.searchParams;
 	const askedGroup = params.get('famille');
 	const askedKind = params.get('sorte');
@@ -120,10 +121,9 @@
 		<h2 class="text-2xl font-semibold">Banc de la carte : vrais modèles</h2>
 		<p class="text-sm text-muted-foreground">
 			{REAL_CASES.filter((c) => !c.invented).length} modèles publiés, un par sorte de case, tirés toujours
-			de la même façon{#if REAL_CASES.some((c) => c.invented)}, et {REAL_CASES.filter(
-					(c) => c.invented
-				).length} modèle inventé pour une sorte qu’aucun modèle publié n’a encore{/if}. Chaque carte
-			porte son nom : « sorte · mode ».
+			de la même façon{#if inventedCount > 0}, et {inventedCount}
+				{inventedCount > 1 ? 'modèles inventés pour des sortes' : 'modèle inventé pour une sorte'} qu’aucun
+				modèle publié n’a encore{/if}. Chaque carte porte son nom : « sorte · mode ».
 		</p>
 	</div>
 
