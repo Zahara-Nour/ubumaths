@@ -644,6 +644,7 @@ _Vérifié le 2026-12-08._
   La branche `production` est protégée : ni force-push, ni suppression.
 - **Dependabot** (`.github/dependabot.yml`) : npm et GitHub Actions, **mensuel** (lundi 06:00 Paris),
   5 PR au plus ; patch + mineures groupées en deux PR (appli, outils de dev), chaque majeure à part.
+  La [tâche de nuit](tache-de-nuit.md) relance celles restées rouges, en conflit ou périmées.
 - **Délai de 3 jours avant toute nouvelle version** (2026-10-11) : `cooldown` de Dependabot et
   `minimumReleaseAge` de pnpm (`pnpm-workspace.yaml`). Une version piégée est presque toujours
   retirée en quelques heures. Faille dont le correctif est plus récent (CI « Security Audit » rouge) :

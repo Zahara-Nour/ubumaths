@@ -53,7 +53,8 @@ Chaque nuit à 2 h, le Mac mini rejoue seul ce que personne n'a le temps de rejo
 3. les **gardes de la doc** : liens cassés, renvois vers du code qui n'existe plus ;
 4. les **failles des dépendances** (les bibliothèques que le site utilise) ; le lundi, la nuit
    prépare elle-même la mise à jour qui les corrige, et la fait fusionner seule si elle ne change
-   aucune bibliothèque de version majeure ;
+   aucune bibliothèque de version majeure ; chaque nuit, elle relance aussi les mises à jour
+   ordinaires restées bloquées, et nomme celles qui attendent depuis plus de 7 jours ;
 5. la liste des **docs à revérifier**, celles dont le code a changé depuis leur dernière relecture.
 
 Elle travaille sur une copie du dépôt à elle, prise sur la dernière version de `main` : jamais sur
@@ -130,7 +131,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 | 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                                                         | les fichiers seulement      |
 | 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
 | 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
-| 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`                      | `gh` connecté, réseau       |
+| 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list`, `gh pr comment` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`     | `gh` connecté, réseau       |
 | 5. Docs à revérifier       | `pnpm docs:a-reverifier --json --max 10`                                                                                        | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
@@ -183,7 +184,8 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   version corrigée, et les planchers posés). **Auto-merge** (`gh pr merge --auto --merge`)
   seulement si aucun plancher ne force une version **majeure** nouvelle (`tar` 7 → 8) ; sinon la
   PR reste ouverte et le bilan dit « à relire : tar 7 → 8 ». Une clé neuve de `overrides` se
-  compare à la plus basse version installée (lue dans l'audit d'avant). Seconde garde : les majeures résolues dans
+  compare à la plus basse version installée (lue dans l'audit d'avant) parmi celles que son sélecteur
+  prend (`semver@>=7.0.0 <7.8.6` ne se compare pas à la 5.7.2 : fausse alerte de #4376). Seconde garde : les majeures résolues dans
   `pnpm-lock.yaml` avant et après `pnpm install` (un plancher `>=` peut résoudre plus haut que sa
   valeur ; `0.x` compte la mineure) ; une majeure apparue pour un paquet déjà là est « à relire ».
   Un plancher sans numéro (`workspace:*`, `latest`) est aussi à relire. `audit --fix` qui échoue
@@ -194,6 +196,14 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   Une PR rouge n'est **pas** une panne : la ligne du bilan le dit, sans notification. `--essai` :
   relevé fait, et le lundi le bilan montre ce que `audit --fix` changerait, puis le worktree est
   remis propre ; aucun commit, push ni PR. Voir aussi [failles-de-dependances.md](failles-de-dependances.md).
+- **Mises à jour de dépendances** (même étape, David, 2026-12-26). Chaque nuit, la tâche écrit
+  `@dependabot rebase` sur les PR de Dependabot rouges, en conflit, ou vertes sur une CI de plus de
+  7 jours (`toRelaunch`) : Dependabot les remet sur `main`, leur CI rejoue, et l'auto-merge des patch
+  et mineures joue s'il est vert. Une PR rouge d'une cause corrigée depuis sur `main` ne reste donc
+  plus bloquée. Le bilan nomme les PR de mise à jour ouvertes depuis plus de 7 jours (failles
+  comprises), avec leur état. Une majeure reste à relire. `--essai` : dit lesquelles, n'écrit rien.
+  Relance refusée par GitHub : dite au bilan, pas une panne. 15 s entre deux relances : envoyées
+  à la même seconde, Dependabot n'en a lu qu'une sur quatre (2026-12-26).
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan
@@ -220,6 +230,10 @@ Gardes de doc : 3 vertes
 
 Failles : 23 ouvertes (19 graves) · PR des failles : #3702 en cours
 
+Mises à jour ouvertes depuis plus de 7 jours : 1
+  #3534 chore(deps): bump chalk from 5.6.2 to 6.0.1 (verte, 12 jours)
+  relancées : #4466
+
 Docs à revérifier : 48 (code modifié après leur date verifie:)
   systeme/geometrie/README.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis
   …
@@ -228,7 +242,8 @@ Docs à revérifier : 48 (code modifié après leur date verifie:)
 
 La ligne « Failles » : `PR des failles : #n verte | rouge | en cours | ouverte cette nuit
 (auto-merge | à relire : …) | aucune`. Les bilans écrits avant le 2026-12-05 n'ont pas ce champ
-(`failles`, facultatif) : ils restent lisibles.
+(`failles`, facultatif) : ils restent lisibles. « Mises à jour » (2026-12-26, facultatif) : absent
+quand rien n'attend ni n'a été relancé ; jamais notifié.
 
 « Docs à revérifier » (étape 5, 2026-12-13) : les docs dont le code a changé après leur date
 `verifie:`, les dix plus touchées et le total ([docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)).

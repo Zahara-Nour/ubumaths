@@ -25,6 +25,8 @@
  *      `chore/failles-<date>` (auto-merge sauf montée de version majeure) : seule PR que
  *      la tâche ouvre (décision de David du 2026-12-05, chantier failles-auto). Avec
  *      `--essai` : montre ce que `audit --fix` changerait, remet le worktree propre.
+ *      Chaque nuit aussi : `@dependabot rebase` sur les PR de Dependabot rouges, en conflit
+ *      ou à la CI vieille de plus de 7 jours (David, 2026-12-26 ; jamais en essai).
  *
  * Bilan : un fichier par nuit, hors dépôt (`~/.local/state/nuit/AAAA-MM-JJ.json`).
  * David n'est prévenu (`pnpm prevenir`) que d'un rouge NOUVEAU par rapport aux
@@ -68,7 +70,12 @@ import {
 	countAlerts,
 	deliveredNotice,
 	formatSummary,
+	DEPENDENCY_WAIT_DAYS,
 	faillesPrBody,
+	parseDependencyPrs,
+	toRelaunch,
+	type DependenciesData,
+	type DependencyPr,
 	installedVersions,
 	isMonday,
 	majorBumps,
@@ -180,6 +187,9 @@ const REVERIFY_SHOWN = 10;
 /** Le plus de temps que prend un audit ou une installation (réseau compris). */
 const FAILLES_MINUTES = 20;
 const FAILLES_BRANCH = 'chore/failles-';
+
+/** Entre deux `@dependabot rebase` : lus en ~6 s un par un, perdus s'ils arrivent ensemble. */
+const RELAUNCH_PAUSE_MS = 15_000;
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -847,6 +857,37 @@ async function proposeFailles(
 }
 
 /**
+ * Relance les PR de Dependabot rouges, en conflit ou périmées (David, 2026-12-26) : le commentaire
+ * `@dependabot rebase` les remet sur `main`, ce qui rejoue leur CI ; l'auto-merge des patch et
+ * mineures fait le reste. Essai : rien n'est écrit. Un refus se dit au bilan, sans panne.
+ */
+async function relaunchDependencies(
+	prs: DependencyPr[],
+	worktree: string,
+	trial: boolean
+): Promise<DependenciesData> {
+	const relaunched: number[] = [];
+	const refused: number[] = [];
+	for (const [index, { number }] of toRelaunch(prs).entries()) {
+		// Quatre commentaires à la même seconde : Dependabot n'en a lu qu'un (2026-12-26).
+		if (!trial && index > 0) await new Promise((done) => setTimeout(done, RELAUNCH_PAUSE_MS));
+		const sent = trial
+			? null
+			: await run(
+					'gh',
+					['pr', 'comment', String(number), '--body', '@dependabot rebase'],
+					worktree,
+					{ minutes: 2 }
+				);
+		(sent === null || sent.status === 0 ? relaunched : refused).push(number);
+	}
+	const waiting = prs
+		.filter((pr) => pr.days > DEPENDENCY_WAIT_DAYS)
+		.map(({ number, title, state, days }) => ({ number, title, state, days }));
+	return { waiting, relaunched, refused, ...(trial ? { trial } : {}) };
+}
+
+/**
  * Relevé des alertes Dependabot et de la PR des failles ; le lundi (ou `NUIT_FAILLES_FORCER=1`),
  * sans PR des failles ouverte, `proposeFailles`. Toujours : worktree remis propre sur `REF`.
  */
@@ -890,20 +931,27 @@ async function faillesStep(
 				'--limit',
 				'200',
 				'--json',
-				'number,url,headRefName,statusCheckRollup'
+				'number,title,url,headRefName,author,createdAt,mergeable,statusCheckRollup',
+				// 6 ko de contrôles par PR : sans ce tri, 30 PR dépassent `OUTPUT_KEPT`, JSON coupé.
+				'--jq',
+				`[.[] | select(.author.login == "app/dependabot" or (.headRefName | startswith("${FAILLES_BRANCH}")))]`
 			],
 			worktree,
 			2
 		);
+		const prs: unknown = JSON.parse(listed.output);
 		const data: FaillesData = {
 			...countAlerts(alerts.output),
-			pr: parseFaillesPr(JSON.parse(listed.output))
+			pr: parseFaillesPr(prs)
 		};
 		const monday = isMonday(date) || process.env.NUIT_FAILLES_FORCER === '1';
 		if (monday && data.pr === null) {
 			branch = `${FAILLES_BRANCH}${date}`;
 			Object.assign(data, await proposeFailles(worktree, date, trial));
 		}
+		// En dernier : une panne plus haut perdrait la trace de relances déjà écrites sur GitHub.
+		const open = parseDependencyPrs(prs, new Date());
+		data.dependencies = await relaunchDependencies(open, worktree, trial);
 		result = { ok: true, data };
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
