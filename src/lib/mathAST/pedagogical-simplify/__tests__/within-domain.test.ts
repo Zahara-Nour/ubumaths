@@ -35,7 +35,8 @@ describe('dérivée d’une fonction avec ln(x²)', () => {
 	it.each([
 		['x ln(x^2)', 'ln(x^2)+2'],
 		['(x^2)^x', '(x^2)^x(ln(x^2)+2)'],
-		['x ln(x)', 'ln(x)+1']
+		['x ln(x)', 'ln(x)+1'],
+		['ln(e^(2x))ln(x^2)', '2ln(x^2)+4']
 	])('%s', (input, expected) => {
 		const f = read(input);
 		const derivative = differentiate(f, { variable: 'x', simplify: true });

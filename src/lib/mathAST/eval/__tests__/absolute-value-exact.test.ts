@@ -26,6 +26,8 @@ describe('valeur absolue exacte', () => {
 		['e^(|sqrt(2)-2|)', 'e^{2-sqrt(2)}'],
 		['e^(-|1/2-3|)', 'e^{-5/2}'],
 		['|3-5|', '2'],
+		['e^(|sqrt(8)-2sqrt(2)|)', '1'],
+		['cos(|2-π|)', '-cos(2)'],
 		// Un entier flottant n'est pas la valeur exacte
 		['|e^40|', 'e^40']
 	])('%s → %s', (input, expected) => {

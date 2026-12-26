@@ -20,11 +20,11 @@ import type { FunctionBindings } from '../eval/function-bindings';
 import type { EvalValue, ComplexValueResult } from '../eval/types';
 import { DEFAULT_TAYLOR_OPTIONS, MAX_TAYLOR_ORDER, TaylorError } from './types';
 import { differentiate } from '../differentiation';
-import { evaluate, evaluateNodeToApproximatedNumber } from '../eval/evaluate';
+import { evaluate, evaluateNodeToApproximatedNumber, guaranteedSign } from '../eval/evaluate';
+import { exactValueToShow } from '../eval/exact-value';
 import { getVariables, substitute } from '../eval/substitute';
 import { reducedUnderCondition } from '../pedagogical-simplify/reduced';
 import { isAddition, isNumber, isOpposite, isSubtraction } from '../guards';
-import { findNodes } from '../transforms';
 import {
 	number,
 	variable,
@@ -37,8 +37,8 @@ import {
 	delimiter
 } from '../factory';
 import { extractExactRational, numericNode, rationalToNode } from '../common/numeric';
-import { exactValueToShow } from '../eval/exact-value';
-import { finalDerivative } from '../pedagogical-differentiation/final-form';
+import { findNodes } from '../transforms';
+import { seriesCoefficients } from './series';
 
 // =============================================================================
 // Helper Functions
@@ -337,75 +337,75 @@ function symbolicCoefficient(
 	return coefficient;
 }
 
-/**
- * Coefficient f⁽ⁿ⁾(a)/n! EXACT d'une fonction sans paramètre (`e/2`, `√2/4`,
- * `sin(1)/cos(1)³`), même long (V325, David, 2026-12-26). `null` quand le calcul
- * exact échoue ou ne redonne pas la valeur chiffrée : l'appelant écrit alors la
- * valeur `expected`, comme avant.
- */
-function exactCoefficient(
+/** Au-delà, la dérivée brute n'est plus calculée quand les coefficients exacts sont connus. */
+const MAX_RAW_NODES = 2000;
+
+/** Au-delà, une dérivée brute n'est pas évaluée en exact (`tan(x)` en 1 à l'ordre 6 : 14 s). */
+const MAX_EXACT_NODES = 200;
+
+function nodeCount(node: MathNode): number {
+	return findNodes(node, () => true).length;
+}
+
+/** La valeur exacte de f⁽ⁿ⁾(a)/n!, lue sur la dérivée brute ; `null` si elle est longue ou échoue. */
+function exactFromDerivative(
 	derivative: MathNode,
 	varName: string,
 	center: number,
 	degree: number,
-	expected: number,
 	functions?: FunctionBindings
 ): MathNode | null {
+	if (nodeCount(derivative) > MAX_EXACT_NODES) return null;
 	try {
-		const atCenter = substitute(derivative, { [varName]: center });
-		const scaled =
-			degree < 2
-				? atCenter
-				: divide(atCenter, numericNode(bigFactorial(degree).toString()), 'fraction');
+		const scaled = divide(
+			substitute(derivative, { [varName]: center }),
+			numericNode(bigFactorial(degree).toString()),
+			'fraction'
+		);
 		const result = evaluate(scaled, { mode: 'exact', functions });
-		if (result.status !== 'value') return null;
-		const coefficient = exactValueToShow(result.node, { source: scaled });
-		const recomputed = evaluateNodeToApproximatedNumber(coefficient) * factorial(degree);
-		const gap = Math.abs(recomputed - expected);
-		return gap <= 1e-9 * Math.max(1, Math.abs(expected)) ? coefficient : null;
+		return result.status === 'value' ? result.node : null;
 	} catch {
 		return null;
 	}
 }
 
-/** Le terme d'un coefficient exact, un rationnel écrit en fraction (`0,5` → `1/2`) ; `null` s'il est nul. */
-function buildExactTerm(
-	coefficient: MathNode,
+/** `exact` redonne-t-il la valeur chiffrée de f⁽ⁿ⁾(a) ? */
+function agrees(exact: MathNode, derivative: number, degree: number): boolean {
+	const value = evaluateNodeToApproximatedNumber(exact) * factorial(degree);
+	return Math.abs(value - derivative) <= 1e-9 * Math.max(1, Math.abs(derivative));
+}
+
+/**
+ * Le terme de degré n : le coefficient EXACT (V325, David, 2026-12-26 : même long), écrit
+ * court quand sa valeur est une fraction (`sin(1)² + cos(1)²` → 1, `cos(2) − 2cos(1)² + 1` → 0)
+ * et que rien ne dit le contraire. Sans valeur exacte : la fraction reconnue, sinon les décimales.
+ */
+function coefficientTerm(
+	derivative: number,
+	exact: MathNode | null,
 	varNode: MathNode,
 	center: number,
 	degree: number
 ): MathNode | null {
-	const rational = extractExactRational(coefficient);
-	if (rational?.n === 0n) return null;
-	const written = rational === null ? coefficient : rationalToNode(rational);
-	return buildSymbolicTerm(written, varNode, center, degree);
-}
-
-/** Au-delà, la dérivée brute n'est plus tenue : la réduite la remplace. */
-const MAX_RAW_NODES = 2000;
-
-function isTooLong(node: MathNode): boolean {
-	return findNodes(node, () => true).length > MAX_RAW_NODES;
-}
-
-/**
- * La dérivée de `previous`, réduite pour que l'écriture ne grossisse pas d'un ordre à
- * l'autre ; `null` si elle échoue. Le domaine acquis est celui de `previous` : son
- * dénominateur, non nul, se simplifie dans la barre suivante (`cos(x)⁴/cos(x)⁸`).
- */
-function reducedDerivative(
-	previous: MathNode,
-	varName: string,
-	functions?: FunctionBindings
-): MathNode | null {
-	try {
-		return finalDerivative(
-			differentiate(previous, { variable: varName, simplify: true, functions }),
-			previous
-		);
-	} catch {
-		return null;
+	if (exact === null) return buildTerm(derivative, varNode, center, degree);
+	const rational = extractExactRational(exact);
+	if (rational !== null) {
+		return rational.n === 0n
+			? null
+			: buildSymbolicTerm(rationalToNode(rational), varNode, center, degree);
 	}
+	const fraction =
+		Math.abs(derivative) > MAX_FRACTION_SCALED ? null : smallFraction(Math.abs(derivative));
+	if (fraction !== null) {
+		const guess = rationalToNode({
+			n: BigInt(derivative < 0 ? -fraction.numerator : fraction.numerator),
+			d: BigInt(fraction.denominator) * bigFactorial(degree)
+		});
+		if (guaranteedSign(subtract(exact, delimiter('parentheses', guess))) === null) {
+			return fraction.numerator === 0 ? null : buildTerm(derivative, varNode, center, degree);
+		}
+	}
+	return buildSymbolicTerm(exactValueToShow(exact), varNode, center, degree);
 }
 
 /**
@@ -497,43 +497,45 @@ export function taylorExpand(
 
 	// Collect non-zero terms
 	const terms: MathNode[] = [];
-	// La dérivée brute et la même, réduite à chaque ordre. La brute grossit trop vite
-	// (tan(x) en 1 : 14 s de calcul exact à l'ordre 6, mémoire pleine à l'ordre 10) :
-	// elle ne sert qu'à vérifier la réduite, tant qu'elle reste courte
-	let currentExpr = expr;
-	let reducedExpr: MathNode | null = expr;
 	// Les lettres autres que la variable : des paramètres (`a` dans `a x^2`).
 	// Un nom de fonction de l'élève n'en est pas un.
 	const parameters = [...getVariables(expr)].filter(
 		(name) => name !== varName && !CONSTANT_NAMES.has(name) && functions?.[name] === undefined
 	);
 
+	// Les coefficients exacts, quand l'expression s'y prête ; la dérivée brute les vérifie
+	// tant qu'elle reste courte, puis ils suffisent (`currentExpr` : `null`)
+	const series =
+		parameters.length > 0 ? null : seriesCoefficients(expr, varName, numericNode(center), order);
+	let currentExpr: MathNode | null = expr;
+
 	for (let n = 0; n <= order; n++) {
 		try {
 			// Evaluate the nth derivative at the center
-			const valueAt = (derivative: MathNode) =>
-				evaluate(substitute(derivative, { [varName]: center }), { mode: 'decimal', functions });
-			let evalResult = valueAt(currentExpr);
-			// Brute non chiffrable (√x en 2 à l'ordre 8) : la réduite prend le relais
-			if (evalResult.status !== 'value' && reducedExpr !== null && parameters.length === 0) {
-				currentExpr = reducedExpr;
-				evalResult = valueAt(currentExpr);
-			}
-			if (evalResult.status === 'value') {
-				// Coefficient f^(n)(a) / n! : une fraction, sinon l'écriture exacte
+			const evalResult =
+				currentExpr === null
+					? null
+					: evaluate(substitute(currentExpr, { [varName]: center }), {
+							mode: 'decimal',
+							functions
+						});
+			const fromSeries = series?.[n] ?? null;
+			if (evalResult?.status === 'value') {
 				const value = valueToNumber(evalResult.value);
 				const exact =
-					reducedExpr === null
+					fromSeries ??
+					(currentExpr === null
 						? null
-						: exactCoefficient(reducedExpr, varName, center, n, value, functions);
-				const term =
-					exact === null
-						? buildTerm(value, varNode, center, n)
-						: buildExactTerm(exact, varNode, center, n);
-				if (term !== null) {
-					terms.push(term);
-				}
-			} else if (parameters.length > 0) {
+						: exactFromDerivative(currentExpr, varName, center, n, functions));
+				const checked = exact !== null && agrees(exact, value, n) ? exact : null;
+				const term = coefficientTerm(value, checked, varNode, center, n);
+				if (term !== null) terms.push(term);
+			} else if (fromSeries !== null && n > 0) {
+				// Dérivée brute abandonnée, ou non chiffrable (`√x` en 2 à l'ordre 8)
+				const value = evaluateNodeToApproximatedNumber(fromSeries) * factorial(n);
+				const term = coefficientTerm(value, fromSeries, varNode, center, n);
+				if (term !== null) terms.push(term);
+			} else if (currentExpr !== null && parameters.length > 0) {
 				// Un paramètre littéral ne se chiffre pas : coefficient symbolique
 				const coefficient = symbolicCoefficient(
 					currentExpr,
@@ -551,17 +553,13 @@ export function taylorExpand(
 			}
 
 			// Differentiate for next iteration (except on last iteration)
-			if (n < order) {
+			if (n < order && currentExpr !== null) {
 				currentExpr = differentiate(currentExpr, {
 					variable: varName,
 					simplify: true,
 					functions
 				});
-				reducedExpr =
-					reducedExpr === null || parameters.length > 0
-						? null
-						: reducedDerivative(reducedExpr, varName, functions);
-				if (reducedExpr !== null && isTooLong(currentExpr)) currentExpr = reducedExpr;
+				if (series !== null && nodeCount(currentExpr) > MAX_RAW_NODES) currentExpr = null;
 			}
 		} catch (err) {
 			// If evaluation fails (e.g., at a point where function is undefined),

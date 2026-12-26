@@ -42,8 +42,33 @@ describe('taylorExpand — coefficients exacts', () => {
 		expect(result).not.toMatch(/\d\.\d/);
 	});
 
+	// Revue du lot : la dérivée réduite à chaque ordre ne répondait plus en 35 s
+	it.each([
+		['sqrt(1+x^2)', 5, 0],
+		['e^(1/x)', 5, 1],
+		['e^x/(x^2+1)', 5, 1],
+		['1/(1+e^x)', 6, 1],
+		['x^x', 6, 2]
+	])('%s, ordre %i en %i : exact, en moins de 2 s', (input, order, center) => {
+		const start = performance.now();
+		expect(taylor(input, order, center)).not.toMatch(/\d\.\d/);
+		expect(performance.now() - start).toBeLessThan(2000);
+	});
+
+	it('un coefficient nul ou entier s’écrit court', () => {
+		expect(taylor('cos(2x)-2cos(x)^2+1', 2, 1)).toBe('0');
+		expect(taylor('sin(x)^2+cos(x)^2', 3, 1)).toBe('1');
+		expect(taylor('arcsin(sin(x))', 2, 1)).toBe('1+(x-1)');
+	});
+
+	it('racine d’indice impair d’un négatif', () => {
+		expect(taylor('x^(1/3)', 2, -1)).toBe('-1+{1/3}(x+1)+{1/9}(x+1)^2');
+		expect(taylor('x^(1/3)', 1, -8)).toBe('-2+{1/12}(x+8)');
+	});
+
 	it('hors du domaine : toujours un refus', () => {
 		expect(() => taylor('ln(x)', 2, 0)).toThrow();
 		expect(() => taylor('sqrt(x)', 1, 0)).toThrow();
+		expect(() => taylor('x^(1/2)*x^(1/2)', 1, 0)).toThrow();
 	});
 });

@@ -135,6 +135,11 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
  * `e^{1/e − 3}` (V397), là où le calcul rend `e^{(1 − 3e)/e}`. `null` si rien ne s'ouvre.
  */
 function withAbsoluteValuesOpened(source: MathNode): MathNode | null {
+	// Dans une autre fonction, la valeur calculée est plus simple : `cos(|2 − π|)` → `−cos(2)`
+	const isAbsolute = (n: MathNode) => isFunction(n) && n.name === 'abs';
+	const isNested = (n: MathNode) =>
+		isFunction(n) && !isAbsolute(n) && findNodes(n, isAbsolute).length > 0;
+	if (findNodes(source, isNested).length > 0) return null;
 	const opened = new Set<MathNode>();
 	const open = (terms: readonly SignedTerm[], node: MathNode): MathNode => {
 		const sum = delimiter('parentheses', unflattenSum(terms) ?? node);

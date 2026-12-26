@@ -1471,7 +1471,9 @@ export function sureIntegerPart(
  * ne se tranche pas (variable, complexe, valeur collée à 0) : |a| reste écrit.
  */
 function exactAbsoluteValue(argument: MathNode): MathNode | null {
-	const exact = exactRationalOrNull(argument);
+	// Réduit d'abord : `√8 − 2√2` est un 0 exact, que ses flottants ne disent pas
+	const exact =
+		exactRationalOrNull(argument) ?? exactRationalOrNull(denormalize(normalize(argument)));
 	if (exact !== null) return rationalToNode(exact.n < 0n ? { n: -exact.n, d: exact.d } : exact);
 	const sign = guaranteedSign(argument);
 	if (sign === null) return null;
