@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 3 exercices rédigés (versions guidée et autonome, deux langues), pages relues, simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : merge, puis `--publier` par David, contrôle en base et PDF.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1gen-ajustement --publier` depuis le dépôt principal.
+- **État** : #4674 mergée le 2026-12-26 ; dépôt principal à jour, simulation rejouée depuis `main`. Rien n'est encore écrit en prod.
+- **Prochaine action** : après l'écriture, contrôler en base (1 fiche brouillon, 2 sections, 3 exercices), tirer les PDF (`regen-depuis-base.ts`), clore le lot (`classiques-lots.md`, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-ajustement --publier` depuis le dépôt principal.
 - **Pièges** : ni coefficient de corrélation, ni formule des moindres carrés à ce niveau ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES`.
-- **Worktree** : `../ubumaths-wt-classiques-1gen-ajustement`, branche `feat/classiques-1gen-ajustement`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -36,7 +36,7 @@ status: en cours
 - [x] Conventions, plan, rangement
 - [x] Rédaction, pages relues
 - [x] Simulation, essai local
-- [x] PR
+- [x] PR (#4674)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
