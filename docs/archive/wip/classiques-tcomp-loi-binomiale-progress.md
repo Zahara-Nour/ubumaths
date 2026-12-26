@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-tcomp-loi-binomiale — grands classiques de « Loi binomiale » (Terminale complémentaires)
 date: 2026-12-26
-status: mergé, publication en attente
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-tcomp-loi-binomiale — grands classiques de « Loi binomiale » (Terminale complémentaires)
 
 ## Reprendre ici
 
-- **État** : #4656 mergée (contenu relu, simulation et essai local réussis) ; rien en prod.
-- **Prochaine action** : après `--publier`, contrôle en base, PDF par `scripts/fiches/regen-depuis-base.ts`, clôture.
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-loi-binomiale --publier`, depuis le dépôt principal.
+- **État** : clos. #4656 mergée ; fiches écrites en prod en brouillon le 2026-12-26 : « Grands classiques » `260a71fc` (3 exercices),
+  « Pour aller plus loin » `ecd174bb` (1 exercice) ; « Le dé est-il truqué ? » marqué. 8 PDF tirés de la prod, mêmes pages que celles relues, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons (voir « À regarder à la relecture »).
 - **Pièges** : ni factorielle, ni loi des grands nombres, ni Bienaymé-Tchebychev (Terminale spécialité) ; E et σ de la loi binomiale : admis, disponibles.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la Terminale complémentaires](classiques-liste-tcomp.md), en entier, sans ajout. Sources et plan :
+- Contenu : [liste de la Terminale complémentaires](../../wip/classiques-liste-tcomp.md), en entier, sans ajout. Sources et plan :
   `data/fiches/classiques-tcomp-loi-binomiale/`.
 - Intervalle de confiance : aucun point du programme ne le porte (« fourchette de sondage » n'est qu'un problème possible) ; donc une note, comme la loi de Poisson en Terminale spécialité.
 - Faits vérifiés à la source : données d'Arbuthnot (82 années), arrêt Castaneda contre Partida (note 17), article de Fisher de 1936 (201 sur 600, 222.5 attendus).
@@ -38,4 +39,4 @@ status: mergé, publication en attente
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF

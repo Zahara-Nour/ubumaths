@@ -308,6 +308,11 @@ Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithme
 3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
 `data/fiches/classiques-tcomp-logarithme/`.
 
+Loi binomiale, Terminale complémentaires (2026-12-26, brouillons) : **« Loi binomiale · Grands classiques »** `260a71fc`
+(2 sections, 3 ex. : naissances d'Arbuthnot, affaire Castaneda, petits pois de Mendel) et **« Loi binomiale · Pour aller plus
+loin »** `ecd174bb` (1 section, 1 ex. : intervalle de confiance d'un sondage) — sources dans
+`data/fiches/classiques-tcomp-loi-binomiale/`.
+
 Loi géométrique, Terminale complémentaires (2026-12-26, brouillons) : **« Loi géométrique · Grands classiques »** `7261131a`
 (2 sections, 3 ex. : collectionneur de vignettes, naissances jusqu'à la première fille, crue centennale) et **« Loi géométrique ·
 Pour aller plus loin »** `b8fca7b4` (2 sections, 2 ex. : espérance 1/p démontrée, pile-face ou pile-pile) — sources dans
