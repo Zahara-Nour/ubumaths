@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, après la version 0.182.0._
+_Mis à jour le 2026-12-26, après la version 0.182.1._
 
-- **État** : PR 1 (#4678, socle du site allégé) en prod depuis la 0.182.0 (2026-12-26) ; PR 2 (#4681, écran de départ avant le moteur) mergée, pas encore en prod
-- **Prochaine action** : une à deux semaines après la mise en prod, relire les vraies mesures (`/automaths/test`, LCP mobile ; avant : p75 5,4 s)
-- **En attente de David** : `deploy:prod` (pour la PR 2) ; décider s'il faut alléger le moteur lui-même (Saisie reste à 5,3 s en labo ; Flash-cards, même circuit, non mesurée)
+- **État** : PR 1 (#4678, socle du site allégé) en prod depuis la 0.182.0, PR 2 (#4681, écran de départ avant le moteur) depuis la 0.182.1 (2026-12-26)
+- **Prochaine action** : entre le 2027-01-02 et le 2027-01-09, relire les vraies mesures (`/automaths/test`, LCP mobile ; avant : p75 5,4 s)
+- **En attente de David** : après ces mesures, décider s'il faut alléger le moteur lui-même (Saisie reste à 5,3 s en labo ; Flash-cards, même circuit, non mesurée)
 - **Pièges** : le relevé #4362 (28 j au 2026-12-20) date d'AVANT la régression du 2026-12-23 : elle n'explique pas ses chiffres, elle s'y ajoute. `e2e/verifs` attend les titres d'écran de départ en niveau 2 : ne pas les changer sans David
 - **Worktree / branche** : aucun (retirés au merge)
 
