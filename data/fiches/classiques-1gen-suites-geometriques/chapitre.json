@@ -1,0 +1,45 @@
+{
+	"grade": "1_GEN",
+	"noeuds": {
+		"geometriques": {
+			"id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"nom": "Suites géométriques"
+		},
+		"definition": {
+			"id": "4ed9009f-dc00-4e62-86d2-1ab0bcd7a2ed",
+			"nom": "définition"
+		},
+		"terme": {
+			"id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"nom": "terme général"
+		},
+		"representation": {
+			"id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"nom": "représentation graphique"
+		},
+		"variation": {
+			"id": "a71c3140-1000-46ee-94aa-6934cf284c8c",
+			"nom": "sens de variation"
+		},
+		"seuil": {
+			"id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"nom": "seuil"
+		},
+		"croissance": {
+			"id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
+			"nom": "croissance et décroissance exponentielles"
+		},
+		"arithmetiques": {
+			"id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"nom": "Suites arithmétiques"
+		},
+		"pourcentage": {
+			"id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"nom": "variations en pourcentage"
+		}
+	},
+	"notions": [
+		"geometriques"
+	],
+	"deja_en_base": []
+}
