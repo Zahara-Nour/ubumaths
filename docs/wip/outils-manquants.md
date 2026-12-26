@@ -17,6 +17,8 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
+_2026-12-26 : n° 128 ajouté._
+
 _2026-12-13 : n° 123 passé au § 4 ; aucun outil à faire._
 
 _2026-12-12 : n° 121 passé au § 4 ; aucun outil à faire._
@@ -25,8 +27,9 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                   | Points                                                                | Où c'est écrit                                 | État                                                                   |
+| --- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| 128 | Solide **inscrit dans une boule** dans ` ```solide ` : cylindre, cône ou cube (demandé par David le 2026-12-26) | aucun ; exercice « Le plus grand cylindre dans une sphère » (1re spé) | [aller-plus-loin](aller-plus-loin-progress.md) | Phase 0 en cours dans la session `aller-plus-loin` : ne pas le prendre |
 
 ## 2. Transformations géométriques
 

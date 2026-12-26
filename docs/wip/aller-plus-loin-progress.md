@@ -11,8 +11,9 @@ _Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon
   PR, report par `corriger.ts` (David), images de la page refaites, puis niveau suivant. Sources et carbone 14 de 1re spé : en
   base le 2026-12-26 (relu : 30 déjà à jour), page à jour.
 - **En attente de David** : la fin de sa relecture de 1re spé. Première note : « Le plus grand cylindre dans une sphère »
-  (`32dc3389`), ajouter une figure en perspective. Le bloc `solide` ne dessine qu'un solide à la fois : essayer d'abord la
-  sphère et le cylindre dans un bloc `figure`, en gardant la coupe (proposé à David, rendu non essayé).
+  (`32dc3389`), ajouter une figure en perspective. Le bloc `figure` refuse les courbes, donc
+  les ovales (essayé) : David choisit le 2026-12-26 d'étendre `solide` (cylindre, cône, cube dans une boule), outil n° 128
+  d'[outils-manquants.md](outils-manquants.md), à mettre en prod **avant** de corriger l'exercice. Phase 0 à faire valider.
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
