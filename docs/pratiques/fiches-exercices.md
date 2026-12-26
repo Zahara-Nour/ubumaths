@@ -292,9 +292,9 @@ sources dans `data/fiches/classiques-2de-droites/`.
 Statistiques, Seconde (2026-12-25, brouillon) : **« Indicateurs · Grands classiques »** `4a203330` (2 sections, 5 ex. ; pas de
 « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-statistiques/`.
 
-Continuité, Terminale complémentaires (2026-12-25, à écrire en base) : **« Continuité · Grands classiques »** (1 section,
-2 ex.) et **« Continuité · Pour aller plus loin »** (1 section, 1 ex., hors programme) — sources dans
-`data/fiches/classiques-tcomp-continuite/`.
+Continuité, Terminale complémentaires (2026-12-26, brouillons) : **« Continuité · Grands classiques »** `5c401528`
+(1 section, 2 ex.) et **« Continuité · Pour aller plus loin »** `9c7fcec4` (1 section, 1 ex., hors programme) — sources
+dans `data/fiches/classiques-tcomp-continuite/`.
 
 Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité · Grands classiques »** `c9ad664b` (1 section,
 2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
