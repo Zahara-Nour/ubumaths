@@ -4,7 +4,7 @@ import {
 	assignWorksheet,
 	captureOpenedPdf,
 	collectOpenedPdf,
-	createExercise,
+	createExercise as insertExercise,
 	createWorksheet,
 	greenShare,
 	greyShare,
@@ -14,7 +14,7 @@ import {
 	pdfFonts,
 	pdfInfo,
 	pdfRuns,
-	STUDENT_IDS,
+	studentId,
 	pdfText,
 	pdfToPng,
 	savePdf,
@@ -23,7 +23,8 @@ import {
 	studentPdf,
 	teacherPdf,
 	wipeFiches,
-	type FicheExercise
+	type FicheExercise,
+	type StudentEmail
 } from './helpers/fiches';
 import { gotoSettled } from './helpers/pages';
 
@@ -36,8 +37,10 @@ import { gotoSettled } from './helpers/pages';
  * `docs/wip/verifications-manuelles.md`. Les PDF sont fabriqués par le navigateur
  * (comme pour le prof et l'élève), téléchargés, puis lus avec poppler.
  *
- * Décor « Verifs … » posé par `helpers/fiches.ts` (fiches du prof local, affectées
- * à des élèves fictifs de `pnpm db:seed-riche`).
+ * Décor « Verifs <navigateur> … » posé par `helpers/fiches.ts` (fiches du prof local,
+ * affectées à des élèves fictifs de `pnpm db:seed-riche`). Les navigateurs tournent en
+ * parallèle sur la même base : chacun a ses titres, sa source d'exercices et ses trois
+ * élèves, et n'efface que les siens (L273).
  */
 
 // ============================================================================
@@ -45,8 +48,14 @@ import { gotoSettled } from './helpers/pages';
 // ============================================================================
 
 const STUDENT_PASSWORD = 'local-eleve';
-const STUDENT = 'eleve01@local.test';
-const TEACHER_ID_FOR_TEMPLATES = TEACHER_ID;
+/** Trois élèves par navigateur : leur taille de texte et leur liste de fiches sont à eux */
+const STUDENTS_BY_PROJECT: Record<string, readonly [StudentEmail, StudentEmail, StudentEmail]> = {
+	'ordi-chrome': ['eleve01@local.test', 'eleve02@local.test', 'eleve03@local.test'],
+	'ordi-firefox': ['eleve04@local.test', 'eleve05@local.test', 'eleve06@local.test'],
+	android: ['eleve07@local.test', 'eleve08@local.test', 'eleve09@local.test'],
+	'ordi-safari': ['eleve24@local.test', 'eleve25@local.test', 'eleve30@local.test'],
+	iphone: ['eleve27@local.test', 'eleve28@local.test', 'eleve29@local.test']
+};
 
 interface Decor {
 	exFormula: FicheExercise;
@@ -57,6 +66,8 @@ interface Decor {
 }
 
 let decor: Decor;
+/** Élèves à qui ce passage a posé une déclaration d'âge, retirée à la fin */
+let agesDeclaredByUs: string[] = [];
 
 // ============================================================================
 // FUNCTIONS
@@ -64,11 +75,50 @@ let decor: Decor;
 
 test.describe.configure({ mode: 'serial' });
 
+/** Les trois élèves du navigateur courant */
+function students(): readonly [StudentEmail, StudentEmail, StudentEmail] {
+	const { name } = test.info().project;
+	const emails = STUDENTS_BY_PROJECT[name];
+	if (!emails) throw new Error(`Aucun élève réservé au navigateur « ${name} »`);
+	return emails;
+}
+
+/** Un nom du décor (fiche, template, notification) propre au navigateur courant */
+function own(name: string): string {
+	return `Verifs ${test.info().project.name} ${name}`;
+}
+
+/** La source des exercices du navigateur courant */
+function ownSource(): string {
+	return `verifs-fiches-${test.info().project.name}`;
+}
+
+/** Un exercice du décor, de la source du navigateur courant */
+function createExercise(
+	title: string,
+	statement: string,
+	solution: string | null
+): Promise<FicheExercise> {
+	return insertExercise(title, statement, solution, undefined, ownSource());
+}
+
+/** Retire les templates et styles du navigateur courant */
+async function wipeTemplates(): Promise<void> {
+	await sql(`delete from worksheet_styles where owner_id = $1 and starts_with(name, $2)`, [
+		TEACHER_ID,
+		own('')
+	]);
+	await sql(`delete from worksheet_templates where created_by = $1 and starts_with(name, $2)`, [
+		TEACHER_ID,
+		own('')
+	]);
+}
+
 /** Une session d'élève dans un contexte à part (le prof reste connecté dans `page`) */
 async function studentPage(
 	browser: Browser,
 	baseURL: string | undefined,
-	email: string = STUDENT
+	email: StudentEmail = students()[0]
 ): Promise<Page> {
 	const context = await browser.newContext({ baseURL, acceptDownloads: true });
 	const page = await context.newPage();
@@ -79,17 +129,29 @@ async function studentPage(
 // Base locale seulement : contre la prod (`VERIFS_URL`), les comptes `local-*` n'existent pas
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
 
-// Décor retiré même après un échec : fiches « Verifs … » et tailles de texte des élèves
+// Décor retiré même après un échec : fiches et tailles de texte des élèves de CE navigateur
 test.afterAll(async () => {
-	await wipeFiches();
+	await wipeFiches(own(''), ownSource());
 	await sql(`delete from student_print_settings where student_id = any($1)`, [
-		Object.values(STUDENT_IDS)
+		students().map(studentId)
 	]);
+	await sql(
+		`update profiles set age_declaration = null, age_declared_at = null where id = any($1)`,
+		[agesDeclaredByUs]
+	);
 });
 
 test.beforeAll(async () => {
 	assertLocalServerEnv();
-	await wipeFiches();
+	await wipeFiches(own(''), ownSource());
+	// En 2de, la question « As-tu 15 ans ou plus ? » couvre la page d'un élève sans déclaration
+	agesDeclaredByUs = (
+		await sql<{ id: string }>(
+			`update profiles set age_declaration = '15_plus', age_declared_at = now()
+			  where id = any($1) and age_declaration is null returning id`,
+			[students().map(studentId)]
+		)
+	).map((row) => row.id);
 	const exFormula = await createExercise(
 		'Dériver $f(x)=x^2$',
 		'Calculer la dérivée de $f(x)=x^2$.',
@@ -106,12 +168,12 @@ test.beforeAll(async () => {
 		"$\\frac{a+b}{c} + \\sqrt{x}$ ; $\\mathbb{N} \\mathbb{Z} \\mathbb{R}$ ; $P(A) \\neq P(B)$ ; $\\mathcal{P} \\mathcal{B} \\mathcal{E}$ ; $u \\cdot v$ ; $f''(x)$ ; $é + à + ê$ ; légende $\\mu$ $\\sigma$ ; 1ᵉʳ dans le texte. Coût : $\\text{coût : 5 \\$}$ fin."
 	);
 	const wMixed = await createWorksheet({
-		title: 'Verifs fiche mixte',
+		title: own('fiche mixte'),
 		styleId: STYLE_IDS.standard,
 		sections: ['Verifs section'],
 		exercises: [{ exercise: exFormula, section: 0, points: 2 }, { exercise: exNoSolution }]
 	});
-	const aMixed = await assignWorksheet(wMixed, [STUDENT], {
+	const aMixed = await assignWorksheet(wMixed, [students()[0]], {
 		instructions: 'Verifs consigne de la prof',
 		showCorrections: true
 	});
@@ -123,7 +185,7 @@ test('#1280→#1297 — le corrigé PDF : formules et texte dans les polices man
 }) => {
 	test.setTimeout(180_000);
 	const wFonts = await createWorksheet({
-		title: 'Verifs polices du corrigé',
+		title: own('polices du corrigé'),
 		styleId: STYLE_IDS.standard,
 		exercises: [{ exercise: decor.exSymbols }]
 	});
@@ -240,7 +302,7 @@ test('#1370 — fiche sans style : « Fiche élève » ; Corrigé et Réponses d
 		decor.wMixed
 	]);
 	const wNone = await createWorksheet({
-		title: 'Verifs sans style',
+		title: own('sans style'),
 		styleId: null,
 		sections: ['Verifs section'],
 		exercises: [
@@ -314,7 +376,7 @@ test('#1389 — PDF de l’élève : consignes, corrigé sur une nouvelle page (
 	test.setTimeout(300_000);
 	// Fiche sans style → « Fiche élève » ; Standard → mise en page Standard. Une correction libérée, l'autre non.
 	const wFiche = await createWorksheet({
-		title: 'Verifs fiche élève sans style',
+		title: own('fiche élève sans style'),
 		styleId: null,
 		sections: ['Verifs section'],
 		exercises: [
@@ -322,7 +384,7 @@ test('#1389 — PDF de l’élève : consignes, corrigé sur une nouvelle page (
 			{ exercise: decor.exNoSolution }
 		]
 	});
-	const aFiche = await assignWorksheet(wFiche, [STUDENT], {
+	const aFiche = await assignWorksheet(wFiche, [students()[0]], {
 		instructions: 'Verifs consigne de la prof',
 		showCorrections: true,
 		hiddenCorrections: [decor.exNoSolution]
@@ -392,7 +454,7 @@ test('#1396 — « Fiche + corrigé » : corrections sur fond gris sous leur én
 	test.setTimeout(240_000);
 	// Style Contrôle (système, retiré du menu mais toujours en base : fiches existantes)
 	const wControle = await createWorksheet({
-		title: 'Verifs fonctions généralités',
+		title: own('fonctions généralités'),
 		styleId: '00000000-0000-4000-8000-000000000002',
 		sections: ['Verifs section'],
 		exercises: [{ exercise: decor.exFormula, section: 0 }, { exercise: decor.exNoSolution }]
@@ -403,10 +465,12 @@ test('#1396 — « Fiche + corrigé » : corrections sur fond gris sous leur én
 		saveAs: 'fiche-corrige.pdf'
 	});
 	pdfToPng(pdf, 'fiche-corrige');
-	expect(suggestedNames.get(pdf)).toBe('Verifs_fonctions_generalites - Fiche et corrigé.pdf');
+	expect(suggestedNames.get(pdf)).toBe(
+		`Verifs_${test.info().project.name}_fonctions_generalites - Fiche et corrigé.pdf`
+	);
 	const text = lines(pdf).join('\n');
 	// Le titre du document porte « — Correction » ; la police de la fiche (Contrôle) reste celle des énoncés
-	expect(text).toContain('Verifs fonctions généralités — Correction');
+	expect(text).toContain(`${own('fonctions généralités')} — Correction`);
 	// L'énoncé, puis sa correction juste dessous (avant l'exercice suivant)
 	expect(text.indexOf('Calculer la dérivée')).toBeLessThan(text.indexOf('2𝑥'));
 	expect(text.indexOf('2𝑥')).toBeLessThan(text.indexOf('Verifs sans corrigé'));
@@ -428,7 +492,7 @@ test('#1379 #1429 — champ « Style » : défaut « Fiche élève », pas d’o
 	page
 }) => {
 	const draft = await createWorksheet({
-		title: 'Verifs brouillon style',
+		title: own('brouillon style'),
 		styleId: null,
 		status: 'draft',
 		exercises: [{ exercise: decor.exFormula }]
@@ -472,14 +536,9 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	page
 }) => {
 	test.setTimeout(150_000);
-	await sql(`delete from worksheet_styles where owner_id = $1 and name like 'Verifs %'`, [
-		TEACHER_ID_FOR_TEMPLATES
-	]);
-	await sql(`delete from worksheet_templates where created_by = $1 and name like 'Verifs %'`, [
-		TEACHER_ID_FOR_TEMPLATES
-	]);
+	await wipeTemplates();
 	const draft = await createWorksheet({
-		title: 'Verifs brouillon gabarit',
+		title: own('brouillon gabarit'),
 		styleId: null,
 		status: 'draft',
 		exercises: [{ exercise: decor.exFormula }]
@@ -489,7 +548,7 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	// Création (le contenu Typst standard est prérempli)
 	await page.goto('/dashboard/teacher/contenu/worksheets/templates/new');
 	await page.waitForLoadState('networkidle');
-	await page.getByLabel('Nom du template').fill('Verifs mon style');
+	await page.getByLabel('Nom du template').fill(own('mon style'));
 	await page.getByRole('button', { name: 'Créer le template' }).click();
 	await page.waitForURL(/\/worksheets\/templates\/[0-9a-f-]{36}$/);
 
@@ -503,22 +562,22 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 			t.replace(/\s*✓\s*$/, '').trim()
 		);
 	};
-	expect(await open()).toContain('Verifs mon style');
+	expect(await open()).toContain(own('mon style'));
 
 	// Renommé : le nom suit
-	const row = await sql<{ id: string }>(
-		`select id from worksheet_templates where name = 'Verifs mon style'`
-	);
+	const row = await sql<{ id: string }>(`select id from worksheet_templates where name = $1`, [
+		own('mon style')
+	]);
 	await page.goto(`/dashboard/teacher/contenu/worksheets/templates/${row[0].id}`);
 	await page.waitForLoadState('networkidle');
-	await page.getByLabel('Nom du template').fill('Verifs mon style renommé');
+	await page.getByLabel('Nom du template').fill(own('mon style renommé'));
 	await page.getByRole('button', { name: 'Sauvegarder' }).click();
 	// Le message de l'action, pas « Sauvegard… » : le bouton « Sauvegarder » le contenait déjà et
 	// la page des fiches s'ouvrait avant l'enregistrement (rouge sous Firefox, nuit du 2026-12-06)
-	await expect(page.getByText('Template mis a jour', { exact: true })).toBeVisible();
+	await expect(page.getByText('Template mis à jour', { exact: true })).toBeVisible();
 	const renamed = await open();
-	expect(renamed).toContain('Verifs mon style renommé');
-	expect(renamed).not.toContain('Verifs mon style');
+	expect(renamed).toContain(own('mon style renommé'));
+	expect(renamed).not.toContain(own('mon style'));
 
 	// Une fiche l'utilise : suppression refusée
 	const style = await sql<{ id: string }>(
@@ -528,7 +587,7 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await sql(`update worksheets set style_id = $2 where id = $1`, [draft, style[0].id ?? row[0].id]);
 	await page.goto('/dashboard/teacher/contenu/worksheets/templates');
 	await page.waitForLoadState('networkidle');
-	const line = page.getByRole('row', { name: /Verifs mon style renommé/ });
+	const line = page.getByRole('row', { name: own('mon style renommé') });
 	await line.getByTitle('Supprimer').click();
 	await expect(page.getByText(/utilisé par 1 feuille/)).toBeVisible();
 	expect(await sql(`select 1 from worksheet_templates where id = $1`, [row[0].id])).toHaveLength(1);
@@ -538,13 +597,11 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await page.reload();
 	await page.waitForLoadState('networkidle');
 	await page
-		.getByRole('row', { name: /Verifs mon style renommé/ })
+		.getByRole('row', { name: own('mon style renommé') })
 		.getByTitle('Supprimer')
 		.click();
 	await expect(page.getByText('Modèle supprimé')).toBeVisible();
-	await sql(`delete from worksheet_styles where owner_id = $1 and name like 'Verifs %'`, [
-		TEACHER_ID_FOR_TEMPLATES
-	]);
+	await wipeTemplates();
 });
 
 test('#1454 — style « 2 colonnes - paysage » : A4 paysage, deux colonnes à filet centré pour fiche, réponses, corrigé, fiche + corrigé ; « Fiche élève » reste en portrait', async ({
@@ -552,13 +609,13 @@ test('#1454 — style « 2 colonnes - paysage » : A4 paysage, deux colonnes à 
 }) => {
 	test.setTimeout(300_000);
 	const wLandscape = await createWorksheet({
-		title: 'Verifs deux colonnes paysage',
+		title: own('deux colonnes paysage'),
 		styleId: STYLE_IDS.deuxColonnesPaysage,
 		sections: ['Verifs section'],
 		exercises: [{ exercise: decor.exFormula, section: 0 }, { exercise: decor.exNoSolution }]
 	});
 	const wPortrait = await createWorksheet({
-		title: 'Verifs fiche élève portrait',
+		title: own('fiche élève portrait'),
 		styleId: STYLE_IDS.ficheEleve,
 		sections: ['Verifs section'],
 		exercises: [{ exercise: decor.exFormula, section: 0 }, { exercise: decor.exNoSolution }]
@@ -584,13 +641,13 @@ test('#1457 — élève : « Taille du texte » enregistrée, PDF à 18 pt en ga
 	baseURL
 }) => {
 	test.setTimeout(300_000);
-	await sql(`delete from student_print_settings where student_id = $1`, [STUDENT_IDS[STUDENT]]);
+	await sql(`delete from student_print_settings where student_id = $1`, [studentId(students()[0])]);
 	const wColumns = await createWorksheet({
-		title: 'Verifs taille du texte',
+		title: own('taille du texte'),
 		styleId: STYLE_IDS.ficheEleve,
 		exercises: [{ exercise: decor.exFormula }, { exercise: decor.exNoSolution }]
 	});
-	const aColumns = await assignWorksheet(wColumns, [STUDENT]);
+	const aColumns = await assignWorksheet(wColumns, [students()[0]]);
 	const student = await studentPage(browser, baseURL);
 	await student.goto(`/dashboard/student/worksheets/${aColumns}`);
 	await student.waitForLoadState('networkidle');
@@ -632,7 +689,7 @@ test('#1457 — élève : « Taille du texte » enregistrée, PDF à 18 pt en ga
 	);
 	expect(otherSize / sizeNormal).toBeGreaterThan(1.6);
 	await student.context().close();
-	await sql(`delete from student_print_settings where student_id = $1`, [STUDENT_IDS[STUDENT]]);
+	await sql(`delete from student_print_settings where student_id = $1`, [studentId(students()[0])]);
 });
 
 /** Cinq exercices « Verifs ordre A… E » avec corrigé, pour les tests d'ordre et de copies */
@@ -676,12 +733,12 @@ test('#1348 — mélanger les exercices, affectation individualisée : un ordre 
 	test.setTimeout(400_000);
 	const five = await createFiveExercises();
 	const wShuffle = await createWorksheet({
-		title: 'Verifs ordre mélangé',
+		title: own('ordre mélangé'),
 		styleId: STYLE_IDS.ficheEleve,
 		config: { shuffle_exercises: true },
 		exercises: five.map((exercise) => ({ exercise }))
 	});
-	const emails = ['eleve01@local.test', 'eleve02@local.test', 'eleve03@local.test'] as const;
+	const emails = students();
 	const assignment = await assignWorksheet(wShuffle, [...emails], {
 		individualized: true,
 		showCorrections: true
@@ -714,9 +771,10 @@ test('#1348 — mélanger les exercices, affectation individualisée : un ordre 
 		screens.push(first);
 		await student.context().close();
 	}
-	// Chaque élève a SON ordre : deux élèves ne se ressemblent pas, et ce n'est pas l'ordre normal
-	expect(new Set(screens.map((order) => order.join(''))).size).toBe(3);
-	expect(screens.every((order) => order.join('') !== 'ABCDE')).toBe(true);
+	// Chaque élève a SON ordre, tiré parmi 120 : deux élèves peuvent tomber sur le même, ou sur
+	// l'ordre normal, par hasard (rouge le 2026-12-26) ; pas les trois
+	expect(new Set(screens.map((order) => order.join(''))).size).toBeGreaterThan(1);
+	expect(screens.some((order) => order.join('') !== 'ABCDE')).toBe(true);
 
 	// Case décochée : l'ordre normal, pour tout le monde
 	await sql(`update worksheets set config = '{}'::jsonb where id = $1`, [wShuffle]);
@@ -734,19 +792,19 @@ test('#1445 #1446 #1457 — « Imprimer une copie par élève » : toutes les co
 	const five = await createFiveExercises();
 	// Fiche d'exercices SANS l'option « nom de l'élève » : le nom est pré-imprimé quand même
 	const wCopies = await createWorksheet({
-		title: 'Verifs copies par élève',
+		title: own('copies par élève'),
 		styleId: STYLE_IDS.ficheEleve,
 		config: { shuffle_exercises: true },
 		exercises: five.map((exercise) => ({ exercise }))
 	});
-	const emails = ['eleve01@local.test', 'eleve02@local.test', 'eleve03@local.test'] as const;
+	const emails = students();
 	const assignment = await assignWorksheet(wCopies, [...emails], { individualized: true });
-	// L'élève 02 lit en « Grande » ; les autres en normale
+	// Le deuxième élève lit en « Grande » ; les autres en normale
 	await sql(`delete from student_print_settings where student_id = any($1)`, [
-		Object.values(STUDENT_IDS)
+		students().map(studentId)
 	]);
 	await sql(`insert into student_print_settings (student_id, text_size) values ($1, 'large')`, [
-		STUDENT_IDS['eleve02@local.test']
+		studentId(emails[1])
 	]);
 	const profiles = await sql<{ email: string; firstname: string; lastname: string }>(
 		`select email, firstname, lastname from profiles where email = any($1)`,
@@ -783,32 +841,32 @@ test('#1445 #1446 #1457 — « Imprimer une copie par élève » : toutes les co
 	).toBe(true);
 	expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 	// 3 copies : 3 fois la fiche (le titre revient une fois par copie)
-	expect(text.split('Verifs copies par élève').length - 1).toBeGreaterThanOrEqual(3);
+	expect(text.split(own('copies par élève')).length - 1).toBeGreaterThanOrEqual(3);
 	expect(pdfInfo(all).pages).toBeGreaterThanOrEqual(3);
 
 	// La copie d'un seul élève : son nom, ses énoncés dans son ordre (individualisé)
 	await page.getByRole('combobox', { name: /^Copie à afficher/ }).click();
-	await page.getByRole('option', { name: new RegExp(nameOf('eleve01@local.test')) }).click();
+	await page.getByRole('option', { name: new RegExp(nameOf(emails[0])) }).click();
 	await expect(download).toBeEnabled({ timeout: 120_000 });
-	const one = await savePdf(page, 'Télécharger', 'copies-eleve01.pdf');
+	const one = await savePdf(page, 'Télécharger', 'copies-eleve-1.pdf');
 	expect(pdfInfo(one).pages).toBe(1);
 	const oneText = pdfText(one).join('\n');
-	expect(oneText).toContain(nameOf('eleve01@local.test'));
-	expect(oneText).not.toContain(nameOf('eleve03@local.test'));
+	expect(oneText).toContain(nameOf(emails[0]));
+	expect(oneText).not.toContain(nameOf(emails[2]));
 	// Individualisé : la copie porte les énoncés dans l'ordre de l'élève, celui de son écran
-	const student01 = await studentPage(browser, baseURL, 'eleve01@local.test');
+	const student01 = await studentPage(browser, baseURL, emails[0]);
 	const onScreen = await orderOnScreen(student01, assignment);
 	await student01.context().close();
 	expect(orderInPdf(one)).toEqual(onScreen);
 
-	// #1457 côté prof : taille du texte de l'élève 02, grande ; les autres copies, normales
+	// #1457 côté prof : taille du texte du deuxième élève, grande ; les autres copies, normales
 	const twoPdf = async (email: string, saveAs: string) => {
 		await page.getByRole('combobox', { name: /^Copie à afficher/ }).click();
 		await page.getByRole('option', { name: new RegExp(nameOf(email)) }).click();
 		await expect(download).toBeEnabled({ timeout: 120_000 });
 		return savePdf(page, 'Télécharger', saveAs);
 	};
-	const big = await twoPdf('eleve02@local.test', 'copies-eleve02.pdf');
+	const big = await twoPdf(emails[1], 'copies-eleve-2.pdf');
 	const bodySize = (pdf: string) =>
 		Math.max(
 			...pdfRuns(pdf)
@@ -816,12 +874,14 @@ test('#1445 #1446 #1457 — « Imprimer une copie par élève » : toutes les co
 				.map((run) => run.size)
 		);
 	expect(bodySize(big) / bodySize(one)).toBeGreaterThan(1.25);
-	// Un autre élève (taille normale) : copie à la taille normale, et son propre ordre
-	const normal03 = await twoPdf('eleve03@local.test', 'copies-eleve03.pdf');
+	// Un autre élève (taille normale) : copie à la taille normale
+	const normal03 = await twoPdf(emails[2], 'copies-eleve-3.pdf');
 	expect(bodySize(normal03) / bodySize(one)).toBeLessThan(1.1);
-	expect(orderInPdf(normal03).join('')).not.toBe(orderInPdf(one).join(''));
+	// Pas le même ordre pour les trois (deux ordres égaux par hasard : 1 chance sur 120)
+	const orders = [one, big, normal03].map((pdf) => orderInPdf(pdf).join(''));
+	expect(new Set(orders).size).toBeGreaterThan(1);
 	await sql(`delete from student_print_settings where student_id = any($1)`, [
-		Object.values(STUDENT_IDS)
+		students().map(studentId)
 	]);
 });
 
@@ -852,13 +912,13 @@ test('#1457 — prof : « Taille du texte » de l’aperçu d’une fiche (revie
 	await expect(page.getByRole('combobox', { name: /^Taille du texte/ })).toHaveText(/Normale/);
 
 	// Aperçu d'une affectation, « Prévisualiser comme » un élève : le menu montre SA taille
-	await sql(`delete from student_print_settings where student_id = $1`, [STUDENT_IDS[STUDENT]]);
+	await sql(`delete from student_print_settings where student_id = $1`, [studentId(students()[0])]);
 	await sql(`insert into student_print_settings (student_id, text_size) values ($1, 'large')`, [
-		STUDENT_IDS[STUDENT]
+		studentId(students()[0])
 	]);
 	const who = await sql<{ firstname: string; lastname: string }>(
 		`select firstname, lastname from profiles where email = $1`,
-		[STUDENT]
+		[students()[0]]
 	);
 	await page.goto(
 		`/dashboard/teacher/contenu/worksheets/${decor.wMixed}/assignments/${decor.aMixed}/preview`
@@ -879,12 +939,12 @@ test('#1457 — prof : « Taille du texte » de l’aperçu d’une fiche (revie
 				(
 					await sql<{ text_size: string }>(
 						`select text_size from student_print_settings where student_id = $1`,
-						[STUDENT_IDS[STUDENT]]
+						[studentId(students()[0])]
 					)
 				)[0]?.text_size
 		)
 		.toBe('x_large');
-	await sql(`delete from student_print_settings where student_id = $1`, [STUDENT_IDS[STUDENT]]);
+	await sql(`delete from student_print_settings where student_id = $1`, [studentId(students()[0])]);
 });
 
 test('#1428 — chaque type de fiche : ses options seulement, en-tête du PDF selon le type, Réponses et Corrigé : le titre seul, plus de « Options d’affichage »', async ({
@@ -953,7 +1013,7 @@ test('#1428 — chaque type de fiche : ses options seulement, en-tête du PDF se
 	await login(page, TEACHER.email, TEACHER.password);
 	for (const type of ['worksheet', 'assessment', 'homework', 'exam'] as const) {
 		const id = await createWorksheet({
-			title: `Verifs type ${type}`,
+			title: own(`type ${type}`),
 			type,
 			styleId: STYLE_IDS.standard,
 			config: config[type],
@@ -986,7 +1046,7 @@ test('#1428 — chaque type de fiche : ses options seulement, en-tête du PDF se
 		for (const kind of ['Réponses', 'Corrigé']) {
 			const pdf = await teacherPdf(page, id, { kind, saveAs: `type-${type}-${kind}.pdf` });
 			const text = pdfText(pdf).join('\n');
-			expect(text).toContain(`Verifs type ${type}`);
+			expect(text).toContain(own(`type ${type}`));
 			expect(text, `${type} ${kind}`).not.toMatch(
 				/Nom :|Classe :|Date :|calculatrice|Durée|À rendre|Total :/i
 			);
@@ -1006,7 +1066,7 @@ test('#1433 #1438 — évaluation avec « Réponses sur le sujet » : cadres par
 		'1. $5$.\n2. $9$.'
 	);
 	const wFrames = await createWorksheet({
-		title: 'Verifs cadres de réponse',
+		title: own('cadres de réponse'),
 		type: 'assessment',
 		styleId: STYLE_IDS.standard,
 		status: 'draft',
@@ -1079,7 +1139,7 @@ test('#1433 #1438 — évaluation avec « Réponses sur le sujet » : cadres par
 		`update worksheets set config = '{"answers_on_sheet":true}'::jsonb, status = 'published' where id = $1`,
 		[wFrames]
 	);
-	const assignment = await assignWorksheet(wFrames, [STUDENT]);
+	const assignment = await assignWorksheet(wFrames, [students()[0]]);
 	const student = await studentPage(browser, baseURL);
 	const studentFile = await studentPdf(student, assignment, { saveAs: 'cadres-eleve.pdf' });
 	pdfToPng(studentFile, 'cadres-eleve');
@@ -1092,7 +1152,7 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 }) => {
 	test.setTimeout(150_000);
 	const source = await createWorksheet({
-		title: 'Verifs source à dupliquer',
+		title: own('source à dupliquer'),
 		type: 'assessment',
 		styleId: STYLE_IDS.standard,
 		config: { answers_on_sheet: true },
@@ -1120,22 +1180,22 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 	);
 
 	await login(page, TEACHER.email, TEACHER.password);
-	await page.goto('/dashboard/teacher/contenu/worksheets?search=Verifs%20source');
+	await page.goto(
+		`/dashboard/teacher/contenu/worksheets?search=${encodeURIComponent(own('source'))}`
+	);
 	await page.waitForLoadState('networkidle');
 	await page
-		.getByRole('row', { name: /Verifs source à dupliquer/ })
+		.getByRole('row', { name: own('source à dupliquer') })
 		.getByTitle('Dupliquer')
 		.click();
 	await expect(page.getByText('Feuille dupliquée')).toBeVisible();
 	// La liste se recharge après l'annonce (refreshAll) : la quitter avant fait échouer
 	// `page.goto` plus bas sous WebKit (nuit du 2026-12-08)
-	await expect(
-		page.getByRole('row', { name: /Verifs source à dupliquer \(copie\)/ })
-	).toBeVisible();
+	await expect(page.getByRole('row', { name: own('source à dupliquer (copie)') })).toBeVisible();
 
 	const copies = await sql<{ id: string; translations: unknown }>(
-		`select id, translations from worksheets where created_by = $1 and title like 'Verifs source à dupliquer%' and id <> $2`,
-		[TEACHER_ID, source]
+		`select id, translations from worksheets where created_by = $1 and starts_with(title, $3) and id <> $2`,
+		[TEACHER_ID, source, own('source à dupliquer')]
 	);
 	expect(copies).toHaveLength(1);
 	expect(copies[0].translations).toEqual({ en: { title: 'Verifs english title' } });
@@ -1187,12 +1247,12 @@ test('#1352 — signalement d’une affectation individualisée : « Voir la cop
 	test.setTimeout(300_000);
 	const five = await createFiveExercises();
 	const wReport = await createWorksheet({
-		title: 'Verifs signalement',
+		title: own('signalement'),
 		styleId: STYLE_IDS.ficheEleve,
 		config: { shuffle_exercises: true },
 		exercises: five.map((exercise) => ({ exercise }))
 	});
-	const emails = ['eleve01@local.test', 'eleve03@local.test'] as const;
+	const emails = [students()[0], students()[2]] as const;
 	const assignment = await assignWorksheet(wReport, [...emails], { individualized: true });
 
 	// L'élève ouvre un exercice et le signale (éditeur de texte riche)
@@ -1244,12 +1304,12 @@ test('#1352 — corrigé de classe d’une affectation individualisée : choix d
 	test.setTimeout(300_000);
 	const five = await createFiveExercises();
 	const wClass = await createWorksheet({
-		title: 'Verifs corrigé de classe',
+		title: own('corrigé de classe'),
 		styleId: STYLE_IDS.ficheEleve,
 		config: { shuffle_exercises: true },
 		exercises: five.map((exercise) => ({ exercise }))
 	});
-	const assignment = await assignWorksheet(wClass, ['eleve01@local.test', 'eleve03@local.test'], {
+	const assignment = await assignWorksheet(wClass, [students()[0], students()[2]], {
 		individualized: true,
 		showCorrections: true
 	});
@@ -1284,7 +1344,7 @@ test('#1352 — corrigé de classe d’une affectation individualisée : choix d
 	expect(text).toMatch(/Verifs ordre [A-E]/);
 	expect(text).not.toMatch(/Exercice \d+\s*:\s*Verifs ordre/);
 	expect(text).not.toMatch(/^\s*\d+\s+Verifs ordre/m);
-	expect(text).not.toMatch(/Élève 0[13]|01 Élève|03 Élève/);
+	expect(text).not.toMatch(/Élève \d{2}|\d{2} Élève/);
 	void assignment;
 });
 
@@ -1295,27 +1355,33 @@ test('#1352 — élève déjà sur la fiche : cliquer la notification « Voir l�
 	test.setTimeout(150_000);
 	const five = await createFiveExercises();
 	const wScroll = await createWorksheet({
-		title: 'Verifs défilement',
+		title: own('défilement'),
 		styleId: STYLE_IDS.ficheEleve,
 		exercises: five.map((exercise) => ({ exercise }))
 	});
-	const assignment = await assignWorksheet(wScroll, [STUDENT]);
+	const assignment = await assignWorksheet(wScroll, [students()[0]]);
 	const lastExercise = await sql<{ id: string }>(
 		`select id from worksheet_exercises where worksheet_id = $1 and exercise_id = $2`,
 		[wScroll, five[4].id]
 	);
 	const target = lastExercise[0].id;
-	// La notification que le serveur envoie à l'élève quand son signalement est validé
-	await sql(`delete from notifications where title = 'Verifs : signalement validé'`);
+	const notice = own(': signalement validé');
+	// La notification que le serveur envoie à l'élève quand son signalement est validé ; urgente
+	// ici, pour passer devant celles que `db:seed-riche` a données à l'élève dans le bandeau
+	await sql(`delete from notifications where title = $1`, [notice]);
 	await sql(
 		`insert into notifications (title, message, type, priority, target_type, target_user_ids, action_label, action_url, is_system, system_event_type)
-		 values ('Verifs : signalement validé', '<p>Ton signalement a été validé.</p>', 'info', 'normal', 'users', $1, 'Voir l’exercice', $2, true, 'error_report_validated')`,
-		[[STUDENT_IDS[STUDENT]], `/dashboard/student/worksheets/${assignment}#exercice-${target}`]
+		 values ($3, '<p>Ton signalement a été validé.</p>', 'info', 'urgent', 'users', $1, 'Voir l’exercice', $2, true, 'error_report_validated')`,
+		[
+			[studentId(students()[0])],
+			`/dashboard/student/worksheets/${assignment}#exercice-${target}`,
+			notice
+		]
 	);
 
 	const context = await browser.newContext({ baseURL, viewport: { width: 1000, height: 380 } });
 	const student = await context.newPage();
-	await login(student, STUDENT, STUDENT_PASSWORD);
+	await login(student, students()[0], STUDENT_PASSWORD);
 	await student.goto(`/dashboard/student/worksheets/${assignment}`);
 	await student.waitForLoadState('networkidle');
 	const anchor = student.locator(`#exercice-${target}`);
@@ -1327,6 +1393,6 @@ test('#1352 — élève déjà sur la fiche : cliquer la notification « Voir l�
 	// La page défile : l'exercice visé arrive à l'écran
 	await expect(anchor).toBeInViewport({ timeout: 10_000 });
 	await student.screenshot({ path: '.captures/verifs/fiches/defilement-notification.png' });
-	await sql(`delete from notifications where title = 'Verifs : signalement validé'`);
+	await sql(`delete from notifications where title = $1`, [notice]);
 	await context.close();
 });

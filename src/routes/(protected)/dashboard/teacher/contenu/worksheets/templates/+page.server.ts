@@ -211,6 +211,6 @@ export const actions: Actions = {
 			return fail(500, { message: 'Failed to delete template' });
 		}
 
-		return { success: true, message: `Template "${template.name}" supprime` };
+		return { success: true, message: `Template "${template.name}" supprimé` };
 	}
 };
