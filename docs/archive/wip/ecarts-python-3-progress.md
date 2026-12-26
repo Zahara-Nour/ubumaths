@@ -1,16 +1,16 @@
 ---
 title: Lot d'écarts python-3
 date: 2026-12-26
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `python-3`
 
 ## Reprendre ici
 
-- **État** : L230 et L231 corrigés ; revue de code et audit de sécurité faits, remarques traitées ; les voies restantes sont inscrites (L274).
-- **Prochaine action** : PR ouverte, `pnpm pr:merger`, puis clore le lot (registre, `ecarts-lots.md`, archiver ce journal).
-- **En attente de David** : rien (lot sans décision, même remède que L209).
+- **État** : lot clos, #4663 mergée le 2026-12-26.
+- **Prochaine action** : aucune.
+- **En attente de David** : `deploy:prod` (puis barrer L230 et L231) ; trancher L274.
 - **Pièges** : les tests `*-real.svelte.test.ts` ne tournent pas en CI ordinaire, les jouer en local ; `judge-python-case.ts` (case « programme Python ») passe aussi par `reference_solution`, un appel par essai.
 - **Worktree** : `../ubumaths-wt-ecarts-python-3`, branche `fix/ecarts-python-3`.
 
