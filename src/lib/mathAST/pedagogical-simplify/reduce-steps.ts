@@ -128,7 +128,8 @@ export function tidyAsSteps(node: MathNode, makeStep: MakeStep): Stage {
 	// sens (`(x+1)(x−1)+1` devenait `1+(x+1)(x−1)`, « par degré décroissant ») :
 	// on garde l'ordre écrit (revue du lot 3)
 	const last = steps[steps.length - 1];
-	if (last?.rule === 'tidy-sort-terms' && hasSumToDevelop(result)) {
+	const sorts = last?.rule === 'tidy-sort-terms' || last?.rule === 'tidy-sort-numbers';
+	if (sorts && hasSumToDevelop(result)) {
 		steps.pop();
 		const before = last.globalBefore ?? last.before;
 		return steps.length === 0 && sameShown(withoutGrouping(before), withoutGrouping(node))

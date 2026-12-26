@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts mathast-divers
 date: 2026-12-25
-status: en cours — PR 1 ouverte, V34 attend David
+status: terminé — #4640 et #4653 mergées, lot clos le 2026-12-26
 ---
 
 # Lot `mathast-divers`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
+_Mis à jour le 2026-12-26._
 
-- **État** : PR 1 ouverte (M39, L15, L25, L66, L72), revue Opus faite et corrigée. V102 et L68 déjà clos.
-- **Prochaine action** : PR 1 mergée → barrer M39, M80 (même fonction, lot `mathast-divers-2`), L15, L25, L66, L72 au registre ; puis V34 dès la réponse de David, puis V78, V79, V83, V87, V97, L67 (un worktree neuf si `pr:merger` a retiré celui-ci).
-- **En attente de David** : V34, une somme avec i et des lettres range-t-elle d'abord les termes sans i (`x + iy`, `x + 3 + iy`, `x² + ix`) ? Posée le 2026-12-25, pas tranchée.
-- **Pièges** : V87, l'ordre `√2 − 1 − √3` suit Q14 (décision du 2026-10-26), seule la phrase de l'étape est fausse ; V78, `x/x` gardé sur la ligne suit S3 (2026-10-23).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers`, `fix/ecarts-mathast-divers`.
+- **État** : lot fini. #4640 (L15, L25, L66, L72, M39, M80) et #4653 (V34, V79, V83, V87, V97, L67) mergées ; V78 voulu ; V102 et L68 déjà clos. Pas encore en prod.
+- **Reste** : D64 au registre, l'ordre d'un développement avec i (`(x + iy)²`), à trancher par David.
 
 ## Sonde du 2026-12-25 (avant tout code)
 
@@ -34,3 +31,9 @@ _Mis à jour le 2026-12-25._
 - L72 : autant de tours que de fractions, 20 au plus (l'Atelier vérifie le domaine à chaque étape : environ 6 s pour 20 fractions, 2,5 s avant).
 - L66 : la revue a comparé 1 034 expressions à `main`, aucun bouton ne perd ses étapes.
 - L15 : avertissement en console seulement s'il restait des règles à appliquer.
+
+## PR 2 : bugs visibles
+
+- V34 : `splitByImaginaryUnit` (`tidy/order.ts`), étape propre `tidy-without-i-first`. `ix − 2` devient `−2 + ix` (un témoin le fixait dans l'autre sens). `.developper` garde son ordre.
+- V79, V83 : règles rejouées après `tidy` dans `cleanest` (`after-tidy-rules.ts`), base e seulement pour V83 (`2ˣ + 2ˣ` reste `2 × 2ˣ`). V79 : règle `even-power-sqrt` (`pattern/rule-sets/powers.ts`) ; `x√x√x` a aussi son bouton `x²`. `(√x)³` reste tel quel.
+- V87 : étape `tidy-sort-numbers` pour une somme sans lettre ; l'explication de `tidy-number-first`, qui parlait d'un produit, est corrigée aussi.

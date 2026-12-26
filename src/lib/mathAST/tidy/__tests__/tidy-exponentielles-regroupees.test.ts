@@ -29,8 +29,8 @@ const CASES: readonly (readonly [string, string])[] = [
 	['(e^x)^2', '(e^x)^2'],
 	['(2^x)^3', '(2^x)^3'],
 	// Deux exposants différents : pas de regroupement (Q31)
-	['e^x*e^{2x}', 'e^xe^{2x}'],
-	['e^x*e^{-x}', 'e^xe^{-x}'],
+	['e^x*e^{2x}', 'e^x e^{2x}'],
+	['e^x*e^{-x}', 'e^x e^{-x}'],
 	// Une base qui contient une inconnue n'est pas une exponentielle
 	['x^x*x^x', '(x^x)^2'],
 	['(e^x+1)(e^x+1)', '(e^x+1)^2'],
@@ -58,7 +58,7 @@ describe("exponentielles regroupées (Q29) — order: 'kept'", () => {
 	});
 });
 
-// Sur l'arbre : `toCustom` écrit `e^xe^{2x}`, qui se relit `e^{xe^{2x}}`
+// Sur l'arbre, pas sur le texte de `toCustom`
 describe('exponentielles regroupées (Q29) — idempotent', () => {
 	it.each(CASES)('%s', (input) => {
 		const once = tidy(parseCustom(input));

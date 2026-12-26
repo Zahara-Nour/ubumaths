@@ -622,7 +622,7 @@ test('#2554 — Course aux nombres : une question validée puis « Terminer » �
 	await expect(page.getByTestId('buddy-gain-card')).toBeVisible();
 });
 
-test('#2554 — Flash-cards : chaque « Réussi / Pas réussi » compte aussitôt, « Revoir » n’ajoute rien, aucun gain du Palotin', async ({
+test('#2554 — Flash-cards : chaque « Réussi / Pas réussi » compte aussitôt, « Revoir » compris, aucun gain du Palotin', async ({
 	page
 }) => {
 	test.setTimeout(240_000);
@@ -652,7 +652,7 @@ test('#2554 — Flash-cards : chaque « Réussi / Pas réussi » compte aussitô
 		false
 	]);
 
-	// « Revoir » : les 2 cartes non trouvées, sans nouvelle trace
+	// « Revoir » : les 2 cartes non trouvées, chacune laisse sa trace (ADR 0060)
 	await page.getByRole('button', { name: /Revoir celles que je n'avais pas trouvées/ }).click();
 	await expect(page.getByTestId('flash-position')).toHaveText('Carte 1 / 2');
 	await flip.click();
@@ -660,8 +660,9 @@ test('#2554 — Flash-cards : chaque « Réussi / Pas réussi » compte aussitô
 	await flip.click();
 	await page.getByRole('button', { name: 'Réussi', exact: true }).click();
 	await expect(page.getByTestId('flash-summary')).toBeVisible();
-	await page.waitForLoadState('networkidle');
-	expect((await attemptsOf(E19, 'flash_cards', [template])).length).toBe(3);
+	await expect
+		.poll(async () => (await attemptsOf(E19, 'flash_cards', [template])).map((row) => row.success))
+		.toEqual([true, false, false, true, true]);
 	// Flash-cards : pas de gain
 	await expect(page.getByTestId('buddy-gain-card')).toHaveCount(0);
 });
@@ -1472,7 +1473,7 @@ test('#2544 — prof et visiteur : aucun Palotin, aucun écusson', async ({ page
 // Côté prof : grille points × élèves
 // ============================================================================
 
-test('#2565 #2554 — côté prof, grille points × élèves : la réponse compte dès « Valider » (série pas finie) ; « Revoir » n’ajoute rien', async ({
+test('#2565 #2554 — côté prof, grille points × élèves : la réponse compte dès « Valider » (série pas finie), « Revoir » compris', async ({
 	page,
 	browser
 }) => {
@@ -1531,10 +1532,10 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 			'aria-label',
 			'Non commencée'
 		);
-		const label = await cell.locator('svg[aria-label]').getAttribute('aria-label');
+		await expect(cell.locator('svg[aria-label]')).toHaveAttribute('aria-label', 'En apprentissage');
 		await shootPage(teacher, '2565-grille-prof');
 
-		// L'élève finit sa série (2 ratées) puis « Revoir » : rien ne s'ajoute
+		// L'élève finit sa série (2 ratées) puis « Revoir » : 2 réponses de plus (ADR 0060)
 		await page.locator('[data-typing-next]').click();
 		await card.locator('.flip-card-front').waitFor();
 		await validate(page).click();
@@ -1554,8 +1555,11 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 		await validate(page).click();
 		await page.locator('[data-typing-next]').click();
 		await expect(page.getByTestId('typing-summary')).toBeVisible();
-		await page.waitForLoadState('networkidle');
-		expect((await attemptsOf(E16, 'typing', [template])).length).toBe(3);
+		await expect
+			.poll(async () => (await attemptsOf(E16, 'typing', [template])).map((row) => row.success))
+			.toEqual([true, false, false, true, true]);
+		// La grille montre la mémoire des révisions (état FSRS), où chaque réponse compte : les deux
+		// réussites de « Revoir » la font avancer. L'acquis sur deux jours est un autre verdict (srs.md)
 		await teacher.getByRole('button', { name: 'Actualiser' }).click();
 		await expect(
 			grid
@@ -1563,7 +1567,7 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 				.locator('td')
 				.nth(index)
 				.locator('svg[aria-label]')
-		).toHaveAttribute('aria-label', label ?? '');
+		).toHaveAttribute('aria-label', 'Acquise');
 	} finally {
 		await teacherContext.close();
 	}

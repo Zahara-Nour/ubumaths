@@ -26,7 +26,8 @@ import { add, divide, func, subtract } from '../factory';
 import { extractRational } from '../common/numeric';
 import { mapNode } from '../transforms';
 import { withValueInRegister } from '../integration/coefficient-register';
-import { createStepFactory } from './pipeline';
+import { evenPowerOfSqrt, powerRules } from '../pattern/rule-sets/powers';
+import { createStepFactory, rewrite } from './pipeline';
 
 // =============================================================================
 // Constantes
@@ -50,6 +51,12 @@ const lnNumbersQuotient = createRule(
 		}
 	}
 );
+
+/** `(√a)² = a`, `(√a)⁴ = a²` : `√x³·√x` → `(√x)⁴` → `x²` (V79). */
+const SQRT_POWER_RULES = [
+	...powerRules.filter((rule) => rule.name === 'square-sqrt'),
+	evenPowerOfSqrt
+];
 
 // =============================================================================
 // Fonctions
@@ -106,11 +113,48 @@ export function tidiedWithConditions(
 }
 
 /**
+ * V79 — les puissances paires de racines, réduites après tout le reste : la ligne
+ * de `.simplifier`, coupée là où le domaine change, garde le calcul d'avant
+ * (`(√x)⁴ + 2(x + 1) − 2x` → `(√x)⁴ + 2`). Ce qu'elles laissent (`x³/x²`) est
+ * simplifié à son tour. Aucune puissance de racine : le calcul tel quel.
+ */
+function withSqrtPowersReduced(full: PedagogicalSimplifyResult): PedagogicalSimplifyResult {
+	const start = full.result;
+	const reduced = applyRulesDeepOnceTracked(SQRT_POWER_RULES, start);
+	if (full.aborted === true || reduced.steps.length === 0) return full;
+
+	const makeStep = createStepFactory();
+	const rest = rewrite(reduced.result, {
+		toward: 'cleanest',
+		schoolLevel: 'lycee',
+		verbosity: 'detailed',
+		sameDenominator: true
+	});
+	const powers = reduced.steps.map((step) =>
+		makeStep(step.ruleName, step.before, step.after, start, reduced.result)
+	);
+	const renumber = (list: readonly PedagogicalSimplifyStep[]) =>
+		list.map((step, index) => ({ ...step, id: index + 1 }));
+	return {
+		...rest,
+		steps: renumber([...full.steps, ...powers, ...rest.steps]),
+		...((full.summary !== undefined || rest.summary !== undefined) && {
+			summary: renumber([
+				...(full.summary ?? full.steps),
+				...powers,
+				...(rest.summary ?? rest.steps)
+			])
+		})
+	};
+}
+
+/**
  * Le calcul du moteur, fini sous condition : ses étapes, puis celles qui
  * annulent ce que `tidy` a gardé pour ne pas changer le domaine. Rien à
  * annuler : le calcul tel quel (même référence).
  */
-export function finishedUnderCondition(full: PedagogicalSimplifyResult): PedagogicalSimplifyResult {
+export function finishedUnderCondition(calc: PedagogicalSimplifyResult): PedagogicalSimplifyResult {
+	const full = withSqrtPowersReduced(calc);
 	if (full.steps.length === 0) return full;
 	const makeStep = createStepFactory();
 	const start = full.result;

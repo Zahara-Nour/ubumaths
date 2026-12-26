@@ -6,14 +6,15 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25, tri de la nuit du 2026-12-25, PR #4574 mergée._
+_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR #4652 mergée._
 
-- **État** : nuit du 2026-12-25 triée, première suite complète depuis le 22 : 17 rouges nouveaux, six tests. Cinq recalés, un vrai défaut en prod (E125, liste déroulante plus haute que l'écran au téléphone). Les dix rouges de la suite arrêtée le 24 sont verts sur les cinq navigateurs : charge.
-- **Prochaine action** : corriger E125 (`/prendre-lot`), puis V369 s'il est encore ouvert. À la prochaine nuit : les cinq tests recalés verts sur les cinq navigateurs (WebKit pas rejoué de jour), #2550 sur iPhone (sauté cette nuit).
+- **État** : nuit du 2026-12-26 triée : 15 rouges nouveaux, quatre tests, tous périmés par des changements voulus et recalés ; deux rouges anciens recalés aussi (#1659, #2898 #2900 au téléphone). Aucun vrai défaut neuf. Les cinq tests recalés le 25 sont verts sur les cinq navigateurs. E125 (#4577) et V369 (#4546) corrigés, en attente de `deploy:prod`.
+- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554). L273 (décor de `fiches.spec` partagé entre navigateurs) se prend par `/prendre-lot`.
 - **En attente de David** : rien.
-- **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `selecteur-exercices-filtres` « Pas encore donné à » sur iPhone (E125).
-- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : aucun pour la nuit du 25 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
+- **Worktree / branche** : aucun pour la nuit du 26 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -29,6 +30,38 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-26
+
+_Main joué : 6cd5e2077a. 15 rouges nouveaux (quatre tests), 0 preuve cassée ; 6320 verts, 32 rouges,
+4 instables, 759 sautés. Tri pas ouvert par la nuit (session du 25 encore ouverte), lancé à la main.
+Rejoué sur c956f9d46b (WebKit jamais de jour), PR #4652._
+
+- **blocs-paquet6 › #2491 courbe de données** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 5b2bb4b8d4 (V379) : les nombres des axes sont dans `.courbe-nombres`, plus dans
+  `.courbe-graduations`. Le test n'en trouvait aucun (taille minimale « Infinity »). Attendu inchangé ;
+  le nombre de graduations (14) est maintenant vérifié, pour ne plus comparer à une liste vide.
+- **blocs-paquet7 › #2637 PDF « associer »** (Chrome, deux essais ; `@bureau`) : **défaut du test,
+  changement voulu** 5b2bb4b8d4 (V379) : le contour blanc du « −2 » coupe la droite 1 en deux
+  morceaux, vu sur le PDF. Les morceaux à moins de 12 points se comptent comme une courbe ; attendu
+  inchangé (trois courbes, chacune sur la page de son numéro).
+- **fiches › #1441 #1443 dupliquer** (cinq navigateurs, deux essais) : **défaut du test, changement
+  voulu** b7b945e665 (V337, 2026-12-21) : « Feuille dupliquée » a son accent. Resté caché quatre nuits :
+  test sauté le 22 et le 25, vérifications en panne les 23 et 24.
+- **seances-paquet6 › #2554 Flash-cards** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 552513bc4a (ADR 0060 : « Revoir » laisse ses traces). Cinq traces, les deux
+  dernières réussies ; titre recalé. Même attendu périmé dans « côté prof, grille points × élèves »,
+  sauté derrière lui : recalé aussi. Après « Revoir », la grille du prof passe de « En apprentissage »
+  à « Acquise » le jour même : c'est le badge de mémoire (`srs.md`), distinct de l'acquis sur deux jours
+  de l'ADR 0060 ; divergence décrite dans la doc, mot « Acquise » signalé à David.
+- **Rouge ancien, constructions › #1659/#1662** (cinq navigateurs, rouge chaque nuit complète depuis le
+  19 au moins) : **défaut du test, changement voulu** cea038fd21 : « Construction d'un parallélogramme »
+  et « Partage d'un segment en trois parts égales » dépubliées, remplacées par « Parallélogramme par
+  ses diagonales » et « Partager un segment en parts égales (Thalès) ». La liste attend les nouvelles
+  et refuse les anciennes ; les deux tests d'animation, sautés depuis, les ouvrent en prof.
+- **Rouge ancien, lecture-facilitee-paquet9 › #2898 #2900** (Android, iPhone) : **défaut du test,
+  changement voulu** #3967 (E103) : pendant une série, le bouton est dans la série, à côté de
+  « Quitter » ; au téléphone, le test cherchait encore le menu de l'en-tête, caché dessous.
 
 ## Nuit du 2026-12-25
 
