@@ -1,22 +1,23 @@
 ---
 title: Chantier classiques-1gen-ajustement — grands classiques de l'ajustement affine (1re générale)
 date: 2026-12-26
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-1gen-ajustement — grands classiques de « Prévoir à partir de données : l'ajustement affine » (1re générale)
 
 ## Reprendre ici
 
-- **État** : #4674 mergée le 2026-12-26 ; dépôt principal à jour, simulation rejouée depuis `main`. Rien n'est encore écrit en prod.
-- **Prochaine action** : après l'écriture, contrôler en base (1 fiche brouillon, 2 sections, 3 exercices), tirer les PDF (`regen-depuis-base.ts`), clore le lot (`classiques-lots.md`, journal archivé).
-- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-1gen-ajustement --publier` depuis le dépôt principal.
+- **État** : clos. #4674 mergée, fiche écrite en prod en brouillon le 2026-12-26 : « Statistique à deux variables · Grands classiques »
+  `6c4952c2` (2 sections, 3 exercices). Base contrôlée, 6 PDF tirés de la prod, 0 débord.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier le brouillon (voir « À regarder à la relecture »).
 - **Pièges** : ni coefficient de corrélation, ni formule des moindres carrés à ce niveau ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES`.
 - **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
-- Contenu : [liste de la 1re générale](classiques-liste-1gen.md), en entier, sans ajout : trois classiques, une seule fiche (pas de « Pour aller plus loin »). Sources et plan : `data/fiches/classiques-1gen-ajustement/`.
+- Contenu : [liste de la 1re générale](../../wip/classiques-liste-1gen.md), en entier, sans ajout : trois classiques, une seule fiche (pas de « Pour aller plus loin »). Sources et plan : `data/fiches/classiques-1gen-ajustement/`.
 - « Les records du 100 mètres » finit par la prévision de Nature (2004) : les femmes plus rapides que les hommes en 2156.
 - Sources écrites dans les énoncés, sous les données (demande de David) ; règle ajoutée à la skill `/classiques-chapitre`.
 
@@ -37,7 +38,7 @@ status: en cours
 - [x] Rédaction, pages relues
 - [x] Simulation, essai local
 - [x] PR (#4674)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
 

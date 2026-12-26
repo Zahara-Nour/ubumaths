@@ -340,6 +340,10 @@ Suites géométriques, 1re générale (2026-12-26, brouillon) : **« Suites géo
 (2 sections, 6 ex. : feuille pliée jusqu'à la Lune, nénuphar, ancêtres, Ponzi, Malthus, R0 ; pas de « Pour aller plus loin »
 dans la liste) — sources dans `data/fiches/classiques-1gen-suites-geometriques/`.
 
+Ajustement affine, 1re générale (2026-12-26, brouillon) : **« Statistique à deux variables · Grands classiques »** `6c4952c2`
+(2 sections, 3 ex. : Challenger, records du 100 mètres, CO₂ et niveau des océans ; données réelles, sources écrites dans
+les énoncés ; pas de « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-1gen-ajustement/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
