@@ -6,10 +6,10 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR à merger._
+_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR ouverte, mergée dès la CI verte._
 
 - **État** : nuit du 2026-12-26 triée : 15 rouges nouveaux, quatre tests, tous périmés par des changements voulus et recalés ; deux rouges anciens recalés aussi (#1659, #2898 #2900 au téléphone). Aucun vrai défaut neuf. Les cinq tests recalés le 25 sont verts sur les cinq navigateurs. E125 (#4577) et V369 (#4546) corrigés, en attente de `deploy:prod`.
-- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire les tests de `seances-paquet6` restés sautés derrière #2554 (dont #2550 sur iPhone).
+- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554).
 - **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
@@ -51,7 +51,9 @@ Rejoué sur c956f9d46b (WebKit jamais de jour), PR `test/verifs-nuit-2026-12-26`
 - **seances-paquet6 › #2554 Flash-cards** (cinq navigateurs, deux essais) : **défaut du test,
   changement voulu** 552513bc4a (ADR 0060 : « Revoir » laisse ses traces). Cinq traces, les deux
   dernières réussies ; titre recalé. Même attendu périmé dans « côté prof, grille points × élèves »,
-  sauté derrière lui : recalé aussi.
+  sauté derrière lui : recalé aussi. Après « Revoir », la grille du prof passe de « En apprentissage »
+  à « Acquise » le jour même : c'est le badge de mémoire (`srs.md`), distinct de l'acquis sur deux jours
+  de l'ADR 0060 ; divergence décrite dans la doc, mot « Acquise » signalé à David.
 - **Rouge ancien, constructions › #1659/#1662** (cinq navigateurs, rouge chaque nuit complète depuis le
   19 au moins) : **défaut du test, changement voulu** cea038fd21 : « Construction d'un parallélogramme »
   et « Partage d'un segment en trois parts égales » dépubliées, remplacées par « Parallélogramme par

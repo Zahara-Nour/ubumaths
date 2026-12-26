@@ -1532,7 +1532,7 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 			'aria-label',
 			'Non commencée'
 		);
-		const label = await cell.locator('svg[aria-label]').getAttribute('aria-label');
+		await expect(cell.locator('svg[aria-label]')).toHaveAttribute('aria-label', 'En apprentissage');
 		await shootPage(teacher, '2565-grille-prof');
 
 		// L'élève finit sa série (2 ratées) puis « Revoir » : 2 réponses de plus (ADR 0060)
@@ -1558,6 +1558,8 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 		await expect
 			.poll(async () => (await attemptsOf(E16, 'typing', [template])).map((row) => row.success))
 			.toEqual([true, false, false, true, true]);
+		// La grille montre la mémoire des révisions (état FSRS), où chaque réponse compte : les deux
+		// réussites de « Revoir » la font avancer. L'acquis sur deux jours est un autre verdict (srs.md)
 		await teacher.getByRole('button', { name: 'Actualiser' }).click();
 		await expect(
 			grid
@@ -1565,7 +1567,7 @@ test('#2565 #2554 — côté prof, grille points × élèves : la réponse compt
 				.locator('td')
 				.nth(index)
 				.locator('svg[aria-label]')
-		).toHaveAttribute('aria-label', label ?? '');
+		).toHaveAttribute('aria-label', 'Acquise');
 	} finally {
 		await teacherContext.close();
 	}
