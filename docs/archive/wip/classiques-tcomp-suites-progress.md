@@ -1,27 +1,22 @@
 ---
 title: Chantier classiques-tcomp-suites — grands classiques des suites (Terminale complémentaires)
 date: 2026-12-25
-status: en cours
+status: clos le 2026-12-26
 ---
 
 # Chantier classiques-tcomp-suites — grands classiques de « Suivre une évolution jusqu'à l'équilibre » (Tle comp.)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-25._
-
-- **État** : deux fiches rédigées et relues page par page (français et anglais), simulation sur la prod et essai local réussis ;
-  #4646 mergée. Pas encore écrites en prod.
-- **Prochaine action** : après la commande de David, contrôler en base et régénérer les PDF
-  (`scripts/fiches/regen-depuis-base.ts`), puis clore le lot dans [classiques-lots.md](classiques-lots.md).
-- **En attente de David** : depuis le dépôt principal, `! pnpm classiques:creer data/fiches/classiques-tcomp-suites --publier`.
-- **Pièges** : ni récurrence ni logarithme (hors programme, ou chapitre suivant) ; `fiche:verifier` depuis le worktree :
-  `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : retiré ; la suite se fait dans le dépôt principal (doc seule).
+- **État** : clos. #4646 mergée ; fiches écrites en prod en brouillon le 2026-12-26 : `1c18297d` (Grands classiques, 4 ex.)
+  et `80671619` (Pour aller plus loin, 1 ex.). Contrôle en base et 12 PDF tirés de la prod : rien à corriger.
+- **Prochaine action** : aucune.
+- **En attente de David** : relire et publier les deux brouillons (voir « À regarder à la relecture »).
+- **Worktree** : retiré.
 
 ## Décisions
 
-- Contenu : [liste de Tle comp.](classiques-liste-tcomp.md), en entier, sans ajout : quatre classiques, un « Vers le supérieur ».
+- Contenu : [liste de Tle comp.](../../wip/classiques-liste-tcomp.md), en entier, sans ajout : quatre classiques, un « Vers le supérieur ».
 - Les chaînes de Markov sont au programme de Terminale expertes : points TEXP, et l'énoncé explique toute la notion.
 - « Lynx et lièvres » : suites au mois (cycle d'environ dix ans et demi) ; le modèle différentiel existe déjà en Tle spé.
 
@@ -36,7 +31,7 @@ _Mis à jour le 2026-12-25._
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
 - [x] PR mergée (#4646)
-- [ ] `--publier` par David, contrôle en base et PDF
+- [x] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
 
