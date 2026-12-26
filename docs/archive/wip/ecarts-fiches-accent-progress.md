@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts fiches-accent (V352, L273)
 date: 2026-12-26
-status: en cours
+status: clos (#4664)
 ---
 
 # Lot d'écarts `fiches-accent`
 
 ## Reprendre ici
 
-- **État** : V352 et L273 corrigés sur la branche, vérifiés ; PR à merger.
-- **Prochaine action** : après le merge, barrer V352 et L273 au registre, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **État** : lot fini, #4664 mergée le 2026-12-26.
+- **Prochaine action** : aucune. Accents vus ailleurs : V413 au registre.
 - **En attente de David** : rien (lot sans décision).
 - **Pièges** : le nom du navigateur (`test.info().project.name`) ne se lit que dans un test ou un hook ; jamais les projets WebKit en local.
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-accent`, branche `fix/ecarts-fiches-accent`.
+- **Worktree** : retiré.
 
 ## V352
 
