@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-26, code et tests écrits, rendu vu à l'écran (clair, sombre) et au PDF._
 
-- **État** : phase 0 validée par David le 2026-12-26 (ci-dessous). Tests puis code sur la branche.
-- **Prochaine action** : finir le code, revue `code-reviewer`, PR, merge ; puis demander à David la mise en prod.
+- **État** : phase 0 validée par David le 2026-12-26 (ci-dessous). Code, tests, revue faits ; PR ouverte.
+- **Prochaine action** : merger la PR (CI verte), clore le lot 128, puis demander à David la mise en prod.
 - **En attente de David** : rien.
 - **Pièges** : l'exercice « Le plus grand cylindre dans une sphère » (chantier `aller-plus-loin`) ne se corrige en base
   qu'**après** la mise en prod de l'outil.
@@ -28,3 +28,8 @@ _Mis à jour le 2026-12-26, code et tests écrits, rendu vu à l'écran (clair, 
   la boule, pas en cavalière (sinon ses sommets ne tomberaient pas sur la sphère).
 - Erreurs : hauteur ≥ diamètre, solide trop plat ou trop fin, `dedans:` sans boule ou avec un autre solide.
 - `cotes:`, `section:`, `tourner:` refusés dans cette version. Les blocs existants ne changent pas.
+
+## Journal
+
+- 2026-12-26 : revue `code-reviewer` sans défaut à corriger. Hauteur plafonnée à 1000 comme toute dimension du bloc (boule de rayon
+  > 500) : gardé, ce sont des proportions.
