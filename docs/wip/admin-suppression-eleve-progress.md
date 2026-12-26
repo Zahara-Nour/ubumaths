@@ -6,10 +6,11 @@ _Mis à jour le 2026-12-26 : PR 2 mergée (#4676), migration `20261226115638` ap
 
 - **État** : PR 1 (#3152) et PR 2 (#4676) sur `main`, leurs migrations sont en prod, le code **pas
   encore déployé**. Affichage vérifié à l'écran (journal vu par le prof, base locale).
-- **Prochaine action** : après le `deploy:prod` de David et son accord, merger la PR 2 bis (branche
+- **Prochaine action** : après le `deploy:prod` de David, merger la PR 2 bis (#4680, en brouillon : `gh pr ready` d'abord) (branche
   `fix/admin-suppression-eleve-anciens-noms`, migration DESTRUCTIVE `20261226125645`), puis
   `db:migrate`. Ensuite PR 3 = trace de suppression (B + cinq points) + preuve d'accord des parents (D).
-- **En attente de David** : `deploy:prod`, puis accord pour effacer les noms déjà recopiés.
+- **En attente de David** : `deploy:prod` seulement. Accord donné le 2026-12-26 : une fois déployé et la CI
+  verte, merger #4680 et appliquer sa migration (noms recopiés effacés dans 412 lignes).
 - ⛔ Ne pas merger la PR 2 bis avant : `db:migrate` d'une autre session l'emporterait.
 - **Pièges** : § Audit en partie périmé, `main` a depuis branché la purge à 1 an et vidé `audit_logs` (L217-L220).
 - **Worktree / branche** : `../ubumaths-wt-admin-suppression-eleve`, `fix/admin-suppression-eleve-anciens-noms`.
