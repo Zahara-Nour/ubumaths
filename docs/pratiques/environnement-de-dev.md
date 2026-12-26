@@ -209,7 +209,10 @@ l'arbre prenait 19 à 24 min par PR. Les règles d'erreur ne lisent qu'un fichie
 la PR touche la config ESLint, une règle maison, les dépendances, `.gitignore`, `vite.config`, un
 `tsconfig`, un `.d.ts` ou `.nvmrc`, ou plus de 300 fichiers de code. Le filet :
 `lint-nocturne.yml` relit tout l'arbre chaque nuit sur `main` et y enregistre le cache ESLint que
-les PR restaurent (`main` ne lance pas le Lint sur push). Sur le commit de version de
+les PR restaurent (`main` ne lance pas le Lint sur push). Il tourne aussi dès qu'un merge change
+`pnpm-lock.yaml` ou `eslint.config.*` : une montée de `typescript-eslint` jette tout le cache, celui
+que la PR a refait n'est lisible que d'elle, et `main` restait à froid jusqu'à la nuit (~50 min pour
+tout l'arbre, 2026-12-26). Sur le commit de version de
 `pnpm deploy:prod`, le Lint relit seulement ce qui a changé depuis la dernière version à la CI
 verte, avec ses importeurs. Cette base est cherchée chez GitHub par
 `scripts/ci-base-version-verte.sh` (une version rouge ou en cours est enjambée ; aucune trouvée :
@@ -230,7 +233,7 @@ Elle ne porte pas l'empreinte du lockfile entier, qu'une mise à jour de n'impor
 changeait : jusqu'à la mise en prod suivante, la première CI de chaque PR repartait à froid
 (2026-11-23). Les quatre versions sont nécessaires : le cache de Prettier ne s'invalide de lui-même
 que sur sa version, celle de Node et ses options, pas sur celle d'un plugin. Après une montée de l'un
-des quatre, la première CI de chaque PR est froide jusqu'au nocturne suivant.
+des quatre, la première CI de chaque PR est froide jusqu'à la fin du passage que le merge déclenche.
 
 **Cache ESLint et config Svelte** : `eslint.config.js` retire `version` de la config Svelte qu'il
 passe au parseur. SvelteKit y met `Date.now()` à chaque chargement ; ESLint compte la config dans
@@ -836,6 +839,7 @@ _Vérifié le 2026-12-08 (chiffres des quotas et des mesures du tableau de bord 
 | 2026-12-22 | **tests ciblés sur les PR de code** : tests liés aux fichiers changés (`scripts/ci-tests-lies.ts`), suite entière sur `main` toutes les 2 heures (`suite-entiere-main.yml`) et sur le commit de version ; les tests des PR prenaient 60 % des minutes de runner, 21 % des jobs attendaient plus d'une minute                                                                                                                                                                                                                                                                       |
 | 2026-12-24 | **commit de version : Type Check repris de `main`, tests serveur en 6 shards ; tests client en 4 shards partout** (`scripts/ci-typecheck-repris.sh`) : sur les v0.174.0 et v0.175.0, Type Check (448 et 495 s), tests client (466 à 538 s) et tests serveur (jusqu'à 504 s) finissaient ensemble, et c'est le job le plus long qui fait l'attente de `pnpm deploy:prod`                                                                                                                                                                                                            |
 | 2026-12-25 | **PR 8 vue sur la v0.178.0** : Type Check sauté (verdict repris de `main`), 6 shards serveur de 237 à 379 s, 4 shards client de 308 à 384 s ; CI de la version 503 s, contre 664 s pour la v0.177.0 le matin même (une seule mesure, jour férié). Chantier `runners-satures` clos : [journal](../archive/wip/runners-satures-progress.md)                                                                                                                                                                                                                                          |
+| 2026-12-26 | **cache ESLint de `main` refait dès le merge** : `lint-nocturne.yml` tourne aussi quand un merge change `pnpm-lock.yaml` ou `eslint.config.*` ; après #4670 (typescript-eslint 8.77), le Lint de la v0.182.1 avait relu ses fichiers à froid (10 min 46)                                                                                                                                                                                                                                                                                                                           |
 
 _Vérifié le 2026-12-08 (numéros de PR, runs et durées mesurés : non vérifiés ; les décisions qui touchent des fichiers du dépôt le sont)._
 

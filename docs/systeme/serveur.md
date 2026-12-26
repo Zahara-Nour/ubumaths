@@ -509,7 +509,7 @@ travail périodique vit dans **pg_cron**, programmé **hors migrations** (le bas
 
 Déclenchement manuel : page `/dashboard/admin/cron` → `api/admin/cron/trigger` (`requireAdmin`, mot `LANCER`, liste blanche `ALLOWED_JOB_PATHS` dans `src/lib/server/validation/cron.ts`) ; l'appel d'une tâche HTTP porte `Origin` (sans elle, le contrôle CSRF de `hooks.server.ts` refuserait le POST en prod) ; historique : `api/admin/cron/jobs`.
 
-Côté GitHub Actions (planifiés, hors application) : `.github/workflows/production-health.yml` (06:00 UTC, pages publiques de prod), `.github/workflows/nightly-integration.yml`, `.github/workflows/nightly-pyodide.yml`, `.github/workflows/codeql.yml`, `.github/workflows/lint-nocturne.yml` (03:41 UTC), `.github/workflows/web-vitals.yml` (le 1er du mois).
+Côté GitHub Actions (planifiés, hors application) : `.github/workflows/production-health.yml` (06:00 UTC, pages publiques de prod), `.github/workflows/nightly-integration.yml`, `.github/workflows/nightly-pyodide.yml`, `.github/workflows/codeql.yml`, `.github/workflows/lint-nocturne.yml` (03:41 UTC, et à chaque merge qui change `pnpm-lock.yaml` ou `eslint.config.*`), `.github/workflows/web-vitals.yml` (le 1er du mois).
 
 _Vérifié le 2026-12-08._
 
