@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR ouverte, mergée dès la CI verte._
+_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR #4652 mergée._
 
 - **État** : nuit du 2026-12-26 triée : 15 rouges nouveaux, quatre tests, tous périmés par des changements voulus et recalés ; deux rouges anciens recalés aussi (#1659, #2898 #2900 au téléphone). Aucun vrai défaut neuf. Les cinq tests recalés le 25 sont verts sur les cinq navigateurs. E125 (#4577) et V369 (#4546) corrigés, en attente de `deploy:prod`.
-- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554).
+- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554). L273 (décor de `fiches.spec` partagé entre navigateurs) se prend par `/prendre-lot`.
 - **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
-- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-26` (`test/verifs-nuit-2026-12-26`), retiré au merge. `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
+- **Worktree / branche** : aucun pour la nuit du 26 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -35,7 +35,7 @@ Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `edit
 
 _Main joué : 6cd5e2077a. 15 rouges nouveaux (quatre tests), 0 preuve cassée ; 6320 verts, 32 rouges,
 4 instables, 759 sautés. Tri pas ouvert par la nuit (session du 25 encore ouverte), lancé à la main.
-Rejoué sur c956f9d46b (WebKit jamais de jour), PR `test/verifs-nuit-2026-12-26`._
+Rejoué sur c956f9d46b (WebKit jamais de jour), PR #4652._
 
 - **blocs-paquet6 › #2491 courbe de données** (cinq navigateurs, deux essais) : **défaut du test,
   changement voulu** 5b2bb4b8d4 (V379) : les nombres des axes sont dans `.courbe-nombres`, plus dans
