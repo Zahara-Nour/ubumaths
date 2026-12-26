@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-24, les cinq listes du lycée validées, tous les lots ouverts._
+_Mis à jour le 2026-12-26, les 52 chapitres sont écrits, tout est en brouillon._
 
-- **État** : outillage (#4561) et règle de niveau (#4564) sur `main`. Les cinq listes sont validées sans retrait
-  ([2de](classiques-liste-2de.md), [1re générale](classiques-liste-1gen.md), [1re spé](classiques-liste-1spe.md),
-  [Terminale spé](classiques-liste-tspe.md), [Terminale comp.](classiques-liste-tcomp.md)) ; plus aucun lot n'attend dans
-  [classiques-lots.md](classiques-lots.md).
-- **Prochaine action** : suivre les lots (`pnpm classiques`) et relancer `pnpm classiques lancer` quand une place se libère
-  (trois sessions à la fois, 1re spé d'abord). Terminale expertes et techno : pas de modèle de chapitre, donc pas de lot.
-- **En attente de David** : rien ici ; chaque lot lui donnera sa commande `--publier`.
+- **État** : les 52 lots de [classiques-lots.md](classiques-lots.md) sont faits. En base (relevé du 2026-12-26) : 91 fiches,
+  52 « Grands classiques » et 39 « Pour aller plus loin », toutes en brouillon, dans aucun modèle de chapitre ni aucune classe.
+- **Prochaine action** : selon la réponse de David sur la relecture ; puis publication, rangement dans les modèles de
+  chapitre et clôture (versement, archivage du journal, des listes et du tableau). Terminale expertes et techno : pas de
+  modèle de chapitre, donc pas de lot.
+- **En attente de David** : comment relire les 91 brouillons avant de les publier (question posée le 2026-12-26).
 - **Chercher un doublon** : dans `exercise_versions.variations` ; `exercises.search_text` ne contient que le titre et la source.
 - **Pièges** : la base refuse la case « Hors programme » et un point du programme ensemble : retirer les points d'abord.
   Défauts du PDF contournés dans les textes : V372 à V374 (`v_nu_n`, `\phantom`, `\varphi`). Un même titre de fiche
@@ -116,7 +115,9 @@ aucun en Tle expertes ni en techno (`/chapitres-niveau` d'abord).
 - [x] **PR 2** (#4539) — case, note, niveau, points, tag « grand classique », avertissement en évaluation (1 à 6, 11)
 - [x] **Pilote** — « Suites » en 1re spé : liste des grands classiques, fiche « Pour aller plus loin » (10) ; relecture de David
 - [x] **Industrialisation** — script commun, skill, tableau de répartition, lanceur
-- [ ] Autres chapitres, niveau par niveau, 1re spé d'abord ; sort des sections « Pour aller plus loin » existantes
+- [x] Autres chapitres, niveau par niveau (52 lots, 2026-12-26) ; les sections « Pour aller plus loin » existantes restent
+      dans leurs fiches
+- [ ] Relecture et publication des 91 fiches (David), rangement dans les modèles de chapitre, clôture
 
 ## Journal
 
