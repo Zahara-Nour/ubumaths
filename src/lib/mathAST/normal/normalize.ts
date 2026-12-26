@@ -87,6 +87,7 @@ import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
 import {
 	evaluateNodeToApproximatedNumber,
+	exactRationalOrNull,
 	exactBinomial,
 	exactFactorial,
 	sureIntegerPart
@@ -5335,8 +5336,8 @@ function normalizeFunction(
 			const numericArg = evaluateNodeToApproximatedNumber(argNode);
 			if (Number.isFinite(numericArg)) {
 				const resultValue = Math.abs(numericArg);
-				// Convert back to rational - use floatToRational for non-integer results
-				if (Number.isInteger(resultValue)) {
+				// Un entier : seulement s'il est exact, pas un flottant arrondi (`|e^40|`, V397)
+				if (Number.isInteger(resultValue) && exactRationalOrNull(argNode) !== null) {
 					const result = normalFormFromRational(fromInteger(BigInt(resultValue)));
 					recordNormalizationStep(ctx, 'abs-function', node, result, 'summarized');
 					return result;

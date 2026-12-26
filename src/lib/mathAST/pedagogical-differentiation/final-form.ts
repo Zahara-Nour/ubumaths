@@ -54,7 +54,7 @@ import {
 	isSuperscript
 } from '../guards';
 import { hashMathNode } from '../normal/hash';
-import { rewrite } from '../pedagogical-simplify/pipeline';
+import { rewriteWithinDomain } from '../pedagogical-simplify/within-domain';
 import { differentiate } from '../differentiation';
 import { generatePedagogicalDifferentiationSteps } from './pipeline';
 import { tidy } from '../tidy';
@@ -269,11 +269,12 @@ function reduce(
 	toward: 'cleanest' | 'expanded' = 'cleanest'
 ): MathNode {
 	const start = tidy(node, { ...options, order: 'kept' });
-	const result = rewrite(start, {
-		toward,
-		schoolLevel: 'lycee',
-		timeoutMs: AUTO_TIMEOUT_MS
-	});
+	// Sans ouvrir `ln(x²)` en `2 ln(x)`, qui n'existe plus pour x < 0 (V399)
+	const result = rewriteWithinDomain(
+		start,
+		{ toward, schoolLevel: 'lycee', timeoutMs: AUTO_TIMEOUT_MS },
+		options.domain
+	);
 	if (result.aborted === true) throw new Error(`${toward} : budget dépassé`);
 	return tidy(result.result, options);
 }

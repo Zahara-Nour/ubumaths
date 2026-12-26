@@ -46,6 +46,7 @@ import { absRational, divRational } from '../normal/rational';
 import { tidy } from '../tidy';
 import { hashMathNode } from '../normal/hash';
 import { rewrite } from '../pedagogical-simplify/pipeline';
+import { rewriteWithinDomain } from '../pedagogical-simplify/within-domain';
 import { finalDerivative, isExponential } from '../pedagogical-differentiation/final-form';
 import { toCustom } from '../custom-generator';
 
@@ -220,7 +221,7 @@ function decimalLeadFactored(node: MathNode): MathNode | null {
 
 /** La politique `factored` (lycée), ou `null` si le budget est dépassé. */
 function kernelFactored(node: MathNode): MathNode | null {
-	const result = rewrite(node, {
+	const result = rewriteWithinDomain(node, {
 		toward: 'factored',
 		schoolLevel: 'lycee',
 		timeoutMs: FACTOR_TIMEOUT_MS

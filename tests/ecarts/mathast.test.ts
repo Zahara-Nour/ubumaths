@@ -568,3 +568,93 @@ describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée
 		expect(textOf(run('.résoudre ln(x)=x+5 dans [-10;10]'))).toMatch(/aucune solution/);
 	});
 });
+
+describe('V325 — .taylor : coefficients exacts', () => {
+	// Aujourd'hui : 2,718281828 + 2,718281828(x−1) + 1,359140914(x−1)² + …
+	it.each([
+		['.taylor e^x ordre 3 en 1', 'e+e(x-1)+{e/2}(x-1)^2+{e/6}(x-1)^3'],
+		['.taylor ln(x) ordre 2 en 2', 'ln(2)+{1/2}(x-2)-{1/8}(x-2)^2'],
+		['.taylor e^(x+1) ordre 2 en 0', 'e+ex+{e/2}x^2']
+	])('%s', (input, expected) => {
+		expect(textOf(run(input))).toContain(expected);
+	});
+
+	// Choix A de David (2026-12-26) : exact même quand c'est long
+	it('tan(x) en 1 : exact, pas de décimale', () => {
+		const text = textOf(run('.taylor tan(x) ordre 6 en 1'));
+		expect(text).toContain('tan(1)');
+		expect(text).not.toMatch(/\d,\d/);
+	});
+
+	it('témoin : en 0, les fractions restent', () => {
+		expect(textOf(run('.taylor sin(x) ordre 5 en 0'))).toContain('x-{1/6}x^3+{1/120}x^5');
+	});
+});
+
+describe('V328 — « d en m » convertit une grandeur définie', () => {
+	// Aujourd'hui : « edmn », un produit de lettres
+	it('d = 5 km puis d en m : comme 5 km en m', () => {
+		expect(latexOf(runAll('d = 5 km', 'd en m'))).toBe(latexOf(run('5 km en m')));
+	});
+
+	it('v = 36 km/h puis v en m/s : comme 36 km/h en m/s', () => {
+		expect(latexOf(runAll('v = 36 km/h', 'v en m/s'))).toBe(latexOf(run('36 km/h en m/s')));
+	});
+
+	it('a = 3, ou a non définie : un refus qui le dit', () => {
+		for (const result of [runAll('a = 3', 'a en m'), run('a en m')]) {
+			expect(result.kind).toBe('refus');
+			expect(textOf(result)).toContain("n'est pas une grandeur");
+		}
+	});
+});
+
+describe('V397 — valeur absolue irrationnelle en exposant', () => {
+	// Aujourd'hui : e^{-1430969097075427/543656365691809}, un flottant donné pour exact
+	it.each([
+		['.eval e^(-|1/e-3|)', '.eval e^(1/e-3)'],
+		['.eval e^(|sqrt(2)-2|)', '.eval e^(2-sqrt(2))'],
+		['.eval e^(|3-1/e|)', '.eval e^(3-1/e)']
+	])('%s = %s', (input, same) => {
+		expect(textOf(run(input))).toBe(textOf(run(same)));
+		expect(textOf(run(input))).not.toMatch(/\d{5}/);
+	});
+
+	it('témoin : |1/2-3| en exposant reste une fraction', () => {
+		expect(textOf(run('.eval e^(-|1/2-3|)'))).toBe(textOf(run('.eval e^(-5/2)')));
+	});
+});
+
+describe('V398 — .domain : une valeur interdite entre deux morceaux', () => {
+	// Aujourd'hui : il manque 0, alors que |0−1|−1 = 0
+	it.each([
+		['.domain 1/(|x^2-1|-1)', 'D = ]-∞ ; -√2[ ∪ ]-√2 ; √2[ ∪ ]√2 ; +∞[ \\ {0}'],
+		['.domain 1/(|x^2-4|-4)', 'D = ]-∞ ; -2*√2[ ∪ ]-2*√2 ; 2*√2[ ∪ ]2*√2 ; +∞[ \\ {0}']
+	])('%s', (input, expected) => {
+		expect(textOf(run(input))).toContain(expected);
+	});
+
+	it('témoin : 1/(|x|-1) garde 0', () => {
+		expect(textOf(run('.domain 1/(|x|-1)'))).not.toMatch(/[^\d]0/);
+	});
+});
+
+describe('V399 — la dérivée garde ln(x²), défini pour x < 0', () => {
+	// Aujourd'hui : 2ln(x)+2, qui n'existe pas pour x < 0
+	it.each([
+		['.dériver x ln(x^2)', 'ln(x^2)+2'],
+		['.dériver (x^2)^x', '(x^2)^x(ln(x^2)+2)'],
+		['.dériver (x^4)^x', 'ln(x^4)+4'],
+		['.dériver ((x-1)^2)^x', 'ln((x-1)^2)']
+	])('%s', (input, expected) => {
+		expect(textOf(run(input))).toContain(expected);
+	});
+
+	it('.variations (x^2)^x : f′ avec ln(x²)', () => {
+		expect(textOf(run('.variations (x^2)^x'))).toContain('ln(x^2)');
+	});
+
+	it('témoin : ln(x³) s’écrit toujours 3 ln(x)', () => {
+		expect(textOf(run('.dériver x ln(x^3)'))).toContain('3ln(x)+3');
+	});
+});
