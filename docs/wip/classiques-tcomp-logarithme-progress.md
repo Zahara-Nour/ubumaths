@@ -8,11 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : fiche rédigée (3 exercices, 6 versions, deux langues), 40 pages relues, simulation et essai local réussis ; PR ouverte.
-- **Prochaine action** : après le merge, `git pull` dans le dépôt principal, puis `--publier` par David, contrôle en base et PDF, clôture du lot.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-logarithme --publier`.
+- **État** : #4651 mergée le 2026-12-26 ; la fiche (3 exercices) n'est pas encore écrite en prod.
+- **Prochaine action** : après `--publier`, contrôle en base (3 exercices, 2 sections, brouillon), PDF par `regen-depuis-base.ts`, puis clôture du lot
+  (`classiques-lots.md`, § 1 de `fiches-exercices.md`, journal archivé).
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-logarithme --publier`, depuis le dépôt principal.
 - **Pièges** : ni primitive, ni aire sous l'hyperbole (chapitres suivants) ; Briggs, décibels, pH, gamme : déjà en Terminale spécialité.
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-logarithme`, branche `feat/classiques-tcomp-logarithme`.
+- **Worktree** : retiré ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
