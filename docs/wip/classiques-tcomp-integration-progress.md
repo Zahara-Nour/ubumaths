@@ -8,12 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : les deux fiches sont écrites, relues page par page (deux langues) ; simulation prod et essai local passés.
-- **Prochaine action** : merger la PR, puis contrôle en base et PDF (`scripts/fiches/regen-depuis-base.ts`) après l'écriture.
-- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-integration --publier`.
+- **État** : PR #4658 mergée le 2026-12-26 ; les fiches ne sont pas encore en base de prod.
+- **Prochaine action** : après l'écriture par David, contrôler en base (5 exercices, 3 sections, brouillon), puis les PDF
+  (`scripts/fiches/regen-depuis-base.ts`, regarder la source du tableau de Gini, retouchée après la relecture), puis clôture.
+- **En attente de David** : `! pnpm classiques:creer data/fiches/classiques-tcomp-integration --publier`, depuis le dépôt principal.
 - **Pièges** : ni intégration par parties, ni dérivée de √u, ni volume par intégrale sans l'expliquer ; `fiche:verifier` depuis le worktree :
   `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-integration`, branche `feat/classiques-tcomp-integration`.
+- **Worktree** : retiré au merge ; la suite se fait dans le dépôt principal.
 
 ## Décisions
 
@@ -33,7 +34,7 @@ status: en cours
 - [x] Rédaction « Grands classiques » (4 exercices, 4 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (1 exercice, 1 variante autonome), pages relues
 - [x] Simulation, essai local
-- [ ] PR mergée
+- [x] PR mergée (#4658)
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture (David)
