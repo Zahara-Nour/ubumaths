@@ -14,6 +14,13 @@ name: Lint nocturne
 # revérifie tout l'arbre, ~270 s au lieu de ~30 s (2026-11-23). Prettier tourne
 # après ESLint, même si ESLint échoue, et son cache s'enregistre dans tous les cas.
 #
+# Et aussitôt après un merge qui change la clé du cache ESLint (lockfile ou config) :
+# une montée de typescript-eslint jette tout le cache, et celui que la PR a refait
+# n'est lisible que d'elle. Le 2026-12-26, après #4670, le Lint de la v0.182.1 a relu
+# ses 276 fichiers à froid (10 min 46 au lieu de ~2 min), et une PR de dépendances
+# aurait repris ~50 min jusqu'au nocturne suivant. Montée sans rapport avec ESLint :
+# le cache resservira, le passage est court.
+#
 # Pas un check obligatoire (il ne tourne pas sur les PR).
 
 on:
@@ -21,7 +28,19 @@ on:
     # 03:41 UTC : minute non ronde (GitHub retarde les tâches à l'heure pile),
     # hors du créneau de nightly-integration (02:17).
     - cron: '41 3 * * *'
+  push:
+    branches: [main]
+    # Les fichiers de la clé du cache ESLint (hashFiles, plus bas), rien d'autre.
+    paths:
+      - 'pnpm-lock.yaml'
+      - 'eslint.config.*'
   workflow_dispatch:
+
+# Un seul passage à la fois ; un passage à froid (~50 min) n'est jamais coupé, sinon
+# son cache serait perdu. GitHub ne garde que le dernier des passages en attente.
+concurrency:
+  group: lint-nocturne
+  cancel-in-progress: false
 
 permissions:
   contents: read
