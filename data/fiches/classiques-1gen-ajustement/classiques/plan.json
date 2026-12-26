@@ -22,24 +22,9 @@
 			"title": "Challenger, 1986 : ne regarder qu'une partie des données",
 			"en_title": "Challenger, 1986: looking at only part of the data",
 			"category": "application",
-			"noeuds": [
-				"nuage",
-				"affine",
-				"moyen"
-			],
-			"themes": [
-				"Statistiques à deux variables",
-				"Logique et raisonnement"
-			],
-			"points": [
-				"1GEN-002",
-				"1GEN-003",
-				"1GEN-004",
-				"1GEN-005",
-				"1GEN-007",
-				"1GEN-008",
-				"1GEN-045"
-			]
+			"noeuds": ["nuage", "affine", "moyen"],
+			"themes": ["Statistiques à deux variables", "Logique et raisonnement"],
+			"points": ["1GEN-002", "1GEN-003", "1GEN-004", "1GEN-005", "1GEN-007", "1GEN-008", "1GEN-045"]
 		},
 		{
 			"key": "C02",
@@ -47,17 +32,8 @@
 			"title": "Les records du 100 mètres",
 			"en_title": "The 100 metres world records",
 			"category": "application",
-			"noeuds": [
-				"affine",
-				"nuage",
-				"moyen",
-				"coefficient",
-				"equations"
-			],
-			"themes": [
-				"Statistiques à deux variables",
-				"Fonctions affines"
-			],
+			"noeuds": ["affine", "nuage", "moyen", "coefficient", "equations", "seuil"],
+			"themes": ["Statistiques à deux variables", "Fonctions affines"],
 			"points": [
 				"1GEN-002",
 				"1GEN-003",
@@ -66,8 +42,7 @@
 				"1GEN-007",
 				"1GEN-008",
 				"1GEN-021",
-				"1GEN-045",
-				"1GEN-051"
+				"1GEN-045"
 			]
 		},
 		{
@@ -76,16 +51,8 @@
 			"title": "Le CO₂ à Mauna Loa et le niveau des océans",
 			"en_title": "CO₂ at Mauna Loa and sea level",
 			"category": "application",
-			"noeuds": [
-				"affine",
-				"nuage",
-				"moyen",
-				"coefficient"
-			],
-			"themes": [
-				"Statistiques à deux variables",
-				"Fonctions affines"
-			],
+			"noeuds": ["affine", "nuage", "moyen", "coefficient", "seuil"],
+			"themes": ["Statistiques à deux variables", "Fonctions affines"],
 			"points": [
 				"1GEN-002",
 				"1GEN-003",

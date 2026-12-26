@@ -29,7 +29,7 @@ x : température, y : nombre de joints touchés.
 2. Ce que l'on n'a pas regardé : les seize autres vols, sans aucun joint touché. Tableau complet et nuage des 23 vols (dire que plusieurs vols peuvent être au même point). a) À quelles températures ces seize vols ont-ils eu lieu ? toutes à 19 °C ou plus.
    b) Sous 18 °C : 4 vols, 4 avec joint touché, 100 % ; à 19 °C ou plus : 19 vols, 3 touchés, environ 16 %. c) Pourquoi oublier les vols sans incident trompe-t-il ? Ils portent l'information : par temps doux, presque tout va bien ; par temps froid, il n'y a **aucun** vol sans incident.
 3. Une droite avec tous les vols (Mayer). Groupe froid (4 vols sous 18 °C), groupe doux (19 vols ; somme des températures 421, à donner dans la guidée). a) G₁(14.25 ; 1.5), G₂(22.2 ; 0.2) au dixième (421/19 ≈ 22.16 ; 4/19 ≈ 0.21).
-   b) Droite (G₁G₂) : a ≈ −0.16, b ≈ 3.8 : y = −0.16x + 3.8. c) À −1 °C : 3.96, environ 4 joints sur 6. Le double de la première prévision.
+   b) Droite (G₁G₂) : a ≈ −0.16, b ≈ 3.8 : y = −0.16x + 3.8. c) À −1 °C : 3.96, environ 4 joints sur 6. Presque le double de la première prévision.
 4. Jusqu'où croire cette droite ? a) À 12 °C : 1.88 alors que 3 joints ont été touchés ; à 27 °C : −0.52, impossible. La droite décrit mal. b) −1 °C, interpolation ou extrapolation ? Le vol le plus froid était à 12 °C : 13 degrés d'écart ; personne ne sait ce qui se passe si loin. c) Que répondre à : « Les données ne prouvent pas que le froid est
    dangereux, on peut lancer » ? Ne pas savoir n'est pas une raison de lancer ; tous les vols froids avaient eu un incident, et l'extrapolation est inquiétante. Fait à donner au corrigé : la commission d'enquête a conclu que la veille du lancement, seuls les vols avec incident avaient été comparés.
 

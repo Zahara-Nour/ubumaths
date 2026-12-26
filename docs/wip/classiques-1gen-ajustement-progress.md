@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangement écrits ; rédaction en cours.
-- **Prochaine action** : rédaction des 3 exercices (un agent `pedagogy-expert`), puis `fiche:verifier`, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : 3 exercices rédigés (versions guidée et autonome, deux langues), pages relues, simulation et essai local réussis ; PR ouverte.
+- **Prochaine action** : merge, puis `--publier` par David, contrôle en base et PDF.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-1gen-ajustement --publier` depuis le dépôt principal.
 - **Pièges** : ni coefficient de corrélation, ni formule des moindres carrés à ce niveau ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES`.
 - **Worktree** : `../ubumaths-wt-classiques-1gen-ajustement`, branche `feat/classiques-1gen-ajustement`.
 
@@ -34,7 +34,14 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction, pages relues
-- [ ] Simulation, essai local
-- [ ] PR
+- [x] Rédaction, pages relues
+- [x] Simulation, essai local
+- [x] PR
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture
+
+- **Durées (versions guidées, estimées, sans essai en classe)** : Challenger, 50 à 55 min ; le 100 m, environ 60 min ; le CO₂, 65 à 70 min.
+  Pour alléger : la question 3) a) du 100 m ; la question 5 du CO₂ (2100), gardée dans la version autonome.
+- **Les plus délicats** : la réponse à « on peut lancer » (Challenger, 4) c)) ; les Jeux de 2152, où les deux temps ne diffèrent que de 0.002 s (100 m, 4) a)).
+- **Sans source écrite** : les temps de Paris 2024 et la critique de la méthode dans Nature (corrigé du 100 m).
