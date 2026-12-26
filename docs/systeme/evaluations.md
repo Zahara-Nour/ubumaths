@@ -400,7 +400,8 @@ la **page**, rendu dès le serveur : nombre de questions du lien, corrigé une f
 (modèle retiré, carte de cours). Bouton grisé « Préparation… » tant que la page n'est pas branchée
 (un appui serait perdu), puis « C'est parti ! ». Appui avant la fin du chargement : « Préparation… »,
 et la série démarre seule (`autoStart`) ; son et plein écran sont demandés dans l'appui, les
-navigateurs l'exigent. « Recommencer » passe par l'écran de départ de la forme. Contrôle : le code est
+navigateurs l'exigent. En classe,
+le Deck reconnaît le plein écran de la page : la projection l'occupe, F et le bouton en sortent. « Recommencer » passe par l'écran de départ de la forme. Contrôle : le code est
 chargé pendant la lecture de la page d'attente, et toujours **avant** `POST …/start`, dont le chrono part
 sur le serveur. Flash-cards et Saisie, sans écran de départ, attendent encore le moteur. Garde :
 `src/lib/utils/__tests__/socle-sans-moteur-de-maths.test.ts`. Un test de la page appelle

@@ -5,7 +5,7 @@
  * - contrôle noté : le code est chargé AVANT le démarrage de la tentative, dont le chrono part
  *   côté serveur.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import { SERIES_LINK_PARAM, encodeSeriesParam } from '#lib/validation/series.ts';
@@ -45,6 +45,10 @@ vi.mock('#lib/components/test/load-series-form.ts', async (importOriginal) => {
 });
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+// L'attente du code se teste par `formGate`, pas par la lenteur du premier chargement
+beforeAll(() => preloadSeriesCode(['display', 'interactive', 'course']));
 
 const TEMPLATE_ID = '11111111-1111-4111-8111-111111111111';
 const REMOVED_ID = '22222222-2222-4222-8222-222222222222';
@@ -173,6 +177,29 @@ describe('écran de départ avant le moteur', () => {
 		await openLink('interactive');
 
 		await expect.element(page.getByText(/n’a pas pu être chargée/)).toBeVisible();
+	});
+
+	it('En classe, page déjà en plein écran : la projection n’en ouvre pas un second et sait en sortir', async () => {
+		const exit = vi.spyOn(document, 'exitFullscreen').mockResolvedValue();
+		const enter = vi.spyOn(Element.prototype, 'requestFullscreen').mockResolvedValue();
+		const open = holdTemplates(templatesReply);
+		await openLink('display');
+		await startButton().click();
+		Object.defineProperty(document, 'fullscreenElement', {
+			configurable: true,
+			get: () => document.documentElement
+		});
+		try {
+			open();
+			await page.getByRole('button', { name: 'Quitter le plein écran' }).click();
+
+			expect(enter).not.toHaveBeenCalled();
+			expect(exit).toHaveBeenCalledTimes(1);
+		} finally {
+			Reflect.deleteProperty(document, 'fullscreenElement');
+			exit.mockRestore();
+			enter.mockRestore();
+		}
 	});
 
 	it('« Recommencer » ramène à l’écran de départ, qui redemande le plein écran', async () => {

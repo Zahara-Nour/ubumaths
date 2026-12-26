@@ -46,6 +46,7 @@
 	import SeriesStartScreen from './SeriesStartScreen.svelte';
 	import { CLASSROOM_START_HINTS } from './classroom-hints.ts';
 	import { classroomSummary } from './series-summary.ts';
+	import { exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
 	import ClassroomSettingsPanel from './ClassroomSettingsPanel.svelte';
 	import {
 		classroomSettings,
@@ -347,6 +348,8 @@
 	function handleEnd() {
 		settingsOpen = false;
 		resumeOnSettingsClose = false;
+		// Le Deck démonté quitte son plein écran ; celui de la page se quitte ici
+		exitBrowserFullscreen();
 		phase = 'questions';
 	}
 
@@ -359,7 +362,8 @@
 	// Une seule fois, au montage : « Recommencer » ramène à l'écran de départ d'ici
 	if (untrack(() => autoStart)) {
 		handleStart();
-		// Appui avant la fin du chargement : la page est déjà en plein écran, le Deck s'y tient
+		// Appui avant la fin du chargement : la page est déjà en plein écran, la projection l'occupe
+		// (style `html:fullscreen` plus bas), sans second niveau
 		if (document.fullscreenElement) fullscreenPending = false;
 	}
 </script>
@@ -707,6 +711,15 @@
 {/if}
 
 <style>
+	/* Plein écran de la page (appui avant la fin du chargement) : la projection prend tout l'écran */
+	:global(html:fullscreen) .classroom-projection {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		height: 100dvh;
+		background: var(--background);
+	}
+
 	/* Le Deck reçoit le focus pour ses raccourcis : pas de cadre autour de la projection */
 	.classroom-projection :global([role='application']:focus),
 	.classroom-projection :global([role='application']:focus-visible) {

@@ -183,15 +183,16 @@
 	});
 
 	/** Moteur de maths et composant de la forme : le gros du code de la page */
-	async function loadSeriesCode(mode: TestMode) {
+	async function loadSeriesCode(mode: TestMode, { withResults = false } = {}) {
 		try {
-			const [loadedEngine, form] = await Promise.all([
+			const [loadedEngine, form, results] = await Promise.all([
 				import('#lib/questions/series-engine.ts'),
-				loadSeriesForm(mode)
+				loadSeriesForm(mode),
+				withResults ? loadEvaluationResults() : {}
 			]);
 			engine = loadedEngine;
 			traceRecorder ??= loadedEngine.createTraceRecorder();
-			forms = { ...forms, ...form };
+			forms = { ...forms, ...form, ...results };
 		} catch (err) {
 			console.error('Chargement du code de la série impossible :', err);
 			throw new Error(
@@ -202,8 +203,7 @@
 
 	/** Contrôle : la forme, et l'écran de la copie notée pour ne pas dépendre du réseau à la fin */
 	async function loadEvaluationCode(mode: TestMode) {
-		const [results] = await Promise.all([loadEvaluationResults(), loadSeriesCode(mode)]);
-		forms = { ...forms, ...results };
+		await loadSeriesCode(mode, { withResults: true });
 	}
 
 	/**
