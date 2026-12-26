@@ -63,10 +63,11 @@ import {
 	roundHalfAwayFromZero
 } from '../normal/rational';
 import { integerNthRoot } from '../normal/radical';
-import { number, divide, func, opposite, boolean as booleanNode } from '../factory';
+import { number, func, opposite, boolean as booleanNode } from '../factory';
 import { numericNode, rationalToNode } from '../common/numeric';
 import { normalize } from '../normal/normalize';
 import { denormalize } from '../normal/denormalize';
+import { canonicalForm } from '../normal/canonical-form';
 import { normalizeExtended } from '../normal/normalize-extended';
 import { denormalizeExtended } from '../normal/denormalize';
 import { findNodes, getChildren, mapNode, mapNodeTopDown } from '../transforms';
@@ -76,7 +77,7 @@ import { rewriteFunctionPower } from '../common/function-power';
 import { compareNumericNodes } from './compare-numeric';
 import { oddDenominatorExponent, realNthRoot } from './real-root';
 import { MAX_ROUNDING_DIGITS, roundToDecimalPlaces } from './decimal-rounding';
-import { guaranteed, isPoint, toFraction } from './enclosure';
+import { guaranteed, isPoint, signOf, toFraction } from './enclosure';
 
 /** Indice maximal d'une racine entière exacte. */
 const MAX_EXACT_ROOT_INDEX = 1000n;
@@ -1465,6 +1466,30 @@ export function sureIntegerPart(
 	return result.status === 'undecided' ? 'undecided' : null;
 }
 
+/**
+ * |a| exact : le rationnel, sinon `a` ou `−a` selon un signe GARANTI par encadrement
+ * (`|1/e − 3|` → `3 − 1/e`, V397) — jamais la fraction d'un flottant. `null` si le signe
+ * ne se tranche pas (variable, complexe, valeur collée à 0) : |a| reste écrit.
+ */
+function exactAbsoluteValue(argument: MathNode): MathNode | null {
+	// Réduit d'abord : `√8 − 2√2` est un 0 exact, que ses flottants ne disent pas
+	const exact = exactRationalOrNull(argument) ?? exactRationalOrNull(canonicalForm(argument));
+	if (exact !== null) return rationalToNode(exact.n < 0n ? { n: -exact.n, d: exact.d } : exact);
+	const sign = guaranteedSign(argument);
+	if (sign === null) return null;
+	return sign > 0 ? argument : canonicalForm(opposite(argument));
+}
+
+/** Le signe d'une constante non nulle, garanti par encadrement ; `null` s'il ne se tranche pas. */
+export function guaranteedSign(node: MathNode): 1 | -1 | null {
+	const sign = guaranteed<1 | -1>(
+		node,
+		(box) => (signOf(box.lo) > 0 ? 1 : signOf(box.hi) < 0 ? -1 : null),
+		exactRationalOrNull
+	);
+	return sign.status === 'decided' ? sign.value : null;
+}
+
 function evaluateRoundingFunctions(node: MathNode): MathNode {
 	return mapNode(node, (n) => {
 		if (!isFunction(n)) {
@@ -1494,13 +1519,13 @@ function evaluateRoundingFunctions(node: MathNode): MathNode {
 		// First, recursively process the argument
 		const processedArg = evaluateRoundingFunctions(n.args[0]);
 
+		if (funcName === 'abs') return exactAbsoluteValue(processedArg) ?? n;
+
 		// Partie entière : sur le rationnel exact, ou sur un encadrement garanti quand un
 		// flottant entre dans l'argument (V173 : `floor(e^40)`, `floor(1 − π·10^{-20})`)
-		if (funcName !== 'abs') {
-			const sure = sureIntegerPart(funcName as 'floor' | 'ceil' | 'round', processedArg);
-			if (sure === 'undecided') return n;
-			if (sure !== null) return number(sure.toString());
-		}
+		const sure = sureIntegerPart(funcName as 'floor' | 'ceil' | 'round', processedArg);
+		if (sure === 'undecided') return n;
+		if (sure !== null) return number(sure.toString());
 
 		// Try to evaluate the argument to a Rational
 		try {
@@ -1518,26 +1543,8 @@ function evaluateRoundingFunctions(node: MathNode): MathNode {
 				case 'round':
 					result = roundHalfAwayFromZero(argNum);
 					break;
-				case 'abs':
-					result = Math.abs(argNum);
-					break;
 				default:
 					return n;
-			}
-
-			// For abs, preserve exact rational form
-			if (funcName === 'abs') {
-				// Get absolute value of the rational
-				const absRational =
-					argRational.n < 0n ? { n: -argRational.n, d: argRational.d } : argRational;
-				if (absRational.d === 1n) {
-					return number(absRational.n.toString());
-				}
-				return divide(
-					number(absRational.n.toString()),
-					number(absRational.d.toString()),
-					'fraction'
-				);
 			}
 
 			// Return integer result
@@ -1929,7 +1936,11 @@ export function evaluate(node: MathNode, options?: EvalOptions): EvalResult {
 
 			// Post-process to evaluate rounding functions (floor, ceil, round, abs)
 			// that normalize/denormalize don't handle
+			const hasAbsoluteValue =
+				findNodes(simplifiedNode, (n) => isFunction(n) && n.name === 'abs').length > 0;
 			simplifiedNode = evaluateRoundingFunctions(simplifiedNode);
+			// `e^{−(3 − 1/e)}` : la valeur absolue ouverte se réduit avec ce qui l'entoure
+			if (hasAbsoluteValue) simplifiedNode = canonicalForm(simplifiedNode);
 
 			return {
 				status: 'value',

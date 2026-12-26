@@ -16,7 +16,7 @@ import { canonicalForm } from '../normal';
 import { tidy } from '../tidy';
 import { decimalString, hasDecimalLiteral } from '../tidy/decimal';
 import { computeCost } from '../common/cost';
-import { divide, euler, func, multiply, opposite, superscript } from '../factory';
+import { delimiter, divide, euler, func, multiply, opposite, superscript } from '../factory';
 import {
 	isDelimiter,
 	isDivision,
@@ -33,6 +33,7 @@ import { divRational, negRational } from '../normal/rational';
 import { flattenSumShallow, flipSign, unflattenSum, type SignedTerm } from '../flatten';
 import { toLatex } from '../latex-generator';
 import { getVariables } from './substitute';
+import { guaranteedSign } from './evaluate';
 
 // =============================================================================
 // Types
@@ -111,6 +112,8 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 		const normalized = normalizeSafe(source);
 		if (normalized !== null) candidates.push(normalized);
 		candidates.push(source);
+		const opened = withAbsoluteValuesOpened(source);
+		if (opened !== null) candidates.push(opened);
 	}
 	// Chaque candidate est jugée sous sa forme finale, dénominateur commun compris
 	// (`1/2 + √3/2` se compare en `(1 + √3)/2`)
@@ -125,6 +128,39 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 	let best = kept[0];
 	for (const candidate of kept.slice(1)) best = better(best, candidate);
 	return best;
+}
+
+/**
+ * La source, ses valeurs absolues ouvertes terme à terme : `e^{−|1/e − 3|}` →
+ * `e^{1/e − 3}` (V397), là où le calcul rend `e^{(1 − 3e)/e}`. `null` si rien ne s'ouvre.
+ */
+function withAbsoluteValuesOpened(source: MathNode): MathNode | null {
+	// Dans une autre fonction, la valeur calculée est plus simple : `cos(|2 − π|)` → `−cos(2)`
+	const isAbsolute = (n: MathNode) => isFunction(n) && n.name === 'abs';
+	const isNested = (n: MathNode) =>
+		isFunction(n) && !isAbsolute(n) && findNodes(n, isAbsolute).length > 0;
+	if (findNodes(source, isNested).length > 0) return null;
+	const opened = new Set<MathNode>();
+	const open = (terms: readonly SignedTerm[], node: MathNode): MathNode => {
+		const sum = delimiter('parentheses', unflattenSum(terms) ?? node);
+		opened.add(sum);
+		return sum;
+	};
+	const flipped = (node: MathNode) =>
+		flattenSumShallow(node).map(({ sign, term }) => ({ sign: flipSign(sign), term }));
+	const result = mapNode(source, (n) => {
+		if (isFunction(n) && n.name === 'abs' && n.args.length === 1 && n.power === undefined) {
+			const [argument] = n.args;
+			const sign = guaranteedSign(argument);
+			if (sign === null) return n;
+			return open(sign > 0 ? flattenSumShallow(argument) : flipped(argument), n);
+		}
+		if (isOpposite(n) && isDelimiter(n.operand) && opened.has(n.operand)) {
+			return open(flipped(n.operand.content), n);
+		}
+		return n;
+	});
+	return opened.size > 0 ? result : null;
 }
 
 // =============================================================================

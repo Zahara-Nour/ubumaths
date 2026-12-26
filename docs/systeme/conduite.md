@@ -27,7 +27,7 @@ l'outil :
 
 - **une définition** (`f(x) = 2x + 3`, `a = 2`, `u(0) = 3`, un point `A = (1 ; 2)`) : lue, puis
   rangée dans la mémoire de l'outil ;
-- **un calcul** (`f(3)`, `3 km en m`) : calculé, puis écrit à la française (virgule, chiffres
+- **un calcul** (`f(3)`, `3 km en m`, `d en m` après `d = 5 km`) : calculé, puis écrit à la française (virgule, chiffres
   groupés par trois dès 5 chiffres, degrés, `=` ou `≈` selon que la valeur est exacte ou
   approchée) ;
 - **une commande** (`.résoudre`, `.dériver`, une loi de probabilité…) : confiée au registre des

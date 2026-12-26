@@ -3297,8 +3297,11 @@ function decimalRankMessage(atelier: CalcHolder, input: string): string | null {
 	return null;
 }
 
-/** `2,5 h en min` : une grandeur, « en », une unité — rien d'autre (pas de `=`). */
-const NATURAL_CONVERSION = /^([^=]*\d[^=]*?)\s+en\s+([^\s=]+)$/;
+/**
+ * `2,5 h en min`, `d en m` (d = 5 km, V328) : un calcul, « en », une unité — rien
+ * d'autre (pas de `=`). Ce qui n'est pas une grandeur est refusé en le citant.
+ */
+const NATURAL_CONVERSION = /^([^=]*[^\s=])\s+en\s+([^\s=]+)$/;
 
 /**
  * La grandeur et l'unité d'une conversion écrite d'un trait (décision 8 de

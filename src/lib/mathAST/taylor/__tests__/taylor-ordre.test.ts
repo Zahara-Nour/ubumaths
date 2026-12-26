@@ -7,6 +7,9 @@ import { describe, it, expect } from 'vitest';
 import { taylorExpand, maclaurin, TaylorError, MAX_TAYLOR_ORDER } from '../index';
 import { parse } from '../../cli/core/pipeline';
 import { toCustom } from '../../custom-generator';
+import { evaluateNodeToApproximatedNumber } from '../../eval/evaluate';
+import { substitute } from '../../eval/substitute';
+import { flattenSumShallow } from '../../flatten';
 import type { MathNode } from '../../types';
 
 function ast(input: string): MathNode {
@@ -50,42 +53,15 @@ describe('taylorExpand : order = degré maximal', () => {
 });
 
 /**
- * Découpe un développement rendu (`toCustom`) en coefficients par degré.
- * Un `+`/`-` sépare deux termes hors parenthèses et hors exposant décimal
- * (`1.8e-7`).
+ * Les coefficients d'un développement sans terme nul, par degré : chaque terme
+ * calculé en x = centre + 1, où (x − centre)ⁿ vaut 1.
  */
-function renderedCoefficients(rendered: string): Map<number, number> {
-	const terms: string[] = [];
-	let depth = 0;
-	let current = '';
-	for (let i = 0; i < rendered.length; i++) {
-		const ch = rendered[i];
-		if (ch === '(') depth++;
-		if (ch === ')') depth--;
-		const isSeparator =
-			(ch === '+' || ch === '-') && depth === 0 && current !== '' && !/\de$/.test(current);
-		if (isSeparator) {
-			terms.push(current);
-			current = '';
-		}
-		current += ch;
-	}
-	terms.push(current);
-
-	const coefficients = new Map<number, number>();
-	for (const term of terms) {
-		const m =
-			/^([+-]?)(?:\{(\d+)\/(\d+)\}|(\d+(?:\.\d+)?(?:e[+-]?\d+)?))?(\(x-1\)|x)?(?:\^(\d+))?$/.exec(
-				term
-			);
-		if (m === null) throw new Error(`terme illisible : ${term}`);
-		const [, sign, num, den, decimal, base, exponent] = m;
-		const magnitude =
-			num !== undefined ? Number(num) / Number(den) : decimal !== undefined ? Number(decimal) : 1;
-		const degree = base === undefined ? 0 : exponent === undefined ? 1 : Number(exponent);
-		coefficients.set(degree, sign === '-' ? -magnitude : magnitude);
-	}
-	return coefficients;
+function coefficientValues(input: string, order: number, center: number): number[] {
+	const terms = flattenSumShallow(taylorExpand(ast(input), { center, order }));
+	return terms.map(({ sign, term }) => {
+		const value = evaluateNodeToApproximatedNumber(substitute(term, { x: center + 1 }));
+		return sign === '-' ? -value : value;
+	});
 }
 
 function factorialNumber(n: number): number {
@@ -102,27 +78,21 @@ describe('taylorExpand : chaque coefficient rendu vaut f⁽ⁿ⁾(a)/n!', () => 
 		['e^(2x)', 2, 1, 19, 1],
 		['e^(3x)', 3, 1, 19, 0]
 	])('%s (k=%i, signe %i), ordre %i en %d', (input, k, sign, order, center) => {
-		const coefficients = renderedCoefficients(expand(input, order, center));
-		expect(coefficients.size).toBe(order + 1);
+		const coefficients = coefficientValues(input, order, center);
+		expect(coefficients).toHaveLength(order + 1);
 		for (let n = 0; n <= order; n++) {
 			const expected = (sign * k ** n * Math.exp(k * center)) / factorialNumber(n);
-			const actual = coefficients.get(n);
-			expect(actual, `degré ${n}`).toBeDefined();
-			expect(
-				Math.abs((actual as number) - expected) / Math.abs(expected),
-				`degré ${n}`
-			).toBeLessThan(1e-9);
+			expect(Math.abs(coefficients[n] - expected) / Math.abs(expected), `degré ${n}`).toBeLessThan(
+				1e-9
+			);
 		}
 	});
 
-	it('pas de fraction exacte inventée pour un coefficient irrationnel (e³·3¹¹/11!)', () => {
-		expect(expand('e^(3x)', 19, 1)).not.toMatch(/\{/);
-		expect(expand('-e^(4x)', 12, 1)).not.toMatch(/\{/);
-	});
-
-	it('un coefficient en notation scientifique garde son exposant', () => {
-		// e²·2¹⁸/18! ≈ 3,025e-10
-		expect(expand('e^(2x)', 19, 1)).toContain('3.02543527e-10(x-1)^18');
+	it('un coefficient irrationnel garde e : ni décimale, ni fraction inventée (V325)', () => {
+		// e³·3¹¹/11! et e²·2¹⁸/18!, réduits
+		expect(expand('e^(3x)', 11, 1)).toContain('{{2187e^3}/492800}(x-1)^11');
+		expect(expand('e^(2x)', 19, 1)).toContain('{{4e^2}/97692469875}(x-1)^18');
+		expect(expand('e^(2x)', 19, 1)).not.toMatch(/\d\.\d/);
 	});
 
 	it('non-régression : fractions exactes conservées', () => {

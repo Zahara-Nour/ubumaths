@@ -760,16 +760,44 @@ export function union(a: Domain, b: Domain): Domain {
 
 	const result = intervalsUnion(a, b);
 
-	// For union, a point must be excluded in BOTH to remain excluded
-	if (aExcluded.length > 0 || bExcluded.length > 0) {
-		const aExcludedValues = new Set(aExcluded.map((ep) => endpointToNumber(ep.value)));
-		const commonExcluded = bExcluded.filter((ep) =>
-			aExcludedValues.has(endpointToNumber(ep.value))
-		);
-		return wrapWithExcludedPoints(result, commonExcluded);
-	}
+	// Un point exclu d'un côté le reste si l'AUTRE ensemble ne le contient pas : exclu
+	// aussi, ou hors de ses intervalles (V398 : ]−√2 ; √2[ privé de 0, uni à
+	// ]−∞ ; −√2[ ∪ ]√2 ; +∞[, perdait son 0)
+	const stillExcluded = deduplicateExcludedPoints([
+		...bExcluded.filter((point) => !hasPoint(a, point)),
+		// Ceux que `b` exclut aussi sont déjà pris
+		...aExcluded.filter((point) => !hasPoint(b, point) && !isExcludedPointOf(b, point))
+	]);
+	return wrapWithExcludedPoints(result, stillExcluded);
+}
 
-	return wrapWithExcludedPoints(result, []);
+/** `point` est-il dans la liste des points exclus de `d` ? Deux valeurs non chiffrables se valent. */
+function isExcludedPointOf(d: Domain, point: ExcludedPoint): boolean {
+	const value = endpointToNumber(point.value);
+	return getExcludedPoints(d).some((other) => {
+		const otherValue = endpointToNumber(other.value);
+		return Number.isNaN(value)
+			? Number.isNaN(otherValue)
+			: Math.abs(otherValue - value) < ZERO_TOLERANCE;
+	});
+}
+
+/**
+ * `d` contient-il le point `point`, à la tolérance près ? Une borne vaut son type :
+ * √2 écrit de deux façons ne tombe pas du mauvais côté d'un intervalle. Une valeur
+ * qui ne se chiffre pas (paramètre) n'est dite absente que si `d` exclut la même.
+ */
+function hasPoint(d: Domain, point: ExcludedPoint): boolean {
+	if (isExcludedPointOf(d, point)) return false;
+	const value = endpointToNumber(point.value);
+	if (Number.isNaN(value)) return true;
+	const isNear = (other: number) => Math.abs(other - value) < ZERO_TOLERANCE;
+	if (d.kind !== 'interval_set') return d.kind === 'universal';
+	return d.intervals.some((interval) => {
+		if (isNear(endpointToNumber(interval.lower.value))) return interval.lower.type === 'closed';
+		if (isNear(endpointToNumber(interval.upper.value))) return interval.upper.type === 'closed';
+		return numericInInterval(value, interval);
+	});
 }
 
 // =============================================================================
