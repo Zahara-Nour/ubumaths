@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V411 · L273 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V411 · L274 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -896,3 +896,4 @@ Derniers numéros : V411 · L273 · M82 · C72 · D64 · T62 · E125
 - L273 · bug latent · vérifications à l'écran · Course sur le décor de e2e/verifs/fiches.spec.ts : wipeFiches (helpers/fiches.ts) efface les fiches « Verifs % » et les exercices de source « verifs » de tous les navigateurs, au beforeAll et à l'afterAll ; joué sur Chrome, Firefox et Android en même temps, chaque navigateur efface le décor des autres (exercise_version_id null, énoncé ou onglet PDF introuvable), rouge à un test différent à chaque passage ; reproduit deux fois le 2026-12-26, vert un navigateur à la fois. Même cause que L263. Remède : préfixe et source propres au navigateur · preuve : à la main · à faire
 - ~~D64 · décision produit · mathAST · développer (x + iy)² affiche x² + 2ixy − y², et i(x + iy) affiche ix − y : l'ordre par degré du développement ne suit pas la règle V34 (termes sans i d'abord : x² − y² + 2ixy, −y + ix). Garder l'ordre par degré, ou suivre V34 ? (revue de #4653) · preuve : à la main · en attente de David (choisir l'ordre)~~ · clos le 2026-12-26 (#4659, David : termes sans i d'abord)
 - V411 · bug visible · mathAST · développer (1/2 + (√3/2)i)² laisse i² dans une fraction : 1/4 + (√3/2)i + 3i²/4 au lieu de −1/2 + (√3/2)i ; de même (x + i/2)² donne x² + ix + i²/4 (relu avec D64) · preuve : à la main · à faire
+- L274 · bug latent · python · Exercices Python : dans une seule validation, un programme d'élève peut encore lire la valeur attendue d'un test caché, par deux voies prouvées. (1) Comparateur personnalisé (compareWithCustomScript, runners.ts), qui tourne après l'élève dans le même interpréteur : builtins.isinstance remplacé voit la portée du comparateur ; aucun exercice en prod n'en a un au 2026-12-26. (2) import js : JSON.stringify remplacé voit la valeur attendue d'un cas fixe caché de reference_solution, et sans doute de unit_test, avant redactIfHidden. Remède : fermer js, pyodide_js et run_js au code de l'élève et comparer hors de son worker, ou accepter la limite, comme pour L209 (la configuration part déjà dans la page). Relevé par la revue de sécurité de ecarts-python-3, 2026-12-26. · preuve : à la main · à faire (décision de David : corriger ou accepter la limite)
