@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 23 décembre 2026 | Version 1.8</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 26 décembre 2026 | Version 1.9</p>
 
 		<hr />
 
