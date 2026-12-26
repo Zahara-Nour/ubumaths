@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-26, avant la première PR._
 
-- **État** : L171, L181, C55, C60, C66, V271, V275, V276 codés et testés ; V294 et L170 pas commencés.
-- **Prochaine action** : coder V294 dès la réponse de David, poser L170, finir la doc (`docs:check-a-jour`), revue Opus, PR.
-- **En attente de David** : phase 0 de V294 (pas de réponse encore), puis L170.
+- **État** : L171, L181, C55, C60, C66, tous les écarts codés et testés sauf L170.
+- **Prochaine action** : L170 selon la réponse de David, finir la doc (`docs:check-a-jour`), revue Opus, PR.
+- **En attente de David** : L170, écriture de `ln(0,1)`.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
 
@@ -51,6 +51,7 @@ _Mis à jour le 2026-12-26, avant la première PR._
 - **V271** : les trois changements validés. Valeur réduite par `reduced` (ou développée si plus
   court), pas d'étape « Valeur » qui recopie sa ligne, refus quand f n'existe pas sur toute une
   partie de [a ; b] (`undefinedStretch`) ; `x^{2/5}` et `⁵√(x²)`, définis sur ℝ, gardent leur valeur.
-- **V294** : pas de réponse encore.
+- **V294** : validé, « Une valeur de l'ensemble est incorrecte. » ; une seule valeur : « La valeur de
+  l'ensemble est incorrecte. ».
 
 Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).
