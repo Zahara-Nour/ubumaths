@@ -294,3 +294,56 @@ describe('le registre répond comme l’Atelier (garde de l’étape H)', () => 
 		expect(registre(line)).toEqual(atelier(line));
 	});
 });
+
+// V276 (David, 2026-12-26)
+describe('V276 : les conditions d’un nombre', () => {
+	const typed = (line: string) => new WebReplEngine().executeTyped(line);
+
+	it.each([
+		['(x^2 e^x)/(x e^x)', 'x'],
+		['(x e^x)/(x e^x)', '1'],
+		['(x e^{2x})/(x e^x)', 'e^x'],
+		['(x\\sqrt{2})/(x\\sqrt{2})', '1']
+	])('%s : x ≠ 0 suffit, sans condition sur une constante', (expression, answer) => {
+		expect(typed(`.simplify ${expression}`).note).toBe(
+			'On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 » (ou « dans ℝ \\ {0} »).'
+		);
+		expect(typed(`.simplify ${expression} avec x ≠ 0`).output).toBe(answer);
+	});
+
+	it.each([
+		['x^3-2', 'avec x ≠ ∛2', 'dans ℝ \\ {∛2}'],
+		['2x^3-5', 'avec x ≠ ∛(5/2)', 'dans ℝ \\ {∛(5/2)}'],
+		['x^3+2', 'avec x ≠ −∛2', 'dans ℝ \\ {-∛2}']
+	])('(%s)/(%s) : la racine exacte, qui se recopie', (u, avec, dans) => {
+		const note = typed(`.simplify (${u})/(${u})`).note;
+		expect(note).toContain(`« ${avec} »`);
+		expect(note).toContain(`« ${dans} »`);
+		expect(typed(`.simplify (${u})/(${u}) ${avec}`).output).toBe('1');
+		expect(typed(`.simplify (${u})/(${u}) ${dans}`).output).toBe('1');
+	});
+
+	// Revue : `evaluate` laisse `∛(1/8)` écrit
+	it.each([
+		['8x^3-1', 'avec x ≠ 1/2'],
+		['27x^3+8', 'avec x ≠ −2/3'],
+		['x^3-0,001', 'avec x ≠ 1/10'],
+		['x^3-8', 'avec x ≠ 2']
+	])('(%s)/(%s) : une racine rationnelle s’écrit sans ∛', (u, avec) => {
+		expect(typed(`.simplify (${u})/(${u})`).note).toContain(`« ${avec} »`);
+	});
+
+	it.each(['dans ℝ \\ {\\sqrt[3]{2}}', 'dans ℝ \\ {cbrt(2)}', 'avec x > 2'])(
+		'(x³−2)/(x³−2) %s → 1',
+		(hypothesis) => {
+			expect(typed(`.simplify (x^3-2)/(x^3-2) ${hypothesis}`).output).toBe('1');
+		}
+	);
+
+	it.each(['dans ℝ \\ {∛3}', 'dans ℝ \\ {1,26}', 'avec x > 1'])(
+		'(x³−2)/(x³−2) %s : ne garantit rien',
+		(hypothesis) => {
+			expect(typed(`.simplify (x^3-2)/(x^3-2) ${hypothesis}`).note).toContain('ne garantit pas');
+		}
+	);
+});

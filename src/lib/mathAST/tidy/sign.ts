@@ -421,7 +421,7 @@ function powerCondition(
  * Les conditions qui définissent `node`, sauf celles qu'on sait déjà vraies
  * (structure, hypothèse déclarée, domaine acquis) — mêmes règles que
  * `definedEverywhere`. Une fonction au domaine qui ne s'écrit pas simplement
- * (`tan`, `arcsin`) donne « est définie » (`'defined'`).
+ * (`sec`, `arccosh`) donne « est définie » (`'defined'`).
  */
 export function domainConditions(
 	node: MathNode,

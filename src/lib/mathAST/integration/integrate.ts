@@ -56,6 +56,7 @@ import { absorbLnConstantFactors } from './ln-constant';
 import { asPowerSum, integratePowerSum, powerSumAsNode } from './power-sum';
 import { laurentForm } from './laurent-form';
 import { antiderivativeDiscontinuity, denominatorPole, numericIntegrand } from './singularity';
+import { undefinedStretch } from './forbidden-value';
 import { compile } from '../eval/compile';
 import {
 	absProductForm,
@@ -1099,7 +1100,9 @@ export function integrateDefinite(
 			variable,
 			numericBound(lower),
 			numericBound(upper)
-		) ?? denominatorPole(expr, variable, numericBound(lower), numericBound(upper));
+		) ??
+		denominatorPole(expr, variable, numericBound(lower), numericBound(upper)) ??
+		undefinedStretch(expr, variable, numericBound(lower), numericBound(upper));
 	if (discontinuity !== null) {
 		return {
 			...indefiniteResult,

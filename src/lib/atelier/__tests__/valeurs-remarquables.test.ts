@@ -122,12 +122,16 @@ describe('.simplifier — valeurs remarquables, avec une étape', () => {
 describe('.simplifier — ce qui reste écrit', () => {
 	it.each([
 		['.simplifier cos(π/5)x', String.raw`\cos\left( \dfrac{\pi}{5} \right) x`],
-		['.simplifier sin(π/12)x', String.raw`\sin\left( \dfrac{\pi}{12} \right) x`],
-		['.simplifier tan(π/2)x', String.raw`\tan\left( \dfrac{\pi}{2} \right) x`]
-	])('%s : angle hors table ou valeur non définie, gardé', (input, expected) => {
+		['.simplifier sin(π/12)x', String.raw`\sin\left( \dfrac{\pi}{12} \right) x`]
+	])('%s : angle hors table, gardé', (input, expected) => {
 		const { latex, titles } = line(input);
 		expect(latex).toBe(expected);
 		expect(titles.some((t) => t.includes('valeur remarquable'))).toBe(false);
+	});
+
+	// V275 (David, 2026-12-26) : un calcul sans valeur est refusé, comme tapé seul
+	it.each(['.simplifier tan(π/2)x', '.simplifier tan(5π/2)'])('%s : refusé', (input) => {
+		expect(() => line(input)).toThrow('tan n’est pas définie en cette valeur');
 	});
 
 	it('cos(x + π/3) : pas une constante, gardé', () => {
@@ -255,10 +259,8 @@ describe('.résoudre — degrés, mots-clés et repli du moteur', () => {
 });
 
 describe('.simplifier — la période seulement pour arriver à une valeur', () => {
-	it.each(['.simplifier tan(5π/2)', '.simplifier cos(11π/5)x'])(
-		'%s : aucune étape de période',
-		(input) => {
-			expect(line(input).titles.some((t) => t.includes('périodique'))).toBe(false);
-		}
-	);
+	it('.simplifier cos(11π/5)x : aucune étape de période', () => {
+		const { titles } = line('.simplifier cos(11π/5)x');
+		expect(titles.some((t) => t.includes('périodique'))).toBe(false);
+	});
 });

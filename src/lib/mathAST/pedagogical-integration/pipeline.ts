@@ -96,7 +96,9 @@ import { flattenProductShallow } from '../flatten';
 import { isEulerConstant } from '../guards';
 import { nodesEqual } from '../normal/hash';
 import { areEquivalent } from '../equivalence';
+import { computeCost } from '../common/cost';
 import { rewrite } from '../pedagogical-simplify/pipeline';
+import { reduced } from '../pedagogical-simplify/reduced';
 import { PedagogicalSimplifyNotImplemented } from '../pedagogical-simplify/types';
 import { mapNode } from '../transforms';
 import {
@@ -394,18 +396,34 @@ function generateDefiniteSteps(
 	// Simplify F(b) - F(a) into a numeric / closed-form value. Un décimal tapé :
 	// la valeur dans le registre de la primitive (Q49 — David, 2026-10-25)
 	const exact = tryEvaluateExact(symbolicDifference);
-	const value = exact === null ? symbolicDifference : withValueInRegister(exact, integrand);
-	steps.push(
-		buildStep(ctx, {
-			rule: 'simplify-bounds-result',
-			before: symbolicDifference,
-			after: value,
-			variable: ctx.variable,
-			definite
-		})
-	);
+	const value =
+		exact === null ? literalValue(symbolicDifference, ctx) : withValueInRegister(exact, integrand);
+	// Rien à simplifier (`b² − a²`) : la ligne d'avant est déjà la valeur (V271)
+	const alreadyWritten =
+		ctx.strategy.formatBoundsExplicit && toLatex(value) === toLatex(symbolicDifference);
+	if (!alreadyWritten) {
+		steps.push(
+			buildStep(ctx, {
+				rule: 'simplify-bounds-result',
+				before: symbolicDifference,
+				after: value,
+				variable: ctx.variable,
+				definite
+			})
+		);
+	}
 
 	return { antiderivative, value, steps };
+}
+
+/**
+ * F(b) − F(a) avec un paramètre (`a·2²/2 − a·0²/2` → `2a`, V271) : réduite, ou
+ * développée quand c'est plus court (`(a+1)²/2 + a + 1 − (a²/2 + a)` → `a + 3/2`).
+ */
+function literalValue(difference: MathNode, ctx: DispatchContext): MathNode {
+	const value = reduced(difference);
+	const developed = runRewriteToward(value, 'expanded', ctx);
+	return developed !== null && computeCost(developed) < computeCost(value) ? developed : value;
 }
 
 /**

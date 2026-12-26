@@ -112,8 +112,10 @@ describe('intégrale définie : aucun pôle dans [a ; b] → valeur juste', () =
 		['\\frac{x}{\\sqrt{1-x^2}}', '0', '1', 1],
 		['\\frac{x}{\\sqrt{4-x^2}}', '0', '2', 2],
 		['\\frac{\\cos x}{\\sqrt{\\sin x}}', '0', '1', 2 * Math.sqrt(Math.sin(1))],
-		// NaN à gauche de 0 (compilé), borné à droite : pas un pôle
-		['\\frac{1}{x^{0.4}}', '-1', '1', 10 / 3],
+		// x^{0,4} n'existe pas pour x < 0 : refusé sur [-1 ; 1] depuis V271
+		// (`valeur-parametre.test.ts`) ; ⁵√(x²) existe partout
+		['\\frac{1}{x^{0.4}}', '0', '1', 5 / 3],
+		['\\frac{1}{\\sqrt[5]{x^2}}', '-1', '1', 10 / 3],
 		['\\frac{1}{\\sqrt{x}}', '0', '1', 2],
 		['\\frac{1}{\\sqrt{x-1}}', '1', '2', 2],
 		['\\frac{1}{\\sqrt{4-x^2}}', '0', '2', Math.PI / 2],

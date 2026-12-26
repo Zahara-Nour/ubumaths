@@ -406,11 +406,6 @@ describe('restes de la revue du § 4.2', () => {
 		expect(flat(written.latex)).not.toBe('2');
 	});
 
-	// `e^(ln(−3))` → −3 vient de `normalize` (repli), noté aux Points ouverts
-	it('.simplifier e^(2ln(-3)) : ln d’un négatif n’existe pas, rien ne se simplifie', () => {
-		expect(flat(line('.simplifier e^(2ln(-3))').latex)).not.toBe('9');
-	});
-
 	it('.simplifier ln(x)/ln(x)+sqrt(-x) : jamais définie, pas de bouton', () => {
 		expect(line('.simplifier ln(x)/ln(x)+sqrt(-x)').alternative).toBeUndefined();
 	});
@@ -452,11 +447,10 @@ describe('restes de la 2ᵉ revue du § 4.2', () => {
 	});
 
 	it.each(['.simplifier e^(ln(-3))', '.simplifier exp(ln(-3))', '.simplifier e^(2ln(-3))'])(
-		'%s : ln(−3) n’existe pas, rien ne se simplifie',
+		// V275 (David, 2026-12-26) : refusé, au lieu de rester écrit sans rien dire
+		'%s : ln(−3) n’existe pas, refusé',
 		(input) => {
-			const latex = flat(line(input).latex);
-			expect(latex).toContain('\\ln');
-			expect(line(input).alternative).toBeUndefined();
+			expect(() => line(input)).toThrow('Le logarithme n’est défini que pour un nombre');
 		}
 	);
 
@@ -537,8 +531,13 @@ describe('les limites, PR A (§ 5, David 2026-10-26)', () => {
 	});
 
 	it('L2 — une racine sans écriture exacte : la condition reste entière', () => {
+		const { alternative } = line('.simplifier (x^3-x-1)/(x^3-x-1)');
+		expect(alternative?.label).toBe('Simplifier pour x^3−x−1 ≠ 0');
+	});
+
+	it('V276 — une racine cubique : dite exactement', () => {
 		const { alternative } = line('.simplifier (x^3-2)/(x^3-2)');
-		expect(alternative?.label).toBe('Simplifier pour x^3−2 ≠ 0');
+		expect(alternative?.label).toBe('Simplifier pour x ≠ ∛2');
 	});
 
 	it.each([

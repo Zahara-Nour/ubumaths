@@ -98,6 +98,18 @@ describe('V190 — solutions seulement approchées : S ≈ {…}', () => {
 		expect(solved('x^3-3x+1>0 dans [0;1]').answer).toBe('S \\approx [0 ; 0{,}3473[');
 	});
 
+	it.each([
+		['tan(x)>=0 dans [-1;1]', 'S = [0 ; 1]'],
+		['sin(x)>0 dans [0;10]', 'S = ]0 ; \\pi[ \\cup ]2 \\pi ; 3 \\pi['],
+		['x^2>1 dans [0;5]', 'S = ]1 ; 5]']
+	])('%s : résolue sur l’intervalle quand elle ne l’est pas sur ℝ (L181)', (line, answer) => {
+		expect(solved(line).answer).toBe(answer);
+	});
+
+	it('sin(x)<x dans [0;5] : le signe reste inconnu, toujours refusée', () => {
+		expect(new WebReplEngine().executeTyped('.solve sin(x)<x dans [0;5]').success).toBe(false);
+	});
+
 	it('les équations exactes ne changent pas', () => {
 		expect(solved('x^3-x=0').answer).toBe('S = \\left\\{ -1 \\,;\\, 0 \\,;\\, 1 \\right\\}');
 		expect(solved('x^2-2=0').approximateLatex).toBe(

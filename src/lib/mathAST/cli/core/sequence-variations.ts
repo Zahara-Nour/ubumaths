@@ -25,7 +25,7 @@
  * la même. « Pas de limite » pour la fonction ne dirait rien de la suite
  * (`sin(πn)` vaut 0 à chaque rang).
  *
- * Partagé par le registre (`variations.command.ts`) et l'Atelier (`calcul.ts`).
+ * Appelé par le registre (`variations.command.ts`), que l'Atelier interroge aussi.
  */
 
 import type { MathNode } from '../../types';

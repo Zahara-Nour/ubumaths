@@ -108,7 +108,7 @@ describe('22 — bornes exactes', () => {
 	it('une borne irrationnelle arrondie est fausse', () => {
 		const verdict = judgeIntervalAnswer(']-\\infty;-0{,}41[', expected);
 		expect(verdict.status).toBe('incorrect');
-		expect(verdict.feedback).toBe('La valeur de la borne est incorrecte.');
+		expect(verdict.feedback).toBe("La valeur d'une borne est incorrecte.");
 	});
 
 	it('une borne non simplifiée (\\frac42) vaut ½', () => {
@@ -687,5 +687,25 @@ describe('ensemble fini écrit sans accolades (validé par David le 2026-10-29)'
 		expect(INTERVAL_FEEDBACK.missingBraces('-3 ; 3')).toBe(
 			"Un ensemble de solutions s'écrit entre accolades : {-3 ; 3}."
 		);
+	});
+});
+
+// V294 (David, 2026-12-26) : « La valeur de la borne est incorrecte. » pour {a}
+describe('ensemble de points faux : le message parle de valeur, pas de borne', () => {
+	it.each([
+		['\\left\\{-\\frac{4}{7}\\right\\}', '{-7/4}', "La valeur de l'ensemble est incorrecte."],
+		['\\{1;2\\}', '{1;3}', "Une valeur de l'ensemble est incorrecte."],
+		['[1;2]', '[1;3]', "La valeur d'une borne est incorrecte."]
+	])('%s pour %s : %s', (answer, expected, message) => {
+		const verdict = judgeIntervalAnswer(answer, expected);
+		expect(verdict.status).toBe('incorrect');
+		expect(verdict.feedback).toBe(message);
+	});
+
+	it('une valeur oubliée ou en trop garde son message', () => {
+		expect(judgeIntervalAnswer('\\{1;2\\}', '{1}').feedback).toBe(
+			"Le point 2 ne fait pas partie de l'ensemble."
+		);
+		expect(judgeIntervalAnswer('\\{1\\}', '{1;3}').feedback).not.toContain('incorrecte');
 	});
 });

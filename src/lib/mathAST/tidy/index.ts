@@ -76,7 +76,7 @@ export function tidy(node: MathNode, options?: TidyOptions): MathNode {
  * de David du 2026-10-22 ; chantier tidy-conditions, 2026-10-26) et dit à quelle
  * condition : `x/x → 1`, pour x ≠ 0 ; `ln(x) − ln(x) → 0`, pour x > 0. Sans
  * condition à poser, le résultat est celui de `tidy`. Une condition qu'on ne
- * sait pas écrire simplement (`tan(x) − tan(x)`) : la simplification n'a pas lieu.
+ * sait pas écrire simplement (`sec(x) − sec(x)`) : la simplification n'a pas lieu.
  *
  * @returns Le résultat et ses conditions, réunies (une par expression, la plus forte)
  */

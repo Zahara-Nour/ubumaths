@@ -86,6 +86,8 @@ export const INTERVAL_FEEDBACK = {
 		values.length === 1
 			? `Le point ${values[0]} ne fait pas partie de l'ensemble.`
 			: `Les points ${values.slice(0, -1).join(', ')} et ${values.at(-1)} ne font pas partie de l'ensemble.`,
+	wrongValue: "Une valeur de l'ensemble est incorrecte.",
+	wrongSingleValue: "La valeur de l'ensemble est incorrecte.",
 	contiguous: 'Réunis en un seul intervalle ceux qui se touchent ou se chevauchent.',
 	unsimplified: 'Simplifie les bornes (par exemple 2 plutôt que 4/2).',
 	unsimplifiedSet: 'La fraction peut être simplifiée.',
@@ -278,6 +280,15 @@ function mistakeFeedback(student: Domain, expected: Domain): string | undefined 
 		componentCount(expectedSet) > componentCount(studentSet)
 	) {
 		return MISTAKE_DESCRIPTIONS.missing_union_part.description;
+	}
+
+	// Deux ensembles de points de même taille : des valeurs, pas des bornes (V294)
+	const studentPoints = isolatedPoints(studentSet);
+	const expectedPoints = isolatedPoints(expectedSet);
+	if (studentPoints && expectedPoints && studentPoints.length === expectedPoints.length) {
+		return expectedPoints.length === 1
+			? INTERVAL_FEEDBACK.wrongSingleValue
+			: INTERVAL_FEEDBACK.wrongValue;
 	}
 
 	// Intervalle par intervalle (rangés dans l'ordre) : crochet ou borne

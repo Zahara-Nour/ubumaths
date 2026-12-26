@@ -196,6 +196,24 @@ describe('logarithme d’un nombre', () => {
 	});
 });
 
+// L170, choix A (David, 2026-12-26) : `ln(0,1)` s'affichait `−ln 2 − ln 5`
+describe('logarithme d’un décimal tapé', () => {
+	it.each([
+		['\\ln(0.1)', '\\ln\\left( 0.1 \\right)'],
+		['\\ln(1.5)', '\\ln\\left( 1.5 \\right)'],
+		['\\ln(0.5)', '\\ln\\left( 0.5 \\right)'],
+		['\\ln(0.01)', '\\ln\\left( 0.01 \\right)'],
+		['\\frac{\\ln(0.1)}{\\ln(0.8)}', '\\dfrac{\\ln\\left( 0.1 \\right)}{\\ln\\left( 0.8 \\right)}'],
+		['\\ln(\\frac{1}{10})', '-\\ln\\left( 10 \\right)'],
+		// La valeur se calcule encore, et Q22 vaut toujours hors d'un logarithme
+		['e^{\\ln(0.1)}', '0.1'],
+		['\\ln(0.1)+\\ln(10)', '0'],
+		['0.5\\sqrt{2}', '\\dfrac{\\sqrt{2}}{2}']
+	])('%s → %s', (input, expected) => {
+		expect(shown(input)).toBe(expected);
+	});
+});
+
 it('laisse le logarithme d’un très grand entier tel quel, sans lever', () => {
 	expect(shown('\\ln\\left(2^{80}\\right)')).toContain('\\ln');
 });

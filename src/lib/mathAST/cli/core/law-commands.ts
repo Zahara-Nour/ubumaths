@@ -1224,10 +1224,10 @@ function quantilesOf(line: string): AnswerQuantity[] | null {
  * lignes), l'intervalle de fluctuation (`intervalLow`, `intervalHigh`,
  * `intervalProbability`) et le seuil (`threshold`, `thresholdProbability`).
  *
- * `values` (lois binomiale et géométrique, K12a de la calculatrice ; loi d'un
- * tableau, K12b) : la valeur sans arrondi de chaque ligne
- * (`LawScene.indicatorValues`) ; `value` et `fraction` la prennent. ⚠️ Sans elle (lois uniforme, exponentielle, normale),
- * `value` est la valeur MONTRÉE : arrondie comme le dessin quand `exact` est faux.
+ * `values` : la valeur sans arrondi de chaque ligne (`LawScene.indicatorValues`,
+ * remplie par les dessins des lois) ; `value` et `fraction` la prennent. ⚠️ Sans elle
+ * (ligne sans valeur, `null`), `value` est la valeur MONTRÉE : arrondie comme le
+ * dessin quand `exact` est faux.
  */
 export function lawQuantities(
 	indicators: readonly string[],
