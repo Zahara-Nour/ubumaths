@@ -1279,7 +1279,8 @@ la réponse — le résultat de `expanded` (`expand`), que l'intégration et la 
 tel quel, rangé par
 `orderExpanded` (`expand-order.ts`, l'ordre du manuel : puissances décroissantes de x, sinon
 alphabétique, lettres indicées comprises — pour une somme de **monômes** seulement ; un terme sans
-degré, `eˣ`, `√x`, garde l'ordre du module) — et rédige le chemin jusqu'à elle.
+degré, `eˣ`, `√x`, garde l'ordre du module ; avec `i`, les termes sans i d'abord : `(x+iy)²` →
+`x² − y² + 2ixy`, D64, David, 2026-12-26) — et rédige le chemin jusqu'à elle.
 
 Chaque terme de la somme principale se lit comme un produit (`readChunk` : signe, facteurs simples,
 sommes entre parenthèses et leur puissance). Puis des phases, la première qui s'applique faisant la

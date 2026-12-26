@@ -56,7 +56,13 @@ import { expandedForm } from './expand';
 import { nodesEqual } from '../pattern/match';
 import { toLatex } from '../latex-generator';
 import { areEquivalent } from '../equivalence';
-import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
+import {
+	hasImaginaryFactor,
+	isMonomial,
+	magnitudeOfNegative,
+	orderExpanded,
+	sumOf
+} from './expand-order';
 import type { PedagogicalSimplifyCategory, PedagogicalSimplifyStep } from './types';
 
 // =============================================================================
@@ -95,7 +101,8 @@ type ExpandRule =
 	| 'expand-reduce'
 	| 'expand-coefficients'
 	| 'expand-order'
-	| 'expand-order-alphabetical';
+	| 'expand-order-alphabetical'
+	| 'expand-order-without-i';
 
 /** Une ligne de la rédaction, avant mise en forme et numérotation. */
 interface Line {
@@ -186,7 +193,8 @@ const CATEGORY: Readonly<Record<ExpandRule, PedagogicalSimplifyCategory>> = {
 	'expand-reduce': 'combinaison-termes-semblables',
 	'expand-coefficients': 'combinaison-termes-semblables',
 	'expand-order': 'combinaison-termes-semblables',
-	'expand-order-alphabetical': 'combinaison-termes-semblables'
+	'expand-order-alphabetical': 'combinaison-termes-semblables',
+	'expand-order-without-i': 'combinaison-termes-semblables'
 };
 
 const IDENTITY_FORMULA: Readonly<Record<Identity, string>> = {
@@ -888,6 +896,11 @@ function closingOf(
 	// Les mêmes termes, dans un autre ordre
 	if (sameTerms(previous, last)) {
 		if (!after.every(({ term }) => isMonomial(term))) return 'fold';
+		// Un terme avec i passe derrière un terme sans i ; sinon seul le degré a joué (`i(1 + x)`)
+		const withI = before.map(({ term }) => hasImaginaryFactor(term));
+		if (withI.includes(true) && withI.indexOf(true) < withI.lastIndexOf(false)) {
+			return { rule: 'expand-order-without-i', title: 'On écrit d’abord les termes sans i' };
+		}
 		const withX = findNodes(last, (n) => n.type === 'variable' && n.name === 'x').length > 0;
 		return {
 			rule: withX ? 'expand-order' : 'expand-order-alphabetical',

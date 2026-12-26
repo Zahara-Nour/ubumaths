@@ -3963,7 +3963,8 @@ de chaque terme », « On enlève la parenthèse précédée d'un − », « deu
 un facteur simple devant les parenthèses fait dire « chaque terme de la première parenthèse » au
 lieu de « du premier facteur ». La dernière ligne dit ce qu'elle fait : « On réduit » si des termes
 semblables se regroupent ; « On ordonne les termes » si seul l'ordre change dans une somme de
-monômes (« pourquoi » : puissances décroissantes de x, sinon l'ordre alphabétique) — l'ordre du
+monômes (« pourquoi » : puissances décroissantes de x, sinon l'ordre alphabétique ; avec `i`, « On
+écrit d'abord les termes sans i », D64) — l'ordre du
 module, lui, se fond dans la ligne précédente ; « On écrit chaque terme avec son coefficient »
 (`y/2` → `½y`) ou « On calcule chaque terme » (`(2x)²` → `4x²`) si un terme change d'écriture. Le
 titre d'identité ne nomme a et b que si l'expression n'écrit ni `a` ni `b` (`(a−2b)²` : la formule

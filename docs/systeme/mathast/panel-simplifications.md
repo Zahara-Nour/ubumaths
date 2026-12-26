@@ -43,7 +43,7 @@ si le moteur change, le test échoue tant que la page n'est pas mise à jour. Vu
 La colonne `expanded` est le **résultat** de l'intention. Les étapes que voit l'élève — le
 « Comment ? » de `.développer` (atelier) comme une correction d'exercice générée
 (`intent: 'expanded'`, option B du 2026-10-14) — ne sont pas sa trace : `explainExpansion`
-(`expand-explained.ts`) range ce résultat dans l'ordre du manuel (`expand-order.ts`) et le fait
+(`expand-explained.ts`) range ce résultat dans l'ordre du manuel (`expand-order.ts` ; avec `i`, les termes sans i d'abord, `(x+iy)²` → `x² − y² + 2ixy`, D64) et le fait
 rédiger par `expand-steps.ts`, qui finit dessus — voir
 [README § Les étapes de « développer »](README.md#les-étapes-de-développer-expand-stepsts).
 Ce panel n'en change pas.

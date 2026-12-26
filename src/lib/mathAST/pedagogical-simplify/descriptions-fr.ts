@@ -649,7 +649,9 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'expand-coefficients': () => 'Le coefficient s’écrit devant les lettres : y/2 = ½ y, x × 3 = 3x.',
 	'expand-order': () => 'On range les termes par puissances décroissantes de x.',
-	'expand-order-alphabetical': () => 'On range les termes dans l’ordre alphabétique des lettres.'
+	'expand-order-alphabetical': () => 'On range les termes dans l’ordre alphabétique des lettres.',
+	'expand-order-without-i': () =>
+		'Dans une somme avec i, on écrit d’abord les termes sans i, puis ceux où i est en facteur : x + iy.'
 };
 
 const COLLEGE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
