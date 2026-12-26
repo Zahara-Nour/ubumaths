@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, bloc codé et relu, PR 1 ouverte._
+_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, PR 1 (le bloc) mergée._
 
-- **État** : étape 1 (le bloc ` ```traverser `) codée, relue, PR 1 ouverte depuis `feat/peages` (la merger si elle ne l'est
-  pas : `pnpm pr:merger`). Pas encore en prod.
+- **État** : étape 1 (le bloc ` ```traverser `) mergée le 2026-12-26 (#4657). Pas encore en prod.
 - **Prochaine action** : PR 2, les modèles, avec sa propre phase 0 (niveaux, points du programme, coups de pouce) ;
   montrer d'abord un échantillon de grilles à David, avec les deux points « à regarder » de la fin du journal.
 - **En attente de David** : rien.
 - **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
 - **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
   `'verifs/<fichier>\.spec'`.
-- **Worktree** : `../ubumaths-wt-peages`, branche `feat/peages` (retirés au merge ; en rouvrir un pour la PR 2).
+- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour la PR 2.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).

@@ -85,7 +85,7 @@ Message par mauvaise option d'une **case choix écrite par l'auteur** (ancien n�
 
 Bloc **grille à rayer** (ancien n° 126, inspiré de Sumplete : grille de nombres tirée par le bloc, totaux au bout des lignes et des colonnes, l'élève raye des nombres pour que tout tombe juste, solution unique ; premier défi « jeu = bloc de question » ; 6 modèles publiés : 6e entiers et décimaux (6-114), 5e relatifs (5-019) ; journal [archivé](../archive/wip/comptes-mere-ubu-progress.md), le jeu de récréation reste à faire) — #4304, #4309, #4319, 2026-12-19.
 
-Bloc **grille à traverser** (` ```traverser `, 3e défi : un nombre traverse une grille de cases qui le changent ou le contrôlent, l'élève trace le chemin qui donne la valeur demandée ; relatifs entiers, contrôles comparaison, distance `|x − 2| < 5`, multiple ; solution unique ; journal [peages](peages-progress.md), modèles et jeu de récréation à faire) — 2026-12-26.
+Bloc **grille à traverser** (` ```traverser `, 3e défi : un nombre traverse une grille de cases qui le changent ou le contrôlent, l'élève trace le chemin qui donne la valeur demandée ; relatifs entiers, contrôles comparaison, distance `|x − 2| < 5`, multiple ; solution unique ; journal [peages](peages-progress.md), modèles et jeu de récréation à faire) — #4657, 2026-12-26.
 
 Compléter une série de Préparation déjà enregistrée depuis le fichier du chapitre (ancien n° 123 : ajouter les modèles dans ses `items`, en tête ou à une autre place ; `creer-series-chapitre.ts` les écrit, simulation d'abord, « à compléter : + n modèle(s) — … », `--publier` par David ; seuls des ajouts, retrait / ordre / réglage changé seulement signalés, série verrouillée par une évaluation commencée laissée) — #4003, 2026-12-13, lot `completer-serie`.
 
