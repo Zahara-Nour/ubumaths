@@ -335,7 +335,7 @@
 			<!-- Summary -->
 			{#if assignedStudents.length > 0}
 				<div class="border-t pt-3 text-sm text-muted-foreground">
-					{assignedStudents.length} eleve(s) assigne(s) individuellement
+					{assignedStudents.length} élève(s) assigné(s) individuellement
 				</div>
 			{/if}
 		</div>

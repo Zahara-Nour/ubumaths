@@ -304,7 +304,7 @@
 		</div>
 		{#if totalSelectedCount > 0}
 			<span class="text-sm font-medium text-primary">
-				{totalSelectedCount} eleve(s) selectionne(s)
+				{totalSelectedCount} élève(s) sélectionné(s)
 			</span>
 		{/if}
 	</div>
@@ -442,7 +442,7 @@
 								{/if}
 								<span class="font-medium text-muted-foreground">{cls.name}</span>
 								{#if selectedCount > 0}
-									<span class="text-xs text-primary">({selectedCount} selectionne(s))</span>
+									<span class="text-xs text-primary">({selectedCount} sélectionné(s))</span>
 								{:else}
 									<span class="text-xs text-muted-foreground">({cls.students.length} élèves)</span>
 								{/if}

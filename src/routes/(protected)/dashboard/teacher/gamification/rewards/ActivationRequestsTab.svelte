@@ -163,7 +163,7 @@
 		const diffMs = now.getTime() - date.getTime();
 		const diffMins = Math.floor(diffMs / 60000);
 
-		if (diffMins < 1) return "A l'instant";
+		if (diffMins < 1) return "À l'instant";
 		if (diffMins < 60) return `Il y a ${diffMins} min`;
 
 		const diffHours = Math.floor(diffMins / 60);
