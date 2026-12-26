@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : bloc en prod, échantillon de grilles prêt, phase 0 des modèles ouverte._
+_Mis à jour le 2026-12-26 : 6 modèles écrits, revue faite sans bloquant, deux questions à David avant la PR 2._
 
-- **État** : étape 1 (le bloc ` ```traverser `, #4657) en prod depuis la 0.182.0. Aucun modèle ne s'en sert encore.
-- **Prochaine action** : finir la phase 0 de la PR 2 (§ « PR 2 : les modèles », dernière question Q12), puis tests, règles de tirage retenues, modèles.
-- **En attente de David** : **Q12**, énoncé, coups de pouce et corrigé (textes proposés).
-- **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
-- **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
-  `'verifs/<fichier>\.spec'`.
+- **État** : bloc en prod (0.182.0) avec l'**ancien** tirage. PR 2 **pas ouverte** : sur la branche, deux règles de
+  tirage de plus et 6 modèles en fichiers, pas en base. Dernières vérifications à relire ou relancer (types, tests).
+- **En attente de David** : **Q13** et **Q14** (§ « Revue de la PR 2 »), une par une.
+- **Prochaine action** : ses réponses, les corrections de la revue, puis ouvrir et merger la PR 2.
+- **Ensuite** : `deploy:prod` (David) ; il crée les brouillons
+  (`pnpm tsx scripts/create-questions.ts --dir scripts/questions/traverser-modeles --publier`) ; migration de rangement ;
+  relecture dans `/dev/modeles` ; publication ; PR 3, la récréation.
+- **Pièges** : pas de brouillons avant cette mise en prod (l'ancien tirage donne d'autres grilles que les
+  `testSpecs`) ; `test:verifs` : écrire `'verifs/<fichier>\.spec'`, pas `peages`.
 - **Worktree** : `ubumaths-wt-peages`, branche `feat/peages-modeles`.
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
@@ -182,7 +185,7 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
   | Distances, petite       | 2de    | 2-246 | 3 × 3, 4 × 3 | + − ×, distances       | 3    | 3 min |
   | Distances, grande       | 2de    | 2-246 | 4 × 3, 4 × 4 | + − × carré, distances | 4    | 5 min |
 
-- **Q12** (posée le 2026-12-26) : les textes.
+- **Q12** : les textes. → **Validés (David, 2026-12-26)**.
   - Énoncé (les 6) : « Trouve le chemin qui donne la valeur demandée à la sortie. Pars de la case en haut à gauche,
     passe d'une case à sa voisine et sors par la case en bas à droite. Chaque case sert une fois au plus. » ; avec
     contrôles, en plus : « Une case « passe si » ne change pas le nombre : elle le laisse passer ou le bloque. »
@@ -190,3 +193,28 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
   - Avec comparaisons : le même, plus calculer son nombre avant d'entrer dans une case « passe si ».
   - Avec distances : « |x − 2| < 5 » se lit « x est à moins de 5 de 2 », donc entre −3 et 7.
   - Corrigé : la méthode, un exemple fixe, puis la grille résolue, ajoutée par le bloc.
+
+## PR 2 : écriture (2026-12-26)
+
+- **Tirage** : Q9 et Q10 dans `essayerTraverser` ; « tous les chemins » = les chemins complets, jusqu'au contrôle qui
+  bloque (une impasse n'est pas comptée). Tests rouges d'abord (7), puis verts.
+- **Mesure des 1 212 réglages** : `carré` sans contrôle dès 12 cases ne convient presque jamais (moins de 0,1 %, zéro
+  en 4 × 4) → refusé à l'écriture (36 réglages). Les 1 176 autres : au pire 0,27 % (4 × 4, + × carré, comparaison) ;
+  essais portés de 3 000 à 10 000 (50 ms au plus pour ce réglage).
+- **Modèles** : `docs/wip/questions/lot-traverser.py` ; simulation de `create-questions` : 6 verts, 36 specs.
+- **Vu à l'écran** (iPhone SE, banc de la carte, trois modèles posés provisoirement) : 4 × 3 en saisie, corrigés juste,
+  faux et vide, textes de correction. Pas vus : les coups de pouce et les grilles 4 × 4 de ces modèles.
+- Cas `traverser` du banc recalé sur la nouvelle grille ; il reste « inventé » jusqu'à la publication d'un vrai modèle.
+
+## Revue de la PR 2 (Opus, 2026-12-26) : aucun bloquant
+
+- **Q13 (à poser)** : coup de pouce et corrigé des distances n'expliquent que `|x − 2|`, alors que 63 à 86 % des
+  grilles de 2de ont une case comme `|x + 3| < 5`. Reco : ajouter « `|x + 3| < 5` : x + 3 = x − (−3), donc x est à
+  moins de 5 de −3 : strictement entre −8 et 2 ». Textes validés en Q12, donc à David de trancher.
+- **Q14 (à poser)** : la limite de 200 ne compte pas les impasses (tracés qui ne peuvent plus atteindre la sortie).
+  En comptant tout, elle est dépassée dans 63 grilles sur 300 (4 × 3) et 118 (4 × 4) du modèle 06, jusqu'à
+  57 millions ; modèle 04 : 9 et 21. David avait dit oui à « tous les chemins ». Reco : borner aussi les impasses, si
+  la mesure de tous les réglages le permet.
+- **À corriger** : « strictement entre −3 et 7 » (coup de pouce, 3e exemple du catalogue) ; dire l'exception des
+  impasses dans le catalogue, `ubumark.md` et la JSDoc de `tirerTraverser` si elle reste ; pire réglage mal nommé : sur
+  300 000 tirages, 0,29 % pour 4 × 4, + × carré, comparaison et multiple, détour.
