@@ -191,6 +191,7 @@ function pointAtCut(formula: MathNode, cut: ExactCut, exact: boolean): RegistryP
 	return {
 		x: cut.value,
 		y: y.value,
+		onCut: true,
 		...(x?.node && { exactX: x.node }),
 		...(y.node && { exactY: y.node })
 	};

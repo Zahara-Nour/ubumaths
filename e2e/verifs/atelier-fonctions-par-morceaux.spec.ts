@@ -70,6 +70,31 @@ test('Graphe : la courbe se trace', async ({ page }) => {
 	await page.screenshot({ path: test.info().outputPath('graphe-morceaux.png'), fullPage: false });
 });
 
+test('Graphe : zéros et extremums marqués, saut compris (V313)', async ({ page }) => {
+	expect((await calc(page, 'f(x) = x^2-1 pour x < 2 ; 5-x sinon')).refused).toBe(false);
+	await setConsole(page, false);
+	await openView(page, 'Graphe');
+	await expect(page.locator('.root-marker title')).toHaveText([
+		'Zéro : x = -1',
+		'Zéro : x = 1',
+		'Zéro : x = 5'
+	]);
+	await expect(page.locator('.extremum-marker title')).toHaveText([
+		'Min : (0 ; -1)',
+		'Max : (2 ; 3)'
+	]);
+	await page.screenshot({ path: test.info().outputPath('graphe-morceaux-points.png') });
+});
+
+test('Graphe : à un saut, le rond plein le plus bas est un minimum (V313)', async ({ page }) => {
+	expect((await calc(page, 'f(x) = x+1 pour x < 0 ; x-3 sinon')).refused).toBe(false);
+	await setConsole(page, false);
+	await openView(page, 'Graphe');
+	await expect(page.locator('.root-marker title')).toHaveText(['Zéro : x = -1', 'Zéro : x = 3']);
+	await expect(page.locator('.extremum-marker title')).toHaveText(['Min : (0 ; -3)']);
+	await page.screenshot({ path: test.info().outputPath('graphe-saut.png') });
+});
+
 // =============================================================================
 // PR 3 : morceau en un point, ronds des coupures (phase 0 du 2026-11-28)
 // =============================================================================

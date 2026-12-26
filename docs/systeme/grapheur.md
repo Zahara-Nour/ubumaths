@@ -112,6 +112,9 @@ toucher de la courbe ([calculatrice.md](calculatrice.md)).
   console ; avant, le dessin les cherchait par un balayage à lui, qui ratait une tangence entre deux
   courbes ou inventait une asymptote.
 - **Exact d'abord, approché en repli, sans le dire** quand l'exact manque ; jamais l'inverse.
+- **À un saut, le rond plein peut être un extremum** (David, 2026-12-26) : pour `x + 1 si x < 0,
+x − 3 sinon`, le point (0 ; −3) est marqué minimum, puisque f(0) est plus petit que toutes les
+  valeurs voisines. Un rond vide n'est jamais marqué, et un saut par-dessus l'axe n'est pas un zéro.
 - **Quatre couleurs × deux traits** (chantier couleurs) : au-delà, des couleurs ne restent pas
   distinctes pour un daltonien avec un contraste suffisant. Une courbe retient une couleur « de la
   palette », pas un code de couleur, pour suivre le mode sombre.
@@ -132,7 +135,6 @@ toucher de la courbe ([calculatrice.md](calculatrice.md)).
 
 ### Ce qu'on pourrait améliorer
 
-- Une **fonction par morceaux** n'a ni zéro ni extremum marqué (V313).
 - Au **doigt**, pas de survol : au-delà de 3 asymptotes dans la fenêtre, leurs équations ne se
   voient pas.
 - Pour un lecteur d'écran, la description du dessin est **sans accents** (« Graphique
@@ -185,6 +187,7 @@ _Vérifié le 2026-12-08._
 | `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                                                                                                 |
 | `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                                                                                               |
 | `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`) ; `.variations`, `.tangent`, `.integrate`, `.asymptotes` (C10b-2 à 4) |
+| `src/lib/grapheur/piecewise-points.ts`                                                     | Zéros, extremums et intersections, fonction par morceaux comprise (`zerosOf`, `extremaOf`, `crossingsOf`)                                                                                                    |
 | `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées                                                                   |
 | `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue                                                                               |
 | `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                                                                                              |
@@ -450,6 +453,17 @@ dérivée ne se calcule pas (√|x − 2| a son minimum en 2 ; |x − 2| s'étud
 ]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
 exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage
 dépend de son pas (sin(100x) sur ]0 ; 1000[) : le registre refuse, et aucun extremum n'est marqué.
+
+**Fonction par morceaux** (V313, `piecewise-points.ts`) : le registre ne relit pas `{ … si … }`.
+`zerosOf`, `extremaOf` et `crossingsOf` découpent la fenêtre aux coupures (`exactPiecewiseCuts`,
+celles des deux courbes pour une intersection) et posent la question de chaque morceau, sa formule
+seule ; une expression sans morceaux passe telle quelle. Chaque coupure est jugée à part, sur la
+valeur prise f(a) : zéro si elle est nulle, extremum si la courbe est du même côté à gauche et à
+droite (`senseBeside`), rien quand f n'est définie que d'un côté. `2f(x) + 1` suit ; une condition
+qui ne compare pas x seul à un nombre (`2x < 3`) ne donne aucun point. Avec un nombre à rallonge
+(curseur), le balayage numérique est fait morceau par morceau aussi. À une coupure (`onCut`), la
+marque n'a pas de contour blanc : il trouerait le rond plein, qui se lirait vide. Tests :
+`morceaux-points-remarquables.test.ts`.
 
 **Tangente et aire : au registre aussi** (PR C10b-3) : `.tangent <f> en x₀` et
 `.integrate <f> de a à b` (`tangentLine`, `integralLine`, réponse entière gardée par ligne :

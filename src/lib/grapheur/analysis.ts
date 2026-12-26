@@ -486,7 +486,8 @@ export function analyzeFunction(
 			x: point.x,
 			functionId,
 			confidence: point.exactX ? 1.0 : 0.9,
-			...(point.exactX ? { exactX: point.exactX } : {})
+			...(point.exactX ? { exactX: point.exactX } : {}),
+			...(point.onCut && { onCut: point.onCut })
 		}));
 
 		// Les extremums aussi (PR C10b-2) : `.variations f dans ]xMin ; xMax[`,
@@ -502,7 +503,8 @@ export function analyzeFunction(
 					functionId,
 					confidence: point.exactX ? 1.0 : 0.9,
 					...(point.exactX ? { exactX: point.exactX } : {}),
-					...(point.exactY ? { exactY: point.exactY } : {})
+					...(point.exactY ? { exactY: point.exactY } : {}),
+					...(point.onCut && { onCut: point.onCut })
 				}
 			];
 		});
@@ -510,15 +512,16 @@ export function analyzeFunction(
 		// Le balayage, morceau par morceau : sur la courbe entière, un saut
 		// par-dessus l'axe passait pour un zéro (V313)
 		const { expression } = analysisAst;
-		roots = zerosOf(expression, viewport, SWEPT).map(({ x }) => ({
+		roots = zerosOf(expression, viewport, SWEPT).map(({ x, onCut }) => ({
 			x,
 			functionId,
-			confidence: 0.9
+			confidence: 0.9,
+			...(onCut && { onCut })
 		}));
-		extrema = extremaOf(expression, viewport, SWEPT).flatMap(({ x, y, extremum: type }) =>
+		extrema = extremaOf(expression, viewport, SWEPT).flatMap(({ x, y, extremum: type, onCut }) =>
 			type === undefined || y < viewport.yMin || y > viewport.yMax
 				? []
-				: [{ x, y, type, functionId, confidence: 0.9 }]
+				: [{ x, y, type, functionId, confidence: 0.9, ...(onCut && { onCut }) }]
 		);
 	} else {
 		roots = findRoots(evaluator, viewport, functionId);
