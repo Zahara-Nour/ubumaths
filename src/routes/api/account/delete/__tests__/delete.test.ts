@@ -344,6 +344,8 @@ describe('DELETE /api/account/delete', () => {
 				expect.objectContaining({
 					user_id: TEST_USER.id,
 					status: 'requested',
+					// null = demandée par l'élève lui-même, pas par l'admin
+					requested_by: null,
 					ip_address: '127.0.0.1',
 					user_agent: 'test-agent'
 				})
