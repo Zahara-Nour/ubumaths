@@ -1,19 +1,19 @@
 ---
 title: Chantier classiques-tcomp-lois-densite — grands classiques des lois à densité (Terminale complémentaires)
 date: 2026-12-26
-status: en cours — fiches écrites, relues et simulées le 2026-12-26 ; publication par David
+status: en cours — PR #4662 mergée le 2026-12-26 ; brouillons à publier par David
 ---
 
 # Chantier classiques-tcomp-lois-densite — grands classiques de « Modéliser une durée aléatoire » (Tle comp.)
 
 ## Reprendre ici
 
-- **État** : les deux fiches (7 exercices, 14 variantes, FR et EN) sont écrites et relues page par page ; simulation prod et essai local réussis.
-- **Prochaine action** : après le merge et `--publier`, contrôle en base et PDF, puis clôture (ids dans `fiches-exercices.md` et `classiques-lots.md`).
-- **En attente de David** : lancer `pnpm classiques:creer data/fiches/classiques-tcomp-lois-densite --publier` depuis le dépôt principal, après le merge.
+- **État** : les deux fiches (7 exercices, 14 variantes, FR et EN) sont écrites et relues page par page ; simulation prod et essai local réussis ; PR #4662 mergée.
+- **Prochaine action** : après `--publier`, contrôle en base et PDF, puis clôture (ids dans `fiches-exercices.md` et `classiques-lots.md`).
+- **En attente de David** : lancer `pnpm classiques:creer data/fiches/classiques-tcomp-lois-densite --publier` depuis le dépôt principal.
 - **Pièges** : `fiche:verifier` depuis le worktree : `PYTHON_FICHES=<dépôt principal>/scripts/fiches/.venv/bin/python` ; ne jamais `git add -f` un
   dossier entier (PDF et PNG).
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-lois-densite`, branche `feat/classiques-tcomp-lois-densite`.
+- **Worktree** : retiré après le merge ; la suite se fait depuis le dépôt principal.
 
 ## Décisions
 
@@ -31,7 +31,7 @@ status: en cours — fiches écrites, relues et simulées le 2026-12-26 ; public
 - [x] Rédaction « Grands classiques » (5 exercices, 5 variantes autonomes), pages relues
 - [x] Rédaction « Pour aller plus loin » (2 exercices, 2 variantes autonomes), pages relues
 - [x] Simulation, essai local
-- [ ] PR
+- [x] PR #4662
 - [ ] `--publier` par David, contrôle en base et PDF
 
 ## À regarder à la relecture
