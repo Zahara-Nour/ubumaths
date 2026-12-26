@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-26, avant la première PR._
 
-- **État** : L171, L181, C55, C60, C66, V275, V276 codés et testés ; V271, V294 et L170 pas commencés.
-- **Prochaine action** : coder V271 et V294 dès la réponse de David, poser L170, finir la doc (`docs:check-a-jour`), revue Opus, PR.
-- **En attente de David** : phase 0 de V271 et V294 (pas de réponse encore), puis L170.
+- **État** : L171, L181, C55, C60, C66, V271, V275, V276 codés et testés ; V294 et L170 pas commencés.
+- **Prochaine action** : coder V294 dès la réponse de David, poser L170, finir la doc (`docs:check-a-jour`), revue Opus, PR.
+- **En attente de David** : phase 0 de V294 (pas de réponse encore), puis L170.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
 
@@ -48,6 +48,9 @@ _Mis à jour le 2026-12-26, avant la première PR._
 - **V276.1** : à corriger. Fait pour toute constante non nulle (`e`, `√2`).
 - **V276.2** : choix A, la racine exacte. Fait pour les racines cubiques (`∛2`, `∛(5/2)`), lues aussi
   dans `avec` / `dans`. `x⁴ − 2` et `x³ − x − 1` gardent le décimal.
-- **V271, V294** : pas de réponse encore.
+- **V271** : les trois changements validés. Valeur réduite par `reduced` (ou développée si plus
+  court), pas d'étape « Valeur » qui recopie sa ligne, refus quand f n'existe pas sur toute une
+  partie de [a ; b] (`undefinedStretch`) ; `x^{2/5}` et `⁵√(x²)`, définis sur ℝ, gardent leur valeur.
+- **V294** : pas de réponse encore.
 
 Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).

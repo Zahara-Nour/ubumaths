@@ -24,6 +24,7 @@ import { computeDomain, containsValue } from '../domain';
 import type { Domain } from '../domain/types';
 import { compile } from '../eval/compile';
 import { evaluate } from '../eval/evaluate';
+import { getVariables } from '../eval/substitute';
 import { isEvalValue } from '../eval/types';
 import { add, divide, multiply } from '../factory';
 import { numericNode } from '../common/numeric';
@@ -161,4 +162,50 @@ export function forbiddenValueOnInterval(
 	return forbidden
 		? { kind: 'forbidden', value: asFractions(forbidden.node) }
 		: { kind: 'defined' };
+}
+
+/**
+ * Raison (en français) pour laquelle f n'existe pas sur toute une PARTIE de
+ * [a ; b] (V271 : `1/x^{0,4}` pour x < 0, dont la primitive `⁵√(x³)` existe
+ * pourtant), ou `null`. Un point isolé (`1/√x` en 0) ne compte pas : l'intégrale
+ * peut converger. `null` aussi quand on ne sait pas : paramètres, domaine non
+ * résolu, famille périodique.
+ */
+export function undefinedStretch(
+	integrand: MathNode,
+	variable: string,
+	lower: number,
+	upper: number
+): string | null {
+	if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower === upper) return null;
+	if ([...getVariables(integrand)].some((name) => name !== variable)) return null;
+	const lo = Math.min(lower, upper);
+	const hi = Math.max(lower, upper);
+	let domain: Domain;
+	try {
+		const result = computeDomain(integrand, variable);
+		if ((result.unresolved?.length ?? 0) > 0) return null;
+		domain = result.domain;
+	} catch {
+		return null;
+	}
+	if (domain.kind !== 'interval_set' && domain.kind !== 'empty') return null;
+
+	const cuts = [
+		lo,
+		...candidatesOf(domain, lo)
+			.map(numericValueOrNaN)
+			.filter((value) => value > lo && value < hi)
+			.sort((p, q) => p - q),
+		hi
+	];
+	for (let i = 0; i + 1 < cuts.length; i++) {
+		// Le milieu de deux coupures voisines : jamais un point isolé du domaine
+		if (cuts[i + 1] - cuts[i] <= BOUND_TOLERANCE * Math.max(1, Math.abs(cuts[i]))) continue;
+		const middle = (cuts[i] + cuts[i + 1]) / 2;
+		if (containsValue(domain, middle)) continue;
+		const at = String(Math.round(middle * 1000) / 1000).replace('.', ',');
+		return `la fonction n'y est pas définie (${variable} ≈ ${at})`;
+	}
+	return null;
 }

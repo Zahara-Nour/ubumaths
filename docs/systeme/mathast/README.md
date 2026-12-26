@@ -1893,7 +1893,12 @@ _Vérifié le 2026-12-08 (puce « ln|u| ou ln u »)._
   ≳ 0,85 (`singularityKind` : |f| multiplié par plus de 50 entre les distances h et h/100 ; un
   pôle simple donne 100, l'ordre 1/2 donne 10). Prolongeable, 1/∛x, 1/√(2 − x) en 2,
   x/√(1 − x²) en 1 : acceptés ; un côté où f n'est pas définie (1/x^0,4 pour x < 0) ne compte
-  pas si l'autre est mesuré. Repli numérique : une singularité de f d'ordre < 0,85
+  pas si l'autre est mesuré. Troisième filet (V271, 2026-12-26), `undefinedStretch`
+  (`integration/forbidden-value.ts`) : f qui n'existe pas sur toute une partie de [a ; b]
+  (1/x^0,4 sur [−1 ; 1]) est refusée, d'après son domaine exact ; x^{2/5} et ⁵√(x²), définis
+  sur ℝ, gardent leur valeur. Étapes à paramètre (∫₀² ax dx) : la valeur est réduite (`2a`,
+  `literalValue` de `pedagogical-integration/pipeline.ts`), et l'étape « Valeur » n'a pas lieu
+  quand elle recopierait F(b) − F(a). Repli numérique : une singularité de f d'ordre < 0,85
   (1/√|x³ − 2|) garde sa valeur approchée ; refus = `status: 'unsupported'`,
   `value: null`, `error` en français (∫₀¹ eˣ/(eˣ − 2) compris). Il accepte une intégrale impropre
   convergente (∫₀¹ 1/√x = 2) que la version pédagogique refuserait (borne interdite) si elle
