@@ -6,6 +6,7 @@ couvre:
   - 'src/lib/server/games/**'
   - 'src/lib/server/polonais-masque/**'
   - 'src/lib/server/marketplace/**'
+  - src/lib/server/trade-partner-names.ts
   - src/lib/server/reward-journal-balance.ts
   - 'src/lib/server/riddle-*.ts'
   - 'src/lib/server/vip-card-*.ts'

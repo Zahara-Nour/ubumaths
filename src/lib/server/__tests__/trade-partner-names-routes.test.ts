@@ -37,11 +37,10 @@ import { GET as gidouillesHistory } from '../../../routes/api/student/gidouilles
 /** Client de la personne connectée : rend les lignes que sa RLS lui laisse. */
 function sessionClient(rows: Record<string, unknown>[]) {
 	const result = { data: rows, count: rows.length, error: null };
-	const query: Record<string, unknown> = {
-		then: (resolve: (value: unknown) => unknown) => resolve(result)
-	};
+	// Une vraie promesse, qui porte les méthodes chaînées du client Supabase
+	const query = Promise.resolve(result);
 	for (const method of ['select', 'eq', 'order', 'gte', 'lte', 'range', 'limit']) {
-		query[method] = () => query;
+		Object.assign(query, { [method]: () => query });
 	}
 	return { from: () => query };
 }
