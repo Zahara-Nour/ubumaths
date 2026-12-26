@@ -12,7 +12,7 @@ status: PR ouverte
 - **Prochaine action** : PR mergée, `--publier` par David, puis contrôle en base, PDF, clôture.
 - **En attente de David** : rien.
 - **Pièges** : ni factorielle, ni loi des grands nombres, ni Bienaymé-Tchebychev (Terminale spécialité) ; E et σ de la loi binomiale : admis, disponibles.
-- **Worktree** : `../ubumaths-wt-classiques-tcomp-loi-binomiale`, branche `feat/classiques-tcomp-loi-binomiale`.
+- **Worktree** : `../ubumaths-wt-classiques-tcomp-loi-binomiale`, branche `feat/classiques-tcomp-loi-binomiale-sources` (#4656).
 
 ## Décisions
 
