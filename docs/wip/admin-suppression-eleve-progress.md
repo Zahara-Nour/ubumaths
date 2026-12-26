@@ -151,3 +151,11 @@ phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
   adressées à l'élève seul (`target_user_ids` est un tableau, pas de clé étrangère).
 - L'export RGPD d'un élève dit « un élève » pour ses partenaires (donnée d'un tiers).
 - Preuve rouge sans la migration : 3 sur 3.
+- Revues du 2026-12-26 : `security-auditor` sans finding bloquant, personne ne gagne d'accès. Deux
+  notifications oubliées, corrigées : signalement d'erreur au prof (`create_error_report_notification`)
+  et compte en attente aux admins (`notifyAdminsOfPendingUser`). Preuve rouge refaite.
+- ⚠️ Ordre : `db:migrate` AVANT `deploy:prod` (le nouveau code écrit `about_user_id`).
+- Pour la PR 2 bis (anciennes lignes) : remplir `counterpart_id` depuis `metadata.traded_to` /
+  `received_from`, puis retirer aussi ces identifiants pour un compte disparu.
+- Limite acceptée : un nom tapé en texte libre (message d'une erreur critique) échappe à
+  `about_user_id` ; la notification expire en 30 jours.

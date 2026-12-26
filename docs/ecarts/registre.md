@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V419 · L274 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V419 · L274 · M82 · C72 · D65 · T62 · E125
 
 ## Écarts
 
@@ -905,3 +905,4 @@ Derniers numéros : V419 · L274 · M82 · C72 · D64 · T62 · E125
 - V417 · bug visible · mathAST · Écriture exacte (exact-value.ts, hasDecimalOutsideLogarithm) : \ln(0,1)+0,5 rend 1/2 − ln 2 − ln 5 et 0,5\ln(0,1) rend −(ln 2 + ln 5)/2 ; le décimal du logarithme devrait rester (choix A de David pour L170, qui ne vaut que sans autre décimal à côté). Valeurs justes. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
 - V418 · bug visible · mathAST · Écriture exacte (exact-value.ts) : \log(0,02) rend −log 2 − 2 log 5 ; le choix A de L170 (garder le décimal tapé) ne traite que ln. Valeur juste. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
 - V419 · bug visible · mathAST · .intégrer 1/\sqrt[5]{x^2} de -1 à 1 rend −5/3 ⁵√((−1)³) + 5/3 au lieu de 10/3 : la racine cinquième d’un cube négatif n’est pas calculée. Valeur juste. Relevé pendant V271 (mathast-divers-2, #4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
+- D65 · décision produit · sécurité · Les comptes connectés gardent les droits INSERT, UPDATE, DELETE sur gidouilles_activity, reward_events et vip_cards_activity ; seule l'absence de policy d'écriture les arrête. Les retirer, comme pour notifications (L268). · preuve : à la main · à faire
