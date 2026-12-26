@@ -1,0 +1,14 @@
+{
+	"title": "Six questions : courbe d'une dérivée et limites de suites",
+	"category": "synthese",
+	"format": "mcq",
+	"themes": ["derivation", "convexite", "suites", "limites-suites"],
+	"points": ["TSPE-588", "TSPE-589", "1SPE-401", "TSPE-385", "TSPE-578"],
+	"tags": [],
+	"official": "22-MATJ2ME1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"« Questions 1 à 3 ci-dessous » comme dans la source (« pages suivantes » dans le PDF agrandi).",
+		"Courbe de f' : quadrillage de 0,5 en 0,5 (0,25 dans l'officiel), pour que les abscisses entières soient graduées."
+	]
+}

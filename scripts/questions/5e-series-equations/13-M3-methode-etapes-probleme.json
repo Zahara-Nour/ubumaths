@@ -1,0 +1,97 @@
+{
+	"id": "a0fad2ef-470d-49a0-a8b8-387e24fddf9a",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "5-044"
+	},
+	"title": "Méthode : résoudre un problème par une équation, les étapes",
+	"description": "Étapes à ranger pour résoudre un problème par une équation : inconnue, équation, résolution, vérification, réponse (un âge, un prix)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« Dans $6$ ans, Tom aura $19$ ans. Quel âge a-t-il aujourd'hui ? » Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Choisir l'inconnue : $x$ est l'âge de Tom aujourd'hui\n- Écrire l'équation : $x + 6 = 19$\n- Résoudre : $x = 19 - 6 = 13$\n- Vérifier : $13 + 6 = 19$\n- Répondre : Tom a $13$ ans aujourd'hui\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On choisit l'inconnue, on écrit l'équation, on la résout, on vérifie dans l'énoncé, puis on répond par une phrase."
+				]
+			},
+			"hint": "Que faut-il savoir avant d'écrire l'équation ?"
+		},
+		{
+			"statement": "« $4$ places de cinéma coûtent $34$ €. Quel est le prix d'une place ? » Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Choisir l'inconnue : $x$ est le prix d'une place, en euros\n- Écrire l'équation : $4x = 34$\n- Résoudre : $x = 34 \\div 4 = 8{,}5$\n- Vérifier : $4 \\times 8{,}5 = 34$\n- Répondre : une place coûte $8{,}50$ €\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On choisit l'inconnue, on écrit l'équation, on la résout, on vérifie dans l'énoncé, puis on répond par une phrase."
+				]
+			},
+			"hint": "Que faut-il savoir avant d'écrire l'équation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

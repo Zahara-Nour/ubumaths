@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les nombres $x>2$ sont à droite de $2$ sur la droite des réels : $2{,}1$ ; $2{,}01$ ; $2{,}001$…"
+					"{{solution:html}}. Les nombres $x>2$ sont à droite de $2$ sur la droite des réels : $2{,}1$ ; $2{,}01$ ; $2{,}001$…"
 				]
 			},
 			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux limites sont différentes : $f$ n'a pas de limite en $a$. On donne alors la limite à gauche et la limite à droite."
+					"{{solution:html}}. Les deux limites sont différentes : $f$ n'a pas de limite en $a$. On donne alors la limite à gauche et la limite à droite."
 				]
 			},
 			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À droite, $\\dfrac{1}{x}$ tend vers $+\\infty$ ; à gauche, vers $-\\infty$.",
+					"{{solution:html}}. À droite, $\\dfrac{1}{x}$ tend vers $+\\infty$ ; à gauche, vers $-\\infty$.",
 					"Les deux limites sont différentes : il n'y a pas de limite en $0$, mais une asymptote verticale $x=0$."
 				]
 			},

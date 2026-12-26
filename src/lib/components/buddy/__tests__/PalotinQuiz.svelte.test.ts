@@ -11,4 +11,12 @@ describe('PalotinQuiz', () => {
 			.toBeVisible();
 		expect(screen.container.querySelectorAll('h1')).toHaveLength(0);
 	});
+
+	// V347 : accents de l'introduction
+	it('« Réponds à 4 questions pour découvrir »', async () => {
+		const screen = await render(PalotinQuiz, { props: { onComplete: () => {} } });
+		await expect
+			.element(screen.getByText(/Réponds à 4 questions pour\s+découvrir lequel/))
+			.toBeVisible();
+	});
 });

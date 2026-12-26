@@ -12,6 +12,8 @@
 
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import ReviewSession from '#lib/components/srs/ReviewSession.svelte';
@@ -53,7 +55,11 @@
 
 <div class="study-session-page">
 	<h1 class="sr-only">Session de révision</h1>
-	<BackLink href={quitHref} label="Quitter" kind="quit" class="mb-6" />
+	<div class="mb-6 flex items-center gap-2">
+		<BackLink href={quitHref} label="Quitter" kind="quit" class="mb-0" />
+		<PalotinSeanceBadge />
+		<ReportProblemButton place="page" />
+	</div>
 
 	<!-- Review Session -->
 	{#if deckId}

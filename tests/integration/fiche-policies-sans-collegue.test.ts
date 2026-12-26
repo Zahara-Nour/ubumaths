@@ -120,7 +120,7 @@ beforeAll(async () => {
 
 	const exo = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[RUN, profA.id]
 	);
 	const version = await un<{ id: string }>(

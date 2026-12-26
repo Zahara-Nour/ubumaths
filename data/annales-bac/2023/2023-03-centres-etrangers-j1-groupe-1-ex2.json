@@ -1,0 +1,30 @@
+{
+	"title": "L'entretien d'un parc de trottinettes électriques",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-387",
+		"TSPE-386",
+		"1SPE-225",
+		"TSPE-402",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619"
+	],
+	"tags": [],
+	"official": "23-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Partie B, questions 2 et 3 : le sujet ne donne pas d'arrondi ; valeurs arrondies au millième dans la correction."
+	]
+}

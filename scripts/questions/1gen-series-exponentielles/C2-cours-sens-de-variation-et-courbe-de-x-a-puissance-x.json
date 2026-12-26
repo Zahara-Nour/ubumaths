@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Pour $a>1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ : plus l'exposant est grand, plus $a^x$ est grand."
+					"{{solution:html}}. Pour $a>1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ : plus l'exposant est grand, plus $a^x$ est grand."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Pour $0<a<1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : multiplier par un nombre plus petit que $1$ fait diminuer."
+					"{{solution:html}}. Pour $0<a<1$, $x\\mapsto a^x$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : multiplier par un nombre plus petit que $1$ fait diminuer."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $1^x=1$ pour tout $x$ : la fonction est $\\textcolor{{{color:primary.0}}}{\\text{constante}}$."
+					"{{solution:html}}. $1^x=1$ pour tout $x$ : la fonction est $\\textcolor{{{color:primary.0}}}{\\text{constante}}$."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $a^0=1$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;1)}$ est sur la courbe, quel que soit $a$."
+					"{{solution:html}}. $a^0=1$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;1)}$ est sur la courbe, quel que soit $a$."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $a^1=a$ : le point $\\textcolor{{{color:primary.0}}}{(1\\,;a)}$ est sur la courbe. On y lit la valeur de $a$."
+					"{{solution:html}}. $a^1=a$ : le point $\\textcolor{{{color:primary.0}}}{(1\\,;a)}$ est sur la courbe. On y lit la valeur de $a$."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."
@@ -106,7 +106,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} La fonction prolonge la suite : toutes deux sont $\\textcolor{{{color:primary.0}}}{\\text{croissantes}}$ si $a>1$, $\\textcolor{{{color:primary.0}}}{\\text{décroissantes}}$ si $0<a<1$."
+					"{{solution:html}}. La fonction prolonge la suite : toutes deux sont $\\textcolor{{{color:primary.0}}}{\\text{croissantes}}$ si $a>1$, $\\textcolor{{{color:primary.0}}}{\\text{décroissantes}}$ si $0<a<1$."
 				]
 			},
 			"hint": "Compare a à 1, comme pour la raison d'une suite géométrique."

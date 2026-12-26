@@ -1,0 +1,26 @@
+{
+	"title": "Vrai ou faux : exponentielles, tangente et fonction convexe",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"exponentielle",
+		"limites-fonctions",
+		"continuite-tvi",
+		"convexite",
+		"derivation"
+	],
+	"points": [
+		"TSPE-626",
+		"1SPE-272",
+		"TSPE-413",
+		"TSPE-583",
+		"TSPE-430",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": "21-MATJ1AN1",
+	"notes": [
+		"Exercice A, au choix du candidat.",
+		"Affirmation 3 : parenthèses ajoutées autour de l'expression sous la limite."
+	]
+}

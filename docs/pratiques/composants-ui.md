@@ -109,6 +109,7 @@ de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse 
 | `triggerAriaLabel`                                                           | `string`                                                 | `placeholder`                                  | Nom accessible du déclencheur (voir ci-dessous) |
 | `class`                                                                      | `string`                                                 | —                                              |                                                 |
 | `onValueChange`                                                              | `(value) => void`                                        | —                                              | Callback à préférer                             |
+| `portalTo`                                                                   | `HTMLElement \| string`                                  | `body`                                         | Où accrocher la liste ouverte (voir ci-dessous) |
 | `onchange`                                                                   | `(value) => void`                                        | —                                              | Alias rétro-compatible                          |
 | `disabled`, `required`, `name`, `id`, `open`, `onOpenChange`, `contentProps` | —                                                        | —                                              | Passés à Bits UI                                |
 
@@ -116,6 +117,19 @@ de la bibliothèque d'origine ; écrire la destination du retour dans l'adresse 
 jamais de son contenu. Il vaut `triggerAriaLabel`, sinon `placeholder`, sinon la valeur affichée.
 `triggerAriaLabel` doit contenir la valeur choisie (« Avec la liste M ») : le `placeholder` seul ne
 l'annonce pas. Dans un test : `page.getByRole('combobox', { name: … })`, jamais `'button'`.
+
+**Dans un `<dialog>` natif ouvert par `showModal()`** : passer le dialog à `portalTo`
+(`let dialog = $state<HTMLDialogElement>()`, `bind:this={dialog}`). Accrochée à `body`, la liste
+s'ouvre sous la couche du dialog et ne se clique pas (page d'organisation d'une école, lot
+`selects-natifs`).
+
+**Hauteur de la liste** : 24rem au plus, et jamais plus que la place restante à l'écran
+(`--bits-select-content-available-height`, donnée par Bits UI). Une classe passée par
+`contentProps.class` remplace celle du composant : y garder ce même `max-h-[min(…)]`, sinon les
+derniers choix sortent d'un écran de téléphone (E125).
+
+**Garde** : `pnpm lint` (règle `no-restricted-syntax` d'`eslint.config.js`) refuse `<select>` et
+`<input type="checkbox">` natifs dans les `.svelte`, hors `ui/` (Shadcn) et pages `/dev/`.
 
 ### Usages canoniques
 
@@ -208,7 +222,7 @@ Règle tranchée par David le 2026-10-11. **Fichier** : `src/lib/components/navi
 
 **Où** : en haut de la page, **au-dessus du `h1`**, sur sa propre ligne. Le titre reste aligné avec le contenu et rien ne déborde sur mobile.
 
-**Où il mène** : à la **page parente, lue dans l'adresse de la page** — jamais `history.back()`, jamais `goto()` dans un `onclick`. Une page qui a deux parents possibles le dit dans son adresse : un exercice ouvert depuis une fiche porte `?fiche=<uuid>` (`worksheetReturnHref`, `src/lib/worksheets/exercise-edit-link.ts`) ; le journal d'un élève ouvert depuis l'accueil porte `?depuis=accueil`, depuis son suivi `?depuis=suivi`, le suivi d'un élève ouvert depuis l'analytique `?depuis=analytique&classe=<uuid>`, les résultats d'un contrôle ouverts depuis ce suivi `?depuis=suivi&eleve=<uuid>`, une session de révision lancée depuis le Programme `?depuis=programme` (son `?mode=saisie` ou `?mode=qcm` ne touche pas au retour), la page d'une notion ouverte depuis le deck « Programme » aussi, l'aperçu « vue élève » d'une affectation ouvert depuis un signalement `?depuis=signalement&signalement=<uuid>`, les copies par élève d'une affectation ouvertes depuis son aperçu `?depuis=apercu`, l'exercice hors fiche d'un élève ouvert depuis un chapitre de cours `?depuis=cours&chapitre=<uuid>`, l'exercice, la fiche ou la série d'un professeur ouverts depuis l'aperçu d'un modèle de chapitre `?depuis=apercu-modele&modele=<uuid>` (retour à l'aperçu), une série d'Automaths lancée par le travail libre `?depuis=travail-libre` (« Quitter » mène alors à `/automaths`, pas au panier), une série lancée depuis « Mes séries » du prof `?depuis=series` (« Quitter » et le bouton de fin mènent à `/dashboard/teacher/series`), les automatismes du jour lancés depuis « Mon travail » `?depuis=mon-travail` (retour à `/dashboard/student/work`) (`src/lib/navigation/return-links.ts`, qui écrit le lien et le relit).
+**Où il mène** : à la **page parente, lue dans l'adresse de la page** — jamais `history.back()`, jamais `goto()` dans un `onclick`. Une page qui a deux parents possibles le dit dans son adresse : un exercice ouvert depuis une fiche porte `?fiche=<uuid>` (`worksheetReturnHref`, `src/lib/worksheets/exercise-edit-link.ts`) ; le journal d'un élève ouvert depuis l'accueil porte `?depuis=accueil`, depuis son suivi `?depuis=suivi`, le suivi d'un élève ouvert depuis l'analytique `?depuis=analytique&classe=<uuid>`, les résultats d'un contrôle ouverts depuis ce suivi `?depuis=suivi&eleve=<uuid>`, une session de révision lancée depuis le Programme `?depuis=programme` (son `?mode=saisie` ou `?mode=qcm` ne touche pas au retour), la page d'une notion ouverte depuis le deck « Programme » aussi, l'aperçu « vue élève » d'une affectation ouvert depuis un signalement `?depuis=signalement&signalement=<uuid>`, les copies par élève d'une affectation ouvertes depuis son aperçu `?depuis=apercu`, l'exercice hors fiche d'un élève ouvert depuis un chapitre de cours `?depuis=cours&chapitre=<uuid>`, l'exercice, la fiche ou la série d'un professeur ouverts depuis l'aperçu d'un modèle de chapitre `?depuis=apercu-modele&modele=<uuid>` (retour à l'aperçu), une série d'Automaths lancée par le travail libre `?depuis=travail-libre` (« Quitter » mène alors à `/automaths`, pas au panier), une série lancée depuis « Mes séries » du prof `?depuis=series` (« Quitter » et le bouton de fin mènent à `/dashboard/teacher/series`), les automatismes du jour et une série donnée lancés depuis « Mon travail » `?depuis=mon-travail` (retour à `/dashboard/student/work`) (`src/lib/navigation/return-links.ts`, qui écrit le lien et le relit).
 
 Pourquoi : la destination écrite dans le lien est la même après un lien partagé, dans un nouvel onglet ou après un rechargement, et le libellé peut l'annoncer avant le clic. Revenir là où on était, c'est le rôle du bouton retour du navigateur, que ce lien ne double pas.
 

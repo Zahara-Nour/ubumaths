@@ -28,7 +28,7 @@ quelqu'un d'autre agit. Il sert à sept endroits :
 
 | Où                           | Ce qui arrive sans recharger                                                                            |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Notifications**            | une notification envoyée par le prof (ou par Chiphre) apparaît dans la cloche                           |
+| **Notifications**            | une notification écrite par Chiphre apparaît dans la cloche                                             |
 | **Succès** (élève)           | le bandeau « Succès débloqué » s'affiche dès que l'élève gagne un succès                                |
 | **Chat**                     | les messages et les réactions des autres apparaissent dans la conversation ouverte                      |
 | **Échange de cartes** (troc) | l'offre de l'autre élève, sa validation, l'annulation ; un petit chat de l'échange ; s'il est là ou non |
@@ -288,6 +288,10 @@ endroit qui affiche le toast « Succès débloqué ».
   `loadMoreMessages`, `sendMessage`, `setActiveConversation`, `toggleReaction`, `create1on1Chat`
   (null si pas amis), `reportMessage` (POST `/api/chat/reports`), `cleanup`. Reconnexion par
   conversation (`reconnectConversation`).
+- Personnel : `loadStaffDirectory` lit `get_staff_directory()` une fois par ouverture du chat, pour
+  nommer un expéditeur que la RLS masque et pour `staffIds`, qui décide où « Supprimer » s'affiche
+  chez le prof ([messagerie-et-moderation.md](messagerie-et-moderation.md)). `null` = inconnu :
+  relu à la conversation suivante.
 - Rendu : `src/lib/components/chat/ChatMessageList.svelte` affiche les messages en **mode
   restreint** (`src/lib/components/markdown/restricted-rendering.ts`) — chantier vivant :
   [chat-rendu-restreint](../wip/chat-rendu-restreint-progress.md).

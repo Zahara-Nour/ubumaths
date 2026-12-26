@@ -13,6 +13,8 @@ import { isCircle, isPointElement, type GeoElement } from '#lib/geometry-core/ty
 import { geoToNumber } from '#lib/geometry-core/compute/to-number.ts';
 import { circleToSVG } from '#lib/geometry-core/rendering/svg-primitives.ts';
 import { createTransformer } from '#lib/geometry-core/viewport/viewport.ts';
+import type { DrawnObject } from './answer';
+import type { ResolvedEpure } from './epure';
 import type { Trait } from './instruments';
 import { ConstructionAuthorError, type Position } from './judge';
 import { registerConstructionPositions, type ConstructionGeometry } from './positions';
@@ -23,7 +25,8 @@ import type { FigureHeader } from '#lib/ubumark/types/figure.ts';
 import {
 	centeredCircleOf,
 	regionCircles,
-	type ConstructionCheck
+	type ConstructionCheck,
+	type EpureSpec
 } from '#lib/ubumark/types/construction.ts';
 
 /** Position de chaque point NOMMÉ d'une scène (le nom affiché : A, B…) */
@@ -44,11 +47,8 @@ export function allNamedPointPositions(scene: FigureScene): Map<string, Position
 	const points = new Map<string, Position>();
 	for (const element of scene.figure.getAllElements()) {
 		if (!isPointElement(element) || !element.label) continue;
-		const position = scene.figure.getPosition(element.id);
-		if (!position) continue;
-		const x = geoToNumber(position.x);
-		const y = geoToNumber(position.y);
-		if (Number.isFinite(x) && Number.isFinite(y)) points.set(element.label, { x, y });
+		const position = numericPosition(scene, element.id);
+		if (position) points.set(element.label, position);
 	}
 	return points;
 }
@@ -83,13 +83,7 @@ function circleOf(element: GeoElement, scene: FigureScene): ExpectedCircle | nul
  * non ; quadrillage et fenêtre de l'en-tête.
  */
 export function figureShapes(scene: FigureScene, header: FigureHeader): FigureShapes {
-	const position = (id: string): Position | null => {
-		const p = scene.figure.getPosition(id);
-		if (!p) return null;
-		const x = geoToNumber(p.x);
-		const y = geoToNumber(p.y);
-		return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
-	};
+	const position = (id: string) => numericPosition(scene, id);
 	const label = (id: string) => scene.figure.getElementById(id)?.label || null;
 	const segments: FigureSegment[] = [];
 	const addSegment = (owner: string, from: string, to: string, dashed: boolean) => {
@@ -201,7 +195,9 @@ export function expectedPoints(
 		const node = parseFigureContent(`${figureSource}\n${EXPECTED_NAME} = ${check.expression}`);
 		const { scene, errors: sceneErrors } = buildFigureScene(node);
 		if (check.kind === 'point') {
-			const position = scene ? allNamedPointPositions(scene).get(EXPECTED_NAME) : undefined;
+			const element = scene ? expectedElement(scene) : null;
+			const position =
+				scene && element && isPointElement(element) ? numericPosition(scene, element.id) : null;
 			if (position) {
 				positions.set(check.name, position);
 				continue;
@@ -213,14 +209,8 @@ export function expectedPoints(
 				continue;
 			}
 		} else if (scene) {
-			// `cercle(O, rayon=distance(D, E))` : la distance intérieure porte aussi le nom
-			// interne ; on prend l'élément qui est un cercle (n° 19)
-			const circle =
-				scene.figure
-					.getAllElements()
-					.filter((e) => e.label === EXPECTED_NAME)
-					.map((e) => circleOf(e, scene))
-					.find((c) => c !== null) ?? null;
+			const element = expectedElement(scene);
+			const circle = element && circleOf(element, scene);
 			if (circle) {
 				circles.set(check.name, circle);
 				continue;
@@ -235,18 +225,100 @@ export function expectedPoints(
 	return { positions, lines, circles, errors };
 }
 
+/**
+ * L'objet que vaut l'expression attendue, lu par la valeur du nom interne et pas par son
+ * étiquette seule : les objets intérieurs la portent aussi (`perpendiculaire(A, droite(O, A))`,
+ * `cercle(O, rayon=distance(D, E))`). Un objet de la figure repris tel quel garde son propre
+ * nom : il n'y a rien à construire, null.
+ */
+function expectedElement(scene: FigureScene): GeoElement | null {
+	const id = scene.elementIdOf(EXPECTED_NAME);
+	const element = id ? scene.figure.getElementById(id) : undefined;
+	return element?.label === EXPECTED_NAME ? element : null;
+}
+
+/** Position numérique d'un point ; null si elle ne se calcule pas */
+function numericPosition(scene: FigureScene, id: string): Position | null {
+	const p = scene.figure.getPosition(id);
+	if (!p) return null;
+	const x = geoToNumber(p.x);
+	const y = geoToNumber(p.y);
+	return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
+}
+
 /** La droite (entière) que donne l'expression, par deux de ses points ; null sinon */
 function expectedLine(scene: FigureScene): SimpleCorrectionLine | null {
-	const element = scene.figure.getAllElements().find((e) => e.label === EXPECTED_NAME);
+	const element = expectedElement(scene);
 	if (!element || element.type !== 'line') return null;
-	const ends = straightEnds(element);
-	if (!ends) return null;
-	const [a, b] = ends.map((id) => {
-		const p = scene.figure.getPosition(id);
-		return p ? { x: geoToNumber(p.x), y: geoToNumber(p.y) } : null;
+	const a = numericPosition(scene, element.point1Id);
+	const b = numericPosition(scene, element.point2Id);
+	return a && b ? { a, b } : null;
+}
+
+/**
+ * La solution d'une épure (`tracer: …`), calculée dans une figure à part : chaque trait
+ * comme l'élève le tracerait, par les points nommés qui le portent
+ */
+export function resolveEpure(
+	figureSource: string,
+	{ budget, steps, named }: EpureSpec
+): ResolvedEpure {
+	// Un nom repris redéfinirait un objet de la figure en silence
+	const taken = new Set(
+		figureSource.split('\n').flatMap((l) => /^\s*([A-Za-z][A-Za-z0-9_]*)\s*=/.exec(l)?.[1] ?? [])
+	);
+	for (const { name, line } of steps) {
+		if (taken.has(name)) {
+			const error = `Ligne ${line} : le nom ${name} est déjà pris`;
+			return { budget, solution: [], crossings: [], named: [], error };
+		}
+		taken.add(name);
+	}
+	const script = steps.map((s) => `${s.name} = ${s.expression}`);
+	const node = parseFigureContent([figureSource, ...script].join('\n'));
+	const { scene, errors } = buildFigureScene(node);
+	// Les lignes `tracer:` sont calculées après la figure : une erreur dit la ligne de l'auteur
+	const figureLines = figureSource.split('\n').length;
+	const messages = [...node.errors, ...errors].map((e) =>
+		e.message.replace(/^Ligne (\d+)/, (text, line: string) => {
+			const step = steps[Number(line) - figureLines - 1];
+			return step ? `Ligne ${step.line}` : text;
+		})
+	);
+	const positions = scene ? allNamedPointPositions(scene) : new Map<string, Position>();
+	let missing: string | null = null;
+	const at = (name: string): Position => {
+		const position = positions.get(name);
+		if (!position) missing ??= name;
+		return position ?? { x: 0, y: 0 };
+	};
+	const crossings = steps.flatMap((s) => (s.trace ? [] : [{ name: s.name, at: at(s.name) }]));
+	const solution = steps.flatMap(({ trace }): DrawnObject[] => {
+		if (!trace) return [];
+		if (trace.kind === 'cercle') {
+			const [c, p] = [at(trace.center), at(trace.through)];
+			return [{ kind: 'cercle', cx: c.x, cy: c.y, x: p.x, y: p.y }];
+		}
+		if (trace.kind === 'report') {
+			const [c, a, b] = [at(trace.center), at(trace.from), at(trace.to)];
+			return [{ kind: 'report', cx: c.x, cy: c.y, ax: a.x, ay: a.y, bx: b.x, by: b.y }];
+		}
+		const [p, q] = trace.points.map(at);
+		return [{ kind: trace.kind, x1: p.x, y1: p.y, x2: q.x, y2: q.y }];
 	});
-	if (!a || !b || ![a.x, a.y, b.x, b.y].every(Number.isFinite)) return null;
-	return { a, b };
+	const error =
+		messages.length > 0
+			? `la solution ne se calcule pas (${messages.join(' ; ')})`
+			: missing
+				? `le point ${missing} n’existe pas`
+				: null;
+	return {
+		budget,
+		solution: error ? [] : solution,
+		crossings,
+		named: named.map((name) => ({ name, at: positions.get(name) ?? null })),
+		error
+	};
 }
 
 function resolveGeometry(source: string): ConstructionGeometry {
@@ -260,7 +332,11 @@ function resolveGeometry(source: string): ConstructionGeometry {
 	}
 	return {
 		points: allNamedPointPositions(scene),
-		shapes: { ...figureShapes(scene, node.header), tools: spec.tools },
+		shapes: {
+			...figureShapes(scene, node.header),
+			tools: spec.tools,
+			...(spec.epure && { epure: resolveEpure(figureSource, spec.epure) })
+		},
 		expected: expectedPoints(figureSource, spec.checks)
 	};
 }

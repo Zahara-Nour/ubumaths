@@ -28,6 +28,17 @@ import {
 const currentStudent = vi.hoisted(() => ({ id: '' }));
 
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+const serverReads = vi.hoisted(() => ({ fail: false }));
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const { serviceClientMock } = await import('#lib/server/worksheets/__tests__/table-mock.ts');
+	const { createServiceRoleClient } = serviceClientMock();
+	return {
+		createServiceRoleClient: () => {
+			if (serverReads.fail) throw new Error('client service en panne');
+			return createServiceRoleClient();
+		}
+	};
+});
 vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
 	(
 		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
@@ -102,10 +113,15 @@ function assignmentRow(
 	};
 }
 
+/** Thèmes d'un exercice, tels que la jointure `EXERCISE_THEME_LINKS` les rend. */
+const themeLinks = (name: string, key: string) => [
+	{ theme: { name, position: 1, group: { key, position: 1 } } }
+];
+
 function supabase(
 	guidanceLevel: string,
 	individualized: boolean,
-	exercise: ReturnType<typeof twoLevelExercise> & { topic?: string | null } = twoLevelExercise(),
+	exercise: ReturnType<typeof twoLevelExercise> & { theme_links?: unknown } = twoLevelExercise(),
 	config: Record<string, unknown> = {},
 	type = 'worksheet',
 	answerFrameLines: unknown = null
@@ -209,6 +225,26 @@ describe('API élève : la copie suit l’affectation', () => {
 		expect(JSON.stringify(view)).not.toContain('PERIME');
 	});
 
+	it('la lecture faite avec les droits de l’élève ne demande pas la version (elle porte la correction)', async () => {
+		const mock = supabase('guided', false);
+		await fetchCopy(mock, STUDENTS[0]);
+		const reads = mock.selects.filter((s) => s.table === 'worksheet_exercises');
+		// 1re lecture : l'élève ; 2e : le serveur, pour ces seules lignes
+		expect(reads).toHaveLength(2);
+		expect(reads[0].columns).not.toContain('exercise_versions');
+		expect(reads[1].columns).toContain('exercise_versions');
+	});
+
+	it('contenu illisible : une erreur, jamais une fiche vide', async () => {
+		const mock = supabase('guided', false);
+		serverReads.fail = true;
+		try {
+			await expect(fetchCopy(mock, STUDENTS[0])).rejects.toMatchObject({ status: 500 });
+		} finally {
+			serverReads.fail = false;
+		}
+	});
+
 	it('niveau autonome : TOUS les élèves reçoivent la version autonome', async () => {
 		for (const studentId of STUDENTS) {
 			const view = await fetchCopy(supabase('autonomous', true), studentId);
@@ -262,22 +298,25 @@ describe('API élève : la copie suit l’affectation', () => {
 		expect(columns).toMatch(/\bindividualized\b/);
 	});
 
-	// Lot 6 des longueurs (Q-J) : le sens de AB, résolu depuis le thème de l'exercice.
+	// Lot 6 des longueurs (Q-J) : le sens de AB, résolu depuis les thèmes de l'exercice.
 	// Donnée nouvelle pour l'élève : « length » ou « product », jamais le thème lui-même.
-	it('le sens de AB suit le thème de l’exercice, lu par le select', async () => {
+	it('le sens de AB suit les thèmes de l’exercice, lu par le select', async () => {
 		const geometry = await fetchCopy(
-			supabase('guided', false, { ...twoLevelExercise(), topic: 'Géométrie' }),
+			supabase('guided', false, {
+				...twoLevelExercise(),
+				theme_links: themeLinks('Triangles', 'geometrie-avec-quoi')
+			}),
 			STUDENTS[0]
 		);
 		expect(geometry.exercises[0].capital_pairs).toBe('length');
 		const matrices = supabase('guided', false, {
 			...twoLevelExercise(),
-			topic: 'Graphes et matrices'
+			theme_links: themeLinks('Calcul matriciel', 'matrices')
 		});
 		expect((await fetchCopy(matrices, STUDENTS[0])).exercises[0].capital_pairs).toBe('product');
-		expect(selectedColumns(matrices, 'worksheet_exercises')).toMatch(/\btopic\b/);
+		expect(selectedColumns(matrices, 'worksheet_exercises')).toMatch(/\bexercise_theme_links\b/);
 		expect(JSON.stringify((await fetchCopy(matrices, STUDENTS[0])).exercises[0])).not.toContain(
-			'Graphes et matrices'
+			'Calcul matriciel'
 		);
 	});
 

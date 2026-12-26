@@ -1,0 +1,24 @@
+{
+  "fiche": "Loi géométrique · Pour aller plus loin",
+  "fiche_en": "Geometric distribution · Going further",
+  "sections": [
+    { "id": "S1", "title": "Vers le supérieur", "position": 1, "en": "Towards higher education" },
+    { "id": "S2", "title": "Au-delà du programme", "position": 2, "en": "Beyond the syllabus" }
+  ],
+  "exercises": [
+    {
+      "key": "P01", "section": "S1", "title": "Démontrer que l'espérance vaut 1/p", "en_title": "Proving that the expected value is 1/p",
+      "category": "recherche",
+      "noeuds": ["geometrique", "geoSomme", "comparaison", "esperance"],
+      "themes": ["Loi géométrique", "Limites de suites"],
+      "note": "Démonstration de E(X) = 1/p et espérance d'une variable à valeurs infinies : hors programme en Terminale complémentaires, où l'espérance de la loi géométrique est admise ; l'énoncé la définit par une limite et explique tout."
+    },
+    {
+      "key": "P02", "section": "S2", "title": "Pile-face ou pile-pile : lequel arrive en premier ?", "en_title": "Heads-tails or heads-heads: which comes first?",
+      "category": "recherche",
+      "noeuds": ["geometrique", "esperanceSomme", "loi", "simulation"],
+      "themes": ["Loi géométrique", "Variables aléatoires", "Probabilités conditionnelles"],
+      "note": "Temps d'attente d'un motif et jeu de Penney : hors programme du lycée ; l'énoncé explique le calcul d'une moyenne en suivant la première étape et admet que ces moyennes existent."
+    }
+  ]
+}

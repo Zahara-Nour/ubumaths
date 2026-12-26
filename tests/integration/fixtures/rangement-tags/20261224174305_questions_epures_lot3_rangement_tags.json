@@ -1,0 +1,43 @@
+{
+	"migration": "supabase/migrations/20261224174305_questions_epures_lot3_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "3f736f73-25ad-4b44-aa64-b8cad9fef47f",
+			"title": "Hexagone régulier dans un cercle, avec le moins de traits possible",
+			"fichier": "01-epure-hexagone-inscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["6-173"]
+		},
+		{
+			"id": "847cadc6-658c-4a57-9551-c10cdee0e8d0",
+			"title": "Triangle équilatéral dans un cercle, avec le moins de traits possible",
+			"fichier": "02-epure-triangle-inscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "triangles",
+			"points": ["5-060"]
+		},
+		{
+			"id": "d452031a-2fa9-4833-9e75-7bd7fdcc8647",
+			"title": "Carré dans un cercle, avec le moins de traits possible",
+			"fichier": "03-epure-carre-inscrit.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "parallélogrammes",
+			"points": ["5-072"]
+		},
+		{
+			"id": "f656b992-36d1-4440-ba77-dc6aade06548",
+			"title": "Carré de côté donné, avec le moins de traits possible",
+			"fichier": "04-epure-carre-sur-cote.json",
+			"branche": "Géométrie",
+			"notion": "Figures planes",
+			"sousNotion": "parallélogrammes",
+			"points": ["5-072"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

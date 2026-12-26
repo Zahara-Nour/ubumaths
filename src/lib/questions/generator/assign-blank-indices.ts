@@ -60,6 +60,7 @@ import { findCalculsToProgram } from '#lib/ubumark/parser/calcul-parser.ts';
 import { findRobotsToProduce } from '#lib/ubumark/parser/robot-parser.ts';
 import { findLabyrinthesAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { findGrillesARayer } from '#lib/ubumark/parser/rayer-parser.ts';
+import { findGrillesATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
 import { findYohakusARemplir } from '#lib/ubumark/parser/yohaku-parser.ts';
 import { findTableursARemplir } from '#lib/ubumark/parser/tableur-parser.ts';
 import { findSchemasBarresACompleter } from '#lib/ubumark/parser/schema-barres-parser.ts';
@@ -319,6 +320,9 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findGrillesARayer(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('rayer')}`);
 	}
+	if (findGrillesATraverser(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('traverser')}`);
+	}
 	if (findYohakusARemplir(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('yohaku')}`);
 	}
@@ -460,6 +464,7 @@ const NESTED_BLOCK_NAMES: Record<BuildKind, string> = {
 	robot: 'Un robot à produire',
 	labyrinthe: 'Un labyrinthe à parcourir',
 	rayer: 'Une grille à rayer',
+	traverser: 'Une grille à traverser',
 	yohaku: 'Une grille à remplir',
 	tableur: 'Une formule de tableur',
 	echiquier: 'Un échiquier à construire',
@@ -613,6 +618,7 @@ function markBuildBlocks(statement: string): {
 		...findRobotsToProduce(statement).map((b) => ({ ...b, kind: 'robot' as const })),
 		...findLabyrinthesAParcourir(statement).map((b) => ({ ...b, kind: 'labyrinthe' as const })),
 		...findGrillesARayer(statement).map((b) => ({ ...b, kind: 'rayer' as const })),
+		...findGrillesATraverser(statement).map((b) => ({ ...b, kind: 'traverser' as const })),
 		...findYohakusARemplir(statement).map((b) => ({ ...b, kind: 'yohaku' as const })),
 		...findTableursARemplir(statement).map((b) => ({ ...b, kind: 'tableur' as const })),
 		...findEchiquiersAConstruire(statement).map((b) => ({ ...b, kind: 'echiquier' as const })),
@@ -889,6 +895,7 @@ export function assignBlankIndices(
 								build.kind === 'robot' ||
 								build.kind === 'labyrinthe' ||
 								build.kind === 'rayer' ||
+								build.kind === 'traverser' ||
 								build.kind === 'yohaku' ||
 								build.kind === 'tableur' ||
 								build.kind === 'echiquier' ||

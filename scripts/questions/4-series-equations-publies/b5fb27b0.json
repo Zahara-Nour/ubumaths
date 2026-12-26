@@ -1,0 +1,195 @@
+{
+	"id": "b5fb27b0-dd83-4d19-bb23-fec0f51c82bb",
+	"title": "Addition",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+{{a}}={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+{{a}}={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}+x={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}+x={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x+({{a}})={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x+({{a}})={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:a+(b)}} + {{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}+x={{eval:a+(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}+x={{eval:a+(b)}}                & \\quad \\lrArr \\quad x={{eval:a+(b)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:a+(b)}}+{{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "a+x, a>0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "x+(a), a<0",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "soustraction au lieu d'addition",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "a+x, a<0",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "7"
+			},
+			"description": "signe",
+			"variationIndex": 3
+		}
+	]
+}

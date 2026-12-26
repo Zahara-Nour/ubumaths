@@ -9,6 +9,7 @@ import {
 	duelTrapSchema,
 	soloWinSchema
 } from '../polonais-masque.ts';
+import { CURVE_CARDS, CURVE_QUESTIONS } from '#lib/games/polonais-masque/curves.ts';
 import { FIGURE_CARDS, FIGURE_QUESTIONS } from '#lib/games/polonais-masque/figures.ts';
 import { FRACTION_CARDS, FRACTION_QUESTIONS } from '#lib/games/polonais-masque/fractions.ts';
 import { QUESTIONS_2_99, questionKey } from '#lib/games/polonais-masque/questions.ts';
@@ -27,11 +28,29 @@ describe('duelCreateSchema', () => {
 	it('accepte le pack des figures (lot 5c)', () => {
 		expect(duelCreateSchema.parse({ pack: 'figures' })).toEqual({ pack: 'figures' });
 	});
+
+	it('accepte le pack des courbes (lot 7c)', () => {
+		expect(duelCreateSchema.parse({ pack: 'courbes' })).toEqual({ pack: 'courbes' });
+	});
 });
 
 describe('duelMoveSchema', () => {
 	it('accepte les questions du pack des figures (lot 5c), rendues en question', () => {
 		for (const question of FIGURE_QUESTIONS) {
+			const parsed = duelMoveSchema.safeParse({
+				type: 'ask',
+				question: questionKey(question),
+				version: 3
+			});
+			expect(
+				parsed.success && parsed.data.type === 'ask' && parsed.data.question,
+				questionKey(question)
+			).toEqual(question);
+		}
+	});
+
+	it('accepte les questions du pack des courbes (lot 7c), rendues en question', () => {
+		for (const question of CURVE_QUESTIONS) {
 			const parsed = duelMoveSchema.safeParse({
 				type: 'ask',
 				question: questionKey(question),
@@ -121,6 +140,9 @@ describe('duelTrapSchema', () => {
 		// Les figures (lot 5c) sont rangées de 0 à leur nombre - 1, sous la borne des fractions
 		expect(FIGURE_CARDS.length).toBeLessThan(FRACTION_CARDS.length);
 		expect(duelTrapSchema.safeParse({ cards: [FIGURE_CARDS.length - 1] }).success).toBe(true);
+		// Les courbes (lot 7c) aussi
+		expect(CURVE_CARDS.length).toBeLessThan(FRACTION_CARDS.length);
+		expect(duelTrapSchema.safeParse({ cards: [CURVE_CARDS.length - 1] }).success).toBe(true);
 		const cards = Array.from({ length: 24 }, (_, i) => i + 2);
 		expect(duelTrapSchema.safeParse({ cards }).success).toBe(true);
 		expect(duelTrapSchema.safeParse({ cards: [0, FRACTION_CARDS.length - 1] }).success).toBe(true);

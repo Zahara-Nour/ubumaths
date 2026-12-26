@@ -53,6 +53,16 @@ describe('Courbe — figure', () => {
 		expect(svg!.getAttribute('aria-label')).toBe('Hyperbole et droite.');
 	});
 
+	it('aire hachurée : le remplissage pointe vers le motif de cette figure', async () => {
+		const node = parseCourbeContent(
+			'x: 0 ; 4\ny: 0 ; 9\nf(x) = x^2\ng(x) = x\naire: f ; g ; 1 ; 2 hachures'
+		);
+		const { container } = await render(Courbe, { target: mainElement(), props: { node } });
+		const fill = container.querySelector<SVGElement>('.courbe-aire')!.style.fill;
+		const id = /#([^"')]+)/.exec(fill)?.[1];
+		expect(container.querySelector('pattern')?.id).toBe(id);
+	});
+
 	it('autant de tracés, de points et de disques que la scène (comportement 10)', async () => {
 		const node = parseCourbeContent(SOURCE);
 		const scene = buildCourbeScene(node.spec!);
@@ -358,7 +368,7 @@ données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (20
 		expect(labels).toEqual(['0', '200', '400', '600', '800', '1000']);
 		expect(getComputedStyle(axis!.querySelector('line')!).stroke).toBe(rightColor);
 		// Même taille que les nombres de l'axe de gauche
-		const leftLabel = root.querySelector('g.courbe-graduations text')!;
+		const leftLabel = root.querySelector('g.courbe-nombres text')!;
 		expect(getComputedStyle(axis!.querySelector('text')!).fontSize).toBe(
 			getComputedStyle(leftLabel).fontSize
 		);
@@ -388,7 +398,7 @@ données: (1 ; -4) ; (3 ; 6) ; (6 ; 18) ; (9 ; 10) ; (12 ; -6)`;
 	/** Nombres des abscisses : ceux qui sont centrés sous leur graduation */
 	function xLabels(root: HTMLElement): SVGTextElement[] {
 		return [
-			...root.querySelectorAll<SVGTextElement>('g.courbe-graduations text[text-anchor="middle"]')
+			...root.querySelectorAll<SVGTextElement>('g.courbe-nombres text[text-anchor="middle"]')
 		];
 	}
 
@@ -418,5 +428,42 @@ données: (1 ; -4) ; (3 ; 6) ; (6 ; 18) ; (9 ; 10) ; (12 ; -6)`;
 		const root = screen.container;
 		const grid = root.querySelector('g.courbe-grille')!.getBoundingClientRect();
 		for (const t of xLabels(root)) expect(t.getBoundingClientRect().top).toBeLessThan(grid.bottom);
+	});
+});
+
+// V379 (David, 2026-12-25) : rien d'illisible sous une courbe
+describe('Courbe — noms de points et nombres des axes lisibles', () => {
+	it('le nom décalé ne touche plus la courbe ; sans coin libre, il a un contour', async () => {
+		const shifted = parseCourbeContent('x: -4 ; 4\ny: -3 ; 3\nf(x) = x-0.5\npoints: A(2 ; 1.5)');
+		const a = await render(Courbe, { target: mainElement(), props: { node: shifted } });
+		const name = a.container.querySelector<SVGTextElement>('.courbe-point-nom')!;
+		const disc = a.container.querySelector<SVGCircleElement>('.courbe-point')!;
+		const box = name.getBoundingClientRect();
+		expect(box.right).toBeLessThan(disc.getBoundingClientRect().right);
+		expect(getComputedStyle(name).stroke).toBe('none');
+
+		const stuck = parseCourbeContent(
+			'x: -4 ; 4\ny: -3 ; 3\nf(x) = x-0.5\ng(x) = 3.5-x\npoints: A(2 ; 1.5)'
+		);
+		const b = await render(Courbe, { target: mainElement(), props: { node: stuck } });
+		const outlined = b.container.querySelector<SVGTextElement>('.courbe-point-nom')!;
+		expect(getComputedStyle(outlined).stroke).not.toBe('none');
+	});
+
+	it('les nombres des axes sont dessinés après les courbes, avec un contour', async () => {
+		const node = parseCourbeContent(SOURCE);
+		const { container } = await render(Courbe, { target: mainElement(), props: { node } });
+		const number = container.querySelector<SVGTextElement>('.courbe-nombres text')!;
+		for (const trace of container.querySelectorAll('.courbe-trace')) {
+			expect(trace.compareDocumentPosition(number) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+		const discs = container.querySelectorAll('.courbe-borne');
+		expect(discs.length).toBeGreaterThan(0);
+		for (const disc of discs) {
+			expect(number.compareDocumentPosition(disc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		}
+		const style = getComputedStyle(number);
+		expect(style.stroke).not.toBe('none');
+		expect(style.paintOrder).toContain('stroke');
 	});
 });

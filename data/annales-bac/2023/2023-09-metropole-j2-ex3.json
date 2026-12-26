@@ -1,0 +1,15 @@
+{
+	"title": "Une suite définie par récurrence, égale à n/exp(n)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "exponentielle"],
+	"points": ["1SPE-377", "1SPE-236", "TSPE-385", "TSPE-386", "TSPE-576"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Question 2 : tableau à deux colonnes remplacé par un bloc de code, numéros de ligne en commentaires ; « return u » indenté, comme Python l'exige.",
+		"Question 2 : la fonction renvoie u_n au lieu de l'afficher ; « affiche » gardé.",
+		"Question 4.a : « pour tout entier naturel non nul » corrigé en « pour tout entier naturel n non nul »."
+	]
+}

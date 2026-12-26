@@ -30,6 +30,7 @@
 	import FigureBlock from './FigureBlock.svelte';
 	import QrBlock from './QrBlock.svelte';
 	import Engrenages from './Engrenages.svelte';
+	import Tri from './Tri.svelte';
 	import ScratchBlock from './ScratchBlock.svelte';
 	import Horloge from './Horloge.svelte';
 	import Partage from './Partage.svelte';
@@ -46,6 +47,7 @@
 	import RobotCode from './RobotCode.svelte';
 	import Labyrinthe from './Labyrinthe.svelte';
 	import Rayer from './Rayer.svelte';
+	import Traverser from './Traverser.svelte';
 	import Yohaku from './Yohaku.svelte';
 	import Tableur from './Tableur.svelte';
 	import Echiquier from './Echiquier.svelte';
@@ -108,6 +110,8 @@
 	<QrBlock {node} />
 {:else if node.type === 'engrenages'}
 	<Engrenages {node} />
+{:else if node.type === 'tri'}
+	<Tri {node} />
 {:else if node.type === 'scratch'}
 	<ScratchBlock {node} />
 {:else if node.type === 'horloge'}
@@ -142,6 +146,8 @@
 	<Labyrinthe {node} />
 {:else if node.type === 'rayer'}
 	<Rayer {node} />
+{:else if node.type === 'traverser'}
+	<Traverser {node} />
 {:else if node.type === 'yohaku'}
 	<Yohaku {node} />
 {:else if node.type === 'tableur'}

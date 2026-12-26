@@ -13,7 +13,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
@@ -22,6 +22,12 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
+import { resolveWorksheetByShareToken } from '#lib/server/journal-share-tokens.ts';
+
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -88,7 +94,22 @@ describe('fiche accessible par le lien de consultation', () => {
 		// Lettres déclarées comme fonctions : le PDF en a besoin pour lire C'(x)
 		const { error: declarationError } = await service
 			.from('exercise_versions')
-			.update({ generic_functions: ['C', 'u', 'v'] })
+			.update({
+				generic_functions: ['C', 'u', 'v'],
+				variations: [
+					{
+						label: 'guided',
+						statement_md: 'ENONCE {{a}}',
+						solution_md: 'SECRET {{FORMULE}}',
+						answers_md: 'SECRET',
+						translations: { en: { statement_md: 'STATEMENT {{a}}', solution_md: 'SECRET' } },
+						variables: [
+							{ name: 'a', expression: '{{2..9}}' },
+							{ name: 'FORMULE', expression: '{{eval:a*2}}' }
+						]
+					}
+				]
+			})
 			.eq('exercise_id', exercise.id);
 		if (declarationError) throw new Error(`déclaration : ${declarationError.message}`);
 		sansDeclaration = (await TestData.exercise(teacher.id).create()) as { id: string };
@@ -104,6 +125,17 @@ describe('fiche accessible par le lien de consultation', () => {
 			exercise_version_id: await latestTestVersionId(sansDeclaration.id),
 			position: 2
 		});
+
+		// Le premier exercice est un exercice de matrices : `AB` y est un produit (M82)
+		const { data: theme, error: themeError } = await service
+			.from('exercise_themes')
+			.select('id, group:exercise_theme_groups!inner(key)')
+			.eq('group.key', 'matrices')
+			.is('archived_at', null)
+			.limit(1)
+			.single();
+		if (themeError) throw new Error(`thème : ${themeError.message}`);
+		await insert('exercise_theme_links', { exercise_id: exercise.id, theme_id: theme.id });
 
 		// Une séance publiée, d'aujourd'hui, qui cite la première fiche.
 		await insert('class_journal_entries', {
@@ -125,6 +157,19 @@ describe('fiche accessible par le lien de consultation', () => {
 			created_by: teacher.id,
 			is_active: true
 		});
+	});
+
+	it('la page reçoit l’énoncé rempli, jamais la correction ni les formules (L237)', async () => {
+		const text = JSON.stringify(await resolveWorksheetByShareToken(lecteur, TOKEN, citee));
+		expect(text).toMatch(/ENONCE \d/);
+		for (const hidden of ['SECRET', 'FORMULE', 'expression']) expect(text).not.toContain(hidden);
+	});
+
+	it('la page reçoit le sens de AB de chaque exercice, pas ses thèmes (M82)', async () => {
+		const fiche = await resolveWorksheetByShareToken(lecteur, TOKEN, citee);
+		const exercices = (fiche?.exercises ?? []) as { exercise: { capital_pairs?: string } }[];
+		expect(exercices.map((e) => e.exercise.capital_pairs)).toEqual(['product', 'length']);
+		expect(JSON.stringify(fiche)).not.toContain('theme');
 	});
 
 	afterAll(async () => {

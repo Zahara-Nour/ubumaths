@@ -193,7 +193,7 @@
 	function abscissaAt(event: { clientX: number }): number | null {
 		const frame = frameOf();
 		if (frame === null) return null;
-		const { width } = courbeFrame(spec.size);
+		const { width } = courbeFrame(spec);
 		const w = spec.window;
 		const px = (event.clientX - frame.rect.left) / frame.scale - COURBE_PAD;
 		return w.xMin + (px / width) * (w.xMax - w.xMin);
@@ -206,7 +206,7 @@
 	}): { i: number; distance: number }[] {
 		const frame = frameOf();
 		if (frame === null) return [];
-		const { width, height } = courbeFrame(spec.size);
+		const { width, height } = courbeFrame(spec);
 		const w = spec.window;
 		const y =
 			frame.rect.top + (COURBE_PAD + ((w.yMax - axisY) / (w.yMax - w.yMin)) * height) * frame.scale;

@@ -101,7 +101,7 @@
 				throw new Error(error.message || 'Erreur lors de la duplication');
 			}
 
-			toaster.success('Feuille dupliquee');
+			toaster.success('Feuille dupliquée');
 			await refreshAll();
 		} catch (error) {
 			console.error('Duplicate error:', error);
@@ -115,8 +115,8 @@
 	const statusOptions = [
 		{ value: '', label: 'Tous les statuts' },
 		{ value: 'draft', label: 'Brouillon' },
-		{ value: 'published', label: 'Publie' },
-		{ value: 'archived', label: 'Archive' }
+		{ value: 'published', label: 'Publié' },
+		{ value: 'archived', label: 'Archivé' }
 	];
 
 	// Type filter options
@@ -140,8 +140,8 @@
 	// Status labels
 	const statusLabels: Record<WorksheetStatus, string> = {
 		draft: 'Brouillon',
-		published: 'Publie',
-		archived: 'Archive'
+		published: 'Publié',
+		archived: 'Archivé'
 	};
 
 	/**
@@ -202,7 +202,7 @@
 		<div>
 			<h1 class="text-3xl font-bold">Feuilles de {lore.learning.exercise}s</h1>
 			<p class="text-muted-foreground">
-				Creez et gerez vos feuilles de {lore.learning.exercise}s, evaluations et {lore.learning
+				Créez et gérez vos feuilles de {lore.learning.exercise}s, évaluations et {lore.learning
 					.exam}s
 			</p>
 		</div>
@@ -274,7 +274,7 @@
 
 	<!-- Results count -->
 	<div class="text-sm text-muted-foreground">
-		{data.pagination.total} feuille{data.pagination.total > 1 ? 's' : ''} trouvee{data.pagination
+		{data.pagination.total} feuille{data.pagination.total > 1 ? 's' : ''} trouvée{data.pagination
 			.total > 1
 			? 's'
 			: ''}
@@ -291,7 +291,7 @@
 						<Table.Head>Statut</Table.Head>
 						<Table.Head>Niveaux</Table.Head>
 						<Table.Head>{lore.learning.exercise}s</Table.Head>
-						<Table.Head>Cree le</Table.Head>
+						<Table.Head>Créé le</Table.Head>
 						<Table.Head class="w-16"></Table.Head>
 					</Table.Row>
 				</Table.Header>
@@ -299,7 +299,7 @@
 					{#if data.worksheets.length === 0}
 						<Table.Row>
 							<Table.Cell colspan={7} class="py-8 text-center text-muted-foreground">
-								Aucune feuille trouvee. Creez votre premiere feuille de {lore.learning.exercise}s !
+								Aucune feuille trouvée. Créez votre première feuille de {lore.learning.exercise}s !
 							</Table.Cell>
 						</Table.Row>
 					{:else}
@@ -411,7 +411,7 @@
 				disabled={data.pagination.page === 1}
 				onclick={() => goToPage(data.pagination.page - 1)}
 			>
-				Precedent
+				Précédent
 			</Button>
 			<span class="text-sm text-muted-foreground">
 				Page {data.pagination.page} sur {data.pagination.totalPages}
@@ -431,7 +431,7 @@
 <ConfirmDialog
 	bind:open={deleteDialogOpen}
 	title="Supprimer cette feuille ?"
-	description={`Vous allez supprimer la feuille "${worksheetToDelete?.title || '(Sans titre)'}". Cette action est irreversible.`}
+	description={`Vous allez supprimer la feuille "${worksheetToDelete?.title || '(Sans titre)'}". Cette action est irréversible.`}
 	confirmLabel={lore.actions.delete}
 	variant="destructive"
 	onConfirm={handleDelete}

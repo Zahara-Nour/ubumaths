@@ -18,13 +18,8 @@ Le `<sujet>` = celui du journal `docs/wip/<sujet>-progress.md` sur lequel **cett
 travaillé (cité dans ses commandes, ou nommé par `/reprendre` en début de session). Argument donné
 (`/relancer questions-cm2`) → celui-là. Doute, ou plusieurs chantiers → demander, ne rien deviner.
 
-Exemplaire du journal à mettre à jour : celui du worktree s'il existe (chantier en cours sur sa
-branche), sinon celui de `main` — même règle que `reprendre` :
-
-```bash
-wt=$(git worktree list | awk -v s="ubumaths-wt-<sujet>" '$1 ~ s"$" {print $1}')
-f=${wt:-.}/docs/wip/<sujet>-progress.md
-```
+Exemplaire du journal à mettre à jour (`f`) : celui du worktree où la session a travaillé. Doute →
+lister toutes les copies avec la commande de `reprendre` § 1 et prendre la plus récente.
 
 ## 2. Le travail : commité, poussé, rien d'orphelin
 

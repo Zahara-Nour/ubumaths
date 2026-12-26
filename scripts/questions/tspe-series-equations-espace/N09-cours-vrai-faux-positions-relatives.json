@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Leurs vecteurs normaux ne sont pas colinéaires : le système de leurs deux équations a une infinité de solutions, qui dépendent d'un paramètre, et forment une **droite**. Dans un cube, deux faces voisines se coupent selon une arête."
+					"{{solution:html}}. Leurs vecteurs normaux ne sont pas colinéaires : le système de leurs deux équations a une infinité de solutions, qui dépendent d'un paramètre, et forment une **droite**. Dans un cube, deux faces voisines se coupent selon une arête."
 				]
 			},
 			"hint": "Pense aux faces et aux arêtes d'un cube."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux plans sont parallèles (confondus ou sans point commun) ou sécants selon une **droite** : jamais en un seul point.",
+					"{{solution:html}}. Deux plans sont parallèles (confondus ou sans point commun) ou sécants selon une **droite** : jamais en un seul point.",
 					"Deux équations à trois inconnues ne peuvent pas avoir une seule solution."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0=3$ n'a **aucune** solution $t$ : $d$ et $\\mathcal{P}$ n'ont aucun point commun, donc $d$ est strictement parallèle à $\\mathcal{P}$. Avec $0=0$, $d$ serait contenue dans $\\mathcal{P}$."
+					"{{solution:html}}. $0=3$ n'a **aucune** solution $t$ : $d$ et $\\mathcal{P}$ n'ont aucun point commun, donc $d$ est strictement parallèle à $\\mathcal{P}$. Avec $0=0$, $d$ serait contenue dans $\\mathcal{P}$."
 				]
 			},
 			"hint": "Pense aux faces et aux arêtes d'un cube."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans l'espace, deux droites non parallèles peuvent n'avoir aucun point commun : elles sont **non coplanaires**.",
+					"{{solution:html}}. Dans l'espace, deux droites non parallèles peuvent n'avoir aucun point commun : elles sont **non coplanaires**.",
 					"Dans un cube $ABCDEFGH$, $(AB)$ et $(CG)$ ne sont ni parallèles ni sécantes."
 				]
 			},

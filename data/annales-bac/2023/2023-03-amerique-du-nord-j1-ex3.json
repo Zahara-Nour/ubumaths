@@ -1,0 +1,18 @@
+{
+	"title": "Cinq questions sur un triangle isocèle de l'espace",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees"],
+	"points": [
+		"TSPE-352",
+		"TSPE-355",
+		"TSPE-368",
+		"TSPE-369",
+		"TSPE-336",
+		"TSPE-552",
+		"TSPE-374"
+	],
+	"tags": [],
+	"official": "23-MATJ1AN1",
+	"notes": []
+}

@@ -1,0 +1,157 @@
+{
+	"id": "77991712-64b4-4238-a36b-e66c7c0a13f3",
+	"title": "Cours : vrai ou faux sur expérience, issue et évènement",
+	"description": "Vrai ou faux : mesurer sa table n’est pas aléatoire (faux) ; obtenir 7 est impossible (vrai) ; obtenir 5 est une issue (vrai) ; nombre pair réalisé par une seule issue (faux)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Peux-tu prévoir le résultat avant de mesurer ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Mesurer la longueur de sa table avec une règle est une expérience aléatoire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On peut prévoir le résultat : la table a toujours la même longueur.",
+					"Une expérience est aléatoire quand on connaît les résultats possibles sans pouvoir prévoir lequel sortira, comme lancer un dé."
+				]
+			}
+		},
+		{
+			"hint": "Quelles sont les issues du lancer d'un dé à $6$ faces ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On lance un dé à $6$ faces. L'évènement « obtenir $7$ » est impossible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les issues sont $1$, $2$, $3$, $4$, $5$ et $6$ : aucune ne réalise « obtenir $7$ ».",
+					"Un évènement réalisé par aucune issue est impossible."
+				]
+			}
+		},
+		{
+			"hint": "Quels résultats peut-on obtenir en lançant le dé ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On lance un dé à $6$ faces. « Obtenir $5$ » est une issue de cette expérience.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les issues sont les résultats possibles : $1$, $2$, $3$, $4$, $5$ et $6$.",
+					"$5$ en fait partie : « obtenir $5$ » est une issue (et aussi un évènement, réalisé par cette seule issue)."
+				]
+			}
+		},
+		{
+			"hint": "Quels nombres pairs y a-t-il sur un dé ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "On lance un dé à $6$ faces. L'évènement « obtenir un nombre pair » est réalisé par une seule issue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les nombres pairs du dé sont $2$, $4$ et $6$ : trois issues réalisent cet évènement.",
+					"Un évènement peut être réalisé par plusieurs issues ; une issue, elle, est un seul résultat."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

@@ -9,7 +9,7 @@
  */
 
 import { error } from '@sveltejs/kit';
-import { checkEndpointRateLimit } from '#lib/server/rateLimiter.ts';
+import { checkEndpointRateLimit, clearEndpointRateLimit } from '#lib/server/rateLimiter.ts';
 
 /**
  * @param key - Clé du seau (ex. `search:${user.id}`, `error-log:${ip}`)
@@ -27,4 +27,15 @@ export async function rateLimit(key: string, maxRequests: number, windowMs: numb
 	if (!result.allowed) {
 		throw error(429, `Trop de requêtes. Réessayer dans ${result.retryAfter ?? 0} secondes.`);
 	}
+}
+
+/**
+ * Rend le quota pris par `rateLimit` : pour une action qui a échoué et ne doit pas compter.
+ * Garder à côté un plafond d'essais, sinon une action en échec se répète sans limite.
+ * Ne lève jamais : une panne laisse le compteur tel quel.
+ *
+ * @param key - La clé passée à `rateLimit`
+ */
+export async function releaseRateLimit(key: string): Promise<void> {
+	await clearEndpointRateLimit(key);
 }

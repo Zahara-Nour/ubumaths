@@ -1,0 +1,28 @@
+{
+	"title": "Cinq questions : primitive, domaine, convexité et suites",
+	"category": "application",
+	"format": "mcq",
+	"themes": [
+		"primitives",
+		"logarithme",
+		"convexite",
+		"suites",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-420",
+		"TSPE-385",
+		"TSPE-578",
+		"TSPE-447",
+		"1SPE-377"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Question 2 : deux réponses étiquetées c dans la source tex ; la réponse ]−2 ; +∞[ est b, comme dans la version typ.",
+		"Question 5 : points ajoutés en fin de réponses a et b.",
+		"Question 1 classée en dérivation (TSPE-413) : la primitive se reconnaît en dérivant les propositions."
+	]
+}

@@ -79,7 +79,9 @@ export const PLAIN_PAPER_TOOLS: Partial<Record<ConstructionCheckKind, Constructi
 	mesure_segment: ['regle'],
 	// Outil n° 83 (`outil-compas-arcs`) : reports bout à bout, papier uni seulement ; ni règle
 	// graduée (on mesurerait au lieu de reporter), ni compas libre
-	segment_somme: ['report', 'segment']
+	segment_somme: ['report', 'segment'],
+	// Chantier `epures-achras`, lot 3 : comme le triangle, papier uni (épure) seulement
+	regulier: ['segment', 'compas', 'report', 'droite']
 };
 
 /** `bissectrice(A, O, B)` : trois points nommés, le sommet au milieu (lot 9, § 25) */
@@ -322,7 +324,9 @@ export const CONSTRUCTION_CHECK_KINDS = [
 	// Outil n° 106 : losange à construire (`LosangeCheck`)
 	'losange',
 	// Outil n° 1 (§ 1b) : image par une translation (`TranslationCheck`)
-	'translation'
+	'translation',
+	// Épure (chantier `epures-achras`, lot 3) : polygone régulier (`RegularCheck`)
+	'regulier'
 ] as const;
 export type ConstructionCheckKind = (typeof CONSTRUCTION_CHECK_KINDS)[number];
 
@@ -435,6 +439,24 @@ export interface LosangeCheck {
 				/** Mesure de l'angle DAB, en degrés entiers de 1 à 179 */
 				measure: number;
 		  };
+	line: number;
+}
+
+/** Nombre de côtés d'un polygone régulier à construire (les épures du lot 3) */
+export const REGULAR_SIDES = [3, 4, 6] as const;
+export type RegularSides = (typeof REGULAR_SIDES)[number];
+
+/**
+ * Polygone régulier à construire, dans une épure seulement (chantier `epures-achras`, lot 3) :
+ * - `regulier 4 sur A ; B` : de côté [AB], déjà tracé, d'un côté ou de l'autre de (AB) ;
+ * - `regulier 6 dans O ; A` : inscrit dans le cercle de centre O, de sommet A.
+ */
+export interface RegularCheck {
+	kind: 'regulier';
+	sides: RegularSides;
+	by: 'cote' | 'centre';
+	/** A et B (côté), ou O et A (centre, sommet) */
+	points: [string, string];
 	line: number;
 }
 
@@ -913,7 +935,8 @@ export type ConstructionCheck =
 	| SegmentLengthCheck
 	| SegmentSumCheck
 	| SegmentMeasureCheck
-	| PaveCheck;
+	| PaveCheck
+	| RegularCheck;
 
 /** L'outil avec lequel se trace chaque vérification */
 export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
@@ -941,7 +964,8 @@ export const CHECK_TOOL: Record<ConstructionCheckKind, ConstructionTool> = {
 	point_sur: 'point',
 	pave: 'segment',
 	losange: 'segment',
-	translation: 'segment'
+	translation: 'segment',
+	regulier: 'segment'
 };
 
 /** Palette d'une région à colorier : celle de son cercle, puis le pot de peinture */
@@ -1057,6 +1081,75 @@ export function compositeStepTools(
 	return tools.filter((t) => palette.includes(t) && ((t !== 'point' && t !== 'regle') || ruled));
 }
 
+/** Le trait d'une ligne `tracer:` d'une épure, par les points nommés qui le portent */
+export type EpureTrace =
+	| { kind: 'droite' | 'segment'; points: [string, string] }
+	| { kind: 'cercle'; center: string; through: string }
+	| { kind: 'report'; center: string; from: string; to: string };
+
+/** Une ligne `tracer: nom = expression` ; `trace` null : un croisement nommé, pas un geste */
+export interface EpureStep {
+	name: string;
+	expression: string;
+	trace: EpureTrace | null;
+	line: number;
+}
+
+/** Épure (chantier `epures-achras`) : `gestes: N` et la solution de l'auteur */
+export interface EpureSpec {
+	budget: number;
+	steps: EpureStep[];
+	/** `nommer: P, R` : les points que le texte de la correction cite, nommés au corrigé (V366) */
+	named: string[];
+}
+
+/** Budget d'une épure : au plus la place d'une réponse (`CONSTRUCTION_ANSWER_LIMITS.objects`) */
+export const EPURE_MAX_GESTURES = 20;
+
+/** Règle et compas seuls (Q5 de David, 2026-12-22) ; le point se place, il ne construit rien */
+export const EPURE_TOOLS: readonly ConstructionTool[] = [
+	'droite',
+	'segment',
+	'point',
+	'compas',
+	'report'
+];
+
+/** Les constructions qu'une épure peut demander (lot 1 : les classiques ; lot 3 : `regulier`) */
+export const EPURE_CHECK_KINDS: readonly ConstructionCheckKind[] = [
+	'droite',
+	'point',
+	'cercle',
+	'triangle',
+	'regulier'
+];
+
+const EPURE_NAME = '([A-Za-z][A-Za-z0-9_]*)';
+const EPURE_STRAIGHT_REGEX = new RegExp(
+	`^(droite|segment)\\(\\s*${EPURE_NAME}\\s*,\\s*${EPURE_NAME}\\s*\\)$`
+);
+const EPURE_CROSSING_REGEX = new RegExp(
+	`^intersection\\(\\s*${EPURE_NAME}\\s*,\\s*${EPURE_NAME}\\s*(?:,\\s*[12]\\s*)?\\)$`
+);
+
+/** Ce que trace une ligne `tracer:` ; null : croisement ; undefined : ni l'un ni l'autre */
+export function epureTraceOf(expression: string): EpureTrace | null | undefined {
+	const text = expression.trim();
+	const straight = EPURE_STRAIGHT_REGEX.exec(text);
+	if (straight) {
+		return { kind: straight[1] as 'droite' | 'segment', points: [straight[2], straight[3]] };
+	}
+	if (EPURE_CROSSING_REGEX.test(text)) return null;
+	const circle = centeredCircleOf(text);
+	if (circle?.kind === 'passant') {
+		return { kind: 'cercle', center: circle.center, through: circle.through };
+	}
+	if (circle?.kind === 'rayon') {
+		return { kind: 'report', center: circle.center, from: circle.from, to: circle.to };
+	}
+	return undefined;
+}
+
 export interface ConstructionSpec {
 	tools: ConstructionTool[];
 	checks: ConstructionCheck[];
@@ -1082,6 +1175,8 @@ export interface ConstructionSpec {
 	 * 1 unité = 1 cm si elle tient dans la place disponible
 	 */
 	realSize?: true;
+	/** `gestes: N` et `tracer: …` : une épure, à la règle et au compas (`epures-achras`) */
+	epure?: EpureSpec;
 }
 
 /** Une mesure à taper sous la figure : un angle (`mesure AOB`) ou un segment (`mesure AB`) */

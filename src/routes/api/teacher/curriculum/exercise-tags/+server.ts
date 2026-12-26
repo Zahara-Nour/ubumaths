@@ -17,6 +17,7 @@ import {
 	exerciseTagListQuerySchema
 } from '#lib/server/validation/curriculum.ts';
 import { curriculumDbError } from '#lib/server/curriculum.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 import { readPointStatus } from '#lib/server/curriculum-point-status.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -84,6 +85,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		if (dbErr.code === '23505') {
 			return Response.json({ success: true, alreadyTagged: true });
 		}
+		const offProgramme = offProgrammeWriteRefusal(dbErr);
+		if (offProgramme) return Response.json({ error: offProgramme }, { status: 400 });
 		const mapped = curriculumDbError(dbErr);
 		if (mapped) return mapped;
 		return serverErrorResponse(

@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Dans les deux quotients, un seul des deux nombres est négatif : les deux sont égaux à $-\\dfrac{{{a}}}{{{b}}}$."
+					"{{solution:html}}. Dans les deux quotients, un seul des deux nombres est négatif : les deux sont égaux à $-\\dfrac{{{a}}}{{{b}}}$."
 				]
 			},
 			"hint": "Applique la règle des signes à chaque quotient."
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le numérateur et le dénominateur sont de **même signe** : le quotient est **positif**.",
+					"{{solution:html}}. Le numérateur et le dénominateur sont de **même signe** : le quotient est **positif**.",
 					"$\\dfrac{-{{a}}}{-{{b}}} = \\dfrac{{{a}}}{{{b}}}$"
 				]
 			},
@@ -86,7 +86,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{b}}}{{{a}}}$ est l'**inverse** de $\\dfrac{{{a}}}{{{b}}}$, pas son opposé.",
+					"{{solution:html}}. $\\dfrac{{{b}}}{{{a}}}$ est l'**inverse** de $\\dfrac{{{a}}}{{{b}}}$, pas son opposé.",
 					"L'opposé de $\\dfrac{{{a}}}{{{b}}}$ est $-\\dfrac{{{a}}}{{{b}}}$ : leur somme est nulle."
 				]
 			},

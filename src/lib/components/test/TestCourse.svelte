@@ -47,6 +47,7 @@
 	import { computeTestScore } from '#lib/utils/test-score.ts';
 	import type { TestSession, TestResult, TestAnswerResult } from '#lib/types/test.ts';
 	import type { AnswerData } from '#lib/types/question-display.ts';
+	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 	import QuestionCard from '#lib/components/questions/QuestionCard.svelte';
 	import TestTimer from './TestTimer.svelte';
 	import TestResults from './TestResults.svelte';
@@ -57,6 +58,8 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { CheckCircle2, ArrowUp } from '@lucide/svelte';
@@ -79,6 +82,8 @@
 		collectOnly?: boolean;
 		showResults?: boolean;
 		unitKeys?: (string[] | undefined)[];
+		/** Contrôle : où le serveur garde chaque question, pour « Un souci ? » */
+		reportSources?: (QuestionSource | undefined)[];
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
 		traceRecorder?: TraceRecorder | null;
@@ -97,6 +102,7 @@
 		collectOnly = false,
 		showResults = true,
 		unitKeys = [],
+		reportSources = [],
 		buddyGain = null,
 		mathouNews = null,
 		traceRecorder = null,
@@ -376,6 +382,8 @@
 								/>
 								<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
 								<EasyReadingToggle />
+								<PalotinSeanceBadge />
+								<ReportProblemButton place="page" />
 							</div>
 							<div>
 								<h1 class="font-bold">Course aux nombres</h1>
@@ -426,6 +434,7 @@
 							size="sm"
 							{collectOnly}
 							unitKeys={unitKeys[index]}
+							reportSource={reportSources[index]}
 							centerBlanks
 						/>
 					</div>

@@ -19,7 +19,7 @@ couvre:
   - 'src/lib/types/{notification,warnings,student-inbox}.ts'
   - 'src/lib/utils/{notification-formatters,sanitize-notification}.ts'
   - src/lib/navigation/goto-notification.ts
-  - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,notifications,friendships}/**'
+  - 'src/routes/(protected)/dashboard/{teacher,admin}/{moderation,friendships}/**'
   - 'src/routes/(protected)/dashboard/notifications/**'
 verifie: 2026-12-08
 ---
@@ -93,11 +93,11 @@ avertissement ; le prof en ajoute ou en retire, et « Historique » montre les p
 passées. L'élève voit sa note dans son tableau de bord. Une **carte VIP** peut effacer des
 avertissements (de 1 à 5), et une semaine sans avertissement rapporte une gidouille.
 
-**Les notifications** (la cloche, et la page « Notifications ») : de courts messages, du prof ou de
-l'admin vers les élèves, ou écrits par Chiphre. Chiphre en écrit tout seul quand le prof donne une
+**Les notifications** (la cloche, et la page « Notifications ») : de courts messages écrits par
+Chiphre, jamais à la main. Chiphre en écrit tout seul quand le prof donne une
 évaluation, quand il accepte ou refuse le signalement d'erreur d'un élève sur une fiche (avec le
-lien vers l'exercice), et pour le marché. Le prof peut en écrire à ses classes ou à certains
-élèves, hors-classe compris, depuis sa page « Mes notifications » ; l'admin, à tout le monde.
+lien vers l'exercice), et pour le marché. Pour dire quelque chose à un élève, hors-classe compris,
+le prof lui écrit par la messagerie.
 
 **Les amitiés** (« Conjurés » dans le menu de l'élève) : un élève demande un autre élève **de son
 école** en ami ; une fois la demande acceptée, chacun voit le profil de l'autre et ils peuvent se
@@ -115,20 +115,19 @@ une.
    œil à « Messages marqués ».
 3. **Noter la conduite** : « Modération », puis « Avertissements », choisir la sorte d'avertissement
    dans la ligne de l'élève ; cliquer sur une lettre pour en retirer un.
-4. **Envoyer une notification** : page « Mes notifications » (type, priorité, titre, message,
-   destinataires). Aucun lien n'y mène : il faut taper son adresse (voir plus bas).
-5. **Défaire une amitié** : la page des amitiés de l'espace admin, ouverte au prof, elle aussi sans
-   lien.
+4. **Défaire une amitié** : la page des amitiés de l'espace admin, ouverte au prof. Aucun lien n'y
+   mène : il faut taper son adresse.
 
 **L'élève** :
 
 - « Messages » pour écrire au prof, joindre une photo de son cahier, lire les réponses ;
 - dans le chat, « Signaler » sur un message qui le gêne ;
 - sa note de conduite dans la tuile des récompenses de son tableau de bord ;
-- « Conjurés » pour demander un ami, accepter ou refuser une demande.
+- « Conjurés » pour demander un ami, accepter ou refuser une demande ;
+- page « Notifications » : toucher une notification la marque comme lue et ouvre son lien ; « Marquer
+  comme lue » la range sans l'ouvrir (sous le texte au téléphone, à droite au survol sur ordinateur).
 
-**L'admin** : écrire à n'importe qui ; envoyer une notification à tous ou à un rôle (sa page des
-notifications, sans lien elle aussi). Les pages « Modération » sont **au prof seul** : l'admin
+**L'admin** : écrire à n'importe qui. Les pages « Modération » sont **au prof seul** : l'admin
 n'y entre pas, même si le site le laisserait supprimer n'importe quel message du chat.
 
 ### Les décisions et pourquoi
@@ -154,21 +153,19 @@ n'y entre pas, même si le site le laisserait supprimer n'importe quel message d
   entière : seul un **signalement** d'élève ouvre les messages qui l'entourent (2026-12-13). Une
   conversation à deux entre élèves reste privée tant que personne ne se plaint.
 - **Les modèles de messages ont été retirés** (2026-11-25 et 26) : aucun envoi ne s'en servait.
+- **Pas de notification écrite à la main** (David, 2026-12-25) : les deux pages d'envoi, prof et
+  admin, ont été retirées. Personne ne s'en était servi, et la messagerie fait mieux : l'élève peut
+  répondre, et ne voit pas les autres destinataires.
 - **Un élève en lecture seule** (consentement parental pas encore donné) ne peut ni écrire au prof
   ni écrire dans le chat.
 
 ### Ce qu'on pourrait améliorer
 
-- **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
-  amitiés ne s'ouvrent qu'en tapant leur adresse.
+- **Une page sans lien** : la page des amitiés ne s'ouvre qu'en tapant son adresse.
 - **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
-- **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
-  l'admin, que le site refuse ensuite de supprimer (V283).
 - **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
   entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
   sans qu'aucun élève ne se soit plaint (T43).
-- **L'export des données d'un élève** oublie ses messages de chat d'une conversation qu'il a
-  quittée (T44).
 - **« Muet », « Temporaire » et « Ban » ont le même effet** : seule la date de fin les distingue.
 - **« Messages marqués »** n'a ni lien vers la conversation ni état « traité » : le prof ne sait pas
   lesquels il a déjà regardés.
@@ -191,8 +188,7 @@ Cette zone couvre cinq choses :
   ([realtime.md](realtime.md)).
 - **Modération** : le prof traite les signalements du chat, restreint un élève, supprime un
   message du chat.
-- **Notifications** : messages descendants (prof ou admin vers des élèves), et notifications
-  « système » écrites par le serveur.
+- **Notifications** : toutes « système », écrites par le serveur ; aucune à la main.
 - **Avertissements** : quatre types (C Comportement, M Matériel, R Retard, T Travail), comptés
   par période scolaire ; note = 20 − total.
 - **Amitiés** : demandes entre élèves de la même école ; une amitié acceptée ouvre le profil de
@@ -354,7 +350,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   décision de David du 2026-12-05). La liste (`MessageReportsTable`) en
   garde un aperçu de 60 caractères ; `ActiveRestrictionsTable`, `ModerationLogsTable` ;
   `DeleteMessageDialog` et `RestrictedUserBanner` servent dans le chat (`ChatMessageList`,
-  `ChatWindow`).
+  `ChatWindow`). « Supprimer » n'y est proposé que là où la route l'accepte : à l'admin partout, au
+  prof sur ses messages et ceux d'un élève (`canDeleteMessage`, d'après `chatStore.staffIds` ;
+  personnel inconnu : sur les siens seulement).
 - API : `src/routes/api/moderation/` —
   - `reports/[id]/` (PUT) → RPC `review_report` (statut `reviewed` / `dismissed` / `actioned`,
     option de suppression du message : le prof ne supprime qu'un message d'élève, l'admin tout ;
@@ -398,24 +396,36 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 
 ### Notifications
 
-- Serveur : `src/lib/server/notifications.ts` — `createNotification` (prof/admin, client du
-  compte), `insertSystemNotification` (seul chemin des notifications système, client service),
+- Serveur : `src/lib/server/notifications.ts` — `insertSystemNotification` (seul chemin des notifications système, client service),
   `createSystemNotification`, `getUnreadNotifications`, `getUnreadCount`, `markAsRead`,
-  `markAllAsRead`, `deleteNotification` (masquage), `getCreatedNotifications`,
+  `markAllAsRead`,
   `notifyAdminsOfPendingUser`, `notifyAdminsOfNewBugReport`.
-- Notifications automatiques : `src/lib/server/auto-notifications.ts`. Trois fonctions ont un
-  appelant : `notifyNewAssessment` (affectation d'une évaluation) et
+- Notifications automatiques : `src/lib/server/auto-notifications.ts`. Quatre fonctions ont un
+  appelant : `notifyNewAssessment` (évaluation affectée : une notification pour les classes, une par
+  élève choisi), `notifySeriesGiven` (série donnée : une par élève ; **jamais une notification pour
+  plusieurs élèves choisis**, le destinataire lit toute sa ligne, `target_user_ids` compris) et
   `notifyErrorReportValidated` / `notifyErrorReportRejected` (signalements d'erreur de fiche :
   numéro de l'exercice dans la copie de l'élève, « 3+ » dans une déclinaison, ou aucun numéro s'il
   est inconnu, et lien
   « Voir l'exercice » vers `/dashboard/student/worksheets/<affectation>#exercice-<id>`, voir
   [fiches-et-pdf.md](fiches-et-pdf.md)).
   Le marché écrit les siennes via `src/lib/server/marketplace/notifications.ts`.
+- **Bilan quotidien** : écrit en base par `run_daily_summaries` (pg_cron, chaque heure), à 18 h
+  dans le fuseau de l'école, le lendemain d'un jour où la classe a cours (`class_schedules`).
+  Seul l'élève actif, hors compte de test, dont les gidouilles, bonus, cartes VIP ou
+  avertissements ont changé la veille le reçoit (un avertissement retiré le jour même ne compte pas) ; une ligne `daily_summaries` par élève, classe et
+  jour, donc pas de doublon si la tâche est relancée. Les chiffres sont dans `metadata`, la page
+  les met en phrases (`formatDailySummaryFromMetadata`, gidouilles à la virgule) ; `message` n'est
+  qu'un titre de repli. Une panne laisse une ligne « failed » dans `background_job_runs`, lue par
+  la page admin des tâches (la fonction ne relève pas l'erreur : `cron.job_run_details` reste
+  « succeeded »). Tests : `tests/integration/bilan-quotidien.test.ts`. _Vérifié le 2026-12-24._
 - API : `src/routes/api/notifications/` — `unread/`, `unread-count/`, `mark-read/`,
   `mark-all-read/`. Store `src/lib/stores/notifications.svelte.ts` (`notificationStore`) ;
   le temps réel passe par `notificationsRealtime` ([realtime.md](realtime.md)).
 - Affichage : `src/lib/components/notifications/NotificationBanner.svelte` et
   `NotificationDropdown.svelte` (montés par `src/routes/(protected)/dashboard/+layout.svelte`) ;
+  au téléphone, le bandeau passe les flèches et le lien sous le texte et ne montre que la croix
+  (« Fermer », qui marque comme lue ; « Marquer comme lue » paraît dès 768 px) ;
   page `src/routes/(protected)/dashboard/notifications/+page.svelte` (message rendu par
   `{@html}` après `sanitizeNotificationHtml` de `src/lib/utils/sanitize-notification.ts`,
   résumé quotidien par `src/lib/utils/notification-formatters.ts`). Le clic sur une
@@ -423,8 +433,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   (`src/lib/navigation/goto-notification.ts`) : `goto`, et chargement complet de la page si
   SvelteKit refuse l'adresse (route renommée depuis l'envoi, la page ou la 404 s'affiche) ;
   seuls les chemins du site (`/…`, jamais `//…`) sont suivis.
-- Envoi manuel : `src/routes/(protected)/dashboard/teacher/notifications/` et
-  `dashboard/admin/notifications/` (form actions, `createNotificationSchema`, limite de débit).
+- Envoi manuel : aucun (pages du prof et de l'admin retirées le 2026-12-25).
 - Types : `src/lib/types/notification.ts` (`NotificationType` = les quatre sortes de
   `notifications_type_check` : `info`, `alert`, `announcement`, `reminder`) ; validation
   `src/lib/server/validation/notifications.ts`.
@@ -480,14 +489,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   (`skill_attempts`) du jour de Paris. Lot de liens au plafond PostgREST (1000) → ligne retirée plutôt
   que série tronquée. _Vérifié le 2026-12-16._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
-  l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
+  l'élève : évaluations, exercices, fiches, Python, exercices Blocs et séries données à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
   `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches,
   les exercices Blocs et les exercices donnés à l'élève **lui-même** y entrent : une distribution ou
   une affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
   Blocs : mon-travail PR 4, `fetchBlocklyItems` ; exercices : PR 8, Q36, `fetchExerciseItems` ne lit
   que les affectations `student` à son nom ; exercices Python : PR 9, `fetchPythonItems` de même,
-  « fait » = premier essai réussi, Q39). Une fiche est « faite » quand l'élève a positionné
+  « fait » = premier essai réussi, Q39 ; séries : `fetchSeriesItems`, « fait » = un passage terminé, même
+  avec des erreurs, carte « 6 sur 10 » et « Refaire », cf. [evaluations.md](evaluations.md#donner-une-série-à-des-élèves)). Une fiche est « faite » quand l'élève a positionné
   tous les exercices de **sa** copie : version et déclinaison de son groupe
   (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
   [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
@@ -738,17 +748,13 @@ _Vérifié le 2026-12-13._
 
 ### Notifications
 
-- **Notification système = serveur seul.** Policy d'INSERT système réservée à `service_role`
-  (`20261001140000_notifications_systeme_reservees_au_serveur.sql`) ; `insertSystemNotification`
-  impose `is_system = true` et `created_by = null`. Test :
+- **Le serveur seul écrit.** Aucun compte, prof et admin compris, ne crée, ne modifie ni ne
+  supprime une notification : ni policy, ni droit d'écriture pour `anon` et `authenticated`
+  (`20261225141639_notifications_ecriture_serveur_seul.sql`, L268). `insertSystemNotification`
+  (client service) impose `is_system = true` et `created_by = null`. Test :
   `tests/integration/notifications-systeme-serveur.test.ts`.
-- **Notification d'un compte = à son nom, figée après envoi** (seul `deleted_at` bouge) :
-  trigger `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
-- **Un prof ne cible que des classes ou des comptes élèves**, hors-classe compris (D37,
-  `20261205144955` ; un prof, un admin ou un identifiant inconnu sont refusés), jamais `all` ni
-  `role` (`createNotification`, et policy « Teachers can create notifications for their
-  classes » pour l'insertion directe). La page d'envoi propose la rubrique « Non assignés » en
-  ciblage par élève (`getUnassignedStudents`). Test : `tests/integration/ecarts-messagerie.test.ts`.
+- Seconde barrière, sans effet tant qu'aucun droit n'est rouvert : le trigger
+  `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
 - **Élève archivé** : ne voit plus les notifications de la classe quittée
   (`20260912200000_archived_members_lose_class_notifications.sql`, test
   `tests/integration/archived-member-class-notifications.test.ts`).
@@ -769,9 +775,8 @@ _Vérifié le 2026-12-13._
 
 ### RLS et écritures vérifiées
 
-- `deleteNotification` masque par le client service et vérifie qu'**une** ligne a bougé
-  (`.select('id')`). Même chose pour `DELETE /api/moderation/messages/[id]` et l'action
-  `deleteFriendship` de `admin/friendships` (commentaire « `.select()` n'est pas décoratif »).
+- `DELETE /api/moderation/messages/[id]` vérifie qu'**une** ligne a bougé (`.select('id')`). Même
+  chose pour l'action `deleteFriendship` de `admin/friendships` (commentaire « `.select()` n'est pas décoratif »).
 - `restrict-user/` fait `.insert(...).select().single()`.
 - `unrestrict-user/` (`.delete().select('id')`, 403 sur zéro ligne), `DELETE /api/messages/[id]`
   (403 côté expéditeur, 404 sans entrée de boîte de réception) et l'action `toggleRead` de
@@ -783,7 +788,7 @@ _Vérifié le 2026-12-13._
 
 Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessageSchema`,
 `restrictUserSchema`, `unrestrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
-`removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
+`removeWarningsBulkSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) et valide l'identifiant par une
 expression régulière ;
 `messages/[id]/context/` borne `count` à la main (1 à 50) ;
 `messages/[id]/attachments/[attachmentId]/` valide ses deux UUID par `validateUuidParam`.
@@ -813,8 +818,7 @@ expression régulière ;
   `src/routes/api/messages/[id]/__tests__/write-verdict.test.ts`,
   `src/routes/api/moderation/unrestrict-user/__tests__/write-verdict.test.ts`,
   `src/routes/api/moderation/reports/[id]/__tests__/write-verdict.test.ts` (signalement inconnu → 404).
-- Serveur : `src/lib/server/__tests__/delete-notification.test.ts`,
-  `notifications-pagination.test.ts`, `notifications-pagination-logic.test.ts`,
+- Serveur : `src/lib/server/__tests__/notifications-pagination.test.ts`, `notifications-pagination-logic.test.ts`,
   `system-notifications.test.ts`, `student-inbox.test.ts` (même dossier).
 - Routes : `src/routes/api/messages/inbox/__tests__/inbox.test.ts`,
   `sent/__tests__/sent.test.ts`, `thread/__tests__/thread.test.ts` (le `GET` appelé avec l'adresse
@@ -849,7 +853,7 @@ expression régulière ;
 - Décisions consignées en tête de migration : messagerie option B (`20260618093000`), gardes
   d'appelant (`20260902091000`, `20261003190000`), fil filtré (`20260902102000`), amitiés non
   forgeables et suppression par l'admin (`20260915480000`, `20260915560000`), notifications
-  système au serveur (`20261001140000`), Q77 (`20261001220000`), lecture seule gardée par la
+  écrites par le serveur seul (`20261001140000`, `20261225141639`), Q77 (`20261001220000`), lecture seule gardée par la
   base (`20261014110000`, décision de David du 2026-10-10).
 
 ## Écarts connus
@@ -861,6 +865,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - L'en-tête de `student-inbox.ts` parle de « quatre systèmes d'affectation » (évaluations,
   exercices à l'unité, fiches, Python), plus les exercices Blocs : Python en regroupe trois
   tables, donc la fonction interroge sept sources.
-- Aucune page ne pointe vers `dashboard/teacher/notifications`, `dashboard/admin/notifications` ni
-  `dashboard/admin/friendships` (grep sur `src/` du 2026-12-08 : seule mention,
+- Aucune page ne pointe vers `dashboard/admin/friendships` (grep sur `src/` du 2026-12-08 : seule mention,
   `TEACHER_ALLOWED_PREFIXES` du layout admin, qui n'est pas un lien).

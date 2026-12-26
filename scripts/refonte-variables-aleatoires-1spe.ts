@@ -153,7 +153,7 @@ type Variation = {
 
 type Neuf = {
 	title: string;
-	category: 'automatisme' | 'application';
+	category: 'technique' | 'application';
 	variations: Variation[];
 	generic: string[];
 };
@@ -220,7 +220,7 @@ function neufsTechniques(): Neuf[] {
 			const key = String(i + 1).padStart(2, '0');
 			return {
 				title: titre(t.trim()),
-				category: 'automatisme' as const,
+				category: 'technique' as const,
 				generic: lettres.get(key) ?? [],
 				variations: [variationDepuis(base, `${key}.md`, 'guided')]
 			};

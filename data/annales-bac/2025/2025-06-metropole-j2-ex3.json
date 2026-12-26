@@ -1,0 +1,13 @@
+{
+	"title": "Vrai ou faux : suites, convexité et logarithme",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["limites-suites", "recurrence", "convexite", "logarithme"],
+	"points": ["TSPE-579", "TSPE-386", "TSPE-419", "TSPE-416", "TSPE-447"],
+	"tags": [],
+	"official": "25-MATJ2ME1",
+	"notes": [
+		"Figure 1 : le sujet ne donne pas la formule de f. Courbe tracée avec 50(x^0,0195 − 1)ln(x), comme dans la source de travail ; T a pour équation y = 0,5226x + 0,1218.",
+		"Figure 1 : toutes les graduations sont chiffrées, l'officielle ne porte que 1 sur chaque axe."
+	]
+}

@@ -30,12 +30,13 @@
 		Code,
 		FileCode,
 		GraduationCap,
+		Layers,
 		Clock,
 		NotebookPen,
 		Puzzle
 	} from '@lucide/svelte';
 	import { resolvePath } from '#lib/navigation/resolve-path.ts';
-	import { formatDistanceToNow } from 'date-fns';
+	import { format, formatDistanceToNow } from 'date-fns';
 	import { fr } from 'date-fns/locale';
 	import { formatDeadline } from '#lib/utils/dates.ts';
 	import { cn } from '#lib/utils.ts';
@@ -103,6 +104,12 @@
 			cta: 'Programmer',
 			icon: Puzzle
 		},
+		series: {
+			label: 'Série',
+			badgeVariant: 'default',
+			cta: 'Commencer',
+			icon: Layers
+		},
 		// Rendu par HomeworkItemCard (case « Fait », pas de lien) ; gardé ici
 		// pour que la table couvre toutes les sources.
 		homework: {
@@ -116,7 +123,10 @@
 	const meta = $derived(SOURCE_META[item.source]);
 	const SourceIcon = $derived(meta.icon);
 
-	const ctaLabel = $derived(meta.cta);
+	// Une série faite se refait, avec de nouveaux nombres
+	const ctaLabel = $derived(
+		item.source === 'series' && item.status === 'done' ? 'Refaire' : meta.cta
+	);
 
 	// `viewed` is currently only ever true for exercises (the other 3 sources
 	// don't expose a tracking column to the aggregator).
@@ -129,6 +139,12 @@
 	const dateLabel = $derived.by(() => {
 		if (item.status === 'done' && item.doneAt) {
 			return `Fait ${formatDistanceToNow(new Date(item.doneAt), { locale: fr, addSuffix: true })}`;
+		}
+		if (item.dueAt && item.source === 'series') {
+			// Une date sans heure, stockée en fin de journée UTC : lue telle quelle, sinon l'heure
+			// de Paris la ferait glisser au lendemain (comme HomeworkItemCard)
+			const day = new Date(`${item.dueAt.slice(0, 10)}T12:00:00`);
+			return `Pour le ${format(day, 'EEEE d MMMM', { locale: fr })}`;
 		}
 		if (item.dueAt) {
 			return formatDeadline(item.dueAt, 'detailed');
@@ -165,6 +181,11 @@
 							{formatGrade(item.bestGrade)}
 						</Badge>
 					{/if}
+					{#if item.seriesResult && item.seriesResult.total > 0}
+						<Badge variant="secondary" data-testid="work-item-series-result">
+							{item.seriesResult.correct} sur {item.seriesResult.total}
+						</Badge>
+					{/if}
 					{#if item.resumable}
 						<!-- La carte entière mène à la reprise (lien de la carte) -->
 						<Badge variant="outline" data-testid="work-item-resume">
@@ -185,6 +206,12 @@
 				<h3 class="truncate text-base leading-tight font-semibold">
 					{item.title}
 				</h3>
+
+				{#if item.note}
+					<p class="mt-1 text-sm break-words whitespace-pre-line" data-testid="work-item-note">
+						{item.note}
+					</p>
+				{/if}
 
 				{#if item.className}
 					<p class="mt-1 flex items-center gap-1 text-xs text-muted-foreground">

@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$0{,}{{n}} = \\dfrac{{{n}}}{10} = \\dfrac{{{eval:10*n}}}{100}$ : c'est $\\textcolor{{{color:primary.0}}}{{{eval:10*n}}\\,\\%}$.",
+					"{{solution:html}}. $0{,}{{n}} = \\dfrac{{{n}}}{10} = \\dfrac{{{eval:10*n}}}{100}$ : c'est $\\textcolor{{{color:primary.0}}}{{{eval:10*n}}\\,\\%}$.",
 					"${{n}}\\,\\% = 0{,}0{{n}}$."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$, et $\\dfrac{75}{100} = \\textcolor{{{color:primary.0}}}{75\\,\\%}$."
+					"{{solution:html}}. $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$, et $\\dfrac{75}{100} = \\textcolor{{{color:primary.0}}}{75\\,\\%}$."
 				]
 			},
 			"hint": "Écris $\\dfrac{3}{4}$ avec le dénominateur $100$."
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{b}}}{10}$, ce sont ${{b}}$ dixièmes : le chiffre des dixièmes est $\\textcolor{{{color:primary.0}}}{{{b}}}$."
+					"{{solution:html}}. $\\dfrac{{{b}}}{10}$, ce sont ${{b}}$ dixièmes : le chiffre des dixièmes est $\\textcolor{{{color:primary.0}}}{{{b}}}$."
 				]
 			},
 			"hint": "Que vaut $\\dfrac{1}{10}$ en écriture à virgule ?"

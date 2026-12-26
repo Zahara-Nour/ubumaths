@@ -1,0 +1,2177 @@
+{
+	"migration": "supabase/migrations/20261224094807_questions_epures_lot1_contenu.sql",
+	"modeles": [
+		{
+			"id": "e244ad54-d294-4676-8af6-63392fd7315e",
+			"title": "Triangle équilatéral, avec le moins de traits possible",
+			"fichier": "03-epure-triangle-equilateral.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$.",
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						}
+					},
+					{
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$.",
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							},
+							{
+								"name": "h",
+								"expression": "1..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						}
+					},
+					{
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$.",
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 2, etiquette=\"bas\")\nB = point({{p}}, {{eval:2+l;d}}, etiquette=\"haut\")\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "4..6"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] horizontal : C d’un côté",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;0.53589838486225)|segment(7;4;5;0.53589838486225)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] horizontal : C de l’autre côté",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] horizontal : triangle bien placé, mais à l’œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"l": "4",
+							"p": "3"
+						},
+						"description": "Un trait de trop (la médiatrice) : juste quand même",
+						"variationIndex": 0
+					},
+					{
+						"answers": [""],
+						"expected": {
+							"status": "empty"
+						},
+						"variables": {
+							"l": "4",
+							"p": "3"
+						},
+						"description": "Rien de tracé",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"h": "1",
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] oblique : C d’un côté",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;5.86602540378444;0.53589838486225)|segment(7;4.5;5.86602540378444;0.53589838486225)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"h": "1",
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] oblique : C de l’autre côté",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"h": "1",
+							"l": "4",
+							"p": "3"
+						},
+						"description": "[AB] oblique : triangle bien placé, mais à l’œil",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"l": "4",
+							"p": "5"
+						},
+						"description": "[AB] vertical : C d’un côté",
+						"variationIndex": 2
+					},
+					{
+						"answers": [
+							"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;8.46410161513775;4)|segment(5;6;8.46410161513775;4)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"l": "4",
+							"p": "5"
+						},
+						"description": "[AB] vertical : C de l’autre côté",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"l": "4",
+							"p": "5"
+						},
+						"description": "[AB] vertical : triangle bien placé, mais à l’œil",
+						"variationIndex": 2
+					}
+				],
+				"description": "Épure : construire un triangle équilatéral dont un côté est tracé (horizontal, oblique, vertical), à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 4)\nB = point({{eval:p+l;d}}, 4)\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						},
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+					},
+					{
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, {{eval:4-h/2;d}}, etiquette=\"gauche\")\nB = point({{eval:p+l;d}}, {{eval:4+h/2;d}}, etiquette=\"droite\")\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "2..4"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							},
+							{
+								"name": "h",
+								"expression": "1..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						},
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+					},
+					{
+						"statement": "Le côté $[AB]$ est tracé. À la règle et au compas, construis un triangle équilatéral $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: triangle ABC : AC = AB ; BC = AB\ngestes: 4\nnommer: C\ntracer: c1 = cercle(A, passant=B)\ntracer: c2 = cercle(B, passant=A)\ntracer: C = intersection(c1, c2, 1)\ntracer: a = segment(A, C)\ntracer: b = segment(B, C)\n---\nA = point({{p}}, 2, etiquette=\"bas\")\nB = point({{p}}, {{eval:2+l;d}}, etiquette=\"haut\")\ns = segment(A, B)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "4..6"
+							},
+							{
+								"name": "l",
+								"expression": "3..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le point $C$.** On veut $AC = AB$ : $C$ est sur le cercle de centre $A$ qui passe par $B$. On veut $BC = AB$ : $C$ est aussi sur le cercle de centre $B$ qui passe par $A$. Les deux cercles se coupent en deux points : on choisit l’un ou l’autre.",
+								"**Les côtés.** On trace $[AC]$ et $[BC]$ : les trois côtés ont la même longueur."
+							]
+						},
+						"hint": "Le point $C$ est à la distance $AB$ du point $A$, et aussi du point $B$."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "[AB] horizontal : C d’un côté",
+						"variationIndex": 0,
+						"variables": {
+							"p": "3",
+							"l": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+						]
+					},
+					{
+						"description": "[AB] horizontal : C de l’autre côté",
+						"variationIndex": 0,
+						"variables": {
+							"p": "3",
+							"l": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|segment(3;4;5;0.53589838486225)|segment(7;4;5;0.53589838486225)"
+						]
+					},
+					{
+						"description": "[AB] horizontal : triangle bien placé, mais à l’œil",
+						"variationIndex": 0,
+						"variables": {
+							"p": "3",
+							"l": "4"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"]
+					},
+					{
+						"description": "Un trait de trop (la médiatrice) : juste quand même",
+						"variationIndex": 0,
+						"variables": {
+							"p": "3",
+							"l": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;7.46410161513775;5;0.53589838486225)|segment(3;4;5;7.46410161513775)|segment(7;4;5;7.46410161513775)"
+						]
+					},
+					{
+						"description": "Rien de tracé",
+						"variationIndex": 0,
+						"variables": {
+							"p": "3",
+							"l": "4"
+						},
+						"expected": {
+							"status": "empty"
+						},
+						"answers": [""]
+					},
+					{
+						"description": "[AB] oblique : C d’un côté",
+						"variationIndex": 1,
+						"variables": {
+							"p": "3",
+							"l": "4",
+							"h": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+						]
+					},
+					{
+						"description": "[AB] oblique : C de l’autre côté",
+						"variationIndex": 1,
+						"variables": {
+							"p": "3",
+							"l": "4",
+							"h": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|segment(3;3.5;5.86602540378444;0.53589838486225)|segment(7;4.5;5.86602540378444;0.53589838486225)"
+						]
+					},
+					{
+						"description": "[AB] oblique : triangle bien placé, mais à l’œil",
+						"variationIndex": 1,
+						"variables": {
+							"p": "3",
+							"l": "4",
+							"h": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"segment(3;3.5;4.13397459621556;7.46410161513776)|segment(7;4.5;4.13397459621556;7.46410161513776)"
+						]
+					},
+					{
+						"description": "[AB] vertical : C d’un côté",
+						"variationIndex": 2,
+						"variables": {
+							"p": "5",
+							"l": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"
+						]
+					},
+					{
+						"description": "[AB] vertical : C de l’autre côté",
+						"variationIndex": 2,
+						"variables": {
+							"p": "5",
+							"l": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(5;2;5;6)|cercle(5;6;5;2)|segment(5;2;8.46410161513775;4)|segment(5;6;8.46410161513775;4)"
+						]
+					},
+					{
+						"description": "[AB] vertical : triangle bien placé, mais à l’œil",
+						"variationIndex": 2,
+						"variables": {
+							"p": "5",
+							"l": "4"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["segment(5;2;1.53589838486225;4)|segment(5;6;1.53589838486225;4)"]
+					}
+				],
+				"description": "Épure : construire un triangle équilatéral dont un côté est tracé (horizontal, oblique, vertical), à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "227cdcce-8eb3-459d-85ee-4820eae97cb5",
+			"title": "Bissectrice au compas, avec le moins de traits possible",
+			"fichier": "04-epure-bissectrice.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté.",
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(1.5, 1, etiquette=\"bas\")\nH = point(4.5, 1, visible=faux)\nK = point(6.0, 1, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "40..80"
+							},
+							{
+								"name": "f",
+								"expression": "0..15"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						}
+					},
+					{
+						"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté.",
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nO = point(5, 1.5, etiquette=\"bas\")\nH = point(8, 1.5, visible=faux)\nK = point(9.5, 1.5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "100..140"
+							},
+							{
+								"name": "f",
+								"expression": "0..20"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						}
+					},
+					{
+						"hint": "Commence par un cercle de centre $A$ : il donne deux points à égale distance de $A$, un sur chaque côté.",
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{BAC}$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(B, A, C)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(P, passant=A)\ntracer: R = intersection(c1, c2, 1)\ntracer: S = intersection(c1, c2, 2)\ntracer: d = droite(R, S)\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point({{eval:5+g/2;d}}, {{eval:1.5+h/2;d}}, etiquette=\"droite\")\nC = point({{eval:3+j/2;d}}, 7)\nsegment(A, B)\nv = segment(A, C)\nsegment(B, C)\n```",
+						"variables": [
+							{
+								"name": "g",
+								"expression": "0..1"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							},
+							{
+								"name": "j",
+								"expression": "0..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $A$.** Le cercle de centre $A$ qui passe par $B$ coupe $[AC)$ en un point $P$ : $AP = AB$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $B$ et le cercle de centre $P$ qui passent par $A$ : ils se recoupent en un point $R$. Le quadrilatère $ABRP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(AR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": [
+							"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"description": "Angle aigu : trois cercles et la droite",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(1.5;1;5.48048368901363;4.34002239535852)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"description": "Angle aigu : droite bien placée, mais à l’œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)|cercle(3.03909064496551;5.22861679353659;4.45442325903662;1.52094453300079)|droite(0.53581858547019;2.14906666467847;6.95769531853194;4.60049466185891)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"description": "Angle aigu : médiatrice du segment à la place",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)|droite(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0
+					},
+					{
+						"answers": [""],
+						"expected": {
+							"status": "empty"
+						},
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"description": "Rien de tracé",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(5;1.5;7.95442325903662;2.02094453300079)|cercle(7.95442325903662;2.02094453300079;5;1.5)|cercle(3.07163717094038;3.79813332935693;5;1.5)|droite(5;1.5;6.026060429977;4.31907786235772)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"description": "Angle obtus : trois cercles et la droite",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["droite(5;1.5;6.026060429977;4.31907786235772)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"description": "Angle obtus : droite bien placée, mais à l’œil",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(7.95442325903662;2.02094453300079;2.10745575641057;4.9471999940354)|cercle(2.10745575641057;4.9471999940354;7.95442325903662;2.02094453300079)|droite(2.49672794050468;-1.57955012885812;7.56515107494251;8.54769465589431)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"description": "Angle obtus : médiatrice du segment à la place",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(1.5;1.5;5.5;2)|cercle(5.5;2;1.5;1.5)|cercle(2.87761032914903;5.28842840515984;1.5;1.5)|droite(1.5;1.5;6.87761032914903;5.78842840515984)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"description": "Angle d’un triangle : trois cercles et la droite",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["droite(1.5;1.5;6.87761032914903;5.78842840515984)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"description": "Angle d’un triangle : droite bien placée, mais à l’œil",
+						"variationIndex": 2
+					},
+					{
+						"answers": [
+							"cercle(5.5;2;3.5;7)|cercle(3.5;7;5.5;2)|droite(0.16987298107781;2.76794919243112;8.83012701892219;6.23205080756888)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"description": "Angle d’un triangle : médiatrice du segment à la place",
+						"variationIndex": 2
+					}
+				],
+				"description": "Épure : construire la bissectrice d’un angle (aigu, obtus, angle d’un triangle) à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nO = point(1.5, 1, etiquette=\"bas\")\nH = point(4.5, 1, visible=faux)\nK = point(6.0, 1, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "40..80"
+							},
+							{
+								"name": "f",
+								"expression": "0..15"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						},
+						"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
+					},
+					{
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{AOB}$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(A, O, B)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(O, passant=A)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(A, passant=O)\ntracer: c2 = cercle(P, passant=O)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nO = point(5, 1.5, etiquette=\"bas\")\nH = point(8, 1.5, visible=faux)\nK = point(9.5, 1.5, visible=faux)\nA = rotation(H, angle={{f}}, centre=O, etiquette=\"bas\")\nB = rotation(K, angle={{eval:f+a}}, centre=O)\nu = demidroite(O, A)\nv = demidroite(O, B)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "100..140"
+							},
+							{
+								"name": "f",
+								"expression": "0..20"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $O$.** Le cercle de centre $O$ qui passe par $A$ coupe $[OB)$ en un point $P$ : $OP = OA$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $A$ et le cercle de centre $P$ qui passent par $O$ : ils se recoupent en un point $R$. Le quadrilatère $OARP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(OR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						},
+						"hint": "Commence par un cercle de centre $O$ : il donne deux points à égale distance de $O$, un sur chaque côté."
+					},
+					{
+						"statement": "À la règle et au compas, construis la bissectrice de l’angle $\\widehat{BAC}$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite d = bissectrice(B, A, C)\ngestes: 4\nnommer: P, R\ntracer: c = cercle(A, passant=B)\ntracer: P = intersection(c, v, 2)\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(P, passant=A)\ntracer: R = intersection(c1, c2, 2)\ntracer: S = intersection(c1, c2, 1)\ntracer: d = droite(R, S)\n---\nA = point(1.5, 1.5, etiquette=\"bas-gauche\")\nB = point({{eval:5+g/2;d}}, {{eval:1.5+h/2;d}}, etiquette=\"droite\")\nC = point({{eval:3+j/2;d}}, 7)\nsegment(A, B)\nv = segment(A, C)\nsegment(B, C)\n```",
+						"variables": [
+							{
+								"name": "g",
+								"expression": "0..1"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							},
+							{
+								"name": "j",
+								"expression": "0..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux points à égale distance de $A$.** Le cercle de centre $A$ qui passe par $B$ coupe $[AC)$ en un point $P$ : $AP = AB$.",
+								"**Deux cercles de même rayon.** On trace le cercle de centre $B$ et le cercle de centre $P$ qui passent par $A$ : ils se recoupent en un point $R$. Le quadrilatère $ABRP$ a quatre côtés de même longueur.",
+								"**La droite.** La droite $(AR)$ est un axe de symétrie de l’angle : elle le partage en deux angles de même mesure, c’est la bissectrice."
+							]
+						},
+						"hint": "Commence par un cercle de centre $A$ : il donne deux points à égale distance de $A$, un sur chaque côté."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "Angle aigu : trois cercles et la droite",
+						"variationIndex": 0,
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)"
+						]
+					},
+					{
+						"description": "Angle aigu : droite bien placée, mais à l’œil",
+						"variationIndex": 0,
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(1.5;1;5.48048368901363;4.34002239535852)"]
+					},
+					{
+						"description": "Angle aigu : médiatrice du segment à la place",
+						"variationIndex": 0,
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)|cercle(3.03909064496551;5.22861679353659;4.45442325903662;1.52094453300079)|droite(0.53581858547019;2.14906666467847;6.95769531853194;4.60049466185891)"
+						]
+					},
+					{
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0,
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1.5;1;4.45442325903662;1.52094453300079)|cercle(4.45442325903662;1.52094453300079;1.5;1)|cercle(2.52606042997701;3.81907786235772;1.5;1)|droite(1.5;1;5.48048368901363;4.34002239535852)|droite(4.45442325903662;1.52094453300079;3.03909064496551;5.22861679353659)"
+						]
+					},
+					{
+						"description": "Rien de tracé",
+						"variationIndex": 0,
+						"variables": {
+							"a": "60",
+							"f": "10"
+						},
+						"expected": {
+							"status": "empty"
+						},
+						"answers": [""]
+					},
+					{
+						"description": "Angle obtus : trois cercles et la droite",
+						"variationIndex": 1,
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(5;1.5;7.95442325903662;2.02094453300079)|cercle(7.95442325903662;2.02094453300079;5;1.5)|cercle(3.07163717094038;3.79813332935693;5;1.5)|droite(5;1.5;6.026060429977;4.31907786235772)"
+						]
+					},
+					{
+						"description": "Angle obtus : droite bien placée, mais à l’œil",
+						"variationIndex": 1,
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(5;1.5;6.026060429977;4.31907786235772)"]
+					},
+					{
+						"description": "Angle obtus : médiatrice du segment à la place",
+						"variationIndex": 1,
+						"variables": {
+							"a": "120",
+							"f": "10"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(7.95442325903662;2.02094453300079;2.10745575641057;4.9471999940354)|cercle(2.10745575641057;4.9471999940354;7.95442325903662;2.02094453300079)|droite(2.49672794050468;-1.57955012885812;7.56515107494251;8.54769465589431)"
+						]
+					},
+					{
+						"description": "Angle d’un triangle : trois cercles et la droite",
+						"variationIndex": 2,
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1.5;1.5;5.5;2)|cercle(5.5;2;1.5;1.5)|cercle(2.87761032914903;5.28842840515984;1.5;1.5)|droite(1.5;1.5;6.87761032914903;5.78842840515984)"
+						]
+					},
+					{
+						"description": "Angle d’un triangle : droite bien placée, mais à l’œil",
+						"variationIndex": 2,
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(1.5;1.5;6.87761032914903;5.78842840515984)"]
+					},
+					{
+						"description": "Angle d’un triangle : médiatrice du segment à la place",
+						"variationIndex": 2,
+						"variables": {
+							"g": "1",
+							"h": "1",
+							"j": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(5.5;2;3.5;7)|cercle(3.5;7;5.5;2)|droite(0.16987298107781;2.76794919243112;8.83012701892219;6.23205080756888)"
+						]
+					}
+				],
+				"description": "Épure : construire la bissectrice d’un angle (aigu, obtus, angle d’un triangle) à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "08c43f21-1cf8-4007-a6db-34cd017c0730",
+			"title": "Perpendiculaire au compas, avec le moins de traits possible",
+			"fichier": "05-epure-perpendiculaire.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$.",
+						"statement": "À la règle et au compas, construis la perpendiculaire à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{b}}, 4, etiquette=\"bas\")\nC = point({{c}}, {{eval:3+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 6.5)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "c",
+								"expression": "8..9"
+							},
+							{
+								"name": "h",
+								"expression": "0..4"
+							},
+							{
+								"name": "a",
+								"expression": "3..6"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La droite.** $BA = BP$ et $CA = CP$ : $B$ et $C$ sont sur la médiatrice de $[AP]$. La droite $(BC)$ est donc cette médiatrice, et $(AP)$ lui est perpendiculaire."
+							]
+						}
+					},
+					{
+						"hint": "Construis sur $(BC)$ un segment dont $A$ est le milieu.",
+						"statement": "Le point $A$ est sur la droite $(BC)$. À la règle et au compas, construis la perpendiculaire à $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 4\ntracer: c = cercle(A, passant=B)\ntracer: M = intersection(c, BC, 2)\ntracer: c1 = cercle(B, passant=M)\ntracer: c2 = cercle(M, passant=B)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{eval:p-2;d}}, {{eval:4-h/2;d}}, etiquette=\"bas\")\nA = point({{p}}, 4, etiquette=\"bas\")\nC = point({{eval:p+3;d}}, {{eval:4+3*h/4;d}}, etiquette=\"bas\")\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "4..6"
+							},
+							{
+								"name": "h",
+								"expression": "0..1"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**$A$ devient un milieu.** Le cercle de centre $A$ qui passe par $B$ recoupe $(BC)$ en un point $M$ : $A$ est le milieu de $[BM]$.",
+								"**La médiatrice de $[BM]$.** On trace le cercle de centre $B$ qui passe par $M$, le cercle de centre $M$ qui passe par $B$, puis la droite qui joint leurs deux croisements. Elle est perpendiculaire à $(BC)$ et passe par le milieu $A$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": [
+							"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"b": "1",
+							"c": "9",
+							"h": "4"
+						},
+						"description": "A hors de (BC) : deux cercles et la droite",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)|droite(4;6.5;1;4)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"b": "1",
+							"c": "9",
+							"h": "4"
+						},
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(4;6.5;4.26153846153846;4.40769230769231)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"b": "1",
+							"c": "9",
+							"h": "4"
+						},
+						"description": "Droite bien placée, mais à l’œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(1;4;9;5)|cercle(9;5;1;4)|droite(4.13397459621556;11.42820323027551;5.86602540378444;-2.42820323027551)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"b": "1",
+							"c": "9",
+							"h": "4"
+						},
+						"description": "Médiatrice de [BC] à la place",
+						"variationIndex": 0
+					},
+					{
+						"answers": [""],
+						"expected": {
+							"status": "empty"
+						},
+						"variables": {
+							"a": "4",
+							"b": "1",
+							"c": "9",
+							"h": "4"
+						},
+						"description": "Rien de tracé",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(5;4;3;3.5)|cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(4.13397459621556;7.46410161513776;5.86602540378444;0.53589838486225)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"h": "1",
+							"p": "5"
+						},
+						"description": "A sur (BC) : trois cercles et la droite",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["droite(5;4;4.13397459621556;7.46410161513776)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"h": "1",
+							"p": "5"
+						},
+						"description": "A sur (BC) : droite bien placée, mais à l’œil",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(3;3.5;8;4.75)|cercle(8;4.75;3;3.5)|droite(4.41746824526945;8.45512701892219;6.58253175473055;-0.20512701892219)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"h": "1",
+							"p": "5"
+						},
+						"description": "A sur (BC) : médiatrice de [BC] à la place",
+						"variationIndex": 1
+					}
+				],
+				"description": "Épure : construire la perpendiculaire à une droite passant par un point, hors de la droite puis sur la droite, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "À la règle et au compas, construis la perpendiculaire à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: p = droite(P, Q)\n---\nB = point({{b}}, 4, etiquette=\"bas\")\nC = point({{c}}, {{eval:3+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 6.5)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "c",
+								"expression": "8..9"
+							},
+							{
+								"name": "h",
+								"expression": "0..4"
+							},
+							{
+								"name": "a",
+								"expression": "3..6"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La droite.** $BA = BP$ et $CA = CP$ : $B$ et $C$ sont sur la médiatrice de $[AP]$. La droite $(BC)$ est donc cette médiatrice, et $(AP)$ lui est perpendiculaire."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+					},
+					{
+						"statement": "Le point $A$ est sur la droite $(BC)$. À la règle et au compas, construis la perpendiculaire à $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite p = perpendiculaire(A, BC)\ngestes: 4\nnommer: M\ntracer: c = cercle(A, passant=B)\ntracer: M = intersection(c, BC, 2)\ntracer: c1 = cercle(B, passant=M)\ntracer: c2 = cercle(M, passant=B)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: p = droite(P, Q)\n---\nB = point({{eval:p-2;d}}, {{eval:4-h/2;d}}, etiquette=\"bas\")\nA = point({{p}}, 4, etiquette=\"bas\")\nC = point({{eval:p+3;d}}, {{eval:4+3*h/4;d}}, etiquette=\"bas\")\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "p",
+								"expression": "4..6"
+							},
+							{
+								"name": "h",
+								"expression": "0..1"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**$A$ devient un milieu.** Le cercle de centre $A$ qui passe par $B$ recoupe $(BC)$ en un point $M$ : $A$ est le milieu de $[BM]$.",
+								"**La médiatrice de $[BM]$.** On trace le cercle de centre $B$ qui passe par $M$, le cercle de centre $M$ qui passe par $B$, puis la droite qui joint leurs deux croisements. Elle est perpendiculaire à $(BC)$ et passe par le milieu $A$."
+							]
+						},
+						"hint": "Construis sur $(BC)$ un segment dont $A$ est le milieu."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "A hors de (BC) : deux cercles et la droite",
+						"variationIndex": 0,
+						"variables": {
+							"b": "1",
+							"c": "9",
+							"h": "4",
+							"a": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)"
+						]
+					},
+					{
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0,
+						"variables": {
+							"b": "1",
+							"c": "9",
+							"h": "4",
+							"a": "4"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1;4;4;6.5)|cercle(9;5;4;6.5)|droite(4;6.5;4.52307692307692;2.31538461538462)|droite(4;6.5;1;4)"
+						]
+					},
+					{
+						"description": "Droite bien placée, mais à l’œil",
+						"variationIndex": 0,
+						"variables": {
+							"b": "1",
+							"c": "9",
+							"h": "4",
+							"a": "4"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(4;6.5;4.26153846153846;4.40769230769231)"]
+					},
+					{
+						"description": "Médiatrice de [BC] à la place",
+						"variationIndex": 0,
+						"variables": {
+							"b": "1",
+							"c": "9",
+							"h": "4",
+							"a": "4"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(1;4;9;5)|cercle(9;5;1;4)|droite(4.13397459621556;11.42820323027551;5.86602540378444;-2.42820323027551)"
+						]
+					},
+					{
+						"description": "Rien de tracé",
+						"variationIndex": 0,
+						"variables": {
+							"b": "1",
+							"c": "9",
+							"h": "4",
+							"a": "4"
+						},
+						"expected": {
+							"status": "empty"
+						},
+						"answers": [""]
+					},
+					{
+						"description": "A sur (BC) : trois cercles et la droite",
+						"variationIndex": 1,
+						"variables": {
+							"p": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(5;4;3;3.5)|cercle(3;3.5;7;4.5)|cercle(7;4.5;3;3.5)|droite(4.13397459621556;7.46410161513776;5.86602540378444;0.53589838486225)"
+						]
+					},
+					{
+						"description": "A sur (BC) : droite bien placée, mais à l’œil",
+						"variationIndex": 1,
+						"variables": {
+							"p": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(5;4;4.13397459621556;7.46410161513776)"]
+					},
+					{
+						"description": "A sur (BC) : médiatrice de [BC] à la place",
+						"variationIndex": 1,
+						"variables": {
+							"p": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(3;3.5;8;4.75)|cercle(8;4.75;3;3.5)|droite(4.41746824526945;8.45512701892219;6.58253175473055;-0.20512701892219)"
+						]
+					}
+				],
+				"description": "Épure : construire la perpendiculaire à une droite passant par un point, hors de la droite puis sur la droite, à la règle et au compas ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "705ac6e1-a617-40c0-ab4b-f2bb59c32c66",
+			"title": "Hauteur d’un triangle au compas, avec le moins de traits possible",
+			"fichier": "06-epure-hauteur.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$.",
+						"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1.5, 4, etiquette=\"bas-gauche\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "3..6"
+							},
+							{
+								"name": "l",
+								"expression": "7..8"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+							]
+						}
+					},
+					{
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$.",
+						"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1, {{eval:4-h/2;d}}, etiquette=\"bas\")\nC = point(8, {{eval:4+h/2;d}}, etiquette=\"droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "3..5"
+							},
+							{
+								"name": "h",
+								"expression": "1..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+							]
+						}
+					},
+					{
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$.",
+						"statement": "Le triangle $ABC$ a un angle obtus en $B$. À la règle et au compas, construis la hauteur issue de $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 1)\ntracer: Q = intersection(c1, c2, 2)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 6.5)\nB = point(4, 4, etiquette=\"bas\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..2"
+							},
+							{
+								"name": "l",
+								"expression": "8..9"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Ici, elle coupe le côté $[BC]$ prolongé, en dehors du triangle."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"description": "Triangle, trois angles aigus : deux cercles et la droite",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(4;7;4;4)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"description": "Triangle, trois angles aigus : hauteur bien placée, mais à l’œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(1.5;4;8;4)|cercle(8;4;1.5;4)|droite(4.75;9.62916512459885;4.75;-1.62916512459885)|droite(4;7;4.75;4)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"description": "Triangle, trois angles aigus : médiane à la place",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)|droite(1.5;4;8;4)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0
+					},
+					{
+						"answers": [""],
+						"expected": {
+							"status": "empty"
+						},
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"description": "Rien de tracé",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(1;3;4;7)|cercle(8;5;4;7)|droite(4;7;5.66037735849057;1.18867924528302)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"description": "Triangle, [BC] oblique : deux cercles et la droite",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["droite(4;7;4.83018867924528;4.09433962264151)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"description": "Triangle, [BC] oblique : hauteur bien placée, mais à l’œil",
+						"variationIndex": 1
+					},
+					{
+						"answers": [
+							"cercle(1;3;8;5)|cercle(8;5;1;3)|droite(2.76794919243112;10.06217782649107;6.23205080756888;-2.06217782649107)|droite(4;7;4.5;4)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"description": "Triangle, [BC] oblique : médiane à la place",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["cercle(4;4;1;6.5)|cercle(8;4;1;6.5)|droite(1;6.5;1;1.5)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"description": "Triangle, angle obtus en B : deux cercles et la droite",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["droite(1;6.5;1;4)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"description": "Triangle, angle obtus en B : hauteur bien placée, mais à l’œil",
+						"variationIndex": 2
+					},
+					{
+						"answers": [
+							"cercle(4;4;8;4)|cercle(8;4;4;4)|droite(6;7.46410161513775;6;0.53589838486225)|droite(1;6.5;6;4)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"description": "Triangle, angle obtus en B : médiane à la place",
+						"variationIndex": 2
+					}
+				],
+				"description": "Épure : construire une hauteur d’un triangle (angles aigus, côté oblique, angle obtus) à la règle et au compas, sans équerre ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1.5, 4, etiquette=\"bas-gauche\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "3..6"
+							},
+							{
+								"name": "l",
+								"expression": "7..8"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+					},
+					{
+						"statement": "À la règle et au compas, construis la hauteur issue de $A$ du triangle $ABC$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 7)\nB = point(1, {{eval:4-h/2;d}}, etiquette=\"bas\")\nC = point(8, {{eval:4+h/2;d}}, etiquette=\"droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "3..5"
+							},
+							{
+								"name": "h",
+								"expression": "1..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Elle passe par $A$ et elle est perpendiculaire à $[BC]$ : c’est la hauteur issue de $A$."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+					},
+					{
+						"statement": "Le triangle $ABC$ a un angle obtus en $B$. À la règle et au compas, construis la hauteur issue de $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite h = perpendiculaire(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(B, passant=A)\ntracer: c2 = cercle(C, passant=A)\ntracer: P = intersection(c1, c2, 2)\ntracer: Q = intersection(c1, c2, 1)\ntracer: h = droite(P, Q)\n---\nA = point({{a}}, 6.5)\nB = point(4, 4, etiquette=\"bas\")\nC = point({{l}}, 4, etiquette=\"bas-droite\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "1..2"
+							},
+							{
+								"name": "l",
+								"expression": "8..9"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Deux cercles qui passent par $A$.** On trace le cercle de centre $B$ et le cercle de centre $C$ qui passent par $A$ : ils se recoupent en un point $P$.",
+								"**La hauteur.** $BA = BP$ et $CA = CP$ : la droite $(BC)$ est la médiatrice de $[AP]$, donc $(AP)$ est perpendiculaire à $(BC)$. Ici, elle coupe le côté $[BC]$ prolongé, en dehors du triangle."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $(BC)$ soit la médiatrice de $[AP]$."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "Triangle, trois angles aigus : deux cercles et la droite",
+						"variationIndex": 0,
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)"]
+					},
+					{
+						"description": "Triangle, trois angles aigus : hauteur bien placée, mais à l’œil",
+						"variationIndex": 0,
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(4;7;4;4)"]
+					},
+					{
+						"description": "Triangle, trois angles aigus : médiane à la place",
+						"variationIndex": 0,
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(1.5;4;8;4)|cercle(8;4;1.5;4)|droite(4.75;9.62916512459885;4.75;-1.62916512459885)|droite(4;7;4.75;4)"
+						]
+					},
+					{
+						"description": "Un trait de trop : juste quand même",
+						"variationIndex": 0,
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["cercle(1.5;4;4;7)|cercle(8;4;4;7)|droite(4;7;4;1)|droite(1.5;4;8;4)"]
+					},
+					{
+						"description": "Rien de tracé",
+						"variationIndex": 0,
+						"variables": {
+							"a": "4",
+							"l": "8"
+						},
+						"expected": {
+							"status": "empty"
+						},
+						"answers": [""]
+					},
+					{
+						"description": "Triangle, [BC] oblique : deux cercles et la droite",
+						"variationIndex": 1,
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(1;3;4;7)|cercle(8;5;4;7)|droite(4;7;5.66037735849057;1.18867924528302)"
+						]
+					},
+					{
+						"description": "Triangle, [BC] oblique : hauteur bien placée, mais à l’œil",
+						"variationIndex": 1,
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(4;7;4.83018867924528;4.09433962264151)"]
+					},
+					{
+						"description": "Triangle, [BC] oblique : médiane à la place",
+						"variationIndex": 1,
+						"variables": {
+							"a": "4",
+							"h": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(1;3;8;5)|cercle(8;5;1;3)|droite(2.76794919243112;10.06217782649107;6.23205080756888;-2.06217782649107)|droite(4;7;4.5;4)"
+						]
+					},
+					{
+						"description": "Triangle, angle obtus en B : deux cercles et la droite",
+						"variationIndex": 2,
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["cercle(4;4;1;6.5)|cercle(8;4;1;6.5)|droite(1;6.5;1;1.5)"]
+					},
+					{
+						"description": "Triangle, angle obtus en B : hauteur bien placée, mais à l’œil",
+						"variationIndex": 2,
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(1;6.5;1;4)"]
+					},
+					{
+						"description": "Triangle, angle obtus en B : médiane à la place",
+						"variationIndex": 2,
+						"variables": {
+							"a": "1",
+							"l": "8"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"cercle(4;4;8;4)|cercle(8;4;4;4)|droite(6;7.46410161513775;6;0.53589838486225)|droite(1;6.5;6;4)"
+						]
+					}
+				],
+				"description": "Épure : construire une hauteur d’un triangle (angles aigus, côté oblique, angle obtus) à la règle et au compas, sans équerre ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		},
+		{
+			"id": "2575b031-1c02-41a3-8698-e10cb7df902c",
+			"title": "Parallèle au compas, avec le moins de traits possible",
+			"fichier": "07-epure-parallele.json",
+			"avant": {
+				"variations": [
+					{
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur.",
+						"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 2, etiquette=\"bas\")\nC = point({{eval:b+4;d}}, {{eval:2+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 5.5)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							},
+							{
+								"name": "a",
+								"expression": "2..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						}
+					},
+					{
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur.",
+						"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 2)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 1.5, etiquette=\"gauche\")\nC = point({{eval:b+2;d}}, {{eval:4+h/2;d}}, etiquette=\"gauche\")\nA = point({{a}}, 2)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "a",
+								"expression": "5..7"
+							},
+							{
+								"name": "h",
+								"expression": "1..3"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						}
+					},
+					{
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur.",
+						"statement": "À la règle et au compas, construis la parallèle au côté $[BC]$ du triangle $ABC$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nA = point({{a}}, 6.5)\nB = point(1.5, 4, etiquette=\"gauche\")\nC = point(5, {{eval:1.5+h/2;d}}, etiquette=\"bas\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "4..6"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						}
+					}
+				],
+				"testSpecs": [
+					{
+						"answers": ["report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;7;6.5)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, presque horizontale : deux reports et la droite",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;2.73770491803279;1.38524590163934)"
+						],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, presque horizontale : l’autre croisement",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["droite(3;5.5;7;6.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, presque horizontale : parallèle bien placée, mais à l’œil",
+						"variationIndex": 0
+					},
+					{
+						"answers": [
+							"cercle(2;2;3;5.5)|cercle(3;5.5;2;2)|cercle(5.53137200465968;2.88284300116492;2;2)|droite(3;5.5;6.53137200465968;6.38284300116492)"
+						],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Par le losange, sans report : juste, un trait de plus",
+						"variationIndex": 0
+					},
+					{
+						"answers": [""],
+						"expected": {
+							"status": "empty"
+						},
+						"variables": {
+							"a": "3",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Rien de tracé",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;8;5.5)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "6",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, oblique : deux reports et la droite",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;2;1.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "6",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, oblique : l’autre croisement",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["droite(6;2;8;5.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "6",
+							"b": "2",
+							"h": "2"
+						},
+						"description": "Droite, oblique : parallèle bien placée, mais à l’œil",
+						"variationIndex": 1
+					},
+					{
+						"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;8.5;4.5)"],
+						"expected": {
+							"status": "correct"
+						},
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"description": "Droite, côté d’un triangle : deux reports et la droite",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;1.5;4.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"description": "Droite, côté d’un triangle : l’autre croisement",
+						"variationIndex": 2
+					},
+					{
+						"answers": ["droite(5;6.5;8.5;4.5)"],
+						"expected": {
+							"status": "incorrect"
+						},
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"description": "Droite, côté d’un triangle : parallèle bien placée, mais à l’œil",
+						"variationIndex": 2
+					}
+				],
+				"description": "Épure : construire la parallèle à une droite (ou à un côté d’un triangle) passant par un point, à la règle et au compas, par un parallélogramme ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"apres": {
+				"variations": [
+					{
+						"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 2, etiquette=\"bas\")\nC = point({{eval:b+4;d}}, {{eval:2+h/2;d}}, etiquette=\"bas\")\nA = point({{a}}, 5.5)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							},
+							{
+								"name": "a",
+								"expression": "2..4"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+					},
+					{
+						"statement": "À la règle et au compas, construis la parallèle à la droite $(BC)$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 2)\ntracer: q = droite(A, P)\n---\nB = point({{b}}, 1.5, etiquette=\"gauche\")\nC = point({{eval:b+2;d}}, {{eval:4+h/2;d}}, etiquette=\"gauche\")\nA = point({{a}}, 2)\nBC = droite(B, C)\n```",
+						"variables": [
+							{
+								"name": "b",
+								"expression": "1..2"
+							},
+							{
+								"name": "a",
+								"expression": "5..7"
+							},
+							{
+								"name": "h",
+								"expression": "1..3"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+					},
+					{
+						"statement": "À la règle et au compas, construis la parallèle au côté $[BC]$ du triangle $ABC$ qui passe par $A$, avec le moins de traits possible.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\noutils: droite, compas, report\nverifier: droite q = parallele(A, BC)\ngestes: 3\nnommer: P\ntracer: c1 = cercle(A, rayon=distance(B, C))\ntracer: c2 = cercle(C, rayon=distance(B, A))\ntracer: P = intersection(c1, c2, 1)\ntracer: q = droite(A, P)\n---\nA = point({{a}}, 6.5)\nB = point(1.5, 4, etiquette=\"gauche\")\nC = point(5, {{eval:1.5+h/2;d}}, etiquette=\"bas\")\nsegment(A, B)\nBC = segment(B, C)\nsegment(C, A)\n```",
+						"variables": [
+							{
+								"name": "a",
+								"expression": "4..6"
+							},
+							{
+								"name": "h",
+								"expression": "0..2"
+							}
+						],
+						"conditions": [],
+						"correction": {
+							"steps": [
+								"**Le quatrième sommet d’un parallélogramme.** On reporte la longueur $BC$ à partir de $A$, et la longueur $BA$ à partir de $C$ : les deux cercles se coupent en un point $P$ tel que $AP = BC$ et $CP = BA$.",
+								"**La droite.** Du bon côté de $(AC)$, le quadrilatère $ABCP$ a ses côtés opposés de même longueur : c’est un parallélogramme. La droite $(AP)$ est donc parallèle à $(BC)$."
+							]
+						},
+						"hint": "Cherche un point $P$ pour que $ABCP$ soit un parallélogramme : ses côtés opposés ont la même longueur."
+					}
+				],
+				"testSpecs": [
+					{
+						"description": "Droite, presque horizontale : deux reports et la droite",
+						"variationIndex": 0,
+						"variables": {
+							"b": "2",
+							"h": "2",
+							"a": "3"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;7;6.5)"]
+					},
+					{
+						"description": "Droite, presque horizontale : l’autre croisement",
+						"variationIndex": 0,
+						"variables": {
+							"b": "2",
+							"h": "2",
+							"a": "3"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": [
+							"report(3;5.5;2;2;6;3)|report(6;3;2;2;3;5.5)|droite(3;5.5;2.73770491803279;1.38524590163934)"
+						]
+					},
+					{
+						"description": "Droite, presque horizontale : parallèle bien placée, mais à l’œil",
+						"variationIndex": 0,
+						"variables": {
+							"b": "2",
+							"h": "2",
+							"a": "3"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(3;5.5;7;6.5)"]
+					},
+					{
+						"description": "Par le losange, sans report : juste, un trait de plus",
+						"variationIndex": 0,
+						"variables": {
+							"b": "2",
+							"h": "2",
+							"a": "3"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": [
+							"cercle(2;2;3;5.5)|cercle(3;5.5;2;2)|cercle(5.53137200465968;2.88284300116492;2;2)|droite(3;5.5;6.53137200465968;6.38284300116492)"
+						]
+					},
+					{
+						"description": "Rien de tracé",
+						"variationIndex": 0,
+						"variables": {
+							"b": "2",
+							"h": "2",
+							"a": "3"
+						},
+						"expected": {
+							"status": "empty"
+						},
+						"answers": [""]
+					},
+					{
+						"description": "Droite, oblique : deux reports et la droite",
+						"variationIndex": 1,
+						"variables": {
+							"b": "2",
+							"a": "6",
+							"h": "2"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;8;5.5)"]
+					},
+					{
+						"description": "Droite, oblique : l’autre croisement",
+						"variationIndex": 1,
+						"variables": {
+							"b": "2",
+							"a": "6",
+							"h": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["report(6;2;2;1.5;4;5)|report(4;5;2;1.5;6;2)|droite(6;2;2;1.5)"]
+					},
+					{
+						"description": "Droite, oblique : parallèle bien placée, mais à l’œil",
+						"variationIndex": 1,
+						"variables": {
+							"b": "2",
+							"a": "6",
+							"h": "2"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(6;2;8;5.5)"]
+					},
+					{
+						"description": "Droite, côté d’un triangle : deux reports et la droite",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "correct"
+						},
+						"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;8.5;4.5)"]
+					},
+					{
+						"description": "Droite, côté d’un triangle : l’autre croisement",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["report(5;6.5;1.5;4;5;2)|report(5;2;1.5;4;5;6.5)|droite(5;6.5;1.5;4.5)"]
+					},
+					{
+						"description": "Droite, côté d’un triangle : parallèle bien placée, mais à l’œil",
+						"variationIndex": 2,
+						"variables": {
+							"a": "5",
+							"h": "1"
+						},
+						"expected": {
+							"status": "incorrect"
+						},
+						"answers": ["droite(5;6.5;8.5;4.5)"]
+					}
+				],
+				"description": "Épure : construire la parallèle à une droite (ou à un côté d’un triangle) passant par un point, à la règle et au compas, par un parallélogramme ; le nombre de traits est comparé à la construction la plus courte connue"
+			},
+			"changements": {
+				"ajoutees": [],
+				"corrigees": [1, 2, 3],
+				"specs": false,
+				"description": false,
+				"options": false
+			}
+		}
+	]
+}

@@ -1,0 +1,110 @@
+{
+	"id": "d80e2e02-b4eb-4170-84f3-ce4fcbe94875",
+	"title": "Soustraction (2) $a-x=b$",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{eval:a+(b)}}-x={{a}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a+(b)}}-x={{a}}                & \\quad \\lrArr \\quad x={{eval:b+(a)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{eval:a+(b)}}-x={{a}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a+(b)}}-x={{a}}                & \\quad \\lrArr \\quad x={{eval:b+(a)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:b+(a)}}+{{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "a négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "erreur de signe",
+			"variationIndex": 1
+		}
+	]
+}

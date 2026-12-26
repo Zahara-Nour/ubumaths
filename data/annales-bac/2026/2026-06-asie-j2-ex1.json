@@ -1,0 +1,22 @@
+{
+	"title": "La suite récurrente de la fonction (x − 2)/(2x − 3)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "limites-fonctions", "derivation"],
+	"points": [
+		"TSPE-416",
+		"TSPE-583",
+		"TSPE-581",
+		"1SPE-285",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"1SPE-377"
+	],
+	"tags": ["python"],
+	"official": "26-MATJ2JA1",
+	"notes": [
+		"Partie B : « pour tout entier naturel n », à côté du système dans le sujet, est passé sous la formule (largeur d'un téléphone)."
+	]
+}

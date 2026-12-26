@@ -1,0 +1,22 @@
+{
+	"title": "La suite récurrente de la fonction (−x − 4)/(x + 3)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-377",
+		"1SPE-236",
+		"1SPE-283",
+		"TSPE-386",
+		"TSPE-385",
+		"1SPE-213",
+		"1SPE-224",
+		"TSPE-577"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ2NC1",
+	"notes": [
+		"Question 6 c) : l'officiel dit « pour tout entier naturel n » (la source de travail ajoutait n ⩾ 1) ; la formule est vraie dès n = 0.",
+		"Points TCOMP non ajoutés : récurrence et convergence monotone absentes du programme de Terminale complémentaires."
+	]
+}

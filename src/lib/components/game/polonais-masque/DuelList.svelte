@@ -1,6 +1,6 @@
 <!--
 @component
-Cache-cache : « Tes défis en cours » (D20, lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache : « Tes défis en cours » (D20, lot 3c, docs/archive/wip/qui-est-ce-progress.md).
 L'invitation ouverte et les parties en cours (3 au plus), lues par l'API ; rien quand la liste
 est vide. Pour un élève seulement (`enabled`).
 -->

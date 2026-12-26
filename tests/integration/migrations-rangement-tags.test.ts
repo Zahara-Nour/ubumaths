@@ -13,6 +13,9 @@
  * l'arbre et les points de la base locale, pour éprouver le générateur lui-même (résolution
  * stricte, gardes, tout ou rien, deux points de deux programmes, tag ajouté à un modèle rangé).
  * Les fixtures d'avant l'outil 66 (`point` au lieu de `points`) sont relues par `lireFixture`.
+ * Une fixture plus ancienne qu'une migration qui change l'arbre après coup
+ * est rejouée dans l'arbre de son époque : le rollback de ces migrations est joué d'abord
+ * (`treeOfItsTime`, tests/helpers/database/later-migrations.ts).
  *
  * @vitest-environment node
  */
@@ -24,6 +27,7 @@ import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { nodeIdByPath, readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
 import {
@@ -52,6 +56,8 @@ interface Etat {
 	tags: string[];
 	/** id du modèle → niveaux */
 	grades: Map<string, string[]>;
+	/** id du modèle → statut */
+	statuts: Map<string, string>;
 	/** Dates de modification distinctes des modèles du lot */
 	dates: string[];
 	/** État du trigger `updated_at` : `O` = actif */
@@ -128,6 +134,12 @@ async function poserEtatProd(pg: Client, cas: Cas): Promise<void> {
 		timestamp: AVANT
 	});
 	await sansHorodatage(pg, async () => {
+		for (const m of [...cas.niveaux, ...cas.tags]) {
+			await pg.query('update public.question_templates set status = $2 where id = $1', [
+				m.id,
+				m.statut
+			]);
+		}
 		for (const m of cas.niveaux) {
 			await pg.query(
 				`update public.question_templates
@@ -168,8 +180,14 @@ async function lireEtat(pg: Client, cas: Cas): Promise<Etat> {
 	const ids = idsDe(cas);
 	const chemins = new Map<string, string>();
 	for (const [id, node] of await readNodePaths(pg)) chemins.set(id, node.path);
-	const q = await pg.query<{ id: string; node: string | null; grades: string[]; updated_at: Date }>(
-		`select id, classification_node_id as node, grades, updated_at
+	const q = await pg.query<{
+		id: string;
+		node: string | null;
+		grades: string[];
+		status: string;
+		updated_at: Date;
+	}>(
+		`select id, classification_node_id as node, grades, status, updated_at
 		   from public.question_templates where id = any($1::uuid[])`,
 		[ids]
 	);
@@ -186,6 +204,7 @@ async function lireEtat(pg: Client, cas: Cas): Promise<Etat> {
 		noeuds: new Map(q.rows.map((r) => [r.id, chemins.get(r.node ?? '') ?? '∅'])),
 		tags: t.rows.map((r) => `${r.template_id}§${r.code}`).sort(),
 		grades: new Map(q.rows.map((r) => [r.id, r.grades])),
+		statuts: new Map(q.rows.map((r) => [r.id, r.status])),
 		dates: [...new Set(q.rows.map((r) => r.updated_at.toISOString()))],
 		trigger: g.rows[0]?.tgenabled ?? '∅'
 	};
@@ -212,6 +231,18 @@ async function enTransaction(pg: Client, corps: () => Promise<void>): Promise<vo
 	}
 }
 
+/** `enTransaction`, l'arbre d'abord remis dans l'état de l'époque de la migration du lot. */
+async function enTransactionDansSonArbre(
+	pg: Client,
+	cas: Cas,
+	corps: () => Promise<void>
+): Promise<void> {
+	await enTransaction(pg, async () => {
+		await treeOfItsTime(pg, cas.migration);
+		await corps();
+	});
+}
+
 /**
  * Les comportements que TOUTE migration générée doit tenir. `lot` (fixture, connue à la déclaration) :
  * un cas sans objet pour ce lot est SAUTÉ, pas vide (vitest exige au moins une assertion) ; sans
@@ -220,7 +251,7 @@ async function enTransaction(pg: Client, corps: () => Promise<void>): Promise<vo
 function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 	it('migration : chaque modèle EXACTEMENT sur son nœud, avec ses points ; niveaux et tags ajoutés posés ; `updated_at` préservé ; rollback : l’état d’avant', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await poserEtatProd(pg, cas);
 			const avant = await lireEtat(pg, cas);
 			expect(cas.niveaux.every((m) => avant.noeuds.get(m.id) !== '∅')).toBe(true);
@@ -254,7 +285,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 
 	it('modèles absents (base locale) : la migration ne touche rien et passe', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await pg.query('delete from public.question_templates where id = any($1::uuid[])', [
 				idsDe(cas)
 			]);
@@ -266,7 +297,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 		'TOUT ou RIEN : un modèle à ranger manquant fait échouer la migration',
 		async () => {
 			const { pg, cas } = obtenir();
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_templates where id = $1', [cas.ranges[0].id]);
 				await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
@@ -282,7 +313,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 		'un modèle rangé à la main depuis le relevé fait échouer la migration',
 		async () => {
 			const { pg, cas } = obtenir();
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(
 					`update public.question_templates
@@ -300,7 +331,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 
 	it('migration déjà jouée : la rejouer refuse', async () => {
 		const { pg, cas } = obtenir();
-		await enTransaction(pg, async () => {
+		await enTransactionDansSonArbre(pg, cas, async () => {
 			await poserEtatProd(pg, cas);
 			await pg.query(readFileSync(cas.migration, 'utf-8'));
 			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
@@ -315,7 +346,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.niveaux.at(-1);
 			if (!dernier) throw new Error('lot sans niveau ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(
 					`update public.question_templates set grades = grades || array['CE1'] where id = $1`,
@@ -339,7 +370,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.tags.at(-1);
 			if (!dernier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await sansHorodatage(pg, async () => {
 					await pg.query(
@@ -362,7 +393,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const premier = cas.tags[0];
 			if (!premier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_templates where id = $1', [premier.id]);
 				const autres = cas.tags.length - 1;
@@ -384,7 +415,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const dernier = cas.tags.at(-1);
 			if (!dernier) throw new Error('lot sans tag ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query('delete from public.question_template_points where template_id = $1', [
 					dernier.id
@@ -414,7 +445,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const deplace = cas.ranges.find((m) => m.points.length === 0);
 			if (!deplace) throw new Error('lot sans modèle rangé sans point');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(readFileSync(cas.migration, 'utf-8'));
 				await pg.query(
@@ -444,7 +475,7 @@ function eprouver(obtenir: () => { pg: Client; cas: Cas }, lot?: Cas): void {
 			const { pg, cas } = obtenir();
 			const premier = cas.niveaux[0];
 			if (!premier) throw new Error('lot sans niveau ajouté');
-			await enTransaction(pg, async () => {
+			await enTransactionDansSonArbre(pg, cas, async () => {
 				await poserEtatProd(pg, cas);
 				await pg.query(readFileSync(cas.migration, 'utf-8'));
 				const retouche = [...premier.apres, 'CE1'];
@@ -562,6 +593,7 @@ function casSynthetique(a: Emplacement, b: Emplacement, deux?: Paire): Cas {
 			id: SYNTHETIQUES[5],
 			title: 'Second tag',
 			fichier: '06.json',
+			statut: 'published',
 			noeud: deux.chemin,
 			avant: [deux.premier],
 			ajoutes: [deux.second]
@@ -572,6 +604,7 @@ function casSynthetique(a: Emplacement, b: Emplacement, deux?: Paire): Cas {
 			id: SYNTHETIQUES[3],
 			title: 'Quotient',
 			fichier: '04.json',
+			statut: 'published',
 			avant: ['CM2'],
 			apres: ['CM2', '6']
 		}
@@ -667,6 +700,79 @@ describe('cas synthétique (générateur)', () => {
 			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
 				/modèles plus en brouillon depuis le relevé : 1/
 			);
+		});
+	});
+
+	it.each([
+		['à taguer', () => cas.tags[0]],
+		['qui gagne un niveau', () => cas.niveaux[0]]
+	])('un modèle %s dont le statut a changé depuis le relevé fait échouer (L234)', async (_, le) => {
+		await enTransaction(pg, async () => {
+			await poserEtatProd(pg, cas);
+			await pg.query(`update public.question_templates set status = 'draft' where id = $1`, [
+				le().id
+			]);
+			await expect(pg.query(readFileSync(cas.migration, 'utf-8'))).rejects.toThrow(
+				new RegExp(`statut de ${le().id.slice(0, 8)} changé depuis le relevé : draft`)
+			);
+		});
+	});
+
+	it('rollback : un modèle dont le statut a changé depuis la migration garde nœud, tags et niveaux ; les autres sont défaits (L234)', async () => {
+		await enTransaction(pg, async () => {
+			await poserEtatProd(pg, cas);
+			await pg.query(readFileSync(cas.migration, 'utf-8'));
+			const publie = cas.ranges[0].id;
+			const changes = [publie, cas.tags[0].id, cas.niveaux[0].id];
+			await pg.query(
+				`update public.question_templates
+				    set status = case status when 'draft' then 'published' else 'draft' end
+				  where id = any($1::uuid[])`,
+				[changes]
+			);
+			const avant = await lireEtat(pg, cas);
+			await pg.query(extractRollback(cas.migration));
+			const apres = await lireEtat(pg, cas);
+			const tagsDe = (e: Etat) => e.tags.filter((t) => changes.some((id) => t.startsWith(id)));
+			expect(tagsDe(avant)).toHaveLength(3);
+			expect(tagsDe(apres)).toEqual(tagsDe(avant));
+			expect(changes.map((id) => apres.noeuds.get(id))).toEqual(
+				changes.map((id) => avant.noeuds.get(id))
+			);
+			expect(changes.map((id) => apres.grades.get(id))).toEqual(
+				changes.map((id) => avant.grades.get(id))
+			);
+			expect(apres.statuts).toEqual(avant.statuts);
+			// Témoin : les modèles encore en brouillon sont bien défaits
+			const autres = cas.ranges.filter((m) => m.id !== publie);
+			expect(autres.map((m) => apres.noeuds.get(m.id))).toEqual(autres.map(() => '∅'));
+			expect(apres.tags).toEqual(tagsDe(apres));
+			expect(apres.trigger).toBe('O');
+		});
+	});
+
+	it('rollback : un modèle déplacé à la main depuis la migration garde aussi ses tags ; les autres sont défaits (L245)', async () => {
+		await enTransaction(pg, async () => {
+			// Point posé sur la notion : le tag reste permis quand le modèle remonte sur elle
+			const deplace = cas.ranges[1];
+			expect(deplace.sousNotion).not.toBeNull();
+			const notion = `${deplace.branche} > ${deplace.notion}`;
+			await poserEtatProd(pg, cas);
+			await pg.query(readFileSync(cas.migration, 'utf-8'));
+			await pg.query(
+				'update public.question_templates set classification_node_id = $2 where id = $1',
+				[deplace.id, await nodeIdByPath(pg, notion)]
+			);
+			await pg.query(extractRollback(cas.migration));
+			const annule = await lireEtat(pg, cas);
+			expect(annule.noeuds.get(deplace.id)).toBe(notion);
+			expect(annule.tags).toEqual(
+				[...tagsAvant(cas), ...deplace.points.map((code) => `${deplace.id}§${code}`)].sort()
+			);
+			// Témoin : les modèles restés sur le nœud posé sont bien défaits
+			const autres = cas.ranges.filter((m) => m.id !== deplace.id);
+			expect(autres.map((m) => annule.noeuds.get(m.id))).toEqual(autres.map(() => '∅'));
+			expect(annule.trigger).toBe('O');
 		});
 	});
 

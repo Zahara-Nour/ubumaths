@@ -1,0 +1,99 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "divisibilite": {
+      "id": "0437884a-1089-4db7-8d0e-135585b00995",
+      "nom": "Divisibilité"
+    },
+    "premiers": {
+      "id": "4f73aa09-f9ab-46ce-9272-7d58131da814",
+      "nom": "Nombres premiers"
+    },
+    "multiples": {
+      "id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+      "nom": "multiples et diviseurs"
+    },
+    "criteres": {
+      "id": "476ce05e-94d1-496f-9d16-d1ec12ce562b",
+      "nom": "critères de divisibilité"
+    },
+    "euclidienne": {
+      "id": "d8492cb6-7b80-461d-9a38-378366a5b0dd",
+      "nom": "division euclidienne"
+    },
+    "parite": {
+      "id": "1a3ed5f7-33e6-4cb5-8dcc-f334f2a99287",
+      "nom": "pair ou impair"
+    },
+    "primalite": {
+      "id": "429a84a5-9dfa-48df-80a1-0849005916e7",
+      "nom": "primalité"
+    },
+    "facteurs": {
+      "id": "d8014b42-3550-41bb-8998-eb3140546bbc",
+      "nom": "décomposition en facteurs premiers"
+    },
+    "contreExemple": {
+      "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+      "nom": "contre-exemple"
+    },
+    "disjonction": {
+      "id": "58f09eb0-1e34-4241-b10b-77d6b07a065f",
+      "nom": "disjonction de cas"
+    },
+    "absurde": {
+      "id": "bae1ecd2-3289-476a-bb3b-2f583022f773",
+      "nom": "par l'absurde"
+    },
+    "equivalence": {
+      "id": "68973ff5-f847-491c-b602-375673d5d080",
+      "nom": "Implication et équivalence"
+    },
+    "fonctionsPython": {
+      "id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+      "nom": "Fonctions Python"
+    },
+    "boucleWhile": {
+      "id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+      "nom": "boucle non bornée"
+    },
+    "boucleFor": {
+      "id": "62ad4a4b-d704-423e-99fc-54c6f2e701a8",
+      "nom": "boucle bornée"
+    },
+    "puissances": {
+      "id": "0440f40d-9150-4dc7-915d-a473affcbcae",
+      "nom": "Puissances : calculs"
+    },
+    "litteral": {
+      "id": "ce9818ba-e994-4b63-bd17-80833260506d",
+      "nom": "Calcul littéral"
+    },
+    "simplification": {
+      "id": "3e2f28ab-8ab7-469a-bb82-bfb19b4ed4f3",
+      "nom": "simplification"
+    },
+    "pgcd": {
+      "id": "dff63701-ad52-458d-a827-12f9f527ff57",
+      "nom": "PGCD"
+    },
+    "congruences": {
+      "id": "d1f3d20f-4d9c-4ae4-b503-42a7e28a0a4d",
+      "nom": "congruences"
+    },
+    "chiffrement": {
+      "id": "ea2e92ec-8c8a-4e8c-bdbb-e264730533f4",
+      "nom": "chiffrement"
+    }
+  },
+  "notions": [
+    "divisibilite",
+    "premiers"
+  ],
+  "deja_en_base": [
+    {
+      "id": "250f7564-5a66-4a01-9e1a-d8f479ce2bda",
+      "titre": "Triangles rectangles presque isocèles"
+    }
+  ]
+}

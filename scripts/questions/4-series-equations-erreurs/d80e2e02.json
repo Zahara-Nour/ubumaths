@@ -1,0 +1,222 @@
+{
+	"id": "d80e2e02-b4eb-4170-84f3-ce4fcbe94875",
+	"title": "Soustraction (2) $a-x=b$",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Tu as oublié de changer le signe : l'équation donne d'abord −x, et x est son opposé."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as additionné au lieu de soustraire : x est le nombre qu'on retire du premier membre pour obtenir le second, il se trouve par une soustraction."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+b!=0|{{if:a!=b|{{eval:a}}|{{eval:-b}}}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : retranche ce nombre au premier membre pour trouver ce qu'on retire."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{eval:a+(b)}}-x={{a}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a+(b)}}-x={{a}}                & \\quad \\lrArr \\quad x={{eval:b+(a)}}-{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "−b",
+							"answer": "{{eval:-b}}",
+							"message": "Tu as oublié de changer le signe : l'équation donne d'abord −x, et x est son opposé."
+						},
+						{
+							"label": "2a + b",
+							"answer": "{{if:a+b!=0|{{eval:2*a+b}}|{{eval:-b}}}}",
+							"message": "Tu as additionné au lieu de soustraire : x est le nombre qu'on retire du premier membre pour obtenir le second, il se trouve par une soustraction."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{if:a+b!=0|{{if:a!=b|{{eval:a}}|{{eval:-b}}}}|{{eval:-b}}}}",
+							"message": "Tu as recopié le second membre : retranche ce nombre au premier membre pour trouver ce qu'on retire."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{eval:a+(b)}}-x={{a}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{eval:a+(b)}}-x={{a}}                & \\quad \\lrArr \\quad x={{eval:b+(a)}}-({{a}}) \\\\               & \\quad \\lrArr \\quad x={{eval:b+(a)}}+{{eval:-(a)}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "a négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "erreur de signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de changer le signe : l'équation donne d'abord −x, et x est son opposé."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné au lieu de soustraire : x est le nombre qu'on retire du premier membre pour obtenir le second, il se trouve par une soustraction."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : retranche ce nombre au premier membre pour trouver ce qu'on retire."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de changer le signe : l'équation donne d'abord −x, et x est son opposé."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : −b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné au lieu de soustraire : x est le nombre qu'on retire du premier membre pour obtenir le second, il se trouve par une soustraction."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : 2a + b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : retranche ce nombre au premier membre pour trouver ce qu'on retire."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 1
+		}
+	]
+}

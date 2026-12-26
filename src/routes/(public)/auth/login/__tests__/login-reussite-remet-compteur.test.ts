@@ -24,6 +24,7 @@ async function login(identifier: string, ok: boolean) {
 	try {
 		return await actions.login({
 			request: new Request('http://localhost/auth/login', { method: 'POST', body: form }),
+			url: new URL('http://localhost/auth/login'),
 			locals: { supabase: { auth: { signInWithPassword } } },
 			getClientAddress: () => '203.0.113.7' // IP publique : chemin de la prod, limiteur actif
 		} as never);

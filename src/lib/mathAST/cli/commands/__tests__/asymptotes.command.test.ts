@@ -220,8 +220,10 @@ describe('.asymptotes : aucune', () => {
 // =============================================================================
 
 describe('.asymptotes approchées, dites comme telles', () => {
-	it('arctan(x) : y ≈ ±1.5708', () => {
-		const result = run('arctan(x)');
+	// arctan(x), 1/(1+e^(-x)), 2x-1+ln(x)/x et x e^(1/x) - x servaient
+	// d'exemples : leurs limites sont exactes depuis V212 (bloc suivant).
+	it('x arctan(x) sin(1/x) : y ≈ ±1.5708', () => {
+		const result = run('arctan(x)*x*sin(1/x)');
 		expect(result.output).toBe(
 			'Asymptote horizontale (approchée) : y ≈ -1.5708 en -∞. ' +
 				'Asymptote horizontale (approchée) : y ≈ 1.5708 en +∞.'
@@ -235,36 +237,45 @@ describe('.asymptotes approchées, dites comme telles', () => {
 		expect(result.asymptotes?.[1].coefficients[0]).toBeCloseTo(Math.PI / 2, 3);
 	});
 
-	it('1/(1+e^(-x)) : y = 0 exacte en -∞, y ≈ 1 en +∞', () => {
-		expect(said('1/(1+e^(-x))')).toBe(
-			'Asymptote horizontale : y = 0 en -∞. Asymptote horizontale (approchée) : y ≈ 1 en +∞.'
-		);
-	});
-
-	it('2x-1+ln(x)/x : x = 0 à droite, y ≈ 2x - 1 en +∞', () => {
-		const result = run('2x-1+ln(x)/x');
-		expect(result.output).toBe(
-			'Asymptote verticale : x = 0 (à droite). Asymptote oblique (approchée) : y ≈ 2x - 1 en +∞.'
-		);
-		expect(result.asymptotes?.[1]).toMatchObject({
+	it('2x+x*arctan(1/x) : y ≈ 2x + 1 des deux côtés', () => {
+		const result = run('2x+x*arctan(1/x)');
+		expect(result.output).toBe('Asymptote oblique (approchée) : y ≈ 2x + 1 en -∞ et en +∞.');
+		expect(result.asymptotes?.[0]).toMatchObject({
 			kind: 'oblique',
-			side: 'right',
+			side: 'both',
 			approached: true
 		});
 	});
 
-	it('x e^(1/x) - x : y ≈ 1 des deux côtés', () => {
-		expect(said('x e^(1/x) - x')).toContain(
-			'Asymptote horizontale (approchée) : y ≈ 1 en -∞ et en +∞.'
-		);
-	});
-
 	it('par la porte : virgule décimale (1,5708)', () => {
-		const result = new WebReplEngine().executeTyped('.asymptotes arctan(x)');
+		const result = new WebReplEngine().executeTyped('.asymptotes arctan(x)*x*sin(1/x)');
 		expect(result.success).toBe(true);
 		expect(result.output).toContain('y ≈ 1,5708 en +∞');
 		expect(result.answer).toContain('y \\approx 1{,}5708');
 		expect(result.asymptotes?.[1].latex).toBe('y \\approx 1{,}5708');
+	});
+});
+
+describe('.asymptotes exactes, autrefois approchées (V212)', () => {
+	it.each([
+		['arctan(x)', 'Asymptote horizontale : y = -π/2 en -∞. Asymptote horizontale : y = π/2 en +∞.'],
+		['1/(1+e^(-x))', 'Asymptote horizontale : y = 0 en -∞. Asymptote horizontale : y = 1 en +∞.'],
+		[
+			'2x-1+ln(x)/x',
+			'Asymptote verticale : x = 0 (à droite). Asymptote oblique : y = 2x - 1 en +∞.'
+		],
+		[
+			'x e^(1/x) - x',
+			'Asymptote verticale : x = 0 (à droite). Asymptote horizontale : y = 1 en -∞ et en +∞.'
+		],
+		[
+			'x e^(1/x)',
+			'Asymptote verticale : x = 0 (à droite). Asymptote oblique : y = x + 1 en -∞ et en +∞.'
+		]
+	])('%s', (input, expected) => {
+		const result = run(input);
+		expect(result.output).toBe(expected);
+		expect(result.asymptotes?.every((a) => !a.approached)).toBe(true);
 	});
 });
 

@@ -1,0 +1,180 @@
+{
+	"id": "b06aa4e5-a564-4cd1-bea2-ea6833625d04",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Méthode : quel calcul pour le taux ou la quantité de départ ?",
+	"description": "Choisir sans calculer : part ÷ total pour le taux, v ÷ t × 100 pour la quantité de départ",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît une part et le total. Pour trouver quel pourcentage du total représente la part, on…\n\n```choix\n- divise la part par le total, puis on écrit le résultat en pourcentage\n- divise le total par la part, puis on écrit le résultat en pourcentage\n- soustrait la part du total\n- multiplie la part par $100$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux est la fraction du total : part ÷ total, écrite sur $100$.",
+					"Le quotient inversé dépasse toujours $100~\\%$ pour une part plus petite que le total ; la soustraction donne ce qui manque ; multiplier par $100$ oublie le total."
+				]
+			},
+			"hint": "Essaie avec une part de $10$ sur un total de $20$ : tu connais déjà le pourcentage."
+		},
+		{
+			"statement": "$t~\\%$ d'un nombre valent $v$. Pour trouver ce nombre, on calcule…\n\n```choix\n- $v \\div t \\times 100$\n- $v \\times t \\div 100$\n- $v \\times t$\n- $v + t$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\%$ du nombre vaut $v \\div t$ ; le nombre entier, ce sont $100~\\%$ : $v \\div t \\times 100$.",
+					"$v \\times t \\div 100$ calcule $t~\\%$ de $v$, un nombre plus petit que $v$ ; $v \\times t$ oublie que $1~\\%$ vaut $v \\div t$ ; $v + t$ ajoute un pourcentage à une quantité."
+				]
+			},
+			"hint": "Que vaut $1~\\%$ du nombre ?"
+		},
+		{
+			"statement": "Dans une classe, $7$ élèves sur $25$ portent des lunettes. Pour trouver le pourcentage, on commence par calculer…\n\n```choix\n- $7 \\div 25$\n- $25 \\div 7$\n- $25 - 7$\n- $7 \\times 25$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux est la part divisée par le total : $7 \\div 25 = 0{,}28$, soit $28~\\%$.",
+					"$25 \\div 7$ est le quotient inversé, plus grand que $1$ ; $25 - 7$ compte les élèves sans lunettes ; $7 \\times 25$ n'a pas de sens ici."
+				]
+			},
+			"hint": "Quelle est la part ? Quel est le total ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "part ÷ total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : total ÷ part",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total − part",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : part × 100",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v ÷ t × 100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : v × t ÷ 100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : v × t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : v + t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "7 ÷ 25",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 25 ÷ 7",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 25 − 7",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 7 × 25",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

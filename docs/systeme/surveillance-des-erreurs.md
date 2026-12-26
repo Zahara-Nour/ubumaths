@@ -7,11 +7,13 @@ couvre:
   - 'src/routes/(protected)/dev/erreurs/surveillance/**'
   - 'src/routes/(protected)/dashboard/bug-reports/**'
   - 'src/lib/components/bug-reports/**'
-  - 'src/lib/utils/{errorMonitoring,freezeDetection,errors,version,web-vitals-visibilite,web-vitals-mesures,inp-tracker,analytics-redact}.ts'
+  - src/lib/server/report-page-url.ts
+  - 'src/lib/utils/{errorMonitoring,freezeDetection,describe-action-target,errors,version,web-vitals-visibilite,web-vitals-mesures,inp-tracker,analytics-redact}.ts'
   - 'src/lib/server/web-vitals/**'
   - src/lib/stores/bugReportsConfig.svelte.ts
   - src/lib/types/bug-reports.ts
-  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
+  - src/lib/utils/bug-report-work.ts
+  - 'src/lib/server/{errorMonitoring,healthStats,bug-report-errors,bug-report-export,bug-report-screenshots,bug-report-work,docs-scanner,doc-index,doc-search,markdown-parser,search}.ts'
   - 'scripts/docs-index/**'
   - src/virtual-docs-index.d.ts
   - 'src/lib/server/validation/{errors,bug-reports,health,search}.ts'
@@ -53,13 +55,18 @@ puis les efface.
 
 ![« Suivi des erreurs » : les chiffres du jour, les filtres, et les erreurs regroupées, la plus fréquente d'abord](images/surveillance-erreurs-admin.webp)
 
-**2. Les signalements, écrits par les utilisateurs.** Un bouton rond avec un insecte, en bas à
-droite du tableau de bord, ouvre « Signaler un problème » : type de problème (bug technique, erreur
-de contenu, ergonomie, suggestion, autre), importance, titre, description, et une capture d'écran si
-on veut (une image choisie par l'utilisateur ; Chiphre ne photographie jamais l'écran seul). Le
-signalement emporte sans rien demander l'adresse de la page, le navigateur, la taille de l'écran et
-les dernières actions (sur quel bouton on a cliqué, jamais ce qu'on a tapé). L'admin reçoit une
-notification à chaque signalement neuf.
+**2. Les signalements, envoyés par les utilisateurs.** Le bouton « Un souci ? », dans la barre du haut
+de toutes les pages, ouvre un petit panneau : une phrase si on veut, et trois choix (« Ça ne marche
+pas », « Erreur dans l'exercice », « Autre »). **Le choix envoie aussitôt** ; le titre se compose tout
+seul (« Ça ne marche pas : Révisions »). Partent sans rien demander : l'adresse de la page, le
+navigateur, la taille de l'écran, la version du site et les dernières actions (sur quel bouton on a
+cliqué, jamais ce qu'on a tapé, ni un nom). **Dans un exercice**, partent aussi la question ou
+l'exercice affiché et la réponse commencée : le panneau l'annonce. **Sur une correction**, partent la
+réponse validée, la réponse attendue et le verdict ; en fin de série ou de contrôle, chaque correction
+a son lien « Un souci avec cette correction ? », qui vise celle-là. **Une image de la page** est jointe
+aussi : on la voit en petit, et une case la retire. Ce qu'on a écrit dans la page y reste
+lisible, sauf un mot de passe, remplacé par des points ; dans la messagerie, le chat et la modération, il n'y a jamais d'image, et une conversation avec le
+tuteur n'y paraît pas. L'admin reçoit une notification à chaque signalement neuf.
 
 <!-- capture: /dashboard/bug-reports compte=eleve zone="[data-slot=card]:has([data-slot=card-content] button)" -->
 
@@ -84,15 +91,19 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
 
 **L'élève, le prof** (et tout compte connecté) :
 
-- **Signaler un problème** : le bouton rond en bas à droite, sur n'importe quelle page du tableau
-  de bord. Un titre de 5 caractères au moins, une description de 20 caractères au moins, puis
-  « Envoyer ».
+- **Signaler un problème** : « Un souci ? », dans la barre du haut, puis un des trois choix. Pendant
+  une séance, où cette barre est couverte, le bouton est à côté de « Quitter » ; il est aussi sur la
+  page d'erreur, et sous chaque correction de fin de série. Si l'envoi échoue, la phrase reste : il suffit de réessayer.
 - **Suivre ses signalements** : « Mes Signalements » (menu de l'élève ; le prof n'a pas ce lien,
   mais la page s'ouvre pour lui aussi). Chacun montre son état (en attente, pris en compte, en
   cours, résolu, non corrigé, doublon) et la réponse de l'admin.
 
 **L'admin** :
 
+- **Comprendre un signalement fait dans une question** : sa fiche montre le modèle, le tirage, et pour
+  chaque case la réponse de l'élève, l'attendu et le verdict. « Rejouer cette question » rouvre le même
+  tirage avec sa réponse, corrigée de nouveau, puis la question à refaire. En contrôle, en Grand Prix
+  et contre le Czar, l'élève ne connaît pas le modèle : l'admin seul le voit.
 - **Lire les erreurs** : « Suivi des erreurs ». En haut, les chiffres des dernières 24 h ;
   puis des filtres (type, gravité, résolue ou non, recherche dans le message) ; puis les erreurs,
   regroupées, la plus fréquente d'abord. « Voir détails » ouvre une erreur ; on la marque
@@ -100,12 +111,12 @@ une évaluation, une série, un chapitre ou un document par son titre ou ses tag
   résolues qui répondent aux filtres ; « Supprimer les erreurs résolues » efface **toutes** les
   erreurs résolues, quels que soient les filtres.
 - **Traiter les signalements** : « Rapports de bugs » (menu « Signalements de bugs »). Un clic sur un
-  rapport l'ouvre : description, capture, informations techniques, et **les erreurs que son auteur
+  rapport l'ouvre : phrase, capture, informations techniques, et **les erreurs que son auteur
   a eues dans les 5 minutes d'avant**, retrouvées dans le journal. On y change le statut et on
   écrit une réponse, que l'auteur lit dans « Mes signalements ». On peut aussi en traiter plusieurs
   à la fois (cases à cocher), ou en supprimer.
 - **Passer un signalement à Claude** : « Export Claude Code » prépare un texte avec tout le
-  contexte (auteur, page, erreurs, fichiers du code probablement en cause, lien vers la capture
+  contexte (rôle de l'auteur sans son nom, page, erreurs, fichiers du code probablement en cause, lien vers la capture
   valable 1 jour), à copier ou à télécharger. Un signalement est effacé, capture comprise,
   90 jours après son traitement et au plus tard 1 an après son envoi (tâche du dimanche
   `/api/cron/bug-reports-retention`, voir [conformite/rgpd.md](conformite/rgpd.md)).
@@ -134,7 +145,7 @@ Le prof passé en mode administration a les mêmes pages.
   avant d'être écrits, dans l'adresse comme dans la pile de l'erreur. Une erreur garde seulement qui
   l'a eue (le compte) et son rôle.
 - **Journal gardé 30 jours** (décision du 2026-10-11) ; mesures de vitesse 90 jours. Les
-  signalements, eux, restent jusqu'à ce que l'admin les supprime.
+  signalements : 90 jours après leur traitement, 1 an au plus.
 - **Des plafonds** : un navigateur n'envoie pas plus de 10 erreurs par minute (le serveur en
   reçoit 20 au plus par minute et par adresse), un compte pas plus de 10 signalements par heure. Une page qui plante en boucle ne noie pas le journal.
 - **Les mesures de vitesse sont gardées chez nous** (novembre 2026) : Vercel a rendu payant le
@@ -145,16 +156,17 @@ Le prof passé en mode administration a les mêmes pages.
   mesures lentes dans le journal, ce qui la chargeait encore. Elles restent toutes dans les
   mesures de vitesse. Un clic lent (INP) ou une page qui saute (CLS) y va encore, avec le bouton
   cliqué : c'est le seul endroit qui le dit.
+- **Signaler en deux gestes** (David, 2026-12-23, avant l'ouverture à tous les élèves) : l'ancien
+  formulaire (type, importance, titre, description de 20 caractères) n'avait reçu que 6 signalements
+  en un an. La phrase est devenue facultative, le bouton visible partout et jamais flottant.
 - **Plus de page publique « le site est-il en vie ? »** (David, 2026-10-13) : Vercel surveille le
   site.
 
 ### Ce qu'on pourrait améliorer
 
-- **La carte « Configuration »** parle encore de « FAB » et de « freezes ». Les gravités, les
+- **La carte « Configuration »** parle encore de « freezes ». Les gravités, les
   types d'erreur côté navigateur (« Navigateur (JS) ») et les titres sont en français depuis le lot
   `libelles-prof` (V321, V303).
-- **Aucune durée de conservation pour les signalements** ni pour leurs captures (écart D48, à
-  décider).
 - L'auteur d'un signalement n'est pas prévenu quand l'admin y répond : il doit aller voir « Mes
   Signalements ».
 - Tant qu'un signalement est en attente, son auteur aurait le droit d'en corriger le titre et la
@@ -168,8 +180,7 @@ Trois boucles distinctes :
 1. **Erreurs automatiques.** Le navigateur et le serveur écrivent dans `error_logs`
    sans rien demander à l'utilisateur. Un déclencheur regroupe les erreurs identiques
    dans `error_occurrences`. L'admin les lit sur `/dashboard/admin/errors`.
-2. **Signalements.** Un utilisateur connecté décrit un problème (bouton flottant du
-   tableau de bord). Le signalement va dans `bug_reports`, avec le contexte technique
+2. **Signalements.** Un utilisateur connecté signale un problème (bouton « Un souci ? »). Le signalement va dans `bug_reports`, avec le contexte technique
    et une capture d'écran facultative. L'admin les traite sur `/dashboard/admin/bug-reports`
    et peut les exporter en Markdown pour Claude Code.
 3. **Gels.** Une détection côté navigateur repère une interface bloquée. Elle envoie
@@ -374,11 +385,47 @@ _Vérifié le 2026-12-08._
 
 ### Signalements et captures d'écran
 
-- **Saisie** : `BugReportFAB` (bouton flottant, affiché si `fab_enabled`) et `BugReportDialog`,
-  posés dans le layout du tableau de bord pour tous les rôles ; `FreezeReportPrompt` après un gel. Le dialogue
-  envoie catégorie, gravité, titre, description, URL, user-agent, taille d'écran et
-  `getFreezeDetectionContext()`. La capture est un **fichier choisi** par l'utilisateur
-  (JPEG, PNG, GIF, WebP) : aucune capture automatique de l'écran.
+- **Saisie** : `ReportProblemButton` (affiché à tout compte connecté si `fab_enabled`) et
+  `ReportProblemPanel`, unique, posé par le layout racine et chargé d'avance pour un compte connecté.
+  `place="header"` : dans `Header.svelte` et l'en-tête du tableau de bord ; `place="page"` : lignes
+  « Quitter » des séances, fenêtre d'un exercice de fiche, Navadra, page d'erreur. Tant qu'un bouton est dans la
+  page, celui de la barre s'efface (`problem-report.svelte.ts`) ; aucun n'est en position fixe (E123).
+  Le contexte est lu **au moment de l'envoi** (un `$derived` sur `location.href` ne se recalcule
+  jamais : le deuxième signalement portait la page du premier). `FreezeReportPrompt` s'ouvre après un gel.
+- **Image de la page** (`page-capture.ts`, `@zumer/snapdom` chargé à la demande) : prise à l'ouverture,
+  sans retarder le panneau, limitée à l'écran visible, en JPEG. Choisi après essai sur de vraies pages à
+  formules (2026-12-23) : 0,1 à 0,35 s, contre 0,3 à 7 s pour `modern-screenshot` et `html-to-image` ;
+  moteurs de Chrome et de Safari. Envoyée **après** le signalement (`/screenshot`), et seulement
+  si elle a été montrée : ratée ou en retard, le signalement part sans elle. ⚠️ `PRIVATE_SEGMENTS` : pages sans image, à
+  compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
+  porte `data-capture="exclude"` (`TutorChat`, `ChatBot`, messages
+  d'une proposition d'échange, mot de passe provisoire d'un élève). ⚠️ `maskSecrets` ne masque que
+  les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`) : tous les textes tapés
+  masqués, on ne comprenait plus le problème (David, 2026-12-23).
+- **Correction** (`WorkInProgress.correction`, `values`, `source`) : `CorrectionCard` ne joint la réponse
+  que si `own` (la copie d'un élève lue par le prof n'est jamais jointe) ; `FlashCard`, une fois validée,
+  ou par `ownAnswer` (question ratée d'un jeu). `values` est la réponse brute, pour rejouer.
+- **Modèle caché** (`bug-report-work.ts`) : contrôle, Grand Prix et Czar ne joignent qu'un repère
+  (`source` : partie et rang). ⚠️ L'auteur relit son signalement : le modèle retrouvé ne s'y écrit
+  **pas** (corrigée, la question a déjà donné son modèle à l'élève, jamais sa graine), `attachReportWork` le joint à la lecture, après `requireAdmin`, et seulement si l'auteur
+  était dans la partie. `/dashboard/admin/bug-reports/[reportId]/rejouer` : question gardée telle
+  quelle si elle existe, sinon tirage refait (modèle modifié depuis : la page le dit).
+- **Cartes à deux faces sur l'image** : l'image ignore `backface-visibility` et dessinait le verso, donc
+  la réponse. Toute carte qui se retourne pose `data-capture-flip` et `data-capture-face` (un test le
+  vérifie).
+- **Travail en cours** (`work-in-progress.svelte.ts`, `session_context.work`) : `QuestionCard`,
+  `FlashCard`, `ExerciseDisplay`, la fenêtre d'un exercice de fiche et la page d'un exercice Python se
+  déclarent par `provideWorkInProgress`. Relevé **à l'ouverture** du panneau (`openProblemReport`),
+  pas à l'envoi : un chrono peut faire passer à la question suivante. Plusieurs questions à l'écran :
+  celle que l'élève a touchée en dernier, sinon les plus centrées (4 au plus). Identifiant, titre, graine et
+  variation redonnent le tirage ; réponse case par case (texte des choix cochés), 10 000 caractères par question, absente si rien
+  n'est commencé. ⚠️ Un nouvel écran de question qui n'emploie aucun de ces composants doit se
+  déclarer lui-même. Contrôle, Grand Prix, Czar : le modèle est caché au navigateur, c'est le début de
+  l'énoncé qui part (ne jamais ajouter `templateId` à `PublicQuestion`). L'export **relit** `work` par
+  `workListSchema` : la RLS laisse un compte insérer un signalement sans passer par la route. Non déclarées : cartes de révision personnelles (contenu écrit par l'élève), jeux.
+- **Dernières actions** (`describe-action-target.ts`) : « bouton « Valider » », « lien /automaths »,
+  « champ ». ⚠️ Le texte d'un bouton n'est repris que s'il est dans une **liste fermée** : un bouton
+  peut porter le nom d'un camarade.
 - **Qui est admin pour ces routes** (L178, 2026-12-19) : le vrai compte admin **et le prof en mode
   administration**. `GET` et `PATCH`, ouverts aussi à l'auteur, lisent `adminContext(locals)` ;
   `DELETE`, l'export et le lot passent par `requireAdmin` (`src/lib/server/middleware/auth.ts`).
@@ -388,12 +435,17 @@ _Vérifié le 2026-12-08._
   le compte admin. Un corps qui n'est pas du JSON rend 400 (`POST`, `PATCH`, et `api/errors/log`),
   jamais 500 (L177).
 - **`/api/bug-reports`** : `GET` (les siens ; tout pour l'admin), `POST` (crée, 10 par heure
-  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Le contexte envoyé
+  et par compte, notifie les admins par `notifyAdminsOfNewBugReport`). Titre absent : composé
+  (choix et titre de la page). Adresse : `reportPageUrl` ne garde la valeur que des
+  réglages d'affichage connus (**liste blanche**, à compléter si un paramètre utile manque), masque
+  le reste et les jetons des liens personnels, puis coupe à 500 caractères. Titre de la page : jamais
+  celui d'une page à paramètre, qui peut nommer un élève (`report-page-title.ts`). Un contexte technique mal formé est écarté, le signalement part. Le contexte envoyé
   par le client ne peut pas porter d'erreurs (`recentErrors`, `slowRequests` absents du
   schéma).
 - **Erreurs jointes à la lecture** : `attachReportErrors` (`src/lib/server/bug-report-errors.ts`)
   lit dans `error_logs`, avec le client de l'admin, les erreurs de l'auteur des 5 minutes qui
-  précèdent le signalement, et les range dans `session_context.recentErrors` et `slowRequests`
+  précèdent le signalement et des 15 secondes qui le suivent (le navigateur garde une erreur jusqu'à
+  10 s avant de l'envoyer), et les range dans `session_context.recentErrors` et `slowRequests`
   (requêtes lentes, `error_type = 'performance'`). Appelée par la page
   `/dashboard/admin/bug-reports` (une seule lecture pour la liste) et par l'export. Rien n'est
   enregistré : un signalement de plus de 30 jours n'a plus d'erreurs (purge du journal).
@@ -406,7 +458,7 @@ _Vérifié le 2026-12-08._
 - **`/api/bug-reports/batch`** : `PATCH` et `DELETE` en lot, admin, 100 rapports au plus.
   Chaque écriture vérifie ses lignes : un rapport intact (inconnu, refus de la RLS) va dans
   `failed`, et `success` ne vaut `true` que si tout le lot a été traité.
-- **`/api/bug-reports/[reportId]/screenshot`** : `POST`, l'auteur seul. Taille plafonnée
+- **`/api/bug-reports/[reportId]/screenshot`** : `POST`, l'auteur seul, 20 par heure. Taille plafonnée
   par `MAX_IMAGE_SIZE_BYTES`, signature binaire vérifiée (`validateFileSignature`).
   Chemin `<id utilisateur>/<id du rapport>/<horodatage>.<ext>` dans le bucket
   `bug-report-screenshots` ; l'extension vient du type vérifié (`jpg`, `png`, `gif`, `webp`),
@@ -425,8 +477,13 @@ _Vérifié le 2026-12-08._
   (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 1 jour, écart D48). Échec de signature
   → `null`, jamais une URL cassée.
 - **Export** : `/api/bug-reports/[reportId]/export` (admin) → `generateClaudeCodeExport`
-  (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, erreurs,
-  fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
+  (`src/lib/server/bug-report-export.ts`) : Markdown avec le rôle de l'auteur (ni nom ni
+  e-mail, pas même lus par la route), contexte, travail en cours, erreurs,
+  fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`. Message, type,
+  fichier et pile des erreurs viennent du navigateur : ils ne peuvent ni ouvrir une section, ni
+  fermer leur bloc de code, ni sortir des apostrophes des commandes `grep` et `code` proposées
+  (écart T59). D'une requête lente, seul le chemin sort (écart T60) ; l'adresse de la
+  page repasse par la liste blanche de `reportPageUrl`, pour les signalements plus anciens qu'elle.
 
 _Vérifié le 2026-12-19._
 
@@ -509,9 +566,10 @@ _Vérifié le 2026-12-08._
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
   Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seules les docs publiées se lisent
   (`readDocFile`) : une autre adresse, ou un chemin qui sort de `docs/` (`..`), répond 404.
-  **Rubriques** (`DOC_RUBRIQUES` de `doc-index.ts`, ordre de la page) : Élèves et classes,
-  Contenus, Jeux et motivation, Outils de maths, Le site public, Sous le capot, Comment Claude
-  travaille, Décisions. Chaque doc publiée de `systeme/` et `pratiques/` porte `rubrique: <slug>`
+  **Rubriques** (`DOC_RUBRIQUES` de `doc-index.ts`, ordre de la page) : Pour commencer (la carte
+  des fonctionnalités seule), Élèves et classes, Données personnelles (RGPD) (les docs de
+  `systeme/conformite/`), Contenus, Jeux et motivation, Outils de maths, Le site public, Sous le
+  capot, Comment Claude travaille, Décisions (2026-12-21). Chaque doc publiée de `systeme/` et `pratiques/` porte `rubrique: <slug>`
   dans son en-tête ; sans rubrique ou avec une rubrique inconnue, `buildDocIndex` lève une erreur qui
   nomme les docs fautives (tests et build rouges). Une ADR va d'office dans `decisions`, la doc
   générée des tables dans `sous-le-capot` (`GENERATED_RUBRIQUES`) ; la carte n'est dans aucune.
@@ -630,12 +688,20 @@ _Vérifié le 2026-12-08._
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
   (`context.url` d'une tâche longue ou d'un gel), que le masquage de `url` ne voyait pas.
 - Une erreur porte `user_id` et `user_role` si l'utilisateur est connecté.
-- Un signalement porte l'URL, le user-agent, les sélecteurs des dernières actions. Les
+- Un signalement porte l'URL, le user-agent, les sélecteurs des dernières actions et, dans un
+  exercice, la réponse en cours (texte libre d'un mineur, lu par son auteur et l'admin, effacé avec le
+  signalement ; cité ligne à ligne dans l'export). Les
   erreurs récentes de l'auteur n'y sont **pas** enregistrées : son auteur peut le relire, et
   ces erreurs sont réservées à l'admin, qui les voit jointes à la lecture. La capture peut montrer n'importe quoi de l'écran (nom, copie d'un
   camarade) : d'où le bucket privé et les URL signées.
-- L'export pour Claude Code contient le nom (ou le mail) de l'auteur et une URL de capture
-  valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48).
+- L'élève retrouve ses signalements dans son export de données (`/api/account/export`, section
+  `signalements`, écart T58), lien de l'image valable 1 jour, sans la copie du journal d'erreurs que
+  portent les plus anciens ni l'identité de l'admin.
+- L'export pour Claude Code ne donne que le rôle de l'auteur (« élève », « prof »), ni son nom ni son
+  e-mail (décision de David, 2026-12-23 ; le nom reste visible sur la page admin). Il contient une URL
+  de capture valable **1 jour** (7 jours jusqu'au 2026-12-19, écart D48) : l'image peut montrer un nom,
+  et le chemin de l'URL porte l'identifiant du compte de l'auteur. Le texte libre (phrase, réponses, notes
+  de résolution) sort tel quel : un élève qui y signe reste nommé.
 - Suppression de compte : tout le dossier `<son id>/` du bucket des captures est retiré du
   storage, fichiers qu'aucun rapport ne nomme compris (lu dans `storage.objects`, écart T34 :
   `supabase/migrations/20261128162608_suppression_compte_dossier_captures.sql`) ; rien du
@@ -668,8 +734,8 @@ le cron lui-même est hors migrations : il figure dans
 `error_logs` et `error_occurrences` au-delà de **30 jours** (écrit par
 `supabase/migrations/20261015090500_conservation_c11.sql`, définition courante dans
 `20261121205833_mesures_web_vitals.sql`), et `web_vital_samples` au-delà de 90 jours
-(`purge_web_vital_samples()`). Aucune purge automatique de `bug_reports` : ils restent jusqu'à
-suppression par l'admin ou du compte.
+(`purge_web_vital_samples()`). `bug_reports` et leurs captures partent par une autre tâche,
+`/api/cron/bug-reports-retention` (90 jours après traitement, 1 an au plus).
 
 _Vérifié le 2026-12-08._
 
@@ -682,7 +748,7 @@ _Vérifié le 2026-12-08._
   passent par le client service.
   `critical` réveille tous les admins : à garder pour le vrai critique.
 - **Nouveau champ de signalement** : colonne (migration), `createBugReportSchema`, type dans
-  `src/lib/types/bug-reports.ts`, `BugReportDialog`, puis l'export si utile.
+  `src/lib/types/bug-reports.ts`, `ReportProblemPanel`, puis l'export si utile.
 - **Nouveau drapeau de configuration** : colonne de `bug_reports_config`,
   `updateBugReportsConfigSchema`, `BugReportsConfig` + `DEFAULT_BUG_REPORTS_CONFIG`,
   libellés `BUG_REPORTS_CONFIG_LABELS`, store, `BugReportsConfigCard`.
@@ -696,6 +762,14 @@ _Vérifié le 2026-12-08._
 - `src/lib/utils/__tests__/errorMonitoring-dedup.svelte.test.ts` : dédoublonnage côté navigateur.
 - `src/lib/utils/__tests__/read-api-error-message.test.ts` : `readApiErrorMessage`.
 - `src/lib/server/__tests__/bug-report-screenshots.test.ts` : URL signées.
+- `src/lib/components/bug-reports/__tests__/work-in-progress.svelte.test.ts` : question, exercice et
+  réponse relevés ; à l'écran, `e2e/verifs/un-souci-question.spec.ts`.
+- `src/lib/components/bug-reports/__tests__/correction-work.svelte.test.ts` : réponse, attendu et
+  verdict d'une correction, lien qui vise la sienne, jamais la réponse d'un autre ;
+  `src/lib/server/__tests__/bug-report-work.test.ts` : modèle caché retrouvé, refusé si l'auteur
+  n'était pas dans la partie ; à l'écran, `e2e/verifs/un-souci-correction.spec.ts`.
+- `src/lib/components/bug-reports/__tests__/page-capture.svelte.test.ts` : pages sans image, textes
+  lisibles, mots de passe masqués ; à l'écran, `e2e/verifs/un-souci-image.spec.ts`.
 - `src/routes/api/bug-reports/__tests__/rate-limit.test.ts` : le 11ᵉ signalement reçoit 429.
 - `src/lib/server/__tests__/bug-report-errors.test.ts` : erreurs de l'auteur dans la fenêtre de
   5 minutes, et seulement elles ; requêtes lentes à part ; copie ancienne remplacée ; une lecture

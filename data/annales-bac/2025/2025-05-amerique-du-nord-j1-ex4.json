@@ -1,0 +1,16 @@
+{
+	"title": "Une équation différentielle et ses courbes solutions",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"equations-differentielles",
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"calcul-integral"
+	],
+	"points": ["TSPE-464", "TSPE-470", "TSPE-413", "TSPE-416", "TSPE-420", "TSPE-580", "TSPE-487"],
+	"tags": [],
+	"official": "25-MATJ1AN1",
+	"notes": []
+}

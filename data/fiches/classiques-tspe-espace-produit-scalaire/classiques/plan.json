@@ -1,0 +1,121 @@
+{
+  "fiche": "Orthogonalité et distances dans l'espace · Grands classiques",
+  "fiche_en": "Orthogonality and distances in space · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Des trajets dans l'espace",
+      "position": 1,
+      "en": "Paths through space"
+    },
+    {
+      "id": "S2",
+      "title": "Des solides remarquables",
+      "position": 2,
+      "en": "Remarkable solids"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le catadioptre",
+      "en_title": "The retroreflector",
+      "category": "application",
+      "noeuds": [
+        "scalaire",
+        "projete"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées"
+      ],
+      "points": [
+        "TSPE-344",
+        "TSPE-345",
+        "TSPE-555",
+        "TSPE-557",
+        "TSPE-350",
+        "TSPE-356"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Paris-New York par le plus court chemin",
+      "en_title": "Paris to New York by the shortest path",
+      "category": "application",
+      "noeuds": [
+        "angles",
+        "scalaire",
+        "mesures",
+        "sphere"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-345",
+        "TSPE-346",
+        "TSPE-354",
+        "TSPE-355",
+        "TSPE-625"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Quand les hauteurs d'un tétraèdre se coupent",
+      "en_title": "When the altitudes of a tetrahedron meet",
+      "category": "application",
+      "noeuds": [
+        "ortho",
+        "scalaire"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie sans coordonnées",
+        "Géométrie : configurations"
+      ],
+      "points": [
+        "TSPE-343",
+        "TSPE-347",
+        "TSPE-348",
+        "TSPE-352",
+        "TSPE-357",
+        "TSPE-559",
+        "TSPE-563"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "L'octaèdre caché dans le cube",
+      "en_title": "The octahedron hidden in the cube",
+      "category": "application",
+      "noeuds": [
+        "mesures",
+        "angles",
+        "projete",
+        "normal",
+        "scalaire",
+        "solides"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "TSPE-346",
+        "TSPE-349",
+        "TSPE-354",
+        "TSPE-561",
+        "TSPE-562",
+        "TSPE-625"
+      ]
+    }
+  ]
+}

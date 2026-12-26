@@ -1,0 +1,268 @@
+{
+	"migration": "supabase/migrations/20261222171707_questions_5_series_volumes_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a8732c13-65f6-4087-a109-bb77462e133b",
+			"title": "Cours : la perspective cavalière",
+			"fichier": "01-C1-carte-perspective-cavaliere.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["5-048"]
+		},
+		{
+			"id": "b5fb24b5-59cd-4e50-9c9e-ba841d32f69e",
+			"title": "Cours : le prisme droit et le cylindre",
+			"fichier": "02-C2-carte-prisme-et-cylindre.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["5-048"]
+		},
+		{
+			"id": "9df71907-950e-45b0-ad41-0ebb948b147f",
+			"title": "Cours : vrai ou faux sur la perspective cavalière",
+			"fichier": "03-C3-vrai-faux-perspective.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["5-048"]
+		},
+		{
+			"id": "61885468-762b-4f80-9e1d-99e003b50b3a",
+			"title": "Méthode : dessiner un solide en perspective cavalière",
+			"fichier": "04-M1-methode-dessiner-un-solide.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "perspective cavalière",
+			"points": ["5-048"]
+		},
+		{
+			"id": "b9a77de1-40cd-4527-ac17-df02d700cd38",
+			"title": "Cours : le patron d'un solide",
+			"fichier": "05-C4-carte-patron.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "patrons",
+			"points": ["5-049"]
+		},
+		{
+			"id": "894ead92-fd8c-4ad9-8a3b-f96f66a4693f",
+			"title": "Cours : vrai ou faux sur les patrons de solides",
+			"fichier": "06-C5-vrai-faux-patrons.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "patrons",
+			"points": ["5-049"]
+		},
+		{
+			"id": "02dfec69-e971-4c5a-9047-890c62cf8e21",
+			"title": "Méthode : du solide au patron",
+			"fichier": "07-M2-methode-du-solide-au-patron.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "patrons",
+			"points": ["5-049"]
+		},
+		{
+			"id": "a331ffc3-6b9c-4473-be15-b087aa2fd06f",
+			"title": "Dimensions du patron d'un cylindre ou d'un prisme",
+			"fichier": "08-A1-dimensions-d-un-patron.json",
+			"branche": "Géométrie",
+			"notion": "Solides",
+			"sousNotion": "patrons",
+			"points": ["5-049"]
+		},
+		{
+			"id": "5ea63820-9533-4d3b-8f4e-0db86b9d74bf",
+			"title": "Cours : le volume du pavé droit et du cube",
+			"fichier": "09-C6-carte-volume-pave.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "cube et pavé",
+			"points": ["5-050"]
+		},
+		{
+			"id": "cb623f05-6972-4291-917d-f1b9dc08d6d6",
+			"title": "Cours : vrai ou faux sur le volume d'un pavé droit",
+			"fichier": "10-C7-vrai-faux-volume-pave.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "cube et pavé",
+			"points": ["5-050"]
+		},
+		{
+			"id": "8de0b16e-9392-462b-a1a7-f8c915e8e3d9",
+			"title": "Méthode : calculer avec le volume d'un pavé droit",
+			"fichier": "11-M3-methode-avec-le-volume-d-un-pave.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "cube et pavé",
+			"points": ["5-050"]
+		},
+		{
+			"id": "f4541cab-0100-4770-be88-ee679ecc3837",
+			"title": "Problème : cartons et pavés droits",
+			"fichier": "12-P1-cartons-et-paves.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "cube et pavé",
+			"points": ["5-050"]
+		},
+		{
+			"id": "fdf00533-715a-4ab3-afec-7a7d4ed11c8e",
+			"title": "Cours : les unités de volume",
+			"fichier": "13-C8-carte-unites-de-volume.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["5-051"]
+		},
+		{
+			"id": "1cdba840-6ff2-4fee-a2cf-f51f6755bf51",
+			"title": "Cours : volume et contenance",
+			"fichier": "14-C9-carte-volume-et-contenance.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["5-129"]
+		},
+		{
+			"id": "73b4fae8-f863-4886-83e4-8fb2bafd0e5a",
+			"title": "Cours : vrai ou faux sur les volumes et les contenances",
+			"fichier": "15-C10-vrai-faux-volumes-contenances.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["5-129"]
+		},
+		{
+			"id": "8dcdb387-00cc-4f63-bc6b-61d5dc9a172f",
+			"title": "Méthode : convertir un volume ou une contenance",
+			"fichier": "16-M4-methode-convertir.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["5-129"]
+		},
+		{
+			"id": "26f83e72-0aa9-4e1a-9f15-af4550e4d5be",
+			"title": "Problème : combien de litres ?",
+			"fichier": "17-P2-combien-de-litres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "conversions",
+			"points": ["5-129"]
+		},
+		{
+			"id": "55ac0791-39a4-46e9-bd7b-9527a2515d14",
+			"title": "Cours : le volume du prisme droit",
+			"fichier": "18-C11-carte-volume-prisme.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-108"]
+		},
+		{
+			"id": "63844878-647e-4636-93cb-17fc19b7fe32",
+			"title": "Cours : vrai ou faux sur le volume d'un prisme droit",
+			"fichier": "19-C12-vrai-faux-volume-prisme.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-108"]
+		},
+		{
+			"id": "719dd8b5-362a-4f8f-acb8-0d8c6ebc1808",
+			"title": "Méthode : volume d'un prisme droit",
+			"fichier": "20-M5-methode-volume-prisme.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-108"]
+		},
+		{
+			"id": "f461dade-ebfa-4215-ba6c-0c2cf43852dc",
+			"title": "Problème : tente, rampe et abreuvoir",
+			"fichier": "21-P3-tente-rampe-abreuvoir.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-108"]
+		},
+		{
+			"id": "2fbb68a4-a536-4b7a-8c27-acef4fac6af2",
+			"title": "Cours : l'aire d'un disque",
+			"fichier": "22-C13-carte-aire-disque.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "disque",
+			"points": ["5-052"]
+		},
+		{
+			"id": "d1d0bdcf-76ac-4ee6-9cbe-97323ecff851",
+			"title": "Cours : vrai ou faux sur l'aire d'un disque",
+			"fichier": "23-C14-vrai-faux-aire-disque.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "disque",
+			"points": ["5-052"]
+		},
+		{
+			"id": "09ee2ae7-76b5-4c23-860b-0a15f7cafd3d",
+			"title": "Méthode : quel calcul pour un disque ?",
+			"fichier": "24-M6-methode-quel-calcul-disque.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "disque",
+			"points": ["5-052"]
+		},
+		{
+			"id": "cc8a6e4a-800f-469e-ba52-4f93fbd49651",
+			"title": "Problème : pizzas, allée et massif",
+			"fichier": "25-P4-pizzas-allee-massif.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Aires",
+			"sousNotion": "disque",
+			"points": ["5-052"]
+		},
+		{
+			"id": "0f7d230e-df2c-4155-8ab5-e6449f8e13e0",
+			"title": "Cours : le volume du cylindre",
+			"fichier": "26-C15-carte-volume-cylindre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-053"]
+		},
+		{
+			"id": "b3a75841-f367-4e5e-b4be-9d90b23fcdd8",
+			"title": "Cours : vrai ou faux sur le volume d'un cylindre",
+			"fichier": "27-C16-vrai-faux-volume-cylindre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-053"]
+		},
+		{
+			"id": "04b2c5aa-8100-46a5-8552-50ba961cb3a9",
+			"title": "Méthode : volume d'un cylindre",
+			"fichier": "28-M7-methode-volume-cylindre.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-053"]
+		},
+		{
+			"id": "9c622056-051e-4933-98d8-e486c743a553",
+			"title": "Problème : canette, citerne et verres",
+			"fichier": "29-P5-canette-citerne-verres.json",
+			"branche": "Grandeurs et mesures",
+			"notion": "Volumes",
+			"sousNotion": "prisme et cylindre",
+			"points": ["5-053"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

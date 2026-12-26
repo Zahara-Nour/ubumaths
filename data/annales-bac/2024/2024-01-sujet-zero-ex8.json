@@ -1,0 +1,23 @@
+{
+	"title": "Trois affirmations sur une suite et deux fonctions Python",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"suites",
+		"recurrence"
+	],
+	"points": [
+		"1SPE-377",
+		"1SPE-378",
+		"1SPE-367",
+		"TSPE-386"
+	],
+	"tags": [
+		"python"
+	],
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Affirmation 1 : « 42 » (au lieu de 40) est bien dans la source ; gardé, c'est ce qui rend l'affirmation fausse."
+	],
+	"official": null
+}

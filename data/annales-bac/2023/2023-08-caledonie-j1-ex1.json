@@ -1,0 +1,22 @@
+{
+	"title": "Louer un bateau à voile ou à moteur, avec ou sans pilote",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "23-MATJ1NC1",
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

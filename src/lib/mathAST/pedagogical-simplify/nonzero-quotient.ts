@@ -25,6 +25,7 @@ import { toLatex } from '../latex-generator';
 import { evaluate } from '../eval/evaluate';
 import { getVariables } from '../eval/substitute';
 import { unwrapGrouping } from './expand-format';
+import { fractionRewriteLimit } from './rewrite-limit';
 import { magnitudeOfNegative } from './expand-order';
 import type { MakeStep } from './reduce-steps';
 import type { PedagogicalSimplifyStep } from './types';
@@ -44,9 +45,6 @@ interface InverseRange {
 // =============================================================================
 // Constantes
 // =============================================================================
-
-/** Au plus autant de quotients simplifiés dans une même expression. */
-const MAX_QUOTIENTS = 8;
 
 /** Les valeurs des réciproques circulaires (bornes comprises ou non, peu importe ici). */
 const INVERSE_RANGES: Readonly<Record<string, InverseRange>> = {
@@ -130,7 +128,8 @@ export function cancelNonVanishingQuotients(
 ): { result: MathNode; steps: PedagogicalSimplifyStep[] } {
 	let current = node;
 	const steps: PedagogicalSimplifyStep[] = [];
-	for (let i = 0; i < MAX_QUOTIENTS; i++) {
+	const limit = fractionRewriteLimit(node);
+	for (let i = 0; i < limit; i++) {
 		const quotient = findNodes(
 			current,
 			(n) =>

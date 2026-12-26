@@ -1,0 +1,21 @@
+{
+	"title": "Désintégration du polonium et ajout quotidien de matière",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-577",
+		"TSPE-596",
+		"1SPE-225",
+		"1SPE-367"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ2JA1",
+	"notes": [
+		"5 : le sujet numérote les lignes du programme dans la marge ; ici, un commentaire « # ligne 5 » repère la ligne à compléter.",
+		"5.b : on pourrait aussi compter v_0 comme premier relevé (n = 363) ; réponse retenue : 364, un relevé par jour écoulé après v_0, expliquée dans la correction."
+	]
+}

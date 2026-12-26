@@ -1,6 +1,9 @@
 ---
 rubrique: eleves
 couvre:
+  - 'src/lib/server/series-assignments.ts'
+  - 'src/lib/types/series-assignment.ts'
+  - 'src/routes/(protected)/dashboard/student/series/**'
   - 'src/routes/(protected)/dashboard/teacher/{assessments,evaluation-tasks,presques-evaluations}/**'
   - 'src/routes/(protected)/dashboard/student/{assessments,competences,work}/**'
   - 'src/routes/api/{evaluations,tests,test-mode,series}/**'
@@ -207,7 +210,7 @@ les siennes.
   disparaître sans message.
 - La page « Nouveau contrôle » écrit le niveau de la série en code (« T_SPE ») au lieu de son nom.
 - La fenêtre de choix de la forme dépasse un écran bas (elle défile).
-- Ni le dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
+- Ni le formulaire de dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
 
 ## À quoi ça sert
 
@@ -368,8 +371,13 @@ n'y entre pas tout seul ; sur iPhone (pas d'API pour une page), le calque seul. 
 sont centrées dans Contrôle blanc, Course aux nombres et Saisie (`centerBlanks`,
 [questions.md](questions.md)). L'en-tête étant couvert, chaque forme offre son propre bouton
 « Lecture facilitée » (`EasyReadingToggle`) à côté de « Quitter », écran de lancement compris
-(écart E103). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
+(écart E103), puis « Un souci ? » (`ReportProblemButton`, signaler un problème). Au téléphone, l'écusson du Palotin suit dans la même ligne (écart E122, voir
+[buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)). Clavier de maths ouvert : le calque réserve sa hauteur en bas et fait remonter la
 carte de la case (voir [questions.md](questions.md), clavier de MathLive ; écart E102).
+Sous chaque correction de fin de série ou de contrôle, « Un souci avec cette correction ? » signale
+celle-là, réponse et verdict compris ; en contrôle, `reportSource` dit au serveur quelle question
+c'était, sans donner le modèle au navigateur
+([surveillance-des-erreurs.md](surveillance-des-erreurs.md)).
 _Vérifié le 2026-12-09 ; bouton et clavier vérifiés au format iPhone 15 le 2026-12-13._
 
 **Coup de pouce** (chantier `idees-format`, idée 5) : Flash-cards et Saisie montrent le bouton
@@ -416,10 +424,12 @@ comprises, quittent vers `/dashboard/teacher/series` et le bouton de fin dit « 
 **Traces d'une série libre** (ADR 0038, chantier `formes-de-serie`, PR 4) : chaque question laisse
 sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesTrace` et
 `createTraceRecorder` (`src/lib/questions/series-trace.ts`) postent à `api/skill-attempts`
-(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi » du premier tour
-(lieu `flash_cards`, « Revoir » n'écrit rien). Saisie (PR 5) : à « Valider » du premier tour (lieu
+(voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi »
+(lieu `flash_cards`). Saisie (PR 5) : à « Valider » (lieu
 `typing`, réponse et verdict par case, **aucune durée** : N11) ; carte de cours au clic « Réussi / Pas
-réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien.
+réussi » (trace `student_self`, la route lit la nature « carte » en base). « Revoir » laisse ses traces comme le
+premier tour ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)), sans nouveau
+gain du Palotin ; `onReviewed` laisse la page dire, en fin de tour, qu'une trace s'est perdue.
 Visiteur non connecté (rien n'est enregistré) : la carte de cours retournée n'offre qu'un bouton
 « Suivante », et elle ne revient pas dans « Revoir » (décision de David du 2026-12-15). La
 carte ne se retourne qu'après « Valider » (`FlashCard` `flipOnSubmit`, `flippable` faux avant) : valider
@@ -460,6 +470,31 @@ série du prof sous la forme `flash` (défaut) ou `interactive` ; l'élève la l
 en tire la maîtrise des séries du bloc « Je vérifie que j'ai compris »
 ([cours-et-chapitres.md](cours-et-chapitres.md)).
 
+## Donner une série à des élèves
+
+Bouton « Donner » de « Mes séries » (prof seulement), fenêtre `GiveSeriesDialog` : élèves cochés rangés
+par classe, échéance et consigne facultatives ; la même fenêtre montre qui a la série, son résultat, et
+« Retirer ». Toute une classe : cahier de texte (ADR 0053). Phase 0 validée par David le 2026-12-25.
+
+- **L'élève** la trouve dans « Mon travail » : `/dashboard/student/series/<don>` relit la composition du
+  moment et ouvre `/automaths/test` en Saisie, avec `don=<uuid>` et `depuis=mon-travail`.
+- **« Fait » = toutes les questions répondues dans le même passage**, même avec des erreurs. Arrêt en
+  route : rien n'est écrit, la série reste à faire. Le résultat vient du navigateur (ADR 0001) : **ce
+  n'est pas une note**. Le prof lit le premier passage, le meilleur et les modèles ratés.
+- **Un passage n'est jamais compté deux fois** : `runId` tiré par le navigateur, gardé au renvoi. Envoi
+  en échec : les passages attendent « Réessayer », dans l'ordre. Série retirée entre-temps : c'est dit.
+- **Redonner = retirer d'abord** ; l'avancement repart de zéro, les réponses (`skill_attempts`) restent.
+  Une série donnée ne se supprime pas (`SERIES_GIVEN_MESSAGE`).
+- **Échéance = une date**, lue sans heure ; passée, « en retard » 30 jours. Un élève d'une seule classe
+  suit son emploi du temps pour l'encadré « Aujourd'hui ».
+- Un élève qui quitte sa classe garde ses séries données : elles sont à son nom.
+
+Code : `src/lib/server/series-assignments.ts`, `src/lib/types/series-assignment.ts`,
+`src/lib/questions/series-run.ts`. Routes : `GET`/`POST /api/series/[id]/dons`,
+`DELETE /api/series/[id]/dons/[donId]` (prof), `POST /api/series/dons/[donId]/passages` (élève, 20 par
+minute, 100 passages gardés). Tests : `tests/integration/donner-serie.test.ts` (accès),
+`e2e/verifs/donner-serie.spec.ts` (parcours à l'écran).
+
 ## Le contrôle (noté)
 
 ### Modèle
@@ -489,8 +524,8 @@ refuse si non publiée) → archiver, et désarchiver au besoin.
 du prof **propriétaire** du contrôle, même quand un admin assigne (`getAssignableClasses`). Un élève hors de ces classes est refusé (400 : l'action relit la liste, la
 page n'est pas une garde). Un élève qui a déjà le contrôle (classe déjà destinataire, classe cochée en
 même temps, ou déjà nommé) est marqué « L'a déjà » et n'est pas nommé une seconde fois
-(`planStudentAssignments`) : l'écran dit combien ont été écartés. Deux notifications : une pour les
-classes, une pour les élèves nommés. Les élèves sans classe ne sont pas proposés (la policy
+(`planStudentAssignments`) : l'écran dit combien ont été écartés. Notifications : une pour les
+classes, une par élève nommé (aucun ne lit qui d'autre a le contrôle). Les élèves sans classe ne sont pas proposés (la policy
 d'insertion exige une inscription). Un élève **nommé** qui quitte ensuite sa classe garde le contrôle
 (l'assignation le nomme, elle ne passe pas par la classe), publié comme archivé ; le prof retire
 l'assignation s'il ne doit plus l'avoir.
@@ -555,8 +590,10 @@ d'attente).
    notée** (`readSubmittedCopy`), pour l'élève dont la réponse s'est perdue. Statut du contrôle relu
    sous RLS (`assertStillPublished`) : archivé depuis l'ouverture de la copie → 403 « Ce contrôle est
    archivé », rien d'écrit, la copie reste ouverte (elle s'envoie de nouveau si le prof désarchive).
-2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, aucune réponse
-   enregistrée.
+2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, rien dans
+   `test_answers`, aucun verdict montré. Une fois la séance close, les réponses **réellement données**
+   partent aux révisions et aux acquis (`lateReviewsOf`, ADR 0060, lieu `evaluation`) ; question vide,
+   case choix illisible ou budget épuisé → aucune trace. Pas d'XP.
 3. Case « choix » : les positions AFFICHÉES reçues sont ramenées aux indices d'origine
    (`toOriginalChoiceValues`) avant la correction et l'enregistrement (`test_answers.user_answer`
    en indices d'origine, « 0;2 ») ; une valeur illisible, hors bornes ou répétée → **400**, rien
@@ -715,7 +752,8 @@ répondu ainsi, sans les nommer.
   erreur, à la place du type deviné et même quand la case a une remarque : son nom court (`label`),
   sinon le message de l'élève (« Types d'erreur : Soustraction au lieu d'addition : 3 · Erreur de
   signe : 2 »). Les comptes se font par nom (`ErrorKindCount.label`) : deux tirages de la même erreur
-  prévue nommée comptent ensemble ; sans nom court, un message qui dit les nombres du tirage fait un
+  prévue nommée comptent ensemble ; une case choix à plusieurs réponses compte chaque mauvaise option
+  cochée qui a un message, un même nom une seule fois par case ; sans nom court, un message qui dit les nombres du tirage fait un
   compte par tirage ; une erreur prévue nommée comme un type deviné partage son compte. À égalité,
   les erreurs prévues d'abord, puis les types devinés dans leur ordre. Formules `$…$` du nom rendues
   comme dans la remarque de l'élève (`remarkSegments`).
@@ -763,7 +801,9 @@ bucket public `parody-evaluations` et la table `parody_evaluations`. La page pub
 `/presques-evaluations` est lisible **sans compte** ; elle ne joint pas `profiles` (fermée à `anon` :
 la jointure faisait échouer toute la requête) et **échoue en
 500** plutôt que d'afficher une liste vide. Édition et suppression : propriétaire seulement (RLS +
-vérification explicite).
+vérification explicite). Règles du stockage (`20261224181132`, celles de la prod) : tout le monde lit,
+le prof dépose, le propriétaire du fichier le remplace et le retire ; ni l'admin ni un élève
+n'écrivent. Le bucket lui-même est créé par `supabase/seed.sql`.
 
 ## Le mode test du prof
 
@@ -821,11 +861,11 @@ assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellen
 - Intégration (Supabase local) : `tests/integration/evaluation-notee-serveur.test.ts`,
   `evaluation-tentatives.test.ts`, `series-evaluations.test.ts`, `series-evaluations-code.test.ts`,
   `acces-evaluation-eleve-archive.test.ts`, `evaluation-archivee-eleve.test.ts`, `series-de-chapitre.test.ts`,
-  `presques-evaluations-visiteur.test.ts`, `test-sessions-mode-flash.test.ts`,
+  `presques-evaluations-visiteur.test.ts`, `presques-evaluations-stockage.test.ts`, `test-sessions-mode-flash.test.ts`,
   `competence-referentiel.test.ts`, `bilan-controle.test.ts`.
 - La saisie des observations (`save_evaluation_task_grid`) a son test d'intégration
-  (`saisie-observations-reecriture.test.ts`). **Sans test dédié** : le dépôt de presques évaluations
-  (seule la lecture publique est testée) et le basculement du mode test (les tests des pages prof
+  (`saisie-observations-reecriture.test.ts`). **Sans test dédié** : le formulaire de dépôt des
+  presques évaluations (la lecture publique et les règles du stockage sont testées) et le basculement du mode test (les tests des pages prof
   s'en servent comme décor).
 
 ## Décisions (ADR)
@@ -835,7 +875,7 @@ assignés (`src/lib/server/students.ts` et les pages et routes prof qui appellen
 [0009](../adr/0009-carte-de-cours-type-explicite.md) carte de cours ·
 [0011](../adr/0011-fiche-d-automatismes-figee-par-graine.md) série figée par graine (fiches) ·
 [0015](../adr/0015-evaluation-notee-correction-serveur.md) contrôle (évaluation notée) corrigé par le serveur ·
-[0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) auto-évaluation, meilleur du jour.
+[0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md) chaque réponse compte, un acquis se prouve sur deux jours.
 
 ## Écarts connus
 

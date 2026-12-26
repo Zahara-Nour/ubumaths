@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La partie est contenue dans le tout : $n\\leqslant N$, donc $p=\\dfrac{n}{N}\\leqslant1$, c'est-à-dire $p\\leqslant100\\,\\%$."
+					"{{solution:html}}. La partie est contenue dans le tout : $n\\leqslant N$, donc $p=\\dfrac{n}{N}\\leqslant1$, c'est-à-dire $p\\leqslant100\\,\\%$."
 				]
 			},
 			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$4\\,\\%=\\dfrac{4}{100}=0{,}04$. Et $0{,}4=\\dfrac{40}{100}=\\textcolor{{{color:primary.0}}}{40\\,\\%}$."
+					"{{solution:html}}. $4\\,\\%=\\dfrac{4}{100}=0{,}04$. Et $0{,}4=\\dfrac{40}{100}=\\textcolor{{{color:primary.0}}}{40\\,\\%}$."
 				]
 			},
 			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{12}{48}=\\dfrac{1}{4}=0{,}25=\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+					"{{solution:html}}. $\\dfrac{12}{48}=\\dfrac{1}{4}=0{,}25=\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
 				]
 			},
 			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le tout est $N=\\dfrac{n}{p}=\\dfrac{60}{0{,}3}=\\textcolor{{{color:primary.0}}}{200}$ élèves."
+					"{{solution:html}}. Le tout est $N=\\dfrac{n}{p}=\\dfrac{60}{0{,}3}=\\textcolor{{{color:primary.0}}}{200}$ élèves."
 				]
 			},
 			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{3}{8}=3\\div8=0{,}375=\\dfrac{37{,}5}{100}=\\textcolor{{{color:primary.0}}}{37{,}5\\,\\%}$."
+					"{{solution:html}}. $\\dfrac{3}{8}=3\\div8=0{,}375=\\dfrac{37{,}5}{100}=\\textcolor{{{color:primary.0}}}{37{,}5\\,\\%}$."
 				]
 			},
 			"hint": "Une proportion, c'est « partie sur tout ». Quel est le tout, quelle est la partie ?"

@@ -1,0 +1,31 @@
+{
+	"title": "La fonction x − ln(x² + 1), une suite et une intégrale",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"limites-fonctions",
+		"suites",
+		"recurrence",
+		"limites-suites",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-444",
+		"TSPE-583",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392",
+		"TSPE-489",
+		"TSPE-608"
+	],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Partie B : le système qui définit la suite est écrit en une phrase et une formule (trop large sur téléphone)."
+	]
+}

@@ -340,7 +340,7 @@ _Vérifié le 2026-12-08._
 
 | Fichier                                    | Commandes / rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/atelier/simulate.ts`              | `.simuler`, `.fréquence`, `.échantillons` (deux listes `L M N n`, ou la loi retenue `X N n` tirée par `law-draw.ts`, L3g) ; `lawFractions` (loi à partir de deux listes)                                                                                                                                                                                                                                                                                                                                              |
+| `src/lib/atelier/simulate.ts`              | `.simuler`, `.fréquence`, `.échantillons` (deux listes `L M N n`, ou la loi retenue `X N n` tirée par `law-draw.ts`, L3g) ; `lawFractions` (loi à partir de deux listes) ; tirages et effectifs groupés (« 20 179 fois », V341)                                                                                                                                                                                                                                                                                       |
 | `src/lib/atelier/cross.ts`                 | `.croiser` (tableau croisé de deux listes qualitatives, `crossCounts`) ; dans l'Atelier, le bouton « Tester l'indépendance » (`independenceLine`, L2e) et le bouton « Mosaïque » (`mosaic`, L2f, `components/atelier/MosaicChart.svelte`)                                                                                                                                                                                                                                                                             |
 | `src/lib/atelier/confidence-command.ts`    | `.confiance` (lois post-bac, L2g) : intervalle de confiance d'une proportion (f ± z √(f(1 − f)/n)) ou d'une moyenne (Student, ou σ connu), niveau facultatif (95 %), bornes arrondies vers l'extérieur ; texte seul, même réponse dans `pnpm math`. Cent intervalles (L2h) : `p = 0,3 ; n 50 ; 100 fois` ou `X ; n 50` (loi retenue tirée par `law-draw.ts`), à graine, dessinés sous la ligne (`components/atelier/ConfidenceIntervalsChart.svelte`) avec le bouton « Retirer » (`desk.write`, autre graine)         |
 | `src/lib/atelier/chi-squared-test.ts`      | `.test adéquation`, `.test indépendance` (lois post-bac, L2e) : lit les données (loi retenue, probabilités, deux listes de mots), écrit les lignes propres au khi-deux et le tableau observé / attendu / contributions (`components/atelier/ChiSquaredTable.svelte`)                                                                                                                                                                                                                                                  |
@@ -1056,7 +1056,10 @@ début d'ensemble, une comparaison) : la carte réaffiche `x\text{ pour }x>2`, c
 propriétés et la liste disent l'ensemble (« ]2 ; +∞[ »). Plusieurs formules font une fonction
 par morceaux (ci-dessous). Dans le champ « Écriture mathématique » de la console,
 « pour » devient un mot comme « sur » (le « Modèle : » sous le champ devient alors `x > 2, 2 < x < 4, x ≠ 0`, dans la lettre de la définition), et « ou », « et » seulement après lui (`f(t) = et` reste
-e·t). Dans la carte d'une fonction, l'espace tapée se voit comme dans la console
+e·t). Dans ce champ comme dans celui des cartes
+(`DefinitionField`, V359), un exposant fait d'un nombre reste entier en haut et la suite redescend (`2^20+1` →
+2²⁰ + 1 ; V357, `leave-exponent.ts`, [calculatrice.md](calculatrice.md#le-clavier-k2)).
+Dans la carte d'une fonction, l'espace tapée se voit comme dans la console
 (`mathModeSpace` = `\,`, comme la carte d'une valeur ; David, 2026-11-28) : `DefinitionField` la
 retire avant de ranger (`x\,+\,1` → `x + 1`), et au bout d'un dénominateur simple elle sort
 d'abord de la fraction (`1/x pour …`). Sans espace, MathLive colle les lettres (`xpour`) :
@@ -2428,11 +2431,15 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
   l'erreur est sur le champ (`aria-invalid`, message relié par `aria-describedby`) ; **Échap**
   rétablit l'ancienne valeur (et ne ferme alors pas la console). La lettre (`f(t)`) et
   l'intervalle (`sur [0 ; 1]`) se règlent toujours dans le champ.
-- **Virgule décimale dans la carte d'une fonction ou d'une suite** : le champ rend une virgule NUE
-  (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 » n'est pas une expression
-  valide », signalé par David le 2026-11-29). `withDecimalCommas` (`mathfield.ts`) en fait `3{,}5`
-  entre deux chiffres, avant le découpage de « pour » / « sur » — la règle de la console, où
-  `max(1,2)` est refusé (« ; » sépare les valeurs).
+- **Virgule décimale dans toutes les cartes** (valeur, fonction, suite, courbe, point ; V360) : le
+  champ rend une virgule NUE (`3,5`), que la lecture LaTeX prenait pour un séparateur (« « 3,5 »
+  n'est pas une expression valide », signalé par David le 2026-11-29). `withDecimalCommas`
+  (`mathfield.ts`) en fait `3{,}5` entre deux chiffres, avant le découpage de « pour » / « sur »,
+  sans regarder le type de l'objet ; `tidyDecimalCommas` (`tidy-decimal.ts`, commun avec
+  `NaturalField`) le fait déjà pendant la frappe, sinon `1,5/2` devenait 1,(5/2). Règle de la
+  console (ADR 0046) : `max(1,2)` est refusé, « Sépare les valeurs avec « ; » : max(1 ; 2) »
+  (`commaRefusalLatex`, `decimal-comma.ts`), et rien n'est rangé. Le refus d'une carte s'écrit sous le
+  champ, sur toute la largeur (style de `DefinitionField`) : à côté, il débordait et se coupait.
 - **Fonction par morceaux au repos** (chantier `carte-morceaux-lignes`, phase 0 validée par David
   le 2026-11-29) : un morceau par ligne derrière l'accolade (`\begin{cases}`, « pour » devant
   chaque condition, « sinon » en dernier) — sur une ligne, `… pour x ≠ 0, 1 pour x = 0` se lisait
@@ -2878,7 +2885,10 @@ Chaque ligne qui a une réponse porte **« Copier »** (phase 0
 approchée quand le bouton ≈ l'affiche (le « = » de tête tombe). Une dérivée nommée
 (`.dériver f` → `f′(x) = 2x`) copie la formule seule, `2x`, sans son nom ; sa condition
 (`, pour t > 0`) reste (`DERIVATIVE_HEADING`, demande de David du 2026-11-30). Pas de bouton sur un
-refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte.
+refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte. Un nombre groupé
+à l'écran (`123 450`, V341) se copie sans espace, `123450` (`GROUPED_DIGITS`), pour se coller
+aussi dans un tableur ou en Python ; la console lit les deux écritures (V353,
+[ecriture-des-nombres.md](ecriture-des-nombres.md#ce-que-lélève-tape)).
 
 - Le texte vient du **LaTeX** de la ligne (`readableText`, `copy-text.ts`), jamais de `Entry.text`,
   souvent la sortie du terminal (`.résoudre` y met toute sa trace) ; la conversion de MathLive
@@ -3399,11 +3409,11 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - `.réciproque`, « Réciproque », `f⁻¹` — `computeReciprocal` (`src/lib/mathAST/reciprocal/`, [mathast/reciproque.md](mathast/reciproque.md)) ; lettres des paramètres : `solve` puis `textbookWriting`
 - `.résoudre`, « Résoudre » — `src/lib/mathAST/pedagogical-solve/`, vérifié par `solve-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`cos(π/3)x = 1` → `½x = 1`, puis « On multiplie par 2 »)
 - `.intégrer` — réponse : `integration` (`integrate.command.ts`) ; « Comment ? » : `src/lib/mathAST/pedagogical-integration/` niveau lycée, vérifié par `integrate-steps-check.ts`
-- `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
+- `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts` ; les valeurs remarquables d'abord, avec leur étape (`1/(x − cos(π/3))` → `ℝ \ {1/2}`, D31, 2026-12-24)
 - `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
 - `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
-- `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`conduite/line.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1,5708 en +∞ ») ; pas de « Comment ? ». La vue Graphe pose la même ligne
-- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`conduite/line.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
+- `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`conduite/line.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1 en -∞ et en +∞ » pour `x\ln(1+1/x)`) ; pas de « Comment ? ». La vue Graphe pose la même ligne
+- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour √|x − 2| ; |x − 2| a son étude exacte et son tableau depuis V194, 2026-12-25) : la ligne montre alors la réponse du registre, sans tableau ni détail (`conduite/line.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
 - syntaxe des commandes — `src/lib/mathAST/cli/core/variable-argument.ts`
 
 **`.résoudre` en détail** (`solve-steps.ts`). `generateEquationSteps` (niveau `college`) choisit
@@ -3953,7 +3963,8 @@ de chaque terme », « On enlève la parenthèse précédée d'un − », « deu
 un facteur simple devant les parenthèses fait dire « chaque terme de la première parenthèse » au
 lieu de « du premier facteur ». La dernière ligne dit ce qu'elle fait : « On réduit » si des termes
 semblables se regroupent ; « On ordonne les termes » si seul l'ordre change dans une somme de
-monômes (« pourquoi » : puissances décroissantes de x, sinon l'ordre alphabétique) — l'ordre du
+monômes (« pourquoi » : puissances décroissantes de x, sinon l'ordre alphabétique ; avec `i`, « On
+écrit d'abord les termes sans i », D64) — l'ordre du
 module, lui, se fond dans la ligne précédente ; « On écrit chaque terme avec son coefficient »
 (`y/2` → `½y`) ou « On calcule chaque terme » (`(2x)²` → `4x²`) si un terme change d'écriture. Le
 titre d'identité ne nomme a et b que si l'expression n'écrit ni `a` ni `b` (`(a−2b)²` : la formule

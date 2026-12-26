@@ -1,0 +1,74 @@
+{
+	"grade": "T_COMP",
+	"noeuds": {
+		"calcul": {
+			"id": "83a394d1-ba60-4dcc-82b5-642908b88925",
+			"nom": "Calcul d'intégrales"
+		},
+		"aire": {
+			"id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"nom": "Intégrale et aire"
+		},
+		"algebrique": {
+			"id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"nom": "aire algébrique"
+		},
+		"chasles": {
+			"id": "46768b38-3bf4-4404-80a3-7e5a7e01eee0",
+			"nom": "relation de Chasles"
+		},
+		"rectangles": {
+			"id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"nom": "méthode des rectangles"
+		},
+		"primitive": {
+			"id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"nom": "par une primitive"
+		},
+		"inegalites": {
+			"id": "0cc8d703-c7f8-42e9-970e-1d4af24901d1",
+			"nom": "positivité et inégalités"
+		},
+		"entre": {
+			"id": "7e5dc2c7-9060-4a2d-8d9a-38fed678ae54",
+			"nom": "aire entre deux courbes"
+		},
+		"integrale": {
+			"id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"nom": "dérivée d'une fonction intégrale"
+		},
+		"logarithme": {
+			"id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"nom": "propriétés algébriques"
+		},
+		"limites": {
+			"id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31",
+			"nom": "Limites de suites"
+		},
+		"disque": {
+			"id": "940cf7df-187e-4bf9-baca-c6f0fd529954",
+			"nom": "disque"
+		},
+		"convexite": {
+			"id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+			"nom": "Convexité"
+		},
+		"caracterisations": {
+			"id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+			"nom": "caractérisations"
+		},
+		"extremums": {
+			"id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+			"nom": "variations et extremums"
+		},
+		"volumes": {
+			"id": "773d6f5c-62be-43a9-93bf-30d1b7cdf906",
+			"nom": "Volumes"
+		}
+	},
+	"notions": [
+		"calcul",
+		"aire"
+	],
+	"deja_en_base": []
+}

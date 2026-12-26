@@ -1,0 +1,98 @@
+[
+	{
+		"slug": "calcul-2hk6cbfu",
+		"champ": "{0,statement_md}",
+		"avant": "\\sum_{k=0}^{n} (-1)^{k+1}",
+		"apres": "\\sum_{k=1}^{n} (-1)^{k+1}"
+	},
+	{
+		"slug": "calcul-2hk6cbfu",
+		"champ": "{0,translations,en,statement_md}",
+		"avant": "\\sum_{k=0}^{n} (-1)^{k+1}",
+		"apres": "\\sum_{k=1}^{n} (-1)^{k+1}"
+	},
+	{
+		"slug": "calcul-2hk6cbfu",
+		"champ": "{0,solution_md}",
+		"avant": "2. Le terme ~k=0~ n'a pas de sens, car on diviserait par ~0~ : la somme commence en fait à ~k=1~. La dérivée de",
+		"apres": "2. La dérivée de"
+	},
+	{
+		"slug": "calcul-2hk6cbfu",
+		"champ": "{0,translations,en,solution_md}",
+		"avant": "2. The term ~k=0~ makes no sense, because it would mean dividing by ~0~: the sum actually starts at ~k=1~. The derivative of",
+		"apres": "2. The derivative of"
+	},
+	{
+		"slug": "variables-aleatoires-sqxjsphx",
+		"champ": "{0,statement_md}",
+		"avant": "le résultat de la question 2)",
+		"apres": "le résultat de la question 1) b)"
+	},
+	{
+		"slug": "variables-aleatoires-sqxjsphx",
+		"champ": "{0,translations,en,statement_md}",
+		"avant": "the result of question 2)",
+		"apres": "the result of question 1) b)"
+	},
+	{
+		"slug": "variables-aleatoires-sqxjsphx",
+		"champ": "{0,solution_md}",
+		"avant": "le résultat de la question 2)",
+		"apres": "le résultat de la question 1) b)"
+	},
+	{
+		"slug": "variables-aleatoires-sqxjsphx",
+		"champ": "{0,translations,en,solution_md}",
+		"avant": "the result of question 2)",
+		"apres": "the result of question 1) b)"
+	},
+	{
+		"slug": "geometrie-vfujj8dm",
+		"champ": "{0,statement_md}",
+		"avant": "   $$B'\\left(\\dfrac{x_M + \\sqrt{3}\\,y_M}{4}\\,;\\dfrac{\\sqrt{3}\\,x_M + 3y_M}{4}\\right) \\text{ et }$$\n\n   $$A'\\left(\\dfrac{x_M - \\sqrt{3}\\,y_M + 18}{4}\\,;\\dfrac{-\\sqrt{3}\\,x_M + 3y_M + 6\\sqrt{3}}{4}\\right).$$",
+		"apres": "   $$B'\\left(\\dfrac{x_M + \\sqrt{3}\\,y_M}{4}\\,;\\dfrac{\\sqrt{3}\\,x_M + 3y_M}{4}\\right)$$\n\n   et que les coordonnées de $A'$ sont\n\n   $$x_{A'}=\\dfrac{x_M - \\sqrt{3}\\,y_M + 18}{4}$$\n\n   $$y_{A'}=\\dfrac{-\\sqrt{3}\\,x_M + 3y_M + 6\\sqrt{3}}{4}.$$"
+	},
+	{
+		"slug": "algebre-munwbz9t",
+		"champ": "{0,statement_md}",
+		"avant": "*presque isocèle*lorsque",
+		"apres": "*presque isocèle* lorsque"
+	},
+	{
+		"slug": "algebre-munwbz9t",
+		"champ": "{0,translations,en,statement_md}",
+		"avant": "*almost isosceles*when",
+		"apres": "*almost isosceles* when"
+	},
+	{
+		"slug": "fonctions-5m4hvrqh",
+		"champ": "{0,statement_md}",
+		"avant": "+2/{(x-2)^2}~\n\n##",
+		"apres": "+2/{(x-2)^2}~"
+	},
+	{
+		"slug": "fonctions-aawtnexm",
+		"champ": "{0,statement_md}",
+		"avant": "(e^{2x}+e^{-x})^2~\n\n##",
+		"apres": "(e^{2x}+e^{-x})^2~"
+	},
+	{
+		"slug": "fonctions-tfjsnp3d",
+		"champ": "{0,statement_md}",
+		"avant": "une primitives des",
+		"apres": "une primitive des"
+	},
+	{
+		"slug": "fonctions-76b52cqf",
+		"champ": "{0,statement_md}",
+		"avant": "les intégrale suivantes",
+		"apres": "les intégrales suivantes"
+	},
+	{
+		"slug": "fonctions-98hrspae",
+		"champ": "{0,statement_md}",
+		"avant": "un repère orthonormée",
+		"apres": "un repère orthonormé"
+	}
+]

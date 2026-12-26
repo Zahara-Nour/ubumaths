@@ -53,7 +53,7 @@
 	// Show toast on form result
 	$effect(() => {
 		if (form?.success) {
-			toaster.success(form.message || 'Operation reussie');
+			toaster.success(form.message || 'Opération réussie');
 		} else if (form?.message) {
 			toaster.error(form.message);
 		}
@@ -77,11 +77,11 @@
 			</h1>
 			<p class="text-muted-foreground">
 				{#if isNew}
-					Creez un nouveau template de mise en page Typst
+					Créez un nouveau template de mise en page Typst
 				{:else if canEdit}
 					Modifiez votre template de mise en page
 				{:else}
-					Apercu du template (lecture seule)
+					Aperçu du template (lecture seule)
 				{/if}
 			</p>
 		</div>
@@ -125,7 +125,7 @@
 						id="name"
 						name="name"
 						type="text"
-						placeholder="Ex: Mon template personnalise"
+						placeholder="Ex: Mon template personnalisé"
 						bind:value={name}
 						disabled={!canEdit}
 						required
@@ -179,10 +179,10 @@
 				<Button type="submit" disabled={!isValid || submitting}>
 					{#if submitting}
 						<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-						{isNew ? 'Creation...' : 'Sauvegarde...'}
+						{isNew ? 'Création...' : 'Sauvegarde...'}
 					{:else}
 						<Save class="mr-2 h-4 w-4" />
-						{isNew ? 'Creer le template' : 'Sauvegarder'}
+						{isNew ? 'Créer le template' : 'Sauvegarder'}
 					{/if}
 				</Button>
 			</div>

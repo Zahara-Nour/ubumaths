@@ -32,8 +32,9 @@
 		type CommandWord,
 		type Proposal
 	} from '#lib/atelier/natural-input.ts';
+	import { leaveNumberExponent, typesCharacter } from '#lib/atelier/leave-exponent.ts';
 	import { CALC_LAYOUT, commandsLayout } from '#lib/atelier/virtual-keyboard.ts';
-	import { withDecimalCommas } from '#lib/atelier/mathfield.ts';
+	import { tidyDecimalCommas } from '#lib/atelier/tidy-decimal.ts';
 	import type { KeyAction } from '#lib/calculator/keyboard.ts';
 
 	// Types
@@ -112,6 +113,12 @@
 	/** La saisie rappelée telle que MathLive l'a rangée : la comparer, pas l'historique */
 	let recalledValue: string | null = null;
 	let draftBeforeRecall = '';
+	/**
+	 * La dernière frappe est un chiffre du clavier de l'ordinateur : la touche
+	 * dessinée qui suit sort alors de l'exposant. Un exposant rempli aux touches
+	 * (`▢^▢`) reste ouvert jusqu'à →.
+	 */
+	let digitTyped = false;
 
 	// Fonctions
 	/** Le LaTeX à gauche du curseur, ou `null` dans une fraction, un exposant… */
@@ -239,6 +246,8 @@
 		}
 		if (action.kind !== 'insert') return;
 		updateSmartFence();
+		if (digitTyped) leaveNumberExponent(field, action.latex);
+		digitTyped = false;
 		const terminator = action.latex.length === 1 && '+-=<>'.includes(action.latex);
 		// × et ÷ sortent aussi d'un dénominateur simple (`1/4 × 3` = 3/4, pas 1/12)
 		if (terminator || action.latex === '\\times' || action.latex === '\\div') {
@@ -278,6 +287,7 @@
 	/** Valider la ligne : Entrée, le ⏎ du clavier virtuel, ou le bouton du parent. */
 	export function submit() {
 		if (!field) return;
+		leaveNumberExponent(field, 'Enter');
 		// Le dernier mot, fini par Entrée (`5 km + 300 m`)
 		finishWord('');
 		if (field.value.trim() === '') return;
@@ -331,9 +341,20 @@
 	 * l'état sauvé de la ligne précédente dans le champ vidé.
 	 */
 	function handleKeydown(event: KeyboardEvent) {
-		if (!field || event.isComposing) return;
+		if (!field) return;
+		if (event.isComposing) {
+			// `^` est une touche morte en AZERTY : « ^2 » s'écrit d'un coup, sans autre frappe
+			digitTyped = true;
+			return;
+		}
 		const take = () => event.preventDefault();
 		updateSmartFence();
+		// Un caractère, ou ↑ / ↓ (l'historique) : sortir d'un exposant fini, avant MathLive
+		const character = typesCharacter(event);
+		if (character || event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+			leaveNumberExponent(field, event.key);
+		}
+		if (character) digitTyped = /^\d$/.test(event.key);
 		if (['ArrowUp', 'ArrowDown', 'Enter', 'Tab'].includes(event.key)) updateProposals();
 		const count = proposals.length;
 		if (count > 0 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -379,37 +400,11 @@
 		if (finishWord(event.key === ' ' ? '\\,' : event.key)) take();
 	}
 
-	/**
-	 * `0,5` tapé au clavier de l'ordinateur : MathLive garde une virgule NUE, que
-	 * le LaTeX affiche « 0, 5 » (ponctuation). Entre deux chiffres, elle devient
-	 * celle du pavé (`{,}`), comme à la lecture (`withDecimalCommas`) ; ailleurs
-	 * elle ne change pas (V236). `{,}` compte deux positions de plus que `,`
-	 * (mesuré) : le curseur se décale d'autant par virgule réécrite à sa gauche,
-	 * comptée sur la ligne entière (`1,|5` : le chiffre qui suit la virgule est
-	 * APRÈS le curseur, revue). Curseur dans une fraction, un exposant… (sa
-	 * gauche n'est pas un début de la ligne) : rien n'est réécrit, la lecture
-	 * le fera.
-	 */
-	function tidyDecimalCommas() {
-		if (!field) return;
-		const value = field.value;
-		const tidy = withDecimalCommas(value);
-		if (tidy === value) return;
-		const before = field.getValue(0, field.position, 'latex');
-		if (!value.startsWith(before)) return;
-		const rewritten = [...value.matchAll(/\d,(?=\d)/g)].filter(
-			(match) => match.index + 1 < before.length
-		).length;
-		const position = field.position + 2 * rewritten;
-		rewriting = true;
-		field.value = tidy;
-		field.position = Math.min(position, field.lastOffset);
-		rewriting = false;
-	}
-
 	function handleInput() {
 		if (!field || rewriting) return;
-		tidyDecimalCommas();
+		rewriting = true;
+		tidyDecimalCommas(field);
+		rewriting = false;
 		latex = field.value;
 		// Clavier virtuel : le mot vient d'être fini par l'espace ou un opérateur
 		finishWord(null);
@@ -452,6 +447,8 @@
 		if (!field) return;
 		const element = field;
 		element.smartMode = false;
+		// Il sort de l'exposant après UN chiffre (`2^20` → « 2²0 ») : `leaveNumberExponent`
+		element.smartSuperscript = false;
 		// L'espace tapée reste `\,`, comme dans les cartes : elle fait l'unité (ADR 0026)
 		element.mathModeSpace = '\\,';
 		// « ~ » tapé : `\sim` de `X ~ B(10 ; 0,5)` (outil 117), pas l'accent `\~`

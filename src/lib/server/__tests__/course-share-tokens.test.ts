@@ -34,6 +34,24 @@ vi.mock('#lib/server/school-year.ts', () => ({
 	classSchoolYearExpiry: vi.fn(async () => new Date('2027-07-15T23:59:59Z'))
 }));
 
+// Le contenu des lignes, que le serveur lit avec le client service
+vi.mock('#lib/server/worksheets/line-contents.ts', () => ({
+	withLineCapitalPairs: vi.fn(async (lines: unknown[]) => lines),
+	fetchLineContents: vi.fn(
+		async (ids: string[]) =>
+			new Map(
+				ids.map((id) => [
+					id,
+					{
+						shared: null,
+						variations: [{ label: 'guided', statement_md: 'ENONCE', solution_md: 'SECRET' }],
+						generic_functions: null
+					}
+				])
+			)
+	)
+}));
+
 const JETON = 'AbCdEfGhJkMnPqRs';
 const CHAPITRE = '11111111-1111-4111-8111-111111111111';
 const SECTION_A = '22222222-2222-4222-8222-222222222222';
@@ -195,7 +213,7 @@ describe('resolveCourseWorksheetByShareToken', () => {
 			total_points: null,
 			estimated_duration_minutes: null,
 			sections: [{ id: 's', position: 0 }],
-			exercises: [{ id: 'e', exercise: { id: 'x', variations: [] } }]
+			exercises: [{ id: 'e', line_id: 'e', exercise: { id: 'x', title: 'Titre' } }]
 		};
 		const { rpc, sb } = client({ data: fiche, error: null });
 		const resultat = await resolveCourseWorksheetByShareToken(sb, JETON, FICHE);
@@ -203,7 +221,15 @@ describe('resolveCourseWorksheetByShareToken', () => {
 			p_token: JETON,
 			p_worksheet_id: FICHE
 		});
-		expect(resultat).toEqual(fiche);
+		const { exercises, ...identite } = fiche;
+		expect(resultat).toMatchObject(identite);
+		expect(resultat?.exercises).toMatchObject([
+			{
+				...exercises[0],
+				exercise: { id: 'x', title: 'Titre', variations: [{ statement_md: 'ENONCE' }] }
+			}
+		]);
+		expect(JSON.stringify(resultat)).not.toContain('SECRET');
 	});
 
 	it('nom anglais d’une notion : tiré de ses traductions, pour le PDF anglais (ADR 0043)', async () => {

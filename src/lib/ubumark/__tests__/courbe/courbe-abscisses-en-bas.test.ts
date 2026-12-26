@@ -67,10 +67,9 @@ describe('outil 116 — nombres des abscisses sous le cadre', () => {
 	it('Typst : nombres des abscisses sous le cadre, traits sur l’axe', () => {
 		const typst = generateCourbeTypst(block(...BELOW_ZERO));
 		const lines = typst.split('\n');
-		const start = lines.findIndex((l) => l.includes('// graduations'));
-		// Première graduation x : trait puis nombre
-		const tick = lines[start + 1];
-		const label = lines[start + 2];
+		// Première graduation x : son trait, et son nombre écrit plus loin, par-dessus les tracés
+		const tick = lines[lines.findIndex((l) => l.includes('// graduations')) + 1];
+		const label = lines[lines.findIndex((l) => l.includes('// nombres')) + 1];
 		// Cadre de 30 unités en y, axe à 10 unités du bas : l'axe n'est pas à y = 0 du dessin
 		expect(tick).not.toMatch(/, -0\.06\)/);
 		expect(label).toMatch(/content\(\([\d.]+, -0\.1\), anchor: "north"/);

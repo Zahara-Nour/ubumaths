@@ -72,6 +72,13 @@
 			public: true
 		},
 		{
+			title: 'Les Épures d’Achras',
+			description: 'Construis à la règle et au compas, avec le moins de gestes possible.',
+			href: '/games/epures',
+			color: 'from-sky-600 to-indigo-700',
+			public: true
+		},
+		{
 			// Course lancée par le prof : l'élève la rejoint avec le code du tableau
 			title: 'Grand Prix',
 			description: 'Rejoins la course lancée par ton prof avec le code affiché au tableau.',

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur peu de lancers, la fréquence **fluctue** : on peut obtenir $3$, $6$ ou $7$ fois Pile.",
+					"{{solution:html}}. Sur peu de lancers, la fréquence **fluctue** : on peut obtenir $3$, $6$ ou $7$ fois Pile.",
 					"La probabilité $\\dfrac{1}{2}$ ne dit rien de sûr sur $10$ lancers."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la **stabilisation** des fréquences : sur un grand nombre de répétitions, la fréquence se rapproche de la probabilité."
+					"{{solution:html}}. C'est la **stabilisation** des fréquences : sur un grand nombre de répétitions, la fréquence se rapproche de la probabilité."
 				]
 			},
 			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle en est **proche** (par exemple $0{,}497$), mais pas forcément égale.",
+					"{{solution:html}}. Elle en est **proche** (par exemple $0{,}497$), mais pas forcément égale.",
 					"Une fréquence est une estimation de la probabilité."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ne sait pas calculer cette probabilité : la fréquence observée sur un grand nombre de lancers en donne une **estimation**."
+					"{{solution:html}}. On ne sait pas calculer cette probabilité : la fréquence observée sur un grand nombre de lancers en donne une **estimation**."
 				]
 			},
 			"hint": "Distingue ce qui se passe sur peu de répétitions et sur un très grand nombre."

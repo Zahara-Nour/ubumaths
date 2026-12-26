@@ -223,7 +223,11 @@ disparu.
   la ligne du registre porte la même commande sur ce fichier. Avant de le commiter, le jouer une
   fois sans `.fails` (sur une copie) et lire le message : il doit échouer sur l'affirmation, pas
   sur le montage (lot coquille, 2026-11-27).
-- **Preuve cassée** : fichier absent, aucun test de ce nom, fichier qui ne se charge pas, commande
+- **Chaque preuve est jouée seule**, l'une après l'autre : un vitest par preuve, limité aux tests de
+  son nom, 2 min au plus (comme les commandes). Au délai, elle est tuée avec tous ses processus et
+  dite cassée (« arrêtée au délai »), les autres gardent leur verdict. Avant (L249), un seul test
+  qui bouclait faisait perdre toutes les preuves par test de la nuit.
+- **Preuve cassée** : délai dépassé, fichier absent, aucun test de ce nom, fichier qui ne se charge pas, commande
   introuvable. Une ligne n'est **jamais** fermée sur une preuve cassée ; elle sort à part dans le
   bilan, à réparer.
 
@@ -265,13 +269,15 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
    place reste celui de la session.
 2. **Réserver** les lots nommés, ou les premiers lots libres jusqu'à 6 en cours, avec les règles
    de la skill : un seul lot mathAST (tableau mathAST, ou « mathAST » dans les Notes), lot sauté
-   si ses Notes contiennent « attend », `formatdate` seulement quand aucun autre lot n'est en
+   si ses Notes **commencent** par « attend » (le mot plus loin dans la note ne compte pas), `formatdate` seulement quand aucun autre lot n'est en
    cours ou libre (un lot libre qui « attend » le retient aussi). Un commit de `docs/wip/ecarts-lots.md` construit sur `origin/main`, poussé
    avant tout travail ; le dépôt principal n'est jamais touché.
 3. **Ouvrir** pour chaque lot le worktree `../ubumaths-wt-ecarts-<lot>` (branche
    `fix/ecarts-<lot>`) et une fenêtre tmux `ecarts-<lot>` (session `main`) : Claude, Remote Control,
    `/prendre-lot <lot>`. La skill reconnaît le lot déjà réservé et le worktree créé : elle ne range
-   pas et ne réserve pas.
+   pas et ne réserve pas. La fenêtre s'ouvre en `zsh -ilc` (`lancementZsh`,
+   `scripts/lots/commandes.ts`) : sans `-i`, `~/.zshrc` n'est pas lu, `SUPABASE_ACCESS_TOKEN` manque
+   et le MCP Supabase de la session répond « Unauthorized » (L240).
 
 `--essai` montre les écarts à ranger, les lots choisis et les commandes, sans rien écrire.
 
@@ -286,7 +292,8 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
   la commande s'arrête en nommant la ligne. Sorties : 0 fait · 1 registre absent ou mal formé,
   ajout refusé, `rejouer <id>` sur un identifiant inconnu ou déjà clos · 2 usage.
 
-Code : `scripts/ecarts/` (`logique.ts` décide, `index.ts` lance), tests
-`scripts/__tests__/ecarts.test.ts`.
+Code : `scripts/ecarts/` (`logique.ts` décide, `index.ts` lance, `lancement.ts`
+borne une preuve dans le temps), tests `scripts/__tests__/ecarts.test.ts` et
+`ecarts-lancement.test.ts`.
 
 _Vérifié le 2026-12-08._

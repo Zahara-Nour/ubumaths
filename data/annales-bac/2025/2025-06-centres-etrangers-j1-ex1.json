@@ -1,0 +1,24 @@
+{
+	"title": "Contrôles aux caisses automatiques",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-509",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "25-MATJ1G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Partie A : « une erreur du client est dans 30 % des cas » corrigé en « est détectée dans 30 % des cas » (mot manquant dans le PDF).",
+		"Partie A : deux-points ajoutés après « Le contrôle peut être »."
+	]
+}

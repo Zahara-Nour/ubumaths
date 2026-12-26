@@ -5,6 +5,7 @@
 
 import type { SeriesItem } from '#lib/validation/series.ts';
 import type { QuestionInstance } from '#lib/questions/types.ts';
+import type { QuestionSource } from '#lib/types/bug-reports.ts';
 import type { AnswerData } from '#lib/types/question-display.ts';
 
 // ===========================================================================
@@ -68,6 +69,8 @@ export interface ClassroomItem {
 	templateId: string;
 	/** Évaluation : touches d'unités calculées par le serveur (cf. public-question.ts) */
 	unitKeys?: string[];
+	/** Contrôle : où le serveur garde la question, pour « Un souci ? » */
+	reportSource?: QuestionSource;
 	/**
 	 * « En classe », multivue : versions B et C de la question (même modèle,
 	 * autres nombres, `drawOtherViews`). Moins que demandé : question montrée une fois.

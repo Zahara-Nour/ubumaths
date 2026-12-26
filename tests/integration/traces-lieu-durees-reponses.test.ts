@@ -85,9 +85,8 @@ async function insertTrace(
 }
 
 /**
- * Client qui écrit la trace : le serveur pour une trace de contrôle (la policy
- * d'insertion de l'élève refuse `place = 'evaluation'`, migration
- * `…_traces_evaluation_reservees_au_serveur.sql`), l'élève sinon. Les CHECK
+ * Client qui écrit la trace : le serveur pour une trace de contrôle ou de combat (la
+ * policy d'insertion de l'élève refuse `evaluation` et `descente`), l'élève sinon. Les CHECK
  * s'appliquent à tous les rôles : ce fichier les teste, l'accès est testé dans
  * `traces-evaluation-serveur.test.ts`.
  */
@@ -95,7 +94,7 @@ function writerFor(
 	columns: TraceColumns,
 	studentClient: SupabaseClient<Database>
 ): SupabaseClient<Database> {
-	return columns.place === 'evaluation' ? service : studentClient;
+	return columns.place === 'evaluation' || columns.place === 'descente' ? service : studentClient;
 }
 
 async function readTraces(client: SupabaseClient<Database>, id: string): Promise<TraceRow[]> {
@@ -184,6 +183,8 @@ describe('traces : formes acceptées', () => {
 		['flash_cards', { place: 'flash_cards', seed: 1 }],
 		['review', { place: 'review', seed: 0 }],
 		['typing', { place: 'typing', seed: 7, answer_parts: ['5'], part_verdicts: [true] }],
+		// V361 : combat de la Descente, écrit par le serveur
+		['descente', { place: 'descente', seed: 7, answer_parts: ['4'], part_verdicts: [false] }],
 		[
 			'number_race',
 			{

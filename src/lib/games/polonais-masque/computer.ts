@@ -1,5 +1,5 @@
 /**
- * Le Polonais masqué : l'ordinateur adversaire (D2 du journal docs/wip/qui-est-ce-progress.md).
+ * Le Polonais masqué : l'ordinateur adversaire (D2 du journal docs/archive/wip/qui-est-ce-progress.md).
  *
  * Il répond toujours juste et ne passe à la trappe que les cartes devenues impossibles. Deux
  * niveaux (D11) : le Galopin pose une question au hasard parmi celles qui coupent quelque chose ;

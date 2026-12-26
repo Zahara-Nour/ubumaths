@@ -1,0 +1,209 @@
+{
+	"id": "654a7604-7eea-4e2b-b7cf-77adb7c5bfe7",
+	"title": "Tangente à un cercle de centre inconnu, avec le moins de traits possible",
+	"description": "Épure : construire la perpendiculaire au rayon [OA] en A (la tangente) sans que le centre O soit marqué, à la règle et au compas, par deux cercles ; le nombre de traits est comparé à la construction la plus courte connue",
+	"grades": ["4"],
+	"level": 9,
+	"delay": 300,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Le centre $O$ de ce cercle n’est pas marqué. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 3\nnommer: P, B, C, O\ntracer: c1 = cercle(P, passant=A)\ntracer: B = intersection(c, c1, 2)\ntracer: c2 = cercle(A, passant=B)\ntracer: C = intersection(c1, c2, 2)\ntracer: t = droite(A, C)\n---\nG = point(3, 4, visible=faux)\nK = point(3.5, 4, visible=faux)\nO = rotation(K, angle={{g}}, centre=G, visible=faux)\nL = point(5.9, 4, visible=faux)\nH = rotation(L, angle={{g}}, centre=G, visible=faux)\nA = rotation(H, angle={{eval:f-g}}, centre=O, etiquette=\"droite\")\nP = rotation(H, angle={{eval:f-g+-42}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "10..30"
+				},
+				{
+					"name": "f",
+					"expression": "5..25"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Un premier cercle.** On choisit un point $P$ sur le cercle, et on trace le cercle de centre $P$ qui passe par $A$. Il recoupe le cercle de départ en un point $B$.",
+					"**Un deuxième, et la droite.** Le cercle de centre $A$ qui passe par $B$ recoupe le cercle de centre $P$ en un point $C$. On trace la droite $(AC)$.",
+					"**Pourquoi l’angle est droit.** $PB = PA = PC$ et $AB = AC$ : les triangles $PAB$ et $PAC$ ont les mêmes côtés, donc $\\widehat{PAC} = \\widehat{PAB}$. Comme $OA = OB$ et $PA = PB$, la droite $(OP)$ est la médiatrice de $[AB]$ : elle le coupe à angle droit, donc $\\widehat{PAB} + \\widehat{OPA} = 90°$. Le triangle $OAP$ est isocèle en $O$ : $\\widehat{OPA} = \\widehat{OAP}$. Ainsi $\\widehat{OAP} + \\widehat{PAC} = 90°$ : $(AC)$ est perpendiculaire à $(OA)$."
+				]
+			},
+			"hint": "Inutile de chercher le centre $O$ : prends un point au hasard sur le cercle, et sers-t’en comme centre d’un cercle qui passe par $A$."
+		},
+		{
+			"statement": "Le centre $O$ de ce cercle n’est pas marqué. À la règle et au compas, construis la droite qui passe par $A$ et qui est perpendiculaire au rayon $[OA]$, avec le moins de traits possible. Cette droite s’appelle la tangente au cercle en $A$.\n\n```figure-a-completer\nfenetre: 0 ; 10 ; 0 ; 8\nverifier: droite t = perpendiculaire(A, droite(O, A))\ngestes: 3\nnommer: P, B, C, O\ntracer: c1 = cercle(P, passant=A)\ntracer: B = intersection(c, c1, 1)\ntracer: c2 = cercle(A, passant=B)\ntracer: C = intersection(c1, c2, 1)\ntracer: t = droite(A, C)\n---\nG = point(5, 4.6, visible=faux)\nK = point(5.5, 4.6, visible=faux)\nO = rotation(K, angle={{g}}, centre=G, visible=faux)\nL = point(7.9, 4.6, visible=faux)\nH = rotation(L, angle={{g}}, centre=G, visible=faux)\nA = rotation(H, angle={{eval:f-g}}, centre=O, etiquette=\"bas\")\nP = rotation(H, angle={{eval:f-g+42}}, centre=O, visible=faux)\nc = cercle(O, passant=A)\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "100..130"
+				},
+				{
+					"name": "f",
+					"expression": "255..280"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Un premier cercle.** On choisit un point $P$ sur le cercle, et on trace le cercle de centre $P$ qui passe par $A$. Il recoupe le cercle de départ en un point $B$.",
+					"**Un deuxième, et la droite.** Le cercle de centre $A$ qui passe par $B$ recoupe le cercle de centre $P$ en un point $C$. On trace la droite $(AC)$.",
+					"**Pourquoi l’angle est droit.** $PB = PA = PC$ et $AB = AC$ : les triangles $PAB$ et $PAC$ ont les mêmes côtés, donc $\\widehat{PAC} = \\widehat{PAB}$. Comme $OA = OB$ et $PA = PB$, la droite $(OP)$ est la médiatrice de $[AB]$ : elle le coupe à angle droit, donc $\\widehat{PAB} + \\widehat{OPA} = 90°$. Le triangle $OAP$ est isocèle en $O$ : $\\widehat{OPA} = \\widehat{OAP}$. Ainsi $\\widehat{OAP} + \\widehat{PAC} = 90°$ : $(AC)$ est perpendiculaire à $(OA)$."
+				]
+			},
+			"hint": "Inutile de chercher le centre $O$ : prends un point au hasard sur le cercle, et sers-t’en comme centre d’un cercle qui passe par $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "A à droite : deux cercles et la droite",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5.60826196844504;3.08143287228792;5.78806829348672;4.79217577990888)|cercle(5.78806829348672;4.79217577990888;4.32992938930168;1.93041704806955)|droite(5.78806829348672;4.79217577990888;6.61935026750274;1.68978921746495)"
+			]
+		},
+		{
+			"description": "A à droite : un autre point du cercle, de l’autre côté",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5.05699478716972;5.97127663877594;5.78806829348672;4.79217577990888)|cercle(5.78806829348672;4.79217577990888;3.79556368423528;6.5488048887943)|droite(5.78806829348672;4.79217577990888;5.10057258624048;7.35794468933736)"
+			]
+		},
+		{
+			"description": "A à droite : en cherchant d’abord le centre, juste mais bien plus long",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(5.78806829348672;4.79217577990888;4.48413013857063;6.34614876055079)|cercle(4.48413013857063;6.34614876055079;5.78806829348672;4.79217577990888)|droite(3.79031913799816;4.4399187031087;6.48187929405919;6.69840583735098)|cercle(5.78806829348672;4.79217577990888;5.43581121668653;2.79442662442032)|cercle(5.43581121668653;2.79442662442032;5.78806829348672;4.79217577990888)|droite(7.34204127412863;3.4882376249928;3.88183823604462;4.09836477933641)|droite(3.46984631039295;4.17101007166283;5.78806829348672;4.79217577990888)|cercle(5.78806829348672;4.79217577990888;3.46984631039295;4.17101007166283)|cercle(3.46984631039295;4.17101007166283;8.10629027658048;5.41334148815493)|cercle(8.10629027658048;5.41334148815493;3.46984631039295;4.17101007166283)|droite(4.71217772688505;8.80745403785036;6.86395886008838;0.77689752196741)"
+			]
+		},
+		{
+			"description": "A à droite : droite bien placée, mais à l’œil",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(5.78806829348672;4.79217577990888;5.27043020328168;6.72402743248702)"]
+		},
+		{
+			"description": "A à droite : une corde à la place",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(4.48413013857063;6.34614876055079;5.78806829348672;4.79217577990888)|cercle(5.78806829348672;4.79217577990888;2.45556248221528;6.3461487605508)|droite(5.78806829348672;4.79217577990888;2.45556248221528;6.3461487605508)"
+			]
+		},
+		{
+			"description": "Rien de tracé",
+			"variationIndex": 0,
+			"variables": {
+				"g": "20",
+				"f": "15"
+			},
+			"expected": {
+				"status": "empty"
+			},
+			"answers": [""]
+		},
+		{
+			"description": "A en bas : deux cercles et la droite",
+			"variationIndex": 1,
+			"variables": {
+				"g": "110",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(6.17105289666696;3.08015613626085;4.49497448603301;2.69320294541319)|cercle(4.49497448603301;2.69320294541319;7.15769967139956;4.48923376095375)|droite(4.49497448603301;2.69320294541319;7.67554411784835;2.24620303452878)"
+			]
+		},
+		{
+			"description": "A en bas : un autre point du cercle, de l’autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"g": "110",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(3.23556701797179;3.27513089319648;4.49497448603301;2.69320294541319)|cercle(4.49497448603301;2.69320294541319;2.50861379568646;4.45677649134706)|droite(4.49497448603301;2.69320294541319;1.86454577854287;3.06288559158898)"
+			]
+		},
+		{
+			"description": "A en bas : en cherchant d’abord le centre, juste mais bien plus long",
+			"variationIndex": 1,
+			"variables": {
+				"g": "110",
+				"f": "262"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": [
+				"cercle(4.49497448603301;2.69320294541319;6.43490338359842;3.28629872924721)|cercle(6.43490338359842;3.28629872924721;4.49497448603301;2.69320294541319)|droite(4.95130291913801;4.66977854415739;5.97857495049342;1.30972313050301)|cercle(4.49497448603301;2.69320294541319;2.79367449756174;3.79804007623326)|cercle(2.79367449756174;3.79804007623326;4.49497448603301;2.69320294541319)|droite(2.68750746946288;1.77225250134894;4.60114151413187;4.71899052029751)|droite(4.82898992833717;5.06984631039295;4.49497448603301;2.69320294541319)|cercle(4.49497448603301;2.69320294541319;4.82898992833717;5.06984631039295)|cercle(4.82898992833717;5.06984631039295;4.16095904372885;0.31655958043342)|cercle(4.16095904372885;0.31655958043342;4.82898992833717;5.06984631039295)|droite(8.61144154564943;2.11467122882979;0.37850742641658;3.27173466199658)"
+			]
+		},
+		{
+			"description": "A en bas : droite bien placée, mais à l’œil",
+			"variationIndex": 1,
+			"variables": {
+				"g": "110",
+				"f": "262"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["droite(4.49497448603301;2.69320294541319;6.47551062351615;2.41485674349305)"]
+		},
+		{
+			"description": "A en bas : une corde à la place",
+			"variationIndex": 1,
+			"variables": {
+				"g": "110",
+				"f": "262"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": [
+				"cercle(6.43490338359842;3.28629872924721;4.49497448603301;2.69320294541319)|cercle(4.49497448603301;2.69320294541319;7.227527913183;5.15360510247896)|droite(4.49497448603301;2.69320294541319;7.227527913183;5.15360510247896)"
+			]
+		}
+	],
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": null
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"title": "Un cube, deux droites et un projeté à vérifier",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-sans-coordonnees",
+		"geometrie-avec-coordonnees"
+	],
+	"points": [
+		"TSPE-336",
+		"TSPE-335",
+		"TSPE-339",
+		"TSPE-366",
+		"TSPE-551",
+		"TSPE-565",
+		"TSPE-563",
+		"TSPE-369"
+	],
+	"tags": [],
+	"official": "21-MATJ1AN1",
+	"notes": [
+		"Figure officielle : les arêtes [CG] et [GH] paraissent en tirets sur un trait gris plein ; elles sont visibles, dessinées en trait plein.",
+		"Les deux systèmes sont écrits l'un sous l'autre pour tenir sur iPhone. Coordonnées de L et M séparées par des points-virgules (virgules dans l'officiel)."
+	]
+}

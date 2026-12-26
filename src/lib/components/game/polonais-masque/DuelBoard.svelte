@@ -1,6 +1,6 @@
 <!--
 @component
-Cache-cache, duel par lien (lot 3c, docs/wip/qui-est-ce-progress.md).
+Cache-cache, duel par lien (lot 3c, docs/archive/wip/qui-est-ce-progress.md).
 Invitation (« Léa te défie »), attente du créateur (lien, Copier, Partager sur téléphone),
 partie, fin. Chaque coup passe par l'API (lot 3b) ; la page de l'autre relit la partie à
 l'annonce `moved`, toutes les 30 s (D21) et quand le délai de 5 minutes est passé.
@@ -128,7 +128,7 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 	const countdown = $derived(view ? countdownText(view, now) : null);
 	const myCorrection = $derived(view ? answerCorrection(view) : '');
 	const theirCorrection = $derived(view ? askerCorrection(view) : '');
-	/** « nombre » ou « figure » dans les phrases (lot 5c) */
+	/** « nombre », « figure » ou « courbe » dans les phrases (lot 5c) */
 	const words = $derived(PACK_WORDS[pack]);
 	const the = $derived(words.feminine ? 'la' : 'le');
 	/** Une figure se désigne par sa lettre, jamais par son nom, qui soufflerait les réponses (D34) */
@@ -678,6 +678,10 @@ La carte cachée de l'autre n'arrive qu'en fin de partie (D8).
 				</p>
 			{/if}
 		</section>
+
+		{#if PACKS[pack].note}
+			<p class="text-sm text-muted-foreground">{PACKS[pack].note}</p>
+		{/if}
 
 		<CardGrid
 			{pack}

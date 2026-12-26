@@ -650,6 +650,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : somme ou produit",
+					"templateId": "1155fc26-fb27-42c7-a0eb-4fb22f35200a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Somme ou produit ?",
 					"templateId": "ee9256c0-476f-47e9-a217-8e58821ea6ec",
 					"quantity": 3,
@@ -662,6 +668,18 @@
 			"title": "3e · Préparation · Simple distributivité",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : développer avec la distributivité (carte)",
+					"templateId": "45382e22-c75f-4494-a392-f4d02ba15a39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : factoriser avec un facteur commun (carte)",
+					"templateId": "a8f699f8-294a-4984-8868-349dbf4de0ef",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Développer",
 					"templateId": "54107079-218f-48dd-8df4-3cb4d1f5a801",
@@ -694,6 +712,12 @@
 			"title": "3e · Préparation · Réduire une somme",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Carte : réduire une expression",
+					"templateId": "51323225-a919-4642-8ae3-bb3696c6e858",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Réduire une somme",
 					"templateId": "378f7535-ea7f-44ef-98ea-bb7d9c3c105f",

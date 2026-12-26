@@ -50,8 +50,8 @@ ce qu'ils ont déjà fait (séries, contrôles, révisions, observations du prof
   nom de l'élève (« (avec indice) » s'il a ouvert le coup de pouce), l'énoncé qu'il avait, ce qu'il
   a répondu et la correction ; en tête, le nombre de « sans réponse », les erreurs case par case et
   leurs types. Elles viennent des contrôles (la meilleure copie de chaque élève) et des séries en
-  Saisie, Contrôle blanc et Course aux nombres (les 200 plus récentes par question, depuis sa
-  dernière modification). Deux élèves qui ont eu le même énoncé et donné la même réponse sont
+  Saisie, Contrôle blanc et Course aux nombres, et des combats de la Descente de la Vistule (les
+  200 plus récentes par question, depuis sa dernière modification). Deux élèves qui ont eu le même énoncé et donné la même réponse sont
   regroupés (« 2 élèves ont répondu ainsi »). Les flash-cards n'y sont pas : l'élève n'y écrit
   rien.
 - **Taux de réussite** : chaque notion travaillée depuis la rentrée, avec son pourcentage de
@@ -150,8 +150,8 @@ espace ; le parent voit le carnet de liaison, qui reprend la régularité (voir 
 - **L'histogramme des notes de révision est retiré** (2026-11-11) : avec deux boutons, « Pas
   réussi » et « Réussi », la grille dit déjà tout.
 - **Le suivi d'un élève est une page à part, sans date** (2026-11-14) : corrigé et déclaré y sont
-  comptés séparément, mais l'icône reste celle de la grille, déclaré compris (on ne garde que le
-  meilleur résultat du jour, ADR 0016). Pas de lien vers le suivi en mode projection : il
+  comptés séparément, mais l'icône reste celle de la grille, déclaré compris (chaque réponse
+  compte, ADR 0060). Pas de lien vers le suivi en mode projection : il
   afficherait le vrai nom.
 - **En projection, un numéro par élève pour toute la page** (David, 2026-12-19) : « Galopin 3 »
   désigne le même élève dans la grille des points, celle des compétences, la régularité, les
@@ -270,7 +270,8 @@ contrôle (`QuestionErrorsPanel.svelte`, partagé avec [evaluations.md](evaluati
 - **Élèves** : membres actifs de la classe (`class_members`) ; noms en texte, nominatif (décision Q2).
 - **Contrôles** : réponses `test_answers` des séances de contrôle (`evaluation_id` non nul), meilleure
   copie de chaque élève **pour chaque contrôle** (`bestCopies`), énoncé tiré lu tel quel.
-- **Séries** (Saisie, Contrôle blanc, Course aux nombres : lieux `typing`, `mock_test`, `number_race`) :
+- **Séries** (Saisie, Contrôle blanc, Course aux nombres : lieux `typing`, `mock_test`, `number_race`)
+  et combats de la Descente (lieu `descente`) :
   traces `skill_attempts` avec graine, **postérieures à `question_templates.updated_at`** ; énoncé rejoué
   par `generateInstance(modèle, graine)` (une génération par graine) ; trace réussie = juste, ratée =
   faux ; verdict par case = `part_verdicts` stocké, jamais recalculé (longueur différente des réponses →
@@ -341,7 +342,7 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
   calcul pur `buildStudentPointFollowUp`) : les points vivants **du niveau de l'élève** (`profiles.grade`,
   `keepLinksOfGrade` comme la grille A) dont il a tenté un modèle, dans l'ordre de l'arbre (branche →
   notion → point, `placeInTree`). Par point :
-  - le **badge** de la grille A (pire badge des modèles du point, déclaré compris : ADR 0016) ;
+  - le **badge** de la grille A (pire badge des modèles du point, déclaré compris : ADR 0060) ;
   - deux comptes de traces (P9) : **corrigé** = origines `auto` + `teacher` (l'appli ou un adulte a jugé),
     **déclaré** = `student_self` + anciennes `srs` ; chacun « réussies sur faites » ; une moitié vide
     n'est pas affichée ;

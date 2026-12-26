@@ -186,7 +186,7 @@ beforeAll(async () => {
 	profId = p.id;
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[`${RUN}-exo`, profId]
 	);
 	const versions = await sql<{ id: string }>(
@@ -197,7 +197,7 @@ beforeAll(async () => {
 	exo = { id: e.id, v1: versions[0].id, v2: versions[1].id };
 	const e2 = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[`${RUN}-autre-exo`, profId]
 	);
 	const v2 = await un<{ id: string }>(
@@ -382,7 +382,7 @@ describe('cascades : elles passent sur une version prête', () => {
 		const fiche = await nouvelleFiche();
 		const autre = await un<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $2, false) returning id`,
+			 values ($1, 'technique', $2, false) returning id`,
 			[`${RUN}-exo-supprime`, profId]
 		);
 		const autreVersion = await un<{ id: string }>(

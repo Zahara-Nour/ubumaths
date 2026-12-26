@@ -35,7 +35,7 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback, TRANSACTION_CONTROL } from '../helpers/database/migration-rollback';
 import { nodeIdByPath, readNodePaths } from '../helpers/database/classification-paths';
 import { insertProdCopies } from '../helpers/database/prod-copies';
-import { undoLaterMigrations } from '../helpers/database/later-migrations';
+import { treeOfItsTime, undoLaterMigrations } from '../helpers/database/later-migrations';
 import { removeSeedDemoTemplate } from '../helpers/database/seed-demo';
 
 // ============================================================================
@@ -264,7 +264,16 @@ describe("Nettoyage de l'arbre : l'état final après les migrations (base local
 	let state: State;
 
 	beforeAll(async () => {
-		state = await readState(await getPostgresClient());
+		// L'état final du NETTOYAGE : les migrations qui ont changé l'arbre après coup (fusion de
+		// « écriture simplifiée », archivée) sont défaites dans une transaction annulée aussitôt.
+		const pg = await getPostgresClient();
+		await pg.query('begin');
+		try {
+			await treeOfItsTime(pg, MIGRATION);
+			state = await readState(pg);
+		} finally {
+			await pg.query('rollback');
+		}
 	});
 
 	it("la fixture est l'état final consolidé (arbre .15 → .16)", () => {

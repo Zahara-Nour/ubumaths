@@ -1,0 +1,74 @@
+{
+	"id": "1a6ff542-94c6-4f90-a4cc-e67f9af3cc59",
+	"title": "Division $x \\div a=b$",
+	"grades": ["5"],
+	"level": 5,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x/{{a}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{x}{{{a}}}={{b}}                & \\quad \\lrArr \\quad x={{b}} \\times {{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "quotient au lieu du produit",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "somme",
+			"variationIndex": 0
+		}
+	]
+}

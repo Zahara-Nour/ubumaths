@@ -13,14 +13,21 @@
  */
 
 import { error, fail } from '@sveltejs/kit';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { PageServerLoad, Actions } from './$types';
 import { z } from 'zod';
 import { AGE_QUESTION_GRADE } from '#lib/utils/age-declaration.ts';
 import { requireRole, requireRoles } from '#lib/server/middleware/auth.ts';
 import { verifyTeacherStudent } from '#lib/server/middleware/student-access.ts';
+import { getUnassignedStudents } from '#lib/server/students.ts';
+import type { Database } from '#lib/types/database.ts';
 import { requiresParentalConsent } from '#lib/utils/consent.ts';
 import { isBrevoConfigured } from '#lib/server/email/brevo.ts';
-import { closePendingConsentRequest } from '#lib/server/parental-consent-requests.ts';
+import {
+	closePendingConsentRequest,
+	newConsentLink
+} from '#lib/server/parental-consent-requests.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/consent/+page.server');
@@ -56,10 +63,48 @@ export interface ClassWithConsentStudents {
 	students: StudentConsentInfo[];
 }
 
+type StudentProfile = Pick<
+	Database['public']['Tables']['profiles']['Row'],
+	| 'id'
+	| 'firstname'
+	| 'lastname'
+	| 'email'
+	| 'avatar_url'
+	| 'grade'
+	| 'consent_required'
+	| 'consent_granted_at'
+	| 'consent_grace_period_ends'
+	| 'age_declaration'
+	| 'age_declared_at'
+>;
+
+const STUDENT_COLUMNS =
+	'id, firstname, lastname, email, avatar_url, grade, consent_required, consent_granted_at, consent_grace_period_ends, age_declaration, age_declared_at';
+
+/** Rubrique des élèves hors classe, comme sur la page des classes. */
+const UNASSIGNED_GROUP = { id: 'hors-classe', name: 'Non assignés' };
+
+async function loadUnassignedStudents(
+	teacherId: string,
+	supabase: SupabaseClient<Database>
+): Promise<StudentProfile[]> {
+	const ids = (await getUnassignedStudents(teacherId, supabase)).map((s) => s.id);
+	if (ids.length === 0) return [];
+	const { data, error: profilesError } = await supabase
+		.from('profiles')
+		.select(STUDENT_COLUMNS)
+		.in('id', ids)
+		.order('lastname');
+	if (profilesError) {
+		logger.error('[Consent Page] Élèves hors classe illisibles :', profilesError);
+		throw error(500, 'Erreur lors du chargement des élèves');
+	}
+	return data;
+}
+
 export const load: PageServerLoad = async ({ locals }) => {
-	// Auth guard (throws if not a teacher). Queries below are scoped by RLS, so the
-	// user id isn't needed directly here.
-	await requireRole(locals, 'teacher');
+	// Auth guard (throws if not a teacher). Queries below are scoped by RLS.
+	const { user } = await requireRole(locals, 'teacher');
 	const supabase = locals.supabase;
 
 	// Get all classes for this teacher
@@ -77,33 +122,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Get all students in these classes with consent info
 	const classIds = classes?.map((c) => c.id) || [];
 
-	if (classIds.length === 0) {
-		return {
-			classes: [] as ClassWithConsentStudents[],
-			emailServiceReady: isBrevoConfigured(),
-			stats: { total: 0, granted: 0, pending: 0, graceCount: 0 }
-		};
-	}
-
 	// Fetch students with consent information
 	const { data: memberships, error: memberError } = await supabase
 		.from('class_members')
 		.select(
 			`
 			class_id,
-			student:profiles!class_members_student_id_fkey(
-				id,
-				firstname,
-				lastname,
-				email,
-				avatar_url,
-				grade,
-				consent_required,
-				consent_granted_at,
-				consent_grace_period_ends,
-				age_declaration,
-				age_declared_at
-			)
+			student:profiles!class_members_student_id_fkey(${STUDENT_COLUMNS})
 		`
 		)
 		.in('class_id', classIds);
@@ -113,15 +138,21 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw error(500, 'Erreur lors du chargement des élèves');
 	}
 
+	// Élèves par groupe : leurs classes, puis la rubrique « Non assignés » (hors classe, T55),
+	// sans répéter un élève déjà montré dans une classe.
+	const entries: { groupId: string; student: StudentProfile }[] = [];
+	for (const membership of memberships ?? []) {
+		// membership.student may be an array or object depending on Supabase typing
+		const student = Array.isArray(membership.student) ? membership.student[0] : membership.student;
+		if (student) entries.push({ groupId: membership.class_id, student });
+	}
+	const listed = new Set(entries.map((e) => e.student.id));
+	for (const student of await loadUnassignedStudents(user.id, supabase)) {
+		if (!listed.has(student.id)) entries.push({ groupId: UNASSIGNED_GROUP.id, student });
+	}
+
 	// Fetch parental consents for these students
-	// m.student may be an array or object depending on Supabase typing
-	const studentIds =
-		memberships
-			?.map((m) => {
-				const student = Array.isArray(m.student) ? m.student[0] : m.student;
-				return (student as { id: string } | null)?.id;
-			})
-			.filter((id): id is string => !!id) || [];
+	const studentIds = entries.map((e) => e.student.id);
 
 	const { data: consents, error: consentsError } = await supabase
 		.from('parental_consents')
@@ -159,27 +190,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Build class-student structure with consent status
 	const classStudentMap = new Map<string, StudentConsentInfo[]>();
 
-	for (const membership of memberships || []) {
-		// m.student may be an array or object depending on Supabase typing
-		const studentRaw = Array.isArray(membership.student)
-			? membership.student[0]
-			: membership.student;
-		const student = studentRaw as {
-			id: string;
-			firstname: string | null;
-			lastname: string | null;
-			email: string | null;
-			avatar_url: string | null;
-			grade: string | null;
-			consent_required: boolean;
-			consent_granted_at: string | null;
-			consent_grace_period_ends: string | null;
-			age_declaration: string | null;
-			age_declared_at: string | null;
-		} | null;
-
-		if (!student) continue;
-
+	for (const { groupId: classId, student } of entries) {
 		// Élèves d'un niveau soumis (règle de la base : tout sauf 1re/terminale, primaire et
 		// niveau inconnu compris), ou déjà soumis en base : une dispense reste visible pour
 		// pouvoir être levée.
@@ -228,7 +239,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 			last_email_sent_at: consent?.last_email_sent_at || null
 		};
 
-		const classId = membership.class_id;
 		if (!classStudentMap.has(classId)) {
 			classStudentMap.set(classId, []);
 		}
@@ -236,7 +246,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 
 	// Build final structure
-	const classesWithStudents: ClassWithConsentStudents[] = (classes || [])
+	const classesWithStudents: ClassWithConsentStudents[] = [...(classes || []), UNASSIGNED_GROUP]
 		.filter((c) => classStudentMap.has(c.id))
 		.map((c) => ({
 			id: c.id,
@@ -358,30 +368,33 @@ export const actions: Actions = {
 		}
 
 		// Check if consent record exists, create or update
-		const { data: existing, error: existingError } = await supabase
+		const { data: requests, error: existingError } = await supabase
 			.from('parental_consents')
 			.select('id, status, parent_email')
 			.eq('student_id', studentId)
-			.order('created_at', { ascending: false })
-			.limit(1)
-			.single();
+			.order('created_at', { ascending: false });
 
-		// PGRST116 = la ligne n'existe pas, ce que la suite traite déjà. Une AUTRE
-		// panne prenait le même visage et faisait conclure « rien ici », donc créer
-		// par-dessus ce qu'on n'avait simplement pas su lire.
-		if (existingError && existingError.code !== 'PGRST116') {
+		// Une panne de lecture n'est pas « aucune demande » : on créerait par-dessus.
+		if (existingError) {
 			logger.error('Lecture impossible :', existingError);
 			throw error(500, 'Impossible de vérifier l’état actuel');
 		}
 
 		// L'adresse d'une demande confirmée est celle où part le lien « Mot de passe oublié »
 		// de l'enfant : la réécrire l'enverrait à une adresse que personne n'a confirmée
-		// (audit de la PR 3, M1).
-		if (existing?.status === 'granted') {
+		// (audit de la PR 3, M1). Toutes les demandes comptent, comme pour l'envoi : l'accord
+		// peut porter sur une demande qui n'est pas la dernière.
+		const existing = requests.at(0);
+		if (requests.some((r) => r.status === 'granted')) {
 			return fail(409, {
 				error: 'Le parent a déjà confirmé cette adresse : elle ne peut plus être changée.'
 			});
 		}
+
+		// Client service : seul le serveur crée ou modifie une demande (T53, T54), élève hors
+		// classe compris (T55). L'accès à l'élève vient d'être vérifié, et la demande a été lue
+		// avec le client du prof (RLS).
+		const service = createServiceRoleClient();
 
 		// Demande en attente : son lien est peut-être déjà parti à l'ancienne adresse, et
 		// l'accorderait à la nouvelle. Elle est fermée ; une nouvelle demande, à jeton neuf,
@@ -390,12 +403,12 @@ export const actions: Actions = {
 		if (replacesPending && existing.parent_email === parentEmail) {
 			return { success: true };
 		}
-		if (replacesPending && !(await closePendingConsentRequest(supabase, existing.id))) {
+		if (replacesPending && !(await closePendingConsentRequest(service, existing.id))) {
 			return fail(409, { error: "L'adresse n'a pas pu être changée." });
 		}
 
 		if (existing && !replacesPending) {
-			const { data: updated, error: updateError } = await supabase
+			const { data: updated, error: updateError } = await service
 				.from('parental_consents')
 				.update({ parent_email: parentEmail })
 				.eq('id', existing.id)
@@ -406,16 +419,20 @@ export const actions: Actions = {
 				logger.error('[Consent Page] Update error:', updateError);
 				return fail(500, { error: 'Erreur lors de la mise à jour' });
 			}
-			// Zéro ligne : refus de la RLS, ou demande confirmée entre-temps.
+			// Zéro ligne : demande confirmée entre-temps.
 			if (!updated || updated.length !== 1) {
 				return fail(409, { error: "L'adresse n'a pas pu être changée." });
 			}
 		} else {
-			const { error: insertError } = await supabase.from('parental_consents').insert({
+			// T53 : qui crée la demande choisit l'empreinte, donc connaîtrait le lien qui
+			// l'accorde.
+			const { error: insertError } = await service.from('parental_consents').insert({
 				student_id: studentId,
 				parent_email: parentEmail,
 				status: 'pending',
-				email_count: 0
+				email_count: 0,
+				// Lien fabriqué au premier envoi (`/api/consent/send-email`), qui change l'empreinte.
+				consent_token_hash: newConsentLink().hash
 			});
 
 			if (insertError) {

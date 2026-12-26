@@ -23,7 +23,10 @@
 		splitInterval
 	} from '#lib/atelier/interval.ts';
 	import { parseDefinition } from '#lib/atelier/parse.ts';
+	import { commaRefusalLatex } from '#lib/mathAST/cli/core/decimal-comma.ts';
 	import { cardWordAtCaret, denominatorOf } from '#lib/atelier/natural-input.ts';
+	import { leaveNumberExponent, typesCharacter } from '#lib/atelier/leave-exponent.ts';
+	import { tidyDecimalCommas } from '#lib/atelier/tidy-decimal.ts';
 	import { withSinonWord } from '#lib/atelier/piecewise.ts';
 	import { displayName } from '#lib/atelier/names.ts';
 	import type { AtelierObject } from '#lib/atelier/types.ts';
@@ -178,12 +181,16 @@
 		dirty = false;
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part (`interval.ts`)
 		// L'espace tapée d'une fonction (`x\,+\,1`) se voit dans le champ, sans être rangée
-		const shown =
-			object.kind === 'function'
-				? withSinonWord(withDecimalCommas(withoutTypedSpaces(latex)))
-				: object.kind === 'sequence'
-					? withDecimalCommas(latex)
-					: latex;
+		// La virgule entre deux chiffres est décimale dans TOUTE carte (ADR 0046) : jamais
+		// de liste de types ici, c'est ce qui avait oublié les valeurs et les courbes (V360)
+		const decimal = withDecimalCommas(latex);
+		const shown = object.kind === 'function' ? withSinonWord(withoutTypedSpaces(decimal)) : decimal;
+		// `max(1,2)` vaudrait 1,2 sans rien dire : refusé, comme dans la console
+		const ambiguous = commaRefusalLatex(shown);
+		if (ambiguous !== null) {
+			refusal = ambiguous;
+			return;
+		}
 		const { body, written } = splitInterval(shown, 'latex');
 		if (written !== null && object.kind !== 'function') {
 			refusal = ONLY_FUNCTIONS;
@@ -208,7 +215,8 @@
 				atelier.functionNames
 			).error;
 			if (unreadable !== undefined) {
-				refusal = unreadable;
+				// Le message redit la saisie : `1,2`, comme tapé, pas le `1{,}2` du LaTeX
+				refusal = unreadable.replaceAll('{,}', ',');
 				return;
 			}
 		}
@@ -236,11 +244,35 @@
 		lastInterval = intervalOf(updated.object);
 	}
 
+	/** La virgule réécrite relance `input` : l'écho est ignoré. */
+	let rewriting = false;
+
+	/**
+	 * Pendant la frappe, comme la console : `1,5/2` prend tout le nombre (V360).
+	 * Aussi AVANT chaque touche (`keydown`) : à une frappe rapide, `input` arrive
+	 * après le `/` (mesuré).
+	 */
+	function rewriteCommas() {
+		if (!element) return;
+		rewriting = true;
+		tidyDecimalCommas(element);
+		rewriting = false;
+	}
+
 	function handleInput() {
+		if (rewriting) return;
+		rewriteCommas();
+		if (element) latex = element.value;
 		dirty = true;
 		if (commit === 'validate') return;
 		if (timer !== null) clearTimeout(timer);
 		timer = setTimeout(flush, TYPING_DELAY_MS);
+	}
+
+	/** `x^12+1` : un nombre reste en haut, la suite redescend (V359, comme la console) */
+	function leaveFinishedExponent(event: KeyboardEvent) {
+		if (!element || event.isComposing || !typesCharacter(event)) return;
+		leaveNumberExponent(element, event.key);
 	}
 
 	/**
@@ -389,6 +421,13 @@
 					on(element!, type, updateSmartFence, { capture: true })
 				)
 			: [];
+		if (element) {
+			// Il sort de l'exposant après UN chiffre (`x^12` → « x¹2 ») : `leaveFinishedExponent`,
+			// AVANT `finishWordOnSpace` (« sur », « pour » ne se lisent qu'au niveau 0)
+			element.smartSuperscript = false;
+			stops.push(on(element, 'keydown', rewriteCommas, { capture: true }));
+			stops.push(on(element, 'keydown', leaveFinishedExponent, { capture: true }));
+		}
 		// Mode `validate` : Entrée et la sortie du champ rangent (lot 3). Lus sur
 		// la touche et sur `blur` plutôt que sur le `change` de MathLive, qui ne
 		// part pas toujours (champ vide au départ : mesuré)
@@ -470,6 +509,17 @@
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		color: var(--color-destructive);
+	}
+	/* Dans une carte, le champ et le refus sont côte à côte (`.membre`, flex) : le refus
+	   passe SOUS le champ, sur toute la largeur, sinon il déborde de la carte et se coupe.
+	   `contain` : sa longueur ne compte pas dans la largeur du champ */
+	:global(.membre:has(> .refus)) {
+		flex-wrap: wrap;
+	}
+	:global(.membre) > .refus {
+		flex: 1 0 100%;
+		order: 1;
+		contain: inline-size;
 	}
 	.champ.cache {
 		display: none;

@@ -1,0 +1,13 @@
+{
+	"title": "Points à paramètre, droite et sphère dans l'espace",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-336", "TSPE-352", "TSPE-354", "TSPE-366", "TSPE-376", "TSPE-377"],
+	"tags": [],
+	"official": "25-MATJ1JA1",
+	"notes": [
+		"Affirmation 2 : la droite « d » du sujet est écrite (d), comme dans le reste de l'exercice.",
+		"Affirmation 1 : coordonnées du vecteur j écrites en ligne au lieu d'une colonne."
+	]
+}

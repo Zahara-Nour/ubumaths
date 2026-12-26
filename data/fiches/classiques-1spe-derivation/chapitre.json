@@ -1,0 +1,78 @@
+{
+  "grade": "1_SPE",
+  "noeuds": {
+    "derivation": {
+      "id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+      "nom": "Dérivation"
+    },
+    "approx": {
+      "id": "2a86a152-3e07-4da7-ada4-7c0b32639dc4",
+      "nom": "approximation affine"
+    },
+    "composees": {
+      "id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+      "nom": "fonctions composées"
+    },
+    "derivees": {
+      "id": "9f11f79d-6065-4361-a40f-df8d9dd52a9a",
+      "nom": "fonctions dérivées"
+    },
+    "nombre": {
+      "id": "b6c274da-6978-4c64-965f-b69d00024d9b",
+      "nom": "nombre dérivé"
+    },
+    "position": {
+      "id": "9c161ddf-c87a-4238-93fd-d1be1eacea85",
+      "nom": "position relative de deux courbes"
+    },
+    "tangente": {
+      "id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+      "nom": "tangente"
+    },
+    "variations": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "parite": {
+      "id": "c3bb466a-2100-4e96-bb5c-b92d14848fca",
+      "nom": "parité"
+    },
+    "caracterisations": {
+      "id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+      "nom": "caractérisations"
+    },
+    "seconde": {
+      "id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+      "nom": "dérivée seconde"
+    },
+    "inegalites": {
+      "id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+      "nom": "inégalités de convexité"
+    },
+    "inflexion": {
+      "id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f",
+      "nom": "point d'inflexion"
+    },
+    "limitePoint": {
+      "id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+      "nom": "limite en un point"
+    },
+    "formes": {
+      "id": "3192673a-3aa3-4d7c-a26c-4425a5fccbb9",
+      "nom": "formes indéterminées"
+    }
+  },
+  "notions": [
+    "derivation"
+  ],
+  "deja_en_base": [
+    {
+      "id": "5ab52cba-bfb0-446a-8ced-dd4e881e19c3",
+      "titre": "Boîte ouverte de volume maximal"
+    },
+    {
+      "id": "c21c11dc-3be3-418a-be56-d93b7490c7e7",
+      "titre": "La canette la plus économique"
+    }
+  ]
+}

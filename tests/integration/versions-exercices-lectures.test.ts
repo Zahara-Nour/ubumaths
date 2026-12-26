@@ -49,6 +49,12 @@ import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -292,7 +298,7 @@ describe('dans la fiche restée en v1', () => {
 		expect(text).not.toContain('Corrigé v2');
 	});
 
-	it('tuteur : le corrigé est celui de la version de la fiche', async () => {
+	it('tuteur : la conversation ne garde pas la correction (l’élève lit cette ligne)', async () => {
 		const response = await startTutor({
 			locals: studentLocals,
 			request: jsonRequest({ exerciseId, assignmentId, statement: 'Énoncé v1', classId })
@@ -304,7 +310,7 @@ describe('dans la fiche restée en v1', () => {
 			.eq('student_id', studentId)
 			.eq('assignment_id', assignmentId)
 			.single();
-		expect(data?.exercise_correction).toBe('Corrigé v1');
+		expect(data).toEqual({ exercise_correction: null });
 	});
 
 	it('signalement : le prof lit la v1, sa correction modifie la v1 et pas la v2', async () => {
@@ -410,7 +416,7 @@ describe('écritures', () => {
 	it('création → v1 avec le contenu ; la ligne d’exercises ne le porte pas', async () => {
 		const created = await createExercise(
 			teacherClient,
-			{ title: 'Créé en test', category: 'automatisme', variations: V1 as never } as never,
+			{ title: 'Créé en test', category: 'technique', variations: V1 as never } as never,
 			teacherId
 		);
 		expect(created.error).toBeNull();
@@ -463,7 +469,7 @@ describe('écritures', () => {
 		const file = {
 			version: '2.0',
 			title: 'Importé en test',
-			category: 'automatisme',
+			category: 'technique',
 			statement_md: 'Énoncé importé',
 			solution_md: 'Corrigé importé',
 			variations: [
@@ -489,7 +495,7 @@ describe('écritures', () => {
 				variations: [{ ...file.variations[0], solution_md: 'Corrigé remplacé' }]
 			},
 			teacherId,
-			{ onDuplicate: 'replace', validate: true }
+			{ onDuplicate: 'replace' }
 		);
 		expect(replaced.error).toBeUndefined();
 		expect(replaced.exerciseId).toBe(id);

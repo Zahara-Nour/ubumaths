@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : l'arbitre. Fonctions pures : un coup reçoit l'état et rend un nouvel
- * état, ou un refus. Règles validées par David (journal docs/wip/qui-est-ce-progress.md, D3 à D5) :
+ * état, ou un refus. Règles validées par David (journal docs/archive/wip/qui-est-ce-progress.md, D3 à D5) :
  *
  * - à son tour, on pose une question de la liste, ou on devine (« Est-ce … ? ») ;
  * - l'adversaire répond oui ou non ; une réponse fausse est corrigée et gardée dans

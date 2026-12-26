@@ -1,0 +1,531 @@
+{
+	"id": "f5d91090-b5f5-4f10-8ed2-a77b2d467187",
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "5-101"
+	},
+	"title": "Programme : entrée, sortie et tableau de valeurs",
+	"description": "Programme Scratch « × a puis + b » (programme de calcul, prix d'une commande) : la sortie pour trois entrées, dans un tableau (erreurs : ordre inversé, entrée recopiée, seconde instruction oubliée)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un programme.\n\n```scratch\nquand @greenFlag est cliqué\ndemander [Choisis un nombre.] et attendre\nmettre [résultat v] à ((réponse) * ({{a}}))\nmettre [résultat v] à ((résultat) + ({{b}}))\ndire (résultat)\n```\n\nOn lance le programme trois fois, en tapant chaque fois un des nombres du tableau. Complète le tableau.\n\n| Nombre tapé (entrée) | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| Nombre dit (sortie) | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "x1",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "4..6"
+				},
+				{
+					"name": "x3",
+					"expression": "7..10"
+				}
+			],
+			"conditions": ["x1<x2", "x2<x3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x1+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x1+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x1}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x1}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x2+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x2+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x2}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x2}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x3+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x3+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x3}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x3}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'**entrée** est le nombre tapé ; la **sortie** est le nombre que dit le lutin. Le programme multiplie l'entrée par ${{a}}$, puis ajoute ${{b}}$.",
+					"${{x1}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x1+b}}}$ ; ${{x2}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x2+b}}}$ ; ${{x3}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x3+b}}}$.",
+					"La sortie dépend de l'entrée : c'est un tableau de valeurs."
+				]
+			},
+			"hint": "Pour l'entrée ${{x1}}$ : que fait la première instruction ? Et la seconde ?"
+		},
+		{
+			"statement": "Ce programme calcule le prix d'une commande de livres d'occasion, frais de port compris.\n\n```scratch\nquand @greenFlag est cliqué\ndemander [Combien de livres ?] et attendre\nmettre [prix v] à ((réponse) * ({{a}}))\nmettre [prix v] à ((prix) + ({{b}}))\ndire (prix)\n```\n\nOn lance le programme trois fois, en tapant chaque fois un des nombres du tableau. Complète le tableau.\n\n| Nombre de livres (entrée) | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| Prix dit (sortie), en € | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "x1",
+					"expression": "1..3"
+				},
+				{
+					"name": "x2",
+					"expression": "4..6"
+				},
+				{
+					"name": "x3",
+					"expression": "7..10"
+				}
+			],
+			"conditions": ["x1<x2", "x2<x3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x1+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x1+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x1}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x1}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x2+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x2+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x2}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x2}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*x3+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(x3+b)*a}}",
+							"message": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{eval:x3}}",
+							"message": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin.",
+							"label": "Entrée recopiée"
+						},
+						{
+							"answer": "{{eval:a*x3}}",
+							"message": "Tu t'es arrêté après la première instruction : le programme ajoute encore {{b}} avant de dire le résultat.",
+							"label": "Seconde instruction oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'**entrée** est le nombre tapé ; la **sortie** est le nombre que dit le lutin. Le programme multiplie l'entrée par ${{a}}$, puis ajoute ${{b}}$.",
+					"${{x1}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x1+b}}}$ ; ${{x2}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x2+b}}}$ ; ${{x3}} \\times {{a}} + {{b}} = \\textcolor{{{color:primary}}}{{{eval:a*x3+b}}}$.",
+					"La sortie dépend de l'entrée : c'est un tableau de valeurs."
+				]
+			},
+			"hint": "Pour ${{x1}}$ livres : que fait la première instruction ? Et la seconde ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["8", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["1", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["4", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "20", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "4", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "16", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["8", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["1", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["4", "17", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "20", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "4", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "16", "29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		},
+		{
+			"description": "Erreur : Ordre inversé (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait les deux instructions dans l'autre ordre : le programme multiplie d'abord, puis ajoute."
+			}
+		},
+		{
+			"description": "Erreur : Entrée recopiée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre tapé, l'entrée : la sortie est le nombre que dit le lutin à la fin."
+			}
+		},
+		{
+			"description": "Erreur : Seconde instruction oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"x1": "1",
+				"x2": "4",
+				"x3": "7"
+			},
+			"answers": ["5", "17", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté après la première instruction : le programme ajoute encore 1 avant de dire le résultat."
+			}
+		}
+	]
+}

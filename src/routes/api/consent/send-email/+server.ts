@@ -18,7 +18,9 @@
  * 2. Verify teacher role
  * 3. Vérifier les rôles (appelant prof, cible élève)
  * 4. Fetch student info (name, grade)
- * 5. Create or update parental_consents record
+ * 5. Create or update parental_consents record. Chaque envoi fabrique un lien neuf,
+ *    dont la base ne garde que l'empreinte (T52) : le lien du courriel précédent cesse
+ *    de marcher.
  * 6. Send email via Brevo
  * 7. Reserve one send in email_count (conditional update), released if Brevo
  *    refuses the send: a failed send must not eat into the quota
@@ -33,13 +35,15 @@
 import { error } from '@sveltejs/kit';
 import {
 	closePendingConsentRequest,
-	consentRequestPlan
+	consentRequestPlan,
+	newConsentLink
 } from '#lib/server/parental-consent-requests.ts';
 import type { RequestHandler } from './$types';
 import { z } from 'zod';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { verifyTeacherStudent } from '#lib/server/middleware/student-access.ts';
 import { sendConsentEmail, isBrevoConfigured } from '#lib/server/email/brevo.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/consent/send-email/+server');
@@ -126,7 +130,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// 6. Check total emails sent for this student (across ALL consent records)
 	const { data: allConsents, error: allConsentsError } = await supabase
 		.from('parental_consents')
-		.select('email_count')
+		.select('email_count, status')
 		.eq('student_id', student_id);
 
 	// ⚠️ Ce décompte borne un quota. Une panne le ramenait à zéro, donc à
@@ -134,6 +138,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	if (allConsentsError) {
 		logger.error('Quota illisible :', allConsentsError);
 		throw error(500, 'Impossible de vérifier le quota');
+	}
+
+	// Accord déjà donné : l'adresse confirmée est celle où part le lien « Mot de passe oublié »
+	// de l'enfant. Une nouvelle demande, vers une autre adresse, la remplacerait (audit de la
+	// PR 2 du lot consentement-jeton ; même refus que `updateParentEmail`, audit de la PR 3, M1).
+	if ((allConsents || []).some((c) => c.status === 'granted')) {
+		throw error(409, 'Le parent a déjà donné son accord : aucune nouvelle demande ne part.');
 	}
 
 	const totalEmailsSent = (allConsents || []).reduce((sum, c) => sum + (c.email_count || 0), 0);
@@ -148,7 +159,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// 7. Check existing consent record or create new one
 	const { data: existingConsent, error: existingConsentError } = await supabase
 		.from('parental_consents')
-		.select('id, email_count, status, consent_token, expires_at, parent_email')
+		.select('id, email_count, status, consent_token_hash, expires_at, parent_email')
 		.eq('student_id', student_id)
 		.order('created_at', { ascending: false })
 		.limit(1)
@@ -162,7 +173,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		throw error(500, 'Impossible de vérifier l’état actuel');
 	}
 
-	let consentToken: string;
+	// Code neuf à chaque envoi : la base n'en garde que l'empreinte (T52), le lien du
+	// courriel précédent cesse de marcher (décision de David, 2026-12-21).
+	const link = newConsentLink();
+	let requestId: string;
+	// Empreinte à remettre si rien ne part : l'ancien lien reste alors valable.
+	let previousHash: string;
 	let expiresAt: Date;
 	// Envois déjà comptés sur la demande utilisée (une panne de Brevo mangeait le
 	// quota quand le compteur avançait sans retour arrière, 2026-11-11).
@@ -173,28 +189,35 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// confirmée (contre-revue de la PR 3). Autre adresse → ancienne fermée, jeton neuf.
 	const plan = consentRequestPlan(existingConsent, parent_email);
 
+	// Client service : le serveur seul crée une demande (garde Q76, T53) et l'appli ne la
+	// modifie que par lui (qui crée la demande choisit l'empreinte, donc connaîtrait le lien ; un lien reçu
+	// pour un élève ne se déplace pas sur un autre), élève hors classe compris (T55). L'accès à
+	// l'élève est déjà vérifié, et la demande a été lue avec le client du prof (RLS).
+	const service = createServiceRoleClient();
+
 	if (plan === 'replace' && existingConsent) {
-		if (!(await closePendingConsentRequest(supabase, existingConsent.id))) {
+		if (!(await closePendingConsentRequest(service, existingConsent.id))) {
 			throw error(409, 'La demande précédente n’a pas pu être fermée');
 		}
 	}
 
 	if (plan === 'reuse' && existingConsent) {
-		// Use existing token
-		consentToken = existingConsent.consent_token;
+		requestId = existingConsent.id;
+		previousHash = existingConsent.consent_token_hash;
 		expiresAt = new Date(existingConsent.expires_at);
 		sentBefore = existingConsent.email_count;
 	} else {
 		// Create new consent record
-		const { data: newConsent, error: insertError } = await supabase
+		const { data: newConsent, error: insertError } = await service
 			.from('parental_consents')
 			.insert({
 				student_id,
 				parent_email,
 				status: 'pending',
-				email_count: 0
+				email_count: 0,
+				consent_token_hash: link.hash
 			})
-			.select('consent_token, expires_at')
+			.select('id, expires_at')
 			.single();
 
 		if (insertError || !newConsent) {
@@ -202,20 +225,23 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			throw error(500, 'Erreur lors de la création de la demande de consentement');
 		}
 
-		consentToken = newConsent.consent_token;
+		requestId = newConsent.id;
+		previousHash = link.hash;
 		expiresAt = new Date(newConsent.expires_at);
 		sentBefore = 0;
 	}
 
 	// 7 bis. Réserver l'envoi AVANT l'appel à Brevo, sous condition que le compteur
-	// n'ait pas bougé : deux requêtes simultanées (double clic) ne passent pas toutes
-	// les deux. Zéro ligne rendue (course perdue, ou RLS qui refuse en silence) →
+	// n'ait pas bougé et que la demande attende encore (accordée ou fermée entre-temps, le
+	// lien envoyé serait mort) : deux requêtes simultanées (double clic) ne passent pas toutes
+	// les deux. Zéro ligne rendue (course perdue) →
 	// rien ne part, sinon l'envoi échapperait au quota.
-	const { data: reserved, error: reserveError } = await supabase
+	const { data: reserved, error: reserveError } = await service
 		.from('parental_consents')
-		.update({ email_count: sentBefore + 1 })
-		.eq('consent_token', consentToken)
+		.update({ email_count: sentBefore + 1, consent_token_hash: link.hash })
+		.eq('id', requestId)
 		.eq('email_count', sentBefore)
+		.eq('status', 'pending')
 		.select('id');
 
 	if (reserveError || !reserved?.length) {
@@ -230,28 +256,37 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			? `${profile.firstname} ${profile.lastname}`
 			: profile.firstname || null;
 
-	// 9. Send consent email via Brevo
-	const result = await sendConsentEmail(
-		parent_email,
-		{
-			studentFirstname: student.firstname,
-			studentLastname: student.lastname,
-			studentGrade: student.grade,
-			schoolName,
-			teacherName,
-			consentToken,
-			expiresAt
-		},
-		teacherEmail // Reply-to teacher's email
-	);
+	// 9. Send consent email via Brevo. Une exception compte comme un refus : sans
+	// courriel parti, la réservation est rendue et l'ancien lien redevient valable.
+	let result: Awaited<ReturnType<typeof sendConsentEmail>>;
+	try {
+		result = await sendConsentEmail(
+			parent_email,
+			{
+				studentFirstname: student.firstname,
+				studentLastname: student.lastname,
+				studentGrade: student.grade,
+				schoolName,
+				teacherName,
+				consentToken: link.token,
+				expiresAt
+			},
+			teacherEmail // Reply-to teacher's email
+		);
+	} catch (sendError) {
+		result = {
+			success: false,
+			error: sendError instanceof Error ? sendError.message : 'erreur inconnue'
+		};
+	}
 
 	if (!result.success) {
 		logger.error('[Send Consent Email] Brevo error:', result.error);
-		// Rien n'est parti : la réservation est rendue.
-		const { data: released, error: releaseError } = await supabase
+		const { data: released, error: releaseError } = await service
 			.from('parental_consents')
-			.update({ email_count: sentBefore })
-			.eq('consent_token', consentToken)
+			.update({ email_count: sentBefore, consent_token_hash: previousHash })
+			.eq('id', requestId)
+			.eq('consent_token_hash', link.hash)
 			.eq('email_count', sentBefore + 1)
 			.select('id');
 		if (releaseError || !released?.length) {
@@ -262,16 +297,17 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	// 10. Update last_email_sent_at (le courriel est parti : une erreur ici est
 	// seulement journalisée, un 500 ferait renvoyer)
-	const { error: sentAtError } = await supabase
+	const { data: dated, error: sentAtError } = await service
 		.from('parental_consents')
 		.update({ last_email_sent_at: new Date().toISOString() })
-		.eq('consent_token', consentToken);
-	if (sentAtError) {
+		.eq('id', requestId)
+		.select('id');
+	if (sentAtError || !dated?.length) {
 		logger.error('[Send Consent Email] Date d’envoi non écrite :', sentAtError);
 	}
 
 	logger.info(
-		`[Send Consent Email] Email sent successfully to ${parent_email} for student ${student_id} by teacher ${user.id}`
+		`[Send Consent Email] Email sent successfully for student ${student_id} by teacher ${user.id}`
 	);
 
 	return Response.json({

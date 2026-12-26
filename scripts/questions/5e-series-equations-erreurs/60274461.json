@@ -1,0 +1,117 @@
+{
+	"id": "60274461-d74e-4f9d-bde0-64059d17d7c7",
+	"title": "Soustraction $x-a=b$",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+(b)}}",
+					"expectedErrors": [
+						{
+							"label": "b − a",
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as soustrait au lieu d'ajouter : pour défaire « soustraire » un nombre, on l'ajoute aux deux membres."
+						},
+						{
+							"label": "Le second membre recopié",
+							"answer": "{{eval:b}}",
+							"message": "Tu as recopié le second membre : il reste à défaire la soustraction, en ajoutant le nombre retiré à x."
+						},
+						{
+							"label": "a − b",
+							"answer": "{{eval:a-b}}",
+							"message": "Le second membre est négatif : ajoute-le avec son signe, a + (b) n'est pas a − b."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x-{{a}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x-{{a}}={{b}}                & \\quad \\lrArr \\quad x={{b}}+{{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-2"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-2"
+			},
+			"description": "soustrait au lieu d'ajouter",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait au lieu d'ajouter : pour défaire « soustraire » un nombre, on l'ajoute aux deux membres."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-2"
+			},
+			"description": "Erreur prévue : b − a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le second membre : il reste à défaire la soustraction, en ajoutant le nombre retiré à x."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-2"
+			},
+			"description": "Erreur prévue : Le second membre recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second membre est négatif : ajoute-le avec son signe, a + (b) n'est pas a − b."
+			},
+			"variables": {
+				"a": "7",
+				"b": "-2"
+			},
+			"description": "Erreur prévue : a − b",
+			"variationIndex": 0
+		}
+	]
+}

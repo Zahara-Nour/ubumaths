@@ -96,8 +96,9 @@ avec elle : elle se fait en classe, à l'arrivée.
 1. Depuis « Mes séries » (bouton « Lancer ») ou le panier (« Commencer »), choisir la carte
    **« Grand Prix »**. Le panier part tel quel, sans être enregistré : la course s'appelle alors
    « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un panier qui n'a
-   que des cartes de cours ne peut pas lancer de course. Les **défis** (blocs `rayer`,
-   `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de `src/lib/class-game/rules.ts`),
+   que des cartes de cours ne peut pas lancer de course. Les **défis** (blocs `rayer`, `traverser`,
+   `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de `src/lib/class-game/rules.ts` ;
+   et les épures, figures à compléter à budget de gestes),
    trop longs pour le rythme d'une course, ne sont jamais tirés ; une série de défis seuls est
    refusée au lancement, et le message nomme ses défis. Ou, plus court, depuis le **tableau de
    bord** : bouton **« Grand Prix »** de la carte « Ma classe », pour la classe choisie. Une
@@ -335,6 +336,7 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   rang pendant la course. Course abandonnée : « Course annulée par ton prof ». « Signaler cette
   question » sous la question (signalée et sautée, question suivante aussitôt) et sous la
   correction d'un trébuchement (signalée, le bouton disparaît) ; toast « Question signalée, merci ».
+  « Un souci ? » joint le rang de la question (`reportSource`), jamais son modèle.
 - **Compteur du prof** : « N signalements de question » à côté du titre du tableau, dès le premier
   (annonce `flagged`, relu avec le tableau, `RaceBoard.flagCount`) ; le détail est dans la page des
   rapports de bug.

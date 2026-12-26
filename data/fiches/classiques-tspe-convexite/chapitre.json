@@ -1,0 +1,69 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "convexite": {
+      "id": "64989d55-dbb7-49e7-ba4a-38211c6395f0",
+      "nom": "Convexité"
+    },
+    "caracterisations": {
+      "id": "bb6041aa-f295-4b56-85d3-7a34b76cb3bd",
+      "nom": "caractérisations"
+    },
+    "seconde": {
+      "id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+      "nom": "dérivée seconde"
+    },
+    "inegalites": {
+      "id": "cf78c8e3-daa6-48e2-ab01-dc6e80c67ae0",
+      "nom": "inégalités de convexité"
+    },
+    "inflexion": {
+      "id": "d73c91a2-355d-465e-9be4-00c84bfb0b6f",
+      "nom": "point d'inflexion"
+    },
+    "composees": {
+      "id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+      "nom": "fonctions composées"
+    },
+    "derivees": {
+      "id": "9f11f79d-6065-4361-a40f-df8d9dd52a9a",
+      "nom": "fonctions dérivées"
+    },
+    "operations": {
+      "id": "a4c971ee-ce04-4d1b-bf4f-22653977b4b7",
+      "nom": "opérations sur les dérivées"
+    },
+    "tangente": {
+      "id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+      "nom": "tangente"
+    },
+    "extremums": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "structure": {
+      "id": "008029cb-f064-42a3-b10e-6d3f9f05f000",
+      "nom": "structure d'une récurrence"
+    },
+    "encadrement": {
+      "id": "93e24669-703f-4080-a994-7ff79cb0fe42",
+      "nom": "encadrement d'une solution"
+    },
+    "moyenne": {
+      "id": "7855ef87-35da-4b40-b1dc-6df8bdf88589",
+      "nom": "moyenne"
+    },
+    "derivation": {
+      "id": "ccfd8ed9-1edf-411b-a540-f41afd66103a",
+      "nom": "Dérivation"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
+    }
+  },
+  "notions": [
+    "convexite"
+  ],
+  "deja_en_base": []
+}

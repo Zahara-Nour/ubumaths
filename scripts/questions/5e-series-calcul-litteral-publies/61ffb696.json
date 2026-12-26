@@ -1,0 +1,259 @@
+{
+	"id": "61ffb696-de5f-4c8f-a09d-7298682b5a0c",
+	"title": "Écrire une formule de périmètre ou d'aire",
+	"description": "Écrire la formule du périmètre ou de l'aire d'un carré de côté c (4c, c²), d'un rectangle de longueur L et de largeur l (L × l, 2(L + l)), d'un triangle équilatéral de côté a (3a)",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "4c"
+				}
+			],
+			"statement": "Un carré a des côtés de longueur $c$.\n\nÉcris la formule de son périmètre $P$.\n\n$P = ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Périmètre.** Le périmètre est la longueur du tour de la figure : on additionne les longueurs des côtés.",
+					"$P = c + c + c + c = 4 \\times c$, qui s'écrit $P = \\textcolor{{{color:primary.0}}}{4c}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "c^2"
+				}
+			],
+			"statement": "Un carré a des côtés de longueur $c$.\n\nÉcris la formule de son aire $A$.\n\n$A = ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Aire.** L'aire d'un rectangle est le produit de sa longueur par sa largeur ; celle d'un carré, le côté multiplié par lui-même.",
+					"$A = c \\times c$, qui s'écrit $A = \\textcolor{{{color:primary.0}}}{c^2}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "L\\times l"
+				}
+			],
+			"statement": "Un rectangle a pour longueur $L$ et pour largeur $l$.\n\nÉcris la formule de son aire $A$.\n\n$A = ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Aire.** L'aire d'un rectangle est le produit de sa longueur par sa largeur ; celle d'un carré, le côté multiplié par lui-même.",
+					"$A = \\textcolor{{{color:primary.0}}}{L \\times l}$ (on peut écrire aussi $Ll$)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedAnswer": "2(L+l)"
+				}
+			],
+			"statement": "Un rectangle a pour longueur $L$ et pour largeur $l$.\n\nÉcris la formule de son périmètre $P$.\n\n$P = ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Périmètre.** Le périmètre est la longueur du tour de la figure : on additionne les longueurs des côtés.",
+					"$P = L + l + L + l$, que l'on peut écrire $P = \\textcolor{{{color:primary.0}}}{2(L + l)}$ ou $P = 2L + 2l$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "3a"
+				}
+			],
+			"statement": "Un triangle équilatéral a des côtés de longueur $a$.\n\nÉcris la formule de son périmètre $P$.\n\n$P = ?$",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Périmètre.** Le périmètre est la longueur du tour de la figure : on additionne les longueurs des côtés.",
+					"Les trois côtés ont la même longueur : $P = a + a + a = 3 \\times a$, qui s'écrit $P = \\textcolor{{{color:primary.0}}}{3a}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Carré : P = 4c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c^2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : c² pour le périmètre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c+c+c+c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {},
+			"description": "c + c + c + c : pas la formule attendue",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Carré : A = c²",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 4c pour l'aire",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2c"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2c pour l'aire",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["L\\times l"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : A = L × l",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["Ll"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : A = Ll",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["l\\times L"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : A = l × L",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["L+l"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : L + l pour l'aire",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2(L+l)"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : P = 2(L + l)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2L+2l"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : P = 2L + 2l",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["L+l+L+l"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Rectangle : P = L + l + L + l",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["L+l"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : L + l (demi-périmètre)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2L+l"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : 2L + l",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3a"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Triangle équilatéral : P = 3a",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["3\\times a"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Triangle équilatéral : P = 3 × a",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["a^3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : a³",
+			"variationIndex": 4
+		}
+	]
+}

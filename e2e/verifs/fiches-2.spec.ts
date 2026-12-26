@@ -99,8 +99,8 @@ async function createExercise2(
 ): Promise<FicheExercise> {
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, 'verifs2', '{}', 'Verifs2', $2, 'automatisme') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, 'verifs2', $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[

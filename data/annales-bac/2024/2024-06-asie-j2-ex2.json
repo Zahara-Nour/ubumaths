@@ -1,0 +1,26 @@
+{
+	"title": "Gagner ou perdre au jeu vidéo, partie après partie",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "suites", "limites-suites"],
+	"points": [
+		"TSPE-506",
+		"TSPE-617",
+		"TSPE-387",
+		"TSPE-402",
+		"TSPE-392",
+		"1SPE-237",
+		"TCOMP-302",
+		"TCOMP-209",
+		"TCOMP-239"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ2JA1",
+	"notes": [
+		"Ligne 5 du programme : le PDF officiel écrit « g=0.5g+0.2 », refusé par Python ; corrigé en « 0.5 * g + 0.2 ». La question demande de compléter les lignes 4, 5 et 6, mais la ligne 5 n'a rien à compléter : énoncé gardé, signalé dans la correction.",
+		"Le sujet officiel numérote les lignes du programme ; le bloc python ne les numérote pas.",
+		"4.a : arbre placé juste avant la question (« ci-dessous » écrit « ci-dessus ») ; dans la sous-question, les noms des dernières branches sortent de l'écran d'un téléphone.",
+		"Italique irrégulier de l'introduction non repris.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

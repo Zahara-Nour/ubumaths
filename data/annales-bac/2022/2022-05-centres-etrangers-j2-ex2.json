@@ -1,0 +1,21 @@
+{
+	"title": "La fonction x ln(x) + 1 et la suite qu'elle engendre",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "convexite", "suites", "recurrence"],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-285",
+		"1SPE-272",
+		"TSPE-420",
+		"TSPE-417",
+		"TSPE-386",
+		"TSPE-385"
+	],
+	"tags": [],
+	"official": "22-MATJ2G11",
+	"notes": ["Deux-points ajoutés avant la formule qui définit f."]
+}

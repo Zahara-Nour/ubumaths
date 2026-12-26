@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec $3\\,\\text{cm}$, $4\\,\\text{cm}$ et $8\\,\\text{cm}$, on trace le côté de $8\\,\\text{cm}$ : les arcs de rayons $3\\,\\text{cm}$ et $4\\,\\text{cm}$ ne se rejoignent pas.",
+					"{{solution:html}}. Avec $3\\,\\text{cm}$, $4\\,\\text{cm}$ et $8\\,\\text{cm}$, on trace le côté de $8\\,\\text{cm}$ : les arcs de rayons $3\\,\\text{cm}$ et $4\\,\\text{cm}$ ne se rejoignent pas.",
 					"Il n'y a pas de point commun, donc **pas de triangle**."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux rayons réunis font ${{a}}+{{b}}={{eval:a+b}}\\,\\text{cm}$, moins que ${{c}}\\,\\text{cm}$ : les arcs ne se rejoignent pas.",
+					"{{solution:html}}. Les deux rayons réunis font ${{a}}+{{b}}={{eval:a+b}}\\,\\text{cm}$, moins que ${{c}}\\,\\text{cm}$ : les arcs ne se rejoignent pas.",
 					"On ne peut pas construire de triangle de côtés ${{a}}\\,\\text{cm}$, ${{b}}\\,\\text{cm}$ et ${{c}}\\,\\text{cm}$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux autres côtés, mis bout à bout, dépassent le plus long : les arcs se rejoignent au-dessus du côté tracé.",
+					"{{solution:html}}. Les deux autres côtés, mis bout à bout, dépassent le plus long : les arcs se rejoignent au-dessus du côté tracé.",
 					"Leur point commun est le troisième sommet : le triangle existe."
 				]
 			},

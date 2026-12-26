@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$9 = 3 \\times 3$ : un multiple de $9$ est aussi un multiple de $3$.",
+					"{{solution:html}}. $9 = 3 \\times 3$ : un multiple de $9$ est aussi un multiple de $3$.",
 					"Par exemple ${{eval:9*k}} = 9 \\times {{k}} = 3 \\times {{eval:3*k}}$."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme des chiffres de ${{N}}$ est divisible par $3$, mais pas par $9$.",
+					"{{solution:html}}. La somme des chiffres de ${{N}}$ est divisible par $3$, mais pas par $9$.",
 					"${{N}} = 3 \\times {{k}}$ n'est pas un multiple de $9$."
 				]
 			},
@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $3$, on ne regarde pas le dernier chiffre mais la somme des chiffres.",
+					"{{solution:html}}. Pour $3$, on ne regarde pas le dernier chiffre mais la somme des chiffres.",
 					"La somme des chiffres de ${{N}}$ n'est pas divisible par $3$ : ${{N}}$ ne l'est pas."
 				]
 			},
@@ -100,7 +100,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$27 = 9 \\times 3$ : la somme des chiffres est divisible par $9$, le nombre aussi.",
+					"{{solution:html}}. $27 = 9 \\times 3$ : la somme des chiffres est divisible par $9$, le nombre aussi.",
 					"Par exemple $999$ : $9 + 9 + 9 = 27$ et $999 = 9 \\times 111$."
 				]
 			},

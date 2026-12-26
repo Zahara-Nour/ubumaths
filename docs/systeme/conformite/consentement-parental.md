@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - src/lib/utils/consent.ts
   - src/lib/stores/consent.svelte.ts
@@ -45,10 +45,49 @@ verifie: 2026-12-08
 > n'est jamais réécrite vers une autre adresse : son lien, peut-être déjà reçu à l'ancienne,
 > l'accorderait à la nouvelle sans confirmation. `closePendingConsentRequest`
 > (`src/lib/server/parental-consent-requests.ts`) la ferme (`expired` **et** `expires_at` =
-> maintenant : `grant_parental_consent` ne regarde que l'échéance) et une nouvelle demande, à
+> maintenant : `grant_parental_consent` refuse l'un ou l'autre) et une nouvelle demande, à
 > jeton neuf, est créée — par `updateParentEmail` comme par le renvoi `/api/consent/send-email`
-> (`consentRequestPlan` : même adresse → même lien, autre adresse → `replace`). Preuve :
+> (`consentRequestPlan` : même adresse → même demande, autre adresse → `replace`). Preuve :
 > `tests/integration/consentement-changement-adresse.test.ts`.
+>
+> **Le lien n'est gardé qu'en empreinte** (T52, 2026-12-21) : le serveur fabrique le code du lien
+> (`newConsentLink`) et la base n'en garde que l'empreinte SHA-256 (`consent_token_hash`), comme
+> le carnet et les invitations ; `get_consent_info` et `grant_parental_consent` cherchent la
+> demande par l'empreinte du code reçu. Chaque envoi, renvoi compris, fabrique donc un lien neuf :
+> le lien du courriel précédent cesse de marcher, sauf si l'envoi échoue (l'ancienne empreinte est
+> remise). Seul le serveur change l'empreinte d'une demande (client service) : la garde Q76 la
+> refuse aux rôles de l'API, sinon un lien reçu pour un élève pourrait être déplacé sur la demande
+> d'un autre. Les demandes créées avant ont reçu l'empreinte de leur code : leurs liens marchent
+> encore. L'ancienne colonne en clair `consent_token` est retirée (migration
+> `20261221204718_consentement_jeton_retrait_clair`). Preuve : `tests/integration/consentement-jeton-empreinte.test.ts`.
+>
+> **Demande créée par le serveur seul** (T53, 2026-12-21) : qui crée la demande choisit
+> l'empreinte, donc connaîtrait le lien qui l'accorde. Le serveur crée la demande par le client
+> service, après avoir vérifié l'accès à l'élève (`updateParentEmail` de la page prof,
+> `/api/consent/send-email`, `createParentRequest`) ; la garde Q76 refuse la création aux rôles de
+> l'API (prof, admin, anonyme). Limite : le prof choisit toujours l'adresse du
+> parent ; en mettant la sienne, il recevrait le lien. T53 protège donc la **preuve** (l'accord
+> forgé laisse une trace : envoi Brevo, adresse enregistrée), pas l'issue : le prof peut de toute
+> façon écrire `profiles.consent_granted_at` ou dispenser l'élève. Après l'accord, `send-email`
+> refuse toute nouvelle demande (409), comme `updateParentEmail`. Preuve :
+> `tests/integration/consentement-creation-serveur.test.ts`,
+> `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`.
+>
+> **Demande modifiée par le serveur** (T55, 2026-12-22) : fermeture, changement d'adresse,
+> compteur et date d'envoi s'écrivent par le client service, après la même vérification d'accès.
+> La page du prof liste les élèves hors classe dans la rubrique « Non assignés »
+> (`getUnassignedStudents`), et l'adresse de leur parent s'y corrige, ce que la policy UPDATE (liée
+> à `class_members`) refusait. Un accord sur n'importe quelle demande de l'élève, pas seulement la
+> dernière, bloque le changement d'adresse (409). Un envoi ne part que sur une demande encore en
+> attente.
+>
+> **Aucune modification ni suppression directe** (T54, migration `20261222151115_consentement_modification_serveur`) :
+> les rôles de l'API n'ont plus les droits `UPDATE` et `DELETE` sur la table, et la garde Q76 refuse
+> aussi toute modification. L'admin ne peut donc plus effacer la preuve d'un accord ; seul le droit
+> retiré l'en empêche, sa policy `ALL` reste. Le prof et l'admin ne peuvent plus non plus, hors de la page, réécrire l'adresse d'une
+> demande accordée ni rouvrir une demande fermée. `grant_parental_consent` verrouille la demande et
+> refuse une demande fermée, même si le parent clique pendant la fermeture. Preuve :
+> `tests/integration/consentement-modification-serveur.test.ts`.
 
 > **Domaine fictif (2026-10-21)** : `sendEmail` (`src/lib/server/email/brevo.ts`) refuse toute
 > adresse `@eleves.chiph.re` (compte d'un enfant inscrit par son parent, voir
@@ -230,8 +269,10 @@ _Vérifié le 2026-12-08._
    - `consent_status` enum, `parental_consents`, consent fields of `profiles`, `parent_email` of
      `pending_students`
 
-RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit, crée et
-modifie les demandes de ses élèves ; l'admin a tous les droits.
+RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit
+les demandes de ses élèves, l'admin les lit toutes. La modification et la suppression par l'API
+sont refusées à tous (T54) ; la suppression d'un compte emporte ses demandes par cascade. La création par l'API est refusée
+à tous par la garde Q76 (T53) : seul le serveur crée une demande (client service).
 
 ### Database Schema
 
@@ -247,7 +288,7 @@ parental_consents (new)
 ├── parent_email: TEXT (required, validated)
 ├── parent_name: TEXT (optional)
 ├── status: consent_status (pending/granted/expired)
-├── consent_token: UUID (for verification link)
+├── consent_token_hash: TEXT (empreinte SHA-256 du code du lien ; le code n'est pas gardé, T52)
 ├── expires_at: TIMESTAMPTZ (default NOW + 7 days)
 ├── consent_given_at: TIMESTAMPTZ
 ├── consent_ip: INET
@@ -396,6 +437,8 @@ _Vérifié le 2026-12-08._
      l'IP et le navigateur de la requête
    - `get_consent_info(token)` - returns student info for consent page (prénom, nom, niveau,
      professeur, école) ; exécutable par `anon`
+   - les deux cherchent la demande par l'empreinte du code reçu (`consent_token_hash`, migration
+     `20261221163158_consentement_jeton_empreinte`)
 
 3. `src/routes/(public)/consent/[token]/+page.server.ts`
 

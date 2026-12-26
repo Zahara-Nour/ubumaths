@@ -124,6 +124,14 @@ export class LineAuthorError extends Error {}
 const MEDIATRICE_REGEX =
 	/^m[eé]diatrice\(\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*([A-Za-z][A-Za-z0-9_]*)\s*\)$/;
 
+/**
+ * Une perpendiculaire (hauteur comprise) ou une parallèle, quels que soient ses arguments
+ * (`perpendiculaire(A, droite(O, A))`, que `throughLineOf` ne lit pas)
+ */
+const THROUGH_CALL_REGEX = /^(?:perpendiculaire|parall[eè]le|hauteur)\(/;
+/** De même pour une bissectrice (`bissectrice(A, O, milieu(O, B))`) */
+const BISSECTRICE_CALL_REGEX = /^bissectrice\(/;
+
 /** Les deux points d'une médiatrice ; null pour une autre expression */
 export function mediatriceOf(expression: string): [string, string] | null {
 	const match = MEDIATRICE_REGEX.exec(expression.trim());
@@ -390,7 +398,7 @@ function throughLineSupportError(
 	}
 	if (shapes.grid) return null;
 	if (!guide || !guide.visible) {
-		return `${line} n’est pas tracée (l’élève ne peut pas y poser l’équerre)`;
+		return `${line} n’est pas tracée (l’élève ne peut pas s’en servir)`;
 	}
 	if (!shapes.visiblePoints.has(point)) {
 		return `${point} n’est pas visible (l’élève ne peut pas y glisser l’équerre)`;
@@ -413,13 +421,15 @@ function throughLineSupportError(
  * bissectrice, une perpendiculaire ou une parallèle par un point (outil n° 40),
  * ou qui ne se construit pas dans la fenêtre
  * (`mediatriceSupportError`, `bissectriceSupportError`) ; une bissectrice sur
- * quadrillage.
+ * quadrillage. `proven` (épure) : la solution de l'auteur prouve la faisabilité, toute
+ * expression est admise.
  */
 export function assertLines(
 	checks: readonly LineCheck[],
 	expected: ExpectedPoints | undefined,
 	points: ReadonlyMap<string, Position>,
-	shapes: FigureShapes | undefined
+	shapes: FigureShapes | undefined,
+	{ proven = false }: { proven?: boolean } = {}
 ): void {
 	if (!shapes) {
 		throw new LineAuthorError('Case « figure » : traits de la figure non fournis au juge (droite)');
@@ -464,6 +474,16 @@ export function assertLines(
 		if (shapes.grid) continue;
 		const mediatrice = mediatriceOf(check.expression);
 		if (!mediatrice) {
+			if (proven) {
+				if (
+					shapes.traits.some((t) => isStraight(t) && isOnLine(t.a, line) && isOnLine(t.b, line))
+				) {
+					throw new LineAuthorError(
+						`${label} : la droite attendue est déjà tracée dans la figure : rien à construire`
+					);
+				}
+				continue;
+			}
 			throw new LineAuthorError(
 				`${label} : sans quadrillage, seulement une médiatrice (mediatrice(A, B)), une bissectrice (bissectrice(A, O, B)), une perpendiculaire (perpendiculaire(A, d)) ou une parallèle (parallele(A, d)) ; sinon ajouter « grille: 1 »`
 			);
@@ -567,12 +587,28 @@ export function judgeLines(
 		(withRuler && (o.kind === 'regle' || o.kind === 'point'));
 	if (!objects.every(allowed)) return { status: 'incorrect' };
 	const figureTraits = shapes?.traits ?? [];
+	// Épure (D4) : perpendiculaire ou parallèle, compas ouvert au hasard
+	const freeTargets = shapes?.epure
+		? checks
+				.filter((c) => THROUGH_CALL_REGEX.test(c.expression.trim()))
+				.map((c) => expectedOf(c, expected))
+		: [];
 	// Papier uni : droite construite de proche en proche (décision de David, 2026-11-03, § 14) ;
 	// l'exception 4 (§ 25) pour la bissectrice seulement
 	const construction =
 		shapes && !shapes.grid
 			? constructionOf(objects, basePointsOf(points, shapes.segments), figureTraits, {
-					arcsOnSides: withBissectrice,
+					arcsOnSides:
+						withBissectrice || checks.some((c) => BISSECTRICE_CALL_REGEX.test(c.expression.trim())),
+					noSquare: shapes.epure !== undefined,
+					...(freeTargets.length > 0 && {
+						freeOpening: { isTarget: (p: Position) => freeTargets.some((t) => isOnLine(p, t)) }
+					}),
+					...(shapes.epure && {
+						freeOnCircles: {
+							isTarget: (p: Position) => checks.some((c) => isOnLine(p, expectedOf(c, expected)))
+						}
+					}),
 					...(withRuler && { rulerLength: rulerLengthOf(shapes.window) })
 				})
 			: null;

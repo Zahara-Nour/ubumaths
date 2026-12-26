@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le produit vaut bien $60$, mais $15=3\\times5$ n'est pas premier.",
+					"{{solution:html}}. Le produit vaut bien $60$, mais $15=3\\times5$ n'est pas premier.",
 					"La décomposition de $60$ est $2^2\\times3\\times5$."
 				]
 			},
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$2$, $3$ et ${{p}}$ sont premiers.",
+					"{{solution:html}}. $2$, $3$ et ${{p}}$ sont premiers.",
 					"Et $2^{ {{a}} }\\times3^2\\times{{p}}={{eval:2^a}}\\times9\\times{{p}}={{eval:2^a*9*p}}$ : c'est bien sa décomposition."
 				]
 			},

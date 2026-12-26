@@ -103,8 +103,11 @@ export function classifyWithSign(
 	// contredit rien : ln x en 0 reste −∞.
 	const left = classifyOneWay(expr, varName, approach, 'left');
 	const right = classifyOneWay(expr, varName, approach, 'right');
-	if (left.type === 'unknown' || right.type === 'unknown') return value;
-	return left.type === right.type ? left : { type: 'unknown' };
+	// Un seul côté connu suffit à contredire : x·exp(1/x) tend vers 0 à gauche
+	if ([left, right].some((side) => side.type !== 'unknown' && side.type !== value.type)) {
+		return left.type === right.type ? left : { type: 'unknown' };
+	}
+	return value;
 }
 
 function classifyOneWay(
@@ -291,8 +294,9 @@ function classifyAtFinitePoint(
 		if (direction === 'right' || direction === 'both') {
 			const result = evaluateNumeric(expr, varName, approachValue + eps);
 			if (result !== null) {
-				if (result === Infinity) return { type: 'pos-infinity' };
-				if (result === -Infinity) return { type: 'neg-infinity' };
+				if (Math.abs(result) === Infinity) {
+					return overflowOf(result, expr, varName, approachValue, direction);
+				}
 				if (Number.isFinite(result))
 					testResults.push({ value: result, epsilon: eps, side: 'right' });
 			}
@@ -300,8 +304,9 @@ function classifyAtFinitePoint(
 		if (direction === 'left' || direction === 'both') {
 			const result = evaluateNumeric(expr, varName, approachValue - eps);
 			if (result !== null) {
-				if (result === Infinity) return { type: 'pos-infinity' };
-				if (result === -Infinity) return { type: 'neg-infinity' };
+				if (Math.abs(result) === Infinity) {
+					return overflowOf(result, expr, varName, approachValue, direction);
+				}
 				if (Number.isFinite(result))
 					testResults.push({ value: result, epsilon: eps, side: 'left' });
 			}
@@ -357,6 +362,17 @@ function classifyAtFinitePoint(
 		if (oscillatesUnboundedNear(expr, varName, approachValue, direction)) {
 			return { type: 'zero' };
 		}
+		// Nulle en flottants d'un côté demandé (e^{−1/x}(x − 1) en 0⁺) : le signe se
+		// lit au plus près du point où f ne l'est plus
+		if (direction !== 'both' && testResults.every((r) => r.value === 0)) {
+			const sign = nearestReadableSign(
+				expr,
+				varName,
+				approachValue,
+				direction === 'right' ? 1 : -1
+			);
+			if (sign !== null) return sign > 0 ? { type: 'zero-plus' } : { type: 'zero-minus' };
+		}
 		// Determine sign based on the sign of values near the approach point
 		if (direction === 'right') {
 			const rightValues = testResults.filter((r) => r.epsilon > 0).map((r) => r.value);
@@ -387,8 +403,14 @@ function classifyAtFinitePoint(
  * ln x. sin(10¹⁵x), grand mais borné, décroît en s'approchant.
  */
 const UNBOUNDED_GROWTH = Math.PI;
-/** Échantillonnage dense, en progression géométrique, de 10⁻⁵ à 10⁻³ du point. */
+/** Échantillonnage dense, en progression géométrique, sur deux décades. */
 const DENSE_SIGN_POINTS = 400;
+/**
+ * Départs (puissances de 10) des échantillonnages : de 10⁻⁵ à 10⁻³ du point,
+ * puis de 10⁻³ à 10⁻¹ et de 10⁻² à 1 quand le premier sort des flottants — e^{−1/x} y vaut 0,
+ * et le signe de e^{−1/x} sin(1/x) ne s'y voyait pas (V274).
+ */
+const DENSE_SIGN_STARTS = [-5, -3, -2];
 
 /**
  * f contient-elle sin u, cos u ou tan u avec |u| → +∞ au point (sin(1/x),
@@ -422,14 +444,47 @@ function oscillatesUnboundedNear(
 	);
 	if (!unboundedArgument) return false;
 	return sides.some((side) => {
-		const values: number[] = [];
-		for (let i = 0; i < DENSE_SIGN_POINTS; i++) {
-			const offset = 10 ** (-5 + (2 * i) / (DENSE_SIGN_POINTS - 1));
-			const value = evaluateNumeric(expr, varName, approachValue + side * offset);
-			if (value !== null && Number.isFinite(value)) values.push(value);
+		for (const start of DENSE_SIGN_STARTS) {
+			const values: number[] = [];
+			for (let i = 0; i < DENSE_SIGN_POINTS; i++) {
+				const offset = 10 ** (start + (2 * i) / (DENSE_SIGN_POINTS - 1));
+				const value = evaluateNumeric(expr, varName, approachValue + side * offset);
+				if (value !== null && Number.isFinite(value) && value !== 0) values.push(value);
+			}
+			if (values.some((v) => v > 0) && values.some((v) => v < 0)) return true;
+			if (values.length === DENSE_SIGN_POINTS) return false;
 		}
-		return values.some((v) => v > 0) && values.some((v) => v < 0);
+		return false;
 	});
+}
+
+/** Le signe de f au plus près du point où elle n'est pas nulle en flottants, ou null. */
+function nearestReadableSign(
+	expr: MathNode,
+	varName: string,
+	approachValue: number,
+	side: 1 | -1
+): number | null {
+	for (let exponent = -8; exponent <= 0; exponent += 0.05) {
+		const value = evaluateNumeric(expr, varName, approachValue + side * 10 ** exponent);
+		if (value !== null && Number.isFinite(value) && value !== 0) return Math.sign(value);
+	}
+	return null;
+}
+
+/**
+ * Un débordement près du point : ±∞, sauf si f y change de signe sans fin —
+ * e^{1/x} sin(1/x) déborde en 0⁺ avec le signe, quelconque, de l'échantillon.
+ */
+function overflowOf(
+	value: number,
+	expr: MathNode,
+	varName: string,
+	approachValue: number,
+	direction: LimitDirection
+): SignedLimitValue {
+	if (oscillatesUnboundedNear(expr, varName, approachValue, direction)) return { type: 'unknown' };
+	return value > 0 ? { type: 'pos-infinity' } : { type: 'neg-infinity' };
 }
 
 /** Pas et nombre de points de la fenêtre : 16 × 0,5 = 8 > 2π. */
@@ -458,6 +513,45 @@ function oscillatesNear(expr: MathNode, varName: string, testValues: readonly nu
 	return false;
 }
 
+/**
+ * f contient-elle sin, cos ou tan de la variable, et change-t-elle de signe
+ * sans fin en ±∞ ? Deux jeux de fenêtres : les échantillons ordinaires, et des
+ * départs plus proches, là où e^{−x} sin x n'est pas encore nul en flottants
+ * (V274 : 1/(e^{−x} sin x) était rendu +∞). Sans fonction trigonométrique, un
+ * changement de signe n'est que du bruit d'arrondi.
+ */
+function trigonometricSignChanges(
+	expr: MathNode,
+	varName: string,
+	testValues: readonly number[]
+): boolean {
+	const hasTrigonometric =
+		findNodes(
+			expr,
+			(node) =>
+				isFunction(node) &&
+				(node.name === 'sin' || node.name === 'cos' || node.name === 'tan') &&
+				node.args.some((argument) => containsVariable(argument, varName))
+		).length > 0;
+	if (!hasTrigonometric) return false;
+	if (oscillatesNear(expr, varName, testValues)) return true;
+	const nearStart = farthestReadableStart(expr, varName, Math.sign(testValues[0]));
+	return nearStart !== null && oscillatesNear(expr, varName, [nearStart]);
+}
+
+/**
+ * Le départ le plus lointain où f est lisible, ni nulle ni débordée, sur toute
+ * la fenêtre : seul ce voisinage-là renseigne sur l'infini. x + 200 sin x
+ * change de signe vers 100, plus après 200.
+ */
+function farthestReadableStart(expr: MathNode, varName: string, side: number): number | null {
+	for (const start of READABLE_STARTS) {
+		const magnitudes = windowMagnitudes(expr, varName, side * start, 0);
+		if (magnitudes !== null && magnitudes.some((m) => m > 0)) return side * start;
+	}
+	return null;
+}
+
 /** Fenêtre fine pour les creux : 64 × 0,125 = 8 > 2π. */
 const DIP_STEP = 0.125;
 const DIP_POINTS = 64;
@@ -468,6 +562,8 @@ const DIP_RATIO = 0.01;
  * ne se mesure pas sur ±Infinity, il se mesure là où f est encore finie.
  */
 const OVERFLOW_DIP_STARTS = [100, 300, 600];
+/** Les mêmes, du plus lointain au plus proche, et 20 pour e^{−x²}. */
+const READABLE_STARTS = [600, 300, 100, 20];
 /** Un point au-dessus de 100 × la médiane de |f − L| : f ne converge pas. */
 const SPIKE_RATIO = 100;
 /** Sous ce seuil (relatif à max(1, |L|)), un écart n'est que de l'arrondi. */
@@ -610,6 +706,7 @@ function classifyAtInfinityWithEvidence(
 		const sign = Math.sign(overflows[0]);
 		if (samples.some((v) => Math.sign(v) !== sign)) return NO_LIMIT;
 		if (oscillatesNear(expr, varName, testValues)) return NO_LIMIT;
+		if (trigonometricSignChanges(expr, varName, testValues)) return NO_LIMIT;
 		const dipStarts = OVERFLOW_DIP_STARTS.map((start) => (positive ? start : -start));
 		if (dipsNear(expr, varName, dipStarts)) return NO_LIMIT;
 		return concluded(sign > 0 ? { type: 'pos-infinity' } : { type: 'neg-infinity' });
@@ -648,6 +745,14 @@ function classifyAtInfinityWithEvidence(
 
 	// Check if approaching zero
 	if (Math.abs(lastResult) < 1e-6) {
+		// Zéro sans signe : son inverse ne conclut pas
+		if (trigonometricSignChanges(expr, varName, testValues)) return concluded({ type: 'zero' });
+		// Nulle en flottants (e^{−x}(1 − x)) : le signe se lit là où f ne l'est pas
+		if (lastResult === 0) {
+			const start = farthestReadableStart(expr, varName, positive ? 1 : -1);
+			const readable = start === null ? null : evaluateNumeric(expr, varName, start);
+			if (readable !== null && readable < 0) return concluded({ type: 'zero-minus' });
+		}
 		return concluded(lastResult >= 0 ? { type: 'zero-plus' } : { type: 'zero-minus' });
 	}
 

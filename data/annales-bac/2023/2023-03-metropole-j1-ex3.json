@@ -1,0 +1,10 @@
+{
+	"title": "Les questions d'une FAQ : deux modèles",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "exponentielle", "logarithme"],
+	"points": ["1SPE-377", "TSPE-386", "TSPE-387", "TSPE-392", "TSPE-595", "TSPE-577"],
+	"tags": ["python"],
+	"official": "23-MATJ1ME1",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

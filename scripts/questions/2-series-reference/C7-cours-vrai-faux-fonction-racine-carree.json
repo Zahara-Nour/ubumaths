@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un nombre négatif n'a pas de racine carrée : $\\sqrt{-4}$ n'existe pas, car aucun carré ne vaut $-4$.",
+					"{{solution:html}}. Un nombre négatif n'a pas de racine carrée : $\\sqrt{-4}$ n'existe pas, car aucun carré ne vaut $-4$.",
 					"La fonction racine carrée est définie sur $\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$ seulement."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle conserve l'ordre. Par exemple $4<9$ et $\\textcolor{{{color:primary.0}}}{\\sqrt{4}=2<\\sqrt{9}=3}$."
+					"{{solution:html}}. La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle conserve l'ordre. Par exemple $4<9$ et $\\textcolor{{{color:primary.0}}}{\\sqrt{4}=2<\\sqrt{9}=3}$."
 				]
 			},
 			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sqrt{4}=2$, pas $-2$ : une racine carrée n'est jamais négative, donc $\\sqrt{x}=-2$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$.",
+					"{{solution:html}}. $\\sqrt{4}=2$, pas $-2$ : une racine carrée n'est jamais négative, donc $\\sqrt{x}=-2$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$.",
 					"Le piège : élever $-2$ au carré sans regarder le signe."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions forment $\\textcolor{{{color:primary.0}}}{\\left[0\\,;9\\right[}$.",
+					"{{solution:html}}. $\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions forment $\\textcolor{{{color:primary.0}}}{\\left[0\\,;9\\right[}$.",
 					"Le piège : oublier l'ensemble de définition ; $\\sqrt{-1}$ n'existe pas, $-1$ n'est pas solution."
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$5\\geqslant 0$, donc $\\sqrt{x}=5\\iff x=5^2=\\textcolor{{{color:primary.0}}}{25}$ : c'est la seule solution."
+					"{{solution:html}}. $5\\geqslant 0$, donc $\\sqrt{x}=5\\iff x=5^2=\\textcolor{{{color:primary.0}}}{25}$ : c'est la seule solution."
 				]
 			},
 			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."

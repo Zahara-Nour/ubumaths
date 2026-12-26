@@ -1,0 +1,268 @@
+{
+	"id": "355bd41a-1589-4c25-be09-5f062bada81a",
+	"title": "Convertir dans une autre unité",
+	"description": "Unités de volume et de contenance",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			}
+		]
+	},
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{m^3} = ?~\\unit{L}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{m}^3$ vaut $\\textcolor{{{color:primary.1}}}{1000}~\\text{L}$.",
+					"$$\\begin{align} ? &= {{a}} \\times \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a:1000;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{L} = ?~\\unit{m^3}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{L}$ vaut $\\textcolor{{{color:primary.1}}}{0{,}001}~\\text{m}^3$.",
+					"$$\\begin{align} ? &= {{a}} : \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{dm^3} = ?~\\unit{L}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{dm}^3$ vaut $\\textcolor{{{color:primary.1}}}{1}~\\text{L}$.",
+					"$$\\begin{align} ? &= {{a}} \\times 1 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{L} = ?~\\unit{dm^3}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{L}$ vaut $\\textcolor{{{color:primary.1}}}{1}~\\text{dm}^3$.",
+					"$$\\begin{align} ? &= {{a}} \\times 1 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{cm^3} = ?~\\unit{mL}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{cm}^3$ vaut $\\textcolor{{{color:primary.1}}}{1}~\\text{mL}$.",
+					"$$\\begin{align} ? &= {{a}} \\times 1 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{mL} = ?~\\unit{cm^3}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{mL}$ vaut $\\textcolor{{{color:primary.1}}}{1}~\\text{cm}^3$.",
+					"$$\\begin{align} ? &= {{a}} \\times 1 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a:1000;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{cm^3} = ?~\\unit{L}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{cm}^3$ vaut $\\textcolor{{{color:primary.1}}}{0{,}001}~\\text{L}$.",
+					"$$\\begin{align} ? &= {{a}} : \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*1000;d}}"
+				}
+			],
+			"statement": "Convertis dans l'unité demandée.\n\n${{a}}~\\unit{L} = ?~\\unit{cm^3}$",
+			"correction": {
+				"steps": [
+					"**Litres et volumes.** $1~\\text{L} = 1~\\text{dm}^3$ et $1~\\text{mL} = 1~\\text{cm}^3$ ; $1~\\text{m}^3 = 1000~\\text{dm}^3$ et $1~\\text{dm}^3 = 1000~\\text{cm}^3$.",
+					"$1~\\text{L}$ vaut $\\textcolor{{{color:primary.1}}}{1000}~\\text{cm}^3$.",
+					"$$\\begin{align} ? &= {{a}} \\times \\textcolor{{{color:primary.1}}}{1000} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v0 bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v1 bonne conversion",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v2 bonne conversion",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v3 bonne conversion",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v4 bonne conversion",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v5 bonne conversion",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v6 bonne conversion",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["7\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "v7 bonne conversion",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["0{,}007"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "sens de conversion inversé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "facteur 100 au lieu de 1000",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["7000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "7000 sans espace des milliers",
+			"variationIndex": 0
+		}
+	]
+}

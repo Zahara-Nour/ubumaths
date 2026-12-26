@@ -1,0 +1,22 @@
+{
+	"title": "Quatre affirmations sur cinq points de l'espace",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees"
+	],
+	"points": [
+		"TSPE-368",
+		"TSPE-339",
+		"TSPE-336",
+		"TSPE-365",
+		"TSPE-567",
+		"TSPE-372",
+		"TSPE-369",
+		"TSPE-565"
+	],
+	"tags": [],
+	"official": "24-MATJ2ME2",
+	"notes": []
+}

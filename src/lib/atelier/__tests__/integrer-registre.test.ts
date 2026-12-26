@@ -288,6 +288,9 @@ function asShown(answer: string): string {
 	return degreeSignWritten(displayUnitsInLatex(answer));
 }
 
+// V341 : l'Atelier groupe les chiffres, le registre non
+const ungrouped = (s: string): string => s.replace(/(?<=\d)(?:\\,|\u202f)(?=\d)/g, '');
+
 function flat(latex: string | undefined): string {
 	return (latex ?? '').replace(/\s+/g, '');
 }
@@ -326,7 +329,7 @@ describe('.intégrer, .taylor : l’Atelier montre la réponse du registre', () 
 			return;
 		}
 		expect(answered, 'l’Atelier répond, le registre non').toBe(true);
-		expect(flat(shown.latex)).toBe(flat(asShown(registre.answer ?? '')));
+		expect(ungrouped(flat(shown.latex))).toBe(flat(asShown(registre.answer ?? '')));
 		expectStepsInDegrees(shown);
 	});
 });

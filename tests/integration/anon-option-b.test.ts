@@ -63,7 +63,6 @@ const RELATIONS_FERMEES = [
 	'daily_summaries',
 	'evaluation_task_perimeter',
 	'evaluation_tasks',
-	'exercise_curriculum_points',
 	'exercise_favorites',
 	'exercise_templates',
 	'game_2048_scores',
@@ -217,7 +216,6 @@ const FONCTIONS_REVOQUEES = [
 	'public.increment_stats_change_counter()',
 	'public.increment_template_instantiation_count()',
 	'public.increment_tutor_message_count()',
-	'public.is_exercise_parameterized(uuid)',
 	'public.is_valid_grade_array(text[])',
 	'public.log_achievements_to_events()',
 	'public.log_bonus_history_to_events()',
@@ -315,7 +313,9 @@ const TABLES_LUES_PAR_ANON = [
 	// copie des BO, documents publics — lecture anonyme voulue.
 	'curriculum_points',
 	'curriculum_point_automatismes',
-	'grade_predecessors'
+	'grade_predecessors',
+	// Niveau calculé (ADR 0058, 2026-12-21) : points et niveau des exercices lisibles
+	'exercise_curriculum_points'
 ] as const;
 
 /** Échantillon : authenticated et service_role doivent garder ces droits. */
@@ -370,11 +370,14 @@ describe('(a) anon n’a plus aucun droit sur les objets fermés', () => {
 	// `user_favorite_templates` et leurs 3 fonctions de trigger supprimées
 	// → 126 relations, 128 fonctions.
 	// 2026-12-09 (cahier-de-texte) : `journal_entry_activities` supprimée → 125 relations, 128 fonctions.
-	it('l’inventaire compte 125 relations et 128 fonctions', () => {
-		expect(RELATIONS_FERMEES).toHaveLength(125);
-		expect(new Set(RELATIONS_FERMEES).size).toBe(125);
-		expect(FONCTIONS_REVOQUEES).toHaveLength(128);
-		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(128);
+	// 2026-12-21 (annales-bac, PR 4, ADR 0058) : `exercise_curriculum_points` rouverte en lecture à
+	// anon (points des exercices publics, question d'accès validée par David) → 124 relations.
+	// 2026-12-25 (écart L247) : `is_exercise_parameterized` supprimée → 127 fonctions.
+	it('l’inventaire compte 124 relations et 127 fonctions', () => {
+		expect(RELATIONS_FERMEES).toHaveLength(124);
+		expect(new Set(RELATIONS_FERMEES).size).toBe(124);
+		expect(FONCTIONS_REVOQUEES).toHaveLength(127);
+		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(127);
 	});
 
 	it.each(RELATIONS_FERMEES)('table/vue %s : aucun droit pour anon', async (rel) => {
@@ -455,6 +458,11 @@ describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 		expect(error).toBeNull();
 	});
 
+	it('anon lit la vue exercise_levels sans erreur', async () => {
+		const { error } = await anonClient().from('exercise_levels').select('*').limit(1);
+		expect(error).toBeNull();
+	});
+
 	it('get_consent_info : exécutable et appelable par anon', async () => {
 		expect(
 			await scalar(`select has_function_privilege('anon', $1, 'EXECUTE') as ok`, [
@@ -492,13 +500,13 @@ describe('(c) non-régression anon : ce qui doit rester ouvert', () => {
 		expect(error).toBeNull();
 	});
 
-	it('get_exercise_by_share_token : exécutable et appelable par anon', async () => {
+	it('get_shared_exercise : exécutable et appelable par anon', async () => {
 		expect(
 			await scalar(`select has_function_privilege('anon', $1, 'EXECUTE') as ok`, [
-				'public.get_exercise_by_share_token(text)'
+				'public.get_shared_exercise(text)'
 			])
 		).toBe(true);
-		const { error } = await anonClient().rpc('get_exercise_by_share_token', {
+		const { error } = await anonClient().rpc('get_shared_exercise', {
 			p_token: 'jeton-inexistant'
 		});
 		expect(error).toBeNull();

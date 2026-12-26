@@ -94,7 +94,11 @@
 
 		{#if password}
 			<div class="flex items-center gap-2">
-				<code class="flex-1 rounded-md bg-muted px-3 py-2 text-center font-mono text-lg">
+				<!-- `data-capture` : jamais sur l'image d'un signalement -->
+				<code
+					data-capture="exclude"
+					class="flex-1 rounded-md bg-muted px-3 py-2 text-center font-mono text-lg"
+				>
 					{password}
 				</code>
 				<Button variant="outline" size="icon" onclick={copyPassword} aria-label="Copier">

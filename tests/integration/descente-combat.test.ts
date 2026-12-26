@@ -14,6 +14,8 @@
  *     modèle dépublié depuis : un autre point de la même Province, à son niveau ;
  *   - une réponse en combat laisse une trace ordinaire (lieu `descente`, origine
  *     `auto`), écrite par le serveur, et compte comme travail ;
+ *   - une réponse tapée est gardée case par case (V361) : l'élève et son prof la
+ *     lisent, un autre élève non ;
  *   - le serveur tient les PV : 20 sur la Province sensible, 8 ailleurs, rien pour
  *     un coup raté ou une esquive ;
  *   - à 0 : victoire, gidouilles versées, Bête vaincue ; plus de combat ensuite ;
@@ -89,6 +91,11 @@ async function newStudent(): Promise<Student> {
 		.select('id');
 	if (error || data?.length !== 1) throw new Error(`décor : niveau : ${error?.message}`);
 	return { id: profile.id, client: await clientFor(profile.email) };
+}
+
+async function newTeacherClient(): Promise<Client> {
+	const profile = await TestData.profile().withRole('teacher').create();
+	return clientFor(profile.email);
 }
 
 async function geometryNotion(): Promise<string> {
@@ -184,6 +191,16 @@ async function traces(studentId: string) {
 		.eq('student_id', studentId)
 		.order('created_at');
 	if (error) throw new Error(`relecture des traces : ${error.message}`);
+	return data ?? [];
+}
+
+/** Réponses tapées d'un élève, lues aux droits de `client` (RLS). */
+async function typedAnswers(client: Client, studentId: string) {
+	const { data, error } = await client
+		.from('skill_attempts')
+		.select('place, seed, answer_parts, part_verdicts')
+		.eq('student_id', studentId);
+	if (error) throw new Error(`lecture des réponses : ${error.message}`);
 	return data ?? [];
 }
 
@@ -331,6 +348,39 @@ describe('Descente : combat de la recrue sur la vraie base', () => {
 			expect(await traces(fighter.id)).toEqual([
 				{ template_id: templates.beast, success: true, place: 'descente', source: 'auto' }
 			]);
+		});
+
+		// V361 : la base refusait la réponse tapée au lieu `descente`, donc aucune trace
+		it('réponse tapée : gardée case par case, lue par l’élève et son prof seulement', async () => {
+			const fighter = await newStudent();
+			const teacher = await newTeacherClient();
+			const id = await seedBeast(fighter.id);
+			const result = await recordCombatAnswer(
+				fighter.client,
+				fighter.id,
+				answer(id, { success: false, seed: 7, answerParts: ['4'], partVerdicts: [false] })
+			);
+			expect(result).toEqual({ beastHp: 120, recorded: true, victory: null });
+
+			const typed = [{ place: 'descente', seed: 7, answer_parts: ['4'], part_verdicts: [false] }];
+			expect(await typedAnswers(fighter.client, fighter.id)).toEqual(typed);
+			expect(await typedAnswers(teacher, fighter.id)).toEqual(typed);
+			expect(await typedAnswers(other.client, fighter.id)).toEqual([]);
+		});
+
+		it('l’élève n’écrit pas lui-même une réponse de combat (refus RLS)', async () => {
+			const fighter = await newStudent();
+			const { error } = await fighter.client.from('skill_attempts').insert({
+				student_id: fighter.id,
+				template_id: templates.beast,
+				success: true,
+				source: 'auto',
+				place: 'descente',
+				answer_parts: ['3'],
+				part_verdicts: [true]
+			});
+			expect(error?.code).toBe('42501');
+			expect(await traces(fighter.id)).toEqual([]);
 		});
 
 		it('coup réussi d’une autre Province : −8 ; coup raté ou esquive : rien', async () => {

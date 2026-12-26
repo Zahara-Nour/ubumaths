@@ -1,0 +1,19 @@
+{
+	"title": "Deux suites qui convergent vers la même limite",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-416",
+		"TSPE-392",
+		"TSPE-577",
+		"TSPE-596",
+		"1SPE-225"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ1ME3",
+	"notes": ["Python : `u >= a` d'après l'image du PDF officiel (la source tex écrit `u > = a`)."]
+}

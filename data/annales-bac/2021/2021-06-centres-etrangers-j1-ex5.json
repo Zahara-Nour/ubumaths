@@ -1,0 +1,25 @@
+{
+	"title": "Tangentes à 2 exp(−x/3) : construire celle en −2",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["equations-differentielles", "derivation", "exponentielle"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"1SPE-285",
+		"TSPE-464",
+		"1SPE-272",
+		"1SPE-271",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-253"
+	],
+	"tags": [],
+	"official": "21-MATJ1G11",
+	"notes": [
+		"Exercice B (au choix du candidat).",
+		"Partie A : l'exposant et le coefficient, imprimés « −1/3 » et « −2/3 » avec le signe au numérateur, sont écrits avec le signe devant la fraction.",
+		"Dernière question : figure ajoutée dans la correction, l'énoncé n'en a pas.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

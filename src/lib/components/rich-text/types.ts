@@ -33,9 +33,9 @@ export interface PresetConfig {
  * Controls which sections are visible in the toolbar
  */
 export interface ToolbarConfig {
-	/** Text formatting: Bold, Italic, Underline, Strike, Code, Subscript, Superscript */
+	/** Text formatting: Bold, Italic, Strike, Code */
 	text?: boolean;
-	/** Paragraph formatting: Headings H1-H6, Text alignment */
+	/** Paragraph formatting: Headings H1-H6 */
 	paragraph?: boolean;
 	/** Insertion tools: Lists, Colors, Highlight, Links, Emojis */
 	insertion?: boolean;

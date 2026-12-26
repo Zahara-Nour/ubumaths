@@ -1,0 +1,154 @@
+{
+	"id": "a2c43c3f-a5d9-4be5-87d1-9278c263852c",
+	"title": "Cours : vrai ou faux sur les angles alternes-internes et correspondants",
+	"description": "Vrai ou faux : position des alternes-internes, propriété, réciproque, « toujours égaux »",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Que veut dire le mot « alternes » ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Deux angles alternes-internes sont du même côté de la sécante.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Des angles alternes-internes sont de part et d'autre de la sécante (« alternes »), entre les deux droites (« internes »)."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la propriété des droites parallèles coupées par une sécante.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si $(d)$ et $(d')$ sont parallèles, deux angles correspondants formés avec une sécante ont la même mesure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la propriété des angles correspondants et des droites parallèles."
+				]
+			}
+		},
+		{
+			"hint": "Lis la phrase dans les deux sens : laquelle est la réciproque ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Si deux angles alternes-internes ont la même mesure, alors les droites sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est la réciproque de la propriété : deux angles alternes-internes égaux prouvent que les droites sont parallèles."
+				]
+			}
+		},
+		{
+			"hint": "Et si les deux droites ne sont pas parallèles ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Deux angles alternes-internes ont toujours la même mesure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Ils n'ont la même mesure que si les deux droites sont **parallèles**.",
+					"Si les droites se coupent, les angles alternes-internes sont différents."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

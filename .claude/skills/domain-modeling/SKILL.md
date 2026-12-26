@@ -48,11 +48,11 @@ jamais le sien. Des greps ciblés, pas un sous-agent qui parcourt tout le dépô
 utiliser un agent). La doc système de la zone ([docs/README.md](../../../docs/README.md)) dit ce que
 fait le code, vérifié à une date : la confronter aussi.
 
-### Poser les questions par tours
+### Poser une question à la fois
 
-Les décisions sont à David : je ne tranche jamais seul une architecture. Poser les questions dont les
-prérequis sont déjà tranchés, **toutes dans le même tour**, numérotées, chacune avec ma recommandation.
-Attendre ses réponses. Une question qui dépend d'une autre encore ouverte attend le tour suivant.
+Les décisions sont à David : je ne tranche jamais seul une architecture. Poser **une seule
+question par message**, avec ma recommandation, et attendre sa réponse avant la suivante. Commencer par
+celle dont les autres dépendent.
 
 ```
 ❓ **Q1 — <titre>** : <la question, avec les options>

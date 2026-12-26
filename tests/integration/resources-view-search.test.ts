@@ -78,12 +78,10 @@ function exercise(id: string, title: string | null, isPublic: boolean, createdBy
 		id,
 		title,
 		slug: title === null ? 'exo-sans-titre-zz1' : null,
-		topic: 'Nombres et calculs',
-		category: 'automatisme',
+		category: 'technique',
 		is_public: isPublic,
 		created_by: createdBy,
-		grades: ['6'],
-		variables: []
+		extra_grades: ['6']
 	};
 }
 
@@ -485,7 +483,7 @@ describe('vue resources + recherche globale', () => {
 		// chapitre n'a jamais de niveau ; certains exercices non plus.
 		const { error: clearError } = await service
 			.from('exercises')
-			.update({ grades: null })
+			.update({ extra_grades: [] })
 			.eq('id', EX_PERCENT);
 		expect(clearError).toBeNull();
 
@@ -499,7 +497,7 @@ describe('vue resources + recherche globale', () => {
 
 		await service
 			.from('exercises')
-			.update({ grades: ['6'] })
+			.update({ extra_grades: ['6'] })
 			.eq('id', EX_PERCENT);
 	});
 

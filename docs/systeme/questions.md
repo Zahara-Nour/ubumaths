@@ -205,9 +205,9 @@ se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour 
   trouver une expression, l'auteur assouplit, question par question.
 - **Carte de cours** (2026-09-28, ADR 0009) : reprise des questions « Flash » de l'ancienne
   application ; jamais notée, donc retirée du Contrôle blanc, de la Course et des contrôles.
-- **Auto-évaluation : le meilleur résultat du jour** (2026-09-30, ADR 0016) : l'élève peut
-  refaire une carte, mais un seul résultat par jour compte pour ses révisions, pour qu'il ne les
-  repousse pas en se déclarant juste en boucle, sans le pénaliser s'il réussit le soir.
+- **Auto-évaluation : chaque réponse compte** (2026-12-23, ADR 0060) : refaire une carte le même jour
+  ne la repousse pas plus loin, et une carte ratée puis réussie revient vite. Avant (ADR 0016), seul le
+  meilleur résultat du jour comptait.
 - **Correction courte, détail à la demande** (2026-10-02, ADR 0017) : demandé par David ; le
   détail est marqué dans le texte de la correction par l'auteur.
 - **Le QCM est une case** (2026-10-26, ADR 0033) : pour répondre oui ou non à côté d'une figure,
@@ -272,7 +272,7 @@ _Vérifié le 2026-12-08._
 - `src/lib/questions/types.ts` — **Le contrat** : `QuestionTemplate`, `QuestionVariation`, `SharedVariationDefaults`, `TemplateBlank`, `BlankDefaults`, `InstanceBlank`, `QuestionInstance`, `ValidationStatus`, `ConstraintId`, `RequiredForm`, `ValidationRule`, `GeneratedSteps`, `TestSpec`. Aussi `getQuestionType`, `isCourseCard`, `isCourseQuestion`, `mapDbTemplateToForm`.
 - `src/lib/questions/template-schema.ts` — Schéma Zod **strict** `questionTemplateSchema` (éditeur JSON, `checkTemplate`).
 - `src/lib/questions/index.ts` — API publique (`generateInstance`, `resolveVariables`, `shuffleChoices`, `validateTemplate`, ré-export de `#lib/math/index.ts`).
-- `generator/` — Génération : `instance-generator.ts` (`generateInstance`), `variable-resolver.ts`, `condition-evaluator.ts`, `variable-conditionals.ts`, `content-resolver.ts`, `assign-blank-indices.ts`, `choice-shuffler.ts`, `correction-resolver.ts`, `correction-generator.ts` (`generateCorrection`, mode B), `test-instance-builder.ts` (variables fixées, pour les specs).
+- `generator/` — Génération : `instance-generator.ts` (`generateInstance`), `variable-resolver.ts`, `condition-evaluator.ts`, `variable-conditionals.ts`, `content-resolver.ts`, `assign-blank-indices.ts`, `choice-shuffler.ts`, `correction-resolver.ts`, `correction-generator.ts` (`generateCorrection`, mode B ; au lycée, équations, inéquations et ensemble de définition calculent d'abord les valeurs remarquables, avec leur étape : `cos(π/3)x = 1` → `½x = 1`), `test-instance-builder.ts` (variables fixées, pour les specs).
 - `validators/` — Structure d'un modèle : `template-validator.ts` (`validateTemplate`), `choice-answer-count.ts` (`choiceAnswerCountErrors`), `negative-substitution.ts` (`findUnparenthesizedNegatives`, avertissement).
 - `intervals/`, `equations/`, `vectors/`, `matrices/`, `calculus/`, `resolution/`, `parametric/` — Une chaîne de jugement par **nature de case** (`AnswerKind`) : `interval-answer.ts`, `equation-answer.ts`, `vector-answer.ts`, `matrix-answer.ts`, `primitive-answer.ts` + `differential-equation-answer.ts`, `resolution-answer.ts` (équation résolue ligne par ligne ; `resolution-lines.ts` : lignes ↔ valeur de la case), `parametric/parametric-line-answer.ts` (droite paramétrique de l'espace ; `parametric-lines.ts` : lignes ↔ valeur de la case). Les `keyboard-*.ts` sont les claviers MathLive de ces cases.
 - `units/` — Correction des cases à unité : `parser.ts`, `validator.ts` (`validateQuantityAnswer`), `quantity-comparison.ts` (`compareQuantities`), messages (`feedback.ts`), `student-input.ts`, calcul écrit par l'élève (`student-calculation.ts`), durées composées (`composite-duration.ts`, h-min-s puis jours, semaines, mois, années le 2026-11-30, mots en majuscule et « et » entre deux termes (outil 109), raccourcis de MathLive pris dans un nom de durée coupés dans le champ d'une case à unité (`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte`, 2026-12-01) ; attendu composé de `{{eval}}` lu en une durée : `singleExpectedDuration`, 2026-11-03), touches du clavier par grandeur (`keyboard-units.ts`, octets compris depuis le 2026-10-13) — contrat : [grandeurs.md](grandeurs.md).
@@ -320,11 +320,23 @@ Les **exercices** (table `exercises`, contenu dans `exercise_versions`, ADR 0044
 de question. Ils ont leur propre générateur (`src/lib/exercises/generator/instance-generator.ts`,
 syntaxe `{{}}` d'ubumark, résolue dans l'énoncé, la correction et les réponses `answers_md`), leur export Typst (`typst/exercise-typst-generator.ts`), leur import /
 export validé par Zod (`validation.ts`, `markdown-frontmatter.ts` ; le format v2.0 porte aussi
-`generic_functions`, `resources` et `distribution_mode`, pas le slug), la traduction
+`format`, `generic_functions`, `resources` et `distribution_mode`, pas le slug ; le Markdown
+exporté, en 2.0, se relit avec son `format` ; un ancien export dit `automatisme`, importé en
+`technique`), leur **catégorie et format** (`categories.ts`, module sans import,
+[ADR 0058](../adr/0058-classement-des-exercices.md) : `exerciseCategoryLabel` affiche une
+valeur inconnue « Non catégorisé » ; `fromFormerCategory` convertit l'ancien `automatisme` des
+vieux fichiers et adresses en `technique`, la base ne le contenant plus ; lecture d'une ligne par
+`asExerciseCategory` / `asExerciseFormat` de `types/exercise-row.ts`), leurs **thèmes proposés**
+(`themes.ts`, module sans import : `proposeThemes` compte, pour chaque thème, les nœuds de
+l'exercice qui le proposent, jamais un thème archivé, et ajoute « Géométrie sans coordonnées » quand
+l'exercice a des nœuds de la branche Géométrie de l'arbre (`nodesUnderBranch` ; la géométrie des complexes et des matrices, elle, propose « avec coordonnées » par la correspondance) sans aucun « avec coordonnées » ; `unmatchedThemeIds` signale
+un thème choisi qu'aucun nœud ne propose ; `initialThemeSelection` coche tous les proposés tant
+qu'aucun thème n'est enregistré ; [exercices.md](exercices.md#modèle-de-données)), les **sujets
+d'examen** (`exam-papers.ts`, sans import : précisions, mois, bornes, `examSourceText` pour l'aperçu
+seulement, le texte enregistré étant écrit par la base), la traduction
 (`translation-status.ts`, `translation-draft.ts` : énoncé, correction et réponses `answers_md`), les images (`services/`) et l'avertissement
 `bare-greek-warnings.ts` (`~2pi~` lu 2 × p × i). `isParameterized` (générateur) dit si un
-exercice a des variables, où qu'elles soient (`shared`, niveaux de guidage, ancienne colonne
-`variables`), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
+exercice a des variables (`shared` ou niveaux de guidage, là où le tirage les lit), y compris sur une ligne brute aux colonnes `null`. Démarche d'écriture : [fiches-exercices](../pratiques/fiches-exercices.md).
 
 Visibilité (`Exercise.is_public`, `Exercise.search_indexed`) : un exercice public est lisible par
 son lien (`/exercice/[slug]`) ; il n'est proposé à Google (sitemap, pas de `noindex`) que si le
@@ -333,7 +345,7 @@ de cocher). La case exige « public » : contrainte en base (23514), refine Zod,
 rend un exercice privé écrit `search_indexed: false` dans la même requête
 (`src/lib/server/exercise-search-indexed.ts` ; formulaire, restauration, import).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-21._
 
 ### `src/lib/validation/` — schémas partagés client / serveur
 
@@ -346,6 +358,8 @@ Le **lien d'une série enregistrée**, `/automaths/serie/<id>` (`src/lib/server/
 sa composition en base (`get_series_items_for_launch`) puis redirige vers `/automaths/test` en
 Saisie (`mode=typing`) ; composition illisible → page « Cette série n'a plus de questions » ;
 identifiant mal formé ou série inconnue → même 404, `noindex`.
+Une série **donnée** à l'élève porte en plus `don=<uuid>` : à la fin, la page envoie le passage
+(`src/lib/questions/series-run.ts`), et le garde pour « Réessayer » si l'envoi échoue.
 ([evaluations.md § Les formes d'une série](evaluations.md#les-formes-dune-série)).
 `series-type.ts` (type de série) relève d'[evaluations.md](evaluations.md) ; `shop.ts` et
 `marketplace.ts` de [jeux-et-economie](jeux-et-economie.md).
@@ -372,6 +386,9 @@ _Vérifié le 2026-12-08._
   position, jamais par `step.id`, que chaque producteur numérote à sa façon — E10), `CourseCardView.svelte`,
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
   Flash-cards et révisions ; raccourcis 1 / 2 sur option), `TestSpecEditor.svelte`.
+  Les trois cartes disent à « Un souci ? » la question, la réponse et la correction affichées
+  ([surveillance-des-erreurs.md](surveillance-des-erreurs.md)) ; `CorrectionCard` ne joint la réponse
+  que si `own`, posé seulement quand elle est celle de l'utilisateur connecté.
 - Éditeur : `src/lib/components/QuestionTemplateForm.svelte`, `SharedFieldsEditor.svelte`,
   `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
   (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :
@@ -484,7 +501,7 @@ _Vérifié le 2026-12-08._
   « Non classés » (jamais perdu). **Filtre par niveau** (`filterTemplatesByGrade`, appliqué avant le
   rangement) : menu « Niveau » (tous par défaut) et case « et niveaux inférieurs » (décochée au départ),
   qui descend l'arbre des prérequis (`getAccessibleGrades` : la 1re techno passe par la 2de, pas par la
-  1re spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
+  1re spé ; la Tle complémentaires passe par la 1re spé, les maths expertes par la Tle spé) ; un modèle sans niveau n'apparaît sous aucun niveau. Le niveau et la notion affichée
   sont gardés dans l'adresse (`?niveau=4&inferieurs=1&notion=<id>`, sans entrée d'historique ; la
   notion désigne aussi sa branche ; notion inconnue ou absente au niveau choisi → première notion), et
   retenus pour la visite (`sessionStorage`, clé `chiphre_automaths_adresse`) : revenu sur `/automaths/catalogue`
@@ -545,8 +562,8 @@ _Vérifié le 2026-12-08._
   « Ajouter à ma série » —, puis « Dans ma série » qui retire la question entière, répétitions et
   durée comprises). Au-dessus de la carte des deux tuiles, catalogue et Ma série (`TileCard`, phase 0 du
   2026-11-26) : une ligne fine, à gauche les niveaux du modèle (`formatGradeBadge`,
-  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct,
-  sinon « CM1 · 6e »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
+  `src/lib/utils/grade-badge.ts` : « CM1–CM2 » quand chaque niveau a le précédent pour prérequis direct
+  d'une année plus tôt, sinon « CM1 · 6e », et « Term Spé · Term Exp »), à droite « ‹ 2/5 › » dès deux variations : les flèches changent l'exemple
   montré (`variationExample`, graine fixe ; l'aperçu du modèle pour sa propre variation). Dans le
   catalogue, et dans Ma série pour un élève ou un visiteur, elles ne changent jamais la série (Ma série :
   les seules variations choisies défilent). La difficulté (`level`) reste dans l'intitulé, nommée
@@ -662,8 +679,9 @@ _Vérifié le 2026-12-08._
   `generate/[id]`) ; leurs écritures (`POST`, `PUT`, `DELETE`, `bulk-status`) se gardent par
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
   administration : [auth.md](auth.md) § Élévation admin ; la RLS réserve l'écriture des modèles
-  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une panne imprévue
-  de `POST` ou `PUT` répond 500 `{ success: false, errors: ['Internal server error'] }` (un refus
+  au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404 ; une exception
+  imprévue de `POST` ou `PUT`, `generate/[id]` compris, répond 500
+  `{ success: false, errors: ['Internal server error'] }` (un refus
   du modèle, lui, garde son code et ses raisons dans `errors`). Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
@@ -676,7 +694,8 @@ _Vérifié le 2026-12-08._
   classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)),
   une septième « Bataille contre le Czar » ouvre `CzarLaunchDialog` (mêmes classes :
   [bataille-czar.md](bataille-czar.md)) ;
-  « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
+  « Créer un contrôle » ; « Donner » (prof seulement) ouvre `GiveSeriesDialog`
+  ([evaluations.md](evaluations.md#donner-une-série-à-des-élèves)) ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
   (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
   « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers
   « Mes contrôles » filtrés sur la série (`?serie=<id>`, identifiant validé par Zod ; inconnu ou
@@ -845,9 +864,9 @@ du modèle (`blanks[]` peut l'omettre, une réponse écrite est refusée, `case:
 erreur, non fermé ou avec `options.orderIndependent` → échec). Le bloc est délimité comme le parseur
 (`findBuildCollections`, `findBuildMonnaies`, `findLinesToPlace`, `findHorlogesToPlace`, `findBarsToPlace`, `findBoxPlotsToPlace`, `findCourbesToPlace`, `findTrigCirclesToPlace` : une ligne vide suivie d'une clé reste dans un bloc
 fermé) ; l'énoncé numéroté est relu par `parseMarkdown` : une case dont le bloc n'est pas lu à l'écran
-(fence de fin en retrait, bloc montré dans un bloc de code) → échec. La case porte `construire:` (`BuildKind`, 26 genres
+(fence de fin en retrait, bloc montré dans un bloc de code) → échec. La case porte `construire:` (`BuildKind`, 27 genres
 dans `questions/types.ts` : `collection`, `monnaie`, `line`, `horloge`, `barres`, `boite-a-moustaches`, `ranger`, `associer`,
-`trous`, `partage`, `cubes`, `patron`, `courbe`, `trig`, `solide`, `tortue`, `calcul`, `robot`, `labyrinthe`, `rayer`,
+`trous`, `partage`, `cubes`, `patron`, `courbe`, `trig`, `solide`, `tortue`, `calcul`, `robot`, `labyrinthe`, `rayer`, `traverser`,
 `yohaku`, `tableur`, `echiquier`, `motif`, `python`, `schema-barres` ; messages au prof par `buildKindName` : « droite graduée »,
 « diagramme en barres », « repère », « cercle trigonométrique »…). Collection, monnaie, droite à placer ou à graduer,
 barres, boîte et schéma en barres : case `type: 'math'`, jugée comme une case ordinaire ; les autres genres sont des
@@ -1042,8 +1061,8 @@ présent sur une instance neuve, et dans `toPublicQuestion`). Une instance sans 
 avant) est lue comme avant : produit, défaut du parseur. L'éditeur propose « Deux majuscules
 collées (AB) désignent : » et signale une réponse attendue qui contient un nom de figure (`ABC`)
 en mode longueur (`figureNameWarnings`) : elle ne pourrait jamais être acceptée.
-Les **exercices rédigés** n'ont pas de déclaration (Q-J) : `exerciseCapitalPairs(topic)` applique la
-même table de contexte à leur thème (écran : `ExerciseDisplay` prof et élève, `ExerciseModal`,
+Les **exercices rédigés** n'ont pas de déclaration (Q-J) : `exerciseCapitalPairs(themes)` lit leurs
+thèmes, groupe Matrices ou Graphes → produit (écran : `ExerciseDisplay` prof et élève, `ExerciseModal`,
 `ExerciseForm`, aperçu d'affectation, signalements ; PDF : `generateTypst({ capitalPairs })`).
 Le même sens vaut pour l'**écriture** (lot 5) : formules `$…$` de l'énoncé, des choix et de la
 correction relues en syntaxe maison (`resolveMarkdownContent`, `resolveCorrectionContent`),
@@ -1060,6 +1079,12 @@ tirée de la graine d'un lien « Mêmes nombres pour tous » par `seriesSeedSequ
 une graine neuve à chaque révision), le serveur pour les évaluations (graine enregistrée par élève),
 pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), pour la descente
 (`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
+
+Échec de génération : `errors` donne à l'auteur la raison (condition impossible, case mal écrite).
+Un bug du générateur (`TypeError`, `ReferenceError`, même situé par un catch intermédiaire, qui garde
+l'erreur d'origine dans `cause`) est mis à part : `internal: true`,
+message fixe, détail au journal. La route de l'aperçu rend 400 pour une erreur du modèle, 404 pour un
+modèle absent, 500 pour une panne (base ou générateur).
 
 Multivue de la forme En classe (`src/lib/questions/series-views.ts`, `drawOtherViews`) : pour une
 question tirée, jusqu'à deux autres versions du même modèle et de la même variation, avec les
@@ -1089,6 +1114,17 @@ publication d'un modèle qui porte `\dots` est refusée, avec une raison qui nom
 description, consigne, valeurs communes, options, variation N, réponses attendues comprises) ; un brouillon
 l'enregistre, et la génération n'est jamais bloquée (pas dans `validateTemplate`). Les specs de test
 sont ignorées ; `\dotsc`, `\dotsb` ne sont pas visés.
+
+**Réponse en tête d'une étape du corrigé : `{{solution:html}}. Une probabilité…`.** `{{solution:html}}`
+devient le texte du bon choix, sans rien autour : `{{solution:html}}Une probabilité…` se lisait
+« FauxUne probabilité… » (V340, 287 modèles publiés corrigés le 2026-12-22 par la migration
+`*_questions_series_corrige_contenu.sql`). Décision de David : des modèles propres, pas de rattrapage au
+rendu. **Garde** (`validators/solution-collee.ts`, lue par `checkTemplate`) : refusé, une étape du corrigé
+(variation N ou valeurs communes) qui commence par `{{solution:html}}` collé à un mot, une formule ou un
+guillemet, ou suivi d'une espace et d'une majuscule (« Vrai Elle… ») ou d'une formule qui ouvre une phrase
+(« Faux $a^0=1$ : … ») ; laissés : seul, suivi d'une ponctuation, d'une espace et d'une minuscule (la
+réponse sujet de la phrase : « {{solution:html}} est un diviseur de 21 ») ou d'une formule qui prolonge la
+réponse (`$= …$`, `$<…$`, `$~\unit{cm}$`, `$\,\%$`, `$\approx …$`).
 
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
@@ -1122,7 +1158,7 @@ mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du
 rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
 texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes, mesure du
 commentaire de `resolutionStudentLatex`) ; le test (`simple-correction-resolution.test.ts`) fige un
-plafond de 120em. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
+plafond de 120em. Le test du corpus (`student-answer-safety.corpus-part<N>.test.ts`) lit de même les réponses des
 specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
 ligne marquée `data-resolution-focus` (la première vide, sinon la dernière).
@@ -1203,7 +1239,7 @@ Natures de réponse :
 - Horloge à placer — Déclaration : bloc ```horloge (`placer: 9 h 25`) · Jugée par : `isPlacedTimeCorrect` (`horloge-placer.ts`) : grande aiguille sur la minute ; petite pile sur l'heure à minutes = 0, entre deux heures sinon, ou sur le cran de sa vraie place ; trotteuse sur la seconde exacte
 - Programme tortue — Déclaration : bloc ```tortue (`attendu:`, `comparer:`) · Jugée par : `tortueAnswerVerdict` (`ubumark/utils/tortue-answer.ts` → `jugerProgrammeTortue`) : programme de l'élève en notation texte rejoué, même tracé (`position`) ou même forme (`forme`) ; attendu = `position | <programme>`, `position | blocs 3 | <programme>` avec `blocs:` (au-delà, faux), `4e | position | …` avec `niveau:` (rejoué au niveau) ; message de la tortue en `feedback` ; une case
 - Programme de calcul — Déclaration : bloc ```calcul (`attendu:`, `essais:`) · Jugée par : `calculAnswerVerdict` (`ubumark/utils/calcul-answer.ts` → `jugerProgrammeCalcul`) : programme de l'élève en notation texte rejoué sur chaque essai, mêmes nombres affichés dans le même ordre ; attendu = `<essais> | <programme>` (`−3 ; 0 ; … | afficher (nombre + 2) × 4`), précédé du niveau au-dessus de la 5e (`4e | …`, blocs admis du niveau, `niveau:`) ; message (illisible, rien d'affiché, erreur sur un essai) en `feedback` ; une case
-- Robot à produire — Déclaration : bloc ``robot (`produire: oui`) · Jugée par : `robotAnswerVerdict` (`ubumark/utils/robot-answer.ts`) : code de l'élève (`→ → ↑`, `avance de 4, pivote à gauche`) rejoué sur la scène, juste s'il finit sur l'arrivée sans sortir ni toucher une case grise ; attendu = `<scène> | <code le plus court>` (`flèches 8x5 2,1 6,4 4,1 | → → …`) ; raison (sortie, case grise, arrivée manquée, instruction inconnue) en `feedback` ; une case, jugée avant la garde de complexité ; robot à exécuter (`executer:`, outil n° 104) : même case `robot`, réponse = la case touchée (`4,3`), attendu = `executer <scène> | <code du bloc>` (`executer avance-pivote 6x5 1,1,droite 4,3 | avance de 3, …`, l'arrivée = la case où le robot s'arrête), juste sur cette case ; faux : `ROBOT_PASSE_SANS_ARRET` (case du trajet) ou `ROBOT_NE_PASSE_PAS` ; `expectedAnswerLatex` = « colonne 4, ligne 3 » (`robotExpectedText`) ; vide : « Tu n'as touché aucune case. » (`EMPTY_TOUCH_TEXT`) ; labyrinthe à parcourir (bloc ``labyrinthe, `parcourir: oui`) : `labyrintheAnswerVerdict` (`ubumark/utils/labyrinthe-answer.ts`), chemin `2,1 2,2 …` de l'entrée à la dernière colonne par des cases voisines du bon chemin ; attendu = `6x4 2 | 2,1 …`, graine posée dans le bloc par le générateur (`avecGraines`) ; `expectedAnswerLatex` = le bon chemin en texte (une réponse juste, comme pour le robot) ; « Sortie 3 : 73 → … » dit par `LabyrintheCorrige` et la série (`cheminDit`) ; raison (entrée, case sautée, intrus, sortie manquée) en `feedback` ; une case ; grille à rayer (bloc ``rayer, `rayer: oui`, outil n° 126) : `rayerAnswerVerdict` (`ubumark/utils/rayer-answer.ts`), cases rayées `1,2 3,1`, juste si chaque ligne et chaque colonne sans ses cases rayées donne son total (le juge suit les totaux, la grille tirée n'a qu'une solution) ; attendu = JSON des nombres, des totaux et de la solution, graine posée dans le bloc par le générateur (`avecGrainesRayer`) ; `expectedAnswerLatex` = la solution (`rayerSolutionAnswer`) ; lignes et colonnes fausses dites en `feedback` (« La 1re ligne et la 2e colonne ne donnent pas leur total. ») ; une case
+- Robot à produire — Déclaration : bloc ``robot (`produire: oui`) · Jugée par : `robotAnswerVerdict` (`ubumark/utils/robot-answer.ts`) : code de l'élève (`→ → ↑`, `avance de 4, pivote à gauche`) rejoué sur la scène, juste s'il finit sur l'arrivée sans sortir ni toucher une case grise ; attendu = `<scène> | <code le plus court>` (`flèches 8x5 2,1 6,4 4,1 | → → …`) ; raison (sortie, case grise, arrivée manquée, instruction inconnue) en `feedback` ; une case, jugée avant la garde de complexité ; robot à exécuter (`executer:`, outil n° 104) : même case `robot`, réponse = la case touchée (`4,3`), attendu = `executer <scène> | <code du bloc>` (`executer avance-pivote 6x5 1,1,droite 4,3 | avance de 3, …`, l'arrivée = la case où le robot s'arrête), juste sur cette case ; faux : `ROBOT_PASSE_SANS_ARRET` (case du trajet) ou `ROBOT_NE_PASSE_PAS` ; `expectedAnswerLatex` = « colonne 4, ligne 3 » (`robotExpectedText`) ; vide : « Tu n'as touché aucune case. » (`EMPTY_TOUCH_TEXT`) ; labyrinthe à parcourir (bloc ``labyrinthe, `parcourir: oui`) : `labyrintheAnswerVerdict` (`ubumark/utils/labyrinthe-answer.ts`), chemin `2,1 2,2 …` de l'entrée à la dernière colonne par des cases voisines du bon chemin ; attendu = `6x4 2 | 2,1 …`, graine posée dans le bloc par le générateur (`avecGraines`) ; `expectedAnswerLatex` = le bon chemin en texte (une réponse juste, comme pour le robot) ; « Sortie 3 : 73 → … » dit par `LabyrintheCorrige` et la série (`cheminDit`) ; raison (entrée, case sautée, intrus, sortie manquée) en `feedback` ; une case ; grille à traverser (bloc ``traverser, `traverser: oui`) : `traverserAnswerVerdict` (`ubumark/utils/traverser-answer.ts`), chemin `1,1 2,1 2,2`, juste si le calcul refait passe chaque contrôle et sort avec la valeur demandée ; attendu = JSON de la grille et du bon chemin, graine posée dans le bloc (`avecGrainesTraverser`) ; `expectedAnswerLatex` = le bon chemin ; la case qui bloque ou la valeur obtenue dite en `feedback` ; grille à rayer (bloc ``rayer, `rayer: oui`, outil n° 126) : `rayerAnswerVerdict` (`ubumark/utils/rayer-answer.ts`), cases rayées `1,2 3,1`, juste si chaque ligne et chaque colonne sans ses cases rayées donne son total (le juge suit les totaux, la grille tirée n'a qu'une solution) ; attendu = JSON des nombres, des totaux et de la solution, graine posée dans le bloc par le générateur (`avecGrainesRayer`) ; `expectedAnswerLatex` = la solution (`rayerSolutionAnswer`) ; lignes et colonnes fausses dites en `feedback` (« La 1re ligne et la 2e colonne ne donnent pas leur total. ») ; une case
 - Grille à remplir (Yohaku) — Déclaration : bloc ```yohaku (cases `[…]`) · Jugée par : `yohakuAnswerVerdict` (`ubumark/utils/yohaku-answer.ts`) : chaque ligne et chaque colonne de la grille de l'élève donne son total (`areEquivalent`), plusieurs remplissages justes ; attendu = JSON de l'opération, de la solution et des totaux ; raison : lignes et colonnes fausses nommées
 - Formule de tableur — Déclaration : bloc ```tableur (cellules `?`, `attendu B2:`) · Jugée par : `tableurAnswerVerdict` (`ubumark/utils/tableur-answer.ts`) : une case par cellule `?` ; la formule de l'élève et celle de l'auteur recalculées par le calculateur du bloc (`tableur-calcul.ts`, sans l'Atelier) sur la grille et 5 grilles d'essai (nombres changés, même genre) ; mêmes valeurs partout → juste ; les autres cellules `?` prennent les valeurs justes ; attendu = JSON de la cellule, de la grille et des formules de l'auteur ; raison : formule constante, valeur fausse ici ou sur un essai, propre cellule, cellule vide, message du calculateur
 - Échiquier à construire — Déclaration : bloc ```echiquier (`construire: oui`) · Jugée par : `echiquierAnswerVerdict` (`ubumark/utils/echiquier-answer.ts`) : mêmes en-têtes que l'auteur (ordre indifférent, sans les majuscules), chaque donnée au croisement de sa ligne et de sa colonne ; avec `griser:`, le tableau juste doit aussi avoir les mêmes lignes et colonnes grisées (rangs `lignesGrises` / `colonnesGrises`, comparés par en-tête) ; attendu = JSON du tableau de l'auteur ; raison : en-têtes en trop ou manquants nommés, case fausse, ou ligne / colonne à griser (« … ne sert pas : grise-la. ») ou grisée à tort
@@ -1462,6 +1498,36 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    autres.
    Erreurs de l'auteur : A, B ou un point listé inconnu, rien à transformer, image hors de la fenêtre ou
    des nœuds, droite, demi-droite ou cercle visible sans liste de points. Correction : `symmetrySolution`.
+   **Épure** (`gestes: N`, chantier `epures-achras`, `construction/epure.ts`) : la même case, à la règle et
+   au compas seuls, avec un budget. Un geste = un trait encore là à la fin (droite, segment, cercle,
+   report ; `countGestures`), pas un point placé. Juste mais trop longue : `correct`, avec le message
+   « Construite en 5 gestes, on peut en 4. » (`tooManyGesturesFeedback`, seul message d'un verdict juste ;
+   le budget n'est pas montré avant). Au juge, `judgeConstruction` enveloppe `judgeFigure` : les points
+   cachés ne sont pas un départ (`startingPoints`), une droite posée comme à l'équerre n'est pas
+   construite (`noSquare`) ; pour une perpendiculaire ou une parallèle, un compas piqué en un point
+   construit et ouvert au hasard construit ses croisements avec les traits droits construits
+   (`freeOpening`, David, 2026-12-22), sauf sur la droite cherchée ; pour une droite ou un point à construire,
+   un point pris au hasard sur un cercle de la figure ou construit est un départ (`freeOnCircles`, David,
+   2026-12-24), sauf s'il est sur la réponse ou s'il vient du croisement d'un trait à l'œil (`carriesEyeballed`). La solution de l'auteur (`tracer:`) est calculée par `resolveEpure`
+   (`positions-setup.ts`, `FigureShapes.epure`) ; `assertConstructionChecks` la fait juger à chaque
+   tirage, points et croisements dans la fenêtre compris (`assertEpure`), et la correction la dessine, écran et PDF
+   (`CorrectionStep.epure`). Les points que le texte de la correction cite (`nommer: P, R`, V366) sont marqués et
+   nommés au corrigé seulement (`correctionPoints`, `PointSolution.step`), le sommet d'un triangle du côté où l'élève
+   a tracé ; un nom qui tombe sur un point visible est refusé (`assertNamedPoints`). Cette solution prouve que la construction se fait : `droite` et `point` y
+   admettent toute expression, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`, `proven`
+   de `assertLines` et `assertPoints`) ; sans `gestes:`, la liste des constructions sur papier uni reste
+   fermée. L'objet attendu est celui que VAUT le nom interne (`expectedElement`, `FigureScene.elementIdOf`),
+   jamais le premier objet étiqueté : les appels intérieurs portent la même étiquette.
+   **Polygone régulier** (`regulier 4 sur A ; B`, `regulier 6 dans O ; A`, `construction/regular.ts`, lot 3, David,
+   2026-12-24) : triangle équilatéral, carré ou hexagone, sur un côté tracé (d'un côté ou de l'autre) ou
+   inscrit. Chaque sommet doit être construit et chaque côté couvert par des segments qui ne le dépassent
+   pas ; un côté tracé en droite est faux (« Tes côtés dépassent »), les autres traits sont de la
+   construction. Un compas ouvert au hasard y construit une perpendiculaire (`freeOpening`), sauf ouvert jusqu'à un
+   sommet cherché. Les côtés comptent dans les gestes ; la correction les prend dans la solution de l'auteur
+   (`regularSolution`). Écartée des jeux
+   de classe (`construction.epure` de la case). **Limite connue** : le juge ne voit que la figure finale ; un trait à
+   l'œil dont on refait les bouts puis qu'on efface ne laisse pas de trace. Parade d'auteur : une réponse aux
+   coordonnées non rondes.
    Vérification `point A' = <expression>`
    (outil point, réponse `point(x;y)`, `construction/point.ts`, lot 2a du chantier) : l'élève place des
    points, non nommés, jugés comme un ensemble (chaque point attendu touché, aucun de trop ; traits de
@@ -2514,10 +2580,17 @@ tolérance de la bonne réponse (`isFuzzyTextMatch`, `text-answer.ts` : casse, a
 frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déclenche pas « cône ») ; une erreur
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
 échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
-mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
+mathématique ordinaire, une case texte tapée ou une case choix (geste, figure, case d'un bloc, case signe /
 marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`, réponse jugée sur autre chose que
 l'attendu : primitive, solution d'équation différentielle, résolution ligne par ligne, droite
-paramétrique) : génération refusée, message situé. Case `valeur`
+paramétrique) : génération refusée, message situé. **Case choix écrite par l'auteur** (outil 124,
+2026-12-23 ; `choice-errors.ts`) : un message par mauvaise option, `answer` = son indice d'origine
+(0 = la première écrite, calculable : `{{k}}`). L'élève lit le message de l'option cochée ; avec
+`plusieurs: oui`, celui de **chaque** mauvaise option cochée (`expectedErrorsOf`), jamais rien pour une
+bonne option oubliée. Bonne réponse ou numéro calculés qui tombent sur la même option : message retiré
+de ce tirage. Refusés : option inexistante, deux messages en dur pour une option, message sur une
+bonne réponse quand tout est écrit en dur. Une case choix sans message ne donne pas d'avertissement.
+Garde : `generation-case-choix-erreurs.test.ts`. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
@@ -2532,9 +2605,11 @@ ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluati
 (« Ajouter une erreur prévue ») ; trois champs : « Si l'élève répond » (`answer`), « Lui écrire »
 (`message`), « Nom court » facultatif (`label`, retiré quand il est vide : Zod refuse la chaîne
 vide) ; la dernière erreur retirée remet `expectedErrors` à `undefined`. Ligne sans réponse ou
-sans message : signalée sur la ligne (Zod refuse l'enregistrement). Pas sur une case choix ni une
-figure de travail : une telle case qui garde des erreurs prévues (case devenue choix) le dit et offre
-« Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
+sans message : signalée sur la ligne (Zod refuse l'enregistrement). Case choix (`ChoiceCaseEditor`) :
+un champ « Message si l'élève coche ce choix » sous chaque mauvaise option, puis son nom court ;
+supprimer un choix renumérote les messages, une option devenue bonne garde le sien et demande de
+l'effacer, une erreur prévue d'aucun choix (case devenue choix) est signalée et se retire. Figure de
+travail qui garde des erreurs prévues : elle le dit et offre « Retirer » (sinon la génération échoue) ; sous une case texte tapée (outil 103), l'éditeur
 s'affiche sans « Jamais en QCM » (`textCase`), avec un mot pour exemple (« sphère »).
 Garde : `AnswerEditor-erreurs-prevues.svelte.test.ts`.
 
@@ -2566,7 +2641,7 @@ serveur le lit sur la copie figée. Réussite en QCM = demi-réussite pour la r�
 en QCM (`generateSRSInstance(template, { asChoice: true })`, variation où `mayBeChoice` tirée de
 préférence) ; le suivi des points du programme la compte comme une réussite (Q1, 2026-11-22).
 Réglage proposé au prof (panier, éditeur de série) seulement pour une variation qui peut se poser en
-QCM : `mayBeChoice(variation)` lit le modèle seul (une case, erreurs prévues, pas de veto), puis
+QCM : `mayBeChoice(variation)` lit le modèle seul (une case qui n'est pas déjà un choix, erreurs prévues, pas de veto), puis
 `canBeChoice(instance)` tranche sur l'exemple tiré de la variation (mêmes conditions que le tirage).
 Gardes : `choice-from-errors.test.ts`, `choice-eligibility.test.ts`, `AnswerEditor-jamais-en-qcm.svelte.test.ts`,
 `VariationPicker.svelte.test.ts`.
@@ -2607,7 +2682,7 @@ la droite juste et deux de ses nœuds, `solutionLine` ; vecteur à tracer, ``cou
 la flèche de l'élève et sa phrase `tracedVectorMistake`, ou la flèche juste, `solutionVector` ; programme tortue,
 ``tortue : UNE case, `expected` = sa réponse attendue (`position | <programme>`, que l'énoncé masqué ne dit
 plus) ; `TortueCorrige` : tracé de l'élève vert ou rouge, l'attendu en pointillés, « Ton programme » et
-« Un programme juste » en texte, ou le tracé juste seul ; vide : « Tu n'as écrit aucun programme. » ; programme de calcul, ``calcul : de même UNE case, `expected` = `<essais> | <programme>`, même texte quand c'est vide ; corrigé `CalculCorrige` : programmes en texte et tableau nombre → résultat sur les essais ; robot à produire, ``robot `produire: oui` : de même UNE case, `expected` = `<scène> | <code>`, vide : « Tu n'as écrit aucun code. » (`EMPTY_CODE_TEXT`) ; corrigé `RobotCorrige` : trajet de l'élève, « Un code juste » = le code seul, lu par `readExpectedRobotAnswer` ; labyrinthe à parcourir, ``labyrinthe `parcourir: oui` : de même UNE case, `expected` = `<grille> | <chemin>`, vide : « Tu n'as tracé aucun chemin. » (`EMPTY_PATH_TEXT`) ; corrigé `LabyrintheCorrige` : chemin de l'élève, case fautive, bon chemin et sa sortie ; grille à rayer, ``rayer `rayer: oui` : de même UNE case, `expected` = JSON des nombres, des totaux et de la solution, vide : « Tu n'as rayé aucune case. » (`EMPTY_RAYER_TEXT`) ; corrigé `RayerCorrige` : grille de l'élève, totaux faux en rouge et le message, puis la grille juste et le calcul de chaque ligne ; grille yohaku, ``yohaku avec une case `[…]` : de même UNE case, `expected` = JSON de l'opération, de la solution et des totaux, vide : « Tu n'as rien écrit dans la grille. » (`EMPTY_GRID_TEXT`) ; corrigé `YohakuCorrige` : grille de l'élève, lignes et colonnes fausses, ou la solution et « D'autres remplissages sont justes. » ; échiquier à construire, ``echiquier `construire: oui` : de même UNE case, `expected` = JSON du tableau de l'auteur, vide : « Tu n'as rien construit. » (`EMPTY_TABLE_TEXT`) ; corrigé `EchiquierCorrige` : tableau de l'élève, en-têtes et cases fausses, ou celui de l'auteur et « L'ordre des lignes et des colonnes ne compte pas. » ; motif à continuer, ``motif : de même UNE case, `expected` = `<pièces> : <étape recadrée>`, vide : « Tu n'as rien posé. » (`EMPTY_MOTIF_TEXT`) ; corrigé `Motif` verrouillé : la grille de l'élève, le message et l'étape attendue dessinée, ou l'étape attendue seule ; programme Python, ``python-a-ecrire : de même UNE case, `expected` = JSON de la fonction, de la solution, des essais, des exigences et de la tolérance (`tolérance:`, absente : décimaux comparés au dernier chiffre), vide : « Tu n'as écrit aucun programme. » ; corrigé `PythonCorrige` : le programme de l'élève (cadre vert ou rouge, message du verdict), puis la solution de l'auteur) : une ligne `build` (genre, texte
+« Un programme juste » en texte, ou le tracé juste seul ; vide : « Tu n'as écrit aucun programme. » ; programme de calcul, ``calcul : de même UNE case, `expected` = `<essais> | <programme>`, même texte quand c'est vide ; corrigé `CalculCorrige` : programmes en texte et tableau nombre → résultat sur les essais ; robot à produire, ``robot `produire: oui` : de même UNE case, `expected` = `<scène> | <code>`, vide : « Tu n'as écrit aucun code. » (`EMPTY_CODE_TEXT`) ; corrigé `RobotCorrige` : trajet de l'élève, « Un code juste » = le code seul, lu par `readExpectedRobotAnswer` ; labyrinthe à parcourir, ``labyrinthe `parcourir: oui` : de même UNE case, `expected` = `<grille> | <chemin>`, vide : « Tu n'as tracé aucun chemin. » (`EMPTY_PATH_TEXT`) ; corrigé `LabyrintheCorrige` : chemin de l'élève, case fautive, bon chemin et sa sortie ; grille à rayer, ``rayer `rayer: oui` : de même UNE case, `expected` = JSON des nombres, des totaux et de la solution, vide : « Tu n'as rayé aucune case. » (`EMPTY_RAYER_TEXT`) ; corrigé `RayerCorrige` : grille de l'élève, totaux faux en rouge et le message, puis la grille juste et le calcul de chaque ligne ; grille à traverser, ``traverser `traverser: oui` : de même UNE case, `expected` = JSON de la grille et du bon chemin, vide : « Tu n'as tracé aucun chemin. » (`EMPTY_PATH_TEXT`) ; corrigé `TraverserCorrige` : chemin de l'élève, case où il casse et le message, puis le bon chemin et le nombre après chaque case ; grille yohaku, ``yohaku avec une case `[…]` : de même UNE case, `expected` = JSON de l'opération, de la solution et des totaux, vide : « Tu n'as rien écrit dans la grille. » (`EMPTY_GRID_TEXT`) ; corrigé `YohakuCorrige` : grille de l'élève, lignes et colonnes fausses, ou la solution et « D'autres remplissages sont justes. » ; échiquier à construire, ``echiquier `construire: oui` : de même UNE case, `expected` = JSON du tableau de l'auteur, vide : « Tu n'as rien construit. » (`EMPTY_TABLE_TEXT`) ; corrigé `EchiquierCorrige` : tableau de l'élève, en-têtes et cases fausses, ou celui de l'auteur et « L'ordre des lignes et des colonnes ne compte pas. » ; motif à continuer, ``motif : de même UNE case, `expected` = `<pièces> : <étape recadrée>`, vide : « Tu n'as rien posé. » (`EMPTY_MOTIF_TEXT`) ; corrigé `Motif` verrouillé : la grille de l'élève, le message et l'étape attendue dessinée, ou l'étape attendue seule ; programme Python, ``python-a-ecrire : de même UNE case, `expected` = JSON de la fonction, de la solution, des essais, des exigences et de la tolérance (`tolérance:`, absente : décimaux comparés au dernier chiffre), vide : « Tu n'as écrit aucun programme. » ; corrigé `PythonCorrige` : le programme de l'élève (cadre vert ou rouge, message du verdict), puis la solution de l'auteur) : une ligne `build` (genre, texte
 du bloc sans `case:`, valeur posée), sur le même patron que la figure. `BuildAnswer.svelte` dessine le
 plan **verrouillé, sans réserve** : la construction de l'élève (cadre vert si juste ; faux : « Tu as
 posé 32 €. » ou « Ta collection vaut 32. » et une construction juste à côté), ou la construction juste
@@ -2854,6 +2929,9 @@ _Vérifié le 2026-12-08._
     nettoyé pour lui-même (`cleanLogicalPieces`, `content-resolver.ts`), seulement s'il contient
     un chiffre (`(E)\iff …` garde ses parenthèses) ; un morceau illisible ou sans rien à
     nettoyer reste à l'octet près.
+    **`!=` entre dollars** : bien que la formule soit relue en syntaxe maison, `!=` collé y est toujours une
+    factorielle suivie d'un égal (`$4!=24$`, `FACTORIAL_EQUALS_REGEX`, même fichier ; V392), comme en LaTeX,
+    où « différent de » s'écrit `\neq`. `~…~` et les conditions gardent `!=` = « ≠ ».
 12. **Mode B échoue en silence** : une exception dans `generateCorrection` est journalisée
     (`console.warn`) et l'instance part sans `_renderedSteps` — l'élève voit la correction sans
     étapes plutôt qu'une erreur.
@@ -2953,7 +3031,7 @@ _Vérifié le 2026-12-08._
   (`checkTemplate` complet) ; avec `scripts/questions`, il borne aussi la garde de complexité
   (`answer-complexity-corpus.ts`, en 8 morceaux
   `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
-  sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
+  sûr (`student-answer-safety.corpus-part<N>.test.ts`, en 4 morceaux). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
 - **Corrections rédigées** : `data/corrections/` (lots), outils `pnpm corrections:generate`,
   `pnpm corrections:check`, `pnpm corrections:import` ; rejoués par

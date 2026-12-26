@@ -1,0 +1,25 @@
+{
+	"title": "La fonction (2 + ln(x))/x et ses tangentes en A et en B",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "convexite"],
+	"points": [
+		"1SPE-270",
+		"1SPE-272",
+		"TSPE-446",
+		"TSPE-581",
+		"TSPE-580",
+		"TSPE-414",
+		"TSPE-416",
+		"TSPE-596",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice A du sujet (au choix du candidat, avec l'exercice B).",
+		"Aucun PDF officiel trouvé : texte comparé entre la source tex, la version Typst et l'image.",
+		"Partie II, question 3 : « ]0 ; ∞[ » corrigé en « ]0 ; +∞[ » (comme dans la version Typst) ; question 5 : point ajouté après « dérivée seconde de f ».",
+		"Graphique : même quadrillage de 0,5 en 0,5, mais seuls les nombres entiers sont écrits sur les axes (place sur un téléphone)."
+	]
+}

@@ -22,7 +22,8 @@
 # est la base ; `git diff HEAD^1 HEAD` = ce que la PR change.
 #
 # Commit de version (`chore(release): …` de `pnpm deploy:prod`, `CI_LINT_BASE` posé par
-# quality.yml) : ce qui a changé depuis la version en prod (`git diff <base> HEAD`),
+# quality.yml, qui la demande à scripts/ci-base-version-verte.sh) : ce qui a changé depuis
+# la dernière version à la CI verte (`git diff <base> HEAD`),
 # avec les importeurs `.svelte` comme sur une PR. Mais ni config, ni dépendance, ni
 # nombre de fichiers ne font relire tout l'arbre : la PR qui a changé la config ou les
 # dépendances l'a déjà relu entier (règle ci-dessous), chaque autre fichier a été linté
@@ -51,7 +52,7 @@ diff_pr() {
 
 if [ "${GITHUB_EVENT_NAME:-}" = "push" ] && [ -n "${CI_LINT_BASE:-}" ]; then
 	base="$CI_LINT_BASE"
-	git rev-parse -q --verify "$base^{commit}" >/dev/null || tout "version en prod illisible"
+	git rev-parse -q --verify "$base^{commit}" >/dev/null || tout "aucune version à la CI verte à comparer"
 else
 	[ "${GITHUB_EVENT_NAME:-}" = "pull_request" ] || tout "pas une PR"
 	git rev-parse -q --verify HEAD^2 >/dev/null || tout "pas un commit de merge"

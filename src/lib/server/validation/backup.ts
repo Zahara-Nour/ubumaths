@@ -8,6 +8,8 @@
  */
 
 import { z } from 'zod';
+import { EXERCISE_FORMAT_VALUES, fromFormerCategory } from '#lib/exercises/categories.ts';
+import { OFF_PROGRAMME_NOTE_MAX } from '#lib/exercises/off-programme.ts';
 
 // ============================================================================
 // CONSTANTS
@@ -36,6 +38,15 @@ export const MAX_RECORDS = {
 
 /** UUID schema */
 const uuidSchema = z.string().uuid('Identifiant invalide');
+
+/** Notions, thèmes ou points d'un exercice : ces identifiants partent dans une adresse, bornée */
+const MAX_LINKS_PER_EXERCISE = 200;
+
+/** Thèmes ou points d'un exercice, sans doublon */
+const linkedIdsSchema = z
+	.array(uuidSchema)
+	.max(MAX_LINKS_PER_EXERCISE)
+	.transform((ids) => [...new Set(ids)]);
 
 /** ISO 8601 datetime schema */
 const datetimeSchema = z.string().datetime({ offset: true }).or(z.string().datetime());
@@ -72,7 +83,12 @@ export const exerciseBackupRecordSchema = z.object({
 	slug: z.string().nullable(),
 	title: z.string().nullable(),
 	source: z.string().nullable(),
-	category: z.string(),
+	// Volontairement souple (une vieille sauvegarde reste restaurable ; la contrainte de la base
+	// refuse ligne par ligne une valeur inconnue), mais bornée. L'ancien « automatisme » est
+	// restauré en « technique » (ADR 0058).
+	category: z.string().min(1).max(50).transform(fromFormerCategory),
+	// Format (ADR 0058) : absent des sauvegardes antérieures à la colonne
+	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
 	tags: z.array(z.string()),
 
 	// Content
@@ -80,15 +96,19 @@ export const exerciseBackupRecordSchema = z.object({
 	solution_md: z.string(),
 
 	// Additional metadata
-	grades: z.array(z.string()).nullable(),
-	topic: z.string().nullable(),
+	// Anciens champs `grades`, `topic` et `is_primary` (ADR 0058), `variables` (ADR 0044) : acceptés,
+	// ignorés (clés retirées)
+	// « Possible aussi en… » (ADR 0058) : absent des sauvegardes antérieures à la colonne
+	extra_grades: z.array(z.string()).max(18).optional(),
+	// Hors programme et note du prof : absents des sauvegardes antérieures
+	off_programme: z.boolean().optional(),
+	off_programme_note: z.string().max(OFF_PROGRAMME_NOTE_MAX).nullable().optional(),
 	is_public: z.boolean(),
 	// « Afficher sur Google » : absent des sauvegardes antérieures à la colonne.
 	search_indexed: z.boolean().optional(),
 	distribution_mode: z.string(),
 
 	// JSONB fields (stored as Json in DB)
-	variables: z.unknown(), // Can be complex JSONB structure
 	variations: z.unknown().nullable(),
 	shared: z.unknown().nullable(),
 	resources: z.unknown().nullable(),
@@ -106,6 +126,25 @@ export const exerciseBackupRecordSchema = z.object({
 			message: 'Numéros de version en double'
 		})
 		.optional(),
+	// Rangement de l'exercice (L244) : absent des sauvegardes antérieures ; une clé absente laisse en
+	// place ce qui est en base, une liste vide le retire.
+	exam_paper_id: uuidSchema.nullable().optional(),
+	exam_exercise_number: z.number().int().min(1).max(20).nullable().optional(),
+	source_type_id: uuidSchema.nullable().optional(),
+	classifications: z
+		.array(
+			z.object({
+				node_id: uuidSchema,
+				position: z.number().int().min(-2147483648).max(2147483647)
+			})
+		)
+		.max(MAX_LINKS_PER_EXERCISE)
+		.refine((rows) => new Set(rows.map((c) => c.node_id)).size === rows.length, {
+			message: 'Notion en double'
+		})
+		.optional(),
+	theme_ids: linkedIdsSchema.optional(),
+	point_ids: linkedIdsSchema.optional(),
 
 	// Audit fields
 	created_at: datetimeSchema,

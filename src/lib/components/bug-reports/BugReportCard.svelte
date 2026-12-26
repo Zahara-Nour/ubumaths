@@ -104,7 +104,7 @@
 
 				<!-- Description preview -->
 				<span class="mt-1 line-clamp-2 text-sm text-muted-foreground">
-					{report.description}
+					{report.description || 'Sans précision'}
 				</span>
 
 				<!-- Metadata -->

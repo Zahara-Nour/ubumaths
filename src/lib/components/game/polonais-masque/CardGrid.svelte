@@ -29,11 +29,11 @@ montré, et les cartes passées à la trappe trop tôt sont marquées.
 
 	const finished = $derived(revealed !== null);
 	const words = $derived(PACK_WORDS[pack]);
-	/** Une figure dessinée demande une carte plus haute qu'un nombre. */
+	/** Une figure ou une courbe dessinée demande une carte plus haute qu'un nombre. */
 	const base = $derived(
 		cn(
 			'relative flex w-full items-center justify-center rounded-lg border-2 text-xl font-semibold tabular-nums',
-			pack === 'figures' ? 'aspect-square p-1' : 'h-14'
+			pack === 'figures' || pack === 'courbes' ? 'aspect-square p-1' : 'h-14'
 		)
 	);
 

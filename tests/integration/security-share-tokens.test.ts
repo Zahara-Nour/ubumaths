@@ -64,13 +64,13 @@ describe('Security — exercise share tokens (H8)', () => {
 
 		// CAN read the exercise through the RPC with the exact valid token.
 		const { data: viaToken } = await anon
-			.rpc('get_exercise_by_share_token', { p_token: token })
+			.rpc('get_shared_exercise', { p_token: token })
 			.maybeSingle();
 		expect((viaToken as { id: string } | null)?.id).toBe(ex.id);
 
 		// An unknown token yields nothing.
 		const { data: invalid } = await anon
-			.rpc('get_exercise_by_share_token', { p_token: 'does-not-exist' })
+			.rpc('get_shared_exercise', { p_token: 'does-not-exist' })
 			.maybeSingle();
 		expect(invalid).toBeNull();
 	});
@@ -96,13 +96,11 @@ describe('Security — exercise share tokens (H8)', () => {
 
 		const anon = anonClient();
 		for (let i = 0; i < 2; i++) {
-			const { data } = await anon
-				.rpc('get_exercise_by_share_token', { p_token: token })
-				.maybeSingle();
+			const { data } = await anon.rpc('get_shared_exercise', { p_token: token }).maybeSingle();
 			expect((data as { id: string } | null)?.id).toBe(ex.id);
 		}
 		const { data: none } = await anon
-			.rpc('get_exercise_by_share_token', { p_token: revoked })
+			.rpc('get_shared_exercise', { p_token: revoked })
 			.maybeSingle();
 		expect(none).toBeNull();
 

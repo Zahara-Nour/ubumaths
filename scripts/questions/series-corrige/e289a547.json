@@ -1,0 +1,121 @@
+{
+	"id": "e289a547-cf8e-4c24-95d3-5fdef24c2dc2",
+	"title": "Vrai ou faux : reconnaître une situation de proportionnalité",
+	"description": "Vrai ou faux : « les deux augmentent » ne suffit pas, taxi avec prise en charge, le même nombre dans un tableau",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pense à l'âge et à la taille d'un enfant.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Quand l'une de deux grandeurs augmente et que l'autre augmente aussi, elles sont proportionnelles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La taille d'un enfant augmente avec son âge, mais elle n'est pas proportionnelle à son âge : à $10$ ans, on ne mesure pas deux fois sa taille de $5$ ans.",
+					"Il faut que l'autre grandeur soit **multipliée par le même nombre**."
+				]
+			}
+		},
+		{
+			"hint": "Calcule le prix pour $1~\\unit{km}$ puis pour $2~\\unit{km}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un taxi fait payer $3~\\unit{€}$ de prise en charge, puis $2~\\unit{€}$ par kilomètre. Le prix de la course est proportionnel à la distance parcourue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Pour $1~\\text{km}$ on paie $5~\\text{€}$, pour $2~\\text{km}$ on paie $7~\\text{€}$ : la distance est multipliée par $2$, mais pas le prix.",
+					"La prise en charge de $3~\\text{€}$ est payée quelle que soit la distance."
+				]
+			}
+		},
+		{
+			"hint": "Relis la définition de deux grandeurs proportionnelles.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant toujours par le même nombre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est ce qui fait un tableau de proportionnalité : chaque nombre de la première ligne, multiplié par $\\textcolor{{{color:primary.0}}}{\\text{le même nombre}}$, donne celui du dessous."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

@@ -2,6 +2,7 @@
 rubrique: claude
 couvre:
   - 'scripts/fiches/**'
+  - 'scripts/classiques/**'
 verifie: 2026-12-08
 ---
 
@@ -94,7 +95,8 @@ aussi vérifier que rien d'autre n'a bougé dans toutes les fiches en base.
 
 - **Chaque fiche a son propre script, copié sur celui du thème le plus proche** : les évaluations
   ont abandonné cette méthode en décembre 2026, parce qu'elle recopiait les défauts d'un script à
-  l'autre. Les fiches n'ont pas encore de script commun.
+  l'autre. Seules les fiches « Grands classiques » et « Pour aller plus loin » ont un script commun
+  (`pnpm classiques:creer`, 2026-12-24).
 - **Les sources des fiches de 1re spécialité et des premières de Seconde sont perdues** : on ne
   peut plus les retoucher que dans l'éditeur.
 - **Thèmes restant à couvrir en 1re spécialité** : les listes en Python dans chaque thème, la
@@ -139,7 +141,7 @@ parfois `autonomous`). Depuis le 2026-10-12, David veut des **sections dans les 
 **illustrations** dans la fiche d'applications : le thème « Variables aléatoires » a été refait
 ainsi (voir la ligne du tableau) et sert de modèle.
 
-| Thème (topic en base)              | Entraînement technique                                               | Applications                     | Script                                                                                     |
+| Thème                              | Entraînement technique                                               | Applications                     | Script                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
 | Second degré                       | `b5ca9ed3`                                                           | `d6c03510` (de David, complétée) | `create-exercices-technique-second-degre.ts` puis `create-fiche-technique-second-degre.ts` |
 | Suites                             | `f09992e6`                                                           | `2d043bf5`                       | `create-suites-1spe.ts`                                                                    |
@@ -205,6 +207,126 @@ que l'original (élèves seuls). Type de source **« Épreuve anticipée »** aj
 `data/fiches/dm-vacances-eam-1spe/`. ⚠️ `scripts/` n'est pas couvert par `check:incremental` : vérifier
 le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'inclut.
 
+Première spécialité, thème Suites : **17 « grands classiques »** (2026-12-24), en deux fiches :
+**« Suites · Grands classiques »** `8f3c2580` (catégorie `classics`, 4 sections, 10 ex. : Koch, Hanoï, Fibonacci…),
+à part parce que trop longue (5 pages) pour la fiche Applications `2d043bf5` distribuée sur papier (13 ex.) ; et
+**« Suites · Pour aller plus loin »** `11ba7893` (catégorie `going_further` : « Vers la Terminale », 4 ex. aux
+points de Terminale spécialité ; « Au-delà du programme », 3 ex. à case « Hors programme »). Sources dans
+`data/fiches/classiques-1spe-suites/`, modèle des autres chapitres : skill `/classiques-chapitre`, lots dans
+[classiques-lots.md](../wip/classiques-lots.md), **script commun `pnpm classiques:creer <dossier>`** (`scripts/classiques/` :
+simulation, `--essai-local`, `--publier` par David), qui pose aussi thèmes (ADR 0058) et titre anglais, oubliés au pilote et
+rattrapés par `completer-pilote-suites.ts`. ⚠️ Pour ajouter un tag à un exercice déjà en base, insérer le
+seul lien : `syncResourceTags` efface d'abord tous les tags. Et `resource_tags` n'a pas de clé
+étrangère vers l'exercice : un script qui défait ses exercices supprime aussi leurs tags.
+Second degré (2026-12-25, brouillons) : **« Second degré · Grands classiques »** `9e622aeb` (3 sections, 7 ex.) et
+**« Second degré · Pour aller plus loin »** `30fbafc7` (2 sections, 3 ex. : Bombelli, Cardan, degré 3) — sources dans
+`data/fiches/classiques-1spe-second-degre/`.
+
+Dérivation (2026-12-25, brouillons) : **« Dérivation · Grands classiques »** `2f48f273` (3 sections, 6 ex.) et
+**« Dérivation · Pour aller plus loin »** `b84af817` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-derivation/`.
+
+Fonction exponentielle (2026-12-25, brouillons) : **« Fonction exponentielle · Grands classiques »** `61326d4f`
+(2 sections, 5 ex.) et **« Fonction exponentielle · Pour aller plus loin »** `94f717ef` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-exponentielle/`.
+
+Trigonométrie (2026-12-25, brouillons) : **« Fonctions trigonométriques · Grands classiques »** `0e6c5db7`
+(2 sections, 4 ex.) et **« Fonctions trigonométriques · Pour aller plus loin »** `354947db` (2 sections, 3 ex.) — sources
+dans `data/fiches/classiques-1spe-trigonometrie/`.
+
+Produit scalaire (2026-12-25, brouillons) : **« Produit scalaire · Grands classiques »** `3bcbdb27` (2 sections, 4 ex.) et
+**« Produit scalaire · Pour aller plus loin »** `133e7a08` (2 sections, 4 ex.) — sources dans
+`data/fiches/classiques-1spe-produit-scalaire/`.
+
+Équations différentielles, Terminale spécialité (2026-12-25, brouillons) : **« Équations différentielles · Grands
+classiques »** `aadd874d` (2 sections, 5 ex.) et **« Équations différentielles · Pour aller plus loin »** `ddea2343`
+(2 sections, 4 ex.) — sources dans `data/fiches/classiques-tspe-equations-differentielles/`.
+
+Calcul intégral, Terminale spécialité (2026-12-25, brouillons) : **« Intégration · Grands classiques »** `460fb71a`
+(2 sections, 5 ex.) et **« Intégration · Pour aller plus loin »** `104f8f49` (2 sections, 5 ex.) — sources dans
+`data/fiches/classiques-tspe-integration/`.
+
+Loi des grands nombres, Terminale spécialité (2026-12-25, brouillons) : **« Sommes et concentration · Grands
+classiques »** `defe173b` (2 sections, 5 ex.) et **« Sommes et concentration · Pour aller plus loin »** `53a81cb0`
+(2 sections, 2 ex.) — sources dans `data/fiches/classiques-tspe-grands-nombres/`.
+
+Vecteurs de l'espace, Terminale spécialité (2026-12-25, brouillons) : **« Vecteurs de l'espace · Grands classiques »**
+`44f19c39` (2 sections, 5 ex.) et **« Vecteurs de l'espace · Pour aller plus loin »** `47cf82bd` (2 sections, 3 ex.) —
+sources dans `data/fiches/classiques-tspe-espace-vecteurs/`.
+
+Produit scalaire dans l'espace, Terminale spécialité (2026-12-25, brouillons) : **« Orthogonalité et distances dans
+l'espace · Grands classiques »** `be3bc82b` (2 sections, 4 ex.) et **« Orthogonalité et distances dans l'espace · Pour
+aller plus loin »** `431a7e5a` (2 sections, 2 ex.) — sources dans `data/fiches/classiques-tspe-espace-produit-scalaire/`.
+
+Nombres réels, 2de (2026-12-25, brouillons) : **« Ensembles de nombres · Grands classiques »** `11f9a6bc` (2 sections,
+5 ex.) et **« Ensembles de nombres · Pour aller plus loin »** `c2167fb5` (1 section, 1 ex.) — sources dans
+`data/fiches/classiques-2de-nombres-reels/`.
+
+Multiples et diviseurs, Seconde (2026-12-25, brouillons) : **« Arithmétique · Grands classiques »** `51939327` (2 sections,
+7 ex.) et **« Arithmétique · Pour aller plus loin »** `a20326b1` (1 section, 3 ex., hors programme) — sources dans
+`data/fiches/classiques-2de-multiples-diviseurs/`.
+
+Notion de fonction, Seconde (2026-12-25, brouillons) : **« Généralités sur les fonctions · Grands classiques »** `98c76de5`
+(2 sections, 3 ex.) et **« Généralités sur les fonctions · Pour aller plus loin »** `b0704024` (1 section, 1 ex., hors
+programme) — sources dans `data/fiches/classiques-2de-notion-fonction/`.
+
+Calcul algébrique, Seconde (2026-12-25, brouillon) : **« Calcul littéral · Grands classiques »** `08acbfdb` (2 sections,
+8 ex. ; pas de « Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-calcul-algebrique/`.
+
+Équations et inéquations, Seconde (2026-12-25, brouillons) : **« Équations : premier degré · Grands classiques »** `0336a62d`
+(2 sections, 5 ex.) et **« Équations : premier degré · Pour aller plus loin »** `065780ff` (1 section, 1 ex., hors programme) —
+sources dans `data/fiches/classiques-2de-equations/`.
+
+Tableaux de signes, Seconde (2026-12-25, brouillons) : **« Inéquations : produit et quotient · Grands classiques »**
+`fd0864dc` (1 section, 2 ex.) et **« Inéquations : produit et quotient · Pour aller plus loin »** `e5cd1e8e` (1 section, 1 ex.,
+vers la 1re) — sources dans `data/fiches/classiques-2de-tableaux-signes/`.
+
+Vecteurs, Seconde (2026-12-25, brouillons) : **« Vecteurs · Grands classiques »** `b44fa1f5` (2 sections, 5 ex.) et
+**« Vecteurs · Pour aller plus loin »** `2950e478` (1 section, 1 ex., hors programme) — sources dans
+`data/fiches/classiques-2de-vecteurs/`.
+
+Équations de droites, Seconde (2026-12-25, brouillons) : **« Équations de droites · Grands classiques »** `4cc3ec27`
+(2 sections, 4 ex.) et **« Équations de droites · Pour aller plus loin »** `5aa0b5b9` (1 section, 2 ex., hors programme) —
+sources dans `data/fiches/classiques-2de-droites/`.
+
+Statistiques, Seconde (2026-12-25, brouillon) : **« Indicateurs · Grands classiques »** `4a203330` (2 sections, 5 ex. ; pas de
+« Pour aller plus loin » dans la liste) — sources dans `data/fiches/classiques-2de-statistiques/`.
+
+Suites, Terminale complémentaires (2026-12-26, brouillons) : **« Suites · Grands classiques »** `1c18297d` (2 sections,
+4 ex.) et **« Suites · Pour aller plus loin »** `80671619` (1 section, 1 ex. : chaînes de Markov, points de Terminale
+expertes) — sources dans `data/fiches/classiques-tcomp-suites/`.
+
+Continuité, Terminale complémentaires (2026-12-26, brouillons) : **« Continuité · Grands classiques »** `5c401528`
+(1 section, 2 ex.) et **« Continuité · Pour aller plus loin »** `9c7fcec4` (1 section, 1 ex., hors programme) — sources
+dans `data/fiches/classiques-tcomp-continuite/`.
+
+Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité · Grands classiques »** `c9ad664b` (1 section,
+2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
+`data/fiches/classiques-tcomp-convexite/`.
+
+Intégration, Terminale complémentaires (2026-12-26, brouillons) : **« Intégration · Grands classiques »** `ec924fc4`
+(2 sections, 4 ex. : aire sous l'hyperbole, π par des rectangles, indice de Gini, surplus du consommateur) et **« Intégration ·
+Pour aller plus loin »** `5de82dd4` (1 section, 1 ex. : tonneaux de Kepler) — sources dans
+`data/fiches/classiques-tcomp-integration/`.
+
+Logarithme, Terminale complémentaires (2026-12-26, brouillon) : **« Logarithmes · Grands classiques »** `27baf844` (2 sections,
+3 ex. : Neper, fusée de Tsiolkovski, Weber-Fechner ; pas de « Pour aller plus loin » dans la liste) — sources dans
+`data/fiches/classiques-tcomp-logarithme/`.
+
+Loi binomiale, Terminale complémentaires (2026-12-26, brouillons) : **« Loi binomiale · Grands classiques »** `260a71fc`
+(2 sections, 3 ex. : naissances d'Arbuthnot, affaire Castaneda, petits pois de Mendel) et **« Loi binomiale · Pour aller plus
+loin »** `ecd174bb` (1 section, 1 ex. : intervalle de confiance d'un sondage) — sources dans
+`data/fiches/classiques-tcomp-loi-binomiale/`.
+
+Loi géométrique, Terminale complémentaires (2026-12-26, brouillons) : **« Loi géométrique · Grands classiques »** `7261131a`
+(2 sections, 3 ex. : collectionneur de vignettes, naissances jusqu'à la première fille, crue centennale) et **« Loi géométrique ·
+Pour aller plus loin »** `b8fca7b4` (2 sections, 2 ex. : espérance 1/p démontrée, pile-face ou pile-pile) — sources dans
+`data/fiches/classiques-tcomp-loi-geometrique/`.
+
+Primitives et équations différentielles, Terminale complémentaires (2026-12-26, brouillon) : **« Équations différentielles ·
+Grands classiques »** `1534a4bb` (1 section, 2 ex. : lumière sous l'eau, Galilée ; pas de « Pour aller plus loin » dans la
+liste) — sources dans `data/fiches/classiques-tcomp-primitives/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
@@ -246,8 +368,11 @@ _Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/`
   leur présence dans des fiches, leur corrigé et leur traduction.
 
   ```sql
-  select left(id::text,8), title, topic from exercises
-  where '1_SPE' = any(grades) and variations::text ilike '%vecteur normal%';
+  select left(e.id::text, 8), e.title from exercises e
+  join exercise_levels l on l.exercise_id = e.id
+  where '1_SPE' = any(l.computed_grades || l.extra_grades)
+    and exists (select 1 from exercise_versions v
+                where v.exercise_id = e.id and v.variations::text ilike '%vecteur normal%');
   ```
 
 ### 2.2 Écrire les conventions du thème
@@ -345,7 +470,7 @@ antérieurs ne rangent rien : les fiches restaient à ranger à la main.
 
 ```bash
 pnpm tsx scripts/fiches/regen-depuis-base.ts <sortie> <préfixe fiche 1> <préfixe fiche 2>
-node scripts/fiches/compile-prod.mjs <sortie>/*.typ
+node scripts/fiches/compile-prod.mjs --polices-corrige <sortie>/*.typ
 scripts/fiches/.venv/bin/python scripts/fiches/debord.py <sortie>
 ```
 
@@ -598,7 +723,7 @@ Depuis le 2026-10-05, `n!` et `\binom{n}{k}` se lisent aussi dans une réponse d
 attendue, et `factorial(n)` / `binom(n, k)` s'affichent `n!` / `\binom{n}{k}` (plus
 `factorial\left( n \right)`). Carte de dénombrement : `"acceptCombinatorialNotation": true` sur
 la case pour que `\binom{32}{5}` ou `\frac{10!}{7!}` soit juste (sinon : calcul non effectué),
-jamais sur une consigne « Calcule $\binom{n}{2}$ ». En syntaxe maison, `x!=3` est `x ≠ 3`.
+jamais sur une consigne « Calcule $\binom{n}{2}$ ». En syntaxe maison, `x!=3` est `x ≠ 3` ; entre dollars dans une question, c'est `x! = 3`.
 Détail : `docs/systeme/mathast/convention-equivalence.md` (§ Notation combinatoire).
 
 Toujours vrai :
@@ -852,7 +977,7 @@ _Vérifié le 2026-12-08 (de « Règles d'écriture qui évitent un défaut » �
   les modifier (ils restent aussi dans leurs fiches d'origine). Ne jamais modifier une fiche ou un
   exercice publié de David sans son accord.
 - **Brouillons** (`status: draft`) : David relit et publie.
-- **Thème (topic)** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
+- **Thème** : un par chapitre du programme (`Suites`, `Variables aléatoires`, `Géométrie
 repérée`…). Les titres d'exercices sont uniques par thème (« Bilan technique » existe dans chacun).
 - **Hors programme** (nouveau programme, 2026-09-25) : dans les brouillons, un exercice entièrement
   hors programme va dans une section « Pour aller plus loin (terminale) » ; une question hors

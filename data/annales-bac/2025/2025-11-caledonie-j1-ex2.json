@@ -1,0 +1,10 @@
+{
+	"title": "Volume d'une pyramide et distance à un plan",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-352", "TSPE-368", "TSPE-565", "TSPE-365", "TSPE-369", "TSPE-562", "TSPE-625"],
+	"tags": [],
+	"official": "25-MATJ1NC1",
+	"notes": []
+}

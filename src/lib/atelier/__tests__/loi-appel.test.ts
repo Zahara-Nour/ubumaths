@@ -23,11 +23,11 @@ function answer(line: string, on: LineSession = session()): string {
 
 describe('binomiale(n ; p ; k) dans l’Atelier', () => {
 	it.each([
-		['binomiale(10 ; 0,5 ; 3)', '0,1171875'],
-		['binomialecumul(10 ; 0,5 ; 3)', '0,171875'],
+		['binomiale(10 ; 0,5 ; 3)', '0,117\u202f187\u202f5'],
+		['binomialecumul(10 ; 0,5 ; 3)', '0,171\u202f875'],
 		['géométrique(0,2 ; 3)', '0,128'],
 		['geometriquecumul(0,2 ; 3)', '0,488'],
-		['1 - binomialecumul(10 ; 0,5 ; 3)', '0,828125']
+		['1 - binomialecumul(10 ; 0,5 ; 3)', '0,828\u202f125']
 	])('%s → %s', (line, expected) => {
 		expect(answer(line)).toContain(expected);
 	});

@@ -19,6 +19,7 @@
  */
 
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
+import { groupDecimalDigits, groupIntegerDigits } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
 // Constantes
@@ -63,6 +64,71 @@ export function decimalCommaText(text: string): string {
 /** Du LaTeX affiché : `1.25` → `1{,}25`. */
 export function decimalCommaLatex(latex: string): string {
 	return separatorsToSemicolons(latex).replace(DECIMAL_POINT, '{,}');
+}
+
+/**
+ * Un nombre d'une RÉPONSE, encore dans la langue interne : partie entière, et
+ * décimales après le POINT (ou `{,}` que le LaTeX du moteur écrit déjà). La
+ * virgule y sépare toujours (`root(2,12345)` : deux arguments, revue de V341),
+ * d'où le groupement AVANT le passage à la virgule. Ni collé à une lettre
+ * (`u12345`), à un `#` (code couleur), à `^` ou `_` (exposant, indice : `x^12345`
+ * n'est pas une quantité), ni à un chiffre déjà vu ; en LaTeX, ni dans `^{…}`
+ * ou `_{…}`.
+ */
+const ANSWER_NUMBER = /(?<![\p{L}#\d^_]|[\^_]\{)(\d+)(?:(\.|\{,\})(\d+))?(?!\d)/gu;
+
+/**
+ * Le même nombre dans un TEXTE, qui peut être déjà en français : une commande
+ * écrit `p ≈ 0,00055`. Une virgule entre deux chiffres y est décimale, sauf
+ * derrière un argument (`root(2,12345)`, `gcd(12,123456)` : un nombre qui suit
+ * `(` ou `,`), où elle sépare.
+ */
+const TEXT_ANSWER_NUMBER = /(?<![\p{L}#\d^_])(\d+)(?:(\.|(?<![(,]\d+),)(\d+))?(?!\d)/gu;
+
+/** L'espace fine du texte : insécable, « 123 450 » ne se coupe pas en fin de ligne. */
+const TEXT_THIN_SPACE = '\u202f';
+
+/** Les chiffres groupés par trois, règle unique de `digit-grouping.ts` (BIPM). */
+function groupedNumbers(text: string, separator: string, pattern = ANSWER_NUMBER): string {
+	return text.replace(
+		pattern,
+		(_, integer: string, point: string | undefined, decimals: string | undefined) =>
+			groupIntegerDigits(integer, separator) +
+			(point === undefined || decimals === undefined
+				? ''
+				: point + groupDecimalDigits(decimals, separator))
+	);
+}
+
+/**
+ * Le texte d'une réponse montrée (V341) : la virgule, et les chiffres groupés
+ * (`123450` → `123 450`, espace fine insécable). Pour l'AFFICHAGE seulement :
+ * ce que l'élève réédite ou que la calculatrice relit reste `decimalCommaText`.
+ * Même ordre que `decimalCommaText`, le groupement entre les deux étapes.
+ */
+export function displayText(text: string): string {
+	return groupedNumbers(separatorsToSemicolons(text), TEXT_THIN_SPACE, TEXT_ANSWER_NUMBER).replace(
+		DECIMAL_POINT,
+		','
+	);
+}
+
+/**
+ * Le LaTeX d'une réponse montrée (V341) : `1000.123456` → `1000{,}123\,456`,
+ * comme les formules des énoncés (`toLocaleDecimal`). Pour l'AFFICHAGE
+ * seulement, comme `displayText`.
+ */
+export function displayLatex(latex: string): string {
+	return groupedNumbers(separatorsToSemicolons(latex), '\\,').replace(DECIMAL_POINT, '{,}');
+}
+
+/**
+ * Le LaTeX d'un nombre déjà à la française (`250000`, `0{,}1171875`), chiffres
+ * groupés, rien d'autre de changé : la calculatrice, qui groupe au moment
+ * d'afficher (V354). Une virgule nue y sépare, comme dans `displayLatex`.
+ */
+export function groupedLatex(latex: string): string {
+	return groupedNumbers(latex, '\\,');
 }
 
 /**
@@ -248,34 +314,51 @@ const MULTI_ARGUMENT_CALL_LATEX = new RegExp(
 );
 
 /**
+ * Le premier niveau des arguments d'un appel LaTeX, `start` juste après sa
+ * parenthèse : les indices des caractères hors de tout groupe (l'accolade ou la
+ * parenthèse qui OUVRE un groupe comprise), et celui où l'appel se ferme.
+ *
+ * Une commande (`\,`, `\left`) n'y est jamais : ce n'est pas un séparateur.
+ */
+function latexFirstLevel(latex: string, start: number): { indices: number[]; end: number } {
+	// Indices de `latex` (UTF-16), comme ceux de `matchAll`
+	const indices: number[] = [];
+	let depth = 0;
+	let i = start;
+	while (i < latex.length) {
+		const char = latex[i];
+		if (char === '\\') {
+			const command = /^\\([A-Za-z]+|.)/.exec(latex.slice(i))?.[1] ?? '';
+			if (command === 'right' && depth === 0) break;
+			if (command === 'left') depth++;
+			if (command === 'right') depth--;
+			// `\left(` : sa parenthèse est comptée avec la commande
+			i += 1 + command.length + (command === 'left' || command === 'right' ? 1 : 0);
+			continue;
+		}
+		if (char === ')' && depth === 0) break;
+		if (char === ')' || char === '}' || char === ']') depth--;
+		else {
+			if (depth === 0) indices.push(i);
+			if (char === '(' || char === '{' || char === '[') depth++;
+		}
+		i++;
+	}
+	return { indices, end: i };
+}
+
+/**
  * Les séparateurs d'arguments d'un appel LaTeX, `from` remplacé par `to` au
  * premier niveau : `\max\left(2{,}5;x\right)` ↔ `\max\left(2{,}5,x\right)`.
  *
  * La virgule décimale de MathLive (`{,}`) est dans un groupe, jamais au premier
- * niveau ; une commande (`\,`, `\left`) n'est jamais un séparateur.
+ * niveau.
  */
 function swapLatexSeparators(latex: string, from: ',' | ';', to: ',' | ';'): string {
-	// Indices de `latex` (UTF-16), comme ceux de `matchAll`
 	const chars = latex.split('');
 	for (const match of latex.matchAll(MULTI_ARGUMENT_CALL_LATEX)) {
-		let depth = 0;
-		let i = match.index + match[0].length;
-		while (i < chars.length) {
-			const char = chars[i];
-			if (char === '\\') {
-				const command = /^\\([A-Za-z]+|.)/.exec(latex.slice(i))?.[1] ?? '';
-				if (command === 'right' && depth === 0) break;
-				if (command === 'left') depth++;
-				if (command === 'right') depth--;
-				// `\left(` : sa parenthèse est comptée avec la commande
-				i += 1 + command.length + (command === 'left' || command === 'right' ? 1 : 0);
-				continue;
-			}
-			if (char === '(' || char === '{' || char === '[') depth++;
-			else if (char === ')' && depth === 0) break;
-			else if (char === ')' || char === '}' || char === ']') depth--;
-			else if (char === from && depth === 0) chars[i] = to;
-			i++;
+		for (const i of latexFirstLevel(latex, match.index + match[0].length).indices) {
+			if (latex[i] === from) chars[i] = to;
 		}
 	}
 	return chars.join('');
@@ -343,6 +426,28 @@ export function commaRefusal(
 }
 
 /**
+ * `\max\left(1{,}2\right)` : le refus de `max(1,2)` (`commaRefusal`) pour le LaTeX
+ * d'un champ, virgules décimales déjà lues (`{,}`). Un appel dont la seule
+ * virgule est décimale n'a qu'un argument : lu tel quel, il vaudrait 1,2.
+ *
+ * Le message redit l'appel corrigé s'il s'écrit au clavier sans LaTeX.
+ */
+export function commaRefusalLatex(latex: string): string | null {
+	for (const match of latex.matchAll(MULTI_ARGUMENT_CALL_LATEX)) {
+		const start = match.index + match[0].length;
+		const { indices, end } = latexFirstLevel(latex, start);
+		if (indices.some((i) => latex[i] === ',' || latex[i] === ';')) continue;
+		if (!indices.some((i) => latex.startsWith('{,}', i))) continue;
+		const name = /[a-z]+(?=\}?\s*(?:\\left\s*)?\($)/.exec(match[0])?.[0] ?? '';
+		const content = latex.slice(start, end).replaceAll('{,}', ' ; ');
+		return /[\\{}]/.test(content)
+			? `Sépare les valeurs de ${name} avec « ; ».`
+			: `Sépare les valeurs avec « ; » : ${name}(${content})`;
+	}
+	return null;
+}
+
+/**
  * `(1 ; 2)`, `{1 ; 2}` : un couple, un ensemble, que Calcul ne lit pas encore —
  * le même refus pour une saisie, une définition de Calcul (`A = (1 ; 2)`) et
  * une carte. `max(1 ; 5)` est un appel, pas un couple.
@@ -371,5 +476,21 @@ export function decimalCommaStep(step: RenderedStep): RenderedStep {
 		...(step.text !== undefined && { text: decimalCommaText(step.text) }),
 		...(step.signTable !== undefined && { signTable: decimalCommaDeep(step.signTable) }),
 		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(decimalCommaStep) })
+	};
+}
+
+/**
+ * Une étape d'une réponse montrée (V341) : comme `decimalCommaStep`, la formule
+ * et le texte groupés en plus (`displayLatex`, `displayText`).
+ */
+export function displayStep(step: RenderedStep): RenderedStep {
+	const converted = decimalCommaStep(step);
+	return {
+		...converted,
+		...(step.expressionLatex !== undefined && {
+			expressionLatex: displayLatex(step.expressionLatex)
+		}),
+		...(step.text !== undefined && { text: displayText(step.text) }),
+		...(step.subSteps !== undefined && { subSteps: step.subSteps.map(displayStep) })
 	};
 }

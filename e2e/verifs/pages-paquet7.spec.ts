@@ -78,8 +78,8 @@ async function exercice(
 ): Promise<{ id: string; title: string }> {
 	const rows = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ($1, $4, '{}', 'Verifs7', $2, 'automatisme') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ($1, $4, $2, 'technique') returning id`,
 			{ variations: '$3::jsonb' }
 		),
 		[
@@ -734,7 +734,8 @@ async function creerEleveAConsentement(): Promise<{
 		[c.id, u.id]
 	);
 	await sql(
-		`insert into public.parental_consents (student_id, parent_email, status, email_count) values ($1, $2, 'pending', 0)`,
+		`insert into public.parental_consents (student_id, parent_email, status, email_count, consent_token_hash)
+		 values ($1, $2, 'pending', 0, encode(extensions.digest(gen_random_uuid()::text, 'sha256'), 'hex'))`,
 		[u.id, parent]
 	);
 	return { classe, eleveId: u.id, parent, nom };

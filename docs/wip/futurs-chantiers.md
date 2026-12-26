@@ -56,10 +56,19 @@
 - **Limite de temps sur les jeux** (2026-11-16) : aucune limite aujourd'hui. Journal :
   [presentation-parents](../archive/wip/presentation-parents-progress.md).
 - **Outils d'organisation pour les élèves** (réflexion, 2026-11-20, rien de tranché) : 40 idées
-  classées dans [outils-organisation-idees.md](outils-organisation-idees.md).
+  classées dans [outils-organisation-idees.md](outils-organisation-idees.md). Y joindre le **rangement
+  de leurs docs** sur l'accueil de la Documentation (« à réfléchir », David, 2026-12-21) : « Les
+  outils de classe du prof » (tableau blanc, diaporamas, kanban) et « Le pomodoro et les documents
+  du prof » sont dans « Élèves et classes », faute de mieux ; une rubrique « organisation » est une
+  piste. Contexte : [accueil-doc](../archive/wip/accueil-doc-progress.md).
 - **Jeux mathématiques inspirés d'ailleurs** (réflexion, 2026-12-19, rien de tranché) : recherche
   sur le web, 9 pistes détaillées (lore, moteurs, outils à créer, intérêt, attrait) et 3 questions dans
   [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
+- **Deuxième campagne des Épures d'Achras** (David, 2026-12-25 : plus tard) : rejouables à volonté, les 7 constructions
+  des lots 2 et 3 (centre d'un cercle, tangentes, hexagone, triangle et carrés), qui ne tombent aujourd'hui que dans
+  l'épure du jour. À rouvrir si des élèves finissent les 20 épures et en redemandent ; regarder d'abord, après la
+  rentrée de janvier, combien jouent l'épure du jour et s'ils réussissent les figures longues. À trancher : ordre,
+  déblocage, gidouilles. Journal : [epures-achras](../archive/wip/epures-achras-progress.md).
 - **Un « coup défi » dans la Descente** (2026-12-19, à reparler après l'ouverture de la
   Descente) : un coup à part, plus long (une grille à rayer…), qui ferait beaucoup de dégâts (par
   exemple la moitié des points de vie de la Bête) ; variante : un défi réservé à la grosse Bête.
@@ -86,9 +95,56 @@
   [suite-fleches](../archive/wip/suite-fleches-progress.md) (Q8).
 - **Formes de série** (2026-11-12) : saisie dans les séries de chapitre (si l'usage la demande) ;
   retirer `with_help` / `phase_blocage`. Journal : [formes-de-serie](../archive/wip/formes-de-serie-progress.md) § Suites.
+- **Doublons de l'arbre des notions** (David, 2026-12-21) : un même contenu rangeable à deux nœuds
+  (second degré à trois endroits, x² = k, division euclidienne, contraposée…). Sans effet sur les
+  thèmes (la table de correspondance les absorbe) ; gêne seulement le filtre Notion. À reprendre si
+  ce filtre le demande. Revue complète : journal [annales-bac](../archive/wip/annales-bac-progress.md) § « Doublons : revue
+  complète ».
+- **Points du programme mal placés dans l'arbre** (David, 2026-12-21, ex-Q8.3 du chantier `annales-bac`) :
+  ~13 points accrochés au mauvais nœud (point de 1re sur la notion parente, sous-notion qui ne porte que le
+  point de Terminale ; cas « suite auxiliaire » en 1re). Ne sert plus au niveau des exercices (lu sur leurs
+  points) ; sert encore aux points proposés à la saisie et au repli par les nœuds. Constat : journal
+  [annales-bac](../archive/wip/annales-bac-progress.md) § Q8.
+- **Thèmes d'exercice du collège et du primaire** (ADR 0058, 2026-12-21) : les 59 thèmes couvrent le lycée ;
+  ceux du collège et du primaire sont à écrire, avec leurs nœuds. Table validée du lycée :
+  [annales-bac-table-themes](../archive/wip/annales-bac-table-themes.md).
+- **Sujets de l'épreuve anticipée** (2026-12-23) : pour un même centre et un même mois, il y a trois sujets
+  (spécialité, hors spécialité, technologique) que `exam_papers` ne distingue pas. À régler avant de les importer.
 
 ## Modèles de questions et programmes
 
+- **Modèles qui peuvent se servir du bloc « nombre aléatoire entre a et b »** (David, 2026-12-24 ;
+  outil 125, #4522). L'élève peut maintenant **écrire** une simulation dans ` ```calcul ` (`niveau: 3e`) ;
+  aucun modèle ne le demande encore, on fait seulement choisir, lire ou compléter. Relevé vérifié
+  en prod le 2026-12-24 (tous publiés) ; les programmes ci-dessous passent le contrôle du bloc.
+  - **À compléter d'une variation « écris le programme »** :
+    - `c7928fc7` « Simuler deux épreuves indépendantes » (3-034) : somme de deux dés
+      (`afficher nombre aléatoire entre 1 et 6 + nombre aléatoire entre 1 et 6`) ; nombre de Pile sur deux pièces. La v0
+      fait déjà choisir entre ces tirages et « un nombre entre 2 et 12 », que le bloc compte faux.
+    - `6e99d291` « Écrire un programme pour résoudre un problème (3e) » (3-051) : compter les 6 sur
+      un nombre de lancers choisi (`répéter nombre [ … ]`, `essais: 1 ; 2`).
+  - **À doubler d'un modèle neuf « écrire »** (3-051, série « Simuler avec un programme · Algorithmes »
+    de 3e, faite en Scratch à lire faute de l'outil) :
+    - `9f4ddef8` « Scratch : que simule ce programme ? » → simuler un dé, une pièce, deux dés ;
+    - `2e131398` « Scratch : compléter une simulation de deux dés » → compter les sommes égales à 7,
+      les doubles ;
+    - `10e7dfde` « Scratch : la fréquence affichée par une simulation » → afficher `compteur ÷ nombre` ;
+    - `57d6c759` « Méthode : quel tirage au hasard pour simuler l'expérience ? » (3-034, à choix) →
+      écrire le tirage au lieu de le choisir.
+  - **Bloqués par le niveau** : `982e0271`, `f5fad2c2`, `017bb29c` (simulations Scratch de 4e, 4-068).
+    Le bloc est réservé à la 3e ; l'ouvrir en 4e est à décider par David.
+  - **Avant d'écrire** : l'outil doit être en production (`deploy:prod`) avant de publier ou de
+    retoucher un modèle ; jamais un grand nombre de lancers imposé (refusé : trop de cas). Règles :
+    [blockly.md](../systeme/blockly.md) § Nombre aléatoire.
+- **Revoir la lecture en syntaxe custom des formules `$…$` des modèles** (David, 2026-12-25, écart V392).
+  Entre dollars, c'est censé être du LaTeX, lu par le seul parseur LaTeX, comme dans les fiches. Dans un
+  modèle, le site relit d'abord toute la formule en syntaxe custom et ne la garde en LaTeX que s'il
+  n'y arrive pas : la même écriture change donc de sens selon ce qui l'entoure (`$4!=24$` s'affichait
+  « 4 ≠ 24 », `$6!=6\times5!$` était juste). Origine : les valeurs tirées s'insèrent en syntaxe custom
+  (`e8731b6cd`, 2026-02-03). Piste : ne convertir que la valeur insérée. À mesurer d'abord : les modèles
+  qui comptent sur cette lecture (`$a/b$` rendu en fraction), et ce qui s'y est greffé (coefficients
+  nettoyés `1x` → `x`, sens de `AB`, cases `?`, grandeurs). Code : `convertMathZonesToLatex`,
+  `src/lib/questions/generator/content-resolver.ts`.
 - **Préparations de 2de à compléter** (2026-12-17) : le chantier `seconde` est clos, mais son tableau
   « Préparations à revoir » attend des Cours du collège (règle des signes, moyenne pondérée, fréquence,
   multiples et critères, résolution d'équation). À relire à chaque chapitre de 4e ou
@@ -104,8 +160,8 @@
 - **Tags : chantier à reprendre entièrement** (David, 2026-12-20, pendant la phase 0 d'`annales-bac`) :
   les tags d'exercices font doublon avec le classement (les plus employés sont des notions :
   « polynômes du second degré » 34, « dérivée » 21, « intégration » 13). Important, à revoir
-  complètement, hors du chantier `annales-bac`. Mesures : journal `docs/wip/annales-bac-progress.md`
-  (branche `feat/annales-bac` tant qu'elle n'est pas mergée). Le point précédent (tags des modèles)
+  complètement, hors du chantier `annales-bac`. Mesures : journal
+  [annales-bac](../archive/wip/annales-bac-progress.md). Le point précédent (tags des modèles)
   s'y rattache.
 - **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
   au registre des écarts à l'ouverture. Journal : [registre-reference](../archive/wip/registre-reference-progress.md).
@@ -130,6 +186,12 @@
 - **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :
   `docs/Chiphres/lore-pataphysique.md` § VII. À trancher : qui voit le grade, galons au plus, points
   de l'année d'avant. Journal : [ordre-grande-passoire](../archive/wip/ordre-grande-passoire-progress.md).
+- **Cache-cache : le pack des polyèdres** (2026-12-21, clôture de `qui-est-ce`) : dernier pack de
+  l'ordre de D6 (entiers, fractions, figures, courbes faits). Phase 0 d'abord : niveau, ce que montre
+  la carte, liste des questions. Point de départ : `src/lib/utils/guess-who/polyhedron-properties.ts`
+  sur la branche `origin/claude/guess-who-math-game-hOQCl` (à relire, pas à copier tel quel), et
+  les autres packs qu'elle propose (expressions…). Détail :
+  [qui-est-ce](../archive/wip/qui-est-ce-progress.md).
 - **Messagerie privée** (2026-11-22, « délicat avec le RGPD », pas urgent) : cassée et sans lien qui
   y mène. Question d'abord : la réparer, la réparer et l'ouvrir, ou la retirer. Écarts :
   `docs/systeme/messagerie-et-moderation.md`.

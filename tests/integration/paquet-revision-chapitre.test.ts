@@ -445,12 +445,12 @@ describe('paquet de révision calculé du chapitre', () => {
 		});
 
 		it('L6 : question de cours révisée dans le chapitre, jamais ajoutée au Programme', async () => {
-			const { status } = await submit(student, chapterVisible, { templateId: T.course, grade: 4 });
+			const { status } = await submit(student, chapterVisible, { templateId: T.course, grade: 3 });
 			expect(status).toBe(200);
 			expect((await memory(student.id, T.course))?.total_reviews).toBe(1);
 			// Trace comme au Programme (Q113 ne porte que sur l'entrée dans le paquet)
 			expect(await attempts(student.id, T.course)).toEqual([
-				{ success: true, grade: 4, source: 'student_self', place: 'review', with_help: false }
+				{ success: true, grade: 3, source: 'student_self', place: 'review', with_help: false }
 			]);
 
 			const { data: cards, error } = await service

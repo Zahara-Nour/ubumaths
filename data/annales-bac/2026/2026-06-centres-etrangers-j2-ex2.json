@@ -1,0 +1,26 @@
+{
+	"title": "Publier ou non sur un réseau social, selon son âge",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"concentration"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-531"
+	],
+	"tags": [],
+	"official": "26-MATJ2G11",
+	"notes": [
+		"« événement » harmonisé en « évènement ».",
+		"Partie C : l'indépendance des 150 variables n'est pas écrite dans le sujet (« en respectant les mêmes conditions ») ; la correction la pose et le dit à l'élève par une remarque."
+	]
+}

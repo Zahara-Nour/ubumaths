@@ -37,6 +37,7 @@ import { constructionWordIn } from '#lib/atelier/construction-read.ts';
 import { withoutMeasureCalls } from '#lib/atelier/measures-read.ts';
 import { looksLikePoint } from '#lib/atelier/geometry.ts';
 import { previewInput, runInput, type CalcResult, type LineSession } from '#lib/conduite/line.ts';
+import { ungroupNumbers } from '#lib/mathAST/digit-grouping.ts';
 import { bareHolderOf } from '#lib/conduite/bare-holder.ts';
 import { calcTextOf, commandWords, type CommandWord } from '#lib/atelier/natural-input.ts';
 import {
@@ -230,21 +231,6 @@ const CALCULATOR_LAW_COMMANDS = { ...FRENCH_LAW_COMMANDS, geometric: 'géométri
  */
 const ZERO_POWER_ZERO =
 	/(?<![\d,])(?:0(?:,0+)?|\(\s*0(?:,0+)?\s*\))\s*\^\s*(?:\{\s*0(?:,0+)?\s*\}|0(?![\d,]))/;
-
-/**
- * Un nombre écrit avec des espaces de milliers (`1 000 000`, `12 345`) : un à
- * trois chiffres, puis des groupes de trois (V232). Pas derrière une virgule.
- */
-const THOUSANDS = /(?<![\d,])(\d{1,3})((?: \d{3})+)(?!\d)/g;
-
-/**
- * `1 000 000/4` tapé au clavier : le champ ne met en fraction que le dernier
- * groupe (`1\,000\,\frac{000}{4}`). Le nombre entier passe au numérateur
- * (V232, vu à l'écran le 2026-12-07). Groupes 1 et 2 : le nombre avant la
- * fraction ; groupe 3 : le numérateur, un groupe de trois chiffres.
- */
-const THOUSANDS_BEFORE_FRACTION =
-	/(?<![\d,}])(\d{1,3})((?:(?:\\,|\\ |~|\s)+\d{3})*)(?:\\,|\\ |~|\s)+\\frac\{(\d{3})\}/g;
 
 /** « 20 % de 80 » : « de » après un pourcentage se lit × (V231). */
 const PERCENT_OF = /\\%\s*de(?![A-Za-zÀ-ÿ])\s*/g;
@@ -501,17 +487,8 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		return refusal('Ans n’a pas encore de valeur : fais d’abord un calcul.');
 	const withAns = citesAns ? typed.replace(ANS, () => `\\left(${ans}\\right)`) : typed;
 
-	const grouped = withAns.replace(
-		THOUSANDS_BEFORE_FRACTION,
-		(whole: string, head: string, groups: string, numerator: string) =>
-			// Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
-			// `2 \frac{360}{4}` reste 2 × 360/4 (revue)
-			groups !== '' || numerator === '000'
-				? `\\frac{${head}${groups.replace(/\D/g, '')}${numerator}}`
-				: whole
-	);
 	// `X ~ B(10 ; 0,5)` collé : le champ lit « ~ » comme une espace, `\sim` est la loi
-	const tilde = grouped.replace(DECLARED_TILDE, '$1\\sim ');
+	const tilde = withAns.replace(DECLARED_TILDE, '$1\\sim ');
 	const converted = calcTextOf(tilde, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
 	let text = converted.text;
@@ -547,9 +524,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	if (command === undefined) {
 		// Hors commande : `1 000 000` est un nombre, « 20 % de 80 » un produit.
 		// Une commande garde ses espaces, qui séparent ses arguments
-		text = text
-			.replace(THOUSANDS, (_, head: string, groups: string) => head + groups.replaceAll(' ', ''))
-			.replace(PERCENT_OF, '\\% \\times ');
+		text = ungroupNumbers(text).replace(PERCENT_OF, '\\% \\times ');
 	}
 	const session = lineSessionOf(engine, memory, angleUnit);
 
@@ -773,6 +748,8 @@ function lineSessionOf(
 		atelier: bareHolderOf(memory),
 		engine: engine.registry,
 		fullPrecision: true,
+		// Les réponses relues (`Ans`, exacte / approchée) : chiffres non groupés (V341)
+		ungrouped: true,
 		readContext: (context) => inCalculatorUnit(context, angleUnit)
 	};
 }

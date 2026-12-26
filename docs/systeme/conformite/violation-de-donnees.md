@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 verifie: 2026-12-08
 ---
 

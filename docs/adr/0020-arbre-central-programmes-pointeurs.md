@@ -1,6 +1,6 @@
 # 0020 — L'arbre des notions est central ; les programmes pointent l'arbre
 
-- **Statut** : acceptée (complète et amende [0019](0019-classement-branche-notion-sous-notion.md))
+- **Statut** : acceptée (complète et amende [0019](0019-classement-branche-notion-sous-notion.md) ; point 1 amendé par [0058](0058-classement-des-exercices.md) : les thèmes d'exercice, liste à part de l'arbre)
 - **Date** : 2026-10-07 · **Décidée par** : David
 
 ## Contexte

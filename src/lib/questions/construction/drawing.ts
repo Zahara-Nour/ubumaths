@@ -75,6 +75,7 @@ import { paveSolution } from './pave';
 import { ruledPolygonCorrection, ruledPolygonRulers, ruledPolygonSolution } from './ruled-polygon';
 import { diagonalRectangleCorrection, diagonalRectangleSolution } from './diagonal-rectangle';
 import { losangeCorrection, losangeSolution } from './losange';
+import { regularSolution } from './regular';
 import {
 	triangleCorrection,
 	triangleRulers,
@@ -799,6 +800,7 @@ export function solutionLines(
 		}
 		// Outil n° 106 : les côtés du losange qui ne sont pas tracés
 		if (check.kind === 'losange') return losangeSolution(check, points, shapes, drawn);
+		if (check.kind === 'regulier') return regularSolution(check, points, shapes);
 		// Outil n° 45 (figure composée) : le segment qui joint les deux points
 		if (check.kind === 'segment_par') {
 			const [a, b] = check.points.map((name) => points.get(name));

@@ -1,0 +1,209 @@
+{
+	"id": "8de0b16e-9392-462b-a1a7-f8c915e8e3d9",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > cube et pavé",
+		"point": "5-050"
+	},
+	"title": "Méthode : calculer avec le volume d'un pavé droit",
+	"description": "Choisir sans calculer : même unité d'abord ; hauteur = volume ÷ (longueur × largeur) ; solide formé de deux pavés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un pavé droit mesure ${{a}}~\\unit{dm}$ de long, ${{b}}~\\unit{cm}$ de large et ${{c}}~\\unit{cm}$ de haut. Pour calculer son volume, on commence par…\n\n```choix\n- écrire les trois longueurs dans la même unité\n- multiplier les trois nombres, puis choisir une unité\n- additionner les trois longueurs\n- multiplier les trois nombres, puis multiplier le résultat par $1\\,000$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "11..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur est en $\\unit{dm}$, les autres en $\\unit{cm}$ : on écrit d'abord ${{a}}~\\unit{dm} = {{eval:10*a}}~\\unit{cm}$, puis on multiplie.",
+					"Multiplier des nombres écrits dans des unités différentes ne donne un volume ni en $\\unit{cm^3}$, ni en $\\unit{dm^3}$."
+				]
+			},
+			"hint": "Regarde bien les unités."
+		},
+		{
+			"statement": "On connaît le volume d'un pavé droit, sa longueur et sa largeur. Pour trouver sa hauteur, on…\n\n```choix\n- divise le volume par le produit de la longueur et de la largeur\n- soustrait la longueur et la largeur au volume\n- divise le volume par la somme de la longueur et de la largeur\n- multiplie le volume par la longueur et par la largeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume $=$ (longueur $\\times$ largeur) $\\times$ hauteur : la hauteur est le facteur qui manque.",
+					"On la trouve en divisant le volume par longueur $\\times$ largeur."
+				]
+			},
+			"hint": "Dans longueur $\\times$ largeur $\\times$ hauteur, quel facteur manque ?"
+		},
+		{
+			"statement": "Un solide est formé de deux pavés droits collés l'un contre l'autre. Pour calculer son volume, on…\n\n```choix\n- calcule le volume de chaque pavé, puis on les additionne\n- calcule le volume de chaque pavé, puis on les multiplie\n- additionne toutes les longueurs, puis on applique la formule du pavé\n- multiplie la plus grande longueur, la plus grande largeur et la plus grande hauteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On **découpe** le solide en pavés, on calcule chaque volume, puis on **ajoute** : les petits cubes de l'un et de l'autre se comptent ensemble.",
+					"Multiplier les plus grandes dimensions donnerait le volume d'un grand pavé qui entoure le solide."
+				]
+			},
+			"hint": "Comment compterais-tu les petits cubes des deux pavés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Même unité d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier tout de suite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : additionner",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Diviser par longueur × largeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par la somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Découper et ajouter",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier les volumes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : additionner les longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : grand pavé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

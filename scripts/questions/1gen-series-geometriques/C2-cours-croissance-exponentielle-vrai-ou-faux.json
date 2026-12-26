@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} C'est la définition : même coefficient multiplicateur à pas constant. Elle se modélise par une $\\textcolor{{{color:primary.0}}}{\\text{suite géométrique}}$."
+					"{{solution:html}}. C'est la définition : même coefficient multiplicateur à pas constant. Elle se modélise par une $\\textcolor{{{color:primary.0}}}{\\text{suite géométrique}}$."
 				]
 			},
 			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} On multiplie $10$ fois par $1{,}05$ : $1{,}05^{10}\\approx1{,}629$, soit une hausse d'environ $\\textcolor{{{color:primary.0}}}{63\\,\\%}$.",
+					"{{solution:html}}. On multiplie $10$ fois par $1{,}05$ : $1{,}05^{10}\\approx1{,}629$, soit une hausse d'environ $\\textcolor{{{color:primary.0}}}{63\\,\\%}$.",
 					"Les pourcentages ne s'ajoutent pas : chaque hausse porte sur une valeur déjà augmentée."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Chaque année, on multiplie par $0{,}9$ : la quantité diminue et se rapproche de $0$, mais reste $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$."
+					"{{solution:html}}. Chaque année, on multiplie par $0{,}9$ : la quantité diminue et se rapproche de $0$, mais reste $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$."
 				]
 			},
 			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Diviser par $2$, c'est multiplier par $\\textcolor{{{color:primary.0}}}{0{,}5}$ : suite géométrique de raison $0{,}5$, décroissance exponentielle."
+					"{{solution:html}}. Diviser par $2$, c'est multiplier par $\\textcolor{{{color:primary.0}}}{0{,}5}$ : suite géométrique de raison $0{,}5$, décroissance exponentielle."
 				]
 			},
 			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ la même quantité : c'est une croissance linéaire (suite arithmétique de raison $200$), pas exponentielle."
+					"{{solution:html}}. On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ la même quantité : c'est une croissance linéaire (suite arithmétique de raison $200$), pas exponentielle."
 				]
 			},
 			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Les écarts d'une suite géométrique de raison $q>1$ sont multipliés par $q$ à chaque étape : ils finissent par dépasser toute quantité ajoutée fixe, et la suite géométrique $\\textcolor{{{color:primary.0}}}{\\text{passe devant}}$."
+					"{{solution:html}}. Les écarts d'une suite géométrique de raison $q>1$ sont multipliés par $q$ à chaque étape : ils finissent par dépasser toute quantité ajoutée fixe, et la suite géométrique $\\textcolor{{{color:primary.0}}}{\\text{passe devant}}$."
 				]
 			},
 			"hint": "Croissance exponentielle : on multiplie par le même nombre à chaque étape. Croissance linéaire : on ajoute la même quantité."

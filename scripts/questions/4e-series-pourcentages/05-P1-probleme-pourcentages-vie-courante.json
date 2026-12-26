@@ -1,0 +1,350 @@
+{
+	"id": "6ab980ec-12e1-4604-8164-ca5f3ff3ea8c",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "4-056"
+	},
+	"title": "Problème : des pourcentages de la vie courante",
+	"description": "Comparer deux dépenses, comme 30 % de 60 € et 60 % de 30 € ; ce qui reste d'un forfait internet ; les matières grasses d'un lait",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ana dépense ${{a}}~\\%$ de ses ${{b}}~\\unit{€}$. Léo dépense ${{b}}~\\%$ de ses ${{c}}~\\unit{€}$.\n\nCelui qui dépense le plus est…\n\n```choix\nmelanger: non\n- Ana\n- Léo\n- ni Ana ni Léo : ils dépensent autant\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "b",
+					"expression": "60|70|80"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a+10*(2-k)*(3*k-1)/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ana : $\\dfrac{ {{a}} }{100} \\times {{b}} = {{eval:a*b/100;d}}~\\unit{€}$. Léo : $\\dfrac{ {{b}} }{100} \\times {{c}} = {{eval:b*c/100;d}}~\\unit{€}$.",
+					"{{if:k==0|Ana dépense le plus, même si le taux de Léo est plus grand.|}}{{if:k==1|Léo dépense le plus, même si Ana a la plus grande somme.|}}{{if:k==2|Ils dépensent autant : ${{a}}~\\%$ de ${{b}}$ et ${{b}}~\\%$ de ${{a}}$ sont égaux.|}}"
+				]
+			},
+			"hint": "Calcule la dépense de chacun, en euros."
+		},
+		{
+			"statement": "Un forfait compte ${{g}}~\\unit{Go}$ d'internet par mois. Ce mois-ci, ${{t}}~\\%$ sont déjà utilisés.\n\nIl reste $?~\\unit{Go}$.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "60|80|90|120"
+				},
+				{
+					"name": "t",
+					"expression": "25|30|35|40|45|60|65|70"
+				}
+			],
+			"conditions": ["t<g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g*(100-t)/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Part utilisée",
+							"answer": "{{eval:g*t/100;d}}",
+							"message": "C'est la part déjà **utilisée**. La question demande ce qui **reste**."
+						},
+						{
+							"label": "Taux soustrait",
+							"answer": "{{eval:g-t}}",
+							"message": "${{t}}~\\%$, ce ne sont pas ${{t}}~\\unit{Go}$ : calcule d'abord le pourcentage qui reste."
+						},
+						{
+							"label": "Pas divisé par 100",
+							"answer": "{{eval:g*(100-t)}}",
+							"message": "Tu as trouvé le bon pourcentage restant, mais il faut encore diviser par $100$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $100 - {{t}} = {{eval:100-t}}~\\%$ du forfait.",
+					"$\\dfrac{ {{eval:100-t}} }{100} \\times {{g}} = \\textcolor{{{color:primary}}}{ {{eval:g*(100-t)/100;d}} }~\\unit{Go}$."
+				]
+			},
+			"hint": "Quel pourcentage du forfait n'est pas encore utilisé ?"
+		},
+		{
+			"statement": "Les matières grasses représentent $3{,}5~\\%$ de la masse d'un lait.\n\nDans ${{m}}~\\unit{g}$ de ce lait, il y a $?~\\unit{g}$ de matières grasses.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "120|200|240|300|400|500|600"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:35*m/1000;d}}",
+					"expectedErrors": [
+						{
+							"label": "Virgule mal placée",
+							"answer": "{{eval:35*m/100;d}}",
+							"message": "$3{,}5~\\%$, c'est $0{,}035$ et non $0{,}35$ : on divise $3{,}5$ par $100$."
+						},
+						{
+							"label": "Pas divisé par 100",
+							"answer": "{{eval:35*m/10;d}}",
+							"message": "Tu as multiplié par $3{,}5$ sans diviser par $100$ : il y aurait plus de matières grasses que de lait !"
+						},
+						{
+							"label": "Taux soustrait",
+							"answer": "{{eval:m-35/10;d}}",
+							"message": "$3{,}5~\\%$ est une part de la masse du lait, pas une masse à soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3{,}5~\\% = 3{,}5 \\div 100 = 0{,}035$.",
+					"$0{,}035 \\times {{m}} = \\textcolor{{{color:primary}}}{ {{eval:35*m/1000;d}} }~\\unit{g}$."
+				]
+			},
+			"hint": "Écris $3{,}5~\\%$ en écriture décimale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Ana (18 € et 12 €)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Léo",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Léo (18 € et 24 €)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Ana",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autant (18 € et 18 €)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Ana",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Léo",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "30",
+				"b": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Juste : 52",
+			"variationIndex": 1,
+			"variables": {
+				"g": "80",
+				"t": "35"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : part utilisée",
+			"variationIndex": 1,
+			"variables": {
+				"g": "80",
+				"t": "35"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part déjà **utilisée**. La question demande ce qui **reste**."
+			}
+		},
+		{
+			"description": "Erreur prévue : taux soustrait",
+			"variationIndex": 1,
+			"variables": {
+				"g": "80",
+				"t": "35"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$35~\\%$, ce ne sont pas $35~\\unit{Go}$ : calcule d'abord le pourcentage qui reste."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par 100",
+			"variationIndex": 1,
+			"variables": {
+				"g": "80",
+				"t": "35"
+			},
+			"answers": ["5\\,200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le bon pourcentage restant, mais il faut encore diviser par $100$."
+			}
+		},
+		{
+			"description": "Juste : 7",
+			"variationIndex": 2,
+			"variables": {
+				"m": "200"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "200"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3{,}5~\\%$, c'est $0{,}035$ et non $0{,}35$ : on divise $3{,}5$ par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : pas divisé par 100",
+			"variationIndex": 2,
+			"variables": {
+				"m": "200"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par $3{,}5$ sans diviser par $100$ : il y aurait plus de matières grasses que de lait !"
+			}
+		},
+		{
+			"description": "Erreur prévue : taux soustrait",
+			"variationIndex": 2,
+			"variables": {
+				"m": "200"
+			},
+			"answers": ["196{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3{,}5~\\%$ est une part de la masse du lait, pas une masse à soustraire."
+			}
+		}
+	]
+}

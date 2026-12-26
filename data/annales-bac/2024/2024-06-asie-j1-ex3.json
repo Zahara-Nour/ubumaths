@@ -1,0 +1,26 @@
+{
+	"title": "COVID 19 : échantillon d'adultes et fiabilité d'un test",
+	"category": "application",
+	"format": "classic",
+	"themes": ["loi-binomiale", "probabilites-conditionnelles"],
+	"points": [
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-511",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TCOMP-367",
+		"TCOMP-300",
+		"TCOMP-302"
+	],
+	"tags": [],
+	"official": "24-MATJ1JA1",
+	"notes": [
+		"Source de l'introduction : adresse raccourcie (site et numéro de l'article), l'adresse complète sort de l'écran d'un téléphone.",
+		"A.2.a : « Justifiez » écrit « Justifier », comme dans les autres questions ; ponctuation des parenthèses et des guillemets corrigée ; « événement » écrit « évènement ».",
+		"Partie C : on comprend « quelle est la probabilité qu'il ait été infecté » sans condition sur le résultat du test.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

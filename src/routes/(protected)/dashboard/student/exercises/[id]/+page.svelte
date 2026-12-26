@@ -6,12 +6,15 @@
 	import { studentExerciseReturnHref } from '#lib/navigation/return-links.ts';
 	import ConsentButton from '#lib/components/ConsentButton.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
+	import GreatClassicBadge from '#lib/components/exercises/GreatClassicBadge.svelte';
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatUserError, logNonCriticalError } from '#lib/utils/errors.ts';
 	import { formatDeadlineFull, getDeadlineStatus } from '#lib/utils/dates.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import { isGreatClassic } from '#lib/exercises/great-classic.ts';
+	import { displayedGrades } from '#lib/exercises/level.ts';
+	import { exerciseCategoryLabel } from '#lib/exercises/types.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -20,9 +23,16 @@
 
 	// Libellés lisibles (V291) : jamais le code brut (`1_SPE`, `tache_complexe`)
 	const categoryLabel = $derived(
-		EXERCISE_CATEGORIES.find((c) => c.value === data.exercise.category)?.label ?? 'Non catégorisé'
+		data.exercise.category ? exerciseCategoryLabel(data.exercise.category) : 'Non catégorisé'
 	);
-	const gradeLabels = $derived((data.exercise.grades ?? []).map(formatGradeShort).join(', '));
+	// Niveau calculé et « possible aussi en… » (ADR 0058)
+	const gradeLabels = $derived(
+		displayedGrades(data.exercise.level).map(formatGradeShort).join(', ')
+	);
+
+	// « Grand classique » a sa mention : le tag ne se répète pas dessous
+	const greatClassic = $derived(isGreatClassic(data.exercise.tags));
+	const otherTags = $derived((data.exercise.tags ?? []).filter((tag) => !isGreatClassic([tag])));
 
 	// State
 	let showSolution = $state(false);
@@ -150,9 +160,12 @@
 						</h1></Card.Title
 					>
 
-					{#if data.exercise.tags && data.exercise.tags.length > 0}
+					{#if greatClassic}
+						<div class="mt-2"><GreatClassicBadge /></div>
+					{/if}
+					{#if otherTags.length > 0}
 						<div class="mt-2 flex flex-wrap gap-1">
-							{#each data.exercise.tags as tag, idx (idx)}
+							{#each otherTags as tag, idx (idx)}
 								<span class="rounded bg-secondary px-2 py-1 text-xs">{tag}</span>
 							{/each}
 						</div>

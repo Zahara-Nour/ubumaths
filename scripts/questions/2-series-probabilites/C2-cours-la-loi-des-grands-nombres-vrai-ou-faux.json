@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fréquence observée est $\\textcolor{{{color:primary.0}}}{\\text{proche}}$ de la probabilité, sauf exception : elle n'est pas égale.",
+					"{{solution:html}}. La fréquence observée est $\\textcolor{{{color:primary.0}}}{\\text{proche}}$ de la probabilité, sauf exception : elle n'est pas égale.",
 					"Sur $1\\,000$ lancers d'une pièce équilibrée, on obtient par exemple $0{,}512$ et non $0{,}5$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La pièce n'a pas de mémoire : à chaque lancer, Face a toujours la probabilité $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$.",
+					"{{solution:html}}. La pièce n'a pas de mémoire : à chaque lancer, Face a toujours la probabilité $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$.",
 					"La loi des grands nombres parle d'un grand nombre de lancers, pas du lancer suivant."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La loi des grands nombres dit que la fréquence est proche de $0{,}5$ $\\textcolor{{{color:primary.0}}}{\\text{sauf exception}}$ : un écart net est très rare, mais possible.",
+					"{{solution:html}}. La loi des grands nombres dit que la fréquence est proche de $0{,}5$ $\\textcolor{{{color:primary.0}}}{\\text{sauf exception}}$ : un écart net est très rare, mais possible.",
 					"Plus le nombre de lancers est grand, plus un tel écart est rare."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sans symétrie pour calculer une probabilité, on l'$\\textcolor{{{color:primary.0}}}{\\text{estime}}$ par une fréquence observée sur un grand nombre d'essais.",
+					"{{solution:html}}. Sans symétrie pour calculer une probabilité, on l'$\\textcolor{{{color:primary.0}}}{\\text{estime}}$ par une fréquence observée sur un grand nombre d'essais.",
 					"C'est la loi des grands nombres qui justifie ce choix de modèle."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un modèle est une $\\textcolor{{{color:primary.0}}}{\\text{approximation}}$ de la situation réelle : on distingue le modèle et la réalité.",
+					"{{solution:html}}. Un modèle est une $\\textcolor{{{color:primary.0}}}{\\text{approximation}}$ de la situation réelle : on distingue le modèle et la réalité.",
 					"Les fréquences changent d'une série d'essais à l'autre ; la probabilité du modèle reste fixe."
 				]
 			},

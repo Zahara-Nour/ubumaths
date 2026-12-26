@@ -87,6 +87,7 @@ import { transcendentalSolver, extractTranscendentalEquation } from './solvers/t
 import { extractLinearForm } from '../analysis/coefficient-utils';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { solveByPowerSubstitution } from './power-substitution';
+import { isVariablePower } from '../common/variable-base-and-exponent';
 import { containsDecimal, solveConstantBaseExponential } from './constant-base-exponential';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
 import { computeNumericValue } from '../eval/numeric-value';
@@ -2490,8 +2491,24 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 
 	let result: SolveResult | null = null;
 
+	// u^v, l'inconnue dans u et dans v : strictement positive sur son domaine,
+	// jamais nulle (V201 : f' de x^x est x^x (ln x + 1))
+	if (isVariablePower(expr, variable)) {
+		result = {
+			variable,
+			status: 'no-real-solution',
+			solutions: [],
+			equationType: 'exponential',
+			strategy: 'algebraic',
+			steps: [],
+			conclusive: true
+		};
+	}
+
 	// Try product decomposition (zero-product property) before classification
-	result = tryProductDecomposition(expr, variable, opts);
+	if (!result) {
+		result = tryProductDecomposition(expr, variable, opts);
+	}
 
 	// A power vanishes where its base does: (x²-2)² = 0 reduces to x²-2 = 0
 	if (!result) {

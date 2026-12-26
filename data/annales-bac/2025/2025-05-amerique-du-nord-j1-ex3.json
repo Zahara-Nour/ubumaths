@@ -1,0 +1,10 @@
+{
+	"title": "Droites, plan, angle et distance dans l'espace",
+	"category": "application",
+	"format": "true_false",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-336", "TSPE-354", "TSPE-365", "TSPE-367", "TSPE-369", "TSPE-562"],
+	"tags": [],
+	"official": "25-MATJ1AN1",
+	"notes": []
+}

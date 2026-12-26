@@ -1,0 +1,22 @@
+{
+	"title": "Fiabilité d'un test de dépistage du chikungunya",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-509",
+		"TSPE-596",
+		"TCOMP-302",
+		"TCOMP-239",
+		"TCOMP-345"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"« ile » écrit « île » partout : la source mélange les deux graphies.",
+		"Fin de la définition de M : point remplacé par un point-virgule."
+	]
+}

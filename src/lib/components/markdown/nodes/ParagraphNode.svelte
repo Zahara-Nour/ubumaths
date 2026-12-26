@@ -227,7 +227,7 @@
 								digitGrouping()
 							))}
 					{#key flashLatex}
-						<MathInline expression={flashLatex} syntax="latex" />
+						<MathInline expression={flashLatex} syntax="latex" bold={child.bold} />
 					{/key}
 				{:else if correctionMode && correctValues}
 					{@const latex = expressionToLatex(
@@ -240,7 +240,7 @@
 					)}
 					{@const filledLatex = replacePromptsWithValues(latex, correctValues)}
 					{#key filledLatex}
-						<MathInline expression={filledLatex} syntax="latex" />
+						<MathInline expression={filledLatex} syntax="latex" bold={child.bold} />
 					{/key}
 				{:else}
 					{#key child.expression}
@@ -264,7 +264,12 @@
 				<span class={inlineDetailClass(child.detail)}>
 					<InlineColor color={child.color}>
 						{#key child.expression}
-							<MathInline expression={child.expression} syntax={child.syntax} {genericFunctions} />
+							<MathInline
+								expression={child.expression}
+								syntax={child.syntax}
+								{genericFunctions}
+								bold={child.bold}
+							/>
 						{/key}
 					</InlineColor>
 				</span>
@@ -272,7 +277,12 @@
 				<!-- Formule d'un texte coloré `[…]{.orange}` (ADR 0042) -->
 				<InlineColor color={child.color}>
 					{#key child.expression}
-						<MathInline expression={child.expression} syntax={child.syntax} {genericFunctions} />
+						<MathInline
+							expression={child.expression}
+							syntax={child.syntax}
+							{genericFunctions}
+							bold={child.bold}
+						/>
 					{/key}
 				</InlineColor>
 			{/if}

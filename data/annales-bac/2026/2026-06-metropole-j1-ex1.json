@@ -1,0 +1,22 @@
+{
+	"title": "Cabine et véhicule : les réservations d'une traversée",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-356",
+		"1SPE-357",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-533"
+	],
+	"tags": [],
+	"official": "26-MATJ1ME1",
+	"notes": [
+		"A.1.b : « l'arbre ci-contre » devient « l'arbre ci-dessous » (mise en page).",
+		"B : « peuvent s'ajouter le prix payé » et « la réservation … sont facturés » (accords) gardés, comme dans le sujet officiel."
+	]
+}

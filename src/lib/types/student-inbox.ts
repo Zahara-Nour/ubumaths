@@ -10,6 +10,8 @@
  * (page + home widget) consume `StudentWorkInbox` directly.
  */
 
+import type { SeriesRunResult } from './series-assignment.ts';
+
 export type WorkSource =
 	| 'assessment'
 	| 'exercise'
@@ -18,6 +20,8 @@ export type WorkSource =
 	| 'python_notebook'
 	| 'python_file'
 	| 'blockly'
+	/** Série donnée à cet élève (chantier `donner-serie`). */
+	| 'series'
 	/** Travail à faire du cahier de texte, coché « Fait » par l'élève (ADR 0053). */
 	| 'homework';
 
@@ -76,6 +80,10 @@ export interface WorkItem {
 	href: string;
 	/** ISO timestamp; used as secondary sort key. */
 	assignedAt: string;
+	/** Série donnée : la consigne du prof, en texte simple. */
+	note?: string | null;
+	/** Série donnée et faite : le meilleur de ses passages terminés. */
+	seriesResult?: SeriesRunResult | null;
 	/**
 	 * Travail du cahier de texte seulement : le texte de la ligne, en ubumark,
 	 * prêt à lire (pastilles et sujets cachés retirés). La carte le rend au lieu

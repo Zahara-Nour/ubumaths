@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : une limite finie en $+\\infty$ donne une asymptote **horizontale**, d'équation $y=3$."
+					"{{solution:html}}. Faux : une limite finie en $+\\infty$ donne une asymptote **horizontale**, d'équation $y=3$."
 				]
 			},
 			"hint": "Une asymptote horizontale a une équation $y=\\ldots$ ; une asymptote verticale, $x=\\ldots$."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : une limite infinie quand $x$ tend vers $2$ donne une asymptote verticale, d'équation $x=2$."
+					"{{solution:html}}. Vrai : une limite infinie quand $x$ tend vers $2$ donne une asymptote verticale, d'équation $x=2$."
 				]
 			},
 			"hint": "Une asymptote horizontale a une équation $y=\\ldots$ ; une asymptote verticale, $x=\\ldots$."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : $f(x)=1+\\dfrac{x}{x^2+1}$ tend vers $1$ en $\\pm\\infty$ (asymptote $y=1$), et pourtant $f(0)=1$ : la courbe coupe la droite $y=1$ en $x=0$.",
+					"{{solution:html}}. Faux : $f(x)=1+\\dfrac{x}{x^2+1}$ tend vers $1$ en $\\pm\\infty$ (asymptote $y=1$), et pourtant $f(0)=1$ : la courbe coupe la droite $y=1$ en $x=0$.",
 					"Une asymptote décrit la courbe à l'infini, pas partout."
 				]
 			},

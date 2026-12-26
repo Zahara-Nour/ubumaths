@@ -3,17 +3,17 @@ import { generateExerciseSlug, isValidSlug } from '../slug-generator';
 
 describe('slug-generator', () => {
 	describe('generateExerciseSlug', () => {
-		it('should generate slug with topic', () => {
+		it('should generate slug with title', () => {
 			const slug = generateExerciseSlug('Algèbre');
 			expect(slug).toMatch(/^algebre-[a-z0-9]{8}$/);
 		});
 
-		it('should generate slug without topic', () => {
+		it('should generate slug without title', () => {
 			const slug = generateExerciseSlug();
 			expect(slug).toMatch(/^[a-z0-9]{8}$/);
 		});
 
-		it('should generate slug with null topic', () => {
+		it('should generate slug with null title', () => {
 			const slug = generateExerciseSlug(null);
 			expect(slug).toMatch(/^[a-z0-9]{8}$/);
 		});
@@ -23,7 +23,7 @@ describe('slug-generator', () => {
 			expect(slug).toMatch(/^geometrie-[a-z0-9]{8}$/);
 		});
 
-		it('should handle multi-word topics', () => {
+		it('should handle multi-word titles', () => {
 			const slug = generateExerciseSlug('Géométrie plane');
 			expect(slug).toMatch(/^geometrie-plane-[a-z0-9]{8}$/);
 		});
@@ -31,6 +31,17 @@ describe('slug-generator', () => {
 		it('should handle special characters', () => {
 			const slug = generateExerciseSlug('Fonctions (2nd degré)');
 			expect(slug).toMatch(/^fonctions-2nd-degre-[a-z0-9]{8}$/);
+		});
+
+		it('coupe un titre long entre deux mots : l’adresse tient dans 100 caractères', () => {
+			const slug = generateExerciseSlug(
+				'Étude de la propagation des connexions stables à un réseau dans une très grande ville'
+			);
+			expect(slug).toMatch(
+				/^etude-de-la-propagation-des-connexions-stables-a-un-reseau-[a-z0-9]{8}$/
+			);
+			expect(isValidSlug(slug)).toBe(true);
+			expect(generateExerciseSlug('a'.repeat(200))).toMatch(/^a{60}-[a-z0-9]{8}$/);
 		});
 
 		it('should generate unique slugs', () => {

@@ -19,13 +19,14 @@
  * en local est signalée.
  *
  * Signale aussi, dans le Typst produit, les erreurs de formule rendues en texte
- * (« Unexpected… ») et les mots découpés lettre par lettre (`c o s`).
+ * (« Unexpected… ») et les mots découpés lettre par lettre (`a i r e`).
  *
  * Usage : pnpm tsx scripts/fiches/rendu-fiche.ts <dossier> [titre de la fiche]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { copierImagesLocales } from './images-locales';
+import { motsDecoupes } from './mots-decoupes';
 import { WorksheetGenerator } from '#lib/typst/generators/worksheet-generator.ts';
 import { STUDENT_STYLE_TEMPLATE } from '#lib/typst/templates/default-templates.ts';
 import type {
@@ -178,7 +179,7 @@ for (const doc of DOCUMENTS) {
 	writeFileSync(sortie, typst);
 
 	const erreurs = typst.match(/Unexpected|Expected|Unknown command|Could not parse/g) ?? [];
-	const decoupes = [...new Set(typst.match(/\b([a-z] ){3,}[a-z]\b/g) ?? [])];
+	const decoupes = motsDecoupes(typst);
 	alertes += erreurs.length + decoupes.length;
 	console.log(
 		`${doc.nom}.typ : ${liste.length} exercices` +

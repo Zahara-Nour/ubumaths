@@ -13,8 +13,10 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { page as screen } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import PalotinPresence from '../PalotinPresence.svelte';
+import PalotinSeanceBadge from '../PalotinSeanceBadge.svelte';
 import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { LAST_PASSAGE_KEY, notifyBuddyActivity } from '../palotin-presence';
 import { playSeanceReaction, SEANCE_PASSAGE_DURATION } from '../seance-reactions';
@@ -138,7 +140,8 @@ async function settle(ms = 300) {
 	await new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+	await screen.viewport(1280, 800);
 	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
 	forgetChatterieAnnouncement();
 	vi.mocked(afterNavigate).mockClear();
@@ -358,6 +361,90 @@ describe('PalotinPresence — séances', () => {
 		expect(avatarButton()).toBeNull();
 		expect(calls(MATHOUX_URL)).toHaveLength(0);
 		expect(calls(WELCOME_BACK_URL)).toHaveLength(0);
+	});
+
+	// Au-dessus de la page depuis V346 : il s'efface sous la calculatrice d'une question
+	// ouverte, comme le Palotin de l'accueil (`data-sous-calculatrice`)
+	it('Entraînement : masqué pendant que la calculatrice est ouverte', async () => {
+		at('/automaths/test');
+		mockServer({ napping: 0, presence: { buddy, returnAfterPause: false } });
+		await render(PalotinPresence);
+
+		await vi.waitFor(() => expect(badge()).not.toBeNull());
+		const presence = document.querySelector('[data-testid="palotin-presence"]');
+		expect(presence?.hasAttribute('data-sous-calculatrice')).toBe(true);
+	});
+});
+
+describe('PalotinPresence — séance au téléphone (E122)', () => {
+	const inHeader = () =>
+		document.querySelector<HTMLButtonElement>('button[aria-label="Appeler Pile"][aria-expanded]');
+	const fixedPresence = () => document.querySelector('[data-testid="palotin-presence"]');
+
+	beforeEach(async () => {
+		await screen.viewport(393, 659);
+	});
+
+	it('l’écusson est dans la ligne « Quitter », plus en bas à droite', async () => {
+		at('/automaths/test');
+		mockServer({});
+		await render(PalotinSeanceBadge);
+		await render(PalotinPresence);
+
+		await vi.waitFor(() => expect(inHeader()).not.toBeNull());
+		expect(document.querySelectorAll('[data-testid="palotin-badge"]')).toHaveLength(1);
+		expect(fixedPresence()?.querySelector('button')).toBeNull();
+		// Masqué avec la fiche quand la calculatrice d'une question est ouverte
+		expect(inHeader()?.hasAttribute('data-sous-calculatrice')).toBe(true);
+	});
+
+	it('le toucher ouvre la fiche du Palotin, le retoucher la ferme', async () => {
+		at('/automaths/test');
+		mockServer({});
+		await render(PalotinSeanceBadge);
+		await render(PalotinPresence);
+		await vi.waitFor(() => expect(inHeader()).not.toBeNull());
+
+		inHeader()?.click();
+		await vi.waitFor(() => expect(inHeader()?.getAttribute('aria-expanded')).toBe('true'));
+		expect(avatarButton()).not.toBeNull();
+		inHeader()?.click();
+		await vi.waitFor(() => expect(avatarButton()).toBeNull());
+	});
+
+	it('la réaction du Palotin reste en bas à droite', async () => {
+		at('/automaths/test');
+		mockServer({});
+		await render(PalotinSeanceBadge);
+		await render(PalotinPresence);
+		await vi.waitFor(() => expect(inHeader()).not.toBeNull());
+
+		const played = playSeanceReaction('streak');
+		await vi.waitFor(() => expect(CORRECT).toContain(bubbleText()));
+		expect(fixedPresence()?.contains(avatarButton())).toBe(true);
+		await played;
+		await vi.waitFor(() => expect(avatarButton()).toBeNull());
+	}, 8000);
+
+	it('hors séance, l’écusson reste en bas à droite', async () => {
+		mockServer({});
+		await render(PalotinSeanceBadge);
+		await render(PalotinPresence);
+
+		await vi.waitFor(() => expect(badge()).not.toBeNull());
+		expect(inHeader()).toBeNull();
+		expect(fixedPresence()?.contains(badge())).toBe(true);
+	});
+
+	it('Palotin démonté : l’écusson quitte la ligne « Quitter »', async () => {
+		at('/automaths/test');
+		mockServer({});
+		await render(PalotinSeanceBadge);
+		const view = await render(PalotinPresence);
+		await vi.waitFor(() => expect(inHeader()).not.toBeNull());
+
+		await view.unmount();
+		await vi.waitFor(() => expect(inHeader()).toBeNull());
 	});
 });
 

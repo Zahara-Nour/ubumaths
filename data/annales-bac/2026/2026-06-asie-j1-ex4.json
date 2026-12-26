@@ -1,0 +1,19 @@
+{
+	"title": "La fonction sin(x)/x sur l'intervalle ]0 ; 2π]",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["fonctions-trigonometriques", "derivation", "continuite-tvi", "limites-fonctions"],
+	"points": [
+		"TSPE-413",
+		"TSPE-454",
+		"TSPE-459",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-403",
+		"1SPE-268",
+		"1SPE-285"
+	],
+	"tags": [],
+	"official": "26-MATJ1JA1",
+	"notes": []
+}

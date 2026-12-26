@@ -1,0 +1,22 @@
+{
+	"title": "Une suite avec logarithme au tableur et en Python",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": [
+		"TSPE-386",
+		"TSPE-447",
+		"TSPE-577",
+		"TSPE-385",
+		"TSPE-392",
+		"1SPE-377",
+		"1SPE-225"
+	],
+	"tags": ["python", "tableur"],
+	"official": null,
+	"notes": [
+		"Question 2.a : la feuille de calcul est « ci-dessous » et non « ci-contre », à cause de la mise en page.",
+		"Feuille de calcul, cellule B10 : « 6,6450909 7 » corrigé en « 6,64509097 ».",
+		"Question 4 : le programme utilise ln, qui n'existe pas dans le module math de Python (log) ; laissé tel quel, signalé dans la correction."
+	]
+}

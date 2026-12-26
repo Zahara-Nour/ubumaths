@@ -11,7 +11,7 @@
  * du pack demandé quand l'invitation existait déjà). Erreurs : 400 (pack inconnu), 403 (pas élève,
  * sans école, sans consentement), 409 (3 parties en cours), 429.
  *
- * Chantier : docs/wip/qui-est-ce-progress.md ; serveur :
+ * Chantier : docs/archive/wip/qui-est-ce-progress.md ; serveur :
  * src/lib/server/polonais-masque/duel.ts.
  */
 import type { RequestHandler } from './$types';

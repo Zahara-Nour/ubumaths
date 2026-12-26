@@ -157,9 +157,20 @@ function isNarrow(page: Page): boolean {
 	return (page.viewportSize()?.width ?? 1280) < 768;
 }
 
-/** Le bouton « Lecture facilitée » : dans l'en-tête (ordinateur) ou dans le menu ouvert (téléphone) */
+/**
+ * Le bouton s'atteint par le menu : au téléphone, sauf pendant une série. Elle est en plein écran
+ * par-dessus l'en-tête et porte son propre bouton, à côté de « Quitter » (E103, #3967).
+ */
+async function throughMenu(page: Page): Promise<boolean> {
+	return isNarrow(page) && (await page.locator('.series-fullscreen').count()) === 0;
+}
+
+/**
+ * Le bouton « Lecture facilitée » : dans l'en-tête (ordinateur), dans le menu ouvert (téléphone) ou
+ * dans la série en plein écran
+ */
 async function easyControl(page: Page): Promise<Locator> {
-	if (isNarrow(page)) {
+	if (await throughMenu(page)) {
 		await page.keyboard.press('Escape');
 		await page.getByRole('button', { name: 'Ouvrir le menu' }).locator('visible=true').click();
 		const inMenu = page.getByRole('dialog').getByRole('button', { name: 'Lecture facilitée' });
@@ -188,7 +199,7 @@ async function easyControl(page: Page): Promise<Locator> {
  * doigt (écart, voir le test « menu mobile ») : on le clique par le DOM pour jouer le reste de la ligne.
  */
 async function pressControl(page: Page, control: Locator): Promise<void> {
-	if (isNarrow(page)) {
+	if (await throughMenu(page)) {
 		await control.evaluate((el) => (el as HTMLElement).click());
 		await page.keyboard.press('Escape');
 	} else {
@@ -591,8 +602,8 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 		'Verifs9 : la phrase commence par [« la somme »]{.bleu} : son premier terme est [« le produit de 3 par 5 »]{.orange}, soit [$3 \\times 5$]{.orange}.';
 	const created = await sql<{ id: string }>(
 		withFirstVersion(
-			`insert into exercises (title, source, grades, topic, created_by, category)
-			 values ('Verifs9 couleurs', 'verifs9c', '{}', 'Verifs9', $1, 'automatisme') returning id`,
+			`insert into exercises (title, source, created_by, category)
+			 values ('Verifs9 couleurs', 'verifs9c', $1, 'technique') returning id`,
 			{ variations: '$2::jsonb' }
 		),
 		[

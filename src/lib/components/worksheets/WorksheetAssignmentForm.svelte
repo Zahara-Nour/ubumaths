@@ -14,7 +14,6 @@
 	- Individual student selection with MultiClassStudentSelector
 	- Create and Edit modes
 	- Availability dates configuration
-	- Online consultation mode toggle
 
 	Note: Correction settings (mode, publication date, per-exercise visibility)
 	are managed separately via CorrectionManager after assignment creation.
@@ -43,8 +42,9 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MultiClassStudentSelector from '#lib/components/worksheets/MultiClassStudentSelector.svelte';
 	import AssignmentGroupsEditor from '#lib/components/worksheets/AssignmentGroupsEditor.svelte';
+	import { toDatetimeLocal } from '#lib/utils/datetime-local.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-	import { Loader2, Users, Calendar, Monitor, Info } from '@lucide/svelte';
+	import { Loader2, Users, Calendar, Info } from '@lucide/svelte';
 	import type {
 		WorksheetAssignmentInsert,
 		WorksheetAssignmentWithRelations
@@ -173,17 +173,12 @@
 	// Availability dates
 	let availableFrom = $state<string>(
 		initialAssignment?.available_from
-			? new Date(initialAssignment.available_from).toISOString().slice(0, 16)
-			: new Date().toISOString().slice(0, 16)
+			? toDatetimeLocal(initialAssignment.available_from)
+			: toDatetimeLocal(new Date())
 	);
 	let closesAt = $state<string>(
-		initialAssignment?.closes_at
-			? new Date(initialAssignment.closes_at).toISOString().slice(0, 16)
-			: ''
+		initialAssignment?.closes_at ? toDatetimeLocal(initialAssignment.closes_at) : ''
 	);
-
-	// Online consultation mode (allows students to view the worksheet online)
-	let showCorrections = $state<boolean>(initialAssignment?.show_corrections ?? false);
 
 	// Version de la fiche (ADR 0050, Q13) : celle de l'affectation, sinon la dernière prête
 	// svelte-ignore state_referenced_locally
@@ -357,7 +352,7 @@
 				if (groupsDirty && !groupsConfirmed && !(await checkGroups(assignment.id))) return;
 				await updateAssignment();
 				if (groupsDirty) await putGroups(assignment.id, { confirm: true });
-				toaster.success('Assignation mise a jour');
+				toaster.success('Assignation mise à jour');
 			} else {
 				const count = await createAssignment();
 				toaster.success(createdMessage(count));
@@ -432,7 +427,6 @@
 			// Default to manual mode - corrections are configured after creation
 			correction_release_mode: 'manual',
 			correction_release_at: null,
-			show_corrections: showCorrections,
 			status: 'active',
 			created_by: '', // Will be set by the API
 			// Sans menu, le serveur prend la dernière version prête
@@ -452,7 +446,7 @@
 		const data = await response.json();
 
 		if (!response.ok) {
-			throw new Error(data.message || "Erreur lors de la creation de l'assignation");
+			throw new Error(data.message || "Erreur lors de la création de l'assignation");
 		}
 		return Array.isArray(data.assignments) ? data.assignments.length : 1;
 	}
@@ -471,7 +465,6 @@
 			guidance_level: readGuidanceLevel(guidanceLevel),
 			available_from: availableFrom ? new Date(availableFrom).toISOString() : undefined,
 			closes_at: closesAt ? new Date(closesAt).toISOString() : null,
-			show_corrections: showCorrections,
 			...(versionChanged ? { worksheet_version_id: versionId } : {}),
 			...(trackChanged ? { worksheet_track_id: trackId } : {})
 		};
@@ -485,7 +478,7 @@
 		const data = await response.json();
 
 		if (!response.ok) {
-			throw new Error(data.message || "Erreur lors de la mise a jour de l'assignation");
+			throw new Error(data.message || "Erreur lors de la mise à jour de l'assignation");
 		}
 	}
 </script>
@@ -500,7 +493,7 @@
 			<Card.Description>
 				{isEditMode
 					? `Modifier l'assignation de "${worksheetTitle}"`
-					: `Assigner "${worksheetTitle}" a un ${lore.entities.class} ou a des eleves choisis`}
+					: `Assigner "${worksheetTitle}" à un ${lore.entities.class} ou à des élèves choisis`}
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-6">
@@ -542,7 +535,7 @@
 					<Label>{isEditMode ? lore.entities.class : `${lore.entities.class}s`} *</Label>
 					{#if classes.length === 0}
 						<p class="text-sm text-muted-foreground">
-							Aucun {lore.entities.class} disponible. Creez d'abord un {lore.entities.class}.
+							Aucun {lore.entities.class} disponible. Créez d'abord un {lore.entities.class}.
 						</p>
 					{:else if isEditMode}
 						<MySelect
@@ -559,7 +552,7 @@
 							value={selectedClassIds}
 							onValueChange={changeSelectedClasses}
 							items={classItems}
-							placeholder="Selectionnez un ou plusieurs {lore.entities.class}s"
+							placeholder="Sélectionnez un ou plusieurs {lore.entities.class}s"
 						/>
 						<p class="text-xs text-muted-foreground">
 							{selectedClassIds.length > 1
@@ -593,8 +586,8 @@
 			{#if !isValid}
 				<p class="text-sm text-destructive">
 					{target === 'class'
-						? `Selectionnez au moins un ${lore.entities.class}.`
-						: 'Selectionnez au moins un eleve.'}
+						? `Sélectionnez au moins un ${lore.entities.class}.`
+						: 'Sélectionnez au moins un élève.'}
 				</p>
 			{/if}
 
@@ -676,7 +669,7 @@
 
 			<!-- Optional title override -->
 			<div class="space-y-2">
-				<Label for="title">Titre personnalise (optionnel)</Label>
+				<Label for="title">Titre personnalisé (optionnel)</Label>
 				<Input
 					id="title"
 					bind:value={title}
@@ -686,11 +679,11 @@
 
 			<!-- Instructions -->
 			<div class="space-y-2">
-				<Label for="instructions">Instructions supplementaires</Label>
+				<Label for="instructions">Instructions supplémentaires</Label>
 				<Textarea
 					id="instructions"
 					bind:value={instructions}
-					placeholder="Instructions speciales pour les eleves..."
+					placeholder="Instructions spéciales pour les élèves..."
 					rows={3}
 				/>
 			</div>
@@ -701,10 +694,10 @@
 					<MyCheckbox id="individualized" bind:checked={individualized} />
 					<div class="space-y-1">
 						<Label for="individualized" class="cursor-pointer font-normal">
-							{lore.learning.exercise}s individualises
+							{lore.learning.exercise}s individualisés
 						</Label>
 						<p class="text-xs text-muted-foreground">
-							Chaque eleve recevra une version personnalisee avec des valeurs differentes
+							Chaque élève recevra une version personnalisée avec des valeurs différentes
 						</p>
 					</div>
 				</div>
@@ -716,14 +709,14 @@
 		<Card.Header>
 			<Card.Title class="flex items-center gap-2">
 				<Calendar class="h-5 w-5" />
-				Disponibilite
+				Disponibilité
 			</Card.Title>
 		</Card.Header>
 		<Card.Content class="space-y-4">
 			<div class="grid gap-4 md:grid-cols-2">
 				<!-- Available from -->
 				<div class="space-y-2">
-					<Label for="available-from">Disponible a partir de</Label>
+					<Label for="available-from">Disponible à partir de</Label>
 					<Input id="available-from" type="datetime-local" bind:value={availableFrom} />
 				</div>
 
@@ -731,33 +724,7 @@
 				<div class="space-y-2">
 					<Label for="closes-at">Visible jusqu'au (optionnel)</Label>
 					<Input id="closes-at" type="datetime-local" bind:value={closesAt} />
-					<p class="text-xs text-muted-foreground">Laissez vide pour une visibilite indefinie</p>
-				</div>
-			</div>
-		</Card.Content>
-	</Card.Root>
-
-	<Card.Root>
-		<Card.Header>
-			<Card.Title class="flex items-center gap-2">
-				<Monitor class="h-5 w-5" />
-				Consultation en ligne
-			</Card.Title>
-			<Card.Description>
-				Permettre aux eleves de faire la feuille sur leur tableau de bord
-			</Card.Description>
-		</Card.Header>
-		<Card.Content class="space-y-4">
-			<div class="flex items-start space-x-3">
-				<MyCheckbox id="show-corrections" bind:checked={showCorrections} />
-				<div class="space-y-1">
-					<Label for="show-corrections" class="cursor-pointer font-normal">
-						Activer la consultation en ligne
-					</Label>
-					<p class="text-xs text-muted-foreground">
-						Les eleves pourront faire les {lore.learning.exercise}s directement depuis leur tableau
-						de bord.
-					</p>
+					<p class="text-xs text-muted-foreground">Laissez vide pour une visibilité indéfinie</p>
 				</div>
 			</div>
 		</Card.Content>
@@ -769,10 +736,10 @@
 		<Alert.Title>Gestion des corrections</Alert.Title>
 		<Alert.Description>
 			{#if isEditMode}
-				Les corrections se gerent depuis la vue de l'assignation (cliquez sur la carte de
+				Les corrections se gèrent depuis la vue de l'assignation (cliquez sur la carte de
 				l'assignation).
 			{:else}
-				Apres creation, vous pourrez configurer quand et comment les corrections sont publiees.
+				Après création, vous pourrez configurer quand et comment les corrections sont publiées.
 			{/if}
 		</Alert.Description>
 	</Alert.Root>
@@ -787,9 +754,9 @@
 		<Button onclick={handleSubmitClick} disabled={!isValid || isSubmitting}>
 			{#if isSubmitting}
 				<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-				{isEditMode ? 'Mise a jour...' : 'Creation...'}
+				{isEditMode ? 'Mise à jour...' : 'Création...'}
 			{:else}
-				{isEditMode ? "Mettre a jour l'assignation" : "Creer l'assignation"}
+				{isEditMode ? "Mettre à jour l'assignation" : "Créer l'assignation"}
 			{/if}
 		</Button>
 	</div>

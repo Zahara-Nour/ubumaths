@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La classe de plus grand effectif est la $\\textcolor{{{color:primary.0}}}{\\text{classe modale}}$. La classe médiane est celle où l'effectif cumulé atteint la moitié de l'effectif total."
+					"{{solution:html}}. La classe de plus grand effectif est la $\\textcolor{{{color:primary.0}}}{\\text{classe modale}}$. La classe médiane est celle où l'effectif cumulé atteint la moitié de l'effectif total."
 				]
 			},
 			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On remplace chaque valeur par le centre de sa classe : on obtient une $\\textcolor{{{color:primary.0}}}{\\text{estimation}}$, pas la moyenne exacte."
+					"{{solution:html}}. On remplace chaque valeur par le centre de sa classe : on obtient une $\\textcolor{{{color:primary.0}}}{\\text{estimation}}$, pas la moyenne exacte."
 				]
 			},
 			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Chaque centre doit être $\\textcolor{{{color:primary.0}}}{\\text{pondéré par l'effectif}}$ de sa classe : une classe de $30$ valeurs compte plus qu'une classe de $2$ valeurs."
+					"{{solution:html}}. Chaque centre doit être $\\textcolor{{{color:primary.0}}}{\\text{pondéré par l'effectif}}$ de sa classe : une classe de $30$ valeurs compte plus qu'une classe de $2$ valeurs."
 				]
 			},
 			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La classe médiane est justement celle qui $\\textcolor{{{color:primary.0}}}{\\text{contient la médiane}}$ : on l'estime à l'intérieur de cette classe."
+					"{{solution:html}}. La classe médiane est justement celle qui $\\textcolor{{{color:primary.0}}}{\\text{contient la médiane}}$ : on l'estime à l'intérieur de cette classe."
 				]
 			},
 			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le centre est la moyenne des bornes : $\\textcolor{{{color:primary.0}}}{\\dfrac{10+20}{2}=15}$."
+					"{{solution:html}}. Le centre est la moyenne des bornes : $\\textcolor{{{color:primary.0}}}{\\dfrac{10+20}{2}=15}$."
 				]
 			},
 			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."

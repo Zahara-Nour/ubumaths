@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Avec un dénominateur plus grand, les parts sont **plus petites**.",
+					"{{solution:html}}. Avec un dénominateur plus grand, les parts sont **plus petites**.",
 					"À numérateur égal : $\\frac{{{a}}}{{{d}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{a}}}{{{b}}}$."
 				]
 			},
@@ -65,7 +65,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1=\\frac{{{b}}}{{{b}}}$ et ${{eval:b+r}}>{{b}}$.",
+					"{{solution:html}}. $1=\\frac{{{b}}}{{{b}}}$ et ${{eval:b+r}}>{{b}}$.",
 					"Donc $\\frac{{{eval:b+r}}}{{{b}}}\\textcolor{{{color:primary.0}}}{>}1$."
 				]
 			},
@@ -95,7 +95,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On écrit $\\frac{{{a}}}{{{b}}}$ en ${{eval:2*b}}$-ièmes : $\\frac{{{a}}}{{{b}}}=\\frac{{{eval:2*a}}}{{{eval:2*b}}}$.",
+					"{{solution:html}}. On écrit $\\frac{{{a}}}{{{b}}}$ en ${{eval:2*b}}$-ièmes : $\\frac{{{a}}}{{{b}}}=\\frac{{{eval:2*a}}}{{{eval:2*b}}}$.",
 					"${{eval:2*a}}<{{c}}$, donc $\\frac{{{a}}}{{{b}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{c}}}{{{eval:2*b}}}$."
 				]
 			},

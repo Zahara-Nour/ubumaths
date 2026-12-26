@@ -1,0 +1,15 @@
+{
+	"title": "Une suite encadrée par n et n + 1",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-377", "TSPE-386", "TSPE-385", "TSPE-578", "1SPE-216", "1SPE-225"],
+	"tags": ["tableur"],
+	"official": null,
+	"notes": [
+		"Exercice au choix du candidat : « Exercice A » du sujet.",
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"« Reproduit ci-contre » remplacé par « reproduit ci-dessous » : la feuille de calcul est sous le texte.",
+		"Points TCOMP non ajoutés : la démonstration par récurrence n'est pas au programme de Terminale complémentaires."
+	]
+}

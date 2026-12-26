@@ -1,0 +1,66 @@
+{
+  "fiche": "Extremums · Pour aller plus loin",
+  "fiche_en": "Maxima and minima · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers la 1re",
+      "position": 1,
+      "en": "Towards the next year"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Galilée et la bille : la vitesse à un instant donné",
+      "en_title": "Galileo and the ball: speed at a given instant",
+      "category": "recherche",
+      "noeuds": [
+        "nombreDerive",
+        "taux",
+        "variationsDerivee",
+        "extremums"
+      ],
+      "themes": [
+        "Dérivation",
+        "Généralités sur les fonctions"
+      ],
+      "points": [
+        "1SPE-259",
+        "1SPE-260",
+        "1SPE-268",
+        "1SPE-269",
+        "1SPE-282",
+        "2-346"
+      ],
+      "explique": "le taux de variation et le nombre dérivé, présentés comme la vitesse à un instant donné"
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "Le problème de Didon",
+      "en_title": "Dido's problem",
+      "category": "recherche",
+      "noeuds": [
+        "extremums",
+        "triangles",
+        "aireTriangle",
+        "cercle",
+        "pythagore"
+      ],
+      "themes": [
+        "Optimisation",
+        "Géométrie : mesures",
+        "Logique et raisonnement"
+      ],
+      "note": "Problème isopérimétrique (à longueur donnée, la plus grande aire) : au programme d'aucune classe de lycée. L'énoncé explique l'argument de Steiner et n'utilise que l'aire d'un triangle et le cercle circonscrit d'un triangle rectangle ; l'existence d'un meilleur contour est admise, et l'exercice le dit."
+    }
+  ]
+}

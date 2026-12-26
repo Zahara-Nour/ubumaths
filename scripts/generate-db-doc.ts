@@ -106,7 +106,8 @@ export const DOMAINS: Domain[] = [
 			'classification_nodes',
 			'tags',
 			'resource_tags',
-			'source_types'
+			'source_types',
+			'exam_papers'
 		]
 	},
 	{
@@ -163,6 +164,7 @@ export const DOMAINS: Domain[] = [
 			'bonus_history',
 			'daily_game_rewards',
 			'comptes_daily_wins',
+			'epures_daily_wins',
 			'weekly_',
 			'reward_events',
 			'buddy_skins',

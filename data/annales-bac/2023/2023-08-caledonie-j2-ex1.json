@@ -1,0 +1,21 @@
+{
+	"title": "Le plan (CFK) dans un cube, où K est un milieu d'arête",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-339",
+		"TSPE-625",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562"
+	],
+	"tags": [],
+	"official": "23-MATJ2NC1",
+	"notes": [
+		"« ci-contre » écrit « ci-dessous », la figure est placée sous la première phrase."
+	]
+}

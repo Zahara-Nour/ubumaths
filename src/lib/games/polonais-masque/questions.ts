@@ -4,11 +4,12 @@
  * quel pack elle appartient, donc comment lire la carte (valeur, ou rang d'une fraction).
  *
  * Une question se choisit dans une liste, jamais en texte libre (D5 du journal
- * docs/wip/qui-est-ce-progress.md). « Premier » n'y est pas : c'est une notion de 5e.
+ * docs/archive/wip/qui-est-ce-progress.md). « Premier » n'y est pas : c'est une notion de 5e.
  */
 
 import {
 	answerCurveQuestion,
+	CURVE_QUESTIONS,
 	curveQuestionFact,
 	curveQuestionKey,
 	curveQuestionText,
@@ -75,7 +76,8 @@ export const QUESTIONS_2_99: readonly IntegerQuestion[] = [
 const PACK_QUESTIONS: Record<PackId, readonly Question[]> = {
 	'entiers-2-99': QUESTIONS_2_99,
 	fractions: FRACTION_QUESTIONS,
-	figures: FIGURE_QUESTIONS
+	figures: FIGURE_QUESTIONS,
+	courbes: CURVE_QUESTIONS
 };
 
 /** La liste des questions d'un pack. */

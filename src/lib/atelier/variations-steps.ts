@@ -23,7 +23,12 @@ import type {
 	VariationResult
 } from '#lib/mathAST/variations/types.ts';
 import { computeVariations } from '#lib/mathAST/variations/index.ts';
-import { limitValueLatex, variationValueLatex } from '#lib/mathAST/variations/latex.ts';
+import { approximateTrimmed } from '#lib/mathAST/cli/commands/variations-points.ts';
+import {
+	limitValueLatex,
+	needsApproximation,
+	variationValueLatex
+} from '#lib/mathAST/variations/latex.ts';
 import { displayedDerivatives } from '#lib/mathAST/variations/display.ts';
 import { createSafeEvaluator } from '#lib/mathAST/eval/compile.ts';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -112,7 +117,16 @@ export function variationsRendering(
 		const derivatives = displayedDerivatives(result.derivative, result.expression);
 		const derivativeLatex = `${fPrime} = ${toLatex(derivatives.final)}`;
 		const answer = `${fPrime} = ${toLatex(derivatives.factored)}`;
-		const derivativeAt = createSafeEvaluator(result.derivative, variable);
+		// f' par morceaux (|u|) : celle du morceau qui contient le point
+		const pieces = (result.derivativePieces ?? []).map(({ interval, derivative }) => ({
+			interval,
+			valueAt: createSafeEvaluator(derivative, variable)
+		}));
+		const whole = createSafeEvaluator(result.derivative, variable);
+		const derivativeAt = (x: number) =>
+			pieces.length === 0
+				? whole(x)
+				: (pieces.find(({ interval }) => containsAbscissa(interval, x))?.valueAt(x) ?? null);
 
 		const steps: RenderedStep[] = [];
 		const push = (title: string, expressionLatex?: string, text?: string) =>
@@ -138,9 +152,14 @@ export function variationsRendering(
 				);
 			}
 			for (const extremum of result.extrema) {
+				const approximate =
+					needsApproximation(extremum.y) && extremum.yApproximate !== undefined
+						? approximateTrimmed(extremum.yApproximate)
+						: null;
+				const about = approximate === null ? '' : ` \\approx ${approximate.latex}`;
 				push(
 					'Extremum',
-					`${name}(${variationValueLatex(extremum.x)}) = ${variationValueLatex(extremum.y)} \\text{ est un } \\text{${EXTREMUM[extremum.type]}}`
+					`${name}(${variationValueLatex(extremum.x)}) = ${variationValueLatex(extremum.y)}${about} \\text{ est un } \\text{${EXTREMUM[extremum.type]}}`
 				);
 			}
 		}
@@ -201,6 +220,16 @@ function signInterval(
 		lower: undefinedAt(interval.lower) ? { ...interval.lower, type: 'open' } : interval.lower,
 		upper: undefinedAt(interval.upper) ? { ...interval.upper, type: 'open' } : interval.upper
 	};
+}
+
+/** x est-il dans l'intervalle, bornes ouvertes exclues ? */
+function containsAbscissa(interval: MonotonicInterval['interval'], x: number): boolean {
+	const lower = endpointToNumber(interval.lower.value);
+	const upper = endpointToNumber(interval.upper.value);
+	return (
+		(x > lower || (x === lower && interval.lower.type === 'closed')) &&
+		(x < upper || (x === upper && interval.upper.type === 'closed'))
+	);
 }
 
 function senseLatex(

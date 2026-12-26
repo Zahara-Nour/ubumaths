@@ -1,0 +1,47 @@
+{
+  "fiche": "Limites de fonctions · Pour aller plus loin",
+  "fiche_en": "Limits of functions · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les asymptotes obliques",
+      "en_title": "Oblique asymptotes",
+      "category": "recherche",
+      "noeuds": [
+        "asymptotes",
+        "indeterminees",
+        "operations"
+      ],
+      "themes": [
+        "Limites de fonctions"
+      ],
+      "note": "Asymptotes obliques et branches infinies : approfondissement possible du programme de Terminale spécialité (TSPE-406, TSPE-584), pas un attendu ; l'énoncé explique tout."
+    },
+    {
+      "key": "P02",
+      "section": "S1",
+      "title": "La définition de la limite avec ε",
+      "en_title": "The ε definition of a limit",
+      "category": "recherche",
+      "noeuds": [
+        "point",
+        "limites",
+        "operations"
+      ],
+      "themes": [
+        "Limites de fonctions",
+        "Logique et raisonnement"
+      ],
+      "note": "Définition de la limite avec ε et δ : hors programme du lycée ; l'énoncé explique la définition et n'utilise que des valeurs absolues et des inégalités."
+    }
+  ]
+}

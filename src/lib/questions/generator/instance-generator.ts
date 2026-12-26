@@ -22,6 +22,7 @@ import type {
 	SharedVariationDefaults,
 	ResolvedCorrection,
 	InstanceBlank,
+	InstanceExpectedError,
 	RequiredForm,
 	ResolvedVariable,
 	AnswerKind,
@@ -86,6 +87,11 @@ import { robotExpectedText } from '#lib/ubumark/utils/robot-answer.ts';
 import { avecGraines, hasLabyrintheAParcourir } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 import { avecGrainesRayer, hasGrilleARayer } from '#lib/ubumark/parser/rayer-parser.ts';
 import { rayerSolutionAnswer, readExpectedRayerAnswer } from '#lib/ubumark/utils/rayer-answer.ts';
+import { avecGrainesTraverser, hasGrilleATraverser } from '#lib/ubumark/parser/traverser-parser.ts';
+import {
+	traverserSolutionAnswer,
+	readExpectedTraverserAnswer
+} from '#lib/ubumark/utils/traverser-answer.ts';
 import {
 	ecrireChemin,
 	readExpectedLabyrintheAnswer
@@ -161,6 +167,7 @@ import {
 	type ChoiceBlockSpec
 } from '#lib/ubumark/parser/choix-parser.ts';
 import { formatChoiceAnswer, readExpectedChoices } from '../choice-case';
+import { resolveChoiceErrors } from '../choice-errors';
 import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 import { normalizeExpression, detectExpressionType } from '#lib/ubumark/parameterization/index.ts';
 import {
@@ -180,12 +187,36 @@ import { expectedParametricLatex } from '../parametric/parametric-line-answer';
 import { formatParametricAnswer, parseParametricAnswer } from '../parametric/parametric-lines';
 import { evaluateConditions } from './condition-evaluator';
 import { createRandomSource, randomIndex, type RandomSource } from '#lib/utils/random.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
 import { expectedInRequiredUnit } from '#lib/questions/units/required-unit.ts';
 import {
 	IMPOSSIBLE_EXPECTED,
 	impossibleAnswerLatex,
 	isImpossibleExpected
 } from '#lib/questions/impossible-answer.ts';
+
+// Journaliseur serveur : `createLogger` est muet en production
+const logger = createServerLogger('questions/generator/instance-generator');
+
+/** Rendu à la place du message d'un bug : il ne dirait rien à l'auteur du modèle */
+const INTERNAL_ERROR_MESSAGE = 'Erreur interne du générateur de questions';
+
+/**
+ * Bug du générateur, ou raison destinée à l'auteur du modèle ? Aucun code de `src/lib` ne
+ * lance exprès une `TypeError` ni une `ReferenceError`. `RangeError` et `SyntaxError` n'en
+ * sont pas : elles portent aussi des raisons utiles (« échantillon vide », `BigInt('1.5')`).
+ * Un catch qui situe l'erreur (« Case 1, erreur prévue 2 : … ») garde l'originale dans
+ * `cause` : la chaîne est remontée, sinon le bug passerait pour une raison d'auteur (L257).
+ */
+function isGeneratorBug(error: unknown): boolean {
+	if (error instanceof TypeError || error instanceof ReferenceError) return true;
+	return error instanceof Error && error.cause !== undefined && isGeneratorBug(error.cause);
+}
+
+/** Message d'une erreur attrapée, quelle que soit sa forme */
+function errorMessage(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}
 
 /** Le nom d'un message « Fonction inconnue » du parseur */
 const UNKNOWN_FUNCTION_NAME = /Fonction inconnue : ([A-Za-z]+)\./;
@@ -266,7 +297,7 @@ function topLevelEvalMarkers(text: string): string[] {
 
 /**
  * Premier `{{eval:…}}` de premier niveau de l'énoncé ou d'une réponse attendue qui ne se
- * calcule pas avec ce tirage (`factorial(n)`, n négatif) : son message, sinon `undefined`.
+ * calcule pas avec ce tirage (`factorial(n)`, n négatif) : son erreur, sinon `undefined`.
  * Condition implicite, comme une variable incalculable : le tirage est refait (écart L182).
  * Essai à blanc sur une source jetable, comme `rangerLabelsCollide` : la source de l'instance
  * n'avance pas, une graine qui réussissait garde son instance. Une faute d'écriture
@@ -275,14 +306,14 @@ function topLevelEvalMarkers(text: string): string[] {
 function drawBreaksEval(
 	texts: readonly string[],
 	variables: ResolvedVariable[]
-): string | undefined {
+): { error: unknown } | undefined {
 	for (const text of texts) {
 		for (const marker of topLevelEvalMarkers(text)) {
 			try {
 				resolveExpression(marker, variables, createRandomSource(0));
 			} catch (error) {
 				if (error instanceof AuthorExpressionError) continue;
-				return error instanceof Error ? error.message : String(error);
+				return { error };
 			}
 		}
 	}
@@ -508,6 +539,7 @@ function blockAnswerName(kind: BuildKind): string {
 	if (kind === 'robot') return 'le code du robot ou sa case d’arrivée (calculés d’après la scène)';
 	if (kind === 'labyrinthe') return 'le chemin du labyrinthe (tiré avec la grille)';
 	if (kind === 'rayer') return 'les cases à rayer (tirées avec la grille)';
+	if (kind === 'traverser') return 'le chemin de la grille à traverser (tiré avec la grille)';
 	if (kind === 'yohaku') return 'les cases de la grille (la solution écrite dans le bloc)';
 	if (kind === 'tableur') return 'la formule de la cellule (attendu B2: du bloc)';
 	if (kind === 'echiquier') return 'le tableau de l’échiquier (écrit dans le bloc)';
@@ -879,6 +911,12 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		const conditions = resolvedVariation.conditions ?? [];
 		let resolvedVariables: ResolvedVariable[] | undefined;
 		let lastVariableError: string | undefined;
+		/** Premier bug du générateur rencontré : rendu si aucun tirage n'aboutit */
+		let drawBug: { error: unknown } | undefined;
+		const rejectDraw = (error: unknown): void => {
+			lastVariableError = errorMessage(error);
+			if (drawBug === undefined && isGeneratorBug(error)) drawBug = { error };
+		};
 		let conditionFailures = 0;
 		let rangerCollisions = 0;
 		let associerCollisions = 0;
@@ -906,18 +944,17 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				candidateWarnings = collected.warnings;
 			} catch (error) {
 				// Faute d'écriture du modèle : la même à chaque tirage, inutile de relancer
-				if (error instanceof AuthorExpressionError) {
-					return { success: false, errors: [error.message] };
-				}
-				lastVariableError = error instanceof Error ? error.message : String(error);
+				// (le catch global distingue la raison d'auteur du bug)
+				if (error instanceof AuthorExpressionError) throw error;
+				rejectDraw(error);
 				continue;
 			}
 			conditionFailures++;
 			// Étiquettes à ranger : deux étiquettes au même texte après tirage, condition implicite
 			if (!evaluateConditions(conditions, candidate)) continue;
-			const evalError = drawBreaksEval(evalTexts, candidate);
-			if (evalError !== undefined) {
-				lastVariableError = evalError;
+			const evalFailure = drawBreaksEval(evalTexts, candidate);
+			if (evalFailure !== undefined) {
+				rejectDraw(evalFailure.error);
 				continue;
 			}
 			if (
@@ -1012,6 +1049,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		}
 
 		if (resolvedVariables === undefined) {
+			if (drawBug !== undefined) throw drawBug.error;
 			return {
 				success: false,
 				errors: [
@@ -1038,18 +1076,21 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		}
 
 		// 6. Resolve statement markdown (with expression markers if present). Labyrinthe à
-		// parcourir et grille à rayer : leur graine posée dans le bloc, tirée de la source de
+		// parcourir, grille à rayer ou à traverser : leur graine posée dans le bloc, tirée de la source de
 		// l'instance (chaque instance a sa grille ; écran, corrigé et juge lisent la même)
 		const resolvedStatement: ResolvedMarkdown = resolvedMarkdown(
-			avecGrainesRayer(
-				avecGraines(
-					resolveMarkdownContent(
-						statementTemplate,
-						resolvedVariables,
-						random,
-						genericFunctions,
-						cleanCoefficients,
-						capitalPairs
+			avecGrainesTraverser(
+				avecGrainesRayer(
+					avecGraines(
+						resolveMarkdownContent(
+							statementTemplate,
+							resolvedVariables,
+							random,
+							genericFunctions,
+							cleanCoefficients,
+							capitalPairs
+						),
+						random
 					),
 					random
 				),
@@ -1081,6 +1122,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				hasRobotToProduce(String(resolvedStatement)) ||
 				hasLabyrintheAParcourir(String(resolvedStatement)) ||
 				hasGrilleARayer(String(resolvedStatement)) ||
+				hasGrilleATraverser(String(resolvedStatement)) ||
 				hasYohakuARemplir(String(resolvedStatement)) ||
 				hasTableurARemplir(String(resolvedStatement)) ||
 				hasEchiquierAConstruire(String(resolvedStatement)) ||
@@ -1281,7 +1323,11 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						]
 					};
 				}
-				constructionCases.set(index, { source, checks: header.spec.checks });
+				constructionCases.set(index, {
+					source,
+					checks: header.spec.checks,
+					...(header.spec.epure && { epure: true as const })
+				});
 			}
 			// Cases des blocs ```figure-de-travail : l'élève trace pour vérifier, jamais
 			// notées (retirées avant toute notation, cf. `gradedPart`) ; « ordre
@@ -1365,7 +1411,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				// Le juge apparierait une construction avec une autre case (34 tapé ailleurs)
 				if (template.options?.orderIndependent) {
 					errors.push(
-						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'rayer' || kind === 'yohaku' || kind === 'tableur' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
+						`${kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'courbe' || kind === 'trig' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? 'un' : 'une'} ${kind === 'partage' || kind === 'cubes' || kind === 'patron' || kind === 'solide' || kind === 'tortue' || kind === 'calcul' || kind === 'robot' || kind === 'labyrinthe' || kind === 'rayer' || kind === 'traverser' || kind === 'yohaku' || kind === 'tableur' || kind === 'echiquier' || kind === 'python' || kind === 'motif' ? buildKindName(kind) : isPlaceKind(kind) ? `${buildKindName(kind)} à placer` : 'case à construire'} ne se combine pas avec « ordre indifférent »`
 					);
 				}
 				if (errors.length > 0 || !('answer' in read)) {
@@ -1499,6 +1545,11 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						}
 						if (child.type === 'rayer') {
 							return child.spec?.rayer && child.caseIndex !== undefined ? [child.caseIndex] : [];
+						}
+						if (child.type === 'traverser') {
+							return child.spec?.traverser && child.caseIndex !== undefined
+								? [child.caseIndex]
+								: [];
 						}
 						if (child.type === 'schema-barres') {
 							// Schéma à compléter : une case par nombre caché
@@ -1702,10 +1753,32 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 						: choiceSpec.choices.map((_, index) => index);
 					const choice = { choices: choiceSpec.choices, order, multiple: choiceSpec.multiple };
 					choiceOrders.set(i, choice);
+					// Un message par mauvaise option (outil 124), sur la source de hasard à part
+					let choiceErrors: InstanceExpectedError[];
+					try {
+						choiceErrors = resolveChoiceErrors({
+							errors: templateBlank.expectedErrors ?? [],
+							resolve: (answer) => {
+								const source = resolveVariableConditionals(answer, resolvedVariables, {
+									strict: true
+								});
+								return source.includes('{{')
+									? resolveExpression(source, resolvedVariables, errorRandom)
+									: source;
+							},
+							count: choiceSpec.choices.length,
+							correct: expected.indexes,
+							computedAnswer: (templateBlank.expectedAnswer ?? '').includes('{{')
+						});
+					} catch (cause) {
+						const reason = errorMessage(cause);
+						throw new Error(`Case ${i + 1} (bloc choix), ${reason}`, { cause });
+					}
 					return {
 						expectedAnswer: formatChoiceAnswer(expected.indexes),
 						type: 'choice',
-						choice
+						choice,
+						...(choiceErrors.length > 0 && { expectedErrors: choiceErrors })
 					};
 				}
 				const construction = constructionCases.get(i);
@@ -1781,8 +1854,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 									...(error.label !== undefined && { label: error.label })
 								};
 							} catch (cause) {
-								const reason = cause instanceof Error ? cause.message : String(cause);
-								throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+								const reason = errorMessage(cause);
+								throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 							}
 						});
 					}
@@ -1976,22 +2049,27 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 													const attendu = readExpectedRayerAnswer(buildAnswer.answer);
 													return attendu ? rayerSolutionAnswer(attendu) : buildAnswer.answer;
 												})()
-											: buildAnswer.kind === 'tableur'
-												? (formuleAttendueTableur(buildAnswer.answer) ?? buildAnswer.answer)
-												: buildAnswer.kind === 'yohaku'
-													? (() => {
-															const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
-															return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
-														})()
-													: buildAnswer.kind === 'tortue'
-														? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
-															buildAnswer.answer)
-														: buildAnswer.kind === 'calcul'
-															? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+											: buildAnswer.kind === 'traverser'
+												? (() => {
+														const attendu = readExpectedTraverserAnswer(buildAnswer.answer);
+														return attendu ? traverserSolutionAnswer(attendu) : buildAnswer.answer;
+													})()
+												: buildAnswer.kind === 'tableur'
+													? (formuleAttendueTableur(buildAnswer.answer) ?? buildAnswer.answer)
+													: buildAnswer.kind === 'yohaku'
+														? (() => {
+																const attendu = readExpectedYohakuAnswer(buildAnswer.answer);
+																return attendu ? yohakuSolutionAnswer(attendu) : buildAnswer.answer;
+															})()
+														: buildAnswer.kind === 'tortue'
+															? (readExpectedTortueAnswer(buildAnswer.answer)?.attendu ??
 																buildAnswer.answer)
-															: buildAnswer.kind === 'robot'
-																? robotExpectedText(buildAnswer.answer)
-																: buildAnswer.answer;
+															: buildAnswer.kind === 'calcul'
+																? (readExpectedCalculAnswer(buildAnswer.answer)?.attendu ??
+																	buildAnswer.answer)
+																: buildAnswer.kind === 'robot'
+																	? robotExpectedText(buildAnswer.answer)
+																	: buildAnswer.answer;
 				}
 				// Erreurs prévues : réponses résolues comme l'attendu ; messages plus bas,
 				// une fois toutes les cases connues (`{{solution}}` permis)
@@ -2055,8 +2133,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 								...(error.label !== undefined && { label: error.label })
 							};
 						} catch (cause) {
-							const reason = cause instanceof Error ? cause.message : String(cause);
-							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+							const reason = errorMessage(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 						}
 					});
 				}
@@ -2090,8 +2168,8 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 								raw.includes('{{') ? resolveExpression(raw, resolvedVariables, errorRandom) : raw
 							).trim();
 						} catch (cause) {
-							const reason = cause instanceof Error ? cause.message : String(cause);
-							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`);
+							const reason = errorMessage(cause);
+							throw new Error(`Case ${i + 1}, erreur prévue ${k + 1} : ${reason}`, { cause });
 						}
 						// Vide après tirage : retirée, comme une autre réponse juste vide
 						if (answer === '') return [];
@@ -2113,7 +2191,7 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				}
 				return resolved;
 			});
-			// Erreur prévue sur une case sortie plus tôt (choix, figure, tableau de signes)
+			// Erreur prévue sur une case sortie plus tôt (figure, tableau de signes)
 			alignedBlanks.forEach((templateBlank, i) => {
 				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
 					throw new Error(
@@ -2123,11 +2201,13 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				if (
 					(templateBlank.expectedErrors?.length ?? 0) > 0 &&
 					!resolvedBlanks?.[i]?.expectedErrors &&
+					// Case choix : messages tous retirés de ce tirage (bonne réponse calculée)
+					!choiceCases.has(i) &&
 					// Case texte : toutes ses erreurs prévues vides sur ce tirage, retirées
 					!isTypedTextCase(blankResult, i)
 				) {
 					throw new Error(
-						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire ou une case texte tapée (ni choix, ni figure, ni case de tableau)`
+						`Case ${i + 1} : une erreur prévue ne va que dans une case à écriture mathématique ordinaire, une case texte tapée ou une case choix (ni figure, ni case de tableau)`
 					);
 				}
 			});
@@ -2383,6 +2463,10 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 			instance: finalInstance
 		};
 	} catch (error) {
+		if (isGeneratorBug(error)) {
+			logger.error('Bug pendant la génération du modèle', template?.id, error);
+			return { success: false, errors: [INTERNAL_ERROR_MESSAGE], internal: true };
+		}
 		return {
 			success: false,
 			errors: [error instanceof Error ? error.message : `Unknown error: ${String(error)}`]

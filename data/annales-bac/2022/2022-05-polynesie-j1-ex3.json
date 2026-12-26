@@ -1,0 +1,13 @@
+{
+	"title": "La suite récurrente de la fonction x/(1 + x)",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": ["1SPE-377", "1SPE-239", "TSPE-385", "TSPE-577", "TSPE-386"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Q1.b : les numéros de lignes du script sont remplacés par des commentaires aux lignes 3 et 6."
+	]
+}

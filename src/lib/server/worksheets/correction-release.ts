@@ -21,6 +21,12 @@ const logger = createServerLogger('server/worksheets/correction-release');
 // TYPES
 // ============================================================================
 
+/** Les seules colonnes de l'affectation dont dépend la libération des corrections */
+export type CorrectionReleaseFields = Pick<
+	WorksheetAssignmentRow,
+	'correction_release_mode' | 'correction_release_at' | 'status'
+>;
+
 export interface CorrectionAccessResult {
 	canAccess: boolean;
 	reason: string;
@@ -156,7 +162,7 @@ async function isUserAdmin(supabase: SupabaseClient, userId: string): Promise<bo
  * @returns Access result with reason
  */
 export function canAccessCorrections(
-	assignment: WorksheetAssignmentRow,
+	assignment: CorrectionReleaseFields,
 	_studentId: string,
 	currentTime: Date = new Date()
 ): CorrectionAccessResult {
@@ -230,6 +236,17 @@ export function canAccessCorrections(
 				releaseMode: correction_release_mode
 			};
 	}
+}
+
+/**
+ * L'interrupteur `show_corrections` que demande un mode de correction (L241) : « Immédiat » et
+ * « Programmé » l'allument (la date fait le reste) ; « Manuel » attend « Publier », qui pose la date.
+ */
+export function correctionSwitchFor(
+	mode: CorrectionReleaseMode,
+	releaseAt: string | null | undefined
+): boolean {
+	return mode === 'immediate' || mode === 'scheduled' || !!releaseAt;
 }
 
 // ============================================================================
@@ -354,16 +371,18 @@ export async function revokeCorrections(
 	}
 
 	// Clear the correction_release_at timestamp AND show_corrections
-	const { error: updateError } = await supabase
+	// `.select('id')` : un refus de la RLS rend zéro ligne sans erreur
+	const { data: updated, error: updateError } = await supabase
 		.from('worksheet_assignments')
 		.update({
 			correction_release_at: null,
 			show_corrections: false, // Sync with correction_release_at
 			updated_at: new Date().toISOString()
 		})
-		.eq('id', assignmentId);
+		.eq('id', assignmentId)
+		.select('id');
 
-	if (updateError) {
+	if (updateError || !updated?.length) {
 		return {
 			success: false,
 			message: 'Erreur lors de la revocation des corrections'
@@ -373,67 +392,6 @@ export async function revokeCorrections(
 	return {
 		success: true,
 		message: 'Acces aux corrections revoque'
-	};
-}
-
-/**
- * Update correction release settings for an assignment
- *
- * @param supabase - Supabase client
- * @param assignmentId - The assignment ID
- * @param userId - The user performing the update (must be the creator)
- * @param settings - New correction release settings
- * @returns Update result
- */
-export async function updateCorrectionSettings(
-	supabase: SupabaseClient,
-	assignmentId: string,
-	userId: string,
-	settings: {
-		correction_release_mode?: CorrectionReleaseMode;
-		correction_release_at?: string | null;
-	}
-): Promise<ReleaseCorrectionsResult> {
-	// Verify user is the assignment creator
-	const { data: assignment, error: fetchError } = await supabase
-		.from('worksheet_assignments')
-		.select('id, created_by')
-		.eq('id', assignmentId)
-		.single();
-
-	if (fetchError || !assignment) {
-		return {
-			success: false,
-			message: 'Assignation non trouvee'
-		};
-	}
-
-	if (assignment.created_by !== userId) {
-		return {
-			success: false,
-			message: 'Modification de cette assignation non autorisée'
-		};
-	}
-
-	// Update settings
-	const { error: updateError } = await supabase
-		.from('worksheet_assignments')
-		.update({
-			...settings,
-			updated_at: new Date().toISOString()
-		})
-		.eq('id', assignmentId);
-
-	if (updateError) {
-		return {
-			success: false,
-			message: 'Erreur lors de la mise a jour des parametres'
-		};
-	}
-
-	return {
-		success: true,
-		message: 'Parametres de correction mis a jour'
 	};
 }
 
@@ -462,6 +420,7 @@ export async function getCorrectionReleaseStatus(
 				worksheet_id,
 				correction_release_mode,
 				correction_release_at,
+				show_corrections,
 				status
 			`
 			)
@@ -488,6 +447,9 @@ export async function getCorrectionReleaseStatus(
 			'check-only' // We're just checking status, not for a specific student
 		);
 
+		// Interrupteur éteint : l'élève ne reçoit rien, quel que soit le mode (L241)
+		const isReleased = assignment.show_corrections === true && accessResult.canAccess;
+
 		// Count students with access (multi-class + individual)
 		let studentsWithAccess = 0;
 		let totalStudents = 0;
@@ -498,13 +460,13 @@ export async function getCorrectionReleaseStatus(
 		totalStudents = studentIds.size;
 
 		// If corrections are released, all assigned students have access
-		if (accessResult.canAccess) {
+		if (isReleased) {
 			studentsWithAccess = totalStudents;
 		}
 
 		return {
 			mode: assignment.correction_release_mode as CorrectionReleaseMode,
-			isReleased: accessResult.canAccess,
+			isReleased,
 			releaseAt: assignment.correction_release_at
 				? new Date(assignment.correction_release_at)
 				: null,

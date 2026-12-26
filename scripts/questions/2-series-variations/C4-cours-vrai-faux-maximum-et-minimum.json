@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Il faut aussi que $7$ soit $\\textcolor{{{color:primary.0}}}{\\text{atteint}}$ : un nombre $a$ de $I$ avec $f(a)=7$.",
+					"{{solution:html}}. Il faut aussi que $7$ soit $\\textcolor{{{color:primary.0}}}{\\text{atteint}}$ : un nombre $a$ de $I$ avec $f(a)=7$.",
 					"Par exemple, si $f(x)\\leqslant 5$ partout, on a aussi $f(x)\\leqslant 7$, mais $7$ n'est pas le maximum."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3$ est l'abscisse où le maximum est atteint ; le maximum, c'est la $\\textcolor{{{color:primary.0}}}{\\text{valeur}}$ $\\textcolor{{{color:primary.0}}}{f(3)}$."
+					"{{solution:html}}. $3$ est l'abscisse où le maximum est atteint ; le maximum, c'est la $\\textcolor{{{color:primary.0}}}{\\text{valeur}}$ $\\textcolor{{{color:primary.0}}}{f(3)}$."
 				]
 			},
 			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Oui : si $f$ est croissante sur $[a\\,;b]$, son minimum est $f(a)$, atteint à la $\\textcolor{{{color:primary.0}}}{\\text{borne}}$ $a$."
+					"{{solution:html}}. Oui : si $f$ est croissante sur $[a\\,;b]$, son minimum est $f(a)$, atteint à la $\\textcolor{{{color:primary.0}}}{\\text{borne}}$ $a$."
 				]
 			},
 			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout $x$ de $[a\\,;b]$, $x\\leqslant b$, donc $f(x)\\leqslant f(b)$ : le maximum est $\\textcolor{{{color:primary.0}}}{f(b)}$, atteint en $b$."
+					"{{solution:html}}. Pour tout $x$ de $[a\\,;b]$, $x\\leqslant b$, donc $f(x)\\leqslant f(b)$ : le maximum est $\\textcolor{{{color:primary.0}}}{f(b)}$, atteint en $b$."
 				]
 			},
 			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié."
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sur $[0\\,;10]$, $f$ peut prendre des valeurs $\\textcolor{{{color:primary.0}}}{\\text{plus grandes}}$ entre $2$ et $10$ : le maximum dépend de l'intervalle."
+					"{{solution:html}}. Sur $[0\\,;10]$, $f$ peut prendre des valeurs $\\textcolor{{{color:primary.0}}}{\\text{plus grandes}}$ entre $2$ et $10$ : le maximum dépend de l'intervalle."
 				]
 			},
 			"hint": "Un maximum doit être une valeur atteinte par f, et la plus grande sur l'intervalle étudié."

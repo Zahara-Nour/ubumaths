@@ -23,7 +23,7 @@ couvre:
   - 'src/lib/server/admin/**'
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -149,8 +149,9 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
   et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
   plus), « Annuler ».
-- **Sauvegarde des exercices** : télécharger les exercices et leurs modèles, et les restaurer (taper
-  `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+- **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
+  leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
+  restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
 
 **L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
 besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
@@ -452,9 +453,36 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `src/lib/server/admin/exercise-backup.ts` (`getBackupStats`, `exportBackupJSON`,
   `exportBackupSQL`, `restoreFromBackup`). Format et bornes : `src/lib/server/validation/backup.ts`
   (`BACKUP_FORMAT = 'chiphre-backup'`, 50 Mo au plus, plafond par table dans `MAX_RECORDS`).
+  Accès (David, 2026-12-23, L238) : `requireBackupAdmin` (`src/lib/server/admin/backup-access.ts`)
+  passe la garde `requireAdmin`, puis rend le client **service**. Aucune policy n'ouvre à l'admin les
+  exercices privés du prof ni l'écriture d'un exercice : avec son client, le fichier était incomplet
+  sans erreur. Partout ailleurs, la RLS les lui cache toujours. Les lectures sont paginées par 1000 ;
+  un remplacement qui ne touche aucune ligne est compté en échec. L'hébergeur refuse
+  plus de 4,5 Mo par requête : le fichier part en flux, et la page découpe la restauration en envois
+  de 3 Mo (`src/lib/utils/backup-batches.ts`), donc un envoi refusé n'annule pas les précédents ;
+  relancer est sans danger. Un auteur restauré est prof ou admin, jamais élève ; un lien de partage
+  révoqué depuis la sauvegarde reste révoqué. Tests :
+  `tests/integration/sauvegarde-exercices-admin.test.ts`.
   Quatre tables : `exercises`, `exercise_templates`, `exercise_favorites`, `exercise_share_tokens`.
+  Rangement de l'exercice (L244, 2026-12-23 ; `src/lib/server/admin/exercise-backup-placement.ts`) :
+  ses notions, ses thèmes, ses points du programme, son sujet d'examen avec le numéro et son type de
+  source partent dans son enregistrement (`classifications`, `theme_ids`, `point_ids`,
+  `exam_paper_id`, `exam_exercise_number`, `source_type_id`), en JSON comme en SQL. « Remplacer »
+  remet le rangement exactement comme dans le fichier : ce qui a été ajouté depuis est retiré
+  (David, 2026-12-23). Un fichier antérieur, sans ces clés, laisse le rangement en place. Un élément
+  qui ne peut pas revenir (disparu, notion ou thème archivés et pas déjà posés, point hors des notions de l'exercice, numéro de
+  sujet pris par un autre exercice) est écarté et l'exercice revient sans lui : le compte rendu JSON
+  le signale, le fichier SQL l'écarte sans rien dire. Les listes de référence elles-mêmes (arbre,
+  thèmes, points, sujets) ne sont pas sauvegardées. Une sauvegarde d'avant le 2026-12-24 peut porter le
+  thème libre (`topic`), les niveaux cochés (`grades`), la notion principale (`is_primary`) et l'ancien champ `variables` : elle est
+  acceptée, ces champs sont ignorés (ADR 0058). Test :
+  `tests/integration/sauvegarde-exercices-rangement.test.ts`.
   Le titre anglais (`exercises.translations`) est sauvegardé et restauré ; une sauvegarde antérieure
-  à la colonne ne l'efface pas à la restauration. Les versions d'un exercice (ADR 0044) suivent
+  à la colonne ne l'efface pas à la restauration. De même pour « possible aussi en… »
+  (`exercises.extra_grades`, ADR 0058) : sauvegardé (JSON et SQL), restauré, gardé en place quand
+  la sauvegarde ne le porte pas ; et pour la case « Hors programme » avec la note du prof
+  (`off_programme`, `off_programme_note`), décochée avant les points du programme et recochée après
+  eux, que la base refuse ensemble. Les versions d'un exercice (ADR 0044) suivent
   dans `versions` (export JSON et SQL) ; le contenu de premier niveau est celui de la dernière (il
   ne s'écrit jamais sur la ligne d'`exercises`, qui n'a plus de colonnes de contenu). À la
   restauration, chaque version est écrite par numéro (une version plus récente que la sauvegarde
@@ -464,6 +492,12 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   v1 qu'une fiche peut pointer, et rien si son contenu est déjà celui de la dernière. Un exercice
   sans version (incohérence) est exporté sans contenu, avec `versions: []`, au lieu d'interrompre
   l'export.
+  Catégorie et format ([ADR 0058](../adr/0058-classement-des-exercices.md)) : l'export garde la
+  catégorie telle qu'en base ; à la restauration JSON, l'ancienne `automatisme` (sauvegarde d'avant
+  le renommage des lignes) devient `technique` (`fromFormerCategory`), toute autre valeur passe
+  telle quelle (1 à 50 caractères ; la contrainte, réduite aux quatre catégories, refuse ligne par
+  ligne une valeur inconnue). Un vieux dump SQL en `automatisme`, rejoué tel quel, serait refusé. Le `format` est sauvegardé ; une sauvegarde antérieure à la colonne
+  laisse le format en place. _Vérifié le 2026-12-21._
   Ce n'est **pas** une sauvegarde de la base : voir
   [procedure-restauration.md](../pratiques/procedure-restauration.md).
 - Page `src/routes/(protected)/dashboard/admin/settings/+page.svelte` : version de l'application et
@@ -540,10 +574,10 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élève lit le nom et l'avatar du prof.
 - Page « Mon profil » : `src/routes/(protected)/dashboard/profile/+page.svelte` (pour un élève, la
   boutique d'avatars, voir [jeux-et-economie.md](jeux-et-economie.md) ; préférences,
-  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données,
+  « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données (un réussi par heure, cinq essais au plus),
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
   « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
-- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer), utilisé par
+- Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par
   les pages de connexion, d'inscription, de nouveau mot de passe (dont celle du lien du parent) et d'élévation. Jauge de force :
   `src/lib/utils/passwordStrength.ts`, **indicative** ; la règle qui fait foi est côté serveur dans
   `src/lib/server/passwordPolicy.ts` (voir [auth.md](auth.md)).
@@ -614,7 +648,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `Reply-To`. Aucun jeton Gmail du prof n'est nécessaire. 503 si Brevo n'est pas configuré.
 - **Import d'élèves** : réservé à l'admin. Les e-mails sont mis en minuscules ; les codes de classe
   inconnus sont ignorés sans message.
-- **Sauvegarde** : le fichier exporté contient des e-mails (auteurs des exercices, comptes qui ont
+- **Sauvegarde** : le fichier exporté contient les exercices privés du prof, ses liens de
+  partage (jetons) et des e-mails (auteurs des exercices, comptes qui ont
   mis un favori). La restauration exige de taper `RESTAURER`, refuse un fichier de plus de 50 Mo,
   valide tout le fichier par Zod, puis écrit table par table (`skip` ou `replace` en cas de conflit).
   Un enregistrement dont l'auteur n'existe plus est ignoré, ou rattaché à l'admin si

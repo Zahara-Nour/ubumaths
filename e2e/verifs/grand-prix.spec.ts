@@ -2,6 +2,13 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
+import { openSeriesLaunch } from './helpers/lancer-serie';
+import {
+	checkReportAsAdmin,
+	removeReports,
+	reportFromHeader,
+	resetReportLimit
+} from './helpers/signalement';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 import { playedSounds, spyOnSounds } from './helpers/sons-grand-prix';
 
@@ -36,6 +43,8 @@ const TEMPLATE_ID = '6a9d0000-0000-4000-8000-0000000071e1';
 const SERIES_TITLE = 'Grand Prix verifs';
 const STUDENTS = ['eleve28@local.test', 'eleve29@local.test'];
 const STUDENT_PASSWORD = 'local-eleve';
+const NOTE_ASKED = 'Vérification automatique : souci en course, à effacer.';
+const NOTE_CORRECTED = 'Vérification automatique : souci sur une correction de course, à effacer.';
 const LOCK = 'eleves-28-29';
 const PHONE = { width: 390, height: 844 };
 const SHOTS = resolve('.captures/verifs/grand-prix');
@@ -162,11 +171,7 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		await profContext.addInitScript(spyOnSounds);
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
-		await prof.goto('/dashboard/teacher/series');
-		// Clic avant l'hydratation = fenêtre jamais ouverte
-		await prof.waitForLoadState('networkidle');
-		await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-		await prof.getByRole('button', { name: 'Lancer' }).first().click();
+		await openSeriesLaunch(prof, SERIES_TITLE);
 		await prof.getByRole('button', { name: /Grand Prix/ }).click();
 		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
 		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
@@ -324,10 +329,7 @@ test('course individuelle : un couloir par cavalier, nommé par son nom de cours
 		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
-		await prof.goto('/dashboard/teacher/series');
-		await prof.waitForLoadState('networkidle');
-		await prof.getByPlaceholder(/Rechercher/).fill(SERIES_TITLE);
-		await prof.getByRole('button', { name: 'Lancer' }).first().click();
+		await openSeriesLaunch(prof, SERIES_TITLE);
 		await prof.getByRole('button', { name: /Grand Prix/ }).click();
 		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
 		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
@@ -444,6 +446,118 @@ test('depuis le panier : la course part sans série enregistrée, nommée « Ma 
 		await prof.getByRole('button', { name: "Confirmer l'abandon" }).click();
 		await profContext.close();
 	} finally {
+		await removeFlagReports();
+		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
+		releaseLock(LOCK);
+	}
+});
+
+/** Réponse tapée, pas validée : MathLive perd parfois la première frappe */
+async function typeWrongAnswer(page: Page): Promise<void> {
+	const validate = page.getByRole('button', { name: 'Valider' });
+	const field = page.locator('math-field').first();
+	for (let attempt = 1; attempt <= 3 && !(await validate.isEnabled()); attempt++) {
+		await field.focus();
+		await expect
+			.poll(() => page.evaluate(() => document.activeElement?.tagName.toLowerCase()))
+			.toBe('math-field');
+		await page.keyboard.type('987654', { delay: 80 });
+	}
+	await expect(validate).toBeEnabled();
+	const close = page.locator('.math-keyboard-close');
+	if ((await close.count()) > 0) await close.click();
+}
+
+// Écart E124
+test('« Un souci ? » en jeu : question et réponse jointes, modèle retrouvé pour l’admin seul', async ({
+	browser
+}) => {
+	test.setTimeout(LOCK_WAIT_MAX_MS + 180_000);
+	assertLocalServerEnv();
+	await acquireLock(LOCK);
+	try {
+		await prepareDecor();
+		await removeReports([NOTE_ASKED, NOTE_CORRECTED]);
+		await resetReportLimit(STUDENTS[0]);
+		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+		const prof = await profContext.newPage();
+		await login(prof, TEACHER.email, TEACHER.password);
+		await openSeriesLaunch(prof, SERIES_TITLE);
+		await prof.getByRole('button', { name: /Grand Prix/ }).click();
+		await prof.getByRole('combobox', { name: 'Classe qui court' }).click();
+		await prof.getByRole('option', { name: /Grand Prix verifs/ }).click();
+		await prof.getByRole('button', { name: 'Individuelle' }).click();
+		await prof.getByRole('button', { name: 'Ouvrir la piste' }).click();
+		await prof.waitForURL(/\/dashboard\/teacher\/grand-prix\//);
+		const gameId = prof.url().split('/').pop() ?? '';
+		const [{ join_code: code }] = await sql<{ join_code: string }>(
+			'select join_code from grand_prix_races where id = $1',
+			[gameId]
+		);
+		// Deux cavaliers au moins pour donner le départ
+		const [a] = await Promise.all(
+			STUDENTS.map(async (email) => {
+				const page = await phone(browser, email);
+				await page.goto(`/grand-prix?code=${code}`);
+				await page.waitForLoadState('networkidle');
+				await page.getByRole('button', { name: 'Monter en selle' }).click();
+				await expect(page.getByText('Attends le départ…')).toBeVisible();
+				return page;
+			})
+		);
+		await prof.getByRole('button', { name: 'Donner le départ' }).click();
+		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible({ timeout: 15_000 });
+		const [stored] = await sql<{ seed: number }>(
+			'select seed from grand_prix_questions where race_id = $1 and position = 0',
+			[gameId]
+		);
+
+		// 1. Question en cours, réponse tapée : ni modèle, ni graine, ni bonne réponse
+		await typeWrongAnswer(a);
+		const asked = await reportFromHeader(a, {
+			note: NOTE_ASKED,
+			shots: SHOTS,
+			name: 'souci-question'
+		});
+		expect(asked.source).toEqual({ kind: 'grand-prix', id: gameId, position: 0 });
+		expect(asked.statement).toBeTruthy();
+		expect(asked.answer?.join('')).toContain('987654');
+		expect(asked).not.toHaveProperty('id');
+		expect(asked).not.toHaveProperty('seed');
+		expect(asked).not.toHaveProperty('correction');
+
+		// 2. La partie continue où elle en était ; sous la correction, l'attendu et le verdict
+		await a.getByRole('button', { name: 'Valider' }).click();
+		await expect(a.getByRole('heading', { name: 'Ton cheval a trébuché !' })).toBeVisible();
+		await a.waitForTimeout(700);
+		const corrected = await reportFromHeader(a, {
+			note: NOTE_CORRECTED,
+			shots: SHOTS,
+			name: 'souci-correction'
+		});
+		expect(corrected.source).toEqual({ kind: 'grand-prix', id: gameId, position: 0 });
+		expect(corrected).not.toHaveProperty('seed');
+		expect(corrected.correction).toMatchObject({ verdict: 'incorrect' });
+		await a.getByRole('button', { name: 'Repartir' }).click({ timeout: 10_000 });
+		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible();
+
+		// 3. L'admin : le tirage retrouvé, puis la question rejouée
+		const found = ['Grand Prix, question 1', `graine ${stored.seed}`, '987654'];
+		await checkReportAsAdmin(browser, {
+			note: NOTE_ASKED,
+			shots: SHOTS,
+			name: 'souci-question',
+			seen: [...found, 'Réponse en cours, pas encore corrigée']
+		});
+		await checkReportAsAdmin(browser, {
+			note: NOTE_CORRECTED,
+			shots: SHOTS,
+			name: 'souci-correction',
+			seen: [...found, 'attendu']
+		});
+	} finally {
+		await removeReports([NOTE_ASKED, NOTE_CORRECTED]).catch(() => {});
+		await Promise.all(browser.contexts().map((c) => c.close().catch(() => {})));
 		await removeFlagReports();
 		await sql('delete from grand_prix_races where class_id = $1', [CLASS_ID]).catch(() => {});
 		releaseLock(LOCK);

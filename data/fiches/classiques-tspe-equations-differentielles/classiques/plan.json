@@ -1,0 +1,151 @@
+{
+  "fiche": "Équations différentielles · Grands classiques",
+  "fiche_en": "Differential equations · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "De l'équation à la courbe",
+      "position": 1,
+      "en": "From the equation to the curve"
+    },
+    {
+      "id": "S2",
+      "title": "Histoires d'eau",
+      "position": 2,
+      "en": "Water stories"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le problème de De Beaune posé à Descartes",
+      "en_title": "De Beaune's problem for Descartes",
+      "category": "application",
+      "noeuds": [
+        "ay",
+        "ayf",
+        "allure",
+        "tangente",
+        "extremums"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Dérivation",
+        "Exponentielle"
+      ],
+      "points": [
+        "TSPE-464",
+        "TSPE-465",
+        "TSPE-470",
+        "TSPE-416"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "L'équation y′ = y², qui explose en un temps fini",
+      "en_title": "The equation y′ = y², which blows up in finite time",
+      "category": "application",
+      "noeuds": [
+        "solution",
+        "primitive",
+        "composees",
+        "point",
+        "asymptotes"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Limites de fonctions"
+      ],
+      "points": [
+        "TSPE-473",
+        "TSPE-461",
+        "TSPE-413",
+        "TSPE-573",
+        "TSPE-404"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "La cuve d'eau salée",
+      "en_title": "The tank of salt water",
+      "category": "application",
+      "noeuds": [
+        "ayb",
+        "ay",
+        "solution",
+        "limites",
+        "logarithmes"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Exponentielle",
+        "Logarithme"
+      ],
+      "points": [
+        "TSPE-466",
+        "TSPE-469",
+        "TSPE-607",
+        "TSPE-464",
+        "TSPE-473",
+        "TSPE-403",
+        "TSPE-447"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "La goutte de pluie et sa vitesse limite",
+      "en_title": "The raindrop and its terminal velocity",
+      "category": "application",
+      "noeuds": [
+        "ayb",
+        "ay",
+        "solution",
+        "primitive",
+        "forme",
+        "reference",
+        "limites"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Primitives",
+        "Exponentielle"
+      ],
+      "points": [
+        "TSPE-466",
+        "TSPE-469",
+        "TSPE-607",
+        "TSPE-464",
+        "TSPE-473",
+        "TSPE-461",
+        "TSPE-467",
+        "TSPE-468",
+        "TSPE-403"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "La vidange d'un réservoir",
+      "en_title": "Emptying a tank",
+      "category": "application",
+      "noeuds": [
+        "solution",
+        "primitive",
+        "composees"
+      ],
+      "themes": [
+        "Équations différentielles",
+        "Dérivation"
+      ],
+      "points": [
+        "TSPE-473",
+        "TSPE-461",
+        "TSPE-413"
+      ]
+    }
+  ]
+}

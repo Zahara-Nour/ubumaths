@@ -1,0 +1,241 @@
+{
+	"id": "9f471004-f4b9-4a86-a362-1fef56e54eaf",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "5-043"
+	},
+	"title": "Trouver la solution d'une équation parmi quatre nombres",
+	"description": "Choisir parmi quatre nombres la solution de x + b = c, x − b = c, ax = c (pièges : l'opération non inversée, un nombre de l'équation)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un seul de ces nombres est solution de cette équation :\n\n$$x + {{b}} = {{eval:s+b}}$$\n\nLe nombre solution est…\n\n```choix\n- ${{s}}$\n- ${{eval:s+2*b}}$\n- ${{eval:s+b}}$\n- ${{b}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["s!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par chaque nombre : ${{s}} + {{b}} = {{eval:s+b}}$, le membre de droite.",
+					"${{eval:s+2*b}}$, c'est ${{eval:s+b}} + {{b}}$ : on a ajouté ${{b}}$ au lieu de l'enlever ; ${{eval:s+b}}$ et ${{b}}$ sont des nombres de l'équation, pas sa solution."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre, et calcule."
+		},
+		{
+			"statement": "Un seul de ces nombres est solution de cette équation :\n\n$$x - {{b}} = {{c}}$$\n\nLe nombre solution est…\n\n```choix\n- ${{eval:b+c}}$\n- ${{eval:c-b}}$\n- ${{c}}$\n- ${{eval:b-c}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..15"
+				}
+			],
+			"conditions": ["c!=b", "b!=2*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par chaque nombre : ${{eval:b+c}} - {{b}} = {{c}}$, le membre de droite.",
+					"${{eval:c-b}}$ et ${{eval:b-c}}$ viennent d'une soustraction : pour défaire « enlever ${{b}}$ », on ajoute ${{b}}$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre, et calcule."
+		},
+		{
+			"statement": "Un seul de ces nombres est solution de cette équation :\n\n$${{a}}x = {{eval:a*s}}$$\n\nLe nombre solution est…\n\n```choix\n- ${{s}}$\n- ${{eval:a*s-a}}$\n- ${{eval:a*a*s}}$\n- ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["a!=s"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par chaque nombre : ${{a}} \\times {{s}} = {{eval:a*s}}$, le membre de droite.",
+					"${{eval:a*s-a}}$ vient d'une soustraction et ${{eval:a*a*s}}$ d'une multiplication : pour défaire « multiplier par ${{a}}$ », on divise par ${{a}}$. ${{a}}$ est le nombre qui multiplie $x$."
+				]
+			},
+			"hint": "Remplace $x$ par chaque nombre : que vaut ${{a}} \\times x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "La solution",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"s": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c + b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"s": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le second membre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"s": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"s": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La solution",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c − b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le second membre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b − c",
+			"variationIndex": 1,
+			"variables": {
+				"b": "7",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La solution",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"s": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"s": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c × a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"s": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"s": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

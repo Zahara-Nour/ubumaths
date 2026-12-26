@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Entre $0$ et $h$, le taux de variation de $x\\mapsto|x|$ vaut $\\dfrac{|h|}{h}$ : $1$ si $h>0$, $-1$ si $h<0$.",
+					"{{solution:html}}. Entre $0$ et $h$, le taux de variation de $x\\mapsto|x|$ vaut $\\dfrac{|h|}{h}$ : $1$ si $h>0$, $-1$ si $h<0$.",
 					"Il n'a pas de limite quand $h$ tend vers $0$ : la valeur absolue n'est pas dérivable en $0$."
 				]
 			},
@@ -38,7 +38,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} La valeur absolue est définie en $0$ mais n'y est pas dérivable ; la racine carrée aussi."
+					"{{solution:html}}. La valeur absolue est définie en $0$ mais n'y est pas dérivable ; la racine carrée aussi."
 				]
 			},
 			"hint": "Pense à la valeur absolue en $0$."
@@ -53,7 +53,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Entre $0$ et $h>0$, le taux de variation vaut $\\dfrac{\\sqrt h}{h}=\\dfrac{1}{\\sqrt h}$, qui devient aussi grand qu'on veut quand $h$ tend vers $0$ : pas de limite réelle."
+					"{{solution:html}}. Entre $0$ et $h>0$, le taux de variation vaut $\\dfrac{\\sqrt h}{h}=\\dfrac{1}{\\sqrt h}$, qui devient aussi grand qu'on veut quand $h$ tend vers $0$ : pas de limite réelle."
 				]
 			},
 			"hint": "Simplifie le taux de variation $\\dfrac{\\sqrt h-\\sqrt0}{h}$."
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Près de $2$, $|x|=x$ : la fonction coïncide avec $x\\mapsto x$, de dérivée $1$.",
+					"{{solution:html}}. Près de $2$, $|x|=x$ : la fonction coïncide avec $x\\mapsto x$, de dérivée $1$.",
 					"Seul $0$ pose problème."
 				]
 			},

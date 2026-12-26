@@ -1,0 +1,26 @@
+{
+	"title": "Des boules qui passent d'une urne à l'autre",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"loi-binomiale",
+		"denombrement"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-615",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-509",
+		"TSPE-319"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"A.1 : arbre « ci-contre » écrit « ci-dessous », puis « ci-dessus » (mise en page d'une seule colonne).",
+		"A.4 : point ajouté après « dans l'urne U2 ». B.2 : « n » mis en italique."
+	]
+}

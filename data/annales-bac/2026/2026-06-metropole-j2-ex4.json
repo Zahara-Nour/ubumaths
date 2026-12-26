@@ -1,0 +1,30 @@
+{
+	"title": "Un porte-clé en acier au contour donné par une courbe",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"primitives",
+		"exponentielle",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"1SPE-270",
+		"TSPE-602",
+		"TSPE-580",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "26-MATJ2ME1",
+	"notes": [
+		"« ci-contre » devient « ci-dessus » ou « ci-dessous » (mise en page).",
+		"A.3 : l'officiel trace les trois courbes en tirets de styles différents, en noir. Ici, trois couleurs, toutes en trait plein : le style des traits ne doit pas désigner la courbe à écarter."
+	]
+}

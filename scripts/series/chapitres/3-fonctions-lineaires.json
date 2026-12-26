@@ -531,6 +531,12 @@
 					"delay": 0
 				},
 				{
+					"modele": "Cours : égalités de rapports et produit en croix",
+					"templateId": "d69a5d2a-775c-48bc-b8a4-714156cc8ecd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Reconnaître la proportionnalité par les quotients",
 					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",
 					"quantity": 1,
@@ -572,6 +578,12 @@
 				{
 					"modele": "Cours : appliquer un pourcentage",
 					"templateId": "f68cfe27-6a0d-4c01-bd5a-28deeecc3cea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le coefficient multiplicateur",
+					"templateId": "dbfa7d50-c81c-489a-8803-95b4e4ef9432",
 					"quantity": 1,
 					"delay": 0
 				},

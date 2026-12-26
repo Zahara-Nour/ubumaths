@@ -370,7 +370,7 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le
    script **propose déjà** les erreurs typiques d'une case avec leur message à l'élève ; le prof
    les modifie ou les complète ensuite dans l'éditeur. Dans la case (écriture mathématique
-   ordinaire seulement : ni choix, ni geste, ni figure, ni primitive, ni solution d'équation
+   ordinaire, case texte tapée ou case choix : ni geste, ni figure, ni primitive, ni solution d'équation
    différentielle, ni `rulesSuffice`, ni `orderIndependent`) :
    `"expectedErrors": [{"answer": "{{eval:a-b}}", "message": "Tu as soustrait au lieu
 d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écrit comme la
@@ -382,6 +382,9 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
 "expectedErrorMessage": "Tu as soustrait au lieu d'additionner."}`, message tel que résolu
    pour les variables de la spec). Le rejeu de `checkTemplate` répond chaque erreur prévue sur
    ses tirages et refuse le modèle si elle ne déclenche pas son message.
+   **Case choix ou vrai/faux** (outil 124, 2026-12-23) : un message par mauvaise option, `answer` =
+   son indice dans l'ordre écrit : `{"answer": "1", "message": "…"}` ; sa spec répond `"1"`. Avec
+   `plusieurs: oui`, l'élève lit le message de chaque mauvaise option cochée.
    Viser **trois** erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves : une
    variation à une seule case qui en a trois peut se poser en QCM (le prof coche « en QCM »,
    idée 4) ; ne pas inventer une valeur au hasard pour atteindre trois. Le juge compare la
@@ -509,9 +512,11 @@ _Vérifié le 2026-12-08._
    Sortie : `supabase/migrations/<horodatage>_questions_<lot>_rangement_tags.sql` (l'heure
    réelle, prise par le script ; réponse à la question d'accès écrite en en-tête ; nœud résolu
    strictement par son chemin, gardes « encore sans nœud ni tag », « niveaux exactement ceux
-   du relevé » et « tags exactement ceux du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
+   du relevé », « tags exactement ceux du relevé » et « statut du relevé », tout ou rien, `updated_at` préservé, modèle absent toléré, rollback en
    commentaire, gardé lui aussi : il ne retire le nœud et ne rend les niveaux que s'ils sont
-   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
+   encore ceux posés par la migration, il ne retire que les tags qu'elle a posés, il laisse
+   nœud et tags à un modèle rangé puis déplacé à la main, et il
+   **ne touche pas un modèle dont le statut a changé depuis** : publié, il se défait à la main) et sa fixture `tests/integration/fixtures/rangement-tags/<même nom>.json`,
    rejouée par `tests/integration/migrations-rangement-tags.test.ts` : **aucun test à écrire**.
    Règles : `scripts/lib/migration-rangement.ts`.
    **PR de rangement courte** : si elle ne contient que la migration **ajoutée**, sa fixture
@@ -732,8 +737,8 @@ _Vérifié le 2026-12-08._
 - **Rendu, suite** (Tle spé) : `cleanCoefficients` ne nettoie que les formules que le moteur sait
   analyser (`(E) : y′ = …`, `x ↦ …` gardent « +-2x », « 1x³ ») → signes écrits par le gabarit
   (`coef()`, `terme()` de `docs/wip/questions/lot-tspe-integrales-primitives.py`) ; il réécrit
-  `P_{A}(B)` en « P_A B » et `(E)` en « E » → phrase sans formule. `!=` dans `$…$` est lu « ≠ »
-  (`3!=6` → « 3 ≠ 6 ») : écrire `3!\,=6`. Couleur toujours dans `$…$`. `|x|` dans un `{{if:}}`
+  `P_{A}(B)` en « P_A B » et `(E)` en « E » → phrase sans formule. `!=` collé dans `$…$` est une
+  factorielle suivie d'un égal (`$3!=6$`, depuis V392) ; « différent de » s'y écrit `\neq`. Couleur toujours dans `$…$`. `|x|` dans un `{{if:}}`
   coupe la condition → `\lvert x\rvert`. `{{eval:…}}` peut rendre `\dfrac{1}{2}`, illisible dans un
   ` ```courbe ` ; `round(…, 1)` est refusé par `eval`. `$i$` nu est rendu `\imaginaryI`. Sur le cercle
   ` ```trig `, `{{p}}*pi/6` s'affiche sans simplification (précalculer la fraction). Étiquette de
@@ -800,7 +805,7 @@ couvert` dans un **commit** de la PR, pas dans son corps.
   nœud (« il ne peut pas perdre son rangement »), donc l'état « tagué sans nœud » ne se fabrique pas ;
   un modèle tagué à la main est arrêté par la garde « déjà rangé » (test de #2279).
 - Worktree neuf : `pnpm exec svelte-kit sync` avant `question:specs` (`#lib` introuvable).
-- **Réponse attendue trop imbriquée** : la liste blanche des réponses (`student-answer-safety.render.test.ts`,
+- **Réponse attendue trop imbriquée** : la liste blanche des réponses (`student-answer-safety.corpus-part<N>.test.ts`,
   CI) passe chaque `expectedAnswer` du dépôt et plafonne la profondeur des accolades (12) : un `{{if:}}`
   imbriqué sur plus de ~6 cas la dépasse. Calculer la réponse par `eval` (`floor`, indicatrices) et garder les
   `selon` longs pour l'énoncé et le corrigé (2de lot 9 C, #2321).

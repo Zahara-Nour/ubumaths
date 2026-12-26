@@ -1,0 +1,25 @@
+{
+	"title": "Trois pièces à mettre sur Face en deux essais",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-507",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-509",
+		"TSPE-596",
+		"TCOMP-302",
+		"TCOMP-303",
+		"TCOMP-367",
+		"TCOMP-345"
+	],
+	"tags": [],
+	"official": "24-MATJ1PO1",
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

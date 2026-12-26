@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-2)^3=(-2)\\times(-2)\\times(-2)=4\\times(-2)=\\textcolor{{{color:primary.0}}}{-8}$ : le cube d'un nombre négatif est négatif.",
+					"{{solution:html}}. $(-2)^3=(-2)\\times(-2)\\times(-2)=4\\times(-2)=\\textcolor{{{color:primary.0}}}{-8}$ : le cube d'un nombre négatif est négatif.",
 					"Le piège : raisonner comme pour le carré ; $x^3$ garde le signe de $x$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Sa courbe monte sur tout $\\mathbb{R}$ : par exemple $-2<1$ et $\\textcolor{{{color:primary.0}}}{(-2)^3=-8<1^3=1}$."
+					"{{solution:html}}. Sa courbe monte sur tout $\\mathbb{R}$ : par exemple $-2<1$ et $\\textcolor{{{color:primary.0}}}{(-2)^3=-8<1^3=1}$."
 				]
 			},
 			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-2)^3=-8$ : l'équation a pour solution $\\textcolor{{{color:primary.0}}}{-2}$.",
+					"{{solution:html}}. $(-2)^3=-8$ : l'équation a pour solution $\\textcolor{{{color:primary.0}}}{-2}$.",
 					"Le piège : confondre avec $x^2=-8$, sans solution. Un cube peut être négatif : $x^3=k$ a une solution pour tout réel $k$."
 				]
 			},
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$(-3)^3=-27$, pas $27$ : la seule solution est $\\textcolor{{{color:primary.0}}}{3}$.",
+					"{{solution:html}}. $(-3)^3=-27$, pas $27$ : la seule solution est $\\textcolor{{{color:primary.0}}}{3}$.",
 					"Le piège : raisonner comme pour $x^2=9$ ; la fonction cube est croissante sur $\\mathbb{R}$, elle ne prend chaque valeur qu'une fois."
 				]
 			},
@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction cube est croissante sur $\\mathbb{R}$ : elle conserve l'ordre, même pour des nombres négatifs. Par exemple $-3<-2$ et $\\textcolor{{{color:primary.0}}}{-27<-8}$."
+					"{{solution:html}}. La fonction cube est croissante sur $\\mathbb{R}$ : elle conserve l'ordre, même pour des nombres négatifs. Par exemple $-3<-2$ et $\\textcolor{{{color:primary.0}}}{-27<-8}$."
 				]
 			},
 			"hint": "Calcule quelques cubes, de nombres positifs et négatifs, ou pense à la courbe de la fonction cube."

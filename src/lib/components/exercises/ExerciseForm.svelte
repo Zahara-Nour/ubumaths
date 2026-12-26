@@ -10,28 +10,35 @@
 	import VariationEditor from './VariationEditor.svelte';
 	import BareGreekWarning from './BareGreekWarning.svelte';
 	import ExerciseVisibilityFields from './ExerciseVisibilityFields.svelte';
+	import ExamSourceField from './ExamSourceField.svelte';
+	import type { ExamPaperOption } from '#lib/exercises/exam-papers.ts';
 	import { hasEnglishStatement } from '#lib/exercises/translation-draft.ts';
 	import LaTeXImportDialog from './LaTeXImportDialog.svelte';
 	import GenericFunctionInput from './GenericFunctionInput.svelte';
-	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
+	import ExerciseLevelField from './ExerciseLevelField.svelte';
+	import ExerciseLevelWarning from './ExerciseLevelWarning.svelte';
 	import TagBadgeSelector from '#lib/components/TagBadgeSelector.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { Database } from '#lib/types/database.ts';
 	import type { SupabaseClient } from '@supabase/supabase-js';
 	import type { TranspileWarning } from '#lib/ubumark/importers/latex/index.ts';
+	import type { ExerciseThemeRef } from '#lib/exercises/themes.ts';
 	import type { GradeCode } from '#lib/types/grades.ts';
 	import type {
 		ExerciseResource,
 		ExerciseVariation,
 		SharedExerciseDefaults,
 		Exercise,
-		ExerciseCategory
+		ExerciseCategory,
+		ExerciseFormat
 	} from '#lib/exercises/types.ts';
-	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
+	import { EXERCISE_CATEGORIES, EXERCISE_FORMATS } from '#lib/exercises/types.ts';
+	import { asExerciseCategory, asExerciseFormat } from '#lib/types/exercise-row.ts';
 	import type { Variable } from '#lib/ubumark/index.ts';
 	import { Save, Loader2 } from '@lucide/svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE } from '#lib/exercises/off-programme.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
 	type ExerciseInsert = Database['public']['Tables']['exercises']['Insert'];
@@ -46,6 +53,16 @@
 		initialVariation?: string;
 		/** Callback when variation tab changes */
 		onvariationchange?: (label: string) => void;
+		/** Sujets d'examen à proposer (ADR 0058) ; absents : la source reste un texte libre */
+		examPapers?: ExamPaperOption[];
+		/** Examens (Bac, Concours…) pour créer un sujet */
+		sourceTypes?: { id: string; name: string }[];
+		/** Notions de l'exercice : nomment celles qui n'ont aucun point (niveau calculé) */
+		notions?: { node_id: string; label: string }[];
+		/** Thèmes cochés sur la page (ADR 0058) : sens de `AB` dans les aperçus ; absents : longueur */
+		themes?: ExerciseThemeRef[];
+		/** Note du prof sur un exercice hors programme, lue à part de l'exercice */
+		offProgrammeNote?: string | null;
 	}
 
 	let {
@@ -55,7 +72,12 @@
 		supabase,
 		userId,
 		initialVariation,
-		onvariationchange
+		onvariationchange,
+		examPapers = undefined,
+		sourceTypes = [],
+		notions = [],
+		themes = [],
+		offProgrammeNote = null
 	}: Props = $props();
 
 	// Snapshot of the initial exercise prop for $state initializers below.
@@ -69,12 +91,25 @@
 	let englishTitle = $state(typeof storedEnglishTitle === 'string' ? storedEnglishTitle : '');
 	let slug = $state(initialExercise?.slug || '');
 	let source = $state(initialExercise?.source || '');
-	let category = $state<ExerciseCategory | ''>(initialExercise?.category || '');
+	// svelte-ignore state_referenced_locally
+	let papers = $state<ExamPaperOption[]>(examPapers ?? []);
+	let examPaperId = $state<string | null>(initialExercise?.exam_paper_id ?? null);
+	let examExerciseNumber = $state<number | null>(initialExercise?.exam_exercise_number ?? null);
+	// La page passe la ligne brute : une catégorie inconnue se lit `technique`
+	// (ADR 0058), sinon le menu resterait vide et l'API refuserait l'enregistrement
+	let category = $state<ExerciseCategory | ''>(
+		initialExercise?.category ? asExerciseCategory(initialExercise.category) : ''
+	);
+	let format = $state<ExerciseFormat>(asExerciseFormat(initialExercise?.format));
 	let tags = $state<string[]>(initialExercise?.tags || []);
-	let topic = $state(initialExercise?.topic || '');
-	// Aperçus des versions : sens de `AB` selon le thème saisi (Q-J), comme à l'affichage
-	provideCapitalPairs(() => exerciseCapitalPairs(topic));
-	let gradeLevels = $state<GradeCode[]>((initialExercise?.grades as GradeCode[]) || []);
+	// Aperçus des versions : sens de `AB` selon les thèmes cochés (Q-J), comme à l'affichage
+	provideCapitalPairs(() => exerciseCapitalPairs(themes));
+	// Niveau calculé (ADR 0058) : lu, jamais saisi ; « Possible aussi en… » à la main.
+	let extraGrades = $state<GradeCode[]>(initialExercise?.extra_grades ?? []);
+	let level = $derived(exercise?.level ?? null);
+	let offProgramme = $state(initialExercise?.off_programme ?? false);
+	// svelte-ignore state_referenced_locally
+	let offNote = $state(offProgrammeNote ?? '');
 	let resources = $state<ExerciseResource[]>(
 		(initialExercise?.resources as unknown as ExerciseResource[]) || []
 	);
@@ -95,8 +130,14 @@
 	 * New exercises start with a single empty 'guided' variation.
 	 * Existing exercises must have variations (legacy fields are deprecated).
 	 */
+	// La page passe la ligne de la base sans schéma : une version ancienne ou écrite hors API
+	// peut n'avoir pas de `solution_md`, malgré le type. On la lit vide, sinon `.match` /
+	// `.trim` font tomber l'éditeur (écart L232) ; `validate()` exige ensuite la correction.
 	let variations = $state<ExerciseVariation[]>(
-		initialExercise?.variations ?? [
+		initialExercise?.variations?.map((v) => ({
+			...v,
+			solution_md: (v.solution_md as string | undefined) ?? ''
+		})) ?? [
 			{
 				label: 'guided',
 				statement_md: '',
@@ -192,7 +233,7 @@
 			const response = await fetch('/api/exercises/generate-slug', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ topic: topic || undefined })
+				body: JSON.stringify({ title: title.trim().slice(0, 200) || undefined })
 			});
 
 			if (!response.ok) {
@@ -382,6 +423,17 @@
 			errors.category = 'La catégorie est requise';
 		}
 
+		if (examPaperId && !examExerciseNumber) {
+			errors.examExerciseNumber = 'Donne le numéro de l’exercice dans son sujet';
+			toaster.error(errors.examExerciseNumber);
+		}
+
+		if (offProgramme && extraGrades.length === 0) {
+			errors.extraGrades = OFF_PROGRAMME_REQUIRES_GRADE_MESSAGE;
+			metadataOpen = true;
+			toaster.error(errors.extraGrades);
+		}
+
 		// Validate slug format if provided
 		if (slug.trim()) {
 			const slugRegex = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
@@ -423,16 +475,26 @@
 			variations?: ExerciseVariation[] | null;
 			shared?: SharedExerciseDefaults | null;
 			tags?: string[] | null;
+			off_programme_note?: string | null;
 		} = {
 			title: title.trim() || null,
 			// null efface la traduction : le titre français reprend sa place
 			translations: englishTitle.trim() ? { en: { title: englishTitle.trim() } } : null,
 			slug: slug.trim() || null,
 			source: source.trim() || null,
+			// Avec un sujet, la base réécrit `source` d'après lui
+			...(examPapers
+				? {
+						exam_paper_id: examPaperId,
+						exam_exercise_number: examPaperId ? examExerciseNumber : null
+					}
+				: {}),
 			category: category as ExerciseCategory,
+			format,
 			tags,
-			topic: topic.trim() || null,
-			grades: gradeLevels,
+			extra_grades: extraGrades,
+			off_programme: offProgramme,
+			off_programme_note: offProgramme ? offNote.trim() || null : null,
 			resources: (resources.length > 0 ? resources : null) as ExerciseInsert['resources'],
 			generic_functions: genericFunctions.length > 0 ? genericFunctions : null,
 			is_public: isPublic,
@@ -531,6 +593,13 @@
 </div>
 
 <form bind:this={formElement} onsubmit={handleSubmit} class="space-y-6 pb-20">
+	<!-- Pas de niveau calculé (ADR 0058) : visible même métadonnées repliées -->
+	<ExerciseLevelWarning
+		{level}
+		{offProgramme}
+		notionLabel={(id) => notions.find((n) => n.node_id === id)?.label}
+	/>
+
 	<!-- Metadata (collapsible, closed by default when editing) -->
 	<Collapsible.Root bind:open={metadataOpen}>
 		<Card.Root>
@@ -579,27 +648,43 @@
 								Imprimé dans les fiches en anglais ; vide, c’est le titre français.
 							</p>
 						</div>
-						<div class="space-y-2">
-							<Label for="source">Source</Label>
-							<Input
-								id="source"
-								type="text"
-								placeholder="Ex: Livre de 3eme, p. 42"
-								bind:value={source}
-							/>
-						</div>
+						{#if !examPapers}
+							<div class="space-y-2">
+								<Label for="source">Source</Label>
+								<Input
+									id="source"
+									type="text"
+									placeholder="Ex: Livre de 3eme, p. 42"
+									bind:value={source}
+								/>
+							</div>
+						{/if}
 					</div>
 
-					<!-- Category, Slug & Topic -->
-					<div class="grid gap-4 md:grid-cols-3">
+					{#if examPapers}
+						<ExamSourceField
+							bind:papers
+							{sourceTypes}
+							bind:paperId={examPaperId}
+							bind:exerciseNumber={examExerciseNumber}
+							bind:source
+							onchange={markDirty}
+						/>
+					{/if}
+
+					<!-- Catégorie, format, slug et thème -->
+					<div class="grid gap-4 md:grid-cols-4">
 						<div class="space-y-2">
 							<Label for="category">
-								Categorie <span class="text-destructive">*</span>
+								Catégorie <span class="text-destructive">*</span>
 							</Label>
 							<MySelect
 								type="single"
 								value={category}
-								onValueChange={(v) => (category = v as ExerciseCategory)}
+								onValueChange={(v) => {
+									category = v as ExerciseCategory;
+									markDirty();
+								}}
 								items={EXERCISE_CATEGORIES}
 								placeholder="Sélectionnez une catégorie…"
 							/>
@@ -609,11 +694,24 @@
 						</div>
 
 						<div class="space-y-2">
+							<Label for="format">Format</Label>
+							<MySelect
+								type="single"
+								value={format}
+								onValueChange={(v) => {
+									format = v as ExerciseFormat;
+									markDirty();
+								}}
+								items={EXERCISE_FORMATS}
+							/>
+						</div>
+
+						<div class="space-y-2">
 							<Label for="slug">Slug</Label>
 							<Input
 								id="slug"
 								type="text"
-								placeholder="Ex: algebre-equations-k8m2n4"
+								placeholder="Ex. : connexions-stables-k8m2n4p7"
 								bind:value={slug}
 								disabled={!!slug}
 								class="font-mono text-sm {slug ? 'bg-muted' : ''}"
@@ -621,11 +719,6 @@
 							{#if errors.slug}
 								<p class="text-sm text-destructive">{errors.slug}</p>
 							{/if}
-						</div>
-
-						<div class="space-y-2">
-							<Label for="topic">Thème</Label>
-							<Input id="topic" type="text" placeholder="Ex. : Algèbre" bind:value={topic} />
 						</div>
 					</div>
 
@@ -641,10 +734,15 @@
 							/>
 						</div>
 
-						<div class="space-y-2">
-							<Label>Niveaux</Label>
-							<GradeBadgeSelector bind:value={gradeLevels} placeholder="Ajouter des niveaux" />
-						</div>
+						<ExerciseLevelField
+							{level}
+							saved={!!exercise?.id}
+							bind:extraGrades
+							bind:offProgramme
+							bind:note={offNote}
+							error={errors.extraGrades}
+							onchange={markDirty}
+						/>
 					</div>
 
 					<!-- Visibilité : publique, puis « Afficher sur Google » -->

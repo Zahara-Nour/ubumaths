@@ -1,0 +1,18 @@
+{
+	"title": "Une population animale dans deux milieux",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-225",
+		"TSPE-387",
+		"TSPE-402",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ2G11",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

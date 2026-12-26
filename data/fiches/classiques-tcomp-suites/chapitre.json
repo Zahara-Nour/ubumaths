@@ -1,0 +1,25 @@
+{
+  "grade": "T_COMP",
+  "noeuds": {
+    "limites": { "id": "3355b3a5-d66a-4409-b02b-21db0e0ddb31", "nom": "Limites de suites" },
+    "arithmeticoGeo": { "id": "0f7186ff-d0a9-4502-87b4-360cb31912f0", "nom": "Suites arithmético-géométriques" },
+    "recurrentes": { "id": "7112e074-dccc-47b4-bcbc-0d3c217d24a1", "nom": "Suites récurrentes" },
+    "recurrence": { "id": "449e0fb8-72d2-4db3-a686-341c2282e011", "nom": "explicite ou par récurrence" },
+    "constante": { "id": "5c77fa6c-c841-48d1-900d-2c4ed647cfe3", "nom": "solution constante" },
+    "auxiliaire": { "id": "4a484842-06eb-4b0c-8ee3-45748cf25cc7", "nom": "suite auxiliaire" },
+    "limiteAG": { "id": "76deef90-fd3c-4870-86c2-6598ba17e6e1", "nom": "limite" },
+    "escalier": { "id": "008e6bed-8051-4f28-af2e-bf0660c68fd5", "nom": "escalier" },
+    "pointFixe": { "id": "ea5971b4-0faa-43ba-9275-762abc484fc8", "nom": "point fixe" },
+    "comparaison": { "id": "ba3205ae-97dc-4c6c-abef-189e283a124a", "nom": "comparaison et encadrement" },
+    "geoLimite": { "id": "012c4882-0827-4056-a55a-747aec68ad16", "nom": "suites géométriques" },
+    "geoSomme": { "id": "2adca282-538d-4779-81aa-84b368d1765f", "nom": "somme des termes" },
+    "seuil": { "id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91", "nom": "seuil" },
+    "markov": { "id": "bcb29656-0514-476a-8618-1bd9cbac179b", "nom": "Chaînes de Markov" },
+    "graphe": { "id": "8979b5db-6f0e-4143-a855-11977185199e", "nom": "graphe probabiliste" },
+    "transition": { "id": "ef839fcb-f5f5-4382-8f4c-132524041988", "nom": "matrice de transition" },
+    "distribution": { "id": "8540bd91-6167-44be-b0ce-f22d2771b1d5", "nom": "distribution après n transitions" },
+    "stable": { "id": "55d886a9-a6e9-493c-bf1d-907f186b7eb7", "nom": "état stable" }
+  },
+  "notions": ["limites", "arithmeticoGeo", "recurrentes"],
+  "deja_en_base": []
+}

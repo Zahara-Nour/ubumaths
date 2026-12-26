@@ -164,10 +164,14 @@ aujourd'hui, puisque la détection est éteinte.
   « Attribuer un deck ».
 - **Deux boutons, « Pas réussi » / « Réussi »** (2026-11-11) : avant, quatre notes, de « Échec » à
   « Facile ». « Aller au plus simple pour les élèves. » Les mêmes boutons servent aux Flash-cards et
-  aux cartes de cours.
-- **Quand l'élève se juge lui-même, seul le meilleur résultat du jour compte** (ADR 0016,
-  2026-09-30) : retenter une carte ratée le même jour ne la fait pas plonger deux fois ; toutes les
-  réponses restent quand même dans le suivi.
+  aux cartes de cours. Le serveur n'accepte que ces deux notes (1 et 3) et pose lui-même « Difficile »
+  après un coup de pouce ou un QCM.
+- **Chaque réponse compte, partout** (David, 2026-12-23, ADR 0060), même plusieurs fois le même
+  jour, même quand l'élève se juge lui-même. Avant, les Flash-cards, les cartes de cours et la
+  révision d'un chapitre ne gardaient que le meilleur résultat du jour : une question oubliée, refaite
+  juste après avoir lu la correction, ne revenait que des mois plus tard. Exemple, pour une question
+  revue après 46 jours : ratée puis juste le même jour, elle revient dans 3 jours ; juste une fois ou
+  dix fois, dans 163 jours.
 - **Une réponse en QCM ou avec le coup de pouce est une demi-réussite** : la question revient plus
   tôt, mais le suivi des points du programme la compte réussie (QCM le 2026-11-21, coup de pouce le
   2026-11-22).
@@ -195,8 +199,7 @@ aujourd'hui, puisque la détection est éteinte.
 - **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
   Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
   d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
-  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Tutoiement et vouvoiement mêlés
-  dans la même séance (« Vérifie ta connexion », « Retournez la carte »). Majuscules en trop
+  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Majuscules en trop
   (« Mes Révisions », « À Réviser »).
 - **Paquets personnels** : on ne peut ni en supprimer un, ni lui ajouter une carte après sa
   création.
@@ -246,7 +249,6 @@ Quatre sortes de paquets :
 | Fichier                               | Rôle                                                                                                                                                                                                                                                                  |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                                          |
-| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                                                   |
 | `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                                        |
 | `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).                     |
 | `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                          |
@@ -263,7 +265,7 @@ client : `attemptSourceForTemplate` (source `student_self` ou `auto`, `api/skill
 `fetchCourseCardTemplateIds` (`api/tests/save`, pour l'XP de fin de série, au client service : la RLS cacherait à l'élève une
 carte repassée en brouillon) réessaie deux fois (150 puis 400 ms), puis lève
 `CourseCardLookupError` et la route répond 503 avant toute écriture ; `schoolDay` donne le jour
-civil à Paris, celui de `best-of-day.ts`.
+civil à Paris.
 
 Validation Zod : `src/lib/server/validation/srs.ts` (paquets, cartes, sections, `submitReviewSchema`,
 `dueCardsQuerySchema`, `chapterReviewSubmitSchema`…) et `src/lib/server/validation/skill-attempts.ts`.
@@ -288,7 +290,7 @@ sinon son nom reste sans lien.
 | `api/srs/review/due`                           | GET                          | Cartes dues d'un paquet (RPC `get_due_cards_for_deck`), filtres `states` et `all` (révision forcée).                                                                                                                                    |
 | `api/srs/review/submit`                        | POST                         | Révision d'une carte de paquet : FSRS, trace « déclaré » (lieu `review`), Programme, statistiques `srs_review_sessions`, forfait du Palotin.                                                                                            |
 | `api/srs/chapters/[chapterId]/due`             | GET                          | Séance du paquet calculé d'un chapitre (élève seul).                                                                                                                                                                                    |
-| `api/srs/chapters/[chapterId]/submit`          | POST                         | Réponse dans ce paquet : recalcul du paquet (modèle hors paquet → 403), FSRS meilleur-du-jour, trace.                                                                                                                                   |
+| `api/srs/chapters/[chapterId]/submit`          | POST                         | Réponse dans ce paquet : recalcul du paquet (modèle hors paquet → 403), FSRS à chaque réponse, trace.                                                                                                                                   |
 | `api/srs/decks`, `api/srs/decks/[id]`          | GET, POST / GET, PUT, DELETE | Paquets ; un paquet assigné ne se modifie ni ne se supprime. Statistiques par RPC `get_deck_stats` (« En cours » = `learning` + `relearning`).                                                                                          |
 | `api/srs/decks/[id]/assign`                    | POST                         | Prof : copie le paquet pour chaque élève (cartes, sections, mémoire), au client service.                                                                                                                                                |
 | `api/srs/decks/[id]/sections`, `…/[sectionId]` | GET, POST / PATCH, DELETE    | Sections manuelles d'un paquet personnel.                                                                                                                                                                                               |
@@ -360,19 +362,20 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 
 ### Note ↔ réussite
 
-| Chemin                                          | Note FSRS                                                 | Trace `skill_attempts`                 |
-| ----------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)                | `success`, source `auto`               |
-| Carte de cours, lieu `flash_cards` (même route) | idem, **meilleur du jour**                                | source `student_self` (toutes gardées) |
-| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)             | `student_self`, lieu `review` (¹)      |
-| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again ; carte = meilleur du jour (⁴) | `auto`, lieu `evaluation` (²)          |
-| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                        | `auto`, lieu `descente` (³)            |
-| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)           | `auto`, lieu `grand_prix` (⁶)          |
+| Chemin                                          | Note FSRS                                            | Trace `skill_attempts`                 |
+| ----------------------------------------------- | ---------------------------------------------------- | -------------------------------------- |
+| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)           | `success`, source `auto`               |
+| Carte de cours, lieu `flash_cards` (même route) | idem                                                 | source `student_self` (toutes gardées) |
+| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)        | `student_self`, lieu `review` (¹)      |
+| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again (⁴)                       | `auto`, lieu `evaluation` (²)          |
+| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                   | `auto`, lieu `descente` (³)            |
+| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)      | `auto`, lieu `grand_prix` (⁶)          |
+| Comptes de Mère Ubu (`rendreGrille`)            | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)          |
+| Épures d'Achras (`rendreEpure`)                 | juste, même trop longue → Good (3), faux → Again (1) | `auto`, lieu `recreation` (⁷)          |
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
-L'API accepte encore les notes 2 et 4 (onglet ouvert avant la mise en prod) ; l'écran n'envoie plus
-que 1 ou 3. La heatmap d'activité et l'anti-triche (`srs_vs_quiz_gap`) traitent `student_self` au lieu
+L'écran n'envoie que 1 ou 3, et l'API refuse les autres notes (400). La heatmap d'activité et l'anti-triche (`srs_vs_quiz_gap`) traitent `student_self` au lieu
 `review` comme une ancienne trace `srs`.
 
 (²) Écrite au client service (`attemptsClient`) : la policy élève refuse le lieu `evaluation`. Durées
@@ -385,6 +388,10 @@ et fin calculées par `evaluationTraceOf` ([evaluations.md](evaluations.md), env
 (⁶) Une réponse à la fois, après la correction par le serveur (`src/lib/server/grand-prix/race.ts`,
 ADR 0052), trace écrite au client service (la policy élève refuse `grand_prix`) ; ni durée, ni fin,
 ni réponse (aucune durée allouée, CHECK de `skill_attempts`).
+
+(⁷) Même cœur que `api/skill-attempts` (`recordStudentAttempt`), après rejugement de la grille ou de l'épure par le
+serveur (`src/lib/server/games/comptes.ts`, `epures.ts`, ADR 0060), trace écrite au client service (la policy élève
+refuse `recreation`) ; ni graine, ni durée, ni réponse ([jeux-et-economie.md](jeux-et-economie.md)).
 
 (⁴) Question posée **en QCM** depuis ses erreurs prévues (chantier `idees-format`, idée 4,
 [questions.md](questions.md)) : juste → **Hard (2)**, demi-réussite, la question revient plus tôt ;
@@ -402,24 +409,26 @@ sans effet sur l'acquisition). En série (`api/skill-attempts`, Saisie et Flash-
 Zod refuse `with_help` en `mock_test` et `number_race`, qui n'ont pas de bouton), réussite → **Hard
 (2)** (`answerGrade(success, enQcm || avecIndice)`), Flash-cards comprises (« Réussi » après
 l'indice). En révision (`api/srs/review/submit`, `api/srs/chapters/[id]/submit`, champ `withHelp`,
-défaut faux), la note choisie passe par `helpedGrade` : 3 ou 4 → 2, 1 reste 1 ; trace `with_help`
+défaut faux), la note choisie passe par `helpedGrade` : 3 → 2, 1 reste 1 ; trace `with_help`
 (`recordSrsReviewAttempt`). Les statistiques de séance de révision comptent la note choisie par
 l'élève (« Réussi » reste réussi). Le navigateur le déclare, même limite que « Réussi ».
 
 **Contenu d'une trace posée par `api/skill-attempts`** (ADR 0038) : le **lieu** est exigé
 (`flash_cards`, `typing` = Saisie, `mock_test` = Contrôle blanc, `number_race` = Course aux nombres ;
-jamais `evaluation`, `review` ni `descente` — combat de la Descente de la Vistule —, écrits par le
-serveur ; la policy d'insertion de l'élève refuse `evaluation` et `descente`), la **graine** est facultative ; durée de
+jamais `evaluation`, `review`, `descente` — combat de la Descente de la Vistule — ni `recreation`,
+écrits par le serveur ; la policy d'insertion de l'élève les refuse, `review` excepté), la **graine** est facultative ; durée de
 réponse, durée allouée et fin (`validated` / `timeout`) seulement en formes chronométrées
 (`mock_test`, `number_race`) ; réponse case par case (`answer_parts`) et verdict par case
-(`part_verdicts`) seulement là où l'on tape (`typing`, `mock_test`, `number_race`), autant de verdicts
+(`part_verdicts`) seulement là où l'on tape (`typing`, `mock_test`, `number_race` ; et `descente`, par sa
+propre route), autant de verdicts
 que de cases, aucune case → NULL ; « répondu en QCM » (`answered_as_choice`, défaut faux) aux mêmes lieux
 seulement ; « avec indice » (`with_help`, défaut faux) en `typing` et `flash_cards` seulement (⁵). Le Zod (`skillAttemptInputSchema`) reprend les CHECK de la base
 (50 cases, 2 000 caractères par case, 10 000 en tout) : un corps hors règle rend 400, pas 500.
 `answer_parts` est du texte libre de mineur, toujours affiché échappé.
 
 Le trigger `skill_attempts_after_insert` recalcule ensuite `student_point_state` pour chaque
-point tagué du modèle (`question_template_points`) via `update_student_point_state`. Il ne
+point tagué du modèle (`question_template_points`) via `update_student_point_state`
+(dernière réponse du jour par modèle, réussites sur deux jours, ADR 0060). Il ne
 touche jamais `srs_card_stats` : **FSRS n'existe qu'en TypeScript**.
 
 ### Paquet Programme
@@ -428,7 +437,7 @@ Créé à la première réponse sur un modèle tagué à un point du programme ;
 un par élève (index unique `uq_srs_decks_one_programme_per_owner`). Une carte y entre si le modèle
 est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours : ni carte de cours, ni
 intention Cours ou Méthode, [ADR 0057](../adr/0057-intention-d-un-modele.md)). Trois portes
-d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts` et combats de la Descente),
+d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts`, combats de la Descente, Comptes de Mère Ubu, Épures d'Achras),
 `api/srs/review/submit`, `recordSeriesReviews`.
 Le paquet d'un chapitre n'ajoute **rien** au Programme.
 
@@ -493,7 +502,7 @@ modèle), envoie la note par `submitRequest` (`answeredAsChoice` quand la carte 
 `studySessionHref`, `chapterRevisionHref` dans `src/lib/navigation/return-links.ts`). En QCM, les
 deux adresses des cartes dues reçoivent `mode=qcm` (Zod : `qcm` seul, sinon 400) et tirent par
 `generateSRSInstance(template, { asChoice: true })` (`src/lib/srs/generator.ts` : variation où
-`mayBeChoice`, graine par `seedForVariation`, puis `asChoiceInstance`, cinq tirages au plus avant de
+`mayBeChoice` — jamais une case choix écrite par l'auteur, énoncé partagé compris —, graine par `seedForVariation`, puis `asChoiceInstance`, cinq tirages au plus avant de
 garder la question en saisie). Les deux `submit` lisent `answeredAsChoice` (booléen, défaut faux ;
 ignoré pour une carte personnelle) : `helpedGrade(grade, withHelp || answeredAsChoice)`. Côté paquet, `srs_review_sessions` cumule par jour
 cartes revues, bonnes réponses (note ≥ 3) et temps ; une panne de ces statistiques n'annule pas
@@ -545,6 +554,12 @@ carte de modèle la notion du modèle (`notionId`, `classification_node_id`), lu
 `toSessionPayload` (absente ou mal formée : `null`). Voir
 [buddy-palotins.md § Réactions en séance](buddy-palotins.md#reactions-en-seance-2026-11-11).
 
+Au téléphone, l'écusson du Palotin est à côté de « Quitter » (`PalotinSeanceBadge`, écart E122 :
+[buddy-palotins.md § Maison et passages](buddy-palotins.md#maison-et-passages-2026-11-11)).
+Le bouton « Un souci ? » l'y rejoint (`ReportProblemButton`, `place="page"`, écart E123, décidé par
+David le 2026-12-22 ; sur ordinateur aussi depuis le 2026-12-23) : en bas à droite, il couvrait « Voir la correction ». Garde :
+`e2e/verifs/signaler-revision-ecran.spec.ts`.
+
 « Quitter », en tête de séance (`BackLink kind="quit"`, [composants-ui.md § BackLink](../pratiques/composants-ui.md#backlink--bouton-retour-obligatoire)), ramène là
 où elle a commencé : la page du paquet, ou le Programme si elle en part (`?depuis=programme`, posé par
 `studySessionHref` et relu par `studySessionReturnHref`, `src/lib/navigation/return-links.ts`). Une
@@ -595,8 +610,8 @@ saute un drapeau identique non résolu de moins de 7 jours, écrit dans `srs_ant
 3. **FSRS avant la trace** sur `api/skill-attempts` : si la mémoire échoue → 500, pas de
    `skill_attempts` (fail-loud). Sur les révisions, l'ordre est le même, mais une trace ratée
    n'annule pas la révision (et la carte n'entre alors pas au Programme).
-4. **Auto-évaluation = meilleur résultat du jour** pour FSRS ; les traces gardent tout
-   ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).
+4. **Chaque réponse replanifie la question**, auto-évaluation comprise ; les traces gardent tout
+   ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)).
 5. **Une seule règle d'entrée au Programme** : `entersProgrammeDeck`, jamais recopiée.
 6. **RLS silencieuse** : toute écriture vérifie ses lignes (`.select()`, `verifyWrite`,
    `inserted.length === 1`) — cf. [rls-echecs-silencieux](../pratiques/rls-echecs-silencieux.md).
@@ -606,8 +621,7 @@ saute un drapeau identique non résolu de moins de 7 jours, écrit dans `srs_ant
 
 ## Comment étendre
 
-- **Nouveau chemin qui fait réviser** : passer par `applyFsrsReview` (et `bestOfDay` si l'élève
-  se juge lui-même), puis une trace ; pour le Programme, `entersProgrammeDeck` +
+- **Nouveau chemin qui fait réviser** : passer par `applyFsrsReview`, puis une trace ; pour le Programme, `entersProgrammeDeck` +
   `ensureProgrammeDeckCard`. Ne jamais écrire `srs_card_stats` à la main.
 - **Nouvelle source de séance** : un cas de `ReviewSource` dans `review-source.ts` (URL des dues,
   corps de réponse, schéma de la réponse) ; `ReviewSession.svelte` ne change pas.
@@ -624,7 +638,7 @@ saute un drapeau identique non résolu de moins de 7 jours, écrit dans `srs_ant
 | Où                                                                                                                                                         | Quoi                                                                                                                                                                                                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/srs/__tests__/` (`fsrs`, `config`, `generator`, `review-source`)                                                                                  | algorithme FSRS-6, constantes, instances, traduction des réponses de séance                                                                                                                                                                                                                                                |
-| `src/lib/server/srs/__tests__/`                                                                                                                            | `best-of-day`, `curriculum-point-badge`, `chapter-deck`, `deck-copy`, `fsrs-actions`, `programme-deck`, `programme-deck-rule`                                                                                                                                                                                              |
+| `src/lib/server/srs/__tests__/`                                                                                                                            | `curriculum-point-badge`, `chapter-deck`, `deck-copy`, `fsrs-actions`, `programme-deck`, `programme-deck-rule`                                                                                                                                                                                                             |
 | `src/lib/server/anti-fraud/__tests__/` (`detectors`, `runner`)                                                                                             | seuils des 5 signaux, composite, runner (base simulée)                                                                                                                                                                                                                                                                     |
 | `src/lib/server/validation/__tests__/` (`srs`, `srs-chantier`, `anti-fraud`)                                                                               | schémas Zod                                                                                                                                                                                                                                                                                                                |
 | `src/lib/components/srs/__tests__/`, `src/lib/components/teacher/anti-fraud/__tests__/`                                                                    | `ReviewSession`, `CurriculumPointFsrsBadge`, liste / filtres / détail des drapeaux                                                                                                                                                                                                                                         |
@@ -653,7 +667,7 @@ Colonnes et policies : [base-de-donnees-tables.md](base-de-donnees-tables.md) et
 - [ADR 0009](../adr/0009-carte-de-cours-type-explicite.md) — carte de cours (auto-évaluée).
 - [ADR 0015](../adr/0015-evaluation-notee-correction-serveur.md) — évaluation notée corrigée
   par le serveur, qui alimente FSRS par `recordSeriesReviews`.
-- [ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) — meilleur résultat du jour.
+- [ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md) — chaque réponse compte ; un acquis se prouve sur deux jours.
 - Décisions sans ADR, citées dans le code : Q112 (paquet de chapitre calculé), Q113 (règle
   d'entrée au Programme), Q165 (mémoire unique), Q166 (10 nouvelles par séance), Q171 (mémoire
   écrite par le serveur). Historique : `docs/archive/wip/srs-fsrs-spec-tdd.md`,

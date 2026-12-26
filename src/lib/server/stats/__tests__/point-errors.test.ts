@@ -306,7 +306,9 @@ describe('getClassPointErrors', () => {
 		const [query] = fake.on('skill_attempts');
 		expect(called(query, 'eq', 'template_id', TEMPLATE)).toBe(true);
 		expect(called(query, 'in', 'student_id', ['u-ada', 'u-bob'])).toBe(true);
-		expect(called(query, 'in', 'place', ['typing', 'mock_test', 'number_race'])).toBe(true);
+		expect(called(query, 'in', 'place', ['typing', 'mock_test', 'number_race', 'descente'])).toBe(
+			true
+		);
 		expect(called(query, 'not', 'seed', 'is', null)).toBe(true);
 		expect(called(query, 'gt', 'created_at', UPDATED_AT)).toBe(true);
 		const select = query.calls.find((c) => c.method === 'select');

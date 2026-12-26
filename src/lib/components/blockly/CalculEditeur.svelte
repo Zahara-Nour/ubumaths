@@ -17,6 +17,9 @@
   Niveau changé en cours de route (sélecteur du bac à sable) : la boîte à outils change, les blocs
   posés restent ; un bloc au-dessus du niveau est refusé au lancer.
 
+  3e, « nombre aléatoire » : chaque « Lancer » tire de nouveaux nombres ; sans « nombre choisi »
+  dans le programme, « Essayer avec » ne sert à rien et disparaît.
+
   4e / 3e : un nom de variable que l'interpréteur refuserait ou confondrait avec une autre
   (`Côté` et `cote`) est refusé dès sa création (`surveillerNomsDeVariables`), message sous les
   blocs.
@@ -32,6 +35,8 @@
 	import { toolboxCalcul } from '#lib/shared/blockly/calcul/toolbox.ts';
 	import { surveillerNomsDeVariables } from '#lib/shared/blockly/calcul/blocs.ts';
 	import {
+		BLOC_ALEATOIRE,
+		contientBloc,
 		executerCalcul,
 		messageErreurCalcul,
 		type NiveauCalcul,
@@ -60,7 +65,8 @@
 	}
 
 	interface Essai {
-		nombre: number;
+		/** null : le programme ne se sert pas d'un nombre choisi */
+		nombre: number | null;
 		resultat: ResultatCalcul;
 	}
 
@@ -99,6 +105,9 @@
 	/** Le nombre tapé ne se lit pas */
 	let saisieRefusee = $state(false);
 
+	/** Le programme tire au hasard sans se servir du nombre choisi : rien à taper */
+	let sansNombreChoisi = $state(false);
+
 	/** Nom de variable refusé à sa création ou à son renommage (message) ; null sinon */
 	let nomRefuse = $state<string | null>(null);
 
@@ -121,7 +130,10 @@
 		const { affichages } = essai.resultat;
 		const montres = affichages.slice(0, AFFICHAGES_MAX).map(ecrireNombreCalcul);
 		return {
-			nombre: ecrireNombreCalcul(essai.nombre),
+			debut:
+				essai.nombre === null
+					? 'Le programme'
+					: `Avec ${ecrireNombreCalcul(essai.nombre)}, le programme`,
 			affichages: montres,
 			coupe: affichages.length > AFFICHAGES_MAX,
 			erreur: essai.resultat.ok ? null : messageErreurCalcul(essai.resultat.erreur)
@@ -143,7 +155,9 @@
 			if (!lu.ok) return;
 			BlocklyCore.serialization.workspaces.load(lu.etat, espace);
 			// La réponse relue peut s'écrire autrement (point décimal…) : le rechargement ne la renvoie pas
-			const relu = etatVersTexteCalcul(BlocklyCore.serialization.workspaces.save(espace));
+			const pose = BlocklyCore.serialization.workspaces.save(espace);
+			regarderNombreChoisi(pose);
+			const relu = etatVersTexteCalcul(pose);
 			if (relu.ok) dernierTexte = relu.texte;
 		});
 	});
@@ -176,8 +190,19 @@
 	// Fonctions
 	// =============================================================================
 
+	function regarderNombreChoisi(etat: unknown): void {
+		sansNombreChoisi =
+			contientBloc(etat, BLOC_ALEATOIRE) && !contientBloc(etat, 'calcul_nombre_choisi');
+		if (sansNombreChoisi) saisieRefusee = false;
+	}
+
 	function lancer(): void {
 		if (!workspace) return;
+		const etat = BlocklyCore.serialization.workspaces.save(workspace);
+		if (sansNombreChoisi) {
+			essai = { nombre: null, resultat: executerCalcul(etat, 0, niveau) };
+			return;
+		}
 		const lu = lireEssais(saisie);
 		if (!lu.ok || lu.essais.length !== 1) {
 			saisieRefusee = true;
@@ -186,10 +211,7 @@
 		}
 		saisieRefusee = false;
 		const nombre = lu.essais[0];
-		essai = {
-			nombre,
-			resultat: executerCalcul(BlocklyCore.serialization.workspaces.save(workspace), nombre, niveau)
-		};
+		essai = { nombre, resultat: executerCalcul(etat, nombre, niveau) };
 	}
 
 	function handleKeydown(event: KeyboardEvent): void {
@@ -217,7 +239,9 @@
 	/** Le programme des blocs, en texte : la réponse, envoyée seulement si elle a changé. */
 	function rendreProgramme(): void {
 		if (!workspace) return;
-		const lu = etatVersTexteCalcul(BlocklyCore.serialization.workspaces.save(workspace));
+		const etat = BlocklyCore.serialization.workspaces.save(workspace);
+		regarderNombreChoisi(etat);
+		const lu = etatVersTexteCalcul(etat);
 		const texte = lu.ok ? lu.texte : null;
 		if (texte !== null && texte === dernierTexte) return;
 		dernierTexte = texte;
@@ -227,19 +251,26 @@
 
 <div class="calcul-editeur flex flex-col gap-3">
 	<div class="flex flex-wrap items-center gap-2">
-		<label for="{uid}-nombre" class="text-sm font-medium">Essayer avec</label>
-		<Input
-			id="{uid}-nombre"
-			class="h-8 w-24"
-			inputmode="decimal"
-			autocomplete="off"
-			aria-invalid={saisieRefusee}
-			aria-describedby={saisieRefusee ? `${uid}-refus` : undefined}
-			bind:value={saisie}
-			onkeydown={handleKeydown}
-			data-calcul-focus
-		/>
-		<Button size="sm" onclick={lancer} disabled={!workspace}>
+		{#if !sansNombreChoisi}
+			<label for="{uid}-nombre" class="text-sm font-medium">Essayer avec</label>
+			<Input
+				id="{uid}-nombre"
+				class="h-8 w-24"
+				inputmode="decimal"
+				autocomplete="off"
+				aria-invalid={saisieRefusee}
+				aria-describedby={saisieRefusee ? `${uid}-refus` : undefined}
+				bind:value={saisie}
+				onkeydown={handleKeydown}
+				data-calcul-focus
+			/>
+		{/if}
+		<Button
+			size="sm"
+			onclick={lancer}
+			disabled={!workspace}
+			data-calcul-focus={sansNombreChoisi ? '' : undefined}
+		>
 			<Play class="size-4" aria-hidden="true" />
 			Lancer
 		</Button>
@@ -265,13 +296,13 @@
 		{:else if sortie}
 			{#if sortie.affichages.length > 0}
 				<p>
-					<span class="text-muted-foreground">Avec {sortie.nombre}, le programme affiche :</span>
+					<span class="text-muted-foreground">{sortie.debut} affiche :</span>
 					<span class="calcul-affichages font-medium"
 						>{sortie.affichages.join(' ; ')}{sortie.coupe ? ' ; …' : ''}</span
 					>
 				</p>
 			{:else if !sortie.erreur}
-				<p class="text-muted-foreground">Avec {sortie.nombre}, le programme n’affiche rien.</p>
+				<p class="text-muted-foreground">{sortie.debut} n’affiche rien.</p>
 			{/if}
 			{#if sortie.erreur}
 				<p class="text-destructive">{sortie.erreur}</p>

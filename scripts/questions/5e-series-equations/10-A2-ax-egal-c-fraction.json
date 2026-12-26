@@ -1,0 +1,212 @@
+{
+	"id": "31fa04ae-3503-4b0e-a777-e0aeb65b05a3",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax = b",
+		"point": "5-126"
+	},
+	"title": "Résoudre ax = c quand la division ne tombe pas juste",
+	"description": "Résoudre ax = c et x × a = c quand c n'est pas un multiple de a (c > a + 1) : la solution en fraction (erreurs : quotient renversé, c − a, quotient entier)",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{a}}x = {{c}}$$\n\n$x = ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..30"
+				}
+			],
+			"conditions": ["mod(c,a)!=0", "c>a+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as renversé le quotient : on divise le second membre par le nombre qui multiplie x, pas l'inverse.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Tu as soustrait le nombre qui multiplie x : pour défaire une multiplication, on divise par ce nombre.",
+							"label": "c − a"
+						},
+						{
+							"answer": "{{eval:floor(c/a)}}",
+							"message": "Tu as donné le quotient entier, sans le reste : la solution est le quotient exact, que tu peux écrire en fraction.",
+							"label": "Quotient entier"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait « multiplier par ${{a}}$ » en divisant par ${{a}}$ : $x = {{c}} \\div {{a}}$.",
+					"La division ne tombe pas juste : $x = \\textcolor{{{color:primary}}}{\\dfrac{{{c}}}{{{a}}}}$. On vérifie : ${{a}} \\times \\dfrac{{{c}}}{{{a}}} = {{c}}$."
+				]
+			},
+			"hint": "Par quel nombre faut-il diviser ${{c}}$ ?"
+		},
+		{
+			"statement": "$$x \\times {{a}} = {{c}}$$\n\n$x = ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..30"
+				}
+			],
+			"conditions": ["mod(c,a)!=0", "c>a+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"message": "Tu as renversé le quotient : on divise le second membre par le nombre qui multiplie x, pas l'inverse.",
+							"label": "Quotient renversé"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Tu as soustrait le nombre qui multiplie x : pour défaire une multiplication, on divise par ce nombre.",
+							"label": "c − a"
+						},
+						{
+							"answer": "{{eval:floor(c/a)}}",
+							"message": "Tu as donné le quotient entier, sans le reste : la solution est le quotient exact, que tu peux écrire en fraction.",
+							"label": "Quotient entier"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On défait « multiplier par ${{a}}$ » en divisant par ${{a}}$ : $x = {{c}} \\div {{a}}$.",
+					"La division ne tombe pas juste : $x = \\textcolor{{{color:primary}}}{\\dfrac{{{c}}}{{{a}}}}$. On vérifie : ${{a}} \\times \\dfrac{{{c}}}{{{a}}} = {{c}}$."
+				]
+			},
+			"hint": "Par quel nombre faut-il diviser ${{c}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["\\frac{6}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le second membre par le nombre qui multiplie x, pas l'inverse."
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le nombre qui multiplie x : pour défaire une multiplication, on divise par ce nombre."
+			}
+		},
+		{
+			"description": "Erreur : Quotient entier",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le quotient entier, sans le reste : la solution est le quotient exact, que tu peux écrire en fraction."
+			}
+		},
+		{
+			"description": "Juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["\\frac{11}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["\\frac{6}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le second membre par le nombre qui multiplie x, pas l'inverse."
+			}
+		},
+		{
+			"description": "Erreur : c − a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le nombre qui multiplie x : pour défaire une multiplication, on divise par ce nombre."
+			}
+		},
+		{
+			"description": "Erreur : Quotient entier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"c": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le quotient entier, sans le reste : la solution est le quotient exact, que tu peux écrire en fraction."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

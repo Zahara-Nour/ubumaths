@@ -174,3 +174,35 @@ describe('5. nom de point grec', () => {
 		expect(generateFigureTypst(node)).toContain('text(style: "italic", "Ω")');
 	});
 });
+
+describe('4. lettre grecque dans une étiquette (V390)', () => {
+	const pdf = (line: string) =>
+		generateFigureTypst(sceneOf(`fenetre: 0 ; 4 ; 0 ; 3\n---\n${line}`).node);
+
+	it('`θ` seul → mode math : même dessin que les formules (le texte imprime ϑ)', () => {
+		const typst = pdf('texte(2, 1, "θ", couleur="rouge")');
+		expect(typst).toContain('[$θ$])');
+		expect(typst).not.toContain('"θ"');
+	});
+
+	it('étiquette mêlée : seule la lettre grecque passe en mode math', () => {
+		expect(pdf('texte(2, 1, "a + δ")')).toContain('[#"a + "$δ$])');
+		expect(pdf('texte(2, 1, "α = 30°")')).toContain('[$α$#" = 30°"])');
+	});
+
+	it('avec une flèche combinante dans le même texte', () => {
+		expect(pdf('texte(2, 1, "u⃗ et θ")')).toContain('[$arrow(u)$#" et "$θ$])');
+	});
+
+	it('majuscule grecque, nom de point et texte sans grec : inchangés', () => {
+		expect(pdf('texte(2, 1, "Ω")')).toContain('"Ω")');
+		expect(pdf('texte(2, 1, "a + b")')).toContain('"a + b")');
+		expect(pdf('Ω = point(1, 1)')).toContain('text(style: "italic", "Ω")');
+	});
+
+	it('préfixe d’unité `μm` (mu grec) : reste droit', () => {
+		expect(pdf('texte(2, 1, "5 μm")')).toContain('"5 μm")');
+		expect(pdf('texte(2, 1, "5 μΩ")')).toContain('"5 μΩ")');
+		expect(pdf('texte(2, 1, "μ = 5")')).toContain('[$μ$#" = 5"])');
+	});
+});

@@ -349,6 +349,53 @@ export function denominatorOf(fraction: string): string | null {
 }
 
 /**
+ * L'exposant de ce que MathLive range derrière une base (`^{20}`, `_1^2`,
+ * `\sin^{2}`), ou `null` : rien d'autre qu'un exposant en bout, et pas la borne
+ * d'une somme ou d'une intégrale (`\sum_{k=1}^{20}`), où l'on tape une expression.
+ */
+export function exponentOf(script: string): string | null {
+	if (/^\\(?:sum|prod|i{1,3}nt|oint|lim|big[a-z]+)(?![a-z])/.test(script)) return null;
+	const match =
+		/^(?:\\[A-Za-z]+)?(?:_(?:[^{\\]|\{(?:[^{}]|\{[^{}]*\})*\}))?\^(?:(\d)|\{((?:[^{}]|\{,\})*)\})$/.exec(
+			script
+		);
+	return match === null ? null : (match[1] ?? match[2]);
+}
+
+/** Un exposant fait d'un nombre seul : signe et virgule compris (`20`, `-3`, `0{,}5`). */
+const NUMBER_EXPONENT = /^[+-]?\d+(\{,\}|[.,])?\d*$/;
+
+/**
+ * La frappe `typed` fait-elle redescendre de cet exposant ? (V357, David,
+ * 2026-12-23) Un nombre reste en haut en entier — `2^20`, `2^-3`, `2^0,5` —,
+ * ce qui suit redescend (`x^2+1`). Un exposant avec une lettre se quitte par →.
+ */
+export function leavesExponent(exponent: string, typed: string): boolean {
+	const number = NUMBER_EXPONENT.exec(exponent);
+	if (number === null || /^\d$/.test(typed)) return false;
+	return number[1] !== undefined || !/^(?:\{,\}|[.,])$/.test(typed);
+}
+
+/**
+ * `1 000 000/4` tapé au clavier : le champ ne met en fraction que le dernier
+ * groupe (`1\,000\,\frac{000}{4}`). Le nombre entier passe au numérateur
+ * (V232, vu à l'écran le 2026-12-07). Groupes 1 et 2 : le nombre avant la
+ * fraction ; groupe 3 : le numérateur, un groupe de trois chiffres.
+ */
+const THOUSANDS_BEFORE_FRACTION =
+	/(?<![\d,}])(\d{1,3})((?:(?:\\,|\\ |~|\s)+\d{3})*)(?:\\,|\\ |~|\s)+\\frac\{(\d{3})\}/g;
+
+/**
+ * Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
+ * `2 \frac{360}{4}` reste 2 × 360/4 (revue).
+ */
+function thousandsInFraction(whole: string, head: string, groups: string, last: string): string {
+	return groups !== '' || last === '000'
+		? `\\frac{${head}${groups.replace(/\D/g, '')}${last}}`
+		: whole;
+}
+
+/**
  * Le texte que lit `runInput` (décision 10). Mesuré : sans le point, une
  * commande est lue comme un calcul (`résoudre x^2-4=0` → « false ») ; les
  * arguments en LaTeX passent tels quels ; une définition veut `f(x)`, pas
@@ -359,6 +406,7 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 		return { ok: false, message: 'Une case du modèle est encore vide (Tab pour y aller).' };
 	}
 	const text = latex
+		.replace(THOUSANDS_BEFORE_FRACTION, thousandsInFraction)
 		.replace(/\\text\{([^{}]*)\}/g, ' $1 ')
 		.replace(/\\operatorname\{\\mathrm\{([^{}]*)\}\}|\\mathrm\{([^{}]*)\}/g, '$1$2')
 		.replace(/\\(?:left|right)(?![A-Za-z])/g, '')

@@ -60,6 +60,7 @@ function prod(plus: Partial<ModeleProd> = {}): ModeleProd {
 	return {
 		id: ID,
 		title: 'Multiplier',
+		status: 'draft',
 		grades: ['6'],
 		classification_node_id: null,
 		points: [],
@@ -84,6 +85,7 @@ function probas(plus: Partial<ModeleProd> = {}): ModeleProd {
 	return prod({
 		id: ID2,
 		title: 'Loi',
+		status: 'published',
 		grades: ['1_SPE', '1_TECHNO'],
 		classification_node_id: 's4',
 		points: ['ps355'],
@@ -109,6 +111,7 @@ function tags(plus: Partial<ModeleTags> = {}): ModeleTags {
 		id: ID2,
 		title: 'Loi',
 		fichier: 'b.json',
+		statut: 'published',
 		noeud: 'Probabilités > Variables aléatoires > loi',
 		avant: ['1SPE-355'],
 		ajoutes: ['1TECHNO-095'],
@@ -121,6 +124,7 @@ function niveaux(plus: Partial<ModeleNiveaux> = {}): ModeleNiveaux {
 		id: ID2,
 		title: 'Quotient',
 		fichier: 'b.json',
+		statut: 'published',
 		avant: ['CM2'],
 		apres: ['CM2', '6'],
 		...plus
@@ -411,7 +415,7 @@ describe('examinerModele', () => {
 			prod({ id: ID2, title: 'Quotient', grades: ['CM2'], classification_node_id: 's1' }),
 			ARBRE
 		);
-		expect(examen).toEqual({ sorte: 'ajouts', niveaux: niveaux(), tags: null });
+		expect(examen).toEqual({ sorte: 'ajouts', niveaux: niveaux({ statut: 'draft' }), tags: null });
 	});
 
 	it('niveau déjà posé : ignoré ; un seul des deux manque : lui seul est ajouté', () => {
@@ -475,6 +479,7 @@ describe('examinerModele, points ajoutés', () => {
 				id: ID2,
 				title: 'Loi',
 				fichier: 'b.json',
+				statut: 'published',
 				avant: ['1_SPE'],
 				apres: ['1_SPE', '1_TECHNO']
 			},
@@ -592,6 +597,7 @@ describe('genererMigration', () => {
 		expect(seuls).not.toContain('_qr_modeles');
 		expect(seuls).toContain(`set grades = array['CM2', '6']::text[]`);
 		expect(seuls).toContain(`and grades = array['CM2']::text[];`);
+		expect(seuls).toContain('statut de 0000000b changé depuis le relevé');
 		expect(genererMigration(ENTETE, { ranges: [range()], niveaux: [], tags: [] })).not.toContain(
 			'$niveaux$'
 		);
@@ -604,7 +610,11 @@ describe('genererMigration', () => {
 			genererMigration(ENTETE, { ranges: [range()], niveaux: [niveaux()], tags: [] })
 		);
 		const retour = extractRollback(fichier);
-		expect(retour).toContain(`('${ID}'::uuid, '6-115')`);
+		expect(retour).toContain(
+			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '6-115')`
+		);
+		expect(retour).toContain(`and t.status = 'draft'`);
+		expect(retour).toContain(`where id in ('${ID}', '${ID2}') order by id for update;`);
 		expect(retour).toContain('set classification_node_id = null');
 		expect(retour).toContain(
 			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text)`
@@ -613,7 +623,7 @@ describe('genererMigration', () => {
 			'and t.classification_node_id = case when r.sous_notion is null then n.id else s.id end;'
 		);
 		expect(retour).toContain(
-			`set grades = array['CM2']::text[]\n where id = '${ID2}' and grades = array['CM2', '6']::text[];`
+			`set grades = array['CM2']::text[]\n where id = '${ID2}' and grades = array['CM2', '6']::text[] and status = 'published';`
 		);
 	});
 
@@ -658,7 +668,9 @@ describe('genererMigration', () => {
 		);
 		expect(sql).toContain('→ 1SPE-355 + 1TECHNO-095');
 		const retour = extractRollback(fichier);
-		expect(retour).toContain(`('${ID}'::uuid, '1SPE-355'),\n\t('${ID}'::uuid, '1TECHNO-095')`);
+		expect(retour).toContain(
+			`('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1SPE-355'),\n\t('${ID}'::uuid, 'Nombres et calculs', 'Décimaux : calculs', 'multiplication'::text, '1TECHNO-095')`
+		);
 	});
 
 	it('points ajoutés : garde des tags du relevé, rollback qui ne retire que l’ajouté', () => {
@@ -671,11 +683,12 @@ describe('genererMigration', () => {
 			`v_codes @> array['1SPE-355']::text[] and v_codes <@ array['1SPE-355']::text[]`
 		);
 		expect(sql).toContain('tags de 0000000b changés depuis le relevé');
+		expect(sql).toContain('statut de 0000000b changé depuis le relevé');
 		expect(sql).toContain('if v_presents not in (0, 1) then');
 		expect(sql).toContain('not (p.grade = any (q.grades))');
 		expect(sql).toContain(': tags {1SPE-355} + 1TECHNO-095');
 		const retour = extractRollback(fichier);
-		expect(retour).toContain(`('${ID2}'::uuid, '1TECHNO-095')`);
+		expect(retour).toContain(`('${ID2}'::uuid, '1TECHNO-095', 'published')`);
 		expect(retour).not.toContain('1SPE-355');
 		expect(retour).not.toContain('classification_node_id');
 		expect(instructionDeSchema(sql)).toBeNull();
@@ -699,6 +712,19 @@ describe('lireFixture', () => {
 			ranges: [range(), range({ id: ID2, points: [] })],
 			niveaux: [niveaux()],
 			tags: []
+		});
+	});
+
+	it('fixture d’avant L234 (niveaux et tags sans `statut`) : brouillon, le statut des copies', () => {
+		const { statut: _n, ...niveauSans } = niveaux();
+		const { statut: _t, ...tagSans } = tags();
+		expect(
+			lireFixture({ migration: 'm.sql', ranges: [], niveaux: [niveauSans], tags: [tagSans] })
+		).toEqual({
+			migration: 'm.sql',
+			ranges: [],
+			niveaux: [niveaux({ statut: 'draft' })],
+			tags: [tags({ statut: 'draft' })]
 		});
 	});
 

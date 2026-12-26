@@ -177,7 +177,9 @@ describe('les refus de .integrate, en français', () => {
 // V46 (2026-10-13) : une expression bien lue mais que `.variations` ne sait pas dériver
 // répondait « Écriture non reconnue », qui fait croire à une faute de saisie
 describe('.variations refuse sans accuser la saisie', () => {
-	it.each(['.variations \\frac{1}{|x|-2}', '.variations |x^2-1|'])('%s', (input) => {
+	// |u| s'étudie depuis V194 (2026-12-25), sauf une pente infinie (√|x| en 0)
+	// ou une infinité de coupures (|sin x|)
+	it.each(['.variations \\sqrt{|x|}', '.variations |\\sin(x)|'])('%s', (input) => {
 		const line = run(input);
 
 		expect(line.success).toBe(false);

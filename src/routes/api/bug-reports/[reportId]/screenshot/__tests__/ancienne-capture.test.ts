@@ -29,6 +29,9 @@ vi.mock('#lib/utils/logger.ts', () => ({
 	createLogger: () => log
 }));
 
+// Le compteur vit en base : hors sujet ici
+vi.mock('#lib/server/middleware/rateLimit.ts', () => ({ rateLimit: vi.fn() }));
+
 describe('remplacement d’une capture : ancienne capture non effacée', () => {
 	beforeEach(() => {
 		vi.resetModules();

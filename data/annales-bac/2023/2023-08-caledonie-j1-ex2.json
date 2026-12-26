@@ -1,0 +1,21 @@
+{
+	"title": "Une suite en 5u − 4n − 3 et un seuil de dix millions",
+	"category": "application",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites"],
+	"points": [
+		"1SPE-377",
+		"1SPE-231",
+		"TSPE-386",
+		"TSPE-578",
+		"1SPE-216",
+		"1SPE-225",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "23-MATJ1NC1",
+	"notes": [
+		"Question 4 : « ci-contre » écrit « ci-dessous », le programme est placé sous le texte.",
+		"Points TCOMP non ajoutés : le raisonnement par récurrence n'est pas au programme de Terminale complémentaires."
+	]
+}

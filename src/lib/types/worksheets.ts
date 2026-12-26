@@ -285,7 +285,6 @@ export interface VariantConfig {
 	n_versions?: number;
 	group_size?: number;
 	seed_base?: number;
-	parameter_overrides?: Record<string, unknown>;
 }
 
 export interface TemplatePlaceholder {
@@ -657,7 +656,6 @@ export interface WorksheetAssignmentInsert {
 	closes_at?: string | null;
 	correction_release_mode?: CorrectionReleaseMode;
 	correction_release_at?: string | null;
-	show_corrections?: boolean;
 	status?: AssignmentStatus;
 	created_by: string;
 	/** Version distribuée (ADR 0050) : sans elle, la dernière prête */
@@ -737,7 +735,6 @@ export interface WorksheetAssignmentUpdate {
 	closes_at?: string | null;
 	correction_release_mode?: CorrectionReleaseMode;
 	correction_release_at?: string | null;
-	show_corrections?: boolean;
 	status?: AssignmentStatus;
 }
 
@@ -784,8 +781,10 @@ export interface WorksheetExerciseWithExercise extends WorksheetExerciseRow {
 		variations?: ExerciseVariation[] | null;
 		/** Lettres déclarées comme fonctions (`C'(x)`, `u(x)`…) ; absent = défauts du parseur */
 		generic_functions?: string[] | null;
-		/** Thème de l'exercice : décide du sens de `AB` (longueur ou produit, Q-J) */
-		topic?: string | null;
+		/** Sens de `AB` (longueur ou produit), d'après les thèmes de l'exercice (Q-J) */
+		capital_pairs?: CapitalPairs;
+		/** Hors programme (ADR 0058) : signalé dans une évaluation écrite */
+		off_programme?: boolean;
 	};
 }
 
@@ -857,6 +856,8 @@ export interface StudentExerciseView {
 	title?: string | null;
 	/** Tags associated with the exercise */
 	tags?: string[];
+	/** Tag « grand classique » : mention montrée à l'élève */
+	great_classic?: boolean;
 	/** Hints from the selected variation (for guided exercises) */
 	hints?: ExerciseHint[];
 	/** Supplementary resources (videos, PDFs, links) */
@@ -920,6 +921,10 @@ export interface StudentWorksheetView {
 	 */
 	available_from: string | null;
 	closes_at: string | null;
+	/**
+	 * Au moins une correction lisible par l'élève (badge, choix du PDF) : l'interrupteur du prof
+	 * ne suffit pas. L'aperçu du prof (`…/preview`) y met encore son interrupteur.
+	 */
 	show_corrections: boolean;
 	class_name: string | null;
 	/**
@@ -975,6 +980,7 @@ export interface StudentWorksheetListItem {
 	/** `NULL` = disponible immédiatement, comme pour {@link StudentWorksheetView}. */
 	available_from: string | null;
 	closes_at: string | null;
+	/** Au moins une correction lisible, comme pour {@link StudentWorksheetView}. */
 	show_corrections: boolean;
 	exercise_count: number;
 }

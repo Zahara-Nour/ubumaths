@@ -20,6 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { Client } from 'pg';
 import { getPostgresClient } from '../helpers/database/postgres-client';
+import { treeOfItsTime } from '../helpers/database/later-migrations';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
@@ -173,11 +174,18 @@ describe('Questions 2de, lot 12 a : nœud et tag des modèles neufs (migration d
 		pg = await getPostgresClient();
 
 		await pg.query('begin');
-		await poserEtatProd(pg, prof.id);
-		await pg.query(readFileSync(MIGRATION, 'utf-8'));
-		apres = await lireEtat(pg);
-		await pg.query(extractRollback(MIGRATION));
-		annule = await lireEtat(pg);
+		try {
+			await treeOfItsTime(pg, MIGRATION);
+			await poserEtatProd(pg, prof.id);
+			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			apres = await lireEtat(pg);
+			await pg.query(extractRollback(MIGRATION));
+			annule = await lireEtat(pg);
+		} catch (erreur) {
+			// un échec referme la transaction (afterAll la retrouverait ouverte)
+			await pg.query('rollback');
+			throw erreur;
+		}
 	}, 60_000);
 
 	afterAll(async () => {
@@ -226,6 +234,7 @@ describe('Questions 2de, lot 12 a : les branches d’échec de la migration', ()
 	async function enTransaction(corps: () => Promise<void>): Promise<void> {
 		await pg.query('begin');
 		try {
+			await treeOfItsTime(pg, MIGRATION);
 			await corps();
 		} finally {
 			await pg.query('rollback');

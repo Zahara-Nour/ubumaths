@@ -64,7 +64,7 @@ async function un<T = Record<string, unknown>>(query: string, params: unknown[] 
 async function nouvelExercice(suffixe: string): Promise<{ id: string; version: string }> {
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[`${RUN}-${suffixe}`, profId]
 	);
 	const v = await un<{ id: string }>(

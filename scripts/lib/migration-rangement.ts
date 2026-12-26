@@ -32,8 +32,11 @@
  *  - fichier sans `rangement` dont le modèle n'a pas de nœud en prod → refus (modèle oublié) ;
  *  - un refus refuse tout le lot : rien n'est écrit ;
  *  - la migration : nœud résolu STRICTEMENT par son chemin, gardes « brouillon sans nœud ni tag »,
- *    « niveaux exactement ceux du relevé » et « tags exactement ceux du relevé », TOUT ou RIEN, `updated_at` préservé, modèles absents
- *    (base locale) tolérés, rollback en commentaire (`ROLLBACK:BEGIN` / `ROLLBACK:END`).
+ *    « niveaux exactement ceux du relevé », « tags exactement ceux du relevé » et « statut du
+ *    relevé », TOUT ou RIEN, `updated_at` préservé, modèles absents (base locale) tolérés, rollback
+ *    en commentaire (`ROLLBACK:BEGIN` / `ROLLBACK:END`), qui saute un modèle dont le statut a
+ *    changé depuis (publié : les élèves le voient déjà rangé ainsi) et laisse nœud et tags à un
+ *    modèle rangé puis déplacé à la main.
  * SQL repris du gabarit éprouvé sur les lots écrits à la main
  * (`20261122183733_questions_6e_decimaux_rangement_tags.sql`).
  * Tests : scripts/__tests__/migration-rangement.test.ts (logique),
@@ -76,6 +79,7 @@ export interface PointProgramme {
 export interface ModeleProd {
 	id: string;
 	title: string;
+	status: string;
 	grades: string[];
 	classification_node_id: string | null;
 	/** Identifiants des points (`question_template_points.point_id`) */
@@ -104,6 +108,8 @@ export interface ModeleNiveaux {
 	id: string;
 	title: string;
 	fichier: string;
+	/** Statut relevé en prod (la garde, à l'aller comme au retour) */
+	statut: string;
 	/** Niveaux relevés en prod (la garde) */
 	avant: string[];
 	/** Niveaux posés par la migration */
@@ -115,6 +121,8 @@ export interface ModeleTags {
 	id: string;
 	title: string;
 	fichier: string;
+	/** Statut relevé en prod (la garde, à l'aller comme au retour) */
+	statut: string;
 	/** Chemin de son nœud au relevé (le test d'intégration y pose la copie) */
 	noeud: string;
 	/** Codes des points relevés en prod (la garde) */
@@ -154,6 +162,8 @@ export interface EnteteMigration {
 // ============================================================================
 
 const SEPARATEUR = ' > ';
+/** Le statut d'un modèle neuf quand la migration le range (sa garde l'exige) */
+const BROUILLON = 'draft';
 /** Les niveaux admis : un niveau inconnu ne serait refusé qu'au `db push` (`is_valid_grade_array`) */
 const NIVEAUX: readonly string[] = GRADE_CODES;
 const FORMES =
@@ -397,7 +407,14 @@ function examinerAjouts(
 	const niveaux: ModeleNiveaux | null =
 		manquants.length === 0
 			? null
-			: { id: prod.id, title: prod.title, fichier, avant: [...prod.grades], apres: grades };
+			: {
+					id: prod.id,
+					title: prod.title,
+					fichier,
+					statut: prod.status,
+					avant: [...prod.grades],
+					apres: grades
+				};
 
 	let tags: ModeleTags | null = null;
 	if (rangement.points.length > 0) {
@@ -426,6 +443,7 @@ function examinerAjouts(
 				id: prod.id,
 				title: prod.title,
 				fichier,
+				statut: prod.status,
 				noeud: chemin,
 				avant: dejaPoses.map((p) => p.code),
 				ajoutes: nouveaux
@@ -467,19 +485,29 @@ function commenter(sql: string): string {
 		.join('\n');
 }
 
-/** Les tags posés par la migration : `(id, code)` */
-function tagsPoses({ ranges, tags }: Lot): { id: string; code: string }[] {
-	return [
-		...ranges.flatMap((m) => m.points.map((code) => ({ id: m.id, code }))),
-		...tags.flatMap((m) => m.ajoutes.map((code) => ({ id: m.id, code })))
-	];
+/** Le chemin d'un modèle rangé, en colonnes SQL `branche, notion, sous_notion` */
+function cheminSql(m: ModeleRange): string {
+	return `${texte(m.branche)}, ${texte(m.notion)}, ${texte(m.sousNotion)}::text`;
 }
 
+/** Jointures qui résolvent le chemin de `r` (`cheminSql`), à suivre de `NOEUD_POSE` */
+const JOINTURES_CHEMIN = [
+	`  join public.classification_nodes b on b.kind = 'branch' and b.parent_id is null and b.name = r.branche`,
+	`  join public.classification_nodes n on n.parent_id = b.id and n.kind = 'notion' and n.name = r.notion`,
+	`  left join public.classification_nodes s on s.parent_id = n.id and s.kind = 'subnotion' and s.name = r.sous_notion`
+];
+
+/** Le modèle `t` est encore sur le nœud que la migration a posé */
+const NOEUD_POSE = `   and t.classification_node_id = case when r.sous_notion is null then n.id else s.id end;`;
+
+/**
+ * Chaque instruction saute un modèle dont le statut n'est plus celui de la migration : nœud, tags
+ * et niveaux restent ensemble, sinon il garderait un point d'un niveau qu'il n'a plus
+ */
 function rollback(lot: Lot): string {
-	const { ranges, niveaux } = lot;
+	const { ranges, niveaux, tags } = lot;
 	const lignes: string[] = [`set local lock_timeout = '5s';`];
-	const poses = tagsPoses(lot);
-	const verrous = [...new Set([...ranges.map((m) => m.id), ...poses.map((t) => t.id)])].sort();
+	const verrous = [...new Set([...ranges, ...tags].map((m) => m.id))].sort();
 	if (verrous.length > 0) {
 		lignes.push(
 			`select pg_advisory_xact_lock(hashtextextended('question_template_points:' || r.id::text, 0))`,
@@ -487,13 +515,40 @@ function rollback(lot: Lot): string {
 			` order by r.id;`
 		);
 	}
-	if (poses.length > 0) {
+	// Une publication en cours attend la fin : sans ce verrou, elle passerait entre deux instructions
+	const modeles = [...new Set([...ranges, ...niveaux, ...tags].map((m) => m.id))].sort();
+	lignes.push(
+		`select 1 from public.question_templates`,
+		` where id in (${modeles.map((id) => `'${id}'`).join(', ')}) order by id for update;`
+	);
+	// Même garde que le nœud, plus bas : un modèle déplacé à la main garde aussi ses tags (L245)
+	const tagsRanges = ranges.flatMap((m) =>
+		m.points.map((code) => `	('${m.id}'::uuid, ${cheminSql(m)}, ${texte(code)})`)
+	);
+	if (tagsRanges.length > 0) {
 		lignes.push(
 			`delete from public.question_template_points q`,
-			` using public.curriculum_points p, (values`,
-			poses.map((t) => `	('${t.id}'::uuid, ${texte(t.code)})`).join(',\n'),
-			` ) as r(id, code)`,
-			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code;`
+			` using public.curriculum_points p, public.question_templates t, (values`,
+			tagsRanges.join(',\n'),
+			` ) as r(id, branche, notion, sous_notion, code)`,
+			...JOINTURES_CHEMIN,
+			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code`,
+			`   and t.id = r.id and t.status = ${texte(BROUILLON)}`,
+			NOEUD_POSE
+		);
+	}
+	// Tag ajouté à un modèle déjà rangé : la migration n'a pas posé son nœud, le statut seul compte
+	const tagsAjoutes = tags.flatMap((m) =>
+		m.ajoutes.map((code) => `	('${m.id}'::uuid, ${texte(code)}, ${texte(m.statut)})`)
+	);
+	if (tagsAjoutes.length > 0) {
+		lignes.push(
+			`delete from public.question_template_points q`,
+			` using public.curriculum_points p, public.question_templates t, (values`,
+			tagsAjoutes.join(',\n'),
+			` ) as r(id, code, statut)`,
+			` where q.template_id = r.id and p.id = q.point_id and p.code = r.code`,
+			`   and t.id = r.id and t.status = r.statut;`
 		);
 	}
 	lignes.push(
@@ -504,24 +559,18 @@ function rollback(lot: Lot): string {
 		lignes.push(
 			`update public.question_templates t set classification_node_id = null`,
 			`  from (values`,
-			ranges
-				.map(
-					(m) =>
-						`	('${m.id}'::uuid, ${texte(m.branche)}, ${texte(m.notion)}, ${texte(m.sousNotion)}::text)`
-				)
-				.join(',\n'),
+			ranges.map((m) => `	('${m.id}'::uuid, ${cheminSql(m)})`).join(',\n'),
 			` ) as r(id, branche, notion, sous_notion)`,
-			`  join public.classification_nodes b on b.kind = 'branch' and b.parent_id is null and b.name = r.branche`,
-			`  join public.classification_nodes n on n.parent_id = b.id and n.kind = 'notion' and n.name = r.notion`,
-			`  left join public.classification_nodes s on s.parent_id = n.id and s.kind = 'subnotion' and s.name = r.sous_notion`,
+			...JOINTURES_CHEMIN,
 			` where t.id = r.id`,
-			`   and t.classification_node_id = case when r.sous_notion is null then n.id else s.id end;`
+			`   and t.status = ${texte(BROUILLON)}`,
+			NOEUD_POSE
 		);
 	}
 	for (const m of niveaux) {
 		lignes.push(
 			`update public.question_templates set grades = ${tableau(m.avant)}`,
-			` where id = '${m.id}' and grades = ${tableau(m.apres)};`
+			` where id = '${m.id}' and grades = ${tableau(m.apres)} and status = ${texte(m.statut)};`
 		);
 	}
 	lignes.push(
@@ -665,7 +714,11 @@ function sqlNiveaux(niveaux: readonly ModeleNiveaux[]): string {
 	const gardes = niveaux
 		.map((m) => {
 			const id8 = m.id.slice(0, 8);
-			return `	select grades into v_grades from public.question_templates where id = '${m.id}';
+			return `	select grades, status into v_grades, v_statut
+	  from public.question_templates where id = '${m.id}';
+	if found and v_statut is distinct from ${texte(m.statut)} then
+		raise exception 'statut de ${id8} changé depuis le relevé : %', v_statut;
+	end if;
 	if found and v_grades is distinct from ${tableau(m.avant)} then
 		raise exception 'niveaux de ${id8} changés depuis le relevé : %', v_grades;
 	end if;`;
@@ -678,11 +731,11 @@ function sqlNiveaux(niveaux: readonly ModeleNiveaux[]): string {
 		)
 		.join('\n');
 	return `-- ---- Niveaux ajoutés à des modèles déjà rangés ---------------------------------------
--- Garde : niveaux EXACTEMENT ceux du relevé, sinon une retouche faite depuis serait écrasée.
+-- Garde : statut et niveaux EXACTEMENT ceux du relevé, sinon une retouche faite depuis serait écrasée.
 -- Modèle absent (base locale) : rien. Le modèle garde son nœud, son point et son statut.
 select 1 from public.question_templates where id in (${ids}) order by id for update;
 do $niveaux$
-declare v_grades text[];
+declare v_grades text[]; v_statut text;
 begin
 ${gardes}
 end $niveaux$;
@@ -707,11 +760,15 @@ function sqlTags(tags: readonly ModeleTags[]): string {
 		if not (v_codes @> ${tableau(m.avant)} and v_codes <@ ${tableau(m.avant)}) then
 			raise exception 'tags de ${id8} changés depuis le relevé : %', v_codes;
 		end if;
+		select status into v_statut from public.question_templates where id = '${m.id}';
+		if v_statut is distinct from ${texte(m.statut)} then
+			raise exception 'statut de ${id8} changé depuis le relevé : %', v_statut;
+		end if;
 	end if;`;
 		})
 		.join('\n');
 	return `-- ---- Points ajoutés à des modèles déjà rangés ---------------------------------------
--- Garde : tags EXACTEMENT ceux du relevé. Modèle absent (base locale) : rien. Le trigger
+-- Garde : statut et tags EXACTEMENT ceux du relevé. Modèle absent (base locale) : rien. Le trigger
 -- question_template_points_rules vérifie encore, tag par tag, le nœud et « un point par programme ».
 drop table if exists pg_temp._qt_ajouts;
 create temporary table _qt_ajouts (
@@ -729,7 +786,7 @@ update _qt_ajouts a set point_id = p.id
   from public.curriculum_points p
  where p.code = a.code and p.archived_at is null;
 do $tags$
-declare v_codes text[]; v_presents integer;
+declare v_codes text[]; v_statut text; v_presents integer;
 begin
 	select count(distinct a.id) into v_presents
 	  from _qt_ajouts a join public.question_templates q on q.id = a.id;
@@ -810,17 +867,18 @@ ${lignes.join('\n')}
 --
 -- Gardes : chaque modèle à ranger doit être encore en BROUILLON, SANS nœud et SANS aucun tag,
 -- chaque modèle qui gagne un niveau doit avoir EXACTEMENT les niveaux du relevé, chaque modèle qui gagne un tag
--- EXACTEMENT les tags du relevé, sinon une retouche faite depuis à la
--- main serait écrasée. Nœud désigné par son chemin, résolu STRICTEMENT.
+-- EXACTEMENT les tags du relevé (et, dans les deux cas, le statut du relevé), sinon une retouche
+-- faite depuis à la main serait écrasée. Nœud désigné par son chemin, résolu STRICTEMENT.
 --
 -- Accès : aucune règle (policy) ne change ; personne ne gagne ni ne perd d'accès. Un brouillon
 -- rangé apparaît sous son nœud dans l'admin, les élèves ne voient rien avant sa publication ; un
 -- modèle publié qui gagne un niveau est aussi proposé dans ce niveau, celui qui gagne un tag compte
 -- aussi pour ce point du programme. Données d'élèves : aucune.
 --
--- Rollback : retire les tags posés (ceux d'avant restent), rend les modèles sans nœud (gardé : seulement s'ils sont
--- encore sur le nœud posé ici), rend les niveaux d'avant (gardé : seulement si les niveaux sont
--- encore ceux posés ici). Bloc éprouvé par le test d'intégration.
+-- Rollback : retire les tags posés (ceux d'avant restent) et rend les modèles sans nœud (gardé :
+-- un modèle rangé ici puis déplacé à la main garde son nœud ET ses tags), rend les niveaux
+-- d'avant (gardé : seulement si les niveaux sont encore ceux posés ici). Un modèle dont le statut
+-- a changé depuis (publié : les élèves le voient) n'est PAS touché : le défaire à la main. Bloc éprouvé par le test d'intégration.
 -- ⚠️ Coller TOUT le bloc, d'un seul envoi, entre \`begin;\` et \`commit;\` (ou \`psql -1 -v
 -- ON_ERROR_STOP=1 -f\`). Le bloc éteint puis rallume le trigger \`updated_at\` : joué en partie, il
 -- le laisserait éteint. Il ne porte pas lui-même \`begin\`/\`commit\` : les tests le jouent dans leur
@@ -851,14 +909,15 @@ set local lock_timeout = '5s';`,
 
 /**
  * Une fixture lue sur disque, ramenée à la forme d'aujourd'hui : les fixtures d'avant l'outil 66
- * portent `point` (un code ou null) au lieu de `points`, et n'ont pas de `tags`
+ * portent `point` (un code ou null) au lieu de `points`, et n'ont pas de `tags` ; celles d'avant
+ * L234 n'ont pas de `statut` (leur migration ne le garde pas) : brouillon, celui des copies du test
  */
 export function lireFixture(brut: unknown): FixtureRangement {
 	const f = brut as {
 		migration: string;
 		ranges: (Omit<ModeleRange, 'points'> & { points?: string[]; point?: string | null })[];
-		niveaux: ModeleNiveaux[];
-		tags?: ModeleTags[];
+		niveaux: (Omit<ModeleNiveaux, 'statut'> & { statut?: string })[];
+		tags?: (Omit<ModeleTags, 'statut'> & { statut?: string })[];
 	};
 	return {
 		migration: f.migration,
@@ -866,7 +925,7 @@ export function lireFixture(brut: unknown): FixtureRangement {
 			...m,
 			points: points ?? (point === null || point === undefined ? [] : [point])
 		})),
-		niveaux: f.niveaux,
-		tags: f.tags ?? []
+		niveaux: f.niveaux.map((m) => ({ ...m, statut: m.statut ?? BROUILLON })),
+		tags: (f.tags ?? []).map((m) => ({ ...m, statut: m.statut ?? BROUILLON }))
 	};
 }

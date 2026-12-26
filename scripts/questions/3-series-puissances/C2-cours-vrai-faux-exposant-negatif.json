@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}^{-{{n}}}=\\dfrac{1}{ {{a}}^{ {{n}} } }$ : c'est un quotient de deux nombres positifs, il est positif.",
+					"{{solution:html}}. ${{a}}^{-{{n}}}=\\dfrac{1}{ {{a}}^{ {{n}} } }$ : c'est un quotient de deux nombres positifs, il est positif.",
 					"Un exposant négatif donne un inverse, pas un nombre négatif."
 				]
 			},
@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour tout nombre $a\\neq0$, $a^{0}=1$.",
+					"{{solution:html}}. Pour tout nombre $a\\neq0$, $a^{0}=1$.",
 					"Donc ${{a}}^{0}=1$, et non $0$."
 				]
 			},
@@ -79,7 +79,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$10^{-{{n}}}=\\dfrac{1}{10^{ {{n}} }}=\\dfrac{1}{ {{eval:10^n}} }$.",
+					"{{solution:html}}. $10^{-{{n}}}=\\dfrac{1}{10^{ {{n}} }}=\\dfrac{1}{ {{eval:10^n}} }$.",
 					"Soit ${{eval:10^(-n);d}}$ : le chiffre $1$ est à la ${{n}}$e place après la virgule."
 				]
 			},
@@ -101,7 +101,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}^{-1}=\\dfrac{1}{ {{a}} }$.",
+					"{{solution:html}}. ${{a}}^{-1}=\\dfrac{1}{ {{a}} }$.",
 					"Et ${{a}}\\times\\dfrac{1}{ {{a}} }=1$ : c'est bien l'inverse de ${{a}}$."
 				]
 			},

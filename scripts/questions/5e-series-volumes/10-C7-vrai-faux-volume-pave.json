@@ -1,0 +1,133 @@
+{
+	"id": "cb623f05-6972-4291-917d-f1b9dc08d6d6",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > cube et pavé",
+		"point": "5-050"
+	},
+	"title": "Cours : vrai ou faux sur le volume d'un pavé droit",
+	"description": "Vrai ou faux : un cube d'arête a et a × a (faux) ; hauteur doublée, volume doublé ; ordre des trois facteurs",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cube de ${{a}}~\\unit{cm}$ d'arête a un volume de ${{eval:a*a}}~\\unit{cm^3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{a}} \\times {{a}} = {{eval:a*a}}$ est l'aire d'une face, en $\\unit{cm^2}$.",
+					"Le volume est ${{a}} \\times {{a}} \\times {{a}} = {{eval:a*a*a}}$, en $\\unit{cm^3}$."
+				]
+			},
+			"hint": "Combien de longueurs multiplie-t-on pour un volume ?"
+		},
+		{
+			"statement": "Si on double la hauteur d'un pavé droit, sans changer sa longueur ni sa largeur, son volume double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. C'est comme poser un second pavé identique sur le premier : il y a deux fois plus de petits cubes."
+				]
+			},
+			"hint": "Imagine deux pavés identiques posés l'un sur l'autre."
+		},
+		{
+			"statement": "Pour calculer le volume d'un pavé droit, on peut multiplier ses trois dimensions dans l'ordre qu'on veut.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Dans un produit, on peut changer l'ordre des facteurs : $5 \\times 7 \\times 2 = 5 \\times 2 \\times 7 = 70$."
+				]
+			},
+			"hint": "Compare $5 \\times 7 \\times 2$ et $5 \\times 2 \\times 7$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

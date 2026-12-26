@@ -51,7 +51,7 @@
 	let mayChoose = $derived(
 		onchoicechange
 			? (template.variations ?? []).flatMap((variation, index) =>
-					mayBeChoice(variation) ? [index] : []
+					mayBeChoice(variation, template.shared?.statement) ? [index] : []
 				)
 			: []
 	);

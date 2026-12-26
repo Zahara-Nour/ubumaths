@@ -412,6 +412,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la moyenne pondérée d'une série (carte)",
+					"templateId": "9dc7c5b6-312e-441a-9ff6-fe067375c1b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la médiane d'une petite série (carte)",
+					"templateId": "81861649-3b7e-465d-b9b1-247192212fb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'étendue d'une série (carte)",
+					"templateId": "b4c64f82-2877-4d9e-aac3-fdc3a7142458",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Moyenne pondérée",
 					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
 					"quantity": 2,

@@ -19,6 +19,10 @@
  *   formule reste. Branché même quand la résolution d'une contrainte n'est
  *   pas rédigée (Q4), et pour le domaine universel (Q6).
  *
+ * - **D31** (David, 2026-11-24) : une valeur remarquable est calculée d'abord,
+ *   avec son étape, comme pour `.résoudre` : `1/(x − cos(π/3))` donne
+ *   `D = ℝ \ {1/2}`.
+ *
  * @module atelier/domain-steps
  */
 
@@ -27,6 +31,9 @@ import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Domain, IntervalSet } from '#lib/mathAST/domain/types.ts';
 import { computeDomain, normalizeExcludedPoints } from '#lib/mathAST/domain/compute.ts';
+import { generateRemarkableValueSteps } from '#lib/mathAST/pedagogical-simplify/pipeline.ts';
+import { PedagogicalSimplifyRenderer } from '#lib/mathAST/pedagogical-simplify/renderer.ts';
+import type { PedagogicalSimplifyResult } from '#lib/mathAST/pedagogical-simplify/types.ts';
 import { formatDomainInterval } from '#lib/mathAST/domain/format.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
@@ -99,13 +106,14 @@ export function domainLine(
 	variable: string,
 	engineDomain?: Domain
 ): DomainLine | null {
-	const domain = engineDomain ?? computedDomain(expression, variable);
+	const remarkable = withRemarkableValues(expression, variable);
+	const domain = engineDomain ?? computedDomain(remarkable.result, variable);
 	if (domain === null) return null;
 
 	// Q3 : une valeur seulement approchée — nommée, arrondie, sans étapes
 	if (hasApproximateValue(domain)) return approximateAnswer(domain);
 
-	const explained = domainSteps(expression, variable, domain);
+	const explained = domainSteps(remarkable, variable, domain);
 	if (explained === null) return exactAnswer(domain);
 	// Les deux ensembles sont égaux par valeur : la réponse s'écrit avec celui
 	// que concluent les étapes, pour que les deux écritures soient identiques
@@ -127,7 +135,8 @@ export function domainLineWithin(
 	variable: string,
 	within: Domain
 ): DomainLine | null {
-	const domain = computedDomain(expression, variable);
+	const { result } = withRemarkableValues(expression, variable);
+	const domain = computedDomain(result, variable);
 	return domain === null
 		? null
 		: domainLine(expression, variable, normalizeExcludedPoints(intersect(domain, within)));
@@ -136,6 +145,18 @@ export function domainLineWithin(
 // =============================================================================
 // Domaine du moteur et étapes
 // =============================================================================
+
+/**
+ * Les valeurs remarquables calculées, avec leurs étapes ; l'expression telle
+ * quelle quand le moteur ne sait plus en lire le domaine (`1/cos(π/2)` devient `1/0`).
+ */
+function withRemarkableValues(expression: MathNode, variable: string): PedagogicalSimplifyResult {
+	const remarkable = generateRemarkableValueSteps(expression, { schoolLevel: 'lycee' });
+	if (remarkable.steps.length === 0 || computedDomain(remarkable.result, variable) !== null) {
+		return remarkable;
+	}
+	return { result: expression, steps: [] };
+}
 
 /** Le domaine que calcule `.domaine` ; `null` s'il est incomplet ou en erreur. */
 function computedDomain(expression: MathNode, variable: string): Domain | null {
@@ -156,26 +177,36 @@ interface ExplainedDomain {
 /**
  * Les étapes, quand l'ensemble qu'elles concluent (celui de la dernière, que
  * l'élève lit « Domaine : … ») est le domaine du moteur — sinon `null`.
+ *
+ * @param remarkable - L'expression, ses valeurs remarquables calculées, et leurs étapes
  */
 function domainSteps(
-	expression: MathNode,
+	remarkable: PedagogicalSimplifyResult,
 	variable: string,
 	domain: Domain
 ): ExplainedDomain | null {
 	try {
 		// `PedagogicalDomainNotImplemented` : contrainte non résolue, règle hors
 		// programme, étapes qui ne prouvent pas le domaine, valeur approchée
-		const result = generatePedagogicalDomainSteps(expression, { schoolLevel: 'lycee', variable });
+		const result = generatePedagogicalDomainSteps(remarkable.result, {
+			schoolLevel: 'lycee',
+			variable
+		});
 		const concluded = result.steps[result.steps.length - 1]?.intermediateDomain;
 		if (concluded === undefined || !sameDomainByValue(concluded, domain)) return null;
 
 		const renderer = new PedagogicalDomainRenderer();
-		const steps = renderer.renderAll(result.steps, { schoolLevel: 'lycee', verbosity: 'detailed' });
+		const valueRenderer = new PedagogicalSimplifyRenderer();
+		const rendered = (verbosity: 'detailed' | 'summarized'): RenderedStep[] => {
+			const options = { schoolLevel: 'lycee', verbosity } as const;
+			return [
+				...valueRenderer.renderAll(remarkable.steps, options),
+				...renderer.renderAll(result.steps, options)
+			].map((step, index) => ({ ...step, id: index + 1 }));
+		};
+		const steps = rendered('detailed');
 		if (steps.length === 0) return null;
-		const summarized = renderer.renderAll(result.steps, {
-			schoolLevel: 'lycee',
-			verbosity: 'summarized'
-		});
+		const summarized = rendered('summarized');
 		const summary = summaryOf(steps, summarized);
 		return { concluded, steps, ...(summary !== undefined && { summary }) };
 	} catch {

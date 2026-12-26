@@ -1,0 +1,21 @@
+{
+	"title": "Répondre au hasard à un QCM",
+	"category": "application",
+	"format": "classic",
+	"themes": ["loi-binomiale", "variables-aleatoires"],
+	"points": [
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"1SPE-354",
+		"TCOMP-367",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice (la linéarité de l'espérance, question 4.e, est au programme de 1re)."
+	]
+}

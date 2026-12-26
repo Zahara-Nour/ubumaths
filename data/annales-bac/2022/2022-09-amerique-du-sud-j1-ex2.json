@@ -1,0 +1,10 @@
+{
+	"title": "La suite récurrente de la fonction x²/5 et son logarithme",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "logarithme"],
+	"points": ["TSPE-386", "TSPE-385", "TSPE-432", "TSPE-444", "TSPE-577", "1SPE-225", "1SPE-377"],
+	"tags": ["python"],
+	"official": "22-MATJ1AS1",
+	"notes": []
+}

@@ -39,9 +39,12 @@ const horsPoste = Boolean(process.env.CI || process.env.GITHUB_ACTIONS || proces
 const aNoter = ajoutes.length === 0 && !horsPoste;
 const debut = Math.floor(Date.now() / 1000);
 
+// Écoutes posées AVANT le lancement : un signal reçu entre les deux tuerait ce
+// processus seul. Node ne les appelle qu'une fois ce fichier déroulé, `enfant` existe.
+for (const signal of ['SIGTERM', 'SIGHUP']) process.on(signal, () => enfant.kill(signal));
+
 const enfant = spawn(commande[0], [...commande.slice(1), ...ajoutes], { stdio: 'inherit' });
 
-for (const signal of ['SIGTERM', 'SIGHUP']) process.on(signal, () => enfant.kill(signal));
 process.on('SIGINT', () => {});
 
 enfant.on('error', (erreur) => {

@@ -1,0 +1,419 @@
+{
+	"id": "53b5e68d-28ae-4bd8-9cb0-a4335ca689a7",
+	"title": "Multiplication",
+	"grades": ["4"],
+	"level": 5,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a × ab",
+							"answer": "{{eval:a*a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "Signe",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "ab − a",
+							"answer": "{{if:a*b-a!=b|{{if:a*b-a!=-b|{{eval:a*b-a}}|{{eval:a*a*b}}}}|{{eval:a*a*b}}}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x={{eval:a*(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}x={{eval:a*(b)}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:b*(a)}}}{{{a}}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a × ab",
+							"answer": "{{eval:a*a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "Signe",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "ab − a",
+							"answer": "{{if:a*b-a!=b|{{if:a*b-a!=-b|{{eval:a*b-a}}|{{eval:a*a*b}}}}|{{eval:a*a*b}}}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x={{eval:a*(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 {{a}}x={{eval:a*(b)}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:b*(a)}}}{{{a}}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a × ab",
+							"answer": "{{eval:a*a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "Signe",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "ab − a",
+							"answer": "{{if:a*b-a!=b|{{if:a*b-a!=-b|{{eval:a*b-a}}|{{eval:a*a*b}}}}|{{eval:a*a*b}}}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x*{{a}}={{eval:a*(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x \\times {{a}}={{eval:a*(b)}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:b*(a)}}}{{{a}}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"label": "a × ab",
+							"answer": "{{eval:a*a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "Signe",
+							"answer": "{{eval:-b}}",
+							"message": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+						},
+						{
+							"label": "ab − a",
+							"answer": "{{if:a*b-a!=b|{{if:a*b-a!=-b|{{eval:a*b-a}}|{{eval:a*a*b}}}}|{{eval:a*a*b}}}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x*({{a}})={{eval:a*(b)}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x \\times ({{a}})={{eval:a*(b)}}                & \\quad \\lrArr \\quad x=\\frac{{{eval:b*(a)}}}{{{a}}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-3"
+			},
+			"description": "a,b négatifs",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-3"
+			},
+			"description": "signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "x×a",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "x×(a)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "signe",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{-36}{-4}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "quotient non calculé",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : a × ab",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "5",
+				"b": "9"
+			},
+			"description": "Erreur prévue : ab − a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : a × ab",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "-5",
+				"b": "-3"
+			},
+			"description": "Erreur prévue : ab − a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["441"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : a × ab",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : ab − a",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : a × ab",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : quand tu divises, le signe du résultat suit la règle des signes appliquée aux deux nombres."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "Erreur prévue : ab − a",
+			"variationIndex": 3
+		}
+	]
+}

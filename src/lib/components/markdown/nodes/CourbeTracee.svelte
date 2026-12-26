@@ -182,7 +182,7 @@
 	function nodeAt(event: { clientX: number; clientY: number }): CourbePlacedPoint | null {
 		const frame = frameOf();
 		if (frame === null) return null;
-		const { width, height } = courbeFrame(spec.size);
+		const { width, height } = courbeFrame(spec);
 		const w = spec.window;
 		const px = (event.clientX - frame.rect.left) / frame.scale - COURBE_PAD;
 		const py = (event.clientY - frame.rect.top) / frame.scale - COURBE_PAD;
@@ -197,7 +197,7 @@
 	function pointNear(event: { clientX: number; clientY: number }): number | null {
 		const frame = frameOf();
 		if (frame === null) return null;
-		const { width, height } = courbeFrame(spec.size);
+		const { width, height } = courbeFrame(spec);
 		const w = spec.window;
 		let best: { i: number; distance: number } | null = null;
 		points.forEach((p, i) => {

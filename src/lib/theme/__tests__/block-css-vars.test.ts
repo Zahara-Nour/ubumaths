@@ -40,7 +40,10 @@ const HOOKS_WITH_FALLBACK = [
 	'--espace-taille',
 	// Agrandissement des noms d'une figure réduite (outil n° 37), posé par `FigureBlockView` ;
 	// `FigureACompleterView` et `FigureCodesView` le lisent avec un repli `1`
-	'--figure-zoom'
+	'--figure-zoom',
+	// Place du clavier de maths, posée par la page de séance (`/automaths/test`) sur son calque ;
+	// `QuestionCalculatorPanel` la lit avec un repli `0px` (E121)
+	'--keyboard-space'
 ];
 
 const COMPONENTS = [

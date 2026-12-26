@@ -14,7 +14,10 @@
  *      aucun lui-même ;
  *   3. le classement : les élèves de SON école seulement, ni comptes de test, ni mois
  *      d'avant ; rang, prénom, nombre et `is_me`, rien d'autre ; rien sans école ;
- *      anon refusé.
+ *      anon refusé ;
+ *   4. une grille validée, juste ou fausse, laisse une trace au lieu `recreation` et une fiche
+ *      de révision (ADR 0060) ; l'élève n'écrit pas ce lieu lui-même ; un autre élève
+ *      n'en lit rien. DOIT échouer sans `…_trace_recreation.sql`.
  *
  * @vitest-environment node
  */
@@ -28,8 +31,9 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { connectPostgresClient, getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import type { Database } from '#lib/types/database.ts';
-import { enregistrerReussite } from '#lib/server/games/comptes.ts';
+import { rendreGrille } from '#lib/server/games/comptes.ts';
 import { dateDuJour, grilleDe, type GrilleComptes } from '#lib/games/comptes/comptes.ts';
+import { MODELES_RAYER } from '#lib/server/games/comptes-modele.ts';
 import { casesRayees } from '#lib/ubumark/utils/rayer-answer.ts';
 
 // ============================================================================
@@ -206,13 +210,20 @@ describe('Comptes de Mère Ubu : récompense du jour', () => {
 		const date = dateDuJour();
 		const partie = { kind: 'jour', date } as const;
 		const rayees = casesRayees((grilleDe(partie) as GrilleComptes).rayees);
-		const deps = { service: createServiceRoleClient(), studentId: joueur.id, schoolId };
+		const deps = {
+			service: createServiceRoleClient(),
+			eleve: await clientFor(joueur.email),
+			studentId: joueur.id,
+			schoolId
+		};
 		try {
-			expect(await enregistrerReussite(deps, { partie, rayees })).toEqual({
+			expect(await rendreGrille(deps, { partie, rayees, renvoi: false })).toEqual({
+				juste: true,
 				recompense: 'versee',
 				compte_du_jour_nouveau: true
 			});
-			expect(await enregistrerReussite(deps, { partie, rayees })).toEqual({
+			expect(await rendreGrille(deps, { partie, rayees, renvoi: false })).toEqual({
+				juste: true,
 				recompense: 'deja_gagnee',
 				compte_du_jour_nouveau: false
 			});
@@ -235,15 +246,16 @@ describe('Comptes de Mère Ubu : récompense du jour', () => {
 		const partie = { kind: 'jour', date: dateDuJour() } as const;
 		const rayees = casesRayees((grilleDe(partie) as GrilleComptes).rayees);
 		try {
-			const r = await enregistrerReussite(
+			const r = await rendreGrille(
 				{
 					service: createServiceRoleClient(),
+					eleve: await clientFor(joueur.email),
 					studentId: joueur.id,
 					schoolId: '00000000-0000-4000-8000-00000000dead'
 				},
-				{ partie, rayees }
+				{ partie, rayees, renvoi: false }
 			);
-			expect(r).toEqual({ recompense: 'echec', compte_du_jour_nouveau: true });
+			expect(r).toEqual({ juste: true, recompense: 'echec', compte_du_jour_nouveau: true });
 			const { rows } = await pg.query<{ n: number }>(
 				`select count(*)::int as n from comptes_daily_wins where student_id = $1`,
 				[joueur.id]
@@ -391,5 +403,102 @@ describe('Comptes du jour réussis et classement de l’école', () => {
 		const { data, error } = await anonClient().rpc(CLASSEMENT as never);
 		expect(data).toBeNull();
 		expect(error).not.toBeNull();
+	});
+});
+
+describe('Une grille validée est une réponse (ADR 0060)', () => {
+	type Trace = { success: boolean; source: string; place: string; grade: number };
+	const MODELE = MODELES_RAYER.relatifs.grande;
+	const PARTIE = { kind: 'registre', numero: 13 } as const;
+	const SOLUTION = casesRayees((grilleDe(PARTIE) as GrilleComptes).rayees);
+
+	let joueur: Eleve;
+	let client: SupabaseClient<Database>;
+
+	const traces = async (): Promise<Trace[]> => {
+		const pg = await getPostgresClient();
+		const { rows } = await pg.query<Trace>(
+			`select success, source, place, grade from skill_attempts
+			  where student_id = $1 and template_id = $2 order by created_at`,
+			[joueur.id, MODELE]
+		);
+		return rows;
+	};
+
+	const rendre = (rayees: typeof SOLUTION) =>
+		rendreGrille(
+			{ service: createServiceRoleClient(), eleve: client, studentId: joueur.id, schoolId: null },
+			{ partie: PARTIE, rayees, renvoi: false }
+		);
+
+	beforeAll(async () => {
+		await cleanupAllTestData();
+		joueur = await eleve(null);
+		client = await clientFor(joueur.email);
+		// Le modèle vit en prod (contenu), pas dans les migrations
+		const { error } = await createServiceRoleClient()
+			.from('question_templates')
+			.upsert({
+				id: MODELE,
+				title: 'zz-grille à rayer',
+				type: 'numerical_exact',
+				level: 1,
+				grades: ['5'],
+				status: 'published',
+				variations: [{}]
+			});
+		if (error) throw new Error(`modèle de test : ${error.message}`);
+	});
+
+	afterAll(async () => {
+		const pg = await getPostgresClient();
+		await pg.query('delete from skill_attempts where student_id = $1', [joueur.id]);
+		await pg.query('delete from srs_card_stats where user_id = $1', [joueur.id]);
+		await pg.query('delete from question_templates where id = $1', [MODELE]);
+		await cleanupAllTestData();
+	});
+
+	it('fausse puis juste : deux traces en récréation, et la révision replanifiée', async () => {
+		expect((await rendre(SOLUTION.slice(1))).juste).toBe(false);
+		expect((await rendre(SOLUTION)).juste).toBe(true);
+		expect(await traces()).toEqual([
+			{ success: false, source: 'auto', place: 'recreation', grade: 1 },
+			{ success: true, source: 'auto', place: 'recreation', grade: 3 }
+		]);
+		const { data: fiche } = await client
+			.from('srs_card_stats')
+			.select('*')
+			.eq('user_id', joueur.id);
+		expect(fiche).toHaveLength(1);
+	});
+
+	it('l’élève n’écrit pas lui-même une trace de récréation, mais lit les siennes', async () => {
+		const { error } = await client.from('skill_attempts').insert({
+			student_id: joueur.id,
+			template_id: MODELE,
+			success: true,
+			source: 'auto',
+			place: 'recreation'
+		});
+		expect(error?.code).toBe('42501');
+		const { data } = await client.from('skill_attempts').select('place');
+		expect(new Set((data ?? []).map((t) => t.place))).toEqual(new Set(['recreation']));
+	});
+
+	it('l’élève écrit toujours ses traces de série', async () => {
+		const { error } = await client.from('skill_attempts').insert({
+			student_id: joueur.id,
+			template_id: MODELE,
+			success: true,
+			source: 'auto',
+			place: 'typing'
+		});
+		expect(error).toBeNull();
+	});
+
+	it('un autre élève n’en lit rien', async () => {
+		const autre = await eleve(null);
+		const { data } = await (await clientFor(autre.email)).from('skill_attempts').select('id');
+		expect(data).toEqual([]);
 	});
 });

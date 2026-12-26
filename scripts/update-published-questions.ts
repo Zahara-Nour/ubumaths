@@ -53,7 +53,11 @@
  *          relatifs-calculs-erreurs-5, fractions-erreurs-4, symetrie-erreurs-5, inverse-erreurs-4,
  *          triangles-erreurs-5, puissances-erreurs-4, ecarts-modeles-contenu, fractions-erreurs-5,
  *          programmes-erreurs-4, proportionnalite-erreurs-5, parallelogrammes-erreurs-5,
- *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5
+ *          pythagore-erreurs-4, calcul-litteral-erreurs-4, puissances-erreurs-5,
+ *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
+ *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
+ *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5,
+ *          espace-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1409,6 +1413,102 @@ const CALCUL_LITTERAL_ERREURS_4: readonly string[] = [
 	'dac2e771-1de1-4379-82fd-0acb5af7d55c' // 4 « Factoriser »
 ];
 
+/** Chantier `series-4e-statistiques` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Comparer des séries : moyenne, médiane, étendue » (4e) et sa Préparation (5e) ; rien d'autre
+ *  ne change */
+const STATISTIQUES_ERREURS_4: readonly string[] = [
+	'087c7c9c-e359-4f9a-8ef8-7cf7b29c1730', // 5 « Calculer une moyenne non entière »
+	'21ebfb57-d44b-4be7-878e-d159fefda924', // 5 « Calculer une fréquence »
+	'410c104b-81cd-4a6b-8796-01a303d88f54', // 4 « Ajouter une valeur extrême »
+	'7bb351d0-be4f-4b90-a70c-471560537518', // 4 « Problèmes avec les indicateurs »
+	'c2497d96-498e-463a-82a0-611705a6e249', // 4 « Moyenne pondérée »
+	'c73289f0-0dbc-44d4-b66b-f88afb4960d4', // 5 « Calculer une moyenne »
+	'e4d9eb0f-a896-45f4-af15-12a737b2da5a' // 4 « Interpréter une étendue »
+];
+
+/** Chantier `series-4e-equations` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Équations » (4e) et sa Préparation (5e) ; rien d'autre ne change */
+const EQUATIONS_ERREURS_4: readonly string[] = [
+	'4466d293-33fd-4a47-b707-2e56297ed527', // 4 « Division »
+	'53b5e68d-28ae-4bd8-9cb0-a4335ca689a7', // 4 « Multiplication »
+	'5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf', // 4 « Mettre en équation ax + b = cx + d »
+	'6a60ed10-3090-4278-b39a-292a6601c5c6', // 4 « Multiplication »
+	'8c173562-4cfe-4a98-9d03-ca33313ff4e2', // 4 « Équation linéaire du premier degré »
+	'aca32223-37cb-4d05-8d4d-5fe27bb9b921', // 5 « Multiplication $a \times x=b$ »
+	'b5fb27b0-dd83-4d19-bb23-fec0f51c82bb', // 5 « Addition »
+	'd80e2e02-b4eb-4170-84f3-ce4fcbe94875', // 4 « Soustraction (2) $a-x=b$ »
+	'dcf060e6-647c-40c7-b5e4-9bb680010bc6' // 4 « Équation linéaire du premier degré »
+];
+
+/** Chantier `series-4e-milieux` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Démontrer avec les milieux : droite des milieux et cercle circonscrit » ; rien d'autre ne change */
+/** Chantier `series-5e-equations` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries du
+ *  chapitre « Trouver le nombre inconnu : les équations » ; rien d'autre ne change */
+const EQUATIONS_ERREURS_5: readonly string[] = [
+	'2c695c23-74d0-44e4-998c-a048ad7d231b', // 5 « Soustraction x − a = b »
+	'60274461-d74e-4f9d-bde0-64059d17d7c7', // 5 « Soustraction x − a = b » (b négatif)
+	'91d67722-87da-4afd-a5e8-bda65c28ed84', // 5 « Addition » (fractions)
+	'8ad66c77-ecb1-44bb-86f6-321248445615', // 5 « Soustraction » (fractions)
+	'1a6ff542-94c6-4f90-a4cc-e67f9af3cc59', // 5 « Division x ÷ a = b »
+	'59ac62a2-3539-44f4-af7f-7c03cb4617f0' // 5 « Compléter une multiplication à trou »
+];
+
+/** Chantier `series-5e-fonctions` : erreurs prévues ajoutées aux modèles publiés de 5e repris dans les séries du
+ *  chapitre « Relier deux grandeurs : la notion de fonction » ; consigne de 832df844 v0 corrigée (V355) */
+const FONCTIONS_ERREURS_5: readonly string[] = [
+	'ef117fcd-d836-4f38-a72b-f3d6ef81f8c2', // 5 « Produire un tableau de valeurs »
+	'832df844-77ad-49d1-812b-2eb4fea55f62', // 5 « Interpréter un graphique cartésien »
+	'b9e88a6e-40ea-43fa-b763-ad0c12c16d5f' // 5 « Entrées et sorties d'un programme »
+];
+
+const VOLUMES_ERREURS_5: readonly string[] = [
+	'0761124d-6ca7-47bd-bd16-eaa31d47025f', // 5 « Volume d'un cube ou d'un pavé droit »
+	'b79d4cb7-d138-4be0-86e5-57131c8e265d', // 5 « Convertir dans une autre unité »
+	'355bd41a-1589-4c25-be09-5f062bada81a', // 5 « Convertir dans une autre unité »
+	'9dea9199-078b-4458-8ef5-2f160174d5e1', // 5 « Volume d'un prisme droit »
+	'8db109a5-ea7a-41e6-9a6d-62caed1160de', // 5 « Aire d'un disque : valeur exacte »
+	'28d7ad74-09ae-4e39-a4da-1a2ab2261af6', // 5 « Aire d'un disque avec π ≈ 3,14 »
+	'55b26d32-b3dd-40cc-b294-a63938cc5325' // 5 « Volume d'un cylindre avec π ≈ 3,14 »
+];
+
+const MILIEUX_ERREURS_4: readonly string[] = [
+	'75713f0c-f3d9-4c89-af22-9d6f3a4f5ee0', // 4 « Triangle inscrit dans un demi-cercle »
+	'bdcc75c5-697a-44ae-824a-41ed7dd8ba81', // 4 « Droite des milieux »
+	'f7d802ae-0dfa-4bd9-ad31-44bfd9f68254' // 4 « Centre du cercle circonscrit »
+];
+
+/** Chantier `series-4e-ratios` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Comparer par un rapport : ratios et grandeurs quotients » ; rien d'autre ne change */
+const RATIOS_ERREURS_4: readonly string[] = [
+	'6b44d220-2485-4d2c-aa35-70e74abec66e', // 4 « Calculer une vitesse moyenne »
+	'1dd4d0ea-26d6-40a8-b804-e4dbf412c710', // 4 « Convertir des vitesses »
+	'342cff76-193d-4610-be08-e99faca5e9e3', // 4 « Comparer avec un rapport »
+	'21c79ea0-cb67-445b-b515-a698de63425e', // 4 « Égalités de rapports »
+	'0c5f6039-2a38-4418-b08b-3c890a784f90' // 4 « Partage proportionnel »
+];
+
+/** Chantier `series-4e-pourcentages` : erreurs prévues ajoutées au modèle publié de 4e repris dans les séries du
+ *  chapitre « Faire évoluer une quantité : les pourcentages » ; rien d'autre ne change */
+const POURCENTAGES_ERREURS_4: readonly string[] = [
+	'4f599434-9927-4420-bf62-f8047ca65bec' // 4 « Calculer avec des pourcentages »
+];
+
+/** Chantier `series-4e-probabilites` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Calculer ses chances : les probabilités » ; rien d'autre ne change */
+const PROBABILITES_ERREURS_4: readonly string[] = [
+	'4d716358-ccc6-42c1-a862-f738aa134357', // 4 « Décrire une expérience aléatoire »
+	'abd1eeb7-24dd-4f51-bb29-0c85223cd553' // 4 « Contraire, réunion, intersection »
+];
+
+/** Chantier `series-4e-espace` : erreurs prévues ajoutées aux modèles publiés de 4e repris dans les séries du
+ *  chapitre « Construire en pointe : pyramides et cônes » ; rien d'autre ne change */
+const ESPACE_ERREURS_4: readonly string[] = [
+	'0ea43bcd-661b-41f9-a034-81a5f3ebe90d', // 4 « Reconnaître une pyramide, un cône »
+	'235df57a-25f4-4701-b787-8ced5e050d81', // 4 « Passer d'une représentation à l'autre »
+	'6a770d04-b763-4887-95a9-336709a92fba', // 4 « Volume d'une pyramide »
+	'35002b15-46dc-4813-aa6e-d241762d1b69' // 4 « Volume d'un cône »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1515,6 +1615,22 @@ const FRACTIONS_ERREURS_5: readonly string[] = [
 	'79a9aaa1-5b7a-44fd-b97d-fdfedfc62ffd' // 5 « Additionner ou soustraire » (simplifier d'abord)
 ];
 
+/** Chantier `series-5e-statistiques` : erreurs prévues ajoutées aux 11 modèles publiés de 5e repris dans les
+ *  séries du chapitre de statistiques et probabilités (5e) ; rien d'autre ne change */
+const STATISTIQUES_ERREURS_5: readonly string[] = [
+	'06c07f43-dff7-40ba-ae44-2c414e76c8c9', // 5 « Lire un graphique »
+	'0d7dca16-40f1-4718-8e94-af13433dcf4f', // 5 « Expérience aléatoire, issue, évènement »
+	'21ebfb57-d44b-4be7-878e-d159fefda924', // 5 « Calculer une fréquence »
+	'273050b8-866b-45e4-8e78-25d39f585588', // 5 « Compter des effectifs »
+	'446c1b41-3c6c-4371-a955-817094e16e38', // 5 « Interpréter un tableau »
+	'593cb70b-4e39-4a9a-a971-35cc010f5f14', // 5 « Lire un diagramme circulaire »
+	'5d0dc0e5-2de4-4528-abd3-a6627f076af1', // 5 « Probabilité : issues équiprobables »
+	'c5aa0dd9-10e2-4d9d-93b7-1479c4308be6', // 5 « Lire un tableau »
+	'd85ade81-efb4-40ec-92f3-4d55f96fb9d1', // 5 « Ranger des données dans un tableau »
+	'eeba38c7-b5f2-47d5-a3ff-8d6f4bc19221', // 5 « Lire un diagramme en barres »
+	'f4f0d076-e95e-4662-b0a4-d04b0b5416c9' // 5 « Probabilité en décimal ou en pourcentage »
+];
+
 const PROPORTIONNALITE_ERREURS_5: readonly string[] = [
 	'950cfa36-7eb8-44ba-9912-21c5e42d3bd9', // 5 « Calculer 1 % d'une quantité »
 	'ade95ae4-5374-4bb3-b31b-02b61e3c1ccc', // 5 « Exprimer une proportion en pourcentage »
@@ -1534,6 +1650,26 @@ const PUISSANCES_ERREURS_5: readonly string[] = [
 	'7b08589b-c870-4632-9f36-50d6c441b15b', // 5 « Le cube de 10 »
 	'5edc1514-51d0-4905-8982-2205086e9ae8', // 5 « Trouver un nombre positif de carré donné »
 	'9d9b2301-700d-4613-bba3-5c62017fb193' // 5 « Calculer avec des carrés et des cubes »
+];
+
+const CALCUL_LITTERAL_ERREURS_5: readonly string[] = [
+	'9815bed5-0680-42da-8e41-5840cfae89f8', // 5 « Écrire une formule »
+	'61ffb696-de5f-4c8f-a09d-7298682b5a0c', // 5 « Écrire une formule de périmètre ou d'aire »
+	'd0e52256-07bd-40b5-bfbf-4f768c232ef8', // 5 « Calculer en substituant une valeur »
+	'6f196b0c-bb7f-47b0-a842-de67922c3566', // 5 « Calculer en substituant les variables »
+	'027d1e21-9904-4684-99a9-7f118be80df9', // 5 « Calculer une expression avec un carré ou un cube » (entiers)
+	'e1f18ff5-bf48-4354-a1e5-c8ed17acd925', // 5 « Calculer une expression avec un carré ou un cube » (décimaux)
+	'9356e80e-54a5-4a3d-b581-77d4f5c4dd4c', // 5 « Réduire une somme »
+	'378f7535-ea7f-44ef-98ea-bb7d9c3c105f', // 5 « Réduire une somme »
+	'8af22815-8c2a-4413-bad8-168028fcb30a', // 5 « Réduire une expression »
+	'ac5d0413-2eee-4bed-998b-d540701667a0', // 5 « Réduire une somme »
+	'08a3f943-6c02-448b-b157-32b19c568e76', // 5 « Réduire un produit »
+	'7410800b-83d3-40a3-8a2d-dc4b16a4679d', // 5 « Simplifier à l'aide d'un carré ou d'un cube »
+	'd4679e2d-e8dc-4577-b7c4-1ef739189f8e', // 5 « Développer »
+	'2f556139-902b-4d03-853b-ad07d8fafc61', // 5 « Développer avec un facteur décimal »
+	'e66089e0-b7bd-49fe-a968-9a8df3d325fd', // 5 « Trouver un facteur commun »
+	'9231b54b-4e3d-4eef-9382-f27f18544c66', // 5 « Factoriser »
+	'1e68327e-c5eb-47ba-88b0-c3af2e9525ba' // 5 « Factoriser ax + bx »
 ];
 
 const LOTS: Record<string, Lot> = {
@@ -1831,6 +1967,46 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/4e-series-calcul-litteral-erreurs',
 		cibles: CALCUL_LITTERAL_ERREURS_4
 	},
+	'statistiques-erreurs-4': {
+		dossier: 'scripts/questions/4-series-statistiques-erreurs',
+		cibles: STATISTIQUES_ERREURS_4
+	},
+	'equations-erreurs-4': {
+		dossier: 'scripts/questions/4-series-equations-erreurs',
+		cibles: EQUATIONS_ERREURS_4
+	},
+	'milieux-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-milieux-erreurs',
+		cibles: MILIEUX_ERREURS_4
+	},
+	'ratios-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-ratios-erreurs',
+		cibles: RATIOS_ERREURS_4
+	},
+	'pourcentages-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-pourcentages-erreurs',
+		cibles: POURCENTAGES_ERREURS_4
+	},
+	'probabilites-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-probabilites-erreurs',
+		cibles: PROBABILITES_ERREURS_4
+	},
+	'espace-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-espace-erreurs',
+		cibles: ESPACE_ERREURS_4
+	},
+	'equations-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-equations-erreurs',
+		cibles: EQUATIONS_ERREURS_5
+	},
+	'fonctions-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-fonctions-erreurs',
+		cibles: FONCTIONS_ERREURS_5
+	},
+	'volumes-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-volumes-erreurs',
+		cibles: VOLUMES_ERREURS_5
+	},
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',
 		cibles: ECARTS_MODELES_CONTENU
@@ -1871,6 +2047,10 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/5e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_5
 	},
+	'statistiques-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-statistiques-erreurs',
+		cibles: STATISTIQUES_ERREURS_5
+	},
 	'proportionnalite-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-proportionnalite-erreurs',
 		cibles: PROPORTIONNALITE_ERREURS_5
@@ -1882,6 +2062,10 @@ const LOTS: Record<string, Lot> = {
 	'puissances-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-puissances-erreurs',
 		cibles: PUISSANCES_ERREURS_5
+	},
+	'calcul-litteral-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-calcul-litteral-erreurs',
+		cibles: CALCUL_LITTERAL_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

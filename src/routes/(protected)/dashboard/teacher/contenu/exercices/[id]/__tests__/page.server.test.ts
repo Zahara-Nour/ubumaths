@@ -5,8 +5,10 @@
  * Comportements validés par David (C5, étape 3, B2, 2026-10-21) :
  *   - la base n'accepte, pour un exercice, que les points posés sur l'un de ses
  *     nœuds de rangement ou sur la notion de ce nœud (règle 1) : l'écran ne
- *     propose que ceux-là, des NIVEAUX de l'exercice, rangés par branche > notion
- *     (la sous-notion est nommée à côté du point) ;
+ *     propose que ceux-là, rangés par niveau puis par branche > notion (la
+ *     sous-notion est nommée à côté du point) ;
+ *   - les niveaux proposés sont ceux de ces points (et des points déjà tagués),
+ *     plus d'après les niveaux cochés (ADR 0058, PR 4) ;
  *   - un exercice non rangé ne peut recevoir aucun point : l'écran le dit ;
  *   - un point sans niveau n'apparaît jamais ;
  *   - un point archivé déjà tagué reste affiché pour pouvoir le retirer ; non
@@ -66,6 +68,53 @@ vi.mock('#lib/server/exercise-versions.ts', () => ({
 
 import { load } from '../+page.server';
 
+// Thèmes (ADR 0058) : « Calcul numérique » proposé par la sous-notion Addition.
+const THEME_GROUP = {
+	id: 'g-calcul',
+	key: 'calcul-algebre',
+	name: 'Calcul et algèbre',
+	position: 2
+};
+const THEMES = [
+	{
+		id: 't-calcul',
+		key: 'calcul-numerique',
+		name: 'Calcul numérique',
+		group_id: 'g-calcul',
+		position: 1,
+		archived_at: null
+	},
+	{
+		id: 't-litteral',
+		key: 'calcul-litteral',
+		name: 'Calcul littéral',
+		group_id: 'g-calcul',
+		position: 2,
+		archived_at: null
+	}
+];
+const THEME_NODES = [{ theme_id: 't-calcul', node_id: 's-addition' }];
+
+// Sujets d'examen (ADR 0058, PR 3) : nom fabriqué par la base (`exam_paper_label`).
+const EXAM_PAPERS = [
+	{ id: 'p-2024', year: 2024, month: 6, centre: 'Asie', exam_paper_label: 'Bac 2024 Asie juin J1' },
+	{
+		id: 'p-2025-b',
+		year: 2025,
+		month: 6,
+		centre: 'Métropole',
+		exam_paper_label: 'Bac 2025 Métropole juin J1'
+	},
+	{
+		id: 'p-2025-a',
+		year: 2025,
+		month: 5,
+		centre: 'Amérique du Nord',
+		exam_paper_label: 'Bac 2025 Amérique du Nord mai J1'
+	}
+];
+const SOURCE_TYPES = [{ id: 'st-bac', name: 'Bac' }];
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -81,7 +130,8 @@ async function loadWith(
 	grades: string[],
 	nodeIds: string[],
 	taggedPointIds: string[] = [],
-	search = ''
+	search = '',
+	themeIds: string[] = []
 ) {
 	exercise.grades = grades;
 	const fake = createFakeSupabase((table, calls) => {
@@ -93,6 +143,16 @@ async function loadWith(
 		if (table === 'exercise_curriculum_points') {
 			return { data: taggedPointIds.map((point_id) => ({ point_id })) };
 		}
+		if (table === 'exercise_theme_groups') return { data: [THEME_GROUP] };
+		if (table === 'exercise_themes') return { data: THEMES };
+		if (table === 'exercise_theme_nodes') return { data: THEME_NODES };
+		if (table === 'exercise_theme_links') {
+			return { data: themeIds.map((theme_id) => ({ theme_id })) };
+		}
+		if (table === 'exam_papers') return { data: EXAM_PAPERS };
+		if (table === 'source_types') return { data: SOURCE_TYPES };
+		// Note d'un exercice hors programme : aucune
+		if (table === 'exercise_off_programme_notes') return { data: null };
 		throw new Error(`Table inattendue : ${table}`);
 	});
 	const event = {
@@ -112,8 +172,8 @@ async function loadWith(
 // ============================================================================
 
 describe('édition d’un exercice — tags du programme (C5, B2)', () => {
-	it('rangé sur une sous-notion : ses points et ceux de sa notion, par niveau de l’exercice', async () => {
-		const result = await loadWith(['5', '4'], ['s-addition']);
+	it('rangé sur une sous-notion : ses points et ceux de sa notion, par niveau', async () => {
+		const result = await loadWith([], ['s-addition']);
 
 		expect(result.exerciseUnranked).toBe(false);
 		expect(result.curriculumByGrade.map((c) => c.grade)).toEqual(['5', '4']);
@@ -140,13 +200,13 @@ describe('édition d’un exercice — tags du programme (C5, B2)', () => {
 		expect(pointIdsOf(result.curriculumByGrade[0].tree)).toEqual([P_FRACTION, P_DECIMAL]);
 	});
 
-	it('seulement les niveaux de l’exercice', async () => {
-		const result = await loadWith(['5'], ['s-addition']);
+	it('les niveaux des points de ses nœuds, pas les niveaux cochés', async () => {
+		const result = await loadWith(['6'], ['n-decimaux']);
 		expect(result.curriculumByGrade.map((c) => c.grade)).toEqual(['5']);
 	});
 
-	it('un tag d’un niveau que l’exercice n’a plus reste affiché, pour pouvoir le retirer', async () => {
-		const result = await loadWith(['5'], ['s-addition'], [P_QUATRIEME]);
+	it('un tag hors de ses nœuds reste affiché, pour pouvoir le retirer', async () => {
+		const result = await loadWith([], ['n-decimaux'], [P_QUATRIEME]);
 		expect(result.curriculumByGrade.map((c) => c.grade)).toEqual(['5', '4']);
 		expect(pointIdsOf(result.curriculumByGrade[1].tree)).toEqual([P_QUATRIEME]);
 	});
@@ -174,8 +234,8 @@ describe('édition d’un exercice — tags du programme (C5, B2)', () => {
 		expect(result.curriculumByGrade).toEqual([]);
 	});
 
-	it('rangé, mais aucun point de ses niveaux : aucun arbre, pas « non rangé »', async () => {
-		const result = await loadWith(['6'], ['s-addition']);
+	it('rangé, mais aucun point à proposer : aucun arbre, pas « non rangé »', async () => {
+		const result = await loadWith(['6'], ['n-triangles']);
 		expect(result.exerciseUnranked).toBe(false);
 		expect(result.curriculumByGrade).toEqual([]);
 	});
@@ -198,5 +258,35 @@ describe('version ouverte (ADR 0044)', () => {
 	it('?version= l’emporte sur la fiche', async () => {
 		const data = await loadWith(['5'], [], [], `?fiche=${WORKSHEET_ID}&version=2`);
 		expect(data.editedVersionId).toBe('v2');
+	});
+});
+
+describe('édition d’un exercice — thèmes (ADR 0058)', () => {
+	it('rend la liste des thèmes, ceux choisis et ceux que ses nœuds proposent', async () => {
+		const result = await loadWith(['5'], ['s-addition'], [], '', ['t-litteral']);
+		expect(result.themeGroups).toEqual([THEME_GROUP]);
+		expect(result.themes.map((t) => [t.id, t.archived])).toEqual([
+			['t-calcul', false],
+			['t-litteral', false]
+		]);
+		expect(result.themeIds).toEqual(['t-litteral']);
+		expect(result.themeProposals).toEqual([{ theme_id: 't-calcul', count: 1 }]);
+	});
+
+	it('non rangé : aucune proposition', async () => {
+		const result = await loadWith(['5'], []);
+		expect(result.themeProposals).toEqual([]);
+	});
+});
+
+describe('édition d’un exercice — sujet d’examen (ADR 0058, PR 3)', () => {
+	it('rend les sujets du plus récent au plus ancien, puis par nom, et les examens', async () => {
+		const result = await loadWith(['5'], []);
+		expect(result.examPapers.map((p) => p.label)).toEqual([
+			'Bac 2025 Amérique du Nord mai J1',
+			'Bac 2025 Métropole juin J1',
+			'Bac 2024 Asie juin J1'
+		]);
+		expect(result.sourceTypes).toEqual(SOURCE_TYPES);
 	});
 });

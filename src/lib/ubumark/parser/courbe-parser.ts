@@ -9,6 +9,7 @@
  * x: -4 ; 6
  * y: -8 ; 12
  * grille: 1 ; 2
+ * repere: orthonormé
  * f(x) = -(x+2)*(x-4)   bleu   nom=C_f
  * g(x) = 2*x+1 sur [-1 ; 4]   rouge pointillé
  * u(n) = 2*n+1 pour n de 0 à 8   bleu   nom=u
@@ -16,6 +17,7 @@
  * points: A(-2;0), B(4;0), M(2 ; f(2))
  * asymptotes: x=2 ; y=1
  * aire: f ; -2 ; 4
+ * aire: f ; g ; 0 ; 3 hachures
  * taille: moyenne
  * description: Parabole tournée vers le bas.
  * ```
@@ -94,6 +96,7 @@ import {
 	courbeRangeProblem
 } from '../types/courbe';
 import { rightAxisProblem } from '../utils/courbe-scene';
+import { orthonormalProblem } from '../utils/courbe-frame';
 import { resolveNamedColor } from '#lib/theme/named-colors.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
@@ -106,6 +109,7 @@ import {
 	isGridNode,
 	isInWindow,
 	courbeGridSteps,
+	type CourbeGridSpec,
 	type CourbePlacedPoint
 } from '../utils/courbe-placer';
 import { lineCoefficients, lineNodes } from '../utils/courbe-tracer';
@@ -167,6 +171,7 @@ const KNOWN_KEYS = [
 	'aire',
 	'tangente',
 	'taille',
+	'repere',
 	'description',
 	'placer',
 	'tracer',
@@ -179,8 +184,11 @@ const KNOWN_KEYS = [
 	'solution'
 ] as const;
 
-/** Clé écrite sans accent, lue comme la clé accentuée */
-const KEY_ALIASES: Record<string, string> = { donnees: 'données' };
+/** Autre orthographe d'une clé (accent en moins ou en plus) */
+const KEY_ALIASES: Record<string, string> = { donnees: 'données', repère: 'repere' };
+
+/** Seule valeur de `repere:`, avec ou sans accent */
+const ORTHONORMAL_REGEX = /^orthonorm[ée]$/i;
 
 /** `données droite: (…) ; (…)` : série lue sur l'axe de droite (outil 115), clé de deux mots */
 const RIGHT_DATA_LINE_REGEX = /^(donn[ée]es\s+droite)\s*:\s*(.*)$/i;
@@ -236,6 +244,8 @@ function looksLikeCourbeLine(line: string): boolean {
 	if (key === 'données') return kv[2].trim().startsWith('(');
 	// « Droite : voir la figure » est de la prose : `droite: 0 ; 1000` a toujours un point-virgule
 	if (key === 'droite') return kv[2].includes(';');
+	// « Repère : voir le livre » est de la prose
+	if (key === 'repere') return ORTHONORMAL_REGEX.test(kv[2].trim());
 	return (KNOWN_KEYS as readonly string[]).includes(key);
 }
 
@@ -748,17 +758,38 @@ function parseAsymptotes(value: string, line: number): CourbeAsymptote[] {
 		});
 }
 
+/** `aire: … hachures` : motif hachuré au lieu du fond uni */
+const AREA_HATCH_REGEX = /\s+hachures$/;
+
 function parseArea(value: string, functionNames: Set<string>, line: number): CourbeArea {
-	const parts = splitTopLevel(value, ';');
-	if (parts.length !== 3) throw new LineError('aire attend « fonction ; a ; b » (ex. f ; 0 ; 2)');
-	const [functionName, a, b] = parts;
-	if (!functionNames.has(functionName)) {
-		throw new LineError(`aire : fonction « ${functionName} » inconnue`);
+	const body = value.replace(AREA_HATCH_REGEX, '');
+	const parts = splitTopLevel(body, ';');
+	if (parts.length !== 3 && parts.length !== 4) {
+		throw new LineError(
+			'aire attend « fonction ; a ; b » (ex. f ; 0 ; 2) ou « fonction ; fonction ; a ; b »'
+		);
+	}
+	const names = parts.slice(0, -2);
+	const [a, b] = parts.slice(-2);
+	const unknown = names.find((name) => !functionNames.has(name));
+	if (unknown !== undefined) throw new LineError(`aire : fonction « ${unknown} » inconnue`);
+	const [functionName, secondName] = names;
+	if (secondName === functionName) {
+		throw new LineError(
+			`aire : deux courbes différentes attendues (« ${functionName} » deux fois)`
+		);
 	}
 	const from = evaluateConstant(a);
 	const to = evaluateConstant(b);
 	if (!(from < to)) throw new LineError(`aire : la borne a (${a}) doit être inférieure à b (${b})`);
-	return { functionName, from, to, line };
+	return {
+		functionName,
+		...(secondName === undefined ? {} : { secondName }),
+		...(body === value ? {} : { hatched: true }),
+		from,
+		to,
+		line
+	};
 }
 
 /**
@@ -1180,7 +1211,7 @@ function parseTargets(value: string, functions: FunctionTable, line: number): Co
 function targetProblem(
 	target: CourbeTarget,
 	points: CourbePoint[],
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>
+	spec: CourbeGridSpec
 ): string | null {
 	const french = (value: number) => formatPlain(value).replace('.', ',');
 	const label = target.name === '' ? 'le point' : target.name;
@@ -1352,10 +1383,7 @@ function drawnCurveAnswer(
 }
 
 /** Ce qui empêche l'élève de tracer la droite : moins de deux nœuds dans la fenêtre */
-function traceProblem(
-	tracer: CourbeLineToTrace,
-	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>
-): string | null {
+function traceProblem(tracer: CourbeLineToTrace, spec: CourbeGridSpec): string | null {
 	if (tracer.equation === MASKED_EQUATION) return null;
 	const coefficients = lineCoefficients(tracer.equation);
 	if (typeof coefficients === 'string') return coefficients;
@@ -1487,6 +1515,8 @@ export function parseCourbeContent(source: string): CourbeNode {
 	let windowLines: { x?: number; y?: number } = {};
 	let grid: CourbeGrid | null = null;
 	let size: CourbeSize = 'moyenne';
+	/** Ligne de `repere: orthonormé` ; 0 sans elle */
+	let orthonormalLine = 0;
 	let description: string | null = null;
 	const functions: CourbeFunction[] = [];
 	const functionTable: FunctionTable = new Map();
@@ -1630,6 +1660,12 @@ export function parseCourbeContent(source: string): CourbeNode {
 					size = s as CourbeSize;
 					break;
 				}
+				case 'repere':
+					if (!ORTHONORMAL_REGEX.test(value)) {
+						throw new LineError(`repere « ${value} » inconnu (seule valeur possible : orthonormé)`);
+					}
+					orthonormalLine = line;
+					break;
 				case 'description':
 					description = value === '' ? null : value;
 					break;
@@ -1757,6 +1793,25 @@ export function parseCourbeContent(source: string): CourbeNode {
 		errors.push({ message: 'Fenêtre manquante : ajouter une ligne « y: min ; max »' });
 	}
 
+	if (errors.length === 0 && orthonormalLine > 0) {
+		const problem = orthonormalProblem(window as CourbeWindow);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${orthonormalLine} : repere : ${problem}`,
+				line: orthonormalLine,
+				content: lines[orthonormalLine - 1].trim()
+			});
+		}
+	}
+
+	/** Le repère où se vérifient les réponses : les nœuds de la grille dépendent du cadre */
+	const gridSpec: CourbeGridSpec = {
+		window: window as CourbeWindow,
+		grid,
+		size,
+		...(orthonormalLine > 0 && { orthonormal: true as const })
+	};
+
 	if (errors.length === 0 && grid !== null) {
 		const g: CourbeGrid = grid;
 		const w = window as CourbeWindow;
@@ -1786,7 +1841,6 @@ export function parseCourbeContent(source: string): CourbeNode {
 	}
 	// Points à placer : noms libres, sur un nœud de la grille, dans la fenêtre
 	if (errors.length === 0 && placer !== undefined) {
-		const gridSpec = { window: window as CourbeWindow, grid, size };
 		for (const target of placer) {
 			if (maskedTargets.has(target)) continue;
 			const problem = targetProblem(target, points, gridSpec);
@@ -1805,7 +1859,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 		const problem =
 			placer !== undefined
 				? 'tracer: et placer: ne vont pas ensemble : un seul geste par repère'
-				: traceProblem(tracer, { window: window as CourbeWindow, grid, size });
+				: traceProblem(tracer, gridSpec);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${tracer.line} : tracer : ${problem}`,
@@ -1818,7 +1872,6 @@ export function parseCourbeContent(source: string): CourbeNode {
 	// Courbe à tracer : seule sur son repère, bornes sur des nœuds, assez de nœuds
 	let courbeTracee: CourbeCurveToTrace | undefined;
 	if (errors.length === 0 && curve !== undefined) {
-		const gridSpec = { window: window as CourbeWindow, grid, size };
 		const from = curve.from ?? gridSpec.window.xMin;
 		const to = curve.to ?? gridSpec.window.xMax;
 		const f = curveEvaluator(curve.expression)!;
@@ -1879,7 +1932,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 		window.xMin !== undefined &&
 		window.yMin !== undefined
 	) {
-		const message = rightAxisProblem({ window: window as CourbeWindow, grid, size, droite });
+		const message = rightAxisProblem({ ...gridSpec, droite });
 		if (message !== null) {
 			errors.push({
 				message: `Ligne ${droite.line} : droite : ${message}`,
@@ -1926,12 +1979,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 						? `extrémité ${vecteur.to} absente : la donner dans points: (ex. points: ${vecteur.to}(1;2))`
 						: vecteur.coords === null
 							? null
-							: vectorProblem(
-									{ window: window as CourbeWindow, grid, size },
-									vecteur.coords,
-									origin,
-									end
-								);
+							: vectorProblem(gridSpec, vecteur.coords, origin, end);
 		if (problem !== null) {
 			errors.push({
 				message: `Ligne ${vecteur.line} : tracer : ${problem}`,
@@ -2010,6 +2058,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 					areas,
 					tangents,
 					size,
+					...(orthonormalLine > 0 && { orthonormal: true as const }),
 					description,
 					...(placer !== undefined && { placer }),
 					...(tracer !== undefined && { tracer }),

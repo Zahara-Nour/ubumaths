@@ -45,6 +45,13 @@ export const courbeEntry: BlockCatalogEntry = {
 					description: 'Taille de la figure.'
 				},
 				{
+					key: 'repere',
+					values: 'orthonormé',
+					defaultValue: 'figure en 4:3',
+					description:
+						'Même longueur d’unité sur les deux axes : la fenêtre x et y reste celle écrite, c’est la forme de la figure qui change (carrée pour x: 0 ; 4 et y: 0 ; 4). Utile pour une symétrie par rapport à la droite y = x, un angle droit, un cercle. Refusé si une étendue fait plus de 4 fois l’autre.'
+				},
+				{
 					key: 'description',
 					values: 'une phrase',
 					defaultValue: 'aucune',
@@ -144,10 +151,10 @@ export const courbeEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'aire',
-					values: 'f ; a ; b (f ; 0 ; 2)',
+					values: 'f ; a ; b (f ; 0 ; 2) ou f ; g ; a ; b, puis hachures',
 					defaultValue: 'aucune',
 					description:
-						'Colore l’aire sous la courbe de f entre a et b. La ligne peut se répéter, 10 au plus.'
+						'Colore l’aire sous la courbe de f entre a et b, ou entre les courbes de f et de g. Le mot hachures, en fin de ligne, remplace la couleur par des hachures. La ligne peut se répéter, 10 au plus.'
 				},
 				{
 					key: 'axes',
@@ -259,6 +266,21 @@ export const courbeEntry: BlockCatalogEntry = {
 			title: 'Une parabole',
 			source: fence('courbe', 'x: -4 ; 6', 'y: -8 ; 12', 'f(x) = -(x+2)*(x-4)'),
 			explanation: 'La fenêtre, puis une fonction : bleue, en trait plein par défaut.'
+		},
+		{
+			title: 'Un repère orthonormé',
+			source: fence(
+				'courbe',
+				'x: 0 ; 4',
+				'y: 0 ; 4',
+				'grille: 1',
+				'repere: orthonormé',
+				'f(x) = x^2   bleu   nom=C_f',
+				'g(x) = sqrt(x)   rouge   nom=C_g',
+				'd(x) = x   gris pointillé'
+			),
+			explanation:
+				'Une unité a la même longueur sur les deux axes : la figure devient carrée et la symétrie par rapport à la droite y = x se voit.'
 		},
 		{
 			title: 'Placer des points (question)',

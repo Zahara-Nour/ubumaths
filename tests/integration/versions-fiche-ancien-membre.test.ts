@@ -34,6 +34,13 @@ import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { fetchCopyNumbering } from '../../src/lib/server/worksheets/display-number';
+import { getCorrectionVisibilityMap } from '../../src/lib/server/worksheets/correction-visibility';
+
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
 
 // ============================================================================
 // TYPES
@@ -109,7 +116,7 @@ async function connecte(email: string): Promise<SupabaseClient> {
 async function nouvelExercice(): Promise<{ id: string; version: string }> {
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[RUN, profId]
 	);
 	const v = await un<{ id: string }>(
@@ -792,5 +799,116 @@ describe('autres dates de départ', () => {
 		const ids = Array.from({ length: 501 }, () => crypto.randomUUID());
 		const { error } = await lea.rpc('student_assignment_views', { p_assignment_ids: ids });
 		expect(error).not.toBeNull();
+	});
+});
+
+// ============================================================================
+// CORRECTION MASQUÉE, PUIS CHANGEMENT DE VERSION (L242)
+// ============================================================================
+
+describe('correction masquée avant un changement de version (L242)', () => {
+	const MIGRATION_L242 =
+		'supabase/migrations/20261223213441_reglages_correction_version_quittee.sql';
+
+	/** Corrections publiées, celle de A masquée ; Léa part ensuite */
+	async function decorMasque(): Promise<Awaited<ReturnType<typeof decor>>> {
+		const d = await decor();
+		await sql(
+			`update public.worksheet_assignments
+			 set show_corrections = true, correction_release_mode = 'immediate' where id = $1`,
+			[d.affectation]
+		);
+		await regler(d.affectation, d.ligneA, false);
+		await leaPartie(`now() - interval '1 day'`);
+		return d;
+	}
+
+	async function regler(affectation: string, ligne: string, visible: boolean): Promise<void> {
+		await sql(
+			`insert into public.worksheet_assignment_exercise_settings (assignment_id, worksheet_exercise_id, show_correction)
+			 values ($1, $2, $3)
+			 on conflict (assignment_id, worksheet_exercise_id) do update set show_correction = excluded.show_correction`,
+			[affectation, ligne, visible]
+		);
+	}
+
+	async function visibles(
+		client: SupabaseClient,
+		affectation: string,
+		ids: string[]
+	): Promise<(boolean | undefined)[]> {
+		const map = await getCorrectionVisibilityMap(client, affectation, ids);
+		return ids.map((id) => map.get(id));
+	}
+
+	it('reste masquée pour l’ancien membre, comme pour la classe', async () => {
+		const d = await decorMasque();
+		expect(await visibles(lea, d.affectation, [d.ligneA, d.ligneB])).toEqual([false, true]);
+
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+
+		expect(await visibles(tom, d.affectation, [d.ligneAv2])).toEqual([false]);
+		expect(await visibles(lea, d.affectation, [d.ligneA, d.ligneB])).toEqual([false, true]);
+	});
+
+	it('ce que le prof change ensuite ne vaut que pour la nouvelle version', async () => {
+		const d = await decorMasque();
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		await regler(d.affectation, d.ligneAv2, true);
+		await regler(d.affectation, d.ligneBv2, false);
+
+		expect(await visibles(tom, d.affectation, [d.ligneAv2, d.ligneBv2])).toEqual([true, false]);
+		expect(await visibles(lea, d.affectation, [d.ligneA, d.ligneB])).toEqual([false, true]);
+	});
+
+	it('retour à la v1 : les réglages actuels s’y appliquent, sans doublon', async () => {
+		const d = await decorMasque();
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		await regler(d.affectation, d.ligneAv2, true);
+		await regler(d.affectation, d.ligneBv2, false);
+		await sql('update public.worksheet_assignments set worksheet_version_id = $1 where id = $2', [
+			d.v1,
+			d.affectation
+		]);
+		expect(await visibles(tom, d.affectation, [d.ligneA, d.ligneB])).toEqual([true, false]);
+	});
+
+	it('rollback documenté : le défaut revient ; migration rejouée : corrigé', async () => {
+		const passage = async (d: Awaited<ReturnType<typeof decor>>): Promise<string[]> => {
+			await pg.query(
+				'update public.worksheet_assignments set worksheet_version_id = $1 where id = $2',
+				[d.v2, d.affectation]
+			);
+			return (
+				await sql<{ id: string }>(
+					'select worksheet_exercise_id as id from public.worksheet_assignment_exercise_settings where assignment_id = $1',
+					[d.affectation]
+				)
+			).map((r) => r.id);
+		};
+		const d = await decorMasque();
+		await pg.query('begin');
+		try {
+			// Un réglage gardé sur une version quittée est retiré par le rollback
+			await passage(d);
+			await pg.query(extractRollback(MIGRATION_L242));
+			expect(
+				await sql(
+					'select 1 from public.worksheet_assignment_exercise_settings where worksheet_exercise_id = $1',
+					[d.ligneA]
+				)
+			).toHaveLength(0);
+			await pg.query('rollback');
+			await pg.query('begin');
+			await pg.query(extractRollback(MIGRATION_L242));
+			expect(await passage(d)).toEqual([d.ligneAv2]);
+			await pg.query('rollback');
+			await pg.query('begin');
+			await pg.query(extractRollback(MIGRATION_L242));
+			await pg.query(readFileSync(MIGRATION_L242, 'utf-8'));
+			expect(tri(await passage(d))).toEqual(tri([d.ligneA, d.ligneAv2]));
+		} finally {
+			await pg.query('rollback');
+		}
 	});
 });

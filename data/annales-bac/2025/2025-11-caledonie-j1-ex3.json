@@ -1,0 +1,23 @@
+{
+	"title": "Une suite d'intégrales avec l'exponentielle",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "continuite-tvi", "calcul-integral", "suites", "limites-suites"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-491",
+		"TSPE-489",
+		"TSPE-385",
+		"TSPE-488",
+		"1SPE-378",
+		"TSPE-578"
+	],
+	"tags": ["python"],
+	"official": "25-MATJ1NC1",
+	"notes": [
+		"B : la formule « u_n = … c'est-à-dire u_n = … », sur une seule ligne dans le sujet, est coupée en deux pour tenir sur un téléphone.",
+		"B.2.b : le « return » du script est laissé sans valeur, comme dans le sujet ; la correction écrit « return u »."
+	]
+}

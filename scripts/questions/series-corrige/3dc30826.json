@@ -1,0 +1,144 @@
+{
+	"id": "3dc30826-39dd-441b-a9c3-f10896fea638",
+	"title": "Vrai ou faux : écritures d'un nombre",
+	"description": "Vrai ou faux : 0,n n'est pas n %, 3/4 = 0,75 = 75 %, a + b/10 = a,b (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Combien de centièmes dans $0{,}{{n}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "$0{,}{{n}} = {{n}}\\,\\%$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $0{,}{{n}} = \\dfrac{{{n}}}{10} = \\dfrac{{{eval:10*n}}}{100}$ : c'est $\\textcolor{{{color:primary.0}}}{{{eval:10*n}}\\,\\%}$.",
+					"${{n}}\\,\\% = 0{,}0{{n}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris $\\dfrac{3}{4}$ avec le dénominateur $100$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$\\dfrac{3}{4} = 0{,}75 = 75\\,\\%$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$, et $\\dfrac{75}{100} = \\textcolor{{{color:primary.0}}}{75\\,\\%}$."
+				]
+			}
+		},
+		{
+			"hint": "Que vaut $\\dfrac{1}{10}$ en écriture à virgule ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "${{a}} + \\dfrac{{{b}}}{10} = {{a}}{,}{{b}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\dfrac{{{b}}}{10}$, ce sont ${{b}}$ dixièmes : le chiffre des dixièmes est $\\textcolor{{{color:primary.0}}}{{{b}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

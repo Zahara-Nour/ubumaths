@@ -47,8 +47,15 @@ import { exactValueToShow } from '../eval/exact-value';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { toCustom } from '../custom-generator';
 import { toLatex } from '../latex-generator';
-import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
+import {
+	hasImaginaryFactor,
+	isMonomial,
+	magnitudeOfNegative,
+	orderExpanded,
+	sumOf
+} from './expand-order';
 import { writeExpandSteps } from './expand-steps';
+import { fractionRewriteLimit } from './rewrite-limit';
 import { writesDuration } from '../tidy/duration';
 import {
 	decimalFraction,
@@ -99,13 +106,6 @@ export interface FactoredProduct {
 }
 
 // =============================================================================
-// Constantes
-// =============================================================================
-
-/** Au plus autant de fractions simplifiées dans une même expression. */
-const MAX_FRACTIONS = 8;
-
-// =============================================================================
 // Fonctions — `tidy` raconté
 // =============================================================================
 
@@ -134,7 +134,8 @@ export function tidyAsSteps(node: MathNode, makeStep: MakeStep): Stage {
 	// sens (`(x+1)(x−1)+1` devenait `1+(x+1)(x−1)`, « par degré décroissant ») :
 	// on garde l'ordre écrit (revue du lot 3)
 	const last = steps[steps.length - 1];
-	if (last?.rule === 'tidy-sort-terms' && hasSumToDevelop(result)) {
+	const sorts = last?.rule === 'tidy-sort-terms' || last?.rule === 'tidy-sort-numbers';
+	if (sorts && hasSumToDevelop(result)) {
 		steps.pop();
 		const before = last.globalBefore ?? last.before;
 		return steps.length === 0 && sameShown(withoutGrouping(before), withoutGrouping(node))
@@ -522,7 +523,8 @@ export function simplifyPolynomialFractions(
 ): Stage {
 	let current = node;
 	const steps: PedagogicalSimplifyStep[] = [];
-	for (let i = 0; i < MAX_FRACTIONS; i++) {
+	const limit = fractionRewriteLimit(node);
+	for (let i = 0; i < limit; i++) {
 		const next = simplifyOneFraction(current, factorise, develop, makeStep);
 		if (next === null) break;
 		steps.push(...next.steps);
@@ -588,6 +590,8 @@ function positiveFirst(node: MathNode): MathNode {
 			? { sign, term }
 			: { sign: sign === '+' ? ('-' as const) : ('+' as const), term: magnitude };
 	});
+	// Avec i en facteur, les termes sans i restent devant (`−1 + ieˣ`, D64)
+	if (terms.some(({ term }) => hasImaginaryFactor(term))) return node;
 	if (terms.length < 2 || terms.every(({ term }) => isMonomial(term))) return node;
 	if (terms[0].sign === '+') return node;
 	const positive = terms.findIndex(({ sign }) => sign === '+');

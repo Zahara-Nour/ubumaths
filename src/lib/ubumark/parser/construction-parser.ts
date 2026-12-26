@@ -28,6 +28,11 @@
  * `vraie-grandeur: oui` : posé par la série aussi (décision A) ; au PDF, 1 unité = 1 cm
  * si la figure tient dans la place, sinon réduite.
  *
+ * `gestes: 3` : une épure (chantier `epures-achras`), à la règle et au compas, avec la
+ * solution de l'auteur, une ligne `tracer: c = cercle(A, passant=B)` par trait (et une par
+ * croisement nommé, `tracer: P = intersection(c, d, 1)`, qui ne compte pas) ; `nommer: P, R`,
+ * les points que le corrigé montre avec leur nom.
+ *
  * `case: N` est posée par le générateur de questions, jamais écrite. Ces
  * lignes sont lues ici puis remplacées par des lignes vides : le reste passe
  * tel quel au parseur de ```figure (numéros de ligne inchangés). Aucun import
@@ -38,6 +43,11 @@
 
 import {
 	CHECK_TOOL,
+	EPURE_CHECK_KINDS,
+	EPURE_MAX_GESTURES,
+	EPURE_TOOLS,
+	epureTraceOf,
+	type EpureStep,
 	CONSTRUCTION_CHECK_KINDS,
 	CONSTRUCTION_TOOLS,
 	INSTRUMENT_TOOLS,
@@ -71,6 +81,7 @@ import {
 	isSquaresLength,
 	DIAGONAL_RECTANGLE_TOOLS,
 	losangeTools,
+	REGULAR_SIDES,
 	RULED_POLYGON_TOOLS,
 	compositeBuiltNames,
 	compositeFamilyOf,
@@ -93,6 +104,7 @@ import {
 	type PaveCheck,
 	type CircleCheck,
 	type CenteredCircle,
+	type RegularCheck,
 	type RuledPolygonCheck,
 	type SegmentSumCheck,
 	type TriangleAngle,
@@ -104,7 +116,8 @@ import { isMaskedValue } from '../utils/masked-value';
 const CONSTRUCTION_BLOCK_START_REGEX = /^```figure-(?:a-completer|de-travail)\s*$/;
 const WORK_FIGURE_BLOCK_START_REGEX = /^```figure-de-travail\s*$/;
 const SEPARATOR_REGEX = /^\s*---\s*$/;
-const KEY_LINE_REGEX = /^(outils|verifier|vérifier|case|solution|vraie-grandeur)\s*:\s*(.*)$/i;
+const KEY_LINE_REGEX =
+	/^(outils|verifier|vérifier|case|solution|vraie-grandeur|gestes|tracer|nommer)\s*:\s*(.*)$/i;
 /** `grille:` de l'en-tête de la figure (lue par le parseur de ```figure) : `non` = papier uni */
 const GRID_LINE_REGEX = /^grille\s*:\s*(.*)$/i;
 const POINT_NAME_REGEX = /^[A-Za-z][A-Za-z0-9_']*$/;
@@ -177,7 +190,8 @@ type NamedKind =
 	| 'demidroite_par'
 	| 'point_sur'
 	| 'pave'
-	| 'losange';
+	| 'losange'
+	| 'regulier';
 
 /** Nombre de points de chaque vérification, et comment l'écrire */
 const CHECK_ARITY: Record<
@@ -1348,6 +1362,25 @@ function paveError(spec: ConstructionSpec, grid: boolean): string | null {
 	return null;
 }
 
+const REGULAR_EXAMPLES =
+	'« regulier 4 sur A ; B » (de côté [AB]) ou « regulier 6 dans O ; A » (centre, sommet)';
+const REGULAR_REGEX = /^(\d{1,3})\s+(sur|dans)\s+(.+)$/;
+
+/** `regulier 4 sur A ; B`, `regulier 6 dans O ; A` (chantier `epures-achras`, lot 3) */
+function readRegular(text: string, line: number): RegularCheck {
+	const match = REGULAR_REGEX.exec(text.trim());
+	const points = match ? splitPoints(match[3]) : [];
+	if (!match || points.length !== 2 || !points.every((name) => POINT_NAME_REGEX.test(name))) {
+		throw new LineError(`regulier s’écrit ${REGULAR_EXAMPLES}`);
+	}
+	const sides = REGULAR_SIDES.find((n) => n === Number(match[1]));
+	if (!sides) throw new LineError(`regulier : un polygone de 3, 4 ou 6 côtés (${match[1]} écrit)`);
+	const [first, second] = points;
+	if (first === second) throw new LineError('regulier attend deux points différents');
+	const by = match[2] === 'sur' ? 'cote' : 'centre';
+	return { kind: 'regulier', sides, by, points: [first, second], line };
+}
+
 function readCheck(value: string, line: number): ConstructionCheck {
 	if (ARC_START_REGEX.test(value.trim())) return readArc(value, line);
 	const [rawWord = '', ...rest] = value.split(/\s+/);
@@ -1375,6 +1408,7 @@ function readCheck(value: string, line: number): ConstructionCheck {
 		throw new LineError(`pour mesurer un segment, écrire « ${SEGMENT_MEASURE_EXAMPLE} »`);
 	}
 	if (word === 'losange') return readLosange(rest.join(' '), line);
+	if (word === 'regulier') return readRegular(rest.join(' '), line);
 	if (word === 'carre' || word === 'rectangle') {
 		const ruled = readRuledPolygon(word, rest.join(' '), line);
 		if (ruled) return ruled;
@@ -1628,6 +1662,12 @@ function coherenceError(
 	}
 	if (check.kind === 'colorier') return regionError(check, spec, grid);
 	if (check.kind === 'pave') return paveError(spec, grid);
+	// Chantier `epures-achras`, lot 3 : ses règles sont celles de l'épure (`epureErrors`)
+	if (check.kind === 'regulier') {
+		return spec.epure
+			? null
+			: 'regulier ne se demande que dans une épure : ajouter « gestes: » et la solution (« tracer: »)';
+	}
 	if (check.kind === 'translation') return translationError(spec, grid);
 	// Outil n° 97 : une mesure après un triangle a ses propres règles
 	if (isFigureMeasureCheck(check)) {
@@ -1890,7 +1930,8 @@ function coherenceError(
 		// Outil n° 40 : sur papier uni, la perpendiculaire et la parallèle par un point se
 		// tracent à l'équerre (décision 2 de David, 2026-11-28) ; sur quadrillage, compter suffit
 		const through = check.kind === 'droite' ? throughLineOf(check.expression) : null;
-		if (through && !grid && !spec.tools.includes('equerre')) {
+		// Épure : au compas, sa solution prouve que la construction se fait
+		if (through && !grid && !spec.epure && !spec.tools.includes('equerre')) {
 			const what = through.kind === 'perpendiculaire' ? 'perpendiculaire' : 'parallèle';
 			return `droite ${check.name} : la ${what} se trace à l’équerre sur papier uni (outils: droite, equerre)`;
 		}
@@ -2102,6 +2143,80 @@ function compositeToolErrors(spec: ConstructionSpec): string[] {
 		.map((tool) => `l’outil ${tool} ne sert à aucune étape ; le retirer de outils:`);
 }
 
+const EPURE_POINT_REGEX = /^[A-Za-z][A-Za-z0-9_]*$/;
+const EPURE_STEP_REGEX = /^([A-Za-z][A-Za-z0-9_]*)\s*=\s*(\S.*)$/;
+
+/** `gestes: 3` : le budget d'une épure */
+function readBudget(value: string): number {
+	const budget = /^\d{1,2}$/.test(value) ? Number(value) : 0;
+	if (budget < 1 || budget > EPURE_MAX_GESTURES) {
+		throw new LineError(`gestes « ${value} » : un nombre entier de 1 à ${EPURE_MAX_GESTURES}`);
+	}
+	return budget;
+}
+
+/** `tracer: c = cercle(A, passant=B)` : un trait de la solution, ou un croisement nommé */
+function readEpureStep(value: string, line: number): EpureStep {
+	const match = EPURE_STEP_REGEX.exec(value);
+	const trace = match ? epureTraceOf(match[2]) : undefined;
+	if (!match || trace === undefined) {
+		throw new LineError(
+			`tracer « ${value} » : écrire d = droite(P, Q), s = segment(P, Q), c = cercle(O, passant=A), c = cercle(O, rayon=distance(A, B)) ou P = intersection(c, d, 1)`
+		);
+	}
+	return { name: match[1], expression: match[2].trim(), trace, line };
+}
+
+/** `nommer: P, R` : les points à nommer sur la figure du corrigé */
+function readEpureNames(value: string): string[] {
+	const names = value.split(',').map((name) => name.trim());
+	const wrong = names.find((name) => !EPURE_POINT_REGEX.test(name));
+	if (wrong !== undefined) {
+		throw new LineError(
+			`nommer: attend des noms de points séparés par des virgules (nommer: P, R)${wrong ? ` : « ${wrong} »` : ''}`
+		);
+	}
+	const twice = names.find((name, i) => names.indexOf(name) !== i);
+	if (twice) throw new LineError(`nommer: ${twice} est écrit deux fois`);
+	return names;
+}
+
+/** Ce qui empêche une épure (chantier `epures-achras`, découpage du 2026-12-22, point 15) */
+function epureErrors(spec: ConstructionSpec, grid: boolean): string[] {
+	const { epure } = spec;
+	if (!epure) return [];
+	const errors: string[] = [];
+	if (grid) errors.push('une épure se construit sur papier uni ; retirer « grille: »');
+	const forbidden = spec.tools.find((t) => !EPURE_TOOLS.includes(t));
+	if (forbidden) {
+		errors.push(
+			`une épure se fait à la règle et au compas : outil ${forbidden} à retirer (règle et compas seulement)`
+		);
+	}
+	const kind = spec.checks.find((c) => !EPURE_CHECK_KINDS.includes(c.kind))?.kind;
+	if (kind) errors.push(`une épure ne demande pas ${kind} (${EPURE_CHECK_KINDS.join(', ')})`);
+	else if (spec.checks.length > 1) errors.push('une épure ne demande qu’une construction');
+	const traces = epure.steps.flatMap((s) => (s.trace ? [s.trace] : []));
+	if (traces.length === 0) {
+		errors.push('une épure porte sa solution : ajouter une ligne « tracer: » par trait');
+	} else if (traces.length !== epure.budget) {
+		const count = `${traces.length} trait${traces.length > 1 ? 's' : ''}`;
+		errors.push(`gestes: ${epure.budget}, mais la solution a ${count}`);
+	}
+	// Le point à placer prend une place dans la réponse, bornée à 20 objets
+	if (epure.budget === EPURE_MAX_GESTURES && spec.checks.some((c) => c.kind === 'point')) {
+		errors.push(
+			`gestes: ${epure.budget} : avec un point à placer, ${EPURE_MAX_GESTURES - 1} gestes au plus`
+		);
+	}
+	const needed = traces
+		.map((t): ConstructionTool => (t.kind === 'cercle' ? 'compas' : t.kind))
+		.find((tool) => !spec.tools.includes(tool));
+	if (needed && !forbidden)
+		errors.push(`la solution se sert de l’outil ${needed}, absent de outils:`);
+	return errors;
+}
+
 /**
  * Lire les lignes propres du bloc (avant `---`) : la spécification, les
  * erreurs situées, et le texte à donner au parseur de ```figure.
@@ -2122,6 +2237,10 @@ export function readConstructionHeader(
 	const spec: ConstructionSpec = { tools: ['droite'], checks: [], ...(work && { work: true }) };
 	let toolsSeen = false;
 	let checkErrors = 0;
+	let budget: number | undefined;
+	const steps: EpureStep[] = [];
+	let named: string[] | undefined;
+	let epureLineErrors = 0;
 
 	for (let index = 0; index < headerEnd; index++) {
 		const kv = KEY_LINE_REGEX.exec(lines[index].trim());
@@ -2161,6 +2280,19 @@ export function readConstructionHeader(
 					throw new LineError(`vraie-grandeur « ${value} » : seulement « oui »`);
 				}
 				spec.realSize = true;
+			} else if (key === 'gestes' || key === 'tracer' || key === 'nommer') {
+				if (work) throw new LineError(`une figure de travail n’est pas notée : pas de ${key}:`);
+				try {
+					if (key === 'tracer') steps.push(readEpureStep(value, line));
+					else if (key === 'nommer') {
+						if (named) throw new LineError('nommer: écrit deux fois');
+						named = readEpureNames(value);
+					} else if (budget !== undefined) throw new LineError('gestes: écrit deux fois');
+					else budget = readBudget(value);
+				} catch (error) {
+					epureLineErrors++;
+					throw error;
+				}
 			} else if (work) {
 				throw new LineError(WORK_FIGURE_CHECK_MESSAGE);
 			} else if (isMaskedValue(value)) {
@@ -2236,6 +2368,18 @@ export function readConstructionHeader(
 												? plainPaperPointTools(spec.checks)
 												: PLAIN_PAPER_TOOLS[kind];
 		spec.tools = plainPaper ? [...plainPaper] : [CHECK_TOOL[kind]];
+	}
+	if (budget !== undefined) {
+		spec.epure = { budget, steps, named: named ?? [] };
+		// Palette déduite : celle de la vérification, sans l'équerre
+		if (!toolsSeen) spec.tools = spec.tools.filter((t) => EPURE_TOOLS.includes(t));
+		if (epureLineErrors === 0) {
+			for (const message of epureErrors(spec, grid)) errors.push({ message });
+		}
+	} else if (steps.length > 0 && epureLineErrors === 0) {
+		errors.push({ message: 'tracer: donne la solution d’une épure : ajouter « gestes: »' });
+	} else if (named && epureLineErrors === 0) {
+		errors.push({ message: 'nommer: sert au corrigé d’une épure : ajouter « gestes: »' });
 	}
 	const coherent: ConstructionCheck[] = [];
 	const composite = isCompositeFigure(spec.checks);

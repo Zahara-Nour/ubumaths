@@ -22,7 +22,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { WorksheetAssignmentRow } from '#lib/types/worksheets.ts';
-import { canAccessCorrections } from './correction-release';
+import { canAccessCorrections, type CorrectionReleaseFields } from './correction-release';
+import { fetchStudentTrackLabels } from './track-labels.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/worksheets/correction-visibility');
@@ -242,6 +243,85 @@ export async function getCorrectionVisibilityMap(
 	}
 
 	return visibilityMap;
+}
+
+/** Une affectation de la liste de l'élève, telle que lue en base */
+export interface ListedAssignment {
+	id: string;
+	show_corrections: boolean | null;
+	correction_release_mode: string | null;
+	correction_release_at: string | null;
+	status: string | null;
+}
+
+/** Une ligne de la version que l'élève lit, avec le réglage par défaut de la fiche */
+export interface ListedLine {
+	id: string;
+	correction_visible: boolean | null;
+}
+
+/**
+ * Parmi les affectations de l'élève connecté, celles dont il peut lire au moins une correction :
+ * le badge « Corrections disponibles » de sa liste de fiches (L239). Même règle que
+ * {@link getCorrectionVisibilityMap}, en une seule lecture des réglages pour toute la liste.
+ *
+ * La déclinaison n'est lue que pour une fiche aux corrections en partie masquées : si toutes ses
+ * lignes sont visibles, ou aucune, la réponse n'en dépend pas.
+ *
+ * Une lecture en panne retire le badge et ne ferme pas la liste.
+ *
+ * @param linesOf - Les lignes de la version que l'élève lit par cette affectation
+ */
+export async function fetchAssignmentsWithCorrections(
+	supabase: App.Locals['supabase'],
+	assignments: readonly ListedAssignment[],
+	linesOf: (assignmentId: string) => readonly ListedLine[]
+): Promise<ReadonlySet<string>> {
+	const released = assignments.filter(
+		(assignment) =>
+			assignment.show_corrections &&
+			canAccessCorrections(assignment as CorrectionReleaseFields, 'list-check').canAccess
+	);
+	if (released.length === 0) return new Set();
+
+	const { data: settings, error: settingsError } = await supabase
+		.from('worksheet_assignment_exercise_settings')
+		.select('assignment_id, worksheet_exercise_id, show_correction')
+		.in(
+			'assignment_id',
+			released.map((assignment) => assignment.id)
+		);
+
+	if (settingsError) {
+		logger.error('[correction-visibility] Exceptions de la liste illisibles :', settingsError);
+		return new Set();
+	}
+
+	const overrides = new Map<string, Map<string, boolean>>();
+	for (const setting of settings ?? []) {
+		const ofAssignment = overrides.get(setting.assignment_id) ?? new Map<string, boolean>();
+		ofAssignment.set(setting.worksheet_exercise_id, setting.show_correction);
+		overrides.set(setting.assignment_id, ofAssignment);
+	}
+
+	const checked = await Promise.all(
+		released.map(async ({ id }) => {
+			const lines = linesOf(id);
+			const visible = lines.filter(
+				(line) => overrides.get(id)?.get(line.id) ?? line.correction_visible ?? true
+			);
+			if (visible.length === 0) return null;
+			if (visible.length === lines.length) return id;
+			try {
+				const labels = await fetchStudentTrackLabels(supabase, id);
+				return visible.some((line) => labels.has(line.id)) ? id : null;
+			} catch {
+				// Panne déjà journalisée par `fetchStudentTrackLabels`
+				return null;
+			}
+		})
+	);
+	return new Set(checked.filter((id) => id !== null));
 }
 
 /**

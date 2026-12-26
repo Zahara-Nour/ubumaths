@@ -61,7 +61,7 @@ describe('attachReportErrors', () => {
 		const { client } = fakeClient([
 			logRow({ id: 'dans-la-fenetre' }),
 			logRow({ id: 'trop-ancienne', created_at: '2026-10-13T09:54:59.000Z' }),
-			logRow({ id: 'apres', created_at: '2026-10-13T10:00:01.000Z' }),
+			logRow({ id: 'apres', created_at: '2026-10-13T10:00:16.000Z' }),
 			logRow({ id: 'autre-eleve', user_id: AUTRE })
 		]);
 		const r = report();
@@ -69,6 +69,18 @@ describe('attachReportErrors', () => {
 
 		const ctx = r.session_context as unknown as { recentErrors: { id: string }[] };
 		expect(ctx.recentErrors.map((e) => e.id)).toEqual(['dans-la-fenetre']);
+	});
+
+	it('joint une erreur encore en file au moment de l’envoi (écrite jusqu’à 15 s après)', async () => {
+		const { client, chain } = fakeClient([
+			logRow({ id: 'en-file', created_at: '2026-10-13T10:00:10.000Z' })
+		]);
+		const r = report();
+		await attachReportErrors(client as never, [r]);
+
+		const ctx = r.session_context as unknown as { recentErrors: { id: string }[] };
+		expect(ctx.recentErrors.map((e) => e.id)).toEqual(['en-file']);
+		expect(chain.lte).toHaveBeenCalledWith('created_at', '2026-10-13T10:00:15.000Z');
 	});
 
 	it('range les requêtes lentes à part, pas parmi les erreurs', async () => {

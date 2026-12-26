@@ -361,6 +361,8 @@
 			<h2 class="text-xl font-black text-red-700 dark:text-red-400">Pas tout à fait…</h2>
 			<FlashCard
 				instance={missed.instance}
+				reportSource={{ kind: 'czar', id: fighter.battleId, position: missed.position }}
+				ownAnswer={{ values: missed.answer?.values, detail: missed.detail }}
 				interactive={false}
 				flippable={false}
 				startFlipped
@@ -409,6 +411,11 @@
 					{/if}
 					<QuestionCard
 						instance={displayed}
+						reportSource={{
+							kind: 'czar',
+							id: fighter.battleId,
+							position: fighter.question.position
+						}}
 						interactive
 						collectOnly
 						centerBlanks

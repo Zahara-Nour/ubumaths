@@ -1,0 +1,518 @@
+{
+	"id": "67a5fe5a-db10-47fa-a2aa-f19f22eec8c8",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > ratio",
+		"point": "4-053"
+	},
+	"title": "Écrire et simplifier un ratio",
+	"description": "Écrire le ratio simplifié d'une situation, simplifier un ratio de trois nombres, passer du ratio à la fraction du total",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pâte demande ${{eval:p*m}}~\\unit{g}$ de beurre pour ${{eval:q*m}}~\\unit{g}$ de farine.\n\nLe ratio beurre : farine, simplifié, est $? : ?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": ["p<q", "gcd(p,q)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{q}}",
+							"message": "L'ordre compte : le ratio beurre : farine commence par le **beurre**."
+						},
+						{
+							"label": "Non simplifié",
+							"answer": "{{eval:p*m}}",
+							"message": "Ce sont les masses données : divise les deux nombres par le même nombre pour simplifier."
+						},
+						{
+							"label": "Simplifié à moitié",
+							"answer": "{{eval:p*m/10}}",
+							"message": "Tu as commencé à simplifier, mais les deux nombres ont encore un diviseur commun : continue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"label": "Ordre inversé",
+							"answer": "{{p}}",
+							"message": "L'ordre compte : le ratio beurre : farine commence par le **beurre**."
+						},
+						{
+							"label": "Non simplifié",
+							"answer": "{{eval:q*m}}",
+							"message": "Ce sont les masses données : divise les deux nombres par le même nombre pour simplifier."
+						},
+						{
+							"label": "Simplifié à moitié",
+							"answer": "{{eval:q*m/10}}",
+							"message": "Tu as commencé à simplifier, mais les deux nombres ont encore un diviseur commun : continue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le ratio beurre : farine est ${{eval:p*m}} : {{eval:q*m}}$.",
+					"On divise les deux nombres par ${{m}}$ : $\\textcolor{{{color:primary}}}{ {{p}} : {{q}} }$."
+				]
+			},
+			"hint": "Quel est le plus grand nombre qui divise les deux masses ?"
+		},
+		{
+			"statement": "Le ratio ${{eval:p*m}} : {{eval:q*m}} : {{eval:r*m}}$, simplifié, s'écrit $? : ? : ?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": ["p<q", "q<r", "gcd(gcd(p,q),r)==1", "2*q!=p*m", "2*r!=q*m", "q!=p*m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"label": "Non simplifié",
+							"answer": "{{eval:p*m}}",
+							"message": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+						},
+						{
+							"label": "Simplifié à moitié",
+							"answer": "{{eval:p*m/2}}",
+							"message": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+						},
+						{
+							"label": "Nombre d'une autre case",
+							"answer": "{{q}}",
+							"message": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"label": "Non simplifié",
+							"answer": "{{eval:q*m}}",
+							"message": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+						},
+						{
+							"label": "Simplifié à moitié",
+							"answer": "{{eval:q*m/2}}",
+							"message": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+						},
+						{
+							"label": "Nombre d'une autre case",
+							"answer": "{{r}}",
+							"message": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"label": "Non simplifié",
+							"answer": "{{eval:r*m}}",
+							"message": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+						},
+						{
+							"label": "Simplifié à moitié",
+							"answer": "{{eval:r*m/2}}",
+							"message": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+						},
+						{
+							"label": "Nombre d'une autre case",
+							"answer": "{{p}}",
+							"message": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois nombres sont des multiples de ${{m}}$.",
+					"On les divise par ${{m}}$ : $\\textcolor{{{color:primary}}}{ {{p}} : {{q}} : {{r}} }$."
+				]
+			},
+			"hint": "Quel est le plus grand nombre qui divise les trois nombres ?"
+		},
+		{
+			"statement": "Dans une classe, filles et garçons sont dans le ratio ${{a}} : {{b}}$.\n\nLa fraction des élèves qui sont des filles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a!=b", "gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{a}}}{{{eval:a+b}}}",
+					"expectedErrors": [
+						{
+							"label": "Rapport filles sur garçons",
+							"answer": "\\frac{{{a}}}{{{b}}}",
+							"message": "C'est le rapport du nombre de filles au nombre de **garçons**. On cherche la part des filles dans toute la classe."
+						},
+						{
+							"label": "Part des garçons",
+							"answer": "\\frac{{{b}}}{{{eval:a+b}}}",
+							"message": "C'est la fraction des **garçons** : le premier nombre du ratio est celui des filles."
+						},
+						{
+							"label": "Rapport garçons sur filles",
+							"answer": "\\frac{{{b}}}{{{a}}}",
+							"message": "C'est le rapport du nombre de garçons au nombre de filles. Compte toutes les parts de la classe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{a}} + {{b}} = {{eval:a+b}}$ parts en tout, dont ${{a}}$ pour les filles.",
+					"Les filles sont les $\\textcolor{{{color:primary}}}{ \\dfrac{ {{a}} }{ {{eval:a+b}} } }$ de la classe."
+				]
+			},
+			"hint": "Combien de parts y a-t-il dans toute la classe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Juste : 3 ; 5",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : le ratio beurre : farine commence par le **beurre**."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : non simplifié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["150", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les masses données : divise les deux nombres par le même nombre pour simplifier."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : simplifié à moitié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["15", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as commencé à simplifier, mais les deux nombres ont encore un diviseur commun : continue."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : le ratio beurre : farine commence par le **beurre**."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : non simplifié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["3", "250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les masses données : divise les deux nombres par le même nombre pour simplifier."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : simplifié à moitié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "5",
+				"m": "50"
+			},
+			"answers": ["3", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as commencé à simplifier, mais les deux nombres ont encore un diviseur commun : continue."
+			}
+		},
+		{
+			"description": "Juste : 2 ; 3 ; 5",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : non simplifié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["12", "3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : simplifié à moitié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["6", "3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 1) : nombre d'une autre case",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["3", "3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : non simplifié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "18", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : simplifié à moitié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "9", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 2) : nombre d'une autre case",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 3) : non simplifié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "3", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de départ : divise les trois nombres par le même nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 3) : simplifié à moitié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "3", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois nombres ont encore un diviseur commun : simplifie jusqu'au bout."
+			}
+		},
+		{
+			"description": "Erreur prévue (case 3) : nombre d'une autre case",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"r": "5",
+				"m": "6"
+			},
+			"answers": ["2", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : chaque nombre simplifié reste à sa place dans le ratio."
+			}
+		},
+		{
+			"description": "Juste : \\frac{3}{8}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : rapport filles sur garçons",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rapport du nombre de filles au nombre de **garçons**. On cherche la part des filles dans toute la classe."
+			}
+		},
+		{
+			"description": "Erreur prévue : part des garçons",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction des **garçons** : le premier nombre du ratio est celui des filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : rapport garçons sur filles",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rapport du nombre de garçons au nombre de filles. Compte toutes les parts de la classe."
+			}
+		}
+	]
+}

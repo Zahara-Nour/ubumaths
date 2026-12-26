@@ -7,6 +7,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getExercises, createExercise, type ExerciseFilters } from '#lib/server/exercises.ts';
+import { parseExerciseFilters } from '#lib/exercises/filters.ts';
 import type { Database } from '#lib/types/database.ts';
 import {
 	validateListExercisesQuery,
@@ -20,6 +21,8 @@ import {
 	SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE,
 	isSearchIndexedViolation
 } from '#lib/server/exercise-search-indexed.ts';
+import { examPaperWriteRefusal } from '#lib/server/exam-papers.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/exercises/+server');
@@ -46,30 +49,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		throw error(400, `Paramètres invalides : ${errorMsg}`);
 	}
 
-	const { page, limit, category, tags, topic, grades, search } = queryValidation.data;
+	const { page, limit } = queryValidation.data;
 
-	// Build filters
-	const filters: ExerciseFilters = {};
-
-	if (category !== undefined) {
-		filters.category = category;
-	}
-
-	if (tags) {
-		filters.tags = tags.split(',').filter(Boolean);
-	}
-
-	if (topic) {
-		filters.topic = topic;
-	}
-
-	if (grades) {
-		filters.grades = grades; // Already validated as GradeCode[] by schema
-	}
-
-	if (search) {
-		filters.search = search;
-	}
+	// Filtres de l'adresse (ADR 0058 point 9), les mêmes que la bibliothèque.
+	const filters: ExerciseFilters = parseExerciseFilters(url.searchParams);
 
 	// Fetch exercises
 	const result = await getExercises(locals.supabase, filters, { page, limit });
@@ -133,6 +116,12 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		if (isSearchIndexedViolation(result.error)) {
 			throw error(400, SEARCH_INDEXED_REQUIRES_PUBLIC_MESSAGE);
 		}
+		// Sujet d'examen (ADR 0058) : numéro déjà pris dans ce sujet, ou sujet inconnu
+		const examRefusal = examPaperWriteRefusal(result.error as { code?: string; message: string });
+		if (examRefusal) throw error(examRefusal.status, examRefusal.message);
+		// Hors programme (ADR 0058) : sans niveau, ou avec des points du programme
+		const offProgrammeRefusal = offProgrammeWriteRefusal(result.error);
+		if (offProgrammeRefusal) throw error(400, offProgrammeRefusal);
 		logger.error('Failed to create exercise:', result.error);
 		throw error(500, 'Impossible de créer l’exercice');
 	}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les effectifs avantagent le groupe le plus nombreux : on compare des $\\textcolor{{{color:primary.0}}}{\\text{proportions}}$, par exemple des pourcentages."
+					"{{solution:html}}. Les effectifs avantagent le groupe le plus nombreux : on compare des $\\textcolor{{{color:primary.0}}}{\\text{proportions}}$, par exemple des pourcentages."
 				]
 			},
 			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
@@ -51,7 +51,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On ne sait pas combien il y a de filles et de garçons. S'il y a beaucoup plus de filles, leur $\\textcolor{{{color:primary.0}}}{\\text{proportion}}$ de cyclistes peut être plus petite."
+					"{{solution:html}}. On ne sait pas combien il y a de filles et de garçons. S'il y a beaucoup plus de filles, leur $\\textcolor{{{color:primary.0}}}{\\text{proportion}}$ de cyclistes peut être plus petite."
 				]
 			},
 			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
@@ -67,7 +67,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'angle de chaque secteur est proportionnel à l'effectif : le diagramme montre des $\\textcolor{{{color:primary.0}}}{\\text{parts}}$. Deux diagrammes circulaires comparent donc deux groupes en proportions."
+					"{{solution:html}}. L'angle de chaque secteur est proportionnel à l'effectif : le diagramme montre des $\\textcolor{{{color:primary.0}}}{\\text{parts}}$. Deux diagrammes circulaires comparent donc deux groupes en proportions."
 				]
 			},
 			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une proportion plus grande ne donne pas un effectif plus grand : tout dépend du $\\textcolor{{{color:primary.0}}}{\\text{nombre de filles et de garçons}}$. Avec $100$ filles et $300$ garçons, ${{p}}\\,\\%$ de $100$ font ${{p}}$ filles, et ${{q}}\\,\\%$ de $300$ font ${{eval:3*q}}$ garçons."
+					"{{solution:html}}. Une proportion plus grande ne donne pas un effectif plus grand : tout dépend du $\\textcolor{{{color:primary.0}}}{\\text{nombre de filles et de garçons}}$. Avec $100$ filles et $300$ garçons, ${{p}}\\,\\%$ de $100$ font ${{p}}$ filles, et ${{q}}\\,\\%$ de $300$ font ${{eval:3*q}}$ garçons."
 				]
 			},
 			"hint": "Comparer deux groupes de tailles différentes, c'est comparer des proportions."

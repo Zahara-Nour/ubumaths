@@ -177,6 +177,16 @@ export const DELETE: RequestHandler = async ({ request, locals, getClientAddress
 			throw error(500, 'Erreur lors de la suppression du compte');
 		}
 
+		// Step 6 bis (écart L218) : une ligne d'audit écrite par l'élève entre le RPC et
+		// deleteUser (session encore ouverte) a échappé au premier vidage. Jamais
+		// bloquant : le compte est déjà supprimé.
+		const { error: minimizeError } = await serviceClient.rpc('minimize_account_audit_logs', {
+			p_user_id: userId
+		});
+		if (minimizeError) {
+			logger.error('Second vidage du journal d’audit en échec', { userId, error: minimizeError });
+		}
+
 		// Step 7: fichiers retirés seulement une fois le compte supprimé : si deleteUser
 		// échoue, l'élève n'a pas perdu ses pièces jointes (jamais bloquant). Un retrait
 		// incomplet laisse `storage_removed_at` nul : le cron hebdomadaire le reprendra

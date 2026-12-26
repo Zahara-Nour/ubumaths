@@ -47,7 +47,7 @@ $x = \\pm 2$
 	it('should parse markdown with only required fields', () => {
 		const markdown = `---
 version: "1.0"
-category: automatisme
+category: technique
 tags: []
 ---
 
@@ -63,7 +63,7 @@ Simple answer
 		const result = parseMarkdownWithFrontmatter(markdown);
 
 		expect(result.success).toBe(true);
-		expect(result.data?.category).toBe('automatisme');
+		expect(result.data?.category).toBe('technique');
 		expect(result.data?.tags).toEqual([]);
 		expect(result.data?.statement_md).toBe('Simple question');
 		expect(result.data?.solution_md).toBe('Simple answer');
@@ -101,7 +101,7 @@ Line 3 ends here
 	it('should handle optional fields in frontmatter', () => {
 		const markdown = `---
 version: "1.0"
-category: adaptation
+category: synthese
 tags:
   - algèbre
 title: "Advanced Algebra"
@@ -124,8 +124,9 @@ Detailed solution
 		const result = parseMarkdownWithFrontmatter(markdown);
 
 		expect(result.success).toBe(true);
-		expect(result.data?.grades).toEqual(['2', '1_GEN']);
-		expect(result.data?.topic).toBe('Algèbre avancée');
+		// Anciens champs (ADR 0058) : acceptés, ignorés
+		expect(result.data).not.toHaveProperty('grades');
+		expect(result.data).not.toHaveProperty('topic');
 	});
 
 	it('should reject markdown without frontmatter delimiter', () => {
@@ -229,7 +230,7 @@ Answer
 	it('should handle empty content between sections', () => {
 		const markdown = `---
 version: "1.0"
-category: automatisme
+category: technique
 tags: []
 ---
 
@@ -276,7 +277,7 @@ describe('serializeToMarkdown', () => {
 	it('should serialize minimal exercise to markdown', () => {
 		const exercise: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Simple question',
 			solution_md: 'Simple answer'
@@ -286,7 +287,7 @@ describe('serializeToMarkdown', () => {
 
 		expect(markdown).toContain('---');
 		expect(markdown).toContain('version: "1.0"');
-		expect(markdown).toContain('category: automatisme');
+		expect(markdown).toContain('category: technique');
 		expect(markdown).toContain('tags: []');
 		expect(markdown).toContain('# Énoncé');
 		expect(markdown).toContain('Simple question');
@@ -302,9 +303,7 @@ describe('serializeToMarkdown', () => {
 			statement_md: 'Résoudre $x^2 = 4$',
 			solution_md: '$x = \\pm 2$',
 			title: 'Équation du second degré',
-			source: 'Livre de maths',
-			grades: ['3', '2'],
-			topic: 'Algèbre'
+			source: 'Livre de maths'
 		};
 
 		const markdown = serializeToMarkdown(exercise);
@@ -314,8 +313,7 @@ describe('serializeToMarkdown', () => {
 		expect(markdown).toContain('Équation du second degré');
 		expect(markdown).toContain('source:');
 		expect(markdown).toContain('Livre de maths');
-		expect(markdown).toContain('topic:');
-		expect(markdown).toContain('Algèbre');
+		expect(markdown).not.toMatch(/^(topic|grades):/m);
 		expect(markdown).toContain('- algèbre');
 		expect(markdown).toContain('- équations');
 	});
@@ -338,7 +336,7 @@ describe('serializeToMarkdown', () => {
 	it('should handle multiline content', () => {
 		const exercise: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Line 1\nLine 2\nLine 3',
 			solution_md: 'Answer line 1\nAnswer line 2'
@@ -360,9 +358,7 @@ describe('round-trip serialization', () => {
 			statement_md: 'Test question with $x^2$',
 			solution_md: 'Test answer',
 			title: 'Round Trip Test',
-			source: 'Test Source',
-			grades: ['3'],
-			topic: 'Testing'
+			source: 'Test Source'
 		};
 
 		// Serialize to markdown
@@ -380,14 +376,12 @@ describe('round-trip serialization', () => {
 		expect(result.data?.solution_md).toBe(original.solution_md);
 		expect(result.data?.title).toBe(original.title);
 		expect(result.data?.source).toBe(original.source);
-		expect(result.data?.grades).toEqual(original.grades);
-		expect(result.data?.topic).toBe(original.topic);
 	});
 
 	it('should handle round-trip with minimal data', () => {
 		const original: ExerciseExport = {
 			version: '1.0',
-			category: 'automatisme',
+			category: 'technique',
 			tags: [],
 			statement_md: 'Q',
 			solution_md: 'A'
@@ -406,5 +400,44 @@ describe('round-trip serialization', () => {
 		// Optional fields should be undefined
 		expect(result.data?.title).toBeUndefined();
 		expect(result.data?.source).toBeUndefined();
+	});
+
+	// L'export Markdown de l'appli est en 2.0 : il doit se relire, format compris (ADR 0058)
+	it('relit un export 2.0 et garde son format', () => {
+		const original: ExerciseExport = {
+			version: '2.0',
+			category: 'application',
+			format: 'mcq',
+			tags: ['qcm'],
+			statement_md: 'Q',
+			solution_md: 'A'
+		};
+
+		const result = parseMarkdownWithFrontmatter(serializeToMarkdown(original));
+
+		expect(result.success).toBe(true);
+		expect(result.data?.version).toBe('2.0');
+		expect(result.data && 'format' in result.data ? result.data.format : undefined).toBe('mcq');
+	});
+
+	it('refuse un format inconnu dans le frontmatter', () => {
+		const markdown = [
+			'---',
+			'version: "2.0"',
+			'category: technique',
+			'format: devinette',
+			'tags: []',
+			'---',
+			'',
+			'# Énoncé',
+			'',
+			'Q',
+			'',
+			'# Solution',
+			'',
+			'A'
+		].join('\n');
+
+		expect(parseMarkdownWithFrontmatter(markdown).success).toBe(false);
 	});
 });

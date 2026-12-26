@@ -1,0 +1,19 @@
+{
+	"title": "Un sac, deux urnes et cent parties",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "variables-aleatoires", "concentration"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"1SPE-356",
+		"1SPE-357",
+		"TSPE-526",
+		"TSPE-527",
+		"TSPE-530"
+	],
+	"tags": [],
+	"official": "25-MATJ1NC1",
+	"notes": []
+}

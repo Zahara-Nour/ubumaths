@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$3~\\text{cm}$, c'est $3$ fois $1~\\text{cm}$ : $3 \\times {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:3*a}}~\\text{km}}$."
+					"{{solution:html}}. $3~\\text{cm}$, c'est $3$ fois $1~\\text{cm}$ : $3 \\times {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:3*a}}~\\text{km}}$."
 				]
 			},
 			"hint": "$3~\\unit{cm}$, c'est combien de fois $1~\\unit{cm}$ ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une longueur réelle se **divise** pour aller sur la carte : $10 \\div 5 = \\textcolor{{{color:primary.0}}}{2}$, soit $2~\\text{cm}$.",
+					"{{solution:html}}. Une longueur réelle se **divise** pour aller sur la carte : $10 \\div 5 = \\textcolor{{{color:primary.0}}}{2}$, soit $2~\\text{cm}$.",
 					"$50~\\text{cm}$ représenteraient $250~\\text{km}$."
 				]
 			},
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les longueurs sur la carte sont proportionnelles aux longueurs réelles : deux fois plus long en vrai, $\\textcolor{{{color:primary.0}}}{\\text{deux fois plus long}}$ sur la carte."
+					"{{solution:html}}. Les longueurs sur la carte sont proportionnelles aux longueurs réelles : deux fois plus long en vrai, $\\textcolor{{{color:primary.0}}}{\\text{deux fois plus long}}$ sur la carte."
 				]
 			},
 			"hint": "Les longueurs sur la carte et les longueurs réelles sont-elles proportionnelles ?"

@@ -1,0 +1,13 @@
+{
+	"title": "L'antenne sur le toit d'une maison et le vol d'un oiseau",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": ["TSPE-625", "TSPE-352", "TSPE-367", "TSPE-365", "TSPE-567", "TSPE-355", "TSPE-336"],
+	"tags": [],
+	"official": "22-MATJ2NC1",
+	"notes": [
+		"Question 2 : l'énoncé rappelle le volume « d'un tétraèdre » alors que EFGHS est une pyramide à base rectangulaire ; texte gardé, la correction précise que la formule vaut pour toute pyramide.",
+		"Le numéro 5 est effacé sur le PDF officiel."
+	]
+}

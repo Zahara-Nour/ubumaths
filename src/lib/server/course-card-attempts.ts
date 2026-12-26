@@ -74,13 +74,15 @@ export async function fetchCourseCardTemplateIds(
 }
 
 // ============================================================================
-// JOUR DE L'ÉLÈVE : le garde-fou « une mise à jour par carte et par jour »
-// vit dans `srs/best-of-day.ts`
+// JOUR DE L'ÉLÈVE
 // ============================================================================
 
 const SCHOOL_TIME_ZONE = 'Europe/Paris';
 
-/** Jour civil (AAAA-MM-JJ) à Paris : le « jour » de l'élève, pas celui d'UTC. */
+/**
+ * Jour de l'élève (Europe/Paris) : la maîtrise des séries garde la dernière réponse
+ * de chaque jour (`series-mastery.ts`, ADR 0060).
+ */
 export function schoolDay(date: Date): string {
 	// `en-CA` formate en AAAA-MM-JJ
 	return new Intl.DateTimeFormat('en-CA', {

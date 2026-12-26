@@ -12,7 +12,10 @@
  *   (`calcul_si`, `calcul_si_sinon`), comparaisons (`logic_compare`), reste de la division
  *   (`math_modulo`), répétition à nombre de tours calculé (`controls_repeat_ext`, arrondi) ;
  * - 3e : ET / OU (`logic_operation`), NON (`logic_negate`), « répéter jusqu'à »
- *   (`calcul_repeter_jusqua`).
+ *   (`calcul_repeter_jusqua`), nombre aléatoire entre deux entiers (`calcul_nombre_aleatoire`).
+ *
+ * Hasard : `executerCalcul` tire vraiment (« Lancer ») ; la correction ne tire rien,
+ * `parcourirCas` donne au bloc chacune de ses valeurs et rend tous les cas.
  *
  * Une variable jamais mise vaut 0 ; une condition vide est fausse ; l'égalité se juge à la marge
  * du jugement (0,1 + 0,2 = 0,3).
@@ -46,6 +49,7 @@ export type ErreurCalcul =
 	| { type: 'trop-long' }
 	| { type: 'division-par-zero' }
 	| { type: 'nombre-trop-grand' }
+	| { type: 'tirage-non-entier' }
 	| { type: 'programme-illisible' }
 	| { type: 'nom-de-variable'; nom: string }
 	| { type: 'trop-de-variables' };
@@ -67,12 +71,39 @@ export type ResultatCalcul = ({ ok: true } | { ok: false; erreur: ErreurCalcul }
 /** Appelé à chaque « si » exécuté, avec la valeur de sa condition. */
 type SurCondition = (bloc: BlocLu, valeur: boolean) => void;
 
+/** Tirage parmi `n` valeurs : rend un rang de 0 à n − 1. */
+export type Tirer = (n: number) => number;
+
+interface OptionsExecution {
+	surCondition?: SurCondition;
+	/** Par défaut, au hasard. */
+	tirer?: Tirer;
+	limitePas?: number;
+}
+
+/** Pas encore permis à un parcours de cas ; diminue à chaque cas, se partage entre parcours. */
+export interface BudgetCas {
+	pas: number;
+}
+
 // =============================================================================
 // Constantes
 // =============================================================================
 
 /** Nombre maximal de pas (blocs exécutés, tours de boucle, opérations) avant l'arrêt. */
 export const LIMITE_PAS_CALCUL = 10_000;
+
+/**
+ * Cas examinés au plus pour un programme et un nombre choisi (deux lancers de deux dés : 1 296 ;
+ * deux tirages entre 1 et 100 : 10 000).
+ */
+export const CAS_MAX = 20_000;
+
+/** Pas au plus pour examiner tous les cas d'un programme (la correction tourne sur le serveur). */
+export const LIMITE_PAS_CAS = 1_000_000;
+
+/** Le bloc « nombre aléatoire entre a et b ». */
+export const BLOC_ALEATOIRE = 'calcul_nombre_aleatoire';
 
 export const NIVEAUX_CALCUL: readonly NiveauCalcul[] = ['5e', '4e', '3e'];
 
@@ -131,7 +162,8 @@ const NIVEAU_DES_BLOCS: Readonly<Record<string, NiveauCalcul>> = {
 	controls_repeat_ext: '4e',
 	logic_operation: '3e',
 	logic_negate: '3e',
-	calcul_repeter_jusqua: '3e'
+	calcul_repeter_jusqua: '3e',
+	[BLOC_ALEATOIRE]: '3e'
 };
 
 /** Blocs d'instruction (les autres sont des valeurs : nombres et conditions). */
@@ -170,6 +202,7 @@ const MESSAGES: Record<Exclude<ErreurCalcul['type'], 'nom-de-variable'>, string>
 	'trop-long': `Programme arrêté après ${LIMITE_PAS_CALCUL.toLocaleString('fr-FR')} pas : il est trop long, ou ne s’arrête pas.`,
 	'division-par-zero': 'Division par zéro : on ne peut pas diviser par 0.',
 	'nombre-trop-grand': 'Un nombre est devenu trop grand pour être calculé.',
+	'tirage-non-entier': 'Nombre aléatoire : il faut deux nombres entiers.',
 	'programme-illisible': 'Programme illisible.',
 	'trop-de-variables': `${VARIABLES_MAX} variables au plus.`
 };
@@ -364,6 +397,10 @@ export class TropLong extends Error {}
 export class DivisionParZero extends Error {}
 /** Arrêt du moteur : un nombre devenu infini. */
 export class TropGrand extends Error {}
+/** Arrêt : une borne de « nombre aléatoire » n'est pas un entier. */
+class TirageNonEntier extends Error {}
+/** Arrêt du parcours des cas : un seul tirage a déjà trop de valeurs. */
+class TropDeValeurs extends Error {}
 
 /** Ce que le moteur prête aux blocs propres à un domaine (programme de calcul, tortue). */
 export interface OutilsMoteur {
@@ -586,20 +623,42 @@ export function creerMoteur(
 	return { executerPile, pas: () => pas };
 }
 
-/** Exécute des piles déjà vérifiées. Ne lève jamais. */
+const auHasard: Tirer = (n) => Math.min(n - 1, Math.floor(Math.random() * n));
+
+/** Borne d'un tirage : entière, à l'arrondi du calcul près (`0,1 × 30` = 3). */
+function borneEntiere(valeur: number): number {
+	const entier = Math.round(valeur);
+	if (Math.abs(valeur - entier) > MARGE) throw new TirageNonEntier();
+	return entier;
+}
+
+/** Nombre aléatoire entre deux entiers, bornes comprises, ordre des bornes indifférent. */
+function nombreAleatoire(a: number, b: number, tirer: Tirer): number {
+	const [x, y] = [borneEntiere(a), borneEntiere(b)];
+	const min = Math.min(x, y);
+	const valeurs = Math.abs(x - y) + 1;
+	if (!Number.isSafeInteger(min) || !Number.isSafeInteger(valeurs)) throw new TropGrand();
+	return min + tirer(valeurs);
+}
+
+/** Exécute des piles déjà vérifiées. Ne lève jamais (sauf `TropDeValeurs`, levé par `tirer`). */
 function executer(
 	piles: BlocLu[],
 	noms: ReadonlyMap<string, string>,
 	nombre: number,
-	surCondition?: SurCondition
+	{ surCondition, tirer = auHasard, limitePas }: OptionsExecution = {}
 ): ResultatCalcul {
 	const affichages: number[] = [];
 	let resultat = 0;
 
-	const moteur = creerMoteur(noms, {
-		valeur(bloc) {
+	const domaine: DomaineMoteur = {
+		valeur(bloc, { evaluer, compterUnPas }) {
 			if (bloc.type === 'calcul_nombre_choisi') return nombre;
 			if (bloc.type === 'calcul_resultat') return resultat;
+			if (bloc.type === BLOC_ALEATOIRE) {
+				compterUnPas();
+				return nombreAleatoire(evaluer(bloc.entrees.A), evaluer(bloc.entrees.B), tirer);
+			}
 			return undefined;
 		},
 		instruction(bloc, { evaluer }) {
@@ -614,11 +673,13 @@ function executer(
 			return false;
 		},
 		surCondition
-	});
+	};
+	const moteur = creerMoteur(noms, domaine, limitePas);
 
 	try {
 		for (const pile of piles) moteur.executerPile(pile);
 	} catch (erreur) {
+		if (erreur instanceof TropDeValeurs) throw erreur;
 		const type =
 			erreur instanceof TropLong
 				? 'trop-long'
@@ -626,7 +687,9 @@ function executer(
 					? 'division-par-zero'
 					: erreur instanceof TropGrand
 						? 'nombre-trop-grand'
-						: 'programme-illisible';
+						: erreur instanceof TirageNonEntier
+							? 'tirage-non-entier'
+							: 'programme-illisible';
 		return { ok: false, erreur: { type }, affichages, pas: moteur.pas() };
 	}
 
@@ -637,21 +700,107 @@ function executer(
  * Exécute un programme de calcul à partir d'un nombre, avec les blocs du niveau donné (5e par
  * défaut). Ne lève jamais : un état mal formé, un bloc inconnu ou au-dessus du niveau, un nom de
  * variable refusé, une division par zéro ou un programme trop long rendent une erreur (avec les
- * affichages déjà faits).
+ * affichages déjà faits). `tirer` décide des nombres aléatoires (au hasard par défaut).
  */
 export function executerCalcul(
 	etat: unknown,
 	nombre: number,
-	niveau: NiveauCalcul = '5e'
+	niveau: NiveauCalcul = '5e',
+	tirer?: Tirer
 ): ResultatCalcul {
 	const prepare = preparer(etat, niveau);
 	if (!prepare.ok) return { ok: false, erreur: prepare.erreur, affichages: [], pas: 0 };
-	return executer(prepare.piles, prepare.noms, nombre);
+	return executer(prepare.piles, prepare.noms, nombre, { tirer });
+}
+
+/** Un bloc de ce type dans le programme (blocs désactivés et calculs posés seuls exclus) ? */
+export function contientBloc(etat: unknown, type: string): boolean {
+	const cherche = (bloc: BlocLu | undefined): boolean => {
+		for (let courant = bloc; courant; courant = courant.suivant) {
+			if (!courant.actif) continue;
+			if (courant.type === type || Object.values(courant.entrees).some(cherche)) return true;
+		}
+		return false;
+	};
+	try {
+		return lirePilesCalcul(etat).some(cherche);
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * Tous les cas de piles déjà vérifiées : rejouées en donnant à chaque tirage chacune de ses
+ * valeurs, l'une après l'autre. `surCas` reçoit le résultat d'un cas et son univers (sa
+ * probabilité est 1 / univers : 36 pour deux dés) ; il rend false pour arrêter. Rend false s'il y
+ * a trop de cas (`CAS_MAX`, budget épuisé, « jusqu'à obtenir un 6 »).
+ */
+function parcourirPiles(
+	piles: BlocLu[],
+	noms: ReadonlyMap<string, string>,
+	nombre: number,
+	budget: BudgetCas,
+	surCas: (resultat: ResultatCalcul, univers: bigint) => boolean,
+	surCondition?: SurCondition
+): boolean {
+	/** Les tirages du cas en cours, dans l'ordre : rang pris, nombre de valeurs. */
+	const tirages: { rang: number; valeurs: number }[] = [];
+	for (let cas = 0; cas < CAS_MAX; cas++) {
+		let i = 0;
+		const tirer: Tirer = (valeurs) => {
+			if (valeurs === 1) return 0;
+			if (valeurs > CAS_MAX) throw new TropDeValeurs();
+			if (i === tirages.length) tirages.push({ rang: 0, valeurs });
+			return tirages[i++].rang;
+		};
+		const limitePas = Math.min(LIMITE_PAS_CALCUL, budget.pas);
+		let resultat: ResultatCalcul;
+		try {
+			resultat = executer(piles, noms, nombre, { surCondition, tirer, limitePas });
+		} catch {
+			return false;
+		}
+		budget.pas -= resultat.pas;
+		// Arrêté faute de pas : par le budget, ou parce que des tirages n'en finissent pas
+		if (!resultat.ok && resultat.erreur.type === 'trop-long') {
+			if (limitePas < LIMITE_PAS_CALCUL) return false;
+			// Moins d'un tirage pour 100 pas : c'est la boucle qui ne finit pas, pas les tirages
+			if (tirages.length * 100 >= resultat.pas) return false;
+		}
+		const univers = tirages.reduce((n, t) => n * BigInt(t.valeurs), 1n);
+		if (!surCas(resultat, univers)) return true;
+		// Cas suivant : le dernier tirage qui a encore une valeur en prend la suivante
+		while (
+			tirages.length > 0 &&
+			tirages[tirages.length - 1].rang === tirages[tirages.length - 1].valeurs - 1
+		) {
+			tirages.pop();
+		}
+		if (tirages.length === 0) return true;
+		tirages[tirages.length - 1].rang++;
+	}
+	return false;
+}
+
+/** Tous les cas d'un programme (cf. `parcourirPiles`) ; un programme refusé rend son erreur en un cas. */
+export function parcourirCas(
+	etat: unknown,
+	nombre: number,
+	niveau: NiveauCalcul,
+	budget: BudgetCas,
+	surCas: (resultat: ResultatCalcul, univers: bigint) => boolean
+): boolean {
+	const prepare = preparer(etat, niveau);
+	if (!prepare.ok) {
+		surCas({ ok: false, erreur: prepare.erreur, affichages: [], pas: 0 }, 1n);
+		return true;
+	}
+	return parcourirPiles(prepare.piles, prepare.noms, nombre, budget, surCas);
 }
 
 /**
  * Contrôle d'un programme de référence : chaque « si » doit être vrai au moins une fois et faux
- * au moins une fois sur les essais, sinon l'élève qui oublie une branche serait jugé juste. Rend
+ * au moins une fois sur les essais (et tous leurs tirages), sinon l'élève qui oublie une branche serait jugé juste. Rend
  * le premier « si » en défaut (rang dans `siDuProgramme`), ou null. Un programme qui ne se lit
  * pas rend null (son erreur est signalée ailleurs).
  */
@@ -665,11 +814,13 @@ export function branchesNonParcourues(
 	const si = siDuProgramme(prepare.piles);
 	const vus = si.map(() => ({ vrai: false, faux: false }));
 	const rang = new Map(si.map((bloc, i) => [bloc, i]));
+	const noter: SurCondition = (bloc, valeur) => {
+		const i = rang.get(bloc);
+		if (i !== undefined) vus[i][valeur ? 'vrai' : 'faux'] = true;
+	};
 	for (const essai of essais) {
-		executer(prepare.piles, prepare.noms, essai, (bloc, valeur) => {
-			const i = rang.get(bloc);
-			if (i !== undefined) vus[i][valeur ? 'vrai' : 'faux'] = true;
-		});
+		const budget = { pas: LIMITE_PAS_CAS };
+		parcourirPiles(prepare.piles, prepare.noms, essai, budget, () => true, noter);
 	}
 	for (let i = 0; i < vus.length; i++) {
 		if (!vus[i].vrai) return { index: i, jamais: 'vrai' };

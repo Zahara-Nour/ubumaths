@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sin x$ est l'ordonnée d'un point du cercle trigonométrique, de rayon $1$ : elle est entre $-1$ et $1$. De même pour $\\cos x$."
+					"{{solution:html}}. $\\sin x$ est l'ordonnée d'un point du cercle trigonométrique, de rayon $1$ : elle est entre $-1$ et $1$. De même pour $\\cos x$."
 				]
 			},
 			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\cos 0=1$ : la courbe de cosinus passe par $\\left(0\\,;\\,1\\right)$. C'est celle de **sinus** qui passe par l'origine, car $\\sin 0=0$."
+					"{{solution:html}}. $\\cos 0=1$ : la courbe de cosinus passe par $\\left(0\\,;\\,1\\right)$. C'est celle de **sinus** qui passe par l'origine, car $\\sin 0=0$."
 				]
 			},
 			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le point $M$ associé à $x$ a pour coordonnées $\\left(\\cos x\\,;\\,\\sin x\\right)$ : l'abscisse est $\\cos x$, l'ordonnée $\\sin x$."
+					"{{solution:html}}. Le point $M$ associé à $x$ a pour coordonnées $\\left(\\cos x\\,;\\,\\sin x\\right)$ : l'abscisse est $\\cos x$, l'ordonnée $\\sin x$."
 				]
 			},
 			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\sin x=1$ pour $x=\\dfrac{\\pi}{2}$, mais aussi pour $\\dfrac{\\pi}{2}+2\\pi$, $\\dfrac{\\pi}{2}-2\\pi$… : la fonction est $2\\pi$-périodique, son maximum est atteint une infinité de fois."
+					"{{solution:html}}. $\\sin x=1$ pour $x=\\dfrac{\\pi}{2}$, mais aussi pour $\\dfrac{\\pi}{2}+2\\pi$, $\\dfrac{\\pi}{2}-2\\pi$… : la fonction est $2\\pi$-périodique, son maximum est atteint une infinité de fois."
 				]
 			},
 			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."

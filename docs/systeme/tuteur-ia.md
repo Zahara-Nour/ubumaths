@@ -312,10 +312,13 @@ sous-traitants (§ 3.6 bis, « non activé ») : DPA à conclure **avant** de d�
 
 - `tutor_conversations` / `tutor_messages` : seulement pour un exercice d'une feuille assignée. Le
   texte de l'élève et la réponse, le niveau d'aide, la méthode, l'indicateur de triche ; l'énoncé
-  et la correction de l'exercice.
+  de l'exercice.
 - `rate_limits` : des compteurs dont la clé contient l'identifiant de l'élève (et de l'exercice).
   Expiration 1 h, 24 h ou 7 jours ; purge quotidienne `cleanup-all` à 02:00 UTC.
 - `/tuteur` et `/exercice/[slug]` : rien d'autre que les compteurs.
+
+**Jamais photographié** : `ChatBot` et `TutorChat` portent `data-capture="exclude"`. L'image jointe à un
+signalement (« Un souci ? », [surveillance-des-erreurs.md](surveillance-des-erreurs.md)) laisse leur place vide.
 
 **Stocké dans le navigateur** : `ChatBot` garde tout l'historique, images en base64 comprises, dans
 `localStorage['chatHistory:<id du compte>']` (`src/lib/utils/chat-history.ts`). Sur un appareil
@@ -329,21 +332,22 @@ chat efface celle du compte.
 **Durée** : conversations du tuteur supprimées **1 an après leur dernier message** par
 `run_retention_c11()` (`supabase/migrations/20261015090500_conservation_c11.sql`), appelée par la
 purge hebdomadaire `run_cleanup_expired_data`. L'élève peut effacer les messages d'une conversation
-plus tôt ; la ligne de conversation (énoncé, correction) reste. L'export de compte inclut les
+plus tôt ; la ligne de conversation (énoncé) reste. L'export de compte inclut les
 conversations (`src/routes/api/account/export/+server.ts:217`).
 
 ## Pièges
 
 - **La correction part du navigateur.** `/api/chat` prend `exerciseContext.solution` envoyé par le
-  client (`ExerciseModal.svelte:114`, `exercice/[slug]/+page.svelte:185`). La correction que
-  `POST /api/tutor/conversations` lit côté serveur — dans la version de l'exercice que la fiche de
-  l'affectation utilise (ADR 0044), version de fiche désignée par l'affectation (ADR 0050) ;
-  exercice absent de la fiche → 404 — et range dans `exercise_correction` n'est relue par aucun
-  appel au tuteur (seul l'export la lit). Et l'élève peut lire cette colonne : la policy
-  « Students can view own conversations » couvre toute la ligne. **Accepté** (T18, décision de
-  David du 2026-10-13) : la correction est déjà dans le navigateur (correction côté client, décidée
-  le 2026-09-13) ; un élève qui la trafique ne fausse que l'aide qu'il reçoit, toujours sous le
+  client (`ExerciseModal.svelte:114`, `exercice/[slug]/+page.svelte:185`) ; vide tant que la correction
+  d'une fiche n'est pas libérée. **Accepté** (T18, décision de David du 2026-10-13) : quand elle part,
+  la correction est déjà dans le navigateur (correction côté client, décidée le 2026-09-13) ; un élève qui la trafique ne fausse que l'aide qu'il reçoit, toujours sous le
   prompt du Père Ubu et l'anti-triche posés par le serveur. Ne pas re-proposer de la relire en base.
+- **La conversation ne garde plus la correction** (2026-12-22) : l'élève lit toute sa ligne de
+  `tutor_conversations`, donc `exercise_correction` lui donnait la correction d'une fiche avant sa
+  libération. `POST /api/tutor/conversations` ne l'écrit plus (il vérifie seulement que l'exercice est
+  dans la version de fiche de l'affectation, sinon 404) et l'export de compte ne la rend plus. Les
+  lignes d'avant la portent encore, mais aucun compte ne peut plus lire cette colonne
+  (`20261222131834`, droit par colonne).
 - **Le niveau scolaire aussi.** `studentGrade` vient du client ; `ExerciseModal` et
   `/exercice/[slug]` ne l'envoient pas, donc le tuteur y parle à un élève de **6e** et le RAG filtre
   sur `6` (`api/chat/+server.ts:98`), quel que soit son niveau réel.
@@ -367,7 +371,7 @@ conversations (`src/routes/api/account/export/+server.ts:217`).
   (le corps envoyé par `ChatBot` passe le schéma du serveur). Le mode tuteur de `/api/chat`,
   `server/tutor/` et `api/tutor/` n'ont aucun test unitaire ; seul
   `tests/integration/versions-exercices-lectures.test.ts` appelle `POST /api/tutor/conversations`
-  (le corrigé rangé est celui de la version de la fiche) ; pour `server/rag/`, seul
+  (la conversation ne garde pas la correction) ; pour `server/rag/`, seul
   `rag/__tests__/search-sans-corpus.test.ts` (rien n'est envoyé sans extrait lisible) ;
   `pere-ubu/__tests__/page.svelte.test.ts` teste la page avec un `ChatBot` factice.
 

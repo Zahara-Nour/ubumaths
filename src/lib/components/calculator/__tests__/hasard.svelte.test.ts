@@ -123,6 +123,18 @@ describe('Hasard, page publique', () => {
 		await unmount();
 	});
 
+	it('V354 : un tirage de plus de 4 chiffres est groupé', async () => {
+		const { container, unmount } = await openHasard();
+		await userEvent.fill(input(container, 'Plus petit entier'), '250000');
+		await userEvent.fill(input(container, 'Plus grand entier'), '250000');
+		await userEvent.click(button(container, 'Tirer'));
+		const draws = await waitFor(() => container.querySelector('ol[aria-label="Tirages"]'));
+		expect(draws.querySelector('li')?.textContent).toMatch(
+			/^\s*250\u202f000\s*entre 250\u202f000 et 250\u202f000\s*$/
+		);
+		await unmount();
+	});
+
 	it('K4-N1 : 1000 lancers de dé → tableau total 1000, graphique de la fréquence', async () => {
 		const { container, unmount } = await openHasard();
 		await userEvent.click(button(container, 'Simuler'));

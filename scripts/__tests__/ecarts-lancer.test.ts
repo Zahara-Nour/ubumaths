@@ -5,8 +5,9 @@
  * Gardé ici (règles de la skill `prendre-lot`, décisions de David du 2026-12-05) :
  * - seules les lignes d'un tableau dont la 1re cellule est un nom de lot sont lues ;
  *   le tableau sous « Lots mathAST » donne des lots mathAST ;
- * - une note qui contient « attend » fait sauter le lot ; une note qui contient
- *   « mathAST » le fait compter comme lot mathAST ;
+ * - une note qui commence par « attend » fait sauter le lot (le mot plus loin dans
+ *   la note ne compte pas) ; une note qui contient « mathAST » le fait compter comme
+ *   lot mathAST ;
  * - au plus MAX_EN_COURS lots en cours, un seul lot mathAST ;
  * - `formatdate` n'est pris que lorsqu'aucun autre lot n'est en cours ou libre ;
  * - un lot nommé pris, fait ou qui attend est refusé, jamais remplacé ;
@@ -80,6 +81,21 @@ describe('lireLots', () => {
 			['e', 'libre', true, false],
 			['mathast-x', 'libre', true, false]
 		]);
+	});
+
+	it('« attend » ailleurs qu’en tête de la note ne retient pas le lot', () => {
+		const lots = lireLots(
+			fichier([
+				'| `a` | V1 |  | `e2e/verifs/x.spec.ts` attend ce texte, à changer avec |',
+				'| `b` | V2 |  | Solution de référence : valeur attendue lisible |',
+				'| `c` | V3 |  | Attendu faux dans le corrigé |',
+				'| `d` | V4 |  | Bandeau. D60 (hors lot) attend David |',
+				'| `e` | V5 |  | Attend David : durée à fixer |',
+				'| `f` | V6 |  | **Attendre** la fin de C10b |'
+			])
+		);
+		expect(NOMS(lots.filter((l) => l.attend))).toEqual(['e', 'f']);
+		expect(NOMS(choisir(lots, []).pris)).toEqual(['a', 'b', 'c', 'd']);
 	});
 
 	it('ignore les tableaux sans nom de lot (« Portés par un chantier »)', () => {

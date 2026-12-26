@@ -6,6 +6,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import RichTextEditor from '#lib/components/rich-text/RichTextEditor.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import {
 		Loader2,
 		Send,
@@ -590,16 +591,12 @@
 									{:else}
 										<div class="space-y-2">
 											{#each privateMessages.recipients as recipient (recipient.user_id)}
-												<label
-													class="flex cursor-pointer items-center gap-3 rounded p-2 transition-colors hover:bg-muted/50"
-												>
-													<input
-														type="checkbox"
+												<div class="rounded px-2 transition-colors hover:bg-muted/50">
+													<MyCheckbox
 														checked={selectedRecipients.includes(recipient.user_id)}
 														onchange={() => toggleRecipient(recipient.user_id)}
-														class="h-4 w-4"
-													/>
-													<div class="flex flex-1 items-center gap-2">
+														labelClass="flex flex-1 items-center gap-2 py-2"
+													>
 														<UserAvatar
 															avatar_url={recipient.avatar_url}
 															role={recipient.role}
@@ -611,8 +608,8 @@
 														<span class="text-xs text-muted-foreground"
 															>({messageRoleLabel(recipient.role)})</span
 														>
-													</div>
-												</label>
+													</MyCheckbox>
+												</div>
 											{/each}
 										</div>
 									{/if}

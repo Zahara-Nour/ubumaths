@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : la partie solo contre l'ordinateur (lot 2 du journal
- * docs/wip/qui-est-ce-progress.md). L'élève est le joueur 0 et commence ; l'ordinateur est
+ * docs/archive/wip/qui-est-ce-progress.md). L'élève est le joueur 0 et commence ; l'ordinateur est
  * le joueur 1. Chaque fonction enchaîne les coups de l'arbitre qui n'attendent pas l'élève :
  * l'ordinateur répond aussitôt à sa question, et passe ses cartes à la trappe puis finit son
  * tour dès que l'élève a répondu.

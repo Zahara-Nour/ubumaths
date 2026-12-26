@@ -1,0 +1,23 @@
+{
+	"title": "Vrai ou faux : asymptote, équation différentielle et suites",
+	"category": "application",
+	"format": "true_false",
+	"themes": [
+		"limites-fonctions",
+		"equations-differentielles",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-404",
+		"TSPE-413",
+		"TSPE-385",
+		"TSPE-570",
+		"1SPE-219"
+	],
+	"tags": [],
+	"official": "24-MATJ1ME1",
+	"notes": [
+		"Affirmation 3 : la limite, notée l dans le sujet, est écrite ℓ."
+	]
+}

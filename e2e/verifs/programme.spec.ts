@@ -495,8 +495,8 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	const insert = async (title: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'automatisme') returning id`,
+				`insert into exercises (title, source, created_by, category)
+				 values ($1, 'verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[
@@ -511,22 +511,27 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	};
 	const ranked = await insert('Verifs2 exercice rangé');
 	const unranked = await insert('Verifs2 exercice non rangé');
-	await sql(
-		`insert into exercise_classifications (exercise_id, node_id, is_primary) values ($1, $2, true)`,
-		[ranked, equationPoint.notion_id]
-	);
+	await sql(`insert into exercise_classifications (exercise_id, node_id) values ($1, $2)`, [
+		ranked,
+		equationPoint.notion_id
+	]);
 
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
 	const card = page.locator('[data-slot="card"]', { hasText: 'Points de programme' }).last();
 	await expect(card).toBeVisible();
+	// Un bloc par niveau qui a des points sur ses notions (f3d2e1bec0, ADR 0058), plus seulement les
+	// niveaux cochés : on lit celui de la 5e
+	const fifth = card
+		.locator('p', { hasText: /^\s*5ème\s*$/ })
+		.locator('xpath=following-sibling::div[1]');
 	// Seule la branche de la notion où il est rangé
-	const branches = card
+	const branches = fifth
 		.locator('button', { hasText: /^\s*\S/ })
 		.filter({ hasText: equationPoint.branch });
 	await expect(branches).toHaveCount(1);
 	await branches.first().click();
-	await card.getByRole('button', { name: /Équations : premier degré/ }).click();
-	const box = checkboxOf(card, equationPoint);
+	await fifth.getByRole('button', { name: /Équations : premier degré/ }).click();
+	const box = checkboxOf(fifth, equationPoint);
 	await expect(box).toBeVisible();
 	const otherBranches = await card.locator('button').allTextContents();
 	expect(
@@ -542,11 +547,11 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 		)
 		.toBe(1);
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
-	await card
+	await fifth
 		.getByRole('button', { name: new RegExp(`^${escapeRegExp(equationPoint.branch)}`) })
 		.click();
-	await card.getByRole('button', { name: /Équations : premier degré/ }).click();
-	await expect(checkboxOf(card, equationPoint)).toBeChecked();
+	await fifth.getByRole('button', { name: /Équations : premier degré/ }).click();
+	await expect(checkboxOf(fifth, equationPoint)).toBeChecked();
 
 	// Non rangé
 	await open(page, `/dashboard/teacher/contenu/exercices/${unranked}`);
@@ -572,8 +577,8 @@ test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le 
 	const make = async (title: string, nodeId: string, pointId: string) => {
 		const rows = await sql<{ id: string }>(
 			withFirstVersion(
-				`insert into exercises (title, source, grades, topic, created_by, category)
-				 values ($1, 'verifs2', '{5}', 'Verifs2', $2, 'automatisme') returning id`,
+				`insert into exercises (title, source, created_by, category)
+				 values ($1, 'verifs2', $2, 'technique') returning id`,
 				{ variations: '$3::jsonb' }
 			),
 			[
@@ -584,10 +589,10 @@ test('#1583 — point de 5e archivé cité en pastille : « archivé » dans le 
 				])
 			]
 		);
-		await sql(
-			`insert into exercise_classifications (exercise_id, node_id, is_primary) values ($1, $2, true)`,
-			[rows[0].id, nodeId]
-		);
+		await sql(`insert into exercise_classifications (exercise_id, node_id) values ($1, $2)`, [
+			rows[0].id,
+			nodeId
+		]);
 		await sql(`insert into exercise_curriculum_points (exercise_id, point_id) values ($1, $2)`, [
 			rows[0].id,
 			pointId

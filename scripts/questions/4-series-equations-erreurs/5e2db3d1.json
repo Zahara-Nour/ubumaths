@@ -1,0 +1,588 @@
+{
+	"id": "5e2db3d1-9ba5-4e90-8f64-24a40b6b2caf",
+	"title": "Mettre en équation ax + b = cx + d",
+	"description": "Mettre en équation un problème du type ax + b = cx + d et le résoudre : deux tarifs, nombre mystère, deux cuves",
+	"grades": ["4"],
+	"level": 3,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "À la piscine, deux tarifs sont proposés :\n\n- tarif A : un abonnement de ${{b}}~\\unit{€}$, puis ${{a}}~\\unit{€}$ par séance ;\n- tarif B : ${{c}}~\\unit{€}$ par séance, sans abonnement.\n\nOn note $x$ le nombre de séances.\n\nQuelle équation permet de trouver le nombre de séances pour lequel les deux tarifs coûtent le même prix ?\n\n```choix\n- ${{b}} + {{a}}x = {{c}}x$\n- ${{a}}x = {{b}} + {{c}}x$\n- ${{b}}x + {{a}} = {{c}}x$\n- ${{b}} + {{a}} + x = {{c}}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "4..15"
+				},
+				{
+					"name": "c",
+					"expression": "6..12"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:c-2}}"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(c-a)*s"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mettre en équation.** On choisit l'inconnue $x$, on écrit chaque quantité en fonction de $x$, puis on traduit « autant que » par le signe $=$.",
+					"Prix au tarif A : $\\textcolor{{{color:primary.1}}}{{{b}} + {{a}}x}$ ; prix au tarif B : $\\textcolor{{{color:primary.2}}}{{{c}}x}$.",
+					"Même prix : $\\textcolor{{{color:primary.0}}}{{{b}} + {{a}}x = {{c}}x}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"label": "b non divisé",
+							"answer": "{{eval:b}}",
+							"message": "Tu as oublié de diviser : une fois les termes en x regroupés, il reste à diviser par ce qui multiplie x."
+						},
+						{
+							"label": "b/(c + a)",
+							"answer": "{{if:mod((b)*10000,c+a)==0|{{eval:b/(c+a);d}}|{{eval:b}}}}",
+							"message": "Tu as additionné les deux prix par séance : on cherche quand les deux tarifs coûtent autant, ce sont les prix par séance qu'il faut comparer par une différence."
+						},
+						{
+							"label": "b/c",
+							"answer": "{{if:mod((b)*10000,c)==0|{{eval:b/c;d}}|{{eval:b}}}}",
+							"message": "Tu n'as utilisé que le prix par séance du tarif B : ce qui compte, c'est la différence des deux prix par séance."
+						},
+						{
+							"label": "b/a",
+							"answer": "{{if:mod((b)*10000,a)==0|{{if:c!=2*a|{{eval:b/a;d}}|{{eval:b}}}}|{{eval:b}}}}",
+							"message": "Tu n'as utilisé que le prix par séance du tarif A : ce qui compte, c'est la différence des deux prix par séance."
+						}
+					]
+				}
+			],
+			"statement": "À la piscine, deux tarifs sont proposés :\n\n- tarif A : un abonnement de ${{b}}~\\unit{€}$, puis ${{a}}~\\unit{€}$ par séance ;\n- tarif B : ${{c}}~\\unit{€}$ par séance, sans abonnement.\n\nOn note $x$ le nombre de séances.\n\nPour combien de séances les deux tarifs coûtent-ils le même prix ?\n\nPour $?$ séances.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "4..15"
+				},
+				{
+					"name": "c",
+					"expression": "6..12"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:c-2}}"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(c-a)*s"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mettre en équation.** On choisit l'inconnue $x$, on écrit chaque quantité en fonction de $x$, puis on traduit « autant que » par le signe $=$.",
+					"Prix au tarif A : $\\textcolor{{{color:primary.1}}}{{{b}} + {{a}}x}$ ; prix au tarif B : $\\textcolor{{{color:primary.2}}}{{{c}}x}$.",
+					"$$\\begin{aligned} {{b}} + {{a}}x &= {{c}}x \\\\ {{b}} &= {{c}}x - {{a}}x \\\\ {{b}} &= {{eval:c-a}}x \\\\ x &= \\frac{ {{b}} }{ {{eval:c-a}} } = \\textcolor{{{color:primary.0}}}{{{s}}} \\end{aligned}$$",
+					"Vérification : ${{b}} + {{a}} \\times {{s}} = {{eval:b+a*s}}$ et ${{c}} \\times {{s}} = {{eval:c*s}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Je pense à un nombre. Si je le multiplie par ${{a}}$ et que j'ajoute ${{b}}$, j'obtiens le même résultat que si je le multiplie par ${{c}}$ et que j'ajoute ${{d}}$.\n\nOn note $x$ ce nombre. Quelle équation traduit l'énoncé ?\n\n```choix\n- ${{a}}x + {{b}} = {{c}}x + {{d}}$\n- ${{a}} + {{b}}x = {{c}} + {{d}}x$\n- ${{a}}x + {{c}}x = {{b}} + {{d}}$\n- ${{eval:a+b}}x = {{eval:c+d}}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*s+b"
+				}
+			],
+			"conditions": ["s!=0", "a!=c", "d>0", "d!=b", "d<=60", "a+b!=c+d"],
+			"correction": {
+				"steps": [
+					"**Mettre en équation.** On choisit l'inconnue $x$, on écrit chaque quantité en fonction de $x$, puis on traduit « autant que » par le signe $=$.",
+					"Premier calcul : $\\textcolor{{{color:primary.1}}}{{{a}}x + {{b}}}$ ; second calcul : $\\textcolor{{{color:primary.2}}}{{{c}}x + {{d}}}$.",
+					"Même résultat : $\\textcolor{{{color:primary.0}}}{{{a}}x + {{b}} = {{c}}x + {{d}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"label": "Signe",
+							"answer": "{{eval:(b-d)/(a-c);d}}",
+							"message": "Tu as inversé l'ordre d'une soustraction : vérifie les signes quand tu passes les termes d'un membre à l'autre."
+						},
+						{
+							"label": "(d − b)/(a + c)",
+							"answer": "{{if:mod((d-b)*10000,a+c)==0|{{eval:(d-b)/(a+c);d}}|{{eval:(b-d)/(a-c);d}}}}",
+							"message": "Tu as additionné les coefficients de x : pour regrouper les termes en x, on les soustrait."
+						},
+						{
+							"label": "d − b non divisé",
+							"answer": "{{if:d-b!=s|{{if:d-b!=-s|{{eval:d-b}}|{{eval:(b-d)/(a-c);d}}}}|{{eval:(b-d)/(a-c);d}}}}",
+							"message": "Tu as oublié de diviser : une fois les termes en x et les nombres regroupés, il reste à diviser par ce qui multiplie x."
+						}
+					]
+				}
+			],
+			"statement": "Je pense à un nombre. Si je le multiplie par ${{a}}$ et que j'ajoute ${{b}}$, j'obtiens le même résultat que si je le multiplie par ${{c}}$ et que j'ajoute ${{d}}$.\n\nQuel est ce nombre ?\n\nLe nombre est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "-9..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..20"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*s+b"
+				}
+			],
+			"conditions": ["s!=0", "a!=c", "d>0", "d!=b", "d<=60"],
+			"correction": {
+				"steps": [
+					"**Mettre en équation.** On choisit l'inconnue $x$, on écrit chaque quantité en fonction de $x$, puis on traduit « autant que » par le signe $=$.",
+					"On note $x$ ce nombre : $\\textcolor{{{color:primary.1}}}{{{a}}x + {{b}} = {{c}}x + {{d}}}$.",
+					"$$\\begin{aligned} {{a}}x - {{c}}x &= {{d}} - {{b}} \\\\ {{eval:a-c}}x &= {{eval:d-b}} \\\\ x &= \\textcolor{{{color:primary.0}}}{{{s}}} \\end{aligned}$$",
+					"Vérification : ${{a}} \\times {{if:s<0|({{s}})|{{s}}}} + {{b}} = {{eval:a*s+b}}$ et ${{c}} \\times {{if:s<0|({{s}})|{{s}}}} + {{d}} = {{eval:c*s+d}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"label": "Signe",
+							"answer": "{{eval:(b-d)/(a-c);d}}",
+							"message": "Tu as inversé l'ordre d'une soustraction : vérifie les signes quand tu passes les termes d'un membre à l'autre."
+						},
+						{
+							"label": "(d − b)/(a + c)",
+							"answer": "{{if:mod((d-b)*10000,a+c)==0|{{eval:(d-b)/(a+c);d}}|{{eval:(b-d)/(a-c);d}}}}",
+							"message": "Tu as additionné les deux débits : chaque cuve se remplit de son côté, c'est la différence des débits qui compte."
+						},
+						{
+							"label": "d − b non divisé",
+							"answer": "{{if:d-b!=s|{{eval:d-b}}|{{eval:(b-d)/(a-c);d}}}}",
+							"message": "Tu as oublié de diviser : l'écart des deux volumes se comble en le divisant par l'écart des deux débits."
+						},
+						{
+							"label": "(d + b)/(a − c)",
+							"answer": "{{if:mod((d+b)*10000,a-c)==0|{{if:(d+b)/(a-c)!=d-b|{{eval:(d+b)/(a-c);d}}|{{eval:(b-d)/(a-c);d}}}}|{{eval:(b-d)/(a-c);d}}}}",
+							"message": "Tu as additionné les volumes de départ : c'est l'écart entre les deux volumes qu'il faut combler."
+						}
+					]
+				}
+			],
+			"statement": "La cuve A contient ${{b}}~\\unit{L}$ d'eau et se remplit de ${{a}}~\\unit{L}$ par minute. La cuve B contient ${{d}}~\\unit{L}$ d'eau et se remplit de ${{c}}~\\unit{L}$ par minute.\n\nAu bout de combien de minutes les deux cuves contiendront-elles le même volume d'eau ?\n\nAu bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..12"
+				},
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..{{eval:a-1}}"
+				},
+				{
+					"name": "b",
+					"expression": "5..40"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+(a-c)*s"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Mettre en équation.** On choisit l'inconnue $x$, on écrit chaque quantité en fonction de $x$, puis on traduit « autant que » par le signe $=$.",
+					"Au bout de $x$ minutes : cuve A $\\textcolor{{{color:primary.1}}}{{{b}} + {{a}}x}$, cuve B $\\textcolor{{{color:primary.2}}}{{{d}} + {{c}}x}$.",
+					"$$\\begin{aligned} {{b}} + {{a}}x &= {{d}} + {{c}}x \\\\ {{a}}x - {{c}}x &= {{d}} - {{b}} \\\\ {{eval:a-c}}x &= {{eval:d-b}} \\\\ x &= \\textcolor{{{color:primary.0}}}{{{s}}} \\end{aligned}$$",
+					"Vérification : ${{b}} + {{a}} \\times {{s}} = {{eval:b+a*s}}$ et ${{d}} + {{c}} \\times {{s}} = {{eval:d+c*s}}$ litres."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "30",
+				"c": "9",
+				"s": "6"
+			},
+			"description": "30 + 4x = 9x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "30",
+				"c": "9",
+				"s": "6"
+			},
+			"description": "Erreur : 4x = 30 + 9x",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "30",
+				"c": "9",
+				"s": "6"
+			},
+			"description": "30 + 4x = 9x : 6 séances",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "30",
+				"c": "9",
+				"s": "6"
+			},
+			"description": "Erreur : 30 ÷ 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{30}{13}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "30",
+				"c": "9",
+				"s": "6"
+			},
+			"description": "Erreur : 30 ÷ 13",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "20",
+				"c": "2",
+				"d": "11",
+				"s": "-3"
+			},
+			"description": "5x + 20 = 2x + 11",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "20",
+				"c": "2",
+				"d": "11",
+				"s": "-3"
+			},
+			"description": "Erreur : 5 + 20x = 2 + 11x",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "20",
+				"c": "2",
+				"d": "11",
+				"s": "-3"
+			},
+			"description": "5x + 20 = 2x + 11 : −3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "20",
+				"c": "2",
+				"d": "11",
+				"s": "-3"
+			},
+			"description": "Erreur : 3 (signe)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Cuves : 6 minutes",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Erreur : 24 (la différence des volumes)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser : une fois les termes en x regroupés, il reste à diviser par ce qui multiplie x."
+			},
+			"variables": {
+				"s": "4",
+				"c": "8",
+				"a": "2",
+				"b": "24"
+			},
+			"description": "Erreur prévue : b non divisé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux prix par séance : on cherche quand les deux tarifs coûtent autant, ce sont les prix par séance qu'il faut comparer par une différence."
+			},
+			"variables": {
+				"s": "4",
+				"c": "8",
+				"a": "2",
+				"b": "24"
+			},
+			"description": "Erreur prévue : b/(c + a)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé que le prix par séance du tarif B : ce qui compte, c'est la différence des deux prix par séance."
+			},
+			"variables": {
+				"s": "4",
+				"c": "8",
+				"a": "2",
+				"b": "24"
+			},
+			"description": "Erreur prévue : b/c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé que le prix par séance du tarif A : ce qui compte, c'est la différence des deux prix par séance."
+			},
+			"variables": {
+				"s": "4",
+				"c": "8",
+				"a": "2",
+				"b": "24"
+			},
+			"description": "Erreur prévue : b/a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre d'une soustraction : vérifie les signes quand tu passes les termes d'un membre à l'autre."
+			},
+			"variables": {
+				"s": "-9",
+				"a": "2",
+				"c": "4",
+				"b": "1",
+				"d": "19"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les coefficients de x : pour regrouper les termes en x, on les soustrait."
+			},
+			"variables": {
+				"s": "-9",
+				"a": "2",
+				"c": "4",
+				"b": "1",
+				"d": "19"
+			},
+			"description": "Erreur prévue : (d − b)/(a + c)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser : une fois les termes en x et les nombres regroupés, il reste à diviser par ce qui multiplie x."
+			},
+			"variables": {
+				"s": "-9",
+				"a": "2",
+				"c": "4",
+				"b": "1",
+				"d": "19"
+			},
+			"description": "Erreur prévue : d − b non divisé",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé l'ordre d'une soustraction : vérifie les signes quand tu passes les termes d'un membre à l'autre."
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Erreur prévue : Signe",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["2,4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux débits : chaque cuve se remplit de son côté, c'est la différence des débits qui compte."
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Erreur prévue : (d − b)/(a + c)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser : l'écart des deux volumes se comble en le divisant par l'écart des deux débits."
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Erreur prévue : d − b non divisé",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les volumes de départ : c'est l'écart entre les deux volumes qu'il faut combler."
+			},
+			"variables": {
+				"a": "7",
+				"b": "10",
+				"c": "3",
+				"d": "34",
+				"s": "6"
+			},
+			"description": "Erreur prévue : (d + b)/(a − c)",
+			"variationIndex": 4
+		}
+	]
+}

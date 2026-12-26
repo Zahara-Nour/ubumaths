@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261221090625_questions_4_series_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9dc7c5b6-312e-441a-9ff6-fe067375c1b4",
+			"title": "Cours : la moyenne pondérée d'une série (carte)",
+			"fichier": "01-C1-carte-moyenne-ponderee.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["4-039"]
+		},
+		{
+			"id": "1a2930a0-daf0-4b09-a886-8f6bd215ef48",
+			"title": "Cours : vrai ou faux sur la moyenne pondérée",
+			"fichier": "02-C2-vrai-faux-moyenne-ponderee.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["4-039"]
+		},
+		{
+			"id": "b87ddc0a-e85d-4451-a494-448abfc5afa6",
+			"title": "Méthode : quel calcul pour une moyenne pondérée ?",
+			"fichier": "03-M1-methode-moyenne-ponderee.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["4-039"]
+		},
+		{
+			"id": "81861649-3b7e-465d-b9b1-247192212fb7",
+			"title": "Cours : la médiane d'une petite série (carte)",
+			"fichier": "04-C3-carte-mediane-petite-serie.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["4-040"]
+		},
+		{
+			"id": "1bbc3600-b6b1-4b94-bc18-87861507b9dd",
+			"title": "Cours : vrai ou faux sur la médiane d'une petite série",
+			"fichier": "05-C4-vrai-faux-mediane-petite-serie.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["4-040"]
+		},
+		{
+			"id": "8651bc70-2738-4cc8-bc63-455438f133ed",
+			"title": "Méthode : trouver la médiane d'une petite série, les étapes",
+			"fichier": "06-M2-methode-mediane-etapes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["4-040"]
+		},
+		{
+			"id": "2686d244-33fe-4c26-98ca-71e0c9f98aa0",
+			"title": "Méthode : la place de la médiane dans une série rangée",
+			"fichier": "07-M3-methode-place-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["4-040"]
+		},
+		{
+			"id": "b4c64f82-2877-4d9e-aac3-fdc3a7142458",
+			"title": "Cours : l'étendue d'une série (carte)",
+			"fichier": "08-C5-carte-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "étendue",
+			"points": ["4-041"]
+		},
+		{
+			"id": "69d4bd08-1038-4d3c-b24e-2f9ca96bae3e",
+			"title": "Cours : vrai ou faux sur l'étendue",
+			"fichier": "09-C6-vrai-faux-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "étendue",
+			"points": ["4-078"]
+		},
+		{
+			"id": "d1de1135-32f1-40e2-ba00-d8425315d352",
+			"title": "Méthode : calculer et interpréter une étendue",
+			"fichier": "10-M4-methode-etendue.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "étendue",
+			"points": ["4-041"]
+		},
+		{
+			"id": "e8f650ad-448d-458b-a914-b44fc8256b6d",
+			"title": "Cours : une valeur extrême dans une série (carte)",
+			"fichier": "11-C7-carte-valeur-extreme.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["4-042"]
+		},
+		{
+			"id": "cb06ebad-dd06-43a4-bddd-caa70a0427ae",
+			"title": "Cours : vrai ou faux sur une valeur extrême",
+			"fichier": "12-C8-vrai-faux-valeur-extreme.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["4-042"]
+		},
+		{
+			"id": "fc2b95ec-9afe-47f6-bc7f-d16e0017babe",
+			"title": "Méthode : quel indicateur pour comparer deux séries ?",
+			"fichier": "13-M5-methode-quel-indicateur.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["4-044"]
+		},
+		{
+			"id": "53455fbb-d35c-4b9e-bd21-283bb1747c18",
+			"title": "Problème : comparer les moyennes de deux classes",
+			"fichier": "14-P1-moyennes-de-deux-classes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["4-044"]
+		},
+		{
+			"id": "9b450250-c211-4509-abfe-c1d0bde9a9ce",
+			"title": "Problème : un effectif effacé, puis la moyenne",
+			"fichier": "15-P2-effectif-efface-puis-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["4-043"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

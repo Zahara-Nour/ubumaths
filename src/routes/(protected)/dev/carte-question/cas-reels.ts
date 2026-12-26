@@ -35,6 +35,11 @@ export interface RealCase {
 	wrongNote: string;
 	/** Plusieurs cases : certaines justes, d'autres fausses ou vides */
 	partial?: string[];
+	/**
+	 * Modèle inventé pour le banc (dans `modeles-inventes/`) : aucun modèle publié n'a encore
+	 * cette sorte de case. À remplacer par un vrai dès qu'il y en a un.
+	 */
+	invented?: true;
 }
 
 /** État d'une réponse enregistrée (résultat d'un contrôle) */
@@ -43,6 +48,11 @@ export type RecordedState = 'juste' | 'fausse' | 'partielle' | 'vide';
 // Constantes
 
 const TEMPLATES = import.meta.glob<QuestionTemplate>('./modeles-reels/*.json', {
+	eager: true,
+	import: 'default'
+});
+
+const INVENTED_TEMPLATES = import.meta.glob<QuestionTemplate>('./modeles-inventes/*.json', {
 	eager: true,
 	import: 'default'
 });
@@ -87,6 +97,16 @@ export const REAL_CASES: RealCase[] = [
 		right: ['0'],
 		wrong: ['1'],
 		wrongNote: 'l’inverse'
+	},
+	{
+		id: 'choix-messages',
+		group: 'Choix',
+		kind: 'QCM, un message par mauvaise option',
+		seed: 7,
+		right: ['0'],
+		wrong: ['1'],
+		wrongNote: 'additionne au lieu de multiplier',
+		invented: true
 	},
 	// --- Cases ordinaires
 	{
@@ -387,6 +407,39 @@ export const REAL_CASES: RealCase[] = [
 		wrongNote: 'rayon trop court'
 	},
 	{
+		// Épure (figure à compléter à budget de gestes) : la réponse juste a UN trait de trop,
+		// pour montrer « Construite en 4 gestes, on peut en 3. » ; la juste sans remarque est
+		// déjà le cas « Figure à compléter »
+		id: '815ffa21',
+		group: 'Gestes',
+		kind: 'Épure, un trait de trop',
+		seed: 7,
+		right: [
+			'cercle(2;4;6;4)|cercle(6;4;2;4)|droite(4;7.46410161513775;4;0.53589838486225)|droite(2;4;4;7.46410161513775)'
+		],
+		wrong: ['droite(4;4;4;6)'],
+		wrongNote: 'trace la médiatrice à l’œil'
+	},
+	{
+		id: 'f3f832f3',
+		group: 'Gestes',
+		kind: 'Grille à rayer',
+		seed: 7,
+		right: ['1,1 1,2 2,3 3,3'],
+		wrong: ['1,1 1,2 2,3'],
+		wrongNote: 'oublie une case à rayer'
+	},
+	{
+		id: 'traverser',
+		group: 'Gestes',
+		kind: 'Grille à traverser',
+		seed: 51,
+		right: ['1,1 1,2 2,2 3,2 3,1 4,1 4,2 4,3 3,3 3,4 4,4'],
+		wrong: ['1,1 1,2 1,3 1,4 2,4 3,4 4,4'],
+		wrongNote: 'passe un contrôle qui bloque son nombre',
+		invented: true
+	},
+	{
 		id: 'a7dfe502',
 		group: 'Gestes',
 		kind: 'Figure de travail, puis choix',
@@ -399,10 +452,11 @@ export const REAL_CASES: RealCase[] = [
 
 // Functions
 
-/** Le modèle d'un cas, lu dans `modeles-reels/` */
+/** Le modèle d'un cas, lu dans `modeles-reels/` (ou `modeles-inventes/`) */
 export function templateOf(id: string): QuestionTemplate {
-	const template = TEMPLATES[`./modeles-reels/${id}.json`];
-	if (!template) throw new Error(`modèle ${id} absent de modeles-reels/`);
+	const template =
+		TEMPLATES[`./modeles-reels/${id}.json`] ?? INVENTED_TEMPLATES[`./modeles-inventes/${id}.json`];
+	if (!template) throw new Error(`modèle ${id} absent de modeles-reels/ et de modeles-inventes/`);
 	return template;
 }
 

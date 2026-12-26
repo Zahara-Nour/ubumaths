@@ -3,6 +3,7 @@
  *
  * Écart L93 : la variation, la taille et « Afficher correction si faux » sont des
  * `MySelect` / `MyCheckbox` (règle 2 de CLAUDE.md), pas des contrôles natifs.
+ * Écart V342 : aucun « @ » isolé au-dessus de « Aperçu de la question ».
  */
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -38,5 +39,12 @@ describe('QuestionPreview', () => {
 			.element(page.getByRole('combobox', { name: 'Taille : Grande' }))
 			.toBeInTheDocument();
 		await page.screenshot({ path: '../../../../.captures/question-preview-l93.png' });
+	});
+
+	it('V342 : aucun « @ » isolé au-dessus de l’aperçu', async () => {
+		const screen = await render(QuestionPreview, { template: TEMPLATE });
+
+		await expect.element(page.getByText('Aperçu de la question').first()).toBeInTheDocument();
+		expect(screen.container.textContent?.trimStart().startsWith('@')).toBe(false);
 	});
 });

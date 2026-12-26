@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $f(x)=ax+b$, les points $(x\\,;\\,ax+b)$ sont tous alignés.",
+					"{{solution:html}}. Pour $f(x)=ax+b$, les points $(x\\,;\\,ax+b)$ sont tous alignés.",
 					"La représentation graphique est une droite."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une droite parallèle à l'axe des ordonnées (verticale) ne représente pas une fonction : un même $x$ y a plusieurs points.",
+					"{{solution:html}}. Une droite parallèle à l'axe des ordonnées (verticale) ne représente pas une fonction : un même $x$ y a plusieurs points.",
 					"Les autres droites, oui : elles représentent chacune une fonction affine."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Tous les points ont pour ordonnée $4$ : la droite est horizontale.",
+					"{{solution:html}}. Tous les points ont pour ordonnée $4$ : la droite est horizontale.",
 					"C'est une fonction affine avec $a=0$ : une fonction constante."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$f(0)=2\\times 0+3=3$ : la droite passe par $(0\\,;\\,3)$, pas par $(0\\,;\\,0)$.",
+					"{{solution:html}}. $f(0)=2\\times 0+3=3$ : la droite passe par $(0\\,;\\,3)$, pas par $(0\\,;\\,0)$.",
 					"Seules les droites des fonctions linéaires ($b=0$) passent par l'origine."
 				]
 			},

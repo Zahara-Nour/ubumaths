@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - 'src/routes/api/account/**'
   - 'src/routes/api/consent/**'
@@ -96,9 +96,11 @@ l'accord des parents, les journaux, les erreurs et les prestataires.
 - **L'analyse d'impact** est en brouillon et ne couvre ni le carnet de liaison ni les cours
   particuliers (T15, T49) ; la marche à suivre en cas de fuite attend la relecture de David.
 - **L'intelligence artificielle** : contrat et promesse de ne rien garder à confirmer (T13).
-- **Des restes rares** : une suppression de compte en échec n'est jamais reprise (L217), quelques
-  lignes du journal des écritures survivent à l'effacement (L218), et le nettoyage du dimanche se
-  dit réussi quand une partie seulement a marché (L219).
+- **Des restes rares, corrigés le 2026-12-21** (L217 à L220, en ligne au prochain déploiement) :
+  une suppression de compte en échec est reprise quand le compte n'existe plus, et perd IP et
+  navigateur au bout d'un an ; le journal des écritures est vidé une seconde fois après
+  l'effacement du compte ; le nettoyage de chaque nuit se dit « partiel » quand une partie
+  seulement a marché.
 - **Des adresses secrètes qui fuient** : celles des cours et cahiers partagés par lien partent en
   clair vers la mesure d'audience (L215), et le détail technique d'une erreur n'est pas nettoyé
   (L214).
@@ -114,7 +116,7 @@ Tous revérifiés contre le code le 2026-12-08 (`verifie:`).
 | Fichier                      | Contenu                                          | État                                    |
 | ---------------------------- | ------------------------------------------------ | --------------------------------------- |
 | `README.md` (ce fichier)     | Index + **rapport de confrontation** code actuel | **à jour** (source de vérité courante)  |
-| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.4 (2026-12-19), en-tête à compléter  |
+| `registre-traitements.md`    | Registre des traitements (Art. 30)               | v1.7 (2026-12-23), en-tête à compléter  |
 | `aipd-dpia.md`               | Analyse d'impact (Art. 35)                       | brouillon v0.5 (2026-11-03)             |
 | `rgpd.md`                    | Audit RGPD maître (historique)                   | v1.12 (2026-01-16) — **historique**     |
 | `registre-sous-traitants.md` | Sous-traitants & DPA (Art. 28)                   | v1.6 (2026-12-19)                       |
@@ -196,7 +198,8 @@ _Vérifié le 2026-12-08._
 > Fichiers du storage : retirés par la route, et repris chaque dimanche par
 > `/api/cron/deleted-account-files` tant que `account_deletion_audit.storage_removed_at` est nul
 > (purge C11 comprise, 2026-10-13). Lignes d'`audit_logs` de l'élève vidées de leurs valeurs, IP et
-> navigateur (D50) ; `account_deletion_audit` purgée à 1 an, sauf fichiers encore à retirer (D51).
+> navigateur (D50), une seconde fois après l'effacement du compte (L218) ; `account_deletion_audit`
+> purgée à 1 an, sauf fichiers encore à retirer (D51), qui perdent alors IP et navigateur (L217).
 
 _Vérifié le 2026-12-08._
 
@@ -236,6 +239,31 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > (`student_avatars` : clé, prix payé, date) ; le profil exporté dit l'avatar porté
 > (`worn_avatar`) et la photo Google gardée (`google_avatar_url`). Une lecture en échec rend 500.
 > `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-23.** `signalements` exporte les signalements « Un souci ? » de l'élève
+> (`bug_reports` : phrase, page, réponse en cours, réponse de l'admin, lien d'un jour vers l'image ;
+> écart T58), sans l'identité de l'admin ni le journal d'erreurs. Une lecture en échec rend 500.
+> `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-24.** `communications.messages_sent` contient tous les messages de chat écrits par la
+> personne (écart T44) : ceux d'une conversation quittée et ceux qui sont supprimés mais encore en
+> base (`deleted_at`, sans dire qui a supprimé), sans plafond. Lus au client service, filtrés sur
+> l'identité de la session. Une lecture en échec rend 500. `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-25.** `activite.series_donnees` et `activite.series_passages` exportent les séries données
+> à l'élève (titre, échéance, consigne) et ses passages terminés (`series_assignments`,
+> `series_assignment_runs`), effacés en cascade avec le compte. Une lecture en échec rend 500.
+> `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-24.** Toutes les listes de l'export sont lues par pages, sans plafond, et toute lecture
+> en échec rend 500 (écart T61 : messages privés coupés à 500, récompenses et traces à 1 000,
+> notifications à 200, pannes rendues en listes vides). `private_messages_sent` porte
+> `deleted_by_sender`. Un export en échec ne consomme plus l'export de l'heure, dans la limite de
+> cinq essais (écart L256). `format_version` inchangé (`1.4`).
+>
+> ➕ **2026-12-24.** `gaming.epures_du_jour` exporte les épures du jour gagnées des Épures d'Achras
+> (`epures_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
+> (`1.4`).
 >
 > ➕ **2026-12-19.** `gaming.comptes_du_jour` exporte les Comptes du jour réussis des Comptes de
 > Mère Ubu (`comptes_daily_wins` : date, moment). Une lecture en échec rend 500.

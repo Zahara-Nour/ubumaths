@@ -92,7 +92,6 @@ Des écarts ouverts au registre, tous invisibles pour un élève qui ne cherche 
   en brouillon et les élèves qui l'ont travaillé (T48) ;
 - un élève qui connaît l'identifiant d'un modèle en brouillon peut y enregistrer une tentative (L221) ;
 - un élève peut rattacher sa propre réussite d'exercice à une autre affectation et fausser les statistiques de celle-ci (L223) ;
-- l'export des données d'un élève (RGPD) oublie les messages d'un chat qu'il a quitté (T44) ;
 - une table des fiches, vide et qu'aucun code n'utilise plus, attend d'être effacée (M4).
 
 Et des limites connues :
@@ -179,7 +178,12 @@ Ce qu'`anon` peut lire, d'après les policies des migrations (relevé statique, 
 les `question_templates` publiés (réponses comprises : `/automaths` génère dans le navigateur) ; tout
 `curriculum_points`, `curriculum_point_automatismes`, `grade_predecessors`, `classification_nodes`,
 `source_types` (contenu public des programmes, ADR 0020) et le rangement des exercices lisibles
-(`exercise_classifications`) ; les liens `question_template_points` des modèles **publiés** (recherche
+(`exercise_classifications`) ; la liste des thèmes d'exercice (`exercise_theme_groups`,
+`exercise_themes`, `exercise_theme_nodes`) et les thèmes des exercices lisibles
+(`exercise_theme_links`, ADR 0058, `20261221130337`) ; les sujets d'examen (`exam_papers`, champ calculé
+`exam_paper_label`, `20261221170522`) ; les points du programme des exercices lisibles
+(`exercise_curriculum_points`) et leur niveau calculé (vue `exercise_levels`, ADR 0058,
+`20261221210556`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises`, `blockly_exercises` ;
 les versions (`exercise_versions`) des exercices publics ; les entrées
@@ -235,7 +239,8 @@ Accès :
   (`20260913140000`) ; seul l'admin écrit les vacances. Le visiteur anonyme n'a aucun droit sur
   `school_holidays` (`20261219060937`). _Vérifié le 2026-12-19._
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
-  amitiés (et peut les supprimer), les consentements parentaux.
+  amitiés (et peut les supprimer), les consentements parentaux (que seul le serveur crée,
+  modifie et supprime, `20261222151115`).
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
 
 **Avatar** (migration `20261106164739`, boutique d'avatars) : `profiles.avatar_url` est l'image
@@ -326,7 +331,11 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   identifiant lisible et stable d'un environnement à l'autre. Un point se retire par `archived_at`, pas
   par DELETE : l'application n'expose plus de suppression (C5 étape 3) ; seuls le libellé et
   l'archivage d'un point se modifient (PATCH `/api/teacher/curriculum/points/[pointId]`).
-  `curriculum_point_reference_counts` (DEFINER) reste en base, sans appelant.
+  `curriculum_point_reference_counts` (DEFINER) reste en base pour les blocs de suppression de
+  point qu'une migration écrirait (aucun ne l'appelle aujourd'hui hors rollback commenté) :
+  réservée au client service et à `postgres` depuis `20261221111352` (T48), elle compte aussi les
+  Bêtes d'élève (`student_beasts`, clé `student_beasts`, L229), dont le lien au point est
+  vidé (SET NULL) à la suppression.
 - **Arbre et programme (ADR 0019, 0020)** : `classification_nodes` (branche > notion > sous-notion),
   `source_types`, `exercise_classifications`, `grade_predecessors` (parcours, `grade_ancestors()`), et
   sur `curriculum_points` les colonnes `node_id` (obligatoire), `grade`, `rubrique` ; `rang` est ignoré.
@@ -343,13 +352,19 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   nœuds archivés n'en ont pas. Un nœud créé ensuite naît sans nom anglais (`{}`), sauf si sa
   migration le donne (ainsi `20261127110709`).
 - **Régime d'acquisition** (`regime_acquisition`) : `fluence` = ≥ 5 réussites et ≥ 3 sur les 5
-  dernières ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 dernières. Les cartes
-  de cours ne comptent pas (`20260928160000`).
+  derniers résultats ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 derniers.
+  Un **résultat** = la dernière réponse du jour (Paris) à un modèle, et il faut dans les deux cas des
+  réussites sur **deux jours** (`success_days`, migration `20261223105745`,
+  [ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : un modèle refait dix fois le même soir compte une fois.
+  **À remédier** (`needs_remediation`) se lit autrement : point non acquis et au moins 2 échecs parmi les 3
+  ou 5 dernières **réponses**, chacune comptée, sauf un échec rattrapé le même jour (dernière réponse du jour
+  juste, même modèle). Les cartes de cours ne comptent pas.
 - **`curriculum_point_automatismes`** : un point « automatisme » l'est **pour un niveau** (liste
   publiée par un programme), pas dans l'absolu.
 - **`skill_attempts` est la source unique des faits**, immuable (aucune policy UPDATE hors admin ;
   DELETE : l'admin, et le prof pour les seules observations `teacher` d'une tâche,
-  `skill_attempts_delete_teacher_task`, L39). Un CHECK impose le XOR entre les deux régimes. Le
+  `skill_attempts_delete_teacher_task`, L39). Sa date (`created_at`) est posée par la base pour toute
+  écriture faite avec le jeton d'un utilisateur (`trg_skill_attempts_set_date`). Un CHECK impose le XOR entre les deux régimes. Le
   trigger `trg_skill_attempts_after_insert` recalcule les caches (`update_student_point_state`,
   `update_student_observable_state` → `update_student_competence_level`) ;
   `trg_skill_attempts_after_delete` (par requête) recalcule ceux des observations effacées. Les
@@ -362,18 +377,18 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   pas le cache d'un élève supprimé (cascade d'un compte : ses caches partent avec lui).
 - **Contenu d'une trace** ([ADR 0038](../adr/0038-contenu-d-une-trace.md), `20261111092522`) :
   colonnes facultatives `place` (lieu : `flash_cards`, `typing`, `mock_test`, `number_race`, `review`,
-  `evaluation`, `descente`, `grand_prix`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
+  `evaluation`, `descente`, `grand_prix`, `czar`, `recreation`), `response_ms`, `allotted_ms`, `end_reason` (`validated` / `timeout`), `seed`,
   `answer_parts` (une chaîne par case) et `part_verdicts` (juste / faux par case). Bornes **et**
   cohérence par lieu en CHECK, parce que l'élève insère ses traces directement par PostgREST :
   50 cases, 2 000 caractères par case et 10 000 en tout (`trace_answer_parts_valid`), durées 0-24 h ; durées et fin
   seulement en `mock_test` / `number_race` / `evaluation` ; réponse seulement en `typing` /
-  `mock_test` / `number_race`, avec autant de verdicts que de cases ; sans lieu, aucune de ces
+  `mock_test` / `number_race` / `descente` (`20261224004420`), avec autant de verdicts que de cases ; sans lieu, aucune de ces
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
-  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse) ou `czar` (Bataille contre le Czar,
-  idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
-  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar')`,
-  `20261111111212`, `20261118060323`, `20261210055258` puis `20261213113628`) ; ses traces sans
+  `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
+  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
+  `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
@@ -441,9 +456,19 @@ _Vérifié le 2026-12-08._
   `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
   modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
   `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
-- `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
+- `series_assignments` (migration `20261225104653`) : une série donnée à **un élève** (échéance et
+  consigne facultatives), une fois par élève. Lue par le prof (`is_teacher()`, l'admin **non**) et par
+  l'élève concerné. Écrite par le prof à son nom, pour **sa** série, à un élève actif d'une de ses
+  classes. Clé NO ACTION vers `series` : une série donnée ne se supprime pas.
+- `series_assignment_runs` : chaque passage **terminé** d'une série donnée (justes, total, modèles
+  ratés). **Écrit par le serveur seul** (client service) ; lu par l'élève (les siens) et le prof ; effacé
+  avec le don. `get_my_series_assignments()` (SECURITY DEFINER, sans paramètre) rend à l'élève connecté
+  le titre de ses séries : `series` lui reste fermée.
+- `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`, `exercise_theme_links`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
+  - Images : bucket public `exercise-images` : tout le monde lit, seul le prof dépose, remplace et
+    retire les siennes (`20261225075851`, règles de la prod).
   - `exercise_completions` : une ligne par (exercice, élève). `get_assignment_completion_stats`
     (page « Donner ») compte les élèves ciblés par exercice, et non par `assignment_id` : un
     « terminé » posé avant l'affectation compte (V285, `20261219063914`) ; affectation `public` :
@@ -454,6 +479,17 @@ _Vérifié le 2026-12-08._
   - `exercises.search_text` : colonne générée, titre et source repliés par `search_fold`
     (minuscules, sans accents ; IMMUTABLE, translittération à la main comme `tag_slug`), cherchée
     par `ilike` depuis la banque (L222, `20261219162725`).
+  - Thèmes d'exercice (ADR 0058, `20261221130337`) : `exercise_theme_groups` et `exercise_themes`
+    (liste fermée, écrite par l'admin), `exercise_theme_links` (thèmes choisis, policies calquées sur
+    `exercise_classifications`, trigger `exercise_theme_links_active_theme` qui refuse un thème
+    archivé en 23514), `exercise_theme_nodes` (correspondance dépliée, une ligne par nœud). Détail
+    dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le 2026-12-21._
+  - Sujets d'examen (ADR 0058, `20261221170522`) : `exam_papers` (créés par le prof ou l'admin,
+    corrigés et supprimés par l'admin) ; `exercises.exam_paper_id` + `exam_exercise_number` ;
+    **`exercises.source` écrite par la base** quand l'exercice a un sujet (trigger
+    `exercises_exam_source`, et `exam_papers_rewrite_sources` en SECURITY DEFINER quand l'admin
+    corrige un sujet). Détail dans [exercices.md](exercices.md#modèle-de-données). _Vérifié le
+    2026-12-21._
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
     `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
     (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`
@@ -465,6 +501,49 @@ _Vérifié le 2026-12-08._
     NULL = français seulement ; même forme que `worksheets.translations`. Suit les droits de la
     ligne (personne ne gagne d'accès, David, 2026-11-25) ; aucun CHECK, la lecture
     (`asRowTranslations`) écarte une forme inattendue.
+  - `exercises.category` et `exercises.format` ([ADR 0058](../adr/0058-classement-des-exercices.md),
+    `20261221094543`, `20261221121912`) : catégorie `technique`, `application`, `synthese`,
+    `recherche`, seules valeurs du CHECK `exercises_category_check` (23514) ; les lignes
+    `automatisme` (ancien nom de `technique`) ont été renommées, `updated_at` gardé. Un ancien
+    export ou une sauvegarde JSON en `automatisme` se convertit à la lecture (`fromFormerCategory`) ;
+    un vieux dump SQL rejoué tel quel serait refusé.
+    `format` : `classic` (défaut), `mcq`, `true_false`, CHECK `exercises_format_check` (23514), posé
+    exprès, jamais déduit d'un bloc `choix`. Suit les droits de la ligne (aucune policy neuve) ;
+    `save_exercise_with_version` l'écrit comme toute colonne d'identité.
+    La lecture par jeton de partage ne rend pas `format` : un exercice ouvert par jeton se lit
+    `classic` (sans effet tant que la page publique n'affiche pas le format).
+    Test : `tests/integration/exercices-categorie-format.test.ts`. _Vérifié le 2026-12-21._
+  - Niveau calculé ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261221210556`,
+    `20261222171436`) : vue
+    `exercise_levels` (`security_invoker`), calculée à la lecture, jamais stockée — le premier niveau
+    du parcours (`grade_predecessors`) où tous les points de l'exercice sont vus, programmes parallèles
+    lus chacun de son côté, à défaut tous ses nœuds (points de leur descendance) ; colonnes `basis`, `computed_grades`, `unlinked_node_ids`,
+    `extra_grades`. `exercises.extra_grades` (« possible aussi en… », `{}` par défaut, CHECK
+    `exercises_extra_grades_valid`) suit les droits de la ligne. La migration ajoute au parcours
+    `T_EXP ← T_SPE` (la ligne `T_EXP ← 1_SPE` reste) et la policy « Read curriculum points of
+    readable exercises » sur `exercise_curriculum_points` (anon + authenticated, même clause que
+    les rangements ; écriture inchangée, prof et admin). Mesure locale : 0,4 ms pour un exercice,
+    36 ms pour 459. Détail : [exercices.md](exercices.md). Test :
+    `tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-21._
+  - Hors programme ([ADR 0058](../adr/0058-classement-des-exercices.md), `20261224070502`) :
+    `exercises.off_programme` (suit les droits de la ligne ; CHECK
+    `exercises_off_programme_requires_grade` : un niveau dans `extra_grades`) ;
+    `exercise_off_programme_notes`, la note du prof, une policy unique : l'auteur de l'exercice et
+    l'admin, rien pour `anon`. Déclencheurs `SECURITY DEFINER` gardés prof ou admin :
+    `exercises_off_programme_guard` (case refusée s'il reste des points) et
+    `exercise_curriculum_points_refuse_off_programme` (point refusé si la case est cochée), sous le
+    même verrou consultatif. `exercise_levels` rend `off_programme`, sans niveau calculé. Test :
+    `tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
+  - Recherche filtrée ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9,
+    `20261221221812`, `20261222150345`, `20261224070502`) : fonction `search_exercise_bank(...)` (SECURITY INVOKER, `search_path` vide,
+    `authenticated` et `service_role` seulement) qui reçoit tous les filtres de la banque (notion avec
+    descendance, thèmes OU par groupe et ET entre groupes, niveau affiché lu dans `exercise_levels`,
+    catégorie, format, tags, source, année et centre du sujet, correction, classe à qui l'exercice n'est pas encore donné, mots du titre, de la source
+    et des énoncés de la dernière version) et rend les identifiants de la page avec le total
+    (`count(*) over ()`) ; bornée même par un appel direct (20 nœuds, 20 thèmes, 20 tags, 200
+    caractères ; un nœud ou un thème inconnu est ignoré). Sous la RLS de l'appelant : elle ne rend rien qu'il ne lise déjà. Mesure
+    locale : 4 ms sans filtre, ~50 ms avec niveau ou recherche dans l'énoncé (459 exercices).
+    Test : `tests/integration/exercices-filtres.test.ts`. _Vérifié le 2026-12-22._
 - `exercise_versions` (ADR 0044, `20261125163605`) : les versions successives d'un exercice
   (`number` ≥ 1, unique par exercice ; `note` facultative, 1 à 500 caractères). Elles portent le
   **contenu** (`variations`, `shared`, `generic_functions`, mêmes CHECK que sur `exercises`) ; la
@@ -476,11 +555,16 @@ _Vérifié le 2026-12-08._
   existant est devenu sa v1. Les anciennes colonnes de contenu d'`exercises` sont supprimées
   (`20261126221127`, PR 4, destructive : réconciliées avant, 428 exercices sur 428 identiques à
   leur v1), avec cinq fonctions mortes qui les lisaient (`get_my|teacher|all_exercise_assignments`,
-  `exercise_has_multiple_variations`, `exercise_variation_count`). `get_exercise_by_share_token`
-  rend une table explicite : la fiche d'identité et le contenu de la dernière version.
-  Accès : une version se lit exactement quand son exercice se lit (la policy délègue à la RLS
-  d'`exercises`) ; elle s'écrit par le prof auteur de l'exercice. Personne ne gagne d'accès (David,
-  2026-11-25). Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
+  `exercise_has_multiple_variations`, `exercise_variation_count`). `exercises.variables`, vide, est
+  partie ensuite avec `is_exercise_parameterized` (`20261225070839`). `get_shared_exercise`
+  rend un objet explicite : la fiche d'identité, le niveau calculé, les thèmes et le contenu de la
+  dernière version.
+  Accès (`20261222131834`) : une version porte la correction, elle se lit donc **moins** que son
+  exercice : par tous si l'exercice est public, par son auteur, et par l'élève à qui il est donné
+  **seul** (`student_has_direct_exercise_access`). ⚠️ L'élève qui n'a l'exercice que par une fiche lit
+  sa fiche d'identité, jamais sa version : zéro ligne, sans erreur. Le serveur la lit pour lui
+  (`worksheets/line-contents.ts`). Elle s'écrit par le prof auteur. Test :
+  `tests/integration/corrections-fiches-base.test.ts`. Fonctions (`20261125183550`, PR 2, toutes avec les droits de l'appelant) :
   `latest_exercise_versions(ids)` rend la dernière version de chaque exercice (une ligne par
   exercice, jamais tronquée par la limite de lignes de PostgREST) ; `create_exercise_version`
   (« Nouvelle version ») recopie la dernière au numéro suivant (`created_by` = l'appelant, ou, sans
@@ -502,7 +586,7 @@ actif ; détail dans [exercices.md](exercices.md#accès-rls-et-gardes)) ou par t
 complétions (écriture gardée par `student_has_exercise_access(id, élève)`, même règle d'affectation
 depuis `20261213092758`) et sa maîtrise ; depuis `20261012120000`, le professeur lit la maîtrise des élèves inscrits
 dans une de ses classes, adhésion archivée comprise (`is_teacher_of_student`). Un exercice privé partagé par lien se lit par la RPC
-`SECURITY DEFINER` `get_exercise_by_share_token` (jeton exact, actif, non expiré), qui met à jour
+`SECURITY DEFINER` `get_shared_exercise` (`20261224121005` ; jeton exact, actif, non expiré), qui met à jour
 `last_accessed_at` et incrémente `exercise_share_tokens.access_count` (depuis `20261016100900`). Les séries : auteur, admin, et élève à qui elle est
 affectée par une évaluation qu'il peut lire ou par un `chapter_series` publié d'un chapitre visible
 de sa classe active (`student_can_read_series`).
@@ -619,7 +703,8 @@ fonctions `SECURITY DEFINER` qui refont les gardes élève. Pour le cours :
 notion, nom de groupe et partie, fiches publiées
 **et** distribuées à la classe) et `get_course_worksheet_by_share_token` (avec, comme
 `get_worksheet_by_share_token`, le style de la fiche, la mise en page d'un style de son auteur et
-les lignes des cadres de réponse de chaque exercice) ;
+les lignes des cadres de réponse de chaque exercice, mais ni énoncé, ni formules, ni correction :
+`without_exercise_content`, `20261223083932`) ;
 `get_course_document_by_share_token`, qui rend le chemin du fichier, est réservée au `service_role`.
 
 **Carnet de liaison** ([ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md), migration
@@ -702,8 +787,10 @@ _Vérifié le 2026-12-13._
   (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation.
   **Affectations** (PR 1c, `20261204055137`, déclencheurs invoker) : une affectation ne désigne
   qu'une version **prête** de sa fiche, à la création comme au changement (`VF006`) ; au changement
-  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) passent
-  sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
+  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) sont
+  recopiés sur la ligne de même `line_id` (`20261223213441`) : la version quittée garde les siens,
+  qu'un ancien membre lit encore (une correction masquée le reste pour lui, L242) ; un exercice
+  absent de la nouvelle version n'y a pas de réglage et reprend le défaut s'il revient ensuite
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
   Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
@@ -801,8 +888,8 @@ _Vérifié le 2026-12-13._
   supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
   Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
-  `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
-  `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
+  `20261119173341`, `20261224013847`, `20261224122645`) : `worksheets.category` (`technical_practice`, `applications`, `classics`, `automatisms`,
+  `review`, `going_further` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
   notion ou sous-notion, `position` = ordre d'impression ; FK RESTRICT : un nœud cité ne se supprime
   pas). Lecture quand on lit la fiche (RLS de `worksheets`), écriture par l'auteur ou l'admin, anon
   rien. Autant de notions qu'on veut, pour toute fiche : la garde « au plus une notion
@@ -868,8 +955,9 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   archivée) par `PUT /api/worksheets/[id]/exercises/[exerciseId]/version` (id de la ligne) (`setLineVersion`) : aucune
   migration, la policy « Teachers can manage own worksheet exercises » le permettait déjà ; test
   `tests/integration/versions-exercices-fiche.test.ts`. Les liens de partage d'une fiche (`get_worksheet_by_share_token`,
-  `get_course_worksheet_by_share_token`) rendent le contenu de cette version ;
-  `get_exercise_by_share_token` et `get_student_exercises` (hors fiche) celui de la dernière.
+  `get_course_worksheet_by_share_token`) suivent cette version, sans rendre son contenu (sauf sujet
+  d'évaluation passée, par le lien du cahier) ;
+  `get_shared_exercise` et `get_student_exercises` (hors fiche) celui de la dernière.
 - `worksheet_exercises.answer_frame_lines` (ADR 0030 lot 4, `20261016103900`) : nombre de lignes
   des cadres de réponse choisi par le prof pour cet exercice dans cette fiche,
   `{ "questions": [int|null, …], "exercise": int|null }` ; `null` (colonne ou case) = estimation
@@ -937,7 +1025,8 @@ _Vérifié le 2026-12-08._
 - `question_templates` n'a plus de thème / domaine / sous-domaine (`20261104224856`) : un modèle est
   rangé par `classification_node_id` dans l'arbre des notions ; dans la vue `resources`, son
   sous-titre est son chemin dans l'arbre (« branche · notion · sous-notion »).
-- Vue `resources` (catalogue du sélecteur `[[`, `security_invoker`) : depuis
+- Vue `resources` (catalogue du sélecteur `[[`, `security_invoker`) : un exercice y a pour sous-titre
+  ses thèmes et pour niveaux son niveau calculé plus « possible aussi en… » (`20261224121005`) ; depuis
   `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
   description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
   l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).
@@ -956,7 +1045,10 @@ _Vérifié le 2026-12-08._
   compte connecté d'écrire une séance de contrôle (`evaluation_id`, note, points) : c'est le serveur
   qui les écrit.
 - `evaluation_tasks` / `evaluation_task_perimeter` : tâches évaluées par compétences (observables).
-- `parody_evaluations` : les « presques-évaluations », publiques.
+- `parody_evaluations` : les « presques-évaluations », publiques. Leurs PDF sont dans le bucket public
+  `parody-evaluations` : tout le monde lit, le prof dépose, le propriétaire du fichier le remplace et
+  le retire (`20261224181132`, règles de la prod ; preuve :
+  `tests/integration/presques-evaluations-stockage.test.ts`).
 
 Accès : le professeur auteur gère ses évaluations ; l'élève lit une évaluation publiée ou archivée
 qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `20261205072436`) ; il lit ses sessions, le professeur celles de tous les
@@ -1092,9 +1184,8 @@ Deux systèmes distincts, à ne pas confondre :
   aux participants (policies sur `realtime.messages`, [realtime.md](realtime.md)).
 - **Messagerie** (style courriel) : `private_messages` → `message_inbox` (un destinataire, un dossier
   `user_folders`), `message_drafts`, `message_attachments_v2`.
-- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`. Le professeur
-  insère une notification pour ses classes ou pour tout compte élève, hors-classe compris
-  (`20261205144955`, D37).
+- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`. Le serveur
+  seul écrit une notification ; prof et admin ne font que lire (`20261225141639`, L268).
 
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
@@ -1115,6 +1206,12 @@ dans un fil dont on a envoyé ou reçu le premier message ; `message_search_inde
 par son trigger (`20261128161241`). Chat : même règle, un compte connecté ne change que
 `deleted_at`, `is_reported` (dans un seul sens), `is_flagged` et `flag_reason` (trigger
 `guard_message_reecriture`, `20261125145621`). Détail : [messagerie-et-moderation.md](messagerie-et-moderation.md).
+
+Pièces jointes du chat (`20261225075851`) : bucket **privé** `chat-attachments`, chemin
+`<conversation>/<message>/<fichier>`. Le prof et l'admin déposent, les participants de la
+conversation lisent, chacun retire ses propres fichiers, et le créateur d'un groupe en retire aussi ceux
+déposés par l'autre (L258). Aucun écran ne retire de fichier aujourd'hui. Preuve :
+`tests/integration/regles-de-stockage.test.ts`.
 
 Pièces jointes de la messagerie (`20261016101300`) : bucket **privé** `message-attachments`
 (10 Mo, comme la contrainte `file_size` de la table ; JPEG, PNG, WebP, HEIC/HEIF, PDF), **sans policy sur `storage.objects`** : seul le client
@@ -1157,7 +1254,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1241,6 +1338,12 @@ sur 24 heures glissantes**, coupé au plafond, libellé « Descente : victoire c
 en combat sont des traces au lieu `descente`, que la policy d'insertion de l'élève refuse ; le
 prof (source `teacher`) et l'admin peuvent en écrire, comme pour `evaluation` (leurs policies ne
 filtrent pas le lieu). Les deux tables figurent dans l'export RGPD (`src/routes/api/account/export/+server.ts`). Test : `tests/integration/descente-fondations.test.ts`.
+Les Épures d'Achras (migration `20261223215719`, chantier `epures-achras`) : le type de jeu `epures` seul, mêmes liste
+blanche, contraintes et libellés. Épure du jour (migration `20261224015157`) : `epures_daily_wins` garde les épures du
+jour gagnées (élève, `played_on` = date de Paris, une ligne par jour), avec les mêmes accès que `comptes_daily_wins`
+(élève seul en lecture, serveur seul en écriture, `anon` sans droit, export RGPD) ; `epures_school_leaderboard` rend
+le classement de l'école, comme `comptes_school_leaderboard`. Test : `tests/integration/epures-achras.test.ts`.
+
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
 contraintes de `daily_game_rewards` et `weekly_best_rewards`, libellés « Comptes de Mère Ubu : … »
@@ -1252,6 +1355,10 @@ l'export RGPD. La même migration ferme une course de `credit_daily_game_reward`
 verrou consultatif par élève, jeu et jour avant de chercher la première victoire du jour. Le
 classement se lit, comme celui des énigmes, par tout compte connecté de l'école (prof compris).
 Test : `tests/integration/comptes-mere-ubu.test.ts`.
+Validation d'énigme à la main (migration `20261221111400`, L216) : `validate_riddle_attempt` lit
+la tentative en `FOR UPDATE` ; une seconde validation simultanée de la même tentative attend la
+première, puis ne la trouve plus en attente et échoue. Aucun droit ni policy changé. Test :
+`tests/integration/enigme-validee-a-la-main.test.ts`.
 Cache-cache (migration `20261220112436`, chantier `qui-est-ce`, lot 6) : type de jeu `cache_cache`
 de `record_game_reward`, ajouté aux mêmes endroits que `comptes` (liste blanche, deux contraintes,
 libellés « Cache-cache : … »). Aucune table ni policy : un duel gagné garde son identifiant dans
@@ -1268,13 +1375,17 @@ par le serveur (client service) ; le jour du passage ne s'écrit que par
 enregistre le jour et rend le jour du passage précédent (NULL au premier) ; atomique (deux
 chargements simultanés ne rendent l'ancien jour qu'une fois), le jour ne recule jamais. Cascade
 depuis `profiles`. Test : `tests/integration/palotin-dernier-passage.test.ts`.
+
+Images des cartes VIP : bucket public `vip-card-images` : tout le monde lit, seul l'admin dépose,
+remplace et retire (`20261225075851`, règles de la prod).
+
 Le solde vit dans `profiles.gidouilles` / `vip_cards`. L'élève lit ses propres traces, le professeur
 celles de tous les élèves ; les classements passent par `game_leaderboard`, borné à l'école
 (énigmes : `riddle_school_leaderboard` : rang, identifiant, prénom, gidouilles et nombre d'énigmes réussies, des
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
-`20261219210445`).
+`20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
@@ -1304,7 +1415,7 @@ seule ligne** de cavalier (elle relie un élève à son nom de course) ; ni l'ad
 quoi les policies se liraient en boucle. Tables éphémères : effacées chaque nuit par
 `purge_grand_prix_races()` (courses finies depuis plus de 2 h, jamais finies créées depuis plus de
 4 h ; étape 4 de `run_cleanup_all`, migration `20261210123758` ; run noté `failed` si elle échoue,
-`20261210140238` ; test
+`20261210140238` ; `partial` si une autre étape de la nuit échoue, `20261221111602`, écart L219 ; test
 `grand-prix-effacement.test.ts`, [grand-prix.md](grand-prix.md#effacement-nocturne)), CASCADE
 depuis la course, l'élève, le prof ou la classe.
 
@@ -1379,7 +1490,8 @@ la classe. Le même trigger refuse (`23514`) une bataille dont le lanceur n'a pa
 2026-12-19 ; migration `20261219143731`, tests `tests/integration/polonais-duel-base.test.ts`) :
 `polonais_duels` (la partie : école du créateur, pack `integers_2_99` par défaut, `fractions`
 depuis `20261219183851` (lot 4c, une carte de fractions = son rang 0 à 161) ou `figures` depuis
-`20261220075041` (lot 5c, une figure = son rang dans le catalogue), grille de 24 cartes, tour, phase, question en
+`20261220075041` (lot 5c, une figure = son rang dans le catalogue) ou `courbes` depuis
+`20261221080554` (lot 7c, une courbe = son rang dans le catalogue), grille de 24 cartes, tour, phase, question en
 attente, échanges, issue, `version` incrémentée à chaque coup, invitation valable 1 h par
 `expires_at`, `last_move_at`) → `polonais_duel_players` (joueur 0 = le créateur, joueur 1 = celui
 qui ouvre le lien, et sa trappe) ; `polonais_duel_secrets` (le Polonais de chaque joueur) :
@@ -1456,7 +1568,10 @@ _Vérifié le 2026-12-08._
 ### Tuteur et recherche documentaire (RAG)
 
 `tutor_conversations` → `tutor_messages` : l'élève lit et écrit ses conversations, le professeur lit
-celles de tous les élèves. `rag_documents` → `rag_chunks` : documents du professeur ou du système
+celles de tous les élèves. ⚠️ Droit de lecture **par colonne** (`20261222131834`) :
+`exercise_correction` ne se lit par aucun compte (`42501`, `select('*')` compris), et une colonne
+ajoutée demande son `grant select (colonne)`. Même règle pour `worksheet_instances.instance_data`.
+`rag_documents` → `rag_chunks` : documents du professeur ou du système
 (`teacher_id` NULL). Code : `src/lib/server/tutor/`, `src/lib/server/rag/`, `src/routes/api/tutor`.
 
 _Vérifié le 2026-12-08._
@@ -1480,7 +1595,9 @@ garde tous ses droits de traitement ; le serveur (`service_role`) garde la main.
 stockage des captures (bucket `bug-report-screenshots`, `20261126060050`) sont celles de la prod :
 l'auteur lit, dépose, remplace et efface dans son dossier `<son id>/…`, l'admin gère tout,
 personne d'autre n'y accède ; le bucket lui-même est créé par `supabase/seed.sql`.
-Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`.
+Preuve : `tests/integration/rapports-de-bug-non-reecrits.test.ts`. La description est facultative,
+vide si l'auteur n'a rien écrit (`20261223071735`, 5 000 caractères au plus ; preuve :
+`tests/integration/signalement-phrase-facultative.test.ts`).
 Conservation (`20261218235423`, écart D48) : `list_expired_bug_reports(p_limit)` (serveur seul,
 `SECURITY INVOKER`, 1000 lignes au plus) rend les rapports traités depuis plus de 90 jours
 (`resolved_at`) ou créés il y a plus d'un an, avec **tous les fichiers de leur dossier**
@@ -1514,10 +1631,17 @@ dépose aussi, par l'API du stockage, des fichiers qu'aucun rapport ne nomme.
 `delete_user_account` vide aussi (`20261218235423`, écart D50) `old_values`, `new_values`,
 `ip_address` et `user_agent` des lignes d'`audit_logs` de l'élève (même définition que la policy
 « Users can view audit logs for their own data », plus ses lignes d'exercices par `record_id`),
-avant ses effacements ; date, action, table, auteur et ligne visée restent. La purge du dimanche
+avant ses effacements ; date, action, table, auteur et ligne visée restent. Depuis
+`20261221111602` (écarts L218, L220), ce vidage est la fonction `minimize_account_audit_logs`
+(serveur seul) : la route de suppression la rejoue après `auth.admin.deleteUser`, pour une ligne
+écrite par l'élève entre les deux ; `delete_user_account` remet aussi à NULL
+`profiles.status_changed_by` quand il vaut l'élève, et vide les lignes d'audit de ces profils qui
+copient son identifiant. Index d'`audit_logs` : `user_id`, `(table_name, record_id)`, et
+`student_id` des valeurs (partiels), un par branche du vidage. La purge du dimanche
 efface `account_deletion_audit` à **1 an** (`cleanup_account_deletion_audit`), sauf les lignes à
-`storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers.
-Preuve : `tests/integration/purges-conformite.test.ts`.
+`storage_removed_at` nul dont `cleanup_result.storage_paths` nomme encore des fichiers ; celles-ci
+perdent leur IP et leur navigateur (écart L217).
+Preuve : `tests/integration/purges-conformite.test.ts`, `purges-conformite-suite.test.ts`.
 
 _Vérifié le 2026-12-08._
 

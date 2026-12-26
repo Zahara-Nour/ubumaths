@@ -94,6 +94,8 @@ export interface MathInlineNode extends BaseNode {
 	detail?: DetailKind;
 	/** Formule dans un texte coloré `[…]{.orange}` (ADR 0042) */
 	color?: NamedColor;
+	/** Formule dans du gras `**…**` : en gras elle aussi (V401) */
+	bold?: boolean;
 }
 
 /**
@@ -591,6 +593,7 @@ export type { FigureNode } from './figure';
 export type { StatChartNode } from './stat-chart';
 export type { QrNode } from './qr';
 export type { EngrenagesNode } from './engrenages';
+export type { TriNode } from './tri';
 export type { ScratchNode } from './scratch';
 export type { HorlogeNode } from './horloge';
 export type { TortueNode } from './tortue';
@@ -598,6 +601,7 @@ export type { CalculNode } from './calcul';
 export type { RobotNode } from './robot';
 export type { LabyrintheNode } from './labyrinthe';
 export type { RayerNode } from './rayer';
+export type { TraverserNode } from './traverser';
 export type { YohakuNode } from './yohaku';
 export type { TableurNode } from './tableur';
 export type { EchiquierNode } from './echiquier';
@@ -624,6 +628,7 @@ import type { FigureNode } from './figure';
 import type { StatChartNode } from './stat-chart';
 import type { QrNode } from './qr';
 import type { EngrenagesNode } from './engrenages';
+import type { TriNode } from './tri';
 import type { ScratchNode } from './scratch';
 import type { HorlogeNode } from './horloge';
 import type { TortueNode } from './tortue';
@@ -631,6 +636,7 @@ import type { CalculNode } from './calcul';
 import type { RobotNode } from './robot';
 import type { LabyrintheNode } from './labyrinthe';
 import type { RayerNode } from './rayer';
+import type { TraverserNode } from './traverser';
 import type { YohakuNode } from './yohaku';
 import type { TableurNode } from './tableur';
 import type { EchiquierNode } from './echiquier';
@@ -670,6 +676,7 @@ export type BlockNode =
 	| StatChartNode
 	| QrNode
 	| EngrenagesNode
+	| TriNode
 	| ScratchNode
 	| HorlogeNode
 	| TortueNode
@@ -677,6 +684,7 @@ export type BlockNode =
 	| RobotNode
 	| LabyrintheNode
 	| RayerNode
+	| TraverserNode
 	| YohakuNode
 	| TableurNode
 	| EchiquierNode

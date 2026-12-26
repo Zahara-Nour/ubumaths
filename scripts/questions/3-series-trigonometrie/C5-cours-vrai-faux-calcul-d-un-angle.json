@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}À la calculatrice, en degrés : $\\cos^{-1}(0{,}5)=60^\\circ$.",
+					"{{solution:html}}. À la calculatrice, en degrés : $\\cos^{-1}(0{,}5)=60^\\circ$.",
 					"C'est une valeur exacte : $\\cos60^\\circ=0{,}5$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le cosinus est le quotient du côté adjacent par l'hypoténuse, le plus long côté : il est toujours plus petit que $1$.",
+					"{{solution:html}}. Le cosinus est le quotient du côté adjacent par l'hypoténuse, le plus long côté : il est toujours plus petit que $1$.",
 					"La calculatrice affiche d'ailleurs une erreur pour $\\cos^{-1}(1{,}2)$."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La somme des angles d'un triangle est $180^\\circ$, et l'angle droit en prend $90^\\circ$.",
+					"{{solution:html}}. La somme des angles d'un triangle est $180^\\circ$, et l'angle droit en prend $90^\\circ$.",
 					"$\\widehat{ACB}=90^\\circ-35^\\circ=55^\\circ$."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est l'inverse : $\\cos30^\\circ\\approx0{,}87$ et $\\cos60^\\circ=0{,}5$.",
+					"{{solution:html}}. C'est l'inverse : $\\cos30^\\circ\\approx0{,}87$ et $\\cos60^\\circ=0{,}5$.",
 					"Quand l'angle grandit, le côté adjacent raccourcit par rapport à l'hypoténuse : le cosinus diminue."
 				]
 			},

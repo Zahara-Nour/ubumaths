@@ -203,7 +203,7 @@ export function simulateCommand(
 		const count = outcome.value.counts[i];
 		const typedValue = typedAs([values], value);
 		const typedProbability = typedAs([probabilities], probabilities.values[i]);
-		return `${typedValue} : ${count} fois, fréquence ${frequency(count, n)} — probabilité ${typedProbability}`;
+		return `${typedValue} : ${grouped(count)} fois, fréquence ${frequency(count, n)} — probabilité ${typedProbability}`;
 	});
 	const draws = `${grouped(n)} ${n === 1 ? 'tirage' : 'tirages'}`;
 	return {

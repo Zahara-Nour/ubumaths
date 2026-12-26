@@ -85,7 +85,7 @@
 	// Show toast on form result
 	$effect(() => {
 		if (form?.success) {
-			toaster.success(form.message || 'Operation reussie');
+			toaster.success(form.message || 'Opération réussie');
 		} else if (form?.message) {
 			toaster.error(form.message);
 		}
@@ -104,13 +104,13 @@
 			<div class="flex-1">
 				<h1 class="text-3xl font-bold">Templates de mise en page</h1>
 				<p class="text-muted-foreground">
-					Gerez vos templates Typst pour personnaliser la mise en page de vos feuilles
+					Gérez vos templates Typst pour personnaliser la mise en page de vos feuilles
 				</p>
 			</div>
 			<div class="flex gap-2">
 				<Button variant="outline" onclick={() => (showDefaultsDialog = true)}>
 					<Sparkles class="mr-2 h-4 w-4" />
-					Templates par defaut
+					Templates par défaut
 				</Button>
 				<Button href="/dashboard/teacher/contenu/worksheets/templates/new">
 					<Plus class="mr-2 h-4 w-4" />
@@ -155,7 +155,7 @@
 
 	<!-- Results count -->
 	<div class="text-sm text-muted-foreground">
-		{data.pagination.total} template{data.pagination.total > 1 ? 's' : ''} trouve{data.pagination
+		{data.pagination.total} template{data.pagination.total > 1 ? 's' : ''} trouvé{data.pagination
 			.total > 1
 			? 's'
 			: ''}
@@ -169,7 +169,7 @@
 					<Table.Row>
 						<Table.Head>Nom</Table.Head>
 						<Table.Head>Description</Table.Head>
-						<Table.Head>Cree le</Table.Head>
+						<Table.Head>Créé le</Table.Head>
 						<Table.Head class="w-16"></Table.Head>
 					</Table.Row>
 				</Table.Header>
@@ -177,8 +177,8 @@
 					{#if data.templates.length === 0}
 						<Table.Row>
 							<Table.Cell colspan={4} class="py-8 text-center text-muted-foreground">
-								Aucun template trouve. Creez votre premier template ou utilisez un template par
-								defaut !
+								Aucun template trouvé. Créez votre premier template ou utilisez un template par
+								défaut !
 							</Table.Cell>
 						</Table.Row>
 					{:else}
@@ -287,7 +287,7 @@
 				disabled={data.pagination.page === 1}
 				onclick={() => goToPage(data.pagination.page - 1)}
 			>
-				Precedent
+				Précédent
 			</Button>
 			<span class="text-sm text-muted-foreground">
 				Page {data.pagination.page} sur {data.pagination.totalPages}
@@ -307,9 +307,9 @@
 <Dialog.Root bind:open={showDefaultsDialog}>
 	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-hidden">
 		<Dialog.Header>
-			<Dialog.Title>Templates par defaut</Dialog.Title>
+			<Dialog.Title>Templates par défaut</Dialog.Title>
 			<Dialog.Description>
-				Selectionnez un template par defaut pour creer votre propre version personnalisable
+				Sélectionnez un template par défaut pour créer votre propre version personnalisable
 			</Dialog.Description>
 		</Dialog.Header>
 
@@ -356,7 +356,7 @@
 							if (result.type === 'redirect') {
 								await update({ navigate: false });
 							} else if (result.type === 'failure') {
-								toaster.error('Erreur lors de la creation');
+								toaster.error('Erreur lors de la création');
 							}
 							creatingFromDefault = null;
 						};
@@ -364,7 +364,7 @@
 				>
 					<input type="hidden" name="template_id" value={selectedDefault.id} />
 					<Button type="submit" disabled={creatingFromDefault !== null}>
-						{creatingFromDefault ? 'Creation...' : `Utiliser "${selectedDefault.name}"`}
+						{creatingFromDefault ? 'Création...' : `Utiliser "${selectedDefault.name}"`}
 					</Button>
 				</form>
 			{/if}

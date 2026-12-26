@@ -39,7 +39,7 @@ Lire **en entier** `CLAUDE.md` et `MEMORY.md` (c'est ce qui est chargé à chaqu
 
 Chercher, dans cet ordre :
 
-1. **Doublons entre les deux** — une ligne de l'index dont la règle est déjà dans `CLAUDE.md` → la passer dans la section « Archives » de `MEMORY.md` (le détail reste dans son fichier). Dans l'autre sens : un paragraphe de `CLAUDE.md` qui répète une doc de `docs/pratiques/` → garder la règle en une ligne + le lien.
+1. **Doublons entre les deux** — une ligne de l'index dont la règle est déjà dans `CLAUDE.md` → la passer dans `archives.md`, section des règles déjà dans `CLAUDE.md` (le détail reste dans son fichier). Dans l'autre sens : un paragraphe de `CLAUDE.md` qui répète une doc de `docs/pratiques/` → garder la règle en une ligne + le lien.
 2. **Projets clos** de « Projets — en cours » → `archives.md` (« clos, la leçon qui reste »), en gardant la leçon en quelques mots.
 3. **Explications dans `CLAUDE.md`** (mesures, incidents, dates) → vers [claude-md-pourquoi.md](../../../docs/pratiques/claude-md-pourquoi.md) ; la règle reste.
 4. **Doublons dans la mémoire** — deux fichiers qui disent la même chose → fusion.

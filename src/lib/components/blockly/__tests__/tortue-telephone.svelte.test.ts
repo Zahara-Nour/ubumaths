@@ -1,8 +1,10 @@
 import * as Blockly from 'blockly';
-import { afterEach, describe, expect, it } from 'vitest';
+import { tick } from 'svelte';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 
+import { PAUSE_DEPART_MS } from '#lib/shared/blockly/tortue/animation.ts';
 import TortueBacASable from '../TortueBacASable.svelte';
 
 // Sur téléphone (sous `lg`), un seul panneau à la fois : onglets « Blocs » / « Tortue ».
@@ -19,6 +21,14 @@ function quadrillage() {
 /** Pose « avancer de 2 » dans l'espace de travail créé par le composant. */
 async function poserAvancer(): Promise<void> {
 	await expect.element(panneauBlocs()).toBeVisible();
+	const espace = Blockly.getMainWorkspace();
+	// Blockly annonce ses changements en différé, et chacun remet le tracé à zéro : on attend le
+	// dernier (fin du chargement) avant de rendre la main
+	const charge = new Promise<void>((resolve) => {
+		espace.addChangeListener((event) => {
+			if (event.type === Blockly.Events.FINISHED_LOADING) resolve();
+		});
+	});
 	Blockly.serialization.workspaces.load(
 		{
 			blocks: {
@@ -32,11 +42,21 @@ async function poserAvancer(): Promise<void> {
 				]
 			}
 		},
-		Blockly.getMainWorkspace()
+		espace
 	);
+	await charge;
+}
+
+/**
+ * Arrête l'horloge de l'animation : elle n'avance plus que par `vi.advanceTimersByTime`. Sans
+ * cela, un clic lent (CI chargée) tombe après la pause de départ, et le test échoue (écart L243).
+ */
+function figerAnimation(): void {
+	vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
 }
 
 afterEach(async () => {
+	vi.useRealTimers();
 	await page.viewport(1280, 900);
 });
 
@@ -84,14 +104,17 @@ describe('Pause au départ', () => {
 		await page.viewport(390, 844);
 		await render(TortueBacASable);
 		await poserAvancer();
+		figerAnimation();
 		await page.getByRole('button', { name: 'Lancer' }).click();
 		await expect
 			.element(quadrillage())
 			.toHaveAttribute('aria-label', 'Tracé de la tortue : 0 segment');
-		await new Promise((r) => setTimeout(r, 200));
+		vi.advanceTimersByTime(PAUSE_DEPART_MS - 1);
+		await tick();
 		await expect
 			.element(quadrillage())
 			.toHaveAttribute('aria-label', 'Tracé de la tortue : 0 segment');
+		vi.advanceTimersByTime(1);
 		await expect
 			.element(quadrillage())
 			.toHaveAttribute('aria-label', 'Tracé de la tortue : 1 segment');
@@ -103,10 +126,12 @@ describe('Tout de suite pendant la pause', () => {
 		await page.viewport(390, 844);
 		await render(TortueBacASable);
 		await poserAvancer();
+		figerAnimation();
 		await page.getByRole('button', { name: 'Lancer' }).click();
 		await page.getByRole('button', { name: 'Tout de suite' }).click();
+		// L'horloge n'a pas avancé : le tracé ne vient que du bouton
 		await expect
-			.element(quadrillage(), { timeout: 300 })
+			.element(quadrillage())
 			.toHaveAttribute('aria-label', 'Tracé de la tortue : 1 segment');
 	});
 });

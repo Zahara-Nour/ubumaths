@@ -1,0 +1,436 @@
+{
+	"id": "8af22815-8c2a-4413-bad8-168028fcb30a",
+	"title": "Réduire une expression",
+	"description": "Coefficients positifs",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "p",
+				"expression": "a|b|c"
+			},
+			{
+				"name": "q",
+				"expression": "2..9"
+			},
+			{
+				"name": "r",
+				"expression": "2..9"
+			},
+			{
+				"name": "s",
+				"expression": "a|b|c!p"
+			},
+			{
+				"name": "t",
+				"expression": "2..9"
+			},
+			{
+				"name": "u",
+				"expression": "2..9"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout sur une lettre",
+							"answer": "{{eval:(q+r+t+u)*p}}",
+							"message": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+						},
+						{
+							"label": "Lettres au carré",
+							"answer": "{{eval:(q+r)*p^2+(t+u)*s^2}}",
+							"message": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+						},
+						{
+							"label": "Un groupe oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{eval:qp}}+{{eval:rp}}+{{eval:ts}}+{{eval:us}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}}\\textcolor{{{color:primary.0}}}{{{p}}}+{{r}}\\textcolor{{{color:primary.0}}}{{{p}}}+{{t}}\\textcolor{{{color:primary.1}}}{{{s}}}+{{u}}\\textcolor{{{color:primary.1}}}{{{s}}}               &= ({{q}}+{{r}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}} + ({{t}}+{{u}}) \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{eval:q+r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} + {{eval:t+u}} \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout sur une lettre",
+							"answer": "{{eval:(q+r+t+u)*p}}",
+							"message": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+						},
+						{
+							"label": "Lettres au carré",
+							"answer": "{{eval:(q+r)*p^2+(t+u)*s^2}}",
+							"message": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+						},
+						{
+							"label": "Un groupe oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:qp}}+{{eval:ts}}+{{eval:rp}}+{{eval:us}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}}\\textcolor{{{color:primary.0}}}{{{p}}} + {{t}}\\textcolor{{{color:primary.1}}}{{{s}}} + {{r}}\\textcolor{{{color:primary.0}}}{{{p}}}+{{u}}\\textcolor{{{color:primary.1}}}{{{s}}}               &= ({{q}}+{{r}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}} + ({{t}}+{{u}}) \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{eval:q+r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} + {{eval:t+u}} \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"label": "Tout sur une lettre",
+							"answer": "{{eval:(q+r+t+u)*p}}",
+							"message": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+						},
+						{
+							"label": "Lettres au carré",
+							"answer": "{{eval:(q+r)*p^2+(t+u)*s^2}}",
+							"message": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+						},
+						{
+							"label": "Un groupe oublié",
+							"answer": "{{eval:(q+r)*p}}",
+							"message": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{eval:qp}}+{{eval:ts}}+{{eval:us}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{q}}\\textcolor{{{color:primary.0}}}{{{p}}} + {{t}}\\textcolor{{{color:primary.1}}}{{{s}}} + {{u}}\\textcolor{{{color:primary.1}}}{{{s}}} + {{r}}\\textcolor{{{color:primary.0}}}{{{p}}}               &= ({{q}}+{{r}}) \\times \\textcolor{{{color:primary.0}}}{{{p}}} + ({{t}}+{{u}}) \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{eval:q+r}} \\times \\textcolor{{{color:primary.0}}}{{{p}}} + {{eval:t+u}} \\times \\textcolor{{{color:primary.1}}}{{{s}}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["14b+6c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "bonne réponse 14b+6c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3c+3c+7b+7b"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "expression recopiée 3c+3c+7b+7b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6c+14b"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "6c+14b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20bc"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "20bc",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["14b+6c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "bonne réponse 14b+6c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3c+7b+3c+7b"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "expression recopiée 3c+7b+3c+7b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["14b+6c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "bonne réponse 14b+6c",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3c+7b+7b+3c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "3",
+				"s": "b|b",
+				"t": "7",
+				"u": "7"
+			},
+			"description": "expression recopiée 3c+7b+7b+3c",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : v0, tout sur une lettre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["16c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettres au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c^2+9b^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, un groupe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, tout sur une lettre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["16c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettres au carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c^2+9b^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, un groupe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, tout sur une lettre",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["16c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout regroupé sur une seule lettre : on ne regroupe que les termes qui ont la même lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, lettres au carré",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c^2+9b^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis les lettres au carré : en réduisant, chaque lettre reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, un groupe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "4",
+				"s": "b|b",
+				"t": "7",
+				"u": "2"
+			},
+			"answers": ["7c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les termes de l'autre lettre : regroupe-les aussi."
+			}
+		}
+	],
+	"rangement": {
+		"pointsAjoutes": ["5-039"]
+	}
+}

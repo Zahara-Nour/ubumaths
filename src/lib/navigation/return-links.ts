@@ -252,6 +252,15 @@ const STUDENT_WORK_RETURN: ReturnLink = {
 	label: 'Retour à Mon travail'
 };
 
+/** Série donnée par le prof à cet élève : son identifiant de don (`?don=<uuid>`, chantier `donner-serie`) */
+export const SERIES_ASSIGNMENT_PARAM = 'don';
+
+/** Le don lu dans l'adresse d'un entraînement ; `null` s'il manque ou n'est pas un uuid. */
+export function seriesAssignmentOf(searchParams: ReadonlyURLSearchParams): string | null {
+	const value = searchParams.get(SERIES_ASSIGNMENT_PARAM);
+	return value && UUID_PATTERN.test(value) ? value : null;
+}
+
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
  * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier

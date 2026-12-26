@@ -1,0 +1,30 @@
+{
+	"title": "La fonction a + b ln(x + 1)/(x + 1), puis une aire",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"logarithme",
+		"derivation",
+		"convexite",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral"
+	],
+	"points": [
+		"1SPE-270",
+		"TSPE-419",
+		"TSPE-413",
+		"TSPE-404",
+		"TSPE-580",
+		"TSPE-596",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-487"
+	],
+	"tags": [],
+	"official": "26-MATJ1ME1",
+	"notes": [
+		"A : le sujet officiel écrit « la courbe représentative de la fonction f sur [0 ; +∞[ » alors que le graphique montre aussi des abscisses négatives. Énoncé gardé, remarque dans la correction."
+	]
+}

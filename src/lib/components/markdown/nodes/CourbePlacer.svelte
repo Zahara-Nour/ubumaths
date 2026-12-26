@@ -336,7 +336,7 @@
 	function valueAt(event: { clientX: number; clientY: number }): CourbePlacedPoint | null {
 		const frame = frameOf();
 		if (frame === null) return null;
-		const { width, height } = courbeFrame(spec.size);
+		const { width, height } = courbeFrame(spec);
 		const w = spec.window;
 		const px = (event.clientX - frame.rect.left) / frame.scale - COURBE_PAD;
 		const py = (event.clientY - frame.rect.top) / frame.scale - COURBE_PAD;
@@ -353,7 +353,7 @@
 	}): { i: number; distance: number }[] {
 		const frame = frameOf();
 		if (frame === null) return [];
-		const { width, height } = courbeFrame(spec.size);
+		const { width, height } = courbeFrame(spec);
 		const w = spec.window;
 		return positions.flatMap((p, i) => {
 			if (p === null || isFixed(i)) return [];

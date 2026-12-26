@@ -1,0 +1,275 @@
+{
+	"id": "9356e80e-54a5-4a3d-b581-77d4f5c4dd4c",
+	"title": "Réduire une somme",
+	"description": "Coefficients positifs, $2$ littéraux identiques",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"label": "Lettre au carré",
+							"answer": "{{eval:(q+r)*p^2}}",
+							"message": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+						},
+						{
+							"label": "Nombres multipliés",
+							"answer": "{{if:q*r!=q+r|{{eval:(q*r)*p}}|{{eval:(q+r)*p^2}}}}",
+							"message": "{{if:q*r!=q+r|Tu as multiplié les nombres devant la lettre : pour réduire une somme, on les additionne.|Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant.}}"
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{eval:q+r}}",
+							"message": "Tu as oublié la lettre : le résultat est un nombre de fois la lettre."
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:qp}}+{{eval:rp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:qp}}+{{eval:rp}}               &= ({{q}}+{{r}}) \\times {{p}} \\\\               &= {{eval:q+r}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"label": "Lettre au carré",
+							"answer": "{{if:r!=q|{{eval:(r-q)*p^2}}|{{eval:(q*r)*p}}}}",
+							"message": "{{if:r!=q|Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant.|Tu as multiplié les nombres devant la lettre : pour réduire une différence, on les soustrait.}}"
+						},
+						{
+							"label": "Nombres multipliés",
+							"answer": "{{eval:(q*r)*p}}",
+							"message": "Tu as multiplié les nombres devant la lettre : pour réduire une différence, on les soustrait."
+						},
+						{
+							"label": "Lettre oubliée",
+							"answer": "{{if:r!=q|{{eval:r-q}}|{{eval:(q*r)*p}}}}",
+							"message": "{{if:r!=q|Tu as oublié la lettre : le résultat est un nombre de fois la lettre.|Tu as multiplié les nombres devant la lettre : pour réduire une différence, on les soustrait.}}"
+						}
+					]
+				}
+			],
+			"statement": "Réduis :\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "a|b|c"
+				},
+				{
+					"name": "q",
+					"expression": "1..8"
+				},
+				{
+					"name": "r",
+					"expression": "q..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "{{eval:rp}}-{{eval:qp}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{eval:rp}}-{{eval:qp}}               &= ({{r}}-{{q}}) \\times {{p}} \\\\               &= {{eval:r-q}} \\times {{p}} \\\\               &= {{solution}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["4c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "bonne réponse 4c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2c+2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "expression recopiée 2c+2c",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4c+0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["nullTerms"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "2"
+			},
+			"description": "4c+0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["c"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "bonne réponse c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3c-2c"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "expression recopiée 3c-2c",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1c"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["factorOne"]
+			},
+			"variables": {
+				"p": "c|c",
+				"q": "2",
+				"r": "3"
+			},
+			"description": "1c",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : v0, lettre au carré",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["11c^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, nombres multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["28c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les nombres devant la lettre : pour réduire une somme, on les additionne."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, lettre oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "c|c",
+				"q": "4",
+				"r": "7"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : le résultat est un nombre de fois la lettre."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre au carré",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["5c^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis la lettre au carré : en réduisant, on calcule avec les nombres devant la lettre, qui reste sans exposant."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, nombres multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["24c"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les nombres devant la lettre : pour réduire une différence, on les soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, lettre oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "c|c",
+				"q": "3",
+				"r": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la lettre : le résultat est un nombre de fois la lettre."
+			}
+		}
+	]
+}

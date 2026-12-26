@@ -1,0 +1,125 @@
+{
+	"id": "e842992f-b98e-41d8-95eb-b170cdef3c43",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-098"
+	},
+	"title": "Cours : vrai ou faux sur la formule d'une dépendance",
+	"description": "Vrai ou faux : prix fixe ajouté, prix répété multiplié (p = 4 + 2n) ; p = n + 5 au lieu de 5n ; une formule donne toutes les valeurs d'un tableau",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "« À la médiathèque, l'inscription coûte $4$ €, puis chaque film emprunté coûte $2$ €. » Le prix à payer pour $n$ films est $p = 4 + 2n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. L'inscription se paie une seule fois : on l'**ajoute**. Les films se répètent : $2$ € multipliés par le nombre de films, $2n$.",
+					"Pour $3$ films : $p = 4 + 2 \\times 3 = 10$ €."
+				]
+			},
+			"hint": "Qu'est-ce qui se paie une seule fois ? Qu'est-ce qui se répète ?"
+		},
+		{
+			"statement": "« Un cahier coûte $5$ €. » Le prix à payer pour $n$ cahiers est $p = n + 5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque cahier coûte $5$ € : $n$ cahiers coûtent $5$ fois $n$, $p = 5n$.",
+					"Avec $p = n + 5$, $3$ cahiers coûteraient $8$ € au lieu de $15$ €."
+				]
+			},
+			"hint": "Combien coûtent $3$ cahiers ?"
+		},
+		{
+			"statement": "Avec la formule d'une dépendance, on peut calculer la valeur qui correspond à n'importe quelle valeur de départ, et donc compléter tout un tableau de valeurs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La formule dit comment on passe de la valeur de départ à la valeur obtenue : on l'applique à chaque colonne."
+				]
+			},
+			"hint": "À quoi sert une formule quand on remplit un tableau ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

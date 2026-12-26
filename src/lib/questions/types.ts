@@ -308,7 +308,10 @@ export interface BlankDefaults extends CalculusBlankFields {
  * d'erreur deviné. La note ne change pas : faux reste faux.
  */
 export interface ExpectedError {
-	/** Réponse fausse, écrite comme une réponse attendue (variables permises : `{{eval:a-b}}`) */
+	/**
+	 * Réponse fausse, écrite comme une réponse attendue (variables permises :
+	 * `{{eval:a-b}}`) ; case choix : l'indice d'UNE mauvaise option (0 = la première)
+	 */
 	answer: string;
 	/** Message à l'élève (variables et `$…$` permis) */
 	message: string;
@@ -446,7 +449,8 @@ export interface TemplateBlank extends CalculusBlankFields {
 	/**
 	 * Erreurs prévues (chantier `idees-format`, idée 3) : « si l'élève répond
 	 * `{{eval:a-b}}`, lui écrire : “Tu as soustrait au lieu d'additionner.” ».
-	 * Case à écriture mathématique ordinaire seulement. Voir `ExpectedError`.
+	 * Case à écriture mathématique ordinaire, case texte tapée, ou case choix
+	 * (outil 124 : `answer` = indice d'origine d'une mauvaise option). Voir `ExpectedError`.
 	 */
 	expectedErrors?: ExpectedError[];
 	/**
@@ -819,6 +823,7 @@ export type BuildKind =
 	| 'robot'
 	| 'labyrinthe'
 	| 'rayer'
+	| 'traverser'
 	| 'yohaku'
 	| 'tableur'
 	| 'echiquier'
@@ -845,6 +850,7 @@ export function buildKindName(kind: BuildKind): string {
 	if (kind === 'robot') return 'robot à produire ou à exécuter';
 	if (kind === 'labyrinthe') return 'labyrinthe à parcourir';
 	if (kind === 'rayer') return 'grille à rayer';
+	if (kind === 'traverser') return 'grille à traverser';
 	if (kind === 'yohaku') return 'grille à remplir';
 	if (kind === 'tableur') return 'formule de tableur';
 	if (kind === 'echiquier') return 'échiquier à construire';
@@ -938,6 +944,8 @@ export interface InstanceBlank extends CalculusBlankFields {
 		 * (`questions/graded-part.ts`), son tracé gardé dans la réponse
 		 */
 		work?: true;
+		/** Épure (`gestes:`, chantier `epures-achras`) : un défi, écarté des jeux de classe */
+		epure?: true;
 	};
 	/**
 	 * Case « choix » portée par un bloc ```choix (`type: 'choice'`). `expectedAnswer`
@@ -1175,6 +1183,8 @@ export type GenerationResult =
 	| {
 			success: false;
 			errors: string[]; // List of error messages
+			/** Bug du générateur, pas une erreur de l'auteur : message fixe, détail au journal */
+			internal?: true;
 	  };
 
 // ============================================================================

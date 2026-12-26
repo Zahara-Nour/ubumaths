@@ -120,6 +120,10 @@ export interface CourbeAsymptote {
 
 export interface CourbeArea {
 	functionName: string;
+	/** Seconde courbe : l'aire est entre les deux, sinon entre la courbe et l'axe des abscisses */
+	secondName?: string;
+	/** Hachures et contour au lieu d'un fond uni (`hachures` en fin de ligne) */
+	hatched?: boolean;
 	from: number;
 	to: number;
 	line: number;
@@ -332,6 +336,8 @@ export interface CourbeSpec {
 	/** Absent dans une spécification antérieure aux tangentes */
 	tangents?: CourbeTangent[];
 	size: CourbeSize;
+	/** `repere: orthonormé` : le cadre prend la forme de la fenêtre ; absent = cadre 4:3 */
+	orthonormal?: true;
 	description: string | null;
 	/**
 	 * Points à placer (`placer:`, 1 à 6), dans l'ordre écrit : les RÉPONSES

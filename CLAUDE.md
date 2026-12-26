@@ -37,6 +37,7 @@ pnpm prevenir <lien | question | geste "…">   # la session ATTEND un geste de 
 pnpm retours [<n> | --liste]        # retours du bouton « Signaler » → pratiques/signaler-depuis-la-page.md
 pnpm ecarts [rejouer | ajouter … | lancer]   # registre des écarts → pratiques/registre-des-ecarts.md
 pnpm outils [lancer | reserver <lot>] [--essai]   # lots des outils manquants → skill /prendre-outil
+pnpm classiques [lancer | reserver <lot>] [--essai]   # chapitres des grands classiques → skill /classiques-chapitre
 pnpm nuit                           # bilan de la tâche de nuit → pratiques/tache-de-nuit.md
 pnpm maintenance:on / :off          # mode maintenance prod
 pnpm pr:merger [<n>] [--essai]      # attend la CI, merge, retire worktree et branche → git-workflow.md § 3
@@ -65,7 +66,7 @@ pnpm deploy:prod                    # mise en prod + version — SUR DEMANDE DE 
 
 - Jamais « approuves-tu cette migration ? ». **Avant le SQL**, la question d'accès en français : « qui pourra lire quoi, qu'il ne pouvait pas lire avant ? ».
 - Additive → `db:migrate` au merge, depuis la branche mergée ; destructive → seulement après le `deploy:prod` qui livre le code qui n'en dépend plus.
-- `db:migrate` **autonome** (jamais depuis une tâche planifiée) si (1) question d'accès tranchée par David ; (2) tests d'intégration **rouges sans la migration** ; (3) `security-auditor` sans finding bloquant ; (4) additive, rollback en commentaire. Sinon **stop et le dire**.
+- `db:migrate` **autonome** (jamais depuis une tâche planifiée) si (1) question d'accès tranchée par David ; (2) tests d'intégration **rouges sans la migration** ; (3) `security-auditor` sans finding bloquant ; (4) additive, rollback en commentaire. Sinon **stop et le dire**. Il pousse **toutes** les migrations en attente : lister avant (`pnpm exec supabase migration list --linked`) ; celle d'une autre session attend → stop. Scripts de contenu en prod (`publier-lot --publier`…) : David seul.
 - ⛔ **Destructive** (`DROP`, `DELETE`, perte de donnée) : **toujours s'arrêter** et expliquer en français ce qui sera perdu.
 - ⚠️ **Avant tout `DROP`** : (1) **usages** : `grep -rn "<objet>" src` (chaînes PostgREST et Zod compris) = zéro ; (2) **données** réconciliées. **Le grep se colle dans le message.**
 - « Explique-moi cette migration » → qui gagne quel accès, ce qui casserait si elle était fausse ; pas le SQL.
@@ -125,7 +126,7 @@ Un refus RLS rend **zéro ligne, sans erreur** (`if (error) throw` ne le voit pa
 
 - **Pas d'agent** : bug ciblé 1-2 fichiers connus · modif < 20 lignes · recherche Read/Grep · < 5 min.
 - **Agent** : > 3 étapes ET code important ET plusieurs fichiers ET expertise ; briefs plafonnés.
-- **Modèle = celui du frontmatter de l'agent, ne pas le surcharger.** `Explore`, `general-purpose`, `fork`, `agent()` héritent d'Opus → passer `model` : **haiku** chercher / tests / CI ; **sonnet** coder, relire ; **opus** mathAST, géométrie, pédagogie, RLS, débogage résistant. **Workflow** : gros chantier seulement, jamais pour 1-2 fichiers.
+- **Modèle = celui du frontmatter de l'agent, ne pas le surcharger**, sauf la revue en `opus` (§ Planning, point 4) et le gros lot de `/automatismes` (`pedagogy-expert` en `sonnet`). `Explore`, `general-purpose`, `fork`, `agent()` héritent d'Opus → passer `model` : **haiku** chercher / tests / CI ; **sonnet** coder, relire ; **opus** mathAST, géométrie, pédagogie, RLS, débogage résistant. **Workflow** : gros chantier seulement, jamais pour 1-2 fichiers.
 - Un agent peut lancer `check:incremental` et des tests ciblés ; ⛔ `pnpm check`/`build`/`lint` complets réservés à la session principale.
 
 ## Planning (plans multi-phases)

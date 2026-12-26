@@ -1,0 +1,24 @@
+{
+	"title": "Des courriels classés indésirables par la messagerie",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-303",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Listes de l'énoncé : minuscules et points-virgules harmonisés.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

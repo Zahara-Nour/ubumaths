@@ -51,13 +51,28 @@ const NEUTRAL_RESPONSES: Record<string, TableResponse> = {
 	},
 	// Distribution sans groupe (ADR 0054) : toute la classe au réglage de la distribution
 	worksheet_assignment_groups: { data: [], error: null },
-	worksheet_assignment_group_members: { data: [], error: null }
+	worksheet_assignment_group_members: { data: [], error: null },
+	// Tags des exercices (mention « Grand classique ») : aucun
+	resource_tags: { data: [], error: null }
 };
 
 /** Fonctions appelées par toutes les routes de la copie : réponse neutre (ADR 0050, Q9) */
 const NEUTRAL_RPC: Record<string, TableResponse> = {
 	student_worksheet_version_total_points: { data: null, error: null }
 };
+
+/** Le client du dernier `tableMock` : le client service lit les mêmes tables que l'élève */
+let latestClient: SupabaseClient<Database> | null = null;
+
+/** À passer à `vi.mock('#lib/server/serviceRoleClient.ts', …)` */
+export function serviceClientMock() {
+	return {
+		createServiceRoleClient: () => {
+			if (!latestClient) throw new Error('serviceClientMock : aucun tableMock créé');
+			return latestClient;
+		}
+	};
+}
 
 export function tableMock(
 	responses: Record<string, TableResponse>,
@@ -74,7 +89,7 @@ export function tableMock(
 			responses[table] ??
 			NEUTRAL_RESPONSES[table] ?? { data: null, error: { message: `table inattendue : ${table}` } };
 		const query: Record<string, unknown> = {};
-		for (const method of ['in', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
+		for (const method of ['in', 'or', 'order', 'limit', 'neq', 'is', 'delete', 'range']) {
 			query[method] = () => query;
 		}
 		query.eq = (column: string, value: unknown) => {
@@ -120,6 +135,7 @@ export function tableMock(
 		}
 	} as unknown as SupabaseClient<Database>;
 
+	latestClient = client;
 	return { client, tablesRead, writes, rpcCalls, eqs, selects };
 }
 

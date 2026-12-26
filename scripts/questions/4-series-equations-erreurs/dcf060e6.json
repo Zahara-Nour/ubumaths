@@ -1,0 +1,798 @@
+{
+	"id": "dcf060e6-647c-40c7-b5e4-9bb680010bc6",
+	"title": "Équation linéaire du premier degré",
+	"description": "Coefficients relatifs - Second membre nul",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "1..9!a"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:-a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{eval:-b-a}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x+{{b}}=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{a}}x\\textcolor{{{color:primary.0}}}{+{{b}}}=0               & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{{{a}}}x = \\textcolor{{{color:primary.0}}}{-{{b}}} \\\\               & \\quad \\lrArr \\quad  x = \\frac{-{{b}}}{\\textcolor{{{color:primary.1}}}{{{a}}}} \\\\               {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= -\\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}            \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:-a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{eval:-b-a}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{b}}+{{a}}x=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}             \\textcolor{{{color:primary.0}}}{{{b}}}+{{a}}x=0             & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{{{a}}}x = \\textcolor{{{color:primary.0}}}{-{{b}}} \\\\             & \\quad \\lrArr \\quad  x = \\frac{-{{b}}}{\\textcolor{{{color:primary.1}}}{{{a}}}} \\\\             {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= -\\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}          \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:-b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{if:b-a!=b/a|{{eval:b-a}}|{{eval:-b/a}}}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x-{{b}}=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               {{a}}x\\textcolor{{{color:primary.0}}}{-{{b}}}=0               & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{{{a}}}x = \\textcolor{{{color:primary.0}}}{{{b}}} \\\\               {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}            \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:-b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{if:b-a!=b/a|{{eval:b-a}}|{{eval:-b/a}}}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$-{{b}}+{{a}}x=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}             \\textcolor{{{color:primary.0}}}{-{{b}}}+{{a}}x=0             & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{{{a}}}x = \\textcolor{{{color:primary.0}}}{{{b}}} \\\\             {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}          \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:-b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{if:b-a!=b/a|{{eval:b-a}}|{{eval:-b/a}}}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$-{{a}}x+{{b}}=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               -{{a}}x\\textcolor{{{color:primary.0}}}{+{{b}}}=0               & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{-{{a}}}x = \\textcolor{{{color:primary.0}}}{-{{b}}} \\\\               & \\quad \\lrArr \\quad  x = \\frac{-{{b}}}{\\textcolor{{{color:primary.1}}}{-{{a}}}} \\\\               {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution}}}}            \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:-b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{if:b-a!=b/a|{{eval:b-a}}|{{eval:-b/a}}}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{b}}-{{a}}x=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}             \\textcolor{{{color:primary.0}}}{{{b}}}-{{a}}x=0             & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{-{{a}}}x = \\textcolor{{{color:primary.0}}}{-{{b}}} \\\\             & \\quad \\lrArr \\quad  x = \\frac{-{{b}}}{\\textcolor{{{color:primary.1}}}{-{{a}}}} \\\\             {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}          \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:-a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{eval:-b-a}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$-{{a}}x-{{b}}=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               -{{a}}x\\textcolor{{{color:primary.0}}}{-{{b}}}=0               & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{-{{a}}}x = \\textcolor{{{color:primary.0}}}{{{b}}} \\\\               & \\quad \\lrArr \\quad  x = \\frac{{{b}}}{\\textcolor{{{color:primary.1}}}{-{{a}}}} \\\\               {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= -\\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}            \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"label": "L'opposé de la solution",
+							"answer": "{{eval:b/a}}",
+							"message": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+						},
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:-a/b}}",
+							"message": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "Coefficient soustrait",
+							"answer": "{{eval:-b-a}}",
+							"message": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$-{{b}}-{{a}}x=0$$\n\n$x=?$",
+			"correction": {
+				"steps": [
+					"$$\\begin{align}               \\textcolor{{{color:primary.0}}}{-{{b}}}-{{a}}x=0               & \\quad \\lrArr \\quad  \\textcolor{{{color:primary.1}}}{-{{a}}}x = \\textcolor{{{color:primary.0}}}{{{b}}} \\\\               & \\quad \\lrArr \\quad  x = \\frac{{{b}}}{\\textcolor{{{color:primary.1}}}{-{{a}}}} \\\\               {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= -\\frac{{{b}}}{{{a}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}            \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v0 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v0 signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v1 signe",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v2 signe",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v3 bonne réponse",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v3 signe",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v4 bonne réponse",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v4 signe",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v5 bonne réponse",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v5 signe",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v6 bonne réponse",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v6 signe",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v7 bonne réponse",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "v7 signe",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["\\frac{6}{4}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["-\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une erreur de signe : vérifie les signes quand tu passes un terme de l'autre côté du signe égal."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : L'opposé de la solution",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["-\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé la fraction : on divise le terme constant par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 7
+		},
+		{
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au lieu de diviser : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur prévue : Coefficient soustrait",
+			"variationIndex": 7
+		}
+	]
+}

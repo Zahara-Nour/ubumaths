@@ -1,0 +1,10 @@
+{
+	"title": "Trois chaînes de montage de composants automobiles",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale", "variables-aleatoires"],
+	"points": ["TSPE-506", "TSPE-616", "TSPE-617", "TSPE-510", "TSPE-509", "1SPE-355", "1SPE-356"],
+	"tags": [],
+	"official": "22-MATJ2AS1",
+	"notes": ["« les composants restant » corrigé en « les composants restants »."]
+}

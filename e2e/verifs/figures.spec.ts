@@ -92,9 +92,9 @@ test('#1341 figures : erreur de script, aperçu, enregistrement, filtre, page pu
 	await page.keyboard.press('Escape');
 	await page.getByRole('button', { name: 'Ajouter des tags' }).click();
 	await page.getByPlaceholder(/tag/i).first().fill(TAG);
-	await expect(page.getByRole('button', { name: 'Creer le tag' })).toBeEnabled();
-	await page.getByRole('button', { name: 'Creer le tag' }).click();
-	await expect(page.getByText(`Tag "${TAG}" cree`)).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Créer le tag' })).toBeEnabled();
+	await page.getByRole('button', { name: 'Créer le tag' }).click();
+	await expect(page.getByText(`Tag "${TAG}" créé`)).toBeVisible();
 	await page.getByRole('button', { name: 'Sceller' }).click();
 	await expect(page.locator('#contenu-principal').getByText(TAG, { exact: true })).toBeVisible();
 

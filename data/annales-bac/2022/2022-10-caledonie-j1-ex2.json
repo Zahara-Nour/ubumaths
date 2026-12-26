@@ -1,0 +1,19 @@
+{
+	"title": "La suite récurrente de la fonction x³ exp(x)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["suites", "recurrence", "limites-suites", "exponentielle", "derivation"],
+	"points": [
+		"1SPE-377",
+		"1SPE-378",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-580",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432"
+	],
+	"tags": ["python"],
+	"official": "22-MATJ1NC1",
+	"notes": ["Programme mis en forme (espaces autour des opérateurs)."]
+}

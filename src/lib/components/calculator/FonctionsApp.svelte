@@ -46,7 +46,7 @@
 	import { isExplicitFunction } from '#lib/grapheur/types.ts';
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import type { Viewport } from '#lib/grapheur/types.ts';
-	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { answerText, calculatorMarkup } from '#lib/calculator/markup.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		curveFunctionsOf,
@@ -627,7 +627,7 @@
 			{/if}
 		</div>
 		{#if tableRefusal === null && shownTable !== null && shownTable.note !== null}
-			<p class="shrink-0 text-sm text-muted-foreground">{shownTable.note}</p>
+			<p class="shrink-0 text-sm text-muted-foreground">{answerText(shownTable.note)}</p>
 		{/if}
 		{#if pickedImage !== null && oncopy !== undefined && input === null}
 			<div

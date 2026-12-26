@@ -1,0 +1,157 @@
+{
+	"id": "83bf3884-1e2f-4722-a697-7290ea2f8021",
+	"title": "Cours : vrai ou faux sur la réciproque et la contraposée",
+	"description": "Vrai ou faux : réciproque d'une vraie, implication et contraposée ensemble, contraposée ≠ réciproque, multiple de 4 et pair",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Réciproque : on échange P et Q. Contraposée : on les échange et on les nie.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La réciproque d'une implication vraie est toujours vraie.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. « Si $n$ est un multiple de $4$, alors $n$ est pair » est vraie.",
+					"Sa réciproque « si $n$ est pair, alors $n$ est un multiple de $4$ » est fausse : $6$."
+				]
+			}
+		},
+		{
+			"hint": "Réciproque : on échange P et Q. Contraposée : on les échange et on les nie.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Une implication et sa contraposée sont toujours vraies ensemble ou fausses ensemble.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. « Si P, alors Q » et « si non Q, alors non P » disent la même chose.",
+					"C'est pourquoi on peut démontrer l'une à la place de l'autre."
+				]
+			}
+		},
+		{
+			"hint": "Réciproque : on échange P et Q. Contraposée : on les échange et on les nie.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La contraposée de « si P, alors Q » est « si Q, alors P ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. « Si Q, alors P » est la **réciproque**.",
+					"La contraposée est « si non Q, alors non P »."
+				]
+			}
+		},
+		{
+			"hint": "Réciproque : on échange P et Q. Contraposée : on les échange et on les nie.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La réciproque de « si $n$ est un multiple de $4$, alors $n$ est pair » est vraie.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La réciproque est « si $n$ est pair, alors $n$ est un multiple de $4$ ».",
+					"Contre-exemple : $6$ est pair, mais n'est pas un multiple de $4$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 3
+		}
+	]
+}

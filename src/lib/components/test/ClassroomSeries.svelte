@@ -41,6 +41,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import SeriesStartScreen, { type StartHint } from './SeriesStartScreen.svelte';
 	import { seriesSummary } from './series-summary.ts';
@@ -472,6 +473,7 @@
 									<BackLink href={practice.href} label="Quitter" kind="quit" class="mb-0 ml-0" />
 									<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
 									<EasyReadingToggle />
+									<ReportProblemButton place="page" />
 									<span class="text-lg font-semibold" data-testid="classroom-position">
 										{positionLabel(step)}
 									</span>

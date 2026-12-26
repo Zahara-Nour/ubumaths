@@ -1,0 +1,22 @@
+{
+	"title": "La fonction x − x ln(x), sa suite et ses maximums",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "recurrence", "limites-suites"],
+	"points": [
+		"TSPE-580",
+		"TSPE-583",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-446",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-432",
+		"TSPE-447"
+	],
+	"tags": [],
+	"official": "22-MATJ2ME3",
+	"notes": [
+		"Partie B : la définition de la suite, donnée par une accolade dans le sujet, est écrite en phrase (trop large sur un téléphone)."
+	]
+}

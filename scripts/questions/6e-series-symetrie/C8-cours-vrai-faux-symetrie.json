@@ -31,7 +31,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La symétrie axiale **conserve les longueurs** : le symétrique mesure aussi $\\textcolor{{{color:primary.0}}}{{{l}}~\\unit{cm}}$."
+					"{{solution:html}}. La symétrie axiale **conserve les longueurs** : le symétrique mesure aussi $\\textcolor{{{color:primary.0}}}{{{l}}~\\unit{cm}}$."
 				]
 			},
 			"hint": "En pliant, les deux segments se superposent-ils ?"
@@ -47,7 +47,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La symétrie axiale **conserve les angles** : un angle et son symétrique ont la même mesure. Seul le sens de la figure change."
+					"{{solution:html}}. La symétrie axiale **conserve les angles** : un angle et son symétrique ont la même mesure. Seul le sens de la figure change."
 				]
 			},
 			"hint": "En pliant, l'angle et son symétrique se superposent-ils ?"
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le symétrique d'un cercle est un cercle de **même rayon** $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$, centré au symétrique du centre."
+					"{{solution:html}}. Le symétrique d'un cercle est un cercle de **même rayon** $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$, centré au symétrique du centre."
 				]
 			},
 			"hint": "La symétrie conserve-t-elle les longueurs ?"

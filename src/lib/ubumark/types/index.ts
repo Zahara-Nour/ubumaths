@@ -229,9 +229,14 @@ export type { LabyrintheNode, LabyrintheIssue, LabyrintheSpec, Regle } from './l
 
 // RAYER (bloc ```rayer)
 export type { RayerNode, RayerIssue, RayerSpec, Nombres } from './rayer';
+// TRAVERSER (bloc ```traverser)
+export type { TraverserNode, TraverserIssue, TraverserSpec } from './traverser';
 
 // ENGRENAGES (bloc ```engrenages)
 export type { EngrenagesNode, EngrenagesIssue, EngrenagesWheel } from './engrenages';
+
+// TRI (bloc ```tri)
+export type { TriNode, TriIssue, TriMethod } from './tri';
 
 // YOHAKU (bloc ```yohaku)
 export type { YohakuNode, YohakuIssue, YohakuSpec, YohakuCase, YohakuOperation } from './yohaku';

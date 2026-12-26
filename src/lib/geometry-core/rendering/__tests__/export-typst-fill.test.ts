@@ -29,8 +29,19 @@ describe('exportToTypst — remplissages', () => {
 		expect(line).toContain('transparentize(50%)');
 	});
 
-	it('un cercle rempli est rempli', () => {
-		const lines = filled('A = point(0, 0)\nc = cercle(A, rayon=2, remplissage="#2563eb")');
-		expect(lines.some((l) => l.includes('circle('))).toBe(true);
+	// `radius: 2,` : le cercle, pas les ronds des points (remplis eux aussi)
+	it.each([
+		['centre et rayon', 'A = point(0, 0)\nc = cercle(A, rayon=2, remplissage="#2563eb")'],
+		[
+			'centre et point',
+			'A = point(0, 0)\nB = point(2, 0)\nc = cercle(A, passant=B, remplissage="#2563eb")'
+		],
+		[
+			'trois points',
+			'A = point(2, 0)\nB = point(0, 2)\nC = point(-2, 0)\nc = cercle(A, B, C, remplissage="#2563eb")'
+		]
+	])('un cercle rempli est rempli (%s)', (_nom, script) => {
+		const line = filled(script).find((l) => l.includes('radius: 2,'));
+		expect(line).toContain('fill: rgb("#2563eb"))');
 	});
 });

@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une case croise une ligne et une colonne : ${{fi}}$ compte les élèves qui ont $\\textcolor{{{color:primary.0}}}{\\text{les deux modalités}}$, fille et interne."
+					"{{solution:html}}. Une case croise une ligne et une colonne : ${{fi}}$ compte les élèves qui ont $\\textcolor{{{color:primary.0}}}{\\text{les deux modalités}}$, fille et interne."
 				]
 			},
 			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
@@ -76,7 +76,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{fx}}+{{fi}}={{eval:fx+fi}}$ : le total d'une ligne est la $\\textcolor{{{color:primary.0}}}{\\text{somme de ses cases}}$. C'est l'effectif des filles, une marge du tableau."
+					"{{solution:html}}. ${{fx}}+{{fi}}={{eval:fx+fi}}$ : le total d'une ligne est la $\\textcolor{{{color:primary.0}}}{\\text{somme de ses cases}}$. C'est l'effectif des filles, une marge du tableau."
 				]
 			},
 			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les filles internes seraient comptées deux fois. L'effectif total est le total des filles plus le $\\textcolor{{{color:primary.0}}}{\\text{total des garçons}}$ : ${{eval:fx+fi}}+{{eval:gx+gi}}={{eval:fx+fi+gx+gi}}$."
+					"{{solution:html}}. Les filles internes seraient comptées deux fois. L'effectif total est le total des filles plus le $\\textcolor{{{color:primary.0}}}{\\text{total des garçons}}$ : ${{eval:fx+fi}}+{{eval:gx+gi}}={{eval:fx+fi+gx+gi}}$."
 				]
 			},
 			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
@@ -142,7 +142,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Les deux sommes comptent chaque élève une fois : elles valent toutes deux $\\textcolor{{{color:primary.0}}}{\\text{l'effectif total}}$, ${{eval:fx+fi+gx+gi}}$."
+					"{{solution:html}}. Les deux sommes comptent chaque élève une fois : elles valent toutes deux $\\textcolor{{{color:primary.0}}}{\\text{l'effectif total}}$, ${{eval:fx+fi+gx+gi}}$."
 				]
 			},
 			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."

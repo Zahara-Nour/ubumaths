@@ -6,7 +6,7 @@
  * ---
  * version: '1.0'
  * title: Exercise Title
- * category: automatisme
+ * category: technique
  * tags: [algebra, equations]
  * ...
  * ---
@@ -93,17 +93,18 @@ export function parseMarkdownWithFrontmatter(content: string): {
 		}
 
 		// Combine frontmatter and content
-		const exerciseData: ExerciseExport = {
-			version: frontmatterValidation.data!.version,
-			title: frontmatterValidation.data!.title,
-			source: frontmatterValidation.data!.source,
-			category: frontmatterValidation.data!.category,
-			tags: frontmatterValidation.data!.tags,
+		const { version, format, ...metadata } = frontmatterValidation.data!;
+		const common = {
+			title: metadata.title,
+			source: metadata.source,
+			category: metadata.category,
+			tags: metadata.tags,
 			statement_md: statement!,
-			solution_md: solution!,
-			grades: frontmatterValidation.data!.grades,
-			topic: frontmatterValidation.data!.topic
+			solution_md: solution!
 		};
+		// Le format n'existe qu'en 2.0 (ADR 0058)
+		const exerciseData: ExerciseExport =
+			version === '2.0' ? { version, format, ...common } : { version, ...common };
 
 		return { success: true, data: exerciseData };
 	} catch (error) {
@@ -174,9 +175,8 @@ export function serializeToMarkdown(exercise: ExerciseExport): string {
 		title: exercise.title,
 		source: exercise.source,
 		category: exercise.category,
-		tags: exercise.tags,
-		grades: exercise.grades,
-		topic: exercise.topic
+		...(exercise.version === '2.0' ? { format: exercise.format } : {}),
+		tags: exercise.tags
 	};
 
 	// Remove undefined and null fields

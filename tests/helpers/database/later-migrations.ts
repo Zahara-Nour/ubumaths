@@ -76,8 +76,33 @@ export const QUESTIONS_TCOMP_0B =
 /** Points 1GEN-065 à 067 (probabilité conditionnelle), les suivants de 1_GEN glissent : écart D56. */
 export const POINTS_1GEN_PROBABILITES_CONDITIONNELLES =
 	'supabase/migrations/20261220085603_points_1gen_probabilites_conditionnelles.sql';
-/** Du plus récent au plus ancien. */
+/**
+ * « Algèbre > Calcul littéral > écriture simplifiée » fusionnée dans « réduction » (archivée), point
+ * 3-012 re-rattaché à « réduction », chantier series-5e-calcul-litteral.
+ */
+export const FUSION_ECRITURE_SIMPLIFIEE =
+	'supabase/migrations/20261221081901_questions_5_calcul_litteral_rangement_fusion_ecriture_simplifiee.sql';
+/**
+ * Retrait de `exercises.topic`, `exercises.grades` et `exercise_classifications.is_primary` (ADR 0058) :
+ * les migrations de rangement antérieures écrivent encore `is_primary`.
+ */
+export const RETRAIT_ANCIENS_CHAMPS =
+	'supabase/migrations/20261224174100_exercices_retrait_anciens_champs.sql';
+/**
+ * Retrait de la colonne vide `exercises.variables` (écart L247) : les rollbacks antérieurs remettent
+ * des fonctions qui la lisent.
+ */
+export const RETRAIT_COLONNE_VARIABLES =
+	'supabase/migrations/20261225070839_exercices_retrait_colonne_variables.sql';
+/**
+ * Du plus récent au plus ancien. Une migration qui change l'arbre APRÈS coup (nœud archivé, point
+ * re-rattaché) va AUSSI dans `TREE_CHANGES` (plus bas), pour les tests qui rejouent une migration
+ * plus ancienne.
+ */
 const LATER = [
+	RETRAIT_COLONNE_VARIABLES,
+	RETRAIT_ANCIENS_CHAMPS,
+	FUSION_ECRITURE_SIMPLIFIEE,
 	POINTS_1GEN_PROBABILITES_CONDITIONNELLES,
 	QUESTIONS_TCOMP_0B,
 	AUTOMATISMES_LYCEE_PROBABILITES,
@@ -109,4 +134,43 @@ export async function undoLaterMigrations(pg: Client, after?: string): Promise<v
 	for (const migration of LATER.slice(0, end)) {
 		await pg.query(extractRollback(migration));
 	}
+}
+
+/**
+ * Migrations qui changent l'arbre APRÈS coup (nœud archivé, point re-rattaché), dans l'ordre
+ * chronologique, et celle qui retire les colonnes que les rangements d'exercices écrivaient. La pile
+ * de test les porte toutes : le test d'une migration plus ANCIENNE ne retrouverait plus le nœud, le
+ * point ou la colonne de son époque. Chacune doit avoir un rollback qui passe sur
+ * une base sans les contenus (forme de la CI), prouvé par son propre test. Chacune va AUSSI dans
+ * `LATER` (plus haut), pour les tests qui défont toutes les migrations postérieures.
+ */
+const TREE_CHANGES = [FUSION_ECRITURE_SIMPLIFIEE, RETRAIT_ANCIENS_CHAMPS];
+
+/**
+ * Horodatage (14 chiffres) d'une migration ; `null` hors de `supabase/migrations/` (migration
+ * synthétique d'un test). Un chemin de `supabase/migrations/` sans horodatage reconnu lève : il ne
+ * doit pas passer en silence pour une migration synthétique.
+ */
+function timestampOf(migration: string): string | null {
+	if (!migration.includes('supabase/migrations')) return null;
+	const match = /^supabase\/migrations\/(\d{14})_[^/]+\.sql$/.exec(migration);
+	if (!match) throw new Error(`migration sans horodatage reconnu : ${migration}`);
+	return match[1];
+}
+
+/**
+ * Remet l'arbre dans l'état de l'époque de `migration`, dans la transaction ouverte (que le test
+ * annule) : joue, de la plus récente à la plus ancienne, le rollback documenté des migrations de
+ * `TREE_CHANGES` POSTÉRIEURES à elle. Migration hors de `supabase/migrations/` (synthétique) ou
+ * plus récente : rien.
+ */
+export async function treeOfItsTime(pg: Client, migration: string): Promise<void> {
+	const own = timestampOf(migration);
+	if (own === null) return;
+	const later = TREE_CHANGES.filter((m) => {
+		const theirs = timestampOf(m);
+		if (theirs === null) throw new Error(`TREE_CHANGES hors de supabase/migrations : ${m}`);
+		return theirs > own;
+	});
+	for (const m of [...later].reverse()) await pg.query(extractRollback(m));
 }

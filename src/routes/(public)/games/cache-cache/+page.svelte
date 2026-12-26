@@ -22,8 +22,8 @@
 </script>
 
 <SeoHead
-	title="Cache-cache : jeu de devinette sur les nombres et les figures | Chiphre"
-	description="Trouve la carte cachée parmi 24 en posant des questions : pair ? plus grande que 1 ? un angle droit ? un axe de symétrie ? Un jeu de logique pour le CM2 et la 6e."
+	title="Cache-cache : jeu de devinette sur les nombres, les figures et les courbes | Chiphre"
+	description="Trouve la carte cachée parmi 24 en posant des questions : pair ? plus grande que 1 ? un angle droit ? un axe de symétrie ? Un jeu de logique du CM2 à la 2de."
 />
 
 <div class="container mx-auto max-w-3xl space-y-6 px-4 py-8">
@@ -31,9 +31,9 @@
 		<BackLink href="/games" label="Retour aux jeux" />
 		<h1 class="text-3xl font-bold">Cache-cache</h1>
 		<p class="text-muted-foreground">
-			À Patatovie, une carte se cache parmi 24 : un nombre, une fraction ou une figure. Pose tes
-			questions, passe à la trappe les cartes éliminées, et trouve-la avant que ton adversaire ne
-			trouve la tienne.
+			À Patatovie, une carte se cache parmi 24 : un nombre, une fraction, une figure ou une courbe.
+			Pose tes questions, passe à la trappe les cartes éliminées, et trouve-la avant que ton
+			adversaire ne trouve la tienne.
 		</p>
 		<button
 			type="button"

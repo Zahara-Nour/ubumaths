@@ -1,0 +1,142 @@
+{
+	"id": "55b26d32-b3dd-40cc-b294-a63938cc5325",
+	"title": "Volume d'un cylindre avec π ≈ 3,14",
+	"description": "Calculer le volume d'un cylindre en prenant π ≈ 3,14 (rayon 10 cm, hauteur 2 cm : 628 cm³)",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 120,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:314*r^2*h/100;d}}",
+					"expectedErrors": [
+						{
+							"label": "Diamètre pour rayon",
+							"answer": "{{eval:1256*r*r*h/100;d}}",
+							"message": "Tu as utilisé le diamètre : c'est le rayon, déjà donné, qui entre dans la formule."
+						},
+						{
+							"label": "Un seul rayon",
+							"answer": "{{if:r!=1|{{eval:314*r*h/100;d}}|{{eval:1256*r*r*h/100;d}}}}",
+							"message": "Tu n'as utilisé le rayon qu'une fois : l'aire de la base est $\\pi \\times R \\times R$."
+						},
+						{
+							"label": "Périmètre de la base",
+							"answer": "{{if:r!=2|{{eval:628*r*h/100;d}}|{{eval:1256*r*r*h/100;d}}}}",
+							"message": "Tu as calculé $2 \\times \\pi \\times R \\times h$ : c'est le périmètre de la base multiplié par la hauteur. Prends l'aire de la base."
+						}
+					]
+				}
+			],
+			"statement": "Calcule le volume d'un cylindre de rayon ${{r}}~\\unit{cm}$ et de hauteur ${{h}}~\\unit{cm}$, en prenant $\\pi \\approx 3{,}14$.\n\n$?~\\unit{cm^3}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1|2|3|5|10"
+				},
+				{
+					"name": "h",
+					"expression": "2..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Volume d'un cylindre.** $\\text{Volume} = \\text{aire de la base} \\times \\text{hauteur} = \\pi r^2 \\times h$. On prend $\\pi \\approx 3{,}14$.",
+					"Aire de la base : $3{,}14 \\times {{r}} \\times {{r}} = {{eval:314*r^2/100;d}}~\\unit{cm^2}$.",
+					"Volume : ${{eval:314*r^2/100;d}}~\\unit{cm^2} \\times {{h}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:314*r^2*h/100;d}}~\\unit{cm^3}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["628"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "2",
+				"r": "10"
+			},
+			"description": "Rayon 10, hauteur 2 : 628",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["314"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "2",
+				"r": "10"
+			},
+			"description": "Erreur : 314 (aire de la base)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["125,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "2",
+				"r": "10"
+			},
+			"description": "Erreur : 125,6 (2πrh)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["113,04"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "4",
+				"r": "3"
+			},
+			"description": "Rayon 3, hauteur 4 : 113,04",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["678,24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé le diamètre : c'est le rayon, déjà donné, qui entre dans la formule."
+			},
+			"variables": {
+				"r": "3",
+				"h": "6"
+			},
+			"description": "Erreur prévue : Diamètre pour rayon",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["56,52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé le rayon qu'une fois : l'aire de la base est $\\pi \\times R \\times R$."
+			},
+			"variables": {
+				"r": "3",
+				"h": "6"
+			},
+			"description": "Erreur prévue : Un seul rayon",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["113,04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $2 \\times \\pi \\times R \\times h$ : c'est le périmètre de la base multiplié par la hauteur. Prends l'aire de la base."
+			},
+			"variables": {
+				"r": "3",
+				"h": "6"
+			},
+			"description": "Erreur prévue : Périmètre de la base",
+			"variationIndex": 0
+		}
+	]
+}

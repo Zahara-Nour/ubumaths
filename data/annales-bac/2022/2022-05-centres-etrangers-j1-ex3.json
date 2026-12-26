@@ -1,0 +1,14 @@
+{
+	"title": "L'écart entre l'exponentielle et sa tangente en 0",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "limites-fonctions", "suites", "limites-suites"],
+	"points": ["TSPE-580", "TSPE-583", "TSPE-416", "1SPE-285", "1SPE-272", "TSPE-427", "TSPE-577"],
+	"tags": [],
+	"official": "22-MATJ1G11",
+	"notes": [
+		"Deux-points ajoutés avant les formules qui définissent h et f.",
+		"A.3 : inégalités larges, comme dans le PDF officiel (la source de travail les donnait strictes).",
+		"L'écart est défini comme « la différence des ordonnées des points de T et C_f » ; la suite étudie l'ordonnée sur C_f moins celle sur T. Texte gardé."
+	]
+}

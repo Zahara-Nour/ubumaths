@@ -22,6 +22,7 @@ import { operationEntry } from './operation';
 import { probtreeEntry } from './probtree';
 import { qrEntry } from './qr';
 import { engrenagesEntry } from './engrenages';
+import { triEntry } from './tri';
 import { scratchEntry } from './scratch';
 import { rangerEntry } from './ranger';
 import { associerEntry } from './associer';
@@ -31,6 +32,7 @@ import { calculEntry } from './calcul';
 import { robotEntry } from './robot';
 import { labyrintheEntry } from './labyrinthe';
 import { rayerEntry } from './rayer';
+import { traverserEntry } from './traverser';
 import { yohakuEntry } from './yohaku';
 import { tableurEntry } from './tableur';
 import { echiquierEntry } from './echiquier';
@@ -73,12 +75,14 @@ export const BLOCK_CATALOG: BlockCatalogEntry[] = [
 	robotEntry,
 	labyrintheEntry,
 	rayerEntry,
+	traverserEntry,
 	yohakuEntry,
 	tableurEntry,
 	echiquierEntry,
 	motifEntry,
 	pythonAEcrireEntry,
-	engrenagesEntry
+	engrenagesEntry,
+	triEntry
 ];
 
 /** Fiche d'un bloc par son segment d'adresse */

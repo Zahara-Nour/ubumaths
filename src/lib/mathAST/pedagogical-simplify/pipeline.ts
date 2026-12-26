@@ -47,6 +47,7 @@ import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { isFunction } from '../guards';
 import type { SchoolLevel } from '../common/step-renderer-base';
 import { getPedagogicalSimplifyRuleDescription } from './descriptions-fr';
+import { AFTER_TIDY_RULES } from './after-tidy-rules';
 import { commonContentFactorRules } from '../pattern/rule-sets/common-factor';
 import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
@@ -361,8 +362,8 @@ function applyOuterFirst(
  * is a single bottom-up pass that fires the highest-priority matching rule
  * at every node it visits.
  *
- * Stops on : structural fixpoint (no rule fired), `maxIterations` exceeded,
- * or abort signal.
+ * Stops on : structural fixpoint (no rule fired), `maxIterations` exceeded
+ * (dit en console s'il restait des règles à appliquer, L15), or abort signal.
  */
 function runPatternLoop(
 	node: MathNode,
@@ -404,10 +405,21 @@ function runPatternLoop(
 		// du 2026-11-29) : `globalBefore` / `globalAfter` ne sont plus partagés.
 		steps.push(...withValuesTogether(ruleSteps, before, after, makeStep, snapshot, imageWhere));
 
-		if (nodesEqual(after, before)) break;
+		if (nodesEqual(after, before)) return { result: current, steps, aborted: false };
 		current = after;
 	}
 
+	// Fini juste au dernier passage : rien à signaler
+	const unfinished =
+		applyOuterFirst(rules, current).steps.length > 0 ||
+		!nodesEqual(applyRulesDeepOnceTracked(rules, current).result, current);
+	if (!unfinished) return { result: current, steps, aborted: false };
+
+	// Les noms de règles seulement : l'expression est la saisie d'un élève
+	const lastRules = steps.slice(-6).map((step) => step.rule);
+	console.warn(
+		`[mathAST] rewrite : arrêt après ${maxIterations} passages sans point fixe ; dernières règles : ${lastRules.join(', ')}`
+	);
 	return { result: current, steps, aborted: false };
 }
 
@@ -698,6 +710,21 @@ function runReduce(
 	}
 
 	if (options.toward === 'cleanest') {
+		// Ce que la mise au propre fait paraître : `−e x eˣ` de `x(−eˣ)e` (V83)
+		if (tidied.steps.length > 0) {
+			const revealed = runPatternLoop(
+				result,
+				AFTER_TIDY_RULES,
+				DEFAULT_MAX_ITERATIONS,
+				undefined,
+				makeStep
+			);
+			if (revealed.steps.length > 0) {
+				const tidiedAgain = tidyAsSteps(revealed.result, makeStep);
+				steps.push(...revealed.steps, ...tidiedAgain.steps);
+				result = tidiedAgain.result;
+			}
+		}
 		const develop = (node: MathNode) => rewrite(node, { ...options, toward: 'expanded' }).result;
 		// A/A dont A ne s'annule jamais : 1, sans condition (L3, `nonzero-quotient.ts`)
 		const quotients = cancelNonVanishingQuotients(result, makeStep);

@@ -1,0 +1,222 @@
+{
+	"id": "6a60ed10-3090-4278-b39a-292a6601c5c6",
+	"title": "Multiplication",
+	"grades": ["4"],
+	"level": 4,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé le quotient : on divise le second membre par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "b − a",
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "a × b",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x*{{a}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!m(a),d(a)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 x \\textcolor{{{color:primary.0}}}{\\times {{a}}} = {{b}}                {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}                 \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/a}}",
+					"expectedErrors": [
+						{
+							"label": "Fraction renversée",
+							"answer": "{{eval:a/b}}",
+							"message": "Tu as renversé le quotient : on divise le second membre par le coefficient de x, pas l'inverse."
+						},
+						{
+							"label": "b − a",
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						},
+						{
+							"label": "a × b",
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+						}
+					]
+				}
+			],
+			"statement": "Résous cette équation.\n\n$${{a}}x={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9!m(a),d(a)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\textcolor{{{color:primary.0}}}{{{a}}}x = {{b}}                {{if:gcd({{b}}, {{a}}) = 1|& \\quad \\lrArr \\quad  x= {{solution:0}}|& \\quad \\lrArr \\quad  x= \\frac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{a}}}} \\\\ & \\quad \\lrArr \\quad  x= {{solution:0}}}}                 \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "x×a=b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{6}{4}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "ax=b",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "inverse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le second membre par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : b − a",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : a × b",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le quotient : on divise le second membre par le coefficient de x, pas l'inverse."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : Fraction renversée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait le coefficient de x au second membre : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : b − a",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le second membre par le coefficient de x : pour isoler x, il faut diviser les deux membres par ce coefficient."
+			},
+			"variables": {
+				"a": "4",
+				"b": "6"
+			},
+			"description": "Erreur prévue : a × b",
+			"variationIndex": 1
+		}
+	]
+}

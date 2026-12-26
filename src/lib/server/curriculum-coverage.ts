@@ -33,10 +33,18 @@ type Sb = App.Locals['supabase'];
 
 const logger = createServerLogger('server/curriculum-coverage');
 
-interface TemplatePointRow {
-	template_id: string;
+/** Rattachement d'une ressource à un point ; `null` = point illisible. */
+interface LinkedPointRow {
 	point_id: string;
 	curriculum_points: { grade: string | null } | null;
+}
+
+interface TemplatePointRow extends LinkedPointRow {
+	template_id: string;
+}
+
+interface ExercisePointRow extends LinkedPointRow {
+	exercise_id: string;
 }
 
 /** Taille d'un lot d'identifiants dans un filtre `in` (longueur de l'URL PostgREST). */
@@ -131,16 +139,29 @@ async function templatePointsByTemplate(
 		data.push(...(rows as unknown as TemplatePointRow[]));
 	}
 
-	// Un point illisible (absent de la jointure) est écarté AVANT la règle du niveau.
-	const programmeRows = data.filter((r) => r.curriculum_points !== null);
-	const rows = keepLinksOfGrade(programmeRows, grade, (r) => ({
-		template_id: r.template_id,
+	return pointsOfClassGrade(data, (r) => r.template_id, grade, automatismes);
+}
+
+/**
+ * Règle du niveau, commune aux modèles et aux exercices : pour chaque ressource, les points
+ * du niveau de la classe quand elle en a (sinon tous), plus ceux de sa liste d'automatismes.
+ * Un point illisible (absent de la jointure) est écarté AVANT la règle du niveau.
+ */
+function pointsOfClassGrade<T extends LinkedPointRow>(
+	links: readonly T[],
+	resourceId: (link: T) => string,
+	grade: string | null,
+	automatismes: ReadonlySet<string>
+): PointsOf {
+	const readable = links.filter((r) => r.curriculum_points !== null);
+	const kept = keepLinksOfGrade(readable, grade, (r) => ({
+		template_id: resourceId(r),
 		grade: r.curriculum_points?.grade ?? null
 	}));
 	const out: PointsOf = new Map();
-	for (const r of rows) addPoint(out, r.template_id, r.point_id);
-	for (const r of programmeRows) {
-		if (automatismes.has(r.point_id)) addPoint(out, r.template_id, r.point_id);
+	for (const r of kept) addPoint(out, resourceId(r), r.point_id);
+	for (const r of readable) {
+		if (automatismes.has(r.point_id)) addPoint(out, resourceId(r), r.point_id);
 	}
 	return out;
 }
@@ -325,26 +346,34 @@ async function pastillesOfClass(
 }
 
 /**
- * Points du programme des exercices, par exercice. Par lots et par pages
+ * Points du programme des exercices, par exercice, restreints au niveau de la
+ * classe comme ceux des modèles : un exercice porte les points de chaque
+ * programme qui le couvre en entier (ADR 0058). Par lots et par pages
  * (revue de la PR 3 : un chapitre peut porter des milliers de rattachements).
  */
-async function exercisePointsById(supabase: Sb, exerciseIds: string[]): Promise<PointsOf> {
-	const out: PointsOf = new Map();
+async function exercisePointsById(
+	supabase: Sb,
+	exerciseIds: string[],
+	/** Niveau de la classe ; `null` = tous les points. */
+	grade: string | null,
+	automatismes: ReadonlySet<string>
+): Promise<PointsOf> {
+	const data: ExercisePointRow[] = [];
 	for (const batch of batches([...new Set(exerciseIds)])) {
 		const rows = await readAllPages(
 			(from, to) =>
 				supabase
 					.from('exercise_curriculum_points')
-					.select('exercise_id, point_id')
+					.select('exercise_id, point_id, curriculum_points(grade)')
 					.in('exercise_id', batch)
 					.order('exercise_id', { ascending: true })
 					.order('point_id', { ascending: true })
 					.range(from, to),
 			'reconcileCoverage exercise tags'
 		);
-		for (const t of rows) addPoint(out, t.exercise_id, t.point_id);
+		data.push(...(rows as unknown as ExercisePointRow[]));
 	}
-	return out;
+	return pointsOfClassGrade(data, (r) => r.exercise_id, grade, automatismes);
 }
 
 /**
@@ -602,9 +631,10 @@ async function coverageOfTexts(
 	const allSeriesIds = all((s) => s.seriesIds);
 
 	// Points de la liste d'automatismes de la classe : gardés même d'un autre
-	// niveau (outil 108). Lus seulement s'il y a des modèles à trier.
+	// niveau (outil 108). Lus seulement s'il y a des points à trier.
 	const needsAutomatismes =
 		pastilles.length > 0 ||
+		allExerciseIds.length > 0 ||
 		allTemplateIds.length > 0 ||
 		allEvaluationIds.length > 0 ||
 		allSeriesIds.length > 0;
@@ -619,7 +649,9 @@ async function coverageOfTexts(
 
 	const empty: PointsOf = new Map();
 	const ofExercise =
-		allExerciseIds.length > 0 ? await exercisePointsById(supabase, allExerciseIds) : empty;
+		allExerciseIds.length > 0
+			? await exercisePointsById(supabase, allExerciseIds, classGrade, automatismes)
+			: empty;
 	const ofTemplate =
 		allTemplateIds.length > 0
 			? await templatePointsByTemplate(
@@ -783,13 +815,16 @@ export async function chapterCurriculumPoints(
 	];
 
 	const exerciseIds = [...new Set(chapters.flatMap(exercisesOf))];
-	const ofExercise: PointsOf =
-		exerciseIds.length > 0 ? await exercisePointsById(supabase, exerciseIds) : new Map();
-
 	// Séries de tous les chapitres lues ensemble, puis réparties
 	const seriesIds = [...new Set(chapters.flatMap((c) => ofKind(c, 'series')))];
 	const automatismes =
-		seriesIds.length > 0 ? await automatismePointIds(supabase, grade) : new Set<string>();
+		exerciseIds.length > 0 || seriesIds.length > 0
+			? await automatismePointIds(supabase, grade)
+			: new Set<string>();
+	const ofExercise: PointsOf =
+		exerciseIds.length > 0
+			? await exercisePointsById(supabase, exerciseIds, grade, automatismes)
+			: new Map();
 	const ofSeries: PointsOf =
 		seriesIds.length > 0
 			? await seriesPointsById(supabase, seriesIds, grade, automatismes)

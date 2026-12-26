@@ -140,7 +140,7 @@ describe('action « Assigner » : élèves précis (D23)', () => {
 		expect(notifyNewAssessment).not.toHaveBeenCalled();
 	});
 
-	it('classe et élève d’une autre classe : deux notifications, une par cible', async () => {
+	it('classe et élève d’une autre classe : la classe et l’élève nommé prévenus séparément', async () => {
 		const { promise, fake } = post({ class_ids: [K4B], student_ids: [ZOE] });
 		expect(await promise).toMatchObject({ success: true, classCount: 1, studentCount: 1 });
 		expect(insertedRows(fake)).toHaveLength(2);

@@ -1,0 +1,27 @@
+{
+	"title": "Un cube prolongé et deux volumes à comparer",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-sans-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-339",
+		"TSPE-357",
+		"TSPE-336",
+		"TSPE-365",
+		"TSPE-352",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "25-MATJ1ME3",
+	"notes": [
+		"Figure refaite d'après l'image du PDF officiel : [CG] est plein de G jusqu'au segment [FM], puis en tirets jusqu'à C, comme sur l'original."
+	]
+}

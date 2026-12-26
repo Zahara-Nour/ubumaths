@@ -1,0 +1,426 @@
+{
+	"loi-binomiale-22t3gx3b": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-2d4w6wun": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-2gbw7s2y": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-2m8w7eqm": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-35pd8d3x": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-3xe7b6x9": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-4s79bc83": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-58k45yu7": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-5bzytwyv": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-9tjzv8su": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-bhr2tb3m": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-byqd7sz4": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-ffh9wegv": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-k7ajv6x8": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-krk768g3": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-ng4hvba9": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-pr6ycxbw": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-s6xy62sd": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-tq2vwx8r": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-ugra727z": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-uyvrqrvc": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-va67ukyk": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-binomiale-y3fcyx3x": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-2suf8cmc": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-46mz83rm": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-5tnkn4s2": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-bbcg66ab": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-bf8mfrm8": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-bja33fsy": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-d2qc6bwx": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-dq8ru3g9": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-en6ttg74": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-hy2ug5eq": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-mk28ufes": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-nyd3pgah": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-pe3uyjvg": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-uvzqgszm": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-vj23a5cr": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"loi-geometrique-yqzab22q": {
+		"nodes": [],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-2v6nqwg6": {
+		"nodes": ["Fonctions › Continuité › valeurs intermédiaires"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-548ce358": {
+		"nodes": ["Fonctions › Continuité"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-55s9ebxb": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-6zy6meg4": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-745vn9hj": {
+		"nodes": ["Fonctions › Continuité › valeurs intermédiaires"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-9dmd9xfw": {
+		"nodes": ["Fonctions › Continuité › encadrement d'une solution"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-akujxsnk": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-cbu3ebg6": {
+		"nodes": ["Fonctions › Continuité"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-deedz3qt": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-eczzcqyc": {
+		"nodes": ["Fonctions › Continuité › encadrement d'une solution"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-fghns62g": {
+		"nodes": ["Fonctions › Continuité › encadrement d'une solution"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-h79k4ktv": {
+		"nodes": ["Fonctions › Continuité"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-ha4tx7by": {
+		"nodes": ["Fonctions › Continuité › valeurs intermédiaires"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-k7aaf2uh": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-kxf6uf39": {
+		"nodes": ["Fonctions › Continuité › valeurs intermédiaires"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-uptnenjm": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"continuite-ykfbuh8p": {
+		"nodes": ["Fonctions › Continuité › valeurs intermédiaires"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"continuite-z3vd9cas": {
+		"nodes": ["Fonctions › Continuité › continuité en un point"],
+		"levels": ["T_SPE"]
+	},
+	"convexite-462gmke4": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-6mzyvmbg": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-7tkyjdhu": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-968gcrxv": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-au3yq8cb": {
+		"nodes": ["Fonctions › Convexité"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-d298gu24": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-duvskp4x": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-ebepph54": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE"]
+	},
+	"convexite-fj237wck": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-hmt34es9": {
+		"nodes": ["Fonctions › Convexité › point d'inflexion"],
+		"levels": ["T_SPE"]
+	},
+	"convexite-jdfk7tv7": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-kfbwyxdb": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["1_SPE"]
+	},
+	"convexite-mverk8ks": {
+		"nodes": ["Fonctions › Convexité › dérivée seconde"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"convexite-szjmbajs": {
+		"nodes": ["Fonctions › Convexité"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-5m4hvrqh": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-6r4ujp37": {
+		"nodes": ["Intégration › Intégrale et aire › aire entre deux courbes"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-76b52cqf": {
+		"nodes": ["Intégration › Calcul d'intégrales › intégration par parties"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-7arvph38": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-98hrspae": {
+		"nodes": ["Intégration › Calcul d'intégrales › par une primitive"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-aawtnexm": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-ccz4g2ee": {
+		"nodes": ["Intégration › Fonction intégrale", "Intégration › Calcul d'intégrales"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-cdjmrrbn": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-cmfdmm28": {
+		"nodes": ["Intégration › Fonction intégrale › dérivée d'une fonction intégrale"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-dfp6qavp": {
+		"nodes": ["Intégration › Calcul d'intégrales › intégration par parties"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-gr59tu9a": {
+		"nodes": ["Intégration › Intégrale et aire › aire algébrique"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-kbuu57d8": {
+		"nodes": ["Intégration › Calcul d'intégrales › par une primitive"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-qsy9aecf": {
+		"nodes": ["Équations différentielles › y′ = f › primitives des fonctions de référence"],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-tfjsnp3d": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-tfv3pbkx": {
+		"nodes": ["Intégration › Calcul d'intégrales › par une primitive"],
+		"levels": ["T_SPE"]
+	},
+	"fonctions-vfny77mj": {
+		"nodes": ["Équations différentielles › y′ = f › forme (v′∘u)×u′"],
+		"levels": ["T_SPE"]
+	},
+	"geometrie-vfujj8dm": {
+		"nodes": [
+			"Géométrie › Produit scalaire",
+			"Géométrie › Géométrie repérée › équations de droites"
+		],
+		"levels": ["1_SPE"]
+	},
+	"inegalites-msadytda": {
+		"nodes": ["Intégration › Calcul d'intégrales › positivité et inégalités"],
+		"levels": ["T_SPE"]
+	},
+	"suites-22j6ufa5": {
+		"nodes": [
+			"Intégration › Calcul d'intégrales › suites d'intégrales",
+			"Suites › Limites de suites › comparaison et encadrement"
+		],
+		"levels": ["T_SPE"]
+	},
+	"bac-2vufdae2": {
+		"nodes": [
+			"Fonctions › Dérivation › variations et extremums",
+			"Fonctions › Convexité",
+			"Fonctions › Continuité › valeurs intermédiaires",
+			"Fonctions › Dérivation › tangente"
+		],
+		"levels": ["T_SPE"]
+	},
+	"bac-4brapqpg": {
+		"nodes": ["Suites › Suites arithmético-géométriques", "Suites › Modèles d'évolution"],
+		"levels": ["T_SPE"]
+	},
+	"bac-bqsrzwav": {
+		"nodes": [
+			"Fonctions › Logarithmes",
+			"Fonctions › Convexité",
+			"Intégration › Intégrale et aire › aire entre deux courbes"
+		],
+		"levels": ["T_SPE"]
+	},
+	"bac-kjd4ypz6": {
+		"nodes": ["Suites › Modèles d'évolution", "Suites › Raisonnement par récurrence"],
+		"levels": ["T_SPE"]
+	},
+	"bac-ry32qua5": {
+		"nodes": [
+			"Suites › Raisonnement par récurrence › structure d'une récurrence",
+			"Suites › Limites de suites",
+			"Matrices › Suites et matrices › suites couplées"
+		],
+		"levels": ["T_SPE"]
+	},
+	"bac-sgwsgy5r": {
+		"nodes": [
+			"Suites › Suites arithmético-géométriques",
+			"Probabilités › Probabilités conditionnelles › arbres pondérés"
+		],
+		"levels": ["T_SPE", "T_COMP"]
+	},
+	"fonctions-bepaa898": {
+		"nodes": [
+			"Fonctions › Dérivation › variations et extremums",
+			"Fonctions › Convexité",
+			"Intégration › Intégrale et aire",
+			"Fonctions › Limites de fonctions › croissances comparées",
+			"Fonctions › Continuité › valeurs intermédiaires"
+		],
+		"levels": ["T_SPE"]
+	},
+	"concours-general-accqmnrt": {
+		"nodes": [
+			"Suites › Raisonnement par récurrence › structure d'une récurrence",
+			"Suites › Limites de suites",
+			"Suites › Suites récurrentes"
+		],
+		"levels": ["T_SPE"]
+	}
+}

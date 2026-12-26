@@ -1,0 +1,196 @@
+{
+	"id": "0fbe4fd3-889f-4c58-a819-6a51cfbd4962",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "4-058"
+	},
+	"title": "Cours : vrai ou faux sur le coefficient multiplicateur",
+	"description": "Vrai ou faux : + 25 % est × 1,25, − 30 % n'est pas × 0,3, × 0,95 est − 5 %, écart et coefficient",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Augmenter un prix de ${{t}}~\\%$, c'est le multiplier par $1{,}{{t}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15|25|35|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On garde $100~\\%$ du prix et on ajoute ${{t}}~\\%$ : $1 + \\dfrac{ {{t}} }{100} = 1{,}{{t}}$."
+				]
+			},
+			"hint": "Après la hausse, quel pourcentage de l'ancien prix paie-t-on ?"
+		},
+		{
+			"statement": "Diminuer un prix de ${{t}}~\\%$, c'est le multiplier par ${{eval:t/100;d}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15|20|25|30|35|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Il reste $100 - {{t}} = {{eval:100-t}}~\\%$ du prix : on multiplie par ${{eval:1-t/100;d}}$.",
+					"Multiplier par ${{eval:t/100;d}}$ donne la **réduction**, pas le nouveau prix."
+				]
+			},
+			"hint": "Après la baisse, quel pourcentage de l'ancien prix reste-t-il ?"
+		},
+		{
+			"statement": "Multiplier une quantité par $0{,}{{eval:100-t}}$, c'est la diminuer de ${{t}}~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $1 - 0{,}{{eval:100-t}} = 0{,}0{{t}}$, soit ${{t}}~\\%$ de moins.",
+					"Le coefficient est plus petit que $1$ : c'est bien une baisse."
+				]
+			},
+			"hint": "Quel pourcentage de la quantité reste-t-il ?"
+		},
+		{
+			"statement": "Un prix passe de ${{a}}~\\unit{€}$ à ${{eval:a+10}}~\\unit{€}$ : le coefficient multiplicateur est $10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $10~\\unit{€}$, c'est l'**écart** entre les deux prix.",
+					"Le coefficient multiplicateur est ${{eval:a+10}} \\div {{a}} = {{eval:(a+10)/a;d}}$ : ${{a}} \\times {{eval:(a+10)/a;d}} = {{eval:a+10}}$."
+				]
+			},
+			"hint": "Que trouve-t-on en multipliant ${{a}}$ par $10$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"t": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

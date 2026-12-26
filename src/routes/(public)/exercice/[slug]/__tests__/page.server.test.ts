@@ -16,40 +16,47 @@ type ExerciseRow = Database['public']['Tables']['exercises']['Row'] & ExerciseVe
 
 vi.mock('#lib/server/exercises.ts', () => ({
 	getExerciseBySlug: vi.fn(),
-	getExercise: vi.fn()
+	getExercise: vi.fn(),
+	isPrivateExercise: vi.fn(async () => false)
 }));
 vi.mock('#lib/server/exercise-share-tokens.ts', () => ({
 	getExerciseByShareToken: vi.fn()
 }));
 
-const { getExerciseBySlug } = await import('#lib/server/exercises.ts');
+const { getExerciseBySlug, isPrivateExercise } = await import('#lib/server/exercises.ts');
 const { getExerciseByShareToken } = await import('#lib/server/exercise-share-tokens.ts');
 const { load } = await import('../+page.server');
 
-function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow & { tags: string[] } {
+function exerciseRow(
+	overrides: Partial<ExerciseRow> = {}
+): ExerciseRow & { tags: string[]; level: null; themes: [] } {
 	return {
 		id: '550e8400-e29b-41d4-a716-446655440003',
 		slug: 'pythagore-zz',
 		title: 'Pythagore',
 		source: null,
 		source_type_id: null,
+		exam_paper_id: null,
+		exam_exercise_number: null,
 		search_text: null,
-		category: 'automatisme',
-		grades: null,
-		topic: null,
+		category: 'technique',
+		format: 'classic',
+		extra_grades: [],
+		off_programme: false,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
 		created_by: '550e8400-e29b-41d4-a716-446655440001',
 		distribution_mode: 'on_demand',
 		is_public: true,
 		search_indexed: true,
-		variables: [],
 		resources: null,
 		generic_functions: null,
 		translations: null,
 		shared: null,
 		variations: [{ label: 'default', statement_md: 'Q ?', solution_md: 'R' }],
 		tags: [],
+		level: null,
+		themes: [],
 		...overrides
 	};
 }
@@ -112,7 +119,7 @@ describe('/exercice/[slug] — noindex', () => {
 	});
 
 	it('un exercice privé ouvert par jeton porte noindex', async () => {
-		// Forme rendue par la RPC get_exercise_by_share_token
+		// Forme rendue par la RPC get_shared_exercise
 		vi.mocked(getExerciseByShareToken).mockResolvedValue({
 			data: exerciseRow({ is_public: false, search_indexed: false }) as never,
 			error: null
@@ -183,6 +190,16 @@ describe('/exercice/[slug] — jeton et adresse', () => {
 		expect((await loadPage('?token=abc')).exercise.id).toBe('550e8400-e29b-41d4-a716-446655440003');
 	});
 
+	it('exercice privé sans jeton valable → 403, sans lire son contenu', async () => {
+		// L'élève qui n'a l'exercice que par une fiche lit la ligne, pas la version : charger le
+		// contenu lèverait (500)
+		vi.mocked(isPrivateExercise).mockResolvedValueOnce(true);
+		vi.mocked(getExerciseBySlug).mockRejectedValue(new Error('sans version lisible'));
+		expect(await loadStatus('')).toBe(403);
+		expect(getExerciseBySlug).not.toHaveBeenCalled();
+		vi.mocked(getExerciseBySlug).mockReset();
+	});
+
 	it('jeton invalide + adresse inconnue → 404', async () => {
 		vi.mocked(getExerciseByShareToken).mockResolvedValue({ data: null, error: 'Token invalide' });
 		vi.mocked(getExerciseBySlug).mockResolvedValue({ data: null, error: null } as never);
@@ -204,5 +221,19 @@ describe('/exercice/[slug] — jeton et adresse', () => {
 			error: null
 		});
 		expect((await loadPage('?token=abc', id)).exercise.id).toBe(id);
+	});
+});
+
+describe('/exercice/[slug] — catégorie et format (ADR 0058)', () => {
+	it('lit l’ancienne catégorie « automatisme » comme « technique » et garde le format', async () => {
+		vi.mocked(getExerciseBySlug).mockResolvedValue({
+			data: exerciseRow({ category: 'automatisme', format: 'mcq' }),
+			error: null
+		});
+		const { exercise } = (await loadPage()) as unknown as {
+			exercise: { category: string; format: string };
+		};
+		expect(exercise.category).toBe('technique');
+		expect(exercise.format).toBe('mcq');
 	});
 });

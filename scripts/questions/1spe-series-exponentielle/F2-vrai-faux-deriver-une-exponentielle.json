@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : la dérivée de $x\\mapsto\\mathrm{e}^{2x}$ est $x\\mapsto2\\mathrm{e}^{2x}$. Seule $x\\mapsto\\mathrm{e}^{x}$ est égale à sa dérivée."
+					"{{solution:html}}. Faux : la dérivée de $x\\mapsto\\mathrm{e}^{2x}$ est $x\\mapsto2\\mathrm{e}^{2x}$. Seule $x\\mapsto\\mathrm{e}^{x}$ est égale à sa dérivée."
 				]
 			},
 			"hint": "Rappelle-toi la dérivée de $x\\mapsto\\mathrm{e}^{ax}$."
@@ -37,7 +37,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Faux : $\\mathrm{e}^{x}$ n'est pas une puissance $x^{n}$. La dérivée de $x\\mapsto\\mathrm{e}^{x}$ est $x\\mapsto\\mathrm{e}^{x}$."
+					"{{solution:html}}. Faux : $\\mathrm{e}^{x}$ n'est pas une puissance $x^{n}$. La dérivée de $x\\mapsto\\mathrm{e}^{x}$ est $x\\mapsto\\mathrm{e}^{x}$."
 				]
 			},
 			"hint": "La formule $\\left(x^{n}\\right)'=nx^{n-1}$ vaut-elle quand $x$ est à l'exposant ?"
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Vrai : $\\left(\\mathrm{e}^{ax}\\right)'=a\\,\\mathrm{e}^{ax}$ avec $a=-1$."
+					"{{solution:html}}. Vrai : $\\left(\\mathrm{e}^{ax}\\right)'=a\\,\\mathrm{e}^{ax}$ avec $a=-1$."
 				]
 			},
 			"hint": "Écris $\\mathrm{e}^{-x}=\\mathrm{e}^{ax}$ : que vaut $a$ ?"

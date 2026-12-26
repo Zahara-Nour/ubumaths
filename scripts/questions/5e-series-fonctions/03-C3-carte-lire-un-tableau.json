@@ -1,0 +1,34 @@
+{
+	"id": "9c2cff36-aba3-478b-95a3-d2759e449612",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "5-094"
+	},
+	"title": "Cours : lire un tableau de valeurs (carte)",
+	"description": "Carte de cours : lire un tableau de valeurs dans les deux sens ; la grandeur augmente-t-elle ?",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment lire un **tableau de valeurs** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La première ligne donne des valeurs de la grandeur dont on part ; la seconde, les valeurs qui leur correspondent, **dans la même colonne**.",
+					"| Nombre de places | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| Prix (€) | $8$ | $16$ | $24$ | $32$ |",
+					"« Quelle valeur correspond à $3$ ? » : on cherche $3$ sur la première ligne, on lit en dessous : $24$ €. Dans l'autre sens, $16$ € correspond à $2$ places.",
+					"Si les valeurs de la seconde ligne grandissent de gauche à droite, la grandeur **augmente** ; si elles diminuent, elle **diminue**."
+				]
+			},
+			"hint": "Où lit-on la valeur qui correspond à un nombre de la première ligne ?"
+		}
+	],
+	"testSpecs": []
+}

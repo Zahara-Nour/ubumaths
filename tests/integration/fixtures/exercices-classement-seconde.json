@@ -1,0 +1,432 @@
+{
+	"algebre-47quwm6p": {
+		"nodes": [
+			"Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"Logique › Raisonnements › contre-exemple"
+		],
+		"levels": ["2"]
+	},
+	"algebre-53uxqfck": {
+		"nodes": ["Nombres et calculs › Racines carrées : calculs › techniques de calcul"],
+		"levels": ["2"]
+	},
+	"algebre-5wneqx5n": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-6hp8zggm": {
+		"nodes": [
+			"Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"Logique › Raisonnements › contre-exemple"
+		],
+		"levels": ["2"]
+	},
+	"algebre-8ebuzgj4": {
+		"nodes": ["Ensembles › Ensembles de nombres › intervalles", "Géométrie › Géométrie repérée"],
+		"levels": ["2"]
+	},
+	"algebre-8hecuwhx": {
+		"nodes": ["Ensembles › Ensembles de nombres › intervalles"],
+		"levels": ["2"]
+	},
+	"algebre-a4daahm8": {
+		"nodes": [
+			"Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"Logique › Raisonnements › par l'absurde"
+		],
+		"levels": ["2"]
+	},
+	"algebre-auwazn7v": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-bw8t97ns": {
+		"nodes": [
+			"Algèbre › Inéquations : produit et quotient › tableau de signes",
+			"Fonctions › Fonctions affines › variations et signe"
+		],
+		"levels": ["2"]
+	},
+	"algebre-dd9rkjap": {
+		"nodes": ["Ensembles › Ensembles de nombres › intervalles"],
+		"levels": ["2"]
+	},
+	"algebre-gtkruc9z": {
+		"nodes": ["Ensembles › Ensembles de nombres › appartenance et inclusion"],
+		"levels": ["2"]
+	},
+	"algebre-h3t6sd9m": {
+		"nodes": ["Fonctions › Fonction carré › variations"],
+		"levels": ["2"]
+	},
+	"algebre-k6vxn2sn": {
+		"nodes": [
+			"Algèbre › Calcul littéral › développement",
+			"Algèbre › Calcul littéral › identités remarquables"
+		],
+		"levels": ["3"]
+	},
+	"algebre-krppjatv": {
+		"nodes": [
+			"Algèbre › Équations : produit et quotient › x² = a",
+			"Fonctions › Fonction carré › x² = k, x² < k"
+		],
+		"levels": ["2"]
+	},
+	"algebre-mp6edf35": {
+		"nodes": [
+			"Algèbre › Calcul littéral › factorisation",
+			"Algèbre › Calcul littéral › identités remarquables"
+		],
+		"levels": ["3"]
+	},
+	"algebre-mrtw776c": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-munwbz9t": {
+		"nodes": [
+			"Algorithmique › Boucles › boucle bornée",
+			"Géométrie › Théorème de Pythagore › réciproque"
+		],
+		"levels": ["2"]
+	},
+	"algebre-ncamrvc8": {
+		"nodes": [
+			"Algèbre › Calcul littéral › opposé d'une expression",
+			"Algèbre › Calcul littéral › substitution"
+		],
+		"levels": ["2"]
+	},
+	"algebre-patzg43c": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-rwb4wkdh": {
+		"nodes": [
+			"Algèbre › Équations : produit et quotient › produit nul",
+			"Algèbre › Équations : produit et quotient › x² = a"
+		],
+		"levels": ["2"]
+	},
+	"algebre-sbc3uxmt": {
+		"nodes": [
+			"Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"Logique › Raisonnements › contre-exemple"
+		],
+		"levels": ["2"]
+	},
+	"algebre-tb72ap4c": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-wafe6fg6": {
+		"nodes": ["Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ"],
+		"levels": ["2"]
+	},
+	"algebre-wn2yy8vx": {
+		"nodes": ["Ensembles › Ensembles de nombres › intervalles"],
+		"levels": ["2"]
+	},
+	"algebre-x3g99bb6": {
+		"nodes": [
+			"Ensembles › Ensembles de nombres › ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"Logique › Raisonnements › contre-exemple"
+		],
+		"levels": ["2"]
+	},
+	"automatismes-5epdvw5r": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-77hvgt8m": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-bvxhh56n": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-eega8ype": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-eze24zrh": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-mkbx6tts": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-rtzpgmyb": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"automatismes-zrtzd67q": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"calcul-2dtgsfcp": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › images et antécédents"],
+		"levels": ["2"]
+	},
+	"calcul-3md2j4x4": {
+		"nodes": ["Algèbre › Inéquations : premier degré"],
+		"levels": ["2"]
+	},
+	"calcul-7mpmn8s3": {
+		"nodes": ["Nombres et calculs › Racines carrées : calculs › techniques de calcul"],
+		"levels": ["2"]
+	},
+	"calcul-9s3pvhyw": {
+		"nodes": [
+			"Algèbre › Calcul littéral › factorisation",
+			"Nombres et calculs › Fractions : sens et écritures › simplification"
+		],
+		"levels": ["2"]
+	},
+	"calcul-mdrban9w": {
+		"nodes": [
+			"Nombres et calculs › Entiers : priorités opératoires",
+			"Nombres et calculs › Fractions : calculs"
+		],
+		"levels": ["3"]
+	},
+	"calcul-qc4uxbng": {
+		"nodes": [
+			"Nombres et calculs › Fractions : sens et écritures › simplification",
+			"Nombres et calculs › Puissances : calculs"
+		],
+		"levels": ["2"]
+	},
+	"fonctions-4bx8gr7d": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-vc2zgpd4": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-7m54n94d": {
+		"nodes": ["Fonctions › Généralités sur les fonctions"],
+		"levels": ["2"]
+	},
+	"fonctions-59wvgthf": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › extremums"],
+		"levels": ["2"]
+	},
+	"fonctions-6cgcfd8z": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › variations"],
+		"levels": ["2"]
+	},
+	"fonctions-8bvr3y9c": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › images et antécédents"],
+		"levels": ["2"]
+	},
+	"fonctions-8dwf3bfr": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › images et antécédents"],
+		"levels": ["3"]
+	},
+	"fonctions-8p9jkbcm": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › équations et inéquations f(x) = k"],
+		"levels": ["2"]
+	},
+	"fonctions-but4b3h2": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › signe"],
+		"levels": ["2"]
+	},
+	"fonctions-cu6wwhjy": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › équations et inéquations f(x) = k"],
+		"levels": ["2"]
+	},
+	"fonctions-gerq2hq3": {
+		"nodes": [
+			"Fonctions › Fonctions affines › équations",
+			"Fonctions › Généralités sur les fonctions › images et antécédents"
+		],
+		"levels": ["2"]
+	},
+	"fonctions-hcf7hhkp": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › appartenance à une courbe"],
+		"levels": ["2"]
+	},
+	"fonctions-jearx9kb": {
+		"nodes": [
+			"Algèbre › Équations : produit et quotient › produit nul",
+			"Fonctions › Fonction carré › x² = k, x² < k",
+			"Fonctions › Généralités sur les fonctions › images et antécédents"
+		],
+		"levels": ["2"]
+	},
+	"fonctions-jqfhrjk5": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-s3hxj3tg": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-qekaqcfq": {
+		"nodes": [
+			"Algèbre › Calcul littéral › développement",
+			"Fonctions › Généralités sur les fonctions › images et antécédents"
+		],
+		"levels": ["2"]
+	},
+	"fonctions-rjw3kqhr": {
+		"nodes": [
+			"Fonctions › Généralités sur les fonctions › ensemble de définition",
+			"Fonctions › Généralités sur les fonctions › images et antécédents"
+		],
+		"levels": ["2"]
+	},
+	"fonctions-x4ysk7gp": {
+		"nodes": ["Fonctions › Généralités sur les fonctions › images et antécédents"],
+		"levels": ["2"]
+	},
+	"fonctions-affines-347shga2": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-4c9v66w7": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-9e2272sw": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-5784trte": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-669v54rd": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-8yr3eejg": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-94scke8p": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-9krvnzpa": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-ajtm6h6r": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-wead6aar": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-ma4jj39e": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-cqab5vb6": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-egr968aq": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-f5spp7kr": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-y6qn69qc": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-fd4us85z": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-fsmprk4p": {
+		"nodes": [],
+		"levels": ["3"]
+	},
+	"fonctions-affines-g34tsw5a": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-j4m7uhp3": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-j6ytq77h": {
+		"nodes": [],
+		"levels": ["3"]
+	},
+	"fonctions-affines-jcsjzyrb": {
+		"nodes": [],
+		"levels": ["3"]
+	},
+	"fonctions-affines-k92w55n6": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-m5f5wdkh": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-n24f4vh3": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-n7ra3c2f": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-nhu9hwcv": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-pf3jngx7": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-xfbtdu66": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-pyq8d26m": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-tusnegep": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-qkfuef4f": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-su7vhgzh": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-vptgercv": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-vvzdyuzh": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-wqqkg37t": {
+		"nodes": [],
+		"levels": ["2"]
+	},
+	"fonctions-affines-zkfpny8h": {
+		"nodes": [],
+		"levels": ["2"]
+	}
+}

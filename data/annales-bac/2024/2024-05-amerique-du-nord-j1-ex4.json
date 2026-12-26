@@ -1,0 +1,21 @@
+{
+	"title": "Deux suites d'intégrales avec sinus et cosinus",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["calcul-integral", "suites", "limites-suites", "fonctions-trigonometriques", "exponentielle"],
+	"points": [
+		"TSPE-487",
+		"TSPE-491",
+		"TSPE-489",
+		"TSPE-488",
+		"TSPE-385",
+		"TSPE-578",
+		"TSPE-392"
+	],
+	"tags": ["python"],
+	"official": "24-MATJ1AN1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"Question 5 : le sujet officiel numérote les lignes du script ; le bloc python ne les numérote pas, la ligne à compléter (« ... ») est bien la cinquième."
+	]
+}

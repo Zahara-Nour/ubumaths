@@ -99,7 +99,7 @@ async function nouvelExercice(
 	const auteur = options.auteur ?? profId;
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, $3) returning id`,
+		 values ($1, 'technique', $2, $3) returning id`,
 		[`Exercice ${RUN}`, auteur, options.public ?? false]
 	);
 	await sql(

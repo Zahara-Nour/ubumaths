@@ -1055,42 +1055,78 @@ class ChatStore {
 	}
 
 	/**
-	 * Handle incoming postgres_changes message (300ms, source of truth with JOINs)
+	 * Le personnel, par identifiant — pour combler ce que la RLS masque, et pour
+	 * savoir quels messages le prof peut supprimer (`staffIds`).
 	 *
-	 * @param newMessage - The raw message row from postgres_changes
+	 * Mis en cache : l'annuaire tient en deux lignes et ne change pas tant que
+	 * le chat est ouvert. Le relire à chaque message en temps réel serait un appel
+	 * réseau par message reçu. `null` : pas encore lu, ou illisible.
 	 */
-	/**
-	 * Le personnel, par identifiant — pour combler ce que la RLS masque.
-	 *
-	 * Mis en cache : l'annuaire tient en deux lignes et ne change pas pendant
-	 * une session. Le relire à chaque message en temps réel serait un appel
-	 * réseau par message reçu.
-	 */
-	private annuairePersonnel: Map<
+	private annuairePersonnel = $state.raw<ReadonlyMap<
 		string,
 		{ id: string; firstname: string | null; lastname: string | null; avatar_url: string | null }
-	> | null = null;
+	> | null>(null);
 
-	private async staffMember(id: string | null) {
-		if (!id || !this.supabase) return null;
+	/** Lecture de l'annuaire en cours, partagée par les appels simultanés. */
+	private lectureAnnuaire: Promise<void> | null = null;
 
-		if (!this.annuairePersonnel) {
-			const { data, error } = await this.supabase.rpc('get_staff_directory');
-			if (error) {
+	/**
+	 * Identifiants du personnel (prof, admin). `null` : inconnus — ne pas en
+	 * conclure qu'un auteur est un élève.
+	 */
+	readonly staffIds = $derived<ReadonlySet<string> | null>(
+		this.annuairePersonnel ? new Set(this.annuairePersonnel.keys()) : null
+	);
+
+	/**
+	 * Lit l'annuaire du personnel s'il ne l'est pas déjà. Ne lève jamais : en cas
+	 * d'échec, il reste inconnu et la demande suivante le relit.
+	 */
+	async loadStaffDirectory(): Promise<void> {
+		if (this.annuairePersonnel || !this.supabase) return;
+
+		if (!this.lectureAnnuaire) {
+			const lecture = this.fetchStaffDirectory(this.supabase).finally(() => {
+				// Chat rouvert entre-temps : ne pas effacer la lecture suivante.
+				if (this.lectureAnnuaire === lecture) this.lectureAnnuaire = null;
+			});
+			this.lectureAnnuaire = lecture;
+		}
+		await this.lectureAnnuaire;
+	}
+
+	private async fetchStaffDirectory(supabase: SupabaseClient<Database>): Promise<void> {
+		try {
+			const { data, error } = await supabase.rpc('get_staff_directory');
+			// Chat fermé pendant la lecture : `cleanup()` a tout remis à zéro.
+			if (this.supabase !== supabase) return;
+			// Il y a toujours un prof : un annuaire vide est une lecture manquée.
+			if (error || !data || data.length === 0) {
 				logger.warn('Annuaire du personnel illisible :', error);
-				return null;
+				return;
 			}
 			this.annuairePersonnel = new Map(
-				(data ?? []).map((m) => [
+				data.map((m) => [
 					m.id,
 					{ id: m.id, firstname: m.firstname, lastname: m.lastname, avatar_url: m.avatar_url }
 				])
 			);
+		} catch (error) {
+			logger.warn('Annuaire du personnel illisible :', error);
 		}
-
-		return this.annuairePersonnel.get(id) ?? null;
 	}
 
+	private async staffMember(id: string | null) {
+		if (!id) return null;
+		await this.loadStaffDirectory();
+		return this.annuairePersonnel?.get(id) ?? null;
+	}
+
+	/**
+	 * Handle incoming postgres_changes message (300ms, source of truth with JOINs)
+	 *
+	 * @param newMessage - The raw message row from postgres_changes
+	 */
 	private async handlePostgresMessage(
 		newMessage: Database['public']['Tables']['messages']['Row']
 	): Promise<void> {
@@ -1899,6 +1935,8 @@ class ChatStore {
 		this.supabase = null;
 		this.userId = null;
 		this.currentUser = null;
+		this.annuairePersonnel = null;
+		this.lectureAnnuaire = null;
 
 		// Unsubscribe from all active conversations
 		for (const conversationId of conversationIds) {

@@ -1,5 +1,5 @@
 /**
- * Le jeu s'appelle Cache-cache (D36 du journal docs/wip/qui-est-ce-progress.md) : les anciennes
+ * Le jeu s'appelle Cache-cache (D36 du journal docs/archive/wip/qui-est-ce-progress.md) : les anciennes
  * adresses, et les liens de défi déjà envoyés, mènent aux nouvelles.
  */
 import { isRedirect } from '@sveltejs/kit';

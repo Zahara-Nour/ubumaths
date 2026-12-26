@@ -174,7 +174,7 @@ export class ExerciseBuilder {
 		this.data = {
 			id: generateTestId('exercise'),
 			created_by: createdBy,
-			category: 'automatisme',
+			category: 'technique',
 			variations: [
 				{
 					label: 'default',

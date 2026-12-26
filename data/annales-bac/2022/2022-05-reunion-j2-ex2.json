@@ -1,0 +1,19 @@
+{
+	"title": "Le plan (AGH) d'un cube et le volume du tétraèdre LAGH",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-357",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-551",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ2LR1",
+	"notes": ["PDF comparé : version en caractères agrandis."]
+}

@@ -1421,6 +1421,13 @@ export type Database = {
 						foreignKeyName: 'chapter_exercises_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'chapter_exercises_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -3446,6 +3453,47 @@ export type Database = {
 					}
 				];
 			};
+			epures_daily_wins: {
+				Row: {
+					created_at: string;
+					played_on: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					played_on: string;
+					student_id: string;
+				};
+				Update: {
+					created_at?: string;
+					played_on?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'epures_daily_wins_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			error_logs: {
 				Row: {
 					browser_name: string | null;
@@ -3883,6 +3931,13 @@ export type Database = {
 						foreignKeyName: 'evaluation_tasks_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'evaluation_tasks_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -3980,6 +4035,49 @@ export type Database = {
 					}
 				];
 			};
+			exam_papers: {
+				Row: {
+					centre: string | null;
+					created_at: string;
+					day: number | null;
+					id: string;
+					month: number;
+					source_type_id: string;
+					variant: string | null;
+					year: number;
+					exam_paper_label: string | null;
+				};
+				ComputedFields: 'exam_paper_label';
+				Insert: {
+					centre?: string | null;
+					created_at?: string;
+					day?: number | null;
+					id?: string;
+					month: number;
+					source_type_id: string;
+					variant?: string | null;
+					year: number;
+				};
+				Update: {
+					centre?: string | null;
+					created_at?: string;
+					day?: number | null;
+					id?: string;
+					month?: number;
+					source_type_id?: string;
+					variant?: string | null;
+					year?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exam_papers_source_type_id_fkey';
+						columns: ['source_type_id'];
+						isOneToOne: false;
+						referencedRelation: 'source_types';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			exercise_assignments: {
 				Row: {
 					assigned_at: string;
@@ -4051,6 +4149,13 @@ export type Database = {
 						foreignKeyName: 'exercise_assignments_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_assignments_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -4081,7 +4186,6 @@ export type Database = {
 				Row: {
 					created_at: string;
 					exercise_id: string;
-					is_primary: boolean;
 					node_id: string;
 					position: number;
 				};
@@ -4089,18 +4193,23 @@ export type Database = {
 				Insert: {
 					created_at?: string;
 					exercise_id: string;
-					is_primary?: boolean;
 					node_id: string;
 					position?: number;
 				};
 				Update: {
 					created_at?: string;
 					exercise_id?: string;
-					is_primary?: boolean;
 					node_id?: string;
 					position?: number;
 				};
 				Relationships: [
+					{
+						foreignKeyName: 'exercise_classifications_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
 					{
 						foreignKeyName: 'exercise_classifications_exercise_id_fkey';
 						columns: ['exercise_id'];
@@ -4161,6 +4270,13 @@ export type Database = {
 						foreignKeyName: 'exercise_completions_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_completions_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -4209,6 +4325,13 @@ export type Database = {
 						foreignKeyName: 'exercise_curriculum_points_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_curriculum_points_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -4243,6 +4366,13 @@ export type Database = {
 						foreignKeyName: 'exercise_favorites_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_favorites_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -4266,6 +4396,40 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			exercise_off_programme_notes: {
+				Row: {
+					exercise_id: string;
+					note: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					exercise_id: string;
+					note: string;
+					updated_at?: string;
+				};
+				Update: {
+					exercise_id?: string;
+					note?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_off_programme_notes_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: true;
+						referencedRelation: 'exercises';
+						referencedColumns: ['id'];
 					}
 				];
 			};
@@ -4330,6 +4494,13 @@ export type Database = {
 						foreignKeyName: 'exercise_share_tokens_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_share_tokens_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					}
@@ -4388,6 +4559,142 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			exercise_theme_groups: {
+				Row: {
+					created_at: string;
+					id: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					id?: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				Update: {
+					created_at?: string;
+					id?: string;
+					key?: string;
+					name?: string;
+					position?: number;
+				};
+				Relationships: [];
+			};
+			exercise_theme_links: {
+				Row: {
+					created_at: string;
+					exercise_id: string;
+					theme_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					exercise_id: string;
+					theme_id: string;
+				};
+				Update: {
+					created_at?: string;
+					exercise_id?: string;
+					theme_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_theme_links_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_theme_links_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercises';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'exercise_theme_links_theme_id_fkey';
+						columns: ['theme_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_themes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			exercise_theme_nodes: {
+				Row: {
+					node_id: string;
+					theme_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					node_id: string;
+					theme_id: string;
+				};
+				Update: {
+					node_id?: string;
+					theme_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_theme_nodes_node_id_fkey';
+						columns: ['node_id'];
+						isOneToOne: false;
+						referencedRelation: 'classification_nodes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'exercise_theme_nodes_theme_id_fkey';
+						columns: ['theme_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_themes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			exercise_themes: {
+				Row: {
+					archived_at: string | null;
+					created_at: string;
+					group_id: string;
+					id: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					archived_at?: string | null;
+					created_at?: string;
+					group_id: string;
+					id?: string;
+					key: string;
+					name: string;
+					position: number;
+				};
+				Update: {
+					archived_at?: string | null;
+					created_at?: string;
+					group_id?: string;
+					id?: string;
+					key?: string;
+					name?: string;
+					position?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'exercise_themes_group_id_fkey';
+						columns: ['group_id'];
+						isOneToOne: false;
+						referencedRelation: 'exercise_theme_groups';
+						referencedColumns: ['id'];
 					}
 				];
 			};
@@ -4455,6 +4762,13 @@ export type Database = {
 						foreignKeyName: 'exercise_versions_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'exercise_versions_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					}
@@ -4466,9 +4780,13 @@ export type Database = {
 					created_at: string;
 					created_by: string;
 					distribution_mode: string;
-					grades: string[] | null;
+					exam_exercise_number: number | null;
+					exam_paper_id: string | null;
+					extra_grades: string[];
+					format: string;
 					id: string;
 					is_public: boolean;
+					off_programme: boolean;
 					resources: Json | null;
 					search_indexed: boolean;
 					search_text: string | null;
@@ -4476,10 +4794,8 @@ export type Database = {
 					source: string | null;
 					source_type_id: string | null;
 					title: string | null;
-					topic: string | null;
 					translations: Json | null;
 					updated_at: string;
-					variables: NonNullable<Json>;
 				};
 				ComputedFields: never;
 				Insert: {
@@ -4487,9 +4803,13 @@ export type Database = {
 					created_at?: string;
 					created_by: string;
 					distribution_mode?: string;
-					grades?: string[] | null;
+					exam_exercise_number?: number | null;
+					exam_paper_id?: string | null;
+					extra_grades?: string[];
+					format?: string;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -4497,19 +4817,21 @@ export type Database = {
 					source?: string | null;
 					source_type_id?: string | null;
 					title?: string | null;
-					topic?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
-					variables?: NonNullable<Json>;
 				};
 				Update: {
 					category?: string;
 					created_at?: string;
 					created_by?: string;
 					distribution_mode?: string;
-					grades?: string[] | null;
+					exam_exercise_number?: number | null;
+					exam_paper_id?: string | null;
+					extra_grades?: string[];
+					format?: string;
 					id?: string;
 					is_public?: boolean;
+					off_programme?: boolean;
 					resources?: Json | null;
 					search_indexed?: boolean;
 					search_text?: never;
@@ -4517,10 +4839,8 @@ export type Database = {
 					source?: string | null;
 					source_type_id?: string | null;
 					title?: string | null;
-					topic?: string | null;
 					translations?: Json | null;
 					updated_at?: string;
-					variables?: NonNullable<Json>;
 				};
 				Relationships: [
 					{
@@ -4543,6 +4863,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'exercises_exam_paper_id_fkey';
+						columns: ['exam_paper_id'];
+						isOneToOne: false;
+						referencedRelation: 'exam_papers';
+						referencedColumns: ['id'];
 					},
 					{
 						foreignKeyName: 'exercises_source_type_id_fkey';
@@ -9472,7 +9799,7 @@ export type Database = {
 				Row: {
 					consent_given_at: string | null;
 					consent_ip: unknown;
-					consent_token: string;
+					consent_token_hash: string;
 					consent_user_agent: string | null;
 					created_at: string;
 					email_count: number;
@@ -9489,7 +9816,7 @@ export type Database = {
 				Insert: {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
-					consent_token?: string;
+					consent_token_hash: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
 					email_count?: number;
@@ -9505,7 +9832,7 @@ export type Database = {
 				Update: {
 					consent_given_at?: string | null;
 					consent_ip?: unknown;
-					consent_token?: string;
+					consent_token_hash?: string;
 					consent_user_agent?: string | null;
 					created_at?: string;
 					email_count?: number;
@@ -11821,6 +12148,147 @@ export type Database = {
 					}
 				];
 			};
+			series_assignment_runs: {
+				Row: {
+					assignment_id: string;
+					correct_answers: number;
+					created_at: string;
+					id: string;
+					missed_template_ids: string[];
+					student_id: string;
+					total_questions: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					correct_answers: number;
+					created_at?: string;
+					id?: string;
+					missed_template_ids?: string[];
+					student_id: string;
+					total_questions: number;
+				};
+				Update: {
+					assignment_id?: string;
+					correct_answers?: number;
+					created_at?: string;
+					id?: string;
+					missed_template_ids?: string[];
+					student_id?: string;
+					total_questions?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'series_assignment_runs_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'series_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignment_runs_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			series_assignments: {
+				Row: {
+					assigned_by: string;
+					created_at: string;
+					due_date: string | null;
+					id: string;
+					note: string | null;
+					series_id: string;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assigned_by: string;
+					created_at?: string;
+					due_date?: string | null;
+					id?: string;
+					note?: string | null;
+					series_id: string;
+					student_id: string;
+				};
+				Update: {
+					assigned_by?: string;
+					created_at?: string;
+					due_date?: string | null;
+					id?: string;
+					note?: string | null;
+					series_id?: string;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_assigned_by_fkey';
+						columns: ['assigned_by'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_series_id_fkey';
+						columns: ['series_id'];
+						isOneToOne: false;
+						referencedRelation: 'series';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'series_assignments_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			server_cache: {
 				Row: {
 					created_at: string | null;
@@ -13365,6 +13833,13 @@ export type Database = {
 						foreignKeyName: 'student_exercise_mastery_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'student_exercise_mastery_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -13654,6 +14129,7 @@ export type Database = {
 					needs_remediation: boolean;
 					point_id: string;
 					student_id: string;
+					success_days: number;
 					total_successes: number;
 					updated_at: string;
 				};
@@ -13666,6 +14142,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id: string;
 					student_id: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};
@@ -13677,6 +14154,7 @@ export type Database = {
 					needs_remediation?: boolean;
 					point_id?: string;
 					student_id?: string;
+					success_days?: number;
 					total_successes?: number;
 					updated_at?: string;
 				};
@@ -15634,6 +16112,13 @@ export type Database = {
 						foreignKeyName: 'worksheet_exercises_exercise_id_fkey';
 						columns: ['exercise_id'];
 						isOneToOne: false;
+						referencedRelation: 'exercise_levels';
+						referencedColumns: ['exercise_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_exercises_exercise_id_fkey';
+						columns: ['exercise_id'];
+						isOneToOne: false;
 						referencedRelation: 'exercises';
 						referencedColumns: ['id'];
 					},
@@ -16345,6 +16830,18 @@ export type Database = {
 						referencedColumns: ['student_id'];
 					}
 				];
+			};
+			exercise_levels: {
+				Row: {
+					basis: string | null;
+					computed_grades: string[] | null;
+					exercise_id: string | null;
+					extra_grades: string[] | null;
+					off_programme: boolean | null;
+					unlinked_node_ids: string[] | null;
+				};
+				ComputedFields: never;
+				Relationships: [];
 			};
 			game_scores_unified: {
 				Row: {
@@ -17451,6 +17948,24 @@ export type Database = {
 				Returns: Json;
 			};
 			ensure_player_stats_exist: { Args: { p_student_id: string }; Returns: undefined };
+			epures_school_leaderboard: {
+				Args: { p_limit?: number };
+				Returns: {
+					firstname: string;
+					is_me: boolean;
+					rank: number;
+					wins: number;
+				}[];
+			};
+			exam_paper_label: {
+				Args: {
+					paper: Omit<
+						Database['public']['Tables']['exam_papers']['Row'],
+						Database['public']['Tables']['exam_papers']['ComputedFields']
+					>;
+				};
+				Returns: string;
+			};
 			execute_trade: { Args: { p_trade_id: string }; Returns: Json };
 			exercise_has_valid_share_token: { Args: { exercise_uuid: string }; Returns: boolean };
 			exercises_search_vector: {
@@ -17614,31 +18129,6 @@ export type Database = {
 					total_errors: number;
 					unique_errors: number;
 					unresolved_errors: number;
-				}[];
-			};
-			get_exercise_by_share_token: {
-				Args: { p_token: string };
-				Returns: {
-					category: string;
-					created_at: string;
-					created_by: string;
-					distribution_mode: string;
-					generic_functions: string[];
-					grades: string[];
-					id: string;
-					is_public: boolean;
-					resources: Json;
-					search_indexed: boolean;
-					shared: Json;
-					slug: string;
-					source: string;
-					source_type_id: string;
-					title: string;
-					topic: string;
-					translations: Json;
-					updated_at: string;
-					variables: Json;
-					variations: Json;
 				}[];
 			};
 			get_exercise_completion_stats: {
@@ -17839,6 +18329,17 @@ export type Database = {
 					worksheet_id: string;
 				}[];
 			};
+			get_my_series_assignments: {
+				Args: Record<PropertyKey, never>;
+				Returns: {
+					created_at: string;
+					due_date: string;
+					id: string;
+					note: string;
+					series_id: string;
+					title: string;
+				}[];
+			};
 			get_next_export_counter: {
 				Args: { p_class_id: string; p_export_date: string };
 				Returns: number;
@@ -17914,6 +18415,32 @@ export type Database = {
 			};
 			get_riddle_of_the_day: { Args: { p_date?: string }; Returns: string };
 			get_series_items_for_launch: { Args: { p_series_id: string }; Returns: Json };
+			get_shared_exercise: {
+				Args: { p_token: string };
+				Returns: {
+					category: string;
+					computed_grades: string[];
+					created_at: string;
+					created_by: string;
+					distribution_mode: string;
+					extra_grades: string[];
+					generic_functions: string[];
+					id: string;
+					is_public: boolean;
+					off_programme: boolean;
+					resources: Json;
+					search_indexed: boolean;
+					shared: Json;
+					slug: string;
+					source: string;
+					source_type_id: string;
+					themes: Json;
+					title: string;
+					translations: Json;
+					updated_at: string;
+					variations: Json;
+				}[];
+			};
 			get_shop_item_detail: {
 				Args: { p_student_id: string; p_template_id: string };
 				Returns: Json;
@@ -17963,7 +18490,6 @@ export type Database = {
 					optional_deadline: string;
 					shared: Json;
 					tags: string[];
-					variables: Json;
 					variations: Json;
 					view_count: number;
 				}[];
@@ -18229,7 +18755,6 @@ export type Database = {
 				Returns: boolean;
 			};
 			is_evaluation_owner: { Args: { p_evaluation_id: string }; Returns: boolean };
-			is_exercise_parameterized: { Args: { exercise_id: string }; Returns: boolean };
 			is_file_assigned_to_student: { Args: { p_file_id: string }; Returns: boolean };
 			is_friend: { Args: { p_user_id: string }; Returns: boolean };
 			is_in_assigned_class: { Args: { p_assignment_id: string }; Returns: boolean };
@@ -18388,6 +18913,7 @@ export type Database = {
 					user_id: string;
 				}[];
 			};
+			minimize_account_audit_logs: { Args: { p_user_id: string }; Returns: number };
 			move_message_to_folder: {
 				Args: { p_folder_id: string; p_message_id: string; p_user_id: string };
 				Returns: undefined;
@@ -18678,6 +19204,33 @@ export type Database = {
 					isSetofReturn: true;
 				};
 			};
+			search_exercise_bank: {
+				Args: {
+					p_ascending?: boolean;
+					p_category?: string;
+					p_centre?: string;
+					p_correction?: string;
+					p_format?: string;
+					p_level?: string;
+					p_limit?: number;
+					p_new_only?: boolean;
+					p_node_ids?: string[];
+					p_not_given_to?: string;
+					p_offset?: number;
+					p_only_mine?: boolean;
+					p_search?: string;
+					p_sort?: string;
+					p_source_type?: string;
+					p_tags?: string[];
+					p_theme_ids?: string[];
+					p_unranked?: boolean;
+					p_year?: number;
+				};
+				Returns: {
+					exercise_id: string;
+					total_count: number;
+				}[];
+			};
 			search_fold: { Args: { p_text: string }; Returns: string };
 			search_private_messages: {
 				Args: {
@@ -18885,6 +19438,7 @@ export type Database = {
 					left_at: string;
 				}[];
 			};
+			student_has_direct_exercise_access: { Args: { p_exercise_id: string }; Returns: boolean };
 			student_has_exercise_access:
 				| { Args: { p_exercise_id: string }; Returns: boolean }
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
@@ -19112,6 +19666,8 @@ export type Database = {
 					week_best_reward: number;
 				}[];
 			};
+			without_corrections: { Args: { p_value: Json }; Returns: Json };
+			without_exercise_content: { Args: { p_worksheet: Json }; Returns: Json };
 			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
 			worksheet_reader_payload: { Args: { p_worksheet_id: string }; Returns: Json };
 			worksheet_track_line_labels: {

@@ -98,7 +98,7 @@ def plusieurs(enonce, propositions, bonnes, steps, hint):
 def vrai_faux(affirmation, vrai, steps, hint, variables=None):
     return {'statement': affirmation + VRAI_FAUX, 'variables': variables or [],
             'conditions': [], 'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]},
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]},
             'hint': hint}
 
 

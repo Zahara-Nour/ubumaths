@@ -1,0 +1,23 @@
+{
+	"title": "Messages en base64 et erreurs de transmission",
+	"category": "application",
+	"format": "classic",
+	"themes": ["denombrement", "loi-binomiale", "variables-aleatoires"],
+	"points": [
+		"TSPE-318",
+		"TSPE-319",
+		"TSPE-307",
+		"TSPE-309",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"TSPE-527"
+	],
+	"tags": [],
+	"official": "25-MATJ2G11",
+	"notes": [
+		"PDF comparé : version en caractères agrandis.",
+		"A.3.a : point final ajouté."
+	]
+}

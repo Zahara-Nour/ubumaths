@@ -1,0 +1,77 @@
+{
+  "grade": "2",
+  "noeuds": {
+    "premierDegre": {
+      "id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+      "nom": "Équations : premier degré"
+    },
+    "axbc": {
+      "id": "603fba3a-b87d-44f6-a656-cfd2e33be342",
+      "nom": "ax + b = c"
+    },
+    "axbcxd": {
+      "id": "3dc5bb7e-6b09-41e0-97a4-98a440ac81c3",
+      "nom": "ax + b = cx + d"
+    },
+    "quotient": {
+      "id": "401e157f-9477-41ab-b86d-4e8b3b45eb40",
+      "nom": "équation quotient"
+    },
+    "inequations": {
+      "id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+      "nom": "Inéquations : premier degré"
+    },
+    "fractionnaires": {
+      "id": "93f2261e-b00d-40a2-84f6-8f5663a87795",
+      "nom": "expressions fractionnaires"
+    },
+    "isoler": {
+      "id": "25b5d574-e6e9-4faf-bb44-330281429eea",
+      "nom": "isoler une variable"
+    },
+    "comparaison": {
+      "id": "2472a2e3-5807-4054-848d-8030f45ce821",
+      "nom": "comparaison et encadrement"
+    },
+    "vitesse": {
+      "id": "f294eccf-0283-4e82-afc8-8a9947ea57e9",
+      "nom": "Vitesse"
+    },
+    "durees": {
+      "id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+      "nom": "calcul de durées"
+    },
+    "contreExemple": {
+      "id": "b30f8ceb-58d1-4d97-a319-45bb6dd9fc55",
+      "nom": "contre-exemple"
+    },
+    "disjonction": {
+      "id": "58f09eb0-1e34-4241-b10b-77d6b07a065f",
+      "nom": "disjonction de cas"
+    },
+    "fonctionsPython": {
+      "id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+      "nom": "Fonctions Python"
+    },
+    "boucleWhile": {
+      "id": "04da83a6-8fb2-4896-b4ae-834eade061c1",
+      "nom": "boucle non bornée"
+    },
+    "boucleFor": {
+      "id": "62ad4a4b-d704-423e-99fc-54c6f2e701a8",
+      "nom": "boucle bornée"
+    },
+    "multiples": {
+      "id": "28de56e3-64d8-4a43-97cd-a070b551fbe1",
+      "nom": "multiples et diviseurs"
+    },
+    "diophantiennes": {
+      "id": "3d8c7968-52dd-44cf-8eec-141f261d7cea",
+      "nom": "équations diophantiennes"
+    }
+  },
+  "notions": [
+    "premierDegre"
+  ],
+  "deja_en_base": []
+}

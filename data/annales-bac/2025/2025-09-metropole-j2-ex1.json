@@ -1,0 +1,30 @@
+{
+	"title": "Prévoir les années El Niño",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"loi-binomiale",
+		"probabilites-conditionnelles",
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-506",
+		"TSPE-617",
+		"TSPE-387",
+		"TSPE-386",
+		"TSPE-385",
+		"TSPE-577",
+		"1SPE-225"
+	],
+	"tags": [],
+	"official": "25-MATJ2ME3",
+	"notes": [
+		"« événement » du sujet officiel écrit « évènement », comme dans les autres annales.",
+		"Partie B : point-virgule ajouté à la fin du premier élément de la liste."
+	]
+}

@@ -4,6 +4,8 @@ import type { PageServerLoad } from './$types';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import { toExercise } from '#lib/types/exercise-row.ts';
 import { fetchResourceTagNames } from '#lib/server/resource-tags.ts';
+import { fetchExerciseLevel } from '#lib/server/exercise-levels.ts';
+import { fetchExerciseThemeRefs } from '#lib/server/exercise-themes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { pickStudentAssignment } from '#lib/server/exercise-assignments.ts';
 
@@ -43,7 +45,13 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
 	// Contenu : la DERNIÈRE version (hors fiche, ADR 0044)
 	const exercise = await withLatestVersion(locals.supabase, exerciseRow);
 
-	const tags = await fetchResourceTagNames(locals.supabase, 'exercise', exerciseId).catch(() => []);
+	const [tags, level, themes] = await Promise.all([
+		fetchResourceTagNames(locals.supabase, 'exercise', exerciseId).catch(() => []),
+		// Niveau calculé (ADR 0058)
+		fetchExerciseLevel(locals.supabase, exerciseId),
+		// Thèmes choisis : ils décident du sens de `AB` (longueur ou produit)
+		fetchExerciseThemeRefs(locals.supabase, [exerciseId])
+	]);
 
 	// Fetch completion
 	const { data: completion, error: completionError } = await locals.supabase
@@ -93,7 +101,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
 	const assignment = pickStudentAssignment(assignmentRows ?? [], user.id, classIds);
 
 	return {
-		exercise: toExercise(exercise, tags),
+		exercise: { ...toExercise(exercise, tags), level, themes: themes.get(exerciseId) ?? [] },
 		assignment,
 		completion,
 		classIds,

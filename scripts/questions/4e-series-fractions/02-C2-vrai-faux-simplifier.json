@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On divise le numérateur et le dénominateur par ${{k}}$ : $\\dfrac{{{eval:k*a}} \\div {{k}}}{{{eval:k*b}} \\div {{k}}} = \\dfrac{{{a}}}{{{b}}}$."
+					"{{solution:html}}. On divise le numérateur et le dénominateur par ${{k}}$ : $\\dfrac{{{eval:k*a}} \\div {{k}}}{{{eval:k*b}} \\div {{k}}} = \\dfrac{{{a}}}{{{b}}}$."
 				]
 			},
 			"hint": "Cherche un nombre qui divise à la fois le numérateur et le dénominateur."
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Simplifier, c'est **diviser** le numérateur et le dénominateur par un même nombre, jamais soustraire : soustraire change la valeur de la fraction.",
+					"{{solution:html}}. Simplifier, c'est **diviser** le numérateur et le dénominateur par un même nombre, jamais soustraire : soustraire change la valeur de la fraction.",
 					"Par exemple, $\\dfrac{3}{4} = 0,75$ mais $\\dfrac{3 - 2}{4 - 2} = \\dfrac{1}{2} = 0,5$."
 				]
 			},
@@ -94,7 +94,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:3*a}}$ et ${{eval:3*b}}$ sont tous les deux divisibles par $3$ (la somme de leurs chiffres est un multiple de $3$).",
+					"{{solution:html}}. ${{eval:3*a}}$ et ${{eval:3*b}}$ sont tous les deux divisibles par $3$ (la somme de leurs chiffres est un multiple de $3$).",
 					"$\\dfrac{{{eval:3*a}}}{{{eval:3*b}}} = \\dfrac{{{a}}}{{{b}}}$ : on pouvait encore simplifier."
 				]
 			},

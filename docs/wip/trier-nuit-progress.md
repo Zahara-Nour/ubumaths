@@ -6,13 +6,15 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, tri de la nuit du 2026-12-19 mergé (#4270)._
+_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR #4652 mergée._
 
-- **État** : nuit du 2026-12-19 triée : 18 rouges nouveaux, cinq tests. Trois tests périmés par des changements voulus, recalés (`atelier-graphe` #1415, `atelier-paquet6` #2553, `base-locale-paquet9` #3011). `cahier-pastilles-auto` Android = E107. `chapitres` #1394 iPhone à surveiller.
-- **Prochaine action** : nuit du 2026-12-20 : les trois tests recalés verts sur les six navigateurs ; `chapitres` #1394 sur iPhone (rouge les 12, 15, 19).
-- **En attente de David** : rien. #1748 (`operations`, E113) et E107 restent rouges : à ne pas retrier.
-- **Pièges en cours** : le décor de la base locale bouge aussi par les captures de la doc (`captures-de-la-doc.md`) : compter en base, jamais en dur. Un second essai ne rejoue que le test rouge d'un bloc série (`chapitres` : `-g "#1394"` seul saute #1390 qui crée le modèle). WebKit interdit de jour.
-- **Worktree / branche** : aucun (celui du 2026-12-19 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-26 triée : 15 rouges nouveaux, quatre tests, tous périmés par des changements voulus et recalés ; deux rouges anciens recalés aussi (#1659, #2898 #2900 au téléphone). Aucun vrai défaut neuf. Les cinq tests recalés le 25 sont verts sur les cinq navigateurs. E125 (#4577) et V369 (#4546) corrigés, en attente de `deploy:prod`.
+- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554). L273 (décor de `fiches.spec` partagé entre navigateurs) se prend par `/prendre-lot`.
+- **En attente de David** : rien.
+- **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
+- **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
+- **Worktree / branche** : aucun pour la nuit du 26 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +30,180 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-26
+
+_Main joué : 6cd5e2077a. 15 rouges nouveaux (quatre tests), 0 preuve cassée ; 6320 verts, 32 rouges,
+4 instables, 759 sautés. Tri pas ouvert par la nuit (session du 25 encore ouverte), lancé à la main.
+Rejoué sur c956f9d46b (WebKit jamais de jour), PR #4652._
+
+- **blocs-paquet6 › #2491 courbe de données** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 5b2bb4b8d4 (V379) : les nombres des axes sont dans `.courbe-nombres`, plus dans
+  `.courbe-graduations`. Le test n'en trouvait aucun (taille minimale « Infinity »). Attendu inchangé ;
+  le nombre de graduations (14) est maintenant vérifié, pour ne plus comparer à une liste vide.
+- **blocs-paquet7 › #2637 PDF « associer »** (Chrome, deux essais ; `@bureau`) : **défaut du test,
+  changement voulu** 5b2bb4b8d4 (V379) : le contour blanc du « −2 » coupe la droite 1 en deux
+  morceaux, vu sur le PDF. Les morceaux à moins de 12 points se comptent comme une courbe ; attendu
+  inchangé (trois courbes, chacune sur la page de son numéro).
+- **fiches › #1441 #1443 dupliquer** (cinq navigateurs, deux essais) : **défaut du test, changement
+  voulu** b7b945e665 (V337, 2026-12-21) : « Feuille dupliquée » a son accent. Resté caché quatre nuits :
+  test sauté le 22 et le 25, vérifications en panne les 23 et 24.
+- **seances-paquet6 › #2554 Flash-cards** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 552513bc4a (ADR 0060 : « Revoir » laisse ses traces). Cinq traces, les deux
+  dernières réussies ; titre recalé. Même attendu périmé dans « côté prof, grille points × élèves »,
+  sauté derrière lui : recalé aussi. Après « Revoir », la grille du prof passe de « En apprentissage »
+  à « Acquise » le jour même : c'est le badge de mémoire (`srs.md`), distinct de l'acquis sur deux jours
+  de l'ADR 0060 ; divergence décrite dans la doc, mot « Acquise » signalé à David.
+- **Rouge ancien, constructions › #1659/#1662** (cinq navigateurs, rouge chaque nuit complète depuis le
+  19 au moins) : **défaut du test, changement voulu** cea038fd21 : « Construction d'un parallélogramme »
+  et « Partage d'un segment en trois parts égales » dépubliées, remplacées par « Parallélogramme par
+  ses diagonales » et « Partager un segment en parts égales (Thalès) ». La liste attend les nouvelles
+  et refuse les anciennes ; les deux tests d'animation, sautés depuis, les ouvrent en prof.
+- **Rouge ancien, lecture-facilitee-paquet9 › #2898 #2900** (Android, iPhone) : **défaut du test,
+  changement voulu** #3967 (E103) : pendant une série, le bouton est dans la série, à côté de
+  « Quitter » ; au téléphone, le test cherchait encore le menu de l'en-tête, caché dessous.
+
+## Nuit du 2026-12-25
+
+_Main joué : 8691881954. 17 rouges nouveaux (six tests), 0 preuve cassée ; 6174 verts, 34 rouges,
+14 instables, 867 sautés. La nuit a ouvert le tri. Rejoué sur 8691881954 (Chrome, Firefox, Android ;
+WebKit jamais de jour), PR `test/verifs-nuit-2026-12-25`._
+
+- **exercices-hors-programme › éditeur** et **› évaluation écrite** (cinq navigateurs, rouges ou
+  instables, erreurs différentes d'un essai à l'autre) : **défaut du test, course sur le décor**.
+  Test du 24, première nuit. Trois effaceurs : son `beforeAll` retire les exercices « Verifs HP % »
+  des autres navigateurs ; il est rejoué par chaque worker du même navigateur ; `wipeFiches`
+  (`fiches.spec`) retire toute fiche « Verifs % ». Vert seul ; le dernier effaceur vu en rejouant
+  les deux fichiers ensemble. Décor « VerifsHP <navigateur> … », un worker par navigateur. Vert sur
+  les trois navigateurs à la fois, `fiches` #1280 en même temps. Même faiblesse, verte cette nuit,
+  dans deux autres fichiers : L263.
+- **fiches › #1280→#1297 corrigé PDF** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** b6ec37dd75 (V371 : `!=` est une factorielle suivie d'un égal, plus « ≠ »).
+  L'énoncé du test écrit `\neq` ; symboles attendus inchangés. Vert sur les trois.
+- **seances-paquet6 › #2565 « Revoir »** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 552513bc4a (ADR 0060 : « Revoir » laisse ses traces). Attendu changé : cinq
+  traces, les deux dernières réussies, au lieu de trois ; titre recalé. Vert sur les trois.
+- **calc-plein-ecran › E121 téléphone, interactive** (Firefox, deux essais) : **défaut du test,
+  artefact du navigateur**. « C'est parti ! » demande le plein écran ; le Firefox sans fenêtre de
+  Playwright passe de 390 × 844 à 1366 × 768 (mesuré), donc au panneau d'ordinateur, sans bouton
+  « Question ». Plein écran refusé dans les tests au téléphone, comme sur iPhone. Vert sur les trois.
+- **selecteur-exercices-filtres › « Pas encore donné à »** (iPhone, deux essais) : **vrai défaut,
+  E125**, en prod. La liste de `MySelect` a une hauteur fixe : à 393 × 659, avec 15 choix, elle
+  descend à 725 px et sa dernière classe reste hors de l'écran. Reproduit sous Chrome à la même
+  taille. Test laissé rouge.
+- **Les dix rouges non classés du 24** (`atelier-calcul`, `affectations-declinaison`,
+  `automaths-series` #2376, `blockly-paquet7` PDF) : verts cette nuit sur les cinq navigateurs :
+  **charge**.
+
+## Nuit du 2026-12-24
+
+_Main joué : 56bd211b2c. 10 rouges nouveaux, tous des preuves cassées ; vérifications à l'écran pas
+jouées. La nuit a ouvert le tri. Rejoué sur 8775f0c4c3. Aucun test touché, pas de PR._
+
+- **V34, V48, L25, V78, V79, V83, L67, V87, V97, L72** (« vitest n'a pas rendu de compte rendu ») :
+  **vrai défaut, V369**, dans un autre test du même fichier. Jouées une par une, les dix sont rouges
+  comme prévu : leurs écarts sont toujours vrais. Le test de V86 (clos le 2026-12-13),
+  `.simplifier exp(10000000 ln 2)`, ne finit plus. V341 (416e31c632, en prod depuis 0.168.0) groupe
+  les chiffres du champ texte de la réponse, un entier de 3 010 300 chiffres, par une expression
+  régulière quadratique (0,2 s à 20 000 chiffres, 3,2 s à 80 000 : plus d'une heure ici). Vu par une
+  sonde temporaire : `runInput` → `displayText` → `groupIntegerDigits`. Les 31 autres groupes du
+  fichier sont verts. Test laissé tel quel.
+- **Pourquoi dix preuves pour un test** : **défaut de l'outil, L249**. Un seul vitest joue tout ; au
+  délai de 10 min, le compte rendu est perdu et le processus de test survit (celui de la nuit
+  tournait encore une demi-heure après, un cœur occupé).
+- **Vérifications à l'écran pas jouées** : Vite a abandonné au démarrage (« transport invoke timed
+  out after 60000ms »). **Charge**, probablement : pression mémoire critique à 2 h 09, charge de 25 et
+  swap plein à 97 % à 2 h 16, d'autres sessions au travail. Le même serveur démarre en 19 s sur
+  8775f0c4c3, une fois la charge retombée.
+- **Suite relancée à 2 h 43** avec l'accord de David (Chrome, Firefox, Android, sur 2f200c7d26),
+  **arrêtée à 2 h 58, machine à court de mémoire** : 410 tests joués sur 4 193, tous sur Chrome, 400
+  verts, 10 rouges **non classés** (pas de second essai, charge de 28) : `atelier-calcul` #1625,
+  #1658/#1660 (deux), #1656, #1302, #1253, #1655 ; `affectations-declinaison` (menu Déclinaison) ;
+  `automaths-series` #2376 ; `blockly-paquet7` PDF de la fiche (PR 4b, PR 5b). Arrêt brutal : des
+  `afterAll` ont pu sauter, la base locale peut garder le décor des tests en cours.
+- **Nuit du 2026-12-23, au passage** (tri pas ouvert : deux pannes, aucun rouge) : les preuves ont
+  échoué sur une ligne mal formée du registre (ligne 793, cinq champs au lieu de six à
+  f83cb798bd), réparée depuis ; les vérifications à l'écran ont dépassé leur délai, cause non
+  cherchée.
+
+## Nuit du 2026-12-22
+
+_Main joué : 5ee9ff3d55. 29 rouges nouveaux (neuf tests), 0 preuve cassée. La nuit a ouvert le tri.
+Rejoué sur 380f819e43 (Chrome, Firefox, Android ; WebKit jamais de jour), PR
+`test/verifs-nuit-2026-12-22`._
+
+- **affectations-declinaison › menu Déclinaison**, **figures › #1341**, **fiches › #1379 page des
+  templates**, **base-locale-paquet9 › #2977 tournois et styles** (cinq navigateurs, deux essais) :
+  **défaut du test, changement voulu** b7b945e665 (V337, accents des libellés du prof : « Créer
+  l'assignation », « Créer le tag », « Créer le template », « Terminés », « Templates par défaut »).
+  Libellés recalés, attendus inchangés ; de même « Terminés 4 » dans #2986, sauté cette nuit (non
+  rejoué). Verts sur Chrome, Firefox, Android. Un accent oublié par V337 au passage : V352.
+- **programme › #1581 exercice rangé** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** f3d2e1bec0 (ADR 0058 : « Points de programme » montre un bloc par niveau qui a
+  des points sur les notions de l'exercice, plus d'après les niveaux cochés). « Algèbre » y paraît
+  quatre fois (5e, 4e, 3e, 2de, comme en base). Le test lit le bloc de la 5e ; « aucune autre
+  branche » reste vérifié sur toute la carte. Vert sur Chrome, Firefox, Android.
+- **mathoux-palotin-ecran › #1747 réveil** (Chrome, deux essais ; vert le 21) : **défaut du test,
+  décor**. Il fait porter lunettes rondes et béret à eleve14, qui ne les possède pas (clé étrangère
+  `student_mathoux_glasses_fkey`). Écrit le 20, il ne passait que grâce aux achats laissés par la
+  nuit du 20 arrêtée, retirés au tri du 21. Le groupe pose désormais ces deux achats, retirés par
+  l'`afterAll`. Groupe E114 vert sur Chrome.
+- **base-locale-paquet9 › #3012 2048** (Firefox, deux essais ; rouge aussi le 14) : **défaut du
+  test, artefact du navigateur**. L'erreur relevée est celle de `/python?file=…`, pas de 2048 : la
+  trace montre cette page en chargement après la connexion, puis ses modules coupés par le `goto`
+  vers `/games/2048`. Une erreur de module de Firefox qui nomme une autre page que celle regardée
+  est écartée ; la même sur la page regardée reste une erreur. Vert sur Chrome, Firefox, Android.
+- **seances-paquet6 › #2550 Flash-cards et Course aux nombres** (iPhone, deux essais ; rouge aussi
+  du 16 au 18, sauté les 19 et 21) : **défaut du test**. Le centrage du champ (correctif de la nuit
+  du 16) ne suffit pas : l'en-tête collant de la Course descend à 353 px sur un écran de 659, plus
+  bas que le centre. Le champ est amené aux deux tiers. Sous Chrome à 393 × 659, l'ancien rougit de
+  la même façon, le nouveau est vert ; vert aussi sur Chrome, Firefox, Android.
+- **suivi-paquet8 › #2720 carte de cours sur les suites** (iPhone, deux essais) : **vrai défaut,
+  E122**. Depuis V346 (#4410, z-50 en séance), l'écusson du Palotin couvre « Voir la correction » en
+  bas de la carte : le bouton ne se touche plus. Reproduit sous Chrome à 393 × 659 ; en prod depuis
+  0.167.0. Test laissé rouge. (Le verso en miroir sur la capture : artefact WebKit connu, E108.)
+
+## Nuit du 2026-12-21
+
+_Main joué : b96281699e. 34 rouges nouveaux (neuf tests), 0 preuve cassée. La nuit du 2026-12-20
+était en panne (« arrêtées (délai dépassé) ») : deux jours de commits d'un coup. Rejoué sur
+b96281699e (Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-21`._
+
+- **atelier-proprietes › #1630 Propriétés** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** bfe4c4509e (V295, décision de David du 2026-12-19 : « Convertir » d'une
+  grandeur câblé, il prépare `.convertir ` dans la console). Le test attendait le bouton grisé
+  « prochain lot » ; il vérifie désormais le bouton actif et la commande préparée. Vert sur Chrome,
+  Firefox, Android.
+- **seances-paquet6 › #2551 Détail par élève**, **suivi-paquet7 › #2643 grille A**,
+  **base-locale-paquet9 › #2980 Analytics de la classe** (cinq navigateurs, deux essais) : **défaut
+  du test, changement voulu** af6887950a (V299, libellés en mots du prof : titre « Acquisition — »
+  au lieu de « Analytics — », courbe « Courbe de la mémoire » au lieu de « Courbe rétention »).
+  Libellés recalés, attendus inchangés. Verts sur Chrome, Firefox, Android.
+- **grand-prix-demo › démonstration du Grand Prix** (cinq navigateurs, deux essais) : **défaut du
+  test, attente vide**. L'attente « d'une encolure » ajoutée par 08a3e09682 (V335) ne passait
+  jamais : le paragraphe (`RacePodium.svelte`) garde un saut de ligne avant l'écart, que `.*` ne
+  traverse pas ; la capture de la trace montre « … devance … d'une encolure. ». Regex en `\s` et
+  drapeau `s`, attendu inchangé. Vert sur Chrome, Firefox, Android.
+- **czar-demo › démonstration du Czar** et **czar › une bataille entière** (Firefox, deux essais) :
+  **défaut du test, artefact du navigateur**. Reproduit seul : la fanfare et la clameur jouent,
+  mais Firefox les décode en 8,45 s et 9,96 s (fichiers de 8,4 et 9,9 s) ; l'espion
+  (`helpers/sons-czar.ts`) ne reconnaissait un son qu'à 0,04 s près. Il prend désormais le plus
+  proche à 0,1 s près. Verts sur Chrome, Firefox, Android.
+- **czar-demo › démonstration du Czar** (ordi-safari, iPhone, deux essais) : **vrai défaut, E120**.
+  Au clic sur « Rejouer » après la victoire, le Czar tombé (`CzarFigure.svelte`, svg en
+  `overflow-visible`) couvre le bouton et capte le clic (capture : le manteau déborde sur le
+  bouton). Pas rejoué (WebKit interdit de jour) ; test laissé rouge.
+- **base-locale-paquet9 › #2986 8 décorations** (cinq navigateurs, deux essais) : **décor sali par
+  la nuit du 20**, arrêtée en plein `mathoux-decorations` (achats du 2026-12-20 à 02 h 21 :
+  eleve14 avait les 12 décorations ; déclaration d'âge `15_plus` posée à 02 h 19 chez eleve10,
+  11, 13, 14) ; son `afterAll` n'a pas tourné. Base locale remise à la main (ces 12 achats retirés,
+  ces 4 déclarations d'âge remises à vide) ; test inchangé, vert sur Chrome, Firefox, Android.
+  Gidouilles et consentement de ces élèves non remis (valeurs d'origine inconnues ; les tests les
+  lisent en base).
+- **gamification › #1579 vue du professeur** (Chrome seul, deux essais ; sauté toutes les nuits
+  d'avant, premier passage) : **défaut du test, décor changé** par la remise à neuf du 2026-12-14 :
+  eleve11 est en « 1SPE-TEST » (inscrit le 14), le test dépliait « 1SPE 1 » (écrit le 24
+  novembre). La classe d'eleve11 est désormais lue en base. Vert sur Chrome.
 
 ## Nuit du 2026-12-19
 

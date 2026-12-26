@@ -1,0 +1,94 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "generalites": {
+      "id": "b8f0930d-9cb7-4a83-8930-08be0513cf1b",
+      "nom": "Généralités"
+    },
+    "allure": {
+      "id": "65b240f6-1112-4c18-a083-ba90002dee94",
+      "nom": "allure des courbes"
+    },
+    "solution": {
+      "id": "77e6b717-302d-4d25-9bbd-d7a8f37d080d",
+      "nom": "notion de solution"
+    },
+    "ay": {
+      "id": "58838eda-abe1-4bc2-9dca-207f19d3e176",
+      "nom": "y′ = ay"
+    },
+    "ayb": {
+      "id": "1756e07f-a3e1-4474-8d40-26a90f4360f6",
+      "nom": "y′ = ay + b"
+    },
+    "ayf": {
+      "id": "ae53fc6c-6e51-42a7-be58-456b58984e02",
+      "nom": "y′ = ay + f"
+    },
+    "primitive": {
+      "id": "d6f7ed4d-66c0-477e-9037-a1b0ca7a36ec",
+      "nom": "y′ = f"
+    },
+    "forme": {
+      "id": "0482ff25-66a4-4e74-a2fc-76c192b704c9",
+      "nom": "forme (v′∘u)×u′"
+    },
+    "reference": {
+      "id": "dbc9c8bb-ea8f-48ae-82ae-95d4729d059a",
+      "nom": "primitives des fonctions de référence"
+    },
+    "tangente": {
+      "id": "e7f414da-e4fa-49cb-9b96-b1b2e0f1068d",
+      "nom": "tangente"
+    },
+    "composees": {
+      "id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+      "nom": "fonctions composées"
+    },
+    "extremums": {
+      "id": "2e77d4d9-646d-495e-b379-b662f7947a4f",
+      "nom": "variations et extremums"
+    },
+    "limites": {
+      "id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+      "nom": "Limites de fonctions"
+    },
+    "point": {
+      "id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+      "nom": "limite en un point"
+    },
+    "asymptotes": {
+      "id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+      "nom": "asymptotes"
+    },
+    "logarithmes": {
+      "id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+      "nom": "Logarithmes"
+    },
+    "trigo": {
+      "id": "e11a0649-391b-4a93-8f27-f352f071f6cd",
+      "nom": "dérivées et variations"
+    },
+    "tvi": {
+      "id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
+      "nom": "valeurs intermédiaires"
+    },
+    "seconde": {
+      "id": "1b4cc141-9672-44b4-bc4d-6292e0036738",
+      "nom": "dérivée seconde"
+    }
+  },
+  "notions": [
+    "generalites",
+    "ay",
+    "ayb",
+    "ayf",
+    "primitive"
+  ],
+  "deja_en_base": [
+    {
+      "id": "0499f5f9-38ad-48b4-8150-bda782b239b9",
+      "titre": "Une courbe en S et l'équation y′ = y − y²/6"
+    }
+  ]
+}

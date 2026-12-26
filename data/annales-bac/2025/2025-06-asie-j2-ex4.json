@@ -1,0 +1,19 @@
+{
+	"title": "Température d'une réaction chimique",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["derivation", "exponentielle", "continuite-tvi", "calcul-integral"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488",
+		"TSPE-493"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Équation différentielle seulement vérifiée par f (A.3), jamais résolue : ni thème ni point « équations différentielles »."
+	]
+}

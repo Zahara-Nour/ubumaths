@@ -1,0 +1,22 @@
+{
+	"title": "Une tangente (AB) et l'équation y′ = −y + exp(−x)",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["equations-differentielles", "derivation", "convexite", "exponentielle"],
+	"points": [
+		"1SPE-270",
+		"TSPE-419",
+		"TSPE-464",
+		"TSPE-470",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-420"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Exercice A du sujet, au choix du candidat.",
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Pas de points TCOMP : l'équation y' = ay + f (partie 2) n'est pas au programme de Terminale complémentaires."
+	]
+}

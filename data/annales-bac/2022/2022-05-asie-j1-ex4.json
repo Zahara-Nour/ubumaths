@@ -1,0 +1,28 @@
+{
+	"title": "La fonction ln(x² + 1) + 3 − ln(2), paire et en cuvette",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "derivation", "limites-fonctions", "convexite"],
+	"points": [
+		"1SPE-270",
+		"TSPE-413",
+		"TSPE-581",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-446",
+		"TSPE-587",
+		"TSPE-420",
+		"TCOMP-229",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-238",
+		"TCOMP-265",
+		"TCOMP-353"
+	],
+	"tags": [],
+	"official": "22-MATJ1JA1",
+	"notes": [
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice (dérivée de ln u, valeurs intermédiaires, convexité ; composition des limites « en contexte »)."
+	]
+}

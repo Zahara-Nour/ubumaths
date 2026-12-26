@@ -1004,8 +1004,17 @@ test.describe('vue du professeur', () => {
 		await page.waitForLoadState('networkidle');
 		const classes = page.locator('button[aria-expanded]');
 		expect(await classes.count(), 'une carte par classe active').toBeGreaterThan(0);
-		// Déplier la classe d'eleve11 (« 1SPE 1 »)
-		const cls = page.locator('button[aria-expanded]', { hasText: '1SPE 1' });
+		// Déplier la classe d'eleve11, lue en base : « 1SPE-TEST » depuis la remise à neuf
+		// du 2026-12-14 (« 1SPE 1 » avant)
+		const [membership] = await sql<{ name: string }>(
+			`select c.name from class_members m join classes c on c.id = m.class_id
+			 where m.student_id = $1 and m.status = 'active' and c.is_active order by c.name limit 1`,
+			[E11.id]
+		);
+		expect(membership, 'eleve11 dans une classe active').toBeDefined();
+		const cls = page.locator('button[aria-expanded]', {
+			has: page.getByText(membership.name, { exact: true })
+		});
 		await cls.click();
 		await expect(cls).toHaveAttribute('aria-expanded', 'true');
 		const row = page.locator(`a[href$="/teacher/students/${E11.id}/chatterie"]`);

@@ -354,6 +354,40 @@ export function vitestOutcome(
 	return passed.length > 0 && passed.length === tests.length ? 'green' : 'broken';
 }
 
+/**
+ * Le filtre `-t` de vitest pour ne jouer que les tests d'une preuve. Il écarte `V35` quand
+ * on cherche `V3` : un test voisin qui boucle ne doit pas être joué. Le verdict, lui, reste
+ * à `vitestOutcome`.
+ */
+export function testNamePattern(name: string): string {
+	const escaped = name.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+	// Vitest compile sans le drapeau `u` : pas de `\p{L}`, les lettres latines sont écrites.
+	const wordChar = '[0-9A-Za-zÀ-ÖØ-öø-ÿ]';
+	return `(?<!${wordChar})${escaped}(?!${wordChar})`;
+}
+
+/** Le résultat d'une preuve par test, jouée seule ; `report` nul : vitest n'a rien rendu. */
+export function testResult(
+	entry: Entry,
+	proof: Extract<Proof, { kind: 'test' }>,
+	run: { timedOut: boolean; report: VitestReport | null },
+	root: string,
+	timeoutMs: number
+): ReplayResult {
+	if (run.timedOut) return { entry, outcome: 'broken', detail: timeoutDetail(timeoutMs) };
+	if (run.report === null) {
+		return { entry, outcome: 'broken', detail: "vitest n'a pas rendu de compte rendu" };
+	}
+	const outcome = vitestOutcome(run.report, proof, root);
+	if (outcome !== 'broken') return { entry, outcome };
+	const target = `${proof.file}${proof.name ? ` › ${proof.name}` : ''}`;
+	return { entry, outcome, detail: `aucun test joué pour ${target}` };
+}
+
+export function timeoutDetail(timeoutMs: number): string {
+	return `arrêtée au délai de ${timeoutMs / 60_000} min : la preuve n'a pas fini`;
+}
+
 /** `V3` ne doit pas trouver « V35 » : le nom est cherché entre deux bords de mot. */
 function hasWord(text: string, word: string): boolean {
 	let from = 0;

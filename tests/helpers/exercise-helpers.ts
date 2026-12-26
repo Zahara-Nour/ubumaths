@@ -110,7 +110,7 @@ export async function loginAsStudent(
  *   statement_md: 'Calculate {{a}} + {{b}}',
  *   solution_md: 'Answer: {{eval:{{a}}+{{b}}}}',
  *   distribution_mode: 'per_student',
- *   category: 'automatisme'
+ *   category: 'technique'
  * });
  * ```
  */
@@ -126,7 +126,7 @@ export async function createParamExercise(
 	const response = await page.request.post('/api/exercises', {
 		data: {
 			title: data.title || 'Test Exercise',
-			category: data.category || 'automatisme',
+			category: data.category || 'technique',
 			tags: data.tags || [],
 			variations: data.variations || [
 				{
@@ -254,7 +254,7 @@ export async function fillExerciseMetadata(
 		await page.fill('#source', data.source);
 	}
 	if (data.category !== undefined) {
-		await page.selectOption('#category', data.category || 'automatisme');
+		await page.selectOption('#category', data.category || 'technique');
 	}
 	if (data.topic !== undefined) {
 		await page.fill('#topic', data.topic);

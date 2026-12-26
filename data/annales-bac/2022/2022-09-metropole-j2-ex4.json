@@ -1,0 +1,20 @@
+{
+	"title": "Perpendiculaire commune et tétraèdres de même volume",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-365",
+		"TSPE-366",
+		"TSPE-336",
+		"TSPE-352",
+		"TSPE-367",
+		"TSPE-567",
+		"TSPE-551",
+		"TSPE-355",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "22-MATJ2ME3",
+	"notes": ["Coordonnées des vecteurs en ligne, en colonne dans le sujet."]
+}

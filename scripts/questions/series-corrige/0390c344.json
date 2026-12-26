@@ -1,0 +1,145 @@
+{
+	"id": "0390c344-500d-4327-b3f4-124541bec370",
+	"title": "Cours : vrai ou faux sur le périmètre du carré et du rectangle",
+	"description": "Vrai ou faux : L + l n'est que la moitié du tour, P = 4 × c (côté tiré), un périmètre ne s'écrit pas en cm²",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Fais le tour du rectangle : combien de longueurs et combien de largeurs ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un rectangle de ${{L}}~\\unit{cm}$ sur ${{l}}~\\unit{cm}$ a un périmètre de ${{eval:L+l}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "5..9"
+				},
+				{
+					"name": "l",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Le tour du rectangle passe par **deux** longueurs et **deux** largeurs : $P = 2 \\times ({{L}} + {{l}}) = \\textcolor{{{color:primary.0}}}{{{eval:2*(L+l)}}~\\unit{cm}}$.",
+					"${{L}} + {{l}}$, c'est seulement la moitié du tour."
+				]
+			}
+		},
+		{
+			"hint": "Combien de côtés a un carré ? Sont-ils de même longueur ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le périmètre d'un carré de côté ${{c}}~\\unit{cm}$ est égal à $4 \\times {{c}} = {{eval:4*c}}~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un carré a **quatre côtés de même longueur** : $P = 4 \\times {{c}} = \\textcolor{{{color:primary.0}}}{{{eval:4*c}}~\\unit{cm}}$."
+				]
+			}
+		},
+		{
+			"hint": "Un périmètre mesure-t-il une longueur ou une surface ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un périmètre peut s'écrire en $\\unit{cm^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Un périmètre est une **longueur** : il s'écrit en $\\unit{mm}$, $\\unit{cm}$, $\\unit{m}$…",
+					"Le $\\unit{cm^2}$ est une unité d'**aire**, pas de longueur."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"L": "7",
+				"l": "3"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"L": "7",
+				"l": "3"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

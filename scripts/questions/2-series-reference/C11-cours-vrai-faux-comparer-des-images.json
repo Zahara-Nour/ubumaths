@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $-3<1$, mais $\\textcolor{{{color:primary.0}}}{(-3)^2=9>1^2=1}$.",
+					"{{solution:html}}. Contre-exemple : $-3<1$, mais $\\textcolor{{{color:primary.0}}}{(-3)^2=9>1^2=1}$.",
 					"La fonction carré n'est croissante que sur $\\left[0\\,;+\\infty\\right[$ ; sur $\\left]-\\infty\\,;0\\right]$, elle renverse l'ordre."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{renverse l'ordre}}$. Par exemple $2<5$ et $\\dfrac{1}{2}>\\dfrac{1}{5}$."
+					"{{solution:html}}. La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{renverse l'ordre}}$. Par exemple $2<5$ et $\\dfrac{1}{2}>\\dfrac{1}{5}$."
 				]
 			},
 			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$. Par exemple $1<4$ et $\\sqrt{1}=1<\\sqrt{4}=2$."
+					"{{solution:html}}. La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$. Par exemple $1<4$ et $\\sqrt{1}=1<\\sqrt{4}=2$."
 				]
 			},
 			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Contre-exemple : $-5<-2<0$, mais $\\textcolor{{{color:primary.0}}}{|-5|=5>|-2|=2}$.",
+					"{{solution:html}}. Contre-exemple : $-5<-2<0$, mais $\\textcolor{{{color:primary.0}}}{|-5|=5>|-2|=2}$.",
 					"La fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ : elle renverse l'ordre, donc $|a|>|b|$ ; $-5$ est plus loin de $0$ que $-2$."
 				]
 			},
@@ -92,7 +92,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La fonction cube est croissante sur $\\mathbb{R}$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$, même pour des nombres négatifs. Par exemple $-3<-2$ et $-27<-8$."
+					"{{solution:html}}. La fonction cube est croissante sur $\\mathbb{R}$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$, même pour des nombres négatifs. Par exemple $-3<-2$ et $-27<-8$."
 				]
 			},
 			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."

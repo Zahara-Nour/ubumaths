@@ -203,6 +203,16 @@ async function openSession(
 	return { context, page, errors, foreignImages };
 }
 
+/**
+ * Firefox : page préchargée au survol d'un lien (`/python?file=…` au tableau de bord), coupée par
+ * la navigation suivante. L'erreur nomme une AUTRE page que celle qu'on regarde : pas la sienne.
+ */
+function isAbandonedPreload(error: string, currentUrl: string): boolean {
+	if (!error.includes('error loading dynamically imported module')) return false;
+	const target = /"url":"([^"]+)"/.exec(error)?.[1];
+	return target !== undefined && new URL(target).pathname !== new URL(currentUrl).pathname;
+}
+
 /** Erreurs de la page, sans le bruit des requêtes de fond coupées */
 function realErrors(session: Session): string[] {
 	// Écartés : le bruit de la journalisation limitée (429), les requêtes de fond coupées par la
@@ -216,6 +226,7 @@ function realErrors(session: Session): string[] {
 			!isNavigationAbortNoise(e, test.info().project.name) &&
 			// WebKit : requête de fond coupée par la navigation, signalée comme « access control checks »
 			!/^exception : .*due to access control checks/.test(e) &&
+			!isAbandonedPreload(e, session.page.url()) &&
 			// Serveur de dev : rechargement d'un module en cours de page
 			!/Importing a module script failed|\[vite\]/.test(e) &&
 			!(/^HTTP 4\d\d/.test(e) && IMAGES_ABSENTES.test(e))
@@ -1085,7 +1096,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 			[
 				'Tournoi de démineur de novembre',
 				/En cours 1/,
-				/Termines 4/,
+				/Terminés 4/,
 				new RegExp(`(^|\\s)${participants.n} participants?`)
 			],
 			'tournois du prof'
@@ -1109,14 +1120,14 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 
 	test('#2977 : tournois de démineur (4 terminés, sans description), styles de fiches (13)', async () => {
 		await visit(session, '/dashboard/teacher/minesweeper/tournaments');
-		await openTab(session.page, /Termines/, null);
+		await openTab(session.page, /Terminés/, null);
 		await session.page.waitForTimeout(1500);
 		const cartes = await session.page.getByText(/participants/).count();
 		expect(cartes, 'tournois terminés affichés').toBeGreaterThanOrEqual(4);
 		await expectFits(session.page, 'tournois terminés');
-		// 13 styles : les « Templates par defaut » (boîte de dialogue) = les 13 styles de Chiphre en base
+		// 13 styles : les « Templates par défaut » (boîte de dialogue) = les 13 styles de Chiphre en base
 		await visit(session, '/dashboard/teacher/contenu/worksheets/templates');
-		await session.page.getByRole('button', { name: /Templates par defaut/ }).click();
+		await session.page.getByRole('button', { name: /Templates par défaut/ }).click();
 		const dialog = session.page.getByRole('dialog');
 		await expect(dialog).toBeVisible();
 		const nomsBase = (
@@ -1132,7 +1143,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		session.errors.errors.length = 0;
 		await visit(session, `/dashboard/teacher/classes/${CLASSE}/analytics`);
 		for (const text of [
-			'Analytics — 1SPE 2',
+			'Acquisition — 1SPE 2',
 			/Grille points × Galopins/,
 			/Entiers : addition et soustraction/
 		]) {

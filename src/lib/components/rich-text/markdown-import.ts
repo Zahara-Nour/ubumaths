@@ -10,6 +10,7 @@
 
 import type { JSONContent } from '@tiptap/core';
 import { parseMarkdown } from '#lib/ubumark/parser/markdown-parser.ts';
+import { editorColorValue } from './text-color';
 import { parseCustomSafe, toLatex } from '#lib/mathAST/index.ts';
 import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 import type {
@@ -256,6 +257,8 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: 'qr', code: block.source });
 		case 'engrenages':
 			return convertCodeBlock({ type: 'code-block', language: 'engrenages', code: block.source });
+		case 'tri':
+			return convertCodeBlock({ type: 'code-block', language: 'tri', code: block.source });
 		case 'scratch':
 			return convertCodeBlock({ type: 'code-block', language: 'scratch', code: block.source });
 		case 'horloge':
@@ -270,6 +273,8 @@ function convertBlock(block: BlockNode): JSONContent | null {
 			return convertCodeBlock({ type: 'code-block', language: 'labyrinthe', code: block.source });
 		case 'rayer':
 			return convertCodeBlock({ type: 'code-block', language: 'rayer', code: block.source });
+		case 'traverser':
+			return convertCodeBlock({ type: 'code-block', language: 'traverser', code: block.source });
 		case 'yohaku':
 			return convertCodeBlock({ type: 'code-block', language: 'yohaku', code: block.source });
 		case 'tableur':
@@ -453,6 +458,8 @@ function convertListItem(item: ListItemNode): JSONContent {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'engrenages', code: child.source })
 			);
+		} else if (child.type === 'tri') {
+			content.push(convertCodeBlock({ type: 'code-block', language: 'tri', code: child.source }));
 		} else if (child.type === 'scratch') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'scratch', code: child.source })
@@ -477,6 +484,10 @@ function convertListItem(item: ListItemNode): JSONContent {
 			);
 		} else if (child.type === 'rayer') {
 			content.push(convertCodeBlock({ type: 'code-block', language: 'rayer', code: child.source }));
+		} else if (child.type === 'traverser') {
+			content.push(
+				convertCodeBlock({ type: 'code-block', language: 'traverser', code: child.source })
+			);
 		} else if (child.type === 'tableur') {
 			content.push(
 				convertCodeBlock({ type: 'code-block', language: 'tableur', code: child.source })
@@ -985,7 +996,6 @@ function convertTable(table: TableNode): JSONContent {
 				content: [
 					{
 						type: 'paragraph',
-						attrs: align !== 'left' ? { textAlign: align } : undefined,
 						content: parseInlineMarkdownString(cell.content)
 					}
 				]
@@ -1011,7 +1021,6 @@ function convertTable(table: TableNode): JSONContent {
 					content: [
 						{
 							type: 'paragraph',
-							attrs: align !== 'left' ? { textAlign: align } : undefined,
 							content: parseInlineMarkdownString(cell.content)
 						}
 					]
@@ -1139,12 +1148,15 @@ function convertTextNode(node: TextNode): JSONContent[] {
 				};
 
 				// Apply marks from the original node
-				const marks: Array<{ type: string }> = [];
+				const marks: NonNullable<JSONContent['marks']> = [];
 				if (node.bold) marks.push({ type: 'bold' });
 				if (node.italic) marks.push({ type: 'italic' });
 				if (node.code) marks.push({ type: 'code' });
 				if (node.strikethrough) marks.push({ type: 'strike' });
 				if (node.highlight) marks.push({ type: 'highlight' });
+				if (node.color) {
+					marks.push({ type: 'textStyle', attrs: { color: editorColorValue(node.color) } });
+				}
 
 				if (marks.length > 0) {
 					textNode.marks = marks;
@@ -1253,7 +1265,11 @@ function convertMathInline(node: MathInlineNode): JSONContent {
 			latex,
 			syntax: node.syntax,
 			originalExpression: node.expression
-		}
+		},
+		// Formule dans un texte coloré `[$x$]{.orange}` (ADR 0042)
+		...(node.color && {
+			marks: [{ type: 'textStyle', attrs: { color: editorColorValue(node.color) } }]
+		})
 	};
 }
 

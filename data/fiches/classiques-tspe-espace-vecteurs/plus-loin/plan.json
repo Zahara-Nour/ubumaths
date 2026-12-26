@@ -1,0 +1,75 @@
+{
+  "fiche": "Vecteurs de l'espace · Pour aller plus loin",
+  "fiche_en": "Vectors in space · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Des vecteurs à n coordonnées, des familles libres",
+      "en_title": "Vectors with n coordinates, linearly independent families",
+      "category": "recherche",
+      "noeuds": [
+        "coplanaires",
+        "coordonnees",
+        "combinaison",
+        "systemes"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Systèmes linéaires et matrices"
+      ],
+      "note": "Vecteurs de ℝⁿ, familles libres et liées : hors programme du lycée (algèbre linéaire du supérieur) ; l'énoncé les définit et admet que n + 1 vecteurs de ℝⁿ sont toujours liés."
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "Le théorème de Desargues",
+      "en_title": "Desargues' theorem",
+      "category": "recherche",
+      "noeuds": [
+        "positions",
+        "coplanaires",
+        "colineaires",
+        "combinaison"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie : configurations",
+        "Géométrie plane"
+      ],
+      "note": "Théorème de Desargues : hors programme du lycée ; les preuves n'utilisent que l'intersection de deux plans et le calcul vectoriel, et l'énoncé explique la condition d'alignement par des coefficients de somme 1."
+    },
+    {
+      "key": "P03",
+      "section": "S2",
+      "title": "L'hypercube",
+      "en_title": "The hypercube",
+      "category": "recherche",
+      "noeuds": [
+        "coordonnees",
+        "espace",
+        "uplets",
+        "combinaisons"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Dénombrement"
+      ],
+      "note": "Géométrie en dimension 4 : hors programme du lycée ; l'énoncé définit les points à quatre coordonnées, les arêtes, les faces et la distance. Le dénombrement est au programme."
+    }
+  ]
+}

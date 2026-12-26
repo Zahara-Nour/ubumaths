@@ -16,13 +16,41 @@
 import { createSystemNotification } from './notifications';
 import { escapeHtml } from '#lib/utils/html-escape.ts';
 import { exerciseAnchorHash } from '#lib/worksheets/exercise-anchor.ts';
-import type { NotificationTargetType } from '#lib/types/notification.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/auto-notifications');
 
+/** Notifications écrites en même temps */
+const NOTIFICATION_BATCH = 20;
+
+/**
+ * Écrit UNE notification par élève : le destinataire d'une notification peut lire toute sa
+ * ligne, `target_user_ids` compris. Une seule pour tous dirait à chacun qui d'autre la reçoit.
+ */
+async function notifyEachStudent(
+	studentIds: string[],
+	notification: Omit<
+		Parameters<typeof createSystemNotification>[0],
+		'target_type' | 'target_roles' | 'target_class_ids' | 'target_user_ids'
+	>
+): Promise<void> {
+	for (let i = 0; i < studentIds.length; i += NOTIFICATION_BATCH) {
+		await Promise.all(
+			studentIds.slice(i, i + NOTIFICATION_BATCH).map((studentId) =>
+				createSystemNotification({
+					...notification,
+					target_type: 'users',
+					target_user_ids: [studentId]
+				})
+			)
+		);
+	}
+}
+
 /**
  * Create notification when an assessment is assigned to students
+ *
+ * Classes : une notification pour toutes. Élèves choisis : une chacun (`notifyEachStudent`).
  *
  * @param assessmentId - ID of the assessment
  * @param assessmentTitle - Title of the assessment
@@ -38,25 +66,52 @@ export async function notifyNewAssessment(data: {
 	studentIds?: string[];
 }): Promise<void> {
 	try {
-		// Determine target type based on what was assigned
-		const targetType: NotificationTargetType =
-			data.classIds && data.classIds.length > 0 ? 'classes' : 'users';
-
-		await createSystemNotification({
+		const notification = {
 			title: 'Nouveau contrôle assigné',
 			message: `<p><strong>${escapeHtml(data.teacherName)}</strong> vous a assigné un nouveau contrôle : <strong>${escapeHtml(data.assessmentTitle)}</strong></p>`,
 			type: 'info',
 			priority: 'important',
 			system_event_type: 'assessment_assigned',
-			target_type: targetType,
-			target_class_ids: data.classIds,
-			target_user_ids: data.studentIds,
 			action_label: 'Voir le contrôle',
 			action_url: '/dashboard/student/assessments'
-		});
+		} as const;
+
+		if (data.classIds && data.classIds.length > 0) {
+			await createSystemNotification({
+				...notification,
+				target_type: 'classes',
+				target_class_ids: data.classIds
+			});
+		}
+		await notifyEachStudent(data.studentIds ?? [], notification);
 	} catch (error) {
 		logger.error('Error creating assessment notification:', error);
 		// Don't throw - notification failure shouldn't break the assignment
+	}
+}
+
+/**
+ * Prévient les élèves à qui le prof vient de donner une série (chantier `donner-serie`),
+ * une notification chacun (`notifyEachStudent`).
+ */
+export async function notifySeriesGiven(data: {
+	seriesTitle: string;
+	teacherName: string;
+	studentIds: string[];
+}): Promise<void> {
+	try {
+		await notifyEachStudent(data.studentIds, {
+			title: 'Nouvelle série à travailler',
+			message: `<p><strong>${escapeHtml(data.teacherName)}</strong> t'a donné une série : <strong>${escapeHtml(data.seriesTitle)}</strong></p>`,
+			type: 'info',
+			priority: 'important',
+			system_event_type: 'assignment_created',
+			action_label: 'Voir mon travail',
+			action_url: '/dashboard/student/work'
+		});
+	} catch (error) {
+		// Une notification perdue n'annule pas la série donnée
+		logger.error('Error creating series notification:', error);
 	}
 }
 

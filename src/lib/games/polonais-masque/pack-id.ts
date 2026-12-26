@@ -1,20 +1,22 @@
 /**
  * Le Polonais masqué : les packs de cartes (D6, D27 à D29 du journal
- * docs/wip/qui-est-ce-progress.md). Un pack = une liste de cartes et sa liste de questions.
+ * docs/archive/wip/qui-est-ce-progress.md). Un pack = une liste de cartes et sa liste de questions.
  */
 
-export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures'] as const;
+export const PACK_IDS = ['entiers-2-99', 'fractions', 'figures', 'courbes'] as const;
 
 export type PackId = (typeof PACK_IDS)[number];
 
 /**
- * Les packs qui se jouent aussi en duel : tous depuis le lot 5c. Un pack neuf peut naître en solo
- * seulement ; pour le duel, il lui faut aussi sa valeur dans `polonais_duels_pack_check` et `DB_PACKS`.
+ * Les packs qui se jouent aussi en duel : tous, les courbes depuis le lot 7c. Un pack neuf peut
+ * naître en solo seulement ; pour le duel, il lui faut aussi sa valeur dans
+ * `polonais_duels_pack_check` et `DB_PACKS`.
  */
 export const DUEL_PACK_IDS = [
 	'entiers-2-99',
 	'fractions',
-	'figures'
+	'figures',
+	'courbes'
 ] as const satisfies readonly PackId[];
 
 export type DuelPackId = (typeof DUEL_PACK_IDS)[number];

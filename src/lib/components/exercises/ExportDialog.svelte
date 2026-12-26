@@ -3,6 +3,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 
 	interface Props {
@@ -152,10 +153,7 @@
 			<!-- JSON options -->
 			{#if selectedFormat === 'json'}
 				<div class="space-y-2">
-					<label class="flex cursor-pointer items-center gap-2">
-						<input type="checkbox" bind:checked={prettyPrint} class="h-4 w-4" />
-						<span class="text-sm">Formater le JSON (plus lisible)</span>
-					</label>
+					<MyCheckbox bind:checked={prettyPrint} label="Formater le JSON (plus lisible)" />
 				</div>
 			{/if}
 

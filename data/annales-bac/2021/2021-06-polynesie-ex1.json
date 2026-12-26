@@ -1,0 +1,23 @@
+{
+	"title": "Réintroduire 200 animaux par an pour sauver une espèce",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"recurrence",
+		"limites-suites"
+	],
+	"points": [
+		"1SPE-377",
+		"TSPE-386",
+		"TSPE-385",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-387"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image."
+	]
+}

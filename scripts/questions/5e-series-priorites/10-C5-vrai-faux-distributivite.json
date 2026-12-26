@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le facteur ${{a}}$ doit multiplier **chaque** terme de la parenthèse.",
+					"{{solution:html}}. Le facteur ${{a}}$ doit multiplier **chaque** terme de la parenthèse.",
 					"${{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{b}} + {{a}} \\times {{c}}$, ce qui n'est pas ${{a}} \\times {{b}} + {{c}}$."
 				]
 			},
@@ -69,7 +69,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On factorise : le facteur commun ${{a}}$ multiplie la somme ${{b}} + {{c}}$.",
+					"{{solution:html}}. On factorise : le facteur commun ${{a}}$ multiplie la somme ${{b}} + {{c}}$.",
 					"${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times ({{b}} + {{c}}) = {{a}} \\times {{eval:b+c}}$."
 				]
 			},
@@ -91,7 +91,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$99 = 100 - 1$, donc ${{a}} \\times 99 = {{a}} \\times (100 - 1)$.",
+					"{{solution:html}}. $99 = 100 - 1$, donc ${{a}} \\times 99 = {{a}} \\times (100 - 1)$.",
 					"${{a}} \\times (100 - 1) = {{a}} \\times 100 - {{a}} \\times 1 = {{a}} \\times 100 - {{a}}$."
 				]
 			},
@@ -121,7 +121,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On factorise : le facteur commun ${{a}}$ multiplie la **somme** ${{b}} + {{c}}$, pas le produit.",
+					"{{solution:html}}. On factorise : le facteur commun ${{a}}$ multiplie la **somme** ${{b}} + {{c}}$, pas le produit.",
 					"${{a}} \\times {{b}} + {{a}} \\times {{c}} = {{a}} \\times {{eval:b+c}}$, et ${{eval:b+c}} \\neq {{eval:b*c}}$."
 				]
 			},

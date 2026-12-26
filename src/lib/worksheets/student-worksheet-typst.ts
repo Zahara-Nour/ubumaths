@@ -30,6 +30,7 @@ import type {
 import { WorksheetGenerator } from '#lib/typst/generators/worksheet-generator.ts';
 import type { TextSize } from '#lib/typst/text-size.ts';
 import { documentFromStudentView } from './document/student-adapter';
+import type { WorksheetPdfKind } from './pdf-file-name';
 
 // ============================================================================
 // TYPES
@@ -67,6 +68,12 @@ export interface StudentPdfOptions {
 	textSize?: TextSize;
 	/** Lecture facilitée de l'élève (`student_print_settings`, Luciole) ; faux par défaut */
 	easyReading?: boolean;
+	/**
+	 * Forme imprimée, comme l'onglet PDF du prof : la fiche (par défaut), les
+	 * réponses ou le corrigé seuls, ou la fiche avec chaque correction sous son
+	 * énoncé. Copies par élève (V343) : le corrigé dans l'ordre de chaque élève.
+	 */
+	form?: WorksheetPdfKind;
 }
 
 // ============================================================================
@@ -92,6 +99,7 @@ export function generateStudentWorksheetTypst(
 	// Le document de la fiche : ordre, numéros et corrections visibles décidés
 	// une fois, comme pour le PDF du prof
 	const viewDoc = documentFromStudentView(worksheet);
+	const form = options.form ?? 'worksheet';
 	// Copie d'un élève servant de vue prof (D6) : le titre seul, sans numéro
 	const document = options.individualCopyNotice
 		? { ...viewDoc, display: { ...viewDoc.display, titleOnly: true } }
@@ -129,7 +137,7 @@ export function generateStudentWorksheetTypst(
 		config,
 		undefined,
 		{
-			mode: 'worksheet',
+			mode: form === 'worksheet_correction' ? 'worksheet' : form,
 			studentName: options.studentName,
 			className:
 				(options.className === undefined ? worksheet.class_name : options.className) ?? undefined
@@ -138,6 +146,9 @@ export function generateStudentWorksheetTypst(
 			withCorrections: ending === 'none' ? undefined : ending,
 			correctionFonts: options.correctionFonts,
 			individualCopyNotice: options.individualCopyNotice,
+			inlineCorrections: form === 'worksheet_correction',
+			// Réponses ou corrigé d'une copie : au nom de son élève
+			namedCorrections: options.studentName !== undefined,
 			textSize: options.textSize,
 			easyReading: options.easyReading
 		}

@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$[AB]$ désigne le **segment** lui-même ; sa longueur, la distance entre $A$ et $B$, se note $AB$, sans crochets."
+					"{{solution:html}}. $[AB]$ désigne le **segment** lui-même ; sa longueur, la distance entre $A$ et $B$, se note $AB$, sans crochets."
 				]
 			},
 			"hint": "Les crochets désignent un objet qu'on trace, pas un nombre."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Si $C$ n'était pas sur $[AB]$, le chemin de $A$ à $B$ qui passe par $C$ serait plus long que le segment : $AC+CB$ serait plus grand que $AB$.",
+					"{{solution:html}}. Si $C$ n'était pas sur $[AB]$, le chemin de $A$ à $B$ qui passe par $C$ serait plus long que le segment : $AC+CB$ serait plus grand que $AB$.",
 					"Comme $AC+CB=AB$, le point $C$ est sur le segment $[AB]$."
 				]
 			},
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est vrai seulement quand $C$ est sur le segment $[AB]$.",
+					"{{solution:html}}. C'est vrai seulement quand $C$ est sur le segment $[AB]$.",
 					"Si $C$ n'est pas sur $[AB]$, le chemin qui passe par $C$ est plus long : $AC+CB$ est plus grand que $AB$."
 				]
 			},

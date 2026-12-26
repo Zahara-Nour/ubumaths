@@ -147,6 +147,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'sqrt-zero': '√0 = 0',
 	'sqrt-square': '√(a²) = |a|',
 	'square-sqrt': '(√a)² = a (a positif)',
+	'even-power-sqrt': '(√a)²ⁿ = aⁿ (a positif)',
 	'half-power-of-square': 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
 
 	// ---- règles de normalize dont le texte écrit `^` (V25) ---------------------
@@ -580,7 +581,11 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Chaque terme s’écrit le plus simplement possible : nombres calculés, signes simplifiés, facteurs regroupés.'
 	),
 	'tidy-sort-terms': () => 'On range les termes par puissances décroissantes de x.',
-	'tidy-number-first': () => 'Dans un produit, le nombre s’écrit devant les lettres : x × 3 = 3x.',
+	'tidy-sort-numbers': () =>
+		'Dans une somme de nombres, on écrit les termes positifs d’abord, et l’entier avant les racines.',
+	'tidy-number-first': () => 'Dans une somme de nombres, on écrit l’entier d’abord : 1 + √2.',
+	'tidy-without-i-first': () =>
+		'Dans une somme avec i, on écrit d’abord les termes sans i, puis ceux où i est en facteur : x + iy.',
 	'fraction-factorise': () =>
 		'Pour simplifier une fraction, on factorise son numérateur et son dénominateur : un facteur commun aux deux peut alors disparaître.',
 	'fraction-cancel': () =>
@@ -644,7 +649,9 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'expand-coefficients': () => 'Le coefficient s’écrit devant les lettres : y/2 = ½ y, x × 3 = 3x.',
 	'expand-order': () => 'On range les termes par puissances décroissantes de x.',
-	'expand-order-alphabetical': () => 'On range les termes dans l’ordre alphabétique des lettres.'
+	'expand-order-alphabetical': () => 'On range les termes dans l’ordre alphabétique des lettres.',
+	'expand-order-without-i': () =>
+		'Dans une somme avec i, on écrit d’abord les termes sans i, puis ceux où i est en facteur : x + iy.'
 };
 
 const COLLEGE_EXPLANATIONS: RuleFnMap<ExplainFn> = {

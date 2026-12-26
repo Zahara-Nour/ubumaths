@@ -1,0 +1,19 @@
+{
+	"title": "Vrai ou faux : limite, suite, convexité et anagrammes",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": [
+		"limites-fonctions",
+		"equations-differentielles",
+		"suites",
+		"recurrence",
+		"convexite",
+		"denombrement"
+	],
+	"points": ["TSPE-583", "TSPE-580", "TSPE-454", "TSPE-386", "TSPE-420", "TSPE-319"],
+	"tags": [],
+	"official": "25-MATJ1NC1",
+	"notes": [
+		"Affirmation 2 : on vérifie seulement qu'une fonction est solution. Thème « équations différentielles » gardé car la question entière porte dessus ; aucun point du programme ne dit ce geste (TSPE-454 pour les dérivées de sinus et cosinus)."
+	]
+}

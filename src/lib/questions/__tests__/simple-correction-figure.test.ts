@@ -153,3 +153,47 @@ describe('case « figure » laissée vide, l’autre case remplie (temps écoul�
 		});
 	});
 });
+
+describe('épure : juste mais trop longue (chantier `epures-achras`, Q4 de David)', () => {
+	const EPURE = [
+		'Trace la médiatrice de [AB].',
+		'',
+		'```figure-a-completer',
+		'fenetre: 0 ; 10 ; 0 ; 8',
+		'verifier: droite m = mediatrice(A, B)',
+		'gestes: 3',
+		'tracer: c1 = cercle(A, passant=B)',
+		'tracer: c2 = cercle(B, passant=A)',
+		'tracer: P = intersection(c1, c2, 1)',
+		'tracer: Q = intersection(c1, c2, 2)',
+		'tracer: m = droite(P, Q)',
+		'---',
+		'A = point(3, 4)',
+		'B = point(7, 4)',
+		'```'
+	].join('\n');
+	const h = Math.sqrt(12);
+	const THREE = `cercle(3;4;7;4)|cercle(7;4;3;4)|droite(5;${4 - h};5;${4 + h})`;
+	const FOUR = `${THREE}|droite(3;4;7;4)`;
+
+	it('le point est gagné, la remarque dit le nombre de gestes', () => {
+		expect(gradeQuestion(instance(EPURE), { values: [FOUR] })).toMatchObject({
+			status: 'correct',
+			points: 1,
+			isCorrect: true,
+			feedback: 'Construite en 4 gestes, on peut en 3.'
+		});
+		const { status, lines } = buildSimpleCorrection(instance(EPURE), { values: [FOUR] });
+		expect(status).toBe('correct');
+		expect(lines).toEqual([
+			expect.objectContaining({ kind: 'figure', status: 'correct' }),
+			{ kind: 'remark', index: 0, text: 'Construite en 4 gestes, on peut en 3.' }
+		]);
+	});
+
+	it('dans le budget : aucune remarque', () => {
+		const verdict = gradeQuestion(instance(EPURE), { values: [THREE] });
+		expect(verdict).toMatchObject({ status: 'correct', points: 1 });
+		expect(verdict).not.toHaveProperty('feedback');
+	});
+});

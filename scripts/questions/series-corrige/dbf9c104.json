@@ -1,0 +1,172 @@
+{
+	"id": "dbf9c104-e9b4-4673-bc12-87e354985150",
+	"title": "Cours : vrai ou faux pour comparer des fractions",
+	"description": "Vrai ou faux : le plus grand numérateur ne suffit pas ; un multiple commun sert de dénominateur commun ; a/b = ka/kb",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Essaie avec $\\frac{3}{8}$ et $\\frac{2}{3}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "De deux fractions, la plus grande est toujours celle qui a le plus grand numérateur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $\\frac{3}{8}$ a un plus grand numérateur que $\\frac{2}{3}$, mais $\\frac{3}{8} = \\frac{9}{24}$ et $\\frac{2}{3} = \\frac{16}{24}$ : $\\frac{3}{8} < \\frac{2}{3}$.",
+					"Les numérateurs ne suffisent que si les dénominateurs sont égaux."
+				]
+			}
+		},
+		{
+			"hint": "${{m}}$ est-il dans la table de ${{b}}$ ? dans celle de ${{d}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$, on peut les écrire toutes les deux avec le dénominateur ${{m}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..10"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..12"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "m",
+					"expression": "eval:b*d/gcd(b,d)"
+				}
+			],
+			"conditions": ["gcd(b,d)>1", "mod(d,b)!=0", "mod(b,d)!=0", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{m}}$ est un multiple de ${{b}}$ et de ${{d}}$ : $\\frac{{{a}}}{{{b}}} = \\frac{{{eval:a*m/b}}}{{{m}}}$ et $\\frac{{{c}}}{{{d}}} = \\frac{{{eval:c*m/d}}}{{{m}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Par quoi passe-t-on de ${{b}}$ à ${{eval:k*b}}$ ? et de ${{a}}$ à ${{eval:k*a}}$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$\\frac{{{a}}}{{{b}}} = \\frac{{{eval:k*a}}}{{{eval:k*b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. On a multiplié le numérateur et le dénominateur par le même nombre, ${{k}}$ : les deux fractions sont égales."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "6"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "6"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "4"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "4"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

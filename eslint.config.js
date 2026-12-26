@@ -20,6 +20,15 @@ const svelteConfig = loadedSvelteConfig && { ...loadedSvelteConfig, version: und
 
 const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 
+// `canonicalForm` au lieu de `denormalize(normalize(…))` : partagée par les deux
+// blocs `no-restricted-syntax` ci-dessous.
+const CANONICAL_FORM_RULE = {
+	selector:
+		"CallExpression[callee.name='denormalize'] > CallExpression.arguments[callee.name='normalize']",
+	message:
+		'Écrire `canonicalForm(…)` (`#lib/mathAST/normal/canonical-form.ts`) au lieu de `denormalize(normalize(…))`.'
+};
+
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 	{
@@ -129,13 +138,31 @@ export default defineConfig(
 		files: ['src/**/*.ts', 'src/**/*.svelte'],
 		ignores: ['src/**/__tests__/**', 'src/**/*.test.ts', 'src/**/*.spec.ts'],
 		rules: {
+			'no-restricted-syntax': ['error', CANONICAL_FORM_RULE]
+		}
+	},
+	// Règle 2 de CLAUDE.md : `MySelect` / `MyCheckbox`, jamais `<select>` ni
+	// `<input type="checkbox">` natifs (style du site, 44 px au doigt). Le bloc
+	// redonne la règle `canonicalForm` : un second `no-restricted-syntax`
+	// remplace le premier au lieu de s'y ajouter. Hors garde : les briques de
+	// Shadcn (`ui/`, le calendrier y garde ses listes natives) et les pages `/dev/`.
+	{
+		files: ['src/**/*.svelte'],
+		ignores: ['src/**/__tests__/**', 'src/lib/components/ui/**', 'src/routes/**/dev/**'],
+		rules: {
 			'no-restricted-syntax': [
 				'error',
+				CANONICAL_FORM_RULE,
+				{
+					selector: "SvelteElement[kind='html'][name.name='select']",
+					message:
+						'Liste déroulante : `MySelect` (`#lib/components/MySelect.svelte`), jamais `<select>` natif (règle 2 de CLAUDE.md).'
+				},
 				{
 					selector:
-						"CallExpression[callee.name='denormalize'] > CallExpression.arguments[callee.name='normalize']",
+						"SvelteElement[kind='html'][name.name='input'] > SvelteStartTag > SvelteAttribute[key.name='type'] > SvelteLiteral[value='checkbox']",
 					message:
-						'Écrire `canonicalForm(…)` (`#lib/mathAST/normal/canonical-form.ts`) au lieu de `denormalize(normalize(…))`.'
+						'Case à cocher : `MyCheckbox` (`#lib/components/MyCheckbox.svelte`), jamais `<input type="checkbox">` natif (règle 2 de CLAUDE.md).'
 				}
 			]
 		}

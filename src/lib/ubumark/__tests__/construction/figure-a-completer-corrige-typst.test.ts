@@ -105,6 +105,70 @@ describe('figure à compléter, corrigé au PDF', () => {
 	});
 });
 
+describe('épure (`gestes:`), corrigé au PDF', () => {
+	const traitsFins = (typst: string, forme: string) =>
+		typst.split('\n').filter((l) => l.trim().startsWith(forme) && l.includes(TRAIT_FIN)).length;
+
+	it('perpendiculaire : les traits de l’auteur, pas ceux de l’équerre', () => {
+		const typst = typstDe(
+			[
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: droite p = perpendiculaire(A, d)',
+				'gestes: 3',
+				'tracer: c = cercle(K, passant=A)',
+				'tracer: k = cercle(L, passant=A)',
+				'tracer: P = intersection(c, k, 1)',
+				'tracer: Q = intersection(c, k, 2)',
+				'tracer: p = droite(P, Q)'
+			],
+			['K = point(1, 4)', 'L = point(8, 4)', 'd = droite(K, L)', 'A = point(3, 6)']
+		);
+		expect(traitsFins(typst, 'circle(')).toBe(2);
+		expect(traitsFins(typst, 'line(')).toBe(1);
+		expect(typst.split(REPONSE).length - 1).toBe(1);
+	});
+
+	it('`nommer:` : le point du corrigé, nommé ; sans solution: oui, rien', () => {
+		const entete = [
+			'fenetre: 0 ; 10 ; 0 ; 8',
+			'outils: droite, compas, report',
+			'verifier: droite q = parallele(A, d)',
+			'gestes: 3',
+			'nommer: P',
+			'tracer: c = cercle(A, rayon=distance(K, L))',
+			'tracer: k = cercle(L, rayon=distance(K, A))',
+			'tracer: P = intersection(c, k, 1)',
+			'tracer: q = droite(A, P)'
+		];
+		const script = ['K = point(2, 2)', 'L = point(6, 3)', 'd = droite(K, L)', 'A = point(3, 5)'];
+		const typst = typstDe(entete, script);
+		expect(typst).toContain('"P"');
+		expect(typst).toMatch(
+			/circle\(\(7, 6\), radius: [\d.]+, fill: rgb\("#018639"\), stroke: none\)/
+		);
+		expect(typstDe(entete, script, [])).not.toContain('"P"');
+	});
+
+	it('triangle : un seul triangle, même si l’auteur a pris le C du dessous', () => {
+		const typst = typstDe(
+			[
+				'fenetre: 0 ; 10 ; 0 ; 8',
+				'verifier: triangle ABC : AC = AB ; BC = AB',
+				'gestes: 4',
+				'tracer: c = cercle(A, passant=B)',
+				'tracer: k = cercle(B, passant=A)',
+				'tracer: C = intersection(c, k, 2)',
+				'tracer: a = segment(A, C)',
+				'tracer: b = segment(B, C)'
+			],
+			['A = point(3, 4)', 'B = point(6, 4)', 'segment(A, B)']
+		);
+		expect(traitsFins(typst, 'circle(')).toBe(2);
+		expect(traitsFins(typst, 'line(')).toBe(0);
+		expect(typst.split(REPONSE).length - 1).toBe(2);
+	});
+});
+
 describe('figure à compléter, réglages de la série', () => {
 	const erreurs = (reglages: string[], type = 'figure-a-completer') => {
 		const lines = [

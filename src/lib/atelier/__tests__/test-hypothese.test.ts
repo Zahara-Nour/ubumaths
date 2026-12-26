@@ -275,7 +275,7 @@ describe('Student à deux échantillons', () => {
 			'Conditions : 8 et 11 valeurs ; le test suppose deux populations de loi normale, ou des échantillons assez grands (n ⩾ 30 chacun).',
 			'x̄₁ ≈ 5,44   s₁ ≈ 0,507   x̄₂ ≈ 6,45   s₂ ≈ 0,472   erreur-type √(s₁²/n₁ + s₂²/n₂) ≈ 0,229',
 			'Statistique : t = (x̄₁ − x̄₂) / erreur-type ≈ −4,4 ; sous H₀, T suit à peu près T(ν), ν ≈ 14,6 (Welch).',
-			'p-valeur : P(|T| ⩾ 4,4) ≈ 0,00055',
+			'p-valeur : P(|T| ⩾ 4,4) ≈ 0,000\u202f55',
 			'Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans moins de 0,1 % des cas.'
 		]);
 	});
@@ -283,7 +283,7 @@ describe('Student à deux échantillons', () => {
 	it('Welch au seuil 5 % : la valeur critique de T(14,56)', () => {
 		const lines = answer('.test μ1 ≠ μ2 ; A ; B au seuil 5 %', session(DEUX_GROUPES)).split('\n');
 		expect(lines.at(-2)).toMatch(/^Région de rejet au seuil 5 % : \|t\| > 2,1\d\d\.$/);
-		expect(lines.at(-1)).toBe('p ≈ 0,00055 < 0,05 : au seuil de 5 %, on rejette H₀.');
+		expect(lines.at(-1)).toBe('p ≈ 0,000\u202f55 < 0,05 : au seuil de 5 %, on rejette H₀.');
 	});
 
 	it('variances égales : variance commune, T(n₁ + n₂ − 2) (référence : t = −4,4575, p = 0,000346)', () => {
@@ -296,7 +296,7 @@ describe('Student à deux échantillons', () => {
 		expect(text).toContain(
 			'Statistique : t = (x̄₁ − x̄₂) / erreur-type ≈ −4,46 ; sous H₀, T suit T(17).'
 		);
-		expect(text).toContain('p-valeur : P(|T| ⩾ 4,46) ≈ 0,00035');
+		expect(text).toContain('p-valeur : P(|T| ⩾ 4,46) ≈ 0,000\u202f35');
 		// Sans accents
 		expect(answer('.test mu1 != mu2 ; A ; B ; variances egales', session(DEUX_GROUPES))).toBe(text);
 		expect(answer('.test μ1 ≠ μ2 ; A ; B ; variance égale', session(DEUX_GROUPES))).toBe(text);
@@ -304,7 +304,7 @@ describe('Student à deux échantillons', () => {
 
 	it('unilatéral : μ1 < μ2 (référence Welch : p = 0,000274)', () => {
 		expect(answer('.test μ1 < μ2 ; A ; B', session(DEUX_GROUPES))).toContain(
-			'p-valeur : P(T ⩽ −4,4) ≈ 0,00027'
+			'p-valeur : P(T ⩽ −4,4) ≈ 0,000\u202f27'
 		);
 	});
 });
@@ -458,10 +458,10 @@ describe('cas limites relevés par la revue', () => {
 	it('p tout près de α : assez de chiffres pour que la comparaison soit vraie', () => {
 		// SciPy : z = 1,6449 → p = 0,0499952 ; z = 1,645 → p = 0,0499849
 		expect(answer('.test μ > 0 ; moyenne 1,6449 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
-			'p ≈ 0,049995 < 0,05 : au seuil de 5 %, on rejette H₀.'
+			'p ≈ 0,049\u202f995 < 0,05 : au seuil de 5 %, on rejette H₀.'
 		);
 		expect(answer('.test μ > 0 ; moyenne 1,645 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
-			'p ≈ 0,04998 < 0,05 : au seuil de 5 %, on rejette H₀.'
+			'p ≈ 0,049\u202f98 < 0,05 : au seuil de 5 %, on rejette H₀.'
 		);
 	});
 

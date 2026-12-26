@@ -1,0 +1,121 @@
+{
+	"id": "3155628e-c887-4fcb-88a4-8ebe7ffb03cd",
+	"title": "Cours : vrai ou faux sur la limite d'une fonction à l'infini",
+	"description": "Vrai ou faux : fonction croissante et limite, fonction sans limite, courbe qui coupe son asymptote",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Cherche un exemple parmi les fonctions que tu connais : carré, inverse, racine, cosinus…",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Une fonction croissante sur $\\mathbb{R}$ a forcément pour limite $+\\infty$ en $+\\infty$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La fonction $x\\mapsto -\\mathrm{e}^{-x}$ est croissante sur $\\mathbb{R}$, et sa limite en $+\\infty$ est $0$.",
+					"Une fonction croissante peut se rapprocher d'une valeur sans jamais la dépasser."
+				]
+			}
+		},
+		{
+			"hint": "Cherche un exemple parmi les fonctions que tu connais : carré, inverse, racine, cosinus…",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Une fonction peut n'avoir aucune limite en $+\\infty$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La fonction cosinus oscille entre $-1$ et $1$ sans se rapprocher d'aucune valeur : elle n'a pas de limite en $+\\infty$."
+				]
+			}
+		},
+		{
+			"hint": "Cherche un exemple parmi les fonctions que tu connais : carré, inverse, racine, cosinus…",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La courbe d'une fonction peut couper son asymptote horizontale.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La fonction $x\\mapsto\\dfrac{\\sin x}{x}$ tend vers $0$ en $+\\infty$ : la droite $y=0$ est asymptote, et la courbe la coupe en chaque multiple de $\\pi$.",
+					"Une asymptote dit seulement que la courbe s'en rapproche quand $x$ devient très grand."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

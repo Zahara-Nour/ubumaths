@@ -478,7 +478,8 @@ _Vérifié le 2026-12-13._
   rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun :
   le prof le range d'abord, dans le bloc « Notions » de la même page ([exercices.md](exercices.md)).
 - Écritures de points (POST `exercise-tags`) : un point archivé est refusé (**400** « Point
-  archivé ») ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
+  archivé »), tout point l'est sur un exercice hors programme (**400**,
+  [exercices.md](exercices.md)) ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
   `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro ligne → **404**, que
   l'écran traite comme « déjà retiré »).
 - `dashboard/teacher/avancement/` : nombre de séances de l'année par point, en lecture seule, sur
@@ -954,7 +955,9 @@ RPC `hidden_assessment_worksheets` ; lecture en échec → toutes les fiches ret
 le lien public. Après : énoncé **et** correction, sans bouton, pour l'élève avec compte
 (`/dashboard/student/cahier-texte/fiche/[id]`, RPC `get_assessment_worksheet_for_student` : séance
 publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distribué, la résolution
-`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Un élève qui lirait
+`worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Dans les deux cas, le
+serveur ajoute à chaque exercice le sens de `AB` (longueur ou produit) d'après ses thèmes, pour le PDF
+(`withLineCapitalPairs`, [fiches-et-pdf.md](fiches-et-pdf.md)). Un élève qui lirait
 ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
 `tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
 
@@ -1021,7 +1024,7 @@ couverture vide que `reconcileCoverage` prendrait pour « plus aucun point » (l
 Les ressources sont lues **une fois par type** (exercices, modèles, évaluations, séries), puis
 réparties origine par origine. Une suppression qui rend moins de lignes qu'attendu est relue : une
 réconciliation concurrente a pu passer avant ; seule une ligne restante est une erreur.
-Un modèle rattaché à plusieurs
+Un modèle ou un exercice rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
@@ -1121,7 +1124,8 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   « Je vérifie que j'ai compris » (type, notion, groupe et partie de la série). Jamais : exercices
   notés, quiz, révisions, progression.
 - `/cours/[token]/fiche/[id]` — RPC `get_course_worksheet_by_share_token` : fiche publiée dans un
-  chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction, dans le style de
+  chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction ni formules des
+  valeurs tirées (le serveur, `forVisitor`, n'envoie que l'énoncé rempli et le sens de `AB`), dans le style de
   la fiche (lot 4b : `style_id`, mise en page d'un style de l'auteur), avec son niveau, sa
   catégorie, sa case « titre libre » et ses notions (ADR 0041 : `publicWorksheetSchema` les garde,
   sinon le PDF du lien ne serait pas celui de la classe ; voir [fiches-et-pdf.md](fiches-et-pdf.md)).

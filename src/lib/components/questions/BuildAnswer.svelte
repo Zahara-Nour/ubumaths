@@ -71,6 +71,8 @@
 	import LabyrintheCorrige from '#lib/components/markdown/nodes/LabyrintheCorrige.svelte';
 	import RayerCorrige from '#lib/components/markdown/nodes/RayerCorrige.svelte';
 	import { parseRayerContent } from '#lib/ubumark/parser/rayer-parser.ts';
+	import TraverserCorrige from '#lib/components/markdown/nodes/TraverserCorrige.svelte';
+	import { parseTraverserContent } from '#lib/ubumark/parser/traverser-parser.ts';
 	import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts';
 	import YohakuCorrige from '#lib/components/markdown/nodes/YohakuCorrige.svelte';
 	import PythonCorrige from '#lib/components/markdown/nodes/PythonCorrige.svelte';
@@ -161,6 +163,7 @@
 	let robot = $derived(kind === 'robot' ? parseRobotContent(source) : null);
 	let labyrinthe = $derived(kind === 'labyrinthe' ? parseLabyrintheContent(source) : null);
 	let rayer = $derived(kind === 'rayer' ? parseRayerContent(source) : null);
+	let traverser = $derived(kind === 'traverser' ? parseTraverserContent(source) : null);
 	let yohaku = $derived(kind === 'yohaku' ? parseYohakuContent(source) : null);
 	let tableur = $derived(kind === 'tableur' ? parseTableurContent(source) : null);
 	/** Formule de tableur : la formule de l'élève et son verdict, une par cellule `?` */
@@ -394,6 +397,9 @@
 {:else if rayer}
 	<!-- Grille à rayer : la grille de l'élève (totaux faux en rouge), la grille juste et ses calculs -->
 	<RayerCorrige node={rayer} {answer} correct={accepted(status)} expected={expected?.[0]} />
+{:else if traverser}
+	<!-- Grille à traverser : le chemin de l'élève, le bon chemin et la valeur après chaque case -->
+	<TraverserCorrige node={traverser} {answer} correct={accepted(status)} expected={expected?.[0]} />
 {:else if motif && motif.spec !== null && motif.errors.length === 0}
 	<!-- Motif à continuer : la grille de l'élève, le message et la correction ; ou l'étape attendue -->
 	{#if locked}

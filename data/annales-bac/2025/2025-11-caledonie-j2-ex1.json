@@ -1,0 +1,12 @@
+{
+	"title": "Quatre affirmations sur un cube et ses segments",
+	"category": "synthese",
+	"format": "true_false",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "denombrement"],
+	"points": ["TSPE-625", "TSPE-336", "TSPE-339", "TSPE-352", "TSPE-319"],
+	"tags": [],
+	"official": "25-MATJ2NC1",
+	"notes": [
+		"Classement : trois affirmations sur quatre sont de la géométrie dans l'espace ; « synthese » à cause du dénombrement final."
+	]
+}

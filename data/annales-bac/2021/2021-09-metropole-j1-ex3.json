@@ -1,0 +1,27 @@
+{
+	"title": "Crapauds, truites et champignon dans les lacs des Pyrénées",
+	"category": "synthese",
+	"format": "classic",
+	"themes": ["exponentielle", "derivation", "continuite-tvi", "probabilites-conditionnelles"],
+	"points": [
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TCOMP-229",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-235",
+		"TCOMP-302"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : comparé à la version typ et à l'image.",
+		"Exposant t/50 écrit en ligne, plus lisible à l'écran qu'une fraction.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

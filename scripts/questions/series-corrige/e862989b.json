@@ -1,0 +1,160 @@
+{
+	"id": "e862989b-eb2b-4976-bf19-e9d17d2c8ac7",
+	"title": "Vrai ou faux : appliquer un pourcentage",
+	"description": "Vrai ou faux : 10 % = ÷ 10, p % de N n'est pas N − p, une réduction de p % ne retire pas p € (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Simplifie $\\dfrac{10}{100}$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "$10\\,\\%$ de ${{N}}$, c'est ${{N}} \\div 10$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "20..400"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $10\\,\\%$ de ${{N}}$ $= \\dfrac{10}{100} \\times {{N}} = \\dfrac{1}{10} \\times {{N}} = {{N}} \\div 10 = \\textcolor{{{color:primary.0}}}{{{eval:N/10;d}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Que veut dire « ${{p}}$ pour cent » ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "${{p}}\\,\\%$ de ${{N}}$, c'est ${{N}} - {{p}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10|20|25|50"
+				},
+				{
+					"name": "N",
+					"expression": "200|300|400|500"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. ${{p}}\\,\\%$ de ${{N}}$ $= \\dfrac{{{p}}}{100} \\times {{N}} = \\textcolor{{{color:primary.0}}}{{{eval:p*N/100}}}$, pas ${{N}} - {{p}} = {{eval:N-p}}$.",
+					"On ne retranche pas le pourcentage : on prend ${{p}}$ parts sur $100$."
+				]
+			}
+		},
+		{
+			"hint": "Calcule d'abord le montant de la réduction.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Un jeu coûte ${{P}}~\\unit{€}$. Avec une réduction de ${{p}}\\,\\%$, on le paie ${{eval:P-p}}~\\unit{€}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|50"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La réduction est ${{p}}\\,\\%$ **de** ${{P}}~\\text{€}$ : $\\dfrac{{{p}}}{100} \\times {{P}} = {{eval:p*P/100}}~\\text{€}$.",
+					"On paie ${{P}} - {{eval:p*P/100}} = \\textcolor{{{color:primary.0}}}{{{eval:P-p*P/100}}~\\text{€}}$, pas ${{eval:P-p}}~\\text{€}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "70"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "70"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "300",
+				"p": "20"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "300",
+				"p": "20"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"P": "40",
+				"p": "25"
+			},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"P": "40",
+				"p": "25"
+			},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

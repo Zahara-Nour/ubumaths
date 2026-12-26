@@ -1,0 +1,25 @@
+{
+	"title": "Forfaits de ski et option coupe-file",
+	"category": "application",
+	"format": "classic",
+	"themes": ["probabilites-conditionnelles", "loi-binomiale"],
+	"points": [
+		"TSPE-506",
+		"TSPE-616",
+		"TSPE-617",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TSPE-526",
+		"TCOMP-302",
+		"TCOMP-297",
+		"TCOMP-300"
+	],
+	"tags": [],
+	"official": "22-MATJ1LR1",
+	"notes": [
+		"PDF comparé : version en caractères agrandis ; il écrit « SÉNIOR » là où la source écrit « SENIOR » (gardé).",
+		"« moins de vingt-cinq ans » : texte du PDF (« 25 ans » dans la source).",
+		"Points TCOMP : probabilités conditionnelles, calculs avec la loi binomiale et espérance sont au programme de Terminale complémentaires."
+	]
+}

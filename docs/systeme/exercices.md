@@ -6,6 +6,16 @@ couvre:
   - 'src/lib/server/validation/{exercises,exercise-mastery,image-upload,tags,exercise-versions}.ts'
   - src/lib/exercises/edited-version.ts
   - src/lib/server/exercise-notions.ts
+  - src/lib/server/exercise-themes.ts
+  - src/lib/server/exam-papers.ts
+  - src/lib/server/exercise-levels.ts
+  - src/lib/server/exercise-filter-options.ts
+  - src/lib/exercises/filters.ts
+  - src/lib/exercises/level.ts
+  - src/lib/exercises/off-programme.ts
+  - src/lib/exercises/great-classic.ts
+  - src/lib/server/exercise-off-programme.ts
+  - 'src/routes/api/exam-papers/**'
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
   - 'src/routes/api/teacher/exercises/**'
@@ -17,6 +27,7 @@ couvre:
   - 'src/lib/components/{TagBadgeSelector,GradeBadgeSelector}.svelte'
   - 'src/routes/(protected)/dashboard/student/exercises/**'
   - 'src/routes/(public)/exercice/**'
+  - 'scripts/annales/**'
 verifie: 2026-12-08
 ---
 
@@ -49,9 +60,15 @@ Ce qu'un exercice peut porter :
 - **Des versions** : version 1, 2, 3… Le prof retouche un exercice après l'avoir testé en classe
   sans changer les fiches déjà données : chaque fiche garde la version qu'elle a prise. Hors des
   fiches, c'est toujours la plus récente qui s'affiche.
-- **Des notions** : le prof range l'exercice sur une ou plusieurs notions du programme (une
-  principale, marquée d'une étoile), puis coche les points du programme qu'il travaille. Un
+- **Des notions** : le prof range l'exercice sur une ou plusieurs notions du programme,
+  dans l'ordre où il les ajoute, puis coche les points du programme qu'il travaille. Un
   exercice peut rester hors programme : la liste le marque « Non rangée ».
+- **Des thèmes** : ce dont parle l'exercice, comme le dirait un prof qui le feuillette
+  (« Logarithme », « Convexité »), choisis dans une liste fermée de 59 thèmes en 10 groupes.
+  Plusieurs par exercice. Les notions de l'exercice en **proposent** ; le prof coche.
+- **Une source** : un **sujet d'examen** (« Bac 2025 Métropole juin J1 ») et le numéro de
+  l'exercice dans ce sujet, ou un texte libre (« Manuel de 3e, p. 42 »). Avec un sujet, le texte de
+  la source s'écrit tout seul : « Bac 2025 Métropole juin J1 · exercice 2 ».
 - **Sa visibilité** : un exercice est **privé** (seuls les élèves à qui on l'a donné, et ceux qui
   ont un lien de partage, l'ouvrent) ou **public** (tout le monde, par son adresse). Un exercice
   public peut en plus être **affiché sur Google**.
@@ -67,9 +84,19 @@ Corvées ») :
 
 1. « Nouvelle Corvée ». En haut, « Import LaTeX » reprend un exercice écrit en LaTeX (l'énoncé, et
    la solution si le fichier la sépare).
-2. Carte « Métadonnées » : titre (et « Titre en anglais »), source, catégorie (Automatisme,
-   Application, Adaptation, Recherche, Tâche complexe, Situation-problème, Challenge, Mission,
-   Synthèse), thème, tags, niveaux, et les cases « Corvée publique » et « Afficher sur Google ».
+2. Carte « Métadonnées » : titre (et « Titre en anglais »), source, catégorie (Technique,
+   Application, Synthèse, Recherche ; [ADR 0058](../adr/0058-classement-des-exercices.md)), format
+   (Classique, QCM, Vrai ou faux), tags, le **niveau** et les cases « Corvée publique » et
+   « Afficher sur Google ». Le niveau ne se coche plus : il se **calcule** d'après les points du
+   programme cochés plus bas, à défaut d'après les notions où l'exercice est rangé (le premier
+   niveau où tout a été vu ; parfois deux à la fois, « 1ère Spé · 1ère techno »). Un exercice au
+   programme de deux filières (Terminale spé et complémentaires) reçoit les points des deux, à
+   condition que chacune couvre **tout** l'exercice : il a alors les deux niveaux. Seule l'exception
+   se choisit à la main : « Possible aussi en… », pour un approfondissement voulu ou un exercice
+   hors programme. Une notion sans aucun point du programme (« hors programme ou pas encore
+   relié »), ou des notions sans niveau commun, font paraître un avertissement au-dessus des
+   métadonnées, même repliées. Les badges de niveau des listes suivent le niveau calculé et
+   « Possible aussi en… » ; un exercice qui n'a ni l'un ni l'autre n'a pas de badge.
 3. Carte « Niveaux de guidage » : un onglet par niveau (« Guidée » d'abord) ; « + » en ajoute un
    vide, l'icône de copie duplique celui qui est affiché. Dans chaque niveau : « Énoncé »,
    « Solution », « Réponses (sans détail) » (imprimées dans le PDF « Réponses » des fiches), les
@@ -78,8 +105,28 @@ Corvées ») :
    complementaires », « Fonctions generiques ».
 5. « Créer la Corvée », puis « Mettre à jour » à chaque retouche (ou Ctrl+S).
 
+**Le prof — retrouver un exercice** (« Banque de Corvées », carte « Filtres ») : les filtres se
+combinent, puis « Tamiser ». **Recherche** (titre, source ou énoncé, sans tenir compte des accents ni
+des majuscules) ; **Notion** (taper un mot propose les notions avec leur chemin, « Parcourir
+l'arbre » les choisit une à une ; une notion compte aussi ses sous-notions, deux notions = les deux à
+la fois) ; **Thèmes** (cochés dans leur groupe : deux thèmes d'un même groupe = l'un ou l'autre, deux
+groupes = les deux) ; **Niveau** (les exercices faisables à ce niveau, ceux de ce niveau même en
+tête ; « Seulement ce qui est nouveau à ce niveau » écarte ceux d'avant ; « Sans niveau » montre ceux
+qu'il faut encore relier au programme) ; **Catégorie**, **Format** ; **Source** (Bac, Concours…,
+puis l'année et le centre du sujet, ou « Sans source ») ; **Correction** (« Sans correction » : la
+liste des exercices dont un niveau de guidage n'a pas de solution) ; **Pas encore donné à** (une classe
+active : cache ce qu'elle a déjà eu, par une fiche distribuée, un exercice donné à la classe ou publié
+dans un de ses chapitres ; donné à quelques élèves choisis ne compte pas). L'adresse de la page garde les
+filtres : la recharger ou l'envoyer redonne la même liste. Sans résultat, « Retirer les filtres ».
+Les mêmes filtres servent dans une fiche, au bouton « Ajouter des Corvées » (l'entonnoir les déplie).
+
 **Le prof — la page d'un exercice** (icône « Modifier » de la liste) :
 
+- **« Hors programme »**, sous le niveau : à cocher pour un exercice qui n'est plus au programme
+  d'aucune classe. On choisit alors soi-même son niveau dans « Possible aussi en… » (un au moins),
+  et une « Note pour toi » facultative (« programme de 2012 »), que les élèves ne voient jamais.
+  L'avertissement « pas encore relié » disparaît. S'il porte des points du programme, les retirer
+  d'abord. Le tag « grand classique », lui, s'affiche à l'élève sur l'exercice.
 - **La barre des versions**, au-dessus du formulaire : quelle version on regarde, combien de fiches
   l'utilisent, et lesquelles (« Utilisée par : … »). « Mettre à jour » modifie la version affichée,
   sur place. Pour une vraie retouche sans toucher les fiches déjà données : « Nouvelle version »
@@ -87,6 +134,20 @@ Corvées ») :
   n'est permis que si aucune fiche ne l'utilise et qu'il en reste une autre.
 - **« Notions »** et **« Points de programme »** : ranger l'exercice, puis cocher ses points (ils se
   cochent ensuite tout seuls dans le cahier de texte quand on cite l'exercice).
+- **« Thèmes »** : sous les notions, les thèmes qu'elles proposent, le plus fréquent d'abord. Un
+  exercice qui n'a encore aucun thème les reçoit tous **cochés d'avance, mais pas enregistrés** : le
+  prof décoche ce qui n'est qu'un outil utilisé une fois, puis « Enregistrer les thèmes ». « Tous les
+  thèmes » déplie la liste entière, groupe par groupe. Un thème coché qu'aucune notion ne propose est
+  signalé (« aucune de ses notions ne renvoie à ce thème »), pas refusé. Ils servent à retrouver
+  l'exercice dans la Banque (filtre « Thèmes »).
+- **« Source »**, dans « Métadonnées » : l'année puis le **sujet d'examen** de cette année, et le
+  numéro de l'exercice (1 par défaut) ; l'aperçu montre le texte qui sera enregistré. « Aucun (texte
+  libre) » rend le champ de texte. « Nouveau sujet » crée un sujet : examen, année, mois, centre et
+  jour (facultatifs : sujets zéro, sujets de 2021), précision (secours, groupe 1, groupe 2, sujet
+  dévoilé, sujet zéro) ; un sujet qui existait déjà (mêmes champs, centre sans tenir compte des
+  majuscules) est simplement choisi. Deux exercices d'un même sujet ne prennent pas le même numéro
+  (« Ce sujet d'examen a déjà un exercice avec ce numéro »). Un sujet se corrige ou se supprime par
+  l'admin seul ; la page « Nouvelle Corvée » n'a que le texte libre (choisir le sujet après).
 - En haut : voir le JSON ou le Markdown, **« Télécharger en PDF »** (avec ou sans correction).
 - **« Partager »** : pour un exercice public, son lien et un QR code ; pour tout exercice, des
   **liens de partage** qui l'ouvrent sans compte, pour 7, 30 ou 90 jours, ou sans fin (utiles
@@ -105,10 +166,8 @@ Corvées ») :
 
 ![La barre des versions d'un exercice : version affichée, nombre de fiches, « Nouvelle version », et les fiches qui l'utilisent](images/exercice-versions.webp)
 
-Dans la liste : filtres (recherche : titre ou source qui contient le texte tapé, sans majuscules
-ni accents, « equation » trouve « Équation » ; colonne générée `exercises.search_text` repliée
-par `search_fold`, pendant TypeScript `foldForSearch` dans `exercise-search.ts`, L222 ; catégorie, niveau, « Seulement les Corvées rangées sur aucune
-notion »), « Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
+Dans la liste : les filtres ci-dessus, « Seulement les Corvées rangées sur aucune notion »,
+« Prévisualiser », **« Importer »** et, en cochant des lignes, **« Exporter »** (JSON
 pour réimporter, Markdown pour lire). Un exercice importé arrive privé ; un doublon est ignoré,
 copié ou remplacé, au choix. « Passer à la trappe » supprime l'exercice, après confirmation ;
 c'est refusé s'il est dans une version prête d'une fiche publiée, et le refus nomme les fiches.
@@ -134,8 +193,8 @@ ou sans solution.
 
 ![La page publique d'un exercice sur téléphone : curseur des niveaux de guidage, énoncé, « Afficher la solution »](images/exercice-public.webp)
 
-**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices (avec
-toutes leurs versions) et les restaurer.
+**L'admin** — page « Backup & Restauration des Corvées » : sauvegarder tous les exercices, privés du
+prof compris (avec toutes leurs versions) et les restaurer.
 
 ### Les décisions et pourquoi
 
@@ -160,6 +219,16 @@ toutes leurs versions) et les restaurer.
   part ; l'écran de rangement est arrivé ensuite, sans rendre le rangement obligatoire.
 - **« Afficher sur Google » exige « public »** : un exercice privé n'est jamais montré aux moteurs
   de recherche, ni une page ouverte par un lien de partage.
+- **Un champ par question posée** (2026-12-21, [ADR 0058](../adr/0058-classement-des-exercices.md)) :
+  le classement sert d'abord à retrouver vite un exercice en composant une fiche. Les **thèmes** disent
+  de quoi il parle, les **notions** son contenu précis, la **catégorie** le genre de tâche, le **format**
+  la forme de l'énoncé. Avant, un « thème » libre et une « notion principale » mêlaient tout cela.
+- **Le prof choisit les thèmes, les notions les proposent seulement** : déduits des notions, ils
+  donneraient un catalogue, pas l'esprit de l'exercice.
+- **Le niveau se calcule** (2026-12-21) : coché à la main, il s'oubliait et se figeait aux réformes.
+- **Pas de difficulté d'exercice** : elle est subjective.
+- **Les annales du bac sont importées privées** (2026-12-24) : 443 exercices de 2021 à 2026, texte
+  officiel repris, figures refaites, corrections rédigées par nous, jamais reprises d'un corrigé.
 - **Plus de liste « Mes exercices » chez l'élève** (2026-11-26) : il arrive à un exercice par
   « Mon travail » ou par son cours.
 
@@ -201,27 +270,93 @@ de réponse saisie ni corrigée par la machine. Le moteur (générateur d'instan
 ce qui l'entoure : éditeur, pages, API, accès.
 
 Vocabulaire ([CONTEXT.md](../../CONTEXT.md)) : les `variations[]` d'un exercice sont ses **niveaux
-de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » ; le champ `topic`
-(libellé « Theme » dans le formulaire) tient lieu de **notion** (à créer) ; `category` est la
-**catégorie** d'exercice ; `source` sa provenance.
+de guidage** (`guided`, `intermediate`, `autonomous`), pas des « variations » ; ses **thèmes**
+viennent de la liste fermée `exercise_themes`, ses **notions** de l'arbre ; `category` est la
+**catégorie** d'exercice (genre de tâche) ; `format` la forme de l'énoncé ; `source` sa provenance.
 
 ## Modèle de données
 
-| Table                                      | Rôle                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exercises`                                | L'exercice : sa fiche d'identité. Son **contenu** est dans ses versions (`exercise_versions`, ligne suivante) ; `exercises` n'a plus de colonnes de contenu (ADR 0044, supprimées en PR 4, `20261126221127`). `variables` (jsonb) = ancien format, encore validé. `is_public`, `search_indexed`, `distribution_mode`, `translations` (titre en anglais).                                        |
-| `exercise_versions`                        | Versions successives d'un exercice (ADR 0044) : `number`, `note`, et le contenu — `variations` (jsonb, **seule source** de l'énoncé et de la correction), `shared` (valeurs communes), `generic_functions`. Hors fiche : la dernière ; dans une fiche : celle de `worksheet_exercises.exercise_version_id`. Lecture et écriture : `src/lib/server/exercise-versions.ts`.                        |
-| `resource_tags` (+ `tags`)                 | Étiquettes : jonction polymorphe `(resource_kind, resource_id, tag_id)`, `resource_kind = 'exercise'`. Les étiquettes ne sont **pas** une colonne d'`exercises`.                                                                                                                                                                                                                                |
-| `exercise_share_tokens`                    | Liens de partage d'un exercice privé (jeton de 16 caractères, expiration facultative, révocation par `is_active = false`).                                                                                                                                                                                                                                                                      |
-| `exercise_assignments`                     | Affectation hors fiche : `assigned_to_type` ∈ `student` / `class` / `public`, `optional_deadline`, `is_active`.                                                                                                                                                                                                                                                                                 |
-| `exercise_completions`                     | Vues (`view_count`, `last_viewed_at`) et « terminé » (`completed_at`) d'un élève.                                                                                                                                                                                                                                                                                                               |
-| `student_exercise_mastery`                 | Auto-évaluation de l'élève par exercice : `not_worked` / `mastered` / `needs_review` (`MASTERY_STATUSES`, `src/lib/types/exercise-mastery.ts`).                                                                                                                                                                                                                                                 |
-| `exercise_curriculum_points`               | Points du programme rattachés à l'exercice (page `exercices/[id]`, API `/api/teacher/curriculum/exercise-tags`). Points neufs seulement, posés sur un nœud de rangement de l'exercice (`exercise_classifications`) ou sur sa notion — règle en base ; détail dans [cours-et-chapitres.md](cours-et-chapitres.md).                                                                               |
-| `exercise_classifications`                 | Rangement de l'exercice sur une ou plusieurs notions (ou sous-notions) de l'arbre, dont une principale au plus. Écrit par le bloc « Notions » de la page `exercices/[id]` (`ExerciseNotionsEditor.svelte` → `/api/exercises/[id]/notions`, `src/lib/server/exercise-notions.ts`) ; droits en base : prof **et** auteur de l'exercice. Sans rangement, l'exercice reste hors programme (permis). |
-| `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                               |
+| Table                                      | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exercises`                                | L'exercice : sa fiche d'identité. Son **contenu** est dans ses versions (`exercise_versions`, ligne suivante) ; `exercises` n'a plus de colonnes de contenu (ADR 0044, supprimées en PR 4, `20261126221127`). L'ancienne colonne `variables`, vide, est partie aussi (L247, `20261225070839`) : les valeurs tirées vivent dans la version. `is_public`, `search_indexed`, `distribution_mode`, `translations` (titre en anglais). `category` : `technique`, `application`, `synthese`, `recherche` (ADR 0058), seules valeurs acceptées par la base ; `automatisme`, ancien nom de `technique`, n'est plus en base (lignes renommées, migration `20261221121912`) : seuls les anciens exports, sauvegardes et adresses le portent encore, convertis à la lecture (`fromFormerCategory`, `src/lib/exercises/categories.ts`). `format` : `classic` (défaut), `mcq`, `true_false`, posé à la main, jamais déduit d'un bloc `choix`. |
+| `exercise_versions`                        | Versions successives d'un exercice (ADR 0044) : `number`, `note`, et le contenu — `variations` (jsonb, **seule source** de l'énoncé et de la correction), `shared` (valeurs communes), `generic_functions`. Hors fiche : la dernière ; dans une fiche : celle de `worksheet_exercises.exercise_version_id`. Lisible si l'exercice est public, par son auteur, ou par l'élève à qui il est donné seul ; jamais par une fiche (`20261222131834`). Lecture et écriture : `src/lib/server/exercise-versions.ts`.                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `resource_tags` (+ `tags`)                 | Étiquettes : jonction polymorphe `(resource_kind, resource_id, tag_id)`, `resource_kind = 'exercise'`. Les étiquettes ne sont **pas** une colonne d'`exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `exercise_share_tokens`                    | Liens de partage d'un exercice privé (jeton de 16 caractères, expiration facultative, révocation par `is_active = false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `exercise_assignments`                     | Affectation hors fiche : `assigned_to_type` ∈ `student` / `class` / `public`, `optional_deadline`, `is_active`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `exercise_completions`                     | Vues (`view_count`, `last_viewed_at`) et « terminé » (`completed_at`) d'un élève.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `student_exercise_mastery`                 | Auto-évaluation de l'élève par exercice : `not_worked` / `mastered` / `needs_review` (`MASTERY_STATUSES`, `src/lib/types/exercise-mastery.ts`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `exercise_curriculum_points`               | Points du programme rattachés à l'exercice (page `exercices/[id]`, API `/api/teacher/curriculum/exercise-tags`). Points neufs seulement, posés sur un nœud de rangement de l'exercice (`exercise_classifications`) ou sur sa notion — règle en base ; détail dans [cours-et-chapitres.md](cours-et-chapitres.md). Lus par quiconque lit l'exercice (ADR 0058, `20261221210556`) ; écrits par le prof et l'admin.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `exercise_classifications`                 | Rangement de l'exercice sur une ou plusieurs notions (ou sous-notions) de l'arbre, dans l'ordre d'ajout (`position`). Écrit par le bloc « Notions » de la page `exercices/[id]` (`ExerciseNotionsEditor.svelte` → `/api/exercises/[id]/notions`, `src/lib/server/exercise-notions.ts`) ; droits en base : prof **et** auteur de l'exercice. Sans rangement, l'exercice reste hors programme (permis).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `exercise_themes`, `exercise_theme_groups` | Liste fermée des thèmes d'exercice (ADR 0058) : 59 thèmes en 10 groupes (`key` stable lue par le code, `name` unique sans casse, `position`, `archived_at` pour retirer un thème des listes sans perdre les liens posés). Lecture publique, écriture admin. Migration `20261221130337`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `exercise_theme_links`                     | Thèmes **choisis** d'un exercice (le filtre « Thèmes » ne lit qu'eux). Écrit par le bloc « Thèmes » de la page `exercices/[id]` (`ExerciseThemesEditor.svelte` → `PUT /api/exercises/[id]/themes`, `src/lib/server/exercise-themes.ts`) ; droits en base : prof **et** auteur de l'exercice, comme `exercise_classifications`. Un thème archivé ne se coche plus (trigger, 23514 ; le serveur refuse avant, en 400).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `exercise_theme_nodes`                     | Correspondance thème ↔ nœud de l'arbre, **dépliée** (une ligne par nœud et par thème, 593 lignes sur 513 nœuds) : la table validée (« un nœud et sa descendance », avec des « sauf ») est lue une fois par la migration ; la géométrie des complexes et des matrices propose aussi « Géométrie avec coordonnées » (`20261221162159`). Sert seulement à **proposer** des thèmes (`proposeThemes`, `src/lib/exercises/themes.ts`, avec la règle « Géométrie sans coordonnées », qui n'a pas de nœud). Un nœud ajouté plus tard à l'arbre ne propose rien tant qu'on ne l'y ajoute pas.                                                                                                                                                                                                                                                                                                                                             |
+| `exam_papers`                              | Sujets d'examen (ADR 0058, `20261221170522`) : examen (`source_type_id` → `source_types`), `year`, `month`, `centre`, `day`, `variant` (liste fermée), facultatifs sauf les trois premiers ; index unique sur les six (centre sans casse, absents égaux). Nom fabriqué par la base, champ calculé `exam_paper_label` (« Bac 2025 Amérique du Nord mai J2 (secours) »). `exercises.exam_paper_id` + `exam_exercise_number` (1 à 20, unique par sujet, ensemble ou absents) : le trigger `exercises_exam_source` écrit alors `exercises.source` (« … · exercice 2 »), et `exam_papers_rewrite_sources` (SECURITY DEFINER) le réécrit quand l'admin corrige le sujet. Toutes les lectures de `source` restent telles quelles. Lu par `src/lib/server/exam-papers.ts`, créé par `POST /api/exam-papers`.                                                                                                                             |
+| `exercise_favorites`, `exercise_templates` | Lues seulement par la sauvegarde admin (`src/lib/server/admin/exercise-backup.ts`) ; aucun écran.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+**Import des annales** (`scripts/annales/`, ADR 0058 point 10) — `pnpm annales <année>` lit
+`data/annales-bac/<année>/` (trois fichiers par exercice : énoncé `.md`, correction `.sol.md`, classement `.json` ;
+règle d'écriture dans `data/annales-bac/README.md`) et **n'écrit rien** : simulation sur la prod. `--publier` écrit
+(David seul), `--locale` vise la base locale. Chaque annale devient un exercice **privé** avec sa version 1, son sujet
+d'examen (créé s'il manque), ses tags, ses points, ses thèmes et les nœuds déduits des points (`noeudsDesPoints` : une
+notion dont une sous-notion est posée ne s'ajoute pas). Points et thèmes inconnus sont refusés avant la première
+écriture ; une annale déjà en base (même sujet, même numéro) est sautée, donc relancer reprend ; un échec retire
+l'exercice commencé et arrête. Preuves : `tests/integration/annales-import.test.ts`, `scripts/__tests__/annales-lecture.test.ts`.
+Importer une nouvelle année : `data/annales-bac/README.md` § « Importer une nouvelle année ».
 
 `src/lib/types/exercise-row.ts` (`toExercise`) convertit la ligne brute en type métier `Exercise` :
-une catégorie inconnue devient `automatisme`, un mode de distribution inconnu `on_demand`.
+une catégorie inconnue (et l'ancien `automatisme`) devient `technique`, un format inconnu `classic`,
+un mode de distribution inconnu `on_demand`. Les listes et libellés des catégories et des formats
+vivent dans `src/lib/exercises/categories.ts`, module sans import, que `types.ts` réexporte : le
+serveur et les schémas Zod le lisent sans entraîner `ubumark`. L'éditeur normalise aussi la catégorie
+qu'il reçoit : une ligne brute en `automatisme` s'y affiche et s'y enregistre en `technique`.
+
+**Niveau calculé** ([ADR 0058](../adr/0058-classement-des-exercices.md), PR 4, migration
+`20261221210556`, règle des points revue par `20261222171436`) : jamais stocké, lu dans la vue `exercise_levels` (`security_invoker` : elle ne
+rend que les exercices lisibles). Un niveau G est possible si l'exercice a un point du programme de
+G et aucun point d'un niveau qui vient après G (`grade_predecessors`) : les points de deux programmes
+parallèles (Tle spé, Tle complémentaires) donnent les deux niveaux, un point de 1re spé et un de Tle
+spé donnent la Tle spé. Convention : on ne pose les points d'un programme que s'il couvre tout
+l'exercice, rien en base ne le vérifie. Sans point, repli sur ses nœuds : chacun doit avoir un point vu
+au plus tard en G, un nœud comptant les points de toute sa descendance (le plus bas suffit) ; seul ce
+repli peut n'aboutir à aucun niveau commun. Les points archivés ne comptent pas. `computed_grades` = les niveaux possibles les plus tôt, en liste (niveaux parallèles) ;
+`basis` = `points`, `nodes` ou `null` (ni point ni nœud) ; `unlinked_node_ids` = nœuds sans aucun
+point ; `extra_grades` = colonne de `exercises`, l'exception « possible aussi en… » (codes de
+niveau connus, contrainte `exercises_extra_grades_valid`). Parcours : les expertes suivent la Tle
+spé et la Tle complémentaires la 1re spé, comme `grades.ts`. Lecture groupée :
+`fetchExerciseLevels` (`src/lib/server/exercise-levels.ts`, une requête par page ; illisible →
+carte vide journalisée, aucun badge), appelée par `getExercises`,
+`getTeacherExercises`, `getExercise`, `getExerciseBySlug`, `updateExercise` et la page élève ; le
+type `ExerciseLevel` et `displayedGrades(level)` (niveau calculé plus l'exception, dans l'ordre des niveaux) vivent
+dans `src/lib/exercises/level.ts`. Garde :
+`tests/integration/exercices-niveau-calcule.test.ts`. _Vérifié le 2026-12-24._
+
+**Anciens champs retirés** (ADR 0058, migrations `20261224121005` puis `20261224174100`) :
+`exercises.topic` (thème libre), `exercises.grades` (niveaux cochés) et
+`exercise_classifications.is_primary` (notion principale) n'existent plus. Thème = thèmes choisis ;
+niveau = niveau calculé ; première notion = `position` la plus basse. Un ancien fichier d'import ou de
+sauvegarde qui les porte est accepté, les champs sont ignorés. Copie des valeurs d'avant le retrait :
+`data/annales-bac/anciens-champs-exercices.json`. Gardes :
+`tests/integration/exercices-sans-anciens-champs.test.ts` et
+`tests/integration/exercices-retrait-anciens-champs.test.ts`.
+
+**Hors programme** ([ADR 0058](../adr/0058-classement-des-exercices.md), migration `20261224070502`) :
+`exercises.off_programme`, pour un exercice qui n'est au programme d'aucune classe actuelle (un
+exercice de l'année suivante n'en est pas un : il garde son niveau calculé). Aucun niveau calculé
+(`basis` null, aucun nœud signalé) : ses niveaux sont ceux de « possible aussi en… », seuls, dans
+`displayedGrades` comme dans le filtre Niveau ; il en faut au moins un (Zod, puis contrainte
+`exercises_off_programme_requires_grade`). Il ne porte **aucun point du programme** : deux
+déclencheurs refusent la case sur un exercice qui en a, et un point sur un exercice coché ;
+`offProgrammeWriteRefusal` rend le message français (400). La **note du prof** (« programme de
+2012 ») vit dans `exercise_off_programme_notes`, lue et écrite par l'auteur et l'admin seulement :
+sur la ligne d'`exercises`, l'élève la lirait. Elle n'est ni dans l'API, ni dans l'export d'un
+exercice ; décocher la case la retire. Module : `src/lib/server/exercise-off-programme.ts`. Garde :
+`tests/integration/exercices-hors-programme.test.ts`. _Vérifié le 2026-12-24._
+
+**Grand classique** : un tag ordinaire (« grand classique »), indépendant du hors programme et du
+format « Classique ». `isGreatClassic` (`src/lib/exercises/great-classic.ts`) le reconnaît ;
+`GreatClassicBadge` le montre à l'élève sur une fiche, sur la page d'un exercice et sur la page
+publique. Un visiteur sans compte ne lit pas les tags : il ne voit pas la mention.
+_Vérifié le 2026-12-24._
 
 ## Accès (RLS et gardes)
 
@@ -237,7 +372,7 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   suppression : l'auteur.
 - **Jeton de partage** : aucune policy ne l'ouvre (les deux policies « à tout le monde » ont été
   retirées par 20260902101000, finding H8 : elles exposaient tout exercice partagé). L'accès passe
-  par la RPC `SECURITY DEFINER` `get_exercise_by_share_token(p_token)`, qui exige le jeton exact,
+  par la RPC `SECURITY DEFINER` `get_shared_exercise(p_token)` (exercice, niveau calculé, thèmes), qui exige le jeton exact,
   actif et non expiré, met à jour `last_accessed_at` et incrémente `access_count` (depuis
   20261016100900 ; la page `[id]` affiche ce nombre d'accès).
 - **Accès élève hors fiche** : `student_has_exercise_access(p_exercise_id, p_student_id)`
@@ -262,6 +397,29 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   `callExerciseAccess` (`exercise-assignments.ts`), seul contournement de typage du module.
   `studentHasAccess` répond « non » sur panne ; `readStudentExerciseAccess` lève (« Mon travail »
   distingue « pas encore ouvert » de « illisible », mon-travail PR 8).
+- **Thèmes** (ADR 0058, question d'accès tranchée par David le 2026-12-21) : groupes, thèmes et
+  correspondance lus par tous, anonyme compris, écrits par l'admin ; thèmes d'un exercice lus quand
+  on lit l'exercice, posés ou retirés par le prof auteur (pas d'UPDATE). La route
+  `PUT /api/exercises/[id]/themes` exige le rôle prof et `created_by === user.id`, valide le corps
+  par Zod (UUID, 100 au plus) et relit le DELETE (zéro ligne avec le thème encore posé → 403).
+  Garde : `tests/integration/themes-exercices.test.ts`. _Vérifié le 2026-12-21._
+- **Sujets d'examen** (ADR 0058, question d'accès tranchée par David le 2026-12-21) : liste lue par
+  tous, anonyme compris (aucune donnée personnelle, pas même l'auteur) ; **créée** par le prof ou
+  l'admin (`POST /api/exam-papers`, `requireRoles(['teacher', 'admin'])`, Zod strict, double rendu
+  avec `existed: true`) ; corrigée et supprimée par l'admin seul ; un sujet qui a des exercices ne se
+  supprime pas (clé étrangère RESTRICT, 23503). Le sujet d'un exercice se lit et s'écrit comme
+  l'exercice (`PUT /api/exercises/[id]`, numéro déjà pris → 409). Garde :
+  `tests/integration/sujets-examen.test.ts`. Le trigger `exam_papers_rewrite_sources` (DEFINER)
+  refuse tout compte connecté non admin (garde d'appelant, déclaré dans
+  `DECLENCHEURS_DEFINER_VERIFIES`) ; le centre refuse caractères de contrôle et renversements de
+  sens (texte lu sans compte). Limites assumées : renommer un examen (`source_types.name`) ne
+  réécrit pas les textes déjà écrits ; la sauvegarde admin et l'export gardent le texte de la
+  source, pas le lien au sujet. _Vérifié le 2026-12-21._
+- **Points du programme d'un exercice et niveau calculé** (ADR 0058, question d'accès validée par
+  David le 2026-12-21) : `exercise_curriculum_points` se lit dès qu'on lit l'exercice (policy « Read
+  curriculum points of readable exercises », anonyme compris pour un exercice public, calquée sur
+  celle des rangements) ; l'écriture reste au prof et à l'admin. La vue `exercise_levels` applique les
+  droits du lecteur. _Vérifié le 2026-12-21._
 - **Maîtrise** : l'élève lit et écrit ses lignes ; le prof (et l'admin) **lit** celles des élèves
   de ses classes (`is_teacher_of_student`, migration 20261012120000).
 - **API** : `requireRole(locals, 'teacher')` sur l'écriture et le partage, puis contrôle
@@ -285,12 +443,12 @@ depuis l'écart D43 : le prof l'écrit, plus l'admin) ; libellés français depu
 redirige (308) vers l'onglet Modèles de chapitres. Le hub n'a pas de garde à lui : celle de `dashboard/teacher/+layout.server.ts`
 (prof seul, 403 sinon) s'applique, et certains onglets en ajoutent une.
 
-| Page (`dashboard/teacher/contenu/exercices/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; `?non_rangees=1` ne garde que les exercices sans notion, chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                                                                                                                                               |
-| `new/`                                        | `ExerciseForm` → `POST /api/exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `[id]/`                                       | Édition d'**une version** (ADR 0044, détail plus bas) (`ExerciseForm` → `PUT /api/exercises/[id]` avec `version_id`), énoncé et correction rendus, JSON, PDF (Typst, `generateExerciseTypst`), liens de partage, **notions** (ajouter, retirer, étoile = principale ; la première ajoutée l'est, retirer la principale passe l'étoile à la suivante ; retirer une notion dont dépend un point coché est refusé en nommant le point), points du programme (par niveau de l'exercice, ceux de ses notions ; non rangé → aucun, l'écran le dit). Boutons « Ajouter au cahier de texte » (`AddExerciseToJournalDialog`, mon-travail PR 8) et « Donner à des élèves ». Réservée à l'auteur (403 sinon). |
-| `[id]/assign/`                                | « Donner » à des élèves choisis (`POST/GET /api/exercises/[id]/assign`, suppression par `/api/exercises/assignments/[assignmentId]`) ; liste toutes les affectations, classes comprises.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Page (`dashboard/teacher/contenu/exercices/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `+page`                                       | Liste (`getTeacherExercises` au chargement, `/api/teacher/exercises` pour filtrer ; filtres de `ExerciseFiltersPanel`, voir « Filtres de la banque » ; chaque ligne non rangée porte « Non rangée »), aperçu (`ExerciseDisplay mode="template"`), export / import groupés, suppression (action de formulaire).                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `new/`                                        | `ExerciseForm` → `POST /api/exercises`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `[id]/`                                       | Édition d'**une version** (ADR 0044, détail plus bas) (`ExerciseForm` → `PUT /api/exercises/[id]` avec `version_id`), énoncé et correction rendus, JSON, PDF (Typst, `generateExerciseTypst`), liens de partage, **notions** (ajouter, retirer, dans l'ordre d'ajout ; retirer une notion dont dépend un point coché est refusé en nommant le point), points du programme (ceux de ses notions, groupés par niveau : les niveaux de ces points et des points déjà cochés, et non plus les niveaux cochés de l'exercice ; non rangé → aucun, l'écran le dit ; cocher ou décocher relit la page, pour le niveau calculé). Boutons « Ajouter au cahier de texte » (`AddExerciseToJournalDialog`, mon-travail PR 8) et « Donner à des élèves ». Réservée à l'auteur (403 sinon). |
+| `[id]/assign/`                                | « Donner » à des élèves choisis (`POST/GET /api/exercises/[id]/assign`, suppression par `/api/exercises/assignments/[assignmentId]`) ; liste toutes les affectations, classes comprises.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 **Versions dans la page `[id]/`** (ADR 0044, PR 2 du chantier `versions-exercices`) :
 `ExerciseVersionsBar.svelte` au-dessus du formulaire. La page ouvre `?version=<numéro>`, sinon,
@@ -308,8 +466,12 @@ et un rappel quand ce n'est pas la plus récente. Routes réservées à l'auteur
 `e2e/verifs/versions-exercices-editeur.spec.ts`.
 
 **`ExerciseForm.svelte`** est l'éditeur : titre, slug (format `^[a-z0-9][a-z0-9-]*[a-z0-9]$`,
-3 à 100 caractères ; proposé par `/api/exercises/generate-slug` à partir du `topic`), source,
-catégorie, notion (`topic`), niveaux (`GradeBadgeSelector`), étiquettes (`TagBadgeSelector`),
+3 à 100 caractères ; proposé par `/api/exercises/generate-slug` à partir du titre, coupé entre deux mots à 60
+caractères ; sans titre, un code seul ; un slug déjà enregistré ne change pas), source,
+catégorie, format, niveau calculé et « possible aussi en… » (`ExerciseLevelField`,
+`GradeBadgeSelector` pour l'exception, envoyée en `extra_grades`),
+avertissement « hors programme ou pas encore relié » / « aucun niveau commun » au-dessus des
+métadonnées (`ExerciseLevelWarning`), étiquettes (`TagBadgeSelector`),
 visibilité (`ExerciseVisibilityFields`), un onglet par niveau de guidage (`VariationEditor`, décrit
 par [questions.md](questions.md), avec `BareGreekWarning`), ressources (`ExerciseResourceEditor` ; adresse http(s) seulement, refusée sinon par Zod à
 l'écriture comme à l'import),
@@ -347,21 +509,67 @@ réglages d'image (`ImageAttributePanel`, `ImageSizeSelector`, `ImageAlignmentSe
 - `template` (aperçus du prof) : graine aléatoire ;
 - `instance` (élève) : graine fixée par `distribution_mode` — `per_student` →
   `generateStudentSeed(exercise.id, userId)`, `per_group` → `generateGroupSeed(exercise.id,
-groupId)`, `on_demand` → nouvelle instance à chaque tirage (bouton « Nouveau problème »). Une
+groupId)`, `on_demand` → nouvelle instance à chaque tirage (bouton « Nouveau problème », absent quand la page impose sa graine `seed` : la page publique a « Régénérer »). Une
   prop `seed` explicite l'emporte. Les boutons de tirage (« Autres valeurs », « Nouveau
-  problème ») s'affichent dès que l'exercice a des variables, où qu'elles soient
-  (`isParameterized` : `shared.variables`, `variations[].variables`, ou l'ancienne colonne
-  `variables`).
+  problème ») s'affichent dès que l'exercice a des variables (`isParameterized` :
+  `shared.variables` ou `variations[].variables`). « Régénérer » sur la page publique et « Paramétrable »
+  dans le choix des exercices d'une fiche suivent la même règle.
 
 Il fournit aussi aux formules le sens de `AB` (voir plus bas) et les fonctions génériques de
 l'exercice. Ses utilisateurs : liste et aperçus du prof, page publique, page élève.
+
+**Badges de niveau** (bibliothèque du prof, sélecteur et aperçu de l'éditeur de fiche, page élève,
+page publique, ligne « Niveaux » du PDF d'un exercice) : `displayedGrades(exercise.level)`,
+le niveau calculé plus l'exception ; le tri « Niveau » de la bibliothèque et
+le filtre Niveau aussi (ce dernier en base, même règle). Le schéma de réponse de
+`GET /api/exercises` déclare `level` et `extra_grades`, sinon Zod les retirerait. _Vérifié le
+2026-12-21._
+
+**Filtres de la banque** ([ADR 0058](../adr/0058-classement-des-exercices.md) point 9, chantier
+`annales-bac`, PR 5) :
+
+- `src/lib/exercises/filters.ts` — l'état des filtres (`ExerciseFilterState`), lu de l'adresse par
+  `parseExerciseFilters` (paramètres `FILTER_PARAMS` ; une valeur invalide est **ignorée**, jamais
+  un 400 ; l'ancien `grades=` donne le niveau, `category=automatisme` la catégorie technique) et
+  réécrit par `writeExerciseFilters` ; `searchNodes` (recherche par mots dans l'arbre, avec chemin),
+  `examYearsOf` / `examCentresOf`. Année et centre ne se lisent que sous un type de source.
+- `src/lib/server/exercises.ts` — `searchExerciseIds` appelle la fonction SQL `search_exercise_bank`
+  (tout le tri en base, sous la RLS de l'appelant, détail dans
+  [base-de-donnees.md](base-de-donnees.md)) ; `getExercises` (tous les exercices lisibles, sélecteur
+  de fiche) et `getTeacherExercises` (`p_only_mine`) relisent ensuite les lignes de la page et les
+  remettent dans l'ordre de la recherche. Une page au-delà de la fin (dernier exercice de la
+  page supprimé, adresse périmée) relit le total sur la première page : la pagination reste.
+- `src/lib/server/exercise-filter-options.ts` — les listes du panneau : arbre, thèmes non archivés
+  par groupe, types de source, sujets d'examen (type, année, centre), classes actives.
+- `ExerciseFiltersPanel.svelte`, `NodeFilterField.svelte` — le panneau, commun à la bibliothèque et
+  au sélecteur de fiche (`ExerciseSelector.svelte`, qui a son propre champ de recherche,
+  `showSearch={false}`, et ne montre pas « non rangées »).
+- Sélecteur : filtres dans l'adresse **de la fiche** (à côté de `?version=`), relus à chaque
+  ouverture dans `window.location` (`replaceState` ne met pas `page.url` à jour) ; `tags` et
+  `non_rangees` y sont ignorés, faute de champ pour les montrer. `GET /api/exercises` ne valide en Zod
+  que la pagination (400) ; `solution_md` est facultatif dans sa réponse, sinon un exercice sans
+  correction ferait échouer toute la liste.
+
+Règles : ET entre filtres ; Notion avec descendance, ET entre nœuds ; Thèmes OU dans un groupe, ET
+entre groupes ; Niveau = possible au niveau choisi (lui ou un niveau d'avant, `grade_ancestors`),
+exact en tête, « nouveau » = exact, `none` = aucun niveau affiché ; Source = type du sujet, sinon de
+l'exercice, `none` = ni type, ni sujet, ni texte ; Correction `without` = une variante sans
+`solution_md` (ni la sienne ni celle de `shared`) ; recherche = titre, source et `statement_md` de
+la dernière version. « Pas encore donné à » (`not_given_to`, PR 6) cache les exercices de la
+**version** de fiche distribuée à la classe (`active`, même programmée, ou `completed` ; ni `draft` ni
+`cancelled` ; une exclusion de déclinaison n'y change rien), ceux d'une affectation active à la classe
+et ceux publiés (ou à publication programmée) dans un de ses chapitres, même caché ; une classe
+inconnue ou inactive est ignorée (`withKnownClass`). Tests : `tests/integration/exercices-filtres.test.ts`,
+`src/lib/exercises/__tests__/filters.test.ts`, `ExerciseSelector-filtres.svelte.test.ts`,
+`e2e/verifs/selecteur-exercices-filtres.spec.ts`. _Vérifié le 2026-12-22._
 
 **Page publique** `(public)/exercice/[slug]` : cherche par jeton (`?token=`), puis par slug, puis
 par identifiant si le paramètre est un UUID. Le jeton prime : valide mais pour un autre exercice
 que celui de l'adresse (slug renommé depuis le lien, ou jeton d'un autre exercice), il redirige
 (307, query gardée) vers `/exercice/<slug ou id>` de son exercice — un ancien lien marche encore et
 l'adresse affichée n'est jamais trompeuse. Jeton invalide : l'exercice de l'adresse s'il est public,
-sinon 403 (message du jeton) ou 404. `?variation=` et `?seed=` fixent le niveau de guidage et la
+sinon 403 (message du jeton) ou 404. Le 403 tombe **avant** la lecture du contenu
+(`isPrivateExercise`) : l'élève qui n'a l'exercice que par une fiche lit sa ligne, pas sa version. `?variation=` et `?seed=` fixent le niveau de guidage et la
 graine.
 `noindex` partout **sauf** exercice public coché « Afficher sur Google » ouvert **sans** jeton.
 
@@ -401,8 +609,11 @@ La page publique résout le jeton par la RPC ; une adresse à jeton n'est jamais
 `src/lib/server/resource-tags.ts` est la **seule** source des étiquettes de toutes les ressources
 étiquetables (`TAGGABLE_KINDS` : exercice, question, chapitre, fiche, exercice Python, figure
 géométrique stockée `geometry_figure`…).
-`syncResourceTags` remplace l'ensemble (suppression puis upsert) et **lève** en cas d'échec : à la
-création, un échec d'étiquetage **supprime** l'exercice qui vient d'être créé ; à la mise à jour,
+`syncResourceTags` remplace l'ensemble (résolution des noms, suppression, puis upsert) et **lève** en
+cas d'échec ; si la résolution des noms échoue, les étiquettes en place ne sont pas touchées. À la
+création, un échec d'étiquetage **supprime** la ligne qui vient d'être créée, pour qu'un nouvel essai
+ne fasse pas de doublon : exercice, exercice Python, copie de fiche, et par `tagNewResourceOrUndo`
+fiche, construction, presque-évaluation (une figure est gardée, `tagsSaved: false`) ; à la mise à jour,
 la ligne reste modifiée et l'erreur remonte. `getExercise` / `getExerciseBySlug` rajoutent
 `tags: string[]` à la ligne lue. `GET /api/tags` (lisible sans compte, `?kind=` place en tête les
 étiquettes déjà utilisées sur ce type) ; `POST /api/tags` : prof ou admin.
@@ -420,11 +631,14 @@ Deux sélecteurs partagés vivent à la racine de `src/lib/components/` :
 ## Import, export, sauvegarde
 
 `src/lib/server/exercise-import-export.ts` : export JSON **v2.0** (`exerciseToExportV2` : titre,
-source, catégorie, étiquettes, niveaux scolaires, `topic`, `variations`, `shared`,
+source, catégorie, format, étiquettes, « possible aussi en… » (`extra_grades`,
+relu à l'import et à la restauration d'une sauvegarde admin, gardé en place s'il manque), case hors
+programme (`off_programme`, sans la note du prof), `variations`, `shared`,
 `generic_functions`, `resources`, `distribution_mode`, plus `statement_md` / `solution_md`
 recopiés du premier niveau de guidage ; **pas** le slug, qui doit rester unique) ou Markdown ;
 import JSON (v1.0 migré vers les variations, champs relus par Zod : noms de fonction, ressources
-http(s), mode connu) ou Markdown. Doublon = même empreinte SHA-256 de `titre:énoncé` parmi
+http(s), mode connu, format connu ; un ancien export en `automatisme` s'importe en `technique`) ou
+Markdown. Doublon = même empreinte SHA-256 de `titre:énoncé` parmi
 **tous** les exercices de l'importateur (lecture paginée par 1 000, ordonnée par `id`, énoncé de
 leur **dernière** version) ; `on_duplicate` : `skip` (défaut), `replace`
 (seulement son propre exercice), `create-copy` (titre suffixé « (copie) »). L'import ne porte ni
@@ -433,9 +647,12 @@ lit la dernière version ; un import crée la version 1 ; `replace` réécrit la
 place, avec la fiche d'identité dans la même écriture (tout ou rien).
 
 `/api/admin/exercises/backup` (admin) : sauvegarde JSON ou SQL des tables d'exercices, restauration
-avec mot de confirmation ; `backup-stats` compte les lignes. Chaque exercice sauvegardé emporte
+avec mot de confirmation ; `backup-stats` compte les lignes. Lecture et écriture par le client
+service, après la garde admin (`requireBackupAdmin`) : les exercices privés du prof y sont. Chaque exercice sauvegardé emporte
 **toutes** ses versions (`versions`) ; une sauvegarde antérieure devient la version 1, ou une
-nouvelle version d'un exercice qui en a déjà (détail dans
+nouvelle version d'un exercice qui en a déjà ; le format part avec l'exercice, et une sauvegarde
+antérieure à la colonne laisse le format en place. Notions, thèmes, points du programme, sujet
+d'examen et type de source partent et reviennent aussi (détail dans
 [comptes-classes-ecoles.md](comptes-classes-ecoles.md)). Code : `src/lib/server/admin/exercise-backup.ts`.
 
 ## Maîtrise
@@ -449,15 +666,15 @@ Libellés : « Non travaillé », « Maîtrisé », « À retravailler » (`MAST
 
 ## Sens de `AB` (longueur ou produit) — lot 6
 
-Deux majuscules collées dans une formule d'exercice (`~AB^2~`) se lisent selon la **notion** de
-l'exercice, sans déclaration : `exerciseCapitalPairs(topic)` (`src/lib/questions/capital-pairs.ts`)
-applique la table de contexte des questions — `Graphes et matrices` ou une notion de physique →
-**produit**, toute autre notion ou aucune → **longueur**. Le sens est fourni aux formules par
-`provideCapitalPairs` dans `ExerciseDisplay` (toutes ses pages), `ExerciseForm` (suit la notion
-**saisie**, avant enregistrement) et la page `exercices/[id]` ; le PDF le reçoit par
+Deux majuscules collées dans une formule d'exercice (`~AB^2~`) se lisent selon les **thèmes** de
+l'exercice, sans déclaration : `exerciseCapitalPairs(themes)` (`src/lib/questions/capital-pairs.ts`) —
+un thème du groupe Matrices ou Graphes (`PRODUCT_THEME_GROUPS`, clés `matrices` et `graphes`) →
+**produit**, sinon ou sans thème → **longueur**. Les thèmes viennent de la jointure
+`EXERCISE_THEME_LINKS` (`src/lib/server/exercise-themes.ts`, `toThemeRefs`). Le sens est fourni aux
+formules par `provideCapitalPairs` dans `ExerciseDisplay` (toutes ses pages), `ExerciseForm` (suit les
+thèmes **cochés**, avant enregistrement) et la page `exercices/[id]` ; le PDF le reçoit par
 `generateTypst({ capitalPairs })` ([ubumark.md](ubumark.md), [fiches-et-pdf.md](fiches-et-pdf.md)).
-Que des exercices en base portent une notion « produit » n'est pas vérifié ici (donnée de prod,
-non vérifié le 2026-12-08). Journal : [longueurs-segments-progress.md](../archive/wip/longueurs-segments-progress.md).
+Journal : [longueurs-segments-progress.md](../archive/wip/longueurs-segments-progress.md).
 
 ## Pièges
 

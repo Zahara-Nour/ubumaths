@@ -180,6 +180,7 @@ async function main(): Promise<number> {
 		const prod: ModeleProd = {
 			id: ligne.id,
 			title: ligne.title,
+			status: ligne.status,
 			grades: ligne.grades,
 			classification_node_id: ligne.classification_node_id,
 			points: (tags.data ?? []).filter((t) => t.template_id === ligne.id).map((t) => t.point_id)

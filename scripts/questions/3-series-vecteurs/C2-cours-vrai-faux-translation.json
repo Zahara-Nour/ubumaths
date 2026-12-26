@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}C'est la définition : $M$ glisse comme $A$, donc $[AM']$ et $[BM]$ ont le même milieu.",
+					"{{solution:html}}. C'est la définition : $M$ glisse comme $A$, donc $[AM']$ et $[BM]$ ont le même milieu.",
 					"Les sommets se lisent dans l'ordre $A$, $B$, $M'$, $M$."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'ordre des sommets compte : c'est $ABM'M$ qui est un parallélogramme.",
+					"{{solution:html}}. L'ordre des sommets compte : c'est $ABM'M$ qui est un parallélogramme.",
 					"Dans $ABMM'$, les côtés $[AB]$ et $[MM']$ ne seraient pas opposés : la figure serait croisée."
 				]
 			},
@@ -60,7 +60,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Elle fait glisser $B$ encore une fois dans le même sens, plus loin que $B$.",
+					"{{solution:html}}. Elle fait glisser $B$ encore une fois dans le même sens, plus loin que $B$.",
 					"C'est la translation qui transforme $B$ en $A$ qui ramène $B$ en $A$ : elle fait glisser dans l'autre sens."
 				]
 			},
@@ -77,7 +77,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Une translation fait glisser la figure sans la déformer : elle conserve les longueurs.",
+					"{{solution:html}}. Une translation fait glisser la figure sans la déformer : elle conserve les longueurs.",
 					"$MNN'M'$ est un parallélogramme : $M'N' = MN$."
 				]
 			},

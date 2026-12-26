@@ -14,21 +14,25 @@ import type {
 	EditorPreset,
 	PresetConfig
 } from './types';
+import { editorColorValue } from './text-color';
 
 /**
- * Text Color Palette (8 colors)
- * Used for text color picker in toolbar
+ * Couleurs du texte de la barre : 8 noms de la palette des figures (ADR 0042).
+ * La valeur est celle que l'éditeur pose (`var(--color-fig-…)`), écrite
+ * `[texte]{.nom}` à l'enregistrement (`text-color.ts`).
  */
-export const TEXT_COLORS: TextColor[] = [
-	{ name: 'Noir', value: '#000000' },
-	{ name: 'Rouge', value: '#ef4444' },
-	{ name: 'Orange', value: '#f97316' },
-	{ name: 'Jaune', value: '#eab308' },
-	{ name: 'Vert', value: '#22c55e' },
-	{ name: 'Bleu', value: '#3b82f6' },
-	{ name: 'Violet', value: '#8b5cf6' },
-	{ name: 'Rose', value: '#ec4899' }
-];
+export const TEXT_COLORS: TextColor[] = (
+	[
+		['Noir', 'noir'],
+		['Rouge', 'rouge'],
+		['Orange', 'orange'],
+		['Jaune', 'jaune'],
+		['Vert', 'vert'],
+		['Bleu', 'bleu'],
+		['Violet', 'violet'],
+		['Rose', 'rose']
+	] as const
+).map(([name, named]) => ({ name, value: editorColorValue(named) }));
 
 /**
  * Highlight Color Palette (7 colors including "Aucun")

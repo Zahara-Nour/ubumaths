@@ -1,0 +1,18 @@
+{
+	"title": "Distance de O au plan (SBC) dans une pyramide",
+	"category": "application",
+	"format": "classic",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-mesures"],
+	"points": [
+		"TSPE-354",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": "26-MATJ1AN1",
+	"notes": []
+}

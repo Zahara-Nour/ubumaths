@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : les propriétés d'une figure plane, CALCULÉES depuis ses sommets
- * (pack des figures, lot 5 du journal docs/wip/qui-est-ce-progress.md). Le catalogue ne déclare
+ * (pack des figures, lot 5 du journal docs/archive/wip/qui-est-ce-progress.md). Le catalogue ne déclare
  * aucune réponse : tout se lit sur les coordonnées, avec une tolérance pour les figures
  * régulières (sommets non entiers).
  */

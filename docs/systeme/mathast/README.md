@@ -84,8 +84,7 @@ l'**Atelier** suffit.
 
 ### Ce qu'on pourrait améliorer
 
-- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : `x + iy`
-  s'affiche `iy + x` ; `√x³·√x` s'affiche `(√x)⁴` au lieu de `x²` ; des limites de Terminale
+- **35 écarts du registre** concernent le moteur, dont 15 visibles. Exemples : des limites de Terminale
   (arctan en +∞, `x e^{1/x} − x`) restent sans réponse ; `∛(1/2)` et `1/∛2` ne sont pas jugés
   égaux, alors qu'un élève pourrait écrire l'une pour l'autre.
 - **Des questions laissées à David** : un `(eˣ)²` tapé doit-il rester tel quel, alors que
@@ -143,7 +142,7 @@ _Vérifié le 2026-12-08._
 - `comparison-backwards.ts` — `comparisonReadBackwards` : une inégalité ou un encadrement lu de droite à gauche (`3 ⩾ x > −2` → `−2 < x ⩽ 3`), pour `areEquivalent` et `checkForm` (outil n° 81)
 - `equivalence.ts`, `equivalence-core.ts` — `areEquivalent` : le **décideur** de la correction
 - `assumptions.ts` — hypothèses de l'énoncé (« x > 0 », « n entier », ADR 0012) traduites pour le décideur
-- `digit-grouping.ts` — **la** règle des espaces de groupement (BIPM : facultative jusqu'à 4 chiffres, exigée dès 5, chaque côté de la virgule à part ; `SCHOOL_MIN_DIGITS_FOR_GROUPING` = 4 pour un modèle « Espaces dès 4 chiffres »), partagée par le juge, `french-math.ts` et l'atelier
+- `digit-grouping.ts` — **la** règle des espaces de groupement (BIPM : facultative jusqu'à 4 chiffres, exigée dès 5, chaque côté de la virgule à part ; `SCHOOL_MIN_DIGITS_FOR_GROUPING` = 4 pour un modèle « Espaces dès 4 chiffres »), partagée par le juge, `french-math.ts` et l'atelier ; `ungroupNumbers`, le sens inverse à la saisie (`123 450 + 1` → `123450 + 1`, V353), pour la conduite et la calculatrice
 - `cosmetic-transforms.ts` — `checkForm` et ses transformations (contraintes de forme de la correction) ; tests d'écriture d'un nombre (`isSimpleNumberLatex`, `isNumberOrNumberFractionLatex`, `isQuantityValueLatex` ; ce dernier veut une fraction écrite `\frac`, `6\div2` y est un calcul, alors que `isNumberOrNumberFractionLatex` accepte `6\div2` et `6/2`, mesuré le 2026-12-08)
 - `expression-error-kind.ts` — `guessExpressionErrorKind(réponse, attendu)` : type d'une réponse **fausse** quand l'attendu contient une lettre (terme oublié, signe d'un terme, réponse opposée, signe dans une somme imbriquée, réponse = k × attendu avec k entier ou inverse d'un entier, au signe près, un exposant entier remplacé par un autre entier de [−9 ; 9], un quotient renversé hors exposant), lu par évaluation numérique en 10 points fixes ; les candidats sont fabriqués depuis l'arbre de l'attendu (`flattenSumShallow`) ; `null` si deux familles collent, si la réponse a la valeur de l'attendu, si l'attendu est constant, hors domaine sur trop de points, équation, inégalité, unité, pourcentage, vecteur, plus de 300 caractères (chantier `erreurs-expressions`, ne lève jamais)
 - `error-kind.ts` — `guessErrorKind(réponse, attendu)` : type d'une réponse **fausse** (opposé, ×10ᵏ avec |k| ≤ 3, inverse, double, moitié, carré oublié / en trop), lu sur les valeurs ; `null` si la réponse n'est pas une écriture finale de nombre, si l'attendu vaut 0 ou ±1, est littéral ou en pourcentage, ou si deux types collent (chantier `type-erreur`, calculé à la lecture, ne change pas la note)
@@ -251,11 +250,11 @@ syntaxe maison ──── parseCustom ─┤
 
 **Trois formes, trois rôles** (ne pas les confondre) :
 
-| Fonction          | Rend         | Développe ? | Sert à                                                                                                                                   |
-| ----------------- | ------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `tidy`            | `MathNode`   | jamais      | écrire proprement : `2x+3x−x → 4x`, `(x+1)²` reste, un décimal reste décimal (`0,5+0,25 → 0,75`). Spec : [tidy-spec.md](tidy-spec.md) §A |
-| `normalize`       | `NormalForm` | toujours    | calcul exact, forme canonique (`denormalize` pour revenir à un arbre)                                                                    |
-| `equivalenceForm` | `NormalForm` | toujours    | **comparer seulement** : y vivent les réductions trigonométriques (ADR 0006)                                                             |
+| Fonction          | Rend         | Développe ? | Sert à                                                                                                                                                                                                      |
+| ----------------- | ------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tidy`            | `MathNode`   | jamais      | écrire proprement : `2x+3x−x → 4x`, `(x+1)²` reste, un décimal reste décimal (`0,5+0,25 → 0,75`). Spec : [tidy-spec.md](tidy-spec.md) §A                                                                    |
+| `normalize`       | `NormalForm` | toujours    | calcul exact, forme canonique (`denormalize` pour revenir à un arbre)                                                                                                                                       |
+| `equivalenceForm` | `NormalForm` | toujours    | **comparer seulement** : y vivent les réductions trigonométriques (ADR 0006) et les règles d'[exposants littéraux](convention-equivalence.md#exposants-littéraux-521) et de racines n-ièmes au dénominateur |
 
 _Vérifié le 2026-12-08._
 
@@ -755,6 +754,10 @@ avec le nombre tapé ; `UNEXPECTED_COMMA` pour toute autre virgule hors fonction
 `,5`, `x,2`) ; `SEMICOLON` (`max(2;5)`, `f(x;y)`, `(1;2)`). `f(1,5)` est un appel à deux arguments
 (il valait f(1.5)). Le français (virgule décimale, « ; ») est traduit AVANT le parseur : la porte du registre et
 l'atelier (`decimalCommaInput`, `cli/core/decimal-comma.ts` ; `readTyped` pour une ligne entière, `readTypedPart` pour un morceau que l'atelier a déjà substitué, `cli/core/door.ts`), la lecture LaTeX (MathLive écrit `{,}`), les bornes des domaines d'élève.
+À la sortie, `decimalCommaLatex` / `decimalCommaText` remettent la virgule ; `displayLatex` / `displayText` / `displayStep` groupent en plus les chiffres d'une réponse montrée (V341, règle de `digit-grouping.ts`, voir [ecriture-des-nombres.md](../ecriture-des-nombres.md#ce-que-répondent-les-outils)).
+`groupedLatex` ne fait que grouper, sur un LaTeX déjà à la virgule : c'est l'affichage de la calculatrice (V354).
+`commaRefusal` refuse une saisie ambiguë en texte (`max(1,2)`, `1,2,3`), `commaRefusalLatex` le même
+`max(1,2)` dans le LaTeX d'une carte de l'Atelier (V360).
 Pour relire à l'identique un texte écrit avant, `parser/custom/legacy-decimal-commas.ts`
 (`legacyDecimalCommas`) applique la règle de l'ancien tokenizer — virgule collée entre deux entiers
 décimale, sauf directement dans un appel de fonction connue ou une matrice : l'atelier pour ses
@@ -858,6 +861,15 @@ _Vérifié le 2026-12-08._
   expression bien lue que le moteur ne sait pas dériver, `\frac{1}{|x|-2}`) sont traduits
   (`cli/web/french-errors.ts`) ; la garde `ENGLISH` de `cli/web/__tests__/messages-francais.test.ts`
   couvre « Mismatched » et « got ».
+
+Écart D36 (tranché par David le 2026-11-24, corrigé le 2026-12-24) : **une inéquation rationnelle annonce la fraction écrite**, pas sa
+forme simplifiée (`shownFraction`, `pedagogical-solve/rational-inequality.ts`). `(x − 0,5)/(x + 1) > 0`
+donne P(x) = x − 0,5 (avant : 2x − 1), et `(x − 1)/(x² − 1) ⩾ 0` garde ses deux valeurs interdites
+dans l'ensemble et le tableau (avant : le 1 disparaissait). « Écrite » = tapée, ou obtenue en
+réduisant au même dénominateur. Au-delà du degré 2, ou avec une fraction imbriquée, la forme simplifiée sert si elle garde toutes
+les valeurs interdites (`1/x² + 1/x`), sinon pas d'étapes (`x²/(x³ + x)` annonçait « D = ℝ »). La
+division par −1 et « on multiplie par 1,5 » restent : David n'a voulu corriger que ce qui trouble
+l'élève. Tests : `pedagogical-solve/__tests__/fraction-tapee.test.ts`.
 
 Écart V43 (2026-10-13) : **une identité résolue « dans » un intervalle** rendait tout
 l'intervalle, valeurs interdites comprises (`.résoudre \frac{|x|-2}{|x|-2}=1 dans [-5;5]` →
@@ -1267,7 +1279,8 @@ la réponse — le résultat de `expanded` (`expand`), que l'intégration et la 
 tel quel, rangé par
 `orderExpanded` (`expand-order.ts`, l'ordre du manuel : puissances décroissantes de x, sinon
 alphabétique, lettres indicées comprises — pour une somme de **monômes** seulement ; un terme sans
-degré, `eˣ`, `√x`, garde l'ordre du module) — et rédige le chemin jusqu'à elle.
+degré, `eˣ`, `√x`, garde l'ordre du module ; avec `i`, les termes sans i d'abord : `(x+iy)²` →
+`x² − y² + 2ixy`, D64, David, 2026-12-26) — et rédige le chemin jusqu'à elle.
 
 Chaque terme de la somme principale se lit comme un produit (`readChunk` : signe, facteurs simples,
 sommes entre parenthèses et leur puissance). Puis des phases, la première qui s'applique faisant la
@@ -2110,6 +2123,19 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   `\frac{x^2-6x+9}{e^x}` n'était pas vu ∞/∞. `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞
   valent 0 par la **stratégie 7.7** (croissance comparée R·e^u, u → −∞ comme une puissance
   de x, `limitByExponentialDecay`).
+  **Limites de lycée en dernier recours** (V212, 2026-12-24) : `tryLateRules`
+  (stratégie 7.8), après toutes les autres, garde la valeur de tout ce qui aboutissait avant. En un
+  point fini sans côté, chaque côté passe par le moteur entier, puis les deux sont comparés. Coût
+  borné : profondeur 3, 16 entrées par limite demandée, et une mémoire des limites déjà calculées
+  pendant la demande (`limitMemo`) ; L'Hôpital s'arrête au-delà de 1 000 nœuds.
+  Dans l'ordre : `\arctan u` → ±π/2 et `|u|` → +∞ quand u → ±∞ ; quotient de deux limites, le
+  dénominateur de limite non nulle (`\frac{1}{1+e^{-x}}` en +∞ = 1), ou somme divisée terme à terme
+  (`\frac{x-\ln x}{x}` = 1) ; puis les réécritures de `limits/exponential-rewrites.ts` : A·eᵛ + R
+  avec v → 0 et A·v de limite finie, par (eᵛ − 1)/v → 1 (`xe^{1/x}-x` en ±∞ = 1) ; ln u + R =
+  ln(u·e^R) (`\ln(1+e^x)-x` en +∞ = 0) ; quotient à exponentielle simplifié ; t = 1/x en 0, côté
+  par côté (`xe^{1/x}` en 0⁺ = +∞, en 0 : pas de limite). `x^2e^{1/x}-x^2-x` (second ordre) et
+  `x(e^{1/x}-1)` (forme factorisée) restent `unsupported`. Tests :
+  `limits/__tests__/v212-v274-lycee.test.ts`.
   Les étapes « limite à gauche /
   à droite » d'une limite bilatérale s'écrivent en `a^-` / `a^+` (côté étudié, pas celui de la
   limite).
@@ -2147,7 +2173,16 @@ x(x + 2)/x = x + 2`, `(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1
   seul terme variable, facteur ou diviseur constant, opposé) avec u → ±∞ du côté demandé — en
   bilatéral en un point fini, des deux côtés (`\sin\frac{1}{x}` en 0). Les limites trouvées
   avant restent (`\frac{\sin x}{x}` en +∞ = 0, `x\sin\frac{1}{x}` en 0 = 0) ; `x\sin x`,
-  `\sin x + \cos x` restent `unsupported`. Un facteur qui oscille ne déclenche pas l'analyse
+  `\sin x + \cos x` restent `unsupported`. **Amplitude exponentielle** (stratégie 2.4,
+  `oscillatingFactorWithoutLimit`, V274, 2026-12-24) : `A\sin u` ou `\frac{A}{\sin u}` (ou cos), A
+  contenant une exponentielle → ±∞ ou une limite non nulle (au dénominateur : toute limite, les
+  zéros de sin u sont des pôles qui s'accumulent) → `does-not-exist` / `'oscillation'`
+  (`\frac{1}{e^{-1/x}\sin\frac{1}{x}}` en 0, rendu +∞ avant). Sans exponentielle, le refus de V71
+  demeure (`\frac{1}{x\sin\frac{1}{x}}` en 0). Dans `limits/sign-tracking.ts`, un sinus dont le
+  facteur sort des flottants est échantillonné plus loin du point, et son zéro reste sans signe ;
+  un zéro dû aux seuls flottants (`e^{-1/x}(x-1)` en 0⁺) prend son signe au plus près du point où
+  l'expression est lisible.
+  Un facteur qui oscille ne déclenche pas l'analyse
   côté par côté du produit (`tryProductOfLimits`). Tests :
   `limits/__tests__/domaine-oscillation-exactitude.test.ts`.
 - **`integration/integrators/quadratic-denominator.ts` `factorQuadratic`** : trinôme lu par
@@ -2281,8 +2316,9 @@ l'a corrigé.
     l'Atelier (`runInput`, `math-terminal/session.ts`, [pnpm-math.md](../pnpm-math.md)) ;
   - **conventions d'échec des évaluateurs** (lot 6, § 100) : des évaluateurs laissent passer NaN,
     d'autres lèvent une exception qui remonte ; le lot « 6c » (une convention, un test rouge par
-    site) n'a pas été fait ; le signe d'un pôle (`1/(−x)` en 0 : signe du numérateur ou −0 de
-    `compile`) reste non tranché, ancienne règle par défaut (non vérifié le 2026-12-08) ;
+    site) n'a pas été fait ; le signe d'un pôle suit le dénominateur (D34, David, 2026-11-24) :
+    `evaluateNumeric` lit le signe du numérateur au point même, mais `classifyWithSign` relit les
+    deux côtés (`limits/__tests__/signe-du-denominateur.test.ts`, 2026-12-24) ;
   - **`tidy` dans `evaluate`** (§ 13, option B) : A choisie (une fonction « valeur exacte à
     afficher », `exactValueToShow`), « B reste possible plus tard » ; `eval/evaluate.ts`
     n'appelle toujours pas `tidy` ;
@@ -2293,10 +2329,12 @@ l'a corrigé.
   valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
   coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
   ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
-e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifier pour x ≠ 0 »
-  donne `−x + 1`, sans étapes, chantier tidy-conditions). `√x√x` → rien à développer (produit
+e^{4x}`) ; `x(1/x − 1) → −x + x/x` (voulu, David, 2026-12-25, V78 : `x/x` ne devient
+  pas 1 sans condition ; dans l'atelier, le bouton « Simplifier pour x ≠ 0 » donne `−x + 1`). `√x√x` → rien à développer (produit
   sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
-  `∛x∛x → (∛x)²` se regroupent encore.
+  `∛x∛x → (∛x)²` se regroupent encore ; `(√x)⁴`, `(√x)⁶` ont leur bouton `x²`, `x³` « pour x ⩾ 0 »,
+  comme `(√x)²` (règle `even-power-sqrt`, V79, David, 2026-12-25), réduite en dernier pour que la
+  ligne garde le reste du calcul (`withSqrtPowersReduced`, `finish.ts`).
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou
@@ -2332,27 +2370,29 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     2xy > 0 ») et conditions redondantes (« xy > 0 et x > 0 et y > 0 », non reproduit le
     2026-12-08 ; `ln(x/y) − ln(x/y)` → « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
     (`ln(ln(x) y)` → « pour ln(x) > 0 et y > 0 », sans `avec` proposé) ; `ln(xy) − ln y` sans
-    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; les étapes du
-    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit (`stepsHold`,
-    `pedagogical-simplify/under-condition.ts`, rend vrai d'office dans ce cas) ;
+    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; ~~les étapes du
+    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit~~ : corrigé le
+    2026-12-25 (L66, `stepsHold`, `pedagogical-simplify/under-condition.ts`) ;
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
-  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)` ;
-    `.simplifier` garde la ligne, le bouton « pour x ≠ 0 » rend `2x`) ;
+  - ~~`tidy` : deux termes gardés sous une barre ne se regroupent pas~~ : corrigé le 2026-12-26
+    (L67) pour des numérateurs entiers, `1/(1/x) + 1/(1/x)` → `2/(1/x)`, bouton « pour x ≠ 0 »
+    toujours `2x` ;
   - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000 (`MAX_EXACT_LOG_COEFFICIENT`), mais
     `exp(10000000 ln 2)` n'a pas de plafond (`canonicalForm` écrit l'entier entier, antérieur) ;
     `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture dans `canonicalForm`
     (`.simplifier` les réduit, en étapes : `eˣ`, `e²`, `2`). ~~`2^{1/3}` et `∛2` ont des formes
     normales différentes~~ : corrigé, même forme normale (hachage `1*R3:2`, mesuré le
     2026-12-08) ;
-  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
+  - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`,
+    étape « On range les nombres » (V87, 2026-12-25).
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
-  - **`.domaine 1/(x − cos(π/3))` → `ℝ \ {1/2}` voulu plus tard** (David, 2026-10-27) ;
-    aujourd'hui `ℝ \ {cos(π/3)}`, juste ;
-  - les corrections d'exercices de résolution (`correction-generator.ts`, `pedagogical-solve`)
-    n'ont pas l'étape de valeur : seul `.résoudre` de l'atelier la fait (les corrections de
-    développement l'ont, par `explainExpansion`) ;
+  - ~~`.domaine 1/(x − cos(π/3))` gardait `cos(π/3)`~~ : corrigé le 2026-12-24 (D31), `ℝ \ {1/2}`,
+    l'étape de valeur d'abord, dans l'Atelier (`domain-steps.ts`) et dans les corrections ;
+  - ~~les corrections de résolution n'avaient pas l'étape de valeur~~ : corrigé le 2026-12-24
+    (D32), les cinq résolutions et l'ensemble de définition passent par `withRemarkableValues`
+    (`correction-generator.ts`) ;
   - ~~`.simplifier cos(0.5π)x` → `0` sans étape~~ : corrigé, étapes « On écrit l'angle en
     fraction de π : 0,5π = π/2 » puis la valeur remarquable ; ~~`cos(\frac{-\pi}{3})` refusé
     comme écriture mélangée~~ : corrigé, → `1/2` (étapes : période, puis `cos(5π/3) = 1/2`) ;
@@ -2370,18 +2410,20 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
     la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
     fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
     `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
+  - `.simplifier` : ~~`x(−eˣ)e` non regroupé~~ : corrigé le 2026-12-25 (V83, `−x e^{x+1}`,
+    `after-tidy-rules.ts`) ; `\frac{e^{2x}x}{eˣx}` : `cleanest` rend
     `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
     condition sur la constante e) ;
   - ~~`factored` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
     et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
     a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;
-    `MAX_FRACTIONS = 8` (`pedagogical-simplify/reduce-steps.ts`) coupe en silence ;
+    ~~`MAX_FRACTIONS = 8` coupe en silence~~ : autant de tours que de fractions, 20 au plus
+    (L72, 2026-12-25, `pedagogical-simplify/rewrite-limit.ts`) ;
   - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
     (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
-  - `detectSymmetry` conclut « aucune, prouvé » pour `∛x`, `x^{1/3}`, `x^{2/3}`,
-    `ln(x+√(x²+1))` (sans appelant en production) ;
-  - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
+  - ~~`toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison~~ : corrigé le 2026-12-26 (V97), une
+    espace sépare un exposant d'UNE lettre de la lettre qui suit (`(1/2)^x e^x`, `a^b c`) ; `x^2y` et
+    `2^xsin(x)`, qui se relisaient, ne changent pas (`gluesExponentToLetter`).
 - Solveur du second degré à paramètre (relevé le 2026-10-26, revue de #1797, visible aussi au
   degré 3 par `x(ax² + bx + c) = 0`) : `x² − ab = 0` rendait `±√a·√b` si `4ab ≥ 0` (faux pour
   a, b < 0) — corrigé (V92, 2026-11-24) : un discriminant monôme (coefficient positif, constantes
@@ -2421,8 +2463,9 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   `factored` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
   `x(1-1)` → `0` en une étape « On réduit chaque facteur »). Les règles d'origine
   (`algebraicFactoringRules`) ne servent plus qu'à travers elles : les autres intentions ne
-  les chargent pas. La boucle s'arrête toujours sans le signaler
-  (`DEFAULT_MAX_ITERATIONS = 20`, `aborted: false`).
+  les chargent pas. À sa limite
+  (`DEFAULT_MAX_ITERATIONS = 20`), la boucle s'arrête et le dit en console, avec les dernières
+  règles et sans l'expression (L15, 2026-12-25).
 - Cubique à trois racines réelles irrationnelles (`handleCubicThreeReal`, `x^3-3x+1=0`) et
   quartique résolue en flottants (`numericToSymbolic`, `quartic.ts`, `x^4-x-3=0`) : les
   racines sont des flottants arrondis à 10 décimales, marqués `exact: false` depuis L27
@@ -2474,7 +2517,7 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   (`extremaOnInterval` de `variations/extrema-on-interval.ts`) : 2 000 échantillons, paliers
   sous le bruit de calcul ignorés, changement de sens affiné par la section dorée, gardé seulement
   si f est continue au point (ni pôle, ni saut de `floor`). Il lit f, pas f', donc il voit le
-  minimum anguleux de |x − 2|. Un extremum du balayage sans extremum de même sens de l'étude dans
+  minimum anguleux de √|x − 2|. Un extremum du balayage sans extremum de même sens de l'étude dans
   son encadrement fait passer la réponse en **extremums approchés** (`approached: true`,
   `answer` en LaTeX, « Extremums approchés : … »). Chaque extremum vient alors du balayage, et
   garde l'écriture exacte de l'étude (ou d'un point critique exact) quand il y en a une au même
@@ -2484,7 +2527,7 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   résoudre f'(x) = 0 ; … »), et un refus `VARIATIONS_UNSUPPORTED` s'il n'en trouve aucun. Sans
   intervalle : un refus qui en demande un pour la dérivée non calculable
   (`studyWithoutIntervalMessage`) ; pour f'(x) = 0 non résolue, la réponse d'avant (dérivée,
-  limites : `x^x`) plus une phrase qui en demande un (`intervalHintMessage`). **Garde de coût** :
+  limites : `(x+1)^x`) plus une phrase qui en demande un (`intervalHintMessage`). **Garde de coût** :
   au-delà de 40 extremums trouvés par le balayage, l'étude exacte n'est pas lancée
   (`crowdedExtrema`, « Trop d’extremums pour une étude exacte ; … ») : elle coûte ~16 ms par
   extremum, et la vue Graphe pose la question à chaque fenêtre. `extremaBetween` est la même
@@ -2492,13 +2535,35 @@ e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifie
   comparées (une exponentielle ou un pôle ailleurs n'aveugle pas le balayage) ; une pointe raide
   (|x|^0,2) passe le contrôle de continuité, son saut diminuant avec le pas. Une **borne fermée**
   est un extremum local quand f y est continue et la première valeur différente plus grande ou
-  plus petite (`abs(x-2) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
+  plus petite (`sqrt(abs(x-1)) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
   quand elle fait foi. Une abscisse à un bruit de 0 est ramenée à 0 si f(0) est au moins aussi
   extrême, une ordonnée sous 10⁻¹⁰ vaut 0 (jamais `f(-7,45 × 10⁻⁹)`). **Repliement** : le balayage
   est refait avec un pas divisé par 1,618 puis 2,414 (facteurs irrationnels) ; s'il ne trouve
   jamais deux fois de suite autant d'extremums, refus « Trop d’extremums pour les lister dans cet
   intervalle » (`status: 'dense'`, sin(100x) sur ]0 ; 1000[), et aucun point. Limite : un
   extremum plus étroit qu'un pas (1/2 000 de l'intervalle) peut échapper au balayage.
+- **Valeur absolue (V194, 2026-12-25)** — `variations/absolute-value.ts` : quand la dérivée échoue
+  et que f contient |u|, `computeVariations` coupe le domaine là où chaque u s'annule et aux
+  valeurs interdites, écrit |u| = ±u sur chaque morceau (`formulaUnderSigns`), étudie chaque
+  morceau comme une fonction ordinaire, puis recolle. Images et bornes se lisent sur la formule du
+  morceau (sans |u|, donc exactes) ; une valeur interdite oubliée par `computeDomain` (0 pour
+  `1/(|x² − 1| − 1)`) est retirée du domaine. À la coupure, les pentes des deux morceaux, puis
+  `derivativeAt`, disent si f est dérivable (`x|x|` : f'(0) = 0) ou non (`|x − 2|` : point critique `derivative_undefined`, double
+  barre dans la ligne de f' du tableau, valeur 0 dans celle de f). `derivative` est alors un nœud
+  `piecewise` (« −1 si x < 2 ; 1 si x > 2 »), `derivativePieces` garde f' morceau par morceau ; une
+  même formule partout s'écrit une fois (ln|x| : 1/x). Un palier est cité à ses deux bouts
+  (`|x − 1| + |x + 1|` : minimum global f(−1) = f(1) = 2), sans tableau. Refus d'avant quand une
+  étape ne se sait pas : u = 0 ou f' = 0 non résolue, infinité de coupures (|sin x| sur ℝ), plus
+  de 12 coupures, pente infinie à la coupure (√|x|), ⌊u⌋.
+- **Extremum global sur une borne fermée (V200, 2026-12-25)** — `classifyGlobalExtrema` cite toute
+  borne fermée où la valeur globale est atteinte, même si un extremum intérieur l'atteint aussi
+  (`x³ − 3x` sur [−2 ; 3] : f(−2) = f(1) = −2) ; extremums rangés de gauche à droite. Deux
+  images proches se comparent par leur différence exacte (`sameImage` : 1600/e⁴⁰ n'est pas 0).
+- **u^v, x dans u et dans v (V201, 2026-12-25)** — `isVariablePower` (`common/variable-base-and-exponent.ts`) :
+  définie pour u > 0 seulement, donc strictement positive ; `solve` conclut « pas de solution » pour
+  `u^v = 0`, et f' de `x^x` se résout. L'image s'écrit `e^{−1/e}` (`(1/e)^u → e^{−u}` dans
+  `exactValueToShow`), suivie de « ≈ 0,6922 » : `needsApproximation`, seulement pour une puissance
+  de e dont l'exposant contient e.
 - **Ordonnée réduite (PR C10b-2)** — `normalize.ts` découpe `b^{p/q}` (b rationnel > 0, q ≥ 3,
   |p| > q) en `b^k · ᵠ√(b^r)` (`splitRationalBaseRoot`, le cas `√5³ = 5√5` étendu), rationalise
   `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` (`rationalizeNthRootOfFraction`, comme `√(1/5) = √5/5`), et réduit

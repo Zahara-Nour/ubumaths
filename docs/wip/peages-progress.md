@@ -1,0 +1,136 @@
+# Les Péages — journal
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-26 : chantier ouvert, relevé fait, PR 1 (le bloc) mergée._
+
+- **État** : étape 1 (le bloc ` ```traverser `) mergée le 2026-12-26 (#4657). Pas encore en prod.
+- **Prochaine action** : PR 2, les modèles, avec sa propre phase 0 (niveaux, points du programme, coups de pouce) ;
+  montrer d'abord un échantillon de grilles à David, avec les deux points « à regarder » de la fin du journal.
+- **En attente de David** : rien.
+- **Maquette jouable** (page privée de David) : <https://claude.ai/artifact/XbpcLkrpgbyKQHQrq8Qxs8>.
+- **Pièges** : `pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite : écrire
+  `'verifs/<fichier>\.spec'`.
+- **Worktree** : aucun (retiré au merge) ; en ouvrir un pour la PR 2.
+
+Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
+[jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
+
+## L'idée
+
+Un nombre part d'une valeur donnée et traverse des guichets. Certains le **transforment** (« + 5 », « × (−2) »,
+« au carré »), d'autres le **filtrent** (« passe si > 3 »). L'élève trouve le chemin qui donne la valeur demandée à la
+sortie.
+
+## Relevé (2026-12-26)
+
+- **Patron le plus proche** : le labyrinthe de nombres (` ```labyrinthe `). Il donne déjà la grille HTML où l'élève
+  touche des cases voisines, l'effacement de la dernière, la graine, le chemin écrit en réponse, le corrigé et le PDF.
+- **Différence de fond** : dans le labyrinthe, une case est bonne ou mauvaise en soi. Ici, elle dépend du nombre qui
+  arrive, donc du chemin : il faut un solveur.
+
+### Salles à solution unique (essai jetable, non commité)
+
+Guichets tirés au hasard, 400 à 1 500 salles par ligne, valeurs entre −200 et 200, un guichet pris au plus une fois. Part des
+salles où au moins une valeur de sortie n'est atteinte que par un seul chemin, selon les opérations tirées :
+
+| Forme de la salle                      | Chemins | Salles utilisables |
+| -------------------------------------- | ------- | ------------------ |
+| Quadrillage 3 × 3, d'un coin à l'autre | 12      | 71 à 84 %          |
+| Quadrillage 4 × 3                      | 38      | 72 à 86 %          |
+| Quadrillage 4 × 4                      | 184     | 72 à 87 %          |
+| 3 rangées de 3, un guichet par rangée  | 27      | 90 à 95 %          |
+| 4 rangées de 3                         | 81      | 89 à 93 %          |
+| 4 guichets à mettre dans l'ordre       | 24      | 12 à 24 %          |
+| 5 guichets à mettre dans l'ordre       | 120     | 8 à 14 %           |
+
+Chercher toutes les solutions d'une salle prend moins de 0,1 ms en Python. Pas mesuré : si ces salles sont
+**intéressantes** (détour utile, filtre qui sert, valeurs calculables de tête).
+
+### Salles qui tiennent les règles de Q2 et Q3 (essai jetable, 2026-12-26)
+
+Relatifs entiers, un quart de filtres, au plus 100 sur le bon chemin, 1 200 à 3 000 salles par ligne. « Détour » : le bon
+chemin est plus long que le plus court.
+
+| Salle | Une seule solution | et un filtre utile | et un détour |
+| ----- | ------------------ | ------------------ | ------------ |
+| 3 × 3 | 65 à 72 %          | 25 à 27 %          | 6 à 7 %      |
+| 4 × 3 | 63 à 74 %          | 40 à 45 %          | 21 à 29 %    |
+| 4 × 4 | 63 à 74 %          | 52 à 62 %          | 40 à 51 %    |
+
+## Phase 0 de l'étape 1 (le bloc)
+
+Questions à David, une par une :
+
+- **Q1** : la forme de la salle ? → **Un quadrillage (David, 2026-12-26)** : entrée en haut à gauche, sortie en bas à
+  droite, de case voisine en case voisine, chaque case une fois au plus.
+- **Q2** : les nombres, les opérations et le niveau visé d'abord ? → **Relatifs entiers, + − × et carré (David,
+  2026-12-26)**, dès la 4e ; la même salle sert en 2de par ses filtres. Aucune valeur au-delà de 100 (en distance à 0)
+  sur le bon chemin. Fractions, racines et logarithmes : plus tard.
+- **Q3** : les filtres du premier lot ? → **Comparaison, distance (`|x − 2| < 5`) et multiple (pair compris), au choix
+  de l'auteur (David, 2026-12-26)**. Au moins un filtre sert vraiment : sans les filtres, un autre chemin donnerait
+  aussi la bonne valeur.
+- **Q4** : une seule solution, ou tout chemin juste accepté ? → **Une seule solution au tirage, et un juge qui refait
+  le calcul (David, 2026-12-26)** : il suit le chemin de l'élève et dit où il casse (filtre qui bloque, avec la valeur ;
+  valeur obtenue à la sortie).
+- **Q5** : l'élève voit-il la valeur changer pendant qu'il avance ? → **Non, il calcule seul (David, 2026-12-26, après
+  avoir reçu la maquette)**. Le corrigé montre la valeur case par case. À reposer pour la récréation.
+- **Q6** : salle tirée par le bloc, ou écrite par l'auteur ? → **Tirée par le bloc (David, 2026-12-26)**, d'après les
+  réglages de l'auteur ; chaque élève a la sienne. Pas d'éditeur de salles pour l'instant. Avant les modèles, regarder un
+  échantillon de salles pour écarter les réglages qui donnent des énigmes plates.
+- **Q7** : le nom du bloc ? → **` ```traverser `, « Grille à traverser » (David, 2026-12-26)**. Énoncé : « Trouve le
+  chemin qui transforme 5 en 16. Pars de la case en haut à gauche, passe d'une case à sa voisine et sors par la case en
+  bas à droite. Chaque case sert une fois au plus. » Les Péages : nom du jeu de récréation seulement.
+- **Q8** : le découpage ? → proposé ci-dessous, avec les comportements.
+
+## Comportements (validés par David le 2026-12-26)
+
+**Nominal**
+
+1. L'élève voit la grille, la valeur de départ et la valeur demandée. Il touche la première case, puis une case
+   voisine, et ainsi de suite jusqu'à la sortie. Toucher la dernière case l'efface ; « Tout effacer ».
+2. Pendant la recherche, ni valeur en cours, ni réaction d'un contrôle.
+3. Juste si le chemin passe tous les contrôles et sort avec la valeur demandée. Le juge refait le calcul.
+4. Le corrigé montre le bon chemin et la valeur après chaque case, à l'écran et au PDF.
+5. L'auteur règle : la taille (de 2 × 2 à 4 × 4), les opérations (+, −, ×, carré), les contrôles (comparaison, distance,
+   multiple, ou aucun), et s'il veut un détour obligatoire.
+6. Chaque élève a sa grille ; elle reste la même s'il recharge la page.
+
+**Limite**
+
+7. Toute grille tirée a une seule solution. Avec des contrôles, au moins un sert vraiment.
+8. Sur le bon chemin, aucune valeur au-delà de 100 en distance à 0 ; deux cases « au carré » au plus par grille.
+9. Départ et valeur demandée toujours différents. Jamais « + 0 » ni « × 0 » ni « × 1 ».
+10. Grille trop large pour un petit téléphone : refusée à l'écriture (largeur à mesurer, surtout avec « |x − 2| < 5 »).
+11. Jamais tirée dans un jeu de classe ni dans la Descente.
+
+**Erreur**
+
+12. Contrôle non passé : « La case « passe si > 3 » bloque ton nombre : il vaut −1. »
+13. Mauvaise sortie : « Tu sors avec 11, il fallait 6. »
+14. Chemin qui n'arrive pas à la sortie : « Ton chemin n'arrive pas à la sortie. »
+15. Réponse illisible ou chemin impossible (case sautée, case prise deux fois) : fausse, jamais une panne.
+16. Réglages qui ne donnent aucune bonne grille : refusés à l'écriture, avec un message en français.
+
+**Découpage**
+
+- **PR 1** : le bloc (tirage, juge, écran, corrigé, PDF, catalogue, éditeur), et son retrait des jeux de classe.
+- **PR 2** : les modèles, avec leur propre phase 0 (niveaux, points du programme, échantillon de grilles à regarder).
+- **PR 3** : la récréation « Les Péages d'Empoche-les-Bains », avec sa propre phase 0.
+
+## PR 1 : le bloc (2026-12-26)
+
+- **Mesure des réglages** (1 212 réglages, 7 s) : réussite d'un tirage, au pire 1,1 % (3 x 3, + × carré, distance, détour),
+  0,2 ms par grille gardée. Avec 3 000 essais, l'échec est négligeable. Refusés à l'écriture, car presque aucun
+  tirage n'y convient : ni + ni − ; moins de 6 cases avec contrôle ou détour ; moins de 3 x 3 avec les deux.
+- **Largeur** : 4 colonnes à 375 px, cases de 65 x 64 px, aucun débordement. Donc 4 x 4 permis partout (la limite prévue
+  au point 10 des comportements n'a pas lieu d'être).
+- **Vu à l'écran** : `/dev/carte-question?sorte=traverser` (modèle inventé, graine 51), fiche
+  `/aide-ecriture/blocs/traverser`, PDF.
+- **À regarder pour les modèles** : hors du bon chemin, un nombre peut dépasser 1 000 (deux carrés) ; un élève qui
+  explore calcule alors de grands nombres. Écarter `carré` des premiers niveaux, ou borner aussi les autres chemins.
+- **Revue (Opus)** : aucun bloquant ; juge et tirage comparés à une force brute sur 7 272 grilles, 0 désaccord. Corrigés :
+  valeur sur « passe si » au PDF, chemin dit au lecteur d'écran, 2e grille figée, `labyrinthe-chemins.ts` étendu.
+- **À montrer à David avec l'échantillon (PR 2)** : dans la moitié des grilles à contrôles, le bon chemin ne traverse
+  aucun contrôle (celui-ci sert parce qu'il ferme un autre chemin). C'est la règle validée, mais pour « comparer des
+  relatifs » il vaudrait peut-être mieux en exiger un sur le bon chemin.

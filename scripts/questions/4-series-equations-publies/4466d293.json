@@ -1,0 +1,113 @@
+{
+	"id": "4466d293-33fd-4a47-b707-2e56297ed527",
+	"title": "Division",
+	"grades": ["4"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"shared": {
+		"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$"
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(b)}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{x}{{{a}}}={{b}}                & \\quad \\lrArr \\quad x={{b}} \\times {{a}} \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(b)}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$x/{{{a}}}={{b}}$$\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}                 \\frac{x}{{{a}}}={{b}}                & \\quad \\lrArr \\quad x={{b}} \\times ({{a}}) \\\\               & \\quad \\lrArr \\quad  x= {{solution:0}}                \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-21"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "-3"
+			},
+			"description": "signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-36"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "a négatif",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-4",
+				"b": "9"
+			},
+			"description": "signe",
+			"variationIndex": 1
+		}
+	]
+}

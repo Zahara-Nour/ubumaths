@@ -139,12 +139,14 @@ function nodeLines(node: ASTNode): number {
 		case 'stat-chart':
 		case 'qr':
 		case 'engrenages':
+		case 'tri':
 		case 'horloge':
 		case 'tortue':
 		case 'calcul':
 		case 'robot':
 		case 'labyrinthe':
 		case 'rayer':
+		case 'traverser':
 		case 'yohaku':
 		case 'tableur':
 		case 'echiquier':

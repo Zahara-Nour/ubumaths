@@ -1,0 +1,30 @@
+{
+	"title": "Croissance d'un bambou jour par jour, puis en continu",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"suites",
+		"limites-suites",
+		"equations-differentielles",
+		"derivation",
+		"limites-fonctions"
+	],
+	"points": [
+		"TSPE-387",
+		"1SPE-225",
+		"TSPE-577",
+		"TSPE-473",
+		"1SPE-295",
+		"TSPE-403",
+		"TCOMP-209",
+		"TCOMP-250",
+		"TCOMP-229",
+		"TCOMP-230"
+	],
+	"tags": [],
+	"official": "21-MATJ2JA1",
+	"notes": [
+		"Exercice A, au choix du candidat.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

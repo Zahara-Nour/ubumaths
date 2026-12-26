@@ -1,45 +1,36 @@
 name: CodeQL
 
-# Static security analysis (free for public repos). Scans JS/TS for vulnerabilities
-# on push to main and weekly, to catch newly-published CodeQL queries.
+# Analyse statique de sécurité du code JS/TS (gratuite pour un dépôt public).
 #
-# PAS sur `pull_request`, délibérément. Ce job dure ~6 min 25 et n'a jamais été
-# un check REQUIS (cf. la protection de branche) — mais tant qu'il tourne, l'état
-# de la PR reste `UNSTABLE` et **l'auto-merge de GitHub ne déclenche pas**. Il
-# ajoutait donc son temps complet à chaque PR sans jamais rien bloquer.
+# UNE FOIS PAR NUIT, plus à chaque push de `main` (2026-12-22). L'analyse demande
+# aujourd'hui 17 à 20 min (6 min 25 en septembre) : du 20 au 22/12, 82 des 95 jobs
+# ont été coupés par le délai de 20 min, donc sans résultat, et ces jobs coupés
+# pesaient 15 % des minutes de runner du dépôt (1 879 min en deux jours et demi),
+# en concurrence avec la CI des PR et celle de `pnpm deploy:prod`. Le passage du
+# lundi était coupé lui aussi.
 #
-# Ce qu'on garde : `push: main` analyse CHAQUE merge, donc rien n'atteint la
-# production sans être passé par CodeQL. Le cron du lundi rattrape les requêtes
-# nouvellement publiées sur du code déjà mergé.
+# Ce qu'on perd : une alerte arrive le lendemain du merge et non quelques minutes
+# après. Le check n'a jamais été bloquant, et `main` ne part plus en prod toute
+# seule (ADR 0021).
 #
-# Ce qu'on perd : une alerte arrive après le merge et non avant. Sur un dépôt à
-# un seul développeur, où le job n'était de toute façon pas bloquant, c'est
-# quelques minutes de décalage — pas une régression de couverture.
+# PAS sur `pull_request`, délibérément : jamais un check REQUIS, mais tant qu'il
+# tourne l'état de la PR reste `UNSTABLE` et l'auto-merge de GitHub ne déclenche pas.
+#
+# À la main : `gh workflow run codeql.yml`.
 
 on:
-  push:
-    branches: [main]
-    # Un commit 100 % documentaire ne change aucun code analysable : l'analyse
-    # porterait sur un arbre JS/TS identique au précédent. Le cron du lundi
-    # rescanne l'intégralité du dépôt de toute façon, donc la couverture est
-    # inchangée. (Ajouté le 2026-09-14 : `quality.yml` ignorait déjà les docs
-    # sur `push`, CodeQL restait le seul à tourner pour rien.)
-    paths-ignore:
-      - '**/*.md'
-      - 'docs/**'
   schedule:
-    - cron: '0 4 * * 1' # Mondays 04:00 UTC
+    # 03:47 UTC, après les tests d'intégration de la nuit (02:17). Minute non ronde :
+    # GitHub retarde souvent les tâches planifiées à l'heure pile.
+    - cron: '47 3 * * *'
+  workflow_dispatch:
 
 jobs:
   analyze:
     name: Analyze (javascript-typescript)
-    # Pas sur un commit de version (`chore(release): …`, poussé par `pnpm deploy:prod`) :
-    # il ne change que le numéro de `package.json` et le CHANGELOG, le code JS/TS est
-    # celui du merge analysé quelques minutes plus tôt (~15 min de runner pour rien,
-    # 2026-11-23). Le cron du lundi n'a pas de `head_commit` : il tourne toujours.
-    if: "${{ !startsWith(github.event.head_commit.message, 'chore(release): ') }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 17 à 20 min mesurées le 2026-12-22 ; marge large, la nuit rien n'attend derrière.
+    timeout-minutes: 60
     permissions:
       actions: read
       contents: read

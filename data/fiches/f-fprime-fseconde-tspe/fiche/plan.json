@@ -59,7 +59,7 @@
       "section": "S1",
       "title": "Qui renseigne sur quoi ?",
       "en_title": "What tells you what?",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {
@@ -67,7 +67,7 @@
       "section": "S1",
       "title": "Vrai ou faux",
       "en_title": "True or false",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {
@@ -75,7 +75,7 @@
       "section": "S2",
       "title": "Trois courbes, trois rôles",
       "en_title": "Three curves, three roles",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {
@@ -83,7 +83,7 @@
       "section": "S2",
       "title": "Choisir la courbe de la dérivée",
       "en_title": "Choosing the graph of the derivative",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {
@@ -91,7 +91,7 @@
       "section": "S3",
       "title": "Lire f sur la courbe de sa dérivée",
       "en_title": "Reading f from the graph of its derivative",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -99,7 +99,7 @@
       "section": "S3",
       "title": "Tangente horizontale sans extremum",
       "en_title": "Horizontal tangent with no extremum",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -107,7 +107,7 @@
       "section": "S4",
       "title": "Ce que dit la dérivée seconde, et ce qu'elle ne dit pas",
       "en_title": "What the second derivative tells you, and what it does not",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -115,7 +115,7 @@
       "section": "S5",
       "title": "Esquisser une courbe à partir des variations de la dérivée",
       "en_title": "Sketching a curve from the variations of the derivative",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -123,7 +123,7 @@
       "section": "S5",
       "title": "Esquisser une courbe à partir du signe de la dérivée seconde",
       "en_title": "Sketching a curve from the sign of the second derivative",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -131,7 +131,7 @@
       "section": "S5",
       "title": "Un zéro ne suffit pas",
       "en_title": "A zero is not enough",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "inflexion"
     },
     {
@@ -139,7 +139,7 @@
       "section": "S6",
       "title": "Quatre fonctions, quatre dérivées",
       "en_title": "Four functions, four derivatives",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {
@@ -147,7 +147,7 @@
       "section": "S7",
       "title": "Quatre conclusions trop rapides",
       "en_title": "Four hasty conclusions",
-      "category": "automatisme",
+      "category": "technique",
       "subnotion": "derivee-seconde"
     },
     {

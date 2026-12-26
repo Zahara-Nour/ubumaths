@@ -1,0 +1,25 @@
+{
+	"title": "La distance entre deux droites non coplanaires",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-365",
+		"TSPE-336",
+		"TSPE-367",
+		"TSPE-551",
+		"TSPE-352",
+		"TSPE-357",
+		"TSPE-355"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Q.1 : point final ajouté ; virgule ajoutée après « (d1) et (d2) » dans la définition."
+	]
+}

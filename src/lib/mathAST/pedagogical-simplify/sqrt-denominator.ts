@@ -24,6 +24,7 @@ import { toLatex } from '../latex-generator';
 import { getVariables } from '../eval/substitute';
 import { describeConditions, domainChange, tidy } from '../tidy';
 import { unwrapGrouping } from './expand-format';
+import { fractionRewriteLimit } from './rewrite-limit';
 import type { MakeStep } from './reduce-steps';
 import type { PedagogicalSimplifyStep } from './types';
 
@@ -38,13 +39,6 @@ interface SquareFactor {
 	readonly radicand: MathNode;
 	readonly exponent: number;
 }
-
-// =============================================================================
-// Constantes
-// =============================================================================
-
-/** Au plus autant de fractions simplifiées dans une même expression. */
-const MAX_FRACTIONS = 8;
 
 // =============================================================================
 // Fonctions
@@ -98,7 +92,8 @@ export function cancelSquareRootDenominators(
 ): { result: MathNode; steps: PedagogicalSimplifyStep[] } {
 	let current = node;
 	const steps: PedagogicalSimplifyStep[] = [];
-	for (let i = 0; i < MAX_FRACTIONS; i++) {
+	const limit = fractionRewriteLimit(node);
+	for (let i = 0; i < limit; i++) {
 		const found = findSquareFactor(current);
 		if (found === null) break;
 		const { fraction, factor, radicand, exponent } = found;

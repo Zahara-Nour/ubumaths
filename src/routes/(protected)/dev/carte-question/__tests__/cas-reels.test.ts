@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 // Le juge des figures lit les positions par ce module, chargé par la vue de la figure dans l'appli
 import '#lib/questions/construction/positions-setup.ts';
 import { trainingStatus } from '#lib/questions/correction-card-verdict.ts';
+import { buildSimpleCorrection } from '#lib/questions/simple-correction.ts';
 import { REAL_CASES, instanceOf, recordedAnswer, type RecordedState } from '../cas-reels.ts';
 
 describe('banc étendu de la carte : verdicts', () => {
@@ -37,4 +38,22 @@ describe('banc étendu de la carte : verdicts', () => {
 			}
 		});
 	}
+});
+
+describe('banc étendu de la carte : modèle inventé à messages', () => {
+	const item = REAL_CASES.find((c) => c.id === 'choix-messages');
+	const remarks = (state: RecordedState) => {
+		if (!item) throw new Error('cas choix-messages absent');
+		const lines = buildSimpleCorrection(instanceOf(item), recordedAnswer(item, state)).lines;
+		return lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
+	};
+
+	it('marqué inventé', () => {
+		expect(item?.invented).toBe(true);
+	});
+
+	it('la mauvaise option cochée dit son message, la bonne rien', () => {
+		expect(remarks('fausse')).toEqual(['Tu as additionné 2 et 3 au lieu de les multiplier.']);
+		expect(remarks('juste')).toEqual([]);
+	});
 });

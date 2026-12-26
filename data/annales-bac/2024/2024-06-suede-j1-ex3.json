@@ -1,0 +1,29 @@
+{
+	"title": "Deux appareils de chauffage notés par des étoiles",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"limites-fonctions",
+		"continuite-tvi",
+		"calcul-integral",
+		"exponentielle"
+	],
+	"points": [
+		"TSPE-486",
+		"TSPE-493",
+		"TSPE-580",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TSPE-431",
+		"TSPE-488"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé aux deux versions de travail (LaTeX et Typst) et à l'image.",
+		"Courbe de la partie 1 : tracée avec la formule de la source de travail.",
+		"Partie 1, question 3 : lecture graphique, la correction estime 264 (calcul avec la formule du tracé : environ 259)."
+	]
+}

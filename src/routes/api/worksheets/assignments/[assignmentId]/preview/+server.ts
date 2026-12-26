@@ -14,6 +14,10 @@
  * - group (optional): UUID d'un groupe de la distribution (ADR 0054) : vue prof de la fiche de ce
  *   groupe ; absent, celle du reste de la classe. Ignoré avec `studentId` : l'élève lit la fiche de
  *   SON groupe (déclinaison et guidage), comme dans l'API élève. Groupe inconnu : 400.
+ * - corrections (optional): `toutes` — avec `studentId`, la copie de l'élève avec TOUTES ses
+ *   corrections, même celles qu'il ne voit pas encore : la page « Copies par élève » en imprime
+ *   le corrigé (V343). Rien de neuf pour l'appelant, qui voit déjà toutes les corrections dans
+ *   l'aperçu sans élève. Autre valeur : 400.
  *
  * RESPONSE:
  * Same format as /api/student/worksheets/[assignmentId]:
@@ -40,10 +44,10 @@
  * - If studentId provided, must be a valid student in the assignment
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { fetchTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
-import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
@@ -109,7 +113,9 @@ const previewQuerySchema = z.object({
 	 */
 	copyOf: z.string().uuid('Identifiant d’élève invalide').optional(),
 	/** Vue prof : la fiche de ce groupe de la distribution (ADR 0054) ; absent, le reste de la classe */
-	group: z.string().uuid('Identifiant de groupe invalide').optional()
+	group: z.string().uuid('Identifiant de groupe invalide').optional(),
+	/** Copie d'un élève avec toutes ses corrections (corrigé par élève, V343) */
+	corrections: z.enum(['toutes'], { message: 'Paramètre « corrections » invalide' }).optional()
 });
 
 const assignmentParamSchema = z.object({
@@ -194,14 +200,15 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const queryValidation = previewQuerySchema.safeParse({
 		studentId: studentIdParam || undefined,
 		copyOf: url.searchParams.get('copyOf') || undefined,
-		group: url.searchParams.get('group') || undefined
+		group: url.searchParams.get('group') || undefined,
+		corrections: url.searchParams.get('corrections') || undefined
 	});
 
 	if (!queryValidation.success) {
 		throw error(400, queryValidation.error.issues[0].message);
 	}
 
-	const { studentId, copyOf, group: groupId } = queryValidation.data;
+	const { studentId, copyOf, group: groupId, corrections } = queryValidation.data;
 
 	try {
 		// Verify teacher access
@@ -254,7 +261,6 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				instructions,
 				available_from,
 				closes_at,
-				show_corrections,
 				worksheets!inner (
 					id,
 					title,
@@ -333,9 +339,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
-					topic
+					${EXERCISE_THEME_LINKS}
 				),
 				${WORKSHEET_LINE_VERSION}
 			`
@@ -369,6 +374,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 		}
 
 		const isTeacherMode = !studentId;
+		// Corrigé de la copie d'un élève : toutes ses corrections, comme la vue prof
+		const allCorrections = isTeacherMode || corrections === 'toutes';
 
 		// Language of the whole sheet: exercise content and PDF chrome alike.
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
@@ -401,7 +408,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 
 		// Get correction visibility map (for student mode)
 		const exerciseIds = (worksheetExercises ?? []).map((we) => we.id);
-		const visibilityMap = isTeacherMode
+		const visibilityMap = allCorrections
 			? null // Teacher always sees corrections
 			: await getCorrectionVisibilityMap(locals.supabase, assignmentId, exerciseIds);
 
@@ -456,7 +463,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 
 			// In teacher mode, always show corrections
 			// In student simulation mode, respect visibility settings
-			const correctionVisible = isTeacherMode ? true : (visibilityMap?.get(we.id) ?? false);
+			const correctionVisible = allCorrections ? true : (visibilityMap?.get(we.id) ?? false);
 
 			const exerciseView: StudentExerciseView = {
 				id: we.id,
@@ -495,9 +502,9 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				exerciseView.generic_functions = exerciseData.generic_functions;
 			}
 
-			// Sens de `AB` (longueur ou produit) résolu ici depuis le thème (Q-J) :
+			// Sens de `AB` (longueur ou produit) déjà résolu depuis les thèmes (Q-J) :
 			// la vue reçoit le sens, pas le thème.
-			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
+			exerciseView.capital_pairs = exerciseData.capital_pairs;
 
 			if (resolved.hints && resolved.hints.length > 0) {
 				exerciseView.hints = resolved.hints;
@@ -549,7 +556,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			instructions: fullAssignment.instructions,
 			available_from: fullAssignment.available_from,
 			closes_at: fullAssignment.closes_at,
-			show_corrections: isTeacherMode ? true : (fullAssignment.show_corrections ?? false),
+			// Vue élève : la règle de sa propre page, date comprise (L241)
+			show_corrections: isTeacherMode || exercises.some((e) => e.correction_visible),
 			class_name: formatClassNames(targetClasses),
 			// L'aperçu est le geste du professeur : il n'est jamais en
 			// consultation seule, ce mode ne concerne que l'élève archivé.

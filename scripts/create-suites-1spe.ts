@@ -73,7 +73,7 @@ type Variation = {
 };
 type Exo = {
 	title: string;
-	category: 'automatisme' | 'application';
+	category: 'technique' | 'application';
 	section?: string;
 	variations: Variation[];
 };
@@ -101,7 +101,7 @@ function exercicesTechniques(): Exo[] {
 			const f = `${String(i + 1).padStart(2, '0')}.md`;
 			return {
 				title,
-				category: 'automatisme' as const,
+				category: 'technique' as const,
 				variations: [variation(base, f, 'guided')]
 			};
 		});

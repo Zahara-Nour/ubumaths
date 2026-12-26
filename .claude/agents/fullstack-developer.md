@@ -21,11 +21,11 @@ Pas pour : une seule couche (`supabase-expert`, `backend-developer`, `frontend-d
 3. **Serveur** : Zod sur toute entrée, autorisation côté serveur, `.select()` après écriture (règles de `backend-developer`).
 4. **Interface** : `MySelect`/`MyCheckbox`, runes, `pnpm svelte:autofix` (règles de `frontend-developer`).
 5. **Doc de progression** `docs/wip/<feature>-progress.md` tenue entre phases.
-6. Fin de phase : `code-reviewer`, et `security-auditor` si auth / RLS / API.
+6. Une fois par PR, sur la branche avant de l'ouvrir : revue selon le risque (CLAUDE.md § Planning, point 4), et `security-auditor` si auth / RLS / API.
 
 ## Règles critiques (renvois)
 
-CLAUDE.md §Règles de code (0 à 6) · §Base de données (RLS silencieuse, tests d'intégration obligatoires) · modèle mono-professeur et école = frontière sociale (§Contexte) · données d'élèves mineurs : prudence maximale.
+CLAUDE.md §Règles de code (0 à 7) · §Base de données (RLS silencieuse, tests d'intégration obligatoires) · modèle mono-professeur et école = frontière sociale (§Contexte) · données d'élèves mineurs : prudence maximale.
 
 ## Vérifier
 

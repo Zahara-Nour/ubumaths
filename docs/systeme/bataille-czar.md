@@ -99,8 +99,8 @@ elle : elle se fait en classe, à la fin de la bataille.
    s'appelle alors « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un
    panier qui n'a que des cartes de cours, ou plus de 500 questions, ne peut pas lancer de bataille
    (la carte le dit) ; une série sans question à corriger est refusée au lancement. Les **défis**
-   (blocs `rayer`, `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de
-   `src/lib/class-game/rules.ts`), trop longs pour le rythme d'une partie, ne sont jamais tirés ;
+   (blocs `rayer`, `traverser`, `labyrinthe`, `tortue`, `motif`, `robot` : `CHALLENGE_KINDS` de
+   `src/lib/class-game/rules.ts` ; et les épures, figures à compléter à budget de gestes), trop longs pour le rythme d'une partie, ne sont jamais tirés ;
    une série de défis seuls est refusée au lancement, et le message nomme ses défis. Ou, depuis le
    **tableau de bord** : bouton **« Czar »** de la carte « Ma classe ». Il demande quelle série
    (les plus récentes en premier), puis ouvre la fenêtre de lancement, classe déjà choisie ; une
@@ -311,6 +311,7 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
   correction (`FlashCard`) et 3 s, « Le Czar n'a rien regagné » ; « Signaler cette question » ;
   fin : issue de la classe et son bilan (coups, erreurs), visible de lui seul. Ni barre de vie ni
   rang. Relecture à `endsAt` + 2 s : la fin au sablier vide n'est annoncée que si quelqu'un relit.
+  « Un souci ? » joint le rang de la question (`reportSource`), jamais son modèle.
 
 ## Ambiance sonore et effets
 
@@ -345,6 +346,9 @@ fin), et la [démonstration](#démonstration-sans-élèves) sonne pareil, sans c
   l'entrée en furie puis de temps en temps), sablier qui pulse et temps en rouge sur les 15
   dernières secondes (`.cz-urgent`), Czar qui bascule (`.cz-fall`) et 28 flocons dorés
   (`.cz-gold-flake`) à la victoire. Rien de tout ça si le système demande moins d'animations.
+- **Cadre du Czar à la fin** (`CzarEnd`) : il porte les proportions du dessin (`aspect-[210/310]`).
+  Sans elles, Safari lui donne une largeur nulle et le Czar déborde sur les boutons, qui ne
+  répondent plus (écart E120).
 
 ## Démonstration sans élèves
 

@@ -1,0 +1,15 @@
+{
+	"title": "Cinq questions : dérivées, spécialités et défauts de puces",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["derivation", "denombrement", "probabilites-simples"],
+	"points": ["TSPE-413", "TSPE-318", "TSPE-319", "1SPE-432", "1SPE-281"],
+	"tags": [],
+	"official": "21-MATJ1G11",
+	"notes": [
+		"Consigne : « Une réponse exacte rapporte un point » (barème) retiré.",
+		"Question 1 : « la fonction définie sur ℝ par f(x) = … » complété en « la fonction f définie … », comme dans le reste de la question.",
+		"Question 3 : courbe refaite par une fonction de même allure (mêmes zéros, même ordonnée à l'origine, même maximum) ; ses extrémités sont marquées d'un point, ce que le dessin officiel ne fait pas. Les quatre tableaux sont nommés « Tableau 1 » à « Tableau 4 » ; sur iPhone, les tableaux 2 et 3, plus larges que l'écran, défilent.",
+		"Question 4 : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) relève de la Seconde, pas de point TSPE ni 1SPE."
+	]
+}

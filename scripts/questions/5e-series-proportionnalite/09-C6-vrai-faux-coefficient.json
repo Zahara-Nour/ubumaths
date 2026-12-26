@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{eval:v*t}} \\div {{t}} = {{v}}$ : elle parcourt en moyenne ${{v}}~\\unit{km}$ en une heure."
+					"{{solution:html}}. ${{eval:v*t}} \\div {{t}} = {{v}}$ : elle parcourt en moyenne ${{v}}~\\unit{km}$ en une heure."
 				]
 			},
 			"hint": "Combien de kilomètres en une heure ?"
@@ -64,7 +64,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}On a multiplié au lieu de diviser : le prix d'un kilo est ${{eval:m*p}} \\div {{m}} = {{p}}~\\unit{€}$."
+					"{{solution:html}}. On a multiplié au lieu de diviser : le prix d'un kilo est ${{eval:m*p}} \\div {{m}} = {{p}}~\\unit{€}$."
 				]
 			},
 			"hint": "Un kilo coûte-t-il plus ou moins cher que ${{m}}~\\unit{kg}$ ?"
@@ -85,7 +85,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$1~\\unit{cm}$ représente ${{eval:100*n}}~\\unit{cm}$, c'est-à-dire ${{n}}~\\unit{m}$."
+					"{{solution:html}}. $1~\\unit{cm}$ représente ${{eval:100*n}}~\\unit{cm}$, c'est-à-dire ${{n}}~\\unit{m}$."
 				]
 			},
 			"hint": "Combien de centimètres dans un mètre ?"

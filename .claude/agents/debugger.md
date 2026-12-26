@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Use this agent when the user encounters errors, unexpected behavior, or needs help diagnosing issues in their code. This includes runtime errors, TypeScript errors, build failures, test failures, or when the user explicitly asks for debugging help. Also use proactively after making significant code changes to verify everything works correctly.
+description: Use this agent when the user encounters errors, unexpected behavior, or needs help diagnosing issues in their code. This includes runtime errors, TypeScript errors, build failures, test failures, or when the user explicitly asks for debugging help.
 model: opus
 color: cyan
 ---

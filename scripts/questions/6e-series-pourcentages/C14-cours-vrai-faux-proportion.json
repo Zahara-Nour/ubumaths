@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}}$ sur ${{d}}$, c'est $\\dfrac{{{a}}}{{{d}}} = \\dfrac{{{eval:a*100/d}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:a*100/d}}\\,\\%}$.",
+					"{{solution:html}}. ${{a}}$ sur ${{d}}$, c'est $\\dfrac{{{a}}}{{{d}}} = \\dfrac{{{eval:a*100/d}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:a*100/d}}\\,\\%}$.",
 					"${{a}}\\,\\%$ voudrait dire ${{a}}$ sur $100$, or le tout n'est pas $100$."
 				]
 			},
@@ -52,7 +52,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{1}{4} = \\dfrac{25}{100} = \\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+					"{{solution:html}}. $\\dfrac{1}{4} = \\dfrac{25}{100} = \\textcolor{{{color:primary.0}}}{25\\,\\%}$."
 				]
 			},
 			"hint": "Écris $\\dfrac{1}{4}$ avec le dénominateur $100$."
@@ -73,7 +73,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{eval:10*k}}}{1\\,000} = \\dfrac{{{k}}}{100}$ (on divise par $10$) : c'est $\\textcolor{{{color:primary.0}}}{{{k}}\\,\\%}$."
+					"{{solution:html}}. $\\dfrac{{{eval:10*k}}}{1\\,000} = \\dfrac{{{k}}}{100}$ (on divise par $10$) : c'est $\\textcolor{{{color:primary.0}}}{{{k}}\\,\\%}$."
 				]
 			},
 			"hint": "Divise le numérateur et le dénominateur par $10$."

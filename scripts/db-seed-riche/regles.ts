@@ -32,10 +32,15 @@ export const COPIE: readonly string[] = [
 	'exercise_versions',
 	'exercise_classifications',
 	'exercise_curriculum_points',
+	'exercise_theme_groups',
+	'exercise_themes',
+	'exercise_theme_nodes',
+	'exercise_theme_links',
 	'exercise_templates',
 	'tags',
 	'resource_tags',
 	'source_types',
+	'exam_papers',
 	// Dictionnaire
 	'dictionary_entries',
 	'dictionary_entry_versions',
@@ -165,6 +170,7 @@ export const INVENTE: readonly string[] = [
 	'daily_game_rewards',
 	'weekly_best_rewards',
 	'comptes_daily_wins',
+	'epures_daily_wins',
 	'vip_cards_activity',
 	// Boutique, Mathoux, Palotins
 	'student_avatars',
@@ -203,6 +209,9 @@ export const INVENTE: readonly string[] = [
 	// Exercices Blocs donnés, et les essais des élèves (blockly-playground, étape 3)
 	'blockly_exercise_assignments',
 	'blockly_exercise_attempts',
+	// Séries données à des élèves choisis, et leurs passages terminés (donner-serie)
+	'series_assignments',
+	'series_assignment_runs',
 	// Échanges et modération
 	'conversations',
 	'conversation_participants',
@@ -254,6 +263,8 @@ export const INVENTE: readonly string[] = [
 
 /** Tables ni copiées ni inventées : elles restent vides en local. */
 export const JAMAIS: readonly string[] = [
+	// Texte libre du prof, pour lui seul : l'exercice se copie avec sa case, sans la note
+	'exercise_off_programme_notes',
 	// Traces et compteurs techniques
 	'audit_logs',
 	'error_logs',

@@ -1,0 +1,708 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Relier deux grandeurs : la notion de fonction",
+		"id": "8637466b-6e87-4113-b3fc-de5164e6e1c6"
+	},
+	"grade": "5",
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "3bee791e-9a1b-4123-90b2-4190a6d38b8b",
+			"title": "5e · En fonction de · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "En fonction de",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : « en fonction de » (carte)",
+					"templateId": "4a49b0ed-09ea-479e-a299-a68f41e05077",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur « en fonction de »",
+					"templateId": "52b96756-ebbd-459c-94e9-4c3c1cbe0591",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fef4bbd4-99c1-47d6-863e-5c78091cbbc0",
+			"title": "5e · En fonction de · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "En fonction de",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Employer « en fonction de »",
+					"templateId": "fa0c8afd-e769-4717-ae69-a8c96f9cca27",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "63d99310-e838-4684-9691-07bc0f6ed05c",
+			"title": "5e · Lire un tableau de valeurs · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : lire un tableau de valeurs (carte)",
+					"templateId": "9c2cff36-aba3-478b-95a3-d2759e449612",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la lecture d'un tableau de valeurs",
+					"templateId": "0353be89-220e-4e84-b772-f57119a56b4c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a2ae908c-4093-4e67-8ece-f71fdb7781a0",
+			"title": "5e · Lire un tableau de valeurs · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : où lire dans un tableau de valeurs ?",
+					"templateId": "d23db0d3-2515-40ee-879d-ac9d85f4e9b4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8d954b83-8353-40e4-9448-b5af81e12549",
+			"title": "5e · Lire un tableau de valeurs · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire un tableau de valeurs",
+					"templateId": "87e396e4-dd51-43a5-b209-2ba406005ff6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un tableau de valeurs",
+					"templateId": "c3d20985-ae60-407c-a5f6-d5da48dcf7ec",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "15aa95bf-00fb-4778-897c-31ac7959d568",
+			"title": "5e · Produire un tableau de valeurs · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Produire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : produire un tableau de valeurs (carte)",
+					"templateId": "ebc74060-1ef3-450f-84d9-ba88004ae254",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la production d'un tableau de valeurs",
+					"templateId": "843e3f5f-5ec9-4ab8-abea-c6f4ba556b27",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ed40cf09-304a-4b91-b972-f3d7a6042e3a",
+			"title": "5e · Produire un tableau de valeurs · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Produire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compléter un tableau de valeurs à partir d'une formule",
+					"templateId": "c107b79b-5a4f-47d3-8b0a-e1d9f18f1412",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "64467c36-52f5-44b9-9eb5-abcbad850e90",
+			"title": "5e · Produire un tableau de valeurs · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Produire un tableau de valeurs",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produire un tableau de valeurs",
+					"templateId": "ef117fcd-d836-4f38-a72b-f3d6ef81f8c2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de valeurs à partir d'une formule",
+					"templateId": "5e4f9ecf-54c1-4096-8b01-e24ff6cfd496",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "76e403ee-eebf-4908-a2d7-d6c26dc8701b",
+			"title": "5e · Formule d'une dépendance · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule d'une dépendance",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : écrire une formule avec une lettre",
+					"templateId": "7be2717d-a527-4f92-98df-c867ccb4ad8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la formule d'une dépendance",
+					"templateId": "e842992f-b98e-41d8-95eb-b170cdef3c43",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "10e082f3-3bd3-4d35-910a-408478744d02",
+			"title": "5e · Formule d'une dépendance · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule d'une dépendance",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle forme pour la formule d'une dépendance ?",
+					"templateId": "2ebe8c07-edc3-418e-abd2-0b68c7077387",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ea8f7c22-85b1-4b6e-a174-608582dec18d",
+			"title": "5e · Formule d'une dépendance · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule d'une dépendance",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Écrire une formule reliant deux grandeurs",
+					"templateId": "2cc9db57-609f-4b07-9749-3ca403d9d2a3",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7e1db017-799d-4689-927e-387cdc754085",
+			"title": "5e · Formule d'une dépendance · Problèmes",
+			"series_type": "problems",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Formule d'une dépendance",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une formule pour comparer deux tarifs",
+					"templateId": "01910d3b-3b7e-4d69-ab44-a6b72b1b1ebe",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e31ff2a3-a999-41ae-950e-0175bdae5577",
+			"title": "5e · Entrées et sorties d'un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables et instructions",
+			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
+			"group_name": "Entrées et sorties d'un programme",
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Entrées et sorties d'un programme",
+					"templateId": "b9e88a6e-40ea-43fa-b763-ad0c12c16d5f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programme : entrée, sortie et tableau de valeurs",
+					"templateId": "f5d91090-b5f5-4f10-8ed2-a77b2d467187",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "62103fbc-1288-4a01-be3a-3499a229cc06",
+			"title": "5e · Tableaux de valeurs et formules · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Tableaux de valeurs et formules",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Employer « en fonction de »",
+					"templateId": "fa0c8afd-e769-4717-ae69-a8c96f9cca27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un tableau de valeurs",
+					"templateId": "87e396e4-dd51-43a5-b209-2ba406005ff6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un tableau de valeurs",
+					"templateId": "c3d20985-ae60-407c-a5f6-d5da48dcf7ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produire un tableau de valeurs",
+					"templateId": "ef117fcd-d836-4f38-a72b-f3d6ef81f8c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de valeurs à partir d'une formule",
+					"templateId": "5e4f9ecf-54c1-4096-8b01-e24ff6cfd496",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une formule reliant deux grandeurs",
+					"templateId": "2cc9db57-609f-4b07-9749-3ca403d9d2a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur « en fonction de »",
+					"templateId": "52b96756-ebbd-459c-94e9-4c3c1cbe0591",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la lecture d'un tableau de valeurs",
+					"templateId": "0353be89-220e-4e84-b772-f57119a56b4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : où lire dans un tableau de valeurs ?",
+					"templateId": "d23db0d3-2515-40ee-879d-ac9d85f4e9b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la production d'un tableau de valeurs",
+					"templateId": "843e3f5f-5ec9-4ab8-abea-c6f4ba556b27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compléter un tableau de valeurs à partir d'une formule",
+					"templateId": "c107b79b-5a4f-47d3-8b0a-e1d9f18f1412",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la formule d'une dépendance",
+					"templateId": "e842992f-b98e-41d8-95eb-b170cdef3c43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle forme pour la formule d'une dépendance ?",
+					"templateId": "2ebe8c07-edc3-418e-abd2-0b68c7077387",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une formule pour comparer deux tarifs",
+					"templateId": "01910d3b-3b7e-4d69-ab44-a6b72b1b1ebe",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "101d24db-8e98-43b9-906a-7a6792e07407",
+			"title": "5e · Lire un graphique cartésien · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le graphique cartésien (carte)",
+					"templateId": "776f25d6-42aa-477b-9bf2-6098fd2056ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique cartésien",
+					"templateId": "904aef8d-7031-47b3-9340-ba82f38f7282",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "78549bff-e87d-429b-9dae-c9f7617b08f8",
+			"title": "5e · Lire un graphique cartésien · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire un graphique cartésien",
+					"templateId": "b8ebd3d2-ed4b-4e63-906a-ffa1bb0cc9ec",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f13cf56a-1520-4c44-87bd-8e2727e7b7f9",
+			"title": "5e · Lire un graphique cartésien · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Lire un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer les points d'un tableau de valeurs",
+					"templateId": "2b3be6d7-e950-4211-912d-6ac42ff79246",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique cartésien",
+					"templateId": "6f3c6c5f-97ed-4a95-9c86-8410543a7216",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "374f5367-7ab0-4905-bf89-3140aef37eea",
+			"title": "5e · Interpréter un graphique cartésien · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Interpréter un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : interpréter un graphique cartésien (carte)",
+					"templateId": "b4618d43-daa5-46f3-9d88-54bd932c1c9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'interprétation d'un graphique",
+					"templateId": "e90ff077-ce06-44a9-b835-d3793d9d8044",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6c22c694-cced-489c-9e81-38de02a0dc12",
+			"title": "5e · Interpréter un graphique cartésien · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Interpréter un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : répondre à une question sur un graphique",
+					"templateId": "6376f89f-a839-43b2-824c-2d2f411c43fd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "16935af0-6b71-4048-9842-2290c31ec95d",
+			"title": "5e · Interpréter un graphique cartésien · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Interpréter un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpréter un graphique cartésien",
+					"templateId": "832df844-77ad-49d1-812b-2eb4fea55f62",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5fbac393-2c11-4ded-bc6b-d2762f5d4caf",
+			"title": "5e · Interpréter un graphique cartésien · Problèmes",
+			"series_type": "problems",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Interpréter un graphique cartésien",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : lire et interpréter une courbe en situation",
+					"templateId": "e7389720-1c1e-40be-92d3-a31f4cf1d1a8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5ea59ef5-3872-4863-a9f4-2a23886982e3",
+			"title": "5e · Reconnaître la proportionnalité sur un graphique · Cours",
+			"series_type": "course",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Reconnaître la proportionnalité sur un graphique",
+			"part_name": "Graphiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : proportionnalité et graphique",
+					"templateId": "a3422df8-36be-4dc7-9442-60865d0d796e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+					"templateId": "18f9ad8a-ab1f-40e2-b540-f23935c72bd5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eca79944-ca09-4367-bc81-9274d0a6d199",
+			"title": "5e · Reconnaître la proportionnalité sur un graphique · Applications",
+			"series_type": "applications",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Reconnaître la proportionnalité sur un graphique",
+			"part_name": "Graphiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Caractériser graphiquement la proportionnalité",
+					"templateId": "40a9edf0-b946-49c6-9246-478f99060806",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Nuage de points et proportionnalité",
+					"templateId": "6191801f-cac0-4155-bcb3-98cede936c24",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la proportionnalité sur un graphique",
+					"templateId": "9567cb1d-40ab-4d89-8239-c102328c3af3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c799084f-e374-4eeb-8611-033c08bfcc63",
+			"title": "5e · Graphiques · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Graphiques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Placer les points d'un tableau de valeurs",
+					"templateId": "2b3be6d7-e950-4211-912d-6ac42ff79246",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique cartésien",
+					"templateId": "6f3c6c5f-97ed-4a95-9c86-8410543a7216",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter un graphique cartésien",
+					"templateId": "832df844-77ad-49d1-812b-2eb4fea55f62",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique d'une proportionnalité",
+					"templateId": "18f9ad8a-ab1f-40e2-b540-f23935c72bd5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Caractériser graphiquement la proportionnalité",
+					"templateId": "40a9edf0-b946-49c6-9246-478f99060806",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nuage de points et proportionnalité",
+					"templateId": "6191801f-cac0-4155-bcb3-98cede936c24",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le graphique cartésien",
+					"templateId": "904aef8d-7031-47b3-9340-ba82f38f7282",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire un graphique cartésien",
+					"templateId": "b8ebd3d2-ed4b-4e63-906a-ffa1bb0cc9ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'interprétation d'un graphique",
+					"templateId": "e90ff077-ce06-44a9-b835-d3793d9d8044",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : répondre à une question sur un graphique",
+					"templateId": "6376f89f-a839-43b2-824c-2d2f411c43fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : lire et interpréter une courbe en situation",
+					"templateId": "e7389720-1c1e-40be-92d3-a31f4cf1d1a8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "19e5e06b-1570-40aa-8567-9d1cc6ead626",
+			"title": "5e · Préparation · Lire un tableau, une courbe et appliquer une formule avant la 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : lire un tableau, un diagramme, une courbe",
+					"templateId": "8435e844-9a25-415e-b34d-b036b2cd5470",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lis un tableau (grands nombres, décimaux, double entrée)",
+					"templateId": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lis la courbe (heure par heure, kg, km)",
+					"templateId": "4e196673-02f1-43e1-b895-394185bad8d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Que dit la courbe ? (montée, plus forte hausse, arrêt)",
+					"templateId": "d88cabf0-e7bc-40ca-a2aa-da921ff01f82",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Place les points d'un relevé dans un repère",
+					"templateId": "a434bd68-a6e8-43b4-9c36-77114bce678b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exécuter un programme de calcul",
+					"templateId": "98f54315-c96d-49de-acbf-c81ed73cb6df",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La formule de l'aire du rectangle",
+					"templateId": "6aef6255-ece6-456a-a90f-c249a60a48d6",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

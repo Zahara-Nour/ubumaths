@@ -1,6 +1,6 @@
 /**
  * Cache-cache : la gidouille d'une partie gagnée (lot 6, D40 à D44 du journal
- * docs/wip/qui-est-ce-progress.md)
+ * docs/archive/wip/qui-est-ce-progress.md)
  *
  * Versée par `record_game_reward` (type `cache_cache`, client service) : 1 gidouille à la
  * première victoire du jour, la valeur de la partie pour le bonus de la semaine. Appelée par

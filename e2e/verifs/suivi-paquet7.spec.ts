@@ -1110,7 +1110,7 @@ test.describe('#2643 — suivi, trois blocs', () => {
 		await expect(back).toBeVisible();
 		await back.click();
 		await page.waitForURL(`**${analyticsUrl()}`);
-		await expect(page.getByRole('heading', { level: 1 })).toContainText('Analytics —');
+		await expect(page.getByRole('heading', { level: 1 })).toContainText('Acquisition —');
 
 		// Mode projection : plus aucun lien vers un suivi dans la grille, noms anonymisés
 		await expect(gridLink(page, S12)).toBeVisible();

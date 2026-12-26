@@ -1,0 +1,533 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Construire en pointe : pyramides et cônes",
+		"id": "c29f19a2-13fb-497d-b161-4f466c49135f"
+	},
+	"grade": "4",
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "b771ec87-da31-4e1f-936b-216d5e3915dd",
+			"title": "4e · Pyramide et cône · Cours",
+			"series_type": "course",
+			"notion": "propriétés",
+			"notion_node_id": "ae67e98f-5588-45e0-a23e-cd6eece43dc8",
+			"group_name": "Pyramide et cône",
+			"part_name": "Reconnaître et représenter",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Reconnaître une pyramide, un cône",
+					"templateId": "0ea43bcd-661b-41f9-a034-81a5f3ebe90d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 4]
+				},
+				{
+					"modele": "Cours : la pyramide et le cône de révolution",
+					"templateId": "622694ce-c191-4ed6-9821-07cd5b2d0c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la hauteur d'une pyramide, d'un cône",
+					"templateId": "e9cef509-961d-4204-a6a4-1b9ae98af4b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la pyramide et le cône",
+					"templateId": "56221301-afd2-4daa-9393-efee58acf4eb",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "35bbc3e2-1f13-4e6e-96b7-0e3c46948b7a",
+			"title": "4e · Pyramide et cône · Applications",
+			"series_type": "applications",
+			"notion": "propriétés",
+			"notion_node_id": "ae67e98f-5588-45e0-a23e-cd6eece43dc8",
+			"group_name": "Pyramide et cône",
+			"part_name": "Reconnaître et représenter",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une pyramide, un cône",
+					"templateId": "0ea43bcd-661b-41f9-a034-81a5f3ebe90d",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				}
+			]
+		},
+		{
+			"id": "855b821b-c3a1-42a4-9797-36e2f244a850",
+			"title": "4e · Dessins et patrons · Cours",
+			"series_type": "course",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Dessins et patrons",
+			"part_name": "Reconnaître et représenter",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : dessiner une pyramide, un cône en perspective cavalière",
+					"templateId": "697f94e8-414d-445c-aec9-b43f8d2d386a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le patron d'une pyramide, d'un cône",
+					"templateId": "1ffab111-f2b4-4b2b-b2ab-a0b548bcc61a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les dessins de pyramides et de cônes",
+					"templateId": "9df857ea-c52b-4b68-a8c2-0fdf5c5b3472",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "66fe696a-759c-43d4-bffa-6ffcc4f4b422",
+			"title": "4e · Dessins et patrons · Méthodes",
+			"series_type": "methods",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Dessins et patrons",
+			"part_name": "Reconnaître et représenter",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dessiner une pyramide, préparer un patron",
+					"templateId": "e0f8bbb0-8381-4051-b8b2-e2e071e5f632",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5859153b-2b18-4dee-9eb7-ec06935fef7d",
+			"title": "4e · Dessins et patrons · Applications",
+			"series_type": "applications",
+			"notion": "perspective cavalière",
+			"notion_node_id": "5becbd79-dfa5-4993-8183-f0b54ac23357",
+			"group_name": "Dessins et patrons",
+			"part_name": "Reconnaître et représenter",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Passer d'une représentation à l'autre",
+					"templateId": "235df57a-25f4-4701-b787-8ced5e050d81",
+					"quantity": 6,
+					"delay": 0
+				},
+				{
+					"modele": "Patron d'une pyramide ou d'un cône",
+					"templateId": "4c71dff0-c4a2-45d8-9bf6-2c74eae54047",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9f96b1c4-70c1-4e55-aa9b-56265b6f9e14",
+			"title": "4e · Reconnaître et représenter · Bilan",
+			"series_type": "review",
+			"notion": "Solides",
+			"notion_node_id": "e567352e-4416-438b-a4a3-bc2d817f8231",
+			"group_name": null,
+			"part_name": "Reconnaître et représenter",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître une pyramide, un cône",
+					"templateId": "0ea43bcd-661b-41f9-a034-81a5f3ebe90d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Passer d'une représentation à l'autre",
+					"templateId": "235df57a-25f4-4701-b787-8ced5e050d81",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la pyramide et le cône",
+					"templateId": "56221301-afd2-4daa-9393-efee58acf4eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les dessins de pyramides et de cônes",
+					"templateId": "9df857ea-c52b-4b68-a8c2-0fdf5c5b3472",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dessiner une pyramide, préparer un patron",
+					"templateId": "e0f8bbb0-8381-4051-b8b2-e2e071e5f632",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Patron d'une pyramide ou d'un cône",
+					"templateId": "4c71dff0-c4a2-45d8-9bf6-2c74eae54047",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b77543ae-4090-4a3a-8f03-a2ada8815b7a",
+			"title": "4e · Volume d'une pyramide · Cours",
+			"series_type": "course",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'une pyramide",
+			"part_name": "Calculer un volume",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Volume d'une pyramide",
+					"templateId": "6a770d04-b763-4887-95a9-336709a92fba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le volume d'une pyramide",
+					"templateId": "c1c8f6ee-ee2b-4f02-adff-3cd332df2c4e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'une pyramide",
+					"templateId": "a482a502-b69f-411f-9491-bb0d1b0b7ba4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bda22276-0d1c-495e-acf4-c209fd83ffff",
+			"title": "4e · Volume d'une pyramide · Méthodes",
+			"series_type": "methods",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'une pyramide",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : volume d'une pyramide",
+					"templateId": "f0e6fee8-40d0-4cc7-880e-b5938852a492",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "763ef158-5744-4b37-b778-242932ac1316",
+			"title": "4e · Volume d'une pyramide · Applications",
+			"series_type": "applications",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'une pyramide",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'une pyramide",
+					"templateId": "6a770d04-b763-4887-95a9-336709a92fba",
+					"quantity": 7,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Retrouver une longueur d'une pyramide",
+					"templateId": "44fe6657-61ae-4457-b8ce-db734ac17b76",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "360145bb-fbe4-4242-919d-979fc98ff0ba",
+			"title": "4e · Volume d'une pyramide · Problèmes",
+			"series_type": "problems",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'une pyramide",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur dans un solide avec Pythagore",
+					"templateId": "58f04074-dcf6-448f-b862-dc1486988794",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [6]
+				},
+				{
+					"modele": "Problème : pyramide du Louvre, tour et tente",
+					"templateId": "70d4c0d5-b3df-4072-9d46-73d9643ec72b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "14fe5670-dc5f-422f-9d0f-02913ae07b2e",
+			"title": "4e · Volume d'un cône · Cours",
+			"series_type": "course",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'un cône",
+			"part_name": "Calculer un volume",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Volume d'un cône",
+					"templateId": "35002b15-46dc-4813-aa6e-d241762d1b69",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le volume d'un cône",
+					"templateId": "659aa541-4ed8-4ea9-95fc-c487fc39be17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un cône",
+					"templateId": "0cd7b1a9-6f94-4b0e-88dd-36d1c8ce9b98",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "240adf8f-cb0b-4423-b86c-ed57a92048e9",
+			"title": "4e · Volume d'un cône · Méthodes",
+			"series_type": "methods",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'un cône",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : volume d'un cône",
+					"templateId": "2d0716f1-ea2f-4822-9a75-da854f904e71",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aad0921b-5329-4e53-bd4b-b918a22aae63",
+			"title": "4e · Volume d'un cône · Applications",
+			"series_type": "applications",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'un cône",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Volume d'un cône",
+					"templateId": "35002b15-46dc-4813-aa6e-d241762d1b69",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Retrouver une longueur d'un cône",
+					"templateId": "429e0dc2-c7e3-425a-9551-68ea30fdb2d3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8455da53-b619-4f6c-bae7-283f6557bcb4",
+			"title": "4e · Volume d'un cône · Problèmes",
+			"series_type": "problems",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": "Volume d'un cône",
+			"part_name": "Calculer un volume",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une longueur dans un solide avec Pythagore",
+					"templateId": "58f04074-dcf6-448f-b862-dc1486988794",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [5]
+				},
+				{
+					"modele": "Problème : cornet, verre et tas de sable",
+					"templateId": "653a5adc-bdf8-40b6-9a3d-9317f40de674",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c1db2eb-0225-4141-a35d-dce61fdb7405",
+			"title": "4e · Calculer un volume · Bilan",
+			"series_type": "review",
+			"notion": "pyramide et cône",
+			"notion_node_id": "9d1e864d-b530-4d3e-9677-2d71c566d46c",
+			"group_name": null,
+			"part_name": "Calculer un volume",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Volume d'une pyramide",
+					"templateId": "6a770d04-b763-4887-95a9-336709a92fba",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5, 6, 7]
+				},
+				{
+					"modele": "Volume d'un cône",
+					"templateId": "35002b15-46dc-4813-aa6e-d241762d1b69",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5, 6]
+				},
+				{
+					"modele": "Calculer une longueur dans un solide avec Pythagore",
+					"templateId": "58f04074-dcf6-448f-b862-dc1486988794",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [5, 6]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'une pyramide",
+					"templateId": "a482a502-b69f-411f-9491-bb0d1b0b7ba4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : volume d'une pyramide",
+					"templateId": "f0e6fee8-40d0-4cc7-880e-b5938852a492",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver une longueur d'une pyramide",
+					"templateId": "44fe6657-61ae-4457-b8ce-db734ac17b76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : pyramide du Louvre, tour et tente",
+					"templateId": "70d4c0d5-b3df-4072-9d46-73d9643ec72b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le volume d'un cône",
+					"templateId": "0cd7b1a9-6f94-4b0e-88dd-36d1c8ce9b98",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : volume d'un cône",
+					"templateId": "2d0716f1-ea2f-4822-9a75-da854f904e71",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver une longueur d'un cône",
+					"templateId": "429e0dc2-c7e3-425a-9551-68ea30fdb2d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : cornet, verre et tas de sable",
+					"templateId": "653a5adc-bdf8-40b6-9a3d-9317f40de674",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be5143de-2ca0-450f-9ac5-0ab00bca0eb2",
+			"title": "4e · Préparation · Solides, aire du disque et volumes de 5e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : la perspective cavalière",
+					"templateId": "a8732c13-65f6-4087-a109-bb77462e133b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le patron d'un solide",
+					"templateId": "b9a77de1-40cd-4527-ac17-df02d700cd38",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'aire d'un disque",
+					"templateId": "2fbb68a4-a536-4b7a-8c27-acef4fac6af2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le volume du prisme droit",
+					"templateId": "55ac0791-39a4-46e9-bd7b-9527a2515d14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire des perspectives cavalières",
+					"templateId": "9cc1336b-bb55-4995-884a-446e53727f16",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Aire d'un disque : valeur exacte",
+					"templateId": "8db109a5-ea7a-41e6-9a6d-62caed1160de",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Volume d'un prisme droit",
+					"templateId": "9dea9199-078b-4458-8ef5-2f160174d5e1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Volume d'un cylindre : valeur exacte",
+					"templateId": "47971d3d-cc14-4880-8b1b-09f80f703d2a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Convertir dans une autre unité",
+					"templateId": "355bd41a-1589-4c25-be09-5f062bada81a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4, 6]
+				}
+			]
+		}
+	]
+}

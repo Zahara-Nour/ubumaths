@@ -9,10 +9,9 @@
  *
  * - FSRS AVANT la trace, par réponse : pas de FSRS, pas d'attempt (invariant de
  *   `/api/skill-attempts`). Une carte qui échoue n'empêche pas les autres.
- * - Auto-évaluation (flash-cards, carte de cours) : la fiche ne garde que le
- *   MEILLEUR résultat du jour (ADR 0016), trace `student_self`. Réponse corrigée
- *   par l'application (évaluation) : révision ordinaire,
- *   trace `auto`.
+ * - Chaque réponse replanifie la question (ADR 0060). Auto-évaluation (flash-cards,
+ *   carte de cours) : trace `student_self` ; réponse corrigée par l'application
+ *   (évaluation) : trace `auto`.
  * - Modèle tagué à un point de programme → ajouté au paquet Programme, sauf
  *   question de cours ou brouillon (`entersProgrammeDeck`, Q113) et les modèles
  *   de `neverInDeck` (cartes de cours lues par le serveur, décision 2026-09-28).
@@ -86,7 +85,6 @@ export async function recordSeriesReviews(
 		}
 	}
 
-	const now = new Date();
 	const fsrs = new FSRS();
 	const attemptsToInsert: Array<
 		{
@@ -105,20 +103,16 @@ export async function recordSeriesReviews(
 		const grade: Grade = answerGrade(review.success, answeredAsChoice);
 
 		try {
-			if (review.selfAssessed) {
-				await applyFsrsReview(
-					supabase,
-					fsrs,
-					userId,
-					'template',
-					review.templateId,
-					grade,
-					undefined,
-					{ bestOfDay: { now }, verifyWrite: true }
-				);
-			} else {
-				await applyFsrsReview(supabase, fsrs, userId, 'template', review.templateId, grade);
-			}
+			await applyFsrsReview(
+				supabase,
+				fsrs,
+				userId,
+				'template',
+				review.templateId,
+				grade,
+				undefined,
+				{ verifyWrite: true }
+			);
 		} catch (fsrsErr) {
 			logger.error(`${label} FSRS update failed, attempt non inséré :`, {
 				userId,
@@ -149,7 +143,11 @@ export async function recordSeriesReviews(
 			.select('id');
 
 		if (attemptsError) {
-			logger.error(`${label} skill_attempts INSERT failed:`, attemptsError);
+			logger.error(`${label} skill_attempts INSERT failed:`, {
+				// Jamais `details` : il recopie la ligne refusée (données d'élève)
+				code: attemptsError.code,
+				message: attemptsError.message
+			});
 		} else if ((attemptsRows?.length ?? 0) !== attemptsToInsert.length) {
 			logger.error(`${label} skill_attempts : lignes écrites ≠ lignes envoyées`, {
 				sent: attemptsToInsert.length,

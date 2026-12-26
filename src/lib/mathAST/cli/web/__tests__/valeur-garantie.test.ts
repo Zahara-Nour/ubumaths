@@ -50,7 +50,7 @@ describe('point 1 — les bons chiffres', () => {
 	});
 
 	it('V173 : floor(e^40) = 235385266837019985 (le flottant : …168)', () => {
-		expect(textOf('floor(e^40)')).toBe('235385266837019985');
+		expect(textOf('floor(e^40)')).toBe('235\u202f385\u202f266\u202f837\u202f019\u202f985');
 	});
 
 	it('V173 : floor(1 − π·10^(-20)) = 0 (le flottant : 1)', () => {

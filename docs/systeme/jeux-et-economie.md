@@ -72,7 +72,7 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, et le Grand Prix
+de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, les Épures d'Achras, et le Grand Prix
 (la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les
 six jeux se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
@@ -84,10 +84,14 @@ une barre ; questions « plus grande que 1 ? », « égale à un entier ? », «
 « peut-on la simplifier ? »…) ou **les figures** (triangles, quadrilatères, polygones jusqu'à 12
 côtés, dessinés et codés : petit carré sur chaque angle droit, traits sur les côtés de même
 longueur ; questions « 4 côtés ? », « un angle droit ? », « un axe de symétrie ? », « est-ce un
-losange ? »…). Une figure se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure
-K ? ») : son nom n'apparaît qu'aux corrections et en fin de partie, pour ne pas souffler les
-réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
-même valeur. Les trois packs se jouent contre l'ordinateur et contre un camarade. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
+losange ? »…) ou **les courbes** (2de : droites, carré, inverse, racine, cube et valeur absolue,
+déplacés ; tracées seules dans un quadrillage, pour x et y de −4 à 4, phrase dite une fois sous la
+grille ; questions « affine ? », « croissante ? », « décroissante puis croissante ? »,
+« s'annule-t-elle ? », « symétrique par rapport à l'axe des ordonnées ? »…). Une figure ou une
+courbe se désigne par sa lettre dans la grille, de A à X (« Est-ce la figure K ? », « la courbe
+K ») : son nom, ou sa formule (« y = x² − 4 »), n'apparaît qu'aux corrections et en fin de partie,
+pour ne pas souffler les réponses. Une grille n'a jamais deux cartes qu'aucune question ne départage, ni deux fractions de
+même valeur. Les quatre packs se jouent contre l'ordinateur et contre un camarade. L'élève cherche la carte cachée de l'ordinateur en posant des questions de
 la liste du pack, et passe lui-même à la trappe les nombres éliminés. L'ordinateur cherche le sien de la même façon, et l'élève doit lui répondre
 juste : une réponse fausse est corrigée, et l'ordinateur rejoue. Deux adversaires : le Galopin
 (questions au hasard) et le Czar (questions qui coupent la grille au plus juste). En fin de
@@ -95,8 +99,8 @@ partie, un bilan montre les nombres passés à la trappe trop tôt et pourquoi. 
 en base ni récompensé ; la partie en cours est gardée dans le navigateur.
 Un élève connecté peut aussi **défier un camarade de son école** : « Défier un camarade » donne un
 lien à lui envoyer, valable une heure. Le défi se joue avec le pack choisi au-dessus (« Cartes : Les
-fractions » sur l'invitation), figures comprises : en duel aussi, une figure se désigne par sa
-lettre et n'est nommée qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
+fractions » sur l'invitation), figures et courbes comprises : en duel aussi, une figure ou une
+courbe se désigne par sa lettre et n'est nommée (ou sa formule dite) qu'en fin de partie. Un élève qui a déjà une invitation ouverte la retrouve,
 avec son pack. Le camarade l'ouvre et accepte, et la partie se joue en
 direct, chacun sur son écran. Chaque élève voit sa carte cachée, sa trappe, les questions et les
 réponses, jamais celle de l'autre avant la fin. Un joueur qui ne joue pas pendant
@@ -105,7 +109,9 @@ au plus, plus l'invitation ouverte) permet de reprendre une partie. Sans consent
 bouton est grisé. Les parties finies sont effacées au bout de 30 jours.
 **Les Comptes de Mère Ubu** : une grille de nombres, le total de chaque ligne à sa droite et de
 chaque colonne en dessous ; l'élève raye les nombres en trop jusqu'à ce que tout tombe juste
-(« Vérifier » : les totaux faux passent en rouge, rien n'est perdu). La **campagne** compte 15
+(« Vérifier » : les totaux faux passent en rouge, rien n'est perdu). Pour un élève connecté (avec consentement), chaque
+grille vérifiée, juste ou fausse, compte comme une réponse à la question de même sorte : révisions
+et points du programme. La **campagne** compte 15
 registres, les mêmes pour tous, du plus simple (3 × 3, nombres de 1 à 9) au plus dur (5 × 5 de
 relatifs), en passant par les décimaux ; un registre réussi ouvre le suivant, puis vient un
 registre libre, une grille neuve à chaque partie. L'avancement est gardé sur l'appareil : sur un
@@ -114,6 +120,21 @@ grille pour tous, une nouvelle chaque jour ; le classement de l'école compte le
 réussis dans le mois (prénom seul, jamais de temps). Une grille réussie rapporte comme les autres
 jeux ; le serveur refait la grille et revérifie les cases rayées avant de payer. Le Compte de la
 veille rendu après minuit est refusé : « Ce Compte était celui d'hier : voici celui du jour ».
+
+**Les Épures d'Achras** : 20 constructions à la règle et au compas, les mêmes figures pour tous (médiatrice, milieu,
+triangle équilatéral, bissectrice, perpendiculaire, hauteur, parallèle), chacune avec un **nombre de gestes** à ne pas
+dépasser. Un geste est un trait encore là à la fin ; un trait effacé ou un point ne compte pas. L'épure est gagnée si
+elle est juste et tient dans ce nombre. Juste mais plus longue (« Juste, mais en 5 gestes : on peut en 3. »), elle ne
+rapporte rien mais ouvre la suivante, et compte comme une bonne réponse. Ni indice ni corrigé. Tout se joue sans
+compte ; pour un élève connecté (avec consentement), chaque construction vérifiée compte comme une réponse, et la
+première épure gagnée du jour rapporte une gidouille, une fois la construction rejugée par le serveur. L'avancement
+est gardé sur l'appareil. L'**épure du jour**, pour les élèves connectés, est la même figure pour tous, une nouvelle
+chaque jour : les 14 constructions se suivent (celles de la campagne, le centre d'un cercle, deux tangentes, et quatre figures
+longues : hexagone, triangle et carrés), et la même revient deux semaines plus tard avec une autre figure. Le
+classement de l'école compte les épures du jour gagnées dans le mois (prénom seul) ; juste mais trop longue, elle n'y
+compte pas, mais on peut recommencer toute la journée. Celle de la veille rendue après minuit est refusée : « Cette
+épure était celle d'hier : voici celle du jour » ; la réponse compte quand même.
+
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
 
@@ -178,7 +199,7 @@ classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le 
 
 1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
    Comptes de Mère Ubu : « Campagne » ou « Compte du jour », toucher un nombre pour le rayer,
-   « Vérifier ».
+   « Vérifier ». Épures d'Achras : « Campagne » ou « Épure du jour ».
 2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
    historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
    attente du prof.
@@ -249,11 +270,15 @@ sont ouverts comme à tous.
   travaux.
 - **Les cartes se règlent dans l'appli** : la prod fait foi, pas le code.
 - **Les Comptes de Mère Ubu** (2026-12-19, chantier `comptes-mere-ubu`) : premier défi passé par
-  toute la chaîne. La grille est la même que dans les séries de questions, mais en récréation elle
-  ne compte pas comme du travail. Campagne gardée sur l'appareil plutôt qu'en base (plus simple,
+  toute la chaîne. La grille est la même que dans les séries de questions ; depuis le 2026-12-23
+  elle compte aussi comme une réponse en récréation ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)). Campagne gardée sur l'appareil plutôt qu'en base (plus simple,
   sans donnée de plus) ; classement du Compte du jour au nombre de réussites du mois, jamais au
   temps (pas de chronomètre déguisé). Les défis restent hors des jeux de classe et de la Descente :
   trop longs pour leur rythme.
+- **Les Épures d'Achras** (2026-12-23, chantier `epures-achras`) : deuxième défi passé par toute la chaîne. Une
+  épure juste mais trop longue ouvre la suivante, pour ne bloquer personne. Épure du jour et classement ajoutés le
+  2026-12-24 : toutes les constructions y tombent, même celles d'un niveau plus haut, pour que l'école joue la même ;
+  seule une épure dans le nombre de gestes compte au classement, puisque chercher le chemin court est le jeu.
 
 ### Ce qu'on pourrait améliorer
 
@@ -301,15 +326,16 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                       | Gidouilles                                      |
-| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                               | oui, par `complete_minesweeper_game`            |
-| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                         | oui, `src/lib/server/games/reward-2048.ts`      |
-| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                               | oui, `src/lib/server/games/reward-mathemo.ts`   |
-| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                         | oui, `src/lib/server/polonais-masque/reward.ts` |
-| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée) | oui, `record_game_reward` type `comptes`        |
-| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                              | non                                             |
-| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                    | oui, par `submit_riddle_attempt`                |
+| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                                  | Gidouilles                                      |
+| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                                          | oui, par `complete_minesweeper_game`            |
+| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                                    | oui, `src/lib/server/games/reward-2048.ts`      |
+| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                                          | oui, `src/lib/server/games/reward-mathemo.ts`   |
+| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                                    | oui, `src/lib/server/polonais-masque/reward.ts` |
+| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée)            | oui, `record_game_reward` type `comptes`        |
+| **Épures d'Achras**     | `src/routes/(public)/games/epures/+page.svelte`                 | épures `src/lib/server/games/epures-modeles.ts`, juge `src/lib/games/epures/epures.ts`, avancement `progression.ts` ; partie `src/lib/components/game/epures/EpurePartie.svelte` ; `src/routes/api/games/epures/+server.ts` → `src/lib/server/games/epures.ts` | oui, `record_game_reward` type `epures`         |
+| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                                         | non                                             |
+| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                               | oui, par `submit_riddle_attempt`                |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -367,7 +393,7 @@ _Vérifié le 2026-12-19._
 
 ### Cache-cache
 
-Devinette par élimination, chantier `docs/wip/qui-est-ce-progress.md`. Ex-« Polonais masqué » :
+Devinette par élimination, chantier clos `docs/archive/wip/qui-est-ce-progress.md`. Ex-« Polonais masqué » :
 le code, la base et l'API gardent `polonais` ; seules les pages ont changé d'adresse
 (`/games/cache-cache`, `src/lib/games/polonais-masque/paths.ts`), et les anciennes
 (`/games/polonais-masque/**`) redirigent en 301 vers les nouvelles. Partie solo contre
@@ -378,20 +404,30 @@ Gidouilles (lot 6) : une victoire d'élève, en solo ou en duel, rapporte la gid
 § Invariants).
 
 - `src/lib/games/polonais-masque/` — logique pure, sans écran : packs (`pack-id.ts` : `PACK_IDS`,
-  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 5c (un pack neuf en duel = sa valeur
-  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `PACK_WORDS` pour
-  accorder « nombre » / « figure », `cardName` « la figure K » pendant la partie, `cardReveal` avec
-  le nom en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` : catalogue et
-  questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les sommets ;
-  `figure-drawing.ts` : le dessin codé, des mêmes calculs que les réponses), questions du pack 2-99
+  et `DUEL_PACK_IDS`, les packs du duel, tous depuis le lot 7c (un pack neuf en duel = sa valeur
+  dans `polonais_duels_pack_check` et dans `DB_PACKS` de `duel.ts`) ; `packs.ts` : titre, `note`
+  dite au-dessus de la grille en solo comme en duel, `PACK_WORDS` pour accorder « nombre » / « figure » / « courbe »,
+  `cardLetter` (figures et courbes), `cardName` « la figure K » pendant la partie, `cardReveal`
+  avec le nom ou la formule en fin de partie), fractions (`fractions.ts`), figures (`figures.ts` :
+  catalogue et questions ; `figure-geometry.ts` : propriétés et marques calculées depuis les
+  sommets ; `figure-drawing.ts` : le dessin codé, des mêmes calculs que les réponses), courbes
+  (`curves.ts` : catalogue par famille et coefficients, réponses calculées exactement ;
+  `curve-drawing.ts` : tracé échantillonné depuis `evaluateCurve`, coupé aux trous, et
+  quadrillage), questions du pack 2-99
   (`questions.ts`, avec `questionFact` pour les phrases de correction et `questionKey`), tirage
   (`grid.ts`), arbitre en fonctions pures (`referee.ts` : un coup rend un nouvel état ou un refus,
   jamais d'exception ; `wrongTraps` pour le bilan), ordinateur (`computer.ts`, niveaux `galopin`
   et `czar`), enchaînement de la partie solo (`solo.ts` : l'élève est le joueur 0 et commence) et
   sauvegarde (`storage.ts`).
+- **Ajouter un pack** : sa valeur dans `PACK_IDS` (et `DUEL_PACK_IDS`, `DB_PACKS`, la contrainte
+  `polonais_duels_pack_check` par migration pour le duel), sa ligne dans `PACK_BONUS`
+  (`src/lib/games/polonais-masque/reward.ts`), sa `note` éventuelle (dite en solo et en duel), et
+  `LETTERED_PACKS` si ses cartes portent une lettre (`CardFace` et `EndReport` ont alors besoin de
+  `grid`). Le tirage veut assez de **profils** distincts pour 24 cartes (figures : 28, courbes : 30) :
+  une carte retouchée qui en fusionne deux peut faire échouer le tirage, les tests le disent.
 - `src/lib/components/game/polonais-masque/` — `PolonaisMasque.svelte` (choix de l'adversaire,
   panneau du tour, minuterie de l'ordinateur), `CardGrid.svelte` (grille, boutons bascule de la
-  trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure en SVG avec sa lettre),
+  trappe), `CardFace.svelte` (une carte : entier, fraction à barre, figure ou courbe en SVG avec sa lettre),
   `EndReport.svelte` (bilan).
 - Sauvegarde : `localStorage`, clé `polonais-masque:solo`. Elle est relue par Zod puis vérifiée
   (cartes cachées dans la grille et distinctes, questions de la liste seulement, phase cohérente) ; une
@@ -472,6 +508,7 @@ _Vérifié le 2026-12-08._
 | **Classements unifiés** (2048, Mathémo, Démineur) | `src/routes/(protected)/games/leaderboards/+page.server.ts` → `game_leaderboard`, `minesweeper_scoped_leaderboard` ; constantes `src/lib/games/leaderboards.ts` | portée `class` / `grade` / `school`, toutes bornées par `my_school()` |
 | Tournoi                                           | `src/routes/api/games/minesweeper/tournaments/[id]/standings/+server.ts`                                                                                        | classes du tournoi                                                    |
 | Comptes du jour                                   | `src/routes/(public)/games/comptes/+page.server.ts` (`comptes_school_leaderboard`)                                                                              | école (`my_school()`), mois de Paris                                  |
+| Épures du jour                                    | `src/routes/(public)/games/epures/+page.server.ts` (`epures_school_leaderboard`)                                                                                | école (`my_school()`), mois de Paris                                  |
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                           |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | —                                                                     |
 
@@ -493,8 +530,12 @@ _Vérifié le 2026-12-19._
    (`pg_advisory_xact_lock`) sérialise les appels : avant, des appels simultanés lisaient tous
    « pas encore de victoire aujourd'hui » et versaient chacun leur gidouille (audit du
    2026-12-19 : 12 appels, 12 gidouilles ; preuve `tests/integration/comptes-mere-ubu.test.ts`).
+   Côté prof, `validate_riddle_attempt` verrouille la tentative qu'il lit (`FOR UPDATE`,
+   `20261221111400`, L216) : deux validations simultanées de la même réponse (double clic, deux
+   onglets), la seconde attend, puis échoue sur « Attempt not found or already validated » au lieu
+   d'écraser le verdict (preuve `tests/integration/enigme-validee-a-la-main.test.ts`).
    `record_game_reward` (baseline) n'accepte que
-   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`), et verse `1` à la première victoire du jour **de ce
+   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`, `epures` depuis `20261223215719`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
    fonction : « 1 gidouille/day PER GAME TYPE »). Elle n'accepte que le **serveur** (client
@@ -522,15 +563,40 @@ _Vérifié le 2026-12-19._
      (`[1000, 0,5]` … `[50000, 8]`, plafond 8) ; rien sous `REWARD_2048_MIN_SCORE` (1000).
    - **Comptes de Mère Ubu** : `valeurDe` (`src/lib/games/comptes/comptes.ts`), fixe par
      partie : registres 1 à 3 → 1, 4 à 6 → 2, 7 à 9 → 4, 10 à 12 → 5, 13 à 15 et libre → 6,
-     Compte du jour → 4. Versée seulement si la grille, retirée de sa graine par le serveur, est
+     Compte du jour → 4. Chaque grille vérifiée, juste ou fausse, est d'abord enregistrée comme réponse
+     (`recordStudentAttempt`, lieu `recreation`) au modèle de même sorte et de même taille
+     (`src/lib/server/games/comptes-modele.ts`) : registres 1 à 3 → entiers, petite grille ; 4 à 9 et
+     Compte du jour → entiers, grande ; 10 à 12 → décimaux, grande ; 13 à 15 et libre → relatifs,
+     grande. Les modèles d'entiers n'ont pas de point du programme : révisions seulement. Un échec de
+     cet enregistrement se journalise sans toucher à la gidouille ; « Réessayer » la gidouille (`renvoi`)
+     ne recompte pas la réponse. Le Compte d'hier rendu après minuit (409) compte comme réponse, sans
+     gidouille. Versée seulement si la grille, retirée de sa graine par le serveur, est
      juste avec les cases envoyées. Route bornée à 20 grilles par minute et par élève
      (`rateLimit`). Limite connue : l'avancement de la campagne vit dans le navigateur, le
      serveur ne sait donc pas si l'élève a ouvert un registre ; la solution d'un registre se
      calcule depuis le code de la page. Le gain reste borné par les plafonds (1 par jour, 6 au
      bonus de la semaine).
+   - **Épures d'Achras** : `valeurEpure` (`src/lib/games/epures/campagne.ts`), fixe par épure : 1 à 6 → 2, 7 à 12 → 3,
+     13 et 14 → 4, 15 à 20 → 5. Une épure = une variation d'un modèle publié et une graine fixe
+     (`src/lib/server/games/epures-modeles.ts`, lu au client anonyme) : corriger le modèle corrige l'épure ;
+     modèle dépublié → épure « indisponible », qui ne bloque pas la suivante. La page et le serveur jugent avec le
+     même `jugerEpure` (`src/lib/games/epures/epures.ts`, juge du bloc) : `gagnee`, `trop_longue`, `fausse`.
+     `rendreEpure` (`src/lib/server/games/epures.ts`) enregistre chaque construction comme réponse au modèle (lieu
+     `recreation`, jamais le tracé ; trop longue = réponse juste), puis verse la gidouille si elle est gagnée ;
+     `renvoi` et limite de 20 par minute comme les Comptes. Avancement : `src/lib/games/epures/progression.ts`
+     (épures gagnées, épures justes). Limites connues : le texte du bloc, solution de l'auteur comprise, est dans la
+     page (comme dans une série libre) ; le serveur ne sait pas quelles épures l'élève a ouvertes. Gain borné par les plafonds.
+     **Épure du jour** (valeur 4) : `lireEpureDuJour` prend, parmi les modèles **publiés** de `MODELES_DU_JOUR`, celui
+     du rang du jour (jours depuis 1970, date de Paris), une autre variation à chaque tour et une graine tirée de la
+     date ; publier ou dépublier un modèle change donc l'épure du jour en cours. Les figures
+     longues (lot 3 : hexagone, triangle et carrés) y sont à trois jours au moins l'une de l'autre. Un modèle créé s'ajoute à cette liste
+     à la main (un test le rappelle dès que son fichier a un `id`). Gagnée, elle s'écrit dans `epures_daily_wins`
+     **avant** la réponse et la gidouille : si l'écriture échoue (500), l'élève renvoie tout. Celle d'hier (409
+     `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400. La page renvoie l'`empreinte` de la
+     figure : changée entre-temps, 404 et rien n'est compté.
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
-     solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions et les figures
-     (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
+     solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
+     les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire
      (`POST /api/games/polonais-masque/solo/win`, 5 par minute) ; seul le plafond borne la triche.
      Duel : versé par `playMove` au coup qui finit la partie, au gagnant, seulement pour une carte
      trouvée ou une devinette fausse de l'autre (ni abandon ni délai dépassé : un camarade
@@ -544,6 +610,8 @@ _Vérifié le 2026-12-19._
    dans `gidouilles_activity`). `run_weekly_best_bonuses` le déclenche école par école le
    6ᵉ jour de la semaine scolaire, après 12 h (fuseau de l'école), pour les élèves en accès complet
    (`has_full_access`).
+   Appel direct : admin ou tâche planifiée (aucun utilisateur) seulement ; tout autre compte connecté
+   est refusé, y compris un compte sans profil.
 4. **Bonus hebdomadaire « sans avertissement »** : `run_weekly_rewards` verse **1** gidouille
    (`weekly_no_warning`, ligne dans `weekly_rewards`) à chaque membre actif d'une classe sans
    avertissement, retrait de gidouilles ou retrait de carte pour avertissement dans la semaine

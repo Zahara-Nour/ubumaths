@@ -26,16 +26,14 @@
  * local du dépôt principal le reçoit au prochain `git pull --rebase`.
  */
 
-import { resolve } from 'node:path';
 import {
 	LotsError,
 	aujourdhui,
 	commitSurOrigine,
 	depotPrincipal,
 	lireSurOrigine,
-	ouvrirFenetre,
+	ouvrirSessionDeLot,
 	pousserSurMain,
-	preparerWorktree,
 	recupererMain
 } from '../lots/effets';
 import {
@@ -110,28 +108,20 @@ function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot
 	throw new OutilsError(`Push refusé ${ESSAIS_DE_PUSH} fois, rien n'est réservé : prévenir David.`);
 }
 
-/** Worktree, fichiers d'environnement, fenêtre tmux. Un lot qui échoue n'arrête pas les autres. */
+/** Un lot qui échoue n'arrête pas les autres. */
 function ouvrirSession(principal: string, lot: Lot, essai: boolean): boolean {
 	const nom = sujet(lot.nom);
-	const worktree = resolve(principal, '..', `ubumaths-wt-${nom}`);
-	const branche = `feat/${nom}`;
-	const commande = commandeDeSession(lot.nom, principal, worktree);
-	if (essai) {
-		console.log(`\n[${lot.nom}] worktree ${worktree} (branche ${branche})`);
-		console.log(`  tmux ${SESSION_TMUX} : ${commande}`);
-		return true;
-	}
-	const refus = preparerWorktree(principal, worktree, branche);
-	if (refus !== null) {
-		console.log(`[${lot.nom}] ${refus} : session non lancée.`);
-		return false;
-	}
-	if (!ouvrirFenetre(SESSION_TMUX, nom, principal, commande)) {
-		console.log(`[${lot.nom}] fenêtre tmux refusée ; worktree prêt : ${worktree}`);
-		return false;
-	}
-	console.log(`[${lot.nom}] session ${nom} lancée (tmux ${SESSION_TMUX}:${nom}).`);
-	return true;
+	return ouvrirSessionDeLot(
+		principal,
+		{
+			lot: lot.nom,
+			sujet: nom,
+			branche: `feat/${nom}`,
+			tmux: SESSION_TMUX,
+			commande: (worktree) => commandeDeSession(lot.nom, principal, worktree)
+		},
+		essai
+	);
 }
 
 function main(): void {

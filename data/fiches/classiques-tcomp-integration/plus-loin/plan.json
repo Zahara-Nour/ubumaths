@@ -1,0 +1,33 @@
+{
+	"fiche": "Intégration · Pour aller plus loin",
+	"fiche_en": "Integration · Going further",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Vers le supérieur",
+			"position": 1,
+			"en": "Towards higher education"
+		}
+	],
+	"exercises": [
+		{
+			"key": "P01",
+			"section": "S1",
+			"title": "Les tonneaux de Kepler",
+			"en_title": "Kepler's wine barrels",
+			"category": "recherche",
+			"noeuds": [
+				"rectangles",
+				"volumes",
+				"primitive",
+				"extremums"
+			],
+			"themes": [
+				"Calcul intégral",
+				"Géométrie : mesures",
+				"Optimisation"
+			],
+			"note": "Formule de Simpson et volume par tranches : hors programme de Terminale complémentaires, qui cite les rectangles et les trapèzes ; l'énoncé explique et démontre tout."
+		}
+	]
+}

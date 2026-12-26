@@ -1,0 +1,78 @@
+{
+	"fiche": "Vecteurs · Grands classiques",
+	"fiche_en": "Vectors · Great classics",
+	"sections": [
+		{
+			"id": "S1",
+			"title": "Démontrer avec des vecteurs",
+			"position": 1,
+			"en": "Proving with vectors"
+		},
+		{
+			"id": "S2",
+			"title": "Se déplacer",
+			"position": 2,
+			"en": "Moving around"
+		}
+	],
+	"exercises": [
+		{
+			"key": "C01",
+			"section": "S1",
+			"title": "Le théorème de Varignon",
+			"en_title": "Varignon's theorem",
+			"category": "application",
+			"noeuds": ["chasles", "egalite", "produitReel", "parallelogrammes", "milieu"],
+			"themes": ["Géométrie plane", "Géométrie sans coordonnées", "Géométrie : configurations"],
+			"points": ["2-287", "2-289", "2-296", "2-302", "2-301", "2-494"]
+		},
+		{
+			"key": "C02",
+			"section": "S1",
+			"title": "Thalès démontré par les vecteurs",
+			"en_title": "Thales' theorem proved with vectors",
+			"category": "application",
+			"noeuds": [
+				"colinearite",
+				"combinaison",
+				"chasles",
+				"thales",
+				"thalesReciproque",
+				"produitReel",
+				"implication"
+			],
+			"themes": ["Géométrie plane", "Géométrie sans coordonnées", "Géométrie : configurations"],
+			"points": ["2-289", "2-290", "2-291", "2-437", "2-214", "2-494", "3-055"]
+		},
+		{
+			"key": "C03",
+			"section": "S1",
+			"title": "Le théorème du trapèze",
+			"en_title": "The trapezium theorem",
+			"category": "application",
+			"noeuds": ["colinearite", "combinaison", "chasles", "milieu", "produitReel"],
+			"themes": ["Géométrie plane", "Géométrie sans coordonnées", "Géométrie : configurations"],
+			"points": ["2-289", "2-291", "2-296", "2-303", "2-435", "2-494"]
+		},
+		{
+			"key": "C04",
+			"section": "S2",
+			"title": "Le trésor du pirate",
+			"en_title": "The pirate's treasure",
+			"category": "application",
+			"noeuds": ["coordonnees", "norme", "milieu"],
+			"themes": ["Géométrie plane", "Géométrie avec coordonnées"],
+			"points": ["2-294", "2-302", "2-301", "2-434", "2-493"]
+		},
+		{
+			"key": "C05",
+			"section": "S2",
+			"title": "Traverser une rivière à la nage",
+			"en_title": "Swimming across a river",
+			"category": "application",
+			"noeuds": ["chasles", "coordonnees", "norme", "vitesse"],
+			"themes": ["Géométrie plane", "Géométrie avec coordonnées", "Optimisation"],
+			"points": ["2-297", "2-300", "2-293", "2-436", "2-493"]
+		}
+	]
+}

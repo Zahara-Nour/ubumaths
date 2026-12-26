@@ -48,12 +48,19 @@ export const createCardSchema = z.discriminatedUnion('cardType', [
 ]);
 
 /**
+ * Note envoyée en révision : « Pas réussi » (1) ou « Réussi » (3), les deux boutons.
+ * « Difficile » (2) est posée par le serveur (`helpedGrade`) ; « Facile » (4), répétée,
+ * repousserait une question de plusieurs mois.
+ */
+const reviewGradeSchema = z.literal([1, 3], { error: 'Note invalide (1 ou 3)' });
+
+/**
  * Schema for submitting a review
  */
 export const submitReviewSchema = z.object({
 	cardId: z.string().uuid(),
 	deckId: z.string().uuid(),
-	grade: z.number().int().min(1).max(4),
+	grade: reviewGradeSchema,
 	timeSpent: z.number().int().nonnegative().max(3600).optional(),
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
 	withHelp: z.boolean().default(false),
@@ -68,13 +75,12 @@ export const chapterDeckParamsSchema = z.object({
 
 /**
  * Réponse à une question du paquet d'un chapitre : le modèle et la note FSRS
- * (1 = À revoir … 4 = Facile). Le serveur revérifie que le modèle appartient au
+ * (1 = pas réussi, 3 = réussi). Le serveur revérifie que le modèle appartient au
  * paquet calculé au moment de l'envoi.
  */
 export const chapterReviewSubmitSchema = z.object({
 	templateId: z.string().uuid('Question invalide'),
-	// Littéraux : le type `Grade` (1 | 2 | 3 | 4) sort du schéma, sans transtypage
-	grade: z.literal([1, 2, 3, 4], { error: 'Note invalide (1 à 4)' }),
+	grade: reviewGradeSchema,
 	timeSpent: z.number().int().nonnegative().max(3600).optional(),
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
 	withHelp: z.boolean().default(false),

@@ -90,7 +90,7 @@ def plusieurs(enonce, propositions, bonnes, steps):
 def vrai_faux(affirmation, vrai, steps, variables=None):
     return {'statement': affirmation + VRAI_FAUX, 'variables': variables or [],
             'blanks': [{'expectedAnswer': '0' if vrai else '1'}],
-            'correction': {'steps': ['{{solution:html}}' + steps[0]] + steps[1:]}}
+            'correction': {'steps': ['{{solution:html}}. ' + steps[0]] + steps[1:]}}
 
 
 def ranger(enonce, etapes, steps, variables=None):

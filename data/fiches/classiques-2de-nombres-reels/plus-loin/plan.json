@@ -1,0 +1,32 @@
+{
+  "fiche": "Ensembles de nombres · Pour aller plus loin",
+  "fiche_en": "Sets of numbers · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Au-delà du programme",
+      "position": 1,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "Les fractions continues : approcher √2",
+      "en_title": "Continued fractions: approximating √2",
+      "category": "recherche",
+      "noeuds": [
+        "irrationnels",
+        "encadrement",
+        "fractionnaires",
+        "absurde"
+      ],
+      "themes": [
+        "Nombres réels et intervalles",
+        "Calcul numérique"
+      ],
+      "note": "Fractions continues : hors programme du lycée. L'énoncé explique la méthode sur un exemple ; le reste se fait avec les outils de 2de."
+    }
+  ]
+}

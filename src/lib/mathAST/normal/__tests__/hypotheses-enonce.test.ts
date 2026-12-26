@@ -47,8 +47,16 @@ const INTEGER_PAIRS: [string, string][] = [
 ];
 
 describe('sans hypothèse, les verdicts actuels (13)', () => {
-	it.each([...POSITIVE_PAIRS, ...NONNEGATIVE_PAIRS, ...INTEGER_PAIRS])('%s ≢ %s', (a, b) => {
+	// Décalage ENTIER de l'exposant : vrai sans hypothèse (V281, David, 2026-12-25)
+	const isIntegerShift = ([a]: readonly string[]) => a === 'x^{a+2}' || a === 'x\\times x^{a}';
+	const pairs = [...POSITIVE_PAIRS, ...NONNEGATIVE_PAIRS, ...INTEGER_PAIRS];
+
+	it.each(pairs.filter((pair) => !isIntegerShift(pair)))('%s ≢ %s', (a, b) => {
 		expect(eq(a, b)).toBe(false);
+	});
+
+	it.each(pairs.filter(isIntegerShift))('%s ≡ %s (décalage entier)', (a, b) => {
+		expect(eq(a, b)).toBe(true);
 	});
 
 	it('un objet vide ne change rien', () => {
@@ -82,7 +90,8 @@ describe('x ≥ 0 (9)', () => {
 
 	it('PAS x^a·x^b ≡ x^{a+b} (0^a indéfini ou nul selon a)', () => {
 		expect(eq('x^{a}\\times x^{b}', 'x^{a+b}', X_NONNEGATIVE)).toBe(false);
-		expect(eq('x^{a+2}', 'x^{2}\\times x^{a}', X_NONNEGATIVE)).toBe(false);
+		// Décalage entier : vrai partout où les deux membres existent, 0 compris (V281)
+		expect(eq('x^{a+2}', 'x^{2}\\times x^{a}', X_NONNEGATIVE)).toBe(true);
 	});
 });
 

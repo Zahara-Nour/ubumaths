@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Un point de l'axe ne bouge pas : en pliant le long de $d$, il reste à sa place."
+					"{{solution:html}}. Un point de l'axe ne bouge pas : en pliant le long de $d$, il reste à sa place."
 				]
 			},
 			"hint": "Que devient un point de la pliure quand on plie ?"
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$d$ coupe $[AA']$ en son **milieu** : $A$ et $A'$ sont à la même distance de $d$, de part et d'autre."
+					"{{solution:html}}. $d$ coupe $[AA']$ en son **milieu** : $A$ et $A'$ sont à la même distance de $d$, de part et d'autre."
 				]
 			},
 			"hint": "La droite $d$ est la médiatrice de $[AA']$ : où coupe-t-elle ce segment ?"
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$d$ est la médiatrice de $[AA']$ : la droite $(AA')$ est **perpendiculaire** à $d$, pas parallèle."
+					"{{solution:html}}. $d$ est la médiatrice de $[AA']$ : la droite $(AA')$ est **perpendiculaire** à $d$, pas parallèle."
 				]
 			},
 			"hint": "La médiatrice d'un segment est-elle parallèle ou perpendiculaire à ce segment ?"

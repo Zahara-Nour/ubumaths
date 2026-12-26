@@ -2,8 +2,8 @@
  * Effets communs aux commandes qui lancent des sessions par lot
  * =============================================================
  *
- * `pnpm outils lancer` (docs/wip/outils-lots.md) et `pnpm ecarts lancer`
- * (docs/wip/ecarts-lots.md) réservent des lots par un commit sur `main`, puis
+ * `pnpm outils lancer` (docs/wip/outils-lots.md), `pnpm classiques lancer`
+ * (docs/wip/classiques-lots.md) et `pnpm ecarts lancer` (docs/wip/ecarts-lots.md) réservent des lots par un commit sur `main`, puis
  * ouvrent un worktree et une fenêtre tmux par lot. Ce qui touche git et tmux
  * est ici ; ce qui se décide sans eux reste dans la `logique.ts` de chaque
  * commande.
@@ -20,11 +20,23 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { lancementZsh } from './commandes.ts';
 
 // Types
 
 export type Poussee = 'poussee' | 'course';
+
+/** La session à ouvrir pour un lot réservé */
+export interface SessionDeLot {
+	lot: string;
+	/** Sujet du chantier : nom de la fenêtre et du worktree `ubumaths-wt-<sujet>` */
+	sujet: string;
+	branche: string;
+	/** Session tmux qui reçoit la fenêtre */
+	tmux: string;
+	commande: (worktree: string) => string;
+}
 
 // Constantes
 
@@ -128,20 +140,14 @@ export function fenetreExiste(session: string, nom: string): boolean {
 	return r.status === 0 && r.stdout.split('\n').includes(nom);
 }
 
-/**
- * Une fenêtre tmux qui lance `commande` (zsh) depuis `dossier`. Rien de la
- * session qui lance ne passe à la nouvelle (variables CLAUDE*).
- */
+/** Une fenêtre tmux qui lance `commande` (zsh) depuis `dossier`. */
 export function ouvrirFenetre(
 	session: string,
 	nom: string,
 	dossier: string,
 	commande: string
 ): boolean {
-	const variables = Object.keys(process.env)
-		.filter((k) => k.startsWith('CLAUDE'))
-		.flatMap((k) => ['-u', k]);
-	const lancement = ['env', ...variables, 'zsh', '-lc', commande];
+	const lancement = lancementZsh(commande, Object.keys(process.env));
 	return tmux(['has-session', '-t', session])
 		? tmux(['new-window', '-d', '-t', `${session}:`, '-n', nom, '-c', dossier, ...lancement])
 		: tmux(['new-session', '-d', '-s', session, '-n', nom, '-c', dossier, ...lancement]);
@@ -163,4 +169,26 @@ export function preparerWorktree(
 		if (existsSync(join(principal, f))) copyFileSync(join(principal, f), join(worktree, f));
 	}
 	return null;
+}
+
+/** Worktree, fichiers d'environnement, fenêtre tmux ; faux si la session n'est pas lancée. */
+export function ouvrirSessionDeLot(principal: string, s: SessionDeLot, essai: boolean): boolean {
+	const worktree = resolve(principal, '..', `ubumaths-wt-${s.sujet}`);
+	const commande = s.commande(worktree);
+	if (essai) {
+		console.log(`\n[${s.lot}] worktree ${worktree} (branche ${s.branche})`);
+		console.log(`  tmux ${s.tmux} : ${commande}`);
+		return true;
+	}
+	const refus = preparerWorktree(principal, worktree, s.branche);
+	if (refus !== null) {
+		console.log(`[${s.lot}] ${refus} : session non lancée.`);
+		return false;
+	}
+	if (!ouvrirFenetre(s.tmux, s.sujet, principal, commande)) {
+		console.log(`[${s.lot}] fenêtre tmux refusée ; worktree prêt : ${worktree}`);
+		return false;
+	}
+	console.log(`[${s.lot}] session ${s.sujet} lancée (tmux ${s.tmux}:${s.sujet}).`);
+	return true;
 }

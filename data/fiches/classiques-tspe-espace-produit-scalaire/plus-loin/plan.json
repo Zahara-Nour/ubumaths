@@ -1,0 +1,57 @@
+{
+  "fiche": "Orthogonalité et distances dans l'espace · Pour aller plus loin",
+  "fiche_en": "Orthogonality and distances in space · Going further",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Vers le supérieur",
+      "position": 1,
+      "en": "Towards higher education"
+    },
+    {
+      "id": "S2",
+      "title": "Au-delà du programme",
+      "position": 2,
+      "en": "Beyond the syllabus"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "P01",
+      "section": "S1",
+      "title": "La sphère circonscrite à un tétraèdre",
+      "en_title": "The circumscribed sphere of a tetrahedron",
+      "category": "recherche",
+      "noeuds": [
+        "sphere",
+        "normal",
+        "scalaire"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Sphère circonscrite à un tétraèdre : approfondissement possible en Terminale spécialité, non exigible ; l'énoncé rappelle le plan médiateur et fait démontrer l'existence et l'unicité. Le point de Monge est hors programme du lycée."
+    },
+    {
+      "key": "P02",
+      "section": "S2",
+      "title": "Pourquoi seulement cinq solides de Platon",
+      "en_title": "Why there are only five Platonic solids",
+      "category": "recherche",
+      "noeuds": [
+        "solides",
+        "angles",
+        "normal",
+        "scalaire"
+      ],
+      "themes": [
+        "Géométrie dans l'espace",
+        "Géométrie avec coordonnées",
+        "Géométrie : configurations"
+      ],
+      "note": "Polyèdres réguliers et formule d'Euler : hors programme du lycée ; l'énoncé donne les définitions et admet la formule d'Euler et la majoration de la somme des angles autour d'un sommet."
+    }
+  ]
+}

@@ -80,7 +80,7 @@ describe('POST /api/exercises — privé + Google', () => {
 		const result = await failure(() =>
 			(POST as unknown as Handler)(
 				event({
-					category: 'automatisme',
+					category: 'technique',
 					variations: VARIATIONS,
 					is_public: false,
 					search_indexed: true
@@ -97,7 +97,7 @@ describe('POST /api/exercises — privé + Google', () => {
 		const result = await failure(() =>
 			(POST as unknown as Handler)(
 				event({
-					category: 'automatisme',
+					category: 'technique',
 					variations: VARIATIONS,
 					is_public: true,
 					search_indexed: true

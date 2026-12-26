@@ -1,6 +1,6 @@
 /**
  * Le Polonais masqué : sauvegarde de la partie solo dans le navigateur (D9 du journal
- * docs/wip/qui-est-ce-progress.md). Rien n'est envoyé au serveur. Une sauvegarde illisible ou
+ * docs/archive/wip/qui-est-ce-progress.md). Rien n'est envoyé au serveur. Une sauvegarde illisible ou
  * incohérente (version ancienne, données retouchées) est ignorée : une partie neuve démarre.
  */
 

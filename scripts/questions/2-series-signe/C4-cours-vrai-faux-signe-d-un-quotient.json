@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Diviser ou multiplier par $x+2$ suit la $\\textcolor{{{color:primary.0}}}{\\text{même règle des signes}}$ : le quotient et le produit ont le même signe pour $x\\neq -2$."
+					"{{solution:html}}. Diviser ou multiplier par $x+2$ suit la $\\textcolor{{{color:primary.0}}}{\\text{même règle des signes}}$ : le quotient et le produit ont le même signe pour $x\\neq -2$."
 				]
 			},
 			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
@@ -42,7 +42,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x=-2$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il est nul pour $x=1$, où le numérateur s'annule."
+					"{{solution:html}}. Pour $x=-2$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il est nul pour $x=1$, où le numérateur s'annule."
 				]
 			},
 			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
@@ -58,7 +58,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La double barre marque une $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le dénominateur y est nul."
+					"{{solution:html}}. La double barre marque une $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le dénominateur y est nul."
 				]
 			},
 			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
@@ -74,7 +74,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Deux nombres de même signe donnent un quotient $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $\\dfrac{-6}{-2}=3$."
+					"{{solution:html}}. Deux nombres de même signe donnent un quotient $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : par exemple $\\dfrac{-6}{-2}=3$."
 				]
 			},
 			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."
@@ -90,7 +90,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Pour $x=3$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il vaut $1$ seulement pour $x\\neq 3$."
+					"{{solution:html}}. Pour $x=3$, le dénominateur est nul : le quotient $\\textcolor{{{color:primary.0}}}{\\text{n'existe pas}}$. Il vaut $1$ seulement pour $x\\neq 3$."
 				]
 			},
 			"hint": "Un quotient suit la règle des signes d'un produit, mais il n'existe pas quand le dénominateur est nul."

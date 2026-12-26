@@ -159,7 +159,7 @@ export const actions: Actions = {
 			);
 
 			// Prévenir les élèves ; un échec de notification n'annule pas l'assignation.
-			// Classes et élèves nommés : deux notifications (une seule cible par envoi).
+			// Une notification pour les classes, une par élève nommé.
 			const teacherName =
 				profile.firstname && profile.lastname
 					? `${profile.firstname} ${profile.lastname}`

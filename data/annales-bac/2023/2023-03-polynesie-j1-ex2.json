@@ -1,0 +1,24 @@
+{
+	"title": "Une perpendiculaire commune à deux droites de l'espace",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees"
+	],
+	"points": [
+		"TSPE-366",
+		"TSPE-336",
+		"TSPE-365",
+		"TSPE-352",
+		"TSPE-567",
+		"TSPE-372",
+		"TSPE-357"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"« repère orthonormée » corrigé en « repère orthonormé »."
+	]
+}

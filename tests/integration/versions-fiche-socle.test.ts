@@ -36,6 +36,12 @@ import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
 import { GET as previewRoute } from '../../src/routes/api/worksheets/assignments/[assignmentId]/preview/+server';
 
+// Le serveur lit le contenu des lignes avec le client service : celui de la base de test
+vi.mock('#lib/server/serviceRoleClient.ts', async () => {
+	const helpers = await import('../helpers/database/trigger-test-helpers');
+	return { createServiceRoleClient: helpers.createServiceRoleClient };
+});
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -164,7 +170,7 @@ async function idsLus(client: SupabaseClient, table: string, ids: string[]): Pro
 async function nouvelExercice(): Promise<{ id: string; version: string }> {
 	const exo = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
-		 values ($1, 'automatisme', $2, false) returning id`,
+		 values ($1, 'technique', $2, false) returning id`,
 		[RUN, profId]
 	);
 	const version = await un<{ id: string }>(

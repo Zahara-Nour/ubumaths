@@ -338,11 +338,12 @@ Lecture d'un terme : le survol montre la **valeur exacte** (`exact.ts`, plafonds
 Le moteur de suites sert aussi le bloc ubumark ` ```courbe ` (`src/lib/ubumark/parser/courbe-parser.ts`,
 `src/lib/ubumark/utils/courbe-scene.ts`) : le modifier, c'est modifier ce bloc. Ce bloc a aussi son
 geste « placer des points », son geste « tracer une droite » (`tracer:`), son geste « tracer un vecteur » (`tracer: vecteur`, combinaison `u + v` comprise, origine imposée `depuis A` ou extrémité imposée `vers B`, outil 93), son geste « tracer une courbe point par point » (`tracer: courbe`, outil 60), son geste « construire l'escalier » d'une suite récurrente (`construire N`, à la place d'`escalier`, `scene.start`, u₀ sur l'axe), ses vecteurs donnés (`vecteurs:`, flèches de la scène, `scene.vectors`), sa courbe de données (`données:`, ligne brisée de la scène, `scene.data` ; nombres des abscisses sous le cadre quand l'axe le coupe, `scene.axes.xLabelsY`, outil 116), son second axe vertical (`droite:` et `données droite:`, outil 115, `scene.rightAxis` : graduations en face de celles de gauche, série ramenée à l'échelle de gauche, `rightAxisTicks` / `rightAxisProblem`), son corrigé dessiné (`solution: oui`, réponse du geste en vert, `solvedOverlay`) et ses titres d'axes, décrits dans [ubumark](ubumark.md) (Repère à placer) :
-le pas de grille automatique (`courbeGridSteps`) y est partagé par la scène, le parseur et l'écran.
+le pas de grille automatique (`courbeGridSteps`) y est partagé par la scène, le parseur et l'écran ;
+il dépend de la forme de la figure (4:3, ou celle de la fenêtre avec `repere: orthonormé`).
 En évaluation notée, `placer: A=? ; B=?` (coordonnées masquées) se lit aussi : point de remplacement,
 ni nœud ni fenêtre vérifiés ([ubumark](ubumark.md), invariant 12).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
 
 ### Échantillonnage et fidélité du tracé
 
@@ -444,7 +445,7 @@ a ses deux zéros, sin(x²) ses 63 zéros sur [−10 ; 10].
 registre range chaque extremum en point avec sa nature (`extremum` : minimum ou maximum, local ou
 global), abscisse et ordonnée exactes quand l'étude les a (`exactX`, `exactY`, ordonnée réduite :
 `1 + 4∜125/25`, `2√6/5`). L'étude exacte y est contrôlée par un balayage de f, repliée quand la
-dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'est pas résolue
+dérivée ne se calcule pas (√|x − 2| a son minimum en 2 ; |x − 2| s'étudie exactement, V194) ou que f'(x) = 0 n'est pas résolue
 (détail dans [mathast/README.md](mathast/README.md)) : sin(x²) a ses 65 extremums sur
 ]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
 exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage

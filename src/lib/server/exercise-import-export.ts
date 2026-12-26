@@ -36,6 +36,7 @@ import { createExercise } from './exercises';
 import { syncResourceTags } from './resource-tags';
 import { createHash } from 'crypto';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { offProgrammeWriteRefusal } from '#lib/server/exercise-off-programme.ts';
 
 const logger = createServerLogger('server/exercise-import-export');
 
@@ -60,9 +61,7 @@ export function exerciseToExport(exercise: Exercise): ExerciseExportV1 {
 		category: exercise.category,
 		tags: exercise.tags,
 		statement_md: content.statement_md,
-		solution_md: content.solution_md,
-		grades: exercise.grades,
-		topic: exercise.topic
+		solution_md: content.solution_md
 	};
 }
 
@@ -85,12 +84,13 @@ export function exerciseToExportV2(exercise: Exercise): ExerciseExportV2 {
 		title: exercise.title,
 		source: exercise.source,
 		category: exercise.category,
+		format: exercise.format,
 		tags: exercise.tags,
 		// Legacy fields populated from variations for backward compatibility
 		statement_md: content.statement_md,
 		solution_md: content.solution_md,
-		grades: exercise.grades,
-		topic: exercise.topic,
+		extra_grades: exercise.extra_grades,
+		off_programme: exercise.off_programme,
 		variations: variations,
 		shared: shared,
 		// Réglages relus par l'import ; le slug n'est pas exporté (il doit rester unique).
@@ -294,6 +294,12 @@ async function generateUniqueCopyTitle(
 	return candidateTitle;
 }
 
+/** Message d'une écriture refusée ; en français pour les refus liés au hors programme. */
+function writeErrorMessage(err: unknown): string {
+	const { code, message } = err as { code?: string; message?: string };
+	return offProgrammeWriteRefusal({ code, message }) ?? message ?? 'Failed to save exercise';
+}
+
 /**
  * Import a single exercise from JSON data
  *
@@ -310,18 +316,15 @@ export async function importExerciseFromJSON(
 	supabase: SupabaseClient<Database>,
 	data: unknown,
 	userId: string,
-	options: ImportOptions = { onDuplicate: 'skip', validate: true }
+	options: ImportOptions = { onDuplicate: 'skip' }
 ): Promise<{ success: boolean; exerciseId?: string; error?: string; skipped?: boolean }> {
-	// Validate data
-	if (options.validate !== false) {
-		const validation = validateExerciseExport(data);
-		if (!validation.success) {
-			return { success: false, error: validation.error };
-		}
-		data = validation.data;
+	// Toujours validé : Zod retire aussi les clés inconnues, qui iraient sinon jusqu'à la ligne
+	const validation = validateExerciseExport(data);
+	if (!validation.success) {
+		return { success: false, error: validation.error };
 	}
 
-	let exerciseData = data as ValidatedExerciseExport;
+	let exerciseData = validation.data as ValidatedExerciseExport;
 
 	// Detect version and migrate if legacy format
 	const version = exerciseData.version || '1.0';
@@ -381,10 +384,7 @@ export async function importExerciseFromJSON(
 				logger.error('Failed to replace the imported exercise:', e);
 				return {
 					success: false,
-					error:
-						e instanceof Error
-							? e.message
-							: String((e as { message?: unknown }).message ?? 'Failed to replace exercise')
+					error: writeErrorMessage(e)
 				};
 			}
 
@@ -423,7 +423,7 @@ export async function importExerciseFromJSON(
 			);
 
 			if (result.error) {
-				return { success: false, error: result.error.message };
+				return { success: false, error: writeErrorMessage(result.error) };
 			}
 
 			return { success: true, exerciseId: result.data!.id };
@@ -435,7 +435,7 @@ export async function importExerciseFromJSON(
 	const result = await createExercise(supabase, withoutLegacyStatement(cleanData), userId);
 
 	if (result.error) {
-		return { success: false, error: result.error.message };
+		return { success: false, error: writeErrorMessage(result.error) };
 	}
 
 	return { success: true, exerciseId: result.data!.id };
@@ -454,7 +454,7 @@ export async function importExerciseFromMarkdown(
 	supabase: SupabaseClient<Database>,
 	content: string,
 	userId: string,
-	options: ImportOptions = { onDuplicate: 'skip', validate: true }
+	options: ImportOptions = { onDuplicate: 'skip' }
 ): Promise<{ success: boolean; exerciseId?: string; error?: string; skipped?: boolean }> {
 	// Parse markdown
 	const parseResult = parseMarkdownWithFrontmatter(content);
@@ -479,7 +479,7 @@ export async function importExercisesFromJSON(
 	supabase: SupabaseClient<Database>,
 	data: unknown,
 	userId: string,
-	options: ImportOptions = { onDuplicate: 'skip', validate: true }
+	options: ImportOptions = { onDuplicate: 'skip' }
 ): Promise<ImportResult> {
 	const result: ImportResult = {
 		success: true,

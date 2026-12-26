@@ -1,0 +1,18 @@
+{
+	"title": "Cinq questions sur un triangle, une droite et deux plans",
+	"category": "application",
+	"format": "mcq",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-configurations",
+		"geometrie-mesures"
+	],
+	"points": ["TSPE-368", "TSPE-355", "TSPE-352", "TSPE-551", "TSPE-354", "TSPE-552", "TSPE-565"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Points, droite et plans donnés présentés en liste à puces ; points-virgules de fin de réponse retirés."
+	]
+}

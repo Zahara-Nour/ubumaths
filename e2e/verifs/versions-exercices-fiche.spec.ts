@@ -59,7 +59,7 @@ test.describe('version d’un exercice dans la fiche (base locale)', () => {
 		);
 		[{ id: exerciseId }, { id: singleId }] = await sql<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
-			 values ($1, 'automatisme', $3, false), ($2, 'automatisme', $3, false) returning id`,
+			 values ($1, 'technique', $3, false), ($2, 'technique', $3, false) returning id`,
 			[`${RUN}-deux-versions`, `${RUN}-une-version`, teacherId]
 		);
 		[{ id: v1Id }] = await sql<{ id: string }>(

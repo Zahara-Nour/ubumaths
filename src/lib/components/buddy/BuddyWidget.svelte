@@ -4,7 +4,7 @@
 	Le Palotin chez lui : accueil élève et Chatterie, sa « maison » (chantier
 	`palotins`, docs/wip/palotins-progress.md). Ailleurs, `PalotinPresence`
 	montre l'écusson et les passages. Monté par `PalotinPresence`.
-	Fixed position bottom-right, above BugReportFAB.
+	Fixed position bottom-right.
 	Shows speech bubbles and status panel on click.
 -->
 

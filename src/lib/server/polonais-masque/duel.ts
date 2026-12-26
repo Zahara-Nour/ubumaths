@@ -2,7 +2,7 @@
  * Le Polonais masqué — le serveur du duel par lien (lot 3b du chantier `qui-est-ce`)
  * =================================================================================
  *
- * Décisions de David du 2026-12-19 : docs/wip/qui-est-ce-progress.md (D3 à D5,
+ * Décisions de David du 2026-12-19 : docs/archive/wip/qui-est-ce-progress.md (D3 à D5,
  * D8, D12 à D17, D20 à D23, D29). Base : `20261219143731_polonais_duel_base.sql`.
  *
  * PACKS (lot 4c, D29) : une partie porte son pack, choisi à la création. Grille,
@@ -216,11 +216,12 @@ const playerSchema = z.union([z.literal(0), z.literal(1)]);
 const DB_PACKS = {
 	'entiers-2-99': 'integers_2_99',
 	fractions: 'fractions',
-	figures: 'figures'
+	figures: 'figures',
+	courbes: 'courbes'
 } as const satisfies Record<DuelPackId, string>;
 
 const storedPackSchema = z
-	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions, DB_PACKS.figures])
+	.enum([DB_PACKS['entiers-2-99'], DB_PACKS.fractions, DB_PACKS.figures, DB_PACKS.courbes])
 	.transform(
 		(value): DuelPackId => DUEL_PACK_IDS.find((pack) => DB_PACKS[pack] === value) ?? DEFAULT_PACK
 	);

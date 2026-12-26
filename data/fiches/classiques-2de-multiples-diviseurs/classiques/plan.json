@@ -1,0 +1,198 @@
+{
+  "fiche": "Arithmétique · Grands classiques",
+  "fiche_en": "Number theory · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Jouer avec l'écriture des nombres",
+      "position": 1,
+      "en": "Playing with the way numbers are written"
+    },
+    {
+      "id": "S2",
+      "title": "Autour des nombres premiers",
+      "position": 2,
+      "en": "Around prime numbers"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Pourquoi marchent les critères de divisibilité par 3, 9 et 11",
+      "en_title": "Why the divisibility tests for 3, 9 and 11 work",
+      "category": "application",
+      "noeuds": [
+        "criteres",
+        "multiples",
+        "equivalence",
+        "contreExemple",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Divisibilité et division euclidienne",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "5-010",
+        "5-119",
+        "2-236",
+        "2-237",
+        "2-239",
+        "2-410",
+        "2-212",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "La clé de contrôle d'un code-barres",
+      "en_title": "The check digit of a barcode",
+      "category": "application",
+      "noeuds": [
+        "multiples",
+        "euclidienne",
+        "disjonction",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Divisibilité et division euclidienne",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "2-236",
+        "2-237",
+        "2-216",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S1",
+      "title": "La multiplication égyptienne",
+      "en_title": "Egyptian multiplication",
+      "category": "application",
+      "noeuds": [
+        "parite",
+        "puissances",
+        "disjonction",
+        "boucleWhile",
+        "litteral"
+      ],
+      "themes": [
+        "Divisibilité et division euclidienne",
+        "Calcul numérique"
+      ],
+      "points": [
+        "2-419",
+        "2-237",
+        "2-270",
+        "2-216",
+        "2-227"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Le crible d'Ératosthène",
+      "en_title": "The sieve of Eratosthenes",
+      "category": "application",
+      "noeuds": [
+        "primalite",
+        "multiples",
+        "litteral",
+        "disjonction",
+        "boucleWhile",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Nombres premiers",
+        "Divisibilité et division euclidienne"
+      ],
+      "points": [
+        "2-236",
+        "2-237",
+        "2-418",
+        "2-216",
+        "2-227",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S2",
+      "title": "Il y a une infinité de nombres premiers",
+      "en_title": "There are infinitely many prime numbers",
+      "category": "application",
+      "noeuds": [
+        "primalite",
+        "absurde",
+        "contreExemple",
+        "multiples",
+        "facteurs"
+      ],
+      "themes": [
+        "Nombres premiers",
+        "Logique et raisonnement"
+      ],
+      "points": [
+        "2-217",
+        "2-212",
+        "2-237",
+        "2-239",
+        "2-418"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Les nombres parfaits",
+      "en_title": "Perfect numbers",
+      "category": "application",
+      "noeuds": [
+        "multiples",
+        "facteurs",
+        "puissances",
+        "boucleFor",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Divisibilité et division euclidienne",
+        "Nombres premiers"
+      ],
+      "points": [
+        "2-418",
+        "2-237",
+        "2-270",
+        "2-226",
+        "2-232"
+      ]
+    },
+    {
+      "key": "C07",
+      "section": "S2",
+      "title": "Les cigales de 13 et 17 ans",
+      "en_title": "The 13-year and 17-year cicadas",
+      "category": "application",
+      "noeuds": [
+        "multiples",
+        "primalite",
+        "euclidienne",
+        "boucleWhile",
+        "fonctionsPython"
+      ],
+      "themes": [
+        "Divisibilité et division euclidienne",
+        "Nombres premiers"
+      ],
+      "points": [
+        "2-236",
+        "2-237",
+        "2-418",
+        "2-227",
+        "2-232"
+      ]
+    }
+  ]
+}

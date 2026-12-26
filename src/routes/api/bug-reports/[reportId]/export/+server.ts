@@ -14,6 +14,7 @@ import type { RequestHandler } from './$types';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { generateClaudeCodeExport } from '#lib/server/bug-report-export.ts';
 import { attachReportErrors } from '#lib/server/bug-report-errors.ts';
+import { attachReportWork } from '#lib/server/bug-report-work.ts';
 import {
 	signBugReportScreenshot,
 	EXPORT_SIGNED_URL_TTL
@@ -35,16 +36,13 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 	}
 
 	try {
-		// Fetch the complete report with author info
+		// Rapport complet ; de l'auteur, le rôle seul (ni nom ni e-mail dans l'export)
 		const { data: report, error: fetchError } = await supabase
 			.from('bug_reports')
 			.select(
 				`
 				*,
 				author:profiles!bug_reports_user_id_fkey (
-					id,
-					full_name,
-					email,
 					role
 				)
 			`
@@ -66,6 +64,8 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
 		// Erreurs de l'auteur avant le signalement : lues ici, réservées à l'admin.
 		await attachReportErrors(supabase, [report]);
+		// Modèle d'une question de contrôle ou de jeu : retrouvé ici, pour l'admin seul.
+		await attachReportWork([report]);
 
 		// Generate the export
 		const exportData = generateClaudeCodeExport(report);

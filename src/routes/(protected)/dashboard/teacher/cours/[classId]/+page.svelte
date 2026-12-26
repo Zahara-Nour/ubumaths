@@ -120,7 +120,7 @@
 	// Color options for MySelect
 	// Icon options for MySelect
 	let iconItems = $derived([
-		{ value: '', label: 'Aucune icone' },
+		{ value: '', label: 'Aucune icône' },
 		...CHAPTER_ICONS.map((i) => ({ value: i, label: i }))
 	]);
 
@@ -131,14 +131,14 @@
 	$effect(() => {
 		if (form?.success) {
 			if (form.action === 'create') {
-				toaster.success('Chapitre cree avec succes');
+				toaster.success('Chapitre créé avec succès');
 				showCreateDialog = false;
 				resetCreateForm();
 			} else if (form.action === 'update') {
-				toaster.success('Chapitre mis a jour');
+				toaster.success('Chapitre mis à jour');
 				showEditDialog = false;
 			} else if (form.action === 'delete') {
-				toaster.success('Chapitre supprime');
+				toaster.success('Chapitre supprimé');
 				showDeleteDialog = false;
 				selectedChapter = null;
 			} else if (form.action === 'toggleVisibility') {
@@ -424,7 +424,7 @@
 									variant="outline"
 									size="sm"
 								>
-									Gerer le contenu
+									Gérer le contenu
 								</Button>
 							</div>
 						</Card.Content>
@@ -441,7 +441,7 @@
 		<Dialog.Header>
 			<Dialog.Title>Nouveau chapitre</Dialog.Title>
 			<Dialog.Description>
-				Creez un nouveau chapitre pour organiser le contenu de votre cours.
+				Créez un nouveau chapitre pour organiser le contenu de votre cours.
 			</Dialog.Description>
 		</Dialog.Header>
 
@@ -479,7 +479,7 @@
 			</div>
 
 			<div class="space-y-2">
-				<Label>Icone</Label>
+				<Label>Icône</Label>
 				<MySelect type="single" bind:value={createIcon} items={iconItems} />
 				<input type="hidden" name="icon" value={createIcon} />
 			</div>
@@ -538,7 +538,7 @@
 				</div>
 
 				<div class="space-y-2">
-					<Label>Icone</Label>
+					<Label>Icône</Label>
 					<MySelect type="single" bind:value={editIcon} items={iconItems} />
 					<input type="hidden" name="icon" value={editIcon} />
 				</div>
@@ -567,8 +567,8 @@
 		<Dialog.Header>
 			<Dialog.Title>Supprimer le chapitre</Dialog.Title>
 			<Dialog.Description>
-				Etes-vous sur de vouloir supprimer le chapitre "{selectedChapter?.title}" ? Cette action est
-				irreversible. Les documents seront conserves dans les fichiers orphelins.
+				Êtes-vous sûr de vouloir supprimer le chapitre "{selectedChapter?.title}" ? Cette action est
+				irréversible. Les documents seront conservés dans les fichiers orphelins.
 			</Dialog.Description>
 		</Dialog.Header>
 

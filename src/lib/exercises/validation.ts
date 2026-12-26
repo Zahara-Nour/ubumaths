@@ -9,6 +9,13 @@
 
 import { z } from 'zod';
 import { GRADE_CODES } from '#lib/types/grades.ts';
+import {
+	EXERCISE_CATEGORY_VALUES,
+	EXERCISE_FORMAT_VALUES,
+	FORMER_TECHNIQUE_CATEGORY,
+	fromFormerCategory,
+	type ExerciseCategory
+} from './categories.ts';
 
 // Grade validation schema - uses centralized GRADE_CODES from unified grade system
 const gradeCodeSchema = z.enum(GRADE_CODES);
@@ -22,9 +29,9 @@ const gradeCodeSchema = z.enum(GRADE_CODES);
  *
  * @example Valid values
  * ```typescript
- * categorySchema.parse('automatisme');  // ✅
+ * categorySchema.parse('technique');    // ✅
  * categorySchema.parse('application');  // ✅
- * categorySchema.parse('challenge');    // ✅
+ * categorySchema.parse('automatisme');  // ✅ → 'technique' (ancien export)
  * ```
  *
  * @example Invalid values
@@ -34,17 +41,10 @@ const gradeCodeSchema = z.enum(GRADE_CODES);
  * categorySchema.parse('');        // ❌ Throws ZodError
  * ```
  */
-const categorySchema = z.enum([
-	'automatisme',
-	'application',
-	'adaptation',
-	'recherche',
-	'tache_complexe',
-	'situation_probleme',
-	'challenge',
-	'mission',
-	'synthese'
-]);
+const categorySchema = z
+	.enum([...EXERCISE_CATEGORY_VALUES, FORMER_TECHNIQUE_CATEGORY])
+	// Un ancien export dit encore « automatisme » : il s'importe en « technique » (ADR 0058)
+	.transform((c) => fromFormerCategory(c) as ExerciseCategory);
 
 /**
  * Schema for tags array
@@ -53,12 +53,6 @@ const tagsSchema = z
 	.array(z.string().trim().min(1, 'Tag cannot be empty'))
 	.default([])
 	.transform((tags) => tags.filter(Boolean)); // Remove empty strings
-
-/**
- * Schema for grades array - uses centralized grade validation
- * Accepts only valid GradeCode values from the unified grade system
- */
-const gradesSchema = z.array(gradeCodeSchema).optional();
 
 // ============================================================================
 // EXPORT FORMAT SCHEMA
@@ -149,11 +143,7 @@ const exerciseExportSchemaV1 = z.object({
 
 	// Content (required)
 	statement_md: z.string().trim().min(1, 'Exercise statement cannot be empty'),
-	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty'),
-
-	// Additional metadata
-	grades: gradesSchema,
-	topic: z.string().trim().optional()
+	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty')
 });
 
 /**
@@ -181,6 +171,7 @@ const exerciseExportSchemaV2 = z.object({
 	title: z.string().trim().optional(),
 	source: z.string().trim().optional(),
 	category: categorySchema,
+	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
 	tags: tagsSchema,
 
 	// Content (required - preserved for backward compatibility)
@@ -188,8 +179,10 @@ const exerciseExportSchemaV2 = z.object({
 	solution_md: z.string().trim().min(1, 'Exercise solution cannot be empty'),
 
 	// Additional metadata
-	grades: gradesSchema,
-	topic: z.string().trim().optional(),
+	// « Possible aussi en… » (ADR 0058) : absent des exports antérieurs
+	extra_grades: z.array(gradeCodeSchema).max(18).optional(),
+	// Hors programme : absent des exports antérieurs ; la base exige alors un niveau ci-dessus
+	off_programme: z.boolean().optional(),
 
 	// Variations system
 	variations: z.array(exerciseVariationSchema).optional(),
@@ -259,15 +252,15 @@ export type ValidatedExerciseExport = z.infer<typeof exerciseExportSchema>;
  * Schema for ExerciseFrontmatter (YAML frontmatter in Markdown files)
  */
 export const exerciseFrontmatterSchema = z.object({
-	version: z.literal('1.0'),
+	// L'export Markdown de l'appli écrit « 2.0 » : les deux versions se relisent
+	version: z.enum(['1.0', '2.0']),
 
 	// Metadata
 	title: z.string().trim().optional(),
 	source: z.string().trim().optional(),
 	category: categorySchema,
-	tags: tagsSchema,
-	grades: gradesSchema,
-	topic: z.string().trim().optional()
+	format: z.enum(EXERCISE_FORMAT_VALUES).optional(),
+	tags: tagsSchema
 });
 
 /**
@@ -410,7 +403,7 @@ export function validateExerciseExport(data: unknown): {
  * const exercises = [
  *   {
  *     version: '1.0',
- *     category: 'automatisme',
+ *     category: 'technique',
  *     tags: ['géométrie'],
  *     statement_md: 'Calculate the area of a square with side 5cm',
  *     solution_md: 'Area = 5 × 5 = 25 cm²'
@@ -434,7 +427,7 @@ export function validateExerciseExport(data: unknown): {
  * @example Failed validation (one bad exercise)
  * ```typescript
  * const exercises = [
- *   { version: '1.0', category: 'automatisme', statement_md: 'Q1', solution_md: 'A1' },
+ *   { version: '1.0', category: 'technique', statement_md: 'Q1', solution_md: 'A1' },
  *   { version: '1.0', category: 'invalid', statement_md: 'Q2', solution_md: 'A2' }, // ❌ Invalid category
  *   { version: '1.0', category: 'application', statement_md: 'Q3', solution_md: 'A3' }
  * ];

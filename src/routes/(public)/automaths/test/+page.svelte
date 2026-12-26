@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { practiceReturn } from '#lib/navigation/return-links.ts';
+	import { practiceReturn, seriesAssignmentOf } from '#lib/navigation/return-links.ts';
+	import {
+		buildSeriesRun,
+		sendSeriesRun,
+		type SeriesRunOutcome,
+		type SeriesRunPayload
+	} from '#lib/questions/series-run.ts';
 	import { goto, replaceState } from '$app/navigation';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { enterBrowserFullscreen, exitBrowserFullscreen } from '#lib/utils/browser-fullscreen.ts';
@@ -65,6 +71,12 @@
 	let isLoading = $state(true);
 	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
 	let practice = $derived(practiceReturn(page.url.searchParams));
+	/** Série donnée à cet élève (`?don=`, chantier `donner-serie`) */
+	let givenSeriesId = $derived(seriesAssignmentOf(page.url.searchParams));
+	/** Passages terminés pas encore enregistrés, du plus ancien au plus récent */
+	let pendingRuns: SeriesRunPayload[] = [];
+	let isSavingRun = $state(false);
+	let runStatus = $state<SeriesRunOutcome | null>(null);
 	let error = $state<string | null>(null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
@@ -260,7 +272,8 @@
 			delaySeconds: question.delaySeconds,
 			// Durée réglable par question : la tentative ne livre pas le modèle
 			templateId: `position-${question.position}`,
-			unitKeys: unitKeysOf(question)
+			unitKeys: unitKeysOf(question),
+			reportSource: { kind: 'assessment', id: attempt.id, position: question.position }
 		}));
 
 		testSession = {
@@ -516,10 +529,35 @@
 		submitEvaluation().then(() => {});
 	}
 
+	/** Attend les dernières traces ; un seul message si certaines se sont perdues */
+	async function warnLostTraces() {
+		const { failed } = await traceRecorder.settle();
+		if (failed > 0) {
+			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
+		}
+	}
+
 	/**
 	 * Fin de série : contrôle → envoi de la copie ; série libre → dernières
 	 * traces, puis gain du Palotin
 	 */
+	/**
+	 * Envoie les passages terminés, dans l'ordre. En échec, ils attendent « Réessayer » ou la fin
+	 * du passage suivant (même identifiant : jamais comptés deux fois).
+	 */
+	async function saveSeriesRuns() {
+		if (!givenSeriesId || isSavingRun) return;
+		isSavingRun = true;
+		while (pendingRuns.length > 0) {
+			const outcome = await sendSeriesRun(givenSeriesId, pendingRuns[0]);
+			runStatus = outcome;
+			if (outcome === 'retry') break;
+			if (outcome === 'gone') pendingRuns = [];
+			else pendingRuns.shift();
+		}
+		isSavingRun = false;
+	}
+
 	async function handleTestComplete(result: TestResult) {
 		// Nouvelle fin de séance : le gain précédent ne vaut plus
 		buddyGain = null;
@@ -536,12 +574,15 @@
 		// le disent à l'écran. Aperçu d'un contrôle par le prof : rien non plus.
 		if (!data.user || assignmentId) return;
 
+		// Série donnée par le prof : ce passage terminé la fait, quel que soit le résultat
+		if (givenSeriesId && result.mode === 'typing') {
+			pendingRuns.push(buildSeriesRun(result, crypto.randomUUID()));
+			void saveSeriesRuns();
+		}
+
 		// Traces envoyées question par question : attendre les dernières (E1),
 		// le gain et les nouvelles de la Chatterie lisent l'acquisition à jour
-		const { failed } = await traceRecorder.settle();
-		if (failed > 0) {
-			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
-		}
+		await warnLostTraces();
 
 		// Flash-cards : auto-évaluées, aucun gain (et aucune séance écrite, N13).
 		// Saisie : corrigée par l'appli, gain comme le Contrôle blanc (David, 2026-11-11)
@@ -762,6 +803,7 @@
 						collectOnly={!!attemptId}
 						showResults={!attemptId}
 						unitKeys={attemptUnitKeys}
+						reportSources={seriesItems.map((item) => item.reportSource)}
 						{buddyGain}
 						{mathouNews}
 						traceRecorder={seriesTraceRecorder}
@@ -774,6 +816,7 @@
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
 						sameQuestions={seriesSeed !== undefined}
 						onRestart={handleFlashRestart}
 						onBack={handleBackToCart}
@@ -782,12 +825,30 @@
 					/>
 				{/key}
 			{:else if testSession.mode === 'typing' && !assignmentId}
+				{#if runStatus === 'gone'}
+					<p class="mx-auto mb-4 max-w-4xl rounded-lg border p-4 text-sm" role="alert">
+						Ton professeur t’a retiré cette série : ce passage n’y compte pas, mais tes réponses
+						sont gardées pour tes révisions.
+					</p>
+				{:else if runStatus === 'retry'}
+					<div
+						class="mx-auto mb-4 flex max-w-4xl flex-wrap items-center gap-3 rounded-lg border border-destructive p-4 text-sm"
+						role="alert"
+					>
+						<p class="flex-1">
+							La série que tu as terminée n’est pas encore enregistrée. Reste sur cette page et
+							réessaie.
+						</p>
+						<Button size="sm" onclick={saveSeriesRuns} disabled={isSavingRun}>Réessayer</Button>
+					</div>
+				{/if}
 				<!-- Forme « Saisie » : nouvelles questions = nouveau composant -->
 				{#key testSession.instances}
 					<TypingSeries
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
+						onReviewed={warnLostTraces}
 						sameQuestions={seriesSeed !== undefined}
 						onRestart={handleFlashRestart}
 						onBack={handleBackToCart}

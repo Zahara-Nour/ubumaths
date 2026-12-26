@@ -1,5 +1,5 @@
 ---
-rubrique: sous-le-capot
+rubrique: rgpd
 couvre:
   - 'supabase/migrations/*_security_audit_trigger_minimize.sql'
 verifie: 2026-12-08

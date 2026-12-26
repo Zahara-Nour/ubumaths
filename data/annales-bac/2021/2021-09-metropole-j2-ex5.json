@@ -1,0 +1,26 @@
+{
+	"title": "La fonction (ln x)² − ln x et l'équation g(x) = m",
+	"category": "application",
+	"format": "classic",
+	"themes": ["logarithme", "limites-fonctions", "derivation", "continuite-tvi"],
+	"points": [
+		"TSPE-446",
+		"1SPE-432",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-430",
+		"TCOMP-230",
+		"TCOMP-231",
+		"TCOMP-233",
+		"TCOMP-238"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Exercice B du sujet, au choix du candidat.",
+		"« Partie 1 » (source tex) écrit « Partie I », comme dans la version typ et comme la question II.2 la nomme.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

@@ -1,6 +1,6 @@
 /**
  * Cache-cache : ce que vaut une partie gagnée (lot 6, D40 à D42 du journal
- * docs/wip/qui-est-ce-progress.md).
+ * docs/archive/wip/qui-est-ce-progress.md).
  *
  * La valeur ne sert qu'au bonus de la semaine (meilleure partie de la semaine) ; la première
  * victoire du jour rapporte 1 gidouille quelle que soit sa valeur (`record_game_reward`).
@@ -31,18 +31,23 @@ const SOLO_VALUES: Record<ComputerLevel, number> = { galopin: 1, czar: 3 };
 const DUEL_VALUE = 4;
 
 /** D42 : les packs plus difficiles que les entiers, +1 */
-const PACK_BONUS: Record<PackId, number> = { 'entiers-2-99': 0, fractions: 1, figures: 1 };
+const PACK_BONUS: Record<PackId, number> = {
+	'entiers-2-99': 0,
+	fractions: 1,
+	figures: 1,
+	courbes: 1
+};
 
 // ============================================================================
 // Fonctions
 // ============================================================================
 
-/** Valeur d'une victoire contre l'ordinateur : de 1 (Galopin, entiers) à 4 (Czar, figures) */
+/** Valeur d'une victoire contre l'ordinateur : de 1 (Galopin, entiers) à 4 (Czar, figures ou courbes) */
 export function soloRewardValue(pack: PackId, level: ComputerLevel): number {
 	return SOLO_VALUES[level] + PACK_BONUS[pack];
 }
 
-/** Valeur d'un duel gagné : 4, ou 5 pour les fractions et les figures */
+/** Valeur d'un duel gagné : 4, ou 5 pour les fractions, les figures et les courbes */
 export function duelRewardValue(pack: PackId): number {
 	return DUEL_VALUE + PACK_BONUS[pack];
 }

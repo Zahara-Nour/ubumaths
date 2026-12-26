@@ -1,0 +1,165 @@
+{
+	"id": "e0f8bbb0-8381-4051-b8b2-e2e071e5f632",
+	"rangement": {
+		"noeud": "Géométrie > Solides > perspective cavalière",
+		"point": "4-028"
+	},
+	"title": "Méthode : dessiner une pyramide, préparer un patron",
+	"description": "Étapes à ranger pour dessiner une pyramide ; choisir la longueur utile à son patron, à celui d'un cône",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On dessine en perspective cavalière une pyramide régulière à base carrée. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Dessiner la base : un parallélogramme\n- Placer le centre de cette base, où ses diagonales se croisent\n- Tracer la hauteur, verticale, à partir de ce centre\n- Relier le haut de cette hauteur aux quatre sommets de la base\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le sommet se place au bout de la hauteur, la hauteur part du centre, et le centre se trouve grâce à la base : on commence donc par la base."
+				]
+			},
+			"hint": "De quoi a-t-on besoin pour savoir où placer le sommet ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide régulière à base carrée, de hauteur $[SO]$.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\npoints: O centre ABCD\nsegments: [SO], [OA]\nangles-droits: SOA\n```\n\nSur son patron, deux côtés de chaque triangle se rejoignent au sommet. Ils ont pour longueur…\n\n```choix\n- $SA$\n- $SO$\n- $OA$\n- $AB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les triangles du patron sont les faces latérales, comme $SAB$ : leurs côtés sont $[SA]$, $[SB]$ et $[AB]$.",
+					"$[SA]$ et $[SB]$ se rejoignent au sommet $S$. $[SO]$ et $[OA]$ sont à l'intérieur du solide, et $[AB]$ est un côté de la base."
+				]
+			},
+			"hint": "Nomme une face latérale : quels sont ses trois côtés ?"
+		},
+		{
+			"statement": "Un cône de révolution a pour sommet $S$ ; $O$ est le centre de sa base et $M$ un point du cercle de base.\n\n```solide\nforme: cone 2 4\nsommets: S O\n```\n\nSur son patron, la portion de disque a pour rayon…\n\n```choix\n- $SM$, la génératrice\n- $SO$, la hauteur\n- $OM$, le rayon de la base\n- $2 \\times OM$, le diamètre de la base\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La portion de disque a pour centre $S$, et son arc vient se coller sur le cercle de base : son rayon est la distance de $S$ à un point de ce cercle, $SM$.",
+					"$[SO]$ est à l'intérieur du cône : on ne le voit pas sur le patron."
+				]
+			},
+			"hint": "Quelle distance sépare le sommet du bord de la base ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Arête latérale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : demi-diagonale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté de la base",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Génératrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rayon de la base",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

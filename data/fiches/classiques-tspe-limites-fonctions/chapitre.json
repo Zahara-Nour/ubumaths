@@ -1,0 +1,41 @@
+{
+  "grade": "T_SPE",
+  "noeuds": {
+    "limites": {
+      "id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+      "nom": "Limites de fonctions"
+    },
+    "asymptotes": {
+      "id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+      "nom": "asymptotes"
+    },
+    "comparaison": {
+      "id": "e48121fd-dc80-46d0-9735-3f01e61896a9",
+      "nom": "comparaison et encadrement"
+    },
+    "croissances": {
+      "id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+      "nom": "croissances comparées"
+    },
+    "indeterminees": {
+      "id": "3192673a-3aa3-4d7c-a26c-4425a5fccbb9",
+      "nom": "formes indéterminées"
+    },
+    "point": {
+      "id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+      "nom": "limite en un point"
+    },
+    "operations": {
+      "id": "8cb01be9-5277-4b8d-ad84-49f504a2d611",
+      "nom": "opérations"
+    },
+    "derivabilite": {
+      "id": "3cfed021-5c0a-4150-8b81-2558a8561682",
+      "nom": "dérivabilité en un point"
+    }
+  },
+  "notions": [
+    "limites"
+  ],
+  "deja_en_base": []
+}

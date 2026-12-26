@@ -1,0 +1,14 @@
+{
+	"title": "Cinq questions sur une pyramide régulière à base carrée",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["geometrie-espace", "geometrie-avec-coordonnees", "geometrie-sans-coordonnees"],
+	"points": ["TSPE-336", "TSPE-339", "TSPE-345", "TSPE-365", "TSPE-366", "TSPE-367", "TSPE-368"],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : texte recoupé entre les trois versions de la source (tex, typ, image).",
+		"Barème de la consigne retiré (« Une réponse exacte rapporte un point »).",
+		"Coordonnées des six points présentées en tableau de trois lignes, pour la largeur d'un téléphone."
+	]
+}

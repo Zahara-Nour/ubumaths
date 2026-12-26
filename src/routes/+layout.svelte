@@ -71,7 +71,8 @@
 	import MathKeyboardClose from '#lib/components/MathKeyboardClose.svelte';
 	import { provideReaderGrade } from '#lib/dictionary/reader-grade.ts';
 	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
-	import type { Component } from 'svelte';
+	import { untrack, type Component } from 'svelte';
+	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
 
 	let { children, data }: { children: import('svelte').Snippet; data: LayoutData } = $props();
 
@@ -131,6 +132,18 @@
 		import('#lib/components/buddy/PalotinPresence.svelte')
 			.then((module) => (PalotinPresence = module.default))
 			.catch((e) => console.debug('[Palotin] Chargement impossible :', e));
+	});
+
+	// Panneau « Un souci ? » : chargé d'avance pour un compte connecté (une connexion coupée ne
+	// doit pas empêcher de l'ouvrir), jamais pour un visiteur
+	let ReportProblemPanel = $state<Component | null>(null);
+	const isConnected = $derived(Boolean(data.user));
+	$effect(() => {
+		if (!browser || !isConnected) return;
+		untrack(() => void bugReportsConfigStore.load());
+		import('#lib/components/bug-reports/ReportProblemPanel.svelte')
+			.then((module) => (ReportProblemPanel = module.default))
+			.catch((e) => console.debug('[Un souci ?] Chargement impossible :', e));
 	});
 
 	// Bouton « signaler » : serveur de dev seulement. `import.meta.env.DEV` est remplacé par
@@ -199,11 +212,6 @@
 <!-- « Fermer le clavier » au-dessus du clavier virtuel MathLive, tant qu'il est ouvert -->
 <MathKeyboardClose />
 
-<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît -->
-{#if PalotinPresence && isStudent}
-	<PalotinPresence />
-{/if}
-
 <!-- Bouton « signaler » : serveur de dev seulement -->
 {#if SignalerButton}
 	<SignalerButton account={feedbackAccount} />
@@ -266,3 +274,15 @@
 		</div>
 	{/if}
 </div>
+
+<!-- « Un souci ? » : panneau unique, ouvert par le bouton de la barre du haut ou d'une séance -->
+{#if ReportProblemPanel && isConnected}
+	<ReportProblemPanel />
+{/if}
+
+<!-- Palotin de l'élève : il décide lui-même des pages où il apparaît. Après la page dans le
+     DOM : en séance (z-50, à égalité), il passe devant le calque plein écran (V346) et
+     derrière les fenêtres et menus, rendus à la fin du `body` -->
+{#if PalotinPresence && isStudent}
+	<PalotinPresence />
+{/if}

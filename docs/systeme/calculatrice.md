@@ -215,9 +215,11 @@ _Vérifié le 2026-12-08._
 - **Calculs** (`CalculsApp.svelte`, `calculs.ts`) : la saisie est le `NaturalField` de l'Atelier ;
   sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par **la conduite de l'Atelier**
   (`#lib/conduite/line.ts`, [conduite.md](conduite.md), depuis B1) sur sa mémoire des noms
-  (`bareHolderOf`, `fullPrecision: true`, `readContext` pour l'unité d'angle ; voir « Les noms »
-  plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et `pnpm math`
-  (ADR 0049, complément du 2026-12-05). **La calculatrice ne calcule rien elle-même** : elle
+  (`bareHolderOf`, `fullPrecision: true`, `ungrouped: true`, `readContext` pour l'unité d'angle ;
+  voir « Les noms » plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et
+  `pnpm math` (ADR 0049, complément du 2026-12-05), aux chiffres non groupés : l'Atelier écrit
+  `250 000`, la calculatrice reçoit `250000`, qu'elle relit (`Ans`, exacte / approchée) et ne
+  groupe qu'au moment d'afficher (V354, voir « Affichage »). **La calculatrice ne calcule rien elle-même** : elle
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur, une fonction ou (avec Suites) une suite est refusée (« Cette ligne ne se garde pas dans cette
@@ -260,10 +262,13 @@ _Vérifié le 2026-12-08._
     `wordBroken`) ; `3 parmi 10` passe. Les refus du registre qui citent du LaTeX sont redits
     sans lui (`studentRefusal` : « « 80 » est écrit après une lettre… », pas de `\cdot`).
   - Lus avant la conduite (lot `calc-saisie`, 2026-12-07), hors commande en mots : les espaces de
-    milliers (`1 000 000/4` → 250 000, `THOUSANDS` ; au clavier, le champ ne met en fraction que
+    milliers (`1 000 000/4` → 250 000, `ungroupNumbers` ; au clavier, le champ ne met en fraction que
     le dernier groupe, `1\,000\,\frac{000}{4}`, et la fraction reprend tout le nombre,
-    `THOUSANDS_BEFORE_FRACTION`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
-    (`PERCENT_OF`). Une commande garde ses espaces, qui séparent ses arguments.
+    `THOUSANDS_BEFORE_FRACTION`, dans `calcTextOf`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
+    (`PERCENT_OF`). Les espaces de milliers sont lus par
+    `ungroupNumbers`, la même règle que la conduite, qui les lit aussi derrière une commande quand
+    l'espace n'y sépare pas les arguments (V353, 2026-12-22 ;
+    [ecriture-des-nombres.md](ecriture-des-nombres.md#ce-que-lélève-tape)).
   - Refusés avant la conduite (même lot) : `0^0` tapé → « 0⁰ n'est pas défini. »
     (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0).
   - Une probabilité sans déclarer X (outil 118, David, 2026-12-07) : `binomiale(10 ; 0,5 ; 3)` =
@@ -287,6 +292,11 @@ _Vérifié le 2026-12-08._
     frappe du chiffre suivant (`tidyDecimalCommas` de `NaturalField`, V236). Une réponse en texte
     (`tabuler f`, phrase et moments d'une loi) écrit le signe moins « − » au lieu du trait d'union
     du registre ; entre deux lettres, le trait d'union reste (`withMinusSigns`, V237).
+    Les chiffres sont groupés par trois dès 5 chiffres, de chaque côté de la virgule
+    ([ecriture-des-nombres.md](ecriture-des-nombres.md)), dans **toutes les applications** : la
+    réponse, mais aussi la ligne tapée une fois validée et les cases de données (V354, David,
+    2026-12-22). `calculatorMarkup` le fait pour les formules, `answerText` (avec le signe moins)
+    pour les phrases. Le champ, `Ans`, une ligne reprise et la copie gardent `250000`.
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée. Au
@@ -377,6 +387,12 @@ _Vérifié le 2026-12-08._
   non plus (MathLive écoute un élément `inputmode="none"`). Les touches passent par
   `NaturalField.press(action)`, qui insère comme une frappe (un opérateur finit le mot et sort d'un
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
+- **Exposant au clavier de l'ordinateur** (V357, `leaveNumberExponent`,
+  `src/lib/atelier/leave-exponent.ts`) : un nombre
+  reste en haut en entier, signe et virgule compris (`2^20`, `2^-3`, `2^0,5`) ; ce qui suit redescend
+  seul (`2^20+1` → 2²⁰ + 1, `x^2+1` → x² + 1). Un exposant avec une lettre (`x^n+1`) ou rempli aux
+  touches dessinées (▢^▢) se quitte par →. `smartSuperscript` de MathLive est coupé : il sortait
+  après un seul chiffre (« 2²0 »).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
     collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres » ; ⇥ dans Statistiques, `n` dans Suites) ; bloc de 12 touches par préréglage en Calculs, propre à l'application en Statistiques (3 touches de grille), Résoudre et Suites (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
@@ -438,6 +454,10 @@ _Vérifié le 2026-12-08._
     (`body.calculatrice-barre`) : dernière saisie à gauche (la toucher rouvre), dernière valeur
     à droite (la toucher copie ; deux valeurs → « Valeur exacte » / « Valeur approchée », ou
     « Écriture décimale » quand c'est `=`).
+  - **En séance plein écran** (`/automaths/test`), la série est un calque fixe
+    (`.series-fullscreen`, z-50) que les marges du `body` ne bougent pas : le calque s'arrête au
+    bord du panneau (`right: 24rem`) ou garde la place de la barre en bas ; la barre est en z-50,
+    par-dessus lui (E121 ; `e2e/verifs/calc-plein-ecran.spec.ts`).
   - Une calculatrice **neuve par question**, rien dans le navigateur ; fermée ou repliée, elle
     reste montée (la saisie en cours survit).
 - **Copie** (`copyChoices`) : dans le dernier champ réponse touché de la carte, sinon le premier ;
@@ -445,7 +465,7 @@ _Vérifié le 2026-12-08._
   champ réponse (carte de cours), pas de copie. Une réponse en texte, un refus, l'aide : rien.
 - **Ctrl + K** : la dernière calculatrice montée dont le bouton se voit (l'aperçu garde ses
   onglets cachés montés).
-- **Boutons flottants** marqués `data-sous-calculatrice` (signaler un bug, compagnon) : masqués
+- **Boutons flottants** marqués `data-sous-calculatrice` (compagnon) : masqués
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 

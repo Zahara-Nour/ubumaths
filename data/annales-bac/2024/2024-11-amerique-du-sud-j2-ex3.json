@@ -1,0 +1,28 @@
+{
+	"title": "Une fonction, une suite d'intégrales et un domaine hachuré",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"derivation",
+		"exponentielle",
+		"limites-fonctions",
+		"calcul-integral"
+	],
+	"points": [
+		"TSPE-580",
+		"TSPE-581",
+		"TSPE-413",
+		"TSPE-416",
+		"TSPE-487",
+		"TSPE-488",
+		"TSPE-491",
+		"1SPE-251"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Partie 2, Q.2 : « intégration par partie » corrigé en « par parties ». Partie 3 : « ci-contre » écrit « ci-dessous ».",
+		"Figure : fenêtre élargie en abscisse (−7 à 9 au lieu de −3 à 5) pour garder un repère orthonormé dans le cadre 4/3 du bloc courbe ; graduée de 1 en 1 au lieu des vecteurs i et j ; la lettre D n'est pas écrite dans le domaine (le bloc courbe ne le permet pas)."
+	]
+}

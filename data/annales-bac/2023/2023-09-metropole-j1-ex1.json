@@ -1,0 +1,16 @@
+{
+	"title": "Quatre questions : primitive, deux suites et un seuil",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["primitives", "exponentielle", "suites"],
+	"points": ["TSPE-468", "TSPE-626", "1SPE-216", "TSPE-392", "1SPE-237", "TCOMP-350", "TCOMP-216"],
+	"tags": ["python"],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : texte comparé à deux transcriptions et à leur image.",
+		"Question 3 : « u=1,2*u+12 » corrigé en « u = 1.2*u + 12 » (la virgule n'est pas un signe décimal en Python).",
+		"Consigne commune aux questions 3 et 4 : la définition de la suite est mise sur deux lignes.",
+		"Points-virgules de fin de réponse retirés.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

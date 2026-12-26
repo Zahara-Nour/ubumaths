@@ -54,7 +54,7 @@ type Row = Record<string, unknown> & { id: string; updated_at: string | null };
 
 const BACKUP_DIR = 'data/migration-output/backups';
 const TEMPLATE_FIELDS = ['variations', 'shared', 'options', 'test_specs'] as const;
-const EXERCISE_FIELDS = ['variations', 'shared', 'variables', 'resources'] as const;
+const EXERCISE_FIELDS = ['variations', 'shared', 'resources'] as const;
 
 /** L'inventaire de prod du 2026-10-21 */
 const TARGETS: readonly Target[] = [

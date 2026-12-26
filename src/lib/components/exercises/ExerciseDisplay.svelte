@@ -43,6 +43,7 @@
 	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 	import InCorrection from '#lib/components/markdown/InCorrection.svelte';
+	import { provideWorkInProgress } from '#lib/components/bug-reports/work-in-progress.svelte.ts';
 
 	interface Props {
 		exercise: Exercise;
@@ -52,7 +53,7 @@
 		showSolution?: boolean;
 		/** Explicit variation index (for exercises with variations) */
 		variationIndex?: number;
-		/** Explicit seed for parameterized exercises */
+		/** Explicit seed for parameterized exercises (the page then owns the redraw button) */
 		seed?: number;
 	}
 
@@ -190,14 +191,27 @@
 	 */
 	let genericFunctionsConfig = $derived(toGenericFunctionsConfig(exercise.generic_functions));
 
-	// Variables où qu'elles soient : `shared`, niveaux de guidage, ou colonne
-	// `variables` (ancien format). Décide de l'affichage des boutons de tirage.
+	// Variables communes (`shared`) ou d'un niveau de guidage. Décide de l'affichage des
+	// boutons de tirage.
 	let hasVariables = $derived(isParameterized(exercise));
 
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(exercise.topic));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exerciseCapitalPairs(exercise.themes));
 	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'un exercice (Q-F-1, L1f-b)
 	provideLawCursorOff();
+
+	// « Un souci ? » : cet exercice et son tirage, lus à l'ouverture du panneau
+	let contentElement = $state<HTMLElement>();
+	provideWorkInProgress(
+		() => ({
+			kind: 'exercise',
+			id: exercise.id,
+			...(exercise.title && { title: exercise.title.slice(0, 200) }),
+			...(currentInstance && { seed: currentInstance.seed }),
+			...(variationIndex !== undefined && { variation: variationIndex })
+		}),
+		() => contentElement
+	);
 </script>
 
 <!-- ============================================================================ -->
@@ -235,7 +249,8 @@
 <!-- ============================================================================ -->
 <!-- ON-DEMAND REGENERATION BUTTON (Student Practice) -->
 <!-- ============================================================================ -->
-{#if exercise.distribution_mode === 'on_demand' && mode === 'instance' && hasVariables}
+<!-- Graine imposée par la page (page publique) : c'est elle qui tire, par « Régénérer » -->
+{#if exercise.distribution_mode === 'on_demand' && mode === 'instance' && hasVariables && seed === undefined}
 	<div class="mb-4 flex justify-end">
 		<Button onclick={generateInstance} variant="outline" size="sm">🎲 Nouveau problème</Button>
 	</div>
@@ -259,61 +274,64 @@
 		<div class="h-8 w-8 animate-spin rounded-full border-b-2 border-primary"></div>
 	</div>
 {:else}
-	<!-- ============================================================================ -->
-	<!-- STATEMENT -->
-	<!-- ============================================================================ -->
-	<div class="exercise-statement exercise-content">
-		<MarkdownRenderer
-			content={displayStatementMd}
-			genericFunctions={genericFunctionsConfig}
-			hints={displayHints}
-		/>
-	</div>
+	<!-- Énoncé et solution : visible tant que l’un des deux est à l’écran (« Un souci ? ») -->
+	<div bind:this={contentElement}>
+		<!-- ============================================================================ -->
+		<!-- STATEMENT -->
+		<!-- ============================================================================ -->
+		<div class="exercise-statement exercise-content">
+			<MarkdownRenderer
+				content={displayStatementMd}
+				genericFunctions={genericFunctionsConfig}
+				hints={displayHints}
+			/>
+		</div>
 
-	<!-- ============================================================================ -->
-	<!-- SOLUTION TOGGLE -->
-	<!-- ============================================================================ -->
-	<div class="mt-6 flex items-center justify-between border-t border-border pt-4">
-		<Button onclick={() => (showSolution = !showSolution)} variant="secondary" size="sm">
-			{showSolution ? 'Masquer' : 'Afficher'} la solution
-		</Button>
+		<!-- ============================================================================ -->
+		<!-- SOLUTION TOGGLE -->
+		<!-- ============================================================================ -->
+		<div class="mt-6 flex items-center justify-between border-t border-border pt-4">
+			<Button onclick={() => (showSolution = !showSolution)} variant="secondary" size="sm">
+				{showSolution ? 'Masquer' : 'Afficher'} la solution
+			</Button>
 
-		{#if mode === 'template' && currentInstance && hasVariables}
-			<details class="text-sm">
-				<summary class="cursor-pointer text-muted-foreground hover:text-foreground">
-					Valeurs des variables
-				</summary>
-				<div class="mt-2 rounded-lg bg-muted p-3">
-					<table class="w-full text-sm">
-						<tbody>
-							{#each currentInstance.resolvedVariables as variable (variable.name)}
-								<tr class="border-b border-border last:border-0">
-									<td class="py-1 pr-4 font-mono font-medium">{variable.name}</td>
-									<td class="py-1 font-mono">{variable.value}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</details>
+			{#if mode === 'template' && currentInstance && hasVariables}
+				<details class="text-sm">
+					<summary class="cursor-pointer text-muted-foreground hover:text-foreground">
+						Valeurs des variables
+					</summary>
+					<div class="mt-2 rounded-lg bg-muted p-3">
+						<table class="w-full text-sm">
+							<tbody>
+								{#each currentInstance.resolvedVariables as variable (variable.name)}
+									<tr class="border-b border-border last:border-0">
+										<td class="py-1 pr-4 font-mono font-medium">{variable.name}</td>
+										<td class="py-1 font-mono">{variable.value}</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+				</details>
+			{/if}
+		</div>
+
+		<!-- ============================================================================ -->
+		<!-- SOLUTION -->
+		<!-- ============================================================================ -->
+		{#if showSolution}
+			<div class="solution exercise-content mt-6 rounded-lg border border-border bg-muted/30 p-4">
+				<h3 class="mb-3 text-lg font-semibold text-foreground">Solution</h3>
+				<InCorrection>
+					<MarkdownRenderer
+						content={displaySolutionMd}
+						genericFunctions={genericFunctionsConfig}
+						hints={displayHints}
+					/>
+				</InCorrection>
+			</div>
 		{/if}
 	</div>
-
-	<!-- ============================================================================ -->
-	<!-- SOLUTION -->
-	<!-- ============================================================================ -->
-	{#if showSolution}
-		<div class="solution exercise-content mt-6 rounded-lg border border-border bg-muted/30 p-4">
-			<h3 class="mb-3 text-lg font-semibold text-foreground">Solution</h3>
-			<InCorrection>
-				<MarkdownRenderer
-					content={displaySolutionMd}
-					genericFunctions={genericFunctionsConfig}
-					hints={displayHints}
-				/>
-			</InCorrection>
-		</div>
-	{/if}
 {/if}
 
 <style>

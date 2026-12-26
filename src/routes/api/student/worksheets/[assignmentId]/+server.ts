@@ -40,11 +40,11 @@
  *   (`copyExerciseOrder`) et `shuffled: true`.
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
-import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { withLineContents } from '#lib/server/worksheets/line-contents.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
-import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -88,6 +88,8 @@ import {
 	toAnswerFrameLines
 } from '#lib/worksheets/document/answer-frame-lines.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchTagNamesForResources } from '#lib/server/resource-tags.ts';
+import { isGreatClassic } from '#lib/exercises/great-classic.ts';
 
 const logger = createServerLogger('api/student/worksheets/[assignmentId]/+server');
 
@@ -145,7 +147,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				instructions,
 				available_from,
 				closes_at,
-				show_corrections,
 				worksheets!inner (
 					id,
 					title,
@@ -222,11 +223,9 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					id,
 					title,
 					translations,
-					variables,
 					resources,
-					topic
-				),
-				${WORKSHEET_LINE_VERSION}
+					${EXERCISE_THEME_LINKS}
+				)
 			`
 			)
 			// La version de la fiche que lit l'élève (ADR 0050, Q30) ; la RLS ne lui montre de toute
@@ -242,9 +241,10 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		// (« 3+ », trous ; ADR 0050 point 10). La RLS montre à l'élève les lignes de toutes ses
 		// affectations de la version (F2) : la copie ne garde que celles de celle-ci.
 		const trackLabels = await fetchStudentTrackLabels(locals.supabase, assignmentId);
-		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
-			withLineVersion(line)
+		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière. Lue par le serveur,
+		// pour les seules lignes que la RLS vient de rendre : elle porte la correction
+		const worksheetExercises = await withLineContents(
+			keepTrackLines(worksheetLines ?? [], trackLabels)
 		);
 
 		// Fetch worksheet sections
@@ -268,6 +268,15 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			assignmentId,
 			exerciseIds
 		);
+
+		// Mention « Grand classique », d'après le tag ; illisible : la fiche s'ouvre sans elle
+		const tagsByExercise = await fetchTagNamesForResources(
+			locals.supabase,
+			'exercise',
+			worksheetExercises.flatMap(
+				(we) => getFirstOrSelf(we.exercise as unknown as ExerciseData | null)?.id ?? []
+			)
+		).catch((): Map<string, string[]> => new Map());
 
 		// Language of the whole sheet: exercise content and PDF chrome alike.
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
@@ -367,9 +376,11 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				exerciseView.generic_functions = exerciseData.generic_functions;
 			}
 
-			// Sens de `AB` (longueur ou produit) résolu ici depuis le thème (Q-J) :
+			// Sens de `AB` (longueur ou produit) déjà résolu depuis les thèmes (Q-J) :
 			// la vue reçoit le sens, pas le thème.
-			exerciseView.capital_pairs = exerciseCapitalPairs(exerciseData.topic);
+			exerciseView.capital_pairs = exerciseData.capital_pairs;
+
+			if (isGreatClassic(tagsByExercise.get(exerciseData.id))) exerciseView.great_classic = true;
 
 			// Add hints if present (from the version given)
 			if (hints && hints.length > 0) {
@@ -418,7 +429,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			instructions: assignment.instructions,
 			available_from: assignment.available_from,
 			closes_at: assignment.closes_at,
-			show_corrections: assignment.show_corrections ?? false,
+			// Ce que l'élève peut lire, pas l'interrupteur du prof (L239)
+			show_corrections: exercises.some((exercise) => exercise.correction_visible),
 			class_name: studentClass?.name || null,
 			read_only: readOnly,
 			...(shuffledRows ? { shuffled: true } : {}),

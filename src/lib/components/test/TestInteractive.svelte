@@ -60,6 +60,8 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
+	import PalotinSeanceBadge from '#lib/components/buddy/PalotinSeanceBadge.svelte';
+	import ReportProblemButton from '#lib/components/bug-reports/ReportProblemButton.svelte';
 	import { automathsQuitLink, CART_RETURN, type ReturnLink } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { ArrowLeft, LogIn } from '@lucide/svelte';
@@ -360,6 +362,8 @@
 						/>
 						<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
 						<EasyReadingToggle />
+						<PalotinSeanceBadge />
+						<ReportProblemButton place="page" />
 					</div>
 					<div>
 						<h1 class="text-2xl font-bold">
@@ -405,6 +409,7 @@
 						size="lg"
 						{collectOnly}
 						unitKeys={currentItem.unitKeys}
+						reportSource={currentItem.reportSource}
 						showCalculator
 						centerBlanks
 					/>

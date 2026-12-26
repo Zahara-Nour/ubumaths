@@ -1,0 +1,161 @@
+{
+  "fiche": "Probabilités · Grands classiques",
+  "fiche_en": "Probability · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "Aux origines des probabilités",
+      "position": 1,
+      "en": "The origins of probability"
+    },
+    {
+      "id": "S2",
+      "title": "Des jeux qui surprennent",
+      "position": 2,
+      "en": "Surprising games"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le pari du chevalier de Méré",
+      "en_title": "The Chevalier de Méré's bet",
+      "category": "application",
+      "noeuds": [
+        "epreuves",
+        "esperance"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "1SPE-343",
+        "1SPE-426",
+        "1SPE-345",
+        "1SPE-358",
+        "1SPE-351"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S1",
+      "title": "Le problème des partis",
+      "en_title": "The problem of points",
+      "category": "application",
+      "noeuds": [
+        "epreuves",
+        "totales",
+        "esperance"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "1SPE-343",
+        "1SPE-426",
+        "1SPE-340",
+        "1SPE-358"
+      ]
+    },
+    {
+      "key": "C03",
+      "section": "S1",
+      "title": "Le paradoxe du grand-duc de Toscane",
+      "en_title": "The Grand Duke of Tuscany's paradox",
+      "category": "application",
+      "noeuds": [
+        "loi",
+        "esperance",
+        "variance",
+        "equiprobabilite"
+      ],
+      "themes": [
+        "Probabilités simples",
+        "Variables aléatoires",
+        "Échantillonnage"
+      ],
+      "points": [
+        "1SPE-355",
+        "1SPE-351",
+        "1SPE-357"
+      ]
+    },
+    {
+      "key": "C04",
+      "section": "S2",
+      "title": "Des dés qui se battent en rond",
+      "en_title": "Dice that beat each other in a circle",
+      "category": "application",
+      "noeuds": [
+        "loi",
+        "epreuves",
+        "esperance",
+        "variance"
+      ],
+      "themes": [
+        "Probabilités conditionnelles",
+        "Variables aléatoires"
+      ],
+      "points": [
+        "1SPE-338",
+        "1SPE-355",
+        "1SPE-356",
+        "1SPE-357",
+        "1SPE-358"
+      ]
+    },
+    {
+      "key": "C05",
+      "section": "S2",
+      "title": "Doubler sa mise à chaque perte",
+      "en_title": "Doubling the stake after every loss",
+      "category": "application",
+      "noeuds": [
+        "esperance",
+        "loi",
+        "epreuves",
+        "simulation",
+        "geoSomme"
+      ],
+      "themes": [
+        "Variables aléatoires",
+        "Suites"
+      ],
+      "points": [
+        "1SPE-358",
+        "1SPE-355",
+        "1SPE-345",
+        "1SPE-362",
+        "1SPE-227"
+      ]
+    },
+    {
+      "key": "C06",
+      "section": "S2",
+      "title": "Le paradoxe de Saint-Pétersbourg",
+      "en_title": "The St Petersburg paradox",
+      "category": "application",
+      "noeuds": [
+        "esperance",
+        "loi",
+        "variance",
+        "simulation",
+        "geoSomme"
+      ],
+      "themes": [
+        "Variables aléatoires",
+        "Suites"
+      ],
+      "points": [
+        "1SPE-358",
+        "1SPE-355",
+        "1SPE-357",
+        "1SPE-362",
+        "1SPE-227"
+      ]
+    }
+  ]
+}

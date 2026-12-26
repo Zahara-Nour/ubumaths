@@ -128,6 +128,10 @@ Risque : les plus faibles bloquent → un coup de pouce de Conscience (montre la
 
 ### 3. Les Épures d'Achras (défis de construction, comme Euclidea) — M
 
+> **Fait** (décembre 2026) : `/games/epures`, campagne, épure du jour et classement de l'école. Journal :
+> [epures-achras](../archive/wip/epures-achras-progress.md). Suite possible, une deuxième campagne :
+> [futurs-chantiers.md](futurs-chantiers.md). Le texte ci-dessous est l'idée de départ.
+
 **Le jeu.** « Construis le milieu de [AB] », « la perpendiculaire passant par C », « le centre de ce
 cercle »… avec les instruments, en un **nombre de gestes limité**. Une étoile pour une
 construction juste, deux en dessous du budget, trois pour la plus courte connue. La figure reste
@@ -294,7 +298,7 @@ blocs » fait chercher les boucles.
 - **Collège d'abord**, en commençant par les Comptes de Mère Ubu comme premier essai de la chaîne :
   chantier `comptes-mere-ubu` ([journal archivé](../archive/wip/comptes-mere-ubu-progress.md)) : bloc ` ```rayer ` et 6 modèles
   publiés (outil n° 126), puis jeux de classe, Descente et récréation ; la démarche est dans
-  [nouveau-defi.md](../pratiques/nouveau-defi.md), à suivre pour les défis suivants. Ensuite les Épures d'Achras, puis les Péages pour le lycée.
+  [nouveau-defi.md](../pratiques/nouveau-defi.md), à suivre pour les défis suivants. Ensuite les Épures d'Achras (faites, décembre 2026), puis les Péages pour le lycée.
 - **Compendium** : un nom n'y entre que quand son jeu est lancé, en phase 0.
 
 ## Ce qui existe (vérifié en décembre 2026)

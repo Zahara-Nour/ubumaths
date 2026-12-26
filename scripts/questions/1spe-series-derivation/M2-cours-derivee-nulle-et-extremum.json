@@ -22,7 +22,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Contre-exemple : $f(x)=x^3$. On a $f'(0)=0$, mais $f$ est croissante sur $\\mathbb{R}$ : pas d'extremum en $0$.",
+					"{{solution:html}}. Contre-exemple : $f(x)=x^3$. On a $f'(0)=0$, mais $f$ est croissante sur $\\mathbb{R}$ : pas d'extremum en $0$.",
 					"Il faut que $f'$ **change de signe** en $a$."
 				]
 			},
@@ -38,7 +38,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} Si $f'$ passe de $+$ à $-$, $f$ croît puis décroît : maximum en $a$.",
+					"{{solution:html}}. Si $f'$ passe de $+$ à $-$, $f$ croît puis décroît : maximum en $a$.",
 					"Si $f'$ passe de $-$ à $+$ : minimum en $a$."
 				]
 			},
@@ -54,7 +54,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}} $f'(0)=3\\times0^2=0$, mais $f'(x)=3x^2\\geqslant0$ ne change pas de signe : $f$ est croissante sur $\\mathbb{R}$.",
+					"{{solution:html}}. $f'(0)=3\\times0^2=0$, mais $f'(x)=3x^2\\geqslant0$ ne change pas de signe : $f$ est croissante sur $\\mathbb{R}$.",
 					"Pas d'extremum en $0$."
 				]
 			},

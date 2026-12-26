@@ -1,0 +1,78 @@
+{
+  "fiche": "Extremums · Grands classiques",
+  "fiche_en": "Maxima and minima · Great classics",
+  "sections": [
+    {
+      "id": "S1",
+      "title": "La plus grande aire",
+      "position": 1,
+      "en": "The largest area"
+    },
+    {
+      "id": "S2",
+      "title": "Le plus court chemin",
+      "position": 2,
+      "en": "The shortest path"
+    }
+  ],
+  "exercises": [
+    {
+      "key": "C01",
+      "section": "S1",
+      "title": "Le plus grand rectangle dans un triangle",
+      "en_title": "The largest rectangle in a triangle",
+      "category": "application",
+      "noeuds": [
+        "extremums",
+        "variations",
+        "thales",
+        "litteral",
+        "aireTriangle"
+      ],
+      "themes": [
+        "Optimisation",
+        "Généralités sur les fonctions",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "2-353",
+        "2-346",
+        "2-345",
+        "2-473",
+        "2-349",
+        "2-275",
+        "3-060",
+        "5-061"
+      ]
+    },
+    {
+      "key": "C02",
+      "section": "S2",
+      "title": "La fourmi sur la boîte",
+      "en_title": "The ant on the box",
+      "category": "application",
+      "noeuds": [
+        "extremums",
+        "pythagore",
+        "patrons",
+        "thales",
+        "boucleFor"
+      ],
+      "themes": [
+        "Optimisation",
+        "Géométrie dans l'espace",
+        "Géométrie : mesures"
+      ],
+      "points": [
+        "2-353",
+        "2-346",
+        "2-350",
+        "2-361",
+        "2-226",
+        "4-034",
+        "5-049",
+        "3-060"
+      ]
+    }
+  ]
+}

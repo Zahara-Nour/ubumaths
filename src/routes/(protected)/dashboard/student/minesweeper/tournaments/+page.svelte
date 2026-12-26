@@ -24,10 +24,10 @@
 </script>
 
 <svelte:head>
-	<title>Tournois - Demineur | Chiphre</title>
+	<title>Tournois - Démineur | Chiphre</title>
 	<meta
 		name="description"
-		content="Participez aux tournois de demineur et affrontez d'autres joueurs"
+		content="Participez aux tournois de démineur et affrontez d'autres joueurs"
 	/>
 </svelte:head>
 
@@ -74,7 +74,7 @@
 
 		<div class="space-y-4">
 			<h2 class="text-2xl font-bold text-foreground">
-				Tournois a venir
+				Tournois à venir
 				<span class="ml-2 text-lg font-normal text-muted-foreground">
 					({upcomingTournaments.length})
 				</span>
@@ -94,7 +94,7 @@
 
 		<div class="space-y-4">
 			<h2 class="text-2xl font-bold text-foreground">
-				Tournois termines
+				Tournois terminés
 				<span class="ml-2 text-lg font-normal text-muted-foreground">
 					({completedTournaments.length})
 				</span>

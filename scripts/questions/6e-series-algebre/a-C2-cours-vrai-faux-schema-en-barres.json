@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La longueur d'une barre représente la quantité : **même longueur, même quantité**.\n\n```schema-barres\nTom : ?\nLéa : ?\n```\n\n",
+					"{{solution:html}}. La longueur d'une barre représente la quantité : **même longueur, même quantité**.\n\n```schema-barres\nTom : ?\nLéa : ?\n```\n\n",
 					"C'est ce qui permet, en enlevant les écarts, de se ramener à des parts égales."
 				]
 			},
@@ -48,7 +48,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Léa a **plus** de billes que Tom : c'est **sa** barre qui est la plus longue. Elle a la longueur de celle de Tom, plus l'écart de ${{d}}$ billes au bout.\n\n```schema-barres\nTom : ? (3)\nLéa : ? (3) ; {{d}} (1,5)\n```\n\n",
+					"{{solution:html}}. Léa a **plus** de billes que Tom : c'est **sa** barre qui est la plus longue. Elle a la longueur de celle de Tom, plus l'écart de ${{d}}$ billes au bout.\n\n```schema-barres\nTom : ? (3)\nLéa : ? (3) ; {{d}} (1,5)\n```\n\n",
 					"« De plus » se dessine en **allongeant** la barre de celle qui en a le plus."
 				]
 			},
@@ -70,7 +70,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}« ${{n}}$ fois plus » : la barre de Léa est **${{n}}$ fois** celle de Tom, donc ${{n}}$ parts égales à la barre de Tom.\n\n```schema-barres\nTom : ?\nLéa : ? ; ?{{if:n>2| ; ?|}}{{if:n>3| ; ?|}}{{if:n>4| ; ?|}}\n```\n\n"
+					"{{solution:html}}. « ${{n}}$ fois plus » : la barre de Léa est **${{n}}$ fois** celle de Tom, donc ${{n}}$ parts égales à la barre de Tom.\n\n```schema-barres\nTom : ?\nLéa : ? ; ?{{if:n>2| ; ?|}}{{if:n>3| ; ?|}}{{if:n>4| ; ?|}}\n```\n\n"
 				]
 			},
 			"hint": "« Fois plus » : combien de fois la barre de Tom faut-il pour faire celle de Léa ?"

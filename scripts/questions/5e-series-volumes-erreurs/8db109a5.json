@@ -1,0 +1,286 @@
+{
+	"id": "8db109a5-ea7a-41e6-9a6d-62caed1160de",
+	"title": "Aire d'un disque : valeur exacte",
+	"description": "Donner l'aire exacte d'un disque en fonction de π, à partir du rayon (3 cm : 9π cm²) ou du diamètre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r^2}}\\pi",
+					"expectedErrors": [
+						{
+							"label": "Un seul rayon",
+							"answer": "{{eval:r;d}}\\pi",
+							"message": "Tu n'as utilisé le rayon qu'une fois : l'aire est $\\pi \\times R \\times R$."
+						},
+						{
+							"label": "Périmètre",
+							"answer": "{{if:r!=2|{{eval:2*r;d}}|{{eval:r;d}}}}\\pi",
+							"message": "C'est le périmètre du disque : l'aire est $\\pi \\times R \\times R$."
+						},
+						{
+							"label": "Sans π",
+							"answer": "{{eval:r*r;d}}",
+							"message": "On demande la valeur exacte : garde $\\pi$ dans le résultat."
+						}
+					]
+				}
+			],
+			"statement": "Donne la valeur **exacte** de l'aire d'un disque de rayon ${{r}}~\\unit{cm}$ (en fonction de $\\pi$).\n\n$?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Aire d'un disque.** $\\text{Aire} = \\pi \\times \\text{rayon} \\times \\text{rayon} = \\pi r^2$. Le rayon est la moitié du diamètre.",
+					"$\\pi \\times {{r}} \\times {{r}} = \\textcolor{{{color:primary.0}}}{{{eval:r^2}}\\pi~\\unit{cm^2}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r^2}}\\pi",
+					"expectedErrors": [
+						{
+							"label": "Diamètre pour rayon",
+							"answer": "{{eval:d*d;d}}\\pi",
+							"message": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+						},
+						{
+							"label": "Périmètre",
+							"answer": "{{if:r!=2|{{eval:d;d}}|{{eval:d*d;d}}}}\\pi",
+							"message": "C'est le périmètre du disque : l'aire est $\\pi \\times R \\times R$."
+						},
+						{
+							"label": "Sans π",
+							"answer": "{{eval:r*r;d}}",
+							"message": "On demande la valeur exacte : garde $\\pi$ dans le résultat."
+						}
+					]
+				}
+			],
+			"statement": "Donne la valeur **exacte** de l'aire d'un disque de diamètre ${{d}}~\\unit{cm}$ (en fonction de $\\pi$).\n\n$?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Aire d'un disque.** $\\text{Aire} = \\pi \\times \\text{rayon} \\times \\text{rayon} = \\pi r^2$. Le rayon est la moitié du diamètre.",
+					"Le rayon est ${{d}}~\\unit{cm} \\div 2 = {{r}}~\\unit{cm}$.",
+					"$\\pi \\times {{r}} \\times {{r}} = \\textcolor{{{color:primary.0}}}{{{eval:r^2}}\\pi~\\unit{cm^2}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9\\pi"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Rayon 3 : 9π",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6\\pi"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Erreur : 6π (périmètre)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Erreur : 9 (π oublié)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9\\times\\pi"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "9 × π accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\pi\\times9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "π × 9 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["28,26"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "Valeur approchée 28,26 refusée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3^2\\pi"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"r": "3"
+			},
+			"description": "3²π : calcul pas fini",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["25\\pi"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "10",
+				"r": "5"
+			},
+			"description": "Diamètre 10 : 25π",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["100\\pi"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "10",
+				"r": "5"
+			},
+			"description": "Erreur : 100π (diamètre au carré)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10\\pi"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "10",
+				"r": "5"
+			},
+			"description": "Erreur : 10π",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé le rayon qu'une fois : l'aire est $\\pi \\times R \\times R$."
+			},
+			"variables": {
+				"r": "6"
+			},
+			"description": "Erreur prévue : Un seul rayon",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du disque : l'aire est $\\pi \\times R \\times R$."
+			},
+			"variables": {
+				"r": "6"
+			},
+			"description": "Erreur prévue : Périmètre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la valeur exacte : garde $\\pi$ dans le résultat."
+			},
+			"variables": {
+				"r": "6"
+			},
+			"description": "Erreur prévue : Sans π",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["144\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."
+			},
+			"variables": {
+				"r": "6",
+				"d": "12"
+			},
+			"description": "Erreur prévue : Diamètre pour rayon",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["12\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le périmètre du disque : l'aire est $\\pi \\times R \\times R$."
+			},
+			"variables": {
+				"r": "6",
+				"d": "12"
+			},
+			"description": "Erreur prévue : Périmètre",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la valeur exacte : garde $\\pi$ dans le résultat."
+			},
+			"variables": {
+				"r": "6",
+				"d": "12"
+			},
+			"description": "Erreur prévue : Sans π",
+			"variationIndex": 1
+		}
+	]
+}

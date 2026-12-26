@@ -1,0 +1,121 @@
+{
+	"id": "7fef154e-7a78-491f-9114-02e28f203a0a",
+	"title": "Cours : effet d'une translation, vrai ou faux",
+	"description": "Vrai ou faux : une translation fait tourner (faux) ; flèches de même direction, sens, longueur ; même orientation",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pense au mot « glisser ».",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Une translation peut faire tourner une figure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une translation fait seulement **glisser** la figure : elle ne la fait ni tourner ni retourner.",
+					"Une figure qui a tourné est l'image par une autre transformation (un demi-tour, par exemple)."
+				]
+			}
+		},
+		{
+			"hint": "Le déplacement de $A$ à $B$ change-t-il d'un point à l'autre ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Les flèches qui vont de chaque point d'une figure à son image par une translation ont toutes la même direction, le même sens et la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Chaque point fait **le même déplacement**, celui de $A$ à $B$ : les flèches sont parallèles, de même sens et de même longueur."
+				]
+			}
+		},
+		{
+			"hint": "Une figure qui glisse sur la table se retourne-t-elle ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Une figure et son image par une translation ont la même orientation : on passe de l'une à l'autre sans la retourner.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. La figure glisse sans tourner ni se retourner : elle garde son orientation.",
+					"C'est ce qui la distingue de son image par une symétrie axiale, qui est retournée."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

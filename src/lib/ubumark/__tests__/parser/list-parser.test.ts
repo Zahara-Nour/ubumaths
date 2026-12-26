@@ -547,3 +547,133 @@ describe('paragraphe entre deux sous-listes', () => {
 		]);
 	});
 });
+
+// Écart V388 (2026-12-25) : dans une sous-question, un paragraphe écrit après des puces,
+// aligné sur leur tiret, était rangé dans la dernière puce
+describe('paragraphe après les puces d’une sous-question', () => {
+	/** Plan d'une liste : une ligne par bloc, en retrait selon la profondeur */
+	function outline(blocks: readonly { type: string }[], depth = 0): string[] {
+		const pad = '  '.repeat(depth);
+		return blocks.flatMap((block) => {
+			if (block.type === 'list') {
+				const list = block as ListNode;
+				return list.items.flatMap((item) => [
+					`${pad}${list.ordered ? '1.' : '-'}`,
+					...outline(item.children, depth + 1)
+				]);
+			}
+			const children = 'children' in block ? (block.children as { content?: string }[]) : [];
+			return [`${pad}${children[0]?.content ?? block.type}`];
+		});
+	}
+	const subQuestion = ['1. Un', '   1. A', '   2. Deux cas', '      - premier', '      - second'];
+	const before = ['1.', '  Un', '  1.', '    A', '  1.', '    Deux cas'];
+	const bullets = ['    -', '      premier', '    -', '      second'];
+	const plan = (lines: string[]) => outline(parseList(lines));
+	const markdownPlan = (lines: string[]) => outline(parseMarkdown(lines.join('\n')).children);
+
+	it('appartient à la sous-question, avec ou sans ligne vide', () => {
+		const expected = [...before, ...bullets, '    conclusion'];
+		expect(plan([...subQuestion, '', '      conclusion'])).toEqual(expected);
+		expect(plan([...subQuestion, '      conclusion'])).toEqual(expected);
+	});
+
+	it('sous-question en lettre, puis la suivante', () => {
+		expect(
+			plan(['1.', '   a. Cas', '      - p', '', '      Un.', '', '      Deux.', '', '   b. Fin'])
+		).toEqual([
+			'1.',
+			'  1.',
+			'    Cas',
+			'    -',
+			'      p',
+			'    Un.',
+			'    Deux.',
+			'  1.',
+			'    Fin'
+		]);
+	});
+
+	it('plus à droite que le tiret : reste dans la puce', () => {
+		expect(plan([...subQuestion, '', '        détail'])).toEqual([
+			...before,
+			...bullets,
+			'      détail'
+		]);
+	});
+
+	it('un bloc de code ouvert dans la puce et mal aligné n’est pas coupé', () => {
+		expect(
+			plan(['1. Un', '   1. A', '      - p', '        ```', '      x', '        ```'])
+		).toEqual(['1.', '  Un', '  1.', '    A', '    -', '      p', '      ```\nx\n  ```']);
+	});
+
+	it.each([
+		['premier niveau', ['1. Un', '   - p'], '   ', 1],
+		['sous-question', ['1. Un', '   1. A', '      - p'], '      ', 2]
+	])('%s : tableau, bloc de code et lignes suivies restent entiers', (_, head, pad, depth) => {
+		const after = (body: string[]) =>
+			markdownPlan([...head, '', ...body.map((line) => (line ? pad + line : ''))])
+				.filter((line) => line.search(/\S/) === 2 * depth && !/^\s*(-|1\.|Un|A)$/.test(line))
+				.map((line) => line.trim());
+		expect(after(['| x | y |', '|---|---|', '| 1 | 2 |'])).toEqual(['table']);
+		expect(after(['Texte :', '```python', 'a = 1', '', 'b = 2', '```', 'Suite.'])).toEqual([
+			'Texte :',
+			'code-block',
+			'Suite.'
+		]);
+	});
+
+	it('le bloc de code garde ses lignes vides', () => {
+		const lines = ['1. Un', '   - p', '', '   ```python', '   a = 1', '', '   b = 2', '   ```'];
+		expect(JSON.stringify(parseMarkdown(lines.join('\n')))).toContain('a = 1\\n\\nb = 2');
+	});
+
+	it('un saut de ligne dur garde la suite dans la puce', () => {
+		for (const end of ['\\', '  ']) {
+			expect(plan(['1. Un', '   1. A', `      - p${end}`, '      suite'])).toEqual([
+				'1.',
+				'  Un',
+				'  1.',
+				'    A',
+				'    -',
+				`      p${end}\nsuite`
+			]);
+		}
+	});
+
+	it('une image ou une formule collée au tableau ou au bloc de code garde son bloc', () => {
+		const types = (body: string[]) => {
+			const list = parseMarkdown(['1. Un', '   - p', '', ...body.map((l) => `   ${l}`)].join('\n'));
+			return (list.children[0] as ListNode).items[0].children.slice(2).map((block) => block.type);
+		};
+		const table = ['| x |', '|---|', '| 1 |'];
+		expect(types([...table, '![a](/a.png)'])).toEqual(['table', 'image']);
+		expect(types(['![a](/a.png)', ...table])).toEqual(['image', 'table']);
+		expect(types(['![a](/a.png)', '$$y$$'])).toEqual(['image', 'math-block']);
+		expect(types(['```', 'a', '```', '$$y$$'])).toEqual(['code-block', 'math-block']);
+		expect(types(['```', 'a', '```', '![a](/a.png)'])).toEqual(['code-block', 'image']);
+	});
+
+	it('trois accents graves en ligne n’ouvrent pas de bloc', () => {
+		expect(
+			plan(['1. Un', '   - p', '', '     ```x``` est du code', '', '   suite', '   - b'])
+		).toEqual(['1.', '  Un', '  -', '    p', '    ```x``` est du code', '  suite', '  -', '    b']);
+	});
+
+	it('un bloc intérieur, en retrait, ne ferme pas celui qui le contient', () => {
+		const block = ['````associer', '- ```courbe', '  a', '  ```', '  -> A', '- ```courbe', '  b'];
+		const lines = [...block, '  ```', '  -> B', '````'];
+		expect(plan(['1. Un', '', ...lines.map((line) => `   ${line}`)])).toEqual([
+			'1.',
+			'  Un',
+			`  ${lines.join('\n')}`
+		]);
+	});
+
+	it('bloc ouvert sur la ligne de la puce, puis conclusion', () => {
+		expect(
+			plan(['1. Un', '   1. A', '      - ```courbe', '        x', '        ```', '', '      fin'])
+		).toEqual(['1.', '  Un', '  1.', '    A', '    -', '      ```courbe\n  x\n  ```', '    fin']);
+	});
+});

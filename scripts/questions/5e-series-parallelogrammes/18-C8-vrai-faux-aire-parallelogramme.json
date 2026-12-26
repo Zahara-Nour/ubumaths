@@ -26,7 +26,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'aire d'un parallélogramme est **base × hauteur associée**. La hauteur est perpendiculaire à la base ; le côté oblique est plus long qu'elle.",
+					"{{solution:html}}. L'aire d'un parallélogramme est **base × hauteur associée**. La hauteur est perpendiculaire à la base ; le côté oblique est plus long qu'elle.",
 					"Le produit de deux côtés consécutifs ne donne l'aire que pour un rectangle."
 				]
 			},
@@ -43,7 +43,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}L'aire ne dépend que de la base et de la hauteur associée : $\\mathcal{A} = \\text{base} \\times \\text{hauteur}$. Même base, même hauteur : même aire, même si l'un est plus penché."
+					"{{solution:html}}. L'aire ne dépend que de la base et de la hauteur associée : $\\mathcal{A} = \\text{base} \\times \\text{hauteur}$. Même base, même hauteur : même aire, même si l'un est plus penché."
 				]
 			},
 			"hint": "De quelles longueurs dépend l'aire d'un parallélogramme ?"
@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}La diagonale $[AC]$ partage $ABCD$ en deux triangles $ABC$ et $ACD$ de même aire.",
+					"{{solution:html}}. La diagonale $[AC]$ partage $ABCD$ en deux triangles $ABC$ et $ACD$ de même aire.",
 					"L'aire de $ABCD$ est donc le double de celle de $ABC$."
 				]
 			},

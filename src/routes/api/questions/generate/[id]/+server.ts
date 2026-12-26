@@ -25,6 +25,8 @@ const logger = createServerLogger('api/questions/generate/[id]/+server');
  * - seed?: number - Seed for reproducible generation
  *
  * Returns: GenerationResult { success, instance? | errors? }
+ * - 400 : erreur du modèle, `errors` donne la raison à l'auteur
+ * - 404 : modèle absent ; 500 : panne (base ou générateur), détail au journal
  */
 export const POST: RequestHandler = async ({ params, request, locals }) => {
 	const id = validateUuidParam(params.id);
@@ -40,7 +42,11 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 			.eq('id', id)
 			.single();
 
-		if (queryError || !template) {
+		// PGRST116 = la ligne n'existe pas. Une AUTRE erreur est une panne : journal et 500
+		if (queryError && queryError.code !== 'PGRST116') {
+			throw queryError;
+		}
+		if (!template) {
 			throw error(404, 'Template not found');
 		}
 
@@ -73,7 +79,8 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 		if (result.success) {
 			return Response.json(result, { status: 200 });
 		} else {
-			return Response.json(result, { status: 400 });
+			// Bug du générateur (déjà journalisé) : 500 ; erreur du modèle : 400 et sa raison
+			return Response.json(result, { status: result.internal ? 500 : 400 });
 		}
 	} catch (err) {
 		logger.error('Error in POST /api/questions/generate/[id]:', err);
@@ -82,9 +89,13 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 			throw err;
 		}
 
-		return Response.json({
-			success: false,
-			errors: ['Internal server error: ' + (err instanceof Error ? err.message : String(err))]
-		});
+		// 500, corps fixe : le détail de la panne reste dans le journal du serveur
+		return Response.json(
+			{
+				success: false,
+				errors: ['Internal server error']
+			},
+			{ status: 500 }
+		);
 	}
 };

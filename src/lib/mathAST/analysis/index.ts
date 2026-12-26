@@ -49,16 +49,6 @@ export {
 	type DifferenceOfCubesInfo
 } from './structures';
 
-// Symmetry detection
-export {
-	detectSymmetry,
-	isEven,
-	isOdd,
-	hasNoSymmetry,
-	type SymmetryType,
-	type SymmetryResult
-} from './symmetry';
-
 // Periodicity detection
 export {
 	detectPeriodicity,

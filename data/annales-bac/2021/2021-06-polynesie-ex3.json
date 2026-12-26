@@ -1,0 +1,26 @@
+{
+	"title": "Le volume de la pyramide GEDM dans un cube",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-355",
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel : comparé à la version typ et à l'image.",
+		"Q5 : la figure est « ci-dessus » dans le tex et l'image, « ci-dessous » dans la version typ ; elle suit la phrase, « ci-dessous » retenu.",
+		"Seconde figure : [ME] est en trait plein dans l'image et en pointillés dans le tex ; dessiné en tirets comme [GM] et [DM], arêtes cachées. Pointillés remplacés par des tirets, plus lisibles."
+	]
+}

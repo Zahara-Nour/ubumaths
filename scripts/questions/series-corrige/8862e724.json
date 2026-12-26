@@ -1,0 +1,120 @@
+{
+	"id": "8862e724-c3fb-4ef6-8b86-337560844428",
+	"title": "Cours : vrai ou faux sur la limite en un point",
+	"description": "Vrai ou faux : limite à droite, limites à gauche et à droite différentes, fonction inverse en 0",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "« $x\\to 2$ avec $x>2$ » se lit « $x$ tend vers $2$ par la droite ».\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les nombres $x>2$ sont à droite de $2$ sur la droite des réels : $2{,}1$ ; $2{,}01$ ; $2{,}001$…"
+				]
+			}
+		},
+		{
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si $f$ a pour limite $+\\infty$ à droite en $a$ et $-\\infty$ à gauche en $a$, alors $f$ a une limite en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Les deux limites sont différentes : $f$ n'a pas de limite en $a$. On donne alors la limite à gauche et la limite à droite."
+				]
+			}
+		},
+		{
+			"hint": "Pense à la fonction inverse $x\\mapsto\\dfrac{1}{x}$ près de $0$.",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "La fonction inverse $x\\mapsto\\dfrac{1}{x}$ a une limite en $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. À droite, $\\dfrac{1}{x}$ tend vers $+\\infty$ ; à gauche, vers $-\\infty$.",
+					"Les deux limites sont différentes : il n'y a pas de limite en $0$, mais une asymptote verticale $x=0$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 2
+		}
+	]
+}

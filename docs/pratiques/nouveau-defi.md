@@ -14,8 +14,8 @@ Un **défi** est une petite énigme mathématique de 1 à 5 minutes : grille à 
 construction, portes à conditions. Cette page dit comment un défi neuf devient une question de
 série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
 essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
-[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les suivants la suivent : les
-Épures d'Achras, puis les Péages d'Empoche-les-Bains
+[journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les Épures d'Achras l'ont suivie
+([journal archivé](../archive/wip/epures-achras-progress.md)) ; ensuite, les Péages d'Empoche-les-Bains
 ([pistes](../wip/jeux-mathematiques-idees.md)).
 
 ## En clair
@@ -40,7 +40,7 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 **David** :
 
-- choisit le défi suivant (les Épures d'Achras, puis les Péages, d'après les pistes) ;
+- choisit le défi suivant (les Péages, d'après les pistes) ;
 - répond aux questions de phase 0 de chaque étape, en particulier les **cinq questions de la
   récréation** (compte comme du travail ? sans compte ? campagne ? défi du jour ? gains ?) ;
 - relit les modèles dans `/dev/modeles` et met en prod entre les étapes.
@@ -58,8 +58,9 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 ### Les décisions et pourquoi
 
 - **Une question d'abord, un jeu ensuite** (David, 2026-12-19) : dans une série, le défi est
-  corrigé par le serveur et compte pour la maîtrise et les révisions. En récréation, il ne
-  compte pas comme du travail.
+  corrigé par le serveur et compte pour la maîtrise et les révisions. En récréation aussi depuis le
+  2026-12-23 ([ADR 0060](../adr/0060-reponses-comptees-partout-acquis-sur-deux-jours.md)) : chaque
+  grille vérifiée par un élève connecté, juste ou fausse, est une réponse.
 - **Ni dans les jeux de classe ni dans la Descente** : 1 à 5 minutes, c'est trop long pour
   leur rythme.
 - **Pas d'aide pendant qu'on cherche, dans la question** : un total qui s'allume quand la ligne
@@ -74,11 +75,8 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 ### Ce qu'on pourrait améliorer
 
-- **Un seul défi est passé par toute la chaîne** : la marche à suivre vient d'un seul essai,
-  et les Épures comme les Péages poseront des questions qu'elle ne couvre pas encore.
-- **Les Épures d'Achras échappent à la liste des défis des jeux de classe** : leur figure à
-  compléter n'est pas un bloc à construire, et le tirage ne la reconnaît pas (vérifié : rien
-  ne la vise dans `src/lib/server/class-game/questions.ts`).
+- **Deux défis seulement sont passés par toute la chaîne**, tous deux pour le collège : les Péages,
+  pour le lycée, poseront des questions qu'elle ne couvre pas encore.
 - **L'avancement de la campagne reste dans le navigateur** : un élève averti peut viser le
   dernier registre sans jouer les autres. Le gain est borné (1 par jour, 6 par semaine), et
   David a accepté cette limite ; il faudra la lui reposer si un défi rapporte plus.
@@ -91,8 +89,8 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
   corrigée par le serveur, elle **compte comme du travail** (maîtrise, révisions, Mathoux,
   pansées).
 - **Ni dans les jeux de classe, ni dans la Descente** : trop long pour leur rythme.
-- **Ensuite** seulement, il est repris en **récréation** dans « Jeux », où il ne compte pas comme du
-  travail mais rapporte des gidouilles.
+- **Ensuite** seulement, il est repris en **récréation** dans « Jeux », où il rapporte des gidouilles ;
+  ses grilles comptent aussi comme des réponses (ADR 0060).
 - Le décor (Mère Ubu, Achras…) ne va **que** dans la récréation : l'énoncé d'une question n'est
   jamais déguisé. Un nom n'entre au Compendium que quand son jeu de récréation est lancé.
 
@@ -136,6 +134,15 @@ C'est ce qui sert tout le reste : chaque élève a sa grille, le corrigé est s�
   que le bloc accepte, et mesurer sa largeur. Seuils repris du labyrinthe (cases d'au moins 34 px).
 - **Regarder ce qu'on dessine** : un trait horizontal sur une case rayée se lisait comme un signe
   moins (−9 rayé lu 9). Trait en diagonale, à l'écran et au PDF.
+- **Tous les réglages, pas seulement ceux des modèles** (vu avec `traverser`) : un réglage accepté à
+  l'écriture ne doit jamais échouer chez un élève. Mesurer la réussite d'un tirage pour chaque
+  combinaison, refuser celles où presque rien ne convient, avec un message qui dit quoi changer.
+- **Une règle difficile à dire en mots** (David n'avait pas compris la question sur l'aide pendant la
+  recherche) : une petite maquette jouable la règle en un message.
+- **Le défi reste hors des jeux de classe** : ajouter son genre à `CHALLENGE_KINDS`
+  (`src/lib/class-game/rules.ts`) dans la PR du bloc.
+- **Le voir dans une vraie carte avant qu'un modèle existe** : un modèle inventé dans
+  `/dev/carte-question` (`modeles-inventes/`), remplacé par un vrai à l'étape 2.
 - Le chemin d'un bloc neuf, fichier par fichier :
   [ubumark.md § Comment étendre](../systeme/ubumark.md#comment-étendre--nouveau-bloc-spécial).
   Le labyrinthe est le patron le plus proche d'un défi.
@@ -164,6 +171,16 @@ Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est pro
 - Les modèles restent **brouillons** tant que le bloc n'est pas en prod ; relecture de David dans
   `/dev/modeles`, puis publication.
 
+**Écrire une épure** (figure à compléter avec `gestes:`), pièges vus sur les 14 modèles des Épures :
+
+- ne pas nommer un trait `e` (nombre d'Euler) ; nommer la droite de la figure `BC`, pas `d` : les messages du juge
+  la citent ;
+- un point caché ne sert pas de départ, et tout point dont la solution se sert doit être dans la fenêtre ;
+- centre d'un cercle à retrouver : `c = cercle_circonscrit(A, B, D)`, jamais un centre O caché (« déjà dans la
+  figure »), et des coordonnées non rondes pour ce centre, sinon il se devine à l'œil ;
+- `gestes:` est la longueur de la solution de l'auteur, pas toujours un minimum prouvé : ne pas écrire « la plus
+  courte connue » (la tangente à centre donné, budget 4, se fait en 3).
+
 ## Étape 3 : jeux de classe et Descente
 
 - **Bataille contre le Czar, Grand Prix** : leur tirage commun (`drawGameQuestions`,
@@ -175,10 +192,10 @@ Démarche commune : [couvrir-un-niveau.md](couvrir-un-niveau.md). Ce qui est pro
 - **Descente** : rien à coder. Son combat prend une **liste blanche** de blocs
   (`ALLOWED_FENCES`, `src/lib/descente/combat-templates.ts`) : tout bloc nouveau en est exclu
   d'office. À vérifier seulement (une ligne au journal).
-- ⚠️ **Épures d'Achras** : une construction de la figure à compléter (bloc
-  ` ```figure-a-completer `, case `figure`) n'a pas de `construire`, donc `CHALLENGE_KINDS` ne la
-  voit pas. Relever comment le tirage des jeux de classe la traite avant de proposer quoi que ce
-  soit.
+- **Épures d'Achras** : une épure est une figure à compléter à budget (`gestes:`), sans
+  `construire`, donc absente de `CHALLENGE_KINDS`. `challengeKindsOf` l'écarte par sa case
+  (`construction.epure`, posé par le générateur) ; une figure à compléter **sans** budget reste
+  dans les jeux de classe (David, 2026-12-22).
 
 ## Étape 4 : la récréation
 
@@ -190,7 +207,10 @@ de l'école). Le chemin pour un jeu qui rapporte :
 **Les cinq questions posées à David** (ses réponses pour les Comptes, à reposer pour chaque
 défi) :
 
-1. Compte comme du travail ? **Non** (c'est la série qui compte).
+1. Compte comme du travail ? **Oui, partout** (ADR 0060, qui remplace le « non » du 2026-12-19) : à ne
+   plus reposer. Le serveur enregistre chaque grille vérifiée, juste ou fausse, sur le modèle de même
+   sorte (`recordStudentAttempt`, lieu `recreation`, réservé au serveur ; table grille → modèle :
+   `src/lib/server/games/comptes-modele.ts`).
 2. Jouable sans compte ? **Oui** ; gains et classement réservés à l'élève connecté.
 3. Campagne : une suite fixe de grilles de plus en plus dures, **avancement dans le navigateur**
    (aucune donnée de plus en base ; sur un autre appareil, on repart du début).
@@ -200,7 +220,7 @@ défi) :
 
 **La phase 0** dit ensuite le nominal, les limites (sans compte, sans consentement parental,
 prof ou parent connecté, deux réussites le même jour, défi d'hier validé après minuit), les
-erreurs (grille fausse, envoi forgé → 400, serveur en panne), la **question d'accès** et la ligne
+erreurs (grille fausse → enregistrée, rien versé ; envoi forgé → 400 ; serveur en panne), la **question d'accès** et la ligne
 du Compendium.
 
 **Ce qui rend la victoire vérifiable.** Le navigateur envoie de quoi refaire la grille (numéro du
@@ -217,12 +237,22 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
   `tests/integration/fixtures/fonctions-definer-verifiees.ts`, sinon la garde casse.
 - Revues : `code-reviewer` **et** `security-auditor`, sans exception.
 
+**Pièges vus avec les Épures** (2026-12-23) :
+
+- **Le contenu vient des modèles publiés** : la page et le serveur lisent la base (client anonyme) et tirent chaque
+  figure d'une variation et d'une graine fixe. La base locale n'a pas ces modèles : le test à l'écran les pose, puis les retire.
+- **Jamais `isCorrect: false`** au composant d'une figure à compléter dans un jeu : il dessinerait le corrigé.
+- **`pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite** (le filtre porte sur le chemin
+  complet) : écrire `'verifs/<fichier>\.spec'`.
+
 **Pièges vus avec les Comptes.**
 
 - **Course sur la gidouille du jour** : 12 appels simultanés versaient 12 gidouilles (défaut
   ancien, touchait aussi 2048, Mathémo, Démineur, énigmes). Corrigé par un verrou dans
   `credit_daily_game_reward`. Une course ne se prouve qu'avec **plusieurs connexions Postgres
   simultanées** (`tests/integration/comptes-mere-ubu.test.ts`), pas avec des appels en série.
+- **Réponse comptée deux fois** : « Réessayer » la gidouille renvoie la grille ; le champ `renvoi` dit
+  que la réponse est déjà enregistrée. Les envois partent l'un après l'autre, pour garder l'ordre.
 - **Route sans limite de débit** : en mettre une (20 par minute).
 - **Messages de la page** : n'afficher « réussi » qu'après la réponse du serveur ; dire quand la
   gidouille n'a pas été enregistrée ; dire quand le défi est celui d'hier.
@@ -237,8 +267,5 @@ sur la question d'accès), et la mise en prod quand David la demande.
 
 ## Ce qui changera pour les défis suivants
 
-- **Épures d'Achras** : le juge de la figure à compléter existe déjà ; la question neuve est la
-  graine (une construction tirée au hasard, ou des épures fixes ?) et le budget de gestes. Voir
-  aussi le piège de la figure à compléter, étape 3.
 - **Péages** : il faut d'abord un **solveur** qui prouve qu'une salle a une solution (l'équivalent
   du compteur de solutions de `rayer`), avant tout écran.

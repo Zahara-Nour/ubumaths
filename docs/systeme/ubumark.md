@@ -60,10 +60,11 @@ fiches d'aide (le QCM n'a pas la sienne). Rangés ici à titre indicatif :
 - **collège** : droite graduée (avec zooms), figure de géométrie (à regarder, à compléter, ou pour
   tracer librement), diagrammes (barres, circulaire, histogramme, nuage de points, boîte à
   moustaches, effectifs…), schéma en barres, solides et patrons, assemblages de cubes,
-  programmes Scratch ou tortue, programme de calcul, Python, tableur ;
+  programmes Scratch ou tortue, programme de calcul, Python, tableur, grille à traverser ;
 - **primaire** : horloge, opération posée, collection à dénombrer, monnaie, figure partagée en
   parts égales, robot sur un quadrillage, labyrinthe de nombres, grille à rayer, échiquier, motif
   à continuer, engrenages, Yohaku ;
+- **lycée** : tri animé (tri à bulles) ;
 - **pour répondre** : un QCM (bloc `choix`), des étiquettes à ranger, à associer, un texte à
   trous, un QR code.
 
@@ -119,7 +120,9 @@ ni couleur, ni formule trop longue ou porteuse de commandes douteuses (écrite a
 **David, ou Claude pour lui** — avant d'enregistrer des énoncés ou des corrigés en base,
 `pnpm check:ubumark <dossier>` relit chaque fichier : formule qui ne se lit pas, lettre grecque
 sans antislash, `CM` lu comme `C × M`, courbe ou figure hors de sa fenêtre, et les erreurs d'une
-douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous.
+douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous. Il signale aussi une
+commande que MathLive ne connaît pas, un bloc refusé (affiché en code brut) et un arbre de
+probabilités écrit avec une virgule (`A:0,25` donne une probabilité 0 : écrire `A:0.25`).
 
 **L'élève** ne voit jamais ubumark : il voit le texte mis en forme, les dessins, les cases.
 
@@ -155,9 +158,6 @@ douzaine de blocs (horloge, opération, monnaie, cubes, Scratch…), pas de tous
 
 ### Ce qu'on pourrait améliorer
 
-- **L'éditeur ne sait pas écrire la couleur** du texte (`{.orange}`) : d'après le registre, un mot
-  coloré à la main dans le mode markdown la perd quand l'éditeur enregistre (écart V322 de
-  l'éditeur riche, en attente d'une phase 0).
 - **Un QCM dont une option est un geste** (une horloge à régler dans un choix) n'est ni refusé ni
   jugé : à trancher par David.
 - **Boîte à moustaches** : des choix faits en écrivant le geste attendent la confirmation de
@@ -195,17 +195,17 @@ _Vérifié le 2026-12-09._
 
 ### `src/lib/ubumark/` (229 fichiers source, 346 fichiers de test)
 
-| Dossier / fichier   | Rôle                                                                                                                                                                                                                                                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.ts`          | Baril public (`parseMarkdown`, `resolveText`, `generateTypst`…). ⚠️ Importé par toutes les pages Markdown : n'y rien brancher de lourd.                                                                                                                                                                            |
-| `types/`            | `ast.ts` (nœuds en ligne et de bloc, union `BlockNode`, `DocumentNode`), un fichier par bloc spécial (`variation-table.ts`, `probability-tree.ts`, `trig-circle.ts`, `number-line.ts`, `courbe.ts`, `figure.ts`, `stat-chart.ts`, `qr.ts`), `template.ts` (types marqués `TemplateMarkdown` / `ResolvedMarkdown`). |
-| `parser/`           | `markdown-parser.ts` (`parseMarkdown`, 3 500 lignes), `math-extractor.ts`, sous-parseurs Markdown (listes, tableaux, citations, code) et un parseur par bloc spécial (`*-parser.ts`).                                                                                                                              |
-| `parser/` (gardes)  | `indented-fences.ts`, `block-ranges.ts`, `block-closure.ts`, `unclosed-block.ts` : où commence et finit un bloc (voir Invariants).                                                                                                                                                                                 |
-| `utils/`            | **Scènes** : `courbe-scene.ts`, `figure-scene.ts`, `stat-chart-scene.ts`, `simulation-scene.ts`, `comparison-scene.ts`, `number-line-render.ts`… — géométrie calculée une fois, dessinée par l'écran ET le PDF. Plus `detail-kinds.ts` (encadrés), `list-depth.ts`.                                                |
-| `generators/`       | `typst-generator.ts` (`generateTypst`, aiguillage par type de nœud) + un générateur Typst par bloc (`*-typst.ts`). Pas d'export `.tex` (retiré, M8).                                                                                                                                                               |
-| `parameterization/` | `parser/` (tokenizer, `{{random}}`, `{{eval}}`), `resolver/` (`resolveVariables`, `resolveText`), `validator/` (dépendances circulaires), `display-options.ts`, `expression-transforms.ts`.                                                                                                                        |
-| `builders/`         | `sign-table.ts` (`signTableNode`), `variation-table.ts` (`variationTableNode`) : traduisent une grille calculée par `mathAST` en `VariationTableNode`. **Ne calculent aucun signe.** La première borne n'est marquée ouverte que si le PREMIER intervalle l'est (x² sur [0 ; +∞[ commence par `[0 ; 0]`).          |
-| `importers/latex/`  | `transpileLatexToMarkdown` : import d'un exercice LaTeX (dialogue `src/lib/components/exercises/LaTeXImportDialog.svelte`).                                                                                                                                                                                        |
+| Dossier / fichier   | Rôle                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.ts`          | Baril public (`parseMarkdown`, `resolveText`, `generateTypst`…). ⚠️ Importé par toutes les pages Markdown : n'y rien brancher de lourd.                                                                                                                                                                                                     |
+| `types/`            | `ast.ts` (nœuds en ligne et de bloc, union `BlockNode`, `DocumentNode`), un fichier par bloc spécial (`variation-table.ts`, `probability-tree.ts`, `trig-circle.ts`, `number-line.ts`, `courbe.ts`, `figure.ts`, `stat-chart.ts`, `qr.ts`), `template.ts` (types marqués `TemplateMarkdown` / `ResolvedMarkdown`).                          |
+| `parser/`           | `markdown-parser.ts` (`parseMarkdown`, 3 500 lignes), `math-extractor.ts`, sous-parseurs Markdown (listes, tableaux, citations, code) et un parseur par bloc spécial (`*-parser.ts`).                                                                                                                                                       |
+| `parser/` (gardes)  | `indented-fences.ts`, `block-ranges.ts`, `block-closure.ts`, `unclosed-block.ts` : où commence et finit un bloc (voir Invariants).                                                                                                                                                                                                          |
+| `utils/`            | **Scènes** : `courbe-scene.ts`, `figure-scene.ts`, `stat-chart-scene.ts`, `simulation-scene.ts`, `comparison-scene.ts`, `number-line-render.ts`… — géométrie calculée une fois, dessinée par l'écran ET le PDF. Plus `detail-kinds.ts` (encadrés), `list-depth.ts`.                                                                         |
+| `generators/`       | `typst-generator.ts` (`generateTypst`, aiguillage par type de nœud) + un générateur Typst par bloc (`*-typst.ts`). Pas d'export `.tex` (retiré, M8).                                                                                                                                                                                        |
+| `parameterization/` | `parser/` (tokenizer, `{{random}}`, `{{eval}}`), `resolver/` (`resolveVariables`, `resolveText`), `validator/` (dépendances circulaires), `display-options.ts`, `expression-transforms.ts`.                                                                                                                                                 |
+| `builders/`         | `sign-table.ts` (`signTableNode`), `variation-table.ts` (`variationTableNode`) : traduisent une grille calculée par `mathAST` en `VariationTableNode`. **Ne calculent aucun signe.** La première borne n'est marquée ouverte que si le PREMIER intervalle l'est (x² sur [0 ; +∞[ commence par `[0 ; 0]`). Là où f est définie mais pas f' ( | x − 2 | en 2, ∛(x²) en 0), la ligne de f' porte une double barre, celle de f garde la valeur (V194). |
+| `importers/latex/`  | `transpileLatexToMarkdown` : import d'un exercice LaTeX (dialogue `src/lib/components/exercises/LaTeXImportDialog.svelte`).                                                                                                                                                                                                                 |
 
 _Vérifié le 2026-12-08._
 
@@ -214,6 +214,7 @@ _Vérifié le 2026-12-08._
 - `MarkdownRenderer.svelte` — Orchestrateur : cache d'AST (`src/lib/utils/markdown-cache.ts`), mode restreint, mots cliquables, aiguillage par type.
 - `nodes/*.svelte` — Un composant par nœud : `VariationTable`, `ProbabilityTree`, `TrigCircle`, `NumberLine`, `Courbe`, `FigureBlock`, `StatChart`, `QrBlock`, `MathInline`, `MathPrompt`, `BlankInput`…
 - `nodes/ListNode.svelte` — Rend les blocs **dans un item de liste** (vidéo comprise) : chaque nouveau bloc doit y être aussi. Il ne rend ni citation, ni case `choix`, ni les blocs `associer`, `trous`, `tortue`, `calcul`, `robot`, `labyrinthe`, `yohaku`, `tableur`, `echiquier`, `motif`, `python-a-ecrire` : dans un item, ils ne sont pas affichés.
+- **Paragraphe après les puces d'une sous-question** (écart V388, 2026-12-25) : aligné sur le tiret ou moins en retrait, il appartient à la sous-question ; plus à droite que le tiret, il reste dans la puce (`list-parser.ts`, `column`). Après un saut de ligne dur, la ligne suivante reste dans la puce. Écrit après une sous-liste, un tableau ou un bloc de code (lignes vides comprises) reste entier, à tous les niveaux. Tests : `__tests__/parser/list-parser.test.ts`.
 - **Paragraphe entre deux sous-listes** (écart V315, 2026-12-18) : il reste entre elles, la sous-liste est coupée en deux à cet endroit (`list-parser.ts`, `lateAfter`). Seulement devant un enfant direct : suivi d'un sous-item plus profond, il reste après toutes les sous-listes, comme avant. Tests : `__tests__/parser/list-parser.test.ts`, rendu `components/markdown/__tests__/liste-paragraphe-entre-sous-listes.svelte.test.ts`.
 - `nodes/StaticBlockNode.svelte` — Rend les blocs sans trou de l'énoncé d'une question à trous (`FillBlanksInput`, qui traite lui-même paragraphes, formules, images et titres) : chaque nouveau bloc doit y être aussi.
 - `nodes/Blockquote.svelte` — Contenu d'une citation ou d'un encadré : blocs de base seulement (paragraphe, titre, formule, liste, tableau, image, vidéo, citation imbriquée, code, trait), aucun bloc spécial.
@@ -272,6 +273,11 @@ _Vérifié le 2026-12-08._
   `style`. Recalé au rendu paresseux de MathLive, au changement de taille, à la fin d'une
   transition. Tests : `src/lib/components/markdown/__tests__/cadre-mesure.svelte.test.ts`. À revoir
   si arnog/mathlive#3108 (`\enclose{roundedbox}` à la taille du contenu) est publiée.
+- **Chapeau des angles** (`\widehat`, `\widetilde`, `\overarc` ; V362) : MathLive, de 0.108.0 à 0.111.4,
+  pousse l'accent d'une demi-largeur vers la droite. Notre copie est corrigée par
+  `patches/mathlive-0.111.4.patch`, avec la formule d'arnog/mathlive#3184 ; garde :
+  `src/lib/utils/__tests__/mathlive-chapeau.test.ts`. Monter ou retirer le patch :
+  [environnement-de-dev](../pratiques/environnement-de-dev.md).
 - **Instanciation** des modèles : `src/lib/questions/generator/instance-generator.ts`
   (`generateInstance`) et `src/lib/questions/generator/content-resolver.ts` appellent le paramétrage.
 
@@ -434,6 +440,21 @@ ligne. Effet de bord voulu : le bloc qui suit ce premier paragraphe est centré,
 restait à gauche). Tests : `generators/__tests__/paragraphe-colle-typst.test.ts` (rendu réel
 compilé, texte des pages lu par pdfjs).
 
+**Calcul sur plusieurs lignes, jamais coupé** (V400, 2026-12-25) : la grille d'un `align*` ou d'un
+calcul centré passe par `ubu-calcul` (en-tête de lisibilité), qui la mesure : bloc insécable jusqu'à 55 % de la
+hauteur de page. Plus haute, elle pourrait ne tenir dans aucune colonne (paysage, grande taille) :
+elle se coupe comme avant.
+La phrase qui l'annonce suit la règle ci-dessus. Tests : `generators/__tests__/coupures-colonnes.test.ts`.
+
+**Formule dans du gras** (`**le volume est divisé par $27$**`, V401, 2026-12-25) : le parseur pose
+`bold` sur le nœud `math-inline`, la formule est en gras au PDF et à l'écran. PDF : `boldFormula`
+(`typst-generator.ts`) choisit la police mathématique grasse, signes compris, et `math.bold` en
+secours pour une police qui n'en a pas (Luciole Math : lettres et chiffres seulement). Écran :
+`MathInline` (`bold`) pose la graisse, dont le shadow DOM hérite ; `mathlive-bold.ts` épaissit ce
+que MathLive dessine sans police grasse (grands délimiteurs, racines, flèches, barres). Tests :
+`generators/__tests__/gras-formule-typst.test.ts`,
+`src/lib/components/markdown/__tests__/gras-formule.svelte.test.ts`.
+
 **Collé en fin de page seulement** (chantier coupures-pdf, décision de David du 2026-11-09) : sur
 plusieurs colonnes, la coupure n'est interdite qu'en fin de **page** ; en fin d'une colonne qui
 n'est pas la dernière, le paragraphe reste en bas et le bloc commence en haut de la colonne
@@ -444,7 +465,12 @@ dernière colonne si x + 2 × largeur dépasse la largeur de la page ; une colon
 pas de marqueur (premier passage de Typst) → collé. Le marqueur est posé **avant** la chaîne collée
 et jamais entre deux de ses blocs (`isChained` : après un titre, un paragraphe collé, ou en tête
 d'un document qui suit un titre d'exercice, option `chainedStart`). Un titre markdown (`## …`),
-collé par Typst à ce qui le suit, ouvre une chaîne : marqueur avant lui. Liste `:colonnes` : aucun
+collé par Typst à ce qui le suit, ouvre une chaîne : marqueur avant lui. Un élément qui commence
+par une chaîne (question « 1) a) … », titre dans une question) : le marqueur remonte devant l'élément,
+puisque « 1) » est collé à « a) » ; resté entre les deux, il partait avec la chaîne, la décision
+s'inversait à chaque passage et Typst s'arrêtait après 5 passages sans mise en page stable (dernières
+pages mal numérotées, V385 ; 10 PDF sur 320 en base le 2026-12-25). Le compilateur le signale par
+« layout did not converge », que les tests refusent. Liste `:colonnes` : aucun
 marqueur dans les cellules (la largeur lue serait celle de la cellule), un seul avant la grille : il reste où finit le contenu
 précédent, quoi que devienne la chaîne, donc la mise en page converge. `place` et non un bloc de
 hauteur nulle : premier bloc d'une colonne, celui-ci empêchait Typst d'y supprimer l'espace
@@ -462,6 +488,27 @@ chaque `#` et `\#` de l'auteur en `\#` (`protectAuthorHashes`, antislashs lus pa
 de `\\#` aussi), sauf la couleur hexadécimale de `\textcolor{#FF5722}{…}`. La couleur d'un
 `\textcolor` n'est recopiée que si elle est hexadécimale ou un nom (`red`, `blue.darken`) ;
 sinon le contenu reste noir.
+**Lignes d'une matrice** (`array`, `matrix`, `pmatrix`… ; V365) : séparées par le marqueur `<<<MATROW>>>`
+pendant la conversion, rendu `;` à la fin ; la règle des intervalles français prenait le `;` entre
+deux lignes à crochets pour celui de `[a ; b]`, et tout sortait sur une ligne. Une commande qui
+devient un nom Typst passe par `replaceLatexCmd`, qui l'espace de ses voisins (V364 : `\times\cdots`
+s'imprimait « timesdots.c »).
+
+**Factorielle et apostrophe** : Typst lit `!=` comme « ≠ » ; `convertLatexToTypstMath` écrit donc `! =`
+pour `4!=24` (V371), avant de convertir `\neq`, qui reste « ≠ ». Une apostrophe après une espace
+(`\vec{u}\,'`) reçoit une base vide, `thin ""'` : sans elle, Typst l'imprime en grand sur la ligne (V370).
+
+**Ligne de code trop large** (V382, décision de David du 2026-12-25) : Typst la repliait au bord
+gauche du bloc, et la suite se lisait comme une nouvelle instruction. `codeBlockTypst`
+(`generators/code-typst.ts`, blocs de code et départ d'un ` ```python-a-ecrire `) passe le bloc
+à la fonction Typst `ubu-code` (en-tête de lisibilité), qui mesure la colonne et coupe elle-même : à
+la dernière espace possible, sinon au bord ; la suite est en retrait de 2 espaces sous sa ligne, après
+une flèche grise « ↪ ». Le bloc reste celui de Typst, seules ses lignes trop larges sont réécrites,
+chacune dans une boîte (`show raw.line`) : un `layout` autour du bloc entier laissait le titre ou
+« 1) On écrit : » seul en bas de page. Les couleurs de Typst sont gardées
+(`ubu-tranche`). Une ligne démesurée (plus de 30 morceaux ou de 4 000 octets) garde le repli de
+Typst : une boîte ne se coupe pas entre deux pages. Les carnets Python (`notebook-generator.ts`) passent aussi par `ubu-code`, pour leurs cellules de
+code et leurs tests, pas pour les sorties. Tests : `generators/__tests__/code-replie-typst.test.ts` (PDF réel, vraie police du code).
 
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du
@@ -471,7 +518,10 @@ bloc qui part en entier. D'où `ubu-item` / `ubu-item-bloc` : `context` puis `pa
 précédés d'un bloc vide collé qui emmène la trace du `context` ; l'espacement de l'item (1,5em, le
 plus grand l'emporte sur celui du voisin) porté par deux blocs vides de hauteur nulle, `v(0pt, weak:
 true)` annulant l'espacement du gabarit entre eux et le contenu ; `ubu-item-bloc` pose son numéro par
-`place` (la grille laissait une trace). La tête collée (`tete:`) reste dans le même `pad` que le
+`place` (la grille laissait une trace). Question qui commence par sa sous-question (« 3) a) … ») :
+« 3) » s'écrit dans la première ligne de « a) » (`avant:` d'`ubu-item`, à toute profondeur), sinon
+une fraction en tête de a) le laissait plus haut (V387, `numero-sous-question-typst.test.ts`) ; si
+a) commence lui-même par un bloc, les deux numéros restent posés en haut. La tête collée (`tete:`) reste dans le même `pad` que le
 corps : un dessin en tête d'un `pad` à part ne la laissait pas le suivre. En tête d'un document qui
 suit un titre d'exercice (`chainedStart`) : bloc vide collé (`CHAINED_START_TYPST`) pour un énoncé
 qui commence par un dessin. Espacements identiques au point près (test contre l'ancienne
@@ -479,7 +529,7 @@ définition). Effet de bord accepté par David : le texte des questions est dés
 le reste de la fiche (l'ancienne définition le laissait souvent en drapeau). Tests :
 `coupures-colonnes.test.ts`, le dessin `cetz` y est imité par un `layout` centré (hors réseau).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-25._
 
 ### Marques en ligne propres à ubumark
 
@@ -498,6 +548,15 @@ _Vérifié le 2026-12-08._
 | `[la règle]{.rappel .vert}`              | plusieurs classes : détail coloré              | `src/lib/ubumark/__tests__/parser/texte-colore.test.ts`                           |
 
 Le marqueur `<<expr:…>>` est posé par le générateur de questions, pas par l'auteur.
+
+**Code en ligne** (V367, V368) : un `_` ou un `*` à l'intérieur du code n'arrête pas le gras ou
+l'italique qui l'entoure (``**réponse `nb_termes`**``), dans un paragraphe comme dans une cellule
+de tableau. Cellule à l'écran : `tableCellMarkedInline` ignore le code quand il cherche une marque
+douteuse (`x_1`, `3 * 4 * 5`, affichés tels quels). Cellule et titre d'exercice au PDF :
+`processTableCellContent` met les codes de côté avant de lire formules, gras et marquages. Un accent
+grave jamais refermé s'affiche tel quel. Tests : `src/lib/ubumark/__tests__/parser/code-dans-gras.test.ts`,
+`src/lib/ubumark/generators/__tests__/code-tableau-typst.test.ts`,
+`src/lib/components/markdown/__tests__/gras-cellule-tableau.svelte.test.ts`.
 
 **Pastille de point du programme** `[[point:<uuid>|<repère>]]` (cahier de texte, chantier
 `cahier-de-texte`, PR 3) : même grammaire qu'une référence, mais ce n'est pas une ressource (hors
@@ -533,8 +592,8 @@ la variante claire du nom (`namedColorTypst`, celle des figures ; noir et blanc 
 texte (il l'emporte sur le gris d'un calcul, dans le surlignage d'un rappel) ; une cellule de tableau
 lit ses marquages hors formules (`processTableCellContent`, un passage rendu à son tour) ; une classe
 inconnue y donne du texte normal. Rendu réel vérifié : `texte-colore-typst.test.ts` (couleurs de
-remplissage du PDF compilé). Limite connue : l'éditeur riche (TipTap) ne sait pas écrire ce marquage
-et perd `color` à l'enregistrement (`markdown-import.ts`) ; un `\textcolor` hors formule n'a pas de filet
+remplissage du PDF compilé). L'éditeur riche le relit et l'écrit (`text-color.ts`, écart V322) : il
+retient la valeur écran du nom, jamais une teinte. Limite connue : un `\textcolor` hors formule n'a pas de filet
 (LaTeX brut pour l'élève), `pnpm question:specs` le refuse.
 
 _Vérifié le 2026-12-08._
@@ -592,12 +651,14 @@ code, Q64).
 - `robot` — Nœud (`type`) : `robot` · Parseur (`src/lib/ubumark/parser/`) : `robot-parser.ts` · Rendu écran : `RobotCode.svelte` (dessin `RobotQuadrillage.svelte` ; corrigé `RobotCorrige.svelte`) · Générateur PDF : `robot-typst.ts`
 - `labyrinthe` — Nœud (`type`) : `labyrinthe` · Parseur (`src/lib/ubumark/parser/`) : `labyrinthe-parser.ts` · Rendu écran : `Labyrinthe.svelte` (grille `LabyrintheGrille.svelte` ; corrigé `LabyrintheCorrige.svelte`) · Générateur PDF : `labyrinthe-typst.ts`
 - `rayer` — Nœud (`type`) : `rayer` · Parseur (`src/lib/ubumark/parser/`) : `rayer-parser.ts` · Rendu écran : `Rayer.svelte` (grille `RayerGrille.svelte` ; corrigé `RayerCorrige.svelte`) · Générateur PDF : `rayer-typst.ts`
+- `traverser` — Nœud (`type`) : `traverser` · Parseur (`src/lib/ubumark/parser/`) : `traverser-parser.ts` · Rendu écran : `Traverser.svelte` (grille `TraverserGrille.svelte` ; corrigé `TraverserCorrige.svelte`) · Générateur PDF : `traverser-typst.ts`
 - `yohaku` — Nœud (`type`) : `yohaku` · Parseur (`src/lib/ubumark/parser/`) : `yohaku-parser.ts` · Rendu écran : `Yohaku.svelte` (grille `YohakuGrille.svelte` ; corrigé `YohakuCorrige.svelte`) · Générateur PDF : `yohaku-typst.ts`
 - `tableur` — Nœud (`type`) : `tableur` · Parseur (`src/lib/ubumark/parser/`) : `tableur-parser.ts` · Rendu écran : `Tableur.svelte` (feuille `TableurGrille.svelte` ; corrigé `TableurCorrige.svelte`) · Générateur PDF : `tableur-typst.ts`
 - `echiquier` — Nœud (`type`) : `echiquier` · Parseur (`src/lib/ubumark/parser/`) : `echiquier-parser.ts` · Rendu écran : `Echiquier.svelte` (tableau `EchiquierTableau.svelte` ; corrigé `EchiquierCorrige.svelte`) · Générateur PDF : `echiquier-typst.ts`
 - `motif` — Nœud (`type`) : `motif` · Parseur (`src/lib/ubumark/parser/`) : `motif-parser.ts` · Rendu écran : `Motif.svelte` (dessin `MotifDessin.svelte` ; corrigé : le même, `BuildAnswer`) · Générateur PDF : `motif-typst.ts`
 - `python-a-ecrire` — Nœud (`type`) : `python-a-ecrire` · Parseur (`src/lib/ubumark/parser/`) : `python-a-ecrire-parser.ts` · Rendu écran : `PythonAEcrire.svelte` (case `PythonCaseInput.svelte` ; corrigé `PythonCorrige.svelte`) · Générateur PDF : `python-a-ecrire-typst.ts`
 - `engrenages` — Nœud (`type`) : `engrenages` · Parseur (`src/lib/ubumark/parser/`) : `engrenages-parser.ts` · Rendu écran : `Engrenages.svelte` (dessin `utils/engrenages-moteur.ts`) · Générateur PDF : `engrenages-typst.ts`
+- `tri` — Nœud (`type`) : `tri` · Parseur (`src/lib/ubumark/parser/`) : `tri-parser.ts` · Rendu écran : `Tri.svelte` (barres et boutons `TriBarres.svelte`, déroulé `utils/tri-moteur.ts`) · Générateur PDF : `tri-typst.ts`
 - `operation` — Nœud (`type`) : `operation` · Parseur (`src/lib/ubumark/parser/`) : `operation-parser.ts` · Rendu écran : `Operation.svelte` · Générateur PDF : `operation-typst.ts`
 - `collection` — Nœud (`type`) : `collection` · Parseur (`src/lib/ubumark/parser/`) : `collection-parser.ts` · Rendu écran : `Collection.svelte` · Générateur PDF : `collection-typst.ts`
 - `monnaie` — Nœud (`type`) : `monnaie` · Parseur (`src/lib/ubumark/parser/`) : `monnaie-parser.ts` · Rendu écran : `Monnaie.svelte` · Générateur PDF : `monnaie-typst.ts`
@@ -811,6 +872,10 @@ cachée = case à la place de la limite, de son côté de la barre (`hiddenAt(li
 sa hauteur (QCM, [questions.md](questions.md)) ; sinon `null`. ⚠️ Sur papier, une marque cachée ne se distingue pas encore d'une colonne « sans
 marque » donnée (vartable 0.2.1 ne place rien sur le trait).
 
+**Nombres du tableau** : abscisses, étiquettes de ligne, valeurs et limites passent par
+`toLocaleDecimal`, à l'écran comme au PDF (`0.6375` écrit par l'auteur → « 0,6375 » en français,
+« 0.6375 » en anglais ; [ecriture-des-nombres.md](ecriture-des-nombres.md)).
+
 **Tableau trop large** (téléphone ; `VariationTable.svelte`,
 `nodes/__tests__/VariationTable-telephone.svelte.test.ts`) : le tableau défile dans `.vt-defilement`
 (positionné : un descendant absolu y reste) ; une ombre marque le bord derrière lequel il en reste
@@ -1011,6 +1076,32 @@ f(x) = x^2 - 2
 
 Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
 bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
+
+**Forme de la figure** (`courbe-frame.ts`, `fitCourbeFrame`) : par défaut, la fenêtre de l'auteur remplit un cadre
+4:3, donc les deux unités sont rarement égales. **Repère orthonormé** (D63, David, 2026-12-25 ;
+`courbe-orthonorme.test.ts`) : la ligne `repere: orthonormé` (nœud : `spec.orthonormal`) garde la fenêtre écrite et
+donne au cadre la forme de la fenêtre, à l'écran, au PDF et dans les repères à compléter (`placer:`, `tracer:`,
+`construire`). La figure tient dans un carré de la largeur de sa taille : fenêtre plus haute que large → figure moins
+large, jamais plus haute. Refusé : une étendue de plus de 4 fois l'autre (`COURBE_MAX_ASPECT`), une autre valeur
+qu'`orthonormé`. Le pas de grille automatique dépend du cadre : tout contrôle de nœud reçoit `orthonormal`
+(`CourbeGridSpec`). Écarté : garder le cadre 4:3 et élargir la fenêtre (l'axe montrerait plus que ce qui est écrit).
+
+**Nom d'une courbe** (`nom=\mathcal{C}_f`) : placé seul vers la droite du plus long morceau visible (`labelAnchor`,
+`courbe-scene.ts`), à l'écart des points nommés et des autres noms et, quand une des six positions essayées le
+permet, des deux axes et des autres courbes. Sous l'ancre quand la courbe monte (`below`), au-dessus sinon : il ne
+tombe pas sur son propre trait.
+
+**Nom d'un point** (V379, David, 2026-12-25 ; `courbe-noms-points.test.ts`) : en haut à droite du point, sinon dans le
+premier coin libre (haut gauche, bas droite, bas gauche) ; aucun coin libre → en haut à droite, avec un contour
+couleur du fond (`placePointNames`, `utils/courbe-point-names.ts`). Sont évités : courbes, droites, axes, disques,
+nombres des axes, « O », noms de courbes et noms de points déjà placés. Coin choisi dans la scène (`scene.points[].corner`, `halo`), donc le
+même à l'écran et au PDF. **Nombres des axes** : toujours en face de leur trait, dessinés par-dessus les tracés avec
+le même contour (`.courbe-nombres`), mais sous les disques (bornes, contacts, données).
+
+**Aire** (`courbe-aire-entre.test.ts`) — `aire: f ; -2 ; 4` (entre f et l'axe des abscisses) ou `aire: f ; g ; 0 ; pi/2`
+(entre deux courbes, restreinte aux deux domaines), au plus `COURBE_LIMITS.areas`. Fond uni de la couleur de f ; avec
+`hachures` en fin de ligne, hachures et contour, à l'écran (`<pattern>`) et au PDF (`tiling`). Refusé : fonction
+inconnue, deux fois la même, bornes à l'envers.
 
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
@@ -1429,7 +1520,18 @@ façon) puis `dans polygone(A, B, C, D)` facultatifs, seul dans la figure ; pale
 pot de peinture, `regionTools`), rayon en cm sur papier uni seulement (`regionError`) ; `codes AB = AC ; angle droit A` (outil n° 86, `CodesCheck`, `readCodes`, `codesError`) : les faits de l'énoncé sur un polygone tracé, séparés par `;` — une égalité de côtés (`AB = AC = BC`, crochets admis, sommets d'une lettre, chaque côté dans une seule égalité, trois égalités au plus) une égalité d'angles (outil n° 91, `angle B = angle C`, `angle en B` admis, chaque angle dans une seule égalité, trois au plus, jamais aussi en `angle droit`) ou un angle droit (`angle droit A`, `angle droit en A`) ; un angle se nomme aussi par trois lettres, le sommet au milieu (outil n° 92, `angle droit AHB`, `angle BAD = angle DAC` ; `AHB` et `BHA` sont le même angle, trois sommets différents) ; ou, seule sur la ligne (jamais mêlée à d'autres faits), la construction d'un symétrique (outil n° 94, `codes symetrique A ; B par d`, `symétrique` admis, un à trois points d'une lettre, différents, `symmetric` de `CodesCheck`, palette `codes` seule : les noms sont donnés ; garde de l'auteur : l'axe une droite tracée de la figure, chaque `segment(A, A')` tracé, A hors de l'axe, A' son symétrique) ; une seule ligne, seule dans la figure, quadrillage ou papier uni, palette `noms` et / ou `codes` (rien d'autre ; absente : `codes`) ; la garde de l'auteur (`assertCodes`) exige chaque côté nommé tracé, chaque angle droit ou angle d'une égalité un coin de la figure (`codesCorners`) : d'une lettre, le seul coin d'un sommet (« le sommet H a plusieurs coins ; nommer l'angle par trois lettres »), de trois, deux côtés tracés voisins autour du sommet (un pied posé sur un côté le coupe en deux ; angle plat ou coupé par un autre côté refusé), un coin écrit une seule fois (`A` et `DAB`), chaque fait vrai sur le dessin (longueurs à 1,5 % près, angles à 1,5°), et, avec `noms`, des sommets d'une lettre majuscule et aucun autre point visible (son nom serait caché) ; le point où se croisent deux segments est un sommet s'il est le bout d'un côté tracé (`segment(O, C)`) ; l'écran est `FigureCodesView.svelte` (chargé par `FigureBlock` à la place de `FigureACompleterView`) : outil Noms, les noms des points cachés (`hidePointLabels` de `FigureBlockView`, et du PDF), l'élève touche une lettre puis un sommet (écrite au milieu du plus grand vide entre les côtés, `codesNameHeadings`) ; sans l'outil Noms, les noms de la figure s'écrivent de même, arrondis au côté `etiquette=` le plus proche, hors d'un coin que la correction code s'il reste un autre vide (`codesNamePositions`, `withLabelPositions`, à l'écran et au PDF ; un `etiquette=` de l'auteur garde sa place, chantier `etiquettes-codes`) ; outil Codes, toucher un côté fait 1, 2, 3 traits puis rien, toucher un coin fait tourner petit carré, 1, 2, 3 petits arcs, puis rien, un bouton par coin au sommet de plusieurs coins (outil n° 92, plus loin du sommet dans un coin étroit) ; à la correction, les noms et les codes attendus seuls (`codesSolution`) ; `pave A ; B ; C ; D ; E` (outil n° 102, `PaveCheck`, `readPave`, `paveError`) : la perspective cavalière d'un pavé à compléter, la face de devant ABCD et le bout de la fuyante [AE], `; F ; G ; H` facultatifs (les noms du fond, `back`, absents de la figure), `pavé` admis, seul dans la figure, sur quadrillage, au segment seul (interrupteur Trait plein · Tirets à l'écran, juge `questions/construction/pave.ts`) ; et `case: N`, posée
 par le générateur de questions ; deux clés posées par une série d'automatismes seulement (outil 112) :
 `solution: oui` (corrigé : la construction attendue dessinée, jamais avec `case:`, refusée dans une
-figure de travail, `ConstructionSpec.solution`) et `vraie-grandeur: oui` (`realSize`). Le nœud est un nœud **`figure`** qui porte `construction`
+figure de travail, `ConstructionSpec.solution`) et `vraie-grandeur: oui` (`realSize`). Deux clés font une **épure** (chantier `epures-achras`) : `gestes: 3`
+(le budget, 1 à 20) et la solution de l'auteur, une ligne `tracer:` par trait (`c = cercle(A, passant=B)`,
+`c = cercle(O, rayon=distance(A, B))` pour un report, `d = droite(P, Q)`, `s = segment(P, Q)`), plus une par
+croisement nommé (`P = intersection(c, d, 1)`, qui ne compte pas) : `ConstructionSpec.epure`, `epureTraceOf`. Une ligne
+`nommer: P, R` (facultative) donne les points que le texte de la correction cite : croisement ou point caché,
+marqué et nommé au corrigé seulement (écran et PDF, `correctionPoints`) ; refusé s'il est déjà visible, s'il est
+la réponse ou s'il tombe sur un point visible (`assertNamedPoints`).
+Refusées (`epureErrors`) : solution absente ou d'un autre nombre de traits que `gestes:`, outil hors de
+`EPURE_TOOLS` (règle, segment, compas, report, point), quadrillage, plus d'une vérification ou une autre que
+`droite`, `point`, `cercle`, `triangle`, `regulier`, figure de travail. `regulier 4 sur A ; B` (de côté [AB], tracé) et `regulier 6 dans O ; A`
+(inscrit, centre O, sommet A), 3, 4 ou 6 côtés (`RegularCheck`, `readRegular`), n'existent que dans une épure. Dans une épure, `droite` et `point` admettent toute
+expression du langage des figures, imbriquée comprise (`droite t = perpendiculaire(A, droite(O, A))`). Le nœud est un nœud **`figure`** qui porte `construction`
 (`ConstructionSpec`, `types/construction.ts`) : partout où une figure s'affiche (écran, PDF, listes),
 le bloc s'affiche comme sa figure de départ (au PDF, une figure à `mesure AB` ou à `vraie-grandeur: oui` est imprimée à l'échelle 1 unité = 1 cm quand elle tient dans la place disponible, sinon réduite comme les autres : `atRealScale`, `figure-typst.ts`). Corrigé dessiné (`solution: oui`, outil 112) : à l'écran, `FigureBlock` ouvre la vue de correction comme `showSolution` ; au PDF, `figure-correction-typst.ts` dessine ce que montre la correction de l'écran (mêmes `solution*` de `drawing.ts`, mêmes étapes, `questions/construction/correction-steps.ts`) — la réponse en vert plein, les traits de construction en tirets fins (« une construction possible »), les codages en vert, un segment de longueur donnée avec son bout nommé et sa longueur ; ni règle ni rapporteur posés ; découpé à la fenêtre (`clippedOverlay`). Dans un item de liste, le bloc est lu comme une figure (`parseConstructionFigureContent`), jamais comme du code. Le repérage est celui de ` ```figure `
 (`isFigureBlockStart` reconnaît les trois mots, figure de travail comprise ; ` ```construction ` n'ouvre rien : le mot désigne les constructions animées, voir [CONTEXT.md](../../CONTEXT.md) « Figure à compléter ») ; l'éditeur riche rend le bloc à son mot
@@ -1994,12 +2096,15 @@ rien avec le nombre −3 »). `essais:` : 1 à 20 nombres distincts (`;`, virgul
 à demander (« « mettre … à » est un bloc de 4e (ajouter niveau: 4e) ») ; chaque « si » de
 `attendu:` doit être vrai et faux au moins une fois sur les essais (« « si nombre > 100 » n'est
 jamais vrai sur les essais : ajouter à essais: … ») ; une variable lue jamais mise est refusée
-(« faute de frappe ? »). Réponse attendue : `4e | <essais> |
+(« faute de frappe ? »). `nombre aléatoire entre a et b` (`3e`, 2026-12-24, `calcul-hasard.test.ts`) :
+tous les cas sont examinés ; trop de cas (`répéter 100 [ … ]`) → refus qui propose `répéter nombre
+[ … ]` avec `essais: 1 ; 2` ; il suffit qu'un cas affiche quelque chose ([blockly](blockly.md)
+§ Nombre aléatoire). Réponse attendue : `4e | <essais> |
 <programme>` au-dessus de la 5e (`calcul-answer.ts`). Clés inconnues, en double,
 ligne hors `clé: valeur` : refus. Masqué : `attendu: ?` seul (essais et départ restent). Dans un
 item de liste ou un choix : nœud lu, sans case, signalé ; masqué quand même et vu par
 `findUnmaskedAnswers`. Éditeur riche : bloc de code `calcul`, texte gardé. Écran (carte, « Essayer
-avec », corrigé avec tableau nombre → résultat) : [blockly](blockly.md) § L'écran d'une question de
+avec », corrigé avec tableau nombre → résultat, ou résultat → chances avec du hasard) : [blockly](blockly.md) § L'écran d'une question de
 calcul. PDF (`calcul-typst.ts`, `calcul-typst.test.ts`, compilé pour de vrai) : le cadre « À faire
 sur Chiphre : assemble le programme de calcul avec les blocs, à l'écran. »
 (`CALCUL_A_FAIRE_SUR_CHIPHRE`), ni référence ni départ ; bloc en erreur : « Programme de calcul
@@ -2238,6 +2343,68 @@ long nombre ou total, réduites pour tenir dans 8,5 cm avec la colonne des totau
 les cases à rayer grisées et barrées en diagonale. Série d'automatismes (`grillesARayerAFiger`) :
 l'énoncé garde le bloc sans `case:`, le corrigé le même bloc avec `solution: oui` ; une case par
 grille. Bloc en erreur : cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/rayer.ts`.
+
+**Grille à traverser** (chantier `peages`, journal `docs/wip/peages-progress.md`, PR 1 : bloc, juge,
+écran, PDF) — `src/lib/ubumark/__tests__/traverser/` (`traverser-moteur`, `traverser-parser`,
+`traverser-typst`), `questions/generator/__tests__/generation-traverser.test.ts`,
+`components/markdown/nodes/__tests__/Traverser.svelte.test.ts` :
+
+````text
+```traverser
+grille: 3 x 3
+opérations: +, −, ×, carré
+contrôles: comparaison, distance, multiple
+détour: oui
+traverser: oui
+```
+````
+
+Un nombre de départ entre par la case en haut à gauche, passe de case voisine en case voisine (chaque
+case une fois au plus) et sort par la case en bas à droite avec la valeur demandée. Une case le change
+(« + 4 », « × (−3) », « au carré ») ou le contrôle (« passe si > 3 », « passe si |x − 2| < 5 »,
+« passe si pair ») : un contrôle bloque le nombre qui ne convient pas. `grille:` (obligatoire, 2 à
+4 colonnes, 2 à 4 lignes). `opérations:` (défaut `+, −, ×` ; `carré` en plus) : au moins + ou −.
+`contrôles:` (défaut `aucun`) : `comparaison`, `distance`, `multiple`, au moins 6 cases. `détour: oui` :
+le bon chemin est plus long que le plus court ; au moins 6 cases, et 3 x 3 avec des contrôles.
+`traverser: oui` : une question (`findGrillesATraverser`, `caseIndex` posé par le générateur).
+`solution: oui` : le bon chemin et ses valeurs, sans question (refusé avec `traverser: oui`).
+`graine: N` : posée par le générateur (`avecGrainesTraverser`, chaînée après celles du labyrinthe et de
+la grille à rayer : sans bloc à traverser, aucun tirage de plus) ; sans elle, tirée du texte du bloc
+(hors `case:`). Accents facultatifs dans les clés. Les tailles et opérations refusées sont celles où
+presque aucun tirage ne convient ; mesuré le 2026-12-26 sur les 1 212 autres réglages : au pire
+1 tirage sur 90 (3 x 3, + × carré, distance, détour), pour 3 000 essais.
+
+Moteur (`utils/traverser-moteur.ts`) : `tirerTraverser(réglages, graine)` tire les cases (+ et − de 1 à
+9 ; × par −3, −2, −1, 2 ou 3 ; un ou deux carrés ; jamais un contrôle à l'entrée, un quart des cases au
+plus), un départ de −9 à 9 sauf 0, puis suit **tous** les chemins (`cheminsDeLaGrille`, 184 en 4 x 4) et
+garde une valeur demandée : atteinte par un seul chemin, différente du départ, sans aucune valeur
+au-delà de 100 en distance à 0 sur ce chemin (`TRAVERSER_VALEUR_MAX`), et, s'il y a des contrôles,
+qu'un autre chemin donnerait si aucun contrôle ne le bloquait (un contrôle au moins sert). Test à
+graine figée : le tirage ne doit pas changer (l'énoncé ne garde que la graine).
+
+Réponse (`utils/traverser-answer.ts`) : le chemin en texte, écrit comme celui du labyrinthe
+(`1,1 2,1 2,2`) ; attendu = JSON `{colonnes, depart, cible, cases, chemin}`, cases codées (`+4`, `*-3`,
+`^2`, `>3`, `|2|5`, `%2` : `codeCase`). Juge (`traverserAnswerVerdict`) : il **refait le calcul**, sans
+comparer à la solution ; faux, il dit où ça casse : « La case « passe si > 3 » bloque ton nombre : il
+vaut −1. », « Tu sors avec 11, il fallait 6. », « Ton chemin n'arrive pas à la sortie. » ; tracé que
+l'écran ne permet pas ou réponse illisible : faux. `cheminDit` : « 5 → 9 → −18 ». Copie corrigée vide :
+« Tu n'as tracé aucun chemin. » (`EMPTY_PATH_TEXT`). Dans un item de liste ou un choix : nœud lu, sans
+case, signalé. Éditeur riche : bloc de code `traverser`, texte gardé.
+
+Écran (`Traverser.svelte`, dessin `TraverserGrille.svelte`) : le geste du labyrinthe (case en haut à
+gauche, puis une voisine de la dernière ; toucher la dernière l'efface ; « Tout effacer » ; un seul
+arrêt de tabulation, flèches, Entrée ou Espace). Un contrôle a un bord en tirets et des coins ronds.
+**Pendant la recherche, ni le nombre en cours ni la réaction d'un contrôle** (David, 2026-12-26) : les
+cases du chemin portent seulement leur rang. Après la validation : chemin vert ou rouge, la case où il
+casse en rouge vif, le bon chemin cerclé. Corrigé (`TraverserCorrige.svelte`) : le chemin faux et son
+message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne ; un lecteur
+d'écran entend la grille, le chemin et la case où il casse. Mesuré à 375 px
+(iPhone SE, dans la carte) : 4 colonnes font des cases de 65 x 64 px, aucun texte ne déborde.
+
+PDF (`traverser-typst.ts`) : départ, cases, sortie ; 4 colonnes = 8,7 cm ; `solution: oui` : les cases
+du chemin grisées, le nombre après chacune en petit dans son coin (un contrôle descend son texte
+dessous), le calcul dessous. Bloc en erreur :
+cadre « Grille indisponible ». Fiche du catalogue : `block-catalog/traverser.ts`.
 
 **Grille jugée par ses contraintes, Yohaku** (outil n° 56, chantier [outil-yohaku](../archive/wip/outil-yohaku-progress.md))
 — `src/lib/ubumark/__tests__/yohaku/` (`yohaku-parser`, `yohaku-typst`),
@@ -2649,6 +2816,34 @@ de chercher le multiple commun. PDF (`engrenages-typst.ts`) : la figure à l'arr
 (`gearsSvg`), légendes en texte Typst posées sous chaque roue (le moteur SVG de Typst n'a pas nos
 polices). Bloc en erreur : « Engrenages indisponibles ». Fiche du catalogue :
 `block-catalog/engrenages.ts`.
+
+**Tri animé** (outil n° 127, chantier [outil-127](../archive/wip/outil-127-progress.md)) —
+`src/lib/ubumark/__tests__/tri/` (`tri-parser`, `tri-moteur`, `tri-typst`),
+`components/markdown/nodes/__tests__/Tri.svelte.test.ts` :
+
+```tri
+valeurs: 5 ; 2 ; 4 ; 1 ; 3
+méthode: bulles
+légende: Chaque barre est un Palotin.
+```
+
+`valeurs:` obligatoire : 2 à 12 nombres entiers de 1 à 100 (`TRI_COUNT`, `TRI_VALUE`), dans l'ordre
+de départ. `méthode:` : `bulles`, seule et par défaut. `légende:` : texte simple, 120 caractères au
+plus. Refus : clé inconnue ou en double, nombre de valeurs, valeur non entière (`{{a}}` non résolu
+compris) ou hors bornes, méthode inconnue, légende vide. Le bloc ne pose pas de question.
+
+Déroulé (`utils/tri-moteur.ts`, `sortSteps`) : la liste de tous les pas (paire, échange ou non,
+ordre obtenu, barres rangées). Chaque passage s'arrête avant les barres déjà rangées ; un passage
+sans échange termine le tri. Deux valeurs égales ne s'échangent pas.
+
+Écran (`Tri.svelte`, qui recrée `TriBarres.svelte` quand les nombres changent) : **animé partout, énoncé compris** (décision de David, 2026-12-23), à la
+différence des engrenages : un article du Shtam n'est pas une correction. Conséquence écrite dans la
+fiche du catalogue : une question sur le nombre d'échanges garde le bloc pour la correction. Rien
+ne démarre tout seul ; Lecture / Pause (le pas commencé se termine), Pas suivant, Recommencer. Un
+pas : la paire se colore, puis l'échange glisse ; de 0,6 à 1 s selon le nombre de pas. Mouvement
+réduit : les barres changent de place sans glisser. La phrase sous les barres (« 5 et 2 : échange »)
+est lue par les lecteurs d'écran, sauf pendant la lecture. PDF (`tri-typst.ts`) : barres en Typst
+natif dans l'ordre de départ. Bloc en erreur : « Tri indisponible ». Fiche : `block-catalog/tri.ts`.
 
 **Figure partagée en parts égales** (chantier [fractions-a-colorier](../archive/wip/fractions-a-colorier-progress.md),
 PR 1 : affichage ; PR 2 : `colorier:` ; PR 3 : `unites:`) — `src/lib/ubumark/__tests__/partage/` :
@@ -3467,7 +3662,10 @@ décalage et toucher viennent de `utils/scene-commune.ts`, partagé avec la monn
 **toucher pour marquer** : un objet touché est barré (aide de comptage, non jugée, rien
 d'enregistré, effacée à la collection suivante ; « Effacer les marques ») — classe `SceneMarks`
 de `nodes/scene-marks.svelte.ts`, commune aux deux blocs. Nom accessible
-« Collection d'objets », **jamais le nombre**. PDF en Typst natif, noir sur blanc. Dans un choix d'une
+« Collection d'objets », **jamais le nombre**. PDF en Typst natif, noir sur blanc ; un dessin
+plus large que sa colonne (fiche à deux colonnes, ~8,5 cm) y est réduit en entier, proportions
+gardées, un dessin qui tient garde sa taille (`fitToColumn`, V339, décision de David du 2026-12-21 ;
+test compilé `collection-typst-colonne.test.ts`). Dans un choix d'une
 case choix : `--collection-taille: 3cm` (comme l'horloge) ; série figée : `withChoiceCollectionSize`.
 
 **Centaines et milliers** (chantier [collection-centaines](../archive/wip/collection-centaines-progress.md),
@@ -3772,6 +3970,8 @@ _Vérifié le 2026-12-08._
    limites par bloc (`FIGURE_LIMITS`, `COURBE_LIMITS`) : au-delà, cadre neutre.
 10. **Langue du document** : décimaux « 0,3 » en français, « 0.3 » en anglais, à l'écran
     (`content-locale.ts`) comme au PDF (option `language` de `generateTypst`, `toLocaleDecimal`).
+    Conventions de la virgule et du point partout sur le site : [ecriture-des-nombres.md](ecriture-des-nombres.md) ;
+    en français, une virgule nue entre deux chiffres d'une formule (`0,05`) est décimale (ADR 0059).
     Espaces fines de groupement dès 5 chiffres, chaque côté de la virgule à part (`1024`,
     `30\,000`, `0{,}123\,45` ; règle du BIPM, `mathAST/digit-grouping.ts`) ; dès 4 pour une
     question réglée « Espaces dès 4 chiffres » (`content-digit-grouping.ts`). Même règle pour les nombres
@@ -3803,7 +4003,7 @@ _Vérifié le 2026-12-08._
     `givenViews` ; `CubesGeste` les dessine telles quelles) : tout assemblage qui a ces vues étant
     juste, les hauteurs ne pouvaient pas partir ; ` ```patron ` `completer:` → le patron amputé en
     grille, déjà tourné et retourné, et `completer: ? ?` (`task.masked` faces à poser,
-    `completerStart`) ; ` ```figure-a-completer ` → `verifier: ?` (sauf `verifier: mesure AOB` et `verifier: mesure AB`, laissés tels quels, leurs points calculés réécrits en coordonnées : `maskMeasureFigure`) (`spec.masked`, l'outil ou la palette
+    `completerStart`) ; ` ```figure-a-completer ` → `verifier: ?` (sauf `verifier: mesure AOB` et `verifier: mesure AB`, laissés tels quels, leurs points calculés réécrits en coordonnées : `maskMeasureFigure` ; `gestes:` et `tracer:` d'une épure retirés) (`spec.masked`, l'outil ou la palette
     déduite écrits en `outils:`). Pas masqués : `dessiner:` des cubes (la perspective est la figure), `designer:` du
     patron (la tâche, dans la consigne). Gardes : `questions/__tests__/masked-statement.test.ts` et
     `masked-statement-lot2.test.ts`, `FillBlanksInput-enonce-masque.svelte.test.ts` (même HTML
@@ -3873,8 +4073,12 @@ Passe chaque `.md` du dossier : formules `~…~` et `$…$` en erreur rouge, let
 de fonction non déclaré, `CM` lu `C·M`), grec sans antislash (`findBareGreekNames`), `\unit`
 résiduel, blocs ` ```courbe ` / ` ```figure ` en erreur ou hors fenêtre, blocs ` ```horloge `,
 ` ```operation `, ` ```collection `, ` ```monnaie `, ` ```partage `, ` ```cubes `, ` ```solide `,
-` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi). Sortie 1 si un
-problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
+` ```patron ` et ` ```scratch ` en erreur (dans les choix d'un ` ```choix ` aussi).
+`scripts/lib/controle-ubumark.ts` ajoute : commande inconnue de MathLive (`validateLatex`), bloc
+refusé par son parseur (un `code-block` d'un langage de `SPECIAL_BLOCK_LANGUAGES`), et pour
+` ```probtree ` la virgule décimale (`A:0,25` est lu « probabilité 0, issue 25 ») et une somme
+différente de 1. Entre tildes, `4!=24` et `n!=n*(n-1)!`, lus « ≠ » par la syntaxe maison, sont signalés
+(V392) : écrire `4! = 24`, ou `3 != 0` pour un vrai « différent de ». Sortie 1 si un problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
 
 _Vérifié le 2026-12-08._
 

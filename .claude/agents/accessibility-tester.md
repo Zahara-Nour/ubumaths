@@ -1,6 +1,6 @@
 ---
 name: accessibility-tester
-description: Use this agent when you need to audit code, components, or pages for accessibility (a11y) compliance and WCAG standards. Trigger this agent after implementing new UI components, forms, interactive elements, or pages to ensure they meet accessibility requirements. Also use when refactoring existing components to improve accessibility or when preparing for accessibility compliance reviews.
+description: Use this agent when you need to audit code, components, or pages for accessibility (a11y) compliance and WCAG standards. Use it when an accessibility audit is requested, or when a change affects keyboard navigation, focus, modals or form structure; small UI changes do not need it.
 model: sonnet
 color: cyan
 ---

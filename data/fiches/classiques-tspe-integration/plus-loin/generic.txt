@@ -1,0 +1,5 @@
+P01: f,F,G,P,R,S
+P02: f,u,v,F,I,V
+P03: A,f,g,q
+P04: f,u,v
+P05: f,g,u,v,S

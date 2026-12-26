@@ -103,7 +103,7 @@ test.beforeAll(async () => {
 	const exSymbols = await createExercise(
 		'Verifs polices',
 		'Calculer.',
-		"$\\frac{a+b}{c} + \\sqrt{x}$ ; $\\mathbb{N} \\mathbb{Z} \\mathbb{R}$ ; $P(A) != P(B)$ ; $\\mathcal{P} \\mathcal{B} \\mathcal{E}$ ; $u \\cdot v$ ; $f''(x)$ ; $é + à + ê$ ; légende $\\mu$ $\\sigma$ ; 1ᵉʳ dans le texte. Coût : $\\text{coût : 5 \\$}$ fin."
+		"$\\frac{a+b}{c} + \\sqrt{x}$ ; $\\mathbb{N} \\mathbb{Z} \\mathbb{R}$ ; $P(A) \\neq P(B)$ ; $\\mathcal{P} \\mathcal{B} \\mathcal{E}$ ; $u \\cdot v$ ; $f''(x)$ ; $é + à + ê$ ; légende $\\mu$ $\\sigma$ ; 1ᵉʳ dans le texte. Coût : $\\text{coût : 5 \\$}$ fin."
 	);
 	const wMixed = await createWorksheet({
 		title: 'Verifs fiche mixte',
@@ -490,7 +490,7 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await page.goto('/dashboard/teacher/contenu/worksheets/templates/new');
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Nom du template').fill('Verifs mon style');
-	await page.getByRole('button', { name: 'Creer le template' }).click();
+	await page.getByRole('button', { name: 'Créer le template' }).click();
 	await page.waitForURL(/\/worksheets\/templates\/[0-9a-f-]{36}$/);
 
 	// Il apparaît dans le menu « Style » d'une fiche
@@ -1126,7 +1126,7 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 		.getByRole('row', { name: /Verifs source à dupliquer/ })
 		.getByTitle('Dupliquer')
 		.click();
-	await expect(page.getByText('Feuille dupliquee')).toBeVisible();
+	await expect(page.getByText('Feuille dupliquée')).toBeVisible();
 	// La liste se recharge après l'annonce (refreshAll) : la quitter avant fait échouer
 	// `page.goto` plus bas sous WebKit (nuit du 2026-12-08)
 	await expect(

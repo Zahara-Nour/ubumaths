@@ -1,0 +1,24 @@
+{
+	"title": "Six questions sur le logarithme, de l'équation à la tangente",
+	"category": "application",
+	"format": "mcq",
+	"themes": ["logarithme", "convexite", "primitives", "derivation", "equations-inequations"],
+	"points": [
+		"TSPE-430",
+		"TSPE-420",
+		"TSPE-468",
+		"TSPE-413",
+		"TSPE-596",
+		"1SPE-272",
+		"TCOMP-233",
+		"TCOMP-265",
+		"TCOMP-351",
+		"TCOMP-345"
+	],
+	"tags": [],
+	"official": "22-MATJ1G11",
+	"notes": [
+		"Deux-points ajoutés à la fin des débuts de phrase que les réponses complètent (Q1, Q4) et avant les formules (Q3, Q5).",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires couvre tout l'exercice."
+	]
+}

@@ -189,11 +189,14 @@ interface Candidate {
  * dans `ln x + ln y − ln(xy)`, défini pour x > 0 et y > 0, V81).
  */
 function stepsHold(input: MathNode, { calc, change }: Candidate): boolean {
+	// Le domaine annoncé quand il rétrécit : celui de l'entrée et de la réponse ensemble
+	const announced = add(input, calc.result);
 	return calc.steps.every((step) => {
 		const at = domainChanges(input, step.globalAfter ?? step.after);
 		const local = domainChanges(step.before, step.after);
 		if (at === null || local === null) return false;
-		if (change.narrows) return true;
+		// L66 : aucune étape ne demande plus que la condition annoncée
+		if (change.narrows) return saidBy(announced, step.globalAfter ?? step.after);
 		return !at.narrows && (!local.narrows || saidBy(input, step.after));
 	});
 }

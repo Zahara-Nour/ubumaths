@@ -1,0 +1,25 @@
+{
+	"title": "Un théorème de Pythagore pour un tétraèdre",
+	"category": "application",
+	"format": "classic",
+	"themes": [
+		"geometrie-espace",
+		"geometrie-avec-coordonnees",
+		"geometrie-mesures"
+	],
+	"points": [
+		"TSPE-563",
+		"TSPE-367",
+		"TSPE-365",
+		"TSPE-369",
+		"TSPE-562",
+		"TSPE-625"
+	],
+	"tags": [],
+	"official": null,
+	"notes": [
+		"Aucun PDF officiel trouvé : énoncé comparé aux versions tex, typ et à l'image.",
+		"Virgule finale de la propriété citée remplacée par un point ; point ajouté à la fin de la question 5 de la partie 1.",
+		"Le rappel sur le volume, rattaché à la question 3 dans le tex, est placé après la liste : il sert dès la question 1 de la partie 2."
+	]
+}

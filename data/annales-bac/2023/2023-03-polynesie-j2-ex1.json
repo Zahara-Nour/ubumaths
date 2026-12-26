@@ -1,0 +1,31 @@
+{
+	"title": "Un athlète face aux haies, jour après jour",
+	"category": "synthese",
+	"format": "classic",
+	"themes": [
+		"probabilites-conditionnelles",
+		"suites",
+		"limites-suites",
+		"loi-binomiale"
+	],
+	"points": [
+		"TSPE-506",
+		"TSPE-617",
+		"TSPE-387",
+		"TSPE-402",
+		"1SPE-225",
+		"TSPE-618",
+		"TSPE-510",
+		"TSPE-619",
+		"TCOMP-302",
+		"TCOMP-209",
+		"TCOMP-367",
+		"TCOMP-297"
+	],
+	"tags": [],
+	"official": "23-MATJ2PO1",
+	"notes": [
+		"« événement » écrit « évènement » et « entraineur » (partie B) écrit « entraîneur », comme dans le reste du texte.",
+		"Points TCOMP ajoutés : le programme de Terminale complémentaires semble couvrir tout l'exercice."
+	]
+}

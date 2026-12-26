@@ -1,0 +1,141 @@
+{
+	"id": "719dd8b5-362a-4f8f-acb8-0d8c6ebc1808",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > prisme et cylindre",
+		"point": "5-108"
+	},
+	"title": "Méthode : volume d'un prisme droit",
+	"description": "Étapes à ranger ; sur une tente couchée, choisir la longueur qui est la hauteur du prisme",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On calcule le volume d'un prisme droit à base triangulaire. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer les deux bases : les triangles parallèles et superposables\n- Calculer l'aire d'un de ces triangles\n- Multiplier cette aire par la hauteur du prisme : la distance entre les deux triangles\n- Écrire le résultat avec une unité de volume\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère d'abord la base, on calcule son aire, puis on multiplie : volume $=$ aire de la base $\\times$ hauteur. Des $\\unit{cm^2}$ multipliés par des $\\unit{cm}$ donnent des $\\unit{cm^3}$."
+				]
+			},
+			"hint": "De quelles faces a-t-on besoin en premier ?"
+		},
+		{
+			"statement": "Une tente a la forme d'un prisme droit couché : le triangle de l'entrée a une base de ${{b}}~\\unit{m}$ et une hauteur de ${{h}}~\\unit{m}$, et la tente mesure ${{L}}~\\unit{m}$ de long.\n\n```solide\nforme: prisme triangle {{b}} {{h}} {{L}}\ncotes: m\n```\n\nDans la formule « aire de la base $\\times$ hauteur », la hauteur du prisme est…\n\n```choix\n- ${{L}}~\\unit{m}$, la longueur de la tente\n- ${{h}}~\\unit{m}$, la hauteur du triangle de l'entrée\n- ${{b}}~\\unit{m}$, la largeur de la tente\n- ${{eval:h+L}}~\\unit{m}$, la somme de la hauteur et de la longueur\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3"
+				},
+				{
+					"name": "h",
+					"expression": "2"
+				},
+				{
+					"name": "L",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bases du prisme sont les deux triangles, à l'entrée et au fond. La hauteur du prisme est la distance entre eux : ${{L}}~\\unit{m}$.",
+					"${{h}}~\\unit{m}$ est la hauteur du **triangle** : elle sert à calculer l'aire de la base."
+				]
+			},
+			"hint": "Où sont les deux bases du prisme ? Quelle distance les sépare ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "La longueur de la tente",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"h": "2",
+				"L": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur du triangle",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"h": "2",
+				"L": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : largeur",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"h": "2",
+				"L": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"h": "2",
+				"L": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

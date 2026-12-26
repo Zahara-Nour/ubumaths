@@ -290,6 +290,10 @@ Chaîne : `tokenizer.ts` → `parser.ts` (AST `DslProgram`, types dans `dsl/type
 
 Liste complète des builtins, arguments communs, angles, intégrales : [dsl-builtins.md](dsl-builtins.md).
 
+**Nom d'un appel imbriqué** : dans `p = perpendiculaire(A, droite(O, A))`, l'étiquette `p` est posée sur la
+droite extérieure ET sur l'intérieure. Pour retrouver l'objet que vaut un nom, lire la table des symboles
+(`FigureScene.elementIdOf` d'une scène ` ```figure `), pas l'étiquette.
+
 _Vérifié le 2026-12-08._
 
 ## 4. Le runtime réactif
@@ -362,6 +366,9 @@ _Vérifié le 2026-12-08._
 
 - **Courbes** : échantillonnage (`viewport/sampler.ts`, `computeParametricCurveSampling`) puis
   lissage (`bezier.ts`) ; courbes implicites par `marchingSquares`.
+- **Ordre et remplissages au PDF** (V393, 2026-12-25) : cercles, arcs et polygones sont dessinés en
+  une seule passe, dans l'ordre du script, comme dans `figure-svg.ts` ; `remplissage=` et
+  `opacite_fond=` valent pour les cercles comme pour les polygones (`fillExpr`).
 - **PDF découpé** : `exportToTypst({ clipToViewport: true, underlay })` met traits et remplissages
   dans une boîte découpée à la fenêtre ; noms et textes restent au-dessus, jamais coupés.
   `overlay` : lignes cetz dessinées après tout (rapporteur posé d'une figure à compléter,

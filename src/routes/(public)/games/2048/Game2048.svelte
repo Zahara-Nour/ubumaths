@@ -1175,9 +1175,9 @@
 
 <div class="game-container mx-auto max-w-4xl px-4">
 	<!-- Game board and controls in responsive layout -->
-	<div class="grid grid-cols-1 gap-6 lg:grid-cols-4">
+	<div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto]">
 		<!-- Board (main area) -->
-		<div class="flex justify-center lg:col-span-3">
+		<div class="flex justify-center">
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
 				class={cn(

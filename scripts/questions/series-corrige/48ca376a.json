@@ -1,0 +1,131 @@
+{
+	"id": "48ca376a-f9e4-45fb-9f74-15d70b881588",
+	"title": "Cours : vrai ou faux sur exemple et démonstration",
+	"description": "Vrai ou faux : des exemples ne prouvent pas, un contre-exemple suffit, 2 × (entier) est pair",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"intent": "course"
+	},
+	"variations": [
+		{
+			"hint": "Peut-on vérifier une propriété sur tous les nombres entiers, un par un ?",
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Si une propriété est vraie pour trois exemples, elle est démontrée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Trois exemples ne disent rien des autres nombres : une propriété peut être vraie pour trois nombres et fausse pour un quatrième.",
+					"Pour démontrer, on raisonne sur un nombre quelconque, désigné par une lettre."
+				]
+			}
+		},
+		{
+			"hint": "Que veut dire « pour tout nombre » ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un seul contre-exemple suffit pour prouver qu'une affirmation est fausse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. Une affirmation « pour tout nombre » est fausse dès qu'un seul nombre ne la vérifie pas.",
+					"Exemple : « $n^2 > n$ pour tout entier $n$ » est fausse, car $1^2 = 1$."
+				]
+			}
+		},
+		{
+			"hint": "Le nombre $n + {{k}}$ est-il entier ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour tout nombre entier $n$, le nombre $2(n + {{k}})$ est pair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{solution:html}}. $n + {{k}}$ est un nombre entier.",
+					"$2(n + {{k}})$ est donc $2 \\times (\\text{un entier})$ : il est pair, quel que soit $n$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Vrai",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Réponse Vrai",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : Faux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Réponse Vrai",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3"
+			},
+			"description": "Erreur : Faux",
+			"variationIndex": 2
+		}
+	]
+}

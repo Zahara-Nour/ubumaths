@@ -32,9 +32,12 @@
 		ListTodo,
 		ChevronRight,
 		ChevronDown,
-		FolderTree
+		FolderTree,
+		Tags
 	} from '@lucide/svelte';
 	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
+	import { formatGradeForDisplay } from '#lib/utils/grades.ts';
+	import type { GradeCode } from '#lib/types/grades.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
 	import { generateExerciseTypst } from '#lib/exercises/typst/exercise-typst-generator.ts';
 	import { getTypstService, PRIORITY } from '#lib/typst/service/index.ts';
@@ -55,6 +58,9 @@
 	import { getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
 	import ExerciseNotionsEditor from '#lib/components/exercises/ExerciseNotionsEditor.svelte';
+	import { initialThemeSelection, themeRefsOf } from '#lib/exercises/themes.ts';
+	import { untrack } from 'svelte';
+	import ExerciseThemesEditor from '#lib/components/exercises/ExerciseThemesEditor.svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
@@ -154,6 +160,8 @@
 				'DELETE'
 			);
 			if (!ok) taggedSet = { ...taggedSet, [pointId]: true };
+			// Les points font le niveau calculé (ADR 0058) : relu après chaque changement
+			else await refreshAll();
 		} else {
 			taggedSet = { ...taggedSet, [pointId]: true };
 			const ok = await tagApi('/api/teacher/curriculum/exercise-tags', 'POST', {
@@ -164,7 +172,7 @@
 				const next = { ...taggedSet };
 				delete next[pointId];
 				taggedSet = next;
-			}
+			} else await refreshAll();
 		}
 	}
 
@@ -187,8 +195,16 @@
 
 	// Fonctions déclarées par l'exercice : même config que la fiche élève et le PDF
 	let genericFunctionsConfig = $derived(toGenericFunctionsConfig(data.exercise.generic_functions));
-	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
-	provideCapitalPairs(() => exerciseCapitalPairs(data.exercise.topic));
+	// Thèmes cochés, même pas encore enregistrés : l'aperçu de l'éditeur les suit. Repart des
+	// thèmes enregistrés (à défaut proposés) quand `ExerciseThemesEditor` est recréé.
+	const themesKey = $derived(JSON.stringify([[...data.themeIds].sort(), data.themeProposals]));
+	let tickedThemeIds = $derived.by(() => {
+		void themesKey;
+		return untrack(() => initialThemeSelection(data.themeIds, data.themeProposals).selected);
+	});
+	const tickedThemes = $derived(themeRefsOf(tickedThemeIds, data.themes, data.themeGroups));
+	// Sens de `AB` (longueur ou produit) : les thèmes de l'exercice décident (Q-J)
+	provideCapitalPairs(() => exerciseCapitalPairs(tickedThemes));
 
 	/**
 	 * Copy JSON to clipboard
@@ -631,6 +647,11 @@
 			userId={data.user?.id}
 			{initialVariation}
 			onvariationchange={handleVariationChange}
+			examPapers={data.examPapers}
+			sourceTypes={data.sourceTypes}
+			notions={data.notions}
+			themes={tickedThemes}
+			offProgrammeNote={data.offProgrammeNote}
 		/>
 	{/key}
 
@@ -643,7 +664,7 @@
 			</Card.Title>
 			<Card.Description>
 				Range cette {lore.learning.exercise} sur ses notions : leurs points du programme deviennent cochables
-				ci-dessous. L’étoile marque la notion principale.
+				ci-dessous.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -652,6 +673,33 @@
 				nodes={data.nodes}
 				notions={data.notions}
 			/>
+		</Card.Content>
+	</Card.Root>
+
+	<!-- Thèmes (ADR 0058) : de quoi parle l'exercice ; ses notions en proposent -->
+	<Card.Root class="mt-6">
+		<Card.Header>
+			<Card.Title class="flex items-center gap-2">
+				<Tags class="h-5 w-5 text-primary" />
+				Thèmes
+			</Card.Title>
+			<Card.Description>
+				De quoi parle cette {lore.learning.exercise}, comme le dirait un prof qui la feuillette.
+				Coche un thème quand une partie ou plusieurs questions en relèvent, jamais pour un outil
+				utilisé une fois.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			{#key themesKey}
+				<ExerciseThemesEditor
+					exerciseId={data.exercise.id}
+					groups={data.themeGroups}
+					themes={data.themes}
+					savedIds={data.themeIds}
+					proposals={data.themeProposals}
+					onselectionchange={(ids) => (tickedThemeIds = ids)}
+				/>
+			{/key}
 		</Card.Content>
 	</Card.Root>
 
@@ -668,19 +716,25 @@
 			</Card.Description>
 		</Card.Header>
 		<Card.Content class="space-y-4">
-			{#if data.exerciseUnranked}
+			{#if data.exercise.off_programme}
+				<p class="text-sm text-muted-foreground">
+					Cette {lore.learning.exercise} est hors programme : elle ne porte aucun point du programme.
+				</p>
+			{:else if data.exerciseUnranked}
 				<p class="text-sm text-muted-foreground">
 					Cette {lore.learning.exercise} n’est rangée dans aucune notion : ajoute une notion ci-dessus
 					pour cocher ses points du programme.
 				</p>
 			{:else if data.curriculumByGrade.length === 0}
 				<p class="text-sm text-muted-foreground">
-					Aucun point du programme de ses niveaux sur les notions où elle est rangée.
+					Aucun point du programme sur les notions où elle est rangée.
 				</p>
 			{/if}
-			{#each data.curriculumByGrade as { grade, tree } (grade)}
+			{#each data.exercise.off_programme ? [] : data.curriculumByGrade as { grade, tree } (grade)}
 				{#if data.curriculumByGrade.length > 1}
-					<p class="text-sm font-semibold text-muted-foreground">Niveau {grade}</p>
+					<p class="text-sm font-semibold text-muted-foreground">
+						{formatGradeForDisplay(grade as GradeCode)}
+					</p>
 				{/if}
 				<div class="space-y-1">
 					{#each tree as branch (branch.id)}
@@ -746,7 +800,7 @@
 				JSON de la {lore.learning.exercise}
 			</Dialog.Title>
 			<Dialog.Description class="flex items-center justify-between">
-				<span>Donnees brutes importees de la base de donnees</span>
+				<span>Données brutes importées de la base de données</span>
 				<Button variant="outline" size="sm" onclick={copyJson}>
 					{#if copied}
 						<Check class="mr-1 h-4 w-4 text-green-500" />
@@ -868,7 +922,7 @@
 				{#if data.exercise.is_public}
 					Cette {lore.learning.exercise} est publique. Copiez simplement le lien pour le partager.
 				{:else}
-					Creez des liens de partage pour donner acces a cette {lore.learning.exercise} sans authentification.
+					Créez des liens de partage pour donner accès à cette {lore.learning.exercise} sans authentification.
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>
@@ -898,8 +952,8 @@
 					</div>
 				</div>
 				<p class="text-xs text-muted-foreground">
-					Pas besoin de creer un token. Vous pouvez aussi creer des liens avec expiration ci-dessous
-					si necessaire.
+					Pas besoin de créer un token. Vous pouvez aussi créer des liens avec expiration ci-dessous
+					si nécessaire.
 				</p>
 			</div>
 			<Separator class="my-4" />

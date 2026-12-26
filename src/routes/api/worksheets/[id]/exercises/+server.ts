@@ -5,6 +5,7 @@
  * PUT - Reorder exercises in the worksheet
  */
 
+import { EXERCISE_THEME_LINKS } from '#lib/server/exercise-themes.ts';
 import { throwServerError } from '#lib/server/utils/error-handler.ts';
 import {
 	assertWorksheetVersionEditable,
@@ -113,8 +114,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			exercise:exercises (
 				id,
 				title,
-				variables,
-				topic
+				${EXERCISE_THEME_LINKS}
 			),
 			${WORKSHEET_LINE_VERSION}
 		`

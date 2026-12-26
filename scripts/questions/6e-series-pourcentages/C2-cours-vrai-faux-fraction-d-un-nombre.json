@@ -39,7 +39,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Le mot « de » se traduit par une $\\textcolor{{{color:primary.0}}}{\\text{multiplication}}$ : $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= \\dfrac{{{a}}}{{{b}}} \\times {{n}}$."
+					"{{solution:html}}. Le mot « de » se traduit par une $\\textcolor{{{color:primary.0}}}{\\text{multiplication}}$ : $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= \\dfrac{{{a}}}{{{b}}} \\times {{n}}$."
 				]
 			},
 			"hint": "Par quelle opération traduit-on le mot « de » ?"
@@ -72,7 +72,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on prend seulement ${{a}}$ parts sur ${{b}}$ de ${{n}}$, donc $\\textcolor{{{color:primary.0}}}{\\text{moins}}$ que ${{n}}$.",
+					"{{solution:html}}. $\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on prend seulement ${{a}}$ parts sur ${{b}}$ de ${{n}}$, donc $\\textcolor{{{color:primary.0}}}{\\text{moins}}$ que ${{n}}$.",
 					"$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= ({{n}} \\div {{b}}) \\times {{a}} = {{eval:n*a/b}}$."
 				]
 			},
@@ -102,7 +102,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}Prendre $\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est partager ${{n}}$ en ${{q}}$ parts égales et en prendre une : ${{n}} \\div {{q}} = \\textcolor{{{color:primary.0}}}{{{eval:n/q}}}$."
+					"{{solution:html}}. Prendre $\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est partager ${{n}}$ en ${{q}}$ parts égales et en prendre une : ${{n}} \\div {{q}} = \\textcolor{{{color:primary.0}}}{{{eval:n/q}}}$."
 				]
 			},
 			"hint": "En combien de parts égales partage-t-on ?"

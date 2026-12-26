@@ -364,6 +364,12 @@ l'action reste une restauration de répétition (base à part, ou staging).
 
 _Vérifié le 2026-12-08._
 
+## Suite : chantier `sauvegarde`
+
+Sauvegarde automatique chaque nuit, répétition de restauration, fiche « piratage » : décisions de
+David, mesures de prod du 2026-12-08 et ce qui a changé depuis cette procédure sont dans le journal
+[sauvegarde-progress.md](../wip/sauvegarde-progress.md).
+
 ## Questions pour David
 
 - Quelle perte de données est acceptable en cas de problème (une heure, un

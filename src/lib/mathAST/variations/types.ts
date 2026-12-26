@@ -238,6 +238,12 @@ export interface VariationStep {
 	readonly verbosityLevel?: Verbosity;
 }
 
+/** f' sur un des morceaux où |u| vaut u ou −u. */
+export interface DerivativePiece {
+	readonly interval: Interval;
+	readonly derivative: MathNode;
+}
+
 // =============================================================================
 // Result Types
 // =============================================================================
@@ -270,6 +276,12 @@ export interface VariationResult {
 
 	/** The derivative of the expression */
 	readonly derivative: MathNode;
+
+	/**
+	 * f' morceau par morceau, quand f contient |u| (`absolute-value.ts`, V194) :
+	 * `derivative` en est l'écriture (`−1 si x < 2 ; 1 si x > 2`).
+	 */
+	readonly derivativePieces?: readonly DerivativePiece[];
 
 	/** The variable with respect to which variation is analyzed */
 	readonly variable: string;

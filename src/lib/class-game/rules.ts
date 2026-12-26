@@ -16,6 +16,7 @@ import type { BuildKind } from '#lib/questions/types.ts';
  */
 export const CHALLENGE_KINDS: ReadonlySet<BuildKind> = new Set<BuildKind>([
 	'rayer',
+	'traverser',
 	'labyrinthe',
 	'tortue',
 	'motif',

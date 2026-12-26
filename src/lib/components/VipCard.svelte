@@ -170,9 +170,11 @@
 			'[transform-style:preserve-3d]',
 			isFlipped && '[transform:rotateY(180deg)]'
 		)}
+		data-capture-flip
 	>
 		<!-- FRONT FACE -->
 		<div
+			data-capture-face={isFlipped ? 'hidden' : 'shown'}
 			class="vip-card-face vip-card-front absolute h-full w-full overflow-hidden rounded-xl border-4 border-amber-400/50 shadow-2xl [backface-visibility:hidden]"
 		>
 			<!-- Card Image -->
@@ -325,6 +327,7 @@
 
 		<!-- BACK FACE (Luxury Gold Design) -->
 		<div
+			data-capture-face={isFlipped ? 'shown' : 'hidden'}
 			class="vip-card-face vip-card-back absolute h-full w-full [transform:rotateY(180deg)] overflow-hidden rounded-xl border-4 border-amber-400 shadow-2xl [backface-visibility:hidden]"
 		>
 			<!-- Luxury Background -->

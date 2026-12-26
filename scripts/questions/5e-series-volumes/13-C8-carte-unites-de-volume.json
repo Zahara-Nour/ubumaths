@@ -1,0 +1,34 @@
+{
+	"id": "fdf00533-715a-4ab3-afec-7a7d4ed11c8e",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "5-051"
+	},
+	"title": "Cours : les unités de volume",
+	"description": "Carte de cours : 1 m³ = 1 000 dm³, 1 dm³ = 1 000 cm³, parce que 10 × 10 × 10 = 1 000",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment passe-t-on d'une **unité de volume** à la suivante ($\\unit{m^3}$, $\\unit{dm^3}$, $\\unit{cm^3}$) ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$1~\\unit{dm} = 10~\\unit{cm}$, donc un cube de $1~\\unit{dm}$ d'arête contient $10 \\times 10 \\times 10 = 1\\,000$ cubes de $1~\\unit{cm}$ d'arête.",
+					"$1~\\unit{dm^3} = 1\\,000~\\unit{cm^3}$ et $1~\\unit{m^3} = 1\\,000~\\unit{dm^3}$.",
+					"Vers l'unité voisine plus **petite**, on **multiplie** par $1\\,000$ ; vers l'unité voisine plus **grande**, on **divise** par $1\\,000$.",
+					"À ne pas confondre : $10$ pour les longueurs, $100$ pour les aires, $1\\,000$ pour les volumes."
+				]
+			},
+			"hint": "Combien de cubes de $1~\\unit{cm}$ d'arête dans un cube de $1~\\unit{dm}$ d'arête ?"
+		}
+	],
+	"testSpecs": []
+}

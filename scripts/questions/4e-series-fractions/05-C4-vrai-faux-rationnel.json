@@ -35,7 +35,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$-{{x}} = \\dfrac{-{{X}}}{10}$ : c'est le quotient de deux entiers relatifs.",
+					"{{solution:html}}. $-{{x}} = \\dfrac{-{{X}}}{10}$ : c'est le quotient de deux entiers relatifs.",
 					"Tout nombre décimal est un nombre rationnel."
 				]
 			},
@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}${{a}} \\div {{d}} = {{eval:floor(10000*a/d)/10000;d}}\\ldots$ : la division ne s'arrête jamais.",
+					"{{solution:html}}. ${{a}} \\div {{d}} = {{eval:floor(10000*a/d)/10000;d}}\\ldots$ : la division ne s'arrête jamais.",
 					"$\\dfrac{{{a}}}{{{d}}}$ est un nombre rationnel, mais pas un nombre décimal."
 				]
 			},
@@ -87,7 +87,7 @@
 			],
 			"correction": {
 				"steps": [
-					"{{solution:html}}$\\dfrac{-{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne $-{{a}}$."
+					"{{solution:html}}. $\\dfrac{-{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne $-{{a}}$."
 				]
 			},
 			"hint": "Que donne $7 \\times \\dfrac{3}{7}$ ?"

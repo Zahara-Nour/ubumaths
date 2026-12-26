@@ -33,6 +33,18 @@ vi.mock('#lib/server/resource-tags.ts', () => ({
 	fetchResourceIdsByAnyTag: vi.fn().mockResolvedValue([])
 }));
 
+// Thèmes de l'exercice : couverts par `exercices-sans-anciens-champs.test.ts` (intégration).
+vi.mock('#lib/server/exercise-themes.ts', async (original) => ({
+	...(await original<typeof import('#lib/server/exercise-themes.ts')>()),
+	fetchExerciseThemeRefs: vi.fn().mockResolvedValue(new Map())
+}));
+
+// Niveau calculé (vue `exercise_levels`) : couvert par son test d'intégration.
+vi.mock('#lib/server/exercise-levels.ts', () => ({
+	fetchExerciseLevels: vi.fn().mockResolvedValue(new Map()),
+	fetchExerciseLevel: vi.fn().mockResolvedValue(null)
+}));
+
 // Types
 
 // Un exercice tel que le code le rend : fiche d'identité + contenu de sa version (ADR 0044)
@@ -60,17 +72,19 @@ function exerciseRow(overrides: Partial<ExerciseRow> = {}): ExerciseRow {
 		title: 'Google ZZ',
 		source: null,
 		source_type_id: null,
+		exam_paper_id: null,
+		exam_exercise_number: null,
 		search_text: null,
-		category: 'automatisme',
-		grades: null,
-		topic: null,
+		category: 'technique',
+		format: 'classic',
+		extra_grades: [],
+		off_programme: false,
 		created_at: '2026-10-01T08:00:00+00:00',
 		updated_at: '2026-10-02T08:00:00+00:00',
 		created_by: TEACHER_ID,
 		distribution_mode: 'on_demand',
 		is_public: true,
 		search_indexed: true,
-		variables: [],
 		resources: null,
 		generic_functions: null,
 		translations: null,
@@ -197,7 +211,7 @@ describe('isSearchIndexedViolation', () => {
 describe('validation : search_indexed', () => {
 	it('création : non coché par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true
 		});
@@ -207,7 +221,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : public + Google accepté', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: true,
 			search_indexed: true
@@ -218,7 +232,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privé + Google refusé, message en français', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS,
 			is_public: false,
 			search_indexed: true
@@ -250,7 +264,7 @@ describe('validation : search_indexed', () => {
 
 	it('création : privée par défaut', () => {
 		const result = createExerciseSchema.safeParse({
-			category: 'automatisme',
+			category: 'technique',
 			variations: VARIATIONS
 		});
 		expect(result.data?.is_public).toBe(false);
@@ -271,7 +285,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([{ data: exerciseRow(), error: null }]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(
@@ -285,7 +299,7 @@ describe('createExercise : search_indexed', () => {
 		]);
 		await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: true },
 			TEACHER_ID
 		);
 		expect(query.insert).toHaveBeenCalledWith(expect.objectContaining({ search_indexed: false }));
@@ -295,7 +309,7 @@ describe('createExercise : search_indexed', () => {
 		const { client, query } = chainClient([]);
 		const result = await createExercise(
 			client,
-			{ category: 'automatisme', variations: VARIATIONS, is_public: false, search_indexed: true },
+			{ category: 'technique', variations: VARIATIONS, is_public: false, search_indexed: true },
 			TEACHER_ID
 		);
 		expect(result.error).toBeInstanceOf(SearchIndexedRequiresPublicError);
@@ -398,7 +412,15 @@ function restoreClient(rowExists: boolean) {
 
 	const from = vi.fn((table: string) => {
 		if (table === 'profiles') {
-			return { select: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null }) };
+			return {
+				select: () => ({
+					in: () => ({
+						order: () => ({
+							range: () => Promise.resolve({ data: [{ id: TEACHER_ID }], error: null })
+						})
+					})
+				})
+			};
 		}
 		if (table === 'exercise_versions') {
 			return {
@@ -417,14 +439,21 @@ function restoreClient(rowExists: boolean) {
 			};
 		}
 		return {
-			// `select('id')` est attendu tel quel (liste) ou suivi de eq().single()
-			select: () =>
-				Object.assign(Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null }), {
-					eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			// `select('id')` est suivi de order().range() (liste) ou de eq().single()
+			select: () => ({
+				order: () => ({
+					range: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
 				}),
+				eq: () => ({ single: () => Promise.resolve(existsResponse) })
+			}),
 			update: (payload: unknown) => {
 				updates.push(payload);
-				return { eq: () => Promise.resolve({ error: null }) };
+				// Une ligne rendue : zéro ligne = refus silencieux, compté en échec
+				return {
+					eq: () => ({
+						select: () => Promise.resolve({ data: [{ id: EXERCISE_ID }], error: null })
+					})
+				};
 			},
 			insert: (payload: unknown) => {
 				inserts.push(payload);
@@ -463,12 +492,10 @@ function backupWith(record: Record<string, unknown>) {
 					slug: 'google-zz',
 					title: 'Google ZZ',
 					source: null,
-					category: 'automatisme',
+					category: 'technique',
 					tags: [],
 					statement_md: 'Q ?',
 					solution_md: 'R',
-					grades: null,
-					topic: null,
 					distribution_mode: 'on_demand',
 					variables: [],
 					variations: VARIATIONS,
@@ -535,7 +562,7 @@ describe('import : search_indexed', () => {
 	 */
 	const forgedFile = {
 		version: '2.0',
-		category: 'automatisme',
+		category: 'technique',
 		tags: [],
 		statement_md: 'Q ?',
 		solution_md: 'R',
