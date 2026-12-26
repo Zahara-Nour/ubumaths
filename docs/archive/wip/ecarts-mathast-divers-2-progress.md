@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts mathast-divers-2
 date: 2026-12-26
-status: en cours
+status: terminé — #4675 mergée, lot clos le 2026-12-26
 ---
 
 # Lot d'écarts `mathast-divers-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, avant la première PR._
+_Mis à jour le 2026-12-26._
 
-- **État** : L171, L181, C55, C60, C66, tous les écarts codés et testés.
-- **Prochaine action** : merger la PR (revue Opus faite, constats corrigés), puis clore le lot (étape 7 de `/prendre-lot`).
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
+- **État** : lot fini, #4675 mergée. Pas encore en prod.
+- **Reste** : rien ici. V417, V418 et V419 (écritures lourdes, valeurs justes) sont dans le lot `mathast-divers-3`.
 
 ## Vérification des écarts (2026-12-26)
 
