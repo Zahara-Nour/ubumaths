@@ -105,6 +105,15 @@
 		return `M ${cx} ${cy + height / 2} L ${cx + half} ${cy - height / 2} L ${cx - half} ${cy - height / 2} Z`;
 	}
 
+	/**
+	 * Le contour blanc détache la marque de la courbe. Sur une coupure, il
+	 * trouerait le rond plein, qui se lirait vide (valeur non prise) : pas de
+	 * contour, la marque se fond dans son rond.
+	 */
+	function markerStroke(point: Root | Extremum): 'white' | 'none' {
+		return point.onCut ? 'none' : 'white';
+	}
+
 	// ==========================================================================
 	// Coordinate Conversion
 	// ==========================================================================
@@ -200,7 +209,7 @@
 				<path
 					d={diamondPath(pos.x, pos.y)}
 					style:fill={curveColorValue(color)}
-					stroke="white"
+					stroke={markerStroke(root)}
 					stroke-width="2"
 					class="root-marker"
 				>
@@ -218,7 +227,7 @@
 						? triangleUpPath(pos.x, pos.y)
 						: triangleDownPath(pos.x, pos.y)}
 					style:fill={curveColorValue(color)}
-					stroke="white"
+					stroke={markerStroke(extremum)}
 					stroke-width="2"
 					class="extremum-marker"
 				>

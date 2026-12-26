@@ -15,28 +15,35 @@
 		scrollAboveKeyboard,
 		watchMathKeyboard
 	} from '#lib/utils/series-keyboard.ts';
-	import { buildSeriesItems, seriesSeedSequence } from '#lib/questions/series-items.ts';
+	import { DEFAULT_QUESTION_DELAY_SECONDS } from '#lib/questions/series-limits.ts';
 	import { isCourseCard, seriesFormExcludesCourseCards } from '#lib/questions/course-card.ts';
 	import { questionTemplatesCache } from '#lib/stores/questionTemplates.svelte.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { PageData } from './$types';
-	import type { SeriesItem } from '#lib/validation/series.ts';
+	import { totalQuestions, type SeriesItem } from '#lib/validation/series.ts';
 	import type { ClassroomItem, TestMode, TestSession } from '#lib/types/test.ts';
 	import type { CatalogueTemplate } from '#lib/questions/types.ts';
 	import { AlertCircle } from '@lucide/svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 
-	// Import test components
-	import ClassroomSeries from '#lib/components/test/ClassroomSeries.svelte';
-	import { MAX_VIEWS } from '#lib/questions/series-views.ts';
-	import TestInteractive from '#lib/components/test/TestInteractive.svelte';
-	import TestCourse from '#lib/components/test/TestCourse.svelte';
-	import FlashSeries from '#lib/components/test/FlashSeries.svelte';
-	import TypingSeries from '#lib/components/test/TypingSeries.svelte';
-	import EvaluationResults from '#lib/components/test/EvaluationResults.svelte';
+	// ⚠️ Ni forme de série ni moteur de maths ici : `load-series-form.ts` et `series-engine.ts` les
+	// chargent pendant que l'écran de départ est déjà affiché (garde : socle-sans-moteur-de-maths)
+	import {
+		loadEvaluationResults,
+		loadSeriesForm,
+		type SeriesForms
+	} from '#lib/components/test/load-series-form.ts';
 	import SeriesStartScreen from '#lib/components/test/SeriesStartScreen.svelte';
-	import { evaluationSummary } from '#lib/components/test/series-summary.ts';
+	import ClassroomSettingsPanel from '#lib/components/test/ClassroomSettingsPanel.svelte';
+	import { CLASSROOM_START_HINTS } from '#lib/components/test/classroom-hints.ts';
+	import {
+		classroomSummary,
+		evaluationSummary,
+		seriesSummary
+	} from '#lib/components/test/series-summary.ts';
+	import { classroomSettings } from '#lib/stores/classroomSettings.svelte.ts';
+	import { unlockChime } from '#lib/utils/chime.ts';
 	import { resolveTestLaunch } from '#lib/utils/test-launch.ts';
 	import type { TestResult } from '#lib/types/test.ts';
 	import {
@@ -46,7 +53,6 @@
 		type EvaluationSubmitResponse
 	} from '#lib/types/evaluation-attempt.ts';
 	import { toSubmission, type Submission } from '#lib/questions/submission.ts';
-	import { toDisplayInstance, unitKeysOf } from '#lib/questions/public-question.ts';
 	import {
 		receiveBuddyGain,
 		seriesElapsedMs,
@@ -54,9 +60,32 @@
 	} from '#lib/components/buddy/buddy-gain.ts';
 	import { fetchMathouNews } from '#lib/components/mathoux/mathou-news.ts';
 	import type { MathouNews } from '#lib/mathoux/news.ts';
-	import { createTraceRecorder } from '#lib/questions/series-trace.ts';
+	import type { TraceRecorder } from '#lib/questions/series-trace.ts';
+
+	type SeriesEngine = typeof import('#lib/questions/series-engine.ts');
+
+	/** Formes qui s'ouvrent sur un écran de départ (les deux autres n'ont pas de chrono) */
+	const START_SCREEN_TITLES: Partial<Record<TestMode, string>> = {
+		display: 'En classe',
+		interactive: 'Contrôle blanc',
+		course: 'Course aux nombres'
+	};
 
 	let { data }: { data: PageData } = $props();
+
+	/** Ce que demande l'adresse, lu une fois (au rendu serveur aussi) */
+	const launch = resolveTestLaunch(new URL(page.url.href).searchParams);
+	/** Série libre dont l'écran de départ s'affiche sans attendre ni moteur ni modèles */
+	const waiting = launch.kind === 'start' && START_SCREEN_TITLES[launch.mode] ? launch : null;
+
+	/** Page branchée : avant, un appui sur l'écran rendu par le serveur serait perdu */
+	let isInteractive = $state(false);
+	/** « C'est parti ! » cliqué, peut-être avant la fin du chargement */
+	let hasBegun = $state(false);
+	/** La forme démarre dès son montage ; plus après « Recommencer », qui montre son écran */
+	let autoStart = $state(true);
+	let engine = $state.raw<SeriesEngine | null>(null);
+	let forms = $state.raw<SeriesForms>({});
 
 	// State
 	let testSession = $state<TestSession | null>(null);
@@ -68,7 +97,7 @@
 	 * jamais les 15 Mo du catalogue pour un lien ouvert directement.
 	 */
 	let seriesTemplates = $state<CatalogueTemplate[]>([]);
-	let isLoading = $state(true);
+	let isLoading = $state(waiting === null && launch.kind !== 'error');
 	// Origine de l'entraînement : panier, ou travail libre (`?depuis=travail-libre`)
 	let practice = $derived(practiceReturn(page.url.searchParams));
 	/** Série donnée à cet élève (`?don=`, chantier `donner-serie`) */
@@ -77,7 +106,7 @@
 	let pendingRuns: SeriesRunPayload[] = [];
 	let isSavingRun = $state(false);
 	let runStatus = $state<SeriesRunOutcome | null>(null);
-	let error = $state<string | null>(null);
+	let error = $state<string | null>(launch.kind === 'error' ? launch.message : null);
 	let assignmentId = $state<string | null>(null);
 	let assessmentTitle = $state<string | null>(null);
 	/**
@@ -115,7 +144,7 @@
 	 * Traces d'une série libre, question par question (ADR 0038, N9) : seulement
 	 * pour un élève connecté hors contrôle (le serveur n'écrit rien pour un prof).
 	 */
-	const traceRecorder = createTraceRecorder();
+	let traceRecorder = $state.raw<TraceRecorder | null>(null);
 	const seriesTraceRecorder = $derived(data.user && !assignmentId ? traceRecorder : null);
 
 	/**
@@ -134,17 +163,70 @@
 			: null
 	);
 
-	/**
-	 * Parse URL parameters and initialize test session
-	 */
-	async function initializeTest() {
+	/** Questions tirées, sinon celles du lien (un modèle retiré ou une carte de cours en ôtera) */
+	const waitingSummary = $derived.by(() => {
+		if (!waiting) return '';
+		const count = testSession ? testSession.instances.length : totalQuestions(waiting.lines);
+		if (waiting.mode === 'course') {
+			const limit = waiting.timeLimit ?? DEFAULT_COURSE_TIME_LIMIT_SECONDS;
+			return seriesSummary(count, limit, { approximate: false });
+		}
+		const seconds = testSession
+			? seriesItems.reduce((total, item) => total + item.delaySeconds, 0)
+			: waiting.lines.reduce(
+					(total, line) => total + line.quantity * (line.delay || DEFAULT_QUESTION_DELAY_SECONDS),
+					0
+				);
+		return waiting.mode === 'display'
+			? classroomSummary(count, seconds, classroomSettings.settings)
+			: seriesSummary(count, seconds, { approximate: true });
+	});
+
+	/** Moteur de maths et composant de la forme : le gros du code de la page */
+	async function loadSeriesCode(mode: TestMode, { withResults = false } = {}) {
 		try {
-			const launch = resolveTestLaunch(new URL(page.url.href).searchParams);
+			const [loadedEngine, form, results] = await Promise.all([
+				import('#lib/questions/series-engine.ts'),
+				loadSeriesForm(mode),
+				withResults ? loadEvaluationResults() : {}
+			]);
+			engine = loadedEngine;
+			traceRecorder ??= loadedEngine.createTraceRecorder();
+			forms = { ...forms, ...form, ...results };
+		} catch (err) {
+			console.error('Chargement du code de la série impossible :', err);
+			throw new Error(
+				'La série n’a pas pu être chargée. Vérifie ta connexion et recharge la page.'
+			);
+		}
+	}
 
-			if (launch.kind === 'error') {
-				throw new Error(launch.message);
-			}
+	/** Contrôle : la forme, et l'écran de la copie notée pour ne pas dépendre du réseau à la fin */
+	async function loadEvaluationCode(mode: TestMode) {
+		await loadSeriesCode(mode, { withResults: true });
+	}
 
+	/**
+	 * « C'est parti ! » sur l'écran de départ d'une série libre. Son et plein écran sont demandés
+	 * ici, DANS le geste : si le chargement n'est pas fini, la série démarrera sans second appui.
+	 */
+	function handleBegin() {
+		if (!waiting || hasBegun) return;
+		if (waiting.mode === 'display') {
+			const { chime, fullscreenOnStart } = classroomSettings.settings;
+			if (chime) unlockChime();
+			// Prête : le diaporama, monté dans la foulée, prend lui-même le plein écran
+			if (fullscreenOnStart && !testSession) enterBrowserFullscreen();
+		} else {
+			enterBrowserFullscreen();
+		}
+		hasBegun = true;
+	}
+
+	/** Prépare la page d'après ce que demande l'adresse */
+	async function initializeTest() {
+		if (launch.kind === 'error') return;
+		try {
 			// Évaluation assignée : forme et temps limite viennent de l'ÉVALUATION,
 			// le paramètre `mode` de l'URL est ignoré (B15). Jamais de flash-cards.
 			// Page d'attente d'abord : rien ne démarre avant « C'est parti ! »
@@ -161,7 +243,7 @@
 			}
 
 			seriesSeed = launch.seed;
-			await loadSeriesTemplates(launch.lines);
+			await Promise.all([loadSeriesCode(launch.mode), loadSeriesTemplates(launch.lines)]);
 			startSeries(launch.mode, launch.lines, launch.timeLimit);
 			isLoading = false;
 		} catch (err) {
@@ -198,6 +280,8 @@
 		evaluationOverview = body as EvaluationOverviewResponse;
 		assessmentTitle = evaluationOverview.evaluation.title;
 		isLoading = false;
+		// D'avance, pendant la lecture de la page d'attente ; un échec se dira au clic
+		loadEvaluationCode(evaluationOverview.evaluation.form).catch(() => {});
 	}
 
 	/** « C'est parti ! » : le serveur démarre (ou reprend) la tentative maintenant */
@@ -208,6 +292,8 @@
 		isStartingEvaluation = true;
 		isLoading = true;
 		try {
+			// Le code AVANT la tentative : son chrono part sur le serveur
+			if (evaluationOverview) await loadEvaluationCode(evaluationOverview.evaluation.form);
 			await startEvaluation(assignmentId);
 		} catch (err) {
 			// Retour à la page d'attente : « C'est parti ! » réessaie
@@ -225,6 +311,8 @@
 	 */
 	async function startEvaluation(id: string) {
 		assignmentId = id;
+		if (!engine) throw new Error("Impossible d'ouvrir le contrôle");
+		const { toDisplayInstance, unitKeysOf } = engine;
 
 		const response = await fetch(`/api/evaluations/assignments/${encodeURIComponent(id)}/start`, {
 			method: 'POST'
@@ -371,7 +459,7 @@
 	 * réglage « Multivue » peut changer pendant la série (chantier `multivue`)
 	 */
 	function classroomOtherViews(mode: TestMode): number | undefined {
-		return mode === 'display' ? MAX_VIEWS - 1 : undefined;
+		return mode === 'display' && engine ? engine.MAX_VIEWS - 1 : undefined;
 	}
 
 	/**
@@ -388,9 +476,10 @@
 			otherViews?: number;
 		} = {}
 	): ClassroomItem[] {
-		return buildSeriesItems(series, seriesTemplates, {
+		if (!engine) throw new Error('Impossible de tirer de nouvelles questions');
+		return engine.buildSeriesItems(series, seriesTemplates, {
 			...options,
-			nextSeed: seriesSeed === undefined ? undefined : seriesSeedSequence(seriesSeed)
+			nextSeed: seriesSeed === undefined ? undefined : engine.seriesSeedSequence(seriesSeed)
 		});
 	}
 
@@ -401,6 +490,7 @@
 	 */
 	function handleSeriesRestart() {
 		if (!testSession) return;
+		autoStart = false;
 		buddyGain = null;
 		mathouNews = null;
 		newsRequest += 1;
@@ -426,8 +516,9 @@
 	 * la durée de série envoyée à l'enregistrement part du clic, pas de l'ouverture
 	 */
 	function handleSeriesStarted() {
-		// Appelé dans le clic : le navigateur accorde le plein écran
-		enterBrowserFullscreen();
+		// Écran de la forme (« Recommencer ») : appelé dans le clic, le navigateur accorde le plein
+		// écran. Écran de la page : `handleBegin` l'a déjà demandé
+		if (!autoStart) enterBrowserFullscreen();
 		if (testSession) testSession.startTime = Date.now();
 	}
 
@@ -531,6 +622,7 @@
 
 	/** Attend les dernières traces ; un seul message si certaines se sont perdues */
 	async function warnLostTraces() {
+		if (!traceRecorder) return;
 		const { failed } = await traceRecorder.settle();
 		if (failed > 0) {
 			toaster.warning("Certaines réponses n'ont pas été enregistrées.");
@@ -627,6 +719,7 @@
 	// Modèles : ceux de la série seulement, lus par `initializeTest` (évaluation
 	// assignée : aucun, le serveur tire les questions ; l'aperçu du prof les lit)
 	onMount(async () => {
+		isInteractive = true;
 		await initializeTest();
 	});
 
@@ -678,6 +771,10 @@
 	onfocusin={keepFocusedAboveKeyboard}
 >
 	<div class="container mx-auto max-w-6xl px-4 py-8">
+		<!-- Écrans de départ : leur titre visible est de niveau 2, la série lancée porte son propre h1 -->
+		{#snippet pageTitle()}
+			<h1 class="sr-only">Série de questions</h1>
+		{/snippet}
 		{#if isLoading}
 			<!-- Loading state -->
 			<Card.Root>
@@ -724,9 +821,25 @@
 					</div>
 				</Card.Content>
 			</Card.Root>
-		{:else if evaluationResult}
+		{:else if waiting && !(hasBegun && testSession)}
+			<!-- Série libre : écran de départ, rendu par le serveur, avant le moteur de maths -->
+			{#snippet classroomPanel()}
+				<ClassroomSettingsPanel />
+			{/snippet}
+			{@render pageTitle()}
+			<SeriesStartScreen
+				title={START_SCREEN_TITLES[waiting.mode] ?? ''}
+				summary={waitingSummary}
+				hints={waiting.mode === 'display' ? CLASSROOM_START_HINTS : []}
+				quitHref={practice.href}
+				startLabel={isInteractive && !hasBegun ? undefined : 'Préparation…'}
+				starting={!isInteractive || hasBegun}
+				onstart={handleBegin}
+				settings={waiting.mode === 'display' ? classroomPanel : undefined}
+			/>
+		{:else if evaluationResult && forms.results}
 			<!-- Évaluation envoyée : correction, points et note du SERVEUR -->
-			<EvaluationResults result={evaluationResult} title={assessmentTitle ?? undefined} />
+			<forms.results result={evaluationResult} title={assessmentTitle ?? undefined} />
 		{:else if submitError}
 			<Card.Root class="border-destructive">
 				<Card.Content class="flex min-h-64 items-center justify-center p-12">
@@ -745,6 +858,7 @@
 			</Card.Root>
 		{:else if evaluationOverview && !testSession}
 			<!-- Contrôle assigné : page d'attente, la tentative démarre au clic -->
+			{@render pageTitle()}
 			<SeriesStartScreen
 				title={evaluationOverview.evaluation.title}
 				summary={evaluationSummary(evaluationOverview)}
@@ -758,19 +872,21 @@
 			/>
 		{:else if testSession}
 			<!-- Test content -->
-			{#if testSession.mode === 'display'}
+			{#if testSession.mode === 'display' && forms.display}
 				<!-- Forme « En classe » -->
-				<ClassroomSeries
+				<forms.display
 					items={seriesItems}
+					{autoStart}
 					onBack={handleBackToCart}
 					onRestart={handleSeriesRestart}
 					{practice}
 				/>
-			{:else if testSession.mode === 'interactive'}
+			{:else if testSession.mode === 'interactive' && forms.interactive}
 				<!-- Forme « Contrôle blanc » : nouvelles questions = nouveau composant -->
 				{#key seriesItems}
-					<TestInteractive
+					<forms.interactive
 						items={seriesItems}
+						autoStart={autoStart && !assignmentId}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
 						sameQuestions={seriesSeed !== undefined}
@@ -788,11 +904,12 @@
 						traceRecorder={seriesTraceRecorder}
 					/>
 				{/key}
-			{:else if testSession.mode === 'course'}
+			{:else if testSession.mode === 'course' && forms.course}
 				<!-- Course mode : nouvelles questions = nouveau composant (chrono à neuf) -->
 				{#key testSession.instances}
-					<TestCourse
+					<forms.course
 						session={testSession}
+						autoStart={autoStart && !assignmentId}
 						onComplete={handleTestComplete}
 						onBack={handleBack}
 						onRestart={handleSeriesRestart}
@@ -809,10 +926,10 @@
 						traceRecorder={seriesTraceRecorder}
 					/>
 				{/key}
-			{:else if testSession.mode === 'flash' && !assignmentId}
+			{:else if testSession.mode === 'flash' && !assignmentId && forms.flash}
 				<!-- Forme « Flash-cards » : nouvelles questions = nouveau composant -->
 				{#key testSession.instances}
-					<FlashSeries
+					<forms.flash
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}
@@ -824,7 +941,7 @@
 						traceRecorder={seriesTraceRecorder}
 					/>
 				{/key}
-			{:else if testSession.mode === 'typing' && !assignmentId}
+			{:else if testSession.mode === 'typing' && !assignmentId && forms.typing}
 				{#if runStatus === 'gone'}
 					<p class="mx-auto mb-4 max-w-4xl rounded-lg border p-4 text-sm" role="alert">
 						Ton professeur t’a retiré cette série : ce passage n’y compte pas, mais tes réponses
@@ -844,7 +961,7 @@
 				{/if}
 				<!-- Forme « Saisie » : nouvelles questions = nouveau composant -->
 				{#key testSession.instances}
-					<TypingSeries
+					<forms.typing
 						instances={testSession.instances}
 						isLoggedIn={!!data.user}
 						onComplete={handleTestComplete}

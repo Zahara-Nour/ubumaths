@@ -54,6 +54,8 @@ export interface RegistryPoint {
 	readonly exactY?: MathNode;
 	/** Un extremum (`.variations`) : minimum ou maximum. */
 	readonly extremum?: 'min' | 'max';
+	/** Pile à une coupure d'une fonction par morceaux (posé par `piecewise-points.ts`). */
+	readonly onCut?: true;
 }
 
 /** La réponse du registre à une question : la sienne, ou sa phrase de refus. */

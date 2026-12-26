@@ -257,6 +257,8 @@ export interface Root {
 	 * rather than `1,414`. Absent when only the numeric sweep found the point.
 	 */
 	readonly exactX?: MathNode;
+	/** À une coupure d'une fonction par morceaux : la courbe y a déjà son rond plein. */
+	readonly onCut?: true;
 }
 
 export interface Extremum {
@@ -269,6 +271,8 @@ export interface Extremum {
 	readonly exactX?: MathNode;
 	/** Symbolic ordinate, simplified, when it is known exactly. */
 	readonly exactY?: MathNode;
+	/** À une coupure d'une fonction par morceaux : la courbe y a déjà son rond plein. */
+	readonly onCut?: true;
 }
 
 export interface VerticalAsymptote {

@@ -18,7 +18,7 @@
 import type { Point, Viewport } from './types';
 import type { AnalysisInput } from './analysis';
 import { isInsideRestriction } from './restriction';
-import { solvedPoints } from './registry-questions';
+import { crossingsOf } from './piecewise-points';
 import type { MathNode } from '#lib/mathAST/types.ts';
 
 // =============================================================================
@@ -134,7 +134,7 @@ function computeIntersections(
 	second: MathNode,
 	viewport: Viewport
 ): readonly IntersectionPoint[] {
-	return solvedPoints(first, second, viewport).filter(
+	return crossingsOf(first, second, viewport).filter(
 		(point) => Number.isFinite(point.y) && point.y >= viewport.yMin && point.y <= viewport.yMax
 	);
 }

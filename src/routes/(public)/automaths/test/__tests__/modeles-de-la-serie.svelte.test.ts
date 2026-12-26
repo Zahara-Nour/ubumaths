@@ -4,7 +4,7 @@
  * démarrer. Elle ne lit plus que ceux de sa série ; venue du panier, elle
  * reprend la liste déjà lue, sans rien relire.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import { SERIES_LINK_PARAM, encodeSeriesParam } from '#lib/validation/series.ts';
@@ -25,6 +25,9 @@ vi.mock('$app/navigation', async () =>
 );
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+beforeAll(() => preloadSeriesCode(['interactive']));
 
 const TEMPLATE_ID = '11111111-1111-4111-8111-111111111111';
 

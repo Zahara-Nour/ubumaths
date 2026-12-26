@@ -27,6 +27,7 @@
  * la même réponse (« 12 × 5 », « 15 × 4 ») ne sont PAS un doublon.
  */
 
+import { MAX_QUESTION_SEED } from '#lib/questions/series-limits.ts';
 import { tokenize } from '#lib/ubumark/parameterization/parser/tokenizer.ts';
 import { replaceChoiceBlocks, serializeChoiceBlock } from '#lib/ubumark/parser/choix-parser.ts';
 import type { GenerationResult, QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
@@ -65,8 +66,7 @@ export interface DrawnQuestion {
 // CONSTANTS
 // ============================================================================
 
-/** Plus grande graine tirée (entier 32 bits positif, borne du schéma de sauvegarde) */
-export const MAX_QUESTION_SEED = 2 ** 31 - 1;
+export { MAX_QUESTION_SEED };
 
 /**
  * Questions générées pour une variation avant de la déclarer épuisée. Une

@@ -392,6 +392,21 @@ nombres ni en contrôle.
 
 **Contrôle blanc et Course aux nombres : page d'attente** (même chantier, PR 2a). En entraînement libre, ces deux formes s'ouvrent aussi sur `SeriesStartScreen`, sans réglages ni indications : « 10 questions · environ 4 min » (somme des chronos, Contrôle blanc) ou « 20 questions · 5 min » (temps imparti exact, Course aux nombres ; il reste choisi dans la fenêtre de choix de la forme ou porté par le lien). Rien ne démarre avant « C'est parti ! » : chrono, durée tracée et temps passé partent du clic (le composant prévient la page par `onStart`, qui y remet `startTime` : la durée de série envoyée à `/api/tests/save` part aussi du clic). « Recommencer » ramène à la page d'attente (composant remonté, ou remise à zéro sur place pour une course sans `onRestart`). Résumé : `src/lib/components/test/series-summary.ts`, commun aux trois formes. Contrôle assigné (PR 2b) : la page `automaths/test` lit d'abord `GET /api/evaluations/assignments/[id]` (lecture seule, aucune séance créée) et affiche `SeriesStartScreen` : titre du contrôle, puis « Course aux nombres · 15 questions · 10 min » ou « Contrôle blanc · 10 questions · environ 4 min » (`evaluationSummary`) ; tentative déjà commencée → « Tu reprends ton contrôle : il te reste 6 min » (Course) ou « … : 10 questions, réponses à retaper » (Contrôle blanc), bouton « Reprendre ». Un refus (date limite, tentatives épuisées, non destinataire) s'affiche dès cette page. Le clic seul appelle `POST …/start` (bouton désactivé pendant l'appel : pas de double démarrage ; un échec revient à la page d'attente avec un message, le bouton réessaie) ; le chrono d'une Course part donc du clic. Les composants `TestInteractive` / `TestCourse` n'ont pas de page d'attente en contrôle. Flash-cards et Saisie, sans chrono : pas de page d'attente.
 
+**Écran de départ avant le moteur** (chantier `automaths-test-lcp`, 2026-12-26). Le moteur de maths et
+les formes pèsent environ 1,5 Mo : la page ne les importe jamais directement, elle les charge par
+`import()` (`series-engine.ts`, `load-series-form.ts`, la forme demandée seulement), en même temps que
+les modèles. En série libre, l'écran de départ d'En classe, du Contrôle blanc et de la Course vient de
+la **page**, rendu dès le serveur : nombre de questions du lien, corrigé une fois la série tirée
+(modèle retiré, carte de cours). Bouton grisé « Préparation… » tant que la page n'est pas branchée
+(un appui serait perdu), puis « C'est parti ! ». Appui avant la fin du chargement : « Préparation… »,
+et la série démarre seule (`autoStart`) ; son et plein écran sont demandés dans l'appui, les
+navigateurs l'exigent. En classe,
+le Deck reconnaît le plein écran de la page : la projection l'occupe, F et le bouton en sortent. « Recommencer » passe par l'écran de départ de la forme. Contrôle : le code est
+chargé pendant la lecture de la page d'attente, et toujours **avant** `POST …/start`, dont le chrono part
+sur le serveur. Flash-cards et Saisie, sans écran de départ, attendent encore le moteur. Garde :
+`src/lib/utils/__tests__/socle-sans-moteur-de-maths.test.ts`. Un test de la page appelle
+`preloadSeriesCode` (`tests/helpers/`) dans un `beforeAll`.
+
 Lancement (`resolveTestLaunch`) : `?assignment=<id>` → contrôle (forme et temps viennent du serveur,
 le `mode` de l'URL est ignoré) ; `?modeles=…` (ou un ancien `?categories=…`, signalé sans être relu) sans `mode` → le panier ;
 `?modeles=…&mode=…[&time=…][&graine=…]` → démarrage direct. `SeriesLinkShare` fabrique ces liens. Visiteur non connecté : la série se joue,

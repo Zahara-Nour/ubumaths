@@ -65,7 +65,7 @@ export function approximateCoordinate(value: number): AnswerCoordinate | null {
 }
 
 /** La valeur exacte d'une expression sans inconnue (`(0)^2 - 4·0 + 1` → 1), ou `null`. */
-function evaluatedExactly(node: MathNode, decimal: boolean): AnswerCoordinate | null {
+export function evaluatedExactly(node: MathNode, decimal: boolean): AnswerCoordinate | null {
 	try {
 		const result = evaluate(node, { mode: 'exact' });
 		if (result.status !== 'value') return null;

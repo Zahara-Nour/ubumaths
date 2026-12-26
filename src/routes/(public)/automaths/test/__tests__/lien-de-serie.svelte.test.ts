@@ -5,7 +5,7 @@
  * - lien abîmé, JSON invalide, trop de lignes, valeurs hors bornes : un
  *   message clair, jamais de plantage.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import {
@@ -29,6 +29,9 @@ vi.mock('$app/navigation', async () =>
 );
 
 import Page from '../+page.svelte';
+import { preloadSeriesCode } from '#tests/helpers/preload-series-code.ts';
+
+beforeAll(() => preloadSeriesCode(['display', 'interactive', 'course', 'flash', 'typing']));
 
 const TEMPLATE_ID = '11111111-1111-4111-8111-111111111111';
 const ITEM = { templateId: TEMPLATE_ID, quantity: 2, delay: 20 };
