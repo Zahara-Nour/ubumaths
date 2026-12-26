@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-26, chantier clos._
 
 - **État** : chantier clos. PR 4593 en ligne, migration `20261225104653` jouée ; David a vu « Donner » dans « Mes séries » en prod
 - **Prochaine action** : aucune
-- **Reste ailleurs** : L265 au registre (notifications des contrôles : une notification = un seul élève)
+- **Suite** : même défaut sur les contrôles (L265), corrigé par la PR 4606, en ligne
 
 ## Demande et phase 0 (validées par David le 2026-12-25)
 
