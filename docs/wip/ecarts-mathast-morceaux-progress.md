@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-morceaux
 date: 2026-12-26
-status: phase 0 validée, en cours de code
+status: corrigé et relu, PR à merger
 ---
 
 # Lot d'écarts `mathast-morceaux`
@@ -10,8 +10,8 @@ status: phase 0 validée, en cours de code
 
 _Mis à jour le 2026-12-26._
 
-- **État** : V313 vérifié. Phase 0 validée par David le 2026-12-26 (point 4 : A). Code en cours.
-- **Prochaine action** : tests rouges, code, revue Opus, PR.
+- **État** : V313 corrigé, relu (Opus), vérifié à l'écran. PR ouverte depuis `fix/ecarts-mathast-morceaux`.
+- **Prochaine action** : merger la PR une fois la CI verte, puis clore le lot (registre, `ecarts-lots.md`, archivage de ce journal).
 - **En attente de David** : rien.
 - **Pièges** : `restrictAnalysis` filtre après le cache ; ne pas remplacer par le balayage numérique (il invente un zéro et deux extremums au saut).
 - **Worktree** : `../ubumaths-wt-ecarts-mathast-morceaux`, branche `fix/ecarts-mathast-morceaux`.
@@ -45,3 +45,13 @@ reste la source des réponses (ADR 0049) ; `.variations f` tapé dans l'Atelier 
 chantier `fonctions-par-morceaux`).
 
 **Réponse de David (2026-12-26)** : « je te suis » : saut = A (le rond plein est marqué), points 1 à 3, 5 et 6 validés.
+
+## Correction et revue (2026-12-26)
+
+- `src/lib/grapheur/piecewise-points.ts` : une question au registre par morceau, coupures jugées à part.
+- Vu à l'écran : le contour blanc de la marque trouait le rond plein d'une coupure ; retiré là (`onCut`).
+- Revue Opus : 1 500 fonctions tirées au hasard sans écart. Corrigé : à une coupure d'abscisse grande
+  (2020), les voisines étaient cherchées trop loin (minimum au lieu de maximum).
+- Laissés tels quels : une condition sans x seul (`2x < 3`) ne donne aucun point, comme avant ; le
+  bout d'un morceau nul (`0 pour x ≤ 1`) est marqué comme zéro, puisque f y vaut 0 ; la marque d'une
+  intersection sur une coupure garde son contour (centre plein, vu à l'écran).

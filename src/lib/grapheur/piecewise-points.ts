@@ -61,6 +61,8 @@ interface Cutting {
 	readonly cuts: readonly { readonly cut: ExactCut; readonly formulas: readonly MathNode[] }[];
 	/** Toutes les coupures, fenêtre ou pas. */
 	readonly all: readonly number[];
+	/** La largeur de la fenêtre. */
+	readonly width: number;
 }
 
 // =============================================================================
@@ -74,14 +76,19 @@ const REGISTRY: PieceQuestions = {
 };
 
 /**
- * Les distances où l'on compare f(a) à ses voisines, relatives à max(1, |a|) :
- * les deux d'une paire doivent être d'accord. Pas plus près : `(1 − cos x)/x²`
- * n'y est plus que du bruit. La seconde paire sert aux courbes très plates.
+ * Les distances où l'on compare f(a) à ses voisines, à multiplier par l'échelle
+ * de la fenêtre (`WINDOW_SHARE`), jamais par |a| : en 2020, on regardait 20 ans
+ * plus loin. Les deux d'une paire doivent être d'accord. Pas plus près :
+ * `(1 − cos x)/x²` n'y est plus que du bruit. La seconde paire ne sert qu'aux
+ * courbes très plates (la première n'y voit aucun écart).
  */
 const SIDE_PROBES = [
 	[3e-4, 1e-3],
 	[1e-2, 3e-2]
 ] as const;
+
+/** L'échelle des sondes, en part de la largeur de la fenêtre (1 sur [−10 ; 10]) ; jamais sous 1. */
+const WINDOW_SHARE = 1 / 20;
 
 /** Écart relatif sous lequel deux valeurs sont égales. */
 const NOISE = 1e-11;
@@ -148,7 +155,8 @@ function cutting(expressions: readonly MathNode[], viewport: Viewport): Cutting 
 			const formulas = formulasAt(cut.value);
 			return formulas === null ? [] : [{ cut, formulas }];
 		}),
-		all: cuts.map((cut) => cut.value)
+		all: cuts.map((cut) => cut.value),
+		width: xMax - xMin
 	};
 }
 
@@ -215,19 +223,21 @@ function senseBeside(
 	at: number,
 	side: -1 | 1,
 	y: number,
-	cuts: readonly number[]
+	{ all: cuts, width }: Cutting
 ): -1 | 0 | 1 {
 	// Jamais au-delà de la moitié du morceau voisin
 	const room = Math.min(...cuts.filter((c) => c !== at).map((c) => Math.abs(c - at) / 2), Infinity);
-	const scale = Math.min(Math.max(1, Math.abs(at)), room / SIDE_PROBES[1][1]);
+	const scale = Math.min(Math.max(1, width * WINDOW_SHARE), room / SIDE_PROBES[1][1]);
 	for (const pair of SIDE_PROBES) {
 		const senses = pair.map((probe) => {
 			const beside = numberAt(compiled, at + side * probe * scale);
-			if (beside === null) return 0;
+			if (beside === null) return null;
 			const noise = NOISE * Math.max(1, Math.abs(y), Math.abs(beside));
 			return Math.abs(beside - y) <= noise ? 0 : beside > y ? 1 : -1;
 		});
-		if (senses[0] !== 0 && senses[0] === senses[1]) return senses[0];
+		const [near, far] = senses;
+		if (near === null || far === null) return 0;
+		if (near !== 0 || far !== 0) return near === far ? near : 0;
 	}
 	return 0;
 }
@@ -273,8 +283,8 @@ export function extremaOf(
 		...cut.cuts.flatMap(({ cut: at, formulas: [formula] }): RegistryPoint[] => {
 			const point = pointAtCut(formula, at, ask.exact);
 			if (point === null) return [];
-			const left = senseBeside(compiled, at.value, -1, point.y, cut.all);
-			const right = senseBeside(compiled, at.value, 1, point.y, cut.all);
+			const left = senseBeside(compiled, at.value, -1, point.y, cut);
+			const right = senseBeside(compiled, at.value, 1, point.y, cut);
 			if (left === 0 || left !== right) return [];
 			return [{ ...point, extremum: left === 1 ? 'min' : 'max' }];
 		})

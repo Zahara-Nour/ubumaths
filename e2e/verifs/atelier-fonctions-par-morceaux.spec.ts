@@ -95,6 +95,15 @@ test('Graphe : à un saut, le rond plein le plus bas est un minimum (V313)', asy
 	await page.screenshot({ path: test.info().outputPath('graphe-saut.png') });
 });
 
+test('Graphe : croisement pile à une coupure (V313)', async ({ page }) => {
+	expect((await calc(page, 'f(x) = x^2-1 pour x < 2 ; 5-x sinon')).refused).toBe(false);
+	expect((await calc(page, 'g(x) = 3')).refused).toBe(false);
+	await setConsole(page, false);
+	await openView(page, 'Graphe');
+	await expect(page.locator('.intersection-marker')).toHaveCount(2);
+	await page.screenshot({ path: test.info().outputPath('graphe-croisement.png') });
+});
+
 // =============================================================================
 // PR 3 : morceau en un point, ronds des coupures (phase 0 du 2026-11-28)
 // =============================================================================

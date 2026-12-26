@@ -134,6 +134,25 @@ describe('V313 : extremums d’une fonction par morceaux', () => {
 	});
 });
 
+describe('V313 : coupure d’abscisse grande (une année)', () => {
+	const years: Viewport = { xMin: 2010, xMax: 2030, yMin: -10, yMax: 100 };
+	const at2020 = (latex: string) =>
+		analyzeAllFunctions(toAnalysisInputs([curve(latex)]), years)[0]
+			.extrema.filter((e) => e.x === 2020)
+			.map((e) => [e.type, e.y]);
+
+	it.each([
+		['(x-2021)^2', [['max', 1]]],
+		['x-2019', []]
+	])('(x − 2019)² jusqu’à 2020, puis %s', (after, expected) => {
+		expect(at2020(cases('(x-2019)^2', 'x\\le 2020', after))).toEqual(expected);
+	});
+
+	it('−(x − 2019)² + 4 jusqu’à 2020, puis x − 2017 : minimum', () => {
+		expect(at2020(cases('-(x-2019)^2+4', 'x\\le 2020', 'x-2017'))).toEqual([['min', 3]]);
+	});
+});
+
 describe('V313 : expressions qui contiennent une fonction par morceaux', () => {
 	it('2 f(x) + 2 : les points suivent', () => {
 		const latex = `2 \\times ${cases('x^2-1', 'x<2', '5-x')} + 2`;
