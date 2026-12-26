@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V416 · L274 · M82 · C72 · D64 · T62 · E125
+Derniers numéros : V419 · L274 · M82 · C72 · D64 · T62 · E125
 
 ## Écarts
 
@@ -902,3 +902,6 @@ Derniers numéros : V416 · L274 · M82 · C72 · D64 · T62 · E125
 - V414 · bug visible · typst · Fiches PDF : `\!` (espace négative) dans une formule fait échouer tout le PDF (« unknown variable: negthin ») : la conversion écrit `negthin`, un nom que Typst ne connaît pas ; `P\!\left(A\right)` suffit. Reproduit avec compile-prod.mjs le 2026-12-26 (lot typst-formules-3) ; aucune formule du dépôt ne l’utilise · preuve : à la main · à faire
 - V415 · bug visible · interface · Accents manquants dans d'autres écrans, suite de V413 : choix d'élèves d'une affectation (MultiClassStudentSelector), exercice d'une fiche côté élève (ExerciseModal), échanges de cartes (CreateProposalModal, TradeOfferPanel), galerie d'images (ImageGalleryModal), gidouilles du prof (GidouillesTab), jeu 2048 (Game2048Controls), « Reessayer » de l'envoi d'image (e2e/exercises/image-upload.spec.ts l'attend, à changer avec). Vu dans le lot accents-interface, 2026-12-26 · preuve : commande `test -d src/lib && ! grep -rqE --include='*.svelte' 'Selectionnez|Reessayer' src` · à faire
 - V416 · bug visible · typst · Fiches PDF : dans un arbre pondéré (bloc probtree), les branches mordent sur l'étiquette d'un nœud intermédiaire dès qu'elle dépasse environ 5 lettres (« Gauche », « Droite », « Right »), en police du corrigé : largeur réservée fixe, NODE_LABEL_WIDTH = 0.8, probability-tree-typst.ts:43. debord.py ne le voit pas. Vu et contourné par G et D dans le lot classiques-1gen-independance ; écran non regardé. · preuve : à la main · à faire
+- V417 · bug visible · mathAST · Écriture exacte (exact-value.ts, hasDecimalOutsideLogarithm) : \ln(0,1)+0,5 rend 1/2 − ln 2 − ln 5 et 0,5\ln(0,1) rend −(ln 2 + ln 5)/2 ; le décimal du logarithme devrait rester (choix A de David pour L170, qui ne vaut que sans autre décimal à côté). Valeurs justes. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
+- V418 · bug visible · mathAST · Écriture exacte (exact-value.ts) : \log(0,02) rend −log 2 − 2 log 5 ; le choix A de L170 (garder le décimal tapé) ne traite que ln. Valeur juste. Relevé par la revue de mathast-divers-2 (#4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
+- V419 · bug visible · mathAST · .intégrer 1/\sqrt[5]{x^2} de -1 à 1 rend −5/3 ⁵√((−1)³) + 5/3 au lieu de 10/3 : la racine cinquième d’un cube négatif n’est pas calculée. Valeur juste. Relevé pendant V271 (mathast-divers-2, #4675), ajouté à la demande de David, 2026-12-26 · preuve : à la main · à faire
