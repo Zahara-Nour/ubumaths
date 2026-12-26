@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-26, avant la première PR._
 
 - **État** : L171, L181, C55, C60, C66, tous les écarts codés et testés.
-- **Prochaine action** : finir la doc (`docs:check-a-jour`), revue Opus, PR.
+- **Prochaine action** : merger la PR (revue Opus faite, constats corrigés), puis clore le lot (étape 7 de `/prendre-lot`).
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-divers-2`, `fix/ecarts-mathast-divers-2`.
@@ -56,3 +56,10 @@ _Mis à jour le 2026-12-26, avant la première PR._
 - **L170** : choix A, le décimal tapé reste (`ln(0,1)`).
 
 Question suivante, à part : **L170**, écriture de `ln(0,1)` (aujourd'hui `−ln 2 − ln 5`).
+
+## Revue Opus (2026-12-26)
+
+- Corrigés : `∛(1/8)` au lieu de `1/2`, `ln(10^{-400})` refusé à tort, `(-9)^{1/2}`, `1/(x-x)` et
+  `arcsin(2)+1/0` encore acceptés ou muets.
+- Laissés, valeurs justes, dits à David : `0,5 ln(0,1)` et `ln(0,1)+0,5` découpent encore le
+  logarithme (règle Q22) ; `log(0,02)` aussi ; ∫₋₁¹ 1/⁵√(x²) s'écrit avec `⁵√((−1)³)`.
