@@ -1,0 +1,24 @@
+{
+  "fiche": "Probabilités · Pour aller plus loin",
+  "fiche_en": "Probability · Going further",
+  "sections": [
+    { "id": "S1", "title": "Vers le supérieur", "position": 1, "en": "Towards higher education" },
+    { "id": "S2", "title": "Au-delà du programme", "position": 2, "en": "Beyond the syllabus" }
+  ],
+  "exercises": [
+    {
+      "key": "P01", "section": "S1", "title": "La loi normale", "en_title": "The normal distribution",
+      "category": "recherche",
+      "noeuds": ["densite", "esperanceVar", "inflexion", "binomialeEsp"],
+      "themes": ["Variables aléatoires", "Loi binomiale", "Calcul intégral"],
+      "note": "Loi normale : hors programme du lycée ; l'énoncé définit sa densité, donne les valeurs utiles de sa fonction de répartition et admet l'aire totale."
+    },
+    {
+      "key": "P02", "section": "S2", "title": "Le paradoxe de la corde", "en_title": "Bertrand's chord paradox",
+      "category": "recherche",
+      "noeuds": ["uniforme", "densite", "repartition", "cercle", "simulation"],
+      "themes": ["Loi uniforme continue", "Géométrie plane"],
+      "note": "Choix d'un modèle continu pour une corde « au hasard » (Bertrand) : hors programme du lycée ; l'énoncé explique la loi d'un point au hasard sur un cercle et dans un disque."
+    }
+  ]
+}
