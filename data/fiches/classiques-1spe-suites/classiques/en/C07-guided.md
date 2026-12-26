@@ -1,5 +1,7 @@
 Achilles runs at ~10~ m/s. A tortoise moves at ~1~ m/s, with a head start of ~100~ m. In a famous paradox, Zeno of Elea claims that Achilles will never catch up with the tortoise: by the time he reaches the place where it was, it has already moved on a little, and everything starts again.
 
+Source: Aristotle, Physics, Book VI, which reports Zeno's paradox.
+
 Split the race into stages. During stage ~0~, Achilles runs the ~100~ m that separate him from the tortoise's starting point. During each following stage, he runs to the place where the tortoise was at the end of the previous stage. Let ~d_n~ be the distance, in metres, that he runs during stage ~n~, and ~t_n~ the duration of this stage, in seconds.
 
 1. The first stages.

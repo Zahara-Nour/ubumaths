@@ -904,9 +904,9 @@ Liens : `notification_id` → `notifications` · `user_id` → `profiles`
 
 ### `notifications`
 
-`action_label?` · `action_url?` · `created_at` · `created_by?` · `deleted_at?` · `expires_at` · `id` · `is_system` · `message` · `metadata?` · `priority` · `system_event_type?` · `target_class_ids?` · `target_roles?` · `target_type` · `target_user_ids?` · `title` · `type`
+`about_user_id?` · `action_label?` · `action_url?` · `created_at` · `created_by?` · `deleted_at?` · `expires_at` · `id` · `is_system` · `message` · `metadata?` · `priority` · `system_event_type?` · `target_class_ids?` · `target_roles?` · `target_type` · `target_user_ids?` · `title` · `type`
 
-Liens : `created_by` → `profiles`
+Liens : `about_user_id` → `profiles` · `created_by` → `profiles`
 
 ### `private_messages`
 
@@ -1122,9 +1122,9 @@ Liens : `class_id` → `classes`
 
 ### `gidouilles_activity`
 
-`class_id?` · `created_at` · `created_by?` · `delta` · `id` · `reason?` · `student_id`
+`class_id?` · `counterpart_id?` · `created_at` · `created_by?` · `delta` · `id` · `reason?` · `student_id`
 
-Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` → `profiles`
+Liens : `counterpart_id` → `profiles` · `class_id` → `classes` · `created_by` → `profiles` · `student_id` → `profiles`
 
 ### `grand_prix_flags`
 
@@ -1244,9 +1244,9 @@ Liens : `school_id` → `schools`
 
 ### `reward_events`
 
-`amount?` · `class_id?` · `created_at` · `created_by?` · `description` · `event_type` · `id` · `item_name?` · `metadata?` · `reward_type` · `source_id?` · `source_table` · `student_id`
+`amount?` · `class_id?` · `counterpart_id?` · `created_at` · `created_by?` · `description` · `event_type` · `id` · `item_name?` · `metadata?` · `reward_type` · `source_id?` · `source_table` · `student_id`
 
-Liens : `class_id` → `classes` · `created_by` → `profiles` · `student_id` → `profiles`
+Liens : `class_id` → `classes` · `counterpart_id` → `profiles` · `created_by` → `profiles` · `student_id` → `profiles`
 
 ### `riddle_assignments`
 

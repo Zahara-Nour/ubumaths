@@ -1,5 +1,7 @@
 On raconte qu'un grand-duc de Toscane posa cette question à Galilée. On lance trois dés équilibrés et on note ~S~ la somme des trois numéros obtenus. Les nombres ~9~ et ~10~ s'écrivent d'autant de façons comme somme de trois nombres de ~1~ à ~6~. Pourtant, les joueurs habitués remarquent que la somme ~10~ sort un peu plus souvent que la somme ~9~. Pourquoi ?
 
+Source : Galilée, Sopra le scoperte dei dadi, dans Le Opere di Galileo Galilei, tome VIII, 1898.
+
 1. Les décompositions, sans tenir compte de l'ordre.
    a. Écrire toutes les façons d'obtenir ~9~ comme somme de trois nombres de ~1~ à ~6~. Par exemple, ~1+2+6~ et ~6+2+1~ ne comptent que pour une façon.
    b. Faire de même pour ~10~.

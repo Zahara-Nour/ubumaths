@@ -1,5 +1,7 @@
 In the seventeenth century, the Chevalier de Méré, a man of letters, asks Blaise Pascal about gaming problems. Here we study two bets that have remained famous.
 
+Source: letter from Blaise Pascal to Pierre de Fermat, 29 July 1654.
+
 - **Bet 1**: obtaining at least one ~6~ when a die is rolled ~4~ times.
 - **Bet 2**: obtaining at least one double ~6~ when two dice are rolled ~24~ times.
 

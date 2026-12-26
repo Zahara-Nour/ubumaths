@@ -50,4 +50,7 @@ Pour tout entier ~n>=1~, on note ~h_n~ le nombre **minimal** de déplacements n�
    a. Montrer que la suite ~(v_n)~ est géométrique. Préciser sa raison et ~v_1~.
    b. Exprimer ~v_n~ en fonction de ~n~, puis montrer que ~h_n=2^n-1~.
 4. Une légende accompagne ce jeu : des moines déplacent une pile de ~64~ disques, un disque par seconde, et le monde disparaîtra quand ils auront fini. Combien d'années leur faut-il ? On prendra ~365~ jours par an.
+
+   Source : Journal des Débats, 27 décembre 1883, à la sortie du jeu inventé par Édouard Lucas.
+
 5. On déplace un disque par seconde pendant une heure au plus. Quel est le plus grand nombre de disques de la pile qu'on peut déplacer en entier ?

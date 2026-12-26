@@ -1,5 +1,7 @@
 Au XIIe siècle, le mathématicien indien Bhaskara pose ses problèmes sous forme de petites histoires. Voici celle d'un essaim d'abeilles.
 
+Source : Bhaskara, Lilavati, 1150 ; traduction anglaise de H. T. Colebrooke, 1817.
+
 Un groupe d'abeilles, dont le nombre est la racine carrée de la moitié de l'essaim, s'envole vers un jasmin. Les $\dfrac{8}{9}$ de l'essaim restent en arrière. Les ~2~ dernières abeilles tournent autour d'un lotus.
 
 On note ~n~ le nombre d'abeilles de l'essaim.
@@ -15,5 +17,8 @@ On note ~n~ le nombre d'abeilles de l'essaim.
    c. Résoudre cette équation du second degré.
    d. Une des solutions n'est pas solution de l'équation de la question 1) a). Expliquer d'où elle vient.
 3. Un autre problème de Bhaskara : le carré du huitième d'une troupe de singes joue dans la forêt, et les ~12~ autres singes sont sur une colline. On note ~n~ le nombre de singes.
+
+   Source : Bhaskara, Bijaganita, 1150 ; traduction anglaise de H. T. Colebrooke, 1817.
+
    a. Montrer que ~n^2-64n+768=0~.
    b. Combien la troupe peut-elle compter de singes ?

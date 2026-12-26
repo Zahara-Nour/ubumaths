@@ -159,7 +159,7 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 
 			// Notify admins of the new pending user
 			const fullName = user.user_metadata?.full_name || null;
-			await notifyAdminsOfPendingUser(user.email!, fullName);
+			await notifyAdminsOfPendingUser(user.id, user.email!, fullName);
 			logger.info('New user pending approval:', user.email);
 
 			// Redirect new users to pending approval page

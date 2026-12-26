@@ -1,5 +1,7 @@
 Au XVIe siècle, l'Italien Cardan cherche deux nombres de somme ~10~ et de produit ~40~. Ce seraient les solutions de l'équation ~x^2-10x+40=0~, dont le discriminant vaut ~-60~ : aucun nombre réel ne convient. Un autre Italien, Bombelli, dont l'*Algèbre* paraît en 1572, ose calculer avec un nombre dont le carré est ~-1~. On le note aujourd'hui $i$.
 
+Sources : J. Cardan, Ars magna, 1545 ; R. Bombelli, L'Algebra, 1572.
+
 **Les règles de calcul (admises)**
 
 - Il existe un ensemble de nombres, les **nombres complexes**, qui contient tous les nombres réels et un nombre $i$ tel que $i^2=-1$.

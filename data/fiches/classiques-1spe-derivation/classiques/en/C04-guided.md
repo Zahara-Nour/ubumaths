@@ -1,5 +1,7 @@
 In 1615, in a book about wine barrels, Kepler looks for the largest cylinder that can be placed inside a sphere. We first study a sphere with centre ~O~ and radius ~6~ cm. The edges of the two bases of the cylinder are on the sphere. Let ~x~ be its height and ~r~ the radius of its bases, in centimetres. The figure is a cross-section by a plane containing the axis of the cylinder.
 
+Source: J. Kepler, Nova stereometria doliorum vinariorum, 1615.
+
 ```figure
 fenetre: -8.8 ; 6.6 ; -6.4 ; 6.4
 taille: moyenne

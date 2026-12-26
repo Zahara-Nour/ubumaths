@@ -1,5 +1,7 @@
 Achille court à ~10~ m/s. Une tortue avance à ~1~ m/s, avec ~100~ m d'avance. Dans un paradoxe célèbre, Zénon d'Élée affirme qu'Achille ne rattrapera jamais la tortue : le temps qu'il atteigne l'endroit où elle se trouvait, elle a déjà avancé un peu, et tout est à recommencer.
 
+Source : Aristote, Physique, livre VI, qui rapporte le paradoxe de Zénon.
+
 On découpe la course en étapes. À l'étape ~0~, Achille parcourt les ~100~ m qui le séparent du point de départ de la tortue. À chaque étape suivante, il court jusqu'à l'endroit où se trouvait la tortue à la fin de l'étape précédente. On note ~d_n~ la distance, en mètres, qu'il parcourt à l'étape ~n~, et ~t_n~ la durée de cette étape, en secondes.
 
 1. Les premières étapes.

@@ -1,5 +1,7 @@
 A circle of radius ~1~ has semi-perimeter $\pi$. Archimedes had the idea of trapping this circle between two regular polygons: one **inscribed** (its vertices are on the circle), the other **circumscribed** (its sides touch the circle). He starts with two hexagons, then doubles the number of sides.
 
+Source: Archimedes, Measurement of a Circle.
+
 ```figure
 fenetre: -1.3 ; 1.3 ; -1.15 ; 1.15
 description: A circle of radius 1, a regular hexagon inscribed in the circle and a circumscribed regular hexagon, whose sides touch the circle.

@@ -1,5 +1,7 @@
 In the 18th century, Leonhard Euler discovered that three special points of a triangle always lie on one line: the circumcentre ~O~, which is the centre of the circumscribed circle, the centroid ~G~ and the orthocentre ~H~, where the altitudes meet.
 
+Source: L. Euler, "Solutio facilis problematum quorundam geometricorum difficillimorum", 1767.
+
 **Reminder**: the centroid ~G~ of a triangle ~ABC~, where its medians meet, satisfies $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec{0}$.
 
 1. In a coordinate system with perpendicular axes and equal units, let $A(0\,;6)$, $B(-3\,;0)$ and $C(6\,;0)$. Find the coordinates of ~G~, ~H~ and ~O~, then show that $\overrightarrow{OH}=3\overrightarrow{OG}$.

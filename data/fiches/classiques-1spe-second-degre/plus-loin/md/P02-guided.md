@@ -1,5 +1,7 @@
 En 1545, Cardan publie une formule qui donne une solution de certaines équations du troisième degré. L'idée est de se ramener à une équation du second degré. On retrouve ici cette formule, puis on découvre sa limite.
 
+Source : J. Cardan, Ars magna, 1545.
+
 **Outil 1 : la racine cubique (admis)**
 
 - Pour tout réel ~A~, il existe un seul réel dont le cube est ~A~. On l'appelle la **racine cubique** de ~A~ et on le note $\sqrt[3]{A}$. Donc $\left(\sqrt[3]{A}\right)^3=A$ et, si $B^3=A$, alors $B=\sqrt[3]{A}$.

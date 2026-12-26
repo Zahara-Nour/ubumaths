@@ -1,5 +1,7 @@
 Il y a environ ~4000~ ans, à Babylone, des tablettes d'argile posent déjà ce genre de problème : retrouver les côtés d'un champ rectangulaire dont on connaît le demi-périmètre et l'aire. Les longueurs sont exprimées dans une même unité.
 
+Source : J. Høyrup, Lengths, Widths, Surfaces: A Portrait of Old Babylonian Algebra and Its Kin, 2002.
+
 1. Un champ rectangulaire a pour demi-périmètre ~14~ et pour aire ~48~. On suit la méthode babylonienne.
    a. On note ~7+d~ le plus grand côté, avec ~d>=0~. Justifier que l'autre côté est ~7-d~.
    b. Exprimer l'aire en fonction de ~d~, puis calculer ~d~.

@@ -1,5 +1,7 @@
 A living organism constantly renews its carbon-14. When it dies, this supply stops and the carbon-14 gradually disappears. The proportion of carbon-14 left ~t~ years after death is modelled by $p(t)=e^{-\lambda t}$, where $\lambda$ is a strictly positive real number. The **half-life** of carbon-14 is ~5730~ years: after this time, half of it is left.
 
+Source: H. Godwin, "Half-life of Radiocarbon", Nature, 1962.
+
 1. The constant $\lambda$.
    a. Which equation does $\lambda$ satisfy?
    b. Check with a calculator that $\lambda=1.21\times10^{-4}$ works, to within ~0.001~.
@@ -24,7 +26,7 @@ A living organism constantly renews its carbon-14. When it dies, this supply sto
 
    a. Fill in the dotted gaps, then give `age(0.53)`.
    b. Why does only one age correspond to the proportion $53\%$?
-5. In fact, the measurement gives a proportion between $52\%$ and $54\%$. Find a lower and an upper bound for the age of the mummy with the program. How large is the uncertainty?
+5. A measurement is never exact. We now assume that the proportion is between $52\%$ and $54\%$. Find a lower and an upper bound for the age of the mummy with the program. How large is the uncertainty?
 6. The limits of the method.
    a. What proportion of carbon-14 is left after ~50000~ years?
    b. Can we date a dinosaur fossil, ~66~ million years old, in this way?

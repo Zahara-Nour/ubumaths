@@ -1,5 +1,7 @@
 According to a Greek legend, an oracle asked for the volume of a cubic altar to be doubled. If the edge of the altar has length ~1~, the edge of the new altar is the positive number $\alpha$ such that $\alpha^3=2$: it is written $\sqrt[3]{2}$. To calculate it, we use the function ~f~ defined on $]0\,;+\infty[$ by ~f(x)=x^3-2~ and its tangents. The figure shows its curve and, as a dashed line, its tangent at the point with ~x~-coordinate ~2~.
 
+Source: Theon of Smyrna, Mathematics Useful for Understanding Plato, quoting Eratosthenes.
+
 ```courbe
 x: 0 ; 2.5
 y: -4 ; 8

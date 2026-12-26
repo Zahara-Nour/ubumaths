@@ -1,5 +1,7 @@
 In 1545, Cardano publishes a formula that gives a solution of certain cubic equations. The idea is to reduce the problem to a quadratic equation. Here we find this formula again, then discover its limitation.
 
+Source: G. Cardano, Ars magna, 1545.
+
 **Tool 1: the cube root (assumed)**
 
 - For every real number ~A~, there is exactly one real number whose cube is ~A~. It is called the **cube root** of ~A~ and is written $\sqrt[3]{A}$. So $\left(\sqrt[3]{A}\right)^3=A$ and, if $B^3=A$, then $B=\sqrt[3]{A}$.

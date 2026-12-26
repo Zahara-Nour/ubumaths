@@ -80,10 +80,8 @@
 	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
-	import {
-		provideWorkInProgress,
-		questionWork
-	} from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import { provideWorkInProgress } from '#lib/components/bug-reports/work-in-progress.svelte.ts';
+	import { questionWork } from '#lib/components/bug-reports/question-work.ts';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
 	import type { QuestionSource } from '#lib/types/bug-reports.ts';
 	import type { CorrectedDetail } from '#lib/types/evaluation-attempt.ts';

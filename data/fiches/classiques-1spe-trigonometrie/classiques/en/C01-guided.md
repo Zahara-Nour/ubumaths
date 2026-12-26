@@ -1,5 +1,7 @@
 In the 3rd century BC, Eratosthenes calculates the circumference of the Earth. At noon on the day of the summer solstice, the Sun is directly overhead at Syene. At the same moment, in Alexandria, its rays make with the vertical an angle $\alpha$ equal to $\dfrac{1}{50}$ of a full turn. Assume that the rays of sunlight are parallel, that the Earth is a sphere with centre ~O~ and radius ~R~, and that Syene ~S~ and Alexandria ~A~ are on the same meridian, ~5000~ stadia apart. In the figure, the angle $\alpha$ is exaggerated.
 
+Source: Cleomedes, On the Circular Motions of the Celestial Bodies, Book I, which reports Eratosthenes' method.
+
 ```figure
 fenetre: -5.8 ; 4 ; -0.7 ; 6.8
 taille: moyenne
@@ -47,8 +49,13 @@ texte(-4.5, 5.2, "vertical at A")
    b. Show that the circumference of the Earth is ~250000~ stadia. How can this result be found without calculating ~R~?
    c. Historians still discuss the length of the stadion. Calculate, in kilometres, the circumference and the radius of the Earth with a stadion of ~157.5~ m, then the circumference with a stadion of ~185~ m.
    d. The circumference of the Earth through the poles is about ~40008~ km. In each case, what is the percentage error?
+
+      Source: calculated from the World Geodetic System WGS 84.
+
 3. The angle can be measured with a simple stick. In Alexandria, a vertical stick ~1~ m long casts a ~12.6~ cm shadow on horizontal ground. Find $\alpha$ again in degrees, to the nearest ~0.1~.
 4. Around the year 1000, another method, attributed to Al-Biruni, avoids the journey. From the summit ~M~ of a mountain of height ~H~, we look at the horizon: the line of sight touches the Earth at ~T~ and makes an angle $\beta$ with the horizontal. The line ~(MT)~ is a tangent to the circle, so it is perpendicular to the radius $[OT]$.
+
+   Source: Al-Biruni, The Determination of the Coordinates of Cities.
 
    ```figure
    fenetre: -2.9 ; 4.3 ; -0.7 ; 6

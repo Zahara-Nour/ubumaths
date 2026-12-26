@@ -1,5 +1,7 @@
 About ~4000~ years ago, in Babylon, clay tablets were already setting this kind of problem: find the sides of a rectangular field, given half its perimeter and its area. All lengths are in the same unit.
 
+Source: J. Høyrup, Lengths, Widths, Surfaces: A Portrait of Old Babylonian Algebra and Its Kin, 2002.
+
 1. Half the perimeter of a rectangular field is ~14~ and its area is ~48~. We follow the Babylonian method.
    a. Let ~7+d~ be the longer side, with ~d>=0~. Explain why the other side is ~7-d~.
    b. Express the area in terms of ~d~, then work out ~d~.
