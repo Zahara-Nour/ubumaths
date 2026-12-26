@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : conventions, plan et rangements écrits ; rédaction en cours.
-- **Prochaine action** : rédiger la fiche (agent `pedagogy-expert`), relire les pages, simulation, essai local, PR.
-- **En attente de David** : rien.
+- **État** : fiche rédigée (6 exercices, 2 variantes, 2 langues), pages relues, simulation et essai local verts ; PR ouverte.
+- **Prochaine action** : merger, puis `--publier` par David, contrôle en base et PDF, clôture.
+- **En attente de David** : après le merge, `! pnpm classiques:creer data/fiches/classiques-tcomp-ajustement --publier`.
 - **Pièges** : pas de Σ ni de p-valeur ; `fiche:verifier` depuis le worktree avec `PYTHON_FICHES` ; ne jamais `git add -f` un dossier entier.
 - **Worktree** : `../ubumaths-wt-classiques-tcomp-ajustement`, branche `feat/classiques-tcomp-ajustement`.
 
@@ -34,7 +34,21 @@ status: en cours
 ## Découpage
 
 - [x] Conventions, plan, rangement
-- [ ] Rédaction, pages relues
-- [ ] Simulation, essai local
+- [x] Rédaction, pages relues
+- [x] Simulation, essai local
 - [ ] PR mergée
 - [ ] `--publier` par David, contrôle en base et PDF
+
+## À regarder à la relecture (David)
+
+- **Moindres carrés**, version guidée : 14 sous-questions ; la question 5 (cas général) est la plus abstraite. À couper d'abord : la question 6 (programme).
+- **Hubble** (24 couples) et **cigognes** (17 lignes, trois listes) : saisie longue à la calculatrice.
+- L'énoncé redonne les coefficients arrondis après la question qui les demande, pour que toute la classe ait les mêmes nombres.
+- Sous les nuages de Hubble et de Zipf, l'équation affichée garde x et y : une phrase du corrigé le dit.
+- Mise en page : quelques tableaux et le programme sont coupés entre deux colonnes du PDF.
+
+## Écarts au plan
+
+- Moore : le retard de 3,3 ans se trouve en cherchant l'année où le modèle atteint 28 milliards.
+- Galton : la démonstration « produit des pentes = r² » n'est que dans la version guidée ; ordonnée 50,8 et non 50,9.
+- Cigognes : la droite naissances / surface est donnée au corrigé guidé, pas demandée.

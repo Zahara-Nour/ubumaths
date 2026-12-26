@@ -53,8 +53,7 @@
 				"TCOMP-326",
 				"TCOMP-327",
 				"TCOMP-328",
-				"TCOMP-238",
-				"TCOMP-239"
+				"TCOMP-238"
 			]
 		},
 		{
@@ -97,6 +96,7 @@
 				"nuage",
 				"affine",
 				"correlation",
+				"logproprietes",
 				"logequations"
 			],
 			"themes": [
