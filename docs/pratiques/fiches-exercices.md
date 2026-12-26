@@ -296,6 +296,10 @@ Continuité, Terminale complémentaires (2026-12-25, à écrire en base) : **« 
 2 ex.) et **« Continuité · Pour aller plus loin »** (1 section, 1 ex., hors programme) — sources dans
 `data/fiches/classiques-tcomp-continuite/`.
 
+Convexité, Terminale complémentaires (2026-12-26, brouillon) : **« Convexité · Grands classiques »** `c9ad664b` (1 section,
+2 ex. : courbe de Lorenz, assurance ; pas de « Pour aller plus loin » dans la liste) — sources dans
+`data/fiches/classiques-tcomp-convexite/`.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
