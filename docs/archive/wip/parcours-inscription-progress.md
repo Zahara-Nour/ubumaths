@@ -1,14 +1,20 @@
+---
+title: Parcours d'inscription, élèves en classe et en cours particulier
+date: 2026-12-27
+status: clos
+---
+
 # Chantier `parcours-inscription`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 5 mergée._
+_Mis à jour le 2026-12-27, chantier clos._
 
-- **État** : tout est codé. PR 1 à 3 **déployées** (0.184.0) ; PR 4 (#4724, compte existant) et PR 5 (#4725, nom de la classe) mergées, migrations `20261227123721` et `20261227131312` en prod, code à déployer. Dernière PR ouverte : politique de confidentialité 1.11 (`fix/parcours-inscription-confidentialite`)
-- **Prochaine action** : une fois cette PR mergée, clore : `status: clos`, journal déplacé dans `docs/archive/wip/` (le durable est déjà dans `docs/systeme/`)
-- **En attente de David** : rien (`deploy:prod` quand il voudra)
+- **État** : clos. PR 1 à 3 (#4708, #4714, #4722) déployées (0.184.0) ; PR 4 (#4724), PR 5 (#4725) et politique de confidentialité 1.11 (#4726) mergées, migrations en prod, code en ligne au prochain `deploy:prod`
+- **Prochaine action** : aucune. Le durable est dans `docs/systeme/` : `comptes-classes-ecoles.md`, `auth.md`, `carnet-de-liaison.md`, `conformite/`
+- **En attente de David** : rien
 - **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : `ubumaths-wt-parcours-inscription-confidentialite`, `fix/parcours-inscription-confidentialite`
+- **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
