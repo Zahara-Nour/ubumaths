@@ -5,12 +5,11 @@
 - **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
   neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
-- **Prochaine action** : les 103 modèles sont publiés (David, 2026-12-27). Une fois les 32 objectifs écrits en prod,
-  relancer `scripts/objectifs/creer-objectifs-chapitre.ts` sans `--publier` (il dit « conformes »), regarder
-  l'aperçu du modèle de chapitre, puis retirer les 7 séries en double après relecture par David.
-- **En attente de David** : lancer, depuis le dépôt principal à jour, `pnpm tsx
-scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/1_SPE-second-degre.json --publier`.
-  Section « Les exercices », tranchée par David le 2026-12-27.
+- **Prochaine action** : les 103 modèles sont publiés et les 32 objectifs écrits en prod, section « Les exercices »
+  (David, 2026-12-27, #4739). Après l'accord de David : retirer du modèle de chapitre les 7 séries en double (les 6
+  Applications et « Choisir une forme pour résoudre »), sans les supprimer. Puis étape 4 : essai par quelques élèves.
+- **En attente de David** : regarder l'aperçu
+  `/dashboard/teacher/contenu/templates/0be4f7e7-9e33-48b8-857c-417dcc974dae/apercu`, puis dire si on retire les 7 séries.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
   l'élève : un choix de mots s'écrit en bloc `choix`.
