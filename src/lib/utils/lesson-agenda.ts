@@ -134,17 +134,24 @@ export function timeZoneLabel(timeZone: string): string {
 	return LESSON_TIME_ZONES.find((zone) => zone.value === timeZone)?.label ?? timeZone;
 }
 
+/** Créer un formateur coûte bien plus que s'en servir. */
+const wallClockFormats = new Map<string, Intl.DateTimeFormat>();
+
 /** Jour et heure d'un instant dans un fuseau. */
 export function wallClock(instant: number, timeZone: string): { date: string; time: string } {
-	const format = new Intl.DateTimeFormat('en-CA', {
-		timeZone,
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-		hour: '2-digit',
-		minute: '2-digit',
-		hourCycle: 'h23'
-	});
+	let format = wallClockFormats.get(timeZone);
+	if (!format) {
+		format = new Intl.DateTimeFormat('en-CA', {
+			timeZone,
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit',
+			hour: '2-digit',
+			minute: '2-digit',
+			hourCycle: 'h23'
+		});
+		wallClockFormats.set(timeZone, format);
+	}
 	const parts = Object.fromEntries(format.formatToParts(instant).map((p) => [p.type, p.value]));
 	return {
 		date: `${parts.year}-${parts.month}-${parts.day}`,

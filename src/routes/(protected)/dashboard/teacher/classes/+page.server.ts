@@ -431,7 +431,6 @@ export const actions: Actions = {
 		);
 	},
 
-	/** Cours particuliers : lien d'abonnement de l'agenda ; l'ancien cesse de marcher. */
 	/** Agenda personnel (lien public d'iCloud) dont on lira les heures prises. */
 	addBusyCalendar: async ({ request, locals }) => {
 		await requireRoles(locals, ['teacher', 'admin']);
@@ -447,6 +446,7 @@ export const actions: Actions = {
 		const result = await removeBusyCalendar(locals.supabase, validation.data.calendarId);
 		return result.ok ? { success: true } : fail(result.status, { message: result.message });
 	},
+	/** Cours particuliers : lien d'abonnement de l'agenda ; l'ancien cesse de marcher. */
 	replaceCalendarLink: async ({ locals, url, setHeaders }) => {
 		await requireRoles(locals, ['teacher', 'admin']);
 		const token = await replaceCalendarLink(locals.supabase);

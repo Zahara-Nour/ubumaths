@@ -646,11 +646,12 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `removeBusyCalendar`), panneau `src/lib/components/classes/BusyDayPanel.svelte`, route
   `/api/teacher/busy-day`. `src/lib/server/busy-calendars.ts` lit le lien à chaque demande, sans rien
   garder : hôtes iCloud seulement, redirections comprises, 8 s et 5 Mo au plus. `busy-ics.ts`
-  (`ical.js`) n'en tire que des heures de Paris ; les rendez-vous annulés ou marqués « disponible » et
+  (`ical.js`, arrêté de force après 2 s : une invitation piégée le ferait tourner sans fin) n'en
+  tire que des heures de Paris ; les rendez-vous annulés ou marqués « disponible » et
   les cours de Chiphre (`LESSON_UID_SUFFIX`) sont écartés, ceux d'une journée entière comptés à part.
   Le lien est un secret : ni rendu, ni journalisé, erreurs comprises. Agenda illisible : « Agenda
   indisponible », jamais une journée libre. Pour un cours « chaque semaine », seul le premier jour est
-  regardé. Tests : `tests/integration/heures-prises-agenda.test.ts`,
+  regardé, le panneau le dit. Tests : `tests/integration/heures-prises-agenda.test.ts`,
   `src/lib/server/__tests__/busy-ics.test.ts`, `busy-calendars.test.ts`. _Vérifié le 2026-12-27._
 - **Prochains cours vus par l'élève et le parent** (2026-12-27) : carte
   `src/lib/components/lessons/LessonAgendaCard.svelte`, sur le tableau de bord de l'élève

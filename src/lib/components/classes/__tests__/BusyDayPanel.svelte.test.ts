@@ -63,6 +63,14 @@ describe('BusyDayPanel', () => {
 		await expect.element(screen.getByText('Un rendez-vous dure toute la journée.')).toBeVisible();
 	});
 
+	it('plusieurs cours d’un coup : dit que seul le premier jour est vérifié', async () => {
+		answer({});
+		const screen = await render(BusyDayPanel, { ...props, firstOnly: true });
+		await expect
+			.element(screen.getByText('Les semaines suivantes ne sont pas vérifiées.'))
+			.toBeVisible();
+	});
+
 	it('aucun jour choisi, ou une année à moitié tapée : ne demande rien', async () => {
 		const spy = answer({});
 		await render(BusyDayPanel, { ...props, date: '' });

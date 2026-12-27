@@ -21,13 +21,15 @@
 		minutes: number;
 		/** Le cours qu'on déplace : il ne se gêne pas lui-même. */
 		ignoredLessonId?: string | null;
+		/** Plusieurs cours d'un coup : seul le premier jour est regardé, on le dit. */
+		firstOnly?: boolean;
 	}
 
 	// ==========================================================================
 	// VARIABLES
 	// ==========================================================================
 
-	let { date, startTime, minutes, ignoredLessonId = null }: Props = $props();
+	let { date, startTime, minutes, ignoredLessonId = null, firstOnly = false }: Props = $props();
 
 	const planned = $derived.by(() => {
 		const end = startTime ? lessonEndTime(startTime, minutes) : null;
@@ -53,43 +55,49 @@
 	}
 </script>
 
-{#if day}
-	<div class="space-y-1 rounded-md border border-border p-3 text-sm" aria-live="polite">
-		<p class="font-medium text-foreground first-letter:uppercase">{formatLessonDay(date)}</p>
-		{#await day}
-			<p class="text-muted-foreground">Lecture de votre agenda…</p>
-		{:then read}
-			{#if read === null}
-				<p class="text-destructive">
-					Agenda indisponible : vérifiez vous-même que l’heure est libre.
-				</p>
-			{:else}
-				{@const lines = busyDayLines(read, planned, ignoredLessonId)}
-				{#if lines.length > 0}
-					<ul>
-						{#each lines as line, index (index)}
-							<li class={line.clash ? 'font-medium text-destructive' : 'text-muted-foreground'}>
-								{formatTimeDisplay(line.start)} - {formatTimeDisplay(line.end)} : {line.label}
-							</li>
-						{/each}
-					</ul>
-				{:else if read.unavailable.length === 0}
-					<p class="text-muted-foreground">Aucune heure prise.</p>
-				{/if}
-				{#if read.allDay > 0}
-					<p class="text-muted-foreground">
-						{read.allDay > 1
-							? `${read.allDay} rendez-vous durent toute la journée.`
-							: 'Un rendez-vous dure toute la journée.'}
+<!-- Toujours dans la page : une zone `aria-live` créée avec son texte n'est pas annoncée -->
+<div aria-live="polite">
+	{#if day}
+		<div class="space-y-1 rounded-md border border-border p-3 text-sm">
+			<p class="font-medium text-foreground first-letter:uppercase">{formatLessonDay(date)}</p>
+			{#await day}
+				<p class="text-muted-foreground">Lecture de votre agenda…</p>
+			{:then read}
+				{#if read === null}
+					<p class="text-destructive">
+						Agenda indisponible : vérifiez vous-même que l’heure est libre.
 					</p>
+				{:else}
+					{@const lines = busyDayLines(read, planned, ignoredLessonId)}
+					{#if lines.length > 0}
+						<ul>
+							{#each lines as line, index (index)}
+								<li class={line.clash ? 'font-medium text-destructive' : 'text-muted-foreground'}>
+									{formatTimeDisplay(line.start)} - {formatTimeDisplay(line.end)} : {line.label}
+								</li>
+							{/each}
+						</ul>
+					{:else if read.unavailable.length === 0}
+						<p class="text-muted-foreground">Aucune heure prise.</p>
+					{/if}
+					{#if read.allDay > 0}
+						<p class="text-muted-foreground">
+							{read.allDay > 1
+								? `${read.allDay} rendez-vous durent toute la journée.`
+								: 'Un rendez-vous dure toute la journée.'}
+						</p>
+					{/if}
+					{#each read.unavailable as name, index (index)}
+						<p class="text-destructive">Agenda indisponible : {name}.</p>
+					{/each}
+					{#if lines.some((line) => line.clash)}
+						<p class="font-medium text-destructive">Cette heure est déjà prise.</p>
+					{/if}
 				{/if}
-				{#each read.unavailable as name, index (index)}
-					<p class="text-destructive">Agenda indisponible : {name}.</p>
-				{/each}
-				{#if lines.some((line) => line.clash)}
-					<p class="font-medium text-destructive">Cette heure est déjà prise.</p>
-				{/if}
+			{/await}
+			{#if firstOnly}
+				<p class="text-muted-foreground">Les semaines suivantes ne sont pas vérifiées.</p>
 			{/if}
-		{/await}
-	</div>
-{/if}
+		</div>
+	{/if}
+</div>

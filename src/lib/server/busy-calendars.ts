@@ -154,7 +154,7 @@ export async function addBusyCalendar(
 	}
 	const { error } = await supabase.rpc('add_busy_calendar', { p_name: input.name, p_url: url });
 	if (!error) return { ok: true };
-	if (error.code === '23505') return refuse(400, 'Cet agenda est déjà ajouté.');
+	if (error.message === 'already_added') return refuse(400, 'Cet agenda est déjà ajouté.');
 	if (error.message === 'too_many_calendars') return refuse(400, 'Cinq agendas au plus.');
 	// Ni `details` ni l'objet entier : PostgreSQL y recopie la ligne, lien compris
 	logger.error('[add_busy_calendar]', error.code);

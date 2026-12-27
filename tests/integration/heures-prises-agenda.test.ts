@@ -91,7 +91,10 @@ describe('le professeur', () => {
 			.eq('url', link(5))
 			.select('id');
 		expect(data).toHaveLength(1);
-		expect((await add(teacher, link(1))).error?.code).toBe('23505');
+		// L'erreur de PostgreSQL recopierait le lien dans ses journaux
+		const twice = await add(teacher, link(1));
+		expect(twice.error?.message).toBe('already_added');
+		expect(JSON.stringify(twice.error)).not.toContain('icloud');
 	});
 
 	it.each([
@@ -103,7 +106,13 @@ describe('le professeur', () => {
 		'https://127.0.0.1/published/2/a',
 		'https://p52-caldav.icloud.com/published/2/a\nhttps://exemple.fr'
 	])('adresse refusée : %s', async (url) => {
-		expect((await add(teacher, url)).error?.code).toBe('23514');
+		const { error } = await add(teacher, url);
+		expect(error?.message).toBe('invalid_calendar');
+		expect(JSON.stringify(error)).not.toContain('published');
+	});
+
+	it.each(['', '   ', 'x'.repeat(41)])('nom refusé : « %s »', async (name) => {
+		expect((await add(teacher, link(1), name)).error?.message).toBe('invalid_calendar');
 	});
 
 	it('n’écrit pas dans la table sans passer par la fonction', async () => {

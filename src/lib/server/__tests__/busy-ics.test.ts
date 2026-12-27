@@ -143,6 +143,34 @@ describe('un rendez-vous répété', () => {
 		expect(busyDayFromIcs(text, '2026-09-09')).toEqual(NOTHING);
 	});
 
+	it('dates listées une à une : la première compte aussi', () => {
+		const text = ics([
+			'DTSTART:20270106T130000Z',
+			'DTEND:20270106T140000Z',
+			'RDATE:20270120T130000Z,20270127T130000Z',
+			'EXDATE:20270127T130000Z'
+		]);
+		for (const date of ['2027-01-06', '2027-01-20']) {
+			expect(busyDayFromIcs(text, date).busy).toEqual([{ start: '14:00', end: '15:00' }]);
+		}
+		expect(busyDayFromIcs(text, '2027-01-27')).toEqual(NOTHING);
+	});
+
+	it('fin en UTC, fuseau non décrit dans le fichier : la dernière fois compte', () => {
+		const text = ics([
+			'DTSTART;TZID=America/New_York:20270106T100000',
+			'DTEND;TZID=America/New_York:20270106T110000',
+			'RRULE:FREQ=WEEKLY;UNTIL=20270120T150000Z'
+		]);
+		expect(busyDayFromIcs(text, '2027-01-20').busy).toHaveLength(1);
+		expect(busyDayFromIcs(text, '2027-01-27').busy).toEqual([]);
+	});
+
+	it('quotidien depuis 1970', () => {
+		const text = ics([...paris('19700105', '0800', '0900'), 'RRULE:FREQ=DAILY']);
+		expect(busyDayFromIcs(text, '2027-01-13').busy).toEqual([{ start: '08:00', end: '09:00' }]);
+	});
+
 	it('journée entière chaque année', () => {
 		const text = ics(['DTSTART;VALUE=DATE:19800113', 'RRULE:FREQ=YEARLY']);
 		expect(busyDayFromIcs(text, '2027-01-13')).toEqual({ busy: [], allDay: 1 });
@@ -155,6 +183,20 @@ describe('un fichier illisible : exception, jamais une journée libre', () => {
 		['vide', ''],
 		['page web', '<!doctype html><html></html>'],
 		['coupé', ics(paris('20270113', '1400', '1530')).slice(0, -40)],
+		[
+			'suite entière modifiée',
+			ics([
+				'RECURRENCE-ID;RANGE=THISANDFUTURE:20270106T130000Z',
+				...paris('20270106', '1700', '1800')
+			])
+		],
+		[
+			'périodes listées',
+			ics([
+				...paris('20270106', '1400', '1500'),
+				'RDATE;VALUE=PERIOD:20270113T130000Z/20270113T140000Z'
+			])
+		],
 		['rendez-vous sans début', ics(['DTEND:20270113T100000Z'])],
 		[
 			'répétition sans fin raisonnable',
@@ -178,6 +220,33 @@ describe('erreurs et cas limites', () => {
 			'RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=31'
 		]);
 		expect(busyDayFromIcs(text, '2027-01-13')).toEqual(NOTHING);
+	});
+});
+
+describe('un gros agenda, un fichier piégé', () => {
+	const DAY = 86_400_000;
+	const stamp = (n: number) =>
+		new Date(Date.UTC(2012, 0, 1) + n * DAY).toISOString().slice(0, 10).replaceAll('-', '');
+
+	it('quinze ans de rendez-vous se lisent vite', () => {
+		const text = ics(
+			...Array.from({ length: 15_000 }, (_, n) => paris(stamp(n % 5400), '1400', '1500'))
+		);
+		const begun = performance.now();
+		busyDayFromIcs(text, '2026-06-10');
+		expect(performance.now() - begun).toBeLessThan(1500);
+	});
+
+	it.each([
+		['FREQ=DAILY;BYMONTH=2;BYMONTHDAY=30', 1],
+		['FREQ=SECONDLY;BYMONTH=2;BYMONTHDAY=30', 1],
+		['FREQ=DAILY', 1000]
+	])('%s, %i fois : arrêté, jamais une journée libre', (rule, count) => {
+		const event = ['DTSTART:19750101T000000Z', 'DTEND:19750101T010000Z', `RRULE:${rule}`];
+		const text = ics(...Array.from({ length: count }, () => event));
+		const begun = performance.now();
+		expect(() => busyDayFromIcs(text, '2027-01-13')).toThrow(/^calendrier illisible$/);
+		expect(performance.now() - begun).toBeLessThan(4000);
 	});
 });
 

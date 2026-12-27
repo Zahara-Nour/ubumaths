@@ -63,8 +63,20 @@ begin
 	if (select count(*) from public.busy_calendars where teacher_id = auth.uid()) >= 5 then
 		raise exception 'too_many_calendars';
 	end if;
+	-- Tout est vérifié AVANT d'écrire : une contrainte violée recopierait le lien, secret, dans les
+	-- journaux de PostgreSQL.
+	if p_name is null or char_length(btrim(p_name)) not between 1 and 40
+		or p_url is null or char_length(p_url) > 600
+		or p_url !~ '^https://(p[0-9]{1,4}-)?(caldav|calendars)\.icloud\.com/published/[A-Za-z0-9/_.%=~+-]+$'
+	then
+		raise exception 'invalid_calendar';
+	end if;
 	insert into public.busy_calendars (teacher_id, name, url)
-	values (auth.uid(), btrim(p_name), p_url);
+	values (auth.uid(), btrim(p_name), p_url)
+	on conflict (teacher_id, url) do nothing;
+	if not found then
+		raise exception 'already_added';
+	end if;
 end;
 $$;
 

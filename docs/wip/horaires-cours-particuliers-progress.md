@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-27, PR 5 en cours._
 
-- **État** : PR 1 à 4 mergées, migrations en prod ; PR 2 à 4 livrées par la v0.185.0. PR 5 (S6, la dernière) codée et testée sur sa branche
-- **Prochaine action** : revues, PR, CI, merge, puis versement du journal (chantier fini)
+- **État** : PR 1 à 4 mergées, migrations en prod ; PR 2 à 4 livrées par la v0.185.0. PR 5 (S6, la dernière) codée, revue (code et sécurité, constats corrigés), PR ouverte
+- **Prochaine action** : CI verte → merge ; puis `db:migrate` (`20261227154225`) AVANT toute mise en prod, et versement du journal (chantier fini)
 - **En attente de David** : la preuve « tests rouges sans la migration » de la PR 5 demande de supprimer `busy_calendars` dans la base de TEST (refusé par le garde-fou) ; sans elle, pas de `db:migrate` autonome
 - **Pièges** : l'adresse iCloud est un secret, ni affichée ni journalisée, et les erreurs d'`ical.js` recopient les titres ; un cours reste à l'heure de Paris
 - **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-occupe`
@@ -178,3 +178,7 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 - Un lien est lu une fois avant d'être ajouté : s'il ne marche pas, il est refusé.
 - Rendez-vous marqué « disponible » dans Apple : pas occupé, sauf s'il dure la journée (signalé à part).
 - « Chaque semaine » : seul le premier jour est regardé.
+- Lecture d'un agenda arrêtée de force à 2 s (`node:vm`) : `ical.js` tourne sans fin sur « chaque
+  30 février », et une invitation reçue peut porter une telle règle (audit).
+- `add_busy_calendar` vérifie tout avant d'écrire : une contrainte violée recopierait le lien dans les
+  journaux de PostgreSQL (audit).

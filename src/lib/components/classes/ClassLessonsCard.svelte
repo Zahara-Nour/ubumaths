@@ -414,6 +414,7 @@
 						{startTime}
 						minutes={Number(minutes)}
 						ignoredLessonId={target?.id ?? null}
+						firstOnly={mode === 'add' ? repeat === 'weekly' : scope === 'following'}
 					/>
 				{/if}
 			{/if}

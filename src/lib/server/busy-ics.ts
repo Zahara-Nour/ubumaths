@@ -8,6 +8,7 @@
  * @module server/busy-ics
  */
 
+import { runInNewContext } from 'node:vm';
 import ICAL from 'ical.js';
 import type { BusySlot } from '#lib/utils/busy-day.ts';
 import { parisInstant, PARIS, wallClock, zonedInstant } from '#lib/utils/lesson-agenda.ts';
@@ -22,8 +23,11 @@ const MS_PER_DAY = 86_400_000;
 /** Écart de fuseau et changement d'heure : au-delà, un rendez-vous est sûrement hors du jour. */
 const SLACK = 2 * MS_PER_DAY;
 
-/** Plus de cinquante ans d'un rendez-vous quotidien ; au-delà, la répétition est aberrante. */
-const MAX_OCCURRENCES = 20_000;
+/** Plus d'un siècle d'un rendez-vous quotidien ; au-delà, la répétition est aberrante. */
+const MAX_OCCURRENCES = 40_000;
+
+/** Un agenda de plusieurs années se lit en bien moins d'une seconde. */
+const MAX_READ_MS = 2000;
 
 // ============================================================================
 // FUNCTIONS
@@ -81,6 +85,22 @@ function textOf(event: ICAL.Component, name: string): string {
 	return typeof value === 'string' ? value : '';
 }
 
+/**
+ * Fin de répétition en UTC sur un début sans fuseau connu d'`ical.js` : ramenée à l'heure du début,
+ * sinon la dernière fois serait perdue.
+ */
+function floatingUntil(event: ICAL.Component, tzid: string | null): void {
+	const start = timeOf(event, 'dtstart');
+	if (!start || start.isDate || start.zone !== ICAL.Timezone.localTimezone) return;
+	for (const property of event.getAllProperties('rrule')) {
+		const rule = property.getFirstValue();
+		if (!(rule instanceof ICAL.Recur) || rule.until?.zone !== ICAL.Timezone.utcTimezone) continue;
+		const zone = tzid && isKnownZone(tzid) ? tzid : PARIS;
+		const wall = wallClock(naiveInstant(rule.until), zone);
+		rule.until = ICAL.Time.fromDateTimeString(`${wall.date}T${wall.time}:59`);
+	}
+}
+
 /** Débuts d'un rendez-vous, répétitions comprises, entre deux instants naïfs. */
 function* starts(
 	event: ICAL.Component,
@@ -95,11 +115,29 @@ function* starts(
 		return;
 	}
 	const removed = new Set(replaced);
+	const isRemoved = (time: ICAL.Time) =>
+		// `EXDATE` d'un jour entier sur un rendez-vous à heure fixe : le jour suffit
+		removed.size > 0 && (removed.has(occurrenceKey(time, tzid)) || removed.has(isoDay(time)));
 	for (const property of event.getAllProperties('exdate')) {
 		for (const value of property.getValues()) {
 			if (value instanceof ICAL.Time) removed.add(occurrenceKey(value, tzidOf(property)));
 		}
 	}
+
+	// Dates listées sans répétition : `RecurExpansion` oublierait la première
+	if (!event.hasProperty('rrule')) {
+		const listed = new Map([[naiveInstant(start), start]]);
+		for (const property of event.getAllProperties('rdate')) {
+			for (const value of property.getValues()) {
+				if (!(value instanceof ICAL.Time)) throw new Error('Dates listées non lues');
+				listed.set(naiveInstant(value), value);
+			}
+		}
+		for (const time of listed.values()) if (!isRemoved(time)) yield time;
+		return;
+	}
+
+	floatingUntil(event, tzid);
 	const expansion = new ICAL.RecurExpansion({ component: event, dtstart: start });
 	for (let n = 0; ; n++) {
 		if (n >= MAX_OCCURRENCES) throw new Error('Répétition trop longue');
@@ -107,10 +145,7 @@ function* starts(
 		if (!next || naiveInstant(next) >= until) return;
 		// Passée depuis longtemps : inutile de la convertir
 		if (naiveInstant(next) < since) continue;
-		if (removed.size > 0 && removed.has(occurrenceKey(next, tzid))) continue;
-		// `EXDATE` d'un jour entier sur un rendez-vous à heure fixe
-		if (removed.has(isoDay(next))) continue;
-		yield next;
+		if (!isRemoved(next)) yield next;
 	}
 }
 
@@ -132,7 +167,13 @@ export function mergeBusy(slots: BusySlot[]): BusySlot[] {
  */
 export function busyDayFromIcs(text: string, date: string): { busy: BusySlot[]; allDay: number } {
 	try {
-		return readBusyDay(text, date);
+		// `ical.js` peut tourner sans fin sur une invitation piégée (« chaque 30 février »), et un
+		// calcul synchrone figerait le serveur : `vm` sert de minuterie qui l'arrête, pas de bac à sable.
+		return runInNewContext(
+			'read()',
+			{ read: () => readBusyDay(text, date) },
+			{ timeout: MAX_READ_MS }
+		);
 	} catch {
 		throw new Error('calendrier illisible');
 	}
@@ -154,6 +195,9 @@ function readBusyDay(text: string, date: string): { busy: BusySlot[]; allDay: nu
 	for (const event of events) {
 		const id = timeOf(event, 'recurrence-id');
 		if (!id) continue;
+		if (event.getFirstProperty('recurrence-id')?.getParameter('range')) {
+			throw new Error('Modification de toute une suite : non lue');
+		}
 		const uid = textOf(event, 'uid');
 		const replaced = replacedByUid.get(uid) ?? new Set();
 		replaced.add(occurrenceKey(id, tzidOf(event.getFirstProperty('recurrence-id'))));
@@ -174,6 +218,11 @@ function readBusyDay(text: string, date: string): { busy: BusySlot[]; allDay: nu
 		if (free && !start.isDate) continue;
 
 		const end = timeOf(event, 'dtend');
+		// Un seul rendez-vous, loin du jour cherché : inutile d'en convertir les heures
+		if (!event.hasProperty('rrule') && !event.hasProperty('rdate')) {
+			if (naiveInstant(start) >= naiveDay + MS_PER_DAY + SLACK) continue;
+			if (end && naiveInstant(end) + SLACK < naiveDay) continue;
+		}
 		const duration = event.getFirstPropertyValue('duration');
 		let length = 0;
 		if (end) {
