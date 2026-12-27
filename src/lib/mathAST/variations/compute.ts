@@ -159,7 +159,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 				steps,
 				stepId,
 				'derivative',
-				`Domaine de definition: ${formatDomain(domain)}`,
+				`Domaine de définition: ${formatDomain(domain)}`,
 				undefined,
 				'summarized',
 				opts.verbosity
@@ -201,8 +201,8 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 			steps,
 			stepId,
 			'derivative',
-			`Derivee: f'(${variable}) = ${toCustom(shownDerivative)}`,
-			`Calcul de la derivee de f(${variable}) = ${toCustom(rawExpr)}`,
+			`Dérivée: f'(${variable}) = ${toCustom(shownDerivative)}`,
+			`Calcul de la dérivée de f(${variable}) = ${toCustom(rawExpr)}`,
 			'summarized',
 			opts.verbosity
 		);
@@ -238,7 +238,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 		steps,
 		stepId,
 		'zeros',
-		`Points critiques trouves: ${sortedCriticalPoints.length}`,
+		`Points critiques trouvés: ${sortedCriticalPoints.length}`,
 		formatCriticalPoints(sortedCriticalPoints),
 		'summarized',
 		opts.verbosity
@@ -273,7 +273,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 			stepId,
 			'sign',
 			`Analyse du signe de f'(${variable})`,
-			`Intervalles signes: ${derivativeSign.signedIntervals.length}`,
+			`Intervalles signés: ${derivativeSign.signedIntervals.length}`,
 			'detailed',
 			opts.verbosity
 		);
@@ -340,7 +340,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 		steps,
 		stepId,
 		'extrema',
-		`Extrema locaux trouves: ${localExtrema.length}`,
+		`Extrema locaux trouvés: ${localExtrema.length}`,
 		undefined,
 		'detailed',
 		opts.verbosity
@@ -355,7 +355,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 				steps,
 				stepId,
 				'limits',
-				`Limites aux bornes calculees: ${boundaryLimits.length}`,
+				`Limites aux bornes calculées: ${boundaryLimits.length}`,
 				undefined,
 				'detailed',
 				opts.verbosity
@@ -428,10 +428,10 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
  * @example
  * const result = computeVariations(parseLatex('x^2'));
  * console.log(getVariationSummary(result));
- * // "Etude des variations de f(x) = x^2
- * //  Derivee: f'(x) = 2x
+ * // "Étude des variations de f(x) = x^2
+ * //  Dérivée: f'(x) = 2x
  * //  Point critique: x = 0
- * //  f est decroissante sur ]-infini ; 0[
+ * //  f est décroissante sur ]-infini ; 0[
  * //  f est croissante sur ]0 ; +infini[
  * //  Minimum global en x = 0, f(0) = 0"
  */
@@ -440,11 +440,11 @@ export function getVariationSummary(result: VariationResult): string {
 	const lines: string[] = [];
 
 	// Header
-	lines.push(`Etude des variations de f(${v}) = ${toCustom(result.expression)}`);
+	lines.push(`Étude des variations de f(${v}) = ${toCustom(result.expression)}`);
 	lines.push('');
 
 	// Derivative
-	lines.push(`Derivee: f'(${v}) = ${toCustom(result.derivative)}`);
+	lines.push(`Dérivée: f'(${v}) = ${toCustom(result.derivative)}`);
 
 	// Domain
 	lines.push(`Domaine: ${formatDomain(result.domain)}`);
@@ -697,7 +697,7 @@ function formatDomain(domain: Domain): string {
 		case 'empty':
 			return 'ensemble vide';
 		case 'universal':
-			return 'R (tous les reels)';
+			return 'R (tous les réels)';
 		case 'interval_set': {
 			if (domain.intervals.length === 0) {
 				return 'ensemble vide';
@@ -757,7 +757,7 @@ function formatCriticalPoints(
 	if (points.length === 0) return undefined;
 	return points
 		.map((p) => {
-			const nature = p.nature === 'derivative_zero' ? "f'=0" : "f' non defini";
+			const nature = p.nature === 'derivative_zero' ? "f'=0" : "f' non défini";
 			return `x = ${toCustom(p.x)} (${nature})`;
 		})
 		.join(', ');
@@ -800,7 +800,7 @@ function getMonotonicityFr(monotonicity: string): string {
 		case 'increasing':
 			return 'strictement croissante';
 		case 'decreasing':
-			return 'strictement decroissante';
+			return 'strictement décroissante';
 		case 'constant':
 			return 'constante';
 		default:

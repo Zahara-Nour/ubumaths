@@ -182,7 +182,7 @@ describe("f'(x) = 0 que le solveur ne sait pas résoudre : eˣ − x²/2 − 2x"
 		expect(text).toContain("f'(x) = 0 n'a pas pu être résolue");
 		expect(text).not.toContain('Points critiques : aucun');
 		expect(text).not.toContain('Extrema : aucun');
-		expect(text).not.toMatch(/croissante|decroissante/);
+		expect(text).not.toMatch(/croissante|décroissante/);
 	});
 
 	// PR C10b-2 (Q-C10b2-3 (a)) : sans intervalle, la phrase qui en demande un ;
@@ -213,9 +213,9 @@ describe('Ce qui ne doit pas bouger', () => {
 		expect(formatVariationTable(study('x^3-3x'))).toBe(
 			[
 				'Expression : x^3-3x',
-				"Derivee : f'(x) = 3x^2-3",
+				"Dérivée : f'(x) = 3x^2-3",
 				'',
-				'Domaine : R (tous les reels)',
+				'Domaine : R (tous les réels)',
 				'',
 				'Points critiques :',
 				"  x = -1 (f'=0)",
@@ -224,7 +224,7 @@ describe('Ce qui ne doit pas bouger', () => {
 				"Signe de f'(x) :",
 				'  ]-inf ; -1[ : +  (f croissante)',
 				'  {-1}        : 0  (f constante)',
-				'  ]-1 ; 1[    : -  (f decroissante)',
+				'  ]-1 ; 1[    : -  (f décroissante)',
 				'  {1}         : 0  (f constante)',
 				'  ]1 ; +inf[  : +  (f croissante)',
 				'',

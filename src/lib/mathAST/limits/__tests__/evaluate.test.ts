@@ -279,7 +279,7 @@ describe('evaluateLimit', () => {
 			const expr = func('sqrt', [variable('x')]);
 			const result = evaluateLimit(expr, 'x', opposite(number('1')), 'both');
 			expect(result.status).toBe('does-not-exist');
-			expect(result.error).toContain('definie');
+			expect(result.error).toContain('définie');
 		});
 
 		it('returns pedagogical error for ln(x) at x=-1', () => {
@@ -287,7 +287,7 @@ describe('evaluateLimit', () => {
 			const expr = func('ln', [variable('x')]);
 			const result = evaluateLimit(expr, 'x', opposite(number('1')), 'both');
 			expect(result.status).toBe('does-not-exist');
-			expect(result.error).toContain('definie');
+			expect(result.error).toContain('définie');
 		});
 	});
 

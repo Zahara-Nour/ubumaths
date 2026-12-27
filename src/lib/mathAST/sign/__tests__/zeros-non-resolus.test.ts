@@ -43,7 +43,7 @@ describe('eˣ − 3x : deux zéros que le solveur ne trouve pas', () => {
 	it('le tableau formaté ne dit pas « aucun »', () => {
 		const text = formatSignAnalysis(analyzeSign(parseCustom('e^x - 3x'), { variable: 'x' }));
 		expect(text).toContain("f(x) = 0 n'a pas pu être résolue");
-		expect(text).not.toContain('Zeros : aucun');
+		expect(text).not.toContain('Zéros : aucun');
 	});
 
 	it('eˣ − 3x > 0 : résultat partiel, pas « ℝ entier »', () => {

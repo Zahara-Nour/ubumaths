@@ -83,7 +83,7 @@ describe('le calcul vient du module statistique', () => {
 		const result = new WebReplEngine().execute('.linreg 1,2,3 : 4,5');
 
 		expect(result.success).toBe(false);
-		expect(result.output).toContain('different de Y');
+		expect(result.output).toContain('différent de Y');
 		expect(bivariateModule.bivariateFit).not.toHaveBeenCalled();
 	});
 });
@@ -318,7 +318,7 @@ describe('`.ajustement` complété : mêmes calculs et mêmes textes que le bloc
 
 		expect(result.success).toBe(false);
 		expect(result.output).toBe(
-			'Erreur: les valeurs X sont toutes identiques (regression impossible)'
+			'Erreur: les valeurs X sont toutes identiques (régression impossible)'
 		);
 	});
 });
