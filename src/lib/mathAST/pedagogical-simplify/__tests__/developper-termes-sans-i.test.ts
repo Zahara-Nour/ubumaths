@@ -33,6 +33,12 @@ const FRACTION_CASES: readonly (readonly [string, string])[] = [
 	['(x-\\frac{i}{2})(x+i)', 'x^2+\\dfrac{1}{2}+\\dfrac{1}{2}ix'],
 	['(x+\\frac{iy}{2})^2', 'x^2-\\dfrac{1}{4}y^2+ixy'],
 	['(x+\\frac{i}{2})^3', 'x^3-\\dfrac{3}{4}x+\\dfrac{3}{2}ix^2-\\dfrac{1}{8}i'],
+	['(\\frac{i}{2})^3', '-\\dfrac{1}{8}i'],
+	['(ix)^3', '-ix^3'],
+	[
+		'(\\frac{\\sqrt{6}}{2}+\\frac{\\sqrt{2}}{2}i)(\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{6}}{2}i)',
+		'2i'
+	],
 	['(x+\\frac{i}{y})^2', 'x^2-\\dfrac{1}{y^2}+\\dfrac{2ix}{y}']
 ];
 
@@ -84,6 +90,13 @@ describe('développer avec i', () => {
 
 		expect(developed(source)).toBe(written(expected));
 		expect(toLatex(explained.answer)).toBe(written(expected));
+	});
+
+	it('racine cinquième de l’unité : la partie réelle reste réduite (revue de V411)', () => {
+		const result = developed('(\\frac{\\sqrt{5}-1}{4}+\\frac{\\sqrt{10+2\\sqrt{5}}}{4}i)^2');
+
+		expect(result).toMatch(/^-\\dfrac\{1\}\{4\} - \\dfrac\{\\sqrt\{5\}\}\{4\}/);
+		expect(result).not.toContain('\\imaginaryI^');
 	});
 
 	it('la rédaction finit sur la même écriture, sans parler de puissances de x', () => {

@@ -34,11 +34,12 @@ import { exactValueToShow } from '../eval/exact-value';
 import { computeDomain } from '../domain/compute';
 import { domainsAreEqual } from '../domain/validation/compare-domains';
 import { flattenProductShallow, flattenSumShallow, type Sign, type SignedTerm } from '../flatten';
-import { isEulerConstant, isFunction, isImaginaryUnit } from '../guards';
+import { isEulerConstant, isFunction } from '../guards';
 import { findNodes, mapNode } from '../transforms';
 import { tidy } from '../tidy';
 import { nodesEqual } from '../pattern/match';
 import { orderExpanded, sumOf } from './expand-order';
+import { isImaginaryPower, withImaginaryPowersReduced } from './imaginary-powers';
 
 // =============================================================================
 // Constantes
@@ -163,11 +164,17 @@ function withRootPowersResolved(node: MathNode): MathNode {
 	});
 }
 
-/** Le produit a-t-il une puissance de `i` écrite en facteur (`3i²`, `i³x`) ? */
-function hasImaginaryPower(product: MathNode): boolean {
-	return flattenProductShallow(product).some(
-		({ factor }) => factor.type === 'superscript' && isImaginaryUnit(unwrapGrouping(factor.base))
-	);
+/**
+ * Les puissances de `i` en facteur calculées (`3i²x → 3 × (−1) × x`), les autres
+ * facteurs tels quels : un `√2√6` ou un `√(1+√5)²` calculé ici, dans un seul terme,
+ * ne se réduirait plus avec les autres termes (revue de V411).
+ */
+function withImaginaryFactorsReduced(product: MathNode): MathNode {
+	const factors = flattenProductShallow(product).map(({ factor }) => factor);
+	if (!factors.some(isImaginaryPower)) return product;
+	return factors
+		.map((f) => (isImaginaryPower(f) ? withImaginaryPowersReduced(f) : f))
+		.reduce((left, right) => multiply(left, right, 'cross'));
 }
 
 /**
@@ -177,14 +184,15 @@ function hasImaginaryPower(product: MathNode): boolean {
  * `¼i²` en `i²/4` : une puissance de `i` se calcule aussi au numérateur (V411).
  */
 function withValuesComputed(term: MathNode): MathNode {
-	if (term.type === 'division' && hasImaginaryPower(term.numerator)) {
-		return { ...term, numerator: withValuesComputed(term.numerator) };
+	if (term.type === 'division') {
+		return { ...term, numerator: withImaginaryFactorsReduced(term.numerator) };
 	}
-	const factors = flattenProductShallow(term).map(({ factor }) => factor);
+	const reduced = withImaginaryFactorsReduced(term);
+	const factors = flattenProductShallow(reduced).map(({ factor }) => factor);
 	const isValue = (f: MathNode) => isConstant(f) && f.type !== 'number';
 	const values = factors.filter(isValue);
 	const others = factors.filter((f) => !isValue(f));
-	if (values.length < 2 && !values.some((f) => f.type === 'superscript')) return term;
+	if (values.length < 2 && !values.some((f) => f.type === 'superscript')) return reduced;
 	const product = values.reduce((left, right) => multiply(left, right, 'cross'));
 	const value = exactValueToShow(product, { source: product });
 	return [value, ...others].reduce((left, right) => multiply(left, right, 'cross'));
