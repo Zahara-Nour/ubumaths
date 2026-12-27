@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V424 · L278 · M83 · C72 · D65 · T62 · E125
+Derniers numéros : V425 · L279 · M83 · C72 · D65 · T63 · E125
 
 ## Écarts
 
@@ -916,3 +916,6 @@ Derniers numéros : V424 · L278 · M83 · C72 · D65 · T62 · E125
 - L278 · bug latent · mathAST · Textes français sans accents dans src/lib/mathAST (étapes et refus du solveur « L'equation n'a pas de solution reelle », limites, variations, signes, matrices), suite de V422 ; pas vérifié lesquels arrivent à l'écran d'un élève, au moins ceux de pnpm math. Tests qui les citent à changer avec. Vu dans le lot accents-interface-4, 2026-12-27 · preuve : commande `test -d src/lib/mathAST/solve && ! grep -rqE --include='*.ts' --exclude='*.test.ts' "solution reelle|L'equation|tous les reels|pas definie|non numeriques|Calcul de la derivee" src/lib/mathAST` · à faire
 - V423 · bug visible · interface · Une page du tableau de bord s'ouvre défilée vers le bas après un clic depuis une page elle-même défilée : le cadre intérieur (main) garde sa position, seule la fenêtre est remise en haut. Chrome 393 × 852 : bibliothèque d'exercices défilée à 4212 px, clic sur un exercice, sa page s'ouvre à 4212 px ; liste des fiches 1526 px, la fiche s'ouvre à 1347 px · preuve : à la main · à faire
 - V424 · bug visible · fiches · Descriptions de cinq styles de fiche sans accents, en base (worksheet_styles) et dans le code (default-templates.ts) : « informations eleve », « en-tete », « devoirs a la maison », « questions numerotees », « Mise en page epuree ». Migration de données et code dans la même PR : tests/integration/styles-de-fiche.test.ts les veut égaux. Vu dans le lot accents-interface-4, 2026-12-27 · preuve : commande `f=src/lib/typst/templates/default-templates.ts; test -f "$f" && ! grep -qE 'informations eleve et|en-tete, consignes|devoirs a la|questions numerotees|page epuree' "$f"` · à faire
+- T63 · RGPD · jeux · la page des Comptes de Mère Ubu envoie au navigateur d'un élève sans consentement parental le classement de l'école (prénoms, nombre du mois), que l'écran cache seulement · preuve : commande `grep -q hasValidConsent "src/routes/(public)/games/comptes/+page.server.ts"` · à faire
+- V425 · bug visible · jeux · au clavier, après une grille juste aux Comptes de Mère Ubu, « Vérifier » disparaît et le focus repart en haut de la page · preuve : à la main · à faire
+- L279 · bug latent · jeux · aux Comptes de Mère Ubu, « Réessayer » la gidouille passé minuit compte une seconde fois la réponse du Compte d'hier · preuve : à la main · à faire
