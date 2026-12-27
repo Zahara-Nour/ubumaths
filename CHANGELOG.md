@@ -2,6 +2,61 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.185.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.184.0...v0.185.0) (2026-12-27)
+
+### ✨ Features
+
+- **auth:** l'admin choisit le nom de la classe neuve d'un cours particulier ([80ce972](https://github.com/Zahara-Nour/ubumaths/commit/80ce972534bfd1170500e552462e393fd51ce0bd))
+- **auth:** passage en cours particulier d'un élève qui a déjà un compte ([04d3318](https://github.com/Zahara-Nour/ubumaths/commit/04d33184e2c77bebe38de798f2451ed4f6b6563d))
+- **cours-particuliers:** lien d'abonnement pour Calendrier d'Apple ([d645a0b](https://github.com/Zahara-Nour/ubumaths/commit/d645a0bf9005567ebfb598ad4f8540e896f9f9ca))
+- **cours-particuliers:** prochains cours pour l'élève et le parent, à l'heure de chez eux ([81fc601](https://github.com/Zahara-Nour/ubumaths/commit/81fc6010f0ed0e3e8caf16865993ac13d35bce44))
+- **cours-particuliers:** vacances par classe, académie ou à la main ([a58d85f](https://github.com/Zahara-Nour/ubumaths/commit/a58d85f775bdc662198eeae71c4f6f69c1d30106))
+- **cours:** modèles de questions et groupe dans la boîte de l'objectif, état calculé côté prof ([a1a1786](https://github.com/Zahara-Nour/ubumaths/commit/a1a1786c4a92e18bd3a8330fb804ee369197cf45))
+- **cours:** objectifs du chapitre côté élève, état calculé et boutons ([7553ed2](https://github.com/Zahara-Nour/ubumaths/commit/7553ed2c82fca8a61905f62ade0ea5a6a65d9d56))
+- **cours:** un objectif porte ses modèles de questions ([8b10ac0](https://github.com/Zahara-Nour/ubumaths/commit/8b10ac0033dabc0d7b5544013ddd8c2a1671ae7b))
+- **srs:** une révision en saisie ou en QCM compte comme corrigée ([ab15e9b](https://github.com/Zahara-Nour/ubumaths/commit/ab15e9bc8c3fa51775410ef0d082a13cfb70aa92))
+
+### 🐛 Bug Fixes
+
+- **auth:** nom de classe, corrections des revues ([8b06a77](https://github.com/Zahara-Nour/ubumaths/commit/8b06a772940df6e06d4d26056eb8f0fdc3f68dd2))
+- **auth:** passage en cours particulier, corrections des revues et doc ([0488b85](https://github.com/Zahara-Nour/ubumaths/commit/0488b8580aa4e3893bcfddd9c4e198a35fa34acb))
+- **cours-particuliers:** adresse du site tue au calendrier officiel, refus testés ([6e33556](https://github.com/Zahara-Nour/ubumaths/commit/6e335566af3f3d277499fe940c2e6aab545362e3))
+- **cours-particuliers:** constats de l'audit sur le lien d'agenda, politique et registre précisés ([31023b7](https://github.com/Zahara-Nour/ubumaths/commit/31023b767f5e6c01449c88708648dd16644c9c77))
+- **cours-particuliers:** lien d'agenda partagé entre les classes, journal à jour ([7a4c289](https://github.com/Zahara-Nour/ubumaths/commit/7a4c289a829e4beb7d03b1c0b6283f3ab70dec53))
+- **cours-particuliers:** vacances au jour de l'élève, heure locale, analyse d'impact ([8b65ab1](https://github.com/Zahara-Nour/ubumaths/commit/8b65ab1566f7fec42a459647aa81e156a0735ad9))
+- **cours-particuliers:** vacances officielles suivies période par période ([88eae36](https://github.com/Zahara-Nour/ubumaths/commit/88eae360848b56e2afc4d4baae8e9b51f4681cd8))
+- **cours:** focus, liste relue et objectif du bon chapitre, doc et journal ([c50fcf1](https://github.com/Zahara-Nour/ubumaths/commit/c50fcf1d3c43393a28446595ea5fa8ae17e7cc6a))
+- **cours:** les cartes de cours ne comptent pas dans « me tester » ([cedccfb](https://github.com/Zahara-Nour/ubumaths/commit/cedccfbe17e76ddfc2a6ac57c57c1892b5a05106))
+- **cours:** plafond du paquet par chapitre, état illisible distinct de « pas commencé » ([c901eab](https://github.com/Zahara-Nour/ubumaths/commit/c901eab98a2b4231491eabe3c0e752ebe47d99c1))
+- **cours:** un objectif ne compte que les réponses corrigées par le site ([1f4af52](https://github.com/Zahara-Nour/ubumaths/commit/1f4af52429ee4d8412990a3045a3577692faa171))
+- **rgpd:** politique de confidentialité, passage d'un élève en cours particulier ([1ac9f26](https://github.com/Zahara-Nour/ubumaths/commit/1ac9f2694690426875c47fba8a6b8f0059eee528))
+- **srs:** modèle illisible, la révision reste déclarée ; attente du verrou bornée ([da3a10a](https://github.com/Zahara-Nour/ubumaths/commit/da3a10af61a4d3f99fbef10487fbf8b518d1e26f))
+
+### 📚 Documentation
+
+- **auth:** courriel du passage couvert par la doc des comptes ([7995b44](https://github.com/Zahara-Nour/ubumaths/commit/7995b447e06cdc37320541a331faa27cb3c54fc3))
+- **auth:** limite par prénom de « mot de passe oublié », état du chantier ([55dba97](https://github.com/Zahara-Nour/ubumaths/commit/55dba97f9ff317073f167a2b00324311bdcd49f9))
+- **auth:** nom de classe couvert par la doc des comptes ([143f375](https://github.com/Zahara-Nour/ubumaths/commit/143f375501dd50302083c3da5d9ed013314748d9))
+- **cours-particuliers:** journal à jour après la PR 4, reste la PR 5 ([6097bf6](https://github.com/Zahara-Nour/ubumaths/commit/6097bf6eac6ae1deb469df4ee8b9a579fa646b8d))
+- **cours-particuliers:** prochains cours de l'élève et du parent, carnet et confidentialité ([f3ef85a](https://github.com/Zahara-Nour/ubumaths/commit/f3ef85ae57a5765f250ebbcfeaabd9337fd6aad0))
+- **cours-particuliers:** vacances par classe, journal et test à l'écran ([398d56c](https://github.com/Zahara-Nour/ubumaths/commit/398d56c0613db65a4b678157617dff031cb895e6))
+- **cours:** l'avancement des objectifs couvert par la doc du cours ([77e0ea8](https://github.com/Zahara-Nour/ubumaths/commit/77e0ea85404b7a67ee0f3a48d51b441e8faa9522))
+- **cours:** la liste légère des modèles couverte par la doc du cours ([52a8658](https://github.com/Zahara-Nour/ubumaths/commit/52a865845d664d6e367c9ceba06782ad758115d2))
+- **cours:** série sans coup de pouce et retour au chapitre ([2540ae5](https://github.com/Zahara-Nour/ubumaths/commit/2540ae5bda2517fa98a1904f4b9251ac76da01c2))
+- **ecarts:** deux écarts de la page du chapitre côté prof ([0a86c88](https://github.com/Zahara-Nour/ubumaths/commit/0a86c88a90772f2ec92c5da97ac8e39117c0347e))
+- **ecarts:** sujet d'évaluation visible à minuit après le dernier cours ([2fa0110](https://github.com/Zahara-Nour/ubumaths/commit/2fa0110b4346c8e83b9999f7d9cf21a58a9f5fdd))
+- **palotins:** les révisions corrigées comptent pour la question longtemps ratée ([1a8ac48](https://github.com/Zahara-Nour/ubumaths/commit/1a8ac48f7d09e473d5e3205c16e7ef05f08e0002))
+- **rgpd:** politique de confidentialité v1.11 à l'historique ([19a263e](https://github.com/Zahara-Nour/ubumaths/commit/19a263e8ea3640c66526dbc25c9576801f73245b))
+- **wip:** horaires-cours-particuliers, PR 1 en ligne (v0.184.0) ([b0e19dc](https://github.com/Zahara-Nour/ubumaths/commit/b0e19dc8be956546b6c800d54a86746b749acd09))
+- **wip:** horaires-cours-particuliers, vacances mergées et migration en prod ([532251c](https://github.com/Zahara-Nour/ubumaths/commit/532251c43a88fc6a67a317cc126e3b69814dd04b))
+- **wip:** horaires-cours-particuliers, vue de l'élève et du parent mergée ([653c36d](https://github.com/Zahara-Nour/ubumaths/commit/653c36deb5b5d36a401b0ed02c4ba3fa8914b64c))
+- **wip:** objectifs-chapitre, étape 3 finie, révisions corrigées mergées ([de1048c](https://github.com/Zahara-Nour/ubumaths/commit/de1048c7962291712d540e9a27de00be33dfce5c))
+- **wip:** objectifs, base de données en prod ([5293a80](https://github.com/Zahara-Nour/ubumaths/commit/5293a8070acb3d485a4f54d80010bced9c22a40e))
+- **wip:** objectifs, côté prof mergé ([c0a89bb](https://github.com/Zahara-Nour/ubumaths/commit/c0a89bb96475ba9a7f7757b3ed356e4417537e0f))
+- **wip:** parcours-inscription clos ([#4724](https://github.com/Zahara-Nour/ubumaths/issues/4724), [#4725](https://github.com/Zahara-Nour/ubumaths/issues/4725), [#4726](https://github.com/Zahara-Nour/ubumaths/issues/4726)) ([938c7ad](https://github.com/Zahara-Nour/ubumaths/commit/938c7ad6871633f30936ddc09f5bdccdb94f3d98))
+- **wip:** parcours-inscription, PR 4 mergée et migration appliquée en prod ([7e9937d](https://github.com/Zahara-Nour/ubumaths/commit/7e9937d9fd153542fd35fca02def4a73c1cf0fa6))
+- **wip:** parcours-inscription, PR 5 mergée et migration appliquée en prod ([d9719ff](https://github.com/Zahara-Nour/ubumaths/commit/d9719ffcdcb3a302f06a49e6c6968e8768b7818d))
+
 ## [0.184.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.183.0...v0.184.0) (2026-12-27)
 
 ### ✨ Features

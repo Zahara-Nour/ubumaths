@@ -2,6 +2,11 @@
 	"calculeLe": "2026-12-27",
 	"docs": [
 		{
+			"doc": "systeme/base-de-donnees.md",
+			"verifie": "2026-12-10",
+			"count": 268
+		},
+		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
 			"count": 268
@@ -9,12 +14,7 @@
 		{
 			"doc": "systeme/questions.md",
 			"verifie": "2026-12-13",
-			"count": 262
-		},
-		{
-			"doc": "systeme/base-de-donnees.md",
-			"verifie": "2026-12-10",
-			"count": 261
+			"count": 266
 		},
 		{
 			"doc": "systeme/mathast/README.md",
@@ -34,7 +34,7 @@
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 147
+			"count": 160
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -47,6 +47,11 @@
 			"count": 110
 		},
 		{
+			"doc": "systeme/comptes-classes-ecoles.md",
+			"verifie": "2026-12-11",
+			"count": 91
+		},
+		{
 			"doc": "systeme/exercices.md",
 			"verifie": "2026-12-08",
 			"count": 86
@@ -57,11 +62,6 @@
 			"count": 86
 		},
 		{
-			"doc": "systeme/comptes-classes-ecoles.md",
-			"verifie": "2026-12-11",
-			"count": 69
-		},
-		{
 			"doc": "systeme/mathast/panel-simplifications.md",
 			"verifie": "2026-12-08",
 			"count": 69
@@ -69,7 +69,7 @@
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 64
+			"count": 65
 		},
 		{
 			"doc": "systeme/python/README.md",
@@ -84,7 +84,7 @@
 		{
 			"doc": "systeme/srs.md",
 			"verifie": "2026-12-08",
-			"count": 58
+			"count": 59
 		},
 		{
 			"doc": "systeme/evaluations.md",
@@ -124,7 +124,7 @@
 		{
 			"doc": "systeme/buddy-palotins.md",
 			"verifie": "2026-12-15",
-			"count": 22
+			"count": 23
 		},
 		{
 			"doc": "systeme/grapheur.md",
@@ -167,14 +167,14 @@
 			"count": 15
 		},
 		{
-			"doc": "systeme/mathast/tidy-spec.md",
+			"doc": "systeme/carnet-de-liaison.md",
 			"verifie": "2026-12-08",
 			"count": 15
 		},
 		{
-			"doc": "systeme/carnet-de-liaison.md",
+			"doc": "systeme/mathast/tidy-spec.md",
 			"verifie": "2026-12-08",
-			"count": 14
+			"count": 15
 		},
 		{
 			"doc": "systeme/python/components.md",
@@ -252,6 +252,11 @@
 			"count": 6
 		},
 		{
+			"doc": "systeme/tableaux-de-bord-et-navigation.md",
+			"verifie": "2026-12-13",
+			"count": 6
+		},
+		{
 			"doc": "systeme/editeur-riche.md",
 			"verifie": "2026-12-08",
 			"count": 5
@@ -299,11 +304,6 @@
 		{
 			"doc": "systeme/export-competences.md",
 			"verifie": "2026-12-08",
-			"count": 4
-		},
-		{
-			"doc": "systeme/tableaux-de-bord-et-navigation.md",
-			"verifie": "2026-12-13",
 			"count": 4
 		},
 		{
