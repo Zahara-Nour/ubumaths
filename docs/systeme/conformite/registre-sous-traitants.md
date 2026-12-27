@@ -370,7 +370,7 @@ Fonctions `send*Email` de `src/lib/server/email/brevo.ts` :
 - Envoi d'emails de consentement parental (Art. 8 RGPD)
 - Courriel de bienvenue aux eleves (reply-to : le professeur)
 - Inscription d'un enfant par son parent, nouveau mot de passe d'un enfant
-- Invitations et bienvenue des cours particuliers
+- Invitations et bienvenue des cours particuliers ; accord du parent pour un élève qui a déjà un compte
 - Carnet de liaison (confirmation, lien, exceptions, bilan trimestriel)
 
 #### Mesures de securite

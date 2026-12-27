@@ -8,6 +8,9 @@
  * consentement → le serveur crée le compte, la classe, l'adhésion et le consentement
  * (`#lib/server/private-lessons/redeem.ts`).
  *
+ * Lien d'un élève qui a DÉJÀ un compte (chantier `parcours-inscription`, S3) : même page, action
+ * `accept`, l'accord seul (`#lib/server/private-lessons/transfers.ts`).
+ *
  * SÉCURITÉ / RGPD :
  * - La page ne voit que l'invitation de SON lien (prénom, niveau, école, échéance), jamais
  *   l'adresse du parent (décision 7). Lien plus valable : même réponse, rien de révélé.
@@ -27,14 +30,17 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { checkSignupRateLimitByIP } from '#lib/server/rateLimiter.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
+	sendPrivateLessonTransferDone,
 	sendPrivateLessonWelcomeEmail,
 	sendStudentEmailConfirmation
 } from '#lib/server/email/brevo.ts';
 import { redeemInvitation } from '#lib/server/private-lessons/redeem.ts';
+import { acceptTransfer } from '#lib/server/private-lessons/transfers.ts';
 import { validateFormData } from '#lib/server/validation/index.ts';
 import {
 	privateLessonRedeemFormSchema,
-	privateLessonTokenSchema
+	privateLessonTokenSchema,
+	privateLessonTransferConsentSchema
 } from '#lib/server/validation/private-lessons.ts';
 import { gradeCodeSchema } from '#lib/server/validation/grades.ts';
 import { formatGradeForDisplay } from '#lib/utils/grades.ts';
@@ -59,7 +65,8 @@ const invitationSchema = z
 		firstname: z.string().min(1).max(50),
 		grade: gradeCodeSchema,
 		school_name: z.string().max(200),
-		expires_at: z.string()
+		expires_at: z.string(),
+		is_transfer: z.boolean()
 	})
 	.nullable();
 
@@ -92,7 +99,8 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 			firstname: parsed.data.firstname,
 			gradeLabel: formatGradeForDisplay(parsed.data.grade),
 			schoolName: parsed.data.school_name,
-			expiresAt: parsed.data.expires_at
+			expiresAt: parsed.data.expires_at,
+			isTransfer: parsed.data.is_transfer
 		}
 	};
 };
@@ -154,5 +162,37 @@ export const actions = {
 			default:
 				return fail(500, { error: SERVER_ERROR });
 		}
+	},
+
+	accept: async ({ params, request, getClientAddress }) => {
+		const token = privateLessonTokenSchema.safeParse(params.token);
+		if (!token.success) return fail(410, { invalid: true as const });
+
+		const validation = validateFormData(
+			privateLessonTransferConsentSchema,
+			await request.formData()
+		);
+		if (!validation.success) return fail(400, { errors: validation.errors });
+
+		const ip = getClientAddress();
+		const ipLimit = await checkSignupRateLimitByIP(ip);
+		if (!ipLimit.allowed) return fail(429, { error: ipLimit.message });
+
+		const outcome = await acceptTransfer(
+			createServiceRoleClient(),
+			{ done: sendPrivateLessonTransferDone, studentEmail: sendStudentEmailConfirmation },
+			{ token: token.data, ip, userAgent: request.headers.get('user-agent') }
+		);
+		if (outcome.ok) {
+			logger.info('Passage en cours particulier accepté');
+			return {
+				transferred: true as const,
+				childFirstname: outcome.childFirstname,
+				carnetSent: outcome.carnetSent
+			};
+		}
+		return outcome.reason === 'invalid'
+			? fail(410, { invalid: true as const })
+			: fail(500, { error: SERVER_ERROR });
 	}
 } satisfies Actions;

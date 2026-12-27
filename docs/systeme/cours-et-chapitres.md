@@ -546,6 +546,11 @@ migration `supabase/migrations/20260915260000_chapter_sections.sql` (plus
 `20261002100000_series_de_chapitre.sql` pour les séries et
 `20261213135909_chapitre_exercices_blocs.sql` pour les exercices Blocs).
 
+Un **objectif** porte un groupe facultatif et deux listes de modèles de questions, « m'entraîner »
+et « me tester » (colonnes de `chapter_checklist_items`, migration `20261227124450`). En base
+seulement pour l'instant : ni saisie, ni affichage (chantier `objectifs-chapitre`,
+[journal](../wip/objectifs-chapitre-progress.md)).
+
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont
 relus à chaque chargement (`readStoredSeriesMany` : des modèles, ADR
 0035 ; de même pour le cours partagé, `resolveCourseShareToken`). L'élève la lance dans la **forme**

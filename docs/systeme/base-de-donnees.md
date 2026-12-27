@@ -285,6 +285,11 @@ lien (droits par colonne) ; **aucune écriture par un compte connecté** : le se
 `service_role`. Le lien est stocké **haché** (sha256). `get_private_lesson_invitation(p_token)`,
 `service_role` seul, rend prénom, niveau, école et échéance d'une invitation encore valable, `null`
 dans tous les autres cas. Test : `tests/integration/invitations-cours-particuliers.test.ts`.
+Passage d'un compte existant (migration `20261227123721`) : `transfer_student_id` (une demande ouverte
+par élève, index unique partiel) et `student_email`, fermée aux comptes connectés et effacée à
+l'accord ou à l'annulation. `apply_private_lesson_transfer`, `service_role` seul, fait le passage en une
+transaction ; `get_private_lesson_invitation` rend aussi `is_transfer`. Test :
+`tests/integration/passage-cours-particulier.test.ts`.
 Une invitation finie (utilisée, annulée, expirée) est **effacée 30 jours après sa fin** par le
 cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; écrans et écritures du
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
@@ -619,6 +624,11 @@ _Vérifié le 2026-12-08._
 - `class_chapters` (par classe, `is_visible`) → `chapter_sections` et les contenus
   `chapter_documents`, `chapter_exercises`, `chapter_worksheets`, `chapter_checklist_items`,
   `chapter_series`, `chapter_blockly_exercises`, `chapter_decks`.
+- Un objectif (`chapter_checklist_items`) porte son groupe (`group_name`) et ses deux listes de
+  modèles de questions, `practice_template_ids` (« m'entraîner ») et `test_template_ids` (« me
+  tester »), 50 au plus, sans clé étrangère comme `series.items` (`20261227124450`). Recopiés du
+  modèle de chapitre vers ses chapitres reliés ; lus par l'élève avec l'objectif publié ; absents du
+  lien de consultation.
 - `chapter_templates` (+ `chapter_template_instantiations`) : modèles réutilisables. L'ancien
   système « snapshot + versions » (`chapter_template_versions`, `content_snapshot`, numéros de
   version) est supprimé depuis `20261016103800` (ADR 0029, étape 5B).

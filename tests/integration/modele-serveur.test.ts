@@ -53,6 +53,12 @@ vi.mock('#lib/server/serviceRoleClient.ts', async () => {
 
 // Constantes
 const BUCKET = 'chapter-documents';
+/** Modèles de questions d'un objectif : la base ne vérifie pas qu'ils existent. */
+const LISTE_ENTRAINER = [
+	'00000000-0000-4000-8000-000000000001',
+	'00000000-0000-4000-8000-000000000002'
+];
+const LISTE_TESTER = ['00000000-0000-4000-8000-000000000002'];
 const PUBLIE = new Date(Date.now() - 3600_000).toISOString();
 const PDF = '%PDF-1.4 modèle serveur ZZ';
 
@@ -655,6 +661,9 @@ describe('ADR 0029, étape 3b — le serveur du modèle', () => {
 			const obj = await insert(prof, 'chapter_checklist_items', {
 				chapter_id: chapD,
 				content: 'Je sais dériver',
+				group_name: 'Dérivées',
+				practice_template_ids: LISTE_ENTRAINER,
+				test_template_ids: LISTE_TESTER,
 				published_at: PUBLIE
 			});
 			await service
@@ -710,6 +719,17 @@ describe('ADR 0029, étape 3b — le serveur du modèle', () => {
 			expect(objD).toHaveLength(1);
 			expect(objD?.[0]).toMatchObject({ id: obj });
 			expect(objD?.[0].source_id).not.toBeNull();
+			// Le groupe et les deux listes de l'objectif suivent, au modèle et au chapitre.
+			const { data: objListes } = await service
+				.from('chapter_checklist_items')
+				.select('group_name, practice_template_ids, test_template_ids')
+				.or(`template_id.eq.${t},chapter_id.eq.${chapD}`);
+			const listes = {
+				group_name: 'Dérivées',
+				practice_template_ids: LISTE_ENTRAINER,
+				test_template_ids: LISTE_TESTER
+			};
+			expect(objListes).toEqual([listes, listes]);
 			const { data: coche } = await service
 				.from('student_checklist_progress')
 				.select('is_completed')

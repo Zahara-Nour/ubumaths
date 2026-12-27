@@ -244,6 +244,9 @@
 										{#if invitation.target_class_id}
 											· {className(invitation.target_class_id) ??
 												'classe indisponible : une nouvelle sera créée'}
+										{/if}
+										{#if invitation.transfer_student_id}
+											· a déjà un compte
 										{/if}</span
 									>
 								</p>

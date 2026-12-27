@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 3 mergée._
+_Mis à jour le 2026-12-27, PR 4 mergée._
 
-- **État** : PR 1 (#4708), PR 2 (#4714) et PR 3 (#4722, S4 : adresse de l'élève) mergées ; migrations `20261227094748` et `20261227102615` en prod ; code pas encore déployé (`deploy:prod` : David)
-- **Prochaine action** : PR 4 = S3 (élève qui a déjà un compte → cours particulier), comportements validés en phase 0 ; nouveau worktree. S3 peut donner une nouvelle adresse à l'élève : réutiliser `requestStudentEmail` (`src/lib/server/student-email.ts`)
-- **En attente de David** : rien
-- **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : aucun (celui de la PR 3 est retiré) ; à créer pour la PR 4
+- **État** : découpage terminé. PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et **déployées** (0.184.0) ; PR 4 (#4724, S3 : compte existant) mergée, migration `20261227123721` en prod, code à déployer (`deploy:prod` : David)
+- **Prochaine action** : appliquer la réponse de David sur le nom de la classe (petite migration si elle change), puis clore : verser le durable dans `docs/systeme/`, archiver ce journal
+- **En attente de David** : nom de la classe neuve d'un élève qui avait déjà un compte. « JADE L. » (choisi sans lui) convient-il, ou un autre, par exemple « Jade Lebrun » ?
+- **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
+- **Worktree / branche** : aucun (celui de la PR 4 est retiré)
 
 ## Demande de David (2026-12-27)
 
@@ -128,6 +128,29 @@ dans le compte.
   contient pas. **5 essais**, puis le lien ne marche plus et la fiche le dit, avec « Renvoyer ». La page
   dit où le retrouver : courriel reçu par le parent, sinon le prof.
 - **Compte à vraie adresse** : un courriel prévient l'**ancienne adresse** une fois la nouvelle confirmée.
+
+## PR 4 : choix techniques
+
+- Une demande de passage est une invitation avec `transfer_student_id` : lien, renvoi, annulation,
+  plafonds et purge existants resservent. Le passage est **une** fonction SQL : tout ou rien.
+- Bouton réservé à l'**admin** (compte ou élévation), comme « Inviter un élève ».
+- Classe neuve nommée « JADE L. », jamais l'identifiant : elle peut donc devenir un groupe.
+- Le parent ne voit ni l'identifiant (adresse mal tapée) ni la nouvelle adresse de l'élève.
+- L'accord ne redemande ni CGU ni mot de passe : le compte les a déjà.
+
+### Revues (2026-12-27) : ce qui a changé
+
+- Réponse perdue après l'accord : le serveur relit et finit (carnet, courriels).
+- Refus à la demande : invitation ordinaire ouverte (second compte), deux adresses de parents déjà
+  actives (pas de carnet), prénom qui n'en est pas un (l'élève peut le changer).
+- Élève mis dans une classe d'Akadada entre-temps : il y reste. Adresse du parent devenue celle de
+  l'élève : lien refusé. Adresse de l'élève corrigée depuis : jamais écrasée.
+- Le niveau de la demande l'emporte sur celui du groupe (un trigger recopie celui de la classe).
+- « Mot de passe oublié » : 10 demandes par jour pour tous les identifiants d'un même prénom ; sans
+  cela, 1 000 essais suffisaient à l'inconnu qui tient une adresse mal tapée (défaut antérieur).
+- Fiche des utilisateurs : l'école n'est envoyée que si elle a été changée.
+- Laissé : un parent qui avait déjà donné son accord n'est pas prévenu quand l'accord d'un autre
+  parent le remplace pour « mot de passe oublié » (aucun élève dans ce cas en prod).
 
 ## Constats (code et prod lus le 2026-12-27)
 

@@ -30,6 +30,7 @@ import type { ChildRegistrationEmailData } from '#lib/email-templates/child-regi
 import type { ChildPasswordResetEmailData } from '#lib/email-templates/child-password-reset.ts';
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
+import type { PrivateLessonTransferDoneData } from '#lib/email-templates/private-lesson-transfer.ts';
 import type { StudentEmailConfirmationData } from '#lib/email-templates/student-email-confirmation.ts';
 import type { StudentEmailReplacedData } from '#lib/email-templates/student-email-replaced.ts';
 import type {
@@ -324,6 +325,25 @@ export async function sendPrivateLessonWelcomeEmail(
 		getPrivateLessonWelcomeSubject(data),
 		getPrivateLessonWelcomeEmailHtml(data),
 		getPrivateLessonWelcomeEmailText(data)
+	);
+}
+
+/** Courriel final au parent d'un élève passé en cours particulier avec son compte (S3). */
+export async function sendPrivateLessonTransferDone(
+	toEmail: string,
+	data: PrivateLessonTransferDoneData
+): Promise<EmailSendResult> {
+	const {
+		getPrivateLessonTransferDoneSubject,
+		getPrivateLessonTransferDoneHtml,
+		getPrivateLessonTransferDoneText
+	} = await import('#lib/email-templates/private-lesson-transfer.ts');
+
+	return sendEmail(
+		toEmail,
+		getPrivateLessonTransferDoneSubject(data),
+		getPrivateLessonTransferDoneHtml(data),
+		getPrivateLessonTransferDoneText(data)
 	);
 }
 

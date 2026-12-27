@@ -11,6 +11,7 @@ import {
 const DATA: PrivateLessonInvitationEmailData = {
 	childFirstname: 'Jade',
 	schoolName: 'Akadada',
+	isTransfer: false,
 	token: 'AbC-123_xyzAbC-123_xyzAbC-123_xyzAbC-123_x',
 	expiresAt: new Date('2026-12-02T23:30:00Z')
 };
@@ -78,5 +79,24 @@ describe("courriel d'invitation de cours particulier", () => {
 		const html = getPrivateLessonInvitationEmailHtml({ ...DATA, childFirstname: '<b>x</b>' });
 		expect(html).not.toContain('<b>x</b>');
 		expect(html).toContain('&lt;b&gt;x&lt;/b&gt;');
+	});
+});
+
+describe("demande d'accord pour un élève qui a déjà un compte", () => {
+	const PASSAGE = { ...DATA, isTransfer: true };
+
+	it("parle d'accord, jamais de créer un espace ni de mot de passe à choisir", () => {
+		expect(getPrivateLessonInvitationSubject(PASSAGE)).toBe(
+			'Votre accord pour les cours particuliers de Jade sur Chiphre'
+		);
+		for (const corps of [
+			getPrivateLessonInvitationEmailText(PASSAGE),
+			getPrivateLessonInvitationEmailHtml(PASSAGE)
+		]) {
+			expect(corps).toContain('Donner mon accord');
+			expect(corps).toContain(getPrivateLessonInvitationLink(DATA.token));
+			expect(corps).not.toContain('Créer l');
+			expect(corps).not.toContain('vous choisissez');
+		}
 	});
 });

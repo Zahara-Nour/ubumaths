@@ -23,6 +23,9 @@ import {
 
 // Types
 
+/** Ce que montre le bloc du carnet, commun au courriel du passage (`private-lesson-transfer.ts`). */
+export type CarnetPart = Pick<PrivateLessonWelcomeEmailData, 'childFirstname' | 'carnet'>;
+
 export interface PrivateLessonWelcomeEmailData {
 	childFirstname: string;
 	loginId: string;
@@ -54,7 +57,7 @@ function forgottenPasswordSentence(data: PrivateLessonWelcomeEmailData): string 
 		: `${start}.`;
 }
 
-function carnetSentence(data: PrivateLessonWelcomeEmailData): string {
+function carnetSentence(data: CarnetPart): string {
 	return `Votre carnet de liaison est une page à vous, sans compte ni mot de passe, pour suivre le travail de ${data.childFirstname} : régularité, révisions en retard, évaluations faites ou non (sans les notes).`;
 }
 
@@ -62,7 +65,7 @@ function carnetKeepSentence(expiresAt: Date): string {
 	return `Gardez ce courriel : ce lien vous est personnel et sert jusqu'au ${formatExpiry(expiresAt)}.`;
 }
 
-function carnetText(data: PrivateLessonWelcomeEmailData): string {
+export function carnetText(data: CarnetPart): string {
 	if (!data.carnet) return '';
 	return `
 ${carnetSentence(data)}
@@ -75,7 +78,7 @@ ${carnetKeepSentence(data.carnet.expiresAt)} Lien perdu : ${getCarnetLostLink()}
 }
 
 /** Bloc du carnet : prénom et liens échappés. */
-function carnetHtml(data: PrivateLessonWelcomeEmailData): string {
+export function carnetHtml(data: CarnetPart): string {
 	if (!data.carnet) return '';
 	const link = escapeHtml(getCarnetLink(data.carnet.token));
 	const lost = escapeHtml(getCarnetLostLink());
