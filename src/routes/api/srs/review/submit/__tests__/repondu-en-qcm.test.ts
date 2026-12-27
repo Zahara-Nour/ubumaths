@@ -133,14 +133,17 @@ describe('POST /api/srs/review/submit — répondu en QCM', () => {
 		]);
 	});
 
-	it('carte de cours dite « corrigée » par le navigateur : reste « déclaré »', async () => {
+	it('carte de cours (ou modèle illisible) dite « corrigée » : reste « déclaré »', async () => {
 		modeleLu = {
 			options: { courseCard: true },
 			status: 'published',
 			question_template_points: []
 		} as never;
 		await reviser({ grade: 3, corrected: true });
-		expect(traces).toEqual([expect.objectContaining({ source: 'student_self' })]);
+		// Modèle illisible (dépublié) : sa nature est inconnue, même réponse
+		modeleLu = null;
+		await reviser({ grade: 3, corrected: true });
+		expect(traces.map((t) => t.source)).toEqual(['student_self', 'student_self']);
 	});
 
 	it('juste en QCM : « Difficile » pour FSRS, trace « répondu en QCM »', async () => {

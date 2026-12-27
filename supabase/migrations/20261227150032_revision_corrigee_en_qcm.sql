@@ -31,6 +31,9 @@
 --     );
 -- =============================================================================
 
+-- Ne pas bloquer les réponses des élèves derrière une longue transaction
+set local lock_timeout = '5s';
+
 alter table public.skill_attempts
 	drop constraint chk_trace_answered_as_choice_place,
 	add constraint chk_trace_answered_as_choice_place check (

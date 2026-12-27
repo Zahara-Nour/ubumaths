@@ -129,7 +129,12 @@ describe('ReviewSession en QCM', () => {
 		expect(bodies).toHaveLength(0);
 		await page.getByRole('button', { name: 'Suivante' }).click();
 		await expect.poll(() => bodies.length).toBe(1);
-		expect(bodies[0]).toMatchObject({ cardId: 'k1', grade: 3, answeredAsChoice: true });
+		expect(bodies[0]).toMatchObject({
+			cardId: 'k1',
+			grade: 3,
+			answeredAsChoice: true,
+			corrected: true
+		});
 	});
 
 	it('erreur prévue cochée : son message, puis Pas réussi (1)', async () => {
@@ -140,7 +145,12 @@ describe('ReviewSession en QCM', () => {
 		await expect.poll(() => container.textContent ?? '').toContain(SOUSTRAIT);
 		await page.getByRole('button', { name: 'Terminer' }).click();
 		await expect.poll(() => bodies.length).toBe(1);
-		expect(bodies[0]).toMatchObject({ cardId: 'k1', grade: 1, answeredAsChoice: true });
+		expect(bodies[0]).toMatchObject({
+			cardId: 'k1',
+			grade: 1,
+			answeredAsChoice: true,
+			corrected: true
+		});
 	});
 
 	it('Q2 : carte laissée en saisie par le serveur → à taper, sans « répondu en QCM »', async () => {

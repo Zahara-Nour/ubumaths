@@ -127,7 +127,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 				withHelp,
 				answeredAsChoice,
 				// Une carte de cours se juge toujours soi-même, quoi que dise le navigateur
-				corrected: body.corrected && !isCourseCard(card.question_templates ?? {})
+				corrected:
+					body.corrected &&
+					card.question_templates !== null &&
+					!isCourseCard(card.question_templates)
 			});
 
 			// Non bloquant : la review FSRS reste enregistrée.
