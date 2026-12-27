@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : principes, liste des 32 objectifs du second degré (1re spé) et deux paquets de chacun validés
-  par David (étapes 1 et 2). Rien de codé, rien en prod.
-- **Prochaine action** : étape 3, phase 0 du site écrite (section « Phase 0 du site ») ; faire trancher ses
-  quatre questions une par une, dans l'ordre, puis valider l'ensemble avant de coder.
+- **État** : étapes 1 et 2 validées ; phase 0 du site validée par David le 2026-12-27. Étape 3 en trois PR :
+  (1) base de données, (2) côté prof, (3) côté élève. PR 1 en cours sur `feat/objectifs-chapitre`.
+- **Prochaine action** : merger la PR 1, `db:migrate`, puis PR 2 (saisie des deux listes et du groupe dans la
+  boîte de l'objectif, état calculé dans le tableau de la classe).
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
-- **En attente de David** : question 3 de la phase 0 (bloc des séries) ; questions 1 et 2 tranchées.
+- **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
   avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : aucun.
+- **Worktree** : `ubumaths-wt-objectifs-chapitre`.
 
 ## Tranché par David (2026-12-27)
 
@@ -233,7 +233,7 @@ modèles à côté : `afe51ac4`, `568c7bee`, `82e40d16`, `33dffa7a`, `5397c20f`,
     - M'entraîner : `40851736` (toujours la même phrase).
     - Me tester, **2 à créer** : trouver la contraposée d'une phrase qui change ; s'en servir pour conclure.
 
-## Phase 0 du site (étape 3) : proposée le 2026-12-27, À VALIDER
+## Phase 0 du site (étape 3) : validée par David le 2026-12-27
 
 Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, aucune case cochée. Rien à reprendre.
 
@@ -262,7 +262,7 @@ Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, 
 - Réponses illisibles : « Progression indisponible », les boutons restent.
 - Modèle ajouté à « me tester » : un objectif vert redevient orange.
 
-**Questions, à poser une par une**
+**Les quatre questions, tranchées**
 
 1. **Accès, tranché par David le 2026-12-27** : l'élève actif d'une classe lit la liste des modèles des
    objectifs publiés de ses chapitres visibles. Le visiteur du lien de consultation ne lit que le texte de
@@ -270,8 +270,19 @@ Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, 
 2. **Coup de pouce, tranché par David le 2026-12-27** : pour les objectifs, toute réponse donnée coup de pouce
    ouvert (`with_help`) est ignorée, juste ou fausse. Sans l'ouvrir, elle compte, même depuis « m'entraîner ».
    Exception à la règle des séries, qui, elles, ne changent pas.
-3. Le bloc « Je vérifie que j'ai compris » (25 séries en second degré de 1re spé) : que devient-il à côté des objectifs ?
-4. 32 objectifs font une longue liste : les ranger sous les titres (Formes, Racines…), repliés ou non ?
+3. **Bloc « Je vérifie que j'ai compris », tranché par David le 2026-12-27** : les objectifs remplacent les
+   séries qui font double emploi, ici les 6 Applications et « Choisir une forme pour résoudre » (objectif 4).
+   Le bloc garde Cours, Méthodes, Démonstrations, « Pour aller plus loin » et Bilans. Ces 7 séries ne sont
+   retirées du modèle de chapitre qu'une fois les objectifs remplis et relus par David ; elles ne sont pas
+   supprimées. « Réviser ce chapitre » (`srs/chapter-deck.ts`, nourri par les séries publiées) prend aussi
+   les modèles des objectifs publiés.
+4. **Rangement, tranché par David le 2026-12-27** : titres repliables avec leur compte (« Formes 4 / 4 »),
+   seul le premier groupe inachevé ouvert à l'arrivée. Champ « Groupe » facultatif côté prof ; sans groupe,
+   une liste simple.
+
+**Choix technique (PR 1)** : les deux listes et le groupe sont des colonnes de l'objectif, pas une table de
+liens. Comme `series.items` (ADR 0035), sans clé étrangère. La recopie vers les chapitres reliés (ADR 0029)
+et les droits de lecture sont ceux de l'objectif : aucune policy nouvelle.
 
 ## Modèles à revoir
 

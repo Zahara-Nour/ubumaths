@@ -1121,14 +1121,17 @@ export type Database = {
 					created_at: string;
 					description: string | null;
 					display_order: number;
+					group_name: string | null;
 					hidden: boolean;
 					id: string;
+					practice_template_ids: string[];
 					published_at: string | null;
 					retired_at: string | null;
 					section_id: string | null;
 					section_order: number;
 					source_id: string | null;
 					template_id: string | null;
+					test_template_ids: string[];
 					updated_at: string;
 				};
 				ComputedFields: never;
@@ -1138,14 +1141,17 @@ export type Database = {
 					created_at?: string;
 					description?: string | null;
 					display_order?: number;
+					group_name?: string | null;
 					hidden?: boolean;
 					id?: string;
+					practice_template_ids?: string[];
 					published_at?: string | null;
 					retired_at?: string | null;
 					section_id?: string | null;
 					section_order?: number;
 					source_id?: string | null;
 					template_id?: string | null;
+					test_template_ids?: string[];
 					updated_at?: string;
 				};
 				Update: {
@@ -1154,14 +1160,17 @@ export type Database = {
 					created_at?: string;
 					description?: string | null;
 					display_order?: number;
+					group_name?: string | null;
 					hidden?: boolean;
 					id?: string;
+					practice_template_ids?: string[];
 					published_at?: string | null;
 					retired_at?: string | null;
 					section_id?: string | null;
 					section_order?: number;
 					source_id?: string | null;
 					template_id?: string | null;
+					test_template_ids?: string[];
 					updated_at?: string;
 				};
 				Relationships: [
