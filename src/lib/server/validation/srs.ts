@@ -65,7 +65,9 @@ export const submitReviewSchema = z.object({
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
 	withHelp: z.boolean().default(false),
 	/** Répondu en QCM (chantier `revision-qcm`) : une réussite devient « Difficile » */
-	answeredAsChoice: z.boolean().default(false)
+	answeredAsChoice: z.boolean().default(false),
+	/** Corrigée par l'application (saisie, QCM) : trace « corrigé », sinon « déclaré » */
+	corrected: z.boolean().default(false)
 });
 
 /** Paquet calculé d'un chapitre : identifiant du chapitre (paramètre de route). */
@@ -85,7 +87,9 @@ export const chapterReviewSubmitSchema = z.object({
 	/** Coup de pouce ouvert (idée 5) : une réussite devient « Difficile » */
 	withHelp: z.boolean().default(false),
 	/** Répondu en QCM (chantier `revision-qcm`) : une réussite devient « Difficile » */
-	answeredAsChoice: z.boolean().default(false)
+	answeredAsChoice: z.boolean().default(false),
+	/** Corrigée par l'application (saisie, QCM) : trace « corrigé », sinon « déclaré » */
+	corrected: z.boolean().default(false)
 });
 
 /**

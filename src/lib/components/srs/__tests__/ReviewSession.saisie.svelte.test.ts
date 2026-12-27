@@ -121,7 +121,7 @@ describe('ReviewSession en saisie — une question à taper', () => {
 		expect(page.getByRole('button', { name: 'Réussi', exact: true }).elements()).toHaveLength(0);
 		await page.getByRole('button', { name: 'Suivante' }).click();
 		await expect.poll(() => bodies.length).toBe(1);
-		expect(bodies[0]).toMatchObject({ cardId: 'k1', grade: 3 });
+		expect(bodies[0]).toMatchObject({ cardId: 'k1', grade: 3, corrected: true });
 		expect(bodies[0]).not.toHaveProperty('withHelp');
 		// La carte suivante repart au recto, vide
 		await expect.element(page.getByText('Question 2')).toBeVisible();
@@ -143,7 +143,7 @@ describe('ReviewSession en saisie — une question à taper', () => {
 		await page.getByRole('button', { name: 'Valider' }).click();
 		await page.getByRole('button', { name: 'Terminer' }).click();
 		await expect.poll(() => bodies.length).toBe(1);
-		expect(bodies[0]).toMatchObject({ grade: 1 });
+		expect(bodies[0]).toMatchObject({ grade: 1, corrected: true });
 	});
 
 	it('coup de pouce ouvert puis réponse juste : withHelp (demi-réussite côté serveur)', async () => {
@@ -166,6 +166,8 @@ describe('ReviewSession en saisie — rien à taper : flash-card', () => {
 		await page.getByRole('button', { name: 'Réussi', exact: true }).click();
 		await expect.poll(() => bodies.length).toBe(1);
 		expect(bodies[0]).toMatchObject({ cardId: 'k1', grade: 3 });
+		// Jugée par l'élève : pas « corrigée »
+		expect(bodies[0]).not.toHaveProperty('corrected');
 	});
 
 	it('carte personnelle : retourner, puis « Pas réussi »', async () => {

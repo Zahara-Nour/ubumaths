@@ -21,7 +21,8 @@
 	  plus, et la carte suivante attend son départ
 	- Mode saisie (`answerMode: 'typing'`, chantier `revision-saisie`) : l'élève
 	  tape, « Valider » corrige et retourne la carte, « Suivante » envoie la note
-	  (juste → Réussi, fausse ou vide → Pas réussi) ; il ne se note plus. Carte
+	  (juste → Réussi, fausse ou vide → Pas réussi) ; il ne se note plus, et la
+	  trace est « corrigé » (`corrected`). Carte
 	  de cours et carte personnelle : rien à taper, elles restent en flash-card.
 	- Mode QCM (`answerMode: 'choice'`, chantier `revision-qcm`) : le serveur tire
 	  la question en QCM quand elle le peut (sinon en saisie) ; elle se répond
@@ -234,7 +235,14 @@
 		const timeSpent = answerTime ?? Math.round((Date.now() - cardStartTime) / 1000);
 
 		try {
-			const request = submitRequest(source, currentCard, grade, timeSpent, helped);
+			const request = submitRequest(
+				source,
+				currentCard,
+				grade,
+				timeSpent,
+				helped,
+				typedAnswer !== null
+			);
 			const response = await fetch(request.url, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },

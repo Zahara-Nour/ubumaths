@@ -3,16 +3,15 @@
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 validées. Étape 3 (le site) finie : base (#4723, en prod), côté prof (#4728), côté
-  élève (#4730, mergée le 2026-12-27), puis la règle « seules comptent les réponses corrigées par le site »
-  (branche `fix/objectifs-reponses-corrigees`). #4728 et la suite ne sont pas déployées.
+  élève (#4730), « seules comptent les réponses corrigées par le site » (#4731), révisions en saisie et en
+  QCM comptées comme corrigées (branche `feat/revisions-corrigees`, migration `20261227150032` à appliquer
+  AVANT le déploiement). Rien n'est déployé depuis #4728 comprise.
 - **Prochaine action** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon,
   relus par David dans `/dev/modeles`.
-- **En attente de David** : faire compter les révisions en saisie et en QCM, que le site corrige mais enregistre
-  `student_self` ? (Recommandé : oui ; elles passeraient aussi de « déclaré » à « prouvé » dans le suivi du
-  prof.) Et : « M'entraîner » pose au moins 5 questions, choix à confirmer.
+- **En attente de David** : le go pour déployer.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : `ubumaths-wt-objectifs-chapitre-reponses`, retiré au merge.
+- **Worktree** : `ubumaths-wt-objectifs-chapitre-revisions`, retiré au merge.
 
 ## Tranché par David (2026-12-27)
 
@@ -300,9 +299,9 @@ Limites connues : une liste par section du chapitre, donc des objectifs réparti
 groupe dans chacune et y comptent à part (les ranger dans une seule) ; voir aussi ci-dessous.
 
 **Réponses qui comptent, tranché par David le 2026-12-27** : pour l'état d'un objectif, seulement celles que
-le site corrige (`provenOnly`). Les séries gardent leur règle. Conséquence : « Réviser ce chapitre » ne compte
-dans aucun mode, car toute révision s'enregistre `student_self` (`srs/srs-attempt.ts`), même en saisie ou en QCM.
-**Question posée à David** : faire compter les révisions en saisie et en QCM, que le site corrige ?
+le site corrige (`provenOnly`). Les séries gardent leur règle. Les révisions en saisie et en QCM,
+que le site corrige, comptent aussi (go de David le même jour) : trace `auto` au lieu de `student_self`, partout
+où l'on révise, donc « corrigé » dans le suivi du prof ; les anciennes ne sont pas réécrites.
 
 ## Modèles à revoir
 

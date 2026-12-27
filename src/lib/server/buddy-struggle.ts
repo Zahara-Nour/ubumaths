@@ -8,7 +8,8 @@
  * moins 7 jours avant (dates de Paris) (R5, U2).
  *
  * - Traces corrigées par l'appli seulement (`source = 'auto'`) : contrôles
- *   compris pour les échecs (U3) ; révision et flash-cards sont déclarées.
+ *   compris pour les échecs (U3), révisions en saisie ou en QCM aussi ; les
+ *   flash-cards, en série ou en révision, sont déclarées.
  * - « Déjà dit » sans stockage (U4) : une réussite plus tardive casse la règle
  *   d'elle-même ; seule une réussite postérieure au début de la série compte,
  *   pour qu'une 2e série du même jour ne refête pas.

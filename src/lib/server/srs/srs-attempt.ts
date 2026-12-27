@@ -3,8 +3,9 @@
  * ==============================================
  *
  * Une révision d'un modèle (Programme, paquet calculé d'un chapitre) laisse la
- * même trace : origine « déclaré » (`student_self`), lieu `review`, note FSRS
- * conservée, réussite = note ≥ 2. Depuis les deux boutons « Pas réussi /
+ * même trace : lieu `review`, origine « corrigé » (`auto`) si l'application a
+ * corrigé la réponse (séance en saisie ou en QCM ; David, 2026-12-27), sinon
+ * « déclaré » (`student_self` : flash-cards, cartes de cours), note FSRS conservée, réussite = note ≥ 2. Depuis les deux boutons « Pas réussi /
  * Réussi » (ADR 0038, chantier `formes-de-serie`), la note vaut 1 (Again) ou
  * 3 (Good) ; `srs` n'est plus écrit, les anciennes traces `srs` se lisent
  * « déclaré ». Le trigger de `skill_attempts` recalcule ensuite le suivi
@@ -30,21 +31,30 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/srs/srs-attempt');
 
+// Types
+export interface ReviewAttemptOptions {
+	/** Coup de pouce ouvert */
+	withHelp?: boolean;
+	answeredAsChoice?: boolean;
+	/** Réponse corrigée par l'application, et non jugée par l'élève */
+	corrected?: boolean;
+}
+
+// Functions
 /** Insère la trace ; `false` si l'écriture a échoué (déjà tracé). */
 export async function recordSrsReviewAttempt(
 	supabase: SupabaseClient<Database>,
 	studentId: string,
 	templateId: string,
 	grade: Grade,
-	withHelp = false,
-	answeredAsChoice = false
+	{ withHelp = false, answeredAsChoice = false, corrected = false }: ReviewAttemptOptions = {}
 ): Promise<boolean> {
 	const { error } = await supabase.from('skill_attempts').insert({
 		student_id: studentId,
 		template_id: templateId,
 		success: grade >= 2,
 		grade,
-		source: 'student_self',
+		source: corrected ? 'auto' : 'student_self',
 		place: 'review',
 		with_help: withHelp,
 		answered_as_choice: answeredAsChoice
