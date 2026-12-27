@@ -1,22 +1,18 @@
 ---
 title: Écarts, lot comptes-mere-ubu
 date: 2026-12-27
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `comptes-mere-ubu` (T63, V425, L279)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, avant toute PR._
+_Mis à jour le 2026-12-27, lot clos (#4711)._
 
-- **État** : T63, L279 et V425 corrigés, tests rouges puis verts, V425 vérifié au clavier dans la
-  page. Revues `code-reviewer` et `security-auditor` faites : rien de bloquant.
-- **Prochaine action** : PR ouverte, merger dès la CI verte ; puis clore le lot (registre,
-  `ecarts-lots.md`, ce journal aux archives).
-- **En attente de David** : rien pour cette PR.
-- **Pièges** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-comptes-mere-ubu`, `fix/ecarts-comptes-mere-ubu`.
+- **État** : lot clos. T63, L279 et V425 corrigés et mergés ; ils restent ouverts au registre
+  jusqu'au prochain `deploy:prod`.
+- **Prochaine action** : aucune. Suite en base : chantier `classements-consentement` (#4713).
 
 ## Les écarts
 
