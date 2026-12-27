@@ -198,6 +198,24 @@ export const caseDuRang = (rang: number, colonnes: number): Case => ({
 export const rangDeCase = (c: Case, colonnes: number): number =>
 	(c.ligne - 1) * colonnes + c.col - 1;
 
+/**
+ * Les cases que l'élève peut toucher en traçant : l'entrée, puis la dernière (pour l'effacer) et
+ * ses voisines libres ; à la sortie, la dernière seulement.
+ */
+export function casesTouchables(
+	{ colonnes, lignes }: Pick<GrilleTraverser, 'colonnes' | 'lignes'>,
+	chemin: readonly Case[]
+): Case[] {
+	if (chemin.length === 0) return [{ ligne: 1, col: 1 }];
+	const pris = new Set(chemin.map((c) => rangDeCase(c, colonnes)));
+	const derniere = chemin[chemin.length - 1];
+	const ici = rangDeCase(derniere, colonnes);
+	const total = colonnes * lignes;
+	if (ici === total - 1) return [derniere];
+	const libres = voisines(ici, colonnes, total).filter((v) => !pris.has(v));
+	return [derniere, ...libres.map((v) => caseDuRang(v, colonnes))];
+}
+
 // ============================================================================
 // TIRAGE
 // ============================================================================

@@ -79,6 +79,13 @@
 			public: true
 		},
 		{
+			title: 'Les Péages d’Empoche-les-Bains',
+			description: 'Trouve le chemin qui mène ton nombre à la valeur demandée.',
+			href: '/games/peages',
+			color: 'from-amber-600 to-teal-600',
+			public: true
+		},
+		{
 			// Course lancée par le prof : l'élève la rejoint avec le code du tableau
 			title: 'Grand Prix',
 			description: 'Rejoins la course lancée par ton prof avec le code affiché au tableau.',

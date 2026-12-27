@@ -139,6 +139,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 			avatars,
 			comptesDuJour,
 			epuresDuJour,
+			peagesDuJour,
 			beasts,
 			combatMoves,
 			buddy,
@@ -412,6 +413,16 @@ export const GET: RequestHandler = async ({ locals }) => {
 					.range(from, to)
 			),
 
+			// Jeux — Les Péages d'Empoche-les-Bains : jours réussis (lisibles par l'élève seul)
+			readAllPages('peages_daily_wins', (from, to) =>
+				supabase
+					.from('peages_daily_wins')
+					.select('played_on, created_at')
+					.eq('student_id', userId)
+					.order('played_on')
+					.range(from, to)
+			),
+
 			// Jeux — La Descente de la Vistule : Bêtes de l'élève (vivantes, reparties,
 			// vaincues : le carnet), lisibles par lui seul
 			readAllPages('student_beasts', (from, to) =>
@@ -584,6 +595,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 				avatars: avatars,
 				comptes_du_jour: comptesDuJour,
 				epures_du_jour: epuresDuJour,
+				peages_du_jour: peagesDuJour,
 				descente: {
 					beasts: beasts,
 					combat_moves: combatMoves

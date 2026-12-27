@@ -161,6 +161,8 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/games/comptes',
 	// Épures d'Achras : trace en récréation et récompense, après rejugement de la construction
 	'/api/games/epures',
+	// Péages d'Empoche-les-Bains : jours réussis, trace et récompense, après rejugement du chemin
+	'/api/games/peages',
 	// Cartes VIP (Q131-Q137) : attribution, défausse, restitution, verrous et
 	// traduction d'instances réservés au serveur, appelés APRÈS les contrôles
 	// des routes (exchange, choose, marché)

@@ -105,6 +105,12 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 		priority: 0.6,
 		changefreq: 'monthly'
 	},
+	{
+		path: '/games/peages',
+		title: 'Les Péages d’Empoche-les-Bains',
+		priority: 0.6,
+		changefreq: 'monthly'
+	},
 	{ path: '/glossaire', title: 'Glossaire', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/atelier', title: 'Atelier', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/grapheur', title: 'Grapheur', priority: 0.7, changefreq: 'monthly' },

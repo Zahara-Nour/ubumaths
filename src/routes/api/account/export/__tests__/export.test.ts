@@ -151,6 +151,9 @@ const mockComptesDuJour = [{ played_on: '2026-12-19', created_at: '2026-12-19T10
 // Épures d'Achras (phase 0 du 2026-12-24) : épures du jour gagnées
 const mockEpuresDuJour = [{ played_on: '2026-12-24', created_at: '2026-12-24T10:00:00Z' }];
 
+// Péages d'Empoche-les-Bains (2026-12-27) : jours réussis
+const mockPeagesDuJour = [{ played_on: '2026-12-27', created_at: '2026-12-27T10:00:00Z' }];
+
 // La Descente de la Vistule (étape 2, 2026-11-18) : Bêtes et coups gagnés de l'élève
 const mockBeasts = [
 	{
@@ -294,6 +297,8 @@ function setupMockSupabase() {
 						return mockComptesDuJour;
 					case 'epures_daily_wins':
 						return mockEpuresDuJour;
+					case 'peages_daily_wins':
+						return mockPeagesDuJour;
 					case 'student_beasts':
 						return mockBeasts;
 					case 'student_combat_moves':
@@ -641,6 +646,7 @@ describe('GET /api/account/export', () => {
 
 			expect(data.gaming.comptes_du_jour).toEqual(mockComptesDuJour);
 			expect(data.gaming.epures_du_jour).toEqual(mockEpuresDuJour);
+			expect(data.gaming.peages_du_jour).toEqual(mockPeagesDuJour);
 			const appel = mockSupabase.from.mock.calls.findIndex(
 				(c: unknown[]) => c[0] === 'comptes_daily_wins'
 			);
@@ -910,7 +916,8 @@ describe('GET /api/account/export', () => {
 			['student_mathou_decorations', (d) => d.gaming.mathou_decorations],
 			['student_avatars', (d) => d.gaming.avatars],
 			['comptes_daily_wins', (d) => d.gaming.comptes_du_jour],
-			['epures_daily_wins', (d) => d.gaming.epures_du_jour]
+			['epures_daily_wins', (d) => d.gaming.epures_du_jour],
+			['peages_daily_wins', (d) => d.gaming.peages_du_jour]
 		])('T61 — %s : lu page après page, sans coupure', async (table, rowsOf) => {
 			const row = (n: number) => ({ rang: n });
 			pagesByTable.set(table, [Array.from({ length: 1000 }, (_, n) => row(n)), [row(1000)]]);
@@ -944,7 +951,8 @@ describe('GET /api/account/export', () => {
 			['student_mathou_decorations', 'eq', ['decoration']],
 			['student_avatars', 'eq', ['avatar_key']],
 			['comptes_daily_wins', 'eq', ['played_on']],
-			['epures_daily_wins', 'eq', ['played_on']]
+			['epures_daily_wins', 'eq', ['played_on']],
+			['peages_daily_wins', 'eq', ['played_on']]
 		])('T61 — %s : pages triées sur une clé unique', async (table, filter, keys) => {
 			await GET(createMockEvent() as never);
 			const index = mockSupabase.from.mock.calls.findIndex((c) => c[0] === table);
@@ -989,6 +997,7 @@ describe('GET /api/account/export', () => {
 			'student_avatars',
 			'comptes_daily_wins',
 			'epures_daily_wins',
+			'peages_daily_wins',
 			'student_beasts',
 			'student_combat_moves',
 			'student_buddies',
