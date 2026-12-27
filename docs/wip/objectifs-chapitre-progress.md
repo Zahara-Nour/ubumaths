@@ -5,15 +5,17 @@
 - **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
   neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
-- **Prochaine action** : après la publication par David, vérifier en prod que les 103 sont `published`, puis remplir
-  les 32 objectifs (« M'entraîner » et « Me tester », listes plus bas), puis retirer les 7 séries en double.
-- **En attente de David** : lancer la publication (`publier-lot.ts --publier` sur les 6 dossiers
-  `scripts/questions/1spe-objectifs-second-degre-*`). Le 2026-12-27, il a validé les 103 brouillons **sans les
-  relire** ; simulation jouée en prod le même jour, les 103 passent le contrôle.
+- **Prochaine action** : une fois les 103 `published` et la section choisie, l'écrire dans
+  `scripts/objectifs/chapitres/1_SPE-second-degre.json`, simuler `scripts/objectifs/creer-objectifs-chapitre.ts`,
+  revue, PR, puis David lance `--publier`. Ensuite, retirer les 7 séries en double.
+- **En attente de David** : (1) lancer la publication (`publier-lot.ts --publier` sur les 6 dossiers
+  `scripts/questions/1spe-objectifs-second-degre-*`) ; il a validé les 103 brouillons **sans les relire** le
+  2026-12-27, simulation passée ; (2) dire dans quelle section du chapitre ranger les objectifs.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
   l'élève : un choix de mots s'écrit en bloc `choix`.
-- **Worktree** : aucun ; en ouvrir un pour les corrections de relecture.
+- **Worktree** : `ubumaths-wt-objectifs-chapitre-remplissage`, branche `feat/objectifs-chapitre-remplissage`.
+- `9adefa88` (1re techno) n'est dans aucun paquet : O8i et les modèles neufs le remplacent.
 
 ## Tranché par David (2026-12-27)
 
