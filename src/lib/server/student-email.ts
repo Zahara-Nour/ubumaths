@@ -14,6 +14,10 @@
  * - **compte à vraie adresse** : elle REMPLACE celle du compte (`auth.users`, puis
  *   `profiles.email`), et la ligne disparaît. GoTrue fait le reste.
  *
+ * Adresse mal tapée : un inconnu tient le lien. Un compte à identifiant doit donc taper son
+ * identifiant pour confirmer (5 essais par lien) ; pour un compte à vraie adresse, l'ancienne est
+ * prévenue du remplacement.
+ *
  * La table n'est écrite qu'ici, en service role : l'appelant a DÉJÀ passé sa garde. Le jeton
  * n'existe en clair que dans le courriel ; la base garde son sha256. Aucune adresse au journal.
  */
@@ -22,9 +26,14 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { EmailSendResult } from '#lib/server/email/brevo.ts';
 import type { StudentEmailConfirmationData } from '#lib/email-templates/student-email-confirmation.ts';
+import type { StudentEmailReplacedData } from '#lib/email-templates/student-email-replaced.ts';
 import { isChildUser, PASSWORD_RESET } from '#lib/server/child-password.ts';
 import { mailboxKey } from '#lib/server/rateLimiter.ts';
-import { childLoginIdOf, isChildAccountEmail } from '#lib/utils/child-account.ts';
+import {
+	childLoginIdOf,
+	isChildAccountEmail,
+	normalizeLoginIdentifier
+} from '#lib/utils/child-account.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
@@ -34,6 +43,12 @@ type Client = SupabaseClient<Database>;
 export type StudentEmailSender = (
 	to: string,
 	data: StudentEmailConfirmationData
+) => Promise<EmailSendResult>;
+
+/** Prévient l'ancienne adresse d'un compte à vraie adresse. */
+export type StudentEmailReplacedSender = (
+	to: string,
+	data: StudentEmailReplacedData
 ) => Promise<EmailSendResult>;
 
 /** Ce que la fiche de l'élève montre : jamais l'empreinte du lien. */
@@ -46,6 +61,8 @@ export interface StudentEmailState {
 	pendingSentAt: string | null;
 	/** L'adresse en attente est celle d'un autre compte : aucun lien actif. */
 	pendingTaken: boolean;
+	/** Trop d'identifiants faux sur la page du lien : il ne marche plus. */
+	pendingBlocked: boolean;
 }
 
 /**
@@ -57,8 +74,16 @@ export type StudentEmailRefusal = 'taken' | 'parent' | 'already';
 export type RequestStudentEmailOutcome =
 	{ ok: true; emailSent: boolean } | { ok: false; reason: StudentEmailRefusal };
 
+/**
+ * - `login_id_required` : compte à identifiant, rien n'a été tapé (aucun essai compté) ;
+ * - `wrong_login_id` : il reste des essais ; `blocked` : il n'en reste plus.
+ */
 export type ConfirmStudentEmailOutcome =
-	{ ok: true; loginId: string | null } | { ok: false; reason: 'invalid' | 'server_error' };
+	| { ok: true; loginId: string | null }
+	| {
+			ok: false;
+			reason: 'invalid' | 'server_error' | 'login_id_required' | 'wrong_login_id' | 'blocked';
+	  };
 
 // Constantes
 
@@ -66,6 +91,8 @@ export type ConfirmStudentEmailOutcome =
 export const STUDENT_EMAIL_VALIDITY_DAYS = 7;
 /** Une demande jamais confirmée est effacée 30 jours après son échéance. */
 export const STUDENT_EMAIL_RETENTION_DAYS = 30;
+/** Identifiants tapés par lien ; même borne dans la base (`student_emails_confirm_attempts`). */
+export const STUDENT_EMAIL_MAX_ATTEMPTS = 5;
 const DAY_MS = 86_400_000;
 
 /** Aucune demande en cours. */
@@ -74,7 +101,8 @@ const NO_PENDING = {
 	token_hash: null,
 	expires_at: null,
 	email_sent_at: null,
-	pending_taken: false
+	pending_taken: false,
+	confirm_attempts: 0
 } as const;
 
 const logger = createServerLogger('server/student-email');
@@ -172,6 +200,7 @@ async function savePending(
 				pending_email: email,
 				token_hash: 'tokenHash' in link ? link.tokenHash : null,
 				pending_taken: 'taken' in link,
+				confirm_attempts: 0,
 				expires_at: expiresAt.toISOString(),
 				email_sent_at: null
 			},
@@ -203,7 +232,7 @@ export async function getStudentEmailState(
 ): Promise<StudentEmailState> {
 	const { data, error } = await client
 		.from('student_emails')
-		.select('email, pending_email, expires_at, email_sent_at, pending_taken')
+		.select('email, pending_email, expires_at, email_sent_at, pending_taken, confirm_attempts')
 		.eq('student_id', studentId)
 		.maybeSingle();
 	if (error) throw failure('Adresse de l’élève', error.code);
@@ -212,7 +241,8 @@ export async function getStudentEmailState(
 		pendingEmail: data?.pending_email ?? null,
 		pendingExpiresAt: data?.expires_at ?? null,
 		pendingSentAt: data?.email_sent_at ?? null,
-		pendingTaken: data?.pending_taken ?? false
+		pendingTaken: data?.pending_taken ?? false,
+		pendingBlocked: (data?.confirm_attempts ?? 0) >= STUDENT_EMAIL_MAX_ATTEMPTS
 	};
 }
 
@@ -373,25 +403,89 @@ async function replaceAccountEmail(
 }
 
 /**
- * Clic du courriel. Lien inconnu, expiré, remplacé, ou adresse prise entre-temps : même refus,
- * rien n'est révélé.
+ * L'identifiant tapé est-il celui du compte ? L'essai est COMPTÉ avant d'être comparé, d'une
+ * écriture gardée sur le compteur lu : des envois simultanés ne donnent pas d'essai gratuit.
+ * Au dernier essai raté, le lien meurt. `null` : c'est le bon.
+ */
+async function checkLoginId(
+	service: Client,
+	row: { student_id: string; confirm_attempts: number },
+	tokenHash: string,
+	typed: string,
+	accountEmail: string | undefined
+): Promise<'login_id_required' | 'wrong_login_id' | 'blocked' | null> {
+	const asEmail = normalizeLoginIdentifier(typed);
+	if (!asEmail) return 'login_id_required';
+	if (row.confirm_attempts >= STUDENT_EMAIL_MAX_ATTEMPTS) return 'blocked';
+
+	const attempts = row.confirm_attempts + 1;
+	const { data, error } = await service
+		.from('student_emails')
+		.update({ confirm_attempts: attempts })
+		.eq('student_id', row.student_id)
+		.eq('token_hash', tokenHash)
+		.eq('confirm_attempts', row.confirm_attempts)
+		.select('student_id');
+	if (error) throw failure('Essai', error.code);
+	if (data?.length !== 1) throw failure('Essai simultané', null);
+
+	if (accountEmail && asEmail === accountEmail.toLowerCase()) return null;
+	if (attempts < STUDENT_EMAIL_MAX_ATTEMPTS) return 'wrong_login_id';
+	logger.warn(`[Élève ${row.student_id}] Adresse : trop d'identifiants faux, lien coupé`);
+	return 'blocked';
+}
+
+/** L'ancienne adresse apprend le remplacement. Échec journalisé : le changement est fait. */
+async function notifyPreviousEmail(
+	service: Client,
+	send: StudentEmailReplacedSender,
+	studentId: string,
+	previousEmail: string
+): Promise<void> {
+	try {
+		const { data } = await service
+			.from('profiles')
+			.select('firstname')
+			.eq('id', studentId)
+			.maybeSingle();
+		const sent = await send(previousEmail, { firstname: data?.firstname ?? '' });
+		if (sent.success) return;
+	} catch {
+		// Même suite qu'un envoi refusé.
+	}
+	logger.error(`[Élève ${studentId}] Ancienne adresse non prévenue`);
+}
+
+/**
+ * Bouton de la page du lien. Lien inconnu, expiré, remplacé, ou adresse prise entre-temps : même
+ * refus, rien n'est révélé. `loginId` : ce que l'élève a tapé, exigé d'un compte à identifiant.
  */
 export async function confirmStudentEmail(
 	service: Client,
+	notifyReplaced: StudentEmailReplacedSender,
 	token: string,
+	loginId = '',
 	now: Date = new Date()
 ): Promise<ConfirmStudentEmailOutcome> {
 	const tokenHash = sha256Hex(token);
 	try {
 		const { data: row, error } = await service
 			.from('student_emails')
-			.select('student_id, pending_email')
+			.select('student_id, pending_email, confirm_attempts')
 			.eq('token_hash', tokenHash)
 			.gt('expires_at', now.toISOString())
 			.maybeSingle();
 		if (error) throw failure('Lecture du lien', error.code);
 		if (!row?.pending_email) return { ok: false, reason: 'invalid' };
 		const pending = { student_id: row.student_id, pending_email: row.pending_email };
+
+		// L'identifiant d'abord : sans lui, rien d'autre n'est dit ni écrit.
+		const user = await readAccount(service, row.student_id);
+		const isChild = isChildUser(user);
+		if (isChild) {
+			const refusal = await checkLoginId(service, row, tokenHash, loginId, user.email);
+			if (refusal) return { ok: false, reason: refusal };
+		}
 
 		if (await isTaken(service, pending.pending_email, pending.student_id)) {
 			logger.warn(`[Élève ${row.student_id}] Adresse prise avant sa confirmation`);
@@ -405,14 +499,15 @@ export async function confirmStudentEmail(
 			return { ok: false, reason: 'invalid' };
 		}
 
-		const user = await readAccount(service, row.student_id);
-		const isChild = isChildUser(user);
 		const done = isChild
 			? await confirmAlias(service, pending, tokenHash, now)
 			: await replaceAccountEmail(service, pending, tokenHash, user.email);
 		if (!done) return { ok: false, reason: 'invalid' };
 
 		if (isChild) await dropResetToken(service, row.student_id);
+		else if (user.email) {
+			await notifyPreviousEmail(service, notifyReplaced, row.student_id, user.email);
+		}
 		return { ok: true, loginId: childLoginIdOf(user.email) };
 	} catch (err) {
 		logger.error('Confirmation :', err instanceof Error ? err.message : 'exception');

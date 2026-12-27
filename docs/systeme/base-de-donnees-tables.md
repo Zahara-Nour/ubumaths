@@ -144,7 +144,7 @@ Liens : `stopped_by` → `profiles` · `student_id` → `profiles`
 
 ### `student_emails`
 
-`confirmed_at?` · `created_at` · `email?` · `email_sent_at?` · `expires_at?` · `pending_email?` · `pending_taken` · `student_id` · `token_hash?`
+`confirm_attempts` · `confirmed_at?` · `created_at` · `email?` · `email_sent_at?` · `expires_at?` · `pending_email?` · `pending_taken` · `student_id` · `token_hash?`
 
 Liens : `student_id` → `profiles`
 

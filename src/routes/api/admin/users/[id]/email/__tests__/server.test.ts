@@ -42,7 +42,8 @@ const ETAT = {
 	pendingEmail: 'noelie@example.com',
 	pendingExpiresAt: '2027-01-03T10:00:00Z',
 	pendingSentAt: '2026-12-27T10:00:00Z',
-	pendingTaken: false
+	pendingTaken: false,
+	pendingBlocked: false
 };
 let profil: { id: string; firstname: string; status: string } | null;
 

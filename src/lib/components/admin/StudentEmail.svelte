@@ -23,6 +23,7 @@
 		pendingExpiresAt: z.string().nullable(),
 		pendingSentAt: z.string().nullable(),
 		pendingTaken: z.boolean(),
+		pendingBlocked: z.boolean(),
 		emailSent: z.boolean().optional()
 	});
 	type EmailState = z.infer<typeof stateSchema>;
@@ -132,6 +133,8 @@
 				<p class="text-sm text-muted-foreground">
 					{#if current.pendingTaken}
 						Cette adresse sert déjà à un autre compte : elle ne peut pas être utilisée.
+					{:else if current.pendingBlocked}
+						5 identifiants faux : le lien ne marche plus. Vérifier l’adresse, puis renvoyer.
 					{:else if !current.pendingSentAt}
 						Le courriel de confirmation n’est pas parti.
 					{:else if isExpired}

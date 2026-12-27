@@ -57,6 +57,10 @@ create table if not exists public.student_emails (
 	-- L'adresse en attente est celle d'un autre compte : aucun lien actif, la fiche le dit au
 	-- prof (le parent, lui, ne l'apprend pas).
 	pending_taken boolean not null default false,
+	-- Compte à identifiant : la page du lien demande l'identifiant, que le courriel ne dit pas
+	-- (adresse mal tapée = un inconnu tient le lien). 5 essais par lien.
+	confirm_attempts smallint not null default 0
+		constraint student_emails_confirm_attempts check (confirm_attempts between 0 and 5),
 	created_at timestamptz not null default now(),
 	constraint student_emails_confirmed check ((email is null) = (confirmed_at is null)),
 	constraint student_emails_pending check ((pending_email is null) = (expires_at is null)),
@@ -87,7 +91,7 @@ create policy "Staff and owner read student emails"
 revoke all on public.student_emails from public, anon, authenticated;
 grant select (
 	student_id, email, confirmed_at, pending_email, expires_at, email_sent_at, pending_taken,
-	created_at
+	confirm_attempts, created_at
 ) on public.student_emails to authenticated;
 grant select, insert, update, delete on public.student_emails to service_role;
 

@@ -35,6 +35,7 @@ couvre:
   - src/lib/server/child-password.ts
   - src/lib/server/student-email.ts
   - src/lib/email-templates/student-email-confirmation.ts
+  - src/lib/email-templates/student-email-replaced.ts
   - src/lib/components/admin/StudentEmail.svelte
   - src/lib/server/passwordChangeHandle.ts
   - src/lib/email-templates/child-password-reset.ts
@@ -130,7 +131,8 @@ qu'il se déconnecte.
 - **Mot de passe oublié** : lien de la page de connexion. Le lien part à l'adresse du compte ; pour
   un compte à identifiant, il part à l'adresse personnelle de l'élève s'il l'a confirmée, sinon au
   parent.
-- **Confirmer son adresse** : ouvrir le lien du courriel (valable 7 jours), puis « Confirmer mon
+- **Confirmer son adresse** : ouvrir le lien du courriel (valable 7 jours), taper son identifiant
+  (il est dans le courriel reçu par le parent ; sinon, le demander au prof), puis « Confirmer mon
   adresse ».
 
 **Le parent** :
@@ -169,6 +171,11 @@ qu'il se déconnecte.
 - **Un enfant sans adresse a un identifiant** (2026-10-21) : un enfant de primaire ou de collège
   peut avoir un compte sans boîte mail. Le parent reçoit tout ; il ne se connecte jamais au compte de
   l'enfant, même pour changer son mot de passe.
+- **Confirmer demande l'identifiant** (2026-12-27) : si l'adresse a été mal tapée, c'est un inconnu qui
+  reçoit le lien ; il pourrait ensuite demander un nouveau mot de passe et entrer dans le compte. Le
+  courriel ne dit pas l'identifiant. Après 5 essais, le lien ne marche plus et la fiche le dit au prof,
+  qui peut le renvoyer. Un compte sans identifiant n'a rien à demander : c'est son ancienne adresse
+  qui est prévenue du changement.
 - **L'adresse de l'élève est la sienne, pas celle du parent** (2026-12-27) : la même adresse que le
   parent est refusée. Le parent ne lit pas à l'écran qu'une adresse sert déjà à un autre compte : il
   apprendrait qui est inscrit.
@@ -509,12 +516,17 @@ attente ; jeton de 32 octets gardé haché, 7 jours, une demande par élève (la
   parent : gardée sans lien (`pending_taken`), la fiche le dit au prof.
 - **Confirmer** : `/auth/confirm-email/[token]` (publique). L'ouvrir ne confirme rien, il faut le
   bouton ; aucune session n'est ouverte. Les refus sont refaits au clic.
+  - **Identifiant exigé** d'un compte à identifiant (`checkLoginId`), 5 essais par lien
+    (`confirm_attempts`, remis à zéro par un renvoi). L'essai est compté **avant** la comparaison, par une
+    écriture gardée sur le compteur lu : des envois simultanés n'en gagnent pas. `?identifiant=1` dans le
+    lien ne sert qu'à montrer le champ d'emblée ; le serveur l'exige sans lui.
   - Compte **à identifiant** : l'adresse du compte reste fictive ; l'adresse confirmée est un second
     nom de connexion. `resolveLoginEmail` (RPC `resolve_student_login_email`, service role) la traduit
     en adresse du compte à la connexion et au « Mot de passe oublié » ; en panne, la saisie passe
     telle quelle.
   - Compte **à vraie adresse** : la nouvelle remplace l'ancienne dans `auth.users` puis `profiles` ;
-    profil en échec → l'ancienne est remise et le lien resservira.
+    profil en échec → l'ancienne est remise et le lien resservira. L'ancienne adresse est prévenue
+    (`sendStudentEmailReplaced`), sans dire la nouvelle.
 - **Annuler, retirer** : `DELETE …/email?pending=1` (la demande seule) ou `DELETE …/email` (l'adresse
   aussi, compte à identifiant).
 - **Compte ouvert après coup avec l'adresse d'un élève** : `/auth/register` ne connaît pas

@@ -31,7 +31,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
@@ -639,7 +639,10 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 			email: null,
 			pendingEmail: email
 		});
-		expect((await confirmStudentEmail(service, eleves[0].token)).ok).toBe(true);
+		const prevenir = vi.fn();
+		const { token } = eleves[0];
+		expect((await confirmStudentEmail(service, prevenir, token, outcome.loginId)).ok).toBe(true);
+		expect(prevenir).not.toHaveBeenCalled();
 		expect((await getStudentEmailState(service, outcome.studentId)).email).toBe(email);
 
 		// Prise : le compte est créé sans elle ; le parent n'en sait rien, la fiche le dit au prof.

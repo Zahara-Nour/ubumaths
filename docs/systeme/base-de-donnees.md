@@ -285,7 +285,8 @@ serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-clas
 
 **Adresse personnelle d'un élève** (migration `20261227102615`, chantier `parcours-inscription`) :
 `student_emails`, une ligne par élève : adresse confirmée (unique) et demande en attente (échéance,
-envoi, `pending_taken` quand elle sert à un autre compte). Lue par le prof, l'admin et l'élève
+envoi, `pending_taken` quand elle sert à un autre compte, `confirm_attempts` : identifiants essayés
+sur la page du lien, 5 au plus). Lue par le prof, l'admin et l'élève
 lui-même, jamais l'empreinte du lien (droits par colonne) ; aucune écriture par un compte connecté.
 `resolve_student_login_email` et `student_email_is_taken` : `service_role` seul. Effacée avec le compte ;
 demande jamais confirmée effacée 30 jours après son échéance. Test :

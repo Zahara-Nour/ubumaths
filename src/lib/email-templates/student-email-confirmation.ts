@@ -5,7 +5,8 @@
  * Chantier `parcours-inscription` (docs/wip/parcours-inscription-progress.md), S4. L'adresse a
  * été saisie par le parent ou par le professeur ; elle ne sert à rien avant ce clic. Le lien
  * ouvre une page avec un bouton (un antivirus qui ouvre le lien ne confirme rien). L'adresse
- * peut être mal tapée : le courriel ne dit ni l'identifiant ni le nom, seulement le prénom.
+ * peut être mal tapée : le courriel ne dit ni l'identifiant (la page le demande) ni le nom,
+ * seulement le prénom.
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
@@ -30,12 +31,15 @@ export interface StudentEmailConfirmationData {
 
 // Constantes
 
+const LOGIN_ID_ASKED = `Ton identifiant te sera demandé. Il est dans le courriel que ton parent a reçu à la création de ton compte ; sinon, demande-le à ton professeur.`;
 const NOT_YOU = `Ce n'est pas toi ? Ignore ce courriel : sans clic, cette adresse ne servira à rien.`;
 
 // Functions
 
-export function getStudentEmailConfirmationLink(token: string): string {
-	return `${getSiteUrl()}/auth/confirm-email/${encodeURIComponent(token)}`;
+/** `?identifiant=1` : la page montre le champ d'emblée ; le serveur l'exige dans tous les cas. */
+export function getStudentEmailConfirmationLink(token: string, hasLoginId: boolean): string {
+	const link = `${getSiteUrl()}/auth/confirm-email/${encodeURIComponent(token)}`;
+	return hasLoginId ? `${link}?identifiant=1` : link;
 }
 
 export function getStudentEmailConfirmationSubject(): string {
@@ -63,8 +67,8 @@ export function getStudentEmailConfirmationEmailText(data: StudentEmailConfirmat
 ${introSentence(data)}
 
 Confirmer mon adresse :
-${getStudentEmailConfirmationLink(data.token)}
-
+${getStudentEmailConfirmationLink(data.token, data.hasLoginId)}
+${data.hasLoginId ? `\n${LOGIN_ID_ASKED}\n` : ''}
 ${effectSentence(data)}
 
 ${expirySentence(data)}
@@ -76,7 +80,7 @@ ${PRIVATE_LESSON_SIGNATURE_TEXT}`;
 
 /** Version HTML : prénom échappé. */
 export function getStudentEmailConfirmationEmailHtml(data: StudentEmailConfirmationData): string {
-	const link = escapeHtml(getStudentEmailConfirmationLink(data.token));
+	const link = escapeHtml(getStudentEmailConfirmationLink(data.token, data.hasLoginId));
 	return wrapPrivateLessonEmail(
 		'Confirme ton adresse',
 		`<p>Bonjour,</p>
@@ -84,6 +88,7 @@ export function getStudentEmailConfirmationEmailHtml(data: StudentEmailConfirmat
         <div style="text-align: center; margin: 28px 0;">
           ${privateLessonButton(link, 'Confirmer mon adresse')}
         </div>
+        ${data.hasLoginId ? `<p>${escapeHtml(LOGIN_ID_ASKED)}</p>` : ''}
         <p>${escapeHtml(effectSentence(data))}</p>
         <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(expirySentence(data))}</p>
         <hr style="${PRIVATE_LESSON_STYLES.rule}">

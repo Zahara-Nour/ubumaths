@@ -13977,6 +13977,7 @@ export type Database = {
 			};
 			student_emails: {
 				Row: {
+					confirm_attempts: number;
 					confirmed_at: string | null;
 					created_at: string;
 					email: string | null;
@@ -13989,6 +13990,7 @@ export type Database = {
 				};
 				ComputedFields: never;
 				Insert: {
+					confirm_attempts?: number;
 					confirmed_at?: string | null;
 					created_at?: string;
 					email?: string | null;
@@ -14000,6 +14002,7 @@ export type Database = {
 					token_hash?: string | null;
 				};
 				Update: {
+					confirm_attempts?: number;
 					confirmed_at?: string | null;
 					created_at?: string;
 					email?: string | null;

@@ -31,6 +31,7 @@ import type { ChildPasswordResetEmailData } from '#lib/email-templates/child-pas
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
 import type { StudentEmailConfirmationData } from '#lib/email-templates/student-email-confirmation.ts';
+import type { StudentEmailReplacedData } from '#lib/email-templates/student-email-replaced.ts';
 import type {
 	CarnetConfirmationEmailData,
 	CarnetExceptionEmailData,
@@ -342,6 +343,25 @@ export async function sendStudentEmailConfirmation(
 		getStudentEmailConfirmationSubject(),
 		getStudentEmailConfirmationEmailHtml(data),
 		getStudentEmailConfirmationEmailText(data)
+	);
+}
+
+/** Ancienne adresse d'un compte : elle vient d'être remplacée (chantier `parcours-inscription`). */
+export async function sendStudentEmailReplaced(
+	toEmail: string,
+	data: StudentEmailReplacedData
+): Promise<EmailSendResult> {
+	const {
+		getStudentEmailReplacedSubject,
+		getStudentEmailReplacedEmailHtml,
+		getStudentEmailReplacedEmailText
+	} = await import('#lib/email-templates/student-email-replaced.ts');
+
+	return sendEmail(
+		toEmail,
+		getStudentEmailReplacedSubject(),
+		getStudentEmailReplacedEmailHtml(data),
+		getStudentEmailReplacedEmailText(data)
 	);
 }
 

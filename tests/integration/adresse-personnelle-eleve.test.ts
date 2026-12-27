@@ -16,6 +16,7 @@
  *
  * @vitest-environment node
  */
+import { createHash } from 'node:crypto';
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
@@ -36,6 +37,7 @@ import {
 	removeStudentEmail,
 	requestStudentEmail,
 	resolveLoginEmail,
+	type StudentEmailReplacedSender,
 	type StudentEmailSender
 } from '#lib/server/student-email.ts';
 import { childAccountEmail } from '#lib/utils/child-account.ts';
@@ -53,11 +55,16 @@ const JOUR = 86_400_000;
 
 const comptes: string[] = [];
 let envois: { to: string; token: string; hasLoginId: boolean }[] = [];
+let prevenus: string[] = [];
 
 // Functions
 
 const expediteur: StudentEmailSender = async (to, data) => {
 	envois.push({ to, token: data.token, hasLoginId: data.hasLoginId });
+	return { success: true, messageId: 'faux' };
+};
+const prevenir: StudentEmailReplacedSender = async (to) => {
+	prevenus.push(to);
 	return { success: true, messageId: 'faux' };
 };
 const expediteurRefuse: StudentEmailSender = async () => ({ success: false, error: 'refusé' });
@@ -102,10 +109,25 @@ function demander(studentId: string, email: string, send = expediteur, now?: Dat
 	return requestStudentEmail(service, send, { studentId, firstname: 'Zorana', email }, now);
 }
 
+/** Le bouton de la page du lien ; sans `tape`, l'élève donne le bon identifiant. */
+async function cliquer(client: typeof service, token: string, now?: Date, tape?: string) {
+	let loginId = tape;
+	if (loginId === undefined) {
+		const { data: ligne } = await service
+			.from('student_emails')
+			.select('student_id')
+			.eq('token_hash', createHash('sha256').update(token).digest('hex'))
+			.maybeSingle();
+		const compte = ligne && (await service.auth.admin.getUserById(ligne.student_id)).data.user;
+		loginId = compte?.email?.split('@')[0] ?? '';
+	}
+	return confirmStudentEmail(client, prevenir, token, loginId, now);
+}
+
 /** Demande puis clic : l'adresse est confirmée. */
 async function donner(studentId: string, email: string): Promise<void> {
 	expect(await demander(studentId, email)).toEqual({ ok: true, emailSent: true });
-	expect(await confirmStudentEmail(service, envois.at(-1)!.token)).toMatchObject({ ok: true });
+	expect(await cliquer(service, envois.at(-1)!.token)).toMatchObject({ ok: true });
 }
 
 async function connecte(email: string, password = MOT_DE_PASSE): Promise<SupabaseClient | null> {
@@ -136,6 +158,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 
 	beforeEach(() => {
 		envois = [];
+		prevenus = [];
 	});
 
 	afterAll(async () => {
@@ -219,7 +242,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			});
 
 			const jeton = envois[0].token;
-			expect(await confirmStudentEmail(service, jeton)).toEqual({
+			expect(await cliquer(service, jeton)).toEqual({
 				ok: true,
 				loginId: a.compte.split('@')[0]
 			});
@@ -228,7 +251,8 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 				pendingEmail: null,
 				pendingExpiresAt: null,
 				pendingSentAt: null,
-				pendingTaken: false
+				pendingTaken: false,
+				pendingBlocked: false
 			});
 			expect(await seConnecte(email)).toBe(true);
 			expect(await seConnecte(a.compte)).toBe(true);
@@ -237,7 +261,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 				email
 			});
 			// Le lien ne sert qu'une fois ; l'adresse du compte est restée fictive.
-			expect(await confirmStudentEmail(service, jeton)).toEqual({ ok: false, reason: 'invalid' });
+			expect(await cliquer(service, jeton)).toEqual({ ok: false, reason: 'invalid' });
 			const { data } = await service.auth.admin.getUserById(a.id);
 			expect(data.user?.email).toBe(a.compte);
 			expect(data.user?.app_metadata.child_account).toBe(true);
@@ -250,7 +274,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			await demander(a.id, nouvelle);
 			expect(await seConnecte(ancienne)).toBe(true);
 			expect(await seConnecte(nouvelle)).toBe(false);
-			await confirmStudentEmail(service, envois.at(-1)!.token);
+			await cliquer(service, envois.at(-1)!.token);
 			expect(await seConnecte(ancienne)).toBe(false);
 			expect(await seConnecte(nouvelle)).toBe(true);
 		});
@@ -276,10 +300,11 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			expect(await seConnecte(a.compte)).toBe(true);
 			expect(await seConnecte(nouvelle)).toBe(false);
 
-			expect(await confirmStudentEmail(service, envois[0].token)).toEqual({
+			expect(await cliquer(service, envois[0].token)).toEqual({
 				ok: true,
 				loginId: null
 			});
+			expect(prevenus).toEqual([a.compte]);
 			expect(await seConnecte(nouvelle)).toBe(true);
 			expect(await seConnecte(a.compte)).toBe(false);
 			const { data } = await service.from('profiles').select('email').eq('id', a.id).single();
@@ -327,14 +352,14 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 					};
 				}
 			});
-			expect(await confirmStudentEmail(enPanne, envois[0].token)).toEqual({
+			expect(await cliquer(enPanne, envois[0].token)).toEqual({
 				ok: false,
 				reason: 'server_error'
 			});
 			expect(await seConnecte(a.compte)).toBe(true);
 			expect(await seConnecte(nouvelle)).toBe(false);
 
-			expect((await confirmStudentEmail(service, envois[0].token)).ok).toBe(true);
+			expect((await cliquer(service, envois[0].token)).ok).toBe(true);
 			expect(await seConnecte(nouvelle)).toBe(true);
 		});
 
@@ -378,8 +403,8 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			const email = adresse();
 			await demander(a.id, email);
 			await demander(b.id, email);
-			expect((await confirmStudentEmail(service, envois[0].token)).ok).toBe(true);
-			expect(await confirmStudentEmail(service, envois[1].token)).toEqual({
+			expect((await cliquer(service, envois[0].token)).ok).toBe(true);
+			expect(await cliquer(service, envois[1].token)).toEqual({
 				ok: false,
 				reason: 'invalid'
 			});
@@ -392,20 +417,79 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 		});
 	});
 
+	describe('adresse mal tapée : un inconnu tient le lien', () => {
+		it('sans l’identifiant ou avec un faux, rien ne change ; au 5e essai le lien est coupé', async () => {
+			const a = await enfant();
+			const email = adresse();
+			await demander(a.id, email);
+			const { token } = envois[0];
+			for (let i = 0; i < 6; i++) {
+				expect(await cliquer(service, token, undefined, '')).toEqual({
+					ok: false,
+					reason: 'login_id_required'
+				});
+			}
+			const raisons: unknown[] = [];
+			for (let i = 0; i < 5; i++) {
+				const refus = await cliquer(service, token, undefined, 'zorana');
+				raisons.push(refus.ok || refus.reason);
+			}
+			expect(raisons).toEqual([...Array(4).fill('wrong_login_id'), 'blocked']);
+			// Le bon identifiant n'y fait plus rien ; la fiche le dit.
+			expect(await cliquer(service, token)).toEqual({ ok: false, reason: 'blocked' });
+			expect(await seConnecte(email)).toBe(false);
+			expect(await getStudentEmailState(service, a.id)).toMatchObject({
+				email: null,
+				pendingEmail: email,
+				pendingBlocked: true
+			});
+
+			// Renvoyé par le prof : un lien neuf, des essais neufs.
+			await demander(a.id, email);
+			expect((await getStudentEmailState(service, a.id)).pendingBlocked).toBe(false);
+			expect((await cliquer(service, envois[1].token)).ok).toBe(true);
+			expect(prevenus).toEqual([]);
+		});
+
+		it('essais simultanés : jamais plus de 5 comparés', async () => {
+			const a = await enfant();
+			await demander(a.id, adresse());
+			const essais = await Promise.all(
+				Array.from({ length: 12 }, () => cliquer(service, envois[0].token, undefined, 'zorana'))
+			);
+			const compares = essais.filter((e) => !e.ok && e.reason === 'wrong_login_id');
+			const { data } = await service
+				.from('student_emails')
+				.select('confirm_attempts')
+				.eq('student_id', a.id)
+				.single();
+			expect(data!.confirm_attempts).toBeGreaterThan(0);
+			expect(compares.length).toBeLessThanOrEqual(data!.confirm_attempts);
+			expect(essais.some((e) => e.ok)).toBe(false);
+		});
+
+		it('majuscules et accents tolérés, comme à la connexion', async () => {
+			const a = await enfant();
+			await demander(a.id, adresse());
+			const tape = ` ${a.compte.split('@')[0].toUpperCase()} `;
+			expect((await cliquer(service, envois[0].token, undefined, tape)).ok).toBe(true);
+		});
+	});
+
 	describe('lien', () => {
 		it('inconnu, expiré, ou remplacé par un renvoi : refusé, rien ne change', async () => {
 			const a = await enfant();
 			const email = adresse();
 			const invalide = { ok: false, reason: 'invalid' };
-			expect(await confirmStudentEmail(service, 'x'.repeat(43))).toEqual(invalide);
+			expect(await cliquer(service, 'x'.repeat(43))).toEqual(invalide);
 
 			await demander(a.id, email);
 			await demander(a.id, email);
-			expect(await confirmStudentEmail(service, envois[0].token)).toEqual(invalide);
+			expect(await cliquer(service, envois[0].token)).toEqual(invalide);
 			const apres = new Date(Date.now() + 7 * JOUR + 60_000);
-			expect(await confirmStudentEmail(service, envois[1].token, apres)).toEqual(invalide);
+			expect(await cliquer(service, envois[1].token, apres)).toEqual(invalide);
 			expect(await seConnecte(email)).toBe(false);
-			expect((await confirmStudentEmail(service, envois[1].token)).ok).toBe(true);
+			expect((await cliquer(service, envois[1].token)).ok).toBe(true);
 		});
 
 		it('demande annulée : le lien meurt, l’adresse déjà confirmée reste', async () => {
@@ -415,7 +499,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			for (const id of [a.id, b.id]) {
 				await demander(id, adresse());
 				await cancelPendingStudentEmail(service, id);
-				expect((await confirmStudentEmail(service, envois.at(-1)!.token)).ok).toBe(false);
+				expect((await cliquer(service, envois.at(-1)!.token)).ok).toBe(false);
 			}
 			expect(await getStudentEmailState(service, a.id)).toMatchObject({
 				email: gardee,
@@ -428,7 +512,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			const email = adresse();
 			await demander(a.id, email);
 			await createParentRequest(service, a.id, email);
-			expect(await confirmStudentEmail(service, envois[0].token)).toEqual({
+			expect(await cliquer(service, envois[0].token)).toEqual({
 				ok: false,
 				reason: 'invalid'
 			});

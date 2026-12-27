@@ -69,7 +69,8 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
   salle, ne voit pas le travail du précédent.
 - **Les courriels** à propos d'un enfant à identifiant partent **au parent**, par un service français.
   Seule exception : si l'enfant a sa propre adresse (facultative, donnée par le parent ou le prof), il y
-  reçoit le lien pour la confirmer, puis « Mot de passe oublié ».
+  reçoit le lien pour la confirmer (avec son identifiant, pour qu'une adresse mal tapée ne donne pas le
+  compte à un inconnu), puis « Mot de passe oublié ».
   Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
   essai n'écrive jamais à un vrai parent.
 - **Les pages publiques** : politique de confidentialité (version 1.8 du 23 décembre 2026),

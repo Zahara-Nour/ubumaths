@@ -80,7 +80,7 @@
 				{#if form.studentEmailGiven}
 					<p class="text-sm text-muted-foreground">
 						Si l'adresse de {form.childFirstname} peut être utilisée, un courriel vient de lui demander
-						de la confirmer. D'ici là, seul l'identifiant sert à se connecter.
+						de la confirmer, avec l'identifiant ci-dessus. D'ici là, seul l'identifiant sert à se connecter.
 					</p>
 				{/if}
 				{#if form.emailSent}

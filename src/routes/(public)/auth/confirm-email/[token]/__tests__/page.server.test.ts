@@ -10,13 +10,20 @@ const { confirmStudentEmail, rateLimit } = vi.hoisted(() => ({
 }));
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({ createServiceRoleClient: () => ({}) }));
 vi.mock('#lib/server/student-email.ts', () => ({ confirmStudentEmail }));
+vi.mock('#lib/server/email/brevo.ts', () => ({ sendStudentEmailReplaced: vi.fn() }));
 vi.mock('#lib/server/middleware/rateLimit.ts', () => ({ rateLimit }));
 
 const { actions, load } = await import('../+page.server');
 const JETON = 'AbCdEfGhJkMnPqRsTuVwXyZ0123456789_-abcdefgh'.slice(0, 43);
 
-function confirmer(token = JETON) {
-	return actions.confirm({ params: { token }, getClientAddress: () => '198.51.100.7' } as never);
+function confirmer(token = JETON, loginId?: string) {
+	const body = new FormData();
+	if (loginId !== undefined) body.set('loginId', loginId);
+	return actions.confirm({
+		params: { token },
+		request: new Request('http://localhost/', { method: 'POST', body }),
+		getClientAddress: () => '198.51.100.7'
+	} as never);
 }
 
 beforeEach(() => {
@@ -27,8 +34,10 @@ beforeEach(() => {
 describe('/auth/confirm-email/[token]', () => {
 	it('affichage : rien n’est confirmé, ni indexé ni mis en cache', async () => {
 		const setHeaders = vi.fn();
-		expect(await load({ params: { token: JETON }, setHeaders } as never)).toEqual({
-			wellFormed: true
+		const url = new URL(`http://localhost/auth/confirm-email/${JETON}?identifiant=1`);
+		expect(await load({ params: { token: JETON }, url, setHeaders } as never)).toEqual({
+			wellFormed: true,
+			asksLoginId: true
 		});
 		expect(confirmStudentEmail).not.toHaveBeenCalled();
 		expect(setHeaders).toHaveBeenCalledWith({
@@ -42,6 +51,22 @@ describe('/auth/confirm-email/[token]', () => {
 		expect(await confirmer()).toEqual({ outcome: 'confirmed', hasLoginId: true });
 		confirmStudentEmail.mockResolvedValue({ ok: true, loginId: null });
 		expect(await confirmer()).toEqual({ outcome: 'confirmed', hasLoginId: false });
+	});
+
+	it('identifiant : transmis ; manquant ou faux → redemandé ; trop d’essais → lien coupé', async () => {
+		confirmStudentEmail.mockResolvedValue({ ok: false, reason: 'wrong_login_id' });
+		expect(await confirmer(JETON, ' noelie041 ')).toMatchObject({
+			status: 400,
+			data: { outcome: 'wrong_login_id', asksLoginId: true }
+		});
+		expect(confirmStudentEmail.mock.lastCall?.slice(2)).toEqual([JETON, 'noelie041']);
+		confirmStudentEmail.mockResolvedValue({ ok: false, reason: 'login_id_required' });
+		expect(await confirmer()).toMatchObject({ status: 400, data: { asksLoginId: true } });
+		confirmStudentEmail.mockResolvedValue({ ok: false, reason: 'blocked' });
+		expect(await confirmer(JETON, 'x')).toMatchObject({
+			status: 410,
+			data: { outcome: 'blocked' }
+		});
 	});
 
 	it('lien plus valable → 410 ; panne → 500, à réessayer', async () => {

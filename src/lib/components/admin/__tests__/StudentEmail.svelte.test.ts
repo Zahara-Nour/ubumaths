@@ -10,14 +10,16 @@ const VIDE = {
 	pendingEmail: null,
 	pendingExpiresAt: null,
 	pendingSentAt: null,
-	pendingTaken: false
+	pendingTaken: false,
+	pendingBlocked: false
 };
 const EN_ATTENTE = {
 	email: null,
 	pendingEmail: 'noelie@exemple.fr',
 	pendingExpiresAt: '2099-01-01T00:00:00Z',
 	pendingSentAt: '2026-12-27T10:00:00Z',
-	pendingTaken: false
+	pendingTaken: false,
+	pendingBlocked: false
 };
 
 describe('StudentEmail', () => {
@@ -82,6 +84,13 @@ describe('StudentEmail', () => {
 		repondre({ ...EN_ATTENTE, pendingSentAt: null, pendingTaken: true });
 		await render(StudentEmail, { studentId: ELEVE, hasLoginId: true });
 		await expect.element(page.getByText('sert déjà à un autre compte')).toBeVisible();
+	});
+
+	it('trop d’identifiants faux → le prof l’apprend, et peut renvoyer', async () => {
+		repondre({ ...EN_ATTENTE, pendingBlocked: true });
+		await render(StudentEmail, { studentId: ELEVE, hasLoginId: true });
+		await expect.element(page.getByText('5 identifiants faux')).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'Renvoyer' })).toBeEnabled();
 	});
 
 	it('« Annuler » une demande garde l’adresse confirmée', async () => {
