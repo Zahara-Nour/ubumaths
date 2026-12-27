@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V428 · L280 · M83 · C72 · D65 · T63 · E126
+Derniers numéros : V428 · L280 · M84 · C72 · D65 · T63 · E126
 
 ## Écarts
 
@@ -924,3 +924,4 @@ Derniers numéros : V428 · L280 · M83 · C72 · D65 · T63 · E126
 - V426 · bug visible · mathAST · développer ((√6 + √2)/4)² écrit 1/2 + √2√6/8 au lieu de 1/2 + √3/4 : un produit de racines n'est pas calculé dans une fraction (cos(π/12) ; revue de V411) · preuve : à la main · à faire
 - V427 · bug visible · mathAST · développer ((e^(ix) − e^(−ix))/(2i))² (linéariser sin²) laisse i² au dénominateur et e^(−ix)e^(ix) non calculé (revue de V411) · preuve : à la main · à faire
 - ~~V428 · bug visible · fiches · Page des modèles de mise en page (contenu/worksheets/templates), fenêtre « Templates par défaut », à 1000 px de large : l'étiquette du type dépasse de la carte (« Fiche d'exercices » sur « Minimaliste ») et touche le nom sur « Standard » et « Contrôle ». Vu dans le lot accents-styles-fiche, 2026-12-27 · preuve : à la main · à faire~~ · clos le 2026-12-27 (#4715, fenêtre à 768 px, étiquette sous le nom si la place manque)
+- M84 · code mort · jeux · Le classement des succès n'est monté par aucune page et la base le refuse à tout compte connecté : route src/routes/api/achievements/leaderboard/+server.ts, getAchievementLeaderboard (service.ts), AchievementLeaderboard.svelte et leurs tests à retirer · preuve : commande `test -d src/lib/server/achievements && ! test -f src/routes/api/achievements/leaderboard/+server.ts && ! test -f src/lib/components/achievements/AchievementLeaderboard.svelte` · à faire
