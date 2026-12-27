@@ -5,8 +5,8 @@
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
 - **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. Validés :
-  « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11) ; le suivant : « Parabole et
-  variations » (n° 12 à 18).
+  « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11), « Parabole et variations »
+  (n° 12 à 18) ; le suivant : « Équations » (n° 19 à 22).
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -67,7 +67,7 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 **Parabole et variations**
 
 12. Trouver le sommet et l'axe de symétrie d'une parabole
-13. Dire si une fonction du second degré a un maximum ou un minimum
+13. Trouver le maximum ou le minimum d'une fonction du second degré, et dire où il est atteint
 14. Dresser le tableau de variations d'une fonction du second degré
 15. Comparer deux images par une fonction du second degré
 16. Associer une parabole à son expression
@@ -148,7 +148,33 @@ N° 8 : trouver deux entiers de somme et de produit donnés va dans « m'entraî
     - M'entraîner : a = 1 (v1 de chacun).
     - Me tester : a ≠ 1 (v2 de chacun).
 
-**À supprimer** : `9adefa88`, une fois v2 et v3 reprises (v1 double la v1 de `604f83b7`).
+**Modèle partagé = jamais découpé ni supprimé sur place** : il sert à d'autres chapitres (relevé en prod du
+2026-12-27 : `1b1a6d7b`, `9adefa88`, `aab8e41c`, `56b1803f`, `1acb6d47`, `7efa9e79`, `493adeb4`, `f81b8735`
+servent aussi au second degré de 1re générale). On crée les nouveaux à côté. `9adefa88` : seulement retiré de
+ce chapitre-ci. `604f83b7`, `a9aece33`, `56b1803f`, `87140df3`, `aab8e41c` : aussi dans une série hors chapitre.
+
+**Parabole et variations : validé par David le 2026-12-27.**
+
+12. Sommet et axe de symétrie
+    - M'entraîner : `9f00da01`, `f81b8735`, `493adeb4`, lire le sommet sur la courbe (v4 de `56b1803f`).
+    - Me tester, sommet **et** axe demandés (tirés de `56b1803f`) : forme canonique (v1), factorisée (v3),
+      développée (v2).
+13. Maximum ou minimum, et où il est atteint
+    - M'entraîner : `1acb6d47`.
+    - Me tester, **2 à créer** : depuis la forme canonique, depuis la forme développée.
+14. Tableau de variations
+    - M'entraîner : `0113c53d` (phrase à compléter), `e539088a` (tableau, forme factorisée et ax² + c).
+    - Me tester, **2 à créer** : tableau depuis la forme canonique, depuis la forme développée.
+15. Comparer deux images — **découper `6ea9ece7`** (vérifier ce que tire chacune des 3 variations)
+    - M'entraîner : `6ea9ece7`, avec indice.
+    - Me tester : même côté de l'axe ; de part et d'autre de l'axe.
+16. Associer une parabole à son expression
+    - M'entraîner : ax² (v1), ax² + c (v2) de `7efa9e79`.
+    - Me tester : forme factorisée → courbe (v3), courbe → expression (v4) ; **à créer** forme canonique → courbe.
+17. Retrouver l'expression à partir de la parabole — **dédoubler `87140df3`**
+    - M'entraîner : sommet et point donnés par écrit (v3), a en fraction (v1).
+    - Me tester : on lit le sommet et un point (v2) ; **à créer** on lit les racines et un point.
+18. Lire sur une parabole : `eae2ff6a` (racines) et `80489c90` (signes de a et de Δ), dans les deux paquets.
 
 ## Modèles à revoir
 
