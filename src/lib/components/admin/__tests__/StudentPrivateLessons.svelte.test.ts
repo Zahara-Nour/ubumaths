@@ -18,6 +18,7 @@ const EN_ATTENTE = {
 		studentEmail: null,
 		grade: '4',
 		targetClassId: null,
+		className: 'Jade 4e',
 		expiresAt: '2099-01-03T10:00:00Z',
 		emailSentAt: '2026-12-27T10:00:00Z',
 		canResend: true
@@ -46,7 +47,7 @@ describe('StudentPrivateLessons', () => {
 
 	it('demande envoyée avec le niveau actuel → « En attente du parent »', async () => {
 		repondre(LIBRE, { ...EN_ATTENTE, emailSent: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, grade: '4' });
+		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
 		await userEvent.click(page.getByRole('button', { name: 'Passer en cours particulier' }));
 		await userEvent.fill(page.getByLabelText('Adresse du parent'), 'parent@exemple.fr');
 		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
@@ -58,13 +59,30 @@ describe('StudentPrivateLessons', () => {
 			parentEmail: 'parent@exemple.fr',
 			grade: '4',
 			targetClassId: 'new',
+			className: 'Jade 4e',
 			studentEmail: ''
 		});
 	});
 
+	it('nom pris : le refus garde la saisie, le repère ajouté part', async () => {
+		repondre(LIBRE);
+		fetchMock.mockResolvedValueOnce(new Response('{"message":"Nom déjà pris"}', { status: 409 }));
+		repondre(LIBRE, { ...EN_ATTENTE, emailSent: true });
+		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await userEvent.click(page.getByRole('button', { name: 'Passer en cours particulier' }));
+		await userEvent.fill(page.getByLabelText('Adresse du parent'), 'parent@exemple.fr');
+		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
+		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+		await expect.element(page.getByLabelText('Adresse du parent')).toHaveValue('parent@exemple.fr');
+		await userEvent.fill(page.getByLabelText('Nom de la classe'), 'Jade 4e mardi');
+		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
+		await expect.element(page.getByText(/nouvelle classe «\sJade 4e\s»/)).toBeVisible();
+		expect(JSON.parse(fetchMock.mock.calls[3][1].body).className).toBe('Jade 4e mardi');
+	});
+
 	it('annuler → de nouveau « Passer en cours particulier »', async () => {
 		repondre(EN_ATTENTE, LIBRE);
-		await render(StudentPrivateLessons, { studentId: ELEVE, grade: '4' });
+		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
 		await userEvent.click(page.getByRole('button', { name: 'Annuler la demande' }));
 		await expect
 			.element(page.getByRole('button', { name: 'Passer en cours particulier' }))
@@ -76,7 +94,7 @@ describe('StudentPrivateLessons', () => {
 		repondre(EN_ATTENTE);
 		fetchMock.mockResolvedValueOnce(new Response('{"message":"Aucune demande"}', { status: 409 }));
 		repondre({ ...LIBRE, alreadyIn: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, grade: '4' });
+		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
 		await userEvent.click(page.getByRole('button', { name: 'Renvoyer' }));
 		await expect.element(page.getByText(/En attente du parent/)).not.toBeInTheDocument();
 		expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -84,7 +102,7 @@ describe('StudentPrivateLessons', () => {
 
 	it('déjà en cours particulier : rien à l’écran', async () => {
 		repondre({ ...LIBRE, alreadyIn: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, grade: '4' });
+		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
 		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
 		await expect.element(page.getByText('Cours particuliers')).not.toBeInTheDocument();
 	});

@@ -60,6 +60,17 @@ function prenomNeuf(): string {
 	return `Orphe${'abcdefghijklmnopqrstuvwxyz'[numero % 26]}`;
 }
 
+/** Nom prévu par l'invitation, comme le crée `redeemInvitation`. */
+async function nomPrevu(mark: string | null): Promise<string | null> {
+	if (!mark) return null;
+	const { data } = await service
+		.from('private_lesson_invitations')
+		.select('class_name')
+		.eq('id', mark)
+		.maybeSingle();
+	return data?.class_name ?? null;
+}
+
 async function inviter(firstname = prenomNeuf()) {
 	const outcome = await createInvitation(service, expediteur, {
 		school: ecole,
@@ -67,6 +78,7 @@ async function inviter(firstname = prenomNeuf()) {
 		parentEmail: PARENT_EMAIL,
 		grade: '5',
 		targetClassId: null,
+		className: null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
@@ -117,7 +129,9 @@ async function creationInterrompue(opts: {
 		.select('id');
 	expect(profil).toHaveLength(1);
 
-	const classId = opts.groupId ?? (await nouvelleClasse(created.loginId.toUpperCase()));
+	const classId =
+		opts.groupId ??
+		(await nouvelleClasse((await nomPrevu(opts.mark)) ?? created.loginId.toUpperCase()));
 	await service.from('class_members').insert({ class_id: classId, student_id: created.userId });
 
 	const pg = await getPostgresClient();
@@ -321,7 +335,60 @@ describe('invitations de cours particulier : comptes orphelins (base locale)', (
 		expect(await existe(o.userId, o.classId)).toEqual({ compte: 0, classe: 1 });
 	});
 
-	it('classe vide plus ancienne au même nom (identifiant redonné) : gardée', async () => {
+	it('invitation d’avant le nom choisi : la classe à l’identifiant part avec le compte', async () => {
+		const inv = await inviter();
+		await service
+			.from('private_lesson_invitations')
+			.update({ class_name: null })
+			.eq('id', inv.id)
+			.select('id');
+		const o = await creationInterrompue({
+			firstname: inv.firstname,
+			mark: inv.id,
+			ageMs: 2 * 3600_000
+		});
+		await cleanupOrphanAccounts(service);
+		expect(await existe(o.userId, o.classId)).toEqual({ compte: 0, classe: 0 });
+	});
+
+	it('le parent a recommencé : la classe de même nom du second compte est gardée', async () => {
+		const inv = await inviter();
+		const o = await creationInterrompue({
+			firstname: inv.firstname,
+			mark: inv.id,
+			ageMs: 2 * 3600_000
+		});
+		const second = await TestData.profile().withRole('student').create();
+		const sienne = await nouvelleClasse((await nomPrevu(inv.id))!);
+		await service.from('class_members').insert({ class_id: sienne, student_id: second.id });
+		await cleanupOrphanAccounts(service);
+		expect(await existe(o.userId, o.classId)).toEqual({ compte: 0, classe: 0 });
+		expect((await existe(o.userId, sienne)).classe).toBe(1);
+	});
+
+	it('classe vide au même nom : née avec le compte → supprimée ; créée plus tard → gardée', async () => {
+		const pg = await getPostgresClient();
+		for (const [minutes, reste] of [
+			[1, 0],
+			[20, 1]
+		]) {
+			const inv = await inviter();
+			const o = await creationInterrompue({
+				firstname: inv.firstname,
+				mark: inv.id,
+				ageMs: 2 * 3600_000
+			});
+			await service.from('class_members').delete().eq('class_id', o.classId).select('id');
+			await pg.query(`update classes set created_at = $2 where id = $1`, [
+				o.classId,
+				new Date(Date.now() - 2 * 3600_000 + minutes * 60_000).toISOString()
+			]);
+			await cleanupOrphanAccounts(service);
+			expect(await existe(o.userId, o.classId)).toEqual({ compte: 0, classe: reste });
+		}
+	});
+
+	it('classe vide plus ancienne au même nom : gardée', async () => {
 		const inv = await inviter();
 		const o = await creationInterrompue({
 			firstname: inv.firstname,
@@ -331,7 +398,7 @@ describe('invitations de cours particulier : comptes orphelins (base locale)', (
 		const { data: ancienne, error } = await service
 			.from('classes')
 			.insert({
-				name: o.loginId.toUpperCase(),
+				name: (await nomPrevu(inv.id))!,
 				school_id: ecole.id,
 				grade: '5',
 				join_code: `OA${crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase()}`,

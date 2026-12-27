@@ -12,6 +12,7 @@ couvre:
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
   - src/lib/email-templates/private-lesson-transfer.ts
+  - src/lib/utils/private-lesson-class-name.ts
   - src/lib/email-templates/private-lesson-layout.ts
   - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
@@ -153,7 +154,8 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   niveau, codes de classe). L'élève qui a déjà un compte entre aussitôt dans ses classes ; les
   autres y entrent quand ils s'inscrivent avec la même adresse.
 - **« Cours particuliers »** : inviter un élève, quel que soit son âge (prénom, adresse du parent,
-  niveau, nouvelle classe ou classe existante pour un petit groupe). Le parent reçoit un lien
+  niveau, nouvelle classe ou classe existante pour un petit groupe). Le nom de la nouvelle classe est
+  proposé (« Jade 4e ») et se change ; s'il est déjà pris, y ajouter un repère (« Jade 4e mardi »). Le parent reçoit un lien
   valable 7 jours qui crée le compte de l'élève, dans sa classe, et enregistre son accord ; un seul
   courriel lui redit ensuite l'identifiant et lui donne le lien du carnet de liaison. On n'entre
   dans ces classes que par cette invitation : leur code n'est pas affiché et n'inscrit personne. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
@@ -360,8 +362,16 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `private_lesson_invitations.target_class_id` et vérifiée à l'envoi (`class_unavailable`). Classe
   archivée ou supprimée avant le clic du parent : l'élève reçoit une classe neuve, le parent n'est
   pas bloqué ; la liste des invitations le dit.
+  **Nom de la classe neuve** (S5, 2026-12-27) : champ prérempli avec le prénom et le niveau court
+  (`defaultClassName`, `src/lib/utils/private-lesson-class-name.ts`), gardé dans
+  `private_lesson_invitations.class_name`, colonne fermée aux comptes connectés. Refusé à l'envoi
+  (`class_name_taken`) si une classe active de l'école ou une invitation ouverte le porte déjà, casse
+  et espaces ignorés ; un nom pris **après** l'envoi ne bloque pas le parent. Groupe choisi : le
+  serveur garde un nom de secours, au cas où ce groupe serait archivé (non réservé : deux classes
+  peuvent alors porter le même nom, sans autre effet). Même règle sur la fiche d'un
+  élève qui a déjà un compte. L'identifiant, lui, ne sert qu'à se connecter.
   Une classe nommée d'après l'**identifiant** d'un de ses élèves (`JADE123`, classe neuve d'une
-  invitation) n'est jamais proposée, même renommée (son salon garde l'ancien nom) : un camarade y
+  invitation d'avant ce champ) n'est jamais proposée, même renommée (son salon garde l'ancien nom) : un camarade y
   lirait cet identifiant. Pour un petit groupe, créer d'abord une classe à son nom.
 - Actions `invite` (prénom, adresse du parent, niveau, classe), `resend`, `cancel`. Schémas :
   `src/lib/server/validation/private-lessons.ts` — mêmes règles de prénom et d'adresse que
@@ -419,7 +429,7 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   2. **Compte** par `createChildAuthUser` (`src/lib/server/child-registration.ts`, identifiant
      `prenom` + 3 chiffres, domaine fictif), **sans** code de classe : `handle_new_user` le crée en
      attente, puis le serveur le passe `approved` avec l'école et le niveau de l'invitation.
-  3. **Classe** choisie par l'admin si elle est encore active ; sinon une classe neuve, nommée d'après l'identifiant en majuscules (`JADE123`), école et niveau de
+  3. **Classe** choisie par l'admin si elle est encore active ; sinon une classe neuve au nom gardé dans l'invitation (`class_name`), école et niveau de
      l'invitation, année en cours (`current_school_year`), `registration_open = false`, code tiré
      par `generate_join_code` ; l'enfant y est inscrit (`class_members`).
   4. **CGU** (`terms_acceptances`), puis **consentement** : demande `parental_consents` à l'adresse
@@ -464,7 +474,7 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
     second compte), deux autres adresses de parents déjà actives (pas de place au carnet).
   - Page du parent : la même route, action `accept`, l'accord seul (`TransferConsent.svelte`).
   - Le passage : fonction SQL `apply_private_lesson_transfer`, **une transaction** (échec : rien n'a
-    changé, lien valable) : école, niveau, classe choisie ou neuve (« JADE L. », jamais
+    changé, lien valable) : école, niveau, classe choisie ou neuve (nom de la demande, « Jade 4e », jamais
     l'identifiant), classes des autres écoles archivées, accord avec sa preuve. Un élève mis entre-temps
     dans une classe de l'école y reste. Réponse perdue : le serveur relit et finit.
   - Ensuite, sans rien annuler en cas d'échec : carnet, confirmation de l'adresse de l'élève (sauf

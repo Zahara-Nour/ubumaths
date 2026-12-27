@@ -21,7 +21,8 @@ describe("entrées d'une invitation de cours particulier", () => {
 			firstname: 'Jade',
 			parentEmail: 'parent.jade@example.test',
 			grade: '5',
-			targetClassId: null
+			targetClassId: null,
+			className: null
 		});
 	});
 
@@ -34,6 +35,17 @@ describe("entrées d'une invitation de cours particulier", () => {
 			expect(
 				privateLessonInvitationCreateSchema.safeParse({ ...VALIDE, targetClassId }).success
 			).toBe(false);
+		}
+	});
+
+	it('nom de la classe : facultatif, espaces réduits, ponctuation simple', () => {
+		const lire = (className: unknown) =>
+			privateLessonInvitationCreateSchema.safeParse({ ...VALIDE, className });
+		expect(lire('  Jade 4e   mardi ').data?.className).toBe('Jade 4e mardi');
+		expect(lire("L'Étoile 1ère Spé").success).toBe(true);
+		expect(lire('   ').data?.className).toBeNull();
+		for (const nom of ['Jade <b>', 'http://x.y', 'x'.repeat(81), 'x'.repeat(201)]) {
+			expect(lire(nom).success).toBe(false);
 		}
 	});
 

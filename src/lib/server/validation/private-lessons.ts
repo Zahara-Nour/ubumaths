@@ -17,6 +17,7 @@ import {
 	studentEmailSchema
 } from './auth';
 import { gradeCodeSchema } from './grades';
+import { CLASS_NAME_MAX } from '#lib/utils/private-lesson-class-name.ts';
 
 /**
  * Même forme que la contrainte `private_lesson_invitations_parent_email` : une adresse que
@@ -40,6 +41,26 @@ const targetClassField = z
 	})
 	.transform((value) => (value === NEW_CLASS_CHOICE ? null : value));
 
+/**
+ * Nom de la classe neuve, facultatif : vide ou absent → null, le serveur prend « Jade 4e ».
+ * Lettres, chiffres et ponctuation simple : le nom s'affiche partout, jusque dans le salon.
+ */
+const classNameField = z
+	.string()
+	.max(200, 'Nom de la classe trop long')
+	.optional()
+	.transform((value) => value?.normalize('NFC').trim().replace(/\s+/g, ' ') || null)
+	.pipe(
+		z
+			.string()
+			.max(CLASS_NAME_MAX, 'Nom de la classe trop long')
+			.regex(
+				/^[\p{L}\p{M}\p{N} '’.+-]+$/u,
+				'Nom de la classe : lettres, chiffres, espaces, tirets et apostrophes seulement'
+			)
+			.nullable()
+	);
+
 /** Adresse de l'élève, facultative (D5) : champ vide ou absent → null. */
 const optionalStudentEmailField = z
 	.string()
@@ -54,7 +75,8 @@ export const privateLessonInvitationCreateSchema = z.object({
 	firstname: childFirstnameSchema,
 	parentEmail: parentEmailField,
 	grade: gradeCodeSchema,
-	targetClassId: targetClassField
+	targetClassId: targetClassField,
+	className: classNameField
 });
 
 /** « Passer en cours particulier », sur la fiche d'un élève qui a déjà un compte (S3). */
@@ -62,6 +84,7 @@ export const privateLessonTransferCreateSchema = z.object({
 	parentEmail: parentEmailField,
 	grade: gradeCodeSchema,
 	targetClassId: targetClassField,
+	className: classNameField,
 	studentEmail: optionalStudentEmailField
 });
 

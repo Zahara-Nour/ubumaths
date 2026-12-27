@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 4 mergée._
+_Mis à jour le 2026-12-27, PR 5 prête à ouvrir._
 
-- **État** : découpage terminé. PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et **déployées** (0.184.0) ; PR 4 (#4724, S3 : compte existant) mergée, migration `20261227123721` en prod, code à déployer (`deploy:prod` : David)
-- **Prochaine action** : appliquer la réponse de David sur le nom de la classe (petite migration si elle change), puis clore : verser le durable dans `docs/systeme/`, archiver ce journal
-- **En attente de David** : nom de la classe neuve d'un élève qui avait déjà un compte. « JADE L. » (choisi sans lui) convient-il, ou un autre, par exemple « Jade Lebrun » ?
+- **État** : PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et **déployées** (0.184.0) ; PR 4 (#4724, S3 : compte existant) mergée, migration `20261227123721` en prod, code à déployer. PR 5 (S5 : nom de la classe neuve) codée et testée
+- **Prochaine action** : ouvrir la PR 5, `pnpm pr:merger`, `db:migrate` de `20261227131312` ; puis clore : verser le durable dans `docs/systeme/`, archiver ce journal
+- **En attente de David** : rien (`deploy:prod` quand il voudra, après la PR 5)
 - **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : aucun (celui de la PR 4 est retiré)
+- **Worktree / branche** : `ubumaths-wt-parcours-inscription-nom-classe`, `feat/parcours-inscription-nom-classe`
 
 ## Demande de David (2026-12-27)
 
@@ -151,6 +151,21 @@ dans le compte.
 - Fiche des utilisateurs : l'école n'est envoyée que si elle a été changée.
 - Laissé : un parent qui avait déjà donné son accord n'est pas prévenu quand l'accord d'un autre
   parent le remplace pour « mot de passe oublié » (aucun élève dans ce cas en prod).
+
+## PR 5 (S5) : nom de la classe neuve
+
+Validé par David le 2026-12-27 (« comment m'y retrouver avec beaucoup d'élèves du même prénom, en
+collectant le moins possible ? ») :
+
+- **Identifiant** : inchangé, automatique, pour se connecter seulement.
+- **Nom de la classe** : champ prérempli « Jade 4e », modifiable, à l'invitation et au passage d'un
+  élève qui a déjà un compte. Déjà pris → l'admin ajoute un repère (« Jade 4e mardi »).
+- Les classes déjà créées gardent leur nom.
+
+Choix techniques : nom vérifié à l'envoi (classes actives et invitations ouvertes), jamais au clic du
+parent, qui n'est pas bloqué. Colonne `class_name` fermée aux comptes connectés : la liste de l'admin
+se lit en service role après `requireAdmin`. Ménage des orphelins : la classe se retrouve par ce nom,
+avec les mêmes gardes (seul élève, ou vide et née avec le compte), jamais le groupe choisi.
 
 ## Constats (code et prod lus le 2026-12-27)
 

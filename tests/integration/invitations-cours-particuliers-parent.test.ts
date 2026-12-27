@@ -117,6 +117,7 @@ async function inviter(
 		parentEmail: PARENT_EMAIL,
 		grade: options.grade ?? '5',
 		targetClassId: options.targetClassId ?? null,
+		className: null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
@@ -210,8 +211,8 @@ async function traces(firstname: string): Promise<{ users: number; classes: numb
 	const users = await pg.query(`select count(*)::int as n from auth.users where email like $1`, [
 		`${base}%@${CHILD_ACCOUNT_DOMAIN}`
 	]);
-	const classes = await pg.query(`select count(*)::int as n from classes where name like $1`, [
-		`${firstname.toUpperCase()}%`
+	const classes = await pg.query(`select count(*)::int as n from classes where name ilike $1`, [
+		`${firstname}%`
 	]);
 	return { users: users.rows[0].n, classes: classes.rows[0].n };
 }
@@ -303,7 +304,7 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 			.single();
 		expect(classe).toEqual({
 			id: outcome.classId,
-			name: outcome.loginId.toUpperCase(),
+			name: `${inv.firstname} 5e`,
 			school_id: ecole.id,
 			grade: '5',
 			school_year_id: anneeId,
@@ -468,8 +469,8 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 			// Tout existe à ce moment-là : on le relève, pour prouver ensuite que tout est parti.
 			const cree = await pg.query(
 				`select p.id as student, c.id as cls from profiles p, classes c
-				 where p.email like $1 and c.name = upper(split_part(p.email, '@', 1))`,
-				[`${inv.firstname.toLowerCase()}%@${CHILD_ACCOUNT_DOMAIN}`]
+				 where p.email like $1 and c.name = $2`,
+				[`${inv.firstname.toLowerCase()}%@${CHILD_ACCOUNT_DOMAIN}`, `${inv.firstname} 5e`]
 			);
 			expect(cree.rows).toHaveLength(1);
 			ids = cree.rows[0];
@@ -583,7 +584,10 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 	});
 
 	it('classe au nom de l’identifiant d’un élève : jamais proposée, même renommée', async () => {
-		const seul = await valider((await inviter()).token);
+		const avant = await inviter();
+		// Invitation d'avant le nom choisi : sa classe prend encore l'identifiant.
+		await service.from(TABLE).update({ class_name: null }).eq('id', avant.id).select('id');
+		const seul = await valider(avant.token);
 		expect(seul.ok).toBe(true);
 		if (!seul.ok) return;
 		const proposees = async () =>

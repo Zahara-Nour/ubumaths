@@ -19,6 +19,7 @@
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatGradeForDisplay, getGradeSelectItems } from '#lib/utils/grades.ts';
 	import { GRADE_CODES, type GradeCode } from '#lib/types/grades.ts';
+	import { CLASS_NAME_MAX, defaultClassName } from '#lib/utils/private-lesson-class-name.ts';
 
 	// Types
 
@@ -39,6 +40,11 @@
 	let parentEmail = $state('');
 	let grade = $state('');
 	let targetClassId = $state(NEW_CLASS);
+	/**
+	 * null = pas touché : le nom suit le prénom et le niveau. Remis à null quand le prénom change
+	 * (jamais « Jade 4e mardi » pour Léo) ou quand le champ est laissé vide.
+	 */
+	let typedClassName = $state<string | null>(null);
 	let sending = $state(false);
 	let busyId = $state<string | null>(null);
 
@@ -47,6 +53,9 @@
 		{ value: NEW_CLASS, label: 'Nouvelle classe' },
 		...data.classes.map((c) => ({ value: c.id, label: c.name }))
 	]);
+	let newClassName = $derived(
+		typedClassName ?? defaultClassName(firstname, GRADE_CODES.find((g) => g === grade) ?? null)
+	);
 	let formReady = $derived(firstname.trim() !== '' && parentEmail.trim() !== '' && grade !== '');
 
 	// Functions
@@ -97,6 +106,7 @@
 				parentEmail = '';
 				grade = '';
 				targetClassId = NEW_CLASS;
+				typedClassName = null;
 				await update({ reset: false });
 			} else if (result.type === 'failure') {
 				showResult(result.data as ActionResultData, false);
@@ -175,6 +185,7 @@
 						autocomplete="off"
 						required
 						bind:value={firstname}
+						oninput={() => (typedClassName = null)}
 					/>
 				</div>
 				<div class="space-y-1.5">
@@ -220,6 +231,24 @@
 						</p>
 					{/if}
 				</div>
+				{#if targetClassId === NEW_CLASS}
+					<div class="space-y-1.5 sm:col-span-2">
+						<Label for="invite-class-name">Nom de la classe</Label>
+						<Input
+							id="invite-class-name"
+							name="className"
+							maxlength={CLASS_NAME_MAX}
+							autocomplete="off"
+							aria-describedby="invite-class-name-help"
+							bind:value={() => newClassName, (value) => (typedClassName = value)}
+							onblur={() => (typedClassName = typedClassName?.trim() ? typedClassName : null)}
+						/>
+						<p id="invite-class-name-help" class="text-sm text-muted-foreground">
+							Visible de l’élève et de ses camarades. Si le nom est déjà pris, ajoutez un repère : «
+							Jade 4e mardi », « Jade 4e visio ». Ni nom de famille, ni difficulté scolaire.
+						</p>
+					</div>
+				{/if}
 				<div class="sm:col-span-2">
 					<Button type="submit" disabled={!canSend || !formReady || sending}>
 						{sending ? 'Envoi…' : 'Envoyer l’invitation'}
@@ -244,6 +273,8 @@
 										{#if invitation.target_class_id}
 											· {className(invitation.target_class_id) ??
 												'classe indisponible : une nouvelle sera créée'}
+										{:else if invitation.class_name}
+											· nouvelle classe «&nbsp;{invitation.class_name}&nbsp;»
 										{/if}
 										{#if invitation.transfer_student_id}
 											· a déjà un compte

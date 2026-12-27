@@ -10339,6 +10339,7 @@ export type Database = {
 					cancelled_at: string | null;
 					claimed_at: string | null;
 					class_id: string | null;
+					class_name: string | null;
 					created_at: string;
 					created_by: string | null;
 					email_sent_at: string | null;
@@ -10361,6 +10362,7 @@ export type Database = {
 					cancelled_at?: string | null;
 					claimed_at?: string | null;
 					class_id?: string | null;
+					class_name?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					email_sent_at?: string | null;
@@ -10382,6 +10384,7 @@ export type Database = {
 					cancelled_at?: string | null;
 					claimed_at?: string | null;
 					class_id?: string | null;
+					class_name?: string | null;
 					created_at?: string;
 					created_by?: string | null;
 					email_sent_at?: string | null;

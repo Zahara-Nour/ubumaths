@@ -51,6 +51,11 @@ export const INVITATION_MARK = 'private_lesson_invitation_id';
 
 /** Un compte plus jeune peut être en cours de création : jamais touché. */
 const MIN_AGE_MS = 60 * 60_000;
+/**
+ * La classe naît quelques secondes après le compte. Fenêtre courte : le nom (« Jade 4e ») n'est
+ * pas unique, une classe vide créée plus tard à la main n'est pas la sienne.
+ */
+const CLASS_BIRTH_WINDOW_MS = 5 * 60_000;
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 50;
 
@@ -96,21 +101,21 @@ async function markedUsers(service: Client): Promise<User[]> {
 }
 
 /**
- * Supprime la classe de l'orphelin : nommée d'après son identifiant, dans l'école de
- * l'invitation, dont il est le seul élève — ou, sans aucun élève (adhésion jamais
- * écrite), née dans l'heure qui suit le compte. Rend `false` si une suppression échoue.
+ * Supprime la classe de l'orphelin : au nom prévu par l'invitation (ou, avant ce champ, à son
+ * identifiant), jamais le groupe choisi par l'admin, dans l'école de l'invitation, dont il est le seul élève — ou, sans aucun élève (adhésion jamais
+ * écrite), née dans les 5 minutes qui suivent le compte. Rend `false` si une suppression échoue.
  */
 async function deleteOrphanClasses(
 	service: Client,
 	user: User,
 	loginId: string,
-	schoolId: string
+	invitation: { school_id: string; class_name: string | null; target_class_id: string | null }
 ): Promise<boolean> {
 	const { data: classes, error } = await service
 		.from('classes')
 		.select('id, created_at, class_members(student_id)')
-		.eq('school_id', schoolId)
-		.eq('name', loginId.toUpperCase())
+		.eq('school_id', invitation.school_id)
+		.eq('name', invitation.class_name ?? loginId.toUpperCase())
 		// La classe d'un orphelin naît fermée, après son compte : une classe plus ancienne
 		// de même nom (identifiant libéré puis redonné) n'est jamais la sienne.
 		.eq('registration_open', false)
@@ -122,13 +127,14 @@ async function deleteOrphanClasses(
 	const userCreated = new Date(user.created_at).getTime();
 	let ok = true;
 	for (const cls of classes ?? []) {
+		if (cls.id === invitation.target_class_id) continue;
 		const members = (cls.class_members ?? []).map((m) => m.student_id);
 		const onlyHim = members.length > 0 && members.every((id) => id === user.id);
 		const classCreated = new Date(cls.created_at).getTime();
 		const bornWithHim =
 			members.length === 0 &&
 			classCreated >= userCreated &&
-			classCreated - userCreated < MIN_AGE_MS;
+			classCreated - userCreated < CLASS_BIRTH_WINDOW_MS;
 		// Toute autre classe de ce nom n'est pas celle de l'orphelin.
 		if (!onlyHim && !bornWithHim) continue;
 		const { data, error: delError } = await service
@@ -154,7 +160,7 @@ async function handleMarkedUser(
 ): Promise<Verdict> {
 	const { data: invitation, error } = await service
 		.from('private_lesson_invitations')
-		.select('id, school_id, used_at, student_id')
+		.select('id, school_id, class_name, target_class_id, used_at, student_id')
 		.eq('id', invitationId)
 		.maybeSingle();
 	if (error) {
@@ -176,7 +182,7 @@ async function handleMarkedUser(
 
 	// La classe d'abord : si elle reste, le compte (et sa marque) aussi, et la nuit suivante
 	// recommence ; sans classe trouvée, l'étape passe.
-	if (!(await deleteOrphanClasses(service, user, loginId, invitation.school_id))) return 'failed';
+	if (!(await deleteOrphanClasses(service, user, loginId, invitation))) return 'failed';
 	if (!(await deleteChildAccount(service, user.id))) return 'failed';
 	logger.info(`Orphelin ${user.id} supprimé (invitation ${invitationId})`);
 	return 'deleted';

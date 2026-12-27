@@ -190,6 +190,7 @@ export async function requestTransfer(
 		parentEmail: string;
 		grade: GradeCode;
 		targetClassId: string | null;
+		className: string | null;
 		studentEmail: string | null;
 		createdBy: string;
 	},
@@ -240,6 +241,7 @@ export async function requestTransfer(
 			parentEmail,
 			grade: input.grade,
 			targetClassId: input.targetClassId,
+			className: input.className,
 			transfer: { studentId, studentEmail },
 			createdBy: input.createdBy
 		},
