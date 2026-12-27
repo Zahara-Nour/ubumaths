@@ -116,9 +116,16 @@ describe('développer avec i', () => {
 		);
 		if (explained.kind !== 'expanded' || explained.steps === null) throw new Error('sans étapes');
 
-		const last = explained.steps.raw.steps.at(-1);
-		expect(last && toLatex(last.globalAfter)).toBe(toLatex(explained.answer));
+		const last = explained.steps.raw.steps.at(-1)?.globalAfter;
+		if (last === undefined) throw new Error('sans dernière image');
+		expect(toLatex(last)).toBe(toLatex(explained.answer));
 		expect(toLatex(explained.answer)).toBe(written('\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{4}'));
+	});
+
+	it('(e^{iπ/12})³ : les termes en i se regroupent encore (revue de V426)', () => {
+		const source = '(\\frac{\\sqrt{6}+\\sqrt{2}}{4}+\\frac{\\sqrt{6}-\\sqrt{2}}{4}i)^3';
+
+		expect(developed(source)).toBe(written('\\dfrac{\\sqrt{2}}{2}+\\dfrac{\\sqrt{2}}{2}i'));
 	});
 
 	it('racine cinquième de l’unité : la partie réelle reste réduite (revue de V411)', () => {

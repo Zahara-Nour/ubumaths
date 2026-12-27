@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-divers-3
 date: 2026-12-27
-status: phase 0 proposée, réponse de David attendue
+status: PR ouverte
 ---
 
 # Lot d'écarts `mathast-divers-3`
@@ -10,15 +10,25 @@ status: phase 0 proposée, réponse de David attendue
 
 _Mis à jour le 2026-12-27._
 
-- **État** : les cinq écarts rejoués, tous vrais ; rien codé.
-- **Prochaine action** : après la réponse de David, tests rouges puis correction, revue Opus, une PR.
-- **En attente de David** : le tableau de la phase 0 ci-dessous.
-- **Pièges** : V426, ne pas calculer `√2√6` terme par terme dans `expand.ts`
-  (`withImaginaryFactorsReduced`) : la racine cinquième de l'unité ne se réduisait plus (revue de
-  V411) ; le faire sur la somme finie. Réponse et étapes de `.développer` doivent s'accorder.
+- **État** : phase 0 validée par David (« oui », 2026-12-27) ; les cinq écarts corrigés, revue
+  Opus faite et suivie ; PR ouverte.
+- **Prochaine action** : merger la PR (`pnpm pr:merger`), puis clore le lot (registre, `ecarts-lots.md`,
+  archive de ce journal).
+- **En attente de David** : rien.
+- **Pièges** : dans `expand.ts`, multiplier les racines d'entiers partout où elles se trouvent, fraction
+  en facteur comprise (`(√3√6/8)·i`), sinon les termes ne se regroupent plus.
 - **Worktree** : `../ubumaths-wt-ecarts-mathast-divers-3`, branche `fix/ecarts-mathast-divers-3`.
 
-## Phase 0 proposée à David (2026-12-27)
+## Revue Opus (2026-12-27)
+
+- Corrigés : `(e^{iπ/12})³` ne se réduisait plus ; `log(0,02) + cos(π/3)` laissait `cos(π/3)` écrit
+  (tout se calcule désormais, sauf le logarithme de décimal) ; `0,25^{0,5} + log(0,1)` redevenait une
+  expression au lieu de `−0,5` ; `√0`.
+- Suites du choix A, sans changement de valeur : `log(0,125)` reste écrit, `2 log(0,5) + 1` aussi.
+- Laissé : `(eˣ/2 + e/2)²` donne `½e^{x+1}` mais n'a plus d'étapes, comme `(eˣ + e)²` avant.
+- Comparés avant/après : environ 15 800 cas, aucune valeur fausse.
+
+## Phase 0 validée par David (2026-12-27)
 
 | Écart | Saisie                                   | Aujourd'hui                               | Proposé                     |
 | ----- | ---------------------------------------- | ----------------------------------------- | --------------------------- |

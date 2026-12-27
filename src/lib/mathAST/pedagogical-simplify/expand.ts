@@ -177,21 +177,29 @@ function withImaginaryFactorsReduced(product: MathNode): MathNode {
 		.reduce((left, right) => multiply(left, right, 'cross'));
 }
 
-/** `√n`, n entier écrit. */
+/** `√n`, n entier écrit non nul. */
 function isRootOfInteger(node: MathNode): boolean {
 	const argument = squareRootArgument(node);
-	return argument !== null && integerExponent(unwrapGrouping(argument)) !== null;
+	return argument !== null && (integerExponent(unwrapGrouping(argument)) ?? 0) > 0;
 }
 
 /**
- * Les racines d'entiers en facteur multipliées (`√2√6 → 2√3`), les autres facteurs
- * tels quels. Seulement elles : une racine d'une somme (`√(10 + 2√5)`) calculée dans
+ * Les racines d'entiers en facteur multipliées (`√2√6 → 2√3`), aussi au numérateur
+ * d'une fraction en facteur (`(√3√6/8)i`), les autres facteurs tels quels. Seulement elles : une racine d'une somme (`√(10 + 2√5)`) calculée dans
  * un seul terme ne se réduirait plus avec les autres (revue de V411).
  */
 function withIntegerRootsMultiplied(product: MathNode): MathNode {
-	const factors = flattenProductShallow(product).map(({ factor }) => factor);
+	const read = flattenProductShallow(product).map(({ factor }) => factor);
+	const factors = read.map((factor) => {
+		if (factor.type !== 'division') return factor;
+		const numerator = withIntegerRootsMultiplied(factor.numerator);
+		return numerator === factor.numerator ? factor : { ...factor, numerator };
+	});
 	const roots = factors.filter(isRootOfInteger);
-	if (roots.length < 2) return product;
+	if (roots.length < 2) {
+		if (factors.every((factor, index) => factor === read[index])) return product;
+		return factors.reduce((left, right) => multiply(left, right, 'cross'));
+	}
 	const written = roots.reduce((left, right) => multiply(left, right, 'cross'));
 	const value = exactValueToShow(written, { source: written });
 	const others = factors.filter((f) => !isRootOfInteger(f));
@@ -213,7 +221,7 @@ function withValuesComputed(term: MathNode): MathNode {
 			denominator: withImaginaryFactorsReduced(term.denominator)
 		};
 	}
-	const reduced = withImaginaryFactorsReduced(term);
+	const reduced = withIntegerRootsMultiplied(withImaginaryFactorsReduced(term));
 	const factors = flattenProductShallow(reduced).map(({ factor }) => factor);
 	const isValue = (f: MathNode) => isConstant(f) && f.type !== 'number';
 	const values = factors.filter(isValue);

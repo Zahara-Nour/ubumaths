@@ -501,7 +501,7 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
   `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal tapé reste (L170, choix A de David,
   2026-12-26) : `ln(0,1)`, `ln(1,5)`, alors que `ln(1/10) → −ln 10` ; de même pour `log` (`log(0,02)`,
   V418 ; `log(0,01) → −2`). La règle Q22 ne vaut que hors d'un logarithme (`hasDecimalOutsideLogarithm`) :
-  à côté, un décimal s'écrit en fraction, `ln(0,1) + 0,5 → 1/2 + ln(0,1)` (`withFractionsOutsideLogarithms`,
+  à côté, un décimal s'écrit en fraction, `ln(0,1) + 0,5 → 1/2 + ln(0,1)`, et tout le reste se calcule (`withDecimalLogarithmsKept`,
   V417, David, 2026-12-27). Un quotient de deux logarithmes — la borne d'un seuil — garde
   l'écriture de l'énoncé (« b » : `n > ln 1000 / ln 2`).
 - **Dénominateur commun** (Q23) : une somme dont tous les termes sont des fractions de même

@@ -16,7 +16,16 @@ import { canonicalForm } from '../normal';
 import { tidy } from '../tidy';
 import { decimalString, hasDecimalLiteral } from '../tidy/decimal';
 import { computeCost } from '../common/cost';
-import { delimiter, divide, euler, func, multiply, opposite, superscript } from '../factory';
+import {
+	delimiter,
+	divide,
+	euler,
+	func,
+	multiply,
+	opposite,
+	superscript,
+	variable
+} from '../factory';
 import {
 	isDelimiter,
 	isDivision,
@@ -28,7 +37,7 @@ import {
 	isSuperscript
 } from '../guards';
 import { findNodes, mapNode } from '../transforms';
-import { extractRational, numericNode, rationalToNode } from '../common/numeric';
+import { extractRational, numericNode } from '../common/numeric';
 import { divRational, negRational } from '../normal/rational';
 import { flattenSumShallow, flipSign, unflattenSum, type SignedTerm } from '../flatten';
 import { toLatex } from '../latex-generator';
@@ -113,16 +122,19 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 		const normalized = normalizeSafe(source);
 		if (normalized !== null) candidates.push(normalized);
 		candidates.push(source);
-		const fractions = withFractionsOutsideLogarithms(source);
-		if (fractions !== null) candidates.push(fractions);
 		const opened = withAbsoluteValuesOpened(source);
 		if (opened !== null) candidates.push(opened);
 	}
 	// Chaque candidate est jugée sous sa forme finale, dénominateur commun compris
 	// (`1/2 + √3/2` se compare en `(1 + √3)/2`)
-	const tidied = candidates.map((candidate) =>
-		withCommonDenominator(tidySafe(withLogarithmsOfPowers(tidySafe(toEulerPowers(candidate)))))
-	);
+	const finished = (candidate: MathNode) =>
+		withCommonDenominator(tidySafe(withLogarithmsOfPowers(tidySafe(toEulerPowers(candidate)))));
+	const tidied = candidates.map(finished);
+	// Une candidate déjà réduite à un nombre (`0,25^{0,5} + log(0,1) → −0,5`) l'emporte
+	if (source !== undefined && !tidied.some((candidate) => rationalOf(candidate) !== null)) {
+		const logarithmsKept = withDecimalLogarithmsKept(source);
+		if (logarithmsKept !== null) tidied.push(finished(logarithmsKept));
+	}
 	// Un décimal n'est gardé que s'il écrit exactement la valeur (Q22), ou dans un
 	// logarithme : `ln(0,1)`, pas `−ln 2 − ln 5` (L170, David, 2026-12-26)
 	const withoutDecimals = tidied.filter((candidate) => !hasDecimalOutsideLogarithm(candidate));
@@ -412,21 +424,29 @@ function hasDecimalOutsideLogarithm(node: MathNode): boolean {
 }
 
 /**
- * La source, ses décimaux écrits en fractions sauf dans un logarithme :
- * `ln(0,1) + 0,5` → `ln(0,1) + 1/2` (V417). `null` sans décimal des deux côtés :
- * les autres candidates suffisent.
+ * La source calculée, sauf ses logarithmes de décimaux, gardés tels que tapés :
+ * `ln(0,1) + 0,5` → `1/2 + ln(0,1)` (V417), `log(0,02) + cos(π/3)` →
+ * `1/2 + log(0,02)`. Chacun tient lieu de lettre pendant le calcul ; `log(0,01)`,
+ * qui vaut −2, se calcule. `null` si aucun n'est à garder.
  */
-function withFractionsOutsideLogarithms(source: MathNode): MathNode | null {
-	const isLogarithmOfDecimal = (n: MathNode) =>
-		isFunction(n) && LOGARITHMS.has(n.name) && hasDecimalLiteral(n);
-	const logarithms = findNodes(source, isLogarithmOfDecimal);
-	if (logarithms.length === 0 || !hasDecimalOutsideLogarithm(source)) return null;
-	const kept = new Set(logarithms.flatMap((logarithm) => findNodes(logarithm, isNumber)));
-	return mapNode(source, (current) => {
-		if (!isNumber(current) || kept.has(current) || !hasDecimalLiteral(current)) return current;
-		const value = extractRational(current);
-		return value === null ? current : delimiter('parentheses', rationalToNode(value));
+function withDecimalLogarithmsKept(source: MathNode): MathNode | null {
+	const kept = new Map<string, MathNode>();
+	const lettered = mapNode(source, (current) => {
+		if (!isFunction(current) || !LOGARITHMS.has(current.name)) return current;
+		if (!hasDecimalLiteral(current)) return current;
+		const value = normalizeSafe(current);
+		if (value === null || rationalOf(value) !== null) return current;
+		const letter = `logarithme:${toLatex(current)}`;
+		kept.set(letter, current);
+		return variable(letter);
 	});
+	if (kept.size === 0) return null;
+	const computed = normalizeSafe(lettered);
+	if (computed === null) return null;
+	const restored = mapNode(computed, (current) =>
+		current.type === 'variable' ? (kept.get(current.name) ?? current) : current
+	);
+	return withAbsoluteValuesOpened(restored) ?? restored;
 }
 
 /** `ln a / ln b`, au signe près : la forme de la borne d'un seuil de suite. */

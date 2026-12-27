@@ -226,7 +226,16 @@ describe('logarithme d’un décimal, à côté d’un autre décimal ou en base
 		['\\log(0.02)+0.5', '\\dfrac{1}{2} + \\log\\left( 0.02 \\right)'],
 		['\\log(0.01)', '-2'],
 		['\\log(0.001)+0.5', '-2.5'],
-		['\\log(\\frac{1}{2})', '-\\log\\left( 2 \\right)']
+		['\\log(\\frac{1}{2})', '-\\log\\left( 2 \\right)'],
+		// Le reste du calcul se fait (revue)
+		['\\log(0.02)+\\cos(\\frac{\\pi}{3})', '\\dfrac{1}{2} + \\log\\left( 0.02 \\right)'],
+		['\\ln(0.1)+0.5+\\cos(\\pi)', '\\ln\\left( 0.1 \\right) - \\dfrac{1}{2}'],
+		['\\log(0.02)+\\log(100)', '2 + \\log\\left( 0.02 \\right)'],
+		['\\ln(0.1)+1.5+\\log(0.1)', '\\dfrac{1}{2} + \\ln\\left( 0.1 \\right)'],
+		['\\log(0.02)+(1+\\sqrt{2})^2', '3 + \\log\\left( 0.02 \\right) + 2 \\sqrt{2}'],
+		['\\sqrt{(\\log(0.02))^2}', '-\\log\\left( 0.02 \\right)'],
+		// Un résultat entièrement calculé reste un nombre
+		['0.25^{0.5}+\\log(0.1)', '-0.5']
 	])('%s → %s', (input, expected) => {
 		expect(shown(input)).toBe(expected);
 	});
