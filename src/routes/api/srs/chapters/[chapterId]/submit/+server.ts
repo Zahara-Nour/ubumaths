@@ -31,11 +31,28 @@ import { requireConsent } from '#lib/server/middleware/consent.ts';
 import { chapterDeckParamsSchema, chapterReviewSubmitSchema } from '#lib/server/validation/srs.ts';
 import { loadChapterDeck, type ChapterDeck } from '#lib/server/srs/chapter-deck.ts';
 import { applyFsrsReview } from '#lib/server/srs/fsrs-actions.ts';
+import { fetchCourseCardTemplateIds } from '#lib/server/course-card-attempts.ts';
 import { recordSrsReviewAttempt } from '#lib/server/srs/srs-attempt.ts';
 import { helpedGrade } from '#lib/server/srs/answer-grade.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/srs/chapters/[chapterId]/submit/+server');
+
+/**
+ * Une carte de cours se juge toujours soi-même, quoi que dise le navigateur.
+ * Nature illisible : la trace reste « déclaré », la révision est déjà enregistrée.
+ */
+async function isCorrectable(
+	supabase: App.Locals['supabase'],
+	templateId: string
+): Promise<boolean> {
+	try {
+		return !(await fetchCourseCardTemplateIds(supabase, [templateId])).has(templateId);
+	} catch (err) {
+		logger.error('[srs/chapters/submit] Nature du modèle illisible :', err);
+		return false;
+	}
+}
 
 export const POST: RequestHandler = async ({ locals, params, request }) => {
 	const { user, profile } = await requireRole(locals, 'student');
@@ -58,7 +75,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	}
 
 	const { chapterId } = paramsValidation.data;
-	const { templateId, timeSpent, withHelp, answeredAsChoice } = bodyValidation.data;
+	const { templateId, timeSpent, withHelp, answeredAsChoice, corrected } = bodyValidation.data;
 	// Coup de pouce ouvert ou QCM : demi-réussite (« Difficile »), jamais une note plus haute
 	const grade = helpedGrade(bodyValidation.data.grade, withHelp || answeredAsChoice);
 	const supabase = locals.supabase;
@@ -94,14 +111,11 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		throw error(500, 'Impossible d’enregistrer la révision');
 	}
 
-	const attemptRecorded = await recordSrsReviewAttempt(
-		supabase,
-		user.id,
-		templateId,
-		grade,
+	const attemptRecorded = await recordSrsReviewAttempt(supabase, user.id, templateId, grade, {
 		withHelp,
-		answeredAsChoice
-	);
+		answeredAsChoice,
+		corrected: corrected && (await isCorrectable(supabase, templateId))
+	});
 
 	return Response.json({
 		success: true,

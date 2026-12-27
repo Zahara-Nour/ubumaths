@@ -662,7 +662,8 @@ et `daily_cap` ; « Nouveau tour de panse » et la panse pleine restent dits a p
 - **Regle** (`src/lib/server/buddy-struggle.ts`, `isLongStruggleWon`) : pour un modele, la 1re
   reussite **posterieure au debut de la serie** suit au moins **3 echecs sans reussite entre eux**,
   le premier au moins **7 jours** avant (dates de Paris). Traces corrigees seulement
-  (`source = 'auto'`), controles compris pour les echecs. Cartes de cours exclues.
+  (`source = 'auto'`), controles compris pour les echecs. Les revisions en saisie ou en QCM
+  comptent aussi depuis le 2026-12-27 ; les flash-cards, non. Cartes de cours exclues.
 - **Une seule fois, sans stockage** : une reussite plus tardive casse la regle d'elle-meme ; le
   debut de serie empeche une 2e serie du meme jour de refeter. Le client envoie la **duree** de la
   serie (`seriesElapsedMs`, 0 a 24 h), jamais une heure : le serveur en tire le debut avec sa

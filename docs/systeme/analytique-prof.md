@@ -93,8 +93,8 @@ révisions »…, `flag-type-label.ts`) ; « Marquer comme vu » le range parmi 
 
 - **Points du programme** : les points de son niveau qu'il a travaillés, dans l'ordre du programme,
   chacun avec l'icône de la grille et deux comptes : **Corrigé** (« 4 réussies sur 6 », jugé par
-  l'appli ou le prof) et **Déclaré** (ce que l'élève a dit de lui-même en flash-cards ou en
-  révision). La marque « seulement déclaré » signale un point que rien de corrigé ne confirme.
+  l'appli ou le prof, révisions en saisie ou en QCM comprises depuis le 2026-12-27) et **Déclaré** (ce
+  que l'élève a dit de lui-même en flash-cards). La marque « seulement déclaré » signale un point que rien de corrigé ne confirme.
 - **Contrôles** : sa meilleure note sur 20 à chaque contrôle qu'il a reçu (« 14/20 »), ou bien
   « Pas commencé », « En cours », « Rendu », « Non rendu, date limite passée », « Non rendu,
   contrôle archivé » ; un clic ouvre les résultats.
@@ -250,7 +250,7 @@ Onglet 📘 Connaissances :
   **notions** travaillées depuis la rentrée (même règle que C), dans l'ordre de l'arbre (branche ›
   notion, `placeInTree`), chacune avec son taux (« 64 % · 18 élèves ») ; un clic déplie ses
   **points**. Ne compte que le **prouvé** (sources `auto` + `teacher` : séries corrigées, contrôles,
-  prof) ; flash-cards et révision (déclaré) hors du taux, mention « Seulement déclaré » quand un point
+  prof) ; flash-cards, en série ou en révision (déclaré), hors du taux, mention « Seulement déclaré » quand un point
   ou une notion n'a que du déclaré. **Chaque élève pèse autant** : taux de chaque élève (justes /
   faites), puis moyenne des élèves ayant au moins une réponse prouvée. Moins de **3** élèves → « Pas
   assez de réponses » (`MIN_STUDENTS_FOR_RATE`). L'effectif reste affiché sous le seuil (voulu : il ne dit rien du résultat, et le prof lit déjà chaque réponse). Points : liens modèle → point vivants, niveau de la

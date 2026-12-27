@@ -120,6 +120,32 @@ describe('POST /api/srs/review/submit — répondu en QCM', () => {
 		ensureProgrammeDeckCard.mockReset().mockResolvedValue(undefined);
 	});
 
+	it('corrigée par l’application (saisie, QCM) : origine « corrigé », même note', async () => {
+		await reviser({ grade: 3, corrected: true });
+		await reviser({ grade: 3, corrected: true, answeredAsChoice: true });
+		await reviser({ grade: 1, corrected: true });
+		await reviser({ grade: 3 });
+		expect(traces.map((t) => [t.source, t.grade, t.place])).toEqual([
+			['auto', 3, 'review'],
+			['auto', 2, 'review'],
+			['auto', 1, 'review'],
+			['student_self', 3, 'review']
+		]);
+	});
+
+	it('carte de cours (ou modèle illisible) dite « corrigée » : reste « déclaré »', async () => {
+		modeleLu = {
+			options: { courseCard: true },
+			status: 'published',
+			question_template_points: []
+		} as never;
+		await reviser({ grade: 3, corrected: true });
+		// Modèle illisible (dépublié) : sa nature est inconnue, même réponse
+		modeleLu = null;
+		await reviser({ grade: 3, corrected: true });
+		expect(traces.map((t) => t.source)).toEqual(['student_self', 'student_self']);
+	});
+
 	it('juste en QCM : « Difficile » pour FSRS, trace « répondu en QCM »', async () => {
 		const response = await reviser({ grade: 3, answeredAsChoice: true });
 		expect(response.status).toBe(200);

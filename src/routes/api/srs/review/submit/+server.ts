@@ -3,7 +3,7 @@
  *
  * Refonte 2026-06-10 (Phase 2, lot L5) :
  * - À chaque review d'une carte template-based, insère 1 row dans `skill_attempts`
- *   (`student_self`, lieu `review`, `grade` conservé — `recordSrsReviewAttempt`).
+ *   (`auto` si l'application a corrigé, sinon `student_self` ; lieu `review`, `grade` conservé — `recordSrsReviewAttempt`).
  * - Le trigger PG recalcule `student_point_state` pour chaque point tagué.
  * - Si la carte est dans un deck autre que Programme, on l'ajoute aussi au Programme
  *   pour cohérence (idempotent) — sauf question de cours ou brouillon (Q113,
@@ -27,6 +27,7 @@ import { requireConsent } from '#lib/server/middleware/consent.ts';
 import { ensureProgrammeDeckCard } from '#lib/server/srs/programme-deck.ts';
 import { entersProgrammeDeck } from '#lib/server/srs/programme-deck-rule.ts';
 import { applyFsrsReview } from '#lib/server/srs/fsrs-actions.ts';
+import { isCourseCard } from '#lib/questions/course-card.ts';
 import { recordSrsReviewAttempt } from '#lib/server/srs/srs-attempt.ts';
 import { helpedGrade } from '#lib/server/srs/answer-grade.ts';
 import { rewardFinishedReviewSession } from '#lib/server/srs/review-session-reward.ts';
@@ -119,17 +120,18 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		}
 
 		// ----- NOUVEAU : INSERT skill_attempts pour cartes template-based -----
-		// Déclaré (`student_self`), lieu `review`, grade conservé, success = grade >= 2.
+		// Corrigé (`auto`, saisie ou QCM) ou déclaré (`student_self`), lieu `review`, grade conservé, success = grade >= 2.
 		// Trace partagée avec le paquet du chapitre (`recordSrsReviewAttempt`).
 		if (cardReferenceType === 'template' && card.template_id) {
-			const recorded = await recordSrsReviewAttempt(
-				supabase,
-				user.id,
-				card.template_id,
-				grade,
+			const recorded = await recordSrsReviewAttempt(supabase, user.id, card.template_id, grade, {
 				withHelp,
-				answeredAsChoice
-			);
+				answeredAsChoice,
+				// Une carte de cours se juge toujours soi-même, quoi que dise le navigateur
+				corrected:
+					body.corrected &&
+					card.question_templates !== null &&
+					!isCourseCard(card.question_templates)
+			});
 
 			// Non bloquant : la review FSRS reste enregistrée.
 			if (recorded) {

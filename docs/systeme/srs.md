@@ -110,7 +110,10 @@ dernière) envoie la note : juste → Réussi, fausse ou vide → Pas réussi, s
 à rattraper ; coup de pouce ouvert → demi-réussite, comme en flash-cards. Une carte de cours ou
 une carte personnelle n'a rien à taper : elle reste en flash-card au milieu d'une séance en
 saisie. La note part toujours de `/api/srs/review/submit` (ou du chapitre), déclarée par le
-navigateur comme avant.
+navigateur comme avant. Depuis le 2026-12-27, la trace d'une réponse en saisie ou en QCM est d'origine
+« corrigé » (`corrected` dans l'envoi) : elle compte dans le suivi du prof et pour les objectifs d'un
+chapitre comme une réponse de série. Flash-cards et cartes de cours restent « déclaré » ; le serveur
+refuse « corrigé » à une carte de cours. Les révisions d'avant ne sont pas réécrites.
 
 **En QCM** (chantier `revision-qcm`, décisions de David du 2026-12-17). Troisième bouton, « Lancer
 en QCM ». Chaque question qui le peut arrive en QCM : la bonne réponse et jusqu'à trois erreurs
@@ -249,7 +252,7 @@ Quatre sortes de paquets :
 | Fichier                               | Rôle                                                                                                                                                                                                                                                                  |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                                          |
-| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                                        |
+| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`auto` ou `student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                              |
 | `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).                     |
 | `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                          |
 | `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque.              |
@@ -288,7 +291,7 @@ sinon son nom reste sans lien.
 | ---------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api/skill-attempts`                           | POST                         | Trace d'une question de série libre (Flash-cards, Saisie, Contrôle blanc, Course), envoyée dès la réponse (`series-trace.ts`, seule voie : `FlashCard` n'envoie rien) : FSRS **puis** trace (`auto` ou `student_self`), puis Programme. |
 | `api/srs/review/due`                           | GET                          | Cartes dues d'un paquet (RPC `get_due_cards_for_deck`), filtres `states` et `all` (révision forcée).                                                                                                                                    |
-| `api/srs/review/submit`                        | POST                         | Révision d'une carte de paquet : FSRS, trace « déclaré » (lieu `review`), Programme, statistiques `srs_review_sessions`, forfait du Palotin.                                                                                            |
+| `api/srs/review/submit`                        | POST                         | Révision d'une carte de paquet : FSRS, trace « corrigé » ou « déclaré » (lieu `review`), Programme, statistiques `srs_review_sessions`, forfait du Palotin.                                                                             |
 | `api/srs/chapters/[chapterId]/due`             | GET                          | Séance du paquet calculé d'un chapitre (élève seul).                                                                                                                                                                                    |
 | `api/srs/chapters/[chapterId]/submit`          | POST                         | Réponse dans ce paquet : recalcul du paquet (modèle hors paquet → 403), FSRS à chaque réponse, trace.                                                                                                                                   |
 | `api/srs/decks`, `api/srs/decks/[id]`          | GET, POST / GET, PUT, DELETE | Paquets ; un paquet assigné ne se modifie ni ne se supprime. Statistiques par RPC `get_deck_stats` (« En cours » = `learning` + `relearning`).                                                                                          |
@@ -362,22 +365,22 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 
 ### Note ↔ réussite
 
-| Chemin                                          | Note FSRS                                            | Trace `skill_attempts`                 |
-| ----------------------------------------------- | ---------------------------------------------------- | -------------------------------------- |
-| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)           | `success`, source `auto`               |
-| Carte de cours, lieu `flash_cards` (même route) | idem                                                 | source `student_self` (toutes gardées) |
-| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)        | `student_self`, lieu `review` (¹)      |
-| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again (⁴)                       | `auto`, lieu `evaluation` (²)          |
-| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                   | `auto`, lieu `descente` (³)            |
-| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)      | `auto`, lieu `grand_prix` (⁶)          |
-| Comptes de Mère Ubu (`rendreGrille`)            | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)          |
-| Épures d'Achras (`rendreEpure`)                 | juste, même trop longue → Good (3), faux → Again (1) | `auto`, lieu `recreation` (⁷)          |
-| Péages d'Empoche-les-Bains (`rendrePeage`)      | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)          |
+| Chemin                                          | Note FSRS                                            | Trace `skill_attempts`                                    |
+| ----------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| Question interactive (`api/skill-attempts`)     | juste → Good (3), faux → Again (1) (⁴) (⁵)           | `success`, source `auto`                                  |
+| Carte de cours, lieu `flash_cards` (même route) | idem                                                 | source `student_self` (toutes gardées)                    |
+| Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)        | `auto` (saisie, QCM) ou `student_self`, lieu `review` (¹) |
+| Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again (⁴)                       | `auto`, lieu `evaluation` (²)                             |
+| Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                   | `auto`, lieu `descente` (³)                               |
+| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)      | `auto`, lieu `grand_prix` (⁶)                             |
+| Comptes de Mère Ubu (`rendreGrille`)            | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)                             |
+| Épures d'Achras (`rendreEpure`)                 | juste, même trop longue → Good (3), faux → Again (1) | `auto`, lieu `recreation` (⁷)                             |
+| Péages d'Empoche-les-Bains (`rendrePeage`)      | juste → Good (3), faux → Again (1)                   | `auto`, lieu `recreation` (⁷)                             |
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
 L'écran n'envoie que 1 ou 3, et l'API refuse les autres notes (400). La heatmap d'activité et l'anti-triche (`srs_vs_quiz_gap`) traitent `student_self` au lieu
-`review` comme une ancienne trace `srs`.
+`review` comme une ancienne trace `srs` ; une révision `auto` compte du côté « corrigé ».
 
 (²) Écrite au client service (`attemptsClient`) : la policy élève refuse le lieu `evaluation`. Durées
 et fin calculées par `evaluationTraceOf` ([evaluations.md](evaluations.md), envoi d'une copie).
@@ -398,8 +401,8 @@ refuse `recreation`) ; ni graine, ni durée, ni réponse ([jeux-et-economie.md](
 [questions.md](questions.md)) : juste → **Hard (2)**, demi-réussite, la question revient plus tôt ;
 faux → Again (1). `answerGrade` (`src/lib/server/srs/answer-grade.ts`), commun aux deux chemins ; la
 trace porte `answered_as_choice` (CHECK : source `auto`, lieux `typing`, `mock_test`, `number_race`,
-`evaluation`, et depuis le 2026-12-17 la révision : source `student_self`, lieu `review`, migration
-`20261217094730_trace_qcm_en_revision.sql`). En révision (« Lancer en QCM »), la note est
+`evaluation`, et depuis le 2026-12-17 la révision : lieu `review`, source `student_self`, migration
+`20261217094730_trace_qcm_en_revision.sql`, puis aussi `auto`, `20261227150032_revision_corrigee_en_qcm.sql`). En révision (« Lancer en QCM »), la note est
 ramenée par `helpedGrade` et la trace écrite par `recordSrsReviewAttempt`. En série libre, le navigateur le déclare (même limite que « Réussi » en Flash-cards) ;
 en contrôle, le serveur le lit sur la copie figée. `success` reste vrai : le suivi des points du
 programme compte la réussite (décision Q1 du 2026-11-22).

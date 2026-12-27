@@ -5,7 +5,7 @@
  * Chantier `objectifs-chapitre`, étape 3 (phase 0 validée par David le
  * 2026-12-27). Un objectif qui a au moins un modèle « me tester » PUBLIÉ n'a
  * plus de case : son état se calcule, avec la règle des séries
- * (`server/series-mastery`), moins les réponses données coup de pouce ouvert et les auto-évaluées (flash-cards, révisions).
+ * (`server/series-mastery`), moins les réponses données coup de pouce ouvert et les auto-évaluées (flash-cards).
  * Un modèle en brouillon ou disparu, une carte de cours ne comptent pas ; s'il n'en reste aucun,
  * l'objectif garde sa case.
  *

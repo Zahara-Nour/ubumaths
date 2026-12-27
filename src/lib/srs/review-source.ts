@@ -105,21 +105,26 @@ export function submitRequest(
 	grade: 1 | 3,
 	timeSpent: number,
 	/** Coup de pouce ouvert (idée 5) : le serveur ramène « Réussi » à « Difficile » */
-	withHelp = false
+	withHelp = false,
+	/** Corrigée par l'application (saisie, QCM), et non jugée par l'élève */
+	corrected = false
 ): { url: string; body: Record<string, unknown> } {
-	const help = withHelp ? { withHelp: true } : {};
+	const flags = {
+		...(withHelp && { withHelp: true }),
+		...(corrected && { corrected: true })
+	};
 	// Question posée en QCM (chantier `revision-qcm`) : le serveur ramène « Réussi » à « Difficile »
 	const choice =
 		card.kind === 'template' && isAnsweredAsChoice(card.instance) ? { answeredAsChoice: true } : {};
 	if (source.kind === 'chapter') {
 		return {
 			url: `/api/srs/chapters/${encodeURIComponent(source.chapterId)}/submit`,
-			body: { templateId: card.key, grade, timeSpent, ...help, ...choice }
+			body: { templateId: card.key, grade, timeSpent, ...flags, ...choice }
 		};
 	}
 	return {
 		url: '/api/srs/review/submit',
-		body: { cardId: card.key, deckId: source.deckId, grade, timeSpent, ...help, ...choice }
+		body: { cardId: card.key, deckId: source.deckId, grade, timeSpent, ...flags, ...choice }
 	};
 }
 

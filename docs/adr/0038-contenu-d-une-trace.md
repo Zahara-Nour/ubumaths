@@ -28,7 +28,8 @@ Une trace **par question, écrite dès la réponse** :
 - **gardé** : élève, modèle, réussi, date ; **origine** à trois valeurs : **corrigé** (par l'appli) ·
   **déclaré** (auto-évaluation) · **prof** ; en base, les valeurs `auto` / `student_self` / `teacher`
   restent, `srs` n'est plus écrit et les anciennes traces `srs` se lisent « déclaré », sans réécriture
-  (2026-11-11) ;
+  (2026-11-11) ; une révision en saisie ou en QCM, corrigée par l'appli, est « corrigé » (David,
+  2026-12-27 ; avant, toute révision était « déclaré ») ;
 - **lieu** de la réponse : Flash-cards, Saisie, Contrôle blanc, Course aux nombres, révision ou
   **contrôle** (En classe ne laisse pas de trace d'élève) ;
 - pour les formes chronométrées (Contrôle blanc, Course aux nombres) et le contrôle : **durée de

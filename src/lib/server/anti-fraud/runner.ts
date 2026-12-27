@@ -212,7 +212,8 @@ async function loadAttempts(
 
 	const all = (attempts ?? []) as unknown as AttemptEntry[];
 	return {
-		// Révisions : `srs` avant l'ADR 0038, puis « déclaré » au lieu `review`
+		// Révisions jugées par l'élève : `srs` avant l'ADR 0038, puis « déclaré » au lieu
+		// `review` ; corrigées par l'application (saisie, QCM), elles sont `auto`
 		srs: all.filter(
 			(a) => a.source === 'srs' || (a.source === 'student_self' && a.place === 'review')
 		),

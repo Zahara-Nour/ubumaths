@@ -12,11 +12,13 @@
  *
  * - Révision en QCM (chantier `revision-qcm`, Q6 tranchée par David le
  *   2026-12-17) : vrai aussi pour une révision (`student_self`, lieu `review`),
- *   la note déjà ramenée à « Difficile » par le serveur. Une révision `auto`,
- *   ou une autre trace auto-évaluée, reste refusée.
+ *   la note déjà ramenée à « Difficile » par le serveur. Depuis le 2026-12-27
+ *   (chantier `objectifs-chapitre`), une révision corrigée par l'application
+ *   s'écrit `auto` : acceptée aussi. Une autre trace auto-évaluée reste refusée.
  *
  * DOIVENT échouer sans la migration `…_trace_repondu_en_qcm.sql` ; le test
- * « en révision » sans `…_trace_qcm_en_revision.sql`.
+ * « en révision » sans `…_trace_qcm_en_revision.sql` ; « révision corrigée » sans
+ * `…_revision_corrigee_en_qcm.sql`.
  *
  * `pnpm db:start` puis `pnpm test:integration tests/integration/trace-repondu-en-qcm.test.ts`.
  */
@@ -24,6 +26,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
+import { recordSrsReviewAttempt } from '#lib/server/srs/srs-attempt.ts';
 
 import {
 	createServiceRoleClient,
@@ -167,6 +170,22 @@ describe('trace « répondu en QCM » : formes acceptées', () => {
 		]);
 	});
 
+	it('révision corrigée, en QCM : écrite « corrigé » par le chemin des révisions', async () => {
+		const { studentId, client, templateId } = await studentWithTemplate();
+		const recorded = await recordSrsReviewAttempt(client, studentId, templateId, 2, {
+			answeredAsChoice: true,
+			corrected: true
+		});
+		expect(recorded).toBe(true);
+		const { data } = await client
+			.from('skill_attempts')
+			.select('source, place, answered_as_choice, success')
+			.eq('template_id', templateId);
+		expect(data).toEqual([
+			{ source: 'auto', place: 'review', answered_as_choice: true, success: true }
+		]);
+	});
+
 	it('en QCM accepté en contrôle (écrit par le serveur)', async () => {
 		const { studentId, templateId } = await studentWithTemplate();
 		const { code } = await insertTrace(service, studentId, templateId, {
@@ -180,7 +199,6 @@ describe('trace « répondu en QCM » : formes acceptées', () => {
 describe('trace « répondu en QCM » : formes refusées (CHECK, 23514)', () => {
 	const refused: Array<[string, TraceColumns]> = [
 		['en Flash-cards', { place: 'flash_cards', answered_as_choice: true }],
-		['en révision corrigée par l’application', { place: 'review', answered_as_choice: true }],
 		['sans lieu', { place: null, answered_as_choice: true }],
 		['auto-évaluée', { place: 'typing', source: 'student_self', answered_as_choice: true }]
 	];
