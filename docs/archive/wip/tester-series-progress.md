@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, après #4703 ; PR 2 ouverte._
+_Chantier clos le 2026-12-27._
 
-- **État** : PR 1 (#4703, séries) mergée. PR 2 (exercices, fiches, objectifs de l'aperçu) relue, vérifiée à l'écran, en CI.
-- **Prochaine action** : au merge de la PR 2, clore le chantier (archiver ce journal).
-- **En attente de David** : rien.
-- **Pièges** : les pages `dashboard/student/**` refusent un prof (`+layout.server.ts`) ; la page élève d'un exercice écrit (`view`, `complete`), celle d'une fiche aussi (maîtrise, signalements, réglages du PDF) : l'aperçu ne doit rien écrire.
-- **Worktree / branche** : PR 2 `../ubumaths-wt-apercu-fidele`, `feat/apercu-modele-fidele` (partie de la branche de la PR 1).
+- **État** : PR 1 (#4703, séries) et PR 2 (#4706, exercices, fiches, objectifs) mergées. Pas encore en production à cette date.
+- **Prochaine action** : aucune. Le durable est dans `docs/systeme/cours-et-chapitres.md`, `questions.md`, `exercices.md` et `fiches-et-pdf.md`.
 
 ## Demande de David (2026-12-27)
 
@@ -60,3 +57,5 @@ Cette demande **remplace** la réponse Q1 = (b) du chantier `apercu-modele-chapi
   plusieurs déclinaisons comptait trop d'exercices. Écarts assumés avec l'élève : pas de bouton de
   révision ni de nom de classe, tuteur remplacé par une phrase, signalement d'erreur non envoyé,
   « Un souci ? » actif.
+- 2026-12-27 : PR 2, CI rouge puis corrigée : la fiche de l'élève n'avait pas de `<h1>` (la garde ne
+  voyait que celui du rendu Markdown), son titre en est un ; API préchargée dans ses tests.
