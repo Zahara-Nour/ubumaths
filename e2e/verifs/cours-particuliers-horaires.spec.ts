@@ -135,3 +135,64 @@ test('cours datés : ajouter, répéter, déplacer, annuler, rétablir, arrêter
 	await page.screenshot({ path: `${SHOTS}/cahier.png`, fullPage: true });
 	await expect(page.getByText('Cours prévu').first()).toBeVisible();
 });
+
+test('vacances : à la main, un cours régulier saute, se maintient, puis ressaute ; académie', async ({
+	page
+}) => {
+	test.setTimeout(120_000);
+	await sql(`delete from class_lessons where class_id = $1`, [classId]);
+	const statuses = async () => (await lessons()).map((l) => l.status);
+
+	await login(page, TEACHER.email, TEACHER.password);
+	await page.goto(`/dashboard/teacher/classes?classe=${classId}`);
+	await page.waitForLoadState('networkidle');
+	const panel = page.getByRole('tabpanel');
+	const dialog = page.getByRole('dialog');
+	await expect(panel.getByText('Aucune : les cours ont lieu toute l’année.')).toBeVisible();
+
+	// À la main : le deuxième mercredi est en vacances
+	await panel.getByRole('button', { name: 'Régler les vacances' }).click();
+	await choose(page, 'Quelles vacances', 'Écrites à la main');
+	await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(panel.getByText('Écrites à la main.')).toBeVisible();
+	await panel.getByRole('button', { name: 'Ajouter des vacances' }).click();
+	await dialog.getByLabel('Nom').fill('ZZ Pause');
+	await dialog.getByLabel('Du', { exact: true }).fill(upcoming(3, 1));
+	await dialog.getByLabel('Au', { exact: true }).fill(upcoming(3, 1));
+	await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(panel.getByText('ZZ Pause')).toBeVisible();
+
+	await panel.getByRole('button', { name: 'Ajouter un cours' }).click();
+	await dialog.getByLabel('Jour').fill(upcoming(3));
+	await dialog.getByLabel('Début').fill('10:05');
+	await choose(page, 'Répétition', 'Chaque semaine');
+	await dialog.getByLabel('Jusqu’au (facultatif)').fill(upcoming(3, 2));
+	await expect(dialog.getByText('Cours aussi pendant les vacances')).toBeVisible();
+	await page.screenshot({ path: `${SHOTS}/vacances-ajouter.png` });
+	await dialog.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	await expect(page.getByText('3 cours ajoutés, dont 1 pendant les vacances')).toBeVisible();
+	expect(await statuses()).toEqual(['planned', 'skipped', 'planned']);
+	await page.screenshot({ path: `${SHOTS}/vacances-liste.png`, fullPage: true });
+	await page.setViewportSize(PHONE);
+	await panel.getByText('Prochains cours').scrollIntoViewIfNeeded();
+	await page.screenshot({ path: `${SHOTS}/vacances-telephone.png` });
+	await page.setViewportSize({ width: 1280, height: 800 });
+
+	await panel.getByRole('button', { name: 'Maintenir la série' }).click();
+	await expect(panel.getByText('Chaque semaine, vacances comprises').first()).toBeVisible();
+	expect(await statuses()).toEqual(['planned', 'planned', 'planned']);
+	await panel.getByRole('button', { name: 'Sauter les vacances' }).click();
+	await expect(panel.getByRole('button', { name: 'Maintenir la série' })).toBeVisible();
+	expect(await statuses()).toEqual(['planned', 'skipped', 'planned']);
+
+	// Académie : dates officielles (réseau), la période écrite à la main est remplacée
+	await panel.getByRole('button', { name: 'Régler les vacances' }).click();
+	await choose(page, 'Quelles vacances', 'Celles d’une académie');
+	await choose(page, 'Académie', 'Lyon');
+	await page.screenshot({ path: `${SHOTS}/vacances-academie-choix.png` });
+	await dialog.getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(panel.getByText('Académie : Lyon.')).toBeVisible({ timeout: 15_000 });
+	await expect(panel.getByText('ZZ Pause')).toHaveCount(0);
+	await expect(panel.getByText(/^Vacances d/).first()).toBeVisible();
+	await page.screenshot({ path: `${SHOTS}/vacances-academie.png`, fullPage: true });
+});
