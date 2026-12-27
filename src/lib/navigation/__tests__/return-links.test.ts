@@ -20,7 +20,10 @@ import {
 	reviewModeOf,
 	templatePreviewHref,
 	templatePreviewReturn,
-	fromTemplatePreview
+	fromTemplatePreview,
+	fromTemplateEditor,
+	fromClassChapter,
+	CART_RETURN
 } from '../return-links';
 
 const params = (query: string) => new URLSearchParams(query);
@@ -347,5 +350,40 @@ describe('aperçu d’un modèle de chapitre (prof)', () => {
 		expect(templatePreviewReturn(params('depuis=apercu-modele'))).toBeNull();
 		expect(templatePreviewReturn(params('depuis=apercu-modele&modele=../../admin'))).toBeNull();
 		expect(templatePreviewReturn(params(`depuis=ailleurs&modele=${T}`))).toBeNull();
+	});
+});
+
+describe('série testée par le prof (chantier `tester-series`)', () => {
+	const T = '11111111-1111-4111-8111-111111111111';
+	const C = '22222222-2222-4222-8222-222222222222';
+	const LIEN = '/automaths/test?modeles=abc&mode=flash';
+	const retour = (href: string) => practiceReturn(new URL(href, 'http://x').searchParams);
+
+	it('revient à l’aperçu, au modèle ou au chapitre, selon la page de départ', () => {
+		expect(retour(fromTemplatePreview(LIEN, T)).href).toBe(templatePreviewHref(T));
+		expect(retour(fromTemplateEditor(LIEN, T))).toEqual({
+			href: `/dashboard/teacher/contenu/templates/${T}`,
+			label: 'Retour au modèle'
+		});
+		expect(retour(fromClassChapter(LIEN, C, T))).toEqual({
+			href: `/dashboard/teacher/cours/${C}/${T}`,
+			label: 'Retour au chapitre'
+		});
+	});
+
+	it('garde les paramètres de la série', () => {
+		const url = new URL(fromTemplateEditor(LIEN, T), 'http://x');
+		expect(url.searchParams.get('modeles')).toBe('abc');
+		expect(url.searchParams.get('mode')).toBe('flash');
+	});
+
+	it('identifiant mal formé : retour ordinaire, jamais une adresse libre', () => {
+		for (const query of [
+			'depuis=modele-chapitre&modele=../../admin',
+			'depuis=chapitre-classe&classe=../x&chapitre=' + T,
+			`depuis=chapitre-classe&classe=${C}`
+		]) {
+			expect(retour(`/automaths/test?${query}`)).toEqual(CART_RETURN);
+		}
 	});
 });

@@ -6,10 +6,10 @@
 	Le plan arrive DÉJÀ rangé et filtré par `buildTemplatePreview` : ne rien
 	filtrer ici. Mêmes composants que le lien de consultation (`ResourceRow`,
 	`ChapterSeriesCard`, `ChapterCheckBlock`) ; pas de cases d'objectifs, pas de
-	maîtrise, pas de révision.
+	révision.
 
-	Chaque ressource ouvre la page que le professeur a déjà pour elle, qui
-	revient ici (`?depuis=apercu-modele`).
+	Une série se lance comme chez l'élève ; exercice et fiche ouvrent la page que le
+	professeur a déjà. Toutes reviennent ici (`?depuis=apercu-modele`).
 -->
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -143,7 +143,7 @@
 				</section>
 			{/each}
 			{#if data.preview.checkBlock.length > 0}
-				<ChapterCheckBlock parts={data.preview.checkBlock} />
+				<ChapterCheckBlock parts={data.preview.checkBlock} mastery={data.preview.checkMastery} />
 			{/if}
 		</div>
 	{/if}

@@ -81,6 +81,7 @@
 	import {
 		GripVertical,
 		Pencil,
+		Play,
 		Trash2,
 		Plus,
 		Check,
@@ -127,6 +128,8 @@
 	type SeriesRow = Placed &
 		Pick<ChapterSeries, 'form' | 'seriesId'> & {
 			title: string | null;
+			/** Lien qui lance la série comme chez l'élève ; absent ou `null` = rien à lancer. */
+			launchHref?: string | null;
 			/** Type de série : une série typée va dans la zone « Je vérifie que j'ai compris ». */
 			seriesType?: ChapterSeries['seriesType'];
 			/** Rangement dans cette zone (partie, groupe), comme chez l'élève. */
@@ -281,6 +284,8 @@
 		seriesForm?: ChapterSeries['form'];
 		/** Série seulement : sa page de modification (titre, notion, type de série). */
 		editUrl?: string;
+		/** Série seulement : la lancer comme un élève (« Tester »). */
+		testUrl?: string | null;
 		/** Exercice Blocs seulement : archivé, il ne se publie plus. */
 		archived?: boolean;
 		/** Élément du modèle relié par ce chapitre : il se masque, il ne se retouche pas. */
@@ -499,7 +504,8 @@
 			...etat(cs),
 			openUrl: null,
 			seriesForm: cs.form,
-			editUrl: `/dashboard/teacher/series/${cs.seriesId}/edit`
+			editUrl: `/dashboard/teacher/series/${cs.seriesId}/edit`,
+			testUrl: cs.launchHref
 		};
 	}
 
@@ -1081,6 +1087,19 @@
 					{forme.label}
 				</Button>
 			</form>
+		{/if}
+
+		{#if ressource.testUrl}
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				class="shrink-0"
+				href={ressource.testUrl}
+				aria-label="Tester {ressource.label}"
+				title="Tester la série comme un élève"
+			>
+				<Play class="h-4 w-4" />
+			</Button>
 		{/if}
 
 		{#if ressource.kind === 'series' && ressource.editUrl && !ressource.linked}

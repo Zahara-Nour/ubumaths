@@ -80,6 +80,9 @@ import {
 	type TeacherChapterBlockly
 } from '#lib/server/chapter-blockly.ts';
 import { toSeriesType } from '#lib/validation/series-type.ts';
+import { buildSeriesLink } from '#lib/validation/series.ts';
+import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { fromTemplateEditor } from '#lib/navigation/return-links.ts';
 import type { ChapterSeries } from '#lib/types/chapters.ts';
 
 // Types
@@ -90,7 +93,7 @@ interface TemplateEditorData {
 	series: (TemplateSeries &
 		Pick<
 			ChapterSeries,
-			'title' | 'seriesType' | 'notion' | 'notionPart' | 'groupName' | 'partName'
+			'title' | 'launchHref' | 'seriesType' | 'notion' | 'notionPart' | 'groupName' | 'partName'
 		>)[];
 	exerciseDetails: Record<string, { title: string | null }>;
 	availableExercises: { id: string; title: string | null }[];
@@ -191,7 +194,7 @@ async function enrichTemplateContent(
 		seriesIds.length > 0
 			? supabase
 					.from('series')
-					.select('id, title, series_type, notion_node_id, group_name, part_name')
+					.select('id, title, items, series_type, notion_node_id, group_name, part_name')
 					.in('id', seriesIds)
 			: Promise.resolve({ data: [], error: null }),
 		supabase
@@ -233,6 +236,7 @@ async function enrichTemplateContent(
 	const serieParId = new Map((series.data ?? []).map((s) => [s.id, s]));
 	// Une lecture des notions en échec ne fait pas tomber la page : les séries
 	// restent, rangées sans notion (`readSeriesNotions` journalise).
+	const compositions = readStoredSeriesMany(series.data ?? []);
 	const notions = await readSeriesNotions(
 		(series.data ?? []).map((s) => s.notion_node_id),
 		supabase
@@ -247,10 +251,16 @@ async function enrichTemplateContent(
 			})),
 			series: content.series.map((s) => {
 				const serie = serieParId.get(s.seriesId);
+				const items = compositions.get(s.seriesId);
 				const notion = serie?.notion_node_id ? notions.get(serie.notion_node_id) : undefined;
 				return {
 					...s,
 					title: serie?.title ?? null,
+					// « Tester » : le lien de l'élève, avec de quoi revenir au modèle
+					launchHref:
+						items && items.length > 0
+							? fromTemplateEditor(buildSeriesLink('', items, { mode: s.form }), templateId)
+							: null,
 					seriesType: toSeriesType(serie?.series_type),
 					notion: notion ? { id: notion.id, name: notion.name } : null,
 					notionPart: notion?.part ?? null,

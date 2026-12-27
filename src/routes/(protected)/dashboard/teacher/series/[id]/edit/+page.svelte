@@ -3,15 +3,17 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { page } from '$app/state';
-	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
+	import { FROM_PARAM, FROM_SERIES } from '#lib/navigation/return-links.ts';
+	import { buildSeriesLink } from '#lib/validation/series.ts';
+	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
+	import type { TestMode } from '#lib/types/test.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import AddSeriesToJournalDialog from '#lib/components/journal/AddSeriesToJournalDialog.svelte';
 	import SeriesPlacementFields from '#lib/components/series/SeriesPlacementFields.svelte';
-	import { Clock, Minus, Plus, Trash2 } from '@lucide/svelte';
+	import { Clock, Minus, Play, Plus, Trash2 } from '@lucide/svelte';
 	import TooShortMark from '#lib/components/series/TooShortMark.svelte';
 	import ObservedDelayHint from '#lib/components/series/ObservedDelayHint.svelte';
 	import VariationPicker from '#lib/components/series/VariationPicker.svelte';
@@ -25,9 +27,6 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-
-	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
-	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	const gradeItems = getGradeSelectItems();
 
@@ -43,6 +42,7 @@
 	let partName = $state(initial.part_name ?? '');
 	let items = $state<SeriesItem[]>(initial.items.map((item) => ({ ...item })));
 	let isSaving = $state(false);
+	let testOpen = $state(false);
 
 	// Modèles publiés de la série ; absent = retiré (ADR 0035, Q7)
 	let templateById = $derived(new Map(data.templates.map((template) => [template.id, template])));
@@ -74,6 +74,13 @@
 
 	function handleRemove(index: number) {
 		items.splice(index, 1);
+	}
+
+	/** Teste la série telle qu'elle est À L'ÉCRAN, dans un autre onglet : rien de la saisie n'est perdu. */
+	function handleTest(mode: TestMode, timeLimit?: number) {
+		testOpen = false;
+		const link = buildSeriesLink('', items, { mode, timeLimit });
+		window.open(`${link}&${FROM_PARAM}=${FROM_SERIES}`, '_blank', 'noopener');
 	}
 
 	function handleBack() {
@@ -112,16 +119,19 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<div class="mb-8">
-		<BackLink
-			href={previewReturn?.href ?? '/dashboard/teacher/series'}
-			label={previewReturn?.label ?? 'Retour aux séries'}
-		/>
+		<BackLink href={'/dashboard/teacher/series'} label={'Retour aux séries'} />
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
-			<!-- « Ajouter au cahier de texte » (mon-travail PR 10) : sa propre série seulement -->
-			{#if data.canAddToJournal}
-				<AddSeriesToJournalDialog seriesId={data.series.id} />
-			{/if}
+			<div class="flex flex-wrap gap-2">
+				<Button variant="outline" disabled={items.length === 0} onclick={() => (testOpen = true)}>
+					<Play class="mr-2 h-4 w-4" />
+					Tester
+				</Button>
+				<!-- « Ajouter au cahier de texte » (mon-travail PR 10) : sa propre série seulement -->
+				{#if data.canAddToJournal}
+					<AddSeriesToJournalDialog seriesId={data.series.id} />
+				{/if}
+			</div>
 		</div>
 	</div>
 
@@ -263,3 +273,5 @@
 		</div>
 	</form>
 </div>
+
+<TestModeDialog bind:open={testOpen} onSelect={handleTest} />
