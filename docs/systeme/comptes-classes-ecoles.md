@@ -14,9 +14,10 @@ couvre:
   - src/lib/email-templates/private-lesson-layout.ts
   - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
+  - src/routes/api/cron/vacances-cours-particuliers/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays}.ts'
   - 'src/lib/components/classes/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
@@ -24,7 +25,7 @@ couvre:
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,class-lessons}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,class-lessons,class-holidays}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -579,6 +580,21 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `src/lib/utils/class-lessons.ts`. Déplacer et annuler passent par `move_class_lesson` et
   `cancel_class_lesson` (droits de l'appelant), qui refusent un cours passé. « Et les suivants »
   laisse en place les cours déjà déplacés ou annulés à part ; à l'annulation, la suite est effacée.
+- **Vacances d'une classe de cours particuliers** (2026-12-27) : carte
+  `src/lib/components/classes/ClassHolidaysCard.svelte`, serveur `src/lib/server/class-holidays.ts`,
+  actions `setHolidayMode`, `saveHoliday`, `deleteHoliday`, `keepSeries`. Réglage dans
+  `class_holiday_settings` (`none` au départ, `academy`, `manual`), périodes dans `class_holidays`
+  (deux jours de congé, bords compris). Un cours « chaque semaine » qui tombe dedans prend le statut
+  `skipped`, posé par la base seule (triggers `class_lessons_skip_holidays` et
+  `class_holidays_refresh_lessons`) à chaque écriture de cours ou de vacances ; un cours ponctuel,
+  déplacé à part, annulé ou passé n'est jamais touché. `during_holidays` maintient toute la série.
+  Dates officielles : jeu `fr-en-calendrier-scolaire` de data.education.gouv.fr (seul le nom de
+  l'académie part) ; sa fin est le jour de la **reprise**, et les lignes « Enseignants » ou propres à
+  une partie d'un territoire sont écartées. Illisibles : message, rien ne change. Changer d'académie
+  remplace les vacances à venir ; passer à la main garde la liste. Le cron hebdomadaire
+  `/api/cron/vacances-cours-particuliers` ajoute l'année suivante une seule fois
+  (`imported_years`), sans toucher aux dates corrigées. Tests :
+  `tests/integration/vacances-cours-particuliers.test.ts`, `src/lib/server/__tests__/class-holidays.test.ts`.
 - **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
   (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)
   un groupe, cocher ses élèves ; un élève coché alors qu'il est dans un autre groupe en change
