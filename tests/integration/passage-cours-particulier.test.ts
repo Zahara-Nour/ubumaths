@@ -43,7 +43,11 @@ import {
 	requestTransfer,
 	type TransferDoneSender
 } from '#lib/server/private-lessons/transfers.ts';
-import { getStudentEmailState, type StudentEmailSender } from '#lib/server/student-email.ts';
+import {
+	getStudentEmailState,
+	requestStudentEmail,
+	type StudentEmailSender
+} from '#lib/server/student-email.ts';
 import { childAccountEmail } from '#lib/utils/child-account.ts';
 
 // Constantes
@@ -297,6 +301,21 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 		expect(await demander(e.id)).toEqual({ ok: false, reason: 'already_private' });
 	});
 
+	it('groupe d’un autre niveau : le niveau de la demande l’emporte', async () => {
+		const groupe = await classe('zz Groupe 5e', akadada.id);
+		const e = await eleve();
+		expect(await accepter((await demande(e.id, { targetClassId: groupe })).token)).toMatchObject({
+			classId: groupe
+		});
+		expect((await etat(e.id)).profil.grade).toBe('4');
+	});
+
+	it('prénom changé par l’élève en adresse web : refus', async () => {
+		const e = await eleve();
+		await service.from('profiles').update({ firstname: 'www.zz.test' }).eq('id', e.id).select('id');
+		expect(await demander(e.id)).toEqual({ ok: false, reason: 'bad_firstname' });
+	});
+
 	it('classe choisie : rejointe ; archivée entre-temps : une classe neuve', async () => {
 		const groupe = await classe('zz Groupe', akadada.id);
 		const un = await eleve();
@@ -364,6 +383,117 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 		expect((await accepter(token)).ok).toBe(true);
 	});
 
+	it('échec APRÈS les changements d’école et de classe : tout est défait', async () => {
+		const e = await eleve();
+		const avant = await etat(e.id);
+		const { token } = await demande(e.id);
+		const pg = await getPostgresClient();
+		await pg.query(`create or replace function zz_pas_echec() returns trigger language plpgsql as
+			$f$ begin if new.student_id = '${e.id}' then raise exception 'zz'; end if; return new; end $f$`);
+		await pg.query(`create trigger zz_pas_echec before insert on parental_consents
+			for each row execute function zz_pas_echec()`);
+		try {
+			expect(await accepter(token)).toEqual({ ok: false, reason: 'server_error' });
+			expect(await etat(e.id)).toEqual(avant);
+		} finally {
+			await pg.query(`drop trigger zz_pas_echec on parental_consents`);
+			await pg.query(`drop function zz_pas_echec()`);
+		}
+		expect((await accepter(token)).ok).toBe(true);
+	});
+
+	it('réponse perdue après le passage : le carnet et le courriel partent quand même', async () => {
+		const e = await eleve();
+		const { token } = await demande(e.id);
+		const perdu = new Proxy(service, {
+			get(cible, cle) {
+				if (cle !== 'rpc') return Reflect.get(cible, cle, cible);
+				return (...args: Parameters<typeof service.rpc>) => {
+					const appel = cible.rpc(...args);
+					if (args[0] !== 'apply_private_lesson_transfer') return appel;
+					return Promise.resolve(appel).then(() => {
+						throw new Error('coupure');
+					});
+				};
+			}
+		});
+		const outcome = await acceptTransfer(
+			perdu,
+			{ done: final, studentEmail: versEleve },
+			{ token, ip: IP, userAgent: null }
+		);
+		expect(outcome).toMatchObject({ ok: true, carnetSent: true });
+		expect(finaux).toEqual([{ to: PARENT, carnet: true }]);
+	});
+
+	it('mis dans une classe d’Akadada entre-temps : il y reste', async () => {
+		const e = await eleve();
+		const { token } = await demande(e.id);
+		const groupe = await classe('zz Groupe direct', akadada.id);
+		await service.from('class_members').insert({ class_id: groupe, student_id: e.id });
+		expect(await accepter(token)).toMatchObject({ ok: true, classId: groupe });
+		const { adhesions } = await etat(e.id);
+		expect(adhesions.filter((a) => a.status === 'active')).toEqual([
+			{ class_id: groupe, status: 'active' }
+		]);
+	});
+
+	it('refus : invitation ordinaire ouverte, ou deux autres adresses de parents', async () => {
+		const e = await eleve();
+		const parentEmail = 'zz.double.passage@example.test';
+		const ouverte = await createInvitation(service, envoyer, {
+			school: akadada,
+			firstname: 'zadig',
+			parentEmail,
+			grade: '5',
+			targetClassId: null,
+			createdBy: adminId
+		});
+		expect(ouverte.ok).toBe(true);
+		expect(await demander(e.id, { parentEmail })).toEqual({
+			ok: false,
+			reason: 'invitation_open'
+		});
+		const { error } = await service.from('parent_contacts').insert(
+			['a', 'b'].map((x) => ({
+				student_id: e.id,
+				email: `zz.${x}.passage@example.test`,
+				email_hash: x.repeat(64),
+				status: 'pending',
+				source: 'teacher'
+			}))
+		);
+		expect(error).toBeNull();
+		expect(await demander(e.id)).toEqual({ ok: false, reason: 'parents_full' });
+	});
+
+	it('adresse de l’élève corrigée sur la fiche après la demande : jamais écrasée', async () => {
+		const e = await eleve();
+		const suffixe = crypto.randomUUID().slice(0, 8);
+		const { token } = await demande(e.id, { studentEmail: `zz-a-${suffixe}@example.test` });
+		const corrigee = `zz-b-${suffixe}@example.test`;
+		await requestStudentEmail(service, versEleve, {
+			studentId: e.id,
+			firstname: 'Zadig',
+			email: corrigee
+		});
+		expect((await accepter(token)).ok).toBe(true);
+		expect(eleves).toEqual([corrigee]);
+		expect((await getStudentEmailState(service, e.id)).pendingEmail).toBe(corrigee);
+	});
+
+	it('l’adresse du parent devient celle de l’élève avant le clic : refus', async () => {
+		const e = await eleve();
+		const parentEmail = `zz-meme-${crypto.randomUUID().slice(0, 8)}@example.test`;
+		const { token } = await demande(e.id, { parentEmail });
+		await requestStudentEmail(service, versEleve, {
+			studentId: e.id,
+			firstname: 'Zadig',
+			email: parentEmail
+		});
+		expect(await accepter(token)).toEqual({ ok: false, reason: 'invalid' });
+	});
+
 	it('les deux sortes de lien ne se mélangent pas', async () => {
 		const e = await eleve();
 		const passage = await demande(e.id);
@@ -426,6 +556,11 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 		expect((await getStudentEmailState(service, e.id)).pendingEmail).toBeNull();
 		expect((await accepter(token)).ok).toBe(true);
 		expect(eleves).toEqual([adresse]);
+		const { data: reste } = await service
+			.from('private_lesson_invitations')
+			.select('student_email')
+			.eq('transfer_student_id', e.id);
+		expect(reste).toEqual([{ student_email: null }]);
 		expect(await getStudentEmailState(service, e.id)).toMatchObject({
 			email: null,
 			pendingEmail: adresse

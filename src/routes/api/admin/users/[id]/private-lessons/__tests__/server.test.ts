@@ -46,6 +46,7 @@ const CORPS = { parentEmail: ' Parent@Example.com ', grade: '4', targetClassId: 
 const OUVERTE = {
 	id: DEMANDE,
 	parent_email: 'parent@example.com',
+	student_email: null,
 	grade: '4',
 	target_class_id: null,
 	expires_at: '2099-01-01T00:00:00Z',
@@ -96,6 +97,7 @@ describe('/api/admin/users/[id]/private-lessons', () => {
 			classes: [{ id: 'c', name: 'Groupe' }],
 			pending: {
 				parentEmail: 'parent@example.com',
+				studentEmail: null,
 				grade: '4',
 				targetClassId: null,
 				expiresAt: OUVERTE.expires_at,

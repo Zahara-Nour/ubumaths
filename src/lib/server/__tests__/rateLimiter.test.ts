@@ -50,9 +50,11 @@ import {
 	checkElevationRateLimitByEmail,
 	checkChildSignupRateLimitByClass,
 	checkClassSignupLinkRateLimitByIP,
+	checkPasswordResetRateLimitByEmail,
 	checkPasswordResetRateLimitByIP,
 	checkEndpointRateLimit
 } from '../rateLimiter';
+import { childAccountEmail } from '#lib/utils/child-account.ts';
 
 // ============================================================================
 // MOCK SUPABASE CLIENT
@@ -1075,5 +1077,15 @@ describe('Rate Limiter (Database-backed)', () => {
 			expect(result).toEqual({ allowed: false, message });
 			expect(rateLimits.size).toBe(0);
 		});
+	});
+
+	it('mot de passe oublié : 10 par jour pour tous les identifiants d’un même prénom', async () => {
+		const essai = (n: number, prenom = 'zadig') =>
+			checkPasswordResetRateLimitByEmail(childAccountEmail(prenom + String(n).padStart(3, '0')));
+		for (let n = 0; n < 10; n++) expect((await essai(n)).allowed).toBe(true);
+		expect((await essai(10)).allowed).toBe(false);
+		// Un autre prénom et une vraie adresse n'en souffrent pas.
+		expect((await essai(1, 'zorana')).allowed).toBe(true);
+		expect((await checkPasswordResetRateLimitByEmail('zadig011@example.com')).allowed).toBe(true);
 	});
 });

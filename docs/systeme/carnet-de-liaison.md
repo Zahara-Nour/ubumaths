@@ -216,7 +216,9 @@ En cours particulier (école `is_private_lessons`), le carnet n'attend pas le ge
 `redeemInvitation` active le carnet de la classe (`enableClassCarnet`), confirme l'adresse du parent
 par son accord et émet son lien **sans courriel** (`issueLinkForNewConsent`) : il voyage dans le
 courriel final de l'invitation, puis `recordLinkDelivery` note l'envoi, ou révoque le lien si le
-courriel n'est pas parti. Déroulé :
+courriel n'est pas parti. Un élève qui passe en cours particulier avec son compte suit le même chemin
+(`acceptTransfer`) : son adresse de parent déjà connue, en attente, est confirmée par l'accord ;
+refusée par le parent, elle le reste (A5) et aucun lien ne part. Déroulé :
 [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 
 ### Limite connue (Q32, acceptée)

@@ -36,6 +36,7 @@
 		pending: z
 			.object({
 				parentEmail: z.string(),
+				studentEmail: z.string().nullable(),
 				grade: z.string(),
 				targetClassId: z.string().nullable(),
 				expiresAt: z.string(),
@@ -140,7 +141,11 @@
 		isBusy = true;
 		const next = await call(method, body);
 		isBusy = false;
-		if (!next) return;
+		if (!next) {
+			// Le parent a pu répondre entre-temps, ou la réponse se perdre : relire l'état.
+			await load();
+			return;
+		}
 		current = next;
 		isEditing = false;
 		if (method === 'DELETE') toaster.success('Demande annulée');
@@ -188,6 +193,11 @@
 			<p class="text-sm break-words text-muted-foreground">
 				{pending.parentEmail} · {gradeLabel(pending.grade)} · {className(pending.targetClassId)}
 			</p>
+			{#if pending.studentEmail}
+				<p class="text-sm break-words text-muted-foreground">
+					Nouvelle adresse de l’élève, à confirmer après l’accord : {pending.studentEmail}
+				</p>
+			{/if}
 			<p class="text-sm text-muted-foreground">D’ici là, rien ne change pour l’élève.</p>
 			<div class="flex flex-wrap gap-2">
 				<Button
@@ -240,6 +250,12 @@
 						triggerAriaLabel={`Classe : ${classItems.find((c) => c.value === targetClassId)?.label ?? ''}`}
 						bind:value={targetClassId}
 					/>
+					{#if targetClassId !== NEW_CLASS}
+						<p class="text-sm text-muted-foreground">
+							Si le carnet de ce groupe n’était pas activé, les autres parents qui ont donné leur
+							accord recevront aussi leur lien.
+						</p>
+					{/if}
 				</div>
 				<div class="space-y-1.5">
 					<Label for="transfer-student-email">Nouvelle adresse de l’élève (facultatif)</Label>

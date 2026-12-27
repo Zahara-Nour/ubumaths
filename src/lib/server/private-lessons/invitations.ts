@@ -401,7 +401,8 @@ export async function cancelInvitation(
 ): Promise<CancelOutcome> {
 	const { data, error } = await service
 		.from('private_lesson_invitations')
-		.update({ cancelled_at: now.toISOString() })
+		// Passage : l'adresse de l'élève ne sert plus, elle part tout de suite.
+		.update({ cancelled_at: now.toISOString(), student_email: null })
 		.eq('id', input.id)
 		.eq('school_id', input.schoolId)
 		.is('used_at', null)

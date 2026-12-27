@@ -723,6 +723,13 @@ avant elle, écart L148), `X-Robots-Tag: noindex`,
 `Cache-Control: private, no-store`, chemin masqué par `redactSecretUrl` ; il ne redescend pas dans
 les données de la page. Pas de redirection d'un visiteur connecté : rien ne touche à sa session.
 
+**Élève qui a déjà un compte** (S3, 2026-12-27) : la même page ne demande que l'accord du parent
+(action `accept`), sans mot de passe ni CGU, et ne montre pas l'identifiant. Le compte et le mot de
+passe restent. Le parent devient le destinataire de « mot de passe oublié » d'un compte à identifiant
+sans adresse personnelle. Pour qu'un inconnu (adresse mal tapée) ne devine pas l'identifiant,
+`checkPasswordResetRateLimitByEmail` limite aussi à 10 demandes par jour tous les identifiants d'un
+même prénom, avec la même réponse neutre.
+
 Côté prof : la page des classes affiche le code, le copie, copie le lien d'inscription
 (`classSignupPath`, `src/lib/utils/class-signup-link.ts`) ou l'ouvre en QR code
 (`QrCodeButton`), ouvre/ferme les inscriptions (`toggleRegistration`) et crée un **nouveau code**

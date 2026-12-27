@@ -23,6 +23,10 @@
 -- ADDITIVE : deux colonnes, un index, une fonction neuve, un corps de fonction.
 --
 -- ROLLBACK :
+--   (retour arrière du CODE seul : annuler d'abord les passages ouverts, sinon l'ancienne page
+--   du parent créerait un second compte)
+--   update public.private_lesson_invitations set cancelled_at = now()
+--     where transfer_student_id is not null and used_at is null and cancelled_at is null;
 --   drop function if exists public.apply_private_lesson_transfer(text, boolean, inet, text);
 --   delete from public.private_lesson_invitations where transfer_student_id is not null;
 --     (AVANT de retirer la colonne : une demande de passage deviendrait une invitation
@@ -136,7 +140,7 @@ begin
 	end if;
 
 	select i.id, i.school_id, i.firstname, i.parent_email, i.grade, i.target_class_id,
-		i.transfer_student_id, i.student_email
+		i.transfer_student_id, i.student_email, i.created_at
 	into v_invitation
 	from public.private_lesson_invitations i
 	where i.token_hash = encode(extensions.digest(p_token, 'sha256'), 'hex')
@@ -170,7 +174,18 @@ begin
 	set school_id = v_invitation.school_id, grade = v_invitation.grade, updated_at = now()
 	where id = v_profile.id;
 
-	if p_use_target_class then
+	-- Déjà mis dans une classe de cette école depuis la demande : il y reste.
+	select c.id into v_class_id
+	from public.class_members m
+	join public.classes c on c.id = m.class_id
+	where m.student_id = v_profile.id
+		and m.status = 'active'
+		and c.school_id = v_invitation.school_id
+		and c.is_active
+	order by m.joined_at desc
+	limit 1;
+
+	if v_class_id is null and p_use_target_class then
 		select c.id into v_class_id
 		from public.classes c
 		where c.id = v_invitation.target_class_id
@@ -191,16 +206,24 @@ begin
 		returning id into v_class_id;
 	end if;
 
-	-- Anciennes classes : archivées, jamais supprimées (l'élève garde ce qu'il y a reçu).
-	update public.class_members
+	-- Classes des autres écoles : archivées, jamais supprimées (l'élève garde ce qu'il y a reçu).
+	update public.class_members m
 	set status = 'archived'
-	where student_id = v_profile.id
-		and class_id <> v_class_id
-		and status = 'active';
+	from public.classes c
+	where c.id = m.class_id
+		and m.student_id = v_profile.id
+		and m.status = 'active'
+		and c.school_id is distinct from v_invitation.school_id;
 
 	insert into public.class_members (class_id, student_id, status)
 	values (v_class_id, v_profile.id, 'active')
 	on conflict (class_id, student_id) do update set status = 'active';
+
+	-- L'adhésion recopie le niveau de la classe dans le profil (trigger) : celui de la demande,
+	-- que le parent a lu, l'emporte.
+	update public.profiles
+	set grade = v_invitation.grade
+	where id = v_profile.id and grade is distinct from v_invitation.grade;
 
 	-- L'accord du parent, avec sa preuve ; le jeton ne quitte pas cette transaction.
 	insert into public.parental_consents (student_id, parent_email, status, consent_token_hash)
@@ -216,7 +239,8 @@ begin
 	end if;
 
 	update public.private_lesson_invitations
-	set used_at = now(), student_id = v_profile.id, class_id = v_class_id
+	-- L'adresse de l'élève ne sert plus ici : rendue au serveur, puis effacée.
+	set used_at = now(), student_id = v_profile.id, class_id = v_class_id, student_email = null
 	where id = v_invitation.id;
 
 	return jsonb_build_object(
@@ -226,7 +250,8 @@ begin
 		'consent_id', v_consent_id,
 		'firstname', v_invitation.firstname,
 		'parent_email', v_invitation.parent_email,
-		'student_email', v_invitation.student_email
+		'student_email', v_invitation.student_email,
+		'requested_at', v_invitation.created_at
 	);
 end;
 $$;

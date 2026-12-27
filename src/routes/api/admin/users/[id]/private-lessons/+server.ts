@@ -60,9 +60,14 @@ const REFUSALS: Record<TransferRefusal, string> = {
 	cap: `Déjà ${INVITATION_MAX_SENDS} courriels pour cette demande : l’annuler et en refaire une.`,
 	class_unavailable: 'Cette classe n’est plus disponible : recharger la page.',
 	duplicate: 'Une demande est déjà en attente pour cet élève.',
-	not_student: 'Réservé aux élèves validés, avec un prénom.',
+	not_student: 'Réservé aux élèves validés.',
+	bad_firstname: 'Corriger d’abord le prénom sur la fiche : lettres, espaces, tirets, apostrophes.',
 	already_private: 'Cet élève est déjà dans une classe de cours particuliers.',
 	parent_is_student: 'C’est l’adresse de l’élève : donner celle d’un parent.',
+	invitation_open:
+		'Une invitation est ouverte pour ce prénom et cette adresse : l’annuler d’abord, dans « Cours particuliers ».',
+	parents_full:
+		'Deux autres adresses de parents sont déjà enregistrées : en retirer une dans le carnet de liaison.',
 	student_email_parent: 'L’adresse de l’élève est celle d’un parent : la laisser vide.',
 	student_email_taken: 'L’adresse de l’élève sert déjà à un autre compte.',
 	student_email_already: 'L’élève a déjà cette adresse : laisser le champ vide.'
@@ -127,6 +132,7 @@ async function readState(service: Service, studentId: string) {
 		classes: classes.map(({ id, name }) => ({ id, name })),
 		pending: open && {
 			parentEmail: open.parent_email,
+			studentEmail: open.student_email,
 			grade: open.grade,
 			targetClassId: open.target_class_id,
 			expiresAt: open.expires_at,

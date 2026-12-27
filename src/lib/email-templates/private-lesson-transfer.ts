@@ -7,7 +7,8 @@
  * (D10). La demande d'accord, elle, est le courriel d'invitation (`isTransfer`).
  *
  * L'identifiant n'y figure PAS : si l'adresse du parent a été mal tapée, un inconnu qui l'aurait
- * demanderait « mot de passe oublié » et entrerait dans le compte. L'élève le connaît déjà.
+ * demanderait « mot de passe oublié » et entrerait dans le compte. L'élève le connaît déjà. Le
+ * deviner (prénom + 3 chiffres) est freiné par `checkPasswordResetRateLimitByEmail`.
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';

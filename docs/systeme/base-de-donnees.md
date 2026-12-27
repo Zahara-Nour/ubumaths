@@ -281,6 +281,11 @@ lien (droits par colonne) ; **aucune écriture par un compte connecté** : le se
 `service_role`. Le lien est stocké **haché** (sha256). `get_private_lesson_invitation(p_token)`,
 `service_role` seul, rend prénom, niveau, école et échéance d'une invitation encore valable, `null`
 dans tous les autres cas. Test : `tests/integration/invitations-cours-particuliers.test.ts`.
+Passage d'un compte existant (migration `20261227123721`) : `transfer_student_id` (une demande ouverte
+par élève, index unique partiel) et `student_email`, fermée aux comptes connectés et effacée à
+l'accord ou à l'annulation. `apply_private_lesson_transfer`, `service_role` seul, fait le passage en une
+transaction ; `get_private_lesson_invitation` rend aussi `is_transfer`. Test :
+`tests/integration/passage-cours-particulier.test.ts`.
 Une invitation finie (utilisée, annulée, expirée) est **effacée 30 jours après sa fin** par le
 cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; écrans et écritures du
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).

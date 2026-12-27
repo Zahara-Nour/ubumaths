@@ -646,7 +646,9 @@
 				firstname: tempFirstname || null,
 				lastname: tempLastname || null,
 				role: tempRole,
-				school_id: tempSchoolId || null,
+				// Seulement si l'admin l'a changée : l'accord d'un parent a pu, fiche ouverte,
+				// passer l'élève dans l'école des cours particuliers.
+				...(changedFields.has('school') && { school_id: tempSchoolId || null }),
 				is_test: tempIsTest
 			};
 
