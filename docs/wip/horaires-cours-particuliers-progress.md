@@ -115,6 +115,8 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 
 ## Choix faits en PR 1
 
+- Séance du cahier dont le cours a été déplacé ou annulé : un sujet d'évaluation y reste caché
+  jusqu'à la fin du prochain cours (audit de sécurité), jamais ouvert plus tôt.
 - « Chaque semaine » sans date de fin s'arrête à la fin de l'année scolaire de l'école (un an au plus).
 - « Celui-ci et les suivants » : les cours déjà déplacés ou annulés à part ne bougent pas. À
   l'annulation, la suite est effacée ; un cours annulé seul reste affiché, à rétablir ou à effacer.

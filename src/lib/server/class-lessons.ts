@@ -12,7 +12,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import type { Database } from '#lib/types/database.ts';
-import { getClassSessionCalendar } from '#lib/server/class-sessions.ts';
 import { formDataTransforms } from '#lib/server/validation/common.ts';
 import {
 	isPastLesson,
@@ -52,7 +51,7 @@ const MAX_DAYS_AHEAD = 366;
 const DATABASE_REFUSALS: Record<string, string> = {
 	lesson_past: 'Ce cours est déjà passé : il ne change plus.',
 	lesson_cancelled: 'Ce cours est annulé : rétablissez-le d’abord.',
-	date_past: 'Ce jour est déjà passé.'
+	date_past: 'Ce jour ou cette heure est déjà passé.'
 };
 
 // ============================================================================
@@ -141,14 +140,16 @@ export async function addLessons(
 	const today = parisNow(now).date;
 	const end = lessonEndTime(input.startTime, input.minutes);
 	if (end === null) return refuse(400, 'Le cours doit finir avant minuit.');
-	if (input.date < today) return refuse(400, DATABASE_REFUSALS.date_past);
+	if (isPastLesson({ lesson_date: input.date, end_time: end }, now)) {
+		return refuse(400, DATABASE_REFUSALS.date_past);
+	}
 	if (input.date > addDays(today, MAX_DAYS_AHEAD)) {
 		return refuse(400, 'Ce jour est à plus d’un an.');
 	}
 
 	const { data: classe, error: classError } = await supabase
 		.from('classes')
-		.select('id, school:schools(is_private_lessons)')
+		.select('id, school_id, school:schools(is_private_lessons)')
 		.eq('id', input.classId)
 		.eq('is_active', true)
 		.maybeSingle();
@@ -157,7 +158,7 @@ export async function addLessons(
 		return refuse(500, 'Impossible d’ajouter le cours.');
 	}
 	if (!classe) return refuse(404, 'Classe introuvable');
-	if (!classe.school?.is_private_lessons) {
+	if (!classe.school_id || !classe.school?.is_private_lessons) {
 		return refuse(400, 'Cette classe a un emploi du temps : ajoutez un créneau.');
 	}
 
@@ -165,11 +166,23 @@ export async function addLessons(
 	if (input.weekly) {
 		let until = input.until;
 		if (until === '') {
-			try {
-				until = (await getClassSessionCalendar(supabase, input.classId, input.date)).until;
-			} catch {
+			const { data: year, error: yearError } = await supabase
+				.from('school_years')
+				.select('end_date')
+				.eq('school_id', classe.school_id)
+				.lte('start_date', input.date)
+				.gte('end_date', input.date)
+				.order('start_date', { ascending: false })
+				.limit(1)
+				.maybeSingle();
+			if (yearError) {
+				logger.error('Année scolaire illisible :', yearError.message);
 				return refuse(500, 'Impossible d’ajouter le cours.');
 			}
+			if (!year) {
+				return refuse(400, 'Aucune année scolaire à cette date : indiquez une date de fin.');
+			}
+			until = year.end_date;
 		}
 		if (until < input.date) return refuse(400, 'La date de fin est avant le premier cours.');
 		if (until > addDays(input.date, MAX_DAYS_AHEAD)) {

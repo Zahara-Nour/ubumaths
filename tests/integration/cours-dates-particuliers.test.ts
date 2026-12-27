@@ -119,7 +119,10 @@ beforeAll(async () => {
 	schoolId = school.id;
 	await service.from('classes').update({ school_id: schoolId }).eq('id', classId);
 
+	// L'élève d'ailleurs est actif, dans une AUTRE classe.
+	const other = await TestData.class().withName('ZZ autre classe').create();
 	const { error } = await service.from('class_members').insert([
+		{ class_id: other.id, student_id: c.id, status: 'active' },
 		{ class_id: classId, student_id: a.id, status: 'active' },
 		{ class_id: classId, student_id: b.id, status: 'archived', left_at: new Date().toISOString() }
 	]);
@@ -149,7 +152,7 @@ describe('qui lit, qui écrit', () => {
 	it('le prof et l’élève actif lisent ; l’archivé, l’élève d’ailleurs et le visiteur non', async () => {
 		await lesson(day(3));
 		const count = async (client: SupabaseClient<Database>) =>
-			(await client.from('class_lessons').select('id').eq('class_id', classId)).data?.length ?? 0;
+			(await client.from('class_lessons').select('id').eq('class_id', classId)).data?.length;
 
 		expect(await count(teacher)).toBe(1);
 		expect(await count(student)).toBe(1);
@@ -159,7 +162,11 @@ describe('qui lit, qui écrit', () => {
 		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 			auth: { persistSession: false, autoRefreshToken: false }
 		});
-		expect(await count(anon)).toBe(0);
+		const denied = await anon.from('class_lessons').select('id').eq('class_id', classId);
+		expect(denied.error?.code).toBe('42501');
+		const [{ id }] = await rows();
+		expect((await move(anon, id, day(9))).error?.code).toBe('42501');
+		expect((await cancel(anon, id)).error?.code).toBe('42501');
 	});
 
 	it('le prof ajoute un cours ; l’élève ne peut ni ajouter, ni modifier, ni effacer', async () => {
@@ -236,6 +243,29 @@ describe('déplacer', () => {
 		expect(after[4].start_time).toBe('10:00:00');
 	});
 
+	it('et les suivants, depuis un cours déplacé dont seule l’heure change : les jours restent', async () => {
+		const first = await lesson(day(9), {
+			series_id: SERIES,
+			original_date: day(7),
+			original_start_time: '17:20'
+		});
+		await lesson(day(14), { series_id: SERIES });
+
+		expect((await move(teacher, first, day(9), true)).data).toBe(2);
+		expect(await rows()).toEqual([
+			expect.objectContaining({
+				lesson_date: day(9),
+				start_time: '10:00:00',
+				original_date: day(7)
+			}),
+			expect.objectContaining({
+				lesson_date: day(14),
+				start_time: '10:00:00',
+				original_date: null
+			})
+		]);
+	});
+
 	it('ni un cours passé, ni vers un jour passé, ni un cours annulé', async () => {
 		const past = await lesson(day(-1));
 		const next = await lesson(day(3));
@@ -281,6 +311,38 @@ describe('ce qui dépend des jours de cours', () => {
 		await lesson('2027-07-14');
 		expect(await endAt('2027-01-13')).toBe('2027-01-13T17:20:00.000Z');
 		expect(await endAt('2027-07-14')).toBe('2027-07-14T16:20:00.000Z');
+	});
+
+	it('séance dont le cours a été déplacé ou annulé : fin du prochain cours, jamais plus tôt', async () => {
+		const endAt = async (date: string) => {
+			const { data, error } = await service.rpc('journal_session_end_at', {
+				p_class_id: classId,
+				p_date: date
+			});
+			if (error) throw new Error(error.message);
+			return new Date(data).toISOString();
+		};
+		const id = await lesson('2027-01-13');
+		await move(teacher, id, '2027-01-15', false, '17:20');
+		expect(await endAt('2027-01-13')).toBe('2027-01-15T18:00:00.000Z');
+
+		await cancel(teacher, id);
+		await lesson('2027-01-20');
+		expect(await endAt('2027-01-13')).toBe('2027-01-20T17:20:00.000Z');
+
+		// Séance d'avant la saisie des cours : règle d'origine, un sujet déjà ouvert le reste.
+		expect(await endAt('2026-01-14')).toBe('2026-01-14T23:00:00.000Z');
+	});
+
+	it('déplacer vers une heure déjà passée aujourd’hui est refusé', async () => {
+		const id = await lesson(day(3));
+		const { error } = await teacher.rpc('move_class_lesson', {
+			p_lesson_id: id,
+			p_date: day(0),
+			p_start: '00:00',
+			p_end: '00:01'
+		});
+		expect(error?.message).toBe('date_past');
 	});
 
 	it('bilan quotidien : part après un cours daté, pas après un cours annulé', async () => {

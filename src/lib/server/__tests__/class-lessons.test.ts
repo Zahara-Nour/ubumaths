@@ -47,7 +47,10 @@ function createSupabase(tables: Record<string, Result>, rpcResult?: Result) {
 }
 
 const privateClass = {
-	classes: { data: { id: CLASS_ID, school: { is_private_lessons: true } }, error: null }
+	classes: {
+		data: { id: CLASS_ID, school_id: 'ecole', school: { is_private_lessons: true } },
+		error: null
+	}
 };
 
 const input = {
@@ -84,8 +87,32 @@ describe('ajouter', () => {
 		expect(rows[0].series_id).not.toBeNull();
 	});
 
+	it('chaque semaine sans date de fin : jusqu’à la fin de l’année scolaire', async () => {
+		const { client } = createSupabase({
+			...privateClass,
+			school_years: { data: { end_date: '2027-02-06' }, error: null }
+		});
+		expect(await addLessons(client, { ...input, weekly: true }, NOW)).toEqual({
+			ok: true,
+			count: 4
+		});
+	});
+
+	it('chaque semaine sans date de fin ni année scolaire : la date est demandée', async () => {
+		const { client, insert } = createSupabase({
+			...privateClass,
+			school_years: { data: null, error: null }
+		});
+		expect(await addLessons(client, { ...input, weekly: true }, NOW)).toMatchObject({
+			ok: false,
+			status: 400
+		});
+		expect(insert).not.toHaveBeenCalled();
+	});
+
 	it.each([
 		['jour passé', { date: '2027-01-12' }],
+		['heure passée aujourd’hui', { date: '2027-01-13', startTime: '08:00' }],
 		['après minuit', { startTime: '23:30' }],
 		['fin avant le début', { weekly: true, until: '2027-01-15' }],
 		['à plus d’un an', { date: '2029-01-16' }]
@@ -100,7 +127,10 @@ describe('ajouter', () => {
 
 	it('refuse une classe du lycée, qui garde sa grille', async () => {
 		const { client, insert } = createSupabase({
-			classes: { data: { id: CLASS_ID, school: { is_private_lessons: false } }, error: null }
+			classes: {
+				data: { id: CLASS_ID, school_id: 'ecole', school: { is_private_lessons: false } },
+				error: null
+			}
 		});
 		expect(await addLessons(client, input, NOW)).toMatchObject({ ok: false, status: 400 });
 		expect(insert).not.toHaveBeenCalled();

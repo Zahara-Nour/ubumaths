@@ -367,7 +367,9 @@ export async function getJournalEntriesForWeek(
 		const dateStr = currentDate.toISOString().split('T')[0];
 		const dayOfWeek = currentDate.getDay();
 		const isToday = currentDate.getTime() === today.getTime();
-		const isWeekend = !schoolDays.includes(dayOfWeek) && !lessonDates.has(dateStr);
+		// Une séance déjà écrite reste ouverte, même si son cours a été déplacé depuis.
+		const isWeekend =
+			!schoolDays.includes(dayOfWeek) && !lessonDates.has(dateStr) && !entriesMap.has(dateStr);
 
 		const entry = entriesMap.get(dateStr);
 

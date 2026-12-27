@@ -105,6 +105,7 @@ declare
 	v_now timestamp := now() at time zone 'Europe/Paris';
 	v_lesson public.class_lessons;
 	v_anchor date;
+	v_shift integer;
 	v_count integer;
 begin
 	select * into v_lesson from public.class_lessons where id = p_lesson_id for update;
@@ -117,7 +118,7 @@ begin
 	if v_lesson.status = 'cancelled' then
 		raise exception 'lesson_cancelled' using errcode = '22023';
 	end if;
-	if p_date < v_now::date then
+	if p_date + p_end <= v_now then
 		raise exception 'date_past' using errcode = '22023';
 	end if;
 
@@ -125,13 +126,16 @@ begin
 
 	if p_following and v_lesson.series_id is not null then
 		-- La place habituelle change : rien n'est « déplacé ». Les cours déjà déplacés ou
-		-- annulés à part gardent ce que le prof a décidé pour eux.
+		-- annulés à part gardent ce que le prof a décidé pour eux. Jour inchangé à l'écran :
+		-- seules les heures changent, même si ce cours-ci avait été déplacé à part.
+		v_shift := case when p_date = v_lesson.lesson_date then 0 else p_date - v_anchor end;
 		update public.class_lessons cl
-		set lesson_date = coalesce(cl.original_date, cl.lesson_date) + (p_date - v_anchor),
+		set lesson_date = case when cl.id = v_lesson.id then p_date else cl.lesson_date + v_shift end,
 			start_time = p_start,
 			end_time = p_end,
-			original_date = null,
-			original_start_time = null
+			original_date = case when p_date = v_anchor + v_shift then null else cl.original_date end,
+			original_start_time =
+				case when p_date = v_anchor + v_shift then null else cl.original_start_time end
 		where cl.id = v_lesson.id
 			or (
 				cl.series_id = v_lesson.series_id
@@ -220,6 +224,7 @@ as $$
 declare
 	v_tz text;
 	v_end time;
+	v_next timestamptz;
 begin
 	-- Cours particuliers : fin du dernier cours daté du jour, à l'heure de Paris.
 	select max(cl.end_time) into v_end
@@ -229,6 +234,26 @@ begin
 		and cl.status = 'planned';
 	if v_end is not null then
 		return (p_date + v_end) at time zone 'Europe/Paris';
+	end if;
+
+	-- Aucun cours ce jour-là alors que la classe en a des datés : il a été déplacé ou annulé.
+	-- Un sujet d'évaluation reste caché jusqu'à la fin du prochain cours, jamais ouvert avant.
+	-- Les séances d'avant la saisie des cours gardent la règle d'origine.
+	if exists (
+		select 1 from public.class_lessons cl
+		where cl.class_id = p_class_id
+			and (cl.created_at at time zone 'Europe/Paris')::date <= p_date
+	) then
+		select (cl.lesson_date + cl.end_time) at time zone 'Europe/Paris' into v_next
+		from public.class_lessons cl
+		where cl.class_id = p_class_id
+			and cl.lesson_date > p_date
+			and cl.status = 'planned'
+		order by cl.lesson_date, cl.end_time desc
+		limit 1;
+		if v_next is not null then
+			return v_next;
+		end if;
 	end if;
 
 	select public.safe_time_zone(s.timezone) into v_tz
