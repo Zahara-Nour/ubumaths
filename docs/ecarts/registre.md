@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V425 · L279 · M83 · C72 · D65 · T63 · E125
+Derniers numéros : V425 · L280 · M83 · C72 · D65 · T63 · E126
 
 ## Écarts
 
@@ -919,3 +919,5 @@ Derniers numéros : V425 · L279 · M83 · C72 · D65 · T63 · E125
 - T63 · RGPD · jeux · la page des Comptes de Mère Ubu envoie au navigateur d'un élève sans consentement parental le classement de l'école (prénoms, nombre du mois), que l'écran cache seulement · preuve : commande `grep -q hasValidConsent "src/routes/(public)/games/comptes/+page.server.ts"` · à faire
 - V425 · bug visible · jeux · au clavier, après une grille juste aux Comptes de Mère Ubu, « Vérifier » disparaît et le focus repart en haut de la page · preuve : à la main · à faire
 - L279 · bug latent · jeux · aux Comptes de Mère Ubu, « Réessayer » la gidouille passé minuit compte une seconde fois la réponse du Compte d'hier · preuve : à la main · à faire
+- L280 · bug latent · conformite · redactSecretUrl (src/lib/utils/analytics-redact.ts) ne masque pas le paramètre code de /auth/register et /auth/register/parent : le code d'une classe ouverte part en clair vers Vercel Analytics et le journal des erreurs ; vu à l'audit du chantier parcours-inscription (2026-12-27), antérieur · preuve : à la main · à faire
+- E126 · vérification à l'écran · interface · sur téléphone, le texte de la case « J'accepte les conditions générales… » des écrans /auth/register et /auth/register/parent se coupe en colonnes au lieu de se lire comme une phrase (les enfants de MyCheckbox sont disposés en ligne) ; vu sur la capture iPhone du 2026-12-27, antérieur · preuve : à la main · à faire
