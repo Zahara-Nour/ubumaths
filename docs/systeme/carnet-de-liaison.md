@@ -32,7 +32,10 @@ Chaque parent (deux au plus par élève) reçoit par courriel un lien personnel 
   4 et plus (jamais le nombre exact, ni les jours) ;
 - le nombre de révisions en retard ;
 - les évaluations des cinq dernières semaines et celles à venir, faites ou non (jamais la note) ;
-- les liens du cahier de texte et du cours de sa classe.
+- les liens du cahier de texte et du cours de sa classe ;
+- en cours particulier, tout en haut, les **prochains cours** : le jour et l'heure, « Annulé » ou
+  « Déplacé », et les vacances (« Pas de cours du 13 au 28 février 2027 : vacances d'hiver »). Un
+  enfant qui vit à l'étranger y lit l'heure de chez lui, puis celle de Paris.
 
 L'élève voit exactement la même page dans son Cabinet (« Tes parents voient cette page »), avec les
 derniers courriels envoyés à ses parents.
@@ -137,7 +140,11 @@ son Cabinet, avec « Tes parents voient cette page ».
 Le carnet montre seulement (question d'accès Q16) : le prénom, un **palier** de jours de
 travail pour chaque semaine depuis la rentrée (0, 1, 2-3, 4+ ; jamais le nombre exact ni les
 jours), le nombre de révisions en retard, les évaluations faites ou non (**jamais la note**),
-et les liens du cahier et du cours de la classe.
+et les liens du cahier et du cours de la classe. En **cours particulier** seulement, il montre aussi
+les prochains cours et les vacances (`private_lessons` de chaque classe, décisions D2 et D7 du
+2026-12-27) : date, heures de Paris, annulé ou déplacé, nom et dates des vacances, fuseau de
+l'élève ; ni cours sauté, ni série, ni académie. Rendu : `LessonAgendaCard`, la carte du tableau de
+bord de l'élève ; conversion d'heure dans `src/lib/utils/lesson-agenda.ts`. _Vérifié le 2026-12-27._
 
 La régularité s'affiche en **une rangée de cases**, une par semaine, la plus ancienne à
 gauche : une ligne de la grille du professeur (`RegularityTable`, sans colonne de nom, en
@@ -393,3 +400,5 @@ formulaire sans `Origin` de notre site (Q39).
 - `tests/integration/carnet-de-liaison.test.ts` : fonctions SQL et droits ; bloc « PR 3 » :
   empreinte du serveur = celle du trigger, porte `carnet_student_is_shared`, upsert des
   réglages et de l'opt-out par le professeur.
+- `tests/integration/cours-particuliers-carnet.test.ts` : prochains cours lus par le parent et par
+  l'élève, rien d'une autre classe ni de l'académie ; `e2e/verifs/cours-particuliers-agenda.spec.ts`.

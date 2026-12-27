@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, après #4727._
+_Mis à jour le 2026-12-27, PR 3 prête._
 
-- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, S7) mergée (#4727) ; sa migration `20261227113212` est appliquée en prod, le code pas encore déployé. Écart L281 inscrit
-- **Prochaine action** : PR 3 (S3, S8 : vue de l'élève et du parent avec le fuseau, affichage des vacances D7), nouvelle branche et nouveau worktree depuis `origin/main` ; relire S3, S8, D7 et les tests à prévoir pour les changements d'heure
-- **En attente de David** : rien pour avancer ; les vacances seront en ligne à la prochaine mise en prod, à sa demande
-- **Pièges** : `skipped` est posé par la base seule ; l'élève ne lit ni les cours sautés ni l'académie ; `parcours-inscription` touche aussi Akadada et le carnet
-- **Worktree / branche** : aucun (ceux de la PR 2 retirés au merge)
+- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, #4727) mergée, migration en prod, code pas encore déployé. PR 3 (vue de l'élève et du parent, fuseau) écrite et vérifiée à l'écran, à merger ; sa migration `20261227142337` (additive) passe au merge, **avant** tout `deploy:prod`
+- **Prochaine action** : après le merge de la PR 3, PR 4 (S5 : lien d'abonnement privé pour Calendrier d'Apple), nouveau worktree depuis `origin/main` ; relire S5, « Erreurs » et le constat 7
+- **En attente de David** : rien pour avancer ; vacances et vue de l'élève seront en ligne à la prochaine mise en prod, à sa demande
+- **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
+- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers-vue-eleve`, `feat/horaires-cours-particuliers-vue-eleve` (retirés au merge)
 
 ## Demande de David (2026-12-27)
 
@@ -145,3 +145,13 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 - L'été est souvent publié en deux temps (« Début des Vacances d'Été », sans reprise) : écarté tant
   qu'il est incomplet, ajouté ensuite par la tâche du dimanche. D'ici là, les cours de cet été-là ne
   sautent pas. Polynésie : dates du second degré.
+
+## Choix faits en PR 3
+
+- L'élève voit ses cours sur son tableau de bord, et dans le carnet comme son parent (même carte).
+- Heure identique à Paris ce jour-là (Madrid) : pas de seconde heure entre parenthèses.
+- « Pas de cours du … » seulement si aucun cours n'a lieu pendant ces vacances ; sinon leur nom et
+  leurs dates.
+- Le fuseau se choisit dans une liste de villes en français, sous les cours de la classe.
+- Politique de confidentialité (version 1.12) et registre (T9) complétés : le carnet montre aussi les
+  prochains cours et les vacances.

@@ -11,7 +11,8 @@
 -- QUESTION D'ACCÈS (tranchée par David le 2026-12-27 : D2, D7, S3, S8) : le parent, par son lien
 -- du carnet, lit les prochains cours de la classe de son enfant (date, heures, annulé ou déplacé)
 -- et le nom et les dates des vacances ; jamais l'académie ni les cours sautés. L'élève les lisait
--- déjà ; il lit en plus le fuseau de sa classe. Seuls le prof et l'admin règlent le fuseau
+-- déjà ; il lit en plus le fuseau de sa classe (élève archivé compris : `view_member_classes`,
+-- antérieure, ne filtre pas le statut ; l'écran ne le montre pas). Seuls le prof et l'admin règlent le fuseau
 -- (`update_own_classes`).
 --
 -- ADDITIVE : une colonne avec valeur par défaut, un corps de fonction complété.

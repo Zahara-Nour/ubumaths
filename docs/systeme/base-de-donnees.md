@@ -237,6 +237,8 @@ Accès :
 - **Vacances des cours particuliers** (`20261227113212`) : l'élève lit le nom et les dates de celles
   de ses classes **actives** (`class_holidays`), jamais l'académie choisie
   (`class_holiday_settings`, professeur et admin seulement).
+- **Fuseau de l'élève** (`classes.time_zone`, `20261227142337`) : lu avec la classe, réglé par le
+  professeur et l'admin seulement ; `Europe/Paris` au départ. Les cours restent à l'heure de Paris.
 - **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :
   l'élève lit l'emploi du temps de ses classes et les années, périodes et **vacances** de **son**
   école (`profiles.school_id`) ; les vacances depuis `20261215170547` (« Aujourd'hui » de « Mon
@@ -762,7 +764,10 @@ carnet si elle date de l'année en cours (Q27). Migration `20261117113154` : `ca
 la régularité de `carnet_payload` court depuis la semaine de la rentrée (53 semaines au plus ; 5
 sans année scolaire connue), les évaluations restent sur 5 semaines. Migration `20261205145217`
 (D39) : pour la régularité et l'inactivité, une adhésion archivée quittée depuis la rentrée
-(`class_members.left_at`) compte dans l'arrivée : un changement de classe ne remet rien à zéro. Migration `20261117134539` :
+(`class_members.left_at`) compte dans l'arrivée : un changement de classe ne remet rien à zéro.
+Migration `20261227142337` : chaque classe de cours particuliers du carnet porte `private_lessons`
+(fuseau, 200 prochains cours au plus, 50 vacances au plus ; ni cours sauté, ni académie), `null`
+pour les autres classes. Migration `20261117134539` :
 `carnet_erase_old_notifications` (cron, `service_role` seul) efface les lignes de
 `parent_notifications` de plus d'un an (Q42).
 
