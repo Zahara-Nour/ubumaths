@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Lire les racines, avec un nombre devant",
+	"description": "a(x − r)(x − s) : le facteur devant ne donne pas de racine.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"statement": "Les racines de $P(x)={{a}}(x{{eval:-r;+}})(x{{eval:-s;+}})$ sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["r != s && r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				},
+				{
+					"expectedAnswer": "{{s}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ n'est pas nul : $P(x)=0$ si et seulement si l'une des parenthèses est nulle.",
+					"$x{{eval:-r;+}}=0\\iff x={{r}}$ et $x{{eval:-s;+}}=0\\iff x={{s}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x−3)(x+5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-5"
+			},
+			"answers": ["-5", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-5"
+			},
+			"answers": ["-3", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "facteur pris pour une racine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-5"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

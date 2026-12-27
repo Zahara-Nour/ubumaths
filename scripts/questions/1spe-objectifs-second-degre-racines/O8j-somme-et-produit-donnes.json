@@ -1,0 +1,87 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Trouver deux entiers de somme et de produit donnés",
+	"description": "La recherche qui sert à factoriser x² + bx + c.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"statement": "Deux entiers ont pour somme ${{eval:r+s}}$ et pour produit ${{eval:r*s}}$. Ce sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-7..8"
+				},
+				{
+					"name": "s",
+					"expression": "-6..9"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}"
+				},
+				{
+					"expectedAnswer": "{{s}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les produits de deux entiers égaux à ${{eval:r*s}}$, puis on garde celui qui a la bonne somme.",
+					"${{r}}+{{s;()}}={{eval:r+s}}$ et ${{r;()}}\\times{{s;()}}={{eval:r*s}}$."
+				]
+			},
+			"hint": "Commence par le produit : son signe dit si les deux entiers sont de même signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "−2 et 5",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["2", "-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

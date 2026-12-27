@@ -1,0 +1,104 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > somme et produit des racines",
+		"point": "1SPE-245"
+	},
+	"title": "Donner la somme des racines, x² seul",
+	"description": "x² seul.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les deux racines de $P(x)={{eval:a*x^2+b*x+c}}$ ont pour somme $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b^2-4*a*c > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Attention au signe : la somme des racines est $-\\dfrac{b}{a}$."
+						},
+						{
+							"answer": "{{eval:c/a}}",
+							"label": "Somme et produit confondus",
+							"message": "C'est le produit des racines, pas leur somme."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["Quand il y a deux racines, leur somme est $-\\dfrac{b}{a}={{eval:-b/a}}$."]
+			},
+			"hint": "Il y a une formule avec les coefficients : pas besoin de calculer les racines."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-5",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-5",
+				"c": "3"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : la somme des racines est $-\\dfrac{b}{a}$."
+			}
+		},
+		{
+			"description": "confusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des racines, pas leur somme."
+			}
+		}
+	]
+}

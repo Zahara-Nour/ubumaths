@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser avec des racines carrées",
+	"description": "x² − 2hx + h² − k : racines h ± √k.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Avec des valeurs exactes, la forme factorisée de $P(x)={{eval:x^2+b*x+c}}$ est $P(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "h",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h^2-k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x{{eval:-h;+}}-\\sqrt{ {{k}} })(x{{eval:-h;+}}+\\sqrt{ {{k}} })",
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:h;+}}-\\sqrt{ {{k}} })(x{{eval:h;+}}+\\sqrt{ {{k}} })",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						},
+						{
+							"answer": "(x{{eval:-h;+}}-2\\sqrt{ {{k}} })(x{{eval:-h;+}}+2\\sqrt{ {{k}} })",
+							"label": "Racine de Δ non divisée",
+							"message": "La racine carrée du discriminant se divise aussi par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta={{b;()}}^2-4\\times{{c;()}}={{eval:4*k}}$ et $\\sqrt{\\Delta}=2\\sqrt{ {{k}} }$ : les racines sont ${{h}}-\\sqrt{ {{k}} }$ et ${{h}}+\\sqrt{ {{k}} }$.",
+					"Donc $P(x)=(x{{eval:-h;+}}-\\sqrt{ {{k}} })(x{{eval:-h;+}}+\\sqrt{ {{k}} })$."
+				]
+			},
+			"hint": "Calcule les racines avec le discriminant, sans les arrondir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x²−4x+1",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"k": "3",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["(x-2-\\sqrt{3})(x-2+\\sqrt{3})"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"k": "3",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["(x+2-\\sqrt{3})(x+2+\\sqrt{3})"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "√Δ non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "2",
+				"k": "3",
+				"b": "-4",
+				"c": "1"
+			},
+			"answers": ["(x-2-2\\sqrt{3})(x-2+2\\sqrt{3})"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée du discriminant se divise aussi par $2$."
+			}
+		}
+	]
+}

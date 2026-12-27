@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > racines",
+		"point": "1SPE-252"
+	},
+	"title": "Trouver toutes les fonctions du second degré qui s'annulent en deux nombres",
+	"description": "Choix : la famille a(x − r)(x − s).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les fonctions du second degré qui s'annulent en ${{r}}$ et en ${{s}}$ sont :\n\n```choix\n- toutes les fonctions $x\\mapsto a(x{{eval:-r;+}})(x{{eval:-s;+}})$, avec $a\\neq0$\n- la seule fonction $x\\mapsto (x{{eval:-r;+}})(x{{eval:-s;+}})$\n- toutes les fonctions $x\\mapsto a(x{{eval:r;+}})(x{{eval:s;+}})$, avec $a\\neq0$\n- toutes les fonctions $x\\mapsto (x{{eval:-r;+}})(x{{eval:-s;+}})+a$, avec $a\\neq0$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule fonction",
+							"message": "Il y en a une infinité : multiplier par un nombre non nul ne change pas les racines."
+						},
+						{
+							"answer": "2",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Constante ajoutée",
+							"message": "Ajouter une constante change les racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une telle fonction s'écrit $a(x{{eval:-r;+}})(x{{eval:-s;+}})$, et $a$ peut être n'importe quel réel non nul."
+				]
+			},
+			"hint": "Si une fonction convient, son double convient-il aussi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "famille",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il y en a une infinité : multiplier par un nombre non nul ne change pas les racines.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y en a une infinité : multiplier par un nombre non nul ne change pas les racines."
+			}
+		},
+		{
+			"description": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "Ajouter une constante change les racines.",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter une constante change les racines."
+			}
+		}
+	]
+}

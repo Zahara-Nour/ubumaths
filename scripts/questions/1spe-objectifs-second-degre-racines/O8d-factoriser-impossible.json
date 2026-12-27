@@ -1,0 +1,94 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser si possible : cas 4",
+	"description": "Δ < 0 : pas factorisable.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise, si c'est possible, $P(x)={{eval:a*x^2+b*x+c}}$.\n\n$P(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1|2|3|-1|-2|-3"
+				},
+				{
+					"name": "h",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*(h^2+k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "impossible",
+					"impossibleLabel": "pas factorisable",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta={{b;()}}^2-4\\times{{a;()}}\\times{{c;()}}={{eval:b^2-4*a*c}}$, négatif : $P$ n'a pas de racine, il n'est pas factorisable."
+				]
+			},
+			"hint": "Combien de racines ? Le signe du discriminant le dit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bouton",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "2",
+				"b": "-4",
+				"c": "6"
+			},
+			"answers": ["\u001fimpossible"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "expression tapée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "2",
+				"b": "-4",
+				"c": "6"
+			},
+			"answers": ["2(x-1)(x-3)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

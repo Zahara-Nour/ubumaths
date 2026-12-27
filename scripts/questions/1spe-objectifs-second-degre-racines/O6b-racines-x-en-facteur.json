@@ -1,0 +1,99 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Lire les racines, avec x en facteur",
+	"description": "x(ax + ab) : 0 est une racine.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"statement": "Les racines de $P(x)=x({{a}}x{{eval:a*b;+}})$ sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{eval:-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier facteur est nul quand $x=0$.",
+					"${{a}}x{{eval:a*b;+}}=0\\iff x=\\dfrac{ {{eval:-a*b}} }{ {{a}} }={{eval:-b}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x(2x+6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nombre lu dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0", "-6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

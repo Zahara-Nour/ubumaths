@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser quand les racines sont données",
+	"description": "Racines entières, puis une fraction.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les racines de $P(x)={{eval:a*x^2+b*x+c}}$ sont ${{r}}$ et ${{s}}$. Sa forme factorisée est $P(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r*s"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:-s;+}})",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})(x{{eval:s;+}})",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x^2$ est ${{a}}$ : $P(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$."
+				]
+			},
+			"hint": "Pense au coefficient de $x^2$, puis à un facteur par racine."
+		},
+		{
+			"statement": "Les racines de $P(x)={{eval:a*x^2+b*x+c}}$ sont ${{r}}$ et ${{eval:q/a}}$. Sa forme factorisée est $P(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(a*r+q)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:q*r"
+				}
+			],
+			"conditions": ["mod(q,a) != 0", "a*r+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}(x{{eval:-r;+}})(x{{eval:-q/a;+}})",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:-q/a;+}})",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+						},
+						{
+							"answer": "{{a}}(x{{eval:r;+}})(x{{eval:q/a;+}})",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x^2$ est ${{a}}$ : $P(x)={{a}}(x{{eval:-r;+}})(x{{eval:-q/a;+}})$."
+				]
+			},
+			"hint": "Pense au coefficient de $x^2$, puis à un facteur par racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x+3)(x−1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"s": "1",
+				"b": "4",
+				"c": "-6"
+			},
+			"answers": ["2(x+3)(x-1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"s": "1",
+				"b": "4",
+				"c": "-6"
+			},
+			"answers": ["(x+3)(x-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-3",
+				"s": "1",
+				"b": "4",
+				"c": "-6"
+			},
+			"answers": ["2(x-3)(x+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "fraction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4",
+				"q": "-2",
+				"b": "-10",
+				"c": "-8"
+			},
+			"answers": ["3(x-4)(x+\\frac{2}{3})"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "4",
+				"q": "-2",
+				"b": "-10",
+				"c": "-8"
+			},
+			"answers": ["3(x+4)(x-\\frac{2}{3})"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		}
+	]
+}

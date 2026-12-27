@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser avec une identité remarquable",
+	"description": "Carré, puis différence de deux carrés.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Factorise.",
+	"variations": [
+		{
+			"statement": "$$x^2{{eval:-2*r;+}}x{{eval:r^2;+}}=?$$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(x{{eval:-r;+}})^2",
+					"requiredForm": {
+						"pattern": "u*($x+v)^2"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:r;+}})^2",
+							"label": "Signe dans le carré",
+							"message": "Développe pour vérifier : le signe du terme en $x$ ne correspond pas."
+						},
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:r;+}})",
+							"label": "Identités confondues",
+							"message": "Ce produit ne contient pas de terme en $x$ : une autre identité convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît un carré : le terme en $x$ est le double produit de $x$ et de ${{eval:abs(r)}}$.",
+					"$x^2{{eval:-2*r;+}}x{{eval:r^2;+}}=(x{{eval:-r;+}})^2$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu, une fois le facteur commun sorti ?"
+		},
+		{
+			"statement": "$${{if:k==1||{{k}}}}x^2-{{eval:k*r^2}}=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==1||{{k}}}}(x-{{r}})(x+{{r}})",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==1||{{k}}}}(x-{{r}})^2",
+							"label": "Carré au lieu du produit",
+							"message": "Ce carré contient un terme en $x$, absent ici : une autre identité convient."
+						},
+						{
+							"answer": "(x-{{r}})(x+{{r}})",
+							"label": "Facteur commun oublié",
+							"message": "Tu as oublié le facteur commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît $a^2-b^2=(a-b)(a+b)${{if:k==1||, après avoir mis ${{k}}$ en facteur}}.",
+					"${{if:k==1||{{k}}}}x^2-{{eval:k*r^2}}={{if:k==1||{{k}}}}(x-{{r}})(x+{{r}})$."
+				]
+			},
+			"hint": "Quelle identité remarquable reconnais-tu, une fois le facteur commun sorti ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(x−4)²",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["(x-4)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["(x+4)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe pour vérifier : le signe du terme en $x$ ne correspond pas."
+			}
+		},
+		{
+			"description": "identités confondues",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["(x-4)(x+4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit ne contient pas de terme en $x$ : une autre identité convient."
+			}
+		},
+		{
+			"description": "3(x−2)(x+2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"r": "2"
+			},
+			"answers": ["3(x-2)(x+2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"r": "2"
+			},
+			"answers": ["3(x-2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce carré contient un terme en $x$, absent ici : une autre identité convient."
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"r": "2"
+			},
+			"answers": ["(x-2)(x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le facteur commun."
+			}
+		}
+	]
+}
