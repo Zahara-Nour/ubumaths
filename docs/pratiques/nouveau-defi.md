@@ -264,7 +264,11 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
   `credit_daily_game_reward`. Une course ne se prouve qu'avec **plusieurs connexions Postgres
   simultanées** (`tests/integration/comptes-mere-ubu.test.ts`), pas avec des appels en série.
 - **Réponse comptée deux fois** : « Réessayer » la gidouille renvoie la grille ; le champ `renvoi` dit
-  que la réponse est déjà enregistrée. Les envois partent l'un après l'autre, pour garder l'ordre.
+  que la réponse est déjà enregistrée, même passé minuit, quand le défi est devenu celui d'hier. Les
+  envois partent l'un après l'autre, pour garder l'ordre.
+- **Classement envoyé puis caché** : sans consentement parental valide, le chargement de la page ne lit
+  rien (`hasValidConsent` dans `+page.server.ts`) ; le masquer à l'écran ne suffit pas.
+- **Focus perdu au clavier** : « Vérifier » disparaît après une réussite ; donner le focus au message.
 - **Route sans limite de débit** : en mettre une (20 par minute).
 - **Messages de la page** : n'afficher « réussi » qu'après la réponse du serveur ; dire quand la
   gidouille n'a pas été enregistrée ; dire quand le défi est celui d'hier.

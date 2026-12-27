@@ -19,6 +19,7 @@
 	@module components/game/comptes/ComptesPartie
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import RayerGrille from '#lib/components/markdown/nodes/RayerGrille.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { grilleDe, jugerComptes, type Partie } from '#lib/games/comptes/comptes.ts';
@@ -77,6 +78,7 @@
 	let envoi = $state<Envoi>({ etat: 'aucun' });
 	/** Les envois partent l'un après l'autre : la révision garde l'ordre des réponses */
 	let dernierEnvoi: Promise<unknown> = Promise.resolve();
+	let reussite = $state<HTMLParagraphElement>();
 
 	let juste = $derived(verdict?.juste === true);
 	let etat = $derived(
@@ -109,6 +111,8 @@
 			return;
 		}
 		onreussite?.();
+		// « Vérifier » disparaît : le focus passe au message, juste avant « Registre suivant »
+		void tick().then(() => reussite?.focus());
 		if (envoyer) void envoyerReussite();
 	}
 
@@ -202,7 +206,9 @@
 
 		<div aria-live="polite" class="space-y-1 text-center text-sm">
 			{#if juste}
-				<p class="font-medium text-foreground">Les comptes tombent juste.</p>
+				<p bind:this={reussite} tabindex="-1" class="font-medium text-foreground outline-none">
+					Les comptes tombent juste.
+				</p>
 				<p class="text-muted-foreground italic">
 					« Voilà enfin des registres présentables, mon ami. » — Mère Ubu
 				</p>

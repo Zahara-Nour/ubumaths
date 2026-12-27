@@ -313,6 +313,17 @@ describe('la réponse enregistrée (ADR 0060)', () => {
 		expect(enregistrer).toHaveBeenCalledTimes(1);
 	});
 
+	it('« Réessayer » passé minuit : la réponse d’hier n’est pas comptée deux fois', async () => {
+		const { client, rpc } = faux();
+		const partie: Partie = { kind: 'jour', date: '2026-12-18' };
+		const code = await refus(
+			rendreGrille(deps(client), { partie, rayees: solution(partie), renvoi: true })
+		);
+		expect(code).toBe('compte_perime');
+		expect(enregistrer).not.toHaveBeenCalled();
+		expect(rpc).not.toHaveBeenCalled();
+	});
+
 	it.each([
 		['hors de la grille', [{ ligne: 4, col: 1 }]],
 		[

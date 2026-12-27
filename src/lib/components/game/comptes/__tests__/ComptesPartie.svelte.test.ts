@@ -157,6 +157,22 @@ describe('Comptes de Mère Ubu : après « Vérifier »', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
+	it('au clavier, grille juste : le focus passe au message, pas en haut de la page (V425)', async () => {
+		await jouer({ envoyer: false });
+		await expect.element(page.getByText('Les comptes tombent juste.')).toHaveFocus();
+	});
+
+	it('grille fausse : le focus reste sur « Vérifier »', async () => {
+		await render(ComptesPartie, {
+			target: mainElement(),
+			props: { partie: PARTIE, titre: 'Registre 1', envoyer: false }
+		});
+		await caseDe(SOLUTION[0]).click();
+		await page.getByRole('button', { name: 'Vérifier' }).click();
+		await expect.element(page.getByText(/ne donnen?t pas (son|leur) total/)).toBeVisible();
+		await expect.element(page.getByRole('button', { name: 'Vérifier' })).toHaveFocus();
+	});
+
 	it('gidouille versée', async () => {
 		serveur(json({ juste: true, recompense: 'versee', compte_du_jour_nouveau: null }));
 		const appels = await jouer();
