@@ -83,8 +83,8 @@ export class ChapterDeckError extends Error {
 export const CHAPTER_SESSION_NEW_LIMIT = 10;
 
 /**
- * Modèles lus au plus pour un appel : l'atteindre voudrait dire des centaines
- * de séries — on le dit plutôt que de rendre un paquet démesuré. Les modèles
+ * Modèles au plus dans le paquet d'UN chapitre : l'atteindre voudrait dire des
+ * centaines de séries ou d'objectifs — on le dit plutôt que de rendre un paquet démesuré. Les modèles
  * sont lus par lots (V296 : une seule liste `.in()` dépassait la longueur
  * d'adresse admise dès ~340 modèles), donc aucun lot n'approche le plafond de
  * lignes de PostgREST.
@@ -220,11 +220,6 @@ export async function loadChapterDecks(
 		);
 		if (templatesError) throw new ChapterDeckError(templatesError.message);
 		templates = data;
-		if (templates.length >= MAX_DECK_TEMPLATES) {
-			throw new ChapterDeckError(
-				`Paquet de chapitre : plafond de ${MAX_DECK_TEMPLATES} modèles atteint, lecture incomplète`
-			);
-		}
 	}
 
 	return chapters.map((chapter) => {
@@ -232,15 +227,21 @@ export async function loadChapterDecks(
 			.filter((l) => l.chapter_id === chapter.id)
 			.map((l) => itemsBySeries.get(l.series_id))
 			.filter((items): items is SeriesItem[] => items !== undefined);
+		const templateIds = resolveDeckTemplateIds(
+			chapterSeries,
+			templates,
+			objectiveIdsByChapter.get(chapter.id)
+		);
+		if (templateIds.length >= MAX_DECK_TEMPLATES) {
+			throw new ChapterDeckError(
+				`Paquet de chapitre : plafond de ${MAX_DECK_TEMPLATES} modèles atteint`
+			);
+		}
 		return {
 			chapterId: chapter.id,
 			title: chapter.title,
 			seriesCount: chapterSeries.length,
-			templateIds: resolveDeckTemplateIds(
-				chapterSeries,
-				templates,
-				objectiveIdsByChapter.get(chapter.id)
-			)
+			templateIds
 		};
 	});
 }

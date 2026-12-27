@@ -29,7 +29,14 @@
 		objectiveAcquired,
 		objectivesProgress
 	} from '#lib/utils/objective-progress.ts';
-	import { CheckCircle2, ChevronDown, Circle, CircleDashed, Target } from '@lucide/svelte';
+	import {
+		CheckCircle2,
+		ChevronDown,
+		Circle,
+		CircleDashed,
+		CircleQuestionMark,
+		Target
+	} from '@lucide/svelte';
 	import { enhance } from '#lib/utils/enhance.ts';
 
 	// Types
@@ -177,8 +184,10 @@
 					<CheckCircle2 class="h-5 w-5" />
 				{:else if status === 'started'}
 					<CircleDashed class="h-5 w-5" />
-				{:else}
+				{:else if status === 'not-started'}
 					<Circle class="h-5 w-5" />
+				{:else}
+					<CircleQuestionMark class="h-5 w-5" />
 				{/if}
 			</span>
 		{/if}
@@ -194,6 +203,8 @@
 			{/if}
 			{#if mastery === null}
 				<p class="mt-1 text-xs text-muted-foreground italic">à cocher toi-même</p>
+			{:else if mastery === 'unavailable'}
+				<p class="mt-1 text-xs text-muted-foreground italic">état indisponible</p>
 			{/if}
 			{#if item.study}
 				{@render buttons(item.study)}

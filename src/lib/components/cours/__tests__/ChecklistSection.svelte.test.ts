@@ -77,6 +77,7 @@ describe('ChecklistSection', () => {
 		await expect.element(page.getByText('Progression indisponible')).toBeVisible();
 		expect(container.textContent).not.toContain('0/1');
 		expect(container.textContent).not.toContain('0%');
+		expect(row(container, 'panne').textContent).toContain('état indisponible');
 		expect(row(container, 'panne').querySelectorAll('a')).toHaveLength(1);
 	});
 

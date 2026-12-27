@@ -573,7 +573,8 @@ dans le lien, lu par `resolveTestLaunch`) ; « Quitter » ramène au chapitre (`
 Liste vide ou toute en brouillon → pas de bouton. Les objectifs suivent l'ordre du plan ; un titre de groupe se replie et porte son
 compte (« 4 / 4 »), seul le premier groupe inachevé est ouvert à l'arrivée. Avancement du
 chapitre = objectifs verts + cases cochées (`utils/objective-progress.ts`) ; illisible →
-« Progression indisponible », les boutons restent. La page ne reçoit ni brouillon ni disparu.
+« Progression indisponible », les boutons restent. La page ne reçoit ni brouillon ni disparu
+(sauf statuts illisibles : les liens gardent alors tous les identifiants, jamais le contenu).
 « Réviser ce chapitre » prend aussi les modèles des objectifs publiés ([srs.md](srs.md)).
 
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont

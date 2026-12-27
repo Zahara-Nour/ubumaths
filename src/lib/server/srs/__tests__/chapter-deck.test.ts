@@ -321,6 +321,24 @@ describe('loadChapterDecks — filtre et plafond', () => {
 		);
 	});
 
+	it('le plafond vaut par chapitre : beaucoup de chapitres ne ferment pas les révisions', async () => {
+		const ids = Array.from({ length: MAX_DECK_TEMPLATES + 200 }, (_, i) => uuid(i));
+		const half = ids.length / 2;
+		const tables = {
+			class_chapters: [
+				{ id: 'c1', title: 'Fonctions' },
+				{ id: 'c2', title: 'Suites' }
+			],
+			question_templates: ids.map((id) => template(id)),
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: ids.slice(0, half), test_template_ids: [] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: ids.slice(half) }
+			]
+		};
+		const decks = await loadChapterDecks(fakeClient(tables, []), { now: NOW });
+		expect(decks.map((d) => d.templateIds.length)).toEqual([half, half]);
+	});
+
 	// V296 : 339 modèles en un seul .in() → « URI too long », page vide
 	it('V296 : beaucoup de modèles → lus par lots courts, aucun perdu ni doublé', async () => {
 		const ids = Array.from({ length: 339 }, (_, i) => uuid(i));

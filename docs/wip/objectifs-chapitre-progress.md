@@ -296,6 +296,9 @@ avancement dans `utils/objective-progress.ts`, `aide=non` pour une Saisie sans c
 chapitre (`fromStudentChapter`), paquet « Réviser ce chapitre » (`srs/chapter-deck.ts`), aperçu du modèle
 accordé. Vérifié à l'écran par `e2e/verifs/objectifs-eleve.spec.ts`. Choix fait en codant, à confirmer par
 David : « M'entraîner » pose au moins 5 questions, réparties entre ses modèles (la phase 0 ne le disait pas).
+Limites connues : une liste par section du chapitre, donc des objectifs répartis sur deux sections ouvrent un
+groupe dans chacune et y comptent à part (les ranger dans une seule) ; « Réviser ce chapitre » en flash-cards
+s'auto-évalue, et compte pour l'état vert comme pour les séries (à trancher par David).
 
 ## Modèles à revoir
 
