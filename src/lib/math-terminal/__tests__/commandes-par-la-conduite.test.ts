@@ -68,11 +68,11 @@ describe('les commandes passent par la conduite : la réponse de l’Atelier', (
 	});
 
 	it('`.s x+x` : le raccourci du catalogue (simplifier), pas celui du registre', () => {
-		expect(last('.s x+x')).toBe('Simplified: 2x');
+		expect(last('.s x+x')).toBe('2x');
 	});
 
 	it('les écritures pour d’autres outils sont retirées, sauf des commandes d’écriture', () => {
-		expect(last('.simplifier x+x')).toBe('Simplified: 2x');
+		expect(last('.simplifier x+x')).toBe('2x');
 		expect(last('.empreinte x')).toBe('Hash: V(x)');
 	});
 });

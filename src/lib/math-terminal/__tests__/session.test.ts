@@ -60,8 +60,8 @@ describe('B2 — calculer passe par la porte du registre', () => {
 
 	it('une commande de calcul n’écrit pas ses lignes « LaTeX: », « Custom: », « Hash: »', () => {
 		expect(last('f(x) = 2x+3', '.dériver f')).toBe("f'(x) = 2");
-		expect(last('.intégrer x^2')).toBe('∫ x^2 dx = {1/3}x^3 + C');
-		expect(last('.simplifier 2x+3x')).toBe('Simplified: 5x');
+		expect(last('.intégrer x^2')).toBe('{1/3}x^3 + C');
+		expect(last('.simplifier 2x+3x')).toBe('5x');
 	});
 
 	it('une division écrite « : » reste un calcul', () => {

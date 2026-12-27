@@ -4,13 +4,13 @@
 
 _Mis à jour le 2026-12-27, phase 0 posée._
 
-- **État** : V326 et V327 vérifiés, tous deux encore vrais ; rien de codé.
-- **Prochaine action** : après la réponse de David, tests rouges dans `math-terminal/__tests__`, puis correctif dans `math-terminal/session.ts`.
-- **En attente de David** : valider la tableau de la phase 0 ci-dessous (la réponse seule).
-- **Pièges** : `result.output` de la conduite est le texte brut du moteur, attendu par des tests de `src/lib/atelier` et de `mathAST/cli` : ne pas le changer là, corriger dans la session du terminal.
+- **État** : V326 et V327 vérifiés, tous deux encore vrais ; corrigés sur la branche, tests verts.
+- **Prochaine action** : revue, PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **En attente de David** : rien.
+- **Pièges** : `result.output` de la conduite est le texte brut du moteur, attendu par des tests de `src/lib/atelier` et de `mathAST/cli` : ne pas le changer là, `pnpm math` lit `answerText`.
 - **Worktree / branche** : `ubumaths-wt-ecarts-pnpm-math-reponses`, `fix/ecarts-pnpm-math-reponses`.
 
-## Phase 0 (proposée le 2026-12-27, non validée)
+## Phase 0 (validée par David le 2026-12-27)
 
 Cause : pour `.taylor`, `.intégrer` et `.simplifier`, l'Atelier affiche `latex` (la réponse du
 registre), `pnpm math` écrit `output` (le texte du moteur).
@@ -32,3 +32,8 @@ registre), `pnpm math` écrit `output` (le texte du moteur).
 
 - 2026-12-27 : ouverture ; sondes `pnpm math` et `runInput` (texte et formule comparés).
 - 2026-12-27 : David : les accolades sont voulues, elles restent. Tableau à valider.
+- 2026-12-27 : tableau validé par David.
+- 2026-12-27 : champ `answerText` (registre → conduite → `session.ts`), tiré du même arbre que
+  `answer`. Il fallait plus qu'ôter un préfixe : `.intégrer 0,5x` écrivait `{1/4}x^2` là où
+  l'Atelier dit `0,25 x^2`. L'Atelier et la calculatrice ne changent pas (`output` intact).
+- Reste, hors du lot : `.dériver` rappelle la question (`d/dx(x^3/2) = …`), noté dans `pnpm-math.md`.

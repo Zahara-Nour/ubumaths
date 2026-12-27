@@ -133,7 +133,7 @@ describe('C4-N4 — fonction à paramètre : la lettre reste', () => {
 		['.dériver f', "f'\\left( x \\right) = a", "f'(x) = a"],
 		['.dériver f(2x)', '2 a', '2a'],
 		['.dériver g(f(x))', '2 a^2 x', '2a^2x'],
-		['.intégrer f de 0 à 1', '\\dfrac{a}{2}', '{1/2}a'],
+		['.intégrer f de 0 à 1', '\\dfrac{a}{2}', 'a/2'],
 		['.simplifier f(2)', '2 a', '2a'],
 		['.simplifier f(x) + f(x)', '2 a x', '2ax'],
 		['.développer f(x+1)', 'a x + a', 'ax+a'],

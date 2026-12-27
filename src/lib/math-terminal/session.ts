@@ -124,8 +124,14 @@ function written(memory: ObjectMemory, result: CalcResult): string {
 		case 'refus':
 			return withNote(result.message, result.note);
 		case 'calcul':
-		case 'commande':
 			return withNote(result.output, result.note);
+		case 'commande':
+			// `.simplifier`, `.taylor`, `.intégrer` : la réponse seule, celle que
+			// l'Atelier compose en formule (V326, V327) ; `20[°]` s'y lit `20°`
+			return withNote(
+				result.answerText === undefined ? result.output : unitsWritten(result.answerText),
+				result.note
+			);
 	}
 }
 
