@@ -34,7 +34,7 @@ import { exactValueToShow } from '../eval/exact-value';
 import { computeDomain } from '../domain/compute';
 import { domainsAreEqual } from '../domain/validation/compare-domains';
 import { flattenProductShallow, flattenSumShallow, type Sign, type SignedTerm } from '../flatten';
-import { isEulerConstant, isFunction } from '../guards';
+import { isEulerConstant, isFunction, isImaginaryUnit } from '../guards';
 import { findNodes, mapNode } from '../transforms';
 import { tidy } from '../tidy';
 import { nodesEqual } from '../pattern/match';
@@ -163,12 +163,23 @@ function withRootPowersResolved(node: MathNode): MathNode {
 	});
 }
 
+/** Le produit a-t-il une puissance de `i` écrite en facteur (`3i²`, `i³x`) ? */
+function hasImaginaryPower(product: MathNode): boolean {
+	return flattenProductShallow(product).some(
+		({ factor }) => factor.type === 'superscript' && isImaginaryUnit(unwrapGrouping(factor.base))
+	);
+}
+
 /**
  * Les valeurs d'un terme calculées : `√2·√3 → √6`, `i² → −1`, `π·π → π²`.
  * Sans lettre, `normalize` calcule (décision § 23 de simplify-carte), écrit
- * par `exactValueToShow` ; les nombres seuls restent à `tidy`.
+ * par `exactValueToShow` ; les nombres seuls restent à `tidy`. `tidy` écrit
+ * `¼i²` en `i²/4` : une puissance de `i` se calcule aussi au numérateur (V411).
  */
 function withValuesComputed(term: MathNode): MathNode {
+	if (term.type === 'division' && hasImaginaryPower(term.numerator)) {
+		return { ...term, numerator: withValuesComputed(term.numerator) };
+	}
 	const factors = flattenProductShallow(term).map(({ factor }) => factor);
 	const isValue = (f: MathNode) => isConstant(f) && f.type !== 'number';
 	const values = factors.filter(isValue);

@@ -23,6 +23,19 @@ const CASES: readonly (readonly [string, string])[] = [
 	['(x+iy)(x-iy)', 'x^2+y^2']
 ];
 
+/** `i` dans une fraction : i² y est calculé comme ailleurs (V411). */
+const FRACTION_CASES: readonly (readonly [string, string])[] = [
+	['(\\frac{1}{2}+\\frac{\\sqrt{3}}{2}i)^2', '-\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{2}i'],
+	['(\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{2}}{2}i)^2', 'i'],
+	['(x+\\frac{i}{2})^2', 'x^2-\\dfrac{1}{4}+ix'],
+	['(x-\\frac{1}{2}i)^2', 'x^2-\\dfrac{1}{4}-ix'],
+	['(x+\\frac{i}{2})(x-\\frac{i}{2})', 'x^2+\\dfrac{1}{4}'],
+	['(x-\\frac{i}{2})(x+i)', 'x^2+\\dfrac{1}{2}+\\dfrac{1}{2}ix'],
+	['(x+\\frac{iy}{2})^2', 'x^2-\\dfrac{1}{4}y^2+ixy'],
+	['(x+\\frac{i}{2})^3', 'x^3-\\dfrac{3}{4}x+\\dfrac{3}{2}ix^2-\\dfrac{1}{8}i'],
+	['(x+\\frac{i}{y})^2', 'x^2-\\dfrac{1}{y^2}+\\dfrac{2ix}{y}']
+];
+
 /** Les règles de la rédaction de `.développer`. */
 function rulesOf(latex: string): string[] {
 	const explained = explainExpansion(parseLatex(latex), { schoolLevel: 'lycee' });
@@ -63,6 +76,14 @@ describe('développer avec i', () => {
 		const { result } = rewrite(parseLatex(source), { toward: 'expanded', schoolLevel: 'lycee' });
 
 		expect(toLatex(result)).toBe(written(expected));
+	});
+
+	it.each(FRACTION_CASES)('%s → %s : i² calculé dans une fraction', (source, expected) => {
+		const explained = explainExpansion(parseLatex(source), { schoolLevel: 'lycee' });
+		if (explained.kind !== 'expanded') throw new Error('non développé');
+
+		expect(developed(source)).toBe(written(expected));
+		expect(toLatex(explained.answer)).toBe(written(expected));
 	});
 
 	it('la rédaction finit sur la même écriture, sans parler de puissances de x', () => {
