@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 (le site) finie : base (#4723, en prod), côté prof (#4728), côté
-  élève (#4730), « seules comptent les réponses corrigées par le site » (#4731), révisions en saisie et en
-  QCM comptées comme corrigées (branche `feat/revisions-corrigees`, migration `20261227150032` à appliquer
-  AVANT le déploiement). Rien n'est déployé depuis #4728 comprise.
+- **État** : étapes 1 et 2 validées. Étape 3 (le site) finie et mergée le 2026-12-27 : base (#4723, en prod),
+  côté prof (#4728), côté élève (#4730), « seules comptent les réponses corrigées par le site » (#4731),
+  révisions en saisie et en QCM comptées comme corrigées (#4732, migration `20261227150032` appliquée en prod).
+  Code de #4728 à #4732 pas encore déployé.
 - **Prochaine action** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon,
   relus par David dans `/dev/modeles`.
 - **En attente de David** : le go pour déployer.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : `ubumaths-wt-objectifs-chapitre-revisions`, retiré au merge.
+- **Worktree** : aucun (retirés au merge) ; en rouvrir un pour les modèles.
 
 ## Tranché par David (2026-12-27)
 
