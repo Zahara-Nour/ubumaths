@@ -4,12 +4,11 @@
 
 - **État** : principes, liste des 32 objectifs du second degré (1re spé) et deux paquets de chacun validés
   par David (étapes 1 et 2). Rien de codé, rien en prod.
-- **Prochaine action** : étape 3, phase 0 du site (comportements en français, à faire valider avant de
-  coder) : lien objectif ↔ modèles avec son rôle, état calculé, boutons « M'entraîner » et « Me tester »,
-  saisie par le prof. Poser d'abord la question d'accès de la migration.
+- **Prochaine action** : étape 3, phase 0 du site écrite (section « Phase 0 du site ») ; faire trancher ses
+  quatre questions une par une, dans l'ordre, puis valider l'ensemble avant de coder.
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
-- **En attente de David** : rien.
+- **En attente de David** : question 1 de la phase 0 (accès).
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
   avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
 - **Worktree** : aucun.
@@ -233,6 +232,45 @@ modèles à côté : `afe51ac4`, `568c7bee`, `82e40d16`, `33dffa7a`, `5397c20f`,
 32. Contraposée
     - M'entraîner : `40851736` (toujours la même phrase).
     - Me tester, **2 à créer** : trouver la contraposée d'une phrase qui change ; s'en servir pour conclure.
+
+## Phase 0 du site (étape 3) : proposée le 2026-12-27, À VALIDER
+
+Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, aucune case cochée. Rien à reprendre.
+
+**Élève, dans son chapitre**
+
+- Un objectif qui a des modèles « me tester » n'a plus de case : il montre un état. Gris : pas commencé ;
+  orange avec « 2 / 4 » : commencé ; vert : tous réussis. Sous l'énoncé, « M'entraîner » et « Me tester ».
+- « M'entraîner » lance ses modèles en Saisie, avec coup de pouce. « Me tester » lance les siens en Saisie,
+  une question par modèle, sans coup de pouce.
+- L'état suit la règle des séries (`series-mastery.ts`) et peut se perdre. L'avancement du chapitre compte
+  les objectifs verts et les cases cochées.
+- Un objectif sans modèle garde sa case, avec la mention « à cocher toi-même ».
+
+**Professeur**
+
+- Dans la boîte « Modifier l'objectif » : deux listes, « M'entraîner » et « Me tester », où il ajoute, retire
+  et ordonne des modèles. Un modèle peut être dans les deux.
+- Saisi dans un modèle de chapitre, le lien vaut aussitôt dans tous les chapitres reliés (ADR 0029).
+- Le tableau de la classe montre l'état calculé de chaque élève, sans case.
+
+**Cas limites et erreurs**
+
+- Modèle en brouillon : le prof le voit marqué « brouillon » ; l'élève ne le voit pas, il ne compte pas.
+- « Me tester » vide ou tout en brouillon : pas de bouton, l'objectif garde sa case.
+- « M'entraîner » vide : pas de bouton.
+- Réponses illisibles : « Progression indisponible », les boutons restent.
+- Modèle ajouté à « me tester » : un objectif vert redevient orange.
+
+**Questions, à poser une par une**
+
+1. Accès : l'élève d'une classe lit la liste des modèles des objectifs publiés de ses chapitres visibles
+   (les modèles publiés lui sont déjà lisibles). Le visiteur du lien de consultation : texte seul
+   (recommandé), ou aussi les boutons ?
+2. Une réussite avec coup de pouce dans « m'entraîner » compte-t-elle pour valider, quand le modèle est dans
+   les deux paquets (n° 18, 26, 27, 28) ? Aujourd'hui, dans les séries, elle compte.
+3. Le bloc « Je vérifie que j'ai compris » (25 séries en second degré de 1re spé) : que devient-il à côté des objectifs ?
+4. 32 objectifs font une longue liste : les ranger sous les titres (Formes, Racines…), repliés ou non ?
 
 ## Modèles à revoir
 
