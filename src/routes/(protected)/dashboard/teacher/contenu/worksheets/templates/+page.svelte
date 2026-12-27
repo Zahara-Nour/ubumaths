@@ -305,7 +305,7 @@
 
 <!-- Default templates dialog -->
 <Dialog.Root bind:open={showDefaultsDialog}>
-	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-hidden">
+	<Dialog.Content class="max-h-[90vh] overflow-hidden sm:max-w-3xl">
 		<Dialog.Header>
 			<Dialog.Title>Templates par défaut</Dialog.Title>
 			<Dialog.Description>
@@ -323,7 +323,7 @@
 					onclick={() => (selectedDefault = template)}
 				>
 					<Card.Header class="pb-2">
-						<div class="flex items-center justify-between">
+						<div class="flex flex-wrap items-center justify-between gap-2">
 							<Card.Title class="text-base">{template.name}</Card.Title>
 							<Badge variant="outline"
 								>{WORKSHEET_TYPE_LABELS[template.type as WorksheetType] ?? template.type}</Badge
