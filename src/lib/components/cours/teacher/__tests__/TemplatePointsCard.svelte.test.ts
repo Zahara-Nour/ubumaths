@@ -51,8 +51,8 @@ const grades = [
 	}
 ];
 
-function renderCard(linkedPointIds: string[], shown: unknown = grades) {
-	return render(TemplatePointsCard, {
+async function renderCard(linkedPointIds: string[], shown: unknown = grades) {
+	return await render(TemplatePointsCard, {
 		props: {
 			templateId: 't1',
 			linkedPointIds,
