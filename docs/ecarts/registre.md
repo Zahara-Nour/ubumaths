@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V422 · L278 · M83 · C72 · D65 · T62 · E125
+Derniers numéros : V423 · L278 · M83 · C72 · D65 · T62 · E125
 
 ## Écarts
 
@@ -914,3 +914,4 @@ Derniers numéros : V422 · L278 · M83 · C72 · D65 · T62 · E125
 - V421 · bug visible · interface · Accents manquants dans les pages d'aide de la géométrie (aide-ecriture/geometrie : accueil, curves, point-sur… : « Parametres dynamiques », « Droites creees », « coordonnee »), suite de V420. Vu dans le lot accents-interface-3, 2026-12-27 · preuve : commande `d='src/routes/(protected)/aide-ecriture/geometrie'; test -d "$d" && ! grep -rqE --include='*.svelte' 'creees|Parametres|parametre |coordonnee|controles par' "$d"` · à faire
 - V422 · bug visible · interface · Accents manquants dans les messages d'erreur ou de succès des fichiers .ts (une cinquantaine : « Acces refuse » des cours du prof, « non trouvee » des fiches et du signalement, « Corps de requete invalide », échanges de cartes, Palotin, export et suppression de compte, démineur, Pyodide), suite de V420 ; tests qui les citent à changer avec. Vu dans le lot accents-interface-3, 2026-12-27 · preuve : commande `test -d src/lib && ! grep -rqE --include='*.ts' --exclude='*.test.ts' 'Acces (refuse|aux)|[Rr]equete (invalide|JSON)|Parametres? (invalide|.equip)|non trouvee?[^a-z]|supprimee avec|a deja ete|deja complete|nettoyage des donnees|Echec du' src` · à faire
 - L278 · bug latent · mathAST · Textes français sans accents dans src/lib/mathAST (étapes et refus du solveur « L'equation n'a pas de solution reelle », limites, variations, signes, matrices), suite de V422 ; pas vérifié lesquels arrivent à l'écran d'un élève, au moins ceux de pnpm math. Tests qui les citent à changer avec. Vu dans le lot accents-interface-4, 2026-12-27 · preuve : commande `test -d src/lib/mathAST/solve && ! grep -rqE --include='*.ts' --exclude='*.test.ts' "solution reelle|L'equation|tous les reels|pas definie|non numeriques|Calcul de la derivee" src/lib/mathAST` · à faire
+- V423 · bug visible · interface · Une page du tableau de bord s'ouvre défilée vers le bas après un clic depuis une page elle-même défilée : le cadre intérieur (main) garde sa position, seule la fenêtre est remise en haut. Chrome 393 × 852 : bibliothèque d'exercices défilée à 4212 px, clic sur un exercice, sa page s'ouvre à 4212 px ; liste des fiches 1526 px, la fiche s'ouvre à 1347 px · preuve : à la main · à faire
