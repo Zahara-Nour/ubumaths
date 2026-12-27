@@ -17,6 +17,7 @@ import { initEnv } from '#lib/server/env.ts';
 import { userProfileHandle } from '#lib/server/userProfileHandle.ts';
 import { enforcePrivacy } from '#lib/server/private-response.ts';
 import { referrerPolicyFor } from '#lib/server/referrer-policy.ts';
+import { maskedSearchParams } from '#lib/server/report-page-url.ts';
 import { csrfHandle } from '#lib/server/csrfHandle.ts';
 import { createSlowRequestGate, type SlowRequestDecision } from '#lib/server/slowRequestGate.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -178,7 +179,8 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
 			response_time: Date.now() - startTime,
 			...userContext,
 			context: {
-				search_params: Object.fromEntries(event.url.searchParams),
+				// Le code d'une classe ou un jeton peut s'y trouver : valeurs masquées (L280)
+				search_params: Object.fromEntries(maskedSearchParams(event.url.searchParams)),
 				request_id: event.locals.requestId || 'unknown'
 			}
 		});

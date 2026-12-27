@@ -41,6 +41,16 @@ const MASK = 'masque';
 const MAX_LENGTH = 500;
 
 // Functions
+
+/** Les paramètres d'une adresse, valeurs masquées sauf les réglages d'affichage connus. */
+export function maskedSearchParams(searchParams: URLSearchParams): URLSearchParams {
+	const params = new URLSearchParams();
+	for (const [name, value] of searchParams) {
+		params.append(name, DISPLAY_PARAMS.has(name) ? value : MASK);
+	}
+	return params;
+}
+
 export function reportPageUrl(raw: string | undefined): string | undefined {
 	if (!raw) return undefined;
 	let url: URL;
@@ -51,10 +61,7 @@ export function reportPageUrl(raw: string | undefined): string | undefined {
 	}
 	if (url.protocol !== 'https:' && url.protocol !== 'http:') return undefined;
 
-	const params = new URLSearchParams();
-	for (const [name, value] of url.searchParams) {
-		params.append(name, DISPLAY_PARAMS.has(name) ? value : MASK);
-	}
+	const params = maskedSearchParams(url.searchParams);
 	const search = params.size > 0 ? `?${params}` : '';
 	return `${redactSecretUrl(`${url.origin}${url.pathname}`)}${search}`.slice(0, MAX_LENGTH);
 }
