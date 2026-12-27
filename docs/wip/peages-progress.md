@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : récréation codée et relue, publication des 6 modèles attendue._
+_Mis à jour le 2026-12-27 : récréation mergée, migration appliquée, publication des 6 modèles attendue._
 
-- **État** : récréation codée (PR 3, branche `feat/peages-recreation`) : deux campagnes, deux grilles du jour, un
-  classement ; revues code et sécurité sans bloquant.
-- **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les **publier avant** la
-  mise en prod de la récréation (chaque grille compte comme une réponse à l'un d'eux) ; puis `deploy:prod`.
-- **Prochaine action** : PR mergée, puis `db:migrate` (`20261227083736`, additive, accès tranché en Q21) ; après la mise
-  en prod, versement et archivage du journal.
+- **État** : récréation mergée (#4707) et migration `20261227083736` appliquée en prod ; page pas encore en prod.
+- **En attente de David**, dans l'ordre : (1) jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les
+  **publier** ; (2) demander la mise en prod (chaque grille compte comme une réponse à l'un des 6 modèles).
+- **Prochaine action** : corriger les modèles selon ses retours ; après la mise en prod, regarder `/games/peages` en
+  prod, puis versement et archivage du journal.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : `ubumaths-wt-peages` (retiré au merge).
+- **Worktree** : aucun (retiré au merge).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
