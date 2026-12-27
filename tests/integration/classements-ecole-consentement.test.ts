@@ -2,11 +2,11 @@
  * Classements d'école des jeux : fermés à un élève sans consentement parental valide
  * =================================================================================
  *
- * Question d'accès tranchée par David le 2026-12-27 : les classements des Comptes, des Épures et
- * des Péages rendent des prénoms ; seul un compte à l'accès complet (`has_full_access`, copie de
+ * Question d'accès tranchée par David le 2026-12-27 : les classements des Comptes, des Épures, des
+ * Péages et des énigmes rendent des prénoms ; seul un compte à l'accès complet (`has_full_access`, copie de
  * `hasValidConsent`) les lit. Personne ne gagne d'accès.
  *
- * Sans la migration `classements_ecole_consentement`, les cas « sans consentement » et « grâce
+ * Sans les migrations `classements_ecole_consentement` et `classement_enigmes_consentement`, les cas « sans consentement » et « grâce
  * dépassée » sont rouges ; les autres sont des témoins, verts avant comme après.
  *
  * @vitest-environment node
@@ -57,12 +57,15 @@ const LECTEURS = {
 } as const;
 type Lecteur = keyof typeof LECTEURS;
 
+const FONCTIONS = [...JEUX.map(([fonction]) => fonction), 'riddle_school_leaderboard'] as const;
+
 // ============================================================================
 // TESTS
 // ============================================================================
 
 describe('Classements d’école et consentement parental', () => {
 	let ecole: string;
+	let enigme: string;
 	const clients = {} as Record<Lecteur, SupabaseClient<Database>>;
 
 	beforeAll(async () => {
@@ -74,6 +77,13 @@ describe('Classements d’école et consentement parental', () => {
 			[NOM_ECOLE]
 		);
 		ecole = rows[0].id;
+		const auteur = await TestData.profile().withRole('admin').create();
+		const enigmes = await pg.query<{ id: string }>(
+			`insert into riddles (title, difficulty, statement, created_by, status)
+			 values ('zz-énigme consentement', 1, 'zz', $1, 'published') returning id`,
+			[auteur.id]
+		);
+		enigme = enigmes.rows[0].id;
 
 		for (const nom of Object.keys(LECTEURS) as Lecteur[]) {
 			const { role, requis, accorde, grace } = LECTEURS[nom];
@@ -94,6 +104,12 @@ describe('Classements d’école et consentement parental', () => {
 						[compte.id]
 					);
 				}
+				await pg.query(
+					`insert into riddle_attempts
+					   (riddle_id, student_id, attempt_number, submitted_answer, is_correct, gidouilles_awarded)
+					 values ($1, $2, 1, '{}', true, 10)`,
+					[enigme, compte.id]
+				);
 			}
 			const c = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 				auth: { persistSession: false, autoRefreshToken: false }
@@ -109,11 +125,13 @@ describe('Classements d’école et consentement parental', () => {
 
 	afterAll(async () => {
 		const pg = await getPostgresClient();
+		await pg.query('delete from riddle_attempts where riddle_id = $1', [enigme]);
+		await pg.query('delete from riddles where id = $1', [enigme]);
 		await cleanupAllTestData();
 		await pg.query('delete from schools where id = $1', [ecole]);
 	});
 
-	describe.each(JEUX)('%s', (fonction) => {
+	describe.each(FONCTIONS)('%s', (fonction) => {
 		it.each<[Lecteur, number]>([
 			['sansConsentement', 0],
 			['graceDepassee', 0],

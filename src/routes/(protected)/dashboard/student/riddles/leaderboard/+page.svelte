@@ -46,148 +46,154 @@
 		<p class="mt-2 text-muted-foreground">Qui a résolu le plus d'énigmes ?</p>
 	</div>
 
-	<!-- User Rank Banner -->
-	{#if data.currentUserRank}
-		<Card.Root class="mb-6 border-2 border-primary">
-			<Card.Content class="flex items-center justify-between pt-6">
-				<div class="flex items-center gap-3">
-					<Crown class="h-8 w-8 text-primary" />
-					<div>
-						<p class="text-sm text-muted-foreground">Ta position</p>
-						<p class="text-2xl font-bold">#{data.currentUserRank}</p>
+	{#if data.consentRequired}
+		<p class="text-muted-foreground">
+			Consentement parental requis pour voir le classement. Voir avec l’enseignant.
+		</p>
+	{:else}
+		<!-- User Rank Banner -->
+		{#if data.currentUserRank}
+			<Card.Root class="mb-6 border-2 border-primary">
+				<Card.Content class="flex items-center justify-between pt-6">
+					<div class="flex items-center gap-3">
+						<Crown class="h-8 w-8 text-primary" />
+						<div>
+							<p class="text-sm text-muted-foreground">Ta position</p>
+							<p class="text-2xl font-bold">#{data.currentUserRank}</p>
+						</div>
 					</div>
+					{#if data.currentUserRank <= 3}
+						<div class="text-4xl">
+							{getRankBadge(data.currentUserRank)}
+						</div>
+					{/if}
+				</Card.Content>
+			</Card.Root>
+		{/if}
+
+		<!-- Podium (Top 3) -->
+		{#if data.leaderboard.length >= 3}
+			<div class="mb-8 grid grid-cols-3 gap-2 sm:gap-4">
+				<!-- 2nd Place -->
+				<div class="order-1 flex flex-col items-center">
+					<div class="mb-1 text-2xl sm:mb-2 sm:text-4xl">🥈</div>
+					<UserAvatar
+						role="student"
+						firstname={data.leaderboard[1].firstname}
+						class="h-10 w-10 border-2 border-gray-400 sm:h-16 sm:w-16 sm:border-4"
+					/>
+					<p class="mt-1 line-clamp-1 text-center text-xs font-medium sm:mt-2 sm:text-sm">
+						{data.leaderboard[1].firstname || ''}
+					</p>
+					<p class="text-base font-bold text-yellow-600 sm:text-lg dark:text-yellow-400">
+						{data.leaderboard[1].riddles_gidouilles}
+					</p>
+					<p class="hidden text-xs text-muted-foreground sm:block">
+						{data.leaderboard[1].riddles_completed} énigmes
+					</p>
 				</div>
-				{#if data.currentUserRank <= 3}
-					<div class="text-4xl">
-						{getRankBadge(data.currentUserRank)}
+
+				<!-- 1st Place -->
+				<div class="order-2 flex flex-col items-center">
+					<div class="mb-1 text-3xl sm:mb-2 sm:text-5xl">🥇</div>
+					<UserAvatar
+						role="student"
+						firstname={data.leaderboard[0].firstname}
+						class="h-14 w-14 border-2 border-yellow-500 sm:h-20 sm:w-20 sm:border-4"
+					/>
+					<p class="mt-1 line-clamp-1 text-center text-sm font-bold sm:mt-2">
+						{data.leaderboard[0].firstname || ''}
+					</p>
+					<p class="text-xl font-bold text-yellow-600 sm:text-2xl dark:text-yellow-400">
+						{data.leaderboard[0].riddles_gidouilles}
+					</p>
+					<p class="hidden text-xs text-muted-foreground sm:block">
+						{data.leaderboard[0].riddles_completed} énigmes
+					</p>
+				</div>
+
+				<!-- 3rd Place -->
+				<div class="order-3 flex flex-col items-center">
+					<div class="mb-1 text-2xl sm:mb-2 sm:text-4xl">🥉</div>
+					<UserAvatar
+						role="student"
+						firstname={data.leaderboard[2].firstname}
+						class="h-10 w-10 border-2 border-amber-600 sm:h-16 sm:w-16 sm:border-4"
+					/>
+					<p class="mt-1 line-clamp-1 text-center text-xs font-medium sm:mt-2 sm:text-sm">
+						{data.leaderboard[2].firstname || ''}
+					</p>
+					<p class="text-base font-bold text-yellow-600 sm:text-lg dark:text-yellow-400">
+						{data.leaderboard[2].riddles_gidouilles}
+					</p>
+					<p class="hidden text-xs text-muted-foreground sm:block">
+						{data.leaderboard[2].riddles_completed} énigmes
+					</p>
+				</div>
+			</div>
+		{/if}
+
+		<!-- Full Leaderboard -->
+		<Card.Root>
+			<Card.Header>
+				<Card.Title>Classement complet</Card.Title>
+			</Card.Header>
+			<Card.Content>
+				{#if data.leaderboard.length > 0}
+					<div class="space-y-2">
+						{#each data.leaderboard as entry, index (index)}
+							<div
+								class={cn(
+									'flex items-center justify-between rounded-lg border p-3 transition-colors',
+									entry.is_me && 'border-primary bg-primary/5'
+								)}
+							>
+								<div class="flex items-center gap-3">
+									<!-- Rank -->
+									<div
+										class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-muted text-lg font-bold {getRankColor(
+											entry.rank
+										)}"
+									>
+										{getRankBadge(entry.rank)}
+									</div>
+
+									<!-- Avatar -->
+									<UserAvatar role="student" firstname={entry.firstname} />
+
+									<!-- Info -->
+									<div>
+										<p class="font-medium">
+											{entry.firstname || ''}
+											{#if entry.is_me}
+												<Badge variant="outline" class="ml-2">Toi</Badge>
+											{/if}
+										</p>
+										<p class="text-sm text-muted-foreground">
+											{entry.riddles_completed} énigme{entry.riddles_completed > 1 ? 's' : ''} réussie{entry.riddles_completed >
+											1
+												? 's'
+												: ''}
+										</p>
+									</div>
+								</div>
+
+								<!-- Score -->
+								<div class="text-right">
+									<p class="text-xl font-bold text-yellow-600 dark:text-yellow-400">
+										{entry.riddles_gidouilles}
+									</p>
+									<p class="text-xs text-muted-foreground">gidouilles</p>
+								</div>
+							</div>
+						{/each}
 					</div>
+				{:else}
+					<p class="py-8 text-center text-muted-foreground">
+						Aucun classement disponible pour le moment.
+					</p>
 				{/if}
 			</Card.Content>
 		</Card.Root>
 	{/if}
-
-	<!-- Podium (Top 3) -->
-	{#if data.leaderboard.length >= 3}
-		<div class="mb-8 grid grid-cols-3 gap-2 sm:gap-4">
-			<!-- 2nd Place -->
-			<div class="order-1 flex flex-col items-center">
-				<div class="mb-1 text-2xl sm:mb-2 sm:text-4xl">🥈</div>
-				<UserAvatar
-					role="student"
-					firstname={data.leaderboard[1].firstname}
-					class="h-10 w-10 border-2 border-gray-400 sm:h-16 sm:w-16 sm:border-4"
-				/>
-				<p class="mt-1 line-clamp-1 text-center text-xs font-medium sm:mt-2 sm:text-sm">
-					{data.leaderboard[1].firstname || ''}
-				</p>
-				<p class="text-base font-bold text-yellow-600 sm:text-lg dark:text-yellow-400">
-					{data.leaderboard[1].riddles_gidouilles}
-				</p>
-				<p class="hidden text-xs text-muted-foreground sm:block">
-					{data.leaderboard[1].riddles_completed} énigmes
-				</p>
-			</div>
-
-			<!-- 1st Place -->
-			<div class="order-2 flex flex-col items-center">
-				<div class="mb-1 text-3xl sm:mb-2 sm:text-5xl">🥇</div>
-				<UserAvatar
-					role="student"
-					firstname={data.leaderboard[0].firstname}
-					class="h-14 w-14 border-2 border-yellow-500 sm:h-20 sm:w-20 sm:border-4"
-				/>
-				<p class="mt-1 line-clamp-1 text-center text-sm font-bold sm:mt-2">
-					{data.leaderboard[0].firstname || ''}
-				</p>
-				<p class="text-xl font-bold text-yellow-600 sm:text-2xl dark:text-yellow-400">
-					{data.leaderboard[0].riddles_gidouilles}
-				</p>
-				<p class="hidden text-xs text-muted-foreground sm:block">
-					{data.leaderboard[0].riddles_completed} énigmes
-				</p>
-			</div>
-
-			<!-- 3rd Place -->
-			<div class="order-3 flex flex-col items-center">
-				<div class="mb-1 text-2xl sm:mb-2 sm:text-4xl">🥉</div>
-				<UserAvatar
-					role="student"
-					firstname={data.leaderboard[2].firstname}
-					class="h-10 w-10 border-2 border-amber-600 sm:h-16 sm:w-16 sm:border-4"
-				/>
-				<p class="mt-1 line-clamp-1 text-center text-xs font-medium sm:mt-2 sm:text-sm">
-					{data.leaderboard[2].firstname || ''}
-				</p>
-				<p class="text-base font-bold text-yellow-600 sm:text-lg dark:text-yellow-400">
-					{data.leaderboard[2].riddles_gidouilles}
-				</p>
-				<p class="hidden text-xs text-muted-foreground sm:block">
-					{data.leaderboard[2].riddles_completed} énigmes
-				</p>
-			</div>
-		</div>
-	{/if}
-
-	<!-- Full Leaderboard -->
-	<Card.Root>
-		<Card.Header>
-			<Card.Title>Classement complet</Card.Title>
-		</Card.Header>
-		<Card.Content>
-			{#if data.leaderboard.length > 0}
-				<div class="space-y-2">
-					{#each data.leaderboard as entry, index (index)}
-						<div
-							class={cn(
-								'flex items-center justify-between rounded-lg border p-3 transition-colors',
-								entry.is_me && 'border-primary bg-primary/5'
-							)}
-						>
-							<div class="flex items-center gap-3">
-								<!-- Rank -->
-								<div
-									class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-muted text-lg font-bold {getRankColor(
-										entry.rank
-									)}"
-								>
-									{getRankBadge(entry.rank)}
-								</div>
-
-								<!-- Avatar -->
-								<UserAvatar role="student" firstname={entry.firstname} />
-
-								<!-- Info -->
-								<div>
-									<p class="font-medium">
-										{entry.firstname || ''}
-										{#if entry.is_me}
-											<Badge variant="outline" class="ml-2">Toi</Badge>
-										{/if}
-									</p>
-									<p class="text-sm text-muted-foreground">
-										{entry.riddles_completed} énigme{entry.riddles_completed > 1 ? 's' : ''} réussie{entry.riddles_completed >
-										1
-											? 's'
-											: ''}
-									</p>
-								</div>
-							</div>
-
-							<!-- Score -->
-							<div class="text-right">
-								<p class="text-xl font-bold text-yellow-600 dark:text-yellow-400">
-									{entry.riddles_gidouilles}
-								</p>
-								<p class="text-xs text-muted-foreground">gidouilles</p>
-							</div>
-						</div>
-					{/each}
-				</div>
-			{:else}
-				<p class="py-8 text-center text-muted-foreground">
-					Aucun classement disponible pour le moment.
-				</p>
-			{/if}
-		</Card.Content>
-	</Card.Root>
 </div>
