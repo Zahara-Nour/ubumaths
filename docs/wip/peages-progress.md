@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 tranchée), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 et Q16 tranchées), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
 - **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
-  à partir de Q16, en bas du journal) ; puis un worktree neuf pour coder.
+  à partir de Q17, en bas du journal) ; puis un worktree neuf pour coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -232,6 +232,8 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
 - **Q15** : une seule campagne, ou deux ? → **Deux (David, 2026-12-27)**, de 9 à 12 grilles, ouvertes toutes les deux
   dès le départ : « Les Péages » (relatifs, 5e et 4e) et « Les Écluses de Turingrad » (distances, 2de). Jeu, juge et
   gidouille du jour communs.
-- **Q16** : l'élève voit-il son nombre changer pendant qu'il avance (Q5, à reposer pour la récréation) ? → posée.
-- **À poser ensuite** : jouable sans compte ; grille du jour et classement (une, ou une par campagne) ; gains ; nombre
+- **Q16** : l'élève voit-il son nombre changer pendant qu'il avance ? → **Non, sauf dans les deux premières grilles de
+  chaque campagne (David, 2026-12-27)** ; ces grilles d'apprentissage ne comptent pas comme des réponses.
+- **Q17** : la grille du jour (une pour tous, ou une par campagne) ? → posée.
+- **À poser ensuite** : jouable sans compte et classement (une, ou une par campagne) ; gains ; nombre
   exact de grilles par campagne ; ligne du Compendium.
