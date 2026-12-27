@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 4 ouverte._
+_Mis à jour le 2026-12-27, après #4733._
 
-- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727) et PR 3 (#4729) mergées, migrations en prod, code pas encore déployé. PR 4 (abonnement d'agenda) ouverte, constats de l'audit corrigés, tests verts ; migration `20261227145745` (additive) pas encore en prod
-- **Prochaine action** : CI de la PR 4, merge, `db:migrate`. Ensuite PR 5 (S6 : heures prises dans l'agenda Apple ; cours de Chiphre reconnus à `LESSON_UID_SUFFIX`)
-- **En attente de David** : rien pour avancer ; vacances et vue de l'élève seront en ligne à la prochaine mise en prod, à sa demande
+- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727), PR 3 (#4729) et PR 4 (#4733, abonnement d'agenda) mergées, migrations en prod, code pas encore déployé
+- **Prochaine action** : PR 5, la dernière (S6 : heures prises dans l'agenda Apple, lues par le lien « Calendrier public » ; constats 5 et 6 ; cours de Chiphre reconnus à `LESSON_UID_SUFFIX`). Question d'accès à poser avant le SQL
+- **En attente de David** : rien pour avancer ; vacances, vue de l'élève et lien d'agenda seront en ligne à la prochaine mise en prod, à sa demande
 - **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
-- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers-apple`, `feat/horaires-cours-particuliers-apple` (retirés au merge)
+- **Worktree / branche** : aucun ; en ouvrir un depuis `origin/main` pour la PR 5
 
 ## Demande de David (2026-12-27)
 
