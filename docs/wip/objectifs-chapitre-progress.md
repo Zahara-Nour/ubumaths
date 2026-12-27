@@ -6,7 +6,7 @@
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
 - **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. Validés :
   « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11), « Parabole et variations »
-  (n° 12 à 18) ; le suivant : « Équations » (n° 19 à 22).
+  (n° 12 à 18), « Équations » (n° 19 à 22) ; le suivant : « Signe et inéquations » (n° 23 à 26).
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -175,6 +175,25 @@ ce chapitre-ci. `604f83b7`, `a9aece33`, `56b1803f`, `87140df3`, `aab8e41c` : aus
     - M'entraîner : sommet et point donnés par écrit (v3), a en fraction (v1).
     - Me tester : on lit le sommet et un point (v2) ; **à créer** on lit les racines et un point.
 18. Lire sur une parabole : `eae2ff6a` (racines) et `80489c90` (signes de a et de Δ), dans les deux paquets.
+
+**Équations : validé par David le 2026-12-27.** Les quatre modèles à découper ne servent qu'ici.
+
+19. Combien de solutions — **découper `32993a13`**
+    - M'entraîner : `b09c430a`, Δ donné (v1 à v3).
+    - Me tester, même énoncé (parler d'équation, pas de polynôme) : deux solutions (v4), une seule (v6),
+      aucune (v5).
+20. Résoudre — **découper `ab2bfc54`**
+    - M'entraîner : `bcb8a4ce`, `d91a0f77`, `f69a6e9e`, `c2e70ba1`, `25a7549a`, `f199b3c7`, a = 1 (v1),
+      ax² = bx (v7).
+    - Me tester : a ≠ 1 (v2), valeurs exactes avec √ (v5), une solution (v3), aucune (v4), termes des deux
+      côtés (v6).
+21. Méthode la plus rapide pour résoudre — **découper `a08d33ab`**
+    - M'entraîner : `a08d33ab` avec indices, identité remarquable comprise (v4).
+    - Me tester, mêmes quatre choix partout : isoler x² (v1), x en facteur (v2), produit nul (v3),
+      discriminant (v5, nombres à faire varier).
+22. Valeurs de m — **découper `29f4ca68`**
+    - M'entraîner : m devant x (v3), mx² (v4).
+    - Me tester : deux solutions (v1), une seule (v2) ; **à créer** aucune.
 
 ## Modèles à revoir
 
