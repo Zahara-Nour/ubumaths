@@ -6,6 +6,8 @@
 
 import { z } from 'zod';
 import { NOMBRE_EPURES } from '#lib/games/epures/campagne.ts';
+import { NOMBRE_GRILLES } from '#lib/games/peages/peages.ts';
+import { TRAVERSER_MAX } from '#lib/ubumark/types/traverser.ts';
 import { CONSTRUCTION_ANSWER_LIMITS } from '#lib/questions/construction/answer.ts';
 import { GAME_LEADERBOARD_GAMES, GAME_LEADERBOARD_SCOPES } from '#lib/games/leaderboards.ts';
 
@@ -250,6 +252,71 @@ export const comptesGrilleResponseSchema = z.object({
 	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable(),
 	/** Compte du jour : réussi pour la première fois aujourd'hui (true), déjà réussi (false) */
 	compte_du_jour_nouveau: z.boolean().nullable()
+});
+
+// ============================================================================
+// PÉAGES D'EMPOCHE-LES-BAINS
+// ============================================================================
+
+const peagesCampagneSchema = z.enum(['peages', 'ecluses']);
+
+/**
+ * Une grille vérifiée, juste ou fausse
+ * POST /api/games/peages
+ *
+ * Le serveur retire la grille de la partie (numéro, graine ou date) et refait le calcul du
+ * chemin : rien de ce que dit le navigateur sur la grille n'est cru.
+ */
+export const peagesGrilleSchema = z
+	.object({
+		partie: z.discriminatedUnion('kind', [
+			z
+				.object({
+					kind: z.literal('grille'),
+					campagne: peagesCampagneSchema,
+					numero: z.number().int().min(1).max(NOMBRE_GRILLES.peages)
+				})
+				.strict(),
+			z
+				.object({
+					kind: z.literal('libre'),
+					campagne: peagesCampagneSchema,
+					graine: z.number().int().min(1).max(2_147_483_647)
+				})
+				.strict(),
+			z
+				.object({
+					kind: z.literal('jour'),
+					campagne: peagesCampagneSchema,
+					date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date AAAA-MM-JJ attendue')
+				})
+				.strict()
+		]),
+		/** Le chemin tracé, dans l'ordre : 16 cases au plus (4 × 4) */
+		chemin: z
+			.array(
+				z
+					.object({
+						ligne: z.number().int().min(1).max(TRAVERSER_MAX),
+						col: z.number().int().min(1).max(TRAVERSER_MAX)
+					})
+					.strict()
+			)
+			.min(1)
+			.max(TRAVERSER_MAX * TRAVERSER_MAX),
+		/** « Réessayer » la gidouille : la réponse est déjà enregistrée, on ne la compte pas deux fois */
+		renvoi: z.boolean().default(false)
+	})
+	.strict();
+
+export type PeagesGrille = z.infer<typeof peagesGrilleSchema>;
+
+/** Réponse de POST /api/games/peages */
+export const peagesGrilleResponseSchema = z.object({
+	/** Le verdict du serveur sur la grille */
+	juste: z.boolean(),
+	/** Ce qu'il est advenu de la gidouille du jour (`PeagesRecompense`) ; null si la grille est fausse */
+	recompense: z.enum(['versee', 'deja_gagnee', 'sans_ecole', 'echec']).nullable()
 });
 
 // ============================================================================

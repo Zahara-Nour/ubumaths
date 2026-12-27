@@ -26,6 +26,7 @@
 		readExpectedTraverserAnswer,
 		traverserAnswerVerdict
 	} from '#lib/ubumark/utils/traverser-answer.ts';
+	import { casesTouchables } from '#lib/ubumark/utils/traverser-moteur.ts';
 	import {
 		TRAVERSER_UNAVAILABLE,
 		type Case,
@@ -74,23 +75,7 @@
 		if (spec === null) return null;
 		// Verrouillé : les cases restent des boutons (le focus ne se perd pas), aucune ne répond
 		if (verrouille) return [];
-		if (derniere === null) return [{ ligne: 1, col: 1 }];
-		if (arrive) return [derniere];
-		const pris = new Set(chemin.map((c) => `${c.ligne},${c.col}`));
-		const voisines = [
-			{ ligne: derniere.ligne - 1, col: derniere.col },
-			{ ligne: derniere.ligne + 1, col: derniere.col },
-			{ ligne: derniere.ligne, col: derniere.col - 1 },
-			{ ligne: derniere.ligne, col: derniere.col + 1 }
-		].filter(
-			(v) =>
-				v.ligne >= 1 &&
-				v.ligne <= spec.lignes &&
-				v.col >= 1 &&
-				v.col <= spec.colonnes &&
-				!pris.has(`${v.ligne},${v.col}`)
-		);
-		return [derniere, ...voisines];
+		return casesTouchables(spec, chemin);
 	});
 
 	/** Après la validation : la grille et le bon chemin (la réponse attendue, sinon le bloc) */

@@ -263,6 +263,10 @@ l'export ne plante pas mais renvoie ces catégories **systématiquement vides**.
 > `deleted_by_sender`. Un export en échec ne consomme plus l'export de l'heure, dans la limite de
 > cinq essais (écart L256). `format_version` inchangé (`1.4`).
 >
+> ➕ **2026-12-27.** `gaming.peages_du_jour` exporte les jours réussis aux Péages d'Empoche-les-Bains
+> (`peages_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
+> (`1.4`).
+>
 > ➕ **2026-12-24.** `gaming.epures_du_jour` exporte les épures du jour gagnées des Épures d'Achras
 > (`epures_daily_wins` : date, moment). Une lecture en échec rend 500. `format_version` inchangé
 > (`1.4`).

@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q21 tranchées, comportements à valider), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : récréation codée et relue, publication des 6 modèles attendue._
 
-- **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
-- **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
-- **Prochaine action** (possible sans attendre la relecture) : faire valider les comportements de la
-  récréation (PR 3, en bas du journal), puis ouvrir un worktree neuf et coder.
+- **État** : récréation codée (PR 3, branche `feat/peages-recreation`) : deux campagnes, deux grilles du jour, un
+  classement ; revues code et sécurité sans bloquant.
+- **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les **publier avant** la
+  mise en prod de la récréation (chaque grille compte comme une réponse à l'un d'eux) ; puis `deploy:prod`.
+- **Prochaine action** : PR mergée, puis `db:migrate` (`20261227083736`, additive, accès tranché en Q21) ; après la mise
+  en prod, versement et archivage du journal.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
-- **Worktree** : aucun (retiré au merge) ; en créer un neuf pour la suite.
+- **Worktree** : `ubumaths-wt-peages` (retiré au merge).
 
 Démarche : [nouveau-defi.md](../pratiques/nouveau-defi.md) · piste 2 de
 [jeux-mathematiques-idees.md](jeux-mathematiques-idees.md).
@@ -264,7 +266,7 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
   classement seulement. Autre école, visiteur : rien. Table écrite par le serveur seul (élève, date), sans dire Péage ou
   Écluse ; dans l'export RGPD, effacée avec le compte.
 
-### Comportements de la récréation (proposés le 2026-12-27, à valider par David)
+### Comportements de la récréation (validés par David le 2026-12-27, ligne du Compendium comprise)
 
 **Nominal**
 
@@ -300,3 +302,13 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
 **Compendium** (🟡, à la fiche de Mère Ubu, après les Comptes) : « **Les Péages d'Empoche-les-Bains** : jeu de l'Arène des
 Polonais. Mère Ubu fait payer chaque passage à ses guichets : l'élève trouve le chemin qui mène son nombre à la valeur
 demandée. Au lycée, le jeu passe aux Écluses de Turingrad, qui ne s'ouvrent qu'aux nombres assez proches. »
+
+### Écriture (2026-12-27)
+
+- Graines des 21 grilles choisies en lisant 100 tirages par place ; « Vérifier » ne s'active qu'à la sortie.
+- Intégration rouge sans la migration (table et type absents), verte avec ; vu à l'écran (téléphone) : les 21 grilles,
+  un visiteur, un élève et le classement (`e2e/verifs/peages-recreation.spec.ts`).
+- **Revues** (code, sécurité) : aucun bloquant. Corrigés : focus après une réussite, même chemin faux compté deux fois,
+  renvoi après minuit, classement lu sans consentement parental, tests d'accès du prof et du visiteur.
+- **Accepté, comme les Comptes** : la solution se calcule depuis le code de la page (gain plafonné) ; une réponse fausse
+  perdue par une coupure n'est pas renvoyée ; un envoi rejoué à la main compte, 20 par minute au plus.

@@ -2427,7 +2427,9 @@ case, signalé. Éditeur riche : bloc de code `traverser`, texte gardé.
 gauche, puis une voisine de la dernière ; toucher la dernière l'efface ; « Tout effacer » ; un seul
 arrêt de tabulation, flèches, Entrée ou Espace). Un contrôle a un bord en tirets et des coins ronds.
 **Pendant la recherche, ni le nombre en cours ni la réaction d'un contrôle** (David, 2026-12-26) : les
-cases du chemin portent seulement leur rang. Après la validation : chemin vert ou rouge, la case où il
+cases du chemin portent seulement leur rang. Les cases qui répondent au toucher viennent de
+`casesTouchables` (moteur), partagée avec la récréation (`PeagesPartie.svelte`, qui n'affiche le nombre que dans
+ses grilles d'apprentissage). Après la validation : chemin vert ou rouge, la case où il
 casse en rouge vif, le bon chemin cerclé. Corrigé (`TraverserCorrige.svelte`) : le chemin faux et son
 message, puis le bon chemin avec le nombre après chaque case et le calcul en une ligne ; un lecteur
 d'écran entend la grille, le chemin et la case où il casse. Mesuré à 375 px

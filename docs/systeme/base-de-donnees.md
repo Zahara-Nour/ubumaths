@@ -386,7 +386,7 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   colonnes (anciennes traces). Mêmes lecteurs que le reste de la ligne : l'élève, le professeur.
   Une trace `evaluation` (contrôle), `descente` (combat de la Descente de la Vistule),
   `grand_prix` (Grand Prix de Phynances, ni durée ni réponse), `czar` (Bataille contre le Czar,
-  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
+  idem) ou `recreation` (Comptes de Mère Ubu, Épures d'Achras, Péages d'Empoche-les-Bains, idem) est **écrite par le serveur seulement** : la policy `skill_attempts_insert_own_student` la
   refuse à l'élève (`place not in ('evaluation', 'descente', 'grand_prix', 'czar', 'recreation')`,
   `20261111111212`, `20261118060323`, `20261210055258`, `20261213113628` puis `20261223182011`) ; ses traces sans
   lieu restent acceptées.
@@ -1254,7 +1254,7 @@ _Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
-Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
+Jeux (démineur, 2048, Mathémo, Comptes de Mère Ubu, Épures d'Achras, Péages d'Empoche-les-Bains, combats), énigmes, succès, compagnons et économie (gidouilles, cartes
 VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-economie.md),
 [buddy-palotins.md](buddy-palotins.md). Pivots : `minesweeper_games`, `riddles` → `riddle_attempts`,
 `achievements` → `student_achievements`, `student_buddies`, `reward_events`, `gidouilles_activity`.
@@ -1346,6 +1346,10 @@ blanche, contraintes et libellés. Épure du jour (migration `20261224015157`) :
 jour gagnées (élève, `played_on` = date de Paris, une ligne par jour), avec les mêmes accès que `comptes_daily_wins`
 (élève seul en lecture, serveur seul en écriture, `anon` sans droit, export RGPD) ; `epures_school_leaderboard` rend
 le classement de l'école, comme `comptes_school_leaderboard`. Test : `tests/integration/epures-achras.test.ts`.
+Les Péages d'Empoche-les-Bains (migration `20261227083736`, chantier `peages`) : le type de jeu `peages` (liste blanche,
+contraintes, libellés), et `peages_daily_wins`, les jours où l'élève a réussi le Péage ou l'Écluse du jour (une ligne par
+jour, sans dire lequel des deux), avec les mêmes accès que `epures_daily_wins`. `peages_school_leaderboard` rend le
+classement de l'école, même forme. Test : `tests/integration/peages-recreation.test.ts`.
 
 Les Comptes de Mère Ubu, jeu de récréation (migration `20261219210445`, chantier `comptes-mere-ubu`) :
 type de jeu `comptes` de `record_game_reward` (liste blanche de `credit_daily_game_reward`,
@@ -1388,7 +1392,8 @@ celles de tous les élèves ; les classements passent par `game_leaderboard`, bo
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
-`20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157`).
+`20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157` ; jours réussis aux Péages :
+`peages_school_leaderboard`, même forme, migration `20261227083736`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :

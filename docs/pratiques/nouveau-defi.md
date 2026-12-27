@@ -15,7 +15,7 @@ construction, portes à conditions. Cette page dit comment un défi neuf devient
 série, puis un jeu de récréation, **dans l'ordre et avec les pièges**. Elle est tirée du premier
 essai, **Les Comptes de Mère Ubu** (bloc ` ```rayer `, décembre 2026 :
 [journal archivé](../archive/wip/comptes-mere-ubu-progress.md), bloc puis chaîne). Les Épures d'Achras l'ont suivie
-([journal archivé](../archive/wip/epures-achras-progress.md)) ; ensuite, les Péages d'Empoche-les-Bains
+([journal archivé](../archive/wip/epures-achras-progress.md)), puis les Péages d'Empoche-les-Bains
 ([pistes](../wip/jeux-mathematiques-idees.md)).
 
 ## En clair
@@ -40,7 +40,7 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 **David** :
 
-- choisit le défi suivant (les Péages, d'après les pistes) ;
+- choisit le défi suivant, d'après les pistes ;
 - répond aux questions de phase 0 de chaque étape, en particulier les **cinq questions de la
   récréation** (compte comme du travail ? sans compte ? campagne ? défi du jour ? gains ?) ;
 - relit les modèles dans `/dev/modeles` et met en prod entre les étapes.
@@ -75,8 +75,7 @@ campagne, un défi du jour et un classement de l'école, où elle rapporte des g
 
 ### Ce qu'on pourrait améliorer
 
-- **Deux défis seulement sont passés par toute la chaîne**, tous deux pour le collège : les Péages,
-  pour le lycée, poseront des questions qu'elle ne couvre pas encore.
+- **Trois défis sont passés par toute la chaîne** ; un seul, les Péages, touche le lycée, et seulement la 2de.
 - **L'avancement de la campagne reste dans le navigateur** : un élève averti peut viser le
   dernier registre sans jouer les autres. Le gain est borné (1 par jour, 6 par semaine), et
   David a accepté cette limite ; il faudra la lui reposer si un défi rapporte plus.
@@ -249,6 +248,15 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
 - **`pnpm test:verifs <sujet>` dans un worktree du même nom joue toute la suite** (le filtre porte sur le chemin
   complet) : écrire `'verifs/<fichier>\.spec'`.
 
+**Pièges vus avec les Péages** (2026-12-27) :
+
+- **Choisir les graines de la campagne en regardant les grilles** : un petit script note 100 graines par place, puis on
+  lit les meilleures. Écartées à l'œil : celles qui finissent sur des zéros, ou où un contrôle ne peut rien bloquer.
+- **Deux niveaux dans un jeu** : deux campagnes et deux grilles du jour, un seul classement (la table garde le jour, pas
+  la grille).
+- **Afficher une aide pour apprendre** : les premières grilles la montrent, mais ne comptent alors ni comme réponse ni pour
+  les gidouilles, et le serveur les refuse.
+
 **Pièges vus avec les Comptes.**
 
 - **Course sur la gidouille du jour** : 12 appels simultanés versaient 12 gidouilles (défaut
@@ -268,8 +276,3 @@ registre, graine ou date) et le geste de l'élève ; le serveur retire la grille
 **Fin** : rendu vu à l'écran (iPhone, élève local : faux puis juste, gidouille, défi du jour,
 classement), `jeux-et-economie.md` mis à jour, puis `db:migrate` (additive, avec l'accord de David
 sur la question d'accès), et la mise en prod quand David la demande.
-
-## Ce qui changera pour les défis suivants
-
-- **Péages** : il faut d'abord un **solveur** qui prouve qu'une salle a une solution (l'équivalent
-  du compteur de solutions de `rayer`), avant tout écran.
