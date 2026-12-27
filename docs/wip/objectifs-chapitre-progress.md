@@ -3,17 +3,16 @@
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 validées ; phase 0 du site validée par David le 2026-12-27. Étape 3 en trois PR :
-  (1) base de données : #4723 mergée, migration `20261227124450` jouée en prod le 2026-12-27 ; (2) côté prof ;
-  (3) côté élève.
-- **Prochaine action** : PR 2, côté prof (section « Phase 0 du site ») : les deux listes et le groupe dans la
-  boîte de l'objectif (`ChapterAddDialogs.svelte`, chapitre et modèle), Zod compris (groupe rogné, 100
-  caractères ; listes de 50, sans doublon), puis l'état calculé dans le tableau de la classe.
+  (1) base de données : #4723, en prod ; (2) côté prof : boîte de l'objectif et état calculé du tableau
+  (branche `feat/objectifs-chapitre-prof`) ; (3) côté élève : à faire.
+- **Prochaine action** : PR 3, côté élève (section « Phase 0 du site ») : état à la place de la case,
+  « M'entraîner » et « Me tester », groupes repliables, avancement du chapitre, « Réviser ce chapitre ».
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
   avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la PR 2.
+- **Worktree** : `ubumaths-wt-objectifs-chapitre-prof` (PR 2), retiré au merge ; en rouvrir un pour la PR 3.
 
 ## Tranché par David (2026-12-27)
 
@@ -285,6 +284,12 @@ Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, 
 **Choix technique (PR 1)** : les deux listes et le groupe sont des colonnes de l'objectif, pas une table de
 liens. Comme `series.items` (ADR 0035), sans clé étrangère. La recopie vers les chapitres reliés (ADR 0029)
 et les droits de lecture sont ceux de l'objectif : aucune policy nouvelle.
+
+**PR 2, côté prof (2026-12-27)** : `ObjectiveTemplateList` dans `ChapterAddDialogs`, liste légère des
+modèles par `GET /api/teacher/template-options`, état calculé par `server/objective-mastery.ts`
+(`readClassMastery` avec `ignoreHelped`). Pour la PR 3 : `readStudentMastery` n'a pas encore
+`ignoreHelped`, et l'élève reçoit déjà les deux listes dans `checklistItemsWithProgress`, brouillons et
+disparus compris (à écarter à l'affichage).
 
 ## Modèles à revoir
 

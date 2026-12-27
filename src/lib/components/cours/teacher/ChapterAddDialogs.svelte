@@ -109,7 +109,7 @@
 	let practiceTemplateIds = $state<string[]>([]);
 	let testTemplateIds = $state<string[]>([]);
 
-	/** Modèles de questions proposés, lus une fois, à la première ouverture ; `null` = pas lus. */
+	/** Modèles de questions proposés, relus à chaque ouverture (publiés entre-temps) ; `null` = pas lus. */
 	let templateOptions = $state.raw<TemplateOption[] | null>(null);
 	let templateOptionsFailed = $state(false);
 	let isLoadingTemplateOptions = false;
@@ -224,15 +224,15 @@
 		void chargerModeles();
 	}
 
-	/** Une lecture en échec se retente ; les listes de l'objectif, elles, sont gardées. */
+	/** L'ancienne liste sert pendant la relecture, et si celle-ci échoue. */
 	async function chargerModeles() {
-		if (templateOptions !== null || isLoadingTemplateOptions) return;
+		if (isLoadingTemplateOptions) return;
 		isLoadingTemplateOptions = true;
 		templateOptionsFailed = false;
 		try {
 			templateOptions = await fetchTemplateOptions();
 		} catch {
-			templateOptionsFailed = true;
+			templateOptionsFailed = templateOptions === null;
 		} finally {
 			isLoadingTemplateOptions = false;
 		}
@@ -492,7 +492,7 @@
 	laquelle ouvre quoi.
 -->
 <Dialog.Root bind:open={showChecklistDialog}>
-	<Dialog.Content class="max-h-[90dvh] max-w-2xl overflow-y-auto">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
 		<Dialog.Header>
 			<Dialog.Title>
 				{checklistItemId ? 'Modifier l’objectif' : 'Ajouter un objectif'}

@@ -13,6 +13,7 @@
 	@module components/cours/teacher/ObjectiveTemplateList
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -48,6 +49,7 @@
 
 	const uid = $props.id();
 	let query = $state('');
+	let root = $state<HTMLFieldSetElement>();
 
 	const optionById = $derived(new Map((options ?? []).map((o) => [o.id, o])));
 	const isFull = $derived(ids.length >= MAX_TEMPLATES);
@@ -58,24 +60,44 @@
 	);
 
 	// Functions
-	function nameOf(id: string): string {
-		const option = optionById.get(id);
-		if (option) return option.title;
-		return options === null ? 'Modèle' : 'Modèle supprimé';
+	/** Nom lu d'un bouton : le rang distingue deux modèles de même titre. */
+	function nameOf(id: string, index: number): string {
+		const title = optionById.get(id)?.title.replaceAll('$', '');
+		return `le modèle ${index + 1}${title ? ` : ${title}` : ''}`;
 	}
 
-	function add(id: string) {
-		if (!isFull && !ids.includes(id)) ids = [...ids, id];
+	/**
+	 * Le bouton pressé peut disparaître ou se désactiver : le focus va au premier
+	 * voisin utilisable, sinon à la liste entière (jamais à la recherche, qui
+	 * ouvrirait le clavier du téléphone).
+	 */
+	async function keepFocus(...selectors: string[]) {
+		await tick();
+		for (const selector of selectors) {
+			const target = root?.querySelector<HTMLElement>(selector);
+			if (target && !target.matches(':disabled')) return target.focus();
+		}
+		root?.focus();
 	}
 
-	function remove(id: string) {
+	function add(id: string, index: number) {
+		if (isFull || ids.includes(id)) return;
+		ids = [...ids, id];
+		void keepFocus(`[data-add="${index}"]`, `[data-add="${index - 1}"]`);
+	}
+
+	function remove(id: string, index: number) {
 		ids = ids.filter((other) => other !== id);
+		void keepFocus(`[data-remove="${index}"]`, `[data-remove="${index - 1}"]`);
 	}
 
 	function move(index: number, delta: -1 | 1) {
 		const next = [...ids];
-		[next[index], next[index + delta]] = [next[index + delta], next[index]];
+		const to = index + delta;
+		[next[index], next[to]] = [next[to], next[index]];
 		ids = next;
+		const [same, other] = delta === -1 ? ['up', 'down'] : ['down', 'up'];
+		void keepFocus(`[data-${same}="${to}"]`, `[data-${other}="${to}"]`);
 	}
 
 	/** Entrée dans la recherche n'envoie pas l'objectif. */
@@ -96,7 +118,11 @@
 	</span>
 {/snippet}
 
-<fieldset class="min-w-0 space-y-2 rounded-md border border-border p-3">
+<fieldset
+	bind:this={root}
+	tabindex="-1"
+	class="min-w-0 space-y-2 rounded-md border border-border p-3"
+>
 	<legend class="px-1 text-sm font-medium">{title} ({ids.length})</legend>
 	<p class="text-xs text-muted-foreground">{hint}</p>
 
@@ -117,7 +143,8 @@
 						variant="ghost"
 						size="icon-sm"
 						disabled={index === 0}
-						aria-label="Monter {nameOf(id)}"
+						data-up={index}
+						aria-label="Monter {nameOf(id, index)}"
 						onclick={() => move(index, -1)}
 					>
 						<ChevronUp class="h-4 w-4" />
@@ -127,7 +154,8 @@
 						variant="ghost"
 						size="icon-sm"
 						disabled={index === ids.length - 1}
-						aria-label="Descendre {nameOf(id)}"
+						data-down={index}
+						aria-label="Descendre {nameOf(id, index)}"
 						onclick={() => move(index, 1)}
 					>
 						<ChevronDown class="h-4 w-4" />
@@ -136,8 +164,9 @@
 						type="button"
 						variant="ghost"
 						size="icon-sm"
-						aria-label="Retirer {nameOf(id)}"
-						onclick={() => remove(id)}
+						data-remove={index}
+						aria-label="Retirer {nameOf(id, index)}"
+						onclick={() => remove(id, index)}
 					>
 						<X class="h-4 w-4" />
 					</Button>
@@ -173,12 +202,13 @@
 					class="max-h-56 divide-y overflow-y-auto rounded-md border"
 					aria-label="{title} : modèles trouvés"
 				>
-					{#each results.slice(0, TEMPLATE_RESULTS_LIMIT) as option (option.id)}
+					{#each results.slice(0, TEMPLATE_RESULTS_LIMIT) as option, index (option.id)}
 						<li>
 							<button
 								type="button"
 								class="flex w-full items-center gap-2 px-2 py-1.5 hover:bg-accent"
-								onclick={() => add(option.id)}
+								data-add={index}
+								onclick={() => add(option.id, index)}
 							>
 								<Plus class="h-4 w-4 shrink-0" aria-hidden="true" />
 								<span class="sr-only">Ajouter</span>

@@ -1,7 +1,7 @@
 ---
 rubrique: contenus
 couvre:
-  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,template-preview,template-preview-access,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
+  - 'src/lib/server/{chapter*,chapters*,series-mastery,objective-mastery,content-owner,template-content,template-guard,template-preview,template-preview-access,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
   - 'src/lib/server/validation/{chapter*,chapters,curriculum,journal,academic}.ts'
   - 'src/lib/server/progression/**'
   - 'src/lib/server/programmes/**'
@@ -547,9 +547,21 @@ migration `supabase/migrations/20260915260000_chapter_sections.sql` (plus
 `20261213135909_chapitre_exercices_blocs.sql` pour les exercices Blocs).
 
 Un **objectif** porte un groupe facultatif et deux listes de modèles de questions, « m'entraîner »
-et « me tester » (colonnes de `chapter_checklist_items`, migration `20261227124450`). En base
-seulement pour l'instant : ni saisie, ni affichage (chantier `objectifs-chapitre`,
-[journal](../wip/objectifs-chapitre-progress.md)).
+et « me tester » (colonnes de `chapter_checklist_items`, migration `20261227124450`). Le prof les
+remplit dans la boîte de l'objectif (`ChapterAddDialogs`, `ObjectiveTemplateList`), sur le modèle de
+chapitre ou sur un objectif propre au chapitre : 50 modèles au plus par liste, sans doublon ; groupe
+de 100 caractères au plus. Les modèles se cherchent par mots (titre, notion, classe) dans une liste
+légère relue à chaque ouverture (`GET /api/teacher/template-options`, prof seulement, brouillons compris et
+marqués) ; si elle ne se charge pas, les listes déjà saisies sont gardées. Un formulaire sans ces
+champs les laisse inchangés (`objectiveFormFields`). L'élève, lui, voit encore une case (chantier
+`objectifs-chapitre`, [journal](../wip/objectifs-chapitre-progress.md)).
+
+**État calculé, côté prof** (`src/lib/server/objective-mastery.ts`, `StudentProgressTable.svelte`) :
+un objectif qui a au moins un modèle « me tester » **publié** n'a plus de case dans « Progression
+des élèves », mais « 2/4 » en gris, orange ou vert. Même règle que les séries (deux derniers jours),
+sauf que toute réponse donnée coup de pouce ouvert (`with_help`) est ignorée. Sans modèle publié,
+la case cochée par l'élève. Les pourcentages comptent les objectifs verts et les cases cochées ;
+réponses ou modèles illisibles → « – » et « Progression indisponible », jamais 0 %.
 
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont
 relus à chaque chargement (`readStoredSeriesMany` : des modèles, ADR

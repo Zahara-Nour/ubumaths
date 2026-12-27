@@ -643,17 +643,22 @@ export const actions: Actions = {
 		);
 	},
 
-	updateChecklistItem: async ({ request, locals, params: _params }) => {
+	updateChecklistItem: async ({ request, locals, params }) => {
 		await requireRole(locals, 'teacher');
 
 		const formData = await request.formData();
-		const itemId = formData.get('itemId') as string;
+		const parsedId = uuidSchema.safeParse(formData.get('itemId'));
+		if (!parsedId.success) {
+			return fail(400, { error: 'Objectif invalide', action: 'updateChecklistItem' });
+		}
+		const itemId = parsedId.data;
 
-		// Verify item exists (RLS enforces ownership)
+		// L'objectif doit être celui de CE chapitre : la modification se fait par identifiant seul
 		const { data: item, error: itemError } = await locals.supabase
 			.from('chapter_checklist_items')
 			.select('id')
 			.eq('id', itemId)
+			.eq('chapter_id', params.chapterId)
 			.single();
 
 		// PGRST116 = la ligne n'existe pas, et le refus qui suit est légitime.

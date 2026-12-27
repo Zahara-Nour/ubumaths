@@ -54,15 +54,25 @@ describe('ObjectiveTemplateList', () => {
 
 	it('monte, descend et retire', async () => {
 		show({ ids: ['a', 'b', 'c'] });
-		await page.getByRole('button', { name: 'Monter Développer une expression' }).click();
+		await page.getByRole('button', { name: 'Monter le modèle 3 : Développer' }).click();
 		await expect.poll(() => chosen()[1]).toContain('Développer');
-		await page.getByRole('button', { name: 'Descendre Résoudre une équation' }).click();
+		await page.getByRole('button', { name: 'Descendre le modèle 1 : Résoudre' }).click();
 		await expect.poll(() => chosen()[0]).toContain('Développer');
-		await page.getByRole('button', { name: 'Retirer Factoriser une expression' }).click();
+		await page.getByRole('button', { name: /^Retirer le modèle \d : Factoriser/ }).click();
 		await expect.poll(() => chosen().length).toBe(2);
 		await expect
-			.element(page.getByRole('button', { name: 'Monter Développer une expression' }))
+			.element(page.getByRole('button', { name: 'Monter le modèle 1 : Développer' }))
 			.toBeDisabled();
+	});
+
+	it('au clavier, le focus reste sur un bouton voisin', async () => {
+		show({ ids: ['a', 'b', 'c'] });
+		const label = () => document.activeElement?.getAttribute('aria-label');
+		await page.getByRole('button', { name: /^Monter le modèle 2/ }).click();
+		// Arrivé en tête, « Monter » est désactivé : le focus passe à « Descendre »
+		await expect.poll(label).toBe('Descendre le modèle 1 : Factoriser une expression');
+		await page.getByRole('button', { name: /^Retirer le modèle 3/ }).click();
+		await expect.poll(label).toMatch(/^Retirer le modèle 2/);
 	});
 
 	it('marque un brouillon et un modèle supprimé', async () => {
