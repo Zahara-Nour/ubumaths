@@ -2,8 +2,8 @@
  * Tableau de lots tenu dans un fichier Markdown : ce qui se décide sans git ni tmux
  * =================================================================================
  *
- * Commun à `pnpm outils` (docs/wip/outils-lots.md) et `pnpm classiques`
- * (docs/wip/classiques-lots.md). Un tableau à cinq colonnes : le nom du lot entre accents
+ * Commun à `pnpm outils` (docs/wip/outils-lots.md), `pnpm classiques`
+ * (docs/wip/classiques-lots.md) et `pnpm objectifs` (docs/wip/objectifs-lots.md). Un tableau à cinq colonnes : le nom du lot entre accents
  * graves, deux colonnes propres au tableau, « Pris par », « Notes ». « Pris par » est vide,
  * `<sujet du chantier> (AAAA-MM-JJ)` ou `fait (…)` ; des notes qui commencent par « attend »
  * retiennent le lot. Tests : `scripts/__tests__/outils.test.ts` et `classiques-lots.test.ts`.

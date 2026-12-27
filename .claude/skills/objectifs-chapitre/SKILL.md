@@ -1,6 +1,6 @@
 ---
 name: objectifs-chapitre
-description: Donner à un chapitre ses objectifs (« je sais faire… »), chacun avec ses modèles de questions « M'entraîner » et « Me tester », de la liste validée par David à l'écriture dans le modèle de chapitre et au retrait des séries en double, comme pour le second degré de 1re spé. Utiliser quand David tape /objectifs-chapitre, dit « fais les objectifs du chapitre X », « complète le chapitre suivant », « quels chapitres n'ont pas leurs objectifs ». Sans argument, liste les chapitres restants. Exige le niveau et le chapitre.
+description: Donner à un chapitre ses objectifs (« je sais faire… »), chacun avec ses modèles de questions « M'entraîner » et « Me tester », de la liste validée par David à l'écriture dans le modèle de chapitre et au retrait des séries en double, comme pour le second degré de 1re spé. Prend un niveau (le prochain chapitre libre de l'année, réservé pour que plusieurs sessions travaillent en parallèle) ou un chapitre nommé. Utiliser quand David tape /objectifs-chapitre, dit « fais les objectifs du chapitre X », « chapitre suivant de 1re spé », « quels chapitres n'ont pas leurs objectifs », ou quand `pnpm objectifs lancer` ouvre la session.
 ---
 
 # Les objectifs d'un chapitre
@@ -42,17 +42,33 @@ Bilans. Le retrait vient **après** les objectifs écrits, avec l'accord de Davi
 
 ## 0. Prendre le chapitre
 
-1. Faits : `ls scripts/objectifs/chapitres/`. À faire : les chapitres du journal d'année
-   (`docs/wip/<niveau>-progress.md`) sans fichier ici. **Sans argument : montrer les restants et demander lequel.**
+Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/objectifs-lots.md) fait foi. Argument :
+
+- **un niveau** (`1spe`, `tspe`, `tcomp`, `1gen`, `2de`, `3e`… `6e`) → `pnpm objectifs reserver <niveau>` : il prend le
+  prochain chapitre libre de l'année et le dit (« Réservé, poussé sur main : … ») ;
+- **un lot** (`1spe-derivation`) → le tableau le dit déjà pris par `objectifs-<lot>` **et** la session porte ce nom (ouverte
+  par `pnpm objectifs lancer`) : c'est le mien, continuer. Libre : `pnpm objectifs reserver <lot>`. Pris sinon : le dire à
+  David, s'arrêter ;
+- **rien** → `pnpm objectifs`, puis demander le niveau.
+
+⛔ Jamais de travail sans réservation poussée, ni un autre chapitre à la place de celui qu'on a refusé.
+
+1. Worktree `../ubumaths-wt-objectifs-<lot>`, branche `feat/objectifs-<lot>` (déjà là si la session vient de `lancer`),
+   journal `docs/wip/objectifs-<lot>-progress.md` avec « Reprendre ici », au premier commit. Tout y va, liste et paquets
+   compris : le dépôt principal sert à toutes les sessions.
 2. En prod (MCP, lecture seule), **tous** les modèles de chapitre du sujet, avec leurs classes liées
    (`chapter_template_instantiations`, `is_detached = false`), documents, séries, objectifs. ⚠️ **Il peut y en avoir
    deux** : au second degré, les PDF et les classes de David étaient sur l'ancien, les séries sur le nouveau. Plus
    d'un → le montrer à David **avant tout** et demander lequel reçoit les objectifs.
-3. Modèle lié à des classes : les objectifs y arriveront **non publiés**. Le dire ; David les publie.
-4. Chapitre sans ses séries (`scripts/series/chapitres/`) : demander à David s'il fait d'abord `/series-chapitre`.
-5. Sujet = `objectifs-<niveau>-<chapitre court>` : il nomme le journal (`docs/wip/<sujet>-progress.md`, bloc
-   « Reprendre ici »), le worktree et la session. Liste et paquets se commitent sur `main` ; le worktree s'ouvre au
-   premier fichier hors `docs/`.
+3. Modèle lié à des classes (« Notes » le dit) : les objectifs y arriveront **non publiés**. Le dire ; David les publie.
+
+### Plusieurs sessions à la fois
+
+- Trois au plus. Questions à David : **une par message**, en commençant par le nom du chapitre ; `pnpm prevenir question`.
+- **Un modèle de questions sert à plusieurs chapitres** : ne jamais modifier un modèle publié sans regarder si le
+  chapitre d'une autre session s'en sert (lots « pris » du tableau).
+- `db:migrate` pousse **toutes** les migrations en attente : celle d'une autre session attend → s'arrêter et le dire.
+- Verrous partagés (types, Supabase local) : exit 2 = attendre.
 
 ## 1. La liste des objectifs (validation 1)
 
@@ -108,8 +124,10 @@ Bilans. Le retrait vient **après** les objectifs écrits, avec l'accord de Davi
 
 - Donner l'aperçu : `https://www.chiph.re/dashboard/teacher/contenu/templates/<id>/apercu`, et dire franchement ce que
   je n'ai pas vu à l'écran.
-- Journal d'année : cocher « objectifs » pour le chapitre. Journal du chapitre archivé.
+- `objectifs-lots.md` : `fait (#PR, AAAA-MM-JJ)` dans « Pris par », ligne `status:` à jour. Journal du chapitre archivé.
+  Commit de doc direct sur `main`.
 - Un piège neuf : le fondre **ici**, à son étape, en une ligne, sans récit.
 - Code touché dans `scripts/` : `check:incremental` **ne le vérifie pas** (hors de `tsconfig.json`) ; vérifier ses
   types par un `tsgo` ciblé.
-- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/objectifs-chapitre <niveau>`** ».
+- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/objectifs-chapitre <niveau>`** ». Session ouverte par
+  `lancer` : « Tu peux la fermer ; `pnpm objectifs lancer <niveau>` ouvre la suite ».
