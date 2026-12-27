@@ -25,12 +25,15 @@ import type {
 	ChapterDocument,
 	ChapterExercise,
 	ChapterChecklistItem,
-	ChapterSeries
+	ChapterSeries,
+	ObjectiveStudy
 } from '#lib/types/chapters.ts';
 
 export type ChecklistItemWithProgress = ChapterChecklistItem & {
 	isCompleted: boolean;
 	completedAt: string | null;
+	/** Boutons et état calculé (`server/objective-mastery`) ; absent = l'objectif se coche. */
+	study?: ObjectiveStudy;
 };
 
 /**

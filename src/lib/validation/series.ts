@@ -41,6 +41,10 @@ export const SERIES_LINK_PARAM = 'modeles';
 /** Paramètre du lien de série « Mêmes nombres pour tous » : la graine de la série */
 export const SERIES_SEED_PARAM = 'graine';
 
+/** Paramètre d'un lien de série en Saisie sans coup de pouce (`?aide=non`, « Me tester » d'un objectif) */
+export const SERIES_HINT_PARAM = 'aide';
+export const SERIES_NO_HINT = 'non';
+
 /** Nombre de questions d'une ligne */
 export const itemQuantitySchema = z
 	.number()
@@ -150,12 +154,14 @@ export function encodeSeriesParam(items: readonly SeriesItem[]): string {
 
 /**
  * Forme portée par un lien de série (Q44) ; `timeLimit` en secondes, Course
- * seulement ; `seed` : « Mêmes nombres pour tous », la graine de la série.
+ * seulement ; `seed` : « Mêmes nombres pour tous », la graine de la série ;
+ * `noHint` : aucun coup de pouce proposé, Saisie seulement.
  */
 export interface SeriesLinkForm {
 	mode: TestMode;
 	timeLimit?: number;
 	seed?: number;
+	noHint?: boolean;
 }
 
 /**
@@ -182,6 +188,9 @@ export function buildSeriesLink(
 	}
 	if (form.seed !== undefined) {
 		params.set(SERIES_SEED_PARAM, String(form.seed));
+	}
+	if (form.mode === 'typing' && form.noHint) {
+		params.set(SERIES_HINT_PARAM, SERIES_NO_HINT);
 	}
 	return `${origin}/automaths/test?${params.toString()}`;
 }

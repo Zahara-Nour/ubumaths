@@ -18,7 +18,8 @@
  * modification) : une série se LANCE ; un exercice et une fiche ouvrent les pages
  * `…/apercu/exercice/` et `…/apercu/fiche/`, qui rendent les écrans de l'élève sans
  * rien enregistrer ; une fiche se montre par la carte de l'élève, sans date ni
- * correction ; les objectifs ont leurs cases, non cochées.
+ * correction ; les objectifs ont l'état et les boutons d'un élève qui commence, ou
+ * leur case, non cochée.
  *
  * Écart assumé avec le lien de consultation (`buildPublicCourseView`) : celui-ci
  * range la charge utile d'une fonction SQL publique, sans exercices, et ses
@@ -31,11 +32,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { TemplateContent } from '#lib/types/chapter-templates.ts';
-import type { CheckPart, CheckSeries, SeriesMastery } from '#lib/types/chapters.ts';
+import type { CheckPart, CheckSeries, ObjectiveStudy, SeriesMastery } from '#lib/types/chapters.ts';
 import { toSeriesType, type SeriesType } from '#lib/validation/series-type.ts';
 import { buildSeriesLink, totalQuestions, type SeriesItem } from '#lib/validation/series.ts';
 import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { objectiveStudy, readPublishedIds } from '#lib/server/objective-mastery.ts';
 import { seriesMastery, templateMastery } from '#lib/server/series-mastery.ts';
 import { readSeriesNotions, type NotionRead } from '#lib/server/chapter-series.ts';
 import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
@@ -67,7 +69,13 @@ type PreviewContent = {
 	checklistItems: (Placed &
 		Pick<
 			TemplateContent['checklistItems'][number],
-			'id' | 'content' | 'description' | 'displayOrder'
+			| 'id'
+			| 'content'
+			| 'description'
+			| 'groupName'
+			| 'practiceTemplateIds'
+			| 'testTemplateIds'
+			| 'displayOrder'
 		>)[];
 	exercises: (Placed & Pick<TemplateContent['exercises'][number], 'id' | 'exerciseId'>)[];
 	worksheets: (Placed & Pick<TemplateContent['worksheets'][number], 'id' | 'worksheetId'>)[];
@@ -105,6 +113,8 @@ export interface TemplatePreviewInput {
 	/** Séries relues, par `series_id` ; `null` = lecture en échec. */
 	series: Map<string, PreviewSeriesSource> | null;
 	notions: ReadonlyMap<string, NotionRead>;
+	/** Modèles publiés des objectifs ; `null` = lecture en échec. */
+	publishedTemplateIds: ReadonlySet<string> | null;
 }
 
 export interface PreviewDocument {
@@ -131,8 +141,10 @@ export interface PreviewObjective {
 	id: string;
 	content: string;
 	description: string | null;
+	groupName: string | null;
 	displayOrder: number;
 	isCompleted: boolean;
+	study: ObjectiveStudy;
 }
 
 export interface PreviewSection {
@@ -326,8 +338,12 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 					id: i.id,
 					content: i.content,
 					description: i.description,
+					groupName: i.groupName,
 					displayOrder: i.displayOrder,
-					isCompleted: false
+					isCompleted: false,
+					study: objectiveStudy(i, input.publishedTemplateIds, templateMastery([]), (href) =>
+						fromTemplatePreview(href, templateId)
+					)
 				}))
 			}
 		});
@@ -463,9 +479,16 @@ export async function loadTemplatePreview(
 		supabase
 	);
 
+	const publishedTemplateIds = await readPublishedIds(supabase, [
+		...new Set(
+			content.checklistItems.flatMap((i) => [...i.practiceTemplateIds, ...i.testTemplateIds])
+		)
+	]);
+
 	return buildTemplatePreview({
 		templateId,
 		content,
+		publishedTemplateIds,
 		exercises: exercices.error
 			? null
 			: new Map((exercices.data ?? []).map((e) => [e.id, { title: e.title }])),

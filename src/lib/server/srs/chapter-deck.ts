@@ -6,6 +6,8 @@
  *
  *   chapitres VISIBLES de l'élève → séries PUBLIÉES dans ces chapitres
  *   → modèles des séries, s'ils sont PUBLIÉS (Q163 a, Q164, ADR 0035)
+ *   + modèles des objectifs PUBLIÉS du chapitre (« m'entraîner », « me tester » ;
+ *     David, 2026-12-27, chantier `objectifs-chapitre`)
  *
  * La composition est relue comme partout (`server/series-lines`) : une
  * ancienne ligne (catégorie) est résolue vers son modèle, pas de seconde logique.
@@ -50,7 +52,7 @@ export interface ChapterDeck {
 	title: string;
 	/** Séries publiées du chapitre prises en compte */
 	seriesCount: number;
-	/** Modèles du paquet, sans doublon, dans l'ordre des séries */
+	/** Modèles du paquet, sans doublon, dans l'ordre des séries puis des objectifs */
 	templateIds: string[];
 }
 
@@ -81,8 +83,8 @@ export class ChapterDeckError extends Error {
 export const CHAPTER_SESSION_NEW_LIMIT = 10;
 
 /**
- * Modèles lus au plus pour un appel : l'atteindre voudrait dire des centaines
- * de séries — on le dit plutôt que de rendre un paquet démesuré. Les modèles
+ * Modèles au plus dans le paquet d'UN chapitre : l'atteindre voudrait dire des
+ * centaines de séries ou d'objectifs — on le dit plutôt que de rendre un paquet démesuré. Les modèles
  * sont lus par lots (V296 : une seule liste `.in()` dépassait la longueur
  * d'adresse admise dès ~340 modèles), donc aucun lot n'approche le plafond de
  * lignes de PostgREST.
@@ -93,12 +95,13 @@ export const MAX_DECK_TEMPLATES = 1000;
 
 /**
  * Modèles du paquet : les modèles PUBLIÉS des séries (Q163 a), pas la quantité
- * de la série ; union sans doublon (N6), dans l'ordre des séries. Un modèle
- * retiré (plus publié) est ignoré (L4).
+ * de la série ; union sans doublon (N6), dans l'ordre des séries, puis ceux des
+ * objectifs. Un modèle retiré (plus publié) est ignoré (L4).
  */
 export function resolveDeckTemplateIds(
 	seriesItems: ReadonlyArray<ReadonlyArray<SeriesItem>>,
-	templates: readonly DeckTemplateRow[]
+	templates: readonly DeckTemplateRow[],
+	objectiveTemplateIds: readonly string[] = []
 ): string[] {
 	const published = new Set(templates.filter((t) => t.status === 'published').map((t) => t.id));
 	const ids = new Set<string>();
@@ -106,6 +109,9 @@ export function resolveDeckTemplateIds(
 		for (const item of items) {
 			if (published.has(item.templateId)) ids.add(item.templateId);
 		}
+	}
+	for (const id of objectiveTemplateIds) {
+		if (published.has(id)) ids.add(id);
 	}
 	return [...ids];
 }
@@ -158,14 +164,33 @@ export async function loadChapterDecks(
 	if (!chapters || chapters.length === 0) return [];
 
 	const chapterIds = chapters.map((c) => c.id);
-	const { data: links, error: linksError } = await supabase
-		.from('chapter_series')
-		.select('chapter_id, series_id')
-		.in('chapter_id', chapterIds)
-		.not('published_at', 'is', null)
-		.lte('published_at', options.now.toISOString())
-		.order('display_order');
+	const [{ data: links, error: linksError }, { data: objectives, error: objectivesError }] =
+		await Promise.all([
+			supabase
+				.from('chapter_series')
+				.select('chapter_id, series_id')
+				.in('chapter_id', chapterIds)
+				.not('published_at', 'is', null)
+				.lte('published_at', options.now.toISOString())
+				.order('display_order'),
+			supabase
+				.from('chapter_checklist_items')
+				.select('chapter_id, practice_template_ids, test_template_ids')
+				.in('chapter_id', chapterIds)
+				.not('published_at', 'is', null)
+				.lte('published_at', options.now.toISOString())
+				.order('display_order')
+		]);
 	if (linksError) throw new ChapterDeckError(linksError.message);
+	if (objectivesError) throw new ChapterDeckError(objectivesError.message);
+
+	const objectiveIdsByChapter = new Map<string, string[]>();
+	for (const o of objectives ?? []) {
+		if (o.chapter_id === null) continue;
+		const ids = objectiveIdsByChapter.get(o.chapter_id) ?? [];
+		ids.push(...o.practice_template_ids, ...o.test_template_ids);
+		objectiveIdsByChapter.set(o.chapter_id, ids);
+	}
 
 	const seriesIds = [...new Set((links ?? []).map((l) => l.series_id))];
 	const itemsBySeries = new Map<string, SeriesItem[]>();
@@ -177,8 +202,13 @@ export async function loadChapterDecks(
 		for (const [id, items] of readStoredSeriesMany(series)) itemsBySeries.set(id, items);
 	}
 
-	// Les modèles des séries, s'ils sont publiés : la base filtre
-	const allIds = [...new Set([...itemsBySeries.values()].flat().map((item) => item.templateId))];
+	// Les modèles des séries et des objectifs, s'ils sont publiés : la base filtre
+	const allIds = [
+		...new Set([
+			...[...itemsBySeries.values()].flat().map((item) => item.templateId),
+			...[...objectiveIdsByChapter.values()].flat()
+		])
+	];
 	let templates: DeckTemplateRow[] = [];
 	if (allIds.length > 0) {
 		const { data, error: templatesError } = await fetchInChunks(allIds, (batch) =>
@@ -190,11 +220,6 @@ export async function loadChapterDecks(
 		);
 		if (templatesError) throw new ChapterDeckError(templatesError.message);
 		templates = data;
-		if (templates.length >= MAX_DECK_TEMPLATES) {
-			throw new ChapterDeckError(
-				`Paquet de chapitre : plafond de ${MAX_DECK_TEMPLATES} modèles atteint, lecture incomplète`
-			);
-		}
 	}
 
 	return chapters.map((chapter) => {
@@ -202,11 +227,21 @@ export async function loadChapterDecks(
 			.filter((l) => l.chapter_id === chapter.id)
 			.map((l) => itemsBySeries.get(l.series_id))
 			.filter((items): items is SeriesItem[] => items !== undefined);
+		const templateIds = resolveDeckTemplateIds(
+			chapterSeries,
+			templates,
+			objectiveIdsByChapter.get(chapter.id)
+		);
+		if (templateIds.length >= MAX_DECK_TEMPLATES) {
+			throw new ChapterDeckError(
+				`Paquet de chapitre : plafond de ${MAX_DECK_TEMPLATES} modèles atteint`
+			);
+		}
 		return {
 			chapterId: chapter.id,
 			title: chapter.title,
 			seriesCount: chapterSeries.length,
-			templateIds: resolveDeckTemplateIds(chapterSeries, templates)
+			templateIds
 		};
 	});
 }
@@ -243,7 +278,7 @@ export async function loadDeckStats(
 
 /**
  * Résumés des paquets : un par chapitre visible ayant au moins une série
- * publiée (N5), avec la taille de la séance du jour. `chapterId` : un seul.
+ * publiée (N5) ou un modèle d'objectif à réviser, avec la taille de la séance du jour. `chapterId` : un seul.
  */
 export async function summarizeChapterDecks(
 	supabase: SB,
@@ -252,7 +287,7 @@ export async function summarizeChapterDecks(
 ): Promise<ChapterDeckSummary[]> {
 	const now = options.now ?? new Date();
 	const decks = (await loadChapterDecks(supabase, { now, chapterId: options.chapterId })).filter(
-		(deck) => deck.seriesCount > 0
+		(deck) => deck.seriesCount > 0 || deck.templateIds.length > 0
 	);
 	const stats = await loadDeckStats(supabase, userId, [
 		...new Set(decks.flatMap((d) => d.templateIds))

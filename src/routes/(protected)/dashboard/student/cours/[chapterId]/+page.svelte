@@ -47,7 +47,7 @@
 
 	/**
 	 * Documents et exercices s'affichent en lignes compactes, regroupées dans un
-	 * même cadre ; fiches (échéance, état), objectifs (cases) et séries restent
+	 * même cadre ; fiches (échéance, état), objectifs (état ou case) et séries restent
 	 * des blocs. Même rendu que le lien de consultation.
 	 */
 	function isRow(item: PlanItem): boolean {
@@ -94,7 +94,9 @@
 					<p class="text-muted-foreground">{data.chapter.description}</p>
 				{/if}
 			</div>
-			<ChapterProgressIndicator progress={data.chapter.progress} />
+			{#if data.progress}
+				<ChapterProgressIndicator progress={data.progress} />
+			{/if}
 		</div>
 		{#if data.revisionDeck && data.revisionDeck.deckSize > 0}
 			<ChapterRevisionButton chapterId={data.chapter.id} deck={data.revisionDeck} />
@@ -171,7 +173,7 @@
 						{:else if group.item.kind === 'worksheet'}
 							<WorksheetCard worksheet={group.item.worksheet} />
 						{:else if group.item.kind === 'checklist'}
-							<ChecklistSection items={group.item.items} progress={data.chapter.progress} />
+							<ChecklistSection items={group.item.items} />
 						{:else if group.item.kind === 'series'}
 							<ChapterSeriesCard series={group.item.series} />
 						{/if}

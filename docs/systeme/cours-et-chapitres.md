@@ -14,7 +14,7 @@ couvre:
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
   - 'src/lib/types/{chapter*,chapters,journal}.ts'
-  - 'src/lib/utils/{academic-period,chapter-check-block,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
+  - 'src/lib/utils/{academic-period,chapter-check-block,objective-progress,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
   - 'src/routes/api/teacher/{chapter-templates,curriculum,periods,template-options}/**'
   - 'src/routes/api/teacher/journal/**'
   - src/routes/api/teacher/chapters/+server.ts
@@ -161,8 +161,9 @@ faire.
 
 **L'élève** :
 
-- « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs à
-  cocher (« Objectifs du chapitre »), « Réviser ce chapitre » quand des questions du chapitre sont
+- « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs
+  (« Objectifs du chapitre » : « M'entraîner » et « Me tester », un état gris, orange ou vert ; une
+  case à cocher soi-même quand l'objectif n'a pas de question), « Réviser ce chapitre » quand des questions du chapitre sont
   à revoir (en flash-cards, en mode saisie ou en QCM, au choix), et ses tuiles « Je vérifie que j'ai compris ».
 - « Cahier de texte » : les séances publiées de la semaine et les « Prochains travaux à rendre ».
 - « Mon travail » : tous ses travaux, rangés par « En retard », « Cette semaine », « Plus tard »,
@@ -553,8 +554,8 @@ chapitre ou sur un objectif propre au chapitre : 50 modèles au plus par liste, 
 de 100 caractères au plus. Les modèles se cherchent par mots (titre, notion, classe) dans une liste
 légère relue à chaque ouverture (`GET /api/teacher/template-options`, prof seulement, brouillons compris et
 marqués) ; si elle ne se charge pas, les listes déjà saisies sont gardées. Un formulaire sans ces
-champs les laisse inchangés (`objectiveFormFields`). L'élève, lui, voit encore une case (chantier
-`objectifs-chapitre`, [journal](../wip/objectifs-chapitre-progress.md)).
+champs les laisse inchangés (`objectiveFormFields`). Chantier `objectifs-chapitre`,
+[journal](../wip/objectifs-chapitre-progress.md).
 
 **État calculé, côté prof** (`src/lib/server/objective-mastery.ts`, `StudentProgressTable.svelte`) :
 un objectif qui a au moins un modèle « me tester » **publié** n'a plus de case dans « Progression
@@ -562,6 +563,19 @@ des élèves », mais « 2/4 » en gris, orange ou vert. Même règle que les s�
 sauf que toute réponse donnée coup de pouce ouvert (`with_help`) est ignorée. Sans modèle publié,
 la case cochée par l'élève. Les pourcentages comptent les objectifs verts et les cases cochées ;
 réponses ou modèles illisibles → « – » et « Progression indisponible », jamais 0 %.
+
+**Côté élève** (`loadStudentObjectives`, même fichier ; `ChecklistSection.svelte`) : même état, même
+règle, sur ses propres réponses. Un objectif calculé n'a plus de case, et une ancienne coche n'y
+compte plus ; un objectif sans modèle « me tester » publié garde la sienne, « à cocher toi-même ».
+« M'entraîner » lance ses modèles publiés en Saisie avec coup de pouce, au moins 5 questions en tout
+(`MIN_PRACTICE_QUESTIONS`) ; « Me tester », une question par modèle, sans coup de pouce (`aide=non`
+dans le lien, lu par `resolveTestLaunch`) ; « Quitter » ramène au chapitre (`fromStudentChapter`).
+Liste vide ou toute en brouillon → pas de bouton. Les objectifs suivent l'ordre du plan ; un titre de groupe se replie et porte son
+compte (« 4 / 4 »), seul le premier groupe inachevé est ouvert à l'arrivée. Avancement du
+chapitre = objectifs verts + cases cochées (`utils/objective-progress.ts`) ; illisible →
+« Progression indisponible », les boutons restent. La page ne reçoit ni brouillon ni disparu
+(sauf statuts illisibles : les liens gardent alors tous les identifiants, jamais le contenu).
+« Réviser ce chapitre » prend aussi les modèles des objectifs publiés ([srs.md](srs.md)).
 
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont
 relus à chaque chargement (`readStoredSeriesMany` : des modèles, ADR
@@ -741,8 +755,8 @@ après la garde de publication.
   `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
   `buildChapterPlan` ; une fiche en brouillon ou sans version prête n'y figure pas. Tout s'ouvre
   comme chez l'élève (décision de David du 2026-12-27) :
-  - **objectifs** : mêmes cases et même avancement (`ChecklistSection`, `ChapterProgressIndicator`),
-    cochés à l'écran seulement ;
+  - **objectifs** : mêmes boutons, états et avancement (`ChecklistSection`, `ChapterProgressIndicator`),
+    ceux d'un élève qui n'a rien fait ; les cases se cochent à l'écran seulement ;
   - **série** : lancée par le même lien, « Quitter » ramène à l'aperçu (`practiceReturn`) ; maîtrise
     d'un élève qui n'a rien fait (« 0 / 6 ») ;
   - **exercice** (`…/apercu/exercice/<id>`) : l'écran élève (`StudentExerciseScreen`), sans

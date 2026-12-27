@@ -970,6 +970,7 @@
 						onRestart={handleFlashRestart}
 						onBack={handleBackToCart}
 						{practice}
+						allowHint={!(launch.kind === 'start' && launch.noHint)}
 						traceRecorder={seriesTraceRecorder}
 						{buddyGain}
 						{mathouNews}

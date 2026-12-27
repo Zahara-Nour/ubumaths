@@ -4,6 +4,7 @@ import {
 	assignmentPreviewReturn,
 	automathsQuitLink,
 	practiceReturn,
+	fromStudentChapter,
 	notionHref,
 	notionReturn,
 	studentFollowUpHref,
@@ -249,6 +250,18 @@ describe('« Quitter » un test d’automatismes', () => {
 			href: '/dashboard/student/work',
 			label: 'Retour à Mon travail'
 		});
+	});
+
+	it('objectif lancé par l’élève depuis son chapitre : retour au chapitre', () => {
+		const id = '99999999-9999-4999-8999-999999999999';
+		const href = fromStudentChapter('/automaths/test?mode=typing', id);
+		expect(practiceReturn(params(href.split('?')[1]))).toEqual({
+			href: `/dashboard/student/cours/${id}`,
+			label: 'Retour au chapitre'
+		});
+		expect(practiceReturn(params('depuis=cours&chapitre=//ailleurs')).href).toBe(
+			'/automaths/panier'
+		);
 	});
 
 	it('sans origine, ou origine inconnue : le panier, « Retour à ma série »', () => {

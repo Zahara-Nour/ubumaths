@@ -21,6 +21,7 @@ import {
 	loadDeckStats,
 	resolveDeckTemplateIds,
 	selectChapterSession,
+	summarizeChapterDecks,
 	type DeckTemplateRow
 } from '../chapter-deck';
 import { IN_CHUNK_SIZE } from '#lib/server/utils/chunked-in.ts';
@@ -211,6 +212,48 @@ describe('loadChapterDecks — lecture aux droits de l’élève', () => {
 		expect(has('question_templates', 'eq', ['status', 'published'])).toBe(true);
 	});
 
+	it('objectifs publiés : leurs modèles « m’entraîner » et « me tester » après ceux des séries', async () => {
+		const calls: Call[] = [];
+		const tables = {
+			...decor(),
+			question_templates: [template(A1), template(A2), template(B1), template(X1)],
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: [X1, A1], test_template_ids: [A2, A3] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: [X1] }
+			]
+		};
+		const decks = await loadChapterDecks(fakeClient(tables, calls), { now: NOW });
+		expect(decks[0].templateIds).toEqual([A1, B1, X1, A2]);
+		expect(decks[1]).toMatchObject({ seriesCount: 0, templateIds: [X1] });
+		const filters = calls.filter((c) => c.table === 'chapter_checklist_items');
+		expect(filters).toContainEqual({
+			table: 'chapter_checklist_items',
+			method: 'not',
+			args: ['published_at', 'is', null]
+		});
+		expect(filters).toContainEqual({
+			table: 'chapter_checklist_items',
+			method: 'lte',
+			args: ['published_at', NOW.toISOString()]
+		});
+	});
+
+	it('un chapitre sans série mais avec des objectifs a son entrée ; sans rien, non', async () => {
+		const tables = {
+			class_chapters: [
+				{ id: 'c1', title: 'Fonctions' },
+				{ id: 'c2', title: 'Vide' }
+			],
+			question_templates: [template(X1)],
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: [], test_template_ids: [X1] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: [] }
+			]
+		};
+		const decks = await summarizeChapterDecks(fakeClient(tables, []), 'u1', { now: NOW });
+		expect(decks).toEqual([{ chapterId: 'c1', title: 'Fonctions', deckSize: 1, toReview: 1 }]);
+	});
+
 	it('un seul chapitre demandé : filtre par identifiant', async () => {
 		const calls: Call[] = [];
 		await loadChapterDecks(fakeClient(decor(), calls), { now: NOW, chapterId: 'c1' });
@@ -276,6 +319,24 @@ describe('loadChapterDecks — filtre et plafond', () => {
 		await expect(loadChapterDecks(fakeClient(bigDecor(ids), []), { now: NOW })).rejects.toThrow(
 			/plafond/
 		);
+	});
+
+	it('le plafond vaut par chapitre : beaucoup de chapitres ne ferment pas les révisions', async () => {
+		const ids = Array.from({ length: MAX_DECK_TEMPLATES + 200 }, (_, i) => uuid(i));
+		const half = ids.length / 2;
+		const tables = {
+			class_chapters: [
+				{ id: 'c1', title: 'Fonctions' },
+				{ id: 'c2', title: 'Suites' }
+			],
+			question_templates: ids.map((id) => template(id)),
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: ids.slice(0, half), test_template_ids: [] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: ids.slice(half) }
+			]
+		};
+		const decks = await loadChapterDecks(fakeClient(tables, []), { now: NOW });
+		expect(decks.map((d) => d.templateIds.length)).toEqual([half, half]);
 	});
 
 	// V296 : 339 modèles en un seul .in() → « URI too long », page vide

@@ -24,6 +24,7 @@
 	import ResourceRow from '#lib/components/cours/ResourceRow.svelte';
 	import { documentKind, groupPlanItems } from '#lib/components/cours/plan-groups.ts';
 	import { getChapterColorClasses, type ChapterProgress } from '#lib/types/chapters.ts';
+	import { objectivesProgress } from '#lib/utils/objective-progress.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import type { PageData } from './$types';
 
@@ -52,20 +53,23 @@
 		return items.map((item) => ({ ...item, isCompleted: checked.has(item.id) }));
 	}
 
-	/** L'avancement du chapitre, calculé comme celui de l'élève. */
-	const progress = $derived.by((): ChapterProgress => {
-		const objectives = data.preview.plan.flatMap((section) =>
-			section.items.flatMap((item) => (item.kind === 'checklist' ? item.items : []))
+	/** L'avancement du chapitre, calculé comme celui de l'élève ; `null` = illisible. */
+	const progress = $derived.by((): ChapterProgress | null => {
+		const counted = objectivesProgress(
+			data.preview.plan.flatMap((section) =>
+				section.items.flatMap((item) => (item.kind === 'checklist' ? withChecks(item.items) : []))
+			)
 		);
-		const done = objectives.filter((item) => checked.has(item.id)).length;
-		return {
-			chapterId: data.template.id,
-			studentId: '',
-			totalChecklistItems: objectives.length,
-			completedChecklistItems: done,
-			checklistProgress: objectives.length > 0 ? Math.round((done / objectives.length) * 100) : 0,
-			lastActivityAt: null
-		};
+		return (
+			counted && {
+				chapterId: data.template.id,
+				studentId: '',
+				totalChecklistItems: counted.total,
+				completedChecklistItems: counted.done,
+				checklistProgress: counted.percent,
+				lastActivityAt: null
+			}
+		);
 	});
 
 	/** « Une partie du chapitre (fiches, séries) n'a pas pu être chargée. » */
@@ -91,7 +95,9 @@
 					<p class="text-muted-foreground">{data.template.description}</p>
 				{/if}
 			</div>
-			<ChapterProgressIndicator {progress} />
+			{#if progress}
+				<ChapterProgressIndicator {progress} />
+			{/if}
 		</div>
 	</div>
 
@@ -145,11 +151,7 @@
 						{:else if group.item.kind === 'worksheet'}
 							<WorksheetCard worksheet={group.item.worksheet} href={group.item.href} />
 						{:else if group.item.kind === 'checklist'}
-							<ChecklistSection
-								items={withChecks(group.item.items)}
-								{progress}
-								onToggle={toggleObjective}
-							/>
+							<ChecklistSection items={withChecks(group.item.items)} onToggle={toggleObjective} />
 						{:else if group.item.kind === 'series'}
 							<ChapterSeriesCard series={group.item.series} />
 						{/if}

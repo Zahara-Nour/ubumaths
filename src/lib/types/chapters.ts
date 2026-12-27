@@ -443,6 +443,16 @@ export type SeriesMastery = {
 	started: boolean;
 };
 
+/** Ce que l'élève peut faire d'un objectif, et où il en est (`server/objective-mastery`). */
+export type ObjectiveStudy = {
+	/** « M'entraîner » ; `null` = aucun modèle publié, pas de bouton. */
+	practiceHref: string | null;
+	/** « Me tester » ; `null` = aucun modèle publié, pas de bouton. */
+	testHref: string | null;
+	/** État calculé ; `null` = l'objectif se coche ; `'unavailable'` = illisible. */
+	mastery: SeriesMastery | 'unavailable' | null;
+};
+
 /** Ce que la boîte « Modifier l'objectif » reprend d'un objectif. */
 export type EditableObjective = Pick<
 	ChapterChecklistItem,

@@ -352,7 +352,8 @@ Seul `series.ts` concerne les questions : composition d'une série (`seriesItemS
 `seriesItemsSchema`, `savedSeriesItemsSchema`, bornes `MAX_SERIES_ITEMS`, `MAX_ITEM_QUANTITY`,
 `MAX_SERIES_QUESTIONS`, `MAX_QUESTION_DELAY_SECONDS`), relue aussi pour un lien de série
 `?modeles=…` (`buildSeriesLink` : `/automaths/panier` sans forme ; `/automaths/test` avec la forme
-et, pour « Mêmes nombres pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catégories) n'est plus relue
+et, pour « Mêmes nombres pour tous », la graine de série `SERIES_SEED_PARAM` ; en Saisie, `aide=non` (`SERIES_HINT_PARAM`) retire le
+coup de pouce, pour « Me tester » d'un objectif de chapitre). L'ancienne forme (catégories) n'est plus relue
 Le **lien d'une série enregistrée**, `/automaths/serie/<id>` (`src/lib/server/series-launch.ts`), relit
 sa composition en base (`get_series_items_for_launch`) puis redirige vers `/automaths/test` en
 Saisie (`mode=typing`) ; composition illisible → page « Cette série n'a plus de questions » ;

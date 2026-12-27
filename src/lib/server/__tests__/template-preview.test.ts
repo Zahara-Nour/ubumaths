@@ -27,6 +27,14 @@ const NOTION = '77777777-7777-4777-8777-777777777777';
 const BLOCS = '88888888-8888-4888-8888-888888888888';
 const BLOCS_ARCHIVE = '99999999-9999-4999-8999-999999999999';
 
+/** Objectif sans groupe ni modèle, et ce que l'aperçu en montre : une case à cocher. */
+const SANS_MODELE = { groupName: null, practiceTemplateIds: [], testTemplateIds: [] };
+const A_COCHER = {
+	groupName: null,
+	isCompleted: false,
+	study: { practiceHref: null, testHref: null, mastery: null }
+};
+
 const VIDE: TemplatePreviewInput['content'] = {
 	sections: [],
 	documents: [],
@@ -65,7 +73,8 @@ function entree(content: Partial<TemplatePreviewInput['content']> = {}): Templat
 			[BLOCS, { title: 'Le carré', archived: false }],
 			[BLOCS_ARCHIVE, { title: 'Ancien', archived: true }]
 		]),
-		notions: new Map([[NOTION, { id: NOTION, name: 'Continuité', part: null }]])
+		notions: new Map([[NOTION, { id: NOTION, name: 'Continuité', part: null }]]),
+		publishedTemplateIds: new Set([MODELE])
 	};
 }
 
@@ -125,6 +134,7 @@ describe('buildTemplatePreview', () => {
 						content: 'Savoir calculer',
 						description: null,
 						displayOrder: 0,
+						...SANS_MODELE,
 						sectionId: null,
 						sectionOrder: 0
 					}
@@ -143,6 +153,7 @@ describe('buildTemplatePreview', () => {
 						content: 'A',
 						description: null,
 						displayOrder: 0,
+						...SANS_MODELE,
 						sectionId: null,
 						sectionOrder: 1
 					},
@@ -151,6 +162,7 @@ describe('buildTemplatePreview', () => {
 						content: 'B',
 						description: 'précision',
 						displayOrder: 0,
+						...SANS_MODELE,
 						sectionId: null,
 						sectionOrder: 2
 					}
@@ -162,10 +174,44 @@ describe('buildTemplatePreview', () => {
 		expect(items[0]).toEqual({
 			kind: 'checklist',
 			items: [
-				{ id: 'c1', content: 'A', description: null, displayOrder: 0, isCompleted: false },
-				{ id: 'c2', content: 'B', description: 'précision', displayOrder: 0, isCompleted: false }
+				{ id: 'c1', content: 'A', description: null, displayOrder: 0, ...A_COCHER },
+				{ id: 'c2', content: 'B', description: 'précision', displayOrder: 0, ...A_COCHER }
 			]
 		});
+	});
+
+	it('un objectif avec modèles : l’état d’un élève qui commence, retour à l’aperçu, brouillon écarté', () => {
+		const input = entree({
+			checklistItems: [
+				{
+					id: 'c1',
+					content: 'Factoriser',
+					description: null,
+					displayOrder: 0,
+					groupName: 'Formes',
+					practiceTemplateIds: [SERIE],
+					testTemplateIds: [MODELE, SERIE],
+					sectionId: null,
+					sectionOrder: 0
+				}
+			]
+		});
+		const objectif = (preview: ReturnType<typeof buildTemplatePreview>) => {
+			const [item] = preview.plan[0].items;
+			if (item.kind !== 'checklist') throw new Error('objectif attendu');
+			return item.items[0];
+		};
+		const lu = objectif(buildTemplatePreview(input));
+		expect(lu.groupName).toBe('Formes');
+		expect(lu.study.mastery).toEqual({ mastered: 0, total: 1, started: false });
+		// Seul modèle « m'entraîner » en brouillon : pas de bouton
+		expect(lu.study.practiceHref).toBeNull();
+		expect(lu.study.testHref).toContain('aide=non');
+		expect(lu.study.testHref).toContain(`depuis=apercu-modele&modele=${MODELE}`);
+		expect(lu.study.testHref).not.toContain(SERIE);
+
+		input.publishedTemplateIds = null;
+		expect(objectif(buildTemplatePreview(input)).study.mastery).toBe('unavailable');
 	});
 
 	it('un exercice et une fiche mènent à leur page de l’aperçu, jamais à la page de modification', () => {
@@ -216,6 +262,7 @@ describe('buildTemplatePreview', () => {
 						content: 'Objectif',
 						description: null,
 						displayOrder: 3,
+						...SANS_MODELE,
 						sectionId: null,
 						sectionOrder: 0
 					}
@@ -231,7 +278,7 @@ describe('buildTemplatePreview', () => {
 						content: 'Objectif',
 						description: null,
 						displayOrder: 3,
-						isCompleted: false
+						...A_COCHER
 					}
 				]
 			}
@@ -352,6 +399,7 @@ describe('buildTemplatePreview', () => {
 					content: 'Objectif',
 					description: null,
 					displayOrder: 0,
+					...SANS_MODELE,
 					sectionId: null,
 					sectionOrder: 2
 				}
@@ -454,7 +502,14 @@ describe('loadTemplatePreview', () => {
 		sections: [],
 		documents: [],
 		checklistItems: [
-			{ id: 'c1', content: 'Objectif', description: null, sectionId: null, sectionOrder: 0 }
+			{
+				id: 'c1',
+				content: 'Objectif',
+				description: null,
+				...SANS_MODELE,
+				sectionId: null,
+				sectionOrder: 0
+			}
 		],
 		exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 1 }],
 		worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 2 }],
