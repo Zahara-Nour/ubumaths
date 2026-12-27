@@ -17,7 +17,8 @@
 
 	interface Props {
 		studentCount: number;
-		onEditSchedule: () => void;
+		/** Absent : pas de grille (cours particuliers), donc pas de bouton. */
+		onEditSchedule?: () => void;
 	}
 
 	let { studentCount, onEditSchedule }: Props = $props();
@@ -53,9 +54,11 @@
 		</div>
 
 		<!-- Edit Schedule Button -->
-		<Button onclick={onEditSchedule} class="gap-2">
-			<CalendarClock class="h-4 w-4" />
-			Modifier l'Emploi du Temps
-		</Button>
+		{#if onEditSchedule}
+			<Button onclick={onEditSchedule} class="gap-2">
+				<CalendarClock class="h-4 w-4" />
+				Modifier l'Emploi du Temps
+			</Button>
+		{/if}
 	</div>
 </div>

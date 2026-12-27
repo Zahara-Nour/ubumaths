@@ -93,6 +93,7 @@ async function readClassCalendar(
 		const todayMs = parseIsoDate(today);
 		const [nextSession] = computeSessionDates({
 			weekdays: calendar.weekdays,
+			dates: calendar.lessonDates,
 			after: today,
 			until: calendar.until,
 			holidays: calendar.holidays,

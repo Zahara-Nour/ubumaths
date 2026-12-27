@@ -2234,6 +2234,57 @@ export type Database = {
 					}
 				];
 			};
+			class_lessons: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					end_time: string;
+					id: string;
+					lesson_date: string;
+					original_date: string | null;
+					original_start_time: string | null;
+					series_id: string | null;
+					start_time: string;
+					status: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					end_time: string;
+					id?: string;
+					lesson_date: string;
+					original_date?: string | null;
+					original_start_time?: string | null;
+					series_id?: string | null;
+					start_time: string;
+					status?: string;
+					updated_at?: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					end_time?: string;
+					id?: string;
+					lesson_date?: string;
+					original_date?: string | null;
+					original_start_time?: string | null;
+					series_id?: string | null;
+					start_time?: string;
+					status?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_lessons_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			class_members: {
 				Row: {
 					class_id: string;
@@ -17750,6 +17801,10 @@ export type Database = {
 			};
 			can_read_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
 			can_view_student_profile: { Args: { student_profile_id: string }; Returns: boolean };
+			cancel_class_lesson: {
+				Args: { p_following?: boolean; p_lesson_id: string };
+				Returns: number;
+			};
 			carnet_contact_by_token: { Args: { p_token: string }; Returns: string };
 			carnet_current_exceptions: {
 				Args: Record<PropertyKey, never>;
@@ -19088,6 +19143,16 @@ export type Database = {
 				}[];
 			};
 			minimize_account_audit_logs: { Args: { p_user_id: string }; Returns: number };
+			move_class_lesson: {
+				Args: {
+					p_date: string;
+					p_end: string;
+					p_following?: boolean;
+					p_lesson_id: string;
+					p_start: string;
+				};
+				Returns: number;
+			};
 			move_message_to_folder: {
 				Args: { p_folder_id: string; p_message_id: string; p_user_id: string };
 				Returns: undefined;

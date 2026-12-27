@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, phase 0 complétée (vacances, fuseaux)._
+_Mis à jour le 2026-12-27, PR 1 en cours._
 
-- **État** : comportements écrits, rien de codé · **Prochaine action** : après validation, PR 1 (tests d'abord) · **En attente de David** : validation de la phase 0 · **Pièges en cours** : la grille affichée au prof est celle de l'école de SON profil, pas de la classe ; `parcours-inscription` (PR 2) touche aussi Akadada et le carnet de liaison : relire son journal avant de coder · **Worktree / branche** : aucun
+- **État** : phase 0 validée par David le 2026-12-27 ; PR 1 (S1, S2, S4) codée et vérifiée à l'écran · **Prochaine action** : merger la PR 1, `db:migrate`, puis PR 2 (vacances par classe, S7) · **En attente de David** : rien · **Pièges en cours** : une ligne par cours dans `class_lessons` (date et heures de Paris) ; la PR 2 devra retrouver les cours d'une série tombés en vacances et porter la case « Cours aussi pendant les vacances » par série · **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers`
 
 ## Demande de David (2026-12-27)
 
@@ -27,7 +27,7 @@ veut l'articuler avec les cours du site.
 - **D6** : David saisit toujours l'heure de Paris ; l'élève et le parent d'un autre fuseau lisent aussi
   l'heure de chez eux.
 
-## Phase 0 : comportements (à valider)
+## Phase 0 : comportements (validés par David le 2026-12-27)
 
 **S1. Ajouter un cours.** Classe d'Akadada : une liste « Prochains cours » remplace la grille.
 « Ajouter un cours » : date (tous les jours, week-end compris), heure de début libre, durée (1 h par
@@ -103,11 +103,23 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 5. S6 fait lire au serveur une adresse saisie : n'accepter que les hôtes iCloud, redirections
    comprises, avec une taille et une durée limitées. Le délai de mise à jour d'iCloud reste à mesurer.
 6. Le lien iCloud est un secret : illisible par l'élève et le parent, absent des journaux.
-7. Dates et fuseaux : un cours ponctuel s'enregistre comme un instant (`timestamptz`) ; un cours
-   régulier comme jour + heure de Paris (`Europe/Paris`), converti en instant date par date, sinon il
-   glisse d'une heure au changement d'heure. Fuseau de la classe en nom IANA (`Asia/Qatar`), jamais un
-   décalage fixe. Tests : les deux changements d'heure, un pays sans changement, un jour qui diffère.
+7. Dates et fuseaux : chaque cours est une ligne, avec sa date et ses heures de Paris ; il n'est
+   converti en instant qu'à l'affichage (PR 3) et dans l'abonnement (PR 4). L'heure de Paris reste
+   donc la même après un changement d'heure. Fuseau de la classe en nom IANA (`Asia/Qatar`), jamais
+   un décalage fixe. Tests à prévoir en PR 3 : les deux changements d'heure, un pays sans
+   changement, un jour qui diffère.
 8. Vacances : `school_holidays` dépend d'une année d'école, et Akadada n'en a aucune. Dates
    officielles : jeu `fr-en-calendrier-scolaire` de data.education.gouv.fr, 2026-2027 présent pour 32
    académies et territoires. Ses dates sont en UTC (`2026-12-18T23:00` = 19 décembre à Paris) et sa fin
    est le jour de la reprise, alors que `school_holidays.end_date` est le dernier jour de congé.
+
+## Choix faits en PR 1
+
+- Séance du cahier dont le cours a été déplacé ou annulé : un sujet d'évaluation y reste caché
+  jusqu'à la fin du prochain cours (audit de sécurité), jamais ouvert plus tôt.
+- « Chaque semaine » sans date de fin s'arrête à la fin de l'année scolaire de l'école (un an au plus).
+- « Celui-ci et les suivants » : les cours déjà déplacés ou annulés à part ne bougent pas. À
+  l'annulation, la suite est effacée ; un cours annulé seul reste affiché, à rétablir ou à effacer.
+- Aucun cours daté à venir : l'échéance d'un devoir se choisit librement (sinon la saisie bloquerait).
+- « La classe en cours maintenant » (tableau de bord, tableau blanc) ne connaît pas encore les cours
+  datés : elle lit les créneaux de la semaine.

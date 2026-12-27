@@ -13,8 +13,8 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
  * par `submitAction` (`src/lib/utils/form-action.ts`, l'utilitaire que le passage à SvelteKit 3 a
  * touché). Les créneaux alimentent ensuite le cahier de texte.
  *
- * ⚠️ JAMAIS JOUÉ jusqu'au bout (2026-11-24) : le prof de la base locale n'a pas d'école à emploi du
- * temps, le test se saute en le disant. La clause reste à David, en prod.
+ * Depuis le 2026-12-27, la grille est celle de l'école DE LA CLASSE : le test ouvre une classe dont
+ * l'école a des heures de cours. Aucune dans la base locale : il se saute en le disant.
  *
  * Base LOCALE seulement. Le test ajoute UN créneau à une case vide puis le supprime ; ce qu'il a
  * ajouté est retiré même s'il échoue, et au passage suivant après un arrêt brutal (fichier de
@@ -65,23 +65,21 @@ test.afterAll(() => {
 test('#2825 — emploi du temps d’une classe : ajouter un créneau l’enregistre et affiche « Créneau "Maths" ajouté » ; le supprimer affiche « Créneau supprimé avec succès »', async ({
 	page
 }) => {
+	const [classe] = await sql<{ id: string }>(
+		`select c.id from classes c join schools s on s.id = c.school_id
+		  where c.is_active and not s.is_private_lessons
+		    and jsonb_array_length(coalesce(s.timetable -> 'periods', '[]'::jsonb)) > 0
+		  order by c.name limit 1`
+	);
+	test.skip(!classe, 'aucune classe locale dont l’école a des heures de cours');
+
 	const before = await scheduleIds();
 	mkdirSync(RESUME_DIR, { recursive: true });
 	writeFileSync(RESUME_FILE, JSON.stringify(before));
 	try {
 		await login(page, TEACHER.email, TEACHER.password);
-		await page.goto('/dashboard/teacher/classes');
+		await page.goto(`/dashboard/teacher/classes?classe=${classe.id}`);
 		await page.waitForLoadState('networkidle');
-
-		// ⚠️ Le prof local n'a pas d'école à emploi du temps (2026-11-24) : la page le dit, et aucune
-		// grille n'a de case. Le test est alors SAUTÉ en le disant (jamais vert sans avoir joué) : il
-		// se jouera dès que la base locale donnera des périodes à l'école du prof
-		// (`docs/wip/outils-manquants.md`).
-		const noTimetable = page.getByText("Aucun emploi du temps n'est configuré pour votre école");
-		test.skip(
-			await noTimetable.isVisible(),
-			'le prof local n’a pas d’emploi du temps : créneau non jouable en local, reste à David en prod'
-		);
 
 		// Une case vide de la première grille affichée
 		const emptyCell = page.locator(`td[title="${ADD_TITLE}"]`).locator('visible=true').first();
@@ -104,7 +102,7 @@ test('#2825 — emploi du temps d’une classe : ajouter un créneau l’enregis
 		await page.waitForLoadState('networkidle');
 		const entryCell = page
 			.locator('td.cursor-pointer', { hasText: 'Maths' })
-			.filter({ hasText: `${added.start.replace(':', 'h')}` })
+			.filter({ hasText: added.start.replace(/^0/, '').replace(':', 'h') })
 			.or(page.locator('td.cursor-pointer', { hasText: added.start }))
 			.locator('visible=true');
 		await expect(entryCell.first()).toBeVisible();

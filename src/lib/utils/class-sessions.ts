@@ -42,6 +42,11 @@ export interface SessionDatesOptions {
 	holidays?: HolidayPeriod[];
 	/** Maximum number of dates returned. */
 	limit?: number;
+	/**
+	 * Cours datés (cours particuliers, `class_lessons`), en plus des jours de semaine. Le
+	 * prof les a posés un par un : ni les vacances ni la fin de l'année ne les retirent.
+	 */
+	dates?: string[];
 }
 
 // ============================================================================
@@ -118,6 +123,12 @@ export function isWithinHoliday(timestamp: number, holidays: HolidayPeriod[]): b
 export function computeSessionDates(options: SessionDatesOptions): string[] {
 	const { weekdays, after, until, holidays = [], limit = DEFAULT_SESSION_LIMIT } = options;
 
+	if (options.dates && options.dates.length > 0) {
+		const weekly = computeSessionDates({ ...options, dates: undefined });
+		const dated = options.dates.filter((date) => parseIsoDate(date) !== null && date > after);
+		return [...new Set([...weekly, ...dated])].sort().slice(0, Math.max(0, limit));
+	}
+
 	const start = parseIsoDate(after);
 	const end = parseIsoDate(until);
 	if (start === null || end === null || end <= start || limit <= 0) return [];
@@ -151,6 +162,7 @@ export function computeSessionDates(options: SessionDatesOptions): string[] {
  */
 export function isSessionDate(date: string, options: SessionDatesOptions): boolean {
 	const target = parseIsoDate(date);
+	if (target !== null && date > options.after && options.dates?.includes(date)) return true;
 	const start = parseIsoDate(options.after);
 	const end = parseIsoDate(options.until);
 	if (target === null || start === null || end === null) return false;
@@ -179,11 +191,19 @@ export function isSessionDate(date: string, options: SessionDatesOptions): boole
  */
 export function lastSessionOnOrBefore(
 	date: string,
-	options: Pick<SessionDatesOptions, 'weekdays' | 'holidays'>,
+	options: Pick<SessionDatesOptions, 'weekdays' | 'holidays' | 'dates'>,
 	lookBackDays = 30
 ): string | null {
 	const start = parseIsoDate(date);
 	if (start === null) return null;
+
+	if (options.dates && options.dates.length > 0) {
+		const oldest = toIsoDate(start - lookBackDays * MS_PER_DAY);
+		const candidates = options.dates.filter((d) => d <= date && d >= oldest);
+		const weekly = lastSessionOnOrBefore(date, { ...options, dates: undefined }, lookBackDays);
+		if (weekly !== null) candidates.push(weekly);
+		return candidates.sort().at(-1) ?? null;
+	}
 
 	const meetingDays = new Set(
 		options.weekdays.filter((day) => Number.isInteger(day) && day >= 0 && day <= 6)

@@ -509,7 +509,8 @@ _Vérifié le 2026-12-09._
 - `src/lib/utils/schedule.ts` : affichage des créneaux (`DAY_NAMES`, `formatTime`,
   `formatScheduleDisplay`).
 - `src/lib/components/ClassScheduleGrid.svelte`, `ScheduleEntryModal.svelte` : emploi du temps
-  d'une classe (`class_schedules`), édité depuis `dashboard/teacher/classes/`.
+  d'une classe (`class_schedules`), édité depuis `dashboard/teacher/classes/`. Cours particuliers :
+  `classes/ClassLessonsCard.svelte` (`class_lessons`), même page.
 - `src/lib/utils/timeMatching.ts` : `findCurrentSchedule`, « la classe en cours maintenant »
   (tableau de bord prof, tableau blanc).
 - `src/lib/utils/academic-period.ts` : `findCurrentPeriod`, `getPeriodName` (trimestres, tables
@@ -925,7 +926,10 @@ avec le même retour en arrière. Même geste sur la page d'un exercice (`conten
 `tests/integration/mon-travail-exercices.test.ts`.
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
-scolaire de l'école (`getClassSessionCalendar`).
+scolaire de l'école (`getClassSessionCalendar`), plus les cours datés non annulés des cours
+particuliers (`class_lessons`), que ni les vacances ni la fin de l'année ne retirent. Sans créneau
+ni cours daté à venir, l'échéance se choisit librement. Un cours daté le week-end ouvre ce jour
+dans la semaine du cahier.
 
 **Format du texte** (séance et travaux) : **ubumark**, depuis le chantier cahier-ubumark
 (décision de David du 2026-10-25). L'éditeur de séance lit le markdown de chaque

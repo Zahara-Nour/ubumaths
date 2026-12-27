@@ -8,6 +8,7 @@
  * - Load teacher's classes with student counts
  * - Load schedule entries for each class
  * - Create, update, and delete schedule entries
+ * - Private-lessons classes: dated lessons (`class_lessons`) instead of the weekly grid
  * - Security: teacher/admin role + RLS scope modifications (mono-teacher: no per-class owner)
  *
  * ROUTES:
@@ -19,11 +20,10 @@
 
 import { error, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import type { Database } from '#lib/types/database.ts';
+import type { SchoolTimetable } from '#lib/utils/timetable.ts';
+import type { ClassLesson } from '#lib/utils/class-lessons.ts';
 import { getTeacherClassesWithCounts, getUnassignedStudents } from '#lib/server/students.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
-
-type School = Database['public']['Tables']['schools']['Row'];
 
 /**
  * Student with email status for welcome email feature
@@ -59,6 +59,19 @@ import {
 	type ClassGroup,
 	type GroupWriteResult
 } from '#lib/server/class-groups.ts';
+
+import {
+	addLessons,
+	addLessonsSchema,
+	cancelLesson,
+	cancelLessonSchema,
+	lessonIdSchema,
+	loadUpcomingLessons,
+	moveLesson,
+	moveLessonSchema,
+	settleCancelledLesson,
+	type LessonWriteResult
+} from '#lib/server/class-lessons.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -206,22 +219,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 		}
 	}
 
-	// Fetch school timetable (needed for period selection in schedule modal)
-	let school: School | null = null;
-	if (profile.school_id) {
-		const { data, error: schoolError } = await supabase
-			.from('schools')
-			.select('*')
-			.eq('id', profile.school_id)
-			.single();
-
-		if (schoolError) {
-			logger.error('[Teacher Classes] Error fetching school:', schoolError);
-		} else {
-			school = data;
-		}
-	}
-
 	// Fetch teacher's Google Classroom courses
 	const { data: googleCourses, error: googleCoursesError } = await supabase
 		.from('google_classroom_courses')
@@ -252,11 +249,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Single-teacher (Option B): students not enrolled in any active class.
 	const unassignedStudents = await getUnassignedStudents(user.id, supabase);
 
-	// registration_open flag per class (not returned by the classes RPC), and whether its
-	// school is the private-lessons one: no sign-up by code there (D8, parcours-inscription).
+	// registration_open flag per class (not returned by the classes RPC), whether its school is
+	// the private-lessons one: no sign-up by code there (D8, parcours-inscription), and the
+	// timetable of ITS school — the teacher's own school drew the lycée grid on every class.
 	const { data: regRows, error: regRowsError } = await supabase
 		.from('classes')
-		.select('id, registration_open, school:schools(is_private_lessons)');
+		.select('id, registration_open, school:schools(is_private_lessons, timetable)');
 
 	if (regRowsError) {
 		logger.error('Lecture impossible :', regRowsError);
@@ -273,14 +271,28 @@ export const load: PageServerLoad = async ({ locals }) => {
 		logger.error('Lecture des groupes impossible :', groupsError);
 	}
 
+	// Prochains cours des cours particuliers. Illisibles : null, la carte le dit, au lieu de
+	// montrer une liste vide.
+	let classLessonsMap: Record<string, ClassLesson[]> | null = null;
+	try {
+		classLessonsMap = await loadUpcomingLessons(
+			supabase,
+			allClassIds.filter((id) => registrationById.get(id)?.school?.is_private_lessons)
+		);
+	} catch (lessonsError) {
+		logger.error('Lecture des cours impossible :', lessonsError);
+	}
+
 	return {
 		classes: classesWithData.map((c) => ({
 			...c,
+			timetable: (registrationById.get(c.id)?.school?.timetable ??
+				null) as unknown as SchoolTimetable | null,
 			registration_open: registrationById.get(c.id)?.registration_open ?? false,
 			is_private_lessons: registrationById.get(c.id)?.school?.is_private_lessons ?? false
 		})),
 		unassignedStudents,
-		school,
+		classLessonsMap,
 		classStudentsMap,
 		classGroupsMap,
 		googleCourses: googleCourses || [],
@@ -305,6 +317,12 @@ const toggleRegistrationSchema = z.object({
 	open: z.enum(['true', 'false']).transform((v) => v === 'true')
 });
 
+/** Verdict d'une écriture de cours, au format des actions de la page. */
+function lessonVerdict(result: LessonWriteResult) {
+	if (!result.ok) return fail(result.status, { message: result.message });
+	return { success: true, count: result.count };
+}
+
 /**
  * Form Actions
  * =============
@@ -312,6 +330,46 @@ const toggleRegistrationSchema = z.object({
  * Handles CRUD operations for schedule entries with security validation
  */
 export const actions: Actions = {
+	/** Cours particuliers : ajouter un cours, ou un par semaine. */
+	addLessons: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(addLessonsSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await addLessons(locals.supabase, validation.data));
+	},
+
+	moveLesson: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(moveLessonSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await moveLesson(locals.supabase, validation.data));
+	},
+
+	cancelLesson: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(cancelLessonSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await cancelLesson(locals.supabase, validation.data));
+	},
+
+	restoreLesson: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(lessonIdSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(
+			await settleCancelledLesson(locals.supabase, validation.data.lessonId, 'restore')
+		);
+	},
+
+	deleteLesson: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(lessonIdSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(
+			await settleCancelledLesson(locals.supabase, validation.data.lessonId, 'delete')
+		);
+	},
+
 	/**
 	 * Create new schedule entry
 	 *

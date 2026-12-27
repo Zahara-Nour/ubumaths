@@ -231,6 +231,8 @@ Accès :
   `class_ids`, à ses cartes VIP ni aux champs de consentement
   (triggers `guard_profile_reserved_fields`, `guard_profile_consent_fields`, 42501). Il demande une amitié **dans son
   école seulement** (`same_school`).
+- **Cours datés** (`class_lessons`, cours particuliers) : l'élève lit ceux de ses classes
+  **actives** ; le professeur et l'admin lisent et écrivent ; personne d'autre.
 - **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :
   l'élève lit l'emploi du temps de ses classes et les années, périodes et **vacances** de **son**
   école (`profiles.school_id`) ; les vacances depuis `20261215170547` (« Aujourd'hui » de « Mon

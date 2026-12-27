@@ -16,7 +16,7 @@ couvre:
   - src/routes/api/cron/invitations-cours-particulier/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons}.ts'
   - 'src/lib/components/classes/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
@@ -24,7 +24,7 @@ couvre:
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,class-lessons}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
@@ -109,8 +109,13 @@ particulier. Les détails de l'inscription sont dans la doc de l'identification.
 3. Boutons vers le **« Cahier de texte »**, l'**« Acquisition »** (ce que la classe sait) et le
    **« Carnet de liaison »** de la classe.
 4. **« Emploi du Temps »** : un clic sur une case vide pose un créneau « Maths », un clic sur un
-   créneau l'ouvre pour le modifier ou le supprimer. Il faut que l'admin ait réglé les heures de
-   cours de l'école, sinon un bandeau « Attention » le rappelle.
+   créneau l'ouvre pour le modifier ou le supprimer. Les heures sont celles de l'école **de la
+   classe** ; si l'admin ne les a pas réglées, un bandeau « Attention » le rappelle.
+   Une classe de **cours particuliers** n'a pas de grille mais une liste **« Prochains cours »** :
+   « Ajouter un cours » demande le jour (week-end compris), l'heure de début et la durée, « une
+   seule fois » ou « chaque semaine » (jusqu'à une date, sinon la fin de l'année scolaire). Un
+   cours se déplace ou s'annule seul, ou avec les suivants ; annulé seul, il reste barré dans la
+   liste, à rétablir ou à effacer. Les heures sont celles de Paris.
 5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
    récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
    « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
@@ -551,7 +556,8 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
 
 - Page `src/routes/(protected)/dashboard/teacher/classes/+page.server.ts` : liste des classes avec
   élèves (filtrés par le **mode test**), élèves « Non assignés », état du courriel de bienvenue,
-  emploi du temps. Actions : `createScheduleEntry`, `updateScheduleEntry`, `deleteScheduleEntry`
+  emploi du temps (heures de l'école de chaque classe, `classes[].timetable`). Actions :
+  `createScheduleEntry`, `updateScheduleEntry`, `deleteScheduleEntry`
   (schémas dans `src/lib/server/validation/classes.ts`), `associateCourse` (Google Classroom),
   `toggleRegistration` (`classes.registration_open`), `newJoinCode`. À côté du code : « Copier »,
   « Copier le lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`), « QR code »
@@ -560,6 +566,14 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `?classe=<id>` ouvre l'onglet de cette classe (`initialClassTab`,
   `src/lib/utils/initial-class-tab.ts`) ; classe absente de la liste ou pas de paramètre : la
   première. Sert aux captures de la doc, qui visent la classe fictive « Seconde Locale ».
+- **Cours particuliers : cours datés** (`class_lessons`, 2026-12-27) : dans une classe de l'école
+  `is_private_lessons`, `src/lib/components/classes/ClassLessonsCard.svelte` remplace la grille.
+  Une ligne par cours, date et heures de Paris ; « chaque semaine » écrit une ligne par semaine
+  (53 au plus), reliées par `series_id`. Actions `addLessons`, `moveLesson`, `cancelLesson`,
+  `restoreLesson`, `deleteLesson` → `src/lib/server/class-lessons.ts`, règles pures dans
+  `src/lib/utils/class-lessons.ts`. Déplacer et annuler passent par `move_class_lesson` et
+  `cancel_class_lesson` (droits de l'appelant), qui refusent un cours passé. « Et les suivants »
+  laisse en place les cours déjà déplacés ou annulés à part ; à l'annulation, la suite est effacée.
 - **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
   (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)
   un groupe, cocher ses élèves ; un élève coché alors qu'il est dans un autre groupe en change
