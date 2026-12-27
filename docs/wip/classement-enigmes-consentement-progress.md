@@ -10,8 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-27, avant la PR._
 
-- **État** : page et migration `20261227102045` écrites, tests rouges puis verts. Suite de #4713.
-- **Prochaine action** : revues, PR, merge sur CI verte, puis `db:migrate` depuis `main`.
+- **État** : page et migration `20261227102045` écrites, tests rouges puis verts, page vue à l'écran
+  avec et sans consentement, revues faites (rien de bloquant). Suite de #4713.
+- **Prochaine action** : PR ouverte, merge sur CI verte, puis `db:migrate` depuis `main`.
 - **En attente de David** : rien.
 - **Pièges** : `db:migrate` pousse toutes les migrations en attente, lister avant.
 - **Worktree / branche** : `../ubumaths-wt-classement-enigmes-consentement`,
