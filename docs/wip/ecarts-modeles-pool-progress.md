@@ -4,15 +4,15 @@
 
 _Mis à jour le 2026-12-27._
 
-- **État** : retouche de `0113c53d` écrite (lot `ecarts-modeles-pool` de `update-published-questions.ts`), simulation
-  verte (36 cas de test, 400 tirages), vue à l'écran sur petit iPhone. Pas encore de PR.
-- **Prochaine action** : PR et merge ; puis, quand David a publié, relire la prod, barrer V430 et clore le lot.
-- **En attente de David** : après le merge, lancer la publication
-  (`pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-pool --publier`).
+- **État** : retouche de `0113c53d` mergée (#4743, 2026-12-27), pas encore publiée en prod.
+- **Prochaine action** : quand David a publié, relire la prod (plus aucun `pool` dans `question_templates`, 4 cases par
+  variation), barrer V430, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : lancer, depuis le dépôt principal,
+  `pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-pool --publier`.
 - **Pièges** : `--publier` est lancé par David seul ; partir de la version **en base** du modèle, pas des anciens
   instantanés de `scripts/questions/` ; une case choix répond par des indices (« 0 », « 1 »), donc les `testSpecs`
   changent aussi.
-- **Worktree** : `../ubumaths-wt-ecarts-modeles-pool`, branche `fix/ecarts-modeles-pool`.
+- **Worktree** : aucun (retiré au merge) ; le reste est de la doc, sur `main`.
 
 ## Constat (2026-12-27)
 
