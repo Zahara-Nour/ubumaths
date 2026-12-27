@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
-  (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. Validés :
-  « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11), « Parabole et variations »
-  (n° 12 à 18), « Équations » (n° 19 à 22), « Signe et inéquations » (n° 23 à 27) ;
-  le dernier : « Problèmes et raisonnement » (n° 28 à 32).
+- **État** : principes, liste des 32 objectifs du second degré (1re spé) et deux paquets de chacun validés
+  par David (étapes 1 et 2). Rien de codé, rien en prod.
+- **Prochaine action** : étape 3, phase 0 du site (comportements en français, à faire valider avant de
+  coder) : lien objectif ↔ modèles avec son rôle, état calculé, boutons « M'entraîner » et « Me tester »,
+  saisie par le prof. Poser d'abord la question d'accès de la migration.
+- **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
+  David dans `/dev/modeles`.
 - **En attente de David** : rien.
-- **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
-  sans lien avec les modèles de questions.
+- **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
+  avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
 - **Worktree** : aucun.
 
 ## Tranché par David (2026-12-27)
@@ -214,6 +215,24 @@ modèles à côté : `afe51ac4`, `568c7bee`, `82e40d16`, `33dffa7a`, `5397c20f`,
 26. Parabole et droite : v1 de `878d57c5`, dans les deux paquets.
 27. Ensemble de définition : v2 (racine carrée) et v3 (quotient) de `878d57c5`, dans les deux paquets.
     **Découper `878d57c5`** (ne sert qu'ici).
+
+**Problèmes et raisonnement : validé par David le 2026-12-27.**
+
+28. Problème concret
+    - M'entraîner : `fc2ea534`, `32a83509`, `345fb23d`, `5ca0aac5` (balle : maximum et équation mêlés).
+    - Me tester, mêmes modèles sans indice : `fc2ea534`, `32a83509`, `345fb23d`.
+29. Identité ou équation
+    - M'entraîner : `536c01bb` (oui / non).
+    - Me tester : **à créer** « parmi quatre égalités, cocher celles qui sont vraies pour tout x ».
+30. Rôle d'une lettre
+    - M'entraîner : `fb3b536c`.
+    - Me tester : **à créer** une situation avec deux lettres, donner le rôle de chacune.
+31. Condition nécessaire, suffisante — **découper `e5205176`** (ne sert qu'ici)
+    - M'entraîner : multiples (v3).
+    - Me tester : inégalités (v1), carrés (v2).
+32. Contraposée
+    - M'entraîner : `40851736` (toujours la même phrase).
+    - Me tester, **2 à créer** : trouver la contraposée d'une phrase qui change ; s'en servir pour conclure.
 
 ## Modèles à revoir
 
