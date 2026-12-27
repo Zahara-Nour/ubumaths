@@ -64,6 +64,8 @@ import {
 import {
 	addLessons,
 	addLessonsSchema,
+	setClassTimeZone,
+	setTimeZoneSchema,
 	cancelLesson,
 	cancelLessonSchema,
 	lessonIdSchema,
@@ -266,7 +268,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// timetable of ITS school — the teacher's own school drew the lycée grid on every class.
 	const { data: regRows, error: regRowsError } = await supabase
 		.from('classes')
-		.select('id, registration_open, school:schools(is_private_lessons, timetable)');
+		.select('id, registration_open, time_zone, school:schools(is_private_lessons, timetable)');
 
 	if (regRowsError) {
 		logger.error('Lecture impossible :', regRowsError);
@@ -309,6 +311,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			timetable: (registrationById.get(c.id)?.school?.timetable ??
 				null) as unknown as SchoolTimetable | null,
 			registration_open: registrationById.get(c.id)?.registration_open ?? false,
+			time_zone: registrationById.get(c.id)?.time_zone ?? 'Europe/Paris',
 			is_private_lessons: registrationById.get(c.id)?.school?.is_private_lessons ?? false
 		})),
 		unassignedStudents,
@@ -389,6 +392,14 @@ export const actions: Actions = {
 		return lessonVerdict(
 			await settleCancelledLesson(locals.supabase, validation.data.lessonId, 'delete')
 		);
+	},
+
+	/** Cours particuliers : fuseau de l'élève, pour l'heure qu'il lit. */
+	setTimeZone: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(setTimeZoneSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await setClassTimeZone(locals.supabase, validation.data));
 	},
 
 	/** Cours particuliers : vacances d'une académie, à la main ou aucune. */

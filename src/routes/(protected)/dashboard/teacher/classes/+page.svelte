@@ -712,6 +712,7 @@
 						<!-- Cours particuliers : des cours datés, à heure libre -->
 						<ClassLessonsCard
 							classId={classItem.id}
+							timeZone={classItem.time_zone}
 							lessons={data.classLessonsMap ? (data.classLessonsMap[classItem.id] ?? []) : null}
 							holidays={data.classHolidaysMap?.[classItem.id]?.holidays ?? []}
 						/>

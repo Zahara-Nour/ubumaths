@@ -48,7 +48,12 @@ interface CarnetPayload {
 	weeks: { week_start: string; level: string; holiday: boolean }[];
 	revisions: { overdue: number };
 	evaluations: { title: string; deadline: string | null; done: boolean }[];
-	classes: { name: string; journal_token: string | null; course_token: string | null }[];
+	classes: {
+		name: string;
+		journal_token: string | null;
+		course_token: string | null;
+		private_lessons: unknown;
+	}[];
 	emails_stopped?: boolean;
 }
 
@@ -496,7 +501,12 @@ describe('carnet de liaison (base locale)', () => {
 			]);
 
 			expect(carnet!.classes).toEqual([
-				{ name: '4e Carnet', journal_token: JOURNAL_TOKEN, course_token: COURSE_TOKEN }
+				{
+					name: '4e Carnet',
+					journal_token: JOURNAL_TOKEN,
+					course_token: COURSE_TOKEN,
+					private_lessons: null
+				}
 			]);
 
 			const interdites = ['grade', 'score', 'points_earned', 'email', 'lastname', 'student_id'];

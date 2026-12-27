@@ -25,6 +25,7 @@ import {
 import {
 	ACADEMIES,
 	type Academy,
+	type ClassHoliday,
 	type ClassHolidaySettings,
 	type HolidayMode
 } from '#lib/utils/class-holidays.ts';
@@ -196,6 +197,19 @@ export async function loadClassHolidays(
 		target.academy = row.academy;
 	}
 
+	for (const holiday of await loadUpcomingHolidays(supabase, classIds, now)) {
+		byClass[holiday.class_id]?.holidays.push(holiday);
+	}
+	return byClass;
+}
+
+/** Vacances en cours ou à venir de ces classes, dans l'ordre. Panne : exception. */
+export async function loadUpcomingHolidays(
+	supabase: SB,
+	classIds: string[],
+	now: Date = new Date()
+): Promise<ClassHoliday[]> {
+	const holidays: ClassHoliday[] = [];
 	for (let from = 0; ; from += PAGE_SIZE) {
 		const { data, error } = await supabase
 			.from('class_holidays')
@@ -206,8 +220,8 @@ export async function loadClassHolidays(
 			.order('id')
 			.range(from, from + PAGE_SIZE - 1);
 		if (error) throw new Error(`Vacances illisibles : ${error.message}`);
-		for (const holiday of data) byClass[holiday.class_id]?.holidays.push(holiday);
-		if (data.length < PAGE_SIZE) return byClass;
+		holidays.push(...data);
+		if (data.length < PAGE_SIZE) return holidays;
 	}
 }
 

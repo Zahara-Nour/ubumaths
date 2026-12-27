@@ -74,7 +74,8 @@ titre, qui mène toujours à la même page parente.
 
 **L'accueil de l'élève** (« Mon Cabinet »), de haut en bas :
 
-1. tant qu'il n'a ni choisi son Palotin ni fermé le rappel, une invitation à le choisir ;
+1. tant qu'il n'a ni choisi son Palotin ni fermé le rappel, une invitation à le choisir ; en cours
+   particulier, la carte **« Prochains cours »** vient juste après ;
 2. **« Mon travail »**, réduit à l'urgent : en retard ou à rendre cette semaine, cinq au plus ;
    « Voir tout » mène à la page entière ;
 3. la tuile **« Ma progression »** : les notions atteintes et en cours, les compétences observées,
@@ -241,6 +242,10 @@ en élévation admin garde l'accueil prof. Un rôle inconnu affiche un message d
 
 En tête, le bandeau `PalotinChoiceReminder` tant que le Palotin tiré au hasard à l'inscription
 n'est ni choisi ni écarté (cf. [buddy-palotins.md](buddy-palotins.md)).
+
+En cours particulier seulement, d'abord la carte **« Prochains cours »** (`LessonAgendaCard`), la même
+que dans le carnet de liaison ; cours illisibles : la carte le dit
+(cf. [comptes-classes-ecoles.md](comptes-classes-ecoles.md)). _Vérifié le 2026-12-27._
 
 Dans l'ordre :
 

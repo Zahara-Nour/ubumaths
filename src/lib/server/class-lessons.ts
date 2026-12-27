@@ -21,6 +21,7 @@ import {
 	type ClassLesson
 } from '#lib/utils/class-lessons.ts';
 import { parseIsoDate, toIsoDate } from '#lib/utils/class-sessions.ts';
+import { LESSON_TIME_ZONES } from '#lib/utils/lesson-agenda.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // ============================================================================
@@ -97,6 +98,14 @@ export const cancelLessonSchema = z.object({
 	following: flagSchema
 });
 
+export const setTimeZoneSchema = z.object({
+	classId: formDataTransforms.uuid,
+	timeZone: z.enum(
+		LESSON_TIME_ZONES.map((zone) => zone.value),
+		'Fuseau inconnu'
+	)
+});
+
 export const lessonIdSchema = z.object({ lessonId: formDataTransforms.uuid });
 
 // ============================================================================
@@ -159,6 +168,27 @@ export async function loadUpcomingLessons(
 		}
 		if (data.length < PAGE_SIZE) return byClass;
 	}
+}
+
+/** Règle le fuseau de l'élève ; les cours restent à l'heure de Paris. */
+export async function setClassTimeZone(
+	supabase: SB,
+	input: z.infer<typeof setTimeZoneSchema>
+): Promise<LessonWriteResult> {
+	const failure = 'Impossible de régler le fuseau.';
+	const classe = await readPrivateClass(supabase, input.classId, failure);
+	if (!classe.ok) return classe;
+	const { data, error } = await supabase
+		.from('classes')
+		.update({ time_zone: input.timeZone })
+		.eq('id', input.classId)
+		.select('id');
+	if (error) {
+		logger.error(failure, error.message);
+		return refuse(500, failure);
+	}
+	if (data.length === 0) return refuse(403, failure);
+	return { ok: true, count: data.length };
 }
 
 /** Ajoute un cours, ou un par semaine. */

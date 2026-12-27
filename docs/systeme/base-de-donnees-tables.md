@@ -70,7 +70,7 @@ Liens : `class_id` → `classes`
 
 ### `classes`
 
-`created_at` · `description?` · `google_classroom_course_id?` · `grade?` · `id` · `is_active` · `join_code` · `name` · `registration_open` · `school_id?` · `school_year_id?` · `tutor_config?` · `updated_at`
+`created_at` · `description?` · `google_classroom_course_id?` · `grade?` · `id` · `is_active` · `join_code` · `name` · `registration_open` · `school_id?` · `school_year_id?` · `time_zone` · `tutor_config?` · `updated_at`
 
 Liens : `google_classroom_course_id` → `google_classroom_courses` · `school_id` → `schools` · `school_year_id` → `school_years`
 
