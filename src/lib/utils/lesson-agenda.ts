@@ -153,7 +153,7 @@ function wallClock(instant: number, timeZone: string): { date: string; time: str
 }
 
 /** L'instant d'un jour et d'une heure de Paris. */
-function parisInstant(date: string, time: string): number {
+export function parisInstant(date: string, time: string): number {
 	const asUtc = Date.parse(`${date}T${time}:00Z`);
 	const parisOffset = (instant: number) => {
 		const wall = wallClock(instant, PARIS);

@@ -400,7 +400,7 @@ _Vérifié le 2026-12-08._
   compléter pour toute nouvelle page de conversation ; un composant de conversation posé ailleurs
   porte `data-capture="exclude"` (`TutorChat`, `ChatBot`, messages
   d'une proposition d'échange, mot de passe provisoire d'un élève). ⚠️ `maskSecrets` ne masque que
-  les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`) : tous les textes tapés
+  les mots de passe, affichés compris (`data-secret`, posé par `MyPasswordInput`), et le lien d'agenda du professeur (même attribut) : tous les textes tapés
   masqués, on ne comprenait plus le problème (David, 2026-12-23).
 - **Correction** (`WorkInProgress.correction`, `values`, `source`) : `CorrectionCard` ne joint la réponse
   que si `own` (la copie d'un élève lue par le prof n'est jamais jointe) ; `FlashCard`, une fois validée,
@@ -683,7 +683,8 @@ _Vérifié le 2026-12-08._
   (`/consent/<jeton>`), d'un cours et d'un cahier partagés (`/cours/<jeton>`, `/cahier/<jeton>`,
   sous-pages comprises, depuis le 2026-12-20, L215), et, depuis le 2026-12-27, du lien qui confirme
   l'adresse d'un élève (`/auth/confirm-email/<jeton>`) et de celui qui choisit un mot de passe
-  (`/auth/reset-password/parent`, paramètres retirés). La pile (`stack_trace`) et le fichier
+  (`/auth/reset-password/parent`, paramètres retirés), et de l'abonnement d'agenda du professeur
+  (`/agenda/<jeton>`). La pile (`stack_trace`) et le fichier
   (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
   (`referrer-policy.ts`) à son masque. Le code de classe du lien d'inscription

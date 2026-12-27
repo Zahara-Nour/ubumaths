@@ -237,6 +237,10 @@ Accès :
 - **Vacances des cours particuliers** (`20261227113212`) : l'élève lit le nom et les dates de celles
   de ses classes **actives** (`class_holidays`), jamais l'académie choisie
   (`class_holiday_settings`, professeur et admin seulement).
+- **Lien d'agenda du professeur** (`lesson_calendar_links`, `20261227145745`) : il lit les dates de
+  son lien, jamais l'empreinte (droits par colonne), et le crée ou le remplace par
+  `replace_lesson_calendar_link` (prof et admin). `get_lesson_calendar` rend les cours au détenteur
+  du lien : `service_role` seul. Rien pour l'élève ni le visiteur.
 - **Fuseau de l'élève** (`classes.time_zone`, `20261227142337`) : lu avec la classe, réglé par le
   professeur et l'admin seulement ; `Europe/Paris` au départ. Les cours restent à l'heure de Paris.
 - **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :

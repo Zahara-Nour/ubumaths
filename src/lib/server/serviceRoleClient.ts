@@ -83,6 +83,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Carnet de liaison (ADR 0040) : fonctions à lien réservées à service_role, appelées
 	// APRÈS la forme du jeton et la limite de débit des routes ; aucune policy `anon`
 	'lib/server/carnet/',
+	// Agenda du professeur : cours lus par le lien d'abonnement (RPC réservée à service_role,
+	// jeton vérifié en base), APRÈS la forme du jeton et la limite de débit de la route
+	'lib/server/lesson-calendar.ts',
 	// Style d'une fiche (lot 4b, D11) : l'élève destinataire reçoit la mise en page
 	// du style de l'auteur ; il n'a aucun droit sur les tables des styles
 	'lib/server/worksheets/worksheet-styles.ts',

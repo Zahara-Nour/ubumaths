@@ -178,6 +178,16 @@ _Vérifié le 2026-12-08._
 | **Durée de conservation**          | Compte élève supprimé après 5 ans sans activité (`run_retention_c11`), son adresse personnelle avec lui ; adresse jamais confirmée : 30 jours après l'expiration du lien (7 jours) ; prof et admin : jamais purgés (cf. § Durées de conservation).                                                                                                                                                                                                                                                                                                              |
 | **Mesures de sécurité**            | Hachage des mots de passe, RLS PostgreSQL, chiffrement au repos et en transit (non vérifié le 2026-12-08), cookies de session `sb-*`, contrôle d'origine contre le CSRF (pas de jeton).                                                                                                                                                                                                                                                                                                                                                                         |
 
+**Agenda de l'enseignant (2026-12-27)** : en cours particulier, un lien d'abonnement privé envoie à
+l'agenda personnel de l'enseignant (Calendrier d'Apple) la date et les heures des cours et le nom de la
+classe. Ce nom est un texte libre, choisi par l'enseignant : il contient souvent le **prénom de
+l'élève**, et rien n'empêche d'y écrire un nom de famille. Destinataire : Apple (iCloud), pour le
+compte personnel de l'enseignant ; **stockage hors UE possible**, garanties [À CONFIRMER]. Jeton de
+32 octets, gardé haché, remplaçable à tout moment. Durée : cours à venir et des 12 derniers mois,
+**ceux d'une classe fermée compris**. L'agenda garde sa propre copie : un cours qui n'est plus envoyé
+en disparaît à l'actualisation suivante, mais si le lien est remplacé, la dernière copie peut rester
+jusqu'à ce que l'enseignant supprime l'abonnement.
+
 _Vérifié le 2026-12-08._
 
 ### T2 — Suivi pédagogique et progression

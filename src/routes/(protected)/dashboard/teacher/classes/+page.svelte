@@ -55,6 +55,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassStatsCard from '#lib/components/ClassStatsCard.svelte';
 	import ClassGroupsCard from '#lib/components/classes/ClassGroupsCard.svelte';
+	import CalendarLinkCard from '#lib/components/classes/CalendarLinkCard.svelte';
 	import ClassHolidaysCard from '#lib/components/classes/ClassHolidaysCard.svelte';
 	import ClassLessonsCard from '#lib/components/classes/ClassLessonsCard.svelte';
 	import ClassScheduleGrid from '#lib/components/ClassScheduleGrid.svelte';
@@ -110,6 +111,8 @@
 	// les liens et QR codes déjà distribués ne marcheront plus.
 	let classForNewCode = $state<{ id: string; name: string } | null>(null);
 	let newCodeDialogOpen = $state(false);
+	/** Lien d'agenda qui vient d'être créé, le même sur l'onglet de chaque classe. */
+	let calendarAddress = $state('');
 
 	function askNewJoinCode(classItem: { id: string; name: string }) {
 		classForNewCode = { id: classItem.id, name: classItem.name };
@@ -720,6 +723,7 @@
 							classId={classItem.id}
 							settings={data.classHolidaysMap?.[classItem.id] ?? null}
 						/>
+						<CalendarLinkCard link={data.calendarLink} bind:address={calendarAddress} />
 					{:else}
 						<!-- Schedule Grid -->
 						<div>

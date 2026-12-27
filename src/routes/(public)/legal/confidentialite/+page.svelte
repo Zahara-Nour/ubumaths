@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.12</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.13</p>
 
 		<hr />
 
@@ -292,6 +292,14 @@
 				<li>
 					<strong>Parent</strong> : Accès, par son lien personnel, au carnet de liaison de son enfant
 					uniquement
+				</li>
+				<li>
+					<strong>Agenda de l'enseignant</strong> : En cours particulier, l'enseignant peut afficher ses
+					cours dans son agenda personnel (Calendrier d'Apple), par un lien privé qu'il peut remplacer
+					à tout moment. L'agenda reçoit la date, les heures et le nom de la classe, choisi par l'enseignant
+					et qui contient souvent le prénom de l'élève, pour les cours à venir et ceux des douze derniers
+					mois, même si la classe est fermée depuis. Apple peut conserver ces informations hors de l'Union
+					européenne, et l'agenda garde sa copie tant que l'enseignant n'a pas supprimé l'abonnement
 				</li>
 			</ul>
 
