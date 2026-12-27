@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V420 · L276 · M83 · C72 · D65 · T62 · E125
+Derniers numéros : V420 · L277 · M83 · C72 · D65 · T62 · E125
 
 ## Écarts
 
@@ -910,3 +910,4 @@ Derniers numéros : V420 · L276 · M83 · C72 · D65 · T62 · E125
 - ~~D65 · décision produit · sécurité · Les comptes connectés gardent les droits INSERT, UPDATE, DELETE sur gidouilles_activity, reward_events et vip_cards_activity ; seule l'absence de policy d'écriture les arrête. Les retirer, comme pour notifications (L268). Relevé par l'audit de #4676. · preuve : à la main · à faire~~ · clos le 2026-12-26 (#4692, migration appliquée, droits relus en prod)
 - ~~M83 · code mort · marketplace · checkCardsUnused (src/lib/server/marketplace/helpers.ts) : appelée par aucune route, et filtre vip_cards_activity sur vip_card_id, absent de la table (card_instance_id) ; restent des mocks dans listings.test.ts. Relevé par le lot journaux-droits-base. · preuve : commande `f=src/lib/server/marketplace/helpers.ts; test -f "$f" && ! grep -q "function checkCardsUnused" "$f"` · à faire~~ · clos le 2026-12-27 (#4698, lot marketplace-code-mort)
 - V420 · bug visible · interface · Accents manquants dans les écrans restants, suite de V415 : fiche côté élève (WorksheetHeader « Telecharger en PDF », liste des fiches), inventaire de cartes, notebook et barre Python, fiche côté prof (CorrectionManager, page de la fiche, signalement d'un élève), cours du prof, tournois de démineur, journal d'un élève, courriel de bienvenue, éditeur Markdown et réglages d'image (Apercu ; e2e/exercises/image-attributes.spec.ts l'attend, à changer avec), import LaTeX, sauvegarde admin. Vu dans le lot accents-interface-2, 2026-12-26 · preuve : commande `test -d src/lib && ! grep -rqE --include='*.svelte' 'Telecharger|Creer |Apercu|Selectionner|eleve\(s\)|trouvee|Echec de' src` · à faire
+- L277 · bug latent · outillage · tâche de nuit : un .lock laissé par un git tué n'arrête pas les essais de git fetch, contrairement à la doc (tache-de-nuit.md) : gitLockLeft cherche « .lock: File exists », mais ne reçoit que la dernière ligne de la sortie (cause, scripts/nuit/index.ts), et git finit par « Another git process seems to be running… ». La nuit réessaie donc 18 fois (1 h 27) avant de se dire en panne. Message vérifié le 2026-12-27 dans un dépôt jetable (git add) ; pas rejoué avec git fetch · preuve : à la main · à faire
