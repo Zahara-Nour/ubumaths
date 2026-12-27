@@ -3,11 +3,11 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET, POST } from '../+server';
-import { importNewHolidayYears } from '#lib/server/class-holidays.ts';
+import { importNewHolidays } from '#lib/server/class-holidays.ts';
 import { getEnv } from '#lib/server/env.ts';
 
 vi.mock('#lib/server/env.ts', () => ({ getEnv: vi.fn() }));
-vi.mock('#lib/server/class-holidays.ts', () => ({ importNewHolidayYears: vi.fn() }));
+vi.mock('#lib/server/class-holidays.ts', () => ({ importNewHolidays: vi.fn() }));
 
 const rpc = vi.fn();
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
@@ -31,7 +31,7 @@ beforeEach(() => {
 describe('api/cron/vacances-cours-particuliers', () => {
 	it('sans jeton : 401, rien n’est repris', async () => {
 		await expect(GET(event({ 'x-vercel-cron': '1' }))).rejects.toMatchObject({ status: 401 });
-		expect(importNewHolidayYears).not.toHaveBeenCalled();
+		expect(importNewHolidays).not.toHaveBeenCalled();
 	});
 
 	it.each([
@@ -39,7 +39,7 @@ describe('api/cron/vacances-cours-particuliers', () => {
 		[1, 'failed']
 	])('%i académie en échec : passage noté « %s »', async (failed, status) => {
 		const report = { classes: 2, added: 1, failed };
-		vi.mocked(importNewHolidayYears).mockResolvedValue(report);
+		vi.mocked(importNewHolidays).mockResolvedValue(report);
 		const response = await POST(event({ authorization: `Bearer ${SECRET}` }));
 		expect(await response.json()).toEqual({ success: failed === 0, report });
 		expect(rpc).toHaveBeenCalledWith(
@@ -49,7 +49,7 @@ describe('api/cron/vacances-cours-particuliers', () => {
 	});
 
 	it('panne : 500 et passage noté en échec', async () => {
-		vi.mocked(importNewHolidayYears).mockRejectedValue(new Error('boum'));
+		vi.mocked(importNewHolidays).mockRejectedValue(new Error('boum'));
 		await expect(GET(event({ authorization: `Bearer ${SECRET}` }))).rejects.toMatchObject({
 			status: 500
 		});

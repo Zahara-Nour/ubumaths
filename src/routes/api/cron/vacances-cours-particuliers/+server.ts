@@ -1,9 +1,9 @@
 /**
  * GET|POST /api/cron/vacances-cours-particuliers
  * ==============================================
- * Reprend les vacances officielles de l'année scolaire suivante, dès leur publication, pour les
- * classes de cours particuliers réglées sur une académie (`importNewHolidayYears`,
- * `src/lib/server/class-holidays.ts`). Une année déjà reprise ne l'est jamais deux fois.
+ * Reprend les vacances officielles publiées depuis (été, année suivante) pour les
+ * classes de cours particuliers réglées sur une académie (`importNewHolidays`,
+ * `src/lib/server/class-holidays.ts`). Une période déjà reprise ne l'est jamais deux fois.
  *
  * Appelée chaque semaine par le cron Vercel (GET, `vercel.json`) et à la demande depuis
  * `/dashboard/admin/cron` (POST). AUTH : `Bearer CRON_SECRET` seulement.
@@ -12,7 +12,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { verifyCronAuth } from '#lib/server/auth/cron.ts';
-import { importNewHolidayYears } from '#lib/server/class-holidays.ts';
+import { importNewHolidays } from '#lib/server/class-holidays.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -42,7 +42,7 @@ const handler: RequestHandler = async ({ request }) => {
 	}
 
 	try {
-		const report = await importNewHolidayYears(serviceClient);
+		const report = await importNewHolidays(serviceClient);
 		const success = report.failed === 0;
 		await close(
 			success ? 'success' : 'failed',

@@ -182,9 +182,9 @@ describe('qui lit, qui écrit', () => {
 		expect((await student.from('class_holidays').insert(row)).error?.code).toBe('42501');
 		const set = await student.rpc('set_class_holidays', { p_class_id: classId, p_mode: 'none' });
 		expect(set.error?.code).toBe('42501');
-		const add = { p_class_id: classId, p_academy: 'Lyon', p_year: '2027-2028', p_holidays: [] };
-		expect((await student.rpc('add_class_holiday_year', add)).error?.code).toBe('42501');
-		expect((await teacher.rpc('add_class_holiday_year', add)).error?.code).toBe('42501');
+		const add = { p_class_id: classId, p_academy: 'Lyon', p_holidays: [] };
+		expect((await student.rpc('add_class_holidays', add)).error?.code).toBe('42501');
+		expect((await teacher.rpc('add_class_holidays', add)).error?.code).toBe('42501');
 		expect(await holidays()).toEqual([period('ZZ vacances', 5, 9)]);
 	});
 
@@ -306,8 +306,7 @@ describe('régler les vacances d’une classe', () => {
 			p_class_id: classId,
 			p_mode: mode,
 			p_academy: academy,
-			p_years: academy ? ['2026-2027'] : [],
-			p_holidays: list
+			p_holidays: list.map((h) => ({ ...h, period: `2026-2027 ${h.name}` }))
 		});
 
 	it('changer d’académie remplace les vacances à venir, garde les finies ; « aucune » les retire', async () => {
@@ -338,24 +337,31 @@ describe('régler les vacances d’une classe', () => {
 		expect(data).toEqual([{ academy: 'Lyon' }]);
 	});
 
-	it('l’année suivante s’ajoute une seule fois, sans toucher aux dates corrigées', async () => {
-		await set('academy', 'Lyon', [period('Hiver', 5, 9)]);
+	it('une période publiée plus tard s’ajoute une seule fois ; corrigée ou effacée, elle le reste', async () => {
+		await set('academy', 'Lyon', [period('Hiver', 5, 9), period('Printemps', 50, 60)]);
 		await teacher
 			.from('class_holidays')
 			.update({ end_date: day(10) })
-			.eq('class_id', classId);
-		const add = (academy: string, year: string) =>
-			service.rpc('add_class_holiday_year', {
+			.eq('class_id', classId)
+			.eq('name', 'Hiver');
+		await teacher.from('class_holidays').delete().eq('class_id', classId).eq('name', 'Printemps');
+		const add = async (academy: string) => {
+			const { data, error } = await service.rpc('add_class_holidays', {
 				p_class_id: classId,
 				p_academy: academy,
-				p_year: year,
-				p_holidays: [period('Toussaint', 300, 315)]
+				p_holidays: [
+					period('Hiver', 5, 9),
+					period('Printemps', 50, 60),
+					period('Été', 100, 160)
+				].map((h) => ({ ...h, period: `2026-2027 ${h.name}` }))
 			});
-		expect((await add('Lyon', '2026-2027')).data).toBe(false);
-		expect((await add('Paris', '2027-2028')).data).toBe(false);
-		expect((await add('Lyon', '2027-2028')).data).toBe(true);
-		expect((await add('Lyon', '2027-2028')).data).toBe(false);
-		expect(await holidays()).toEqual([period('Hiver', 5, 10), period('Toussaint', 300, 315)]);
+			if (error) throw new Error(error.message);
+			return data;
+		};
+		expect(await add('Paris')).toBe(0);
+		expect(await add('Lyon')).toBe(1);
+		expect(await add('Lyon')).toBe(0);
+		expect(await holidays()).toEqual([period('Hiver', 5, 10), period('Été', 100, 160)]);
 	});
 
 	it('effacer la classe emporte cours, vacances et réglage', async () => {

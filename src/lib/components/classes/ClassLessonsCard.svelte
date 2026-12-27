@@ -206,7 +206,18 @@
 		if (busy) return;
 		const done = await run(action, { lessonId: lesson.id });
 		if (done !== null) {
-			toaster.success(action === '?/restoreLesson' ? 'Cours rétabli' : 'Cours effacé');
+			const stillSkipped =
+				lesson.series_id &&
+				!lesson.original_date &&
+				!lesson.during_holidays &&
+				isHolidayDate(lesson.lesson_date, holidays);
+			toaster.success(
+				action === '?/deleteLesson'
+					? 'Cours effacé'
+					: stillSkipped
+						? 'Cours rétabli, mais il saute : ce sont les vacances'
+						: 'Cours rétabli'
+			);
 		}
 	}
 
@@ -310,12 +321,15 @@
 									disabled={busy}
 									onclick={() => openFor('move', lesson)}>Déplacer</Button
 								>
-								<Button
-									size="sm"
-									variant="ghost"
-									disabled={busy}
-									onclick={() => openFor('cancel', lesson)}>Annuler</Button
-								>
+								<!-- Déjà sans cours : l'annuler le montrerait « annulé » à l'élève -->
+								{#if !skipped}
+									<Button
+										size="sm"
+										variant="ghost"
+										disabled={busy}
+										onclick={() => openFor('cancel', lesson)}>Annuler</Button
+									>
+								{/if}
 							{/if}
 						</div>
 					</li>

@@ -2130,7 +2130,7 @@ export type Database = {
 				Row: {
 					academy: string | null;
 					class_id: string;
-					imported_years: string[];
+					imported_periods: string[];
 					mode: string;
 					updated_at: string;
 				};
@@ -2138,14 +2138,14 @@ export type Database = {
 				Insert: {
 					academy?: string | null;
 					class_id: string;
-					imported_years?: string[];
+					imported_periods?: string[];
 					mode?: string;
 					updated_at?: string;
 				};
 				Update: {
 					academy?: string | null;
 					class_id?: string;
-					imported_years?: string[];
+					imported_periods?: string[];
 					mode?: string;
 					updated_at?: string;
 				};
@@ -17786,9 +17786,9 @@ export type Database = {
 				Args: { p_is_milestone?: boolean; p_student_id: string; p_xp: number };
 				Returns: Json;
 			};
-			add_class_holiday_year: {
-				Args: { p_academy: string; p_class_id: string; p_holidays: Json; p_year: string };
-				Returns: boolean;
+			add_class_holidays: {
+				Args: { p_academy: string; p_class_id: string; p_holidays: Json };
+				Returns: number;
 			};
 			add_student_gidouilles: { Args: { p_amount: number; p_student_id: string }; Returns: number };
 			add_warning: {
@@ -19711,13 +19711,7 @@ export type Database = {
 				}[];
 			};
 			set_class_holidays: {
-				Args: {
-					p_academy?: string;
-					p_class_id: string;
-					p_holidays?: Json;
-					p_mode: string;
-					p_years?: string[];
-				};
+				Args: { p_academy?: string; p_class_id: string; p_holidays?: Json; p_mode: string };
 				Returns: undefined;
 			};
 			set_journal_entry_homework: {

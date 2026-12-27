@@ -589,11 +589,11 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `class_holidays_refresh_lessons`) à chaque écriture de cours ou de vacances ; un cours ponctuel,
   déplacé à part, annulé ou passé n'est jamais touché. `during_holidays` maintient toute la série.
   Dates officielles : jeu `fr-en-calendrier-scolaire` de data.education.gouv.fr (seul le nom de
-  l'académie part) ; sa fin est le jour de la **reprise**, et les lignes « Enseignants » ou propres à
-  une partie d'un territoire sont écartées. Illisibles : message, rien ne change. Changer d'académie
+  l'académie part) ; sa fin est le jour de la **reprise**, et sont écartées les lignes « Enseignants », celles d'une
+  partie d'un territoire et les « Début des vacances… » (reprise pas encore publiée). Illisibles : message, rien ne change. Changer d'académie
   remplace les vacances à venir ; passer à la main garde la liste. Le cron hebdomadaire
-  `/api/cron/vacances-cours-particuliers` ajoute l'année suivante une seule fois
-  (`imported_years`), sans toucher aux dates corrigées. Tests :
+  `/api/cron/vacances-cours-particuliers` ajoute les périodes publiées depuis, chacune une seule
+  fois (`imported_periods`) : une date corrigée ou une période effacée le reste. Tests :
   `tests/integration/vacances-cours-particuliers.test.ts`, `src/lib/server/__tests__/class-holidays.test.ts`.
 - **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
   (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)

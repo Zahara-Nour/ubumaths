@@ -2,9 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 2 en cours._
+_Mis à jour le 2026-12-27, PR 2 codée et relue, pas encore ouverte._
 
-- **État** : PR 1 mergée (#4719) et sa migration en prod, code pas encore en ligne ; PR 2 (vacances, S7) codée sur la branche · **Prochaine action** : revues, PR, merge, `db:migrate`, puis PR 3 (vue de l'élève et du parent, fuseau : S3, S8), où s'affichent aussi les vacances (D7) · **En attente de David** : la mise en prod (`deploy:prod`, à sa demande) · **Pièges en cours** : `skipped` est posé par la base seule, ne jamais l'écrire depuis le code ; l'élève ne lit ni les cours sautés ni l'académie ; `parcours-inscription` touche aussi Akadada et le carnet · **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-vacances`
+- **État** : PR 1 mergée (#4719), migration en prod, code pas en ligne. PR 2 (vacances, S7) sur la branche : revue de code corrigée, audit de sécurité sans constat bloquant, tests unitaires et d'intégration verts, rouges sans la migration
+- **Prochaine action**, dans l'ordre :
+  1. base LOCALE : elle a joué une première version de `20261227113212` (`imported_years`, `add_class_holiday_year`) ; la remettre d'accord avec le fichier, puis rejouer `VERIFS_PORT=5181 pnpm test:verifs --project=ordi-chrome cours-particuliers-horaires` (pas rejoué depuis les corrections)
+  2. restes de l'audit : tests de refus sur `class_holiday_settings` (archivé, autre élève, UPDATE et DELETE de l'élève) et sur les deux fonctions (visiteur) ; `fetch` global au lieu de celui de l'action dans `setHolidayMode` (il envoie l'adresse du site)
+  3. `pnpm ecarts ajouter` : sujet d'évaluation visible à minuit si le dernier cours d'une série saute ou est annulé (`journal_session_end_at`)
+  4. PR, CI, `pnpm pr:merger`, puis `db:migrate` (additive, accès tranché : D7) ; ensuite PR 3 (S3, S8, affichage des vacances)
+- **En attente de David** : la mise en prod (`deploy:prod`, à sa demande)
+- **Pièges** : `skipped` est posé par la base seule ; l'élève ne lit ni les cours sautés ni l'académie ; `parcours-inscription` touche aussi Akadada et le carnet
+- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-vacances`
 
 ## Demande de David (2026-12-27)
 
@@ -138,3 +146,6 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 - Calendrier officiel : les congés d'une partie d'un territoire (Saint-Martin, Saint-Barthélemy…) ne
   sont pas repris, à ajouter à la main. Une correction officielle après la reprise n'est pas suivie :
   choisir à nouveau l'académie.
+- L'été est souvent publié en deux temps (« Début des Vacances d'Été », sans reprise) : écarté tant
+  qu'il est incomplet, ajouté ensuite par la tâche du dimanche. D'ici là, les cours de cet été-là ne
+  sautent pas. Polynésie : dates du second degré.

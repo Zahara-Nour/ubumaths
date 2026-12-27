@@ -22,8 +22,8 @@
 --   update public.class_lessons set status = 'planned' where status = 'skipped';  -- après les triggers
 --   drop trigger if exists class_lessons_skip_holidays on public.class_lessons;
 --   drop table if exists public.class_holidays, public.class_holiday_settings;  -- perd les vacances
---   drop function if exists public.set_class_holidays(uuid, text, text, text[], jsonb),
---     public.add_class_holiday_year(uuid, text, text, jsonb),
+--   drop function if exists public.set_class_holidays(uuid, text, text, jsonb),
+--     public.add_class_holidays(uuid, text, jsonb),
 --     public.class_lessons_skip_holidays(), public.class_holidays_refresh_lessons();
 --   rejouer `move_class_lesson`, la policy élève et la contrainte de statut de 20261227102225 ;
 --   alter table public.class_lessons drop column during_holidays;
@@ -36,15 +36,15 @@ create table if not exists public.class_holiday_settings (
 	class_id uuid primary key references public.classes(id) on delete cascade,
 	mode text not null default 'none' check (mode in ('none', 'academy', 'manual')),
 	academy text check (char_length(academy) between 1 and 60),
-	imported_years text[] not null default '{}',
+	imported_periods text[] not null default '{}',
 	updated_at timestamptz not null default now(),
 	constraint class_holiday_settings_academy check ((mode = 'academy') = (academy is not null))
 );
 
 comment on table public.class_holiday_settings is
 	'Vacances d''une classe de cours particuliers : académie, à la main ou aucune. Jamais lu par l''élève.';
-comment on column public.class_holiday_settings.imported_years is
-	'Années scolaires officielles déjà reprises (« 2026-2027 ») : jamais reprises deux fois, les dates corrigées par le prof restent.';
+comment on column public.class_holiday_settings.imported_periods is
+	'Périodes officielles déjà reprises (« 2026-2027 Vacances de Noël ») : jamais reprises deux fois, ce que le prof a corrigé ou effacé reste.';
 
 create table if not exists public.class_holidays (
 	id uuid primary key default gen_random_uuid(),
@@ -197,7 +197,6 @@ create or replace function public.set_class_holidays(
 	p_class_id uuid,
 	p_mode text,
 	p_academy text default null,
-	p_years text[] default '{}',
 	p_holidays jsonb default '[]'
 ) returns void
 language plpgsql
@@ -205,12 +204,13 @@ security invoker
 set search_path = public, pg_temp
 as $$
 begin
-	insert into public.class_holiday_settings as s (class_id, mode, academy, imported_years)
-	values (p_class_id, p_mode, p_academy, p_years)
+	insert into public.class_holiday_settings as s (class_id, mode, academy, imported_periods)
+	select p_class_id, p_mode, p_academy, coalesce(array_agg(x.period), '{}')
+	from jsonb_to_recordset(p_holidays) as x(period text)
 	on conflict (class_id) do update
 		set mode = excluded.mode,
 			academy = excluded.academy,
-			imported_years = excluded.imported_years;
+			imported_periods = excluded.imported_periods;
 
 	if p_mode <> 'manual' then
 		delete from public.class_holidays h
@@ -224,42 +224,54 @@ begin
 end;
 $$;
 
--- Année suivante publiée : ajoutée une seule fois, sans toucher aux dates déjà là. `false` :
--- déjà reprise, ou réglage changé entre-temps. Tâche planifiée seulement.
-create or replace function public.add_class_holiday_year(
+-- Périodes publiées depuis : chacune ajoutée une seule fois, sans toucher aux dates déjà là ni
+-- faire revenir une période effacée par le prof. Rend le nombre d'ajouts (0 aussi si le réglage a
+-- changé entre-temps). Tâche planifiée seulement.
+create or replace function public.add_class_holidays(
 	p_class_id uuid,
 	p_academy text,
-	p_year text,
 	p_holidays jsonb
-) returns boolean
+) returns integer
 language plpgsql
 security invoker
 set search_path = public, pg_temp
 as $$
+declare
+	v_known text[];
+	v_new jsonb;
 begin
-	update public.class_holiday_settings s
-	set imported_years = s.imported_years || p_year
+	select s.imported_periods into v_known
+	from public.class_holiday_settings s
 	where s.class_id = p_class_id
 		and s.mode = 'academy'
 		and s.academy = p_academy
-		and not (p_year = any (s.imported_years));
+	for update;
 	if not found then
-		return false;
+		return 0;
 	end if;
+
+	select coalesce(jsonb_agg(h), '[]') into v_new
+	from jsonb_array_elements(p_holidays) h
+	where not ((h ->> 'period') = any (v_known));
 
 	insert into public.class_holidays (class_id, name, start_date, end_date)
 	select p_class_id, x.name, x.start_date, x.end_date
-	from jsonb_to_recordset(p_holidays) as x(name text, start_date date, end_date date);
-	return true;
+	from jsonb_to_recordset(v_new) as x(name text, start_date date, end_date date);
+
+	update public.class_holiday_settings s
+	set imported_periods = v_known || array(select h ->> 'period' from jsonb_array_elements(v_new) h)
+	where s.class_id = p_class_id;
+
+	return jsonb_array_length(v_new);
 end;
 $$;
 
-revoke all on function public.set_class_holidays(uuid, text, text, text[], jsonb) from public, anon;
-grant execute on function public.set_class_holidays(uuid, text, text, text[], jsonb)
+revoke all on function public.set_class_holidays(uuid, text, text, jsonb) from public, anon;
+grant execute on function public.set_class_holidays(uuid, text, text, jsonb)
 	to authenticated, service_role;
-revoke all on function public.add_class_holiday_year(uuid, text, text, jsonb)
+revoke all on function public.add_class_holidays(uuid, text, jsonb)
 	from public, anon, authenticated;
-grant execute on function public.add_class_holiday_year(uuid, text, text, jsonb) to service_role;
+grant execute on function public.add_class_holidays(uuid, text, jsonb) to service_role;
 
 -- ---------------------------------------------------------------------------
 -- 5. Déplacer « celui-ci et les suivants » : corps de 20261227102225, cours sautés compris

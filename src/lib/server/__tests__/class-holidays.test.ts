@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import {
 	fetchOfficialHolidays,
-	importNewHolidayYears,
+	importNewHolidays,
 	saveHoliday,
 	setHolidayMode,
 	setHolidayModeSchema
@@ -59,17 +59,33 @@ const classe = (is_private_lessons: boolean) => ({
 
 describe('dates officielles', () => {
 	it('jours de Paris, dernier jour de congé et non jour de reprise, élèves seulement', async () => {
-		const years = await fetchOfficialHolidays('Lyon', official(LYON), NOW);
-		expect([...years]).toEqual([
-			[
-				'2026-2027',
-				[
-					{ name: "Vacances d'Hiver", start_date: '2027-02-13', end_date: '2027-02-28' },
-					{ name: 'Vacances de Printemps', start_date: '2027-04-10', end_date: '2027-04-25' },
-					{ name: "Pont de l'Ascension", start_date: '2027-05-07', end_date: '2027-05-07' },
-					{ name: "Vacances d'Été", start_date: '2027-07-03', end_date: '2027-09-01' }
-				]
-			]
+		const holidays = await fetchOfficialHolidays('Lyon', official(LYON), NOW);
+		expect(holidays.map(({ period: _period, ...dates }) => dates)).toEqual([
+			{ name: "Vacances d'Hiver", start_date: '2027-02-13', end_date: '2027-02-28' },
+			{ name: 'Vacances de Printemps', start_date: '2027-04-10', end_date: '2027-04-25' },
+			{ name: "Pont de l'Ascension", start_date: '2027-05-07', end_date: '2027-05-07' },
+			{ name: "Vacances d'Été", start_date: '2027-07-03', end_date: '2027-09-01' }
+		]);
+		expect(holidays[0].period).toBe("2026-2027 Vacances d'Hiver");
+	});
+
+	it('été sans reprise publiée : écarté, jamais réduit à un jour ; second degré gardé', async () => {
+		const rows = [
+			row("Début des Vacances d'Été", '2028-07-03T22', '2028-07-03T22'),
+			row('Grandes Vacances', '2027-07-01T22', '2027-08-23T22', {
+				population: 'Élèves du premier degré'
+			}),
+			row('Grandes Vacances', '2027-07-02T22', '2027-08-23T22', {
+				population: 'Élèves du second degré'
+			})
+		];
+		expect(await fetchOfficialHolidays('Polynésie', official(rows), NOW)).toEqual([
+			{
+				period: '2026-2027 Grandes Vacances',
+				name: 'Grandes Vacances',
+				start_date: '2027-07-03',
+				end_date: '2027-08-23'
+			}
 		]);
 	});
 
@@ -83,7 +99,6 @@ describe('dates officielles', () => {
 
 	it.each([
 		['panne', official([], 503)],
-		['aucune date', official([])],
 		['liste coupée', official(LYON, 200, 140)],
 		['autre format', official([{ titre: 'x' }])]
 	])('illisibles (%s) : exception, jamais une liste vide', async (_name, fetcher) => {
@@ -104,7 +119,7 @@ describe('régler', () => {
 		});
 		expect(rpc).toHaveBeenCalledWith(
 			'set_class_holidays',
-			expect.objectContaining({ p_mode: 'academy', p_academy: 'Lyon', p_years: ['2026-2027'] })
+			expect.objectContaining({ p_mode: 'academy', p_academy: 'Lyon' })
 		);
 	});
 
@@ -115,6 +130,12 @@ describe('régler', () => {
 			ok: false,
 			status: 502
 		});
+		expect(rpc).not.toHaveBeenCalled();
+	});
+
+	it('aucune date publiée : on le dit autrement qu’une panne, rien n’est écrit', async () => {
+		const { client, rpc } = createSupabase(classe(true));
+		expect(await setHolidayMode(client, input, official([]), NOW)).toMatchObject({ status: 400 });
 		expect(rpc).not.toHaveBeenCalled();
 	});
 
@@ -162,60 +183,59 @@ describe('écrire une période', () => {
 	});
 });
 
-describe('reprise annuelle', () => {
-	const setting = (class_id: string, academy: string, imported_years: string[]) => ({
-		class_id,
-		academy,
-		imported_years
-	});
+describe('reprise hebdomadaire', () => {
+	const setting = (class_id: string, academy: string) => ({ class_id, academy });
 	const next = row('Vacances de la Toussaint', '2027-10-22T22', '2027-11-07T23', {
 		annee_scolaire: '2027-2028'
 	});
 
-	it('n’ajoute que l’année absente ; une lecture par académie', async () => {
-		const { client, rpc } = createSupabase({
-			class_holiday_settings: [
-				setting('a', 'Lyon', ['2026-2027']),
-				setting('b', 'Lyon', ['2026-2027', '2027-2028'])
-			]
-		});
-		const fetcher = official([...LYON, next]);
-		expect(await importNewHolidayYears(client, fetcher, NOW)).toEqual({
+	it('une lecture par académie, un ajout par classe', async () => {
+		const { client, rpc } = createSupabase(
+			{ class_holiday_settings: [setting('a', 'Lyon'), setting('b', 'Lyon')] },
+			2
+		);
+		const fetcher = official([next]);
+		expect(await importNewHolidays(client, fetcher, NOW)).toEqual({
 			classes: 2,
-			added: 1,
+			added: 4,
 			failed: 0
 		});
 		expect(fetcher).toHaveBeenCalledTimes(1);
-		expect(rpc.mock.calls).toEqual([
-			[
-				'add_class_holiday_year',
-				{
-					p_class_id: 'a',
-					p_academy: 'Lyon',
-					p_year: '2027-2028',
-					p_holidays: [
-						{
-							name: 'Vacances de la Toussaint',
-							start_date: '2027-10-23',
-							end_date: '2027-11-07'
-						}
-					]
-				}
-			]
+		expect(rpc.mock.calls[0]).toEqual([
+			'add_class_holidays',
+			{
+				p_class_id: 'a',
+				p_academy: 'Lyon',
+				p_holidays: [
+					{
+						period: '2027-2028 Vacances de la Toussaint',
+						name: 'Vacances de la Toussaint',
+						start_date: '2027-10-23',
+						end_date: '2027-11-07'
+					}
+				]
+			}
 		]);
 	});
 
-	it('une académie illisible n’arrête pas les autres', async () => {
-		const { client } = createSupabase({
-			class_holiday_settings: [setting('a', 'Paris', []), setting('b', 'Lyon', [])]
-		});
-		const fetcher = vi.fn(async (url: string | URL | Request) =>
-			String(url).includes('Paris')
-				? new Response('', { status: 500 })
-				: Response.json({ total_count: 1, results: [next] })
+	it('une académie illisible n’arrête pas les autres ; rien de publié n’est pas un échec', async () => {
+		const { client } = createSupabase(
+			{
+				class_holiday_settings: [
+					setting('a', 'Paris'),
+					setting('b', 'Réunion'),
+					setting('c', 'Lyon')
+				]
+			},
+			1
 		);
-		expect(await importNewHolidayYears(client, fetcher, NOW)).toEqual({
-			classes: 2,
+		const fetcher = vi.fn(async (url: string | URL | Request) => {
+			if (String(url).includes('Paris')) return new Response('', { status: 500 });
+			const results = String(url).includes('Lyon') ? [next] : [];
+			return Response.json({ total_count: results.length, results });
+		});
+		expect(await importNewHolidays(client, fetcher, NOW)).toEqual({
+			classes: 3,
 			added: 1,
 			failed: 1
 		});
