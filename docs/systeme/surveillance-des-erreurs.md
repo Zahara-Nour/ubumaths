@@ -681,7 +681,9 @@ _Vérifié le 2026-12-08._
   depuis le 2026-11-16) ; de même le jeton d'une invitation de cours particulier
   (`/auth/register/invitation/<jeton>`, depuis le 2026-11-25), du consentement parental
   (`/consent/<jeton>`), d'un cours et d'un cahier partagés (`/cours/<jeton>`, `/cahier/<jeton>`,
-  sous-pages comprises, depuis le 2026-12-20, L215). La pile (`stack_trace`) et le fichier
+  sous-pages comprises, depuis le 2026-12-20, L215), et, depuis le 2026-12-27, du lien qui confirme
+  l'adresse d'un élève (`/auth/confirm-email/<jeton>`) et de celui qui choisit un mot de passe
+  (`/auth/reset-password/parent`, paramètres retirés). La pile (`stack_trace`) et le fichier
   (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
   (`referrer-policy.ts`) à son masque. Toutes les sources y passent : navigateur (`/api/errors/log`), requête

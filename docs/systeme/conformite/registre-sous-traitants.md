@@ -147,17 +147,17 @@ _Vérifié le 2026-12-08._
 
 ## 2. Liste des sous-traitants
 
-| Sous-traitant                          | Fonction                                         | Donnees traitees                                                              | Localisation                    | DPA                         |
-| -------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------- | --------------------------- |
-| **Supabase**                           | Base de donnees, Auth                            | Toutes les donnees                                                            | UE (Paris)                      | Oui                         |
-| **Vercel**                             | Hebergement, CDN                                 | Logs, cookies session                                                         | Fonctions : Paris ; CDN mondial | Oui                         |
-| **Google Cloud**                       | OAuth, Classroom, Drive                          | Tokens, fichiers                                                              | USA + UE                        | Oui                         |
-| **Brevo**                              | Emails transactionnels                           | Emails destinataires (parents, eleves)                                        | UE (France)                     | Oui                         |
-| **Groq**                               | API LLM (chatbot, tuteur IA)                     | Messages chatbot et tuteur                                                    | USA                             | Oui                         |
-| **Sentry**                             | Monitoring erreurs — **non utilise**             | Aucune (non branche)                                                          | USA + UE                        | Optionnel                   |
-| **Vercel** (Analytics, Speed Insights) | Mesure d'audience et de performance, sans cookie | Pages vues, métriques de chargement, agrégées                                 | USA + UE                        | DPA Vercel                  |
-| **HuggingFace**                        | Embeddings RAG (tuteur IA) — **non activé**      | Extraits de cours, **et le message de l'eleve** des qu'un extrait est lisible | USA                             | À conclure avant activation |
-| **jsDelivr, Plotly, YouTube, unpkg**   | Fichiers chargés par le navigateur (§ 3.7)       | Adresse IP et navigateur de l'élève ou du prof, rien d'autre                  | CDN mondiaux                    | Aucun (§ 3.7)               |
+| Sous-traitant                          | Fonction                                         | Donnees traitees                                                                             | Localisation                    | DPA                         |
+| -------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------- | --------------------------- |
+| **Supabase**                           | Base de donnees, Auth                            | Toutes les donnees                                                                           | UE (Paris)                      | Oui                         |
+| **Vercel**                             | Hebergement, CDN                                 | Logs, cookies session                                                                        | Fonctions : Paris ; CDN mondial | Oui                         |
+| **Google Cloud**                       | OAuth, Classroom, Drive                          | Tokens, fichiers                                                                             | USA + UE                        | Oui                         |
+| **Brevo**                              | Emails transactionnels                           | Emails destinataires (parents, eleves ; dont l'adresse personnelle d'un élève à identifiant) | UE (France)                     | Oui                         |
+| **Groq**                               | API LLM (chatbot, tuteur IA)                     | Messages chatbot et tuteur                                                                   | USA                             | Oui                         |
+| **Sentry**                             | Monitoring erreurs — **non utilise**             | Aucune (non branche)                                                                         | USA + UE                        | Optionnel                   |
+| **Vercel** (Analytics, Speed Insights) | Mesure d'audience et de performance, sans cookie | Pages vues, métriques de chargement, agrégées                                                | USA + UE                        | DPA Vercel                  |
+| **HuggingFace**                        | Embeddings RAG (tuteur IA) — **non activé**      | Extraits de cours, **et le message de l'eleve** des qu'un extrait est lisible                | USA                             | À conclure avant activation |
+| **jsDelivr, Plotly, YouTube, unpkg**   | Fichiers chargés par le navigateur (§ 3.7)       | Adresse IP et navigateur de l'élève ou du prof, rien d'autre                                 | CDN mondiaux                    | Aucun (§ 3.7)               |
 
 Localisations et DPA : déclarations des fournisseurs (non vérifié le 2026-12-08), sauf la région des
 fonctions Vercel (`regions: ['cdg1']` dans `vite.config.ts`).
@@ -262,7 +262,8 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 - **Jetons retirés** : `redactAnalyticsEvent` (`src/lib/utils/analytics-redact.ts`) remplace le
   jeton des liens du carnet de liaison, des invitations de cours particulier et du consentement
   parental (`/consent/<jeton>`), des cours et cahiers partagés (`/cours/<jeton>`,
-  `/cahier/<jeton>`) par `[token]` avant l'envoi.
+  `/cahier/<jeton>`) et de la confirmation de l'adresse d'un élève par `[token]` avant l'envoi ; le
+  lien qui choisit un mot de passe perd ses paramètres.
 - **Sans cookie** ni identifiant persistant : Vercel compte les visites par une empreinte
   quotidienne non réversible, renouvelée chaque jour (non vérifié le 2026-12-08).
 - **Données** : URL de la page, référent, pays, type d'appareil et de navigateur, métriques Web
