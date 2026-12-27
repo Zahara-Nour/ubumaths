@@ -4,8 +4,8 @@
 
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe (d'abord
-  « Formes », n° 1 à 4), présentés à David.
+- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. « Formes »
+  (n° 1 à 4) validé ; le suivant : « Racines et factorisation » (n° 5 à 11).
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -95,8 +95,29 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 30. Reconnaître une condition nécessaire, une condition suffisante
 31. Utiliser une contraposée
 
-N° 14 (tableau de variations) : aucun modèle dans les séries du chapitre ; chercher ailleurs, sinon créer.
+N° 14 (tableau de variations) : aucun modèle dans les séries du chapitre ; regarder `0113c53d`
+« Variations et extremum d'une fonction du second degré » (1re spé, publié).
 N° 8 : trouver deux entiers de somme et de produit donnés va dans « m'entraîner ».
+
+## Les deux paquets de chaque objectif (étape 2)
+
+**Formes : validé par David le 2026-12-27.** « Me tester » cache les indices.
+
+1. Reconnaître une fonction du second degré, et sa forme
+   - M'entraîner : `2871990c` (oui / non, trop facile pour valider), `44b58fce`, `64e53490`.
+   - Me tester : **à créer** « parmi quatre expressions, cocher celles du second degré » ; `44b58fce`.
+2. Développer une forme factorisée ou canonique
+   - M'entraîner : (x − 3)² + 5 (variation 2 de `45e47034`) ; coefficient en fraction (variation 1 de `5d8d9436`).
+   - Me tester : 2(x − 3)² + 5 (variation 1) ; 2(x − 1)(x + 4) (variation 3). **Découper `45e47034`.**
+3. Forme canonique
+   - M'entraîner : `4bbc0109` ; **à créer** « compléter x² − 6x = (x − …)² − … » ; variations 3 (b impair) et
+     4 (depuis la forme factorisée) de `a9aece33`.
+   - Me tester : a = 1 (variation 1), a ≠ 1 (variation 2). **Découper `a9aece33`.** Pas de fraction : le BO
+     demande des « cas simples ».
+4. Choisir la forme la plus pratique
+   - M'entraîner : `b280b04b` (cinq questions fixes, sans nombres), `9e5c79e3` (montre le résultat, pas le choix).
+   - Me tester, **3 à créer** : les trois écritures données avec des nombres, laquelle choisir pour résoudre
+     f(x) = 0 / trouver le sommet / calculer f(0).
 
 ## Modèles à revoir
 
