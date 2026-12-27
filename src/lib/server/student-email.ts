@@ -59,7 +59,7 @@ export interface StudentEmailState {
 	pendingExpiresAt: string | null;
 	/** Null : le courriel de confirmation n'est pas parti. */
 	pendingSentAt: string | null;
-	/** L'adresse en attente est celle d'un autre compte : aucun lien actif. */
+	/** L'adresse en attente est celle d'un autre compte ou d'un parent : aucun lien actif. */
 	pendingTaken: boolean;
 	/** Trop d'identifiants faux sur la page du lien : il ne marche plus. */
 	pendingBlocked: boolean;
@@ -225,12 +225,15 @@ async function markPendingTaken(
 	if (error) logger.error(`[Élève ${studentId}] Adresse prise non notée : ${error.code}`);
 }
 
-/** État pour la fiche de l'élève. Client de l'appelant : la RLS borne la lecture. */
+/**
+ * État pour la fiche de l'élève, en service role : `pending_taken` et ses voisines sont fermées
+ * aux comptes connectés (l'élève, ou son parent par lui, apprendrait qu'une adresse a un compte).
+ */
 export async function getStudentEmailState(
-	client: Client,
+	service: Client,
 	studentId: string
 ): Promise<StudentEmailState> {
-	const { data, error } = await client
+	const { data, error } = await service
 		.from('student_emails')
 		.select('email, pending_email, expires_at, email_sent_at, pending_taken, confirm_attempts')
 		.eq('student_id', studentId)
@@ -496,17 +499,23 @@ export async function confirmStudentEmail(
 		const parents = await parentEmails(service, row.student_id);
 		if (parents.some((parent) => isSameMailbox(parent, pending.pending_email))) {
 			logger.warn(`[Élève ${row.student_id}] Adresse devenue celle d'un parent`);
+			await markPendingTaken(service, row.student_id, tokenHash);
 			return { ok: false, reason: 'invalid' };
 		}
 
+		// Un remplacement coupé en route a déjà changé l'auth : l'ancienne est alors au profil.
+		const previousEmail =
+			user.email?.toLowerCase() === pending.pending_email
+				? await readProfileEmail(service, row.student_id)
+				: user.email;
 		const done = isChild
 			? await confirmAlias(service, pending, tokenHash, now)
 			: await replaceAccountEmail(service, pending, tokenHash, user.email);
 		if (!done) return { ok: false, reason: 'invalid' };
 
 		if (isChild) await dropResetToken(service, row.student_id);
-		else if (user.email) {
-			await notifyPreviousEmail(service, notifyReplaced, row.student_id, user.email);
+		else if (previousEmail && previousEmail !== pending.pending_email) {
+			await notifyPreviousEmail(service, notifyReplaced, row.student_id, previousEmail);
 		}
 		return { ok: true, loginId: childLoginIdOf(user.email) };
 	} catch (err) {

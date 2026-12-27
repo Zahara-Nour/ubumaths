@@ -48,7 +48,7 @@ import { consentTokenHash } from '#lib/server/parental-consent-requests.ts';
 const service = createServiceRoleClient();
 const MOT_DE_PASSE = 'Zz-Adresse-2026!';
 const PARENT = 'zz.parent.adresse@exemple.test';
-const COLONNES = 'student_id, email, confirmed_at, pending_email, expires_at, email_sent_at';
+const COLONNES = 'student_id, email, confirmed_at, pending_email, expires_at';
 const JOUR = 86_400_000;
 
 // Variables
@@ -184,9 +184,21 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			expect(anonyme.error?.code).toBe('42501');
 		});
 
-		it('l’empreinte du lien n’est lisible par aucun compte connecté', async () => {
-			const { error } = await prof.from('student_emails').select('token_hash');
-			expect(error?.code).toBe('42501');
+		it('empreinte du lien et « adresse prise » : aucun compte connecté ne les lit', async () => {
+			// Le parent, qui a le mot de passe de l'enfant, apprendrait qu'une adresse a un compte.
+			const a = await enfant();
+			const eleve = (await connecte(a.compte))!;
+			for (const client of [eleve, prof]) {
+				for (const colonne of [
+					'token_hash',
+					'pending_taken',
+					'email_sent_at',
+					'confirm_attempts'
+				]) {
+					const { error } = await client.from('student_emails').select(colonne);
+					expect(error?.code, colonne).toBe('42501');
+				}
+			}
 		});
 
 		it('aucun compte connecté n’écrit : ni l’élève (D6), ni le prof', async () => {
@@ -516,6 +528,7 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 				ok: false,
 				reason: 'invalid'
 			});
+			expect((await getStudentEmailState(service, a.id)).pendingTaken).toBe(true);
 		});
 
 		it('courriel refusé : la demande reste, dite « pas partie »', async () => {

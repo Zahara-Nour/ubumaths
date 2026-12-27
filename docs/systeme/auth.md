@@ -175,7 +175,8 @@ qu'il se déconnecte.
   reçoit le lien ; il pourrait ensuite demander un nouveau mot de passe et entrer dans le compte. Le
   courriel ne dit pas l'identifiant. Après 5 essais, le lien ne marche plus et la fiche le dit au prof,
   qui peut le renvoyer. Un compte sans identifiant n'a rien à demander : c'est son ancienne adresse
-  qui est prévenue du changement.
+  qui est prévenue du changement ; si c'est un inconnu, le prof remet l'ancienne **et** donne un mot de
+  passe provisoire (il ferme toutes les connexions).
 - **L'adresse de l'élève est la sienne, pas celle du parent** (2026-12-27) : la même adresse que le
   parent est refusée. Le parent ne lit pas à l'écran qu'une adresse sert déjà à un autre compte : il
   apprendrait qui est inscrit.
@@ -513,7 +514,8 @@ attente ; jeton de 32 octets gardé haché, 7 jours, une demande par élève (la
   parent) ou par `POST /api/admin/users/[id]/email` (prof ou admin, 5 envois par heure et par élève).
   Refusée si c'est l'adresse d'un parent (`isSameMailbox`), déjà la sienne, ou prise
   (`student_email_is_taken` : `auth.users`, `profiles`, `student_emails`). Prise et saisie par le
-  parent : gardée sans lien (`pending_taken`), la fiche le dit au prof.
+  parent : gardée sans lien (`pending_taken`), la fiche le dit au prof. Aucun
+  compte connecté ne lit cette colonne : le parent a le mot de passe du compte qu'il vient de créer.
 - **Confirmer** : `/auth/confirm-email/[token]` (publique). L'ouvrir ne confirme rien, il faut le
   bouton ; aucune session n'est ouverte. Les refus sont refaits au clic.
   - **Identifiant exigé** d'un compte à identifiant (`checkLoginId`), 5 essais par lien

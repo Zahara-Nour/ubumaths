@@ -87,11 +87,12 @@ create policy "Staff and owner read student emails"
 	to authenticated
 	using (student_id = (select auth.uid()) or (select public.is_teacher_or_admin()));
 
--- Droits PAR COLONNE : jamais l'empreinte du lien.
+-- Droits PAR COLONNE : jamais l'empreinte du lien, ni `email_sent_at`, `pending_taken` et
+-- `confirm_attempts`. Un parent a le mot de passe du compte qu'il crée : il lirait par ce compte
+-- que l'adresse donnée sert déjà à quelqu'un. La fiche du prof les lit par le serveur.
 revoke all on public.student_emails from public, anon, authenticated;
 grant select (
-	student_id, email, confirmed_at, pending_email, expires_at, email_sent_at, pending_taken,
-	confirm_attempts, created_at
+	student_id, email, confirmed_at, pending_email, expires_at, created_at
 ) on public.student_emails to authenticated;
 grant select, insert, update, delete on public.student_emails to service_role;
 

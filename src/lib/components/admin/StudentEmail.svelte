@@ -132,7 +132,8 @@
 				<p class="text-base break-all text-muted-foreground">{pendingEmail}</p>
 				<p class="text-sm text-muted-foreground">
 					{#if current.pendingTaken}
-						Cette adresse sert déjà à un autre compte : elle ne peut pas être utilisée.
+						Cette adresse sert déjà à un autre compte, ou à un parent de l’élève : elle ne peut pas
+						être utilisée.
 					{:else if current.pendingBlocked}
 						5 identifiants faux : le lien ne marche plus. Vérifier l’adresse, puis renvoyer.
 					{:else if !current.pendingSentAt}

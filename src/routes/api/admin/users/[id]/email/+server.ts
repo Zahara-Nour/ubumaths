@@ -89,7 +89,7 @@ async function orFail<T>(work: Promise<T>): Promise<T> {
 export const GET: RequestHandler = async (event) => {
 	const student = await requireStudent(event);
 	return Response.json(
-		await orFail(getStudentEmailState(event.locals.supabase, student.id)),
+		await orFail(getStudentEmailState(createServiceRoleClient(), student.id)),
 		NO_STORE
 	);
 };
@@ -108,7 +108,7 @@ export const POST: RequestHandler = async (event) => {
 		})
 	);
 	if (!outcome.ok) throw error(409, REFUSALS[outcome.reason]);
-	const state = await orFail(getStudentEmailState(event.locals.supabase, student.id));
+	const state = await orFail(getStudentEmailState(createServiceRoleClient(), student.id));
 	return Response.json({ ...state, emailSent: outcome.emailSent }, NO_STORE);
 };
 
@@ -122,7 +122,7 @@ export const DELETE: RequestHandler = async (event) => {
 			: removeStudentEmail(service, student.id)
 	);
 	return Response.json(
-		await orFail(getStudentEmailState(event.locals.supabase, student.id)),
+		await orFail(getStudentEmailState(createServiceRoleClient(), student.id)),
 		NO_STORE
 	);
 };

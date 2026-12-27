@@ -24,7 +24,7 @@ export interface StudentEmailReplacedData {
 // Constantes
 
 const EFFECT = `Celle-ci n'ouvre plus le compte et n'en recevra plus les courriels. Le mot de passe n'a pas changé.`;
-const WARNING = `Ce changement est une surprise ? Prévenir tout de suite le professeur : il peut remettre l'ancienne adresse.`;
+const WARNING = `Ce changement est une surprise ? Prévenir tout de suite le professeur : il peut remettre l'ancienne adresse et donner un nouveau mot de passe.`;
 
 // Functions
 
