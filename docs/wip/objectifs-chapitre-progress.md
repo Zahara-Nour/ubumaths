@@ -8,7 +8,12 @@
 - **Prochaine action** : les 103 brouillons sont en prod, rangés et tagués (2026-12-27, #4735, #4737, migration
   `20261227161638` appliquée). Après la relecture et la publication par David : remplir les 32 objectifs
   (« M'entraîner » et « Me tester », listes plus bas), puis retirer les 7 séries en double.
-- **En attente de David** : relire les 103 modèles dans `/dev/modeles` et les publier.
+- **En attente de David** : relire les 103 brouillons et les publier. Adresses : second degré (62)
+  `/dev/modeles?statut=draft&noeud=1_SPE~d5dc9b32-c6e7-4a02-959a-b659ba2cc494` ;
+  équations (20) `noeud=1_SPE~34c8c2c8-8911-4952-bd9a-edbe69e61552` ;
+  inéquations (9) `noeud=1_SPE~600a88c8-4245-4105-a587-bcccb20d079d` ;
+  signe sur une courbe (5) `noeud=1_SPE~72117e2f-c29a-4ee9-b629-f10338844a9e` ;
+  logique (7) `noeud=1_SPE~06ff2476-e4f4-4aab-9673-fc88c4f7aac1`. Verdicts lus dans `question_template_reviews`.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
   l'élève : un choix de mots s'écrit en bloc `choix`.
