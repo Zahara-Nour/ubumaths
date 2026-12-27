@@ -1393,7 +1393,8 @@ seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
 `20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157` ; jours réussis aux Péages :
-`peages_school_leaderboard`, même forme, migration `20261227083736`).
+`peages_school_leaderboard`, même forme, migration `20261227083736`). Ces trois derniers ne rendent aucune
+ligne à un élève sans consentement parental valide (`has_full_access`, migration `20261227095315`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
 `authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
