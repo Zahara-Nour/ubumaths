@@ -16,7 +16,7 @@ couvre:
   - src/routes/api/cron/invitations-cours-particulier/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons}.ts'
   - 'src/lib/components/classes/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
@@ -24,7 +24,7 @@ couvre:
   - src/lib/email-templates/welcome.ts
   - src/lib/utils/welcome-email-state.ts
   - src/lib/utils/student-deletion.ts
-  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches}.ts'
+  - 'src/lib/utils/{age-declaration,timezones,initial-class-tab,backup-batches,class-lessons}.ts'
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
