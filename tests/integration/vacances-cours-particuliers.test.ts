@@ -33,6 +33,9 @@ const ANON_KEY =
 const SERIES = '6f9619ff-8b86-4d01-b42d-00cf4fc964ee';
 
 const service = createServiceRoleClient();
+const visitor = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+	auth: { persistSession: false, autoRefreshToken: false }
+});
 
 let teacher: SupabaseClient<Database>;
 let student: SupabaseClient<Database>;
@@ -155,11 +158,8 @@ describe('qui lit, qui écrit', () => {
 		expect(await count(archived)).toBe(0);
 		expect(await count(outsider)).toBe(0);
 
-		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, {
-			auth: { persistSession: false, autoRefreshToken: false }
-		});
-		expect((await anon.from('class_holidays').select('id')).error?.code).toBe('42501');
-		expect((await anon.from('class_holiday_settings').select('mode')).error?.code).toBe('42501');
+		expect((await visitor.from('class_holidays').select('id')).error?.code).toBe('42501');
+		expect((await visitor.from('class_holiday_settings').select('mode')).error?.code).toBe('42501');
 	});
 
 	it('l’académie : le prof seulement, jamais l’élève', async () => {
@@ -172,6 +172,35 @@ describe('qui lit, qui écrit', () => {
 			(await client.from('class_holiday_settings').select('academy').eq('class_id', classId)).data;
 		expect(await read(teacher)).toEqual([{ academy: 'Lyon' }]);
 		expect(await read(student)).toEqual([]);
+		expect(await read(archived)).toEqual([]);
+		expect(await read(outsider)).toEqual([]);
+	});
+
+	it('le réglage : l’élève ne le crée, ne le change ni ne l’efface', async () => {
+		const row = { class_id: classId, mode: 'manual' };
+		expect((await student.from('class_holiday_settings').insert(row)).error?.code).toBe('42501');
+		await teacher.rpc('set_class_holidays', {
+			p_class_id: classId,
+			p_mode: 'academy',
+			p_academy: 'Lyon'
+		});
+		await student
+			.from('class_holiday_settings')
+			.update({ academy: 'Paris' })
+			.eq('class_id', classId);
+		await student.from('class_holiday_settings').delete().eq('class_id', classId);
+		const { data } = await service
+			.from('class_holiday_settings')
+			.select('mode, academy')
+			.eq('class_id', classId);
+		expect(data).toEqual([{ mode: 'academy', academy: 'Lyon' }]);
+	});
+
+	it('le visiteur ne lance aucune des deux fonctions', async () => {
+		const set = await visitor.rpc('set_class_holidays', { p_class_id: classId, p_mode: 'none' });
+		expect(set.error?.code).toBe('42501');
+		const add = { p_class_id: classId, p_academy: 'Lyon', p_holidays: [] };
+		expect((await visitor.rpc('add_class_holidays', add)).error?.code).toBe('42501');
 	});
 
 	it('l’élève n’écrit rien, et ne lance pas la reprise annuelle', async () => {

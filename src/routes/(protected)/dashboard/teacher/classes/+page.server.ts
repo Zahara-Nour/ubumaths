@@ -392,11 +392,12 @@ export const actions: Actions = {
 	},
 
 	/** Cours particuliers : vacances d'une académie, à la main ou aucune. */
-	setHolidayMode: async ({ request, locals, fetch }) => {
+	setHolidayMode: async ({ request, locals }) => {
 		await requireRoles(locals, ['teacher', 'admin']);
 		const validation = validateFormData(setHolidayModeSchema, await request.formData());
 		if (!validation.success) return fail(400, { errors: validation.errors });
-		return lessonVerdict(await setHolidayMode(locals.supabase, validation.data, fetch));
+		// `fetch` global, pas celui de l'action : celui-ci envoie l'adresse du site au calendrier officiel.
+		return lessonVerdict(await setHolidayMode(locals.supabase, validation.data));
 	},
 
 	saveHoliday: async ({ request, locals }) => {
