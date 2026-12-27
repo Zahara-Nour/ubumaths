@@ -68,8 +68,8 @@ function afficherLots(lots: Lot[]): void {
 	}
 }
 
-function sansLot(principal: string, lots: Lot[]): OutilAFaire[] {
-	return outilsSansLot(lireOutilsAFaire(lireSurOrigine(principal, FICHIER_OUTILS)), lots);
+function sansLot(principal: string, base: string, lots: Lot[]): OutilAFaire[] {
+	return outilsSansLot(lireOutilsAFaire(lireSurOrigine(principal, base, FICHIER_OUTILS)), lots);
 }
 
 /**
@@ -79,9 +79,9 @@ function sansLot(principal: string, lots: Lot[]): OutilAFaire[] {
  */
 function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
-		recupererMain(principal);
-		const lu = lireSurOrigine(principal, FICHIER);
-		const ranges = sansLot(principal, lireLots(lu));
+		const base = recupererMain(principal);
+		const lu = lireSurOrigine(principal, base, FICHIER);
+		const ranges = sansLot(principal, base, lireLots(lu));
 		const texte = rangerOutils(lu, ranges, aujourdhui());
 		for (const o of ranges) console.log(`Outil ${o.numero} sans lot : lot neuf « ${o.numero} ».`);
 		const { pris, refus } = choisir(lireLots(texte), noms);
@@ -92,6 +92,7 @@ function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot
 
 		const commit = commitSurOrigine(
 			principal,
+			base,
 			FICHIER,
 			// Rangement seul : la ligne `status:` n'est réécrite que par une réservation
 			pris.length > 0 ? reserver(texte, pris, aujourdhui()) : texte,
@@ -128,10 +129,10 @@ function main(): void {
 	const commande = parseArgs(process.argv.slice(2));
 	const principal = process.env.OUTILS_DEPOT ?? depotPrincipal();
 	if (commande.action === 'liste') {
-		recupererMain(principal);
-		const lots = lireLots(lireSurOrigine(principal, FICHIER));
+		const base = recupererMain(principal);
+		const lots = lireLots(lireSurOrigine(principal, base, FICHIER));
 		afficherLots(lots);
-		const ranges = sansLot(principal, lots);
+		const ranges = sansLot(principal, base, lots);
 		if (ranges.length > 0) {
 			console.log(
 				`\nÀ ranger (outils « à faire » sans lot) : ${ranges.map((o) => o.numero).join(', ')} ` +

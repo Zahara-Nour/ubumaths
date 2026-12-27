@@ -45,8 +45,8 @@ const ESSAIS_DE_PUSH = 3;
 /** Rien n'est écrit tant que le push n'a pas réussi ; `main` a bougé : on relit et on rechoisit. */
 function reserverSurMain(principal: string, noms: string[], essai: boolean): LigneDeLot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
-		recupererMain(principal);
-		const texte = lireSurOrigine(principal, FICHIER);
+		const base = recupererMain(principal);
+		const texte = lireSurOrigine(principal, base, FICHIER);
 		const { pris, refus } = choisir(lireLots(texte), noms);
 		for (const r of refus) console.log(`- ${r.nom} : ${r.raison}`);
 		console.log(
@@ -57,6 +57,7 @@ function reserverSurMain(principal: string, noms: string[], essai: boolean): Lig
 		if (essai || pris.length === 0) return pris;
 		const commit = commitSurOrigine(
 			principal,
+			base,
 			FICHIER,
 			reserver(texte, pris, aujourdhui()),
 			messageDeCommit(pris)
@@ -74,8 +75,8 @@ function main(): void {
 	const commande = parseArgs(process.argv.slice(2));
 	const principal = process.env.CLASSIQUES_DEPOT ?? depotPrincipal();
 	if (commande.action === 'liste') {
-		recupererMain(principal);
-		for (const lot of lireLots(lireSurOrigine(principal, FICHIER))) {
+		const base = recupererMain(principal);
+		for (const lot of lireLots(lireSurOrigine(principal, base, FICHIER))) {
 			const etat = lot.etat === 'libre' ? (lot.attend ? 'attend' : 'libre') : lot.prisPar;
 			console.log(`${lot.nom.padEnd(30)} ${etat}`);
 		}

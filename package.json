@@ -68,6 +68,7 @@
 		"nuit": "tsx scripts/nuit/index.ts",
 		"outils": "tsx scripts/outils/index.ts",
 		"classiques": "tsx scripts/classiques/index.ts",
+		"objectifs": "tsx scripts/objectifs/index.ts",
 		"classiques:creer": "tsx scripts/classiques/creer.ts",
 		"ecarts": "tsx scripts/ecarts/index.ts",
 		"annales": "tsx scripts/annales/index.ts",

@@ -86,18 +86,25 @@ export function aujourdhui(): string {
 	return new Date().toLocaleDateString('sv-SE');
 }
 
-export function recupererMain(principal: string): void {
+/**
+ * Récupère `main` et rend le commit lu. Toutes les sessions partagent `origin/main` : le push de
+ * l'une le déplace pour les autres. Lire le tableau ET construire la réservation sur ce même commit ;
+ * relire `origin/main` entre les deux ferait passer le push en effaçant la réservation d'une autre.
+ */
+export function recupererMain(principal: string): string {
 	const r = essayerGit(principal, ['fetch', 'origin', 'main']);
 	if (!r.ok) throw new LotsError(`Fetch refusé, rien n'est réservé :\n${r.erreur}`);
+	return git(principal, ['rev-parse', 'origin/main']);
 }
 
-export function lireSurOrigine(principal: string, fichier: string): string {
-	return git(principal, ['show', `origin/main:${fichier}`]);
+export function lireSurOrigine(principal: string, base: string, fichier: string): string {
+	return git(principal, ['show', `${base}:${fichier}`]);
 }
 
-/** Un commit sur `origin/main` qui remplace ce seul fichier, sans toucher l'arbre ni l'index. */
+/** Un commit sur `base` (rendu par `recupererMain`) qui remplace ce seul fichier, sans toucher l'arbre ni l'index. */
 export function commitSurOrigine(
 	principal: string,
+	base: string,
 	fichier: string,
 	contenu: string,
 	message: string
@@ -112,10 +119,10 @@ export function commitSurOrigine(
 	const dossier = mkdtempSync(join(tmpdir(), 'lots-index-'));
 	try {
 		const env = { ...process.env, GIT_INDEX_FILE: join(dossier, 'index') };
-		git(principal, ['read-tree', 'origin/main'], { env });
+		git(principal, ['read-tree', base], { env });
 		git(principal, ['update-index', '--cacheinfo', `100644,${blob},${fichier}`], { env });
 		const arbre = git(principal, ['write-tree'], { env });
-		return git(principal, ['commit-tree', arbre, '-p', 'origin/main', '-m', message]);
+		return git(principal, ['commit-tree', arbre, '-p', base, '-m', message]);
 	} finally {
 		rmSync(dossier, { recursive: true, force: true });
 	}

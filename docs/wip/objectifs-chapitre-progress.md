@@ -7,7 +7,8 @@
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
 - **Prochaine action** : le pilote est en place en prod (2026-12-27) : 103 modèles publiés, 32 objectifs dans
   « Les exercices » (#4739), 7 séries en double retirées (#4742). Reste l'étape 4, l'essai par quelques élèves, puis
-  l'étape 5 : les 110 autres chapitres, par le skill `/objectifs-chapitre` (écrit le 2026-12-27).
+  l'étape 5 : les 110 autres chapitres, par le skill `/objectifs-chapitre`, un chapitre par
+  session, réservé dans [objectifs-lots.md](objectifs-lots.md) (`pnpm objectifs`).
 - **En attente de David** : regarder l'aperçu
   `/dashboard/teacher/contenu/templates/0be4f7e7-9e33-48b8-857c-417dcc974dae/apercu` ; dire dans quelle classe et par
   quel modèle de chapitre faire l'essai.
