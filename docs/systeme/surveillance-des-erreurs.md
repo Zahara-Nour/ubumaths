@@ -686,7 +686,7 @@ _Vérifié le 2026-12-08._
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
   (`referrer-policy.ts`) à son masque. Le code de classe du lien d'inscription
   (`/auth/register?code=…`, `/auth/register/parent?code=…`) devient `[code]` depuis le 2026-12-27
-  (L280) ; le `code` des autres pages (`/python`) reste lisible. Toutes les sources y passent : navigateur (`/api/errors/log`), requête
+  (L280) ; ce masque ne touche pas le `code` des autres pages (`/python`). Toutes les sources y passent : navigateur (`/api/errors/log`), requête
   lente et exception de `hooks.server.ts`.
 - Les valeurs texte du `context` passent aussi par `redactSecretUrl` (`redactValue` dans
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
