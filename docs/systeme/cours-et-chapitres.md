@@ -560,7 +560,8 @@ champs les laisse inchangés (`objectiveFormFields`). Chantier `objectifs-chapit
 **État calculé, côté prof** (`src/lib/server/objective-mastery.ts`, `StudentProgressTable.svelte`) :
 un objectif qui a au moins un modèle « me tester » **publié** n'a plus de case dans « Progression
 des élèves », mais « 2/4 » en gris, orange ou vert. Même règle que les séries (deux derniers jours),
-sauf que toute réponse donnée coup de pouce ouvert (`with_help`) est ignorée. Sans modèle publié,
+sauf que ne comptent que les réponses corrigées par l'application, sans coup de pouce (`provenOnly` :
+`source = 'auto'`, `with_help` faux) : flash-cards et révisions, enregistrées `student_self`, sont ignorées, réussies ou ratées. Sans modèle publié,
 la case cochée par l'élève. Les pourcentages comptent les objectifs verts et les cases cochées ;
 réponses ou modèles illisibles → « – » et « Progression indisponible », jamais 0 %.
 

@@ -5,7 +5,7 @@
  * Chantier `objectifs-chapitre`, étape 3 (phase 0 validée par David le
  * 2026-12-27). Un objectif qui a au moins un modèle « me tester » PUBLIÉ n'a
  * plus de case : son état se calcule, avec la règle des séries
- * (`server/series-mastery`), moins les réponses données coup de pouce ouvert.
+ * (`server/series-mastery`), moins les réponses données coup de pouce ouvert et les auto-évaluées (flash-cards, révisions).
  * Un modèle en brouillon ou disparu ne compte pas ; s'il n'en reste aucun,
  * l'objectif garde sa case.
  *
@@ -97,7 +97,7 @@ export async function loadObjectiveMastery(
 		supabase,
 		input.studentIds,
 		computed.flatMap((item) => item.templateIds),
-		{ ignoreHelped: true }
+		{ provenOnly: true }
 	);
 	if (mastery === null) return { computedIds, byStudent: {}, unavailable: true };
 
@@ -173,7 +173,7 @@ export async function loadStudentObjectives<T extends ObjectiveLists>(
 				supabase,
 				input.studentId,
 				input.items.flatMap((i) => visible(i.testTemplateIds)),
-				{ ignoreHelped: true }
+				{ provenOnly: true }
 			)
 		: null;
 	return input.items.map((item) => ({

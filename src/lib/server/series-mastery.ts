@@ -95,13 +95,13 @@ export function seriesMastery(
  * Maîtrise de l'élève sur ces modèles, ou `null` si ses réponses ne se lisent
  * pas (« Progression indisponible », M5). Les traces grossissent sans borne :
  * lues par lots de modèles et par pages, triées sur une colonne unique.
- * `ignoreHelped` : comme `readClassMastery`.
+ * `provenOnly` : comme `readClassMastery`.
  */
 export async function readStudentMastery(
 	supabase: SupabaseClient<Database>,
 	studentId: string,
 	templateIds: readonly string[],
-	{ ignoreHelped = false }: { ignoreHelped?: boolean } = {}
+	{ provenOnly = false }: { provenOnly?: boolean } = {}
 ): Promise<TemplateMastery | null> {
 	const ids = [...new Set(templateIds)];
 	if (ids.length === 0) return { answered: new Set(), mastered: new Set() };
@@ -113,7 +113,9 @@ export async function readStudentMastery(
 				.eq('student_id', studentId)
 				.in('template_id', batch)
 				.not('success', 'is', null);
-			return (ignoreHelped ? answers.eq('with_help', false) : answers).order('id').range(from, to);
+			return (provenOnly ? answers.eq('source', 'auto').eq('with_help', false) : answers)
+				.order('id')
+				.range(from, to);
 		});
 		const traces: MasteryTrace[] = [];
 		for (const r of rows) {
@@ -136,14 +138,15 @@ export async function readStudentMastery(
  * (`skill_attempts_select_teacher`, `is_my_student`) ; un élève qui n'est pas le
  * sien ne rend aucune ligne (case grise), jamais une erreur.
  *
- * `ignoreHelped` (objectifs, David 2026-12-27) : écarte toute réponse donnée
- * coup de pouce ouvert, juste ou fausse. Les séries, elles, les comptent.
+ * `provenOnly` (objectifs, David 2026-12-27) : seules comptent les réponses
+ * corrigées par l'application (`source = 'auto'`) et données sans coup de pouce ;
+ * les autres sont écartées, justes ou fausses. Les séries, elles, les comptent.
  */
 export async function readClassMastery(
 	supabase: SupabaseClient<Database>,
 	studentIds: readonly string[],
 	templateIds: readonly string[],
-	{ ignoreHelped = false }: { ignoreHelped?: boolean } = {}
+	{ provenOnly = false }: { provenOnly?: boolean } = {}
 ): Promise<Map<string, TemplateMastery> | null> {
 	const students = [...new Set(studentIds)];
 	const ids = [...new Set(templateIds)];
@@ -160,7 +163,7 @@ export async function readClassMastery(
 					.in('student_id', students)
 					.in('template_id', batch)
 					.not('success', 'is', null);
-				return (ignoreHelped ? answers.eq('with_help', false) : answers)
+				return (provenOnly ? answers.eq('source', 'auto').eq('with_help', false) : answers)
 					.order('id')
 					.range(from, to);
 			}

@@ -287,7 +287,7 @@ et les droits de lecture sont ceux de l'objectif : aucune policy nouvelle.
 
 **PR 2, côté prof (2026-12-27)** : `ObjectiveTemplateList` dans `ChapterAddDialogs`, liste légère des
 modèles par `GET /api/teacher/template-options`, état calculé par `server/objective-mastery.ts`
-(`readClassMastery` avec `ignoreHelped`). Pour la PR 3 : `readStudentMastery` n'a pas encore
+(`readClassMastery` avec `ignoreHelped`, devenu `provenOnly`). Pour la PR 3 : `readStudentMastery` n'a pas encore
 `ignoreHelped`, et l'élève reçoit déjà les deux listes dans `checklistItemsWithProgress`, brouillons et
 disparus compris (à écarter à l'affichage).
 
@@ -297,8 +297,12 @@ chapitre (`fromStudentChapter`), paquet « Réviser ce chapitre » (`srs/chapter
 accordé. Vérifié à l'écran par `e2e/verifs/objectifs-eleve.spec.ts`. Choix fait en codant, à confirmer par
 David : « M'entraîner » pose au moins 5 questions, réparties entre ses modèles (la phase 0 ne le disait pas).
 Limites connues : une liste par section du chapitre, donc des objectifs répartis sur deux sections ouvrent un
-groupe dans chacune et y comptent à part (les ranger dans une seule) ; « Réviser ce chapitre » en flash-cards
-s'auto-évalue, et compte pour l'état vert comme pour les séries (à trancher par David).
+groupe dans chacune et y comptent à part (les ranger dans une seule) ; voir aussi ci-dessous.
+
+**Réponses qui comptent, tranché par David le 2026-12-27** : pour l'état d'un objectif, seulement celles que
+le site corrige (`provenOnly`). Les séries gardent leur règle. Conséquence : « Réviser ce chapitre » ne compte
+dans aucun mode, car toute révision s'enregistre `student_self` (`srs/srs-attempt.ts`), même en saisie ou en QCM.
+**Question posée à David** : faire compter les révisions en saisie et en QCM, que le site corrige ?
 
 ## Modèles à revoir
 

@@ -58,13 +58,21 @@ const TEMPLATES: Result = {
 	error: null
 };
 
-function answer(student: string, template: string, day: string, success: boolean, help = false) {
+function answer(
+	student: string,
+	template: string,
+	day: string,
+	success: boolean,
+	help = false,
+	source = 'auto'
+) {
 	return {
 		student_id: student,
 		template_id: template,
 		created_at: `2026-12-${day}T09:00:00Z`,
 		success,
-		with_help: help
+		with_help: help,
+		source
 	};
 }
 
@@ -123,6 +131,27 @@ describe('loadObjectiveMastery', () => {
 		const m = await result;
 		expect(m.byStudent['e-1']['o-1'].mastered).toBe(0);
 		expect(m.byStudent['e-2']['o-1'].mastered).toBe(1);
+	});
+
+	it('ignore les réponses auto-évaluées', async () => {
+		const { result } = load(
+			{
+				question_templates: TEMPLATES,
+				skill_attempts: {
+					data: [
+						answer('e-1', T1, '20', true, false, 'student_self'),
+						answer('e-1', T1, '21', true, false, 'student_self')
+					],
+					error: null
+				}
+			},
+			[{ id: 'o-1', testTemplateIds: [T1] }]
+		);
+		expect((await result).byStudent['e-1']['o-1']).toEqual({
+			mastered: 0,
+			total: 1,
+			started: false
+		});
 	});
 
 	it('un brouillon ne compte pas ; tout en brouillon ou supprimé → case à cocher', async () => {

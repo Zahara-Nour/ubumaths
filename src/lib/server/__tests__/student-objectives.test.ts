@@ -57,13 +57,21 @@ const TEMPLATES: Result = {
 };
 const PANNE: Result = { data: null, error: { message: 'boom' } };
 
-function answer(template: string, day: string, success: boolean, help = false, student = 'e-1') {
+function answer(
+	template: string,
+	day: string,
+	success: boolean,
+	help = false,
+	student = 'e-1',
+	source = 'auto'
+) {
 	return {
 		student_id: student,
 		template_id: template,
 		created_at: `2026-12-${day}T09:00:00Z`,
 		success,
-		with_help: help
+		with_help: help,
+		source
 	};
 }
 
@@ -104,6 +112,26 @@ describe('loadStudentObjectives', () => {
 			[objective('o-1', [], [T1, T2])]
 		);
 		expect(o.study.mastery).toEqual({ mastered: 1, total: 2, started: true });
+	});
+
+	it('réponses auto-évaluées (flash-cards, révision) ignorées, réussies ou ratées', async () => {
+		const self = (template: string, day: string, success: boolean, source = 'student_self') =>
+			answer(template, day, success, false, 'e-1', source);
+		const [o, vert] = await load(
+			{
+				data: [
+					self(T2, '20', true),
+					self(T2, '21', true, 'srs'),
+					answer(T1, '20', true),
+					answer(T1, '21', true),
+					self(T1, '22', false)
+				],
+				error: null
+			},
+			[objective('o-1', [], [T2]), objective('o-2', [], [T1])]
+		);
+		expect(o.study.mastery).toEqual({ mastered: 0, total: 1, started: false });
+		expect(vert.study.mastery).toEqual({ mastered: 1, total: 1, started: true });
 	});
 
 	it('« Me tester » : Saisie, une question par modèle publié, sans coup de pouce, retour au chapitre', async () => {
