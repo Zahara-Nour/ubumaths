@@ -105,6 +105,10 @@
 					<Alert.Root variant="destructive">
 						<Alert.Description>{linkProblem}</Alert.Description>
 					</Alert.Root>
+					<p class="text-center text-sm text-muted-foreground">
+						Votre enfant a déjà un compte ?
+						<a href={resolve('auth/login')} class="text-primary hover:underline">Se connecter</a>
+					</p>
 				{:else}
 					{#if linkClass !== null}
 						<div class="flex items-start gap-3 rounded-lg border border-border bg-muted/40 p-4">

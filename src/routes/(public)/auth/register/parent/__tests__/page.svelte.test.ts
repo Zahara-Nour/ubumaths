@@ -79,5 +79,23 @@ describe('page « J’inscris mon enfant »', () => {
 
 		await expect.element(page.getByText(message)).toBeVisible();
 		expect(container.querySelector('form')).toBeNull();
+		await expect
+			.element(page.getByRole('link', { name: 'Se connecter' }))
+			.toHaveAttribute('href', '/auth/login');
+	});
+
+	it('inscription réussie, classe fermée aussitôt après : l’identifiant reste affiché', async () => {
+		await renderParent(
+			{ status: 'invalid' },
+			{
+				success: true,
+				loginId: 'noelie042',
+				childFirstname: 'Noélie',
+				parentEmail: 'parent@exemple.fr',
+				emailSent: true,
+				consentRequired: true
+			}
+		);
+		await expect.element(page.getByText('noelie042')).toBeVisible();
 	});
 });
