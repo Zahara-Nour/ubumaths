@@ -89,7 +89,7 @@
 	<Card.Content class="pt-0">
 		{#if sortedItems.length === 0}
 			<p class="py-4 text-center text-sm text-muted-foreground">
-				Aucun objectif defini pour ce chapitre.
+				Aucun objectif défini pour ce chapitre.
 			</p>
 		{:else}
 			<ul class="space-y-3">

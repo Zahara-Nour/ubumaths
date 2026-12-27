@@ -86,7 +86,7 @@
 				<MessageCircle class="h-5 w-5" />
 				Chat
 			</Sheet.Title>
-			<Sheet.Description>Discutez avec votre partenaire d'echange</Sheet.Description>
+			<Sheet.Description>Discutez avec votre partenaire d'échange</Sheet.Description>
 		</Sheet.Header>
 
 		<!-- Messages -->
@@ -122,7 +122,7 @@
 				<input
 					type="text"
 					bind:value={messageInput}
-					placeholder="Ecrivez un message..."
+					placeholder="Écrivez un message..."
 					maxlength="500"
 					class="flex-1 rounded-md border bg-background px-3 py-2 text-sm focus:ring-2 focus:ring-primary focus:outline-none"
 				/>

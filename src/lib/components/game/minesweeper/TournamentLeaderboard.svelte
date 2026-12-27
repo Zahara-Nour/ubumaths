@@ -117,7 +117,7 @@
 								'px-4 py-3 text-center font-semibold text-foreground',
 								compact && 'px-2 py-2'
 							)}
-							title="Score base sur l'efficacite 3BV/s"
+							title="Score basé sur l'efficacité 3BV/s"
 						>
 							Score moyen
 						</th>
@@ -128,7 +128,7 @@
 									compact && 'px-2 py-2'
 								)}
 							>
-								Recompense
+								Récompense
 							</th>
 						{/if}
 					</tr>

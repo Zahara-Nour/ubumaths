@@ -225,8 +225,7 @@ se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour 
 
 - Libellés (relevés dans le code) : « Banque de Questions » et « Nouvelle Question »
   (majuscules) ; « Vérifier que la réponse est un nombre valide » à l'infinitif quand les autres
-  messages tutoient ; les verdicts des tests en anglais (« bad_form »…) ; « Apercu » et
-  « inserer » sans accents dans l'éditeur ; dans la relecture, « Tout retirer » qui retire en
+  messages tutoient ; les verdicts des tests en anglais (« bad_form »…) ; dans la relecture, « Tout retirer » qui retire en
   fait de nouvelles questions au sort.
 - Relecture : une durée laissée à « par défaut » compte pour 0 seconde dans les totaux d'une
   série.

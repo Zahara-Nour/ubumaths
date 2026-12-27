@@ -204,7 +204,7 @@
 		underlay,
 		overlay,
 		inDocument = false,
-		ariaLabel = 'Figure de geometrie interactive',
+		ariaLabel = 'Figure de géométrie interactive',
 		avoidLabelOverlap = false
 	}: Props = $props();
 

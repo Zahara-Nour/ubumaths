@@ -352,7 +352,7 @@ test('#2938 — éditeur : retirer une des trois notions de suites garde « Suit
 
 	// Enregistrer : le titre composé est écrit en base
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
-	await expect(page.getByText('Modifications enregistrees')).toBeVisible();
+	await expect(page.getByText('Modifications enregistrées')).toBeVisible();
 	const saved = await sql<{ title: string }>(`select title from worksheets where id = $1`, [id]);
 	expect(saved[0].title).toBe('Suites arithmétiques · Dérivation · Entraînement technique');
 });
@@ -393,7 +393,7 @@ async function chooseNotion(page: Page, branch: string, notion: string): Promise
 
 async function save(page: Page): Promise<void> {
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
-	await expect(page.getByText('Modifications enregistrees')).toBeVisible();
+	await expect(page.getByText('Modifications enregistrées')).toBeVisible();
 }
 
 test('#2912 — brouillon : carte « Informations » (Catégorie, Notion en cascade, Titre libre), titre composé, révisions et plusieurs notions, titre libre seul sur le PDF', async ({

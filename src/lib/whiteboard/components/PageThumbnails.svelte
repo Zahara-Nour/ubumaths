@@ -262,7 +262,7 @@
 						</DropdownMenu.Item>
 						<DropdownMenu.Item onclick={handleAddFromTemplate}>
 							<LayoutTemplate class="mr-2 h-4 w-4" />
-							Depuis un modele...
+							Depuis un modèle...
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>

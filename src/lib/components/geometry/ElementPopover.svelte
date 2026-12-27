@@ -168,7 +168,7 @@
 	<!-- Stroke width (lines, circles, marks) -->
 	{#if showStrokeWidth}
 		<div class="popover-row">
-			<span class="popover-label">Epaisseur</span>
+			<span class="popover-label">Épaisseur</span>
 			<input
 				type="range"
 				min="1"

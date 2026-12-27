@@ -142,7 +142,7 @@
 		<!-- Student Info Card -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Informations de l'eleve</Card.Title>
+				<Card.Title>Informations de l'élève</Card.Title>
 			</Card.Header>
 			<Card.Content class="space-y-3">
 				<div class="grid grid-cols-[120px_1fr] gap-2 text-sm">
@@ -158,9 +158,9 @@
 		<!-- Email Preview Card -->
 		<Card.Root>
 			<Card.Header>
-				<Card.Title>Apercu de l'email</Card.Title>
+				<Card.Title>Aperçu de l'email</Card.Title>
 				<Card.Description>
-					Cet email sera envoye a l'adresse : {data.student.email}
+					Cet email sera envoyé à l'adresse : {data.student.email}
 				</Card.Description>
 			</Card.Header>
 			<Card.Content class="space-y-4">

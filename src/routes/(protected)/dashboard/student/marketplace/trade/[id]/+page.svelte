@@ -106,12 +106,12 @@
 				// Invalidate rewards cache to refresh gidouilles and VIP cards
 				// This is executed for BOTH students (the confirmer and the partner who receives broadcast)
 				studentCache.invalidateRewards();
-				toaster.success('Echange complete avec succes !');
+				toaster.success('Échange terminé avec succès !');
 				// Use untrack to avoid reactivity tracking for navigation
 				goto('/dashboard/student/marketplace?tab=exchanges');
 				return; // Early return after navigation
 			} else if (tradeRealtimeStore.trade.status === 'cancelled') {
-				toaster.warning('Echange annule');
+				toaster.warning('Échange annulé');
 				goto('/dashboard/student/marketplace?tab=exchanges');
 				return; // Early return after navigation
 			}
@@ -227,7 +227,7 @@
 </script>
 
 <svelte:head>
-	<title>Echange en cours - Chiphre</title>
+	<title>Échange en cours - Chiphre</title>
 </svelte:head>
 
 <div class="flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-background">
@@ -240,7 +240,7 @@
 					label="Retour aux échanges"
 					class="mb-0"
 				/>
-				<h1 class="text-lg font-semibold">Echange avec {partnerName}</h1>
+				<h1 class="text-lg font-semibold">Échange avec {partnerName}</h1>
 				<TradePresenceIndicator online={tradeRealtimeStore.partnerOnline} />
 			</div>
 		</div>

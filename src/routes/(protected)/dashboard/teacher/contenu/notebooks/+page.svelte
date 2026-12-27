@@ -35,7 +35,7 @@
 
 			if (!response.ok) {
 				const err = await response.json();
-				throw new Error(err.error || 'Erreur lors de la creation du notebook');
+				throw new Error(err.error || 'Erreur lors de la création du notebook');
 			}
 
 			const result = await response.json();
@@ -43,7 +43,7 @@
 			void goto(`/python-notebook/${result.notebook.id}`);
 		} catch (err) {
 			console.error('Error creating notebook:', err);
-			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la creation du notebook');
+			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la création du notebook');
 		} finally {
 			isCreating = false;
 		}

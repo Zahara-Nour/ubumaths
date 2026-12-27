@@ -209,7 +209,7 @@
 			{#if labelType === 'custom'}
 				<Input
 					type="text"
-					placeholder="Nom personnalise"
+					placeholder="Nom personnalisé"
 					bind:value={customLabel}
 					oninput={handleCustomLabelChange}
 					class="flex-1"
@@ -360,7 +360,7 @@
 						<div class="flex items-center justify-between">
 							<div>
 								<Card.Title class="text-base">
-									Variables specifiques
+									Variables spécifiques
 									{#if variation.variables && variation.variables.length > 0}
 										<span class="ml-2 text-sm font-normal text-muted-foreground">
 											({variation.variables.length})
@@ -368,7 +368,7 @@
 									{/if}
 								</Card.Title>
 								<Card.Description>
-									Variables propres a cette variation (remplacent les variables partagees)
+									Variables propres à cette variation (remplacent les variables partagées)
 								</Card.Description>
 							</div>
 							<span

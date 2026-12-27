@@ -34,22 +34,22 @@
 
 			if (!response.ok) {
 				const error = await response.json();
-				throw new Error(error.error || 'Erreur lors de la creation du notebook');
+				throw new Error(error.error || 'Erreur lors de la création du notebook');
 			}
 
 			const result = await response.json();
-			toaster.success('Notebook cree avec succes');
+			toaster.success('Notebook créé avec succès');
 			goto(`/python-notebook/${result.notebook.id}`);
 		} catch (err) {
 			console.error('Error creating notebook:', err);
-			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la creation du notebook');
+			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la création du notebook');
 		} finally {
 			isCreating = false;
 		}
 	}
 
 	async function handleDeleteNotebook(notebookId: string) {
-		if (!confirm('Etes-vous sur de vouloir supprimer ce notebook ?')) {
+		if (!confirm('Êtes-vous sûr de vouloir supprimer ce notebook ?')) {
 			return;
 		}
 
@@ -64,7 +64,7 @@
 				throw new Error(error.error || 'Erreur lors de la suppression du notebook');
 			}
 
-			toaster.success('Notebook supprime avec succes');
+			toaster.success('Notebook supprimé avec succès');
 			// Refresh page to update list
 			window.location.reload();
 		} catch (err) {
@@ -91,7 +91,7 @@
 		{#if data.userRole === 'teacher'}
 			<Button onclick={handleCreateNotebook} disabled={isCreating}>
 				<PlusCircle class="mr-2 h-4 w-4" />
-				{isCreating ? 'Creation...' : 'Nouveau Notebook'}
+				{isCreating ? 'Création...' : 'Nouveau Notebook'}
 			</Button>
 		{/if}
 	</div>
@@ -169,7 +169,7 @@
 				<Card.Footer>
 					<Button onclick={handleCreateNotebook} disabled={isCreating}>
 						<PlusCircle class="mr-2 h-4 w-4" />
-						{isCreating ? 'Creation...' : 'Creer mon premier notebook'}
+						{isCreating ? 'Création...' : 'Créer mon premier notebook'}
 					</Button>
 				</Card.Footer>
 			{/if}
@@ -179,7 +179,7 @@
 	<!-- Assigned notebooks (for students) -->
 	{#if data.userRole === 'student' && data.assignedNotebooks.length > 0}
 		<div>
-			<h2 class="mb-4 text-xl font-semibold">Notebooks assignes</h2>
+			<h2 class="mb-4 text-xl font-semibold">Notebooks assignés</h2>
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				{#each data.assignedNotebooks as notebook (notebook.id)}
 					<Card.Root class="cursor-pointer transition-shadow hover:shadow-lg">

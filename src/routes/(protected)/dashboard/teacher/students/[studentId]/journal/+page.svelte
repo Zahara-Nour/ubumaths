@@ -47,7 +47,7 @@
 
 	// Build student display name
 	let studentName = $derived(
-		student ? `${student.firstname || ''} ${student.lastname || ''}`.trim() || 'Eleve' : 'Eleve'
+		student ? `${student.firstname || ''} ${student.lastname || ''}`.trim() || 'Élève' : 'Élève'
 	);
 
 	// Initialize store on mount with studentId
@@ -186,14 +186,14 @@
 				</div>
 				<h3 class="mb-2 text-lg font-semibold">
 					{#if isFiltered}
-						Aucun evenement trouve
+						Aucun événement trouvé
 					{:else}
 						Le journal est vide
 					{/if}
 				</h3>
 				<p class="max-w-sm text-sm text-muted-foreground">
 					{#if isFiltered}
-						Aucun evenement ne correspond aux filtres selectionnes. Essayez de modifier les filtres.
+						Aucun événement ne correspond aux filtres sélectionnés. Essayez de modifier les filtres.
 					{:else}
 						Les événements liés aux récompenses de cet élève apparaîtront ici.
 					{/if}

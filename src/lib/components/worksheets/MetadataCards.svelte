@@ -517,7 +517,7 @@
 
 				<!-- Duration -->
 				<div>
-					<p class="text-xs text-muted-foreground">Duree</p>
+					<p class="text-xs text-muted-foreground">Durée</p>
 					{#if !editingDuration}
 						<button
 							type="button"

@@ -237,8 +237,7 @@ prof compris (avec toutes leurs versions) et les restaurer.
 - **Le vocabulaire** : l'écran dit « Corvée », mais aussi « exercice » dans plusieurs textes ;
   « Donner », « Assigner », « assignation » pour le même geste ; « Galopins » et « élèves » sur la
   même page ; « Solution » et « correction » ; « Aides (hints) » ; « Theme » au lieu de notion ;
-  « Complété » chez l'élève, « terminé » chez le prof. Tutoiement et vouvoiement mêlés, beaucoup de
-  textes sans accents hors du formulaire (« Variables propres a cette variation »…), des mots anglais sur la page
+  « Complété » chez l'élève, « terminé » chez le prof. Tutoiement et vouvoiement mêlés, des mots anglais sur la page
   publique (« Rookie / Scout / Boss », « Seed »), et « Token invalide » quand un lien de partage
   ne marche plus.
 - **Le mode des valeurs tirées** (mêmes nombres pour tous, par élève, ou à la demande) ne se règle

@@ -247,7 +247,7 @@
 				style="font-family: Arial; font-size: 5pt; fill: white;"
 				transform="rotate(-90) translate(4, 2.5)"
 			>
-				Sesamath
+				Sésamath
 			</text>
 			<!-- Left rivet -->
 			<circle

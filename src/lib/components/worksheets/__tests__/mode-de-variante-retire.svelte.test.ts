@@ -43,7 +43,7 @@ describe('Mode de variante : plus dans l’interface', () => {
 		await render(ExerciseConfigModal, {
 			props: { open: true, exercise, worksheetId: FICHE, sections: [] }
 		});
-		await expect.poll(() => document.body.textContent).toContain('Instructions personnalisees');
+		await expect.poll(() => document.body.textContent).toContain('Instructions personnalisées');
 		expect(document.body.textContent).not.toContain('Mode de variante');
 		expect(document.body.textContent).not.toContain('Nombre de versions');
 	});

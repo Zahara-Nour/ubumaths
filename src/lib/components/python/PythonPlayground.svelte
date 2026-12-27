@@ -114,13 +114,13 @@
 			const shareUrl = pythonStore.generateShareUrl();
 			if (browser && navigator.clipboard) {
 				navigator.clipboard.writeText(shareUrl);
-				toaster.success('Lien copie dans le presse-papiers');
+				toaster.success('Lien copié dans le presse-papiers');
 			}
 		} catch (error) {
 			if (error instanceof Error) {
 				toaster.error(error.message);
 			} else {
-				toaster.error('Erreur lors de la generation du lien de partage');
+				toaster.error('Erreur lors de la génération du lien de partage');
 			}
 		}
 	}
@@ -135,7 +135,7 @@
 
 	function handleNewFile(): void {
 		pythonStore.newFile();
-		toaster.success('Nouveau fichier cree');
+		toaster.success('Nouveau fichier créé');
 	}
 
 	function handleOpenSettings(): void {

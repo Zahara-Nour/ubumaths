@@ -449,7 +449,7 @@
 				/>
 			</div>
 			<div class="mt-1 text-center text-xs text-muted-foreground">
-				Etape {tl.currentStepIndex + 1} / {tl.stepCount}
+				Étape {tl.currentStepIndex + 1} / {tl.stepCount}
 			</div>
 		{/if}
 	{/if}

@@ -228,7 +228,7 @@
 						<!-- Category filter (only if class selected and has categories) -->
 						{#if selectedClass && data.categories.length > 0}
 							<div class="space-y-2">
-								<span class="text-sm font-medium">Categorie Chiphre</span>
+								<span class="text-sm font-medium">Catégorie Chiphre</span>
 								<MySelect
 									type="single"
 									bind:value={selectedCategory}

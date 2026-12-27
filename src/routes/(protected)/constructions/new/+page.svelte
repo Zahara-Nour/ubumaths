@@ -58,7 +58,7 @@ segment(A, B)
 				goto(`/constructions/${result.construction.id}`);
 			} else {
 				const result = await response.json();
-				toaster.error(result.message || 'Erreur lors de la creation');
+				toaster.error(result.message || 'Erreur lors de la création');
 			}
 		} catch (err: unknown) {
 			console.error('Save error:', err);
@@ -100,7 +100,7 @@ segment(A, B)
 		<EditorComponent bind:value={script} width={500} height={400} onSave={handleSave} />
 	{:else}
 		<div class="flex h-[400px] items-center justify-center rounded-md border">
-			<p class="text-muted-foreground">Chargement de l'editeur...</p>
+			<p class="text-muted-foreground">Chargement de l'éditeur...</p>
 		</div>
 	{/if}
 

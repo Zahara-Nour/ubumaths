@@ -34,7 +34,7 @@
 	let {
 		achievements,
 		loading = false,
-		emptyMessage = 'Aucun achievement trouve'
+		emptyMessage = 'Aucun achievement trouvé'
 	}: Props = $props();
 
 	// Filter state
@@ -51,11 +51,11 @@
 	// Context filter options
 	const contextOptions = [
 		{ value: 'all', label: 'Tous les contextes' },
-		{ value: 'minesweeper', label: 'Demineur' },
+		{ value: 'minesweeper', label: 'Démineur' },
 		{ value: 'questions', label: 'Questions' },
 		{ value: 'assessments', label: 'Contrôles' },
-		{ value: 'srs', label: 'Revision espacee' },
-		{ value: 'riddles', label: 'Enigmes' },
+		{ value: 'srs', label: 'Révision espacée' },
+		{ value: 'riddles', label: 'Énigmes' },
 		{ value: 'social', label: 'Social' },
 		{ value: 'meta', label: 'Meta' }
 	];
@@ -63,17 +63,17 @@
 	// Status filter options
 	const statusOptions = [
 		{ value: 'all', label: 'Tous' },
-		{ value: 'unlocked', label: 'Debloques' },
-		{ value: 'locked', label: 'Verrouilles' }
+		{ value: 'unlocked', label: 'Débloqués' },
+		{ value: 'locked', label: 'Verrouillés' }
 	];
 
 	// Category filter options
 	const categoryOptions = [
-		{ value: 'all', label: 'Toutes categories' },
+		{ value: 'all', label: 'Toutes catégories' },
 		{ value: 'speed', label: 'Vitesse' },
-		{ value: 'accuracy', label: 'Precision' },
-		{ value: 'streak', label: 'Serie' },
-		{ value: 'mastery', label: 'Maitrise' },
+		{ value: 'accuracy', label: 'Précision' },
+		{ value: 'streak', label: 'Série' },
+		{ value: 'mastery', label: 'Maîtrise' },
 		{ value: 'participation', label: 'Participation' },
 		{ value: 'social', label: 'Social' },
 		{ value: 'collection', label: 'Collection' }
@@ -81,9 +81,9 @@
 
 	// Sort options
 	const sortOptions = [
-		{ value: 'default', label: 'Par defaut' },
-		{ value: 'rarity', label: 'Par rarete' },
-		{ value: 'date', label: 'Date de deblocage' },
+		{ value: 'default', label: 'Par défaut' },
+		{ value: 'rarity', label: 'Par rareté' },
+		{ value: 'date', label: 'Date de déblocage' },
 		{ value: 'points', label: 'Points' }
 	];
 
@@ -232,7 +232,7 @@
 				</div>
 				<div>
 					<p class="text-2xl font-bold">{stats.unlocked}</p>
-					<p class="text-xs text-muted-foreground">Debloques</p>
+					<p class="text-xs text-muted-foreground">Débloqués</p>
 				</div>
 			</div>
 
@@ -285,12 +285,12 @@
 
 			<!-- Category filter -->
 			<div class="flex items-center gap-2">
-				<span class="text-sm text-muted-foreground">Categorie:</span>
+				<span class="text-sm text-muted-foreground">Catégorie:</span>
 				<MySelect
 					type="single"
 					bind:value={filterCategory}
 					items={categoryOptions}
-					placeholder="Categorie"
+					placeholder="Catégorie"
 				/>
 			</div>
 
@@ -322,7 +322,7 @@
 					class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 					onclick={resetFilters}
 				>
-					Reinitialiser
+					Réinitialiser
 				</button>
 			{/if}
 		</div>

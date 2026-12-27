@@ -68,7 +68,7 @@
 	// Format closes_at date relative to now
 	function formatClosesAt(closesAt: string | null): { text: string; urgent: boolean } {
 		if (!closesAt) {
-			return { text: 'Disponible indefiniment', urgent: false };
+			return { text: 'Disponible indéfiniment', urgent: false };
 		}
 
 		const closes = new Date(closesAt);
@@ -96,7 +96,7 @@
 		}
 
 		if (diffDays === 1) {
-			return { text: "Disponible jusqu'a demain", urgent: true };
+			return { text: "Disponible jusqu'à demain", urgent: true };
 		}
 
 		if (diffDays < 7) {

@@ -153,7 +153,7 @@
 			};
 
 			onSave?.(updatedExercise);
-			toaster.success('Configuration sauvegardee');
+			toaster.success('Configuration sauvegardée');
 			open = false;
 		} catch (err) {
 			console.error('Error saving exercise config:', err);
@@ -179,7 +179,7 @@
 				{#if exercise?.exercise?.title}
 					{exercise.exercise.title}
 				{:else}
-					Modifier les parametres de la {lore.learning.exercise}
+					Modifier les paramètres de la {lore.learning.exercise}
 				{/if}
 			</Dialog.Description>
 		</Dialog.Header>
@@ -191,7 +191,7 @@
 				<MySelect
 					bind:value={sectionId}
 					items={sectionOptions}
-					placeholder="Selectionner une section"
+					placeholder="Sélectionner une section"
 				/>
 				<p class="text-xs text-muted-foreground">
 					Choisissez dans quelle section placer cette {lore.learning.exercise}
@@ -210,7 +210,7 @@
 					placeholder="Ex: 10"
 				/>
 				<p class="text-xs text-muted-foreground">
-					Nombre de points attribues a cette {lore.learning.exercise}
+					Nombre de points attribués à cette {lore.learning.exercise}
 				</p>
 			</div>
 
@@ -227,23 +227,23 @@
 						<MyCheckbox id="is-essential" bind:checked={isEssential} />
 					</div>
 					<p class="text-xs text-muted-foreground">
-						Les {lore.learning.exercise}s indispensables sont mis en evidence avec une etoile doree
-						pour les eleves
+						Les {lore.learning.exercise}s indispensables sont mis en évidence avec une étoile dorée
+						pour les élèves
 					</p>
 				</div>
 			</div>
 
 			<!-- Custom instructions -->
 			<div class="space-y-2">
-				<Label for="custom-instructions">Instructions personnalisees</Label>
+				<Label for="custom-instructions">Instructions personnalisées</Label>
 				<Textarea
 					id="custom-instructions"
 					bind:value={customInstructions}
-					placeholder="Instructions supplementaires pour cette {lore.learning.exercise}..."
+					placeholder="Instructions supplémentaires pour cette {lore.learning.exercise}..."
 					rows={3}
 				/>
 				<p class="text-xs text-muted-foreground">
-					Ces instructions s'afficheront avant l'enonce de la {lore.learning.exercise}
+					Ces instructions s'afficheront avant l'énoncé de la {lore.learning.exercise}
 				</p>
 				{#if isEnglishWorksheet}
 					<Label for="custom-instructions-en">Instructions anglaises</Label>

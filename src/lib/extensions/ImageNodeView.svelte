@@ -380,7 +380,7 @@
 			editDialogOpen = false;
 		} catch (err) {
 			console.error('Error parsing image markdown:', err);
-			toaster.error("Impossible de mettre a jour l'image. Veuillez reessayer.");
+			toaster.error("Impossible de mettre à jour l'image. Veuillez réessayer.");
 		} finally {
 			isUpdating = false;
 		}
@@ -490,7 +490,7 @@
 	<Dialog.Content class="max-h-[90vh] max-w-2xl overflow-y-auto">
 		<Dialog.Header>
 			<Dialog.Title>Modifier l'image</Dialog.Title>
-			<Dialog.Description>Ajustez les parametres d'affichage de votre image.</Dialog.Description>
+			<Dialog.Description>Ajustez les paramètres d'affichage de votre image.</Dialog.Description>
 		</Dialog.Header>
 
 		<ImageAttributePanel

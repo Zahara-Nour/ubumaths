@@ -275,13 +275,13 @@
 </script>
 
 <svelte:head>
-	<title>Integration Google - Chiphre</title>
+	<title>Intégration Google - Chiphre</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-4xl space-y-6 p-6">
 	<!-- Page Header -->
 	<div>
-		<h1 class="text-3xl font-bold text-foreground">Integration Google</h1>
+		<h1 class="text-3xl font-bold text-foreground">Intégration Google</h1>
 		<p class="mt-2 text-muted-foreground">
 			Connectez votre compte Google pour synchroniser Classroom et envoyer des emails
 		</p>

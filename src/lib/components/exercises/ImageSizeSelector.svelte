@@ -192,7 +192,7 @@
 	<!-- Custom width input (visible when custom is selected) -->
 	{#if useCustomWidth}
 		<div class="ml-6 flex items-center gap-2">
-			<label for="custom-width-input" class="sr-only">Largeur personnalisee en pourcentage</label>
+			<label for="custom-width-input" class="sr-only">Largeur personnalisée en pourcentage</label>
 			<Input
 				id="custom-width-input"
 				type="number"
@@ -213,7 +213,7 @@
 	<div
 		class="rounded-md border border-border bg-muted/30 p-3"
 		role="region"
-		aria-label="Apercu des dimensions par format"
+		aria-label="Aperçu des dimensions par format"
 	>
 		<p class="mb-2 text-xs font-medium text-muted-foreground" id="dimensions-heading">
 			Dimensions par format :

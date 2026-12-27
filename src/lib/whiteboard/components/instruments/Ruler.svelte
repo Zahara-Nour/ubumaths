@@ -118,7 +118,7 @@
 			y={WIDTH - 5}
 			style="font-family: Arial; font-size: 8pt; font-weight: bold; fill: maroon; text-anchor: middle;"
 		>
-			Sesamath
+			Sésamath
 		</text>
 	</g>
 {/if}

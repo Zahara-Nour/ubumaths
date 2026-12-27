@@ -34,7 +34,7 @@
 		class="h-8 w-8"
 		onclick={onStepBackward}
 		disabled={!tl.hasPrev}
-		title="Etape precedente"
+		title="Étape précédente"
 	>
 		<SkipBack class="h-4 w-4" />
 	</Button>
@@ -57,7 +57,7 @@
 		class="h-8 w-8"
 		onclick={onPlayOneStep}
 		disabled={!tl.hasNext}
-		title="Animer l'etape suivante"
+		title="Animer l'étape suivante"
 	>
 		<StepForward class="h-4 w-4" />
 	</Button>
@@ -67,7 +67,7 @@
 		class="h-8 w-8"
 		onclick={onStepForward}
 		disabled={!tl.hasNext}
-		title="Etape suivante (instantane)"
+		title="Étape suivante (instantané)"
 	>
 		<SkipForward class="h-4 w-4" />
 	</Button>

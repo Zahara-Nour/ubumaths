@@ -292,7 +292,7 @@
 								<a href="/dashboard/teacher/minesweeper/tournaments" class="block">
 									<Button variant="outline" class="w-full justify-start">
 										<span class="mr-2">🏆</span>
-										Gerer les tournois
+										Gérer les tournois
 									</Button>
 								</a>
 								<a href="/games/leaderboards?game=minesweeper" class="block">

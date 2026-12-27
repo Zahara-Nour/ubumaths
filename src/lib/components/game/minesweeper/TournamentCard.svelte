@@ -59,7 +59,7 @@
 	let timeRemaining = $derived.by(() => {
 		if (!isStarted) return null;
 		const seconds = tournament.time_remaining_seconds;
-		if (seconds <= 0) return 'Termine';
+		if (seconds <= 0) return 'Terminé';
 		return formatCountdown(seconds);
 	});
 
@@ -116,7 +116,7 @@
 			<div class="flex items-center gap-2">
 				<span aria-hidden="true">⏳</span>
 				{#if !isStarted}
-					<span>Debut dans : <strong>{timeUntilStart}</strong></span>
+					<span>Début dans : <strong>{timeUntilStart}</strong></span>
 				{:else if tournament.time_remaining_seconds > 0}
 					<span
 						class={cn(tournament.time_remaining_seconds < 3600 && 'font-semibold text-orange-600')}

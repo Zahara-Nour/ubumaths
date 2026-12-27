@@ -286,7 +286,7 @@
 					}
 				}),
 				EditorView.contentAttributes.of({
-					'aria-label': 'Editeur de script DSL geometrique'
+					'aria-label': 'Éditeur de script DSL géométrique'
 				}),
 				oneDark,
 				EditorView.theme({
@@ -311,7 +311,7 @@
 			scheduleValidation(value);
 		} catch (err) {
 			console.error('[ScriptEditor] Failed to load CodeMirror:', err);
-			loadError = err instanceof Error ? err.message : "Echec du chargement de l'editeur";
+			loadError = err instanceof Error ? err.message : "Échec du chargement de l'éditeur";
 			isLoading = false;
 		}
 	}
@@ -378,7 +378,7 @@
 						bind:value
 						spellcheck="false"
 						autocomplete="off"
-						aria-label="Editeur DSL (mode degrade)"></textarea>
+						aria-label="Éditeur DSL (mode dégradé)"></textarea>
 				{/if}
 			</div>
 

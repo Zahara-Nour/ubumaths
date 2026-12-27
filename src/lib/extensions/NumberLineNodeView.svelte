@@ -259,7 +259,7 @@
 		<!-- Inline Markdown Edit Mode -->
 		<div class="markdown-edit-container">
 			<div class="status-row">
-				<span class="status-label">Droite graduee (Markdown)</span>
+				<span class="status-label">Droite graduée (Markdown)</span>
 				{#if syntaxStatus === 'valid'}
 					<div class="status-icon valid"><Check class="h-4 w-4" /></div>
 				{:else if syntaxStatus === 'invalid'}
@@ -308,7 +308,7 @@
 						variant="secondary"
 						size="sm"
 						onclick={handleEdit}
-						title="Modifier la droite graduee"
+						title="Modifier la droite graduée"
 						class="h-8 w-8 p-0"
 					>
 						<Pencil class="h-4 w-4" />
@@ -318,7 +318,7 @@
 						variant="destructive"
 						size="sm"
 						onclick={handleDelete}
-						title="Supprimer la droite graduee"
+						title="Supprimer la droite graduée"
 						class="h-8 w-8 p-0"
 					>
 						<Trash2 class="h-4 w-4" />
@@ -355,8 +355,8 @@
 >
 	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-y-auto">
 		<Dialog.Header>
-			<Dialog.Title>Modifier la droite graduee</Dialog.Title>
-			<Dialog.Description>Editez le code markdown de la droite graduee.</Dialog.Description>
+			<Dialog.Title>Modifier la droite graduée</Dialog.Title>
+			<Dialog.Description>Éditez le code markdown de la droite graduée.</Dialog.Description>
 		</Dialog.Header>
 
 		<div class="dialog-content">
@@ -368,7 +368,7 @@
 				rows="10"></textarea>
 
 			<div class="dialog-preview">
-				<h4 class="preview-title">Apercu</h4>
+				<h4 class="preview-title">Aperçu</h4>
 				{#if dialogPreviewResult.node}
 					<NumberLine node={dialogPreviewResult.node} />
 				{:else}

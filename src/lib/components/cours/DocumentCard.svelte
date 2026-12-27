@@ -180,7 +180,7 @@
 		{#if downloadUrl && !isGoogleDrive}
 			<Button variant="outline" size="sm" href={downloadUrl}>
 				<Download class="mr-1 h-4 w-4" />
-				Telecharger
+				Télécharger
 			</Button>
 		{/if}
 	</Card.Footer>

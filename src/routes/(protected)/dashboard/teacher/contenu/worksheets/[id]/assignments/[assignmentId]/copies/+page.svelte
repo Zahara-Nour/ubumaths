@@ -287,7 +287,7 @@
 	function fileName(): string {
 		const title = copies[0]?.view.title ?? 'Fiche';
 		const recipient = copies.find((copy) => copy.recipient.id === selected)?.recipient;
-		const suffix = recipient ? (copyRecipientName(recipient) ?? 'eleve') : 'copies par eleve';
+		const suffix = recipient ? (copyRecipientName(recipient) ?? 'élève') : 'copies par élève';
 		return worksheetPdfFileName(title, form, suffix);
 	}
 

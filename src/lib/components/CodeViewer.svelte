@@ -130,7 +130,7 @@
 			isLoading = false;
 		} catch (error) {
 			console.error('[CodeViewer] Failed to load CodeMirror:', error);
-			loadError = error instanceof Error ? error.message : "Echec du chargement de l'editeur";
+			loadError = error instanceof Error ? error.message : "Échec du chargement de l'éditeur";
 			isLoading = false;
 		}
 	}
