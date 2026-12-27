@@ -138,8 +138,8 @@ describe('case choix mélangée en évaluation', () => {
 				}
 			}
 		});
-		// Résultat attendu (lot 2) : choix dans l'ordre AFFICHÉ, le coché marqué
-		const chosen = container.querySelectorAll('[data-kind="choices"] li')[position];
+		// Résultat attendu (lot 2) : le choix coché à tort, avec la lettre de sa position affichée
+		const chosen = container.querySelector('[data-kind="choices"] li[data-status="incorrect"]');
 		expect(chosen?.getAttribute('data-status')).toBe('incorrect');
 		const text = chosen?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 		expect(text.startsWith(choiceLetter(position))).toBe(true);

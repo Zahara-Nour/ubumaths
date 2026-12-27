@@ -2,10 +2,11 @@
 	ChoiceList — liste des choix A, B, C (QCM corrigé, case « choix », bloc seul)
 	=============================================================================
 
-	- `corrected` : choix du résultat attendu (statuts du QCM : coché juste, coché à
-	  tort, bonne réponse oubliée, bonne réponse), indicateur ○ / ● ou ☐ / ☑ comme à
-	  la saisie, statut en toutes lettres (jamais la couleur seule). Rendu repris de
-	  `SimpleCorrectionView` (QCM), partagé avec la case choix corrigée à sa place.
+	- `corrected` : la réponse de l'élève face à la bonne (David, 2026-12-27, façon
+	  TinyMath). Montrés : les bons choix et ceux cochés à tort, avec la lettre de leur
+	  position ; un mauvais choix non coché ne l'est pas. Cadre vert = bonne réponse ;
+	  pastille ✓ / ✕ dans le coin = coché par l'élève. Le statut n'est écrit que pour les
+	  lecteurs d'écran : à côté d'une formule longue, il la recouvrait au téléphone (V431).
 	- `onlyCorrect` : résultat attendu (R4, 3b) — les bons choix seuls, chacun avec
 	  la lettre de sa position affichée (« B. 12 »), encadrés comme une solution.
 	- sinon : liste A, B, C non cliquable (bloc ```choix hors question : cours,
@@ -17,7 +18,7 @@
 	@module components/markdown/nodes/ChoiceList
 -->
 <script lang="ts">
-	import { Circle, CircleDot, Square, SquareCheck } from '@lucide/svelte';
+	import { Check, X } from '@lucide/svelte';
 	import MarkdownRenderer from '../MarkdownRenderer.svelte';
 	import InlineMarkdown from '../InlineMarkdown.svelte';
 	import { provideFigureInChoice } from '../figure-in-choice.ts';
@@ -31,7 +32,6 @@
 		content: string;
 		/** Corrigé seulement */
 		status?: ExpectedStatus;
-		checked?: boolean;
 		/** Bon choix (résultat attendu) */
 		isCorrect?: boolean;
 		/** Lettre affichée, si la liste n'a pas toutes ses positions (bons choix seuls) */
@@ -40,20 +40,27 @@
 
 	interface Props {
 		items: readonly Item[];
-		/** Plusieurs réponses : cases ☐ / ☑ ; sinon ronds ○ / ● */
-		multiple?: boolean;
-		/** Correction (statuts) ; sinon liste non cliquable */
+		/** Correction (statuts) : bons choix et choix cochés à tort ; sinon liste non cliquable */
 		corrected?: boolean;
 		/** Résultat attendu : les bons choix seuls, lettre de leur position affichée */
 		onlyCorrect?: boolean;
 	}
 
-	let { items, multiple = false, corrected = false, onlyCorrect = false }: Props = $props();
+	let { items, corrected = false, onlyCorrect = false }: Props = $props();
 
 	/** Bons choix et leur lettre : celle donnée, sinon celle de leur position dans `items` */
 	const correctItems = $derived(
 		items.flatMap((item, position) =>
 			item.isCorrect === false ? [] : [{ item, letter: item.letter ?? choiceLetter(position) }]
+		)
+	);
+
+	/** Choix montrés au corrigé, avec leur lettre : ni les neutres, ni les mauvais non cochés */
+	const correctedItems = $derived(
+		items.flatMap((item, position) =>
+			item.status && choiceLabel(item.status)
+				? [{ item, status: item.status, letter: choiceLetter(position) }]
+				: []
 		)
 	);
 
@@ -77,13 +84,13 @@
 		return nodes.length === 1 && nodes[0].type === 'paragraph';
 	}
 
-	/** Libellé d'un choix corrigé, selon son statut et s'il est coché */
-	function choiceLabel(item: Item): string {
-		if (item.status === 'correct') return 'coché, juste';
-		if (item.status === 'incorrect') return 'coché à tort';
-		if (item.status === 'unoptimal') return 'bonne réponse oubliée';
-		if (item.status === 'solution') return 'bonne réponse';
-		return item.checked ? 'coché' : '';
+	/** Statut d'un choix corrigé, en toutes lettres ; vide : choix qui n'est pas montré */
+	function choiceLabel(status: ExpectedStatus): string {
+		if (status === 'correct') return 'coché, juste';
+		if (status === 'incorrect') return 'coché à tort';
+		if (status === 'unoptimal') return 'bonne réponse oubliée';
+		if (status === 'solution') return 'bonne réponse';
+		return '';
 	}
 </script>
 
@@ -105,41 +112,28 @@
 {#if onlyCorrect}
 	<ul class="choice-list space-y-2" data-kind="correct-choices">
 		{#each correctItems as { item, letter } (letter)}
-			<li class="choice tone-solution" class:choice-bloc={isBlockChoice(item.content)}>
+			<li class="choice tone-solution">
 				<span class="font-semibold" data-letter>{letter}</span>
 				{@render content(item)}
 			</li>
 		{/each}
 	</ul>
 {:else if corrected}
-	<ul class="choice-list space-y-2" data-kind="choices">
-		{#each items as item, position (position)}
-			{@const tone = `tone-${item.status ?? 'neutral'}`}
-			<li
-				class="choice {tone}"
-				class:choice-bloc={isBlockChoice(item.content)}
-				data-status={item.status ?? 'neutral'}
-			>
-				<span class="font-semibold">{choiceLetter(position)}</span>
-				<!-- Même indicateur que la saisie (Q109 a) : case si plusieurs réponses, rond sinon -->
-				{#if multiple}
-					{#if item.checked}
-						<SquareCheck
-							class="choice-box h-4 w-4"
-							aria-hidden="true"
-							data-indicator="square-check"
-						/>
-					{:else}
-						<Square class="choice-box h-4 w-4" aria-hidden="true" data-indicator="square" />
-					{/if}
-				{:else if item.checked}
-					<CircleDot class="choice-box h-4 w-4" aria-hidden="true" data-indicator="circle-dot" />
-				{:else}
-					<Circle class="choice-box h-4 w-4" aria-hidden="true" data-indicator="circle" />
-				{/if}
+	<ul class="choice-list with-badges" data-kind="choices">
+		{#each correctedItems as { item, status, letter } (letter)}
+			<li class={['choice', status !== 'incorrect' && 'tone-solution']} data-status={status}>
+				<span class="font-semibold" data-letter>{letter}</span>
 				{@render content(item)}
-				{#if choiceLabel(item)}
-					<span class="status-tag {tone}">{choiceLabel(item)}</span>
+				<span class="sr-only" data-choice-label>{choiceLabel(status)}</span>
+				{#if status === 'correct' || status === 'incorrect'}
+					<!-- Ce que l'élève a coché ; dit en toutes lettres juste au-dessus -->
+					<span class="choice-badge badge-{status}" data-choice-badge={status} aria-hidden="true">
+						{#if status === 'correct'}
+							<Check class="h-3.5 w-3.5" strokeWidth={3} />
+						{:else}
+							<X class="h-3.5 w-3.5" strokeWidth={3} />
+						{/if}
+					</span>
 				{/if}
 			</li>
 		{/each}
@@ -147,7 +141,7 @@
 {:else}
 	<ol class="choice-list space-y-2" data-kind="choice-static">
 		{#each items as item, position (position)}
-			<li class="choice" class:choice-bloc={isBlockChoice(item.content)}>
+			<li class="choice">
 				<span class="font-semibold" data-letter>{choiceLetter(position)}</span>
 				{@render content(item)}
 			</li>
@@ -160,13 +154,22 @@
 	.choice-list {
 		--choice-correct: var(--expected-correct, var(--color-answer-correct));
 		--choice-incorrect: var(--expected-incorrect, var(--color-answer-incorrect));
-		--choice-unoptimal: var(--expected-unoptimal, var(--color-answer-unoptimal));
 		list-style: none;
 		padding: 0;
 		margin: 0.5rem 0;
 	}
 
+	/* Place des pastilles, qui dépassent du coin : le verso de la carte coupe ce qui sort
+	   de la liste (`overflow-x: auto`) */
+	.with-badges {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.875rem;
+		padding: 0.75rem 0.5rem 0;
+	}
+
 	.choice {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -176,50 +179,31 @@
 		color: var(--color-foreground);
 	}
 
-	/* Choix dessiné (monnaie…) : l'étiquette passe dessous, pour que chaque ligne laisse au dessin
-	   la même largeur (sinon « bonne réponse » rétrécit sa ligne et casse l'échelle commune) */
-	.choice-bloc {
-		flex-wrap: wrap;
-	}
-
-	.choice-bloc .status-tag {
-		flex-basis: 100%;
-	}
-
-	.status-tag {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
-		font-size: 0.75rem;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-
-	.status-tag.tone-correct,
-	.status-tag.tone-solution {
-		color: var(--choice-correct);
-	}
-
-	.status-tag.tone-incorrect {
-		color: var(--choice-incorrect);
-	}
-
-	.status-tag.tone-unoptimal {
-		color: var(--choice-unoptimal);
-	}
-
-	.choice.tone-correct,
 	.choice.tone-solution {
 		border-color: var(--choice-correct);
 	}
 
-	.choice.tone-incorrect {
-		border-color: var(--choice-incorrect);
+	/* Même pastille que le statut de la carte (`FlashCard`), en plus petit */
+	.choice-badge {
+		position: absolute;
+		top: -0.75rem;
+		right: -0.5rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 9999px;
+		color: light-dark(#ffffff, #1a1a1a);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 	}
 
-	.choice.tone-unoptimal {
-		border-color: var(--choice-unoptimal);
-		border-style: dashed;
+	.badge-correct {
+		background: var(--choice-correct);
+	}
+
+	.badge-incorrect {
+		background: var(--choice-incorrect);
 	}
 
 	/* Formule seule ($$<$$) : contre la lettre, comme un choix de texte, pas centrée au
@@ -227,10 +211,5 @@
 	.choice-formula :global(.math-block-container) {
 		justify-content: flex-start;
 		margin: 0;
-	}
-
-	:global(.choice-box) {
-		flex-shrink: 0;
-		color: var(--color-muted-foreground);
 	}
 </style>

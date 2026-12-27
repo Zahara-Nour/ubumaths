@@ -122,7 +122,6 @@ describe('QCM : le ou les bons choix, avec leur lettre', () => {
 			{
 				kind: 'choices',
 				index: 0,
-				multiple: false,
 				choices: [{ letter: 'B', content: '12' }]
 			}
 		]);
@@ -136,7 +135,6 @@ describe('QCM : le ou les bons choix, avec leur lettre', () => {
 			{
 				kind: 'choices',
 				index: 0,
-				multiple: true,
 				choices: [
 					{ letter: 'A', content: 'a' },
 					{ letter: 'C', content: 'c' }

@@ -241,7 +241,8 @@ describe('après correction : les choix à leur place, une seule fois', () => {
 		const statuses = [...filled.querySelectorAll('[data-kind="choices"] li')].map((li) =>
 			li.getAttribute('data-status')
 		);
-		expect(statuses).toEqual(['neutral', 'correct']);
+		// Le mauvais choix non coché n'est pas montré (David, 2026-12-27)
+		expect(statuses).toEqual(['correct']);
 		expect(front.querySelector('pre')).toBeNull();
 		expect(front.textContent).not.toContain('case: 1');
 	});

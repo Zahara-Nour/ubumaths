@@ -281,7 +281,7 @@ describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7
 		expect(back(container).querySelector('[data-testid="global-verdict"]')).toBeNull();
 	});
 
-	it('case choix cochée à tort : choix rouge, bon choix encadré, « Faux »', async () => {
+	it('case choix cochée à tort : pastille ✕, bon choix encadré, « Faux »', async () => {
 		const { container } = await show({ instance: choiceCase, interactive: true });
 		// Position affichée 0 = « 9 » (faux)
 		front(container).querySelectorAll<HTMLButtonElement>('.choice-button')[0].click();
@@ -290,7 +290,7 @@ describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7
 		const statuses = [
 			...back(container).querySelectorAll<HTMLElement>('[data-kind="choices"] li')
 		].map((li) => li.getAttribute('data-status'));
-		expect(statuses).toEqual(['incorrect', 'solution', 'neutral']);
+		expect(statuses).toEqual(['incorrect', 'solution']);
 		expect(back(container).querySelector('[data-testid="global-verdict"]')?.textContent).toContain(
 			'Faux'
 		);

@@ -58,7 +58,7 @@
 			</div>
 		{:else if item.kind === 'choices'}
 			<div data-kind="choices">
-				<ChoiceList onlyCorrect multiple={item.multiple} items={item.choices} />
+				<ChoiceList onlyCorrect items={item.choices} />
 			</div>
 		{:else if item.kind === 'filled-statement'}
 			<div data-kind="filled-statement">
