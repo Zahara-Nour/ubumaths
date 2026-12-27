@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-i-carre (V411)
 date: 2026-12-27
-status: en cours
+status: clos (#4710, 2026-12-27)
 ---
 
 # Lot `mathast-i-carre` : i² dans une fraction
@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-27._
 
-- **État** : cause trouvée, correction relue (Opus), suites mathAST vertes, PR ouverte.
-- **Prochaine action** : CI verte, merge, puis clore V411 au registre et le lot dans `ecarts-lots.md`.
-- **En attente de David** : rien (ordre des termes déjà tranché par D64).
+- **État** : lot fini, #4710 mergée le 2026-12-27, V411 clos. Restes au registre : V426, V427.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 - **Pièges** : `tidy` n'applique pas i² = −1, c'est `expand.ts` (`withValuesComputed`) qui le fait.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-i-carre`, `fix/ecarts-mathast-i-carre`.
+- **Worktree / branche** : retirés.
 
 ## Constat
 
@@ -36,4 +36,4 @@ Le même que sans fraction : i² = −1 calculé, puis les termes sans i d'abord
   sont calculées désormais (`imaginary-powers.ts`, partagé avec `without-steps.ts`).
 - `i³` seul est calculé aussi (`(ix)³` → `−ix³`).
 - Laissés, déjà là avant : i² au dénominateur (`((e^{ix} − e^{−ix})/(2i))²`) et `√2√6` non calculé
-  dans une fraction (`((√6 + √2)/4)²`). Inscrits au registre à la clôture du lot.
+  dans une fraction (`((√6 + √2)/4)²`). Au registre : V427 et V426.
