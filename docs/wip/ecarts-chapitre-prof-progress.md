@@ -1,21 +1,21 @@
 ---
 title: Lot d'écarts chapitre-prof (D66, D67)
 date: 2026-12-27
-status: phase 0, attend la réponse de David
+status: corrigé, PR ouverte
 ---
 
 # Lot `chapitre-prof` : D66, D67
 
 ## Reprendre ici
 
-- **État** : les deux écarts sont vérifiés dans le code, encore vrais. Rien n'est codé.
-- **Prochaine action** : avec l'accord de David sur la phase 0, tests rouges puis correction, une seule PR.
-- **En attente de David** : valider la phase 0 ci-dessous.
+- **État** : D66 et D67 corrigés, tests verts, page vue à l'écran (ordinateur et iPhone), revue sans remarque.
+- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+- **En attente de David** : rien.
 - **Pièges** : la page passe `data.checklistItems` en entier au plan ET au tableau ; ne filtrer que pour le
   tableau. Un élément masqué n'est jamais publié : `publishedAt` suffit.
 - **Worktree** : `../ubumaths-wt-ecarts-chapitre-prof`, branche `fix/ecarts-chapitre-prof`.
 
-## Phase 0 (proposée le 2026-12-27, pas encore validée)
+## Phase 0 (validée par David le 2026-12-27)
 
 ### D66 : « Progression des élèves »
 
