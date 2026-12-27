@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts chapitre-prof (D66, D67)
 date: 2026-12-27
-status: corrigé, PR ouverte
+status: terminé — #4741 mergée, lot clos le 2026-12-27
 ---
 
 # Lot `chapitre-prof` : D66, D67
@@ -9,11 +9,12 @@ status: corrigé, PR ouverte
 ## Reprendre ici
 
 - **État** : D66 et D67 corrigés, tests verts, page vue à l'écran (ordinateur et iPhone), revue sans remarque.
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+  #4741 mergée, pas encore en prod.
+- **Prochaine action** : rien ici ; barrer D66 et D67 au registre après `deploy:prod`.
 - **En attente de David** : rien.
 - **Pièges** : la page passe `data.checklistItems` en entier au plan ET au tableau ; ne filtrer que pour le
   tableau. Un élément masqué n'est jamais publié : `publishedAt` suffit.
-- **Worktree** : `../ubumaths-wt-ecarts-chapitre-prof`, branche `fix/ecarts-chapitre-prof`.
+- **Worktree** : retiré.
 
 ## Phase 0 (validée par David le 2026-12-27)
 
