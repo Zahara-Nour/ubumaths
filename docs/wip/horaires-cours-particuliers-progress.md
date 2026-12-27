@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 2 ouverte._
+_Mis à jour le 2026-12-27, après #4727._
 
-- **État** : PR 1 mergée (#4719), en ligne depuis la v0.184.0 (2026-12-27). PR 2 (vacances, S7) ouverte : revue de code et audit de sécurité faits, restes de l'audit traités, tests unitaires, d'intégration et à l'écran verts ; écart L281 inscrit
-- **Prochaine action**, dans l'ordre :
-  1. CI de la PR 2 verte → `pnpm pr:merger`
-  2. `db:migrate` de `20261227113212` (additive, accès tranché : D7) : lister avant ; plus ancienne que la dernière jouée, donc `--dry-run --include-all` d'abord
-  3. PR 3 (S3, S8, affichage des vacances), nouvelle branche
-- **En attente de David** : rien (la PR 2 aura besoin d'une nouvelle mise en prod, à sa demande)
+- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, S7) mergée (#4727) ; sa migration `20261227113212` est appliquée en prod, le code pas encore déployé. Écart L281 inscrit
+- **Prochaine action** : PR 3 (S3, S8 : vue de l'élève et du parent avec le fuseau, affichage des vacances D7), nouvelle branche et nouveau worktree depuis `origin/main` ; relire S3, S8, D7 et les tests à prévoir pour les changements d'heure
+- **En attente de David** : rien pour avancer ; les vacances seront en ligne à la prochaine mise en prod, à sa demande
 - **Pièges** : `skipped` est posé par la base seule ; l'élève ne lit ni les cours sautés ni l'académie ; `parcours-inscription` touche aussi Akadada et le carnet
-- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-vacances`
+- **Worktree / branche** : aucun (ceux de la PR 2 retirés au merge)
 
 ## Demande de David (2026-12-27)
 
