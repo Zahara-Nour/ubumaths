@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 3 en cours._
+_Mis à jour le 2026-12-27, PR 3 mergée._
 
-- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4) terminée sur sa branche** : revues faites, relecture sans bloquant, intégration verte (et rouge sans la migration), écran vérifié ; PR ouverte, CI à suivre
-- **Prochaine action** : merge de la PR 3, puis `db:migrate` (`20261227102615`, additive ; lister avant, aucune autre en attente) ; ensuite PR 4 = S3 (compte existant)
+- **État** : PR 1 (#4708), PR 2 (#4714) et PR 3 (#4722, S4 : adresse de l'élève) mergées ; migrations `20261227094748` et `20261227102615` en prod ; code pas encore déployé (`deploy:prod` : David)
+- **Prochaine action** : PR 4 = S3 (élève qui a déjà un compte → cours particulier), comportements validés en phase 0 ; nouveau worktree. S3 peut donner une nouvelle adresse à l'élève : réutiliser `requestStudentEmail` (`src/lib/server/student-email.ts`)
 - **En attente de David** : rien
 - **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : `ubumaths-wt-parcours-inscription` / `feat/parcours-inscription-adresse-eleve`
+- **Worktree / branche** : aucun (celui de la PR 3 est retiré) ; à créer pour la PR 4
 
 ## Demande de David (2026-12-27)
 
