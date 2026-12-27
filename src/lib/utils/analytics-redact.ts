@@ -18,6 +18,9 @@
  * (`/cahier/<jeton>`) : ils ouvrent le contenu d'une classe sans compte (L215).
  * Les sous-pages (`/fiche/<id>`, `/document/<id>`) restent lisibles.
  *
+ * Et pour l'abonnement d'agenda du professeur (`/agenda/<jeton>`) : il donne les heures de ses
+ * cours particuliers et le nom des classes.
+ *
  * Et pour le code de classe du lien d'inscription (`/auth/register?code=<code>`,
  * `/auth/register/parent?code=<code>`) : il fait entrer dans une classe ouverte
  * (L280). Lui est un paramètre, pas un morceau du chemin.
@@ -40,6 +43,9 @@ const PASSWORD_LINK = /(\/auth\/reset-password\/parent)\?[^\s#"'<>]*/g;
 /** `/consent/<jeton>` ; jeton UUID. `/consent/success` reste lisible. */
 const CONSENT_PATH =
 	/\/consent\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
+
+/** `/agenda/<jeton>` ; jeton en base64url. */
+const CALENDAR_PATH = /\/agenda\/[A-Za-z0-9_-]{16,}/g;
 
 /**
  * `/cours/<jeton>` et `/cahier/<jeton>` ; jeton alphanumérique de 16 à 64
@@ -65,6 +71,7 @@ export function redactSecretUrl(url: string): string {
 		.replace(CONFIRM_EMAIL_PATH, '/auth/confirm-email/[token]')
 		.replace(PASSWORD_LINK, '$1')
 		.replace(CONSENT_PATH, '/consent/[token]')
+		.replace(CALENDAR_PATH, '/agenda/[token]')
 		.replace(SHARE_PATH, (_m, page: string) => `/${page}/[token]`)
 		.replace(CLASS_CODE_PARAM, '$1[code]');
 }

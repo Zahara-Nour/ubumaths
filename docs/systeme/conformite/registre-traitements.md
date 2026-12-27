@@ -178,6 +178,13 @@ _Vérifié le 2026-12-08._
 | **Durée de conservation**          | Compte élève supprimé après 5 ans sans activité (`run_retention_c11`), son adresse personnelle avec lui ; adresse jamais confirmée : 30 jours après l'expiration du lien (7 jours) ; prof et admin : jamais purgés (cf. § Durées de conservation).                                                                                                                                                                                                                                                                                                              |
 | **Mesures de sécurité**            | Hachage des mots de passe, RLS PostgreSQL, chiffrement au repos et en transit (non vérifié le 2026-12-08), cookies de session `sb-*`, contrôle d'origine contre le CSRF (pas de jeton).                                                                                                                                                                                                                                                                                                                                                                         |
 
+**Agenda de l'enseignant (2026-12-27)** : en cours particulier, un lien d'abonnement privé envoie à
+l'agenda personnel de l'enseignant (Calendrier d'Apple) la date et les heures des cours et le nom de la
+classe, qui contient souvent le **prénom de l'élève**. Destinataire : Apple (iCloud), pour le compte
+personnel de l'enseignant ; transfert hors UE [À CONFIRMER]. Jeton de 32 octets, gardé haché,
+remplaçable à tout moment ; cours des 12 derniers mois et à venir ; effacés de l'agenda quand ils ne
+sont plus envoyés.
+
 _Vérifié le 2026-12-08._
 
 ### T2 — Suivi pédagogique et progression

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, après #4729._
+_Mis à jour le 2026-12-27, PR 4 prête._
 
-- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, #4727) et PR 3 (vue de l'élève et du parent, fuseau, #4729) mergées, leurs migrations en prod, leur code pas encore déployé
-- **Prochaine action** : PR 4 (S5 : lien d'abonnement privé pour Calendrier d'Apple), nouvelle branche et nouveau worktree depuis `origin/main` ; relire S5, « Erreurs » et le constat 7
+- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727) et PR 3 (#4729) mergées, migrations en prod, code pas encore déployé. PR 4 (abonnement d'agenda) écrite, à merger ; sa migration `20261227145745` (additive) passe au merge
+- **Prochaine action** : après le merge de la PR 4, PR 5 (S6 : heures prises dans l'agenda Apple), nouveau worktree ; relire S6, « Limites », « Erreurs » et les constats 5 et 6. Les cours de Chiphre relus dans un agenda se reconnaissent à `LESSON_UID_SUFFIX`
 - **En attente de David** : rien pour avancer ; vacances et vue de l'élève seront en ligne à la prochaine mise en prod, à sa demande
 - **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
-- **Worktree / branche** : aucun (ceux de la PR 3 retirés au merge)
+- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers-apple`, `feat/horaires-cours-particuliers-apple` (retirés au merge)
 
 ## Demande de David (2026-12-27)
 
@@ -33,6 +33,10 @@ veut l'articuler avec les cours du site.
 - **D7** (question d'accès de la PR 2) : l'élève et le parent lisent le nom et les dates des vacances
   de la classe (« Pas de cours du 13 au 28 février : vacances d'hiver »), jamais l'académie. Le prof
   et l'admin seuls les modifient. Affichage en PR 3.
+
+- **D8** (question posée en PR 4) : l'agenda d'Apple affiche le **nom de la classe tel quel**, prénom de
+  l'élève compris (« Jade 4e ») : les classes neuves portent ce prénom depuis `parcours-inscription`.
+  Remplace « sans nom d'élève » de S5.
 
 ## Phase 0 : comportements (validés par David le 2026-12-27)
 
@@ -155,3 +159,10 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 - Le fuseau se choisit dans une liste de villes en français, sous les cours de la classe.
 - Politique de confidentialité (version 1.12) et registre (T9) complétés : le carnet montre aussi les
   prochains cours et les vacances.
+
+## Choix faits en PR 4
+
+- Un seul lien pour toutes les classes de cours particuliers ; montré une fois, puis seulement ses dates.
+- L'agenda garde un an de cours passés ; un cours annulé ou sauté en disparaît.
+- Lien copié en `https://`, pas `webcal://` : le jeton ne part jamais en clair.
+- Politique de confidentialité (1.13), registre (T1) et analyse d'impact : le prénom part chez Apple.

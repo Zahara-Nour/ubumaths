@@ -55,6 +55,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassStatsCard from '#lib/components/ClassStatsCard.svelte';
 	import ClassGroupsCard from '#lib/components/classes/ClassGroupsCard.svelte';
+	import CalendarLinkCard from '#lib/components/classes/CalendarLinkCard.svelte';
 	import ClassHolidaysCard from '#lib/components/classes/ClassHolidaysCard.svelte';
 	import ClassLessonsCard from '#lib/components/classes/ClassLessonsCard.svelte';
 	import ClassScheduleGrid from '#lib/components/ClassScheduleGrid.svelte';
@@ -720,6 +721,7 @@
 							classId={classItem.id}
 							settings={data.classHolidaysMap?.[classItem.id] ?? null}
 						/>
+						<CalendarLinkCard link={data.calendarLink} />
 					{:else}
 						<!-- Schedule Grid -->
 						<div>

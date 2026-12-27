@@ -362,7 +362,9 @@ export const JAMAIS: readonly string[] = [
 	// Horaires d'un élève seul avec le prof : une donnée d'élève, vide en local
 	'class_lessons',
 	'class_holidays',
-	'class_holiday_settings'
+	'class_holiday_settings',
+	// Lien secret de l'agenda du professeur : jamais copié
+	'lesson_calendar_links'
 ];
 
 /**

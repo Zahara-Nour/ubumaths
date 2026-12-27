@@ -86,6 +86,11 @@ import {
 	setHolidayMode,
 	setHolidayModeSchema
 } from '#lib/server/class-holidays.ts';
+import {
+	readCalendarLink,
+	replaceCalendarLink,
+	type CalendarLinkStatus
+} from '#lib/server/lesson-calendar.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -305,7 +310,19 @@ export const load: PageServerLoad = async ({ locals }) => {
 		logger.error('Lecture des vacances impossible :', holidaysError);
 	}
 
+	// Lien d'agenda du professeur : `undefined` si illisible, la carte le dit.
+	let calendarLink: CalendarLinkStatus | null | undefined = null;
+	if (privateClassIds.length > 0) {
+		try {
+			calendarLink = await readCalendarLink(supabase, user.id);
+		} catch (linkError) {
+			logger.error('Lecture du lien d’agenda impossible :', linkError);
+			calendarLink = undefined;
+		}
+	}
+
 	return {
+		calendarLink,
 		classes: classesWithData.map((c) => ({
 			...c,
 			timetable: (registrationById.get(c.id)?.school?.timetable ??
@@ -392,6 +409,15 @@ export const actions: Actions = {
 		return lessonVerdict(
 			await settleCancelledLesson(locals.supabase, validation.data.lessonId, 'delete')
 		);
+	},
+
+	/** Cours particuliers : lien d'abonnement de l'agenda ; l'ancien cesse de marcher. */
+	replaceCalendarLink: async ({ locals, url, setHeaders }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const token = await replaceCalendarLink(locals.supabase);
+		if (token === null) return fail(500, { message: 'Impossible de créer le lien.' });
+		setHeaders({ 'Cache-Control': 'private, no-store' });
+		return { success: true, address: `${url.origin}/agenda/${token}` };
 	},
 
 	/** Cours particuliers : fuseau de l'élève, pour l'heure qu'il lit. */

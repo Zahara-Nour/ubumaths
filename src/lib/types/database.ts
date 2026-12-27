@@ -7328,6 +7328,50 @@ export type Database = {
 					}
 				];
 			};
+			lesson_calendar_links: {
+				Row: {
+					created_at: string;
+					last_read_at: string | null;
+					teacher_id: string;
+					token_hash: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					last_read_at?: string | null;
+					teacher_id: string;
+					token_hash: string;
+				};
+				Update: {
+					created_at?: string;
+					last_read_at?: string | null;
+					teacher_id?: string;
+					token_hash?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'lesson_calendar_links_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: true;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'lesson_calendar_links_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: true;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'lesson_calendar_links_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: true;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			marketplace_chat_messages: {
 				Row: {
 					created_at: string;
@@ -18595,6 +18639,7 @@ export type Database = {
 					student_count: number;
 				}[];
 			};
+			get_lesson_calendar: { Args: { p_token_hash: string }; Returns: Json };
 			get_match_state: { Args: { p_match_id: string }; Returns: Json };
 			get_mathemo_user_rank: {
 				Args: { p_user_id: string };
@@ -19497,6 +19542,7 @@ export type Database = {
 				Args: { p_sections: Json; p_worksheet_id: string };
 				Returns: number;
 			};
+			replace_lesson_calendar_link: { Args: { p_token_hash: string }; Returns: undefined };
 			report_message: {
 				Args: { p_details?: string; p_message_id: string; p_reason: string };
 				Returns: string;

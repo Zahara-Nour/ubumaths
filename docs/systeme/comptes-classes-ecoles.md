@@ -19,9 +19,11 @@ couvre:
   - src/routes/api/cron/vacances-cours-particuliers/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays,lesson-agenda}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays,lesson-agenda,lesson-calendar}.ts'
   - 'src/lib/components/{classes,lessons}/**'
   - src/lib/utils/lesson-agenda.ts
+  - src/lib/utils/lesson-calendar.ts
+  - 'src/routes/(public)/agenda/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
   - 'src/lib/server/admin/**'
@@ -121,7 +123,9 @@ particulier. Les détails de l'inscription sont dans la doc de l'identification.
    cours se déplace ou s'annule seul, ou avec les suivants ; annulé seul, il reste barré dans la
    liste, à rétablir ou à effacer. Les heures sont celles de Paris. **« Fuseau de l'élève »**, sous
    la liste, sert à un élève qui vit à l'étranger : lui et son parent lisent d'abord l'heure de chez
-   eux, puis celle de Paris.
+   eux, puis celle de Paris. **« Calendrier d'Apple »** donne un lien privé à coller dans ton agenda :
+   tous tes cours particuliers y apparaissent, avec le nom de la classe. Le lien ne s'affiche qu'une
+   fois ; « Remplacer le lien » coupe l'ancien.
 5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
    récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
    « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
@@ -621,6 +625,17 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `src/lib/utils/class-lessons.ts`. Déplacer et annuler passent par `move_class_lesson` et
   `cancel_class_lesson` (droits de l'appelant), qui refusent un cours passé. « Et les suivants »
   laisse en place les cours déjà déplacés ou annulés à part ; à l'annulation, la suite est effacée.
+- **Abonnement de l'agenda du professeur** (2026-12-27) : carte
+  `src/lib/components/classes/CalendarLinkCard.svelte`, action `replaceCalendarLink`,
+  `src/lib/server/lesson-calendar.ts`. `/agenda/[token]` rend, sans compte, les cours de toutes les
+  classes actives de cours particuliers au format iCalendar (`src/lib/utils/lesson-calendar.ts`,
+  heures en UTC), un an en arrière compris, sans les cours annulés ou sautés. Le titre est le **nom de
+  la classe**, prénom de l'élève compris s'il y figure (choix de David, 2026-12-27). Le jeton n'est
+  montré qu'une fois, la base garde son empreinte ; lien faux ou remplacé : même 404 ; panne : 500,
+  jamais un agenda vide, qui effacerait les cours chez l'abonné. Adresse en `https://`, pas
+  `webcal://`, qui pourrait envoyer le jeton en clair. Tests :
+  `tests/integration/abonnement-agenda-cours.test.ts`, `src/lib/utils/__tests__/lesson-calendar.test.ts`,
+  `e2e/verifs/cours-particuliers-abonnement.spec.ts`. _Vérifié le 2026-12-27._
 - **Prochains cours vus par l'élève et le parent** (2026-12-27) : carte
   `src/lib/components/lessons/LessonAgendaCard.svelte`, sur le tableau de bord de l'élève
   (`loadStudentAgendas`, `src/lib/server/lesson-agenda.ts`, à ses droits) et dans le carnet de liaison
