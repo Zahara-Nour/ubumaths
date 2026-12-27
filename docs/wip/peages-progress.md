@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 et Q16 tranchées), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q17 tranchées), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
 - **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
-  à partir de Q17, en bas du journal) ; puis un worktree neuf pour coder.
+  à partir de Q18, en bas du journal) ; puis un worktree neuf pour coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -234,6 +234,8 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
   gidouille du jour communs.
 - **Q16** : l'élève voit-il son nombre changer pendant qu'il avance ? → **Non, sauf dans les deux premières grilles de
   chaque campagne (David, 2026-12-27)** ; ces grilles d'apprentissage ne comptent pas comme des réponses.
-- **Q17** : la grille du jour (une pour tous, ou une par campagne) ? → posée.
-- **À poser ensuite** : jouable sans compte et classement (une, ou une par campagne) ; gains ; nombre
-  exact de grilles par campagne ; ligne du Compendium.
+- **Q17** : la grille du jour, une pour tous ou une par campagne ? → **Deux, « Péage du jour » et « Écluse du jour »,
+  un seul classement de l'école (David, 2026-12-27)** : réussir l'une ou l'autre compte pour 1 ce jour-là, faire les
+  deux ne rapporte pas plus.
+- **Q18** : jouable sans compte, gains et classement réservés à l'élève connecté (comme les Comptes) ? → posée.
+- **À poser ensuite** : gains ; nombre exact de grilles par campagne ; ligne du Compendium ; question d'accès.
