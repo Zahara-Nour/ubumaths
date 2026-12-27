@@ -8,7 +8,7 @@
   quatre questions une par une, dans l'ordre, puis valider l'ensemble avant de coder.
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
-- **En attente de David** : question 2 de la phase 0 (coup de pouce) ; question 1 tranchée.
+- **En attente de David** : question 3 de la phase 0 (bloc des séries) ; questions 1 et 2 tranchées.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
   avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
 - **Worktree** : aucun.
@@ -267,8 +267,9 @@ Constat du 2026-12-27, en prod : aucun objectif dans aucun chapitre ni modèle, 
 1. **Accès, tranché par David le 2026-12-27** : l'élève actif d'une classe lit la liste des modèles des
    objectifs publiés de ses chapitres visibles. Le visiteur du lien de consultation ne lit que le texte de
    l'objectif : ni bouton, ni liste de modèles. Le prof ne lit aucune réponse de plus.
-2. Une réussite avec coup de pouce dans « m'entraîner » compte-t-elle pour valider, quand le modèle est dans
-   les deux paquets (n° 18, 26, 27, 28) ? Aujourd'hui, dans les séries, elle compte.
+2. **Coup de pouce, tranché par David le 2026-12-27** : pour les objectifs, toute réponse donnée coup de pouce
+   ouvert (`with_help`) est ignorée, juste ou fausse. Sans l'ouvrir, elle compte, même depuis « m'entraîner ».
+   Exception à la règle des séries, qui, elles, ne changent pas.
 3. Le bloc « Je vérifie que j'ai compris » (25 séries en second degré de 1re spé) : que devient-il à côté des objectifs ?
 4. 32 objectifs font une longue liste : les ranger sous les titres (Formes, Racines…), repliés ou non ?
 
