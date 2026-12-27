@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, phase 0 posée._
+_Clos le 2026-12-27._
 
-- **État** : V326 et V327 vérifiés, tous deux encore vrais ; corrigés sur la branche, tests verts.
-- **Prochaine action** : merge de la PR, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **État** : V326 et V327 corrigés et mergés (#4701), barrés au registre ; lot fait. Le durable est dans `docs/systeme/pnpm-math.md`.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : `result.output` de la conduite est le texte brut du moteur, attendu par des tests de `src/lib/atelier` et de `mathAST/cli` : ne pas le changer là, `pnpm math` lit `answerText`.
-- **Worktree / branche** : `ubumaths-wt-ecarts-pnpm-math-reponses`, `fix/ecarts-pnpm-math-reponses`.
+- **Worktree** : retiré.
 
 ## Phase 0 (validée par David le 2026-12-27)
 
