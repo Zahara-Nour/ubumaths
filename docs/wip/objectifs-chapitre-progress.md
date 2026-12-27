@@ -6,12 +6,15 @@
   côté prof (#4728), côté élève (#4730), « seules comptent les réponses corrigées par le site » (#4731),
   révisions en saisie et en QCM comptées comme corrigées (#4732, migration `20261227150032` appliquée en prod).
   Code de #4728 à #4732 pas encore déployé.
-- **Prochaine action** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon,
-  relus par David dans `/dev/modeles`.
-- **En attente de David** : le go pour déployer.
+- **Prochaine action** : écrire les modèles, un script et un dossier par groupe
+  (`docs/wip/questions/objectifs-second-degre-<groupe>.py`, `scripts/questions/1spe-objectifs-second-degre-<groupe>/`).
+  « Formes » écrit (13 modèles, simulation verte). Reste : Racines et factorisation, Parabole et variations,
+  Équations, Signe et inéquations, Problèmes et raisonnement. Puis essai en base locale, PR, brouillons en prod
+  (lancés par David), rangement par migration, relecture dans `/dev/modeles`.
+- **En attente de David** : rien (go pour déployer donné le 2026-12-27, `deploy:prod` 0.185.0 lancé ; vérifier sa fin).
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : aucun (retirés au merge) ; en rouvrir un pour les modèles.
+- **Worktree** : `../ubumaths-wt-objectifs-chapitre-modeles`, branche `feat/objectifs-chapitre-modeles`.
 
 ## Tranché par David (2026-12-27)
 

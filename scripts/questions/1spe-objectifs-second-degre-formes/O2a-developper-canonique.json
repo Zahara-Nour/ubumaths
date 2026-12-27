@@ -1,0 +1,204 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-243"
+	},
+	"title": "Développer une forme canonique, avec un facteur devant",
+	"description": "a(x − h)² + k avec a ≠ 1 → forme développée réduite.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$${{eval:a*(x-h)^2}}{{eval:k;+}}=?$$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3!0,1"
+				},
+				{
+					"name": "h",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*h^2+k"
+				}
+			],
+			"conditions": ["c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x^2+b*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*x^2+c}}",
+							"label": "Double produit oublié",
+							"message": "Tu as oublié le double produit en développant le carré."
+						},
+						{
+							"answer": "{{eval:a*x^2-2*h*x+h^2+k}}",
+							"label": "Facteur appliqué au premier terme seulement",
+							"message": "Le facteur devant la parenthèse multiplie tous les termes du carré, pas seulement le premier."
+						},
+						{
+							"answer": "{{eval:a*x^2+b*x+a*h^2+a*k}}",
+							"label": "Constante multipliée aussi",
+							"message": "Le nombre ajouté à la fin est hors de la parenthèse : il ne se multiplie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré, puis on multiplie par ${{a}}$.",
+					"$$\\begin{align}{{eval:a*(x-h)^2}}{{eval:k;+}} &= {{if:a==-1|-|{{a}}}}({{eval:x^2-2*h*x+h^2}}){{eval:k;+}} \\\\ &= {{if:a==-1|-|{{a}}}}x^2{{eval:b;+}}x{{eval:a*h^2;+}}{{eval:k;+}} \\\\ &= {{eval:a*x^2+b*x+c}}\\end{align}$$"
+				]
+			},
+			"hint": "Développe d'abord le carré avec une identité remarquable ; le facteur devant vient après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x+1)²+3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2x^2+4x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre croissant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["5+4x+2x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "non réduit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2x^2+4x+2+3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2(x+1)^2+3"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2x^2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit en développant le carré."
+			}
+		},
+		{
+			"description": "facteur au premier terme seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2x^2+2x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur devant la parenthèse multiplie tous les termes du carré, pas seulement le premier."
+			}
+		},
+		{
+			"description": "constante multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "-1",
+				"k": "3",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["2x^2+4x+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté à la fin est hors de la parenthèse : il ne se multiplie pas."
+			}
+		},
+		{
+			"description": "a = −3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"h": "2",
+				"k": "-1",
+				"b": "12",
+				"c": "-13"
+			},
+			"answers": ["-3x^2+12x-13"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
