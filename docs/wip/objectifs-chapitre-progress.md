@@ -4,15 +4,15 @@
 
 - **État** : étapes 1 et 2 validées ; phase 0 du site validée par David le 2026-12-27. Étape 3 en trois PR :
   (1) base de données : #4723, en prod ; (2) côté prof : boîte de l'objectif et état calculé du tableau
-  (branche `feat/objectifs-chapitre-prof`) ; (3) côté élève : à faire.
+  (#4728, mergée le 2026-12-27, pas encore déployée) ; (3) côté élève : à faire.
 - **Prochaine action** : PR 3, côté élève (section « Phase 0 du site ») : état à la place de la case,
   « M'entraîner » et « Me tester », groupes repliables, avancement du chapitre, « Réviser ce chapitre ».
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
 - **En attente de David** : rien.
-- **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
-  avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : `ubumaths-wt-objectifs-chapitre-prof` (PR 2), retiré au merge ; en rouvrir un pour la PR 3.
+- **Pièges** : l'élève voit encore une case à cocher ; `readStudentMastery` n'a pas `ignoreHelped`, et
+  l'élève reçoit les listes avec brouillons et disparus (voir « PR 2, côté prof »). Un modèle partagé ne se découpe pas sur place (voir plus bas).
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la PR 3.
 
 ## Tranché par David (2026-12-27)
 
