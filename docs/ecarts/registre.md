@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V423 · L278 · M83 · C72 · D65 · T62 · E125
+Derniers numéros : V424 · L278 · M83 · C72 · D65 · T62 · E125
 
 ## Écarts
 
@@ -915,3 +915,4 @@ Derniers numéros : V423 · L278 · M83 · C72 · D65 · T62 · E125
 - V422 · bug visible · interface · Accents manquants dans les messages d'erreur ou de succès des fichiers .ts (une cinquantaine : « Acces refuse » des cours du prof, « non trouvee » des fiches et du signalement, « Corps de requete invalide », échanges de cartes, Palotin, export et suppression de compte, démineur, Pyodide), suite de V420 ; tests qui les citent à changer avec. Vu dans le lot accents-interface-3, 2026-12-27 · preuve : commande `test -d src/lib && ! grep -rqE --include='*.ts' --exclude='*.test.ts' 'Acces (refuse|aux)|[Rr]equete (invalide|JSON)|Parametres? (invalide|.equip)|non trouvee?[^a-z]|supprimee avec|a deja ete|deja complete|nettoyage des donnees|Echec du' src` · à faire
 - L278 · bug latent · mathAST · Textes français sans accents dans src/lib/mathAST (étapes et refus du solveur « L'equation n'a pas de solution reelle », limites, variations, signes, matrices), suite de V422 ; pas vérifié lesquels arrivent à l'écran d'un élève, au moins ceux de pnpm math. Tests qui les citent à changer avec. Vu dans le lot accents-interface-4, 2026-12-27 · preuve : commande `test -d src/lib/mathAST/solve && ! grep -rqE --include='*.ts' --exclude='*.test.ts' "solution reelle|L'equation|tous les reels|pas definie|non numeriques|Calcul de la derivee" src/lib/mathAST` · à faire
 - V423 · bug visible · interface · Une page du tableau de bord s'ouvre défilée vers le bas après un clic depuis une page elle-même défilée : le cadre intérieur (main) garde sa position, seule la fenêtre est remise en haut. Chrome 393 × 852 : bibliothèque d'exercices défilée à 4212 px, clic sur un exercice, sa page s'ouvre à 4212 px ; liste des fiches 1526 px, la fiche s'ouvre à 1347 px · preuve : à la main · à faire
+- V424 · bug visible · fiches · Descriptions de cinq styles de fiche sans accents, en base (worksheet_styles) et dans le code (default-templates.ts) : « informations eleve », « en-tete », « devoirs a la maison », « questions numerotees », « Mise en page epuree ». Migration de données et code dans la même PR : tests/integration/styles-de-fiche.test.ts les veut égaux. Vu dans le lot accents-interface-4, 2026-12-27 · preuve : commande `f=src/lib/typst/templates/default-templates.ts; test -f "$f" && ! grep -qE 'informations eleve et|en-tete, consignes|devoirs a la|questions numerotees|page epuree' "$f"` · à faire
