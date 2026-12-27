@@ -135,7 +135,7 @@ export function timeZoneLabel(timeZone: string): string {
 }
 
 /** Jour et heure d'un instant dans un fuseau. */
-function wallClock(instant: number, timeZone: string): { date: string; time: string } {
+export function wallClock(instant: number, timeZone: string): { date: string; time: string } {
 	const format = new Intl.DateTimeFormat('en-CA', {
 		timeZone,
 		year: 'numeric',
@@ -152,16 +152,21 @@ function wallClock(instant: number, timeZone: string): { date: string; time: str
 	};
 }
 
-/** L'instant d'un jour et d'une heure de Paris. */
-export function parisInstant(date: string, time: string): number {
+/** L'instant d'un jour et d'une heure `HH:MM` dans un fuseau. */
+export function zonedInstant(date: string, time: string, timeZone: string): number {
 	const asUtc = Date.parse(`${date}T${time}:00Z`);
-	const parisOffset = (instant: number) => {
-		const wall = wallClock(instant, PARIS);
+	const offset = (instant: number) => {
+		const wall = wallClock(instant, timeZone);
 		return Date.parse(`${wall.date}T${wall.time}:00Z`) - instant;
 	};
 	// Second passage : près d'un changement d'heure, le premier écart est celui d'après.
-	const guess = asUtc - parisOffset(asUtc);
-	return asUtc - parisOffset(guess);
+	const guess = asUtc - offset(asUtc);
+	return asUtc - offset(guess);
+}
+
+/** L'instant d'un jour et d'une heure de Paris. */
+export function parisInstant(date: string, time: string): number {
+	return zonedInstant(date, time, PARIS);
 }
 
 /** Jour et heures d'un cours chez l'élève ; `paris` : heure de Paris, si elle diffère. */

@@ -1025,6 +1025,53 @@ export type Database = {
 					}
 				];
 			};
+			busy_calendars: {
+				Row: {
+					created_at: string;
+					id: string;
+					name: string;
+					teacher_id: string;
+					url: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					id?: string;
+					name: string;
+					teacher_id: string;
+					url: string;
+				};
+				Update: {
+					created_at?: string;
+					id?: string;
+					name?: string;
+					teacher_id?: string;
+					url?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'busy_calendars_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'busy_calendars_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'busy_calendars_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			chapter_blockly_exercises: {
 				Row: {
 					blockly_exercise_id: string;
@@ -17872,6 +17919,7 @@ export type Database = {
 				Args: { p_is_milestone?: boolean; p_student_id: string; p_xp: number };
 				Returns: Json;
 			};
+			add_busy_calendar: { Args: { p_name: string; p_url: string }; Returns: undefined };
 			add_class_holidays: {
 				Args: { p_academy: string; p_class_id: string; p_holidays: Json };
 				Returns: number;
