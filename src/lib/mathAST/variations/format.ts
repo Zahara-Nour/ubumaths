@@ -7,7 +7,7 @@
  * Output format example:
  * ```
  * Expression : x^3 - 3x
- * Derivee : 3x^2 - 3
+ * Dérivée : 3x^2 - 3
  *
  * Domaine : R
  *
@@ -18,7 +18,7 @@
  * Signe de f'(x) :
  *   ]-inf ; -1[ : +    (f croissante)
  *   {-1}       : 0
- *   ]-1 ; 1[    : -    (f decroissante)
+ *   ]-1 ; 1[    : -    (f décroissante)
  *   {1}        : 0
  *   ]1 ; +inf[  : +    (f croissante)
  *
@@ -75,7 +75,7 @@ export function formatVariationTable(result: VariationResult): string {
 
 	// Expression header
 	lines.push(`Expression : ${toCustom(result.expression)}`);
-	lines.push(`Derivee : f'(${v}) = ${toCustom(result.derivative)}`);
+	lines.push(`Dérivée : f'(${v}) = ${toCustom(result.derivative)}`);
 	lines.push('');
 
 	// Domain
@@ -159,7 +159,7 @@ export function formatCriticalPoints(
 
 	for (const point of points) {
 		const xStr = toCustom(point.x);
-		const nature = point.nature === 'derivative_zero' ? "(f'=0)" : "(f' non definie)";
+		const nature = point.nature === 'derivative_zero' ? "(f'=0)" : "(f' non définie)";
 		lines.push(`  ${variable} = ${xStr} ${nature}`);
 	}
 
@@ -174,14 +174,14 @@ export function formatCriticalPoints(
  * @returns Formatted string
  *
  * @example
- * // "Signe de f'(x) :\n  ]-inf ; 0[ : -  (f decroissante)\n  ...]"
+ * // "Signe de f'(x) :\n  ]-inf ; 0[ : -  (f décroissante)\n  ...]"
  */
 export function formatMonotonicIntervals(
 	intervals: readonly MonotonicInterval[],
 	variable: string
 ): string {
 	if (intervals.length === 0) {
-		return `Signe de f'(${variable}) : indetermine`;
+		return `Signe de f'(${variable}) : indéterminé`;
 	}
 
 	const lines: string[] = [];
@@ -294,7 +294,7 @@ function formatDomain(domain: Domain): string {
 		case 'empty':
 			return 'ensemble vide';
 		case 'universal':
-			return 'R (tous les reels)';
+			return 'R (tous les réels)';
 		case 'interval_set':
 		case 'condition_domain':
 		case 'periodic_exclusion':
@@ -346,11 +346,11 @@ function getMonotonicityShortDescription(monotonicity: Monotonicity): string {
 		case 'increasing':
 			return 'f croissante';
 		case 'decreasing':
-			return 'f decroissante';
+			return 'f décroissante';
 		case 'constant':
 			return 'f constante';
 		case 'unknown':
-			return 'indetermine';
+			return 'indéterminé';
 	}
 }
 
@@ -376,7 +376,7 @@ function getExtremumTypeFr(type: ExtremumType): string {
 function formatLimitValue(value: LimitValue): string {
 	if (value === 'infinity') return '+inf';
 	if (value === 'negative_infinity') return '-inf';
-	if (value === 'indeterminate') return 'indetermine';
+	if (value === 'indeterminate') return 'indéterminé';
 	return toCustom(value);
 }
 
@@ -392,7 +392,7 @@ function formatLimitValue(value: LimitValue): string {
  *
  * @example
  * formatVariationSummary(result)
- * // "f' = 2x ; croissante sur ]0 ; +inf[, decroissante sur ]-inf ; 0[ ; min en x=0"
+ * // "f' = 2x ; croissante sur ]0 ; +inf[, décroissante sur ]-inf ; 0[ ; min en x=0"
  */
 export function formatVariationSummary(result: VariationResult): string {
 	const parts: string[] = [];
@@ -405,7 +405,7 @@ export function formatVariationSummary(result: VariationResult): string {
 	const monoParts: string[] = [];
 	for (const mi of result.monotonicIntervals) {
 		if (mi.monotonicity !== 'unknown') {
-			const dir = mi.monotonicity === 'increasing' ? 'croissante' : 'decroissante';
+			const dir = mi.monotonicity === 'increasing' ? 'croissante' : 'décroissante';
 			monoParts.push(`${dir} sur ${formatSingleInterval(mi.interval)}`);
 		}
 	}

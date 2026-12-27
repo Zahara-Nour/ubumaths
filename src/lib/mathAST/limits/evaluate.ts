@@ -166,10 +166,10 @@ function substituteValue(expr: MathNode, varName: string, value: MathNode): Math
  */
 const DOMAIN_MESSAGES = {
 	'approach-outside-domain':
-		"Le point d'approche n'est pas dans le domaine de definition de l'expression",
-	'left-undefined': "La fonction n'est pas definie a gauche du point d'approche",
-	'right-undefined': "La fonction n'est pas definie a droite du point d'approche",
-	'both-undefined': "La fonction n'est pas definie au voisinage du point d'approche"
+		"Le point d'approche n'est pas dans le domaine de définition de l'expression",
+	'left-undefined': "La fonction n'est pas définie à gauche du point d'approche",
+	'right-undefined': "La fonction n'est pas définie à droite du point d'approche",
+	'both-undefined': "La fonction n'est pas définie au voisinage du point d'approche"
 } as const;
 
 /**

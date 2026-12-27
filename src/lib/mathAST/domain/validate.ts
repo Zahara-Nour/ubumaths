@@ -159,7 +159,7 @@ function checkDivisionByZero(
 		violations.push({
 			source: 'division',
 			parameter: 'denominator',
-			constraint: 'denominateur ≠ 0',
+			constraint: 'dénominateur ≠ 0',
 			value: value,
 			messageFr: `Division par zéro : le dénominateur vaut ${value}`,
 			messageEn: `Division by zero: denominator equals ${value}`

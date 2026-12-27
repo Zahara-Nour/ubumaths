@@ -108,7 +108,7 @@ export const linearSolver: EquationSolver = {
 				equationType: 'linear',
 				strategy: 'algebraic',
 				steps: recorder.getStepsFiltered(options.verbosity),
-				error: "Impossible d'extraire les coefficients lineaires"
+				error: "Impossible d'extraire les coefficients linéaires"
 			};
 		}
 
@@ -130,7 +130,7 @@ export const linearSolver: EquationSolver = {
 				// 0 = 0: infinite solutions
 				recorder.recordStep(
 					'infinite-solutions',
-					"L'equation 0 = 0 a une infinite de solutions",
+					"L'équation 0 = 0 a une infinité de solutions",
 					equals(number('0'), number('0')),
 					equals(number('0'), number('0')),
 					'summarized'
@@ -149,7 +149,7 @@ export const linearSolver: EquationSolver = {
 			// b != 0: no solution
 			recorder.recordStep(
 				'no-solution',
-				`L'equation ${toLatex(b)} = 0 n'a pas de solution`,
+				`L'équation ${toLatex(b)} = 0 n'a pas de solution`,
 				equals(b, number('0')),
 				equals(b, number('0')),
 				'summarized'

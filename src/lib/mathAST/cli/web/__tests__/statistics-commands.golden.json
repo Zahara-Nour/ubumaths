@@ -51,15 +51,15 @@
 	{
 		"command": ".linreg 0.1 ; 0.1 ; 0.1 : 1 ; 2 ; 3",
 		"success": false,
-		"output": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
-		"typedOutput": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
+		"output": "Erreur: les valeurs X sont toutes identiques (régression impossible)",
+		"typedOutput": "Erreur: les valeurs X sont toutes identiques (régression impossible)",
 		"latex": null
 	},
 	{
 		"command": ".linreg 5,5,5 : 1,2,3",
 		"success": false,
-		"output": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
-		"typedOutput": "Erreur: les valeurs X sont toutes identiques (regression impossible)",
+		"output": "Erreur: les valeurs X sont toutes identiques (régression impossible)",
+		"typedOutput": "Erreur: les valeurs X sont toutes identiques (régression impossible)",
 		"latex": null
 	},
 	{

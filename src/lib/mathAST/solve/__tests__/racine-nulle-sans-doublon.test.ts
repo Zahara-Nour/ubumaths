@@ -64,12 +64,12 @@ describe('Cubique et quartique à racine nulle : aucun doublon', () => {
 	it('4x³ − 2x² = 0 : on factorise par x², pas par x', () => {
 		const result = solve(parseEquation('4x^3-2x^2=0'), { verbosity: 'detailed' });
 		const factorStep = result.steps.find((s) => s.rule === 'factor-common-root');
-		expect(factorStep?.description).toBe('On factorise par x^2 (racine evidente: x = 0)');
+		expect(factorStep?.description).toBe('On factorise par x^2 (racine évidente: x = 0)');
 	});
 
 	it('2x³ − 8x = 0 garde la factorisation par x', () => {
 		const result = solve(parseEquation('2x^3-8x=0'), { verbosity: 'detailed' });
 		const factorStep = result.steps.find((s) => s.rule === 'factor-common-root');
-		expect(factorStep?.description).toBe('On factorise par x (racine evidente: x = 0)');
+		expect(factorStep?.description).toBe('On factorise par x (racine évidente: x = 0)');
 	});
 });

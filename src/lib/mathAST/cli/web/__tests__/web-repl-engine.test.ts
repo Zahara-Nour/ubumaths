@@ -457,7 +457,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 			const result = engine.execute('.linreg 1,2,3 : 4,5');
 
 			expect(result.success).toBe(false);
-			expect(result.output).toContain('different');
+			expect(result.output).toContain('différent');
 		});
 
 		it('returns error for single point', () => {

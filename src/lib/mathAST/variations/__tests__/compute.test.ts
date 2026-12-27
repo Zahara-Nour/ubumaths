@@ -685,8 +685,8 @@ describe('getVariationSummary', () => {
 		const summary = getVariationSummary(result);
 
 		// Should contain French text
-		expect(summary).toContain('Etude des variations');
-		expect(summary).toContain('Derivee');
+		expect(summary).toContain('Étude des variations');
+		expect(summary).toContain('Dérivée');
 		expect(summary).toContain('Monotonie');
 	});
 

@@ -44,7 +44,7 @@ describe('la ligne ne répète plus le tableau', () => {
 		expect(texte).not.toContain('Signe de');
 		expect(texte).not.toContain('Extrema');
 		expect(texte).not.toContain('Limites aux bornes');
-		expect(texte).not.toContain('Derivee');
+		expect(texte).not.toContain('Dérivée');
 	});
 
 	it('le tableau, lui, est toujours là', () => {
