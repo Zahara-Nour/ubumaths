@@ -7,7 +7,7 @@
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
 - **Prochaine action** : le pilote est en place en prod (2026-12-27) : 103 modèles publiés, 32 objectifs dans
   « Les exercices » (#4739), 7 séries en double retirées (#4742). Reste l'étape 4, l'essai par quelques élèves, puis
-  l'étape 5 (`/series-chapitre`).
+  l'étape 5 : les 110 autres chapitres, par le skill `/objectifs-chapitre` (écrit le 2026-12-27).
 - **En attente de David** : regarder l'aperçu
   `/dashboard/teacher/contenu/templates/0be4f7e7-9e33-48b8-857c-417dcc974dae/apercu` ; dire dans quelle classe et par
   quel modèle de chapitre faire l'essai.
@@ -51,7 +51,7 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 2. Pour chaque objectif, ses deux paquets : modèles à découper, à créer, à retirer.
 3. Le site : lien objectif ↔ modèles, état calculé, boutons « M'entraîner » et « Me tester ».
 4. Essai par quelques élèves (le modèle de chapitre est en brouillon : il faudra le rendre visible à une classe).
-5. Étape ajoutée à `/series-chapitre`, puis les autres chapitres.
+5. Les 110 autres chapitres, par le skill `/objectifs-chapitre` (à part de `/series-chapitre`, David, 2026-12-27).
 
 ## Second degré (1re spé) : les 32 objectifs (validés par David le 2026-12-27)
 
