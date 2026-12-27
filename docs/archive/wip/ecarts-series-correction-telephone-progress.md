@@ -1,20 +1,17 @@
 ---
 title: Lot d'écarts series-correction-telephone (V431)
 date: 2026-12-27
-status: codé, revue puis PR
+status: fini, archivé le 2026-12-27
 ---
 
 # Lot `series-correction-telephone`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, code et tests faits, avant la PR._
+_Mis à jour le 2026-12-27, après #4740._
 
-- **État** : disposition validée par David et codée dans `ChoiceList.svelte` ; doc à jour.
-- **Prochaine action** : revue, PR, merge, puis clore le lot (V431 barré, `ecarts-lots.md`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : trois tests temporaires non suivis (`tmp-*-v431`, dans `src/lib/components/markdown/nodes/__tests__/`) à ne pas commiter.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-series-correction-telephone` · `fix/ecarts-series-correction-telephone`
+- **État** : lot fini, V431 clos ; #4740 mergée, pas encore en prod à cette date.
+- **Prochaine action** : aucune. **En attente de David** : rien. **Worktree / branche** : retirés.
 
 ## V431 : ce qui se passe
 
