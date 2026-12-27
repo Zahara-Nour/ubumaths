@@ -28,6 +28,7 @@
 	import { Switch } from '#lib/components/ui/switch/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import StudentEmail from '#lib/components/admin/StudentEmail.svelte';
+	import StudentPrivateLessons from '#lib/components/admin/StudentPrivateLessons.svelte';
 	import StudentPasswordReset from '#lib/components/admin/StudentPasswordReset.svelte';
 	import { isChildAccountEmail } from '#lib/utils/child-account.ts';
 	import StudentDeletion from '#lib/components/admin/StudentDeletion.svelte';
@@ -645,7 +646,9 @@
 				firstname: tempFirstname || null,
 				lastname: tempLastname || null,
 				role: tempRole,
-				school_id: tempSchoolId || null,
+				// Seulement si l'admin l'a changée : l'accord d'un parent a pu, fiche ouverte,
+				// passer l'élève dans l'école des cours particuliers.
+				...(changedFields.has('school') && { school_id: tempSchoolId || null }),
 				is_test: tempIsTest
 			};
 
@@ -1313,6 +1316,13 @@
 											studentId={selectedUser.id}
 											studentName={getFullName(selectedUser)}
 										/>
+										<!-- Admin seulement, comme « Inviter un élève » -->
+										{#if data.canDeleteStudents}
+											<StudentPrivateLessons
+												studentId={selectedUser.id}
+												grade={selectedUser.grade}
+											/>
+										{/if}
 									{/key}
 								{/if}
 

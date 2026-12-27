@@ -181,6 +181,8 @@ async function claim(
 		.from('private_lesson_invitations')
 		.update({ claimed_at: claimedAt })
 		.eq('token_hash', tokenHash)
+		// Un passage vise un compte existant : jamais un second compte (`transfers.ts`).
+		.is('transfer_student_id', null)
 		.is('used_at', null)
 		.is('cancelled_at', null)
 		.gt('expires_at', now.toISOString())
@@ -424,7 +426,7 @@ async function createEverything(
 }
 
 /** Étape 6 : le carnet. Son échec n'annule rien (journalisé) : le courriel part sans le lien. */
-async function openCarnet(
+export async function openCarnet(
 	service: Client,
 	classId: string,
 	consent: GrantedConsent
@@ -439,10 +441,10 @@ async function openCarnet(
 }
 
 /** Étape 7 : l'adresse de l'élève. Son échec n'annule rien et n'est pas dit au parent. */
-async function requestChildEmail(
+export async function requestChildEmail(
 	service: Client,
 	send: StudentEmailSender,
-	invitation: ClaimedInvitation,
+	invitation: { id: string; firstname: string },
 	studentId: string,
 	email: string
 ): Promise<void> {

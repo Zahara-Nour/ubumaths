@@ -10349,9 +10349,11 @@ export type Database = {
 					parent_email: string;
 					school_id: string;
 					sent_count: number;
+					student_email: string | null;
 					student_id: string | null;
 					target_class_id: string | null;
 					token_hash: string;
+					transfer_student_id: string | null;
 					used_at: string | null;
 				};
 				ComputedFields: never;
@@ -10369,9 +10371,11 @@ export type Database = {
 					parent_email: string;
 					school_id: string;
 					sent_count?: number;
+					student_email?: string | null;
 					student_id?: string | null;
 					target_class_id?: string | null;
 					token_hash: string;
+					transfer_student_id?: string | null;
 					used_at?: string | null;
 				};
 				Update: {
@@ -10388,9 +10392,11 @@ export type Database = {
 					parent_email?: string;
 					school_id?: string;
 					sent_count?: number;
+					student_email?: string | null;
 					student_id?: string | null;
 					target_class_id?: string | null;
 					token_hash?: string;
+					transfer_student_id?: string | null;
 					used_at?: string | null;
 				};
 				Relationships: [
@@ -10456,6 +10462,27 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'classes';
 						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'private_lesson_invitations_transfer_student_id_fkey';
+						columns: ['transfer_student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'private_lesson_invitations_transfer_student_id_fkey';
+						columns: ['transfer_student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'private_lesson_invitations_transfer_student_id_fkey';
+						columns: ['transfer_student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
 					}
 				];
 			};
@@ -17747,6 +17774,15 @@ export type Database = {
 				}[];
 			};
 			app_is_anti_fraud_enabled: { Args: Record<PropertyKey, never>; Returns: boolean };
+			apply_private_lesson_transfer: {
+				Args: {
+					p_ip?: unknown;
+					p_token: string;
+					p_use_target_class: boolean;
+					p_user_agent?: string;
+				};
+				Returns: Json;
+			};
 			approve_vip_card: { Args: { p_instance_id: string; p_student_id: string }; Returns: Json };
 			are_classmates: { Args: { p_user_id: string }; Returns: boolean };
 			assert_can_read_student: { Args: { p_student_id: string }; Returns: undefined };

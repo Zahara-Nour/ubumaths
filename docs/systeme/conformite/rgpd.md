@@ -710,7 +710,10 @@ _Vérifié le 2026-12-08._
 > l'identifiant au parent. Prénom et adresse du parent sont gardés dans `private_lesson_invitations`,
 > effacés 30 jours après la fin de l'invitation (cron quotidien) ; la politique de confidentialité
 > le dit (version de l'ajout, v1.5, non vérifiée le 2026-12-08 ; la page est en v1.7 depuis le
-> 2026-12-19). Le jeton du lien ne sort pas : pas de
+> 2026-12-19). Élève qui a déjà un compte (2026-12-27) : même lien, pour le seul accord
+> (`sendPrivateLessonTransferDone` ensuite) ; sa nouvelle adresse, s'il y en a une, est effacée de
+> l'invitation dès l'accord ou l'annulation.
+> Le jeton du lien ne sort pas : pas de
 > referer, chemin masqué dans l'analytique et le journal des erreurs.
 > Le courriel d'inscription dit aussi comment réinitialiser le mot de passe (PR 3). « Mot de passe
 > oublié » avec l'identifiant envoie un second courriel Brevo (`sendChildPasswordResetEmail`) à

@@ -25,6 +25,7 @@
  * - No external dependencies (Redis) required
  */
 
+import { childLoginIdOf } from '#lib/utils/child-account.ts';
 import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -873,6 +874,10 @@ export async function checkPasswordChangeRateLimitByUser(userId: string): Promis
  *
  * Prevents email-bombing a specific address and exhausting the Brevo quota
  * (which would break real signups). 3 requests per hour per email.
+ *
+ * Compte à identifiant (`noelie042`) : 10 demandes par jour pour TOUS les identifiants du même
+ * prénom, fermé en cas de panne. Sinon, l'inconnu qui tient l'adresse mal tapée d'un parent
+ * essaierait les 1 000 suffixes, et recevrait le lien au bon (audit du 2026-12-27).
  */
 export async function checkPasswordResetRateLimitByEmail(email: string): Promise<RateLimitResult> {
 	if (!email) {
@@ -887,8 +892,19 @@ export async function checkPasswordResetRateLimitByEmail(email: string): Promise
 	);
 	if (!result.allowed) {
 		logger.warn('Password-reset rate limit exceeded by email', { email: maskKey(key) });
+		return result;
 	}
-	return result;
+	const loginRoot = childLoginIdOf(email)?.replace(/[0-9]/g, '');
+	if (loginRoot === undefined) return result;
+	const rootResult = await checkRateLimitWithMessage(
+		`ratelimit:pwreset:login-root:${loginRoot}`,
+		10,
+		86_400,
+		'Trop de demandes de réinitialisation. Réessayer demain.',
+		true
+	);
+	if (!rootResult.allowed) logger.warn('Password-reset rate limit exceeded by login root');
+	return rootResult;
 }
 
 /**

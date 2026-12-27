@@ -372,6 +372,7 @@ describe('invitations de cours particulier (base locale)', () => {
 				'expires_at',
 				'firstname',
 				'grade',
+				'is_transfer',
 				'school_name'
 			]);
 			expect(invitation).toMatchObject({

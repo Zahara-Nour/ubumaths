@@ -11,6 +11,7 @@ couvre:
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
+  - src/lib/email-templates/private-lesson-transfer.ts
   - src/lib/email-templates/private-lesson-layout.ts
   - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
@@ -157,6 +158,11 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   courriel lui redit ensuite l'identifiant et lui donne le lien du carnet de liaison. On n'entre
   dans ces classes que par cette invitation : leur code n'est pas affiché et n'inscrit personne. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
   plus), « Annuler ».
+- **« Passer en cours particulier »**, sur la fiche d'un élève qui a déjà un compte : adresse d'un
+  parent, niveau, classe, et une nouvelle adresse de l'élève si besoin. Le parent reçoit un lien et
+  donne son accord ; **alors seulement** l'élève change d'école et de classe, ses anciennes classes
+  sont archivées et le carnet de liaison s'ouvre. Il garde son compte, son travail et son mot de
+  passe. D'ici là, la fiche dit « En attente du parent », avec « Renvoyer » et « Annuler la demande ».
 - **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
   leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
   restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
@@ -444,6 +450,28 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   (« Réessayez dans un instant »). École sans année en cours : même chose. Défait **en partie**
   (suppression de la classe ou du compte en échec) : la réservation n'est pas retirée (le lien
   reste bloqué 5 minutes) et le journal nomme compte et classe « à retirer » à la main.
+
+- **Passage d'un élève qui a déjà un compte** (S3 et D7 du chantier `parcours-inscription`,
+  2026-12-27) : `src/lib/components/admin/StudentPrivateLessons.svelte`, sur la fiche (admin
+  seulement), → `src/routes/api/admin/users/[id]/private-lessons/+server.ts` (GET, POST, PATCH pour
+  renvoyer, DELETE pour annuler) → `src/lib/server/private-lessons/transfers.ts`.
+  - La demande est une invitation avec `transfer_student_id` : même lien, plafonds et purge ; elle
+    figure aussi dans la liste « Cours particuliers » (« a déjà un compte »). Une seule ouverte par
+    élève.
+  - Refusée si : pas un élève validé, prénom qui n'en est pas un (l'élève peut le changer, et il
+    part dans un courriel), déjà dans une classe de l'école, adresse du parent = celle de l'élève,
+    adresse de l'élève prise, invitation ordinaire ouverte pour le même enfant (son lien créerait un
+    second compte), deux autres adresses de parents déjà actives (pas de place au carnet).
+  - Page du parent : la même route, action `accept`, l'accord seul (`TransferConsent.svelte`).
+  - Le passage : fonction SQL `apply_private_lesson_transfer`, **une transaction** (échec : rien n'a
+    changé, lien valable) : école, niveau, classe choisie ou neuve (« JADE L. », jamais
+    l'identifiant), classes des autres écoles archivées, accord avec sa preuve. Un élève mis entre-temps
+    dans une classe de l'école y reste. Réponse perdue : le serveur relit et finit.
+  - Ensuite, sans rien annuler en cas d'échec : carnet, confirmation de l'adresse de l'élève (sauf
+    si une autre a été saisie sur la fiche depuis), courriel final
+    (`src/lib/email-templates/private-lesson-transfer.ts`), **sans l'identifiant** : l'adresse du
+    parent a pu être mal tapée.
+  - Test : `tests/integration/passage-cours-particulier.test.ts`.
 
 - **Limites connues** (revues de la PR 3, 2026-11-25) :
   - une fonction tuée en route (délai de Vercel, crash) entre le compte et `used_at` laisse un

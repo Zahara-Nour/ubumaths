@@ -3,6 +3,7 @@
 
   Le parent crée l'espace de son enfant : prénom déjà écrit (non modifiable), mot de passe
   (deux fois), CGU, accord du parent (même texte à tout âge) → identifiant affiché, et redit par courriel.
+  Élève qui a déjà un compte : l'accord seul (`TransferConsent.svelte`).
   Le jeton est dans l'adresse : aucun referer ne part de cette page (N3, audit de la PR 2).
 -->
 <script lang="ts">
@@ -16,6 +17,7 @@
 	import * as Alert from '#lib/components/ui/alert/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MyPasswordInput from '#lib/components/MyPasswordInput.svelte';
+	import TransferConsent from './TransferConsent.svelte';
 	import { CircleCheck, CircleAlert, Loader2 } from '@lucide/svelte';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -44,7 +46,11 @@
 </script>
 
 <svelte:head>
-	<title>Créer l'espace de votre enfant — Chiphre</title>
+	<title
+		>{invitation?.isTransfer || (form && 'transferred' in form)
+			? 'Votre accord'
+			: "Créer l'espace de votre enfant"} — Chiphre</title
+	>
 	<!-- Le jeton est dans l'adresse : le Referer ne porte que l'origine du site, jamais le
 	     chemin. Pas `no-referrer` : un formulaire envoyé avant le JavaScript partirait avec
 	     `Origin: null`, refusé par csrfHandle (écart E98). -->
@@ -100,6 +106,24 @@
 			<Card.Footer class="justify-center">
 				<Button variant="outline" href={resolve('auth/login')}>Aller à la connexion</Button>
 			</Card.Footer>
+		{:else if form && 'transferred' in form && form.transferred}
+			<Card.Header>
+				<div class="flex flex-col items-center gap-3 text-center">
+					<CircleCheck class="h-12 w-12 text-primary" />
+					<Card.Title class="text-2xl"
+						><h1 class="text-2xl! leading-none!">Merci, c'est fait</h1></Card.Title
+					>
+				</div>
+			</Card.Header>
+			<Card.Content class="space-y-3 text-center text-sm text-muted-foreground">
+				<p>
+					{form.childFirstname} utilise maintenant Chiphre pour ses cours particuliers, avec le même compte
+					et le même mot de passe.
+				</p>
+				{#if form.carnetSent}
+					<p>Un courriel vient de vous envoyer le lien de votre carnet de liaison. Gardez-le.</p>
+				{/if}
+			</Card.Content>
 		{:else if linkInvalid}
 			<Card.Header>
 				<div class="flex flex-col items-center gap-3 text-center">
@@ -117,6 +141,15 @@
 					<p>Demandez-en un nouveau à votre professeur.</p>
 				{/if}
 			</Card.Content>
+		{:else if invitation?.isTransfer}
+			<TransferConsent
+				firstname={invitation.firstname}
+				schoolName={invitation.schoolName}
+				gradeLabel={invitation.gradeLabel}
+				expires={formatDate(invitation.expiresAt)}
+				error={form && 'error' in form ? form.error : undefined}
+				consentError={fieldError('consent')}
+			/>
 		{:else if invitation}
 			<Card.Header>
 				<Card.Title class="text-center text-3xl"
