@@ -35,6 +35,8 @@ SvelteKit ne remet en haut, ne mémorise et ne rétablit que la fenêtre. Passag
 
 - **Nominal** : un clic vers une autre page l'ouvre en haut, tableau de bord et reste du site.
 - **Retour (question posée)** : « Précédent » retrouve la page là où on l'avait laissée.
-- **Limite** : même page dont seule l'adresse change (filtre, onglet, `?page=2`) : rien ne bouge ;
-  lien vers une ancre (`#…`) : l'ancre reste visée.
+- **Nominal** : page suivante d'une liste (`/shtam?page=2`) : en haut aussi. Aujourd'hui on arrive
+  tout en bas de la page 2 du Shtam.
+- **Limite** : filtre ou onglet qui change l'adresse sans changer de page : rien ne bouge.
+- **Limite** : lien vers une ancre (`#…`) : l'ancre reste visée.
 - **Limite** : au retour, si la page est devenue plus courte, on s'arrête à son bas.
