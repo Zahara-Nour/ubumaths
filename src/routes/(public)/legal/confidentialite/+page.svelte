@@ -71,6 +71,14 @@
 							<td>Exécution du contrat</td>
 						</tr>
 						<tr>
+							<td>
+								Adresse e-mail personnelle d'un élève qui a un identifiant (facultative, donnée par
+								son parent ou l'enseignant, puis confirmée par l'élève)
+							</td>
+							<td>Se connecter et retrouver un mot de passe oublié</td>
+							<td>Exécution du contrat</td>
+						</tr>
+						<tr>
 							<td>Photo de profil (avatar)</td>
 							<td>Personnalisation du compte</td>
 							<td>Exécution du contrat</td>
@@ -402,6 +410,13 @@
 								Tant que l'élève est dans une classe ; effacée 90 jours après qu'il n'est plus dans
 								aucune classe, aussitôt si le destinataire indique ne pas être le parent ou si
 								l'enseignant la retire
+							</td>
+						</tr>
+						<tr>
+							<td>Adresse e-mail personnelle d'un élève qui a un identifiant</td>
+							<td>
+								Avec le compte, ou dès son retrait par l'enseignant ; jamais confirmée, effacée 30
+								jours après l'expiration du lien (valable 7 jours)
 							</td>
 						</tr>
 						<tr>

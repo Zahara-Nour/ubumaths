@@ -173,24 +173,25 @@ export const actions = {
 
 		// Limiteurs de débit (singleton globalThis, résistant au HMR).
 		// Levés seulement sous `pnpm dev` depuis la boucle locale (cf. local-login-rate-limit.ts).
+		// La limite par adresse compte ce qui est TAPÉ, jamais le compte trouvé : un compteur
+		// commun à l'identifiant et à l'adresse personnelle dirait, par son blocage, que les deux
+		// désignent le même élève.
+		const typedEmail = validation.data.email;
 		const ip = getClientAddress();
 		if (!skipsLoginRateLimit(dev, ip)) {
 			const ipLimit = await checkLoginRateLimitByIP(ip);
 			if (!ipLimit.allowed) {
 				return fail(429, { error: ipLimit.message, email: typedIdentifier });
 			}
-		}
 
-		// Adresse personnelle confirmée d'un compte à identifiant → adresse du compte. Avant la
-		// limite par adresse : les deux façons de se connecter partagent le même compteur.
-		const email = await resolveLoginEmail(createServiceRoleClient, validation.data.email);
-
-		if (!skipsLoginRateLimit(dev, ip)) {
-			const emailLimit = await checkLoginRateLimitByEmail(email);
+			const emailLimit = await checkLoginRateLimitByEmail(typedEmail);
 			if (!emailLimit.allowed) {
 				return fail(429, { error: emailLimit.message, email: typedIdentifier });
 			}
 		}
+
+		// Adresse personnelle confirmée d'un compte à identifiant → adresse du compte.
+		const email = await resolveLoginEmail(createServiceRoleClient, typedEmail);
 
 		// Sign in on the server - this is the key!
 		// The server Supabase client will set cookies via the cookie handlers
@@ -217,7 +218,7 @@ export const actions = {
 		logger.info('Email/password login successful for:', email);
 
 		// Seuls les échecs consécutifs comptent pour la limite par adresse.
-		await clearLoginRateLimitByEmail(email);
+		await clearLoginRateLimitByEmail(typedEmail);
 
 		// Cookies posés. Retour à la page demandée : le formulaire porte `redirectTo` dans un
 		// champ caché (l'action `?/login` efface la query de la page).

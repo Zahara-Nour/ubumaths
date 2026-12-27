@@ -29,7 +29,7 @@
  *    parent, son lien est émis. Activation en échec : journalisée, le prof l'active à la main.
  * 7. Adresse de l'élève, si le parent l'a donnée (chantier `parcours-inscription`, S4) : la
  *    demande est enregistrée et le courriel de confirmation part à l'élève. Refusée (adresse déjà
- *    prise) ou en panne : le compte reste, rien n'est dit au parent. Celle du parent lui-même est
+ *    prise : la fiche le dit au prof) ou en panne : le compte reste, rien n'est dit au parent. Celle du parent lui-même est
  *    refusée AVANT toute création.
  * 8. UN courriel final au parent : identifiant, adresse de connexion, lien du carnet. Son échec
  *    n'annule rien ; le lien du carnet est alors révoqué et le passage de nuit en envoie un.
@@ -450,7 +450,8 @@ async function requestChildEmail(
 		const outcome = await requestStudentEmail(service, send, {
 			studentId,
 			firstname: invitation.firstname,
-			email
+			email,
+			recordTaken: true
 		});
 		if (!outcome.ok) {
 			logger.warn(`[Invitation ${invitation.id}] Adresse de l’élève refusée : ${outcome.reason}`);

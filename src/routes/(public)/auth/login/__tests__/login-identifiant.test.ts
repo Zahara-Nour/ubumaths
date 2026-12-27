@@ -80,7 +80,7 @@ describe('/auth/login — identifiant de l’enfant', () => {
 		expect(signInWithPassword).not.toHaveBeenCalled();
 	});
 
-	it('adresse personnelle confirmée → le compte de l’enfant, avec le même compteur (S4)', async () => {
+	it('adresse personnelle confirmée → le compte de l’enfant ; compteur de l’adresse TAPÉE (S4)', async () => {
 		vi.mocked(resolveLoginEmail).mockResolvedValueOnce(`noelie42@${CHILD_ACCOUNT_DOMAIN}`);
 		const { res, signInWithPassword } = await login('Noelie@Example.com');
 		expect(resolveLoginEmail).toHaveBeenLastCalledWith(expect.any(Function), 'noelie@example.com');
@@ -88,7 +88,8 @@ describe('/auth/login — identifiant de l’enfant', () => {
 			email: `noelie42@${CHILD_ACCOUNT_DOMAIN}`,
 			password: 'secret'
 		});
-		expect(checkLoginRateLimitByEmail).toHaveBeenLastCalledWith(`noelie42@${CHILD_ACCOUNT_DOMAIN}`);
+		// Un compteur commun révélerait que l'adresse et l'identifiant sont le même élève.
+		expect(checkLoginRateLimitByEmail).toHaveBeenLastCalledWith('noelie@example.com');
 		// L'identifiant n'est jamais révélé à qui tape l'adresse.
 		expect(res).toMatchObject({ data: { email: 'Noelie@Example.com' } });
 		expect(JSON.stringify(res)).not.toContain('noelie42');

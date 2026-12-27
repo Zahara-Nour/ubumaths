@@ -642,14 +642,15 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 		expect((await confirmStudentEmail(service, eleves[0].token)).ok).toBe(true);
 		expect((await getStudentEmailState(service, outcome.studentId)).email).toBe(email);
 
-		// Prise : le compte d'un autre enfant est créé sans elle, et rien ne le dit.
+		// Prise : le compte est créé sans elle ; le parent n'en sait rien, la fiche le dit au prof.
 		const autre = await valider((await inviter()).token, expediteurFinal, undefined, email);
 		if (!autre.ok) throw new Error(autre.reason);
 		expect(autre).not.toHaveProperty('studentEmail');
 		expect(eleves).toHaveLength(1);
 		expect(await getStudentEmailState(service, autre.studentId)).toMatchObject({
 			email: null,
-			pendingEmail: null
+			pendingEmail: email,
+			pendingTaken: true
 		});
 	});
 

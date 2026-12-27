@@ -283,6 +283,14 @@ Une invitation finie (utilisée, annulée, expirée) est **effacée 30 jours apr
 cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; écrans et écritures du
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 
+**Adresse personnelle d'un élève** (migration `20261227102615`, chantier `parcours-inscription`) :
+`student_emails`, une ligne par élève : adresse confirmée (unique) et demande en attente (échéance,
+envoi, `pending_taken` quand elle sert à un autre compte). Lue par le prof, l'admin et l'élève
+lui-même, jamais l'empreinte du lien (droits par colonne) ; aucune écriture par un compte connecté.
+`resolve_student_login_email` et `student_email_is_taken` : `service_role` seul. Effacée avec le compte ;
+demande jamais confirmée effacée 30 jours après son échéance. Test :
+`tests/integration/adresse-personnelle-eleve.test.ts` ; usage : [auth.md](auth.md#ladresse-personnelle-de-lélève).
+
 **Groupes de la classe** (ADR 0054, migration `20261211115426`, chantier `groupes-eleves`) :
 `class_groups` (nom de 1 à 40 caractères sans espace en bord, unique dans la classe casse
 ignorée, 12 au plus par classe → `GR001`) et `class_group_members` (clé primaire

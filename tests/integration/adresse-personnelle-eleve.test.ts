@@ -29,6 +29,7 @@ import type { Database } from '#lib/types/database.ts';
 import { createChildAuthUser, createParentRequest } from '#lib/server/child-registration.ts';
 import { findChildResetTarget } from '#lib/server/child-password.ts';
 import {
+	cancelPendingStudentEmail,
 	confirmStudentEmail,
 	getStudentEmailState,
 	purgeStaleStudentEmails,
@@ -226,7 +227,8 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 				email,
 				pendingEmail: null,
 				pendingExpiresAt: null,
-				pendingSentAt: null
+				pendingSentAt: null,
+				pendingTaken: false
 			});
 			expect(await seConnecte(email)).toBe(true);
 			expect(await seConnecte(a.compte)).toBe(true);
@@ -289,6 +291,61 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 		});
 	});
 
+	describe('compte ouvert après coup avec l’adresse confirmée d’un élève', () => {
+		it('non confirmé : l’élève garde sa connexion ; confirmé : il ouvre ce compte-là', async () => {
+			const a = await enfant();
+			const email = adresse();
+			await donner(a.id, email);
+			const { data } = await service.auth.admin.createUser({
+				email,
+				password: 'Zz-Second-2026!',
+				email_confirm: false
+			});
+			comptes.push(data.user!.id);
+			expect(await resolveLoginEmail(() => service, email)).toBe(a.compte);
+
+			await service.auth.admin.updateUserById(data.user!.id, { email_confirm: true });
+			expect(await resolveLoginEmail(() => service, email)).toBe(email);
+			expect(await seConnecte(a.compte)).toBe(true);
+		});
+	});
+
+	describe('échec au milieu du remplacement d’une vraie adresse', () => {
+		it('profil refusé : l’ancienne adresse revient, le même lien resservira', async () => {
+			const a = await eleveAdresse();
+			const nouvelle = adresse('nouveau');
+			await demander(a.id, nouvelle);
+			// Même client, sauf l'écriture du profil, qui échoue une fois.
+			const enPanne = new Proxy(service, {
+				get(cible, cle) {
+					if (cle !== 'from') return Reflect.get(cible, cle);
+					return (table: 'profiles') => {
+						const vraie = cible.from(table);
+						if (table !== 'profiles') return vraie;
+						const refus = { data: null, error: { code: '23505' } };
+						return { update: () => ({ eq: () => ({ select: async () => refus }) }) };
+					};
+				}
+			});
+			expect(await confirmStudentEmail(enPanne, envois[0].token)).toEqual({
+				ok: false,
+				reason: 'server_error'
+			});
+			expect(await seConnecte(a.compte)).toBe(true);
+			expect(await seConnecte(nouvelle)).toBe(false);
+
+			expect((await confirmStudentEmail(service, envois[0].token)).ok).toBe(true);
+			expect(await seConnecte(nouvelle)).toBe(true);
+		});
+
+		it('adresse déjà écrite dans le profil d’un autre élève : prise, avant toute écriture', async () => {
+			const [a, b] = [await eleveAdresse(), await eleveAdresse()];
+			const visee = adresse();
+			await service.from('profiles').update({ email: visee }).eq('id', b.id);
+			expect(await demander(a.id, visee)).toEqual({ ok: false, reason: 'taken' });
+		});
+	});
+
 	describe('refus', () => {
 		it('adresse prise par un autre compte, de connexion ou confirmée', async () => {
 			const [a, b, c] = [await enfant(), await enfant(), await eleveAdresse()];
@@ -327,6 +384,11 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 				reason: 'invalid'
 			});
 			expect(await resolveLoginEmail(() => service, email)).toBe(a.compte);
+			// La fiche du second le dit au prof.
+			expect(await getStudentEmailState(service, b.id)).toMatchObject({
+				pendingEmail: email,
+				pendingTaken: true
+			});
 		});
 	});
 
@@ -344,6 +406,32 @@ describe('adresse personnelle d’un élève (base locale)', () => {
 			expect(await confirmStudentEmail(service, envois[1].token, apres)).toEqual(invalide);
 			expect(await seConnecte(email)).toBe(false);
 			expect((await confirmStudentEmail(service, envois[1].token)).ok).toBe(true);
+		});
+
+		it('demande annulée : le lien meurt, l’adresse déjà confirmée reste', async () => {
+			const [a, b] = [await enfant(), await enfant()];
+			const gardee = adresse();
+			await donner(a.id, gardee);
+			for (const id of [a.id, b.id]) {
+				await demander(id, adresse());
+				await cancelPendingStudentEmail(service, id);
+				expect((await confirmStudentEmail(service, envois.at(-1)!.token)).ok).toBe(false);
+			}
+			expect(await getStudentEmailState(service, a.id)).toMatchObject({
+				email: gardee,
+				pendingEmail: null
+			});
+		});
+
+		it('adresse devenue celle d’un parent depuis l’envoi : refusée au clic', async () => {
+			const a = await enfant();
+			const email = adresse();
+			await demander(a.id, email);
+			await createParentRequest(service, a.id, email);
+			expect(await confirmStudentEmail(service, envois[0].token)).toEqual({
+				ok: false,
+				reason: 'invalid'
+			});
 		});
 
 		it('courriel refusé : la demande reste, dite « pas partie »', async () => {

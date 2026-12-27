@@ -6,7 +6,8 @@
  *
  * - GET : adresse confirmée et demande en attente ;
  * - POST `{ email }` : l'ajoute, la change ou renvoie le lien (sans effet avant le clic) ;
- * - DELETE : retire l'adresse confirmée d'un compte à identifiant et la demande en attente.
+ * - DELETE : retire l'adresse confirmée d'un compte à identifiant et la demande en attente ;
+ *   `?pending=1` : annule la demande seule.
  *
  * Security: Teacher OR Admin role (D6 : jamais l'élève), target must be an approved student
  * (`verifyTeacherStudent`, comme `../password`). Aucune adresse au journal.
@@ -23,6 +24,7 @@ import { verifyTeacherStudent } from '#lib/server/middleware/student-access.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { sendStudentEmailConfirmation } from '#lib/server/email/brevo.ts';
 import {
+	cancelPendingStudentEmail,
 	getStudentEmailState,
 	removeStudentEmail,
 	requestStudentEmail,
@@ -112,7 +114,13 @@ export const POST: RequestHandler = async (event) => {
 
 export const DELETE: RequestHandler = async (event) => {
 	const student = await requireStudent(event);
-	await orFail(removeStudentEmail(createServiceRoleClient(), student.id));
+	const service = createServiceRoleClient();
+	const pendingOnly = event.url.searchParams.get('pending') === '1';
+	await orFail<unknown>(
+		pendingOnly
+			? cancelPendingStudentEmail(service, student.id)
+			: removeStudentEmail(service, student.id)
+	);
 	return Response.json(
 		await orFail(getStudentEmailState(event.locals.supabase, student.id)),
 		NO_STORE

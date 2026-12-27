@@ -5,12 +5,19 @@ import { page, userEvent } from 'vitest/browser';
 import StudentEmail from '../StudentEmail.svelte';
 
 const ELEVE = '550e8400-e29b-41d4-a716-446655440001';
-const VIDE = { email: null, pendingEmail: null, pendingExpiresAt: null, pendingSentAt: null };
+const VIDE = {
+	email: null,
+	pendingEmail: null,
+	pendingExpiresAt: null,
+	pendingSentAt: null,
+	pendingTaken: false
+};
 const EN_ATTENTE = {
 	email: null,
 	pendingEmail: 'noelie@exemple.fr',
 	pendingExpiresAt: '2099-01-01T00:00:00Z',
-	pendingSentAt: '2026-12-27T10:00:00Z'
+	pendingSentAt: '2026-12-27T10:00:00Z',
+	pendingTaken: false
 };
 
 describe('StudentEmail', () => {
@@ -67,6 +74,27 @@ describe('StudentEmail', () => {
 		await expect.element(page.getByText('noelie@exemple.fr')).not.toBeInTheDocument();
 		expect(fetchMock).toHaveBeenLastCalledWith(
 			`/api/admin/users/${ELEVE}/email`,
+			expect.objectContaining({ method: 'DELETE' })
+		);
+	});
+
+	it('adresse prise (saisie par le parent) → le prof l’apprend ici', async () => {
+		repondre({ ...EN_ATTENTE, pendingSentAt: null, pendingTaken: true });
+		await render(StudentEmail, { studentId: ELEVE, hasLoginId: true });
+		await expect.element(page.getByText('sert déjà à un autre compte')).toBeVisible();
+	});
+
+	it('« Annuler » une demande garde l’adresse confirmée', async () => {
+		repondre(
+			{ ...EN_ATTENTE, email: 'ancienne@example.com' },
+			{ ...VIDE, email: 'ancienne@example.com' }
+		);
+		await render(StudentEmail, { studentId: ELEVE, hasLoginId: true });
+		await userEvent.click(page.getByRole('button', { name: 'Annuler' }));
+		await expect.element(page.getByText('noelie@exemple.fr')).not.toBeInTheDocument();
+		await expect.element(page.getByText('ancienne@example.com')).toBeVisible();
+		expect(fetchMock).toHaveBeenLastCalledWith(
+			`/api/admin/users/${ELEVE}/email?pending=1`,
 			expect.objectContaining({ method: 'DELETE' })
 		);
 	});

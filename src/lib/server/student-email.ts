@@ -44,6 +44,8 @@ export interface StudentEmailState {
 	pendingExpiresAt: string | null;
 	/** Null : le courriel de confirmation n'est pas parti. */
 	pendingSentAt: string | null;
+	/** L'adresse en attente est celle d'un autre compte : aucun lien actif. */
+	pendingTaken: boolean;
 }
 
 /**
@@ -71,7 +73,8 @@ const NO_PENDING = {
 	pending_email: null,
 	token_hash: null,
 	expires_at: null,
-	email_sent_at: null
+	email_sent_at: null,
+	pending_taken: false
 } as const;
 
 const logger = createServerLogger('server/student-email');
@@ -143,57 +146,32 @@ async function readAccount(service: Client, studentId: string) {
 	return data.user;
 }
 
-/** État pour la fiche de l'élève. Client de l'appelant : la RLS borne la lecture. */
-export async function getStudentEmailState(
-	client: Client,
-	studentId: string
-): Promise<StudentEmailState> {
-	const { data, error } = await client
-		.from('student_emails')
-		.select('email, pending_email, expires_at, email_sent_at')
-		.eq('student_id', studentId)
-		.maybeSingle();
-	if (error) throw failure('Adresse de l’élève', error.code);
-	return {
-		email: data?.email ?? null,
-		pendingEmail: data?.pending_email ?? null,
-		pendingExpiresAt: data?.expires_at ?? null,
-		pendingSentAt: data?.email_sent_at ?? null
-	};
+async function readProfileEmail(service: Client, studentId: string): Promise<string | null> {
+	const { data, error } = await service
+		.from('profiles')
+		.select('email')
+		.eq('id', studentId)
+		.single();
+	if (error) throw failure('Profil', error.code);
+	return data.email?.toLowerCase() ?? null;
 }
 
-/**
- * Enregistre l'adresse en attente et envoie le lien de confirmation. Sert aussi à renvoyer :
- * l'ancien lien ne marche plus. Courriel refusé : la demande reste, à renvoyer.
- */
-export async function requestStudentEmail(
+/** Écrit la demande en attente, à la place de la précédente ; l'adresse confirmée reste. */
+async function savePending(
 	service: Client,
-	send: StudentEmailSender,
-	input: { studentId: string; firstname: string; email: string },
-	now: Date = new Date()
-): Promise<RequestStudentEmailOutcome> {
-	const { studentId, email } = input;
-	const user = await readAccount(service, studentId);
-	const { email: confirmed } = await getStudentEmailState(service, studentId);
-	const isAccountEmail = user.email?.toLowerCase() === email && !!user.email_confirmed_at;
-	if (confirmed === email || isAccountEmail) return { ok: false, reason: 'already' };
-
-	const parents = await parentEmails(service, studentId);
-	if (parents.some((parent) => isSameMailbox(parent, email))) {
-		return { ok: false, reason: 'parent' };
-	}
-	if (await isTaken(service, email, studentId)) return { ok: false, reason: 'taken' };
-
-	const token = randomBytes(32).toString('base64url');
-	const tokenHash = sha256Hex(token);
-	const expiresAt = new Date(now.getTime() + STUDENT_EMAIL_VALIDITY_DAYS * DAY_MS);
+	studentId: string,
+	email: string,
+	expiresAt: Date,
+	link: { tokenHash: string } | { taken: true }
+): Promise<void> {
 	const { data, error } = await service
 		.from('student_emails')
 		.upsert(
 			{
 				student_id: studentId,
 				pending_email: email,
-				token_hash: tokenHash,
+				token_hash: 'tokenHash' in link ? link.tokenHash : null,
+				pending_taken: 'taken' in link,
 				expires_at: expiresAt.toISOString(),
 				email_sent_at: null
 			},
@@ -201,6 +179,79 @@ export async function requestStudentEmail(
 		)
 		.select('student_id');
 	if (error || data?.length !== 1) throw failure('Demande non enregistrée', error?.code);
+}
+
+/** Le lien d'une adresse prise entre-temps meurt ; la fiche dit pourquoi. */
+async function markPendingTaken(
+	service: Client,
+	studentId: string,
+	tokenHash: string
+): Promise<void> {
+	const { error } = await service
+		.from('student_emails')
+		.update({ token_hash: null, pending_taken: true })
+		.eq('student_id', studentId)
+		.eq('token_hash', tokenHash)
+		.select('student_id');
+	if (error) logger.error(`[Élève ${studentId}] Adresse prise non notée : ${error.code}`);
+}
+
+/** État pour la fiche de l'élève. Client de l'appelant : la RLS borne la lecture. */
+export async function getStudentEmailState(
+	client: Client,
+	studentId: string
+): Promise<StudentEmailState> {
+	const { data, error } = await client
+		.from('student_emails')
+		.select('email, pending_email, expires_at, email_sent_at, pending_taken')
+		.eq('student_id', studentId)
+		.maybeSingle();
+	if (error) throw failure('Adresse de l’élève', error.code);
+	return {
+		email: data?.email ?? null,
+		pendingEmail: data?.pending_email ?? null,
+		pendingExpiresAt: data?.expires_at ?? null,
+		pendingSentAt: data?.email_sent_at ?? null,
+		pendingTaken: data?.pending_taken ?? false
+	};
+}
+
+/**
+ * Enregistre l'adresse en attente et envoie le lien de confirmation. Sert aussi à renvoyer :
+ * l'ancien lien ne marche plus. Courriel refusé : la demande reste, à renvoyer.
+ * `recordTaken` (saisie du parent, à qui l'on ne dit rien) : une adresse prise est gardée sans
+ * lien, pour que la fiche le dise au prof.
+ */
+export async function requestStudentEmail(
+	service: Client,
+	send: StudentEmailSender,
+	input: { studentId: string; firstname: string; email: string; recordTaken?: boolean },
+	now: Date = new Date()
+): Promise<RequestStudentEmailOutcome> {
+	const { studentId, email } = input;
+	const user = await readAccount(service, studentId);
+	const { email: confirmed } = await getStudentEmailState(service, studentId);
+	const isAccountEmail =
+		user.email?.toLowerCase() === email &&
+		!!user.email_confirmed_at &&
+		(await readProfileEmail(service, studentId)) === email;
+	if (confirmed === email || isAccountEmail) return { ok: false, reason: 'already' };
+
+	const parents = await parentEmails(service, studentId);
+	if (parents.some((parent) => isSameMailbox(parent, email))) {
+		return { ok: false, reason: 'parent' };
+	}
+	const expiresAt = new Date(now.getTime() + STUDENT_EMAIL_VALIDITY_DAYS * DAY_MS);
+	if (await isTaken(service, email, studentId)) {
+		if (input.recordTaken) {
+			await savePending(service, studentId, email, expiresAt, { taken: true });
+		}
+		return { ok: false, reason: 'taken' };
+	}
+
+	const token = randomBytes(32).toString('base64url');
+	const tokenHash = sha256Hex(token);
+	await savePending(service, studentId, email, expiresAt, { tokenHash });
 
 	const sent = await send(email, {
 		firstname: input.firstname,
@@ -256,12 +307,14 @@ async function confirmAlias(
 
 /**
  * Compte à vraie adresse : le lien est RÉSERVÉ d'abord (jeton retiré), pour qu'une adresse
- * remplacée entre-temps par le prof ne s'applique pas ; rendu si l'écriture échoue.
+ * remplacée entre-temps par le prof ne s'applique pas ; rendu si l'écriture échoue. Le profil
+ * en échec remet l'ancienne adresse dans l'authentification : l'élève ne reste pas entre deux.
  */
 async function replaceAccountEmail(
 	service: Client,
 	row: { student_id: string; pending_email: string },
-	tokenHash: string
+	tokenHash: string,
+	previousEmail: string | undefined
 ): Promise<boolean> {
 	const { data: claimed, error: claimError } = await service
 		.from('student_emails')
@@ -279,13 +332,23 @@ async function replaceAccountEmail(
 			email_confirm: true
 		});
 		if (authError) throw failure('Adresse du compte', authError.code);
-		// Un second essai après un échec ici refait la même écriture : sans danger.
 		const { data: profile, error: profileError } = await service
 			.from('profiles')
 			.update({ email: row.pending_email })
 			.eq('id', row.student_id)
 			.select('id');
-		if (profileError || profile?.length !== 1) throw failure('Profil', profileError?.code);
+		if (profileError || profile?.length !== 1) {
+			if (previousEmail) {
+				const { error: undoError } = await service.auth.admin.updateUserById(row.student_id, {
+					email: previousEmail,
+					email_confirm: true
+				});
+				if (undoError) {
+					logger.error(`[Élève ${row.student_id}] Ancienne adresse NON remise : ${undoError.code}`);
+				}
+			}
+			throw failure('Profil', profileError?.code);
+		}
 	} catch (err) {
 		const { error } = await service
 			.from('student_emails')
@@ -332,6 +395,13 @@ export async function confirmStudentEmail(
 
 		if (await isTaken(service, pending.pending_email, pending.student_id)) {
 			logger.warn(`[Élève ${row.student_id}] Adresse prise avant sa confirmation`);
+			await markPendingTaken(service, row.student_id, tokenHash);
+			return { ok: false, reason: 'invalid' };
+		}
+		// Un parent a pu donner cette adresse (carnet, consentement) depuis l'envoi.
+		const parents = await parentEmails(service, row.student_id);
+		if (parents.some((parent) => isSameMailbox(parent, pending.pending_email))) {
+			logger.warn(`[Élève ${row.student_id}] Adresse devenue celle d'un parent`);
 			return { ok: false, reason: 'invalid' };
 		}
 
@@ -339,7 +409,7 @@ export async function confirmStudentEmail(
 		const isChild = isChildUser(user);
 		const done = isChild
 			? await confirmAlias(service, pending, tokenHash, now)
-			: await replaceAccountEmail(service, pending, tokenHash);
+			: await replaceAccountEmail(service, pending, tokenHash, user.email);
 		if (!done) return { ok: false, reason: 'invalid' };
 
 		if (isChild) await dropResetToken(service, row.student_id);
@@ -364,6 +434,25 @@ export async function removeStudentEmail(service: Client, studentId: string): Pr
 	if (!data?.length) return false;
 	if (data[0].email) await dropResetToken(service, studentId);
 	return true;
+}
+
+/** Annule la demande en attente ; l'adresse confirmée, s'il y en a une, reste. */
+export async function cancelPendingStudentEmail(service: Client, studentId: string): Promise<void> {
+	const kept = await service
+		.from('student_emails')
+		.update(NO_PENDING)
+		.eq('student_id', studentId)
+		.not('email', 'is', null)
+		.select('student_id');
+	if (kept.error) throw failure('Annulation', kept.error.code);
+	if (kept.data?.length) return;
+	const dropped = await service
+		.from('student_emails')
+		.delete()
+		.eq('student_id', studentId)
+		.is('email', null)
+		.select('student_id');
+	if (dropped.error) throw failure('Annulation', dropped.error.code);
 }
 
 /** Efface les demandes jamais confirmées, 30 jours après leur échéance. Rend leur nombre. */

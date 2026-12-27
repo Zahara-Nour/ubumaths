@@ -59,6 +59,9 @@ async function sendChildResetLink(childEmail: string): Promise<void> {
 	}
 	const token = await createChildResetToken(service, target.userId);
 	if (!token) return;
+	// L'adresse a pu être retirée ou changée pendant ce temps : le lien n'y part plus.
+	const still = await findChildResetTarget(service, childEmail);
+	if (!still.ok || still.email !== target.email) return;
 	const sent = await sendChildPasswordResetEmail(target.email, {
 		childFirstname: target.firstname,
 		loginId: target.loginId,
@@ -85,17 +88,17 @@ export const actions = {
 			return fail(400, { error: validation.error.issues[0].message, email: rawEmail });
 		}
 		const startedAt = Date.now();
-		// Adresse personnelle d'un compte à identifiant → adresse du compte : même chemin et même
-		// compteur que l'identifiant.
-		const email = await resolveLoginEmail(createServiceRoleClient, validation.data.email);
 
 		// If rate-limited, return the SAME generic success (don't leak the limit state
 		// or the account's existence) but skip sending.
-		const [ipLimit, emailLimit] = await Promise.all([
-			checkPasswordResetRateLimitByIP(getClientAddress()),
-			checkPasswordResetRateLimitByEmail(email)
-		]);
-		if (!ipLimit.allowed || !emailLimit.allowed) {
+		const ipLimit = await checkPasswordResetRateLimitByIP(getClientAddress());
+		// Adresse personnelle d'un compte à identifiant → adresse du compte : même chemin et même
+		// compteur que l'identifiant (la réponse, neutre, ne montre jamais qu'il est atteint).
+		// Après la limite par IP : pas de lecture en base sans plafond.
+		const email = ipLimit.allowed
+			? await resolveLoginEmail(createServiceRoleClient, validation.data.email)
+			: validation.data.email;
+		if (!ipLimit.allowed || !(await checkPasswordResetRateLimitByEmail(email)).allowed) {
 			logger.warn('Password reset rate limited');
 			await waitForResponseFloor(startedAt, RESPONSE_FLOOR_MS);
 			return GENERIC_SUCCESS;

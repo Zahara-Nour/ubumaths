@@ -61,8 +61,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/auth/register/invitation/[token]/+page.server',
 	// Connexion et mot de passe oublié : adresse personnelle confirmée d'un compte à identifiant
 	// → adresse du compte (RPC réservée à service_role ; réponse jamais rendue au visiteur)
-	'/auth/login/+page.server',
-	'/auth/reset-password/',
+	'lib/server/student-email.ts',
+	'/auth/reset-password/+page.server',
+	'/auth/reset-password/parent/+page.server',
 	// Adresse de l'élève : table écrite par le serveur seul, APRÈS la forme du jeton et la
 	// limite de débit (clic du courriel) ou la garde prof/admin (fiche de l'élève)
 	'/auth/confirm-email/[token]/+page.server',

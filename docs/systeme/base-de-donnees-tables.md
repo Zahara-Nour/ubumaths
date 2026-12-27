@@ -6,7 +6,7 @@
 
 272 tables · 25 vues · 423 fonctions. Colonne suivie de `?` : peut être nulle.
 
-## Établissement et personnes (30)
+## Établissement et personnes (31)
 
 ### `academic_periods`
 
@@ -141,6 +141,12 @@ Liens : `school_id` → `schools`
 `stopped_at` · `stopped_by?` · `student_id`
 
 Liens : `stopped_by` → `profiles` · `student_id` → `profiles`
+
+### `student_emails`
+
+`confirmed_at?` · `created_at` · `email?` · `email_sent_at?` · `expires_at?` · `pending_email?` · `pending_taken` · `student_id` · `token_hash?`
+
+Liens : `student_id` → `profiles`
 
 ### `student_warnings`
 
@@ -1595,14 +1601,6 @@ Liens : `teacher_id` → `profiles`
 ### `web_vital_samples`
 
 `created_at` · `device_type` · `id` · `metric` · `route` · `value`
-
-## ⚠️ Sans domaine (1)
-
-### `student_emails`
-
-`confirmed_at?` · `created_at` · `email?` · `email_sent_at?` · `expires_at?` · `pending_email?` · `student_id` · `token_hash?`
-
-Liens : `student_id` → `profiles`
 
 ## Vues (25)
 

@@ -429,6 +429,11 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
      n'annule rien ; l'écran affiche l'identifiant dans tous les cas, et le lien du carnet, que
      personne ne connaît, est révoqué : le passage de nuit du carnet en envoie un autre.
 
+  Si le parent a donné l'adresse de l'élève (facultative), `requestStudentEmail` lui écrit pour la
+  confirmer. Celle du parent est refusée avant toute création ; prise par un autre compte ou en panne,
+  le compte est créé sans elle : le parent ne le lit pas, la fiche de l'élève le dit au prof si elle est
+  prise. Voir [auth.md](auth.md#ladresse-personnelle-de-lélève).
+
   Échec à une étape 2 à 5 : la classe **neuve** puis le compte sont supprimés ; une classe existante n'est jamais touchée (le profil, l'adhésion, les CGU
   et le consentement partent avec le compte), la réservation est retirée, le lien reste valable
   (« Réessayez dans un instant »). École sans année en cours : même chose. Défait **en partie**
@@ -615,7 +620,8 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   boutique d'avatars, voir [jeux-et-economie.md](jeux-et-economie.md) ; préférences,
   « Changer mon mot de passe » → `/auth/update-password?depuis=profil`, export des données (un réussi par heure, cinq essais au plus),
   suppression du compte, déconnexion). Pour un enfant inscrit par son parent, elle affiche
-  « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`).
+  « Identifiant : noelie042 » au lieu de l'adresse fictive (`childLoginIdOf`), et son adresse
+  personnelle si elle est confirmée.
 - Champ mot de passe : `src/lib/components/MyPasswordInput.svelte` (afficher/masquer ; `data-secret` : masqué sur l’image d’un signalement), utilisé par
   les pages de connexion, d'inscription, de nouveau mot de passe (dont celle du lien du parent) et d'élévation. Jauge de force :
   `src/lib/utils/passwordStrength.ts`, **indicative** ; la règle qui fait foi est côté serveur dans

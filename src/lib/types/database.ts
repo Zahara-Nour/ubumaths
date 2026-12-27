@@ -13983,6 +13983,7 @@ export type Database = {
 					email_sent_at: string | null;
 					expires_at: string | null;
 					pending_email: string | null;
+					pending_taken: boolean;
 					student_id: string;
 					token_hash: string | null;
 				};
@@ -13994,6 +13995,7 @@ export type Database = {
 					email_sent_at?: string | null;
 					expires_at?: string | null;
 					pending_email?: string | null;
+					pending_taken?: boolean;
 					student_id: string;
 					token_hash?: string | null;
 				};
@@ -14004,6 +14006,7 @@ export type Database = {
 					email_sent_at?: string | null;
 					expires_at?: string | null;
 					pending_email?: string | null;
+					pending_taken?: boolean;
 					student_id?: string;
 					token_hash?: string | null;
 				};

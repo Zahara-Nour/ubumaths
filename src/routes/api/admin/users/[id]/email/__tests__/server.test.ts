@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
 	getStudentEmailState: vi.fn(),
 	requestStudentEmail: vi.fn(),
 	removeStudentEmail: vi.fn(),
+	cancelPendingStudentEmail: vi.fn(),
 	sendStudentEmailConfirmation: vi.fn()
 }));
 
@@ -29,7 +30,8 @@ vi.mock('#lib/server/email/brevo.ts', () => ({
 vi.mock('#lib/server/student-email.ts', () => ({
 	getStudentEmailState: mocks.getStudentEmailState,
 	requestStudentEmail: mocks.requestStudentEmail,
-	removeStudentEmail: mocks.removeStudentEmail
+	removeStudentEmail: mocks.removeStudentEmail,
+	cancelPendingStudentEmail: mocks.cancelPendingStudentEmail
 }));
 
 import { DELETE, GET, POST } from '../+server';
@@ -39,14 +41,16 @@ const ETAT = {
 	email: null,
 	pendingEmail: 'noelie@example.com',
 	pendingExpiresAt: '2027-01-03T10:00:00Z',
-	pendingSentAt: '2026-12-27T10:00:00Z'
+	pendingSentAt: '2026-12-27T10:00:00Z',
+	pendingTaken: false
 };
 let profil: { id: string; firstname: string; status: string } | null;
 
-function evenement(body?: unknown, id = ELEVE) {
+function evenement(body?: unknown, id = ELEVE, query = '') {
 	const chaine = { eq: () => ({ maybeSingle: async () => ({ data: profil, error: null }) }) };
 	return {
 		params: { id },
+		url: new URL(`http://localhost/api/admin/users/${id}/email${query}`),
 		locals: { supabase: { from: () => ({ select: () => chaine }) } },
 		request: new Request(`http://localhost/api/admin/users/${id}/email`, {
 			method: 'POST',
@@ -109,6 +113,12 @@ describe('/api/admin/users/[id]/email', () => {
 		const res = await DELETE(evenement());
 		expect(mocks.removeStudentEmail).toHaveBeenCalledWith(expect.anything(), ELEVE);
 		expect(await res.json()).toEqual(ETAT);
+	});
+
+	it('DELETE ?pending=1 : annule la demande seule, l’adresse confirmée reste', async () => {
+		await DELETE(evenement(undefined, ELEVE, '?pending=1'));
+		expect(mocks.cancelPendingStudentEmail).toHaveBeenCalledWith(expect.anything(), ELEVE);
+		expect(mocks.removeStudentEmail).not.toHaveBeenCalled();
 	});
 
 	it('panne → 500 sans détail', async () => {

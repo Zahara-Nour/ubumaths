@@ -22,6 +22,7 @@
 		pendingEmail: z.string().nullable(),
 		pendingExpiresAt: z.string().nullable(),
 		pendingSentAt: z.string().nullable(),
+		pendingTaken: z.boolean(),
 		emailSent: z.boolean().optional()
 	});
 	type EmailState = z.infer<typeof stateSchema>;
@@ -41,10 +42,11 @@
 	/** Rend le nouvel état, ou `null` après avoir dit l'échec. */
 	async function call(
 		method: 'GET' | 'POST' | 'DELETE',
-		email?: string
+		email?: string,
+		query = ''
 	): Promise<EmailState | null> {
 		try {
-			const response = await fetch(`/api/admin/users/${studentId}/email`, {
+			const response = await fetch(`/api/admin/users/${studentId}/email${query}`, {
 				method,
 				...(email === undefined
 					? {}
@@ -82,14 +84,14 @@
 		else toaster.error('Adresse enregistrée, mais le courriel n’est pas parti : le renvoyer.');
 	}
 
-	async function remove() {
+	async function remove(pendingOnly: boolean) {
 		if (isBusy) return;
 		isBusy = true;
-		const next = await call('DELETE');
+		const next = await call('DELETE', undefined, pendingOnly ? '?pending=1' : '');
 		isBusy = false;
 		if (!next) return;
 		current = next;
-		toaster.success('Adresse retirée');
+		toaster.success(pendingOnly ? 'Demande annulée' : 'Adresse retirée');
 	}
 
 	function submit(event: SubmitEvent) {
@@ -117,7 +119,9 @@
 		{#if current.email}
 			<div class="flex flex-wrap items-center gap-2">
 				<p class="text-base break-all">{current.email}</p>
-				<Button variant="ghost" size="sm" onclick={remove} disabled={isBusy}>Retirer</Button>
+				<Button variant="ghost" size="sm" onclick={() => remove(false)} disabled={isBusy}
+					>Retirer</Button
+				>
 			</div>
 		{/if}
 
@@ -126,7 +130,9 @@
 			<div class="space-y-1">
 				<p class="text-base break-all text-muted-foreground">{pendingEmail}</p>
 				<p class="text-sm text-muted-foreground">
-					{#if !current.pendingSentAt}
+					{#if current.pendingTaken}
+						Cette adresse sert déjà à un autre compte : elle ne peut pas être utilisée.
+					{:else if !current.pendingSentAt}
 						Le courriel de confirmation n’est pas parti.
 					{:else if isExpired}
 						Jamais confirmée : le lien a expiré.
@@ -138,9 +144,9 @@
 					<Button variant="outline" size="sm" onclick={() => send(pendingEmail)} disabled={isBusy}>
 						Renvoyer
 					</Button>
-					{#if !current.email}
-						<Button variant="ghost" size="sm" onclick={remove} disabled={isBusy}>Annuler</Button>
-					{/if}
+					<Button variant="ghost" size="sm" onclick={() => remove(true)} disabled={isBusy}
+						>Annuler</Button
+					>
 				</div>
 			</div>
 		{/if}

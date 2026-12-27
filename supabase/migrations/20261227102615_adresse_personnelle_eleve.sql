@@ -54,10 +54,16 @@ create table if not exists public.student_emails (
 	expires_at timestamptz,
 	-- Null tant que le courriel du lien ACTUEL n'est pas parti.
 	email_sent_at timestamptz,
+	-- L'adresse en attente est celle d'un autre compte : aucun lien actif, la fiche le dit au
+	-- prof (le parent, lui, ne l'apprend pas).
+	pending_taken boolean not null default false,
 	created_at timestamptz not null default now(),
 	constraint student_emails_confirmed check ((email is null) = (confirmed_at is null)),
 	constraint student_emails_pending check ((pending_email is null) = (expires_at is null)),
 	constraint student_emails_token_needs_pending check (token_hash is null or pending_email is not null),
+	constraint student_emails_taken_has_no_link check (
+		not pending_taken or (pending_email is not null and token_hash is null)
+	),
 	constraint student_emails_not_empty check (email is not null or pending_email is not null)
 );
 
@@ -80,7 +86,8 @@ create policy "Staff and owner read student emails"
 -- Droits PAR COLONNE : jamais l'empreinte du lien.
 revoke all on public.student_emails from public, anon, authenticated;
 grant select (
-	student_id, email, confirmed_at, pending_email, expires_at, email_sent_at, created_at
+	student_id, email, confirmed_at, pending_email, expires_at, email_sent_at, pending_taken,
+	created_at
 ) on public.student_emails to authenticated;
 grant select, insert, update, delete on public.student_emails to service_role;
 
@@ -88,17 +95,24 @@ grant select, insert, update, delete on public.student_emails to service_role;
 -- 2. Adresse tapée → adresse du compte (connexion, mot de passe oublié)
 -- ---------------------------------------------------------------------------
 -- L'adresse du compte est lue dans auth.users : `profiles.email` est modifiable par l'élève.
+-- Un compte ouvert APRÈS COUP avec cette adresse, et confirmé, l'emporte : sinon il serait
+-- inaccessible. Non confirmé, il ne compte pas : n'importe qui pourrait, en s'inscrivant avec
+-- l'adresse d'un élève sans lire sa boîte, l'empêcher de se connecter.
 create or replace function public.resolve_student_login_email(p_email text)
 returns text
 language sql
 stable
 security definer
-set search_path = ''
+set search_path = pg_catalog, pg_temp
 as $$
 	select u.email::text
 	from public.student_emails s
 	join auth.users u on u.id = s.student_id
-	where s.email = lower(btrim(p_email));
+	where s.email = lower(btrim(p_email))
+		and not exists (
+			select 1 from auth.users o
+			where lower(o.email) = lower(btrim(p_email)) and o.email_confirmed_at is not null
+		);
 $$;
 
 comment on function public.resolve_student_login_email(text) is
@@ -110,16 +124,21 @@ grant execute on function public.resolve_student_login_email(text) to service_ro
 -- ---------------------------------------------------------------------------
 -- 3. Adresse déjà prise par un AUTRE compte
 -- ---------------------------------------------------------------------------
+-- `profiles.email` compte aussi : elle est unique et peut différer d'auth.users ; oubliée, elle
+-- ferait échouer le remplacement d'une adresse après l'écriture dans auth.users.
 create or replace function public.student_email_is_taken(p_email text, p_student_id uuid)
 returns boolean
 language sql
 stable
 security definer
-set search_path = ''
+set search_path = pg_catalog, pg_temp
 as $$
 	select exists (
 		select 1 from auth.users u
 		where lower(u.email) = lower(btrim(p_email)) and u.id is distinct from p_student_id
+	) or exists (
+		select 1 from public.profiles p
+		where lower(p.email) = lower(btrim(p_email)) and p.id is distinct from p_student_id
 	) or exists (
 		select 1 from public.student_emails s
 		where s.email = lower(btrim(p_email)) and s.student_id is distinct from p_student_id

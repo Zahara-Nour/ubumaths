@@ -33,6 +33,9 @@ couvre:
   - src/lib/utils/child-account.ts
   - src/lib/server/child-registration.ts
   - src/lib/server/child-password.ts
+  - src/lib/server/student-email.ts
+  - src/lib/email-templates/student-email-confirmation.ts
+  - src/lib/components/admin/StudentEmail.svelte
   - src/lib/server/passwordChangeHandle.ts
   - src/lib/email-templates/child-password-reset.ts
   - src/lib/server/validation/admin-elevation.ts
@@ -48,6 +51,7 @@ couvre:
   - 'src/routes/api/admin/elevate/**'
   - 'src/routes/api/admin/users/*/status/**'
   - 'src/routes/api/admin/users/*/password/**'
+  - 'src/routes/api/admin/users/*/email/**'
   - 'src/routes/api/google/auth/**'
 verifie: 2026-12-09
 ---
@@ -91,6 +95,11 @@ approuvé.
 Derrière l'identifiant d'un enfant, Chiphre garde une fausse adresse qui ne reçoit rien : aucun
 courriel n'y part jamais. Tout ce qui concerne l'enfant part à l'adresse de son parent.
 
+**Un élève à identifiant peut aussi avoir son adresse à lui**, facultative, à tout âge. Le parent la
+donne en créant le compte (cours particulier), ou le prof l'écrit sur la fiche de l'élève ; jamais
+l'élève. Elle ne sert à rien tant que l'élève n'a pas cliqué le lien reçu à cette adresse. Ensuite,
+il se connecte au choix avec elle ou avec son identifiant, et « Mot de passe oublié » lui écrit à lui.
+
 <!-- capture: /auth/register/parent -->
 
 ![« J'inscris mon enfant » : le parent crée le compte d'un enfant sans adresse](images/auth-inscription-parent.webp)
@@ -119,7 +128,10 @@ qu'il se déconnecte.
   courriel, dont il doit cliquer le lien avant de pouvoir se connecter.
 - **Changer son mot de passe** : sur son profil, « Changer mon mot de passe » (l'ancien est demandé).
 - **Mot de passe oublié** : lien de la page de connexion. Le lien part à l'adresse du compte ; pour
-  un enfant à identifiant, il part au parent.
+  un compte à identifiant, il part à l'adresse personnelle de l'élève s'il l'a confirmée, sinon au
+  parent.
+- **Confirmer son adresse** : ouvrir le lien du courriel (valable 7 jours), puis « Confirmer mon
+  adresse ».
 
 **Le parent** :
 
@@ -137,6 +149,10 @@ qu'il se déconnecte.
 - **Un élève a oublié son mot de passe** : page des utilisateurs, panneau de l'élève,
   « Réinitialiser le mot de passe ». Un mot de passe provisoire (`Tigre-Lune-47`) s'affiche **une
   seule fois** ; l'élève devra en choisir un autre à sa prochaine connexion.
+- **Donner ou changer l'adresse d'un élève** : page des utilisateurs, panneau de l'élève, « Adresse de
+  l'élève ». Un courriel lui demande de la confirmer ; d'ici là, rien ne change. On peut renvoyer le
+  courriel, annuler la demande, ou retirer l'adresse d'un compte à identifiant. Si le parent a donné
+  une adresse qui sert déjà à un autre compte, c'est ici que le prof l'apprend.
 - **Les comptes en attente** : page des utilisateurs, « En attente d'approbation », « Approuver » ou
   « Refuser l'inscription ».
 - **Le code et le lien d'inscription** de chaque classe : page des classes (voir
@@ -153,6 +169,9 @@ qu'il se déconnecte.
 - **Un enfant sans adresse a un identifiant** (2026-10-21) : un enfant de primaire ou de collège
   peut avoir un compte sans boîte mail. Le parent reçoit tout ; il ne se connecte jamais au compte de
   l'enfant, même pour changer son mot de passe.
+- **L'adresse de l'élève est la sienne, pas celle du parent** (2026-12-27) : la même adresse que le
+  parent est refusée. Le parent ne lit pas à l'écran qu'une adresse sert déjà à un autre compte : il
+  apprendrait qui est inscrit.
 - **Un compte sans code de classe attend l'approbation du prof** (2026-10-10) : avant, il entrait
   d'office.
 - **Le même message quand la connexion échoue**, que le compte existe ou non (« Identifiants
@@ -253,12 +272,13 @@ parent (cas B), le même lien sert seulement à **confirmer l'adresse du parent*
 
 ### Mot de passe oublié
 
-| Compte                           | Qui peut le remettre                                                                                                                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Adresse réelle** (A, A′, C, D) | l'élève : « Mot de passe oublié » envoie le lien **à l'adresse du compte** (donc au parent en A′)                                                                                        |
-| **Identifiant** (B)              | **le parent** : « Mot de passe oublié » avec l'identifiant → lien à son adresse, **seulement s'il a déjà cliqué son lien de consentement** ; sinon rien ne part, le prof prend le relais |
-| **Tous**                         | **le prof** : « Réinitialiser » dans le panneau de l'élève → mot de passe provisoire affiché une fois, à changer à la connexion suivante                                                 |
-| **Tous**                         | **l'élève** connecté : « Changer mon mot de passe » sur son profil (ancien mot de passe exigé)                                                                                           |
+| Compte                                         | Qui peut le remettre                                                                                                                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Adresse réelle** (A, A′, C, D)               | l'élève : « Mot de passe oublié » envoie le lien **à l'adresse du compte** (donc au parent en A′)                                                                                        |
+| **Identifiant**, adresse personnelle confirmée | **l'élève** : « Mot de passe oublié » avec l'identifiant ou cette adresse → lien à son adresse                                                                                           |
+| **Identifiant** (B), sinon                     | **le parent** : « Mot de passe oublié » avec l'identifiant → lien à son adresse, **seulement s'il a déjà cliqué son lien de consentement** ; sinon rien ne part, le prof prend le relais |
+| **Tous**                                       | **le prof** : « Réinitialiser » dans le panneau de l'élève → mot de passe provisoire affiché une fois, à changer à la connexion suivante                                                 |
+| **Tous**                                       | **l'élève** connecté : « Changer mon mot de passe » sur son profil (ancien mot de passe exigé)                                                                                           |
 
 **Reporté** (2026-10-22) : dans les cas A et C, l'élève donnerait lui-même l'adresse de son
 parent à l'inscription, le lien partant après approbation du prof (§ « Inscription par le
@@ -284,6 +304,7 @@ Détail de chaque chemin dans les sections qui suivent ; règle du consentement 
 | `src/lib/utils/child-account.ts`                  | Compte d'un enfant inscrit par son parent : `CHILD_ACCOUNT_DOMAIN` (`eleves.chiph.re`), `normalizeLoginIdentifier` (identifiant → adresse fictive), `isChildAccountEmail` (garde des envois), `childLoginBase` / `pickChildLoginId` / `childAccountEmail` (choix de l'identifiant), `childLoginIdOf` (adresse fictive → identifiant, pour l'affichage).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `src/lib/server/child-registration.ts`            | Inscription par le parent : `createChildAuthUser` (compte Auth seul : identifiant libre, clé service, marque `child_account` et marques serveur en plus par `appMetadata` ; aussi pour l'invitation de cours particulier, qui y pose `private_lesson_invitation_id`), `createChildAccount` (le même, dans la classe d'un code), `createParentRequest` / `markParentEmailSent` (demande `parental_consents` ; seule l'empreinte du lien est écrite, T52), `deleteChildAccount`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/server/child-password.ts`                | Mots de passe des élèves : `findChildResetTarget` / `createChildResetToken` / `setChildPasswordFromToken` (lien du parent), `setProvisionalPassword` / `generateProvisionalPassword` (prof), `verifyCurrentPassword`, `mustChangePassword`, `isFreshEmailLinkSession`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `src/lib/server/student-email.ts`                 | Adresse personnelle de l'élève : demande, confirmation, annulation, retrait, purge ; `resolveLoginEmail` (connexion par cette adresse).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `src/lib/server/passwordChangeHandle.ts`          | Handle : mot de passe provisoire à changer avant tout (`app_metadata.must_change_password`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `src/lib/email-templates/child-password-reset.ts` | Courriel au parent : lien vers `/auth/reset-password/parent?u=<compte>&t=<jeton maison>`, envoyé par `sendChildPasswordResetEmail` (Brevo).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/server/validateRedirectUrl.ts`           | Anti open-redirect pour les paramètres `next`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -310,6 +331,7 @@ Routes :
 | `(public)/auth/callback`                                        | Retour de la connexion Google (refusé tant que `GOOGLE_LOGIN_ENABLED` est `false`).                                                                                                                                                                                                                                            |
 | `(public)/auth/reset-password`, `update-password`               | Mot de passe oublié (adresse ou identifiant) / nouveau mot de passe (aussi « Changer mon mot de passe » du profil, `?depuis=profil`, et changement obligatoire).                                                                                                                                                               |
 | `(public)/auth/reset-password/parent`                           | Lien du parent : il choisit le mot de passe de l'enfant **sans session** ; l'ouverture ne consomme pas le jeton, l'envoi du formulaire si.                                                                                                                                                                                     |
+| `(public)/auth/confirm-email/[token]`                           | Lien de l'élève : il confirme son adresse personnelle par un bouton, sans session.                                                                                                                                                                                                                                             |
 | `(public)/auth/pending-approval`                                | Écran d'attente d'un compte `pending`.                                                                                                                                                                                                                                                                                         |
 | `(public)/auth/logout`                                          | `POST` → `signOut()`, révoque et efface l'élévation admin → `/`. Côté navigateur, `submitLogoutForm` et la page d'attente d'approbation effacent d'abord les données de travail de l'élève (T17, [conformite/rgpd.md](conformite/rgpd.md)).                                                                                    |
 | `(protected)/+layout.server.ts`                                 | Garde de groupe des **pages** protégées (session, profil, statut, consentement).                                                                                                                                                                                                                                               |
@@ -452,7 +474,8 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   la recherche du parent et l'envoi Brevo partent **après la réponse**, par `runAfterResponse`
   (`src/lib/server/after-response.ts`, `waitUntil` de `@vercel/functions` : un Brevo lent ne
   dépasse plus le plancher) → e-mail → `/auth/confirm?type=recovery` → `/auth/update-password`. Le champ accepte aussi
-  l'identifiant d'un enfant : le lien part alors au **parent** (voir « Mots de passe des
+  l'identifiant d'un enfant, ou son adresse personnelle : le lien part alors à l'**élève** (adresse
+  confirmée), sinon au **parent** (voir « Mots de passe des
   élèves »), jamais à l'adresse fictive.
 
 ### Le domaine fictif `eleves.chiph.re`
@@ -473,12 +496,44 @@ la même transaction, qu'un trigger BEFORE INSERT ne verrait pas. Un `/auth/v1/r
 une adresse fictive ne part nulle part (domaine absent du DNS). Chantier :
 [inscription-parent](../archive/wip/inscription-parent-progress.md).
 
+### L'adresse personnelle de l'élève
+
+Chantier `parcours-inscription` (2026-12-27), dans `src/lib/server/student-email.ts`. Table
+`student_emails` (voir [base-de-donnees.md](base-de-donnees.md)) : l'adresse confirmée et la demande en
+attente ; jeton de 32 octets gardé haché, 7 jours, une demande par élève (la nouvelle remplace).
+
+- **Demander** : `requestStudentEmail`, appelée par l'étape finale de `redeemInvitation` (saisie du
+  parent) ou par `POST /api/admin/users/[id]/email` (prof ou admin, 5 envois par heure et par élève).
+  Refusée si c'est l'adresse d'un parent (`isSameMailbox`), déjà la sienne, ou prise
+  (`student_email_is_taken` : `auth.users`, `profiles`, `student_emails`). Prise et saisie par le
+  parent : gardée sans lien (`pending_taken`), la fiche le dit au prof.
+- **Confirmer** : `/auth/confirm-email/[token]` (publique). L'ouvrir ne confirme rien, il faut le
+  bouton ; aucune session n'est ouverte. Les refus sont refaits au clic.
+  - Compte **à identifiant** : l'adresse du compte reste fictive ; l'adresse confirmée est un second
+    nom de connexion. `resolveLoginEmail` (RPC `resolve_student_login_email`, service role) la traduit
+    en adresse du compte à la connexion et au « Mot de passe oublié » ; en panne, la saisie passe
+    telle quelle.
+  - Compte **à vraie adresse** : la nouvelle remplace l'ancienne dans `auth.users` puis `profiles` ;
+    profil en échec → l'ancienne est remise et le lien resservira.
+- **Annuler, retirer** : `DELETE …/email?pending=1` (la demande seule) ou `DELETE …/email` (l'adresse
+  aussi, compte à identifiant).
+- **Compte ouvert après coup avec l'adresse d'un élève** : `/auth/register` ne connaît pas
+  `student_emails`. Une fois **confirmé**, ce compte l'emporte à la connexion (sinon il serait
+  inaccessible) et l'élève garde son identifiant ; non confirmé, il ne change rien (sinon n'importe
+  qui couperait la connexion d'un élève).
+- **Limite de connexion par adresse** : elle compte ce qui est **tapé**, jamais le compte trouvé. Un
+  compteur commun dirait, par son blocage, que telle adresse est celle de tel identifiant.
+- **Purge** : une demande jamais confirmée part 30 jours après son échéance
+  (`purgeStaleStudentEmails`, cron `invitations-cours-particulier`).
+
 ### Mots de passe des élèves
 
 Trois recours (chantier [inscription-parent](../archive/wip/inscription-parent-progress.md), PR 3,
 décisions R1-R4 du 2026-10-21), dans `src/lib/server/child-password.ts` :
 
-- **Le parent** d'un enfant à identifiant : « Mot de passe oublié » avec l'identifiant →
+- **L'élève** à identifiant dont l'adresse personnelle est confirmée : le lien part à **lui**, à tout
+  âge (`recipient: 'student'`, `&pour=eleve` : la page le tutoie), par le même chemin que ci-dessous.
+- **Le parent** d'un enfant à identifiant, sinon : « Mot de passe oublié » avec l'identifiant →
   `findChildResetTarget` prend la demande `parental_consents` **la plus récente** ; le lien ne
   part que si elle est `granted` (adresse confirmée, R1), sinon rien (réponse neutre, le prof
   reste le recours). Le jeton est **à nous**, jamais un jeton de GoTrue : celui de
@@ -635,7 +690,8 @@ le lien. L'écran final affiche l'identifiant. Le parent n'a **aucun compte**.
 Pour un élève invité par l'admin, quel que soit son âge (chantiers `invitation-cours-particulier` et
 `parcours-inscription`) : le
 parent ouvre le lien reçu par courriel, voit le prénom de l'enfant déjà écrit, choisit le mot de
-passe, coche CGU et accord du parent (même texte à tout âge). Le serveur crée en clé service le compte (`createChildAuthUser`,
+passe, coche CGU et accord du parent (même texte à tout âge), et peut donner l'adresse de l'élève
+(facultative, voir « L'adresse personnelle de l'élève »). Le serveur crée en clé service le compte (`createChildAuthUser`,
 **sans** code de classe : la classe naît inscriptions fermées, que `handle_new_user` refuserait ;
 le profil, créé en attente par la branche « défaut », est passé `approved` par le serveur), la
 classe (ou l'adhésion à la classe choisie par l'admin), l'adhésion, les CGU et le consentement accordé, puis marque l'invitation utilisée ; tout
@@ -843,6 +899,7 @@ d'intégration obligatoires, et relire [rls-echecs-silencieux](../pratiques/rls-
 | `src/routes/(public)/auth/register/parent/__tests__/`, `tests/integration/inscription-par-le-parent.test.ts`, `tests/integration/domaine-fictif-reserve-au-serveur.test.ts`                                                                                                                                                                                                                                                                                                                                                              | Inscription par le parent ; domaine fictif réservé au serveur.                                                                                              |
 | `src/routes/(public)/auth/register/invitation/[token]/__tests__/`, `tests/integration/invitations-cours-particuliers-parent.test.ts`                                                                                                                                                                                                                                                                                                                                                                                                     | Invitation de cours particulier : page du parent, création complète et retour arrière.                                                                      |
 | `src/lib/server/__tests__/child-password.test.ts`, `passwordChangeHandle.test.ts`, `tests/integration/mots-de-passe-eleves.test.ts`, `src/routes/(public)/auth/reset-password/{__tests__/identifiant-enfant.test.ts,parent/__tests__/}`, `src/routes/(public)/auth/update-password/__tests__/changer-mon-mot-de-passe.test.ts`, `src/routes/api/admin/users/[id]/password/__tests__/`, `src/lib/components/admin/__tests__/StudentPasswordReset.svelte.test.ts`, `src/routes/(protected)/dashboard/{profile,teacher/consent}/__tests__/` | Mots de passe des élèves : cible du parent (R1), jeton sans session (R2), provisoire et marque (R3), ancien mot de passe exigé, cible élève seulement (R4). |
+| `tests/integration/adresse-personnelle-eleve.test.ts`, `src/routes/(public)/auth/confirm-email/[token]/__tests__/`, `src/routes/api/admin/users/[id]/email/__tests__/`, `src/lib/components/admin/__tests__/StudentEmail.svelte.test.ts`                                                                                                                                                                                                                                                                                                 | Adresse personnelle : droits, demande, confirmation, connexion, retrait, purge ; fiche de l'élève                                                           |
 | `src/routes/__tests__/login-redirect.test.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `/login` → `/auth/login`.                                                                                                                                   |
 | `tests/integration/admin-elevation.test.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Le client admin agit bien en tant qu'admin sous RLS.                                                                                                        |
 | `tests/integration/student-self-registration.test.ts`, `security-signup-anchor.test.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `handle_new_user`, code de classe.                                                                                                                          |
