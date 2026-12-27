@@ -73,6 +73,23 @@ async function inviter(firstname = prenomNeuf()) {
 	return { id: outcome.invitation.id, token: jetons.at(-1)!, firstname };
 }
 
+async function nouvelleClasse(name: string): Promise<string> {
+	const { data, error } = await service
+		.from('classes')
+		.insert({
+			name,
+			school_id: ecole.id,
+			grade: '5',
+			join_code: `OR${crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase()}`,
+			is_active: true,
+			registration_open: false
+		})
+		.select('id')
+		.single();
+	if (error || !data) throw new Error(`classe : ${error?.message}`);
+	return data.id;
+}
+
 /**
  * Ce que laisse une création tuée après l'adhésion : compte marqué (ou non), profil approuvé,
  * classe au nom de l'identifiant, adhésion. `ageMs` : âge du compte.
@@ -81,6 +98,8 @@ async function creationInterrompue(opts: {
 	firstname: string;
 	mark: string | null;
 	ageMs: number;
+	/** Groupe existant visé par l'invitation : aucune classe n'est créée. */
+	groupId?: string;
 }): Promise<{ userId: string; loginId: string; classId: string }> {
 	const created = await createChildAuthUser(service, {
 		childFirstname: opts.firstname,
@@ -98,27 +117,15 @@ async function creationInterrompue(opts: {
 		.select('id');
 	expect(profil).toHaveLength(1);
 
-	const { data: cls, error } = await service
-		.from('classes')
-		.insert({
-			name: created.loginId.toUpperCase(),
-			school_id: ecole.id,
-			grade: '5',
-			join_code: `OR${crypto.randomUUID().replaceAll('-', '').slice(0, 10).toUpperCase()}`,
-			is_active: true,
-			registration_open: false
-		})
-		.select('id')
-		.single();
-	if (error || !cls) throw new Error(`classe : ${error?.message}`);
-	await service.from('class_members').insert({ class_id: cls.id, student_id: created.userId });
+	const classId = opts.groupId ?? (await nouvelleClasse(created.loginId.toUpperCase()));
+	await service.from('class_members').insert({ class_id: classId, student_id: created.userId });
 
 	const pg = await getPostgresClient();
 	await pg.query(`update auth.users set created_at = $2 where id = $1`, [
 		created.userId,
 		new Date(Date.now() - opts.ageMs).toISOString()
 	]);
-	return { userId: created.userId, loginId: created.loginId, classId: cls.id };
+	return { userId: created.userId, loginId: created.loginId, classId };
 }
 
 async function existe(userId: string, classId: string) {
@@ -205,6 +212,31 @@ describe('invitations de cours particulier : comptes orphelins (base locale)', (
 
 		const { data } = await service.rpc('get_private_lesson_invitation', { p_token: inv.token });
 		expect(data).toMatchObject({ firstname: inv.firstname });
+	});
+
+	it('orphelin dans un groupe existant : compte supprimé, groupe et camarade gardés', async () => {
+		const groupId = await nouvelleClasse('zz-ORPH Groupe');
+		const camarade = await creationInterrompue({
+			firstname: prenomNeuf(),
+			mark: null,
+			ageMs: 2 * 3600_000,
+			groupId
+		});
+		const inv = await inviter();
+		const o = await creationInterrompue({
+			firstname: inv.firstname,
+			mark: inv.id,
+			ageMs: 2 * 3600_000,
+			groupId
+		});
+
+		await cleanupOrphanAccounts(service);
+		expect(await existe(o.userId, groupId)).toEqual({ compte: 0, classe: 1 });
+		const { data } = await service
+			.from('class_members')
+			.select('student_id')
+			.eq('class_id', groupId);
+		expect(data).toEqual([{ student_id: camarade.userId }]);
 	});
 
 	it('orphelin de moins d’une heure : intact', async () => {

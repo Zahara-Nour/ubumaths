@@ -12,7 +12,7 @@
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
-import { getCarnetLink, getCarnetLostLink } from './carnet';
+import { formatExpiry, getCarnetLink, getCarnetLostLink } from './carnet';
 import { getSiteUrl } from './parental-consent';
 import {
 	PRIVATE_LESSON_SIGNATURE_TEXT,
@@ -54,13 +54,7 @@ function carnetSentence(data: PrivateLessonWelcomeEmailData): string {
 }
 
 function carnetKeepSentence(expiresAt: Date): string {
-	const date = expiresAt.toLocaleDateString('fr-FR', {
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric',
-		timeZone: 'Europe/Paris'
-	});
-	return `Gardez ce courriel : ce lien vous est personnel et sert jusqu'au ${date}.`;
+	return `Gardez ce courriel : ce lien vous est personnel et sert jusqu'au ${formatExpiry(expiresAt)}.`;
 }
 
 function carnetText(data: PrivateLessonWelcomeEmailData): string {

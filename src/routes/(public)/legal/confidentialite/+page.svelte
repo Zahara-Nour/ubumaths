@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 26 décembre 2026 | Version 1.9</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.10</p>
 
 		<hr />
 
@@ -140,9 +140,9 @@
 
 			<h3>3.3 Données des parents (carnet de liaison)</h3>
 			<p>
-				Quand l'enseignant active le carnet de liaison pour une classe, chaque parent reçoit un lien
-				personnel vers une page qui résume le travail de son enfant, sans créer de compte. Chiphre
-				enregistre alors :
+				Quand l'enseignant active le carnet de liaison pour une classe (en cours particulier, il est
+				actif dès l'inscription), chaque parent reçoit un lien personnel vers une page qui résume le
+				travail de son enfant, sans créer de compte. Chiphre enregistre alors :
 			</p>
 			<div class="overflow-x-auto">
 				<table>

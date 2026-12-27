@@ -4,7 +4,7 @@
  *
  * Chantier `parcours-inscription`, décision D8 : on n'entre dans l'école de cours
  * particuliers que par l'invitation envoyée au parent. La garde est dans
- * `resolve_open_class_by_code`, seul passage du code à la classe :
+ * `resolve_open_class_by_code`, par où passent toutes les inscriptions :
  *
  *  - une classe de cette école, même « inscriptions ouvertes », ne se trouve pas par son code ;
  *  - un compte créé en direct avec ce code (trigger `handle_new_user`) reste en attente, sans

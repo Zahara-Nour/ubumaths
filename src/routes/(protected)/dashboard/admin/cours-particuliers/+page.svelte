@@ -209,6 +209,16 @@
 						triggerAriaLabel={`Classe : ${className(targetClassId) ?? 'Nouvelle classe'}`}
 						bind:value={targetClassId}
 					/>
+					<p class="text-sm text-muted-foreground">
+						Une classe qui porte l’identifiant d’un élève n’est pas proposée : ses camarades le
+						liraient.
+					</p>
+					{#if targetClassId !== NEW_CLASS}
+						<p class="text-sm text-muted-foreground">
+							Si le carnet de ce groupe n’était pas activé, les autres parents qui ont donné leur
+							accord recevront aussi leur lien.
+						</p>
+					{/if}
 				</div>
 				<div class="sm:col-span-2">
 					<Button type="submit" disabled={!canSend || !formReady || sending}>
@@ -233,7 +243,7 @@
 										· {gradeLabel(invitation.grade)}
 										{#if invitation.target_class_id}
 											· {className(invitation.target_class_id) ??
-												'classe archivée : une nouvelle sera créée'}
+												'classe indisponible : une nouvelle sera créée'}
 										{/if}</span
 									>
 								</p>

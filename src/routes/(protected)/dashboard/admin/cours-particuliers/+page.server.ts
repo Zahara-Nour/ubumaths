@@ -81,7 +81,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		const [invitations, classes] = school
 			? await Promise.all([
 					listOpenInvitations(supabase, school.id),
-					listPrivateLessonClasses(supabase, school.id)
+					listPrivateLessonClasses(createServiceRoleClient(), school.id)
 				])
 			: [[], []];
 		return { school, invitations, classes, maxSends: INVITATION_MAX_SENDS };

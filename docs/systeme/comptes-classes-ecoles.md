@@ -339,15 +339,19 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   L'école est **toujours** celle du réglage `schools.is_private_lessons` (Akadada), relue par le
   serveur ; le formulaire n'en envoie aucune. Sans année scolaire commencée (`current_school_year`),
   l'écran le dit et l'envoi est refusé (409).
-- **Aucune inscription par code** (D8) : `resolve_open_class_by_code`, seul passage du code à la
-  classe, ignore les classes de l'école `is_private_lessons`, même `registration_open`
+- **Aucune inscription par code** (D8) : `resolve_open_class_by_code`, par où passent toutes les
+  inscriptions, ignore les classes de l'école `is_private_lessons`, même `registration_open`
   (migration `20261227094748`, qui ferme aussi celles qui étaient ouvertes). « Mes classes » et la
   page admin des classes n'affichent ni code, ni lien, ni bouton d'ouverture pour elles ;
   `toggleRegistration` refuse de les ouvrir (409).
+  L'import d'élèves ignore aussi leurs codes.
 - **Classe** (D8) : « Nouvelle classe » (défaut) ou une classe active de l'école, gardée dans
   `private_lesson_invitations.target_class_id` et vérifiée à l'envoi (`class_unavailable`). Classe
   archivée ou supprimée avant le clic du parent : l'élève reçoit une classe neuve, le parent n'est
   pas bloqué ; la liste des invitations le dit.
+  Une classe nommée d'après l'**identifiant** d'un de ses élèves (`JADE123`, classe neuve d'une
+  invitation) n'est jamais proposée, même renommée (son salon garde l'ancien nom) : un camarade y
+  lirait cet identifiant. Pour un petit groupe, créer d'abord une classe à son nom.
 - Actions `invite` (prénom, adresse du parent, niveau, classe), `resend`, `cancel`. Schémas :
   `src/lib/server/validation/private-lessons.ts` — mêmes règles de prénom et d'adresse que
   l'inscription par le parent (`childFirstnameSchema`, `parentContactEmailSchema` de
@@ -415,7 +419,7 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
      pendant une réservation, mais une réservation périmée ne le retient plus) fait échouer la
      création.
   6. **Carnet de liaison** (D10), une fois l'invitation utilisée : activé dans la classe
-     (`enableClassCarnet` ; dès l'étape 3 pour une classe neuve), adresse du parent confirmée par son
+     (`enableClassCarnet`, jamais avant : pas de courriel pour un compte orphelin), adresse du parent confirmée par son
      accord et lien émis (`issueLinkForNewConsent`, `src/lib/server/carnet/envois.ts`). ⚠️ Activer le
      carnet d'un groupe existant fait partir, au passage de nuit, le lien des autres parents du
      groupe qui ont donné leur accord et n'en ont pas.

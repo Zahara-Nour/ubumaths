@@ -17,15 +17,16 @@
  * 3. Classe choisie par l'admin (`target_class_id`, chantier `parcours-inscription`, D8), si
  *    elle est encore active ; sinon une classe nommée d'après l'identifiant (`JADE123`), de
  *    l'école de cours particuliers, du niveau de l'invitation, année en cours, inscriptions
- *    fermées, carnet de liaison activé (D10). L'enfant y est inscrit.
+ *    fermées. L'enfant y est inscrit.
  * 4. CGU notées ; demande au parent créée puis accordée par `grant_parental_consent`, avec
  *    l'IP et le navigateur de la requête (même preuve que le lien de consentement).
  * 5. Invitation « utilisée » (`used_at` + `student_id` + `class_id` ensemble), gardée sur
  *    NOTRE réservation et sur `cancelled_at is null` : une annulation passée entre-temps
  *    fait échouer la création.
- * 6. Carnet de liaison (D10) : activé aussi dans la classe existante, une fois l'invitation
- *    utilisée (un échec avant n'a donc rien changé pour ses autres élèves) ; l'accord confirme
- *    l'adresse du parent, son lien est émis.
+ * 6. Carnet de liaison (D10) : activé dans la classe une fois l'invitation utilisée, jamais
+ *    avant : un échec n'a rien changé pour les autres élèves d'un groupe, et le passage de nuit
+ *    du carnet n'écrit pas au parent pour un compte orphelin. L'accord confirme l'adresse du
+ *    parent, son lien est émis. Activation en échec : journalisée, le prof l'active à la main.
  * 7. UN courriel final au parent : identifiant, adresse de connexion, lien du carnet. Son échec
  *    n'annule rien ; le lien du carnet est alors révoqué et le passage de nuit en envoie un.
  *
@@ -54,6 +55,7 @@ import {
 	type IssuedCarnetLink
 } from '#lib/server/carnet/envois.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { listPrivateLessonClasses } from '#lib/server/private-lessons/invitations.ts';
 import { clearInvitationMark, INVITATION_MARK } from '#lib/server/private-lessons/orphans.ts';
 
 // Types
@@ -243,25 +245,18 @@ async function usedBy(service: Client, invitationId: string, userId: string): Pr
 }
 
 /**
- * La classe choisie par l'admin, si elle est encore active dans l'école de l'invitation.
+ * La classe choisie par l'admin, si elle est encore proposable (`listPrivateLessonClasses`).
  * Archivée depuis l'envoi : `null`, le parent n'est pas bloqué, l'enfant a une classe neuve.
  */
 async function targetClass(service: Client, invitation: ClaimedInvitation): Promise<string | null> {
 	if (!invitation.target_class_id) return null;
-	const { data, error } = await service
-		.from('classes')
-		.select('id')
-		.eq('id', invitation.target_class_id)
-		.eq('school_id', invitation.school_id)
-		.eq('is_active', true)
-		.maybeSingle();
-	if (error) throw new RedeemStepError('Classe choisie', 'server_error', error.code);
-	if (!data)
-		logger.warn(`[Invitation ${invitation.id}] Classe choisie indisponible : classe neuve`);
-	return data?.id ?? null;
+	const classes = await listPrivateLessonClasses(service, invitation.school_id);
+	if (classes.some((c) => c.id === invitation.target_class_id)) return invitation.target_class_id;
+	logger.warn(`[Invitation ${invitation.id}] Classe choisie indisponible : classe neuve`);
+	return null;
 }
 
-/** Classe neuve au nom de l'enfant, inscriptions fermées, carnet activé. */
+/** Classe neuve au nom de l'enfant, inscriptions fermées. */
 async function createOwnClass(
 	service: Client,
 	invitation: ClaimedInvitation,
@@ -288,7 +283,6 @@ async function createOwnClass(
 		.single();
 	if (classError || !cls) throw new RedeemStepError('Classe', 'server_error', classError?.code);
 	created.classId = cls.id;
-	if (!(await enableClassCarnet(cls.id, service))) throw new RedeemStepError('Carnet');
 	return cls.id;
 }
 

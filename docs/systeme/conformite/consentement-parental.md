@@ -32,7 +32,8 @@ verifie: 2026-12-08
 > est recueilli sur la page du lien d'invitation (`/auth/register/invitation/[token]`), dans le même
 > formulaire que la création du compte : case explicite, toujours exigée, **le même texte à tout
 > âge** depuis le 2026-12-27 (« Je suis le parent ou le responsable légal de <prénom>. J'accepte
-> qu'il ou elle utilise Chiphre pour ses cours particuliers. »). Le serveur
+> qu'il ou elle utilise Chiphre pour ses cours particuliers. »). Le texte coché n'est pas gardé en
+> base : il se retrouve par la date de l'accord et celle de la mise en production du texte. Le serveur
 > crée une demande `parental_consents` à l'adresse de l'invitation (`createParentRequest`) et
 > l'accorde aussitôt par `grant_parental_consent`, avec l'IP et le navigateur de la requête : la
 > preuve a la même forme qu'un clic sur `/consent/[token]`, et l'adresse est confirmée (lien reçu à

@@ -23,6 +23,7 @@ import type { Database } from '#lib/types/database.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { EmailSendResult } from '#lib/server/email/brevo.ts';
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
+import { childLoginIdOf } from '#lib/utils/child-account.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
@@ -73,7 +74,8 @@ export type SendOutcome =
  * - `ended` : utilisée ou annulée ; `in_use` : le parent crée le compte (réservation de moins
  *   de 5 min) ; `busy` : changée entre la lecture et l'écriture (autre clic) ; `cap` :
  *   5 courriels ; `duplicate` : une invitation ouverte existe pour cet enfant et cette adresse ;
- *   `class_unavailable` : classe choisie inconnue, archivée ou d'une autre école.
+ *   `class_unavailable` : classe choisie inconnue, archivée, d'une autre école, ou nommée
+ *   d'après l'identifiant d'un de ses élèves.
  */
 export type RefusalReason =
 	'not_found' | 'ended' | 'in_use' | 'busy' | 'cap' | 'duplicate' | 'class_unavailable';
@@ -177,19 +179,38 @@ export async function getPrivateLessonsSchool(
 	return { id: school.id, name: school.name, hasSchoolYear: year !== null };
 }
 
-/** Les classes actives de l'école : un petit groupe peut accueillir l'élève invité (D8). */
+/**
+ * Les classes actives de l'école où l'élève invité peut entrer (D8). Client SERVICE : la RLS
+ * masquerait le salon ou les élèves sans erreur, et la règle ci-dessous passerait à tort.
+ *
+ * Écartée : une classe nommée d'après l'identifiant de connexion d'un de ses élèves
+ * (`JADE123`, classe née d'une invitation). Un camarade y lirait cet identifiant, dans le nom
+ * de la classe ou dans celui de son salon, que renommer la classe ne change pas.
+ */
 export async function listPrivateLessonClasses(
-	client: Client,
+	service: Client,
 	schoolId: string
 ): Promise<PrivateLessonClass[]> {
-	const { data, error } = await client
+	const { data, error } = await service
 		.from('classes')
-		.select('id, name, grade')
+		.select(
+			'id, name, grade, conversations(name), class_members(profiles!class_members_student_id_fkey(email))'
+		)
 		.eq('school_id', schoolId)
 		.eq('is_active', true)
 		.order('name');
 	if (error) throw new Error(`Classes illisibles : ${error.code ?? 'sans code'}`);
-	return data ?? [];
+	return (data ?? [])
+		.filter((cls) => {
+			const words = [cls.name, ...cls.conversations.map((c) => c.name ?? '')].flatMap((name) =>
+				name.toLowerCase().split(/\s+/)
+			);
+			return !cls.class_members.some((m) => {
+				const loginId = childLoginIdOf(m.profiles?.email);
+				return loginId !== null && words.includes(loginId);
+			});
+		})
+		.map(({ id, name, grade }) => ({ id, name, grade }));
 }
 
 /**

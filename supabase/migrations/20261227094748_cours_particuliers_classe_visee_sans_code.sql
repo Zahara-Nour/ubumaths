@@ -7,7 +7,7 @@
 --    pour un petit groupe (décision D8) ; null = une classe neuve au nom de l'enfant.
 --    Classe supprimée avant le clic du parent : null, donc une classe neuve.
 -- 2. École de cours particuliers : aucun code de classe n'inscrit (D8). La garde est dans
---    `resolve_open_class_by_code`, seul passage du code à la classe (inscription de l'élève,
+--    `resolve_open_class_by_code`, par où passent toutes les inscriptions (celle de l'élève,
 --    inscription par le parent, trigger `handle_new_user`) : elle tient même si
 --    `registration_open` est remis à vrai. Les classes encore ouvertes sont fermées, pour
 --    que l'écran dise vrai.

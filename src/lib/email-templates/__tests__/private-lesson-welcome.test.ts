@@ -11,7 +11,7 @@ const JETON = 'AbC-123_xyzAbC-123_xyzAbC-123_xyzAbC-123_x';
 const DATA: PrivateLessonWelcomeEmailData = {
 	childFirstname: 'Jade',
 	loginId: 'jade123',
-	carnet: { token: JETON, expiresAt: new Date('2027-08-31T21:59:59Z') }
+	carnet: { token: JETON, expiresAt: new Date('2027-08-31T23:59:59Z') }
 };
 
 describe('courriel final de cours particulier', () => {
@@ -31,7 +31,7 @@ describe('courriel final de cours particulier', () => {
 		}
 	});
 
-	it('lien du carnet de liaison et son échéance, dans les deux versions', () => {
+	it('lien du carnet et son dernier jour (31 août, pas le lendemain à Paris)', () => {
 		for (const body of [
 			getPrivateLessonWelcomeEmailText(DATA),
 			getPrivateLessonWelcomeEmailHtml(DATA)

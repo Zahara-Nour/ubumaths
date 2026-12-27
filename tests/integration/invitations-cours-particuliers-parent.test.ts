@@ -39,6 +39,7 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import {
 	createInvitation,
+	listPrivateLessonClasses,
 	type InvitationEmailSender
 } from '#lib/server/private-lessons/invitations.ts';
 import { redeemInvitation, type WelcomeEmailSender } from '#lib/server/private-lessons/redeem.ts';
@@ -557,6 +558,40 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 		expect(await membresDe(groupe)).toEqual([premier.studentId]);
 		expect(await carnetActif(groupe)).toBe(false);
 		expect(await traces(inv.firstname)).toEqual({ users: 0, classes: 0 });
+	});
+
+	it('classe au nom de l’identifiant d’un élève : jamais proposée, même renommée', async () => {
+		const seul = await valider((await inviter()).token);
+		expect(seul.ok).toBe(true);
+		if (!seul.ok) return;
+		const proposees = async () =>
+			(await listPrivateLessonClasses(service, ecole.id)).map((c) => c.id);
+		expect(await proposees()).not.toContain(seul.classId);
+
+		// Renommée : son salon porte encore l'identifiant.
+		await service
+			.from('classes')
+			.update({ name: 'zz-INV Renommée' })
+			.eq('id', seul.classId)
+			.select('id');
+		expect(await proposees()).not.toContain(seul.classId);
+
+		await expect(inviter(prenomNeuf(), ecole, { targetClassId: seul.classId })).rejects.toThrow(
+			'class_unavailable'
+		);
+
+		// Visée quand même : le parent n'est pas bloqué, l'enfant a une classe neuve.
+		const inv = await inviter();
+		await service
+			.from(TABLE)
+			.update({ target_class_id: seul.classId })
+			.eq('id', inv.id)
+			.select('id');
+		const outcome = await valider(inv.token);
+		expect(outcome.ok).toBe(true);
+		if (!outcome.ok) return;
+		expect(outcome.classId).not.toBe(seul.classId);
+		expect(await membresDe(seul.classId)).toEqual([seul.studentId]);
 	});
 
 	it('classe choisie archivée avant le clic : une classe neuve', async () => {
