@@ -96,4 +96,15 @@ describe('ecartsObjectifs', () => {
 		expect(ecarts).toContain('« Factoriser » : absent');
 		expect(ecarts).toContain('« Ajouté à la main » : en base, pas dans le fichier');
 	});
+	it('voit un objectif présent deux fois', () => {
+		const base = enBase();
+		expect(ecartsObjectifs(contenu(), SECTION, [...base, base[0]])).toEqual([
+			'« Développer » : plusieurs fois en base'
+		]);
+	});
+	it("voit un ordre d'objectifs différent", () => {
+		const base = enBase();
+		base[0].display_order = 9;
+		expect(ecartsObjectifs(contenu(), SECTION, base)).toEqual(['ordre des objectifs différent']);
+	});
 });

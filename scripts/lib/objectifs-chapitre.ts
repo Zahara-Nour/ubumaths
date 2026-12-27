@@ -26,6 +26,7 @@ export interface LigneObjectif {
 	group_name: string | null;
 	practice_template_ids: string[];
 	test_template_ids: string[];
+	display_order: number;
 	section_id: string | null;
 	retired_at: string | null;
 }
@@ -132,7 +133,20 @@ export function ecartsObjectifs(
 		if (l.test_template_ids.join() !== a.test_template_ids.join())
 			ecarts.push(`« ${a.content} » : « Me tester » différent`);
 	}
+	const doublons = new Set(
+		base.map((l) => l.content).filter((c, i, tous) => tous.indexOf(c) !== i)
+	);
+	for (const c of doublons) ecarts.push(`« ${c} » : plusieurs fois en base`);
 	const textes = new Set(attendus.map((a) => a.content));
+	const ordre = [...base]
+		.sort((a, b) => a.display_order - b.display_order)
+		.map((l) => l.content)
+		.filter((c) => textes.has(c));
+	const presents = new Set(ordre);
+	const ordreAttendu = attendus.map((a) => a.content).filter((c) => presents.has(c));
+	if (doublons.size === 0 && ordre.join('\n') !== ordreAttendu.join('\n')) {
+		ecarts.push('ordre des objectifs différent');
+	}
 	for (const l of base) {
 		if (!textes.has(l.content)) ecarts.push(`« ${l.content} » : en base, pas dans le fichier`);
 	}

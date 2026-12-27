@@ -35,11 +35,12 @@ const TABLES_DE_SECTION = [
 	'chapter_exercises',
 	'chapter_checklist_items',
 	'chapter_worksheets',
-	'chapter_series'
+	'chapter_series',
+	'chapter_blockly_exercises'
 ] as const;
 
 const COLONNES =
-	'content, group_name, practice_template_ids, test_template_ids, section_id, retired_at';
+	'content, group_name, practice_template_ids, test_template_ids, display_order, section_id, retired_at';
 
 async function lireObjectifsEnBase(supabase: Client, modeleId: string) {
 	const { data, error } = await supabase
@@ -141,7 +142,13 @@ async function main(): Promise<number> {
 		.from('chapter_checklist_items')
 		.insert(lignes)
 		.select('id');
-	if (error) throw new Error(`écriture refusée, rien n'est écrit — ${error.message}`);
+	if (error) {
+		// Une coupure après la validation rend aussi une erreur : ne pas affirmer que rien n'est écrit
+		throw new Error(
+			`écriture en échec, relancer sans --publier pour voir l'état de la base — ${error.message}`
+		);
+	}
+	console.log(`${data.length} ligne(s) insérée(s), relecture…`);
 	const ecarts = ecartsObjectifs(fichier, sectionId, await lireObjectifsEnBase(supabase, modeleId));
 	if (data.length !== lignes.length || ecarts.length > 0) {
 		for (const e of ecarts) console.error(`⛔ ${e}`);
