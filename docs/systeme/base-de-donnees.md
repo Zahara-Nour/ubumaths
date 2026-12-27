@@ -615,6 +615,11 @@ _Vérifié le 2026-12-08._
 - `class_chapters` (par classe, `is_visible`) → `chapter_sections` et les contenus
   `chapter_documents`, `chapter_exercises`, `chapter_worksheets`, `chapter_checklist_items`,
   `chapter_series`, `chapter_blockly_exercises`, `chapter_decks`.
+- Un objectif (`chapter_checklist_items`) porte son groupe (`group_name`) et ses deux listes de
+  modèles de questions, `practice_template_ids` (« m'entraîner ») et `test_template_ids` (« me
+  tester »), 50 au plus, sans clé étrangère comme `series.items` (`20261227124450`). Recopiés du
+  modèle de chapitre vers ses chapitres reliés ; lus par l'élève avec l'objectif publié ; absents du
+  lien de consultation.
 - `chapter_templates` (+ `chapter_template_instantiations`) : modèles réutilisables. L'ancien
   système « snapshot + versions » (`chapter_template_versions`, `content_snapshot`, numéros de
   version) est supprimé depuis `20261016103800` (ADR 0029, étape 5B).

@@ -224,6 +224,9 @@ export async function copyContentToTemplate(
 					template_id: templateId,
 					content: c.content,
 					description: c.description,
+					group_name: c.group_name,
+					practice_template_ids: c.practice_template_ids,
+					test_template_ids: c.test_template_ids,
 					display_order: c.display_order,
 					section_id: section(c.section_id),
 					section_order: c.section_order

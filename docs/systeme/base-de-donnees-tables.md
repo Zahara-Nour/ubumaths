@@ -416,7 +416,7 @@ Liens : `blockly_exercise_id` → `blockly_exercises` · `chapter_id` → `class
 
 ### `chapter_checklist_items`
 
-`chapter_id?` · `content` · `created_at` · `description?` · `display_order` · `hidden` · `id` · `published_at?` · `retired_at?` · `section_id?` · `section_order` · `source_id?` · `template_id?` · `updated_at`
+`chapter_id?` · `content` · `created_at` · `description?` · `display_order` · `group_name?` · `hidden` · `id` · `practice_template_ids` · `published_at?` · `retired_at?` · `section_id?` · `section_order` · `source_id?` · `template_id?` · `test_template_ids` · `updated_at`
 
 Liens : `chapter_id` → `class_chapters` · `section_id, chapter_id` → `chapter_sections` · `section_id, template_id` → `chapter_sections` · `source_id` → `chapter_checklist_items` · `template_id` → `chapter_templates`
 

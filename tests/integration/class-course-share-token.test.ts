@@ -703,6 +703,15 @@ describe('« Mon cours » partageable par lien', () => {
 			'class_grade',
 			'class_name'
 		]);
+		// Un objectif : son texte et son rangement, jamais ses modèles de questions.
+		expect(Object.keys(chapitreVisible(payload).checklist_items[0]).sort()).toEqual([
+			'content',
+			'description',
+			'display_order',
+			'id',
+			'section_id',
+			'section_order'
+		]);
 		expect(Object.keys(chapitreVisible(payload)).sort()).toEqual([
 			'checklist_items',
 			'color',
