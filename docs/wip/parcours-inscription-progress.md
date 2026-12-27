@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q9 (la dernière), puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q9 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : faire valider la phase 0 ci-dessous, **rien coder avant**, puis PR 1 · **En attente de David** : validation de la phase 0 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -38,6 +38,56 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 - **D10** (Q8) : en cours particulier, le **carnet de liaison est activé d'office** ; le parent reçoit
   son lien dès que le compte est créé ou validé. Le mot du prof après chaque séance n'est pas retenu
   dans ce chantier.
+- **D11** (Q9) : élèves en classe, l'adresse du parent reste saisie par **David**, transmise par les
+  parents eux-mêmes ; jamais par l'élève, qui pourrait mettre la sienne et se donner l'accord. La
+  « PR 4 / décision 10 » du chantier `inscription-parent`, reportée, est donc **abandonnée**.
+
+## Phase 0 : comportements (à valider par David)
+
+**S1. Élève en classe.** Lien ou QR code de la classe → l'élève s'inscrit avec son adresse. Le parent
+qui choisit « J'inscris mon enfant » depuis ce lien garde la classe : plus de code à retaper.
+
+**S2. Nouvel élève particulier.** L'admin saisit prénom, niveau, adresse du parent, et « nouvelle
+classe » (par défaut) ou une classe d'Akadada. Le parent ouvre le lien (7 jours), choisit le mot de
+passe, donne s'il veut l'adresse de l'élève, accepte les CGU et coche l'accord (même texte à tout
+âge). Le compte et la classe sont créés, le carnet est actif ; un seul courriel final au parent :
+identifiant et lien du carnet.
+
+**S3. Élève qui a déjà un compte.** Sur sa fiche, « Passer en cours particulier » : adresse du parent,
+niveau, classe, nouvelle adresse de l'élève si besoin. Le parent reçoit un lien et coche l'accord ;
+**alors** seulement : école, classe, carnet, et anciennes classes archivées. Travail et mot de passe
+conservés. En attendant, la fiche affiche « en attente du parent », avec Renvoyer et Annuler.
+
+**S4. Adresse de l'élève.** Ajoutée ou changée par David sur la fiche ; un courriel de confirmation
+part à la nouvelle adresse. Une fois confirmée : connexion possible avec elle (en plus de
+l'identifiant s'il y en a un) et « mot de passe oublié » envoyé là. Avant : rien ne change.
+
+**Limites**
+
+- Akadada : inscriptions par code toujours fermées, code non affiché, y compris pour les classes déjà là.
+- Adresse de l'élève identique à celle du parent : refusée (on la laisse vide).
+- Frères et sœurs : même adresse de parent acceptée, un compte par enfant.
+- Élève déjà dans Akadada sans classe : S3 marche aussi pour lui.
+- Ancien compte Google : mot de passe provisoire donné par David (bouton existant).
+
+**Erreurs**
+
+- Adresse de l'élève déjà prise par un autre compte : David est prévenu sur la fiche ; sur la page du
+  parent, le compte est créé sans elle, sans dire qu'elle est prise.
+- Lien expiré, annulé ou déjà utilisé : « ce lien n'est plus valable », sans rien révéler.
+- Échec au milieu : tout est défait, le lien reste valable. Courriel non parti : affiché, à renvoyer.
+
+**Question d'accès (proposée)** : l'adresse personnelle de l'élève et celle du parent sont lues par
+David (prof et admin) seulement ; l'élève voit la sienne ; ni les autres élèves, ni le parent.
+
+## Découpage proposé
+
+- **PR 1** : S1 (lien de classe gardé côté parent).
+- **PR 2** : S2 sans l'adresse de l'élève (texte, tous âges, choix de classe, carnet, codes fermés).
+- **PR 3** : S4 (adresse de l'élève : confirmation, connexion, mot de passe oublié) et son champ dans S2.
+- **PR 4** : S3 (compte existant).
+
+PR 2 à 4 : tests d'intégration, `code-reviewer` et `security-auditor`.
 
 ## Constats (code et prod lus le 2026-12-27)
 
@@ -53,10 +103,3 @@ comptes. L'âge compte aussi, mais après cette première distinction.
    l'adresse fictive du compte est sa seule adresse de connexion.
 7. Le carnet de liaison suit déjà le travail pour les parents (sans les notes), mais s'active classe
    par classe.
-
-## Questions
-
-- **Q9 (posée)** : élèves en classe : l'écran d'inscription doit-il mieux séparer élève et parent ?
-
-⚠️ Question d'accès à poser avant tout SQL : qui pourra lire l'adresse personnelle de l'élève et celle
-du parent ?
