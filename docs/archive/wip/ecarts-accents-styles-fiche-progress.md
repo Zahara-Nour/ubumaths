@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, avant la PR._
+_Mis à jour le 2026-12-27, lot clos (#4709)._
 
-- **État** : V424 corrigé sur la branche (code + migration de données), PR à ouvrir.
-- **Prochaine action** : PR, CI, merge, `pnpm db:migrate`, puis clore le lot.
+- **État** : lot clos. V424 corrigé (code, seed local, base) et barré au registre ; migration `20261227092633` appliquée en prod, les cinq lignes relues.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : code et base doivent dire le même texte (`tests/integration/styles-de-fiche.test.ts`).
-- **Worktree** : `../ubumaths-wt-ecarts-accents-styles-fiche`, branche `fix/ecarts-accents-styles-fiche`.
 
 ## Journal
 
