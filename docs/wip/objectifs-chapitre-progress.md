@@ -4,8 +4,9 @@
 
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. « Formes »
-  (n° 1 à 4) validé ; le suivant : « Racines et factorisation » (n° 5 à 11).
+- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. Validés :
+  « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11) ; le suivant : « Parabole et
+  variations » (n° 12 à 18).
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -118,6 +119,36 @@ N° 8 : trouver deux entiers de somme et de produit donnés va dans « m'entraî
    - M'entraîner : `b280b04b` (cinq questions fixes, sans nombres), `9e5c79e3` (montre le résultat, pas le choix).
    - Me tester, **3 à créer** : les trois écritures données avec des nombres, laquelle choisir pour résoudre
      f(x) = 0 / trouver le sommet / calculer f(0).
+
+**Racines et factorisation : validé par David le 2026-12-27.** (vN = variation N)
+
+5. Vérifier qu'un nombre est une racine
+   - M'entraîner : `a0089728` (oui / non).
+   - Me tester : **à créer** « calculer P(3), puis conclure ».
+6. Racines d'une expression factorisée — **découper `1b1a6d7b`**
+   - M'entraîner : v1, v2, (2x − 6)(x + 5).
+   - Me tester : **à créer** 2(x − 3)(x + 5) ; v3, x(2x + 6) ; v4, (3x − 2)(x + 4).
+7. L'autre racine quand j'en connais une
+   - M'entraîner : `f6219e5a`, `a408fd96`, v2 de `9adefa88`.
+   - Me tester : **à créer** même question, sans dire la méthode.
+8. Factoriser — **découper `604f83b7`**
+   - M'entraîner : racines données (v1, v3) ou à calculer (v2), racines avec √ (v5), identité remarquable
+     (v6, v7), facteur commun (v8, et v3 de `9adefa88`), racine évidente (`2dd2b712`) ; **à créer** « deux
+     entiers de somme et de produit donnés ».
+   - Me tester, même énoncé « Factorise, si c'est possible » (tiré de v9 à v11) : a = 1 ; a ≠ 1 ; racine
+     double ; pas de racine.
+9. Méthode la plus rapide pour factoriser — **découper `34833ca9`**
+   - M'entraîner : `34833ca9` avec indices, racine évidente comprise (v4).
+   - Me tester, mêmes quatre choix partout : identité remarquable, facteur commun, deux entiers,
+     discriminant (v5 a des nombres fixes : les faire varier).
+10. Fonctions qui s'annulent en deux nombres donnés — **découper `aab8e41c`**
+    - M'entraîner : a donné (v1), a par P(0) (v2).
+    - Me tester : toutes ces fonctions (v3) ; celle qui passe par A (v4).
+11. Somme et produit des racines — **découper `0dee4515` et `88a4432e`**
+    - M'entraîner : a = 1 (v1 de chacun).
+    - Me tester : a ≠ 1 (v2 de chacun).
+
+**À supprimer** : `9adefa88`, une fois v2 et v3 reprises (v1 double la v1 de `604f83b7`).
 
 ## Modèles à revoir
 
