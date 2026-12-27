@@ -305,6 +305,22 @@ export async function getJournalEntriesForWeek(
 
 	const scheduledDays = new Set((schedules || []).map((s) => s.day_of_week));
 
+	// Cours particuliers : des cours datés, y compris le week-end.
+	const { data: lessons, error: lessonsError } = await supabase
+		.from('class_lessons')
+		.select('lesson_date')
+		.eq('class_id', classId)
+		.eq('status', 'planned')
+		.gte('lesson_date', weekStart)
+		.lte('lesson_date', endDate.toISOString().split('T')[0]);
+
+	if (lessonsError) {
+		logger.error('[journal] Cours datés illisibles :', lessonsError);
+		throw new Error(lessonsError.message);
+	}
+
+	const lessonDates = new Set((lessons || []).map((l) => l.lesson_date));
+
 	// Combien de travaux par séance de la semaine. Lu à part : l'indicateur de la
 	// grille se fondait sur l'ancienne colonne unique, aujourd'hui supprimée —
 	// sans ce compte, la mention « devoir » disparaîtrait du calendrier du prof.
@@ -351,7 +367,7 @@ export async function getJournalEntriesForWeek(
 		const dateStr = currentDate.toISOString().split('T')[0];
 		const dayOfWeek = currentDate.getDay();
 		const isToday = currentDate.getTime() === today.getTime();
-		const isWeekend = !schoolDays.includes(dayOfWeek);
+		const isWeekend = !schoolDays.includes(dayOfWeek) && !lessonDates.has(dateStr);
 
 		const entry = entriesMap.get(dateStr);
 
@@ -361,7 +377,7 @@ export async function getJournalEntriesForWeek(
 			isToday,
 			isWeekend,
 			entry: entry ? convertJournalEntry(entry) : undefined,
-			hasScheduledClass: scheduledDays.has(dayOfWeek),
+			hasScheduledClass: scheduledDays.has(dayOfWeek) || lessonDates.has(dateStr),
 			homeworkCount: entry ? (homeworkCounts.get(entry.id) ?? 0) : 0
 		});
 	}

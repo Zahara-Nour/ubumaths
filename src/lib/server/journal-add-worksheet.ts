@@ -120,8 +120,11 @@ const WRITE_ATTEMPTS = 3;
 /** La séance du raccourci : ce jour s'il y a cours, sinon le dernier cours passé, sinon ce jour. */
 export function defaultEntryDate(calendar: ClassSessionCalendar, today: string): string {
 	return (
-		lastSessionOnOrBefore(today, { weekdays: calendar.weekdays, holidays: calendar.holidays }) ??
-		today
+		lastSessionOnOrBefore(today, {
+			weekdays: calendar.weekdays,
+			holidays: calendar.holidays,
+			dates: calendar.lessonDates
+		}) ?? today
 	);
 }
 

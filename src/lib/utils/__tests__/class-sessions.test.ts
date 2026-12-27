@@ -244,3 +244,33 @@ describe('lastSessionOnOrBefore (séance du raccourci, ADR 0053 Q5 bis)', () => 
 		expect(lastSessionOnOrBefore('2026-02-30', options)).toBeNull();
 	});
 });
+
+// Cours particuliers : des cours datés, à la place d'un jour de semaine (PR 1 de
+// `horaires-cours-particuliers`).
+describe('cours datés', () => {
+	const dated = {
+		weekdays: [],
+		dates: ['2027-02-24', '2027-01-16', '2027-01-13', '2027-01-13'],
+		after: '2027-01-13',
+		until: '2027-02-20',
+		holidays: [{ startDate: '2027-02-20', endDate: '2027-03-07' }]
+	};
+
+	it('rend les dates telles quelles : triées, sans doublon, vacances et fin d’année ignorées', () => {
+		expect(computeSessionDates(dated)).toEqual(['2027-01-16', '2027-02-24']);
+		expect(computeSessionDates({ ...dated, limit: 1 })).toEqual(['2027-01-16']);
+	});
+
+	it('n’accepte comme échéance qu’un jour où il y a cours, après la séance', () => {
+		expect(isSessionDate('2027-01-16', dated)).toBe(true);
+		expect(isSessionDate('2027-02-24', dated)).toBe(true);
+		expect(isSessionDate('2027-01-13', dated)).toBe(false);
+		expect(isSessionDate('2027-01-20', dated)).toBe(false);
+	});
+
+	it('retrouve la dernière séance passée', () => {
+		expect(lastSessionOnOrBefore('2027-01-18', dated)).toBe('2027-01-16');
+		expect(lastSessionOnOrBefore('2027-01-13', dated)).toBe('2027-01-13');
+		expect(lastSessionOnOrBefore('2027-01-10', dated)).toBeNull();
+	});
+});

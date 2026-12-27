@@ -37,7 +37,7 @@ const GULF_WEEK = {
  * Chaîne Supabase pilotable par table : `classes` rend la classe et sa
  * configuration d'école, les autres rendent des listes vides.
  */
-function createSupabase(weekConfig: unknown) {
+function createSupabase(weekConfig: unknown, lessonDates: string[] = []) {
 	function chain(finalResult: { data: unknown; error: unknown }) {
 		const c: Record<string, unknown> = {};
 		for (const m of ['select', 'eq', 'gte', 'lte', 'in', 'order', 'limit']) {
@@ -61,6 +61,7 @@ function createSupabase(weekConfig: unknown) {
 		}),
 		class_journal_entries: chain({ data: [], error: null }),
 		class_schedules: chain({ data: [{ day_of_week: 5 }], error: null }),
+		class_lessons: chain({ data: lessonDates.map((d) => ({ lesson_date: d })), error: null }),
 		journal_entry_homework: chain({ data: [], error: null })
 	};
 
@@ -103,5 +104,16 @@ describe('getJournalEntriesForWeek · jours chômés', () => {
 
 		expect(flags[5]).toBe(false);
 		expect(flags[6]).toBe(true);
+	});
+
+	it('cours particulier un samedi : le jour s’ouvre et porte le cours, le dimanche reste chômé', async () => {
+		const { data } = await getJournalEntriesForWeek(
+			createSupabase(FRENCH_WEEK, ['2026-09-19']),
+			CLASS_ID,
+			WEEK_START
+		);
+		const saturday = data!.days.find((d) => d.dayOfWeek === 6);
+		expect(saturday).toMatchObject({ isWeekend: false, hasScheduledClass: true });
+		expect(data!.days.find((d) => d.dayOfWeek === 0)?.isWeekend).toBe(true);
 	});
 });
