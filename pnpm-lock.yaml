@@ -352,6 +352,9 @@ importers:
       highlight.js:
         specifier: ^11.12.0
         version: 11.12.0
+      ical.js:
+        specifier: 2.2.1
+        version: 2.2.1
       isomorphic-dompurify:
         specifier: ^4.7.0
         version: 4.7.0(supports-color@7.2.0)
@@ -3491,6 +3494,9 @@ packages:
     resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
     engines: {node: '>=18'}
     hasBin: true
+
+  ical.js@2.2.1:
+    resolution: {integrity: sha512-yK/UlPbEs316igb/tjRgbFA8ZV75rCsBJp/hWOatpyaPNlgw0dGDmU+FoicOcwX4xXkeXOkYiOmCqNPFpNPkQg==}
 
   iceberg-js@0.8.1:
     resolution: {integrity: sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==}
@@ -7802,6 +7808,8 @@ snapshots:
   human-signals@2.1.0: {}
 
   husky@9.1.7: {}
+
+  ical.js@2.2.1: {}
 
   iceberg-js@0.8.1: {}
 

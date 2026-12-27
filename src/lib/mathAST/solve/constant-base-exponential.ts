@@ -239,7 +239,7 @@ export function solveConstantBaseExponential(
 		const subEquation = equals(exponent, logarithm);
 		recorder.recordStep(
 			'apply-logarithm',
-			'On applique le logarithme neperien aux deux membres',
+			'On applique le logarithme népérien aux deux membres',
 			expr,
 			subEquation,
 			'summarized'

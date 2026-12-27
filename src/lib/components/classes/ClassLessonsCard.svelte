@@ -9,6 +9,7 @@
   la classe y figure barré, « Vacances » : le professeur peut maintenir toute la série.
 -->
 <script lang="ts">
+	import BusyDayPanel from './BusyDayPanel.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -407,6 +408,15 @@
 						/>
 					</div>
 				</div>
+				{#if open}
+					<BusyDayPanel
+						{date}
+						{startTime}
+						minutes={Number(minutes)}
+						ignoredLessonId={target?.id ?? null}
+						firstOnly={mode === 'add' ? repeat === 'weekly' : scope === 'following'}
+					/>
+				{/if}
 			{/if}
 
 			{#if mode === 'add'}

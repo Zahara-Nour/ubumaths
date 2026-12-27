@@ -49,17 +49,6 @@ export interface ProgressUpdateResult {
 }
 
 /**
- * Leaderboard entry
- */
-export interface LeaderboardEntry {
-	studentId: string;
-	username: string;
-	avatarUrl: string | null;
-	totalPoints: number;
-	achievementCount: number;
-}
-
-/**
  * Service error with context
  */
 export class AchievementServiceError extends Error {
@@ -416,94 +405,6 @@ export async function awardAchievement(
 		}
 		throw new AchievementServiceError(
 			'Unexpected error awarding achievement',
-			'UNKNOWN_ERROR',
-			err
-		);
-	}
-}
-
-// ============================================================================
-// LEADERBOARDS
-// ============================================================================
-
-/**
- * Get achievement leaderboard
- *
- * Returns top students ranked by total achievement points within a specific context.
- * Useful for displaying class/school leaderboards and fostering healthy competition.
- *
- * The leaderboard aggregates:
- * - Total points earned from all achievements
- * - Number of achievements unlocked
- * - Student profile information (username, avatar)
- *
- * Results are sorted by total points (descending) and limited to the specified count.
- *
- * @param supabase - Authenticated Supabase client
- * @param context - Achievement context to filter by (e.g., 'minesweeper')
- * @param limit - Maximum number of entries to return (default: 10, max: 100)
- * @returns Array of leaderboard entries sorted by points
- * @throws AchievementServiceError on database errors
- *
- * @example
- * ```typescript
- * // Get top 10 minesweeper players
- * const leaderboard = await getAchievementLeaderboard(
- *   supabase,
- *   'minesweeper',
- *   10
- * );
- *
- * leaderboard.forEach((entry, rank) => {
- *   console.log(`${rank + 1}. ${entry.username}: ${entry.totalPoints} points`);
- * });
- * ```
- */
-export async function getAchievementLeaderboard(
-	supabase: TypedSupabaseClient,
-	context: AchievementContext,
-	limit = 10
-): Promise<LeaderboardEntry[]> {
-	try {
-		// ⚠️ Par le RPC, PAS par une jointure. La version précédente faisait
-		// `profiles!inner (...)` avec le client de l'UTILISATEUR, donc sous RLS :
-		// depuis que la lecture des profils est bornée, une jointure INTERNE
-		// supprime la LIGNE ENTIÈRE quand le profil est masqué. Le classement se
-		// réduisait alors à soi, ses camarades et ses amis — avec des rangs et
-		// des totaux faux, sans erreur ni log.
-		//
-		// ⛔ Fermée aux comptes connectés (David, 2026-12-27) : avec le client d'un
-		// utilisateur, l'appel échoue (42501). Aucune page ne s'en sert.
-		//
-		// `get_achievement_leaderboard` est SECURITY DEFINER : elle voit tout le
-		// monde, et ne rend qu'un nom pseudonymisé (« Marie D. ») plus l'avatar.
-		//
-		// ⚠️ Différence assumée : elle ne filtre pas `is_test`. Mesuré en
-		// production le 2026-09-15 — 3 comptes de test, ZÉRO succès : la bascule
-		// est inerte aujourd'hui. Si un compte de test en gagnait un, il
-		// apparaîtrait ; c'est au RPC qu'il faudrait alors ajouter le filtre.
-		const { data, error } = await supabase.rpc('get_achievement_leaderboard', {
-			p_context: context,
-			p_limit: limit
-		});
-
-		if (error) {
-			throw new AchievementServiceError('Failed to fetch leaderboard', 'DATABASE_ERROR', error);
-		}
-
-		return (data ?? []).map((row) => ({
-			studentId: row.student_id,
-			username: row.student_name,
-			avatarUrl: row.avatar_url,
-			totalPoints: Number(row.total_points),
-			achievementCount: Number(row.achievement_count)
-		}));
-	} catch (err) {
-		if (err instanceof AchievementServiceError) {
-			throw err;
-		}
-		throw new AchievementServiceError(
-			'Unexpected error fetching leaderboard',
 			'UNKNOWN_ERROR',
 			err
 		);

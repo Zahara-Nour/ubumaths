@@ -25,17 +25,17 @@ const COMMAND_CATEGORIES: { name: string; commands: string[]; description: strin
 	},
 	{
 		name: 'Normalisation',
-		description: 'Simplification et equivalence',
+		description: 'Simplification et équivalence',
 		commands: ['simplify', 'normal', 'hash', 'equiv']
 	},
 	{
 		name: 'Evaluation',
-		description: 'Mode et evaluation',
+		description: 'Mode et évaluation',
 		commands: ['mode', 'eval']
 	},
 	{
 		name: 'Calcul',
-		description: 'Derivation, equations et series',
+		description: 'Dérivation, équations et séries',
 		commands: ['diff', 'solve', 'domain', 'taylor']
 	}
 ];
@@ -133,10 +133,10 @@ export class HelpCommand extends BaseCommand {
 
 		lines.push(colors.boldYellow('Syntaxe directe:'));
 		lines.push(`  ${colors.cyan('a = 2')}           Poser une valeur (Atelier, pnpm math)`);
-		lines.push(`  ${colors.cyan('f(x) = x^2')}      Definir une fonction (Atelier, pnpm math)`);
-		lines.push(`  ${colors.cyan('x+1 = 1+x')}       Tester l'equivalence`);
+		lines.push(`  ${colors.cyan('f(x) = x^2')}      Définir une fonction (Atelier, pnpm math)`);
+		lines.push(`  ${colors.cyan('x+1 = 1+x')}       Tester l'équivalence`);
 		lines.push('');
-		lines.push(colors.gray('Prefixez les commandes avec . (ex: .help, .tree)'));
+		lines.push(colors.gray('Préfixez les commandes avec . (ex: .help, .tree)'));
 
 		return {
 			success: true,

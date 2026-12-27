@@ -357,7 +357,7 @@ export const quadraticSolver: EquationSolver = {
 				equationType: 'quadratic',
 				strategy: 'algebraic',
 				steps: recorder.getStepsFiltered(options.verbosity),
-				error: "Le coefficient de x^2 est nul - ce n'est pas une equation quadratique"
+				error: "Le coefficient de x^2 est nul - ce n'est pas une équation quadratique"
 			};
 		}
 
@@ -394,7 +394,7 @@ export const quadraticSolver: EquationSolver = {
 			// No real solutions
 			recorder.recordStep(
 				'no-real-solution',
-				"Le discriminant est negatif, donc l'equation n'a pas de solution reelle",
+				"Le discriminant est négatif, donc l'équation n'a pas de solution réelle",
 				discriminantSimplified,
 				discriminantSimplified,
 				'summarized'

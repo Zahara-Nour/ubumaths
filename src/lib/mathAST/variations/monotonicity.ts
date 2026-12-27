@@ -311,18 +311,18 @@ export function cutAtPeriodicExclusions(
  * // "f est strictement croissante"
  *
  * getMonotonicityDescription('decreasing', 't')
- * // "f est strictement decroissante"
+ * // "f est strictement décroissante"
  */
 export function getMonotonicityDescription(monotonicity: Monotonicity, _variable: string): string {
 	switch (monotonicity) {
 		case 'increasing':
 			return `f est strictement croissante`;
 		case 'decreasing':
-			return `f est strictement decroissante`;
+			return `f est strictement décroissante`;
 		case 'constant':
 			return `f est constante`;
 		case 'unknown':
-			return `La monotonie de f ne peut pas etre determinee`;
+			return `La monotonie de f ne peut pas être déterminée`;
 	}
 }
 

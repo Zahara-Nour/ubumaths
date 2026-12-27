@@ -6,7 +6,6 @@
  * - Event processing
  * - Achievement awarding
  * - Query parameters
- * - Leaderboard requests
  */
 
 import { z } from 'zod';
@@ -63,20 +62,6 @@ export const achievementIdSchema = z.object({
 		)
 });
 
-/**
- * Schema for leaderboard query parameters
- * Used in: GET /api/achievements/leaderboard?context=minesweeper&limit=10
- */
-export const leaderboardQuerySchema = z.object({
-	context: z.enum(ACHIEVEMENT_CONTEXTS),
-	limit: z
-		.number()
-		.int('Limit must be an integer')
-		.min(1, 'Limit must be at least 1')
-		.max(100, 'Limit cannot exceed 100')
-		.default(10)
-});
-
 // ============================================================================
 // REQUEST BODY SCHEMAS
 // ============================================================================
@@ -121,5 +106,4 @@ export const awardAchievementSchema = z.object({
 export type AchievementContextQuery = z.infer<typeof achievementContextSchema>;
 export type StudentIdParam = z.infer<typeof studentIdSchema>;
 export type AchievementIdParam = z.infer<typeof achievementIdSchema>;
-export type LeaderboardQuery = z.infer<typeof leaderboardQuerySchema>;
 export type AwardAchievementBody = z.infer<typeof awardAchievementSchema>;

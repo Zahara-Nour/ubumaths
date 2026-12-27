@@ -961,7 +961,7 @@ describe('Error and Edge Cases', () => {
 			const result = evaluateLimit(expr, 'x', opposite(number('1')));
 			expect(result.status).toBe('does-not-exist');
 			expect(result.error).toBeDefined();
-			expect(result.error).toContain('definie');
+			expect(result.error).toContain('définie');
 		});
 
 		it('returns French error message for sqrt(x) at x=-4', () => {

@@ -756,7 +756,7 @@ function computeInverseGaussJordanWithSteps(
 	if (verbosity === 'detailed') {
 		recorder.recordStep(
 			'augment-identity',
-			'Matrice augmentee initiale [A|I]:',
+			'Matrice augmentée initiale [A|I]:',
 			m,
 			m,
 			'detailed',
@@ -795,7 +795,7 @@ function computeInverseGaussJordanWithSteps(
 			if (verbosity === 'detailed') {
 				recorder.recordStep(
 					'row-swap',
-					`Apres ${describeRowSwap(col, pivotRow)}:`,
+					`Après ${describeRowSwap(col, pivotRow)}:`,
 					m,
 					m,
 					'detailed',
@@ -828,7 +828,7 @@ function computeInverseGaussJordanWithSteps(
 			if (verbosity === 'detailed') {
 				recorder.recordStep(
 					'row-scale',
-					`Apres ${describeRowScale(col, scaleFactorDisplay)}:`,
+					`Après ${describeRowScale(col, scaleFactorDisplay)}:`,
 					m,
 					m,
 					'detailed',
@@ -864,7 +864,7 @@ function computeInverseGaussJordanWithSteps(
 					if (verbosity === 'detailed') {
 						recorder.recordStep(
 							'row-add',
-							`Apres ${describeRowAdd(row, col, formatNode(negFactor))}:`,
+							`Après ${describeRowAdd(row, col, formatNode(negFactor))}:`,
 							m,
 							m,
 							'detailed',

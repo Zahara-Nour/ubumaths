@@ -296,7 +296,7 @@ const IDENTICAL: readonly (readonly [Provenance, string, string])[] = [
 	[
 		'text',
 		'.résoudre a x = 4',
-		'CMD .résoudre a x = 4 → Equation lineaire:                 2x = 4\n→ On divise les deux membres par 2: x = 2\n\nS = {2} | S = \\left\\{ 2 \\right\\} | steps 4'
+		'CMD .résoudre a x = 4 → Équation linéaire:                 2x = 4\n→ On divise les deux membres par 2: x = 2\n\nS = {2} | S = \\left\\{ 2 \\right\\} | steps 4'
 	],
 	['text', '.simplifier milieu(A, B)', 'REFUS: On ne calcule pas encore avec des points.']
 ];
