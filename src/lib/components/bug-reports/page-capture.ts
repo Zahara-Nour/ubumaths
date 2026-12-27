@@ -34,7 +34,10 @@ const PRIVATE_SEGMENTS: ReadonlySet<string> = new Set([
 const TIMEOUT_MS = 10_000;
 /** Au-delà, la page est un écran d'ordinateur, lisible à un pixel par point */
 const PHONE_MAX_WIDTH = 800;
-/** `data-secret` : posé par `MyPasswordInput`, dont le champ devient du texte une fois affiché */
+/**
+ * `data-secret` : posé par `MyPasswordInput`, dont le champ devient du texte une fois affiché, et
+ * sur le lien d'agenda du professeur (`CalendarLinkCard`)
+ */
 const SECRET_INPUTS = 'input[type="password"], input[data-secret]';
 
 // Functions

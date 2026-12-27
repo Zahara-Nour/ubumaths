@@ -457,6 +457,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'refus 42501 si auth.uid() est NULL ou si son rôle lu dans profiles n’est pas teacher (ni élève, ni admin) ; ne rend que des messages is_flagged (écart T21)'
 	},
+	'replace_lesson_calendar_link(p_token_hash text)': {
+		categorie: 'prof',
+		justification:
+			'refus 42501 si auth.uid() est NULL ou sans is_teacher_or_admin ; n’écrit que la ligne teacher_id = auth.uid()'
+	},
 	'get_pending_reports_count()': {
 		categorie: 'prof',
 		justification: 'is_teacher_or_admin'

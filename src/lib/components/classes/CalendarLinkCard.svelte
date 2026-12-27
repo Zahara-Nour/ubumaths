@@ -120,7 +120,8 @@
 			<div class="space-y-2">
 				<Label for="{uid}-address">Lien d’abonnement</Label>
 				<div class="flex gap-2">
-					<Input id="{uid}-address" readonly value={address} />
+					<!-- `data-secret` : masqué sur l’image d’un signalement -->
+					<Input id="{uid}-address" readonly data-secret value={address} />
 					<Button onclick={copy}>Copier</Button>
 				</div>
 				<p class="text-sm text-muted-foreground">

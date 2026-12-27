@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 4 prête._
+_Mis à jour le 2026-12-27, PR 4 ouverte._
 
-- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727) et PR 3 (#4729) mergées, migrations en prod, code pas encore déployé. PR 4 (abonnement d'agenda) codée, revue de code corrigée, tests verts ; **PR pas encore ouverte**, migration `20261227145745` (additive) pas encore en prod
-- **Prochaine action** : corrections de l'audit (aucune faille d'accès) : (B1, CI rouge sinon) `replace_lesson_calendar_link(p_token_hash text)` dans `tests/integration/fixtures/fonctions-definer-verifiees.ts` ; (M1) `data-secret` sur le champ du lien ; (M2, F1, F2, F3) politique, registre et AIPD : Apple hors UE possible, copie gardée par l'agenda, nom de classe libre, classe fermée gardée un an ; (F4) `ALLOWED_SERVICE_ROLE_PATHS`. Puis PR, CI, merge, `db:migrate`. Ensuite PR 5 (S6 : heures prises dans l'agenda Apple ; cours de Chiphre reconnus à `LESSON_UID_SUFFIX`)
+- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727) et PR 3 (#4729) mergées, migrations en prod, code pas encore déployé. PR 4 (abonnement d'agenda) ouverte, constats de l'audit corrigés, tests verts ; migration `20261227145745` (additive) pas encore en prod
+- **Prochaine action** : CI de la PR 4, merge, `db:migrate`. Ensuite PR 5 (S6 : heures prises dans l'agenda Apple ; cours de Chiphre reconnus à `LESSON_UID_SUFFIX`)
 - **En attente de David** : rien pour avancer ; vacances et vue de l'élève seront en ligne à la prochaine mise en prod, à sa demande
 - **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
 - **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers-apple`, `feat/horaires-cours-particuliers-apple` (retirés au merge)
