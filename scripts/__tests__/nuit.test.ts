@@ -35,6 +35,11 @@
  *   `git fetch` de la préparation est réessayé, pause entre deux essais, pendant
  *   1 h 30 au plus, avant de dire la nuit en panne ; la panne dit combien
  *   d'essais ont été faits.
+ *
+ * Nuit du 2026-12-27 (validé par David le 2026-12-27) :
+ * - une relance de Dependabot n'est dite faite que s'il l'a lue (son 👍) ; sinon elle est
+ *   renvoyée une fois, puis dite « pas lue » ;
+ * - une commande en échec dit sa vraie cause, pas la ligne de pnpm qui la suit.
  */
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -45,8 +50,11 @@ import { join, resolve } from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
 import {
 	countAlerts,
+	commentId,
 	deliveredNotice,
 	deadNight,
+	failureLine,
+	relaunchUntilRead,
 	faillesLine,
 	faillesPrBody,
 	formatSummary,
@@ -829,6 +837,74 @@ describe('réseau coupé à la préparation (défaut 12)', () => {
 	});
 });
 
+describe('failureLine : la vraie cause d’un échec (nuit du 2026-12-27)', () => {
+	it('saute la pile et la ligne de pnpm : « Navigateur absent », pas « Command failed »', () => {
+		const output = [
+			'Error: Navigateur absent (firefox) : pnpm exec playwright install firefox',
+			'    at assertEnginesInstalled (file:///depot/playwright.verifs.config.ts:67:9)',
+			'    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)',
+			'[ELIFECYCLE] Command failed with exit code 1.',
+			''
+		].join('\n');
+		expect(failureLine(output)).toBe(
+			'Error: Navigateur absent (firefox) : pnpm exec playwright install firefox'
+		);
+	});
+	it('sinon la dernière ligne ; rien d’autre que pnpm : sa ligne ; sortie vide : vide', () => {
+		expect(failureLine('un\nfatal: deux\n')).toBe('fatal: deux');
+		expect(failureLine('[ELIFECYCLE] Command failed with exit code 1.\n')).toBe(
+			'[ELIFECYCLE] Command failed with exit code 1.'
+		);
+		expect(failureLine('\n')).toBe('');
+	});
+});
+
+describe('relance de Dependabot : dite faite seulement si elle est lue (2026-12-27)', () => {
+	/** `readAt` : le nombre de regards après lequel le commentaire `id` a son 👍. */
+	const play = async (
+		sends: Array<string | null>,
+		readAt: Record<string, number>
+	): Promise<{ outcome: string; sent: number; slept: number }> => {
+		let sent = 0;
+		let slept = 0;
+		const looks: Record<string, number> = {};
+		const outcome = await relaunchUntilRead({
+			send: async () => sends[sent++] ?? null,
+			isRead: async (id) => {
+				looks[id] = (looks[id] ?? 0) + 1;
+				return looks[id] >= (readAt[id] ?? Infinity);
+			},
+			sleep: async () => {
+				slept++;
+			}
+		});
+		return { outcome, sent, slept };
+	};
+
+	it('lue : un seul commentaire, et une pause avant de regarder', async () => {
+		expect(await play(['a', 'b'], { a: 1 })).toEqual({ outcome: 'read', sent: 1, slept: 1 });
+	});
+	it('pas lue en une minute : renvoyée une fois', async () => {
+		expect(await play(['a', 'b'], { b: 2 })).toEqual({ outcome: 'read', sent: 2, slept: 6 });
+	});
+	it('la première lue en retard, pendant l’attente de la seconde : lue', async () => {
+		expect((await play(['a', 'b'], { a: 5 })).outcome).toBe('read');
+	});
+	it('jamais lue : deux commentaires, pas un de plus', async () => {
+		expect(await play(['a', 'b', 'c'], {})).toEqual({ outcome: 'unread', sent: 2, slept: 8 });
+	});
+	it('refusée d’emblée : refusée ; seconde refusée : pas lue', async () => {
+		expect((await play([null], {})).outcome).toBe('refused');
+		expect((await play(['a', null], {})).outcome).toBe('unread');
+	});
+	it('numéro du commentaire dans la réponse de `gh pr comment`', () => {
+		expect(commentId('https://github.com/moi/depot/pull/4685#issuecomment-8108085896\n')).toBe(
+			'8108085896'
+		);
+		expect(commentId('autre chose')).toBeNull();
+	});
+});
+
 describe('lockIsStale', () => {
 	const HOUR = 3_600_000;
 
@@ -1321,6 +1397,11 @@ describe('failles : la 4e étape de la nuit', () => {
 			expect(text).toContain('  relancées : #4466');
 			expect(text).toContain('  ⚠️ relance refusée : #4201');
 		});
+		it('bilan : une relance pas lue est nommée, même seule, et n’est pas « relancée »', () => {
+			const text = summary({ waiting: [], relaunched: [], refused: [], unread: [4685] });
+			expect(text).toContain('  ⚠️ relance pas lue par Dependabot : #4685');
+			expect(text).not.toContain('relancées');
+		});
 		it('bilan d’un essai : « à relancer », rien n’a été écrit', () => {
 			const text = summary({ waiting: [], relaunched: [4466], refused: [], trial: true });
 			expect(text).toContain('  à relancer (essai) : #4466');
@@ -1344,6 +1425,12 @@ describe('failles : la 4e étape de la nuit', () => {
 			const good = night({ failles: { ok: true, data } });
 			expect(isNight(JSON.parse(JSON.stringify(good)))).toBe(true);
 			expect(newReds([night()], good)).toEqual([]);
+			const withUnread = (unread: unknown): unknown => ({
+				...good,
+				failles: { ok: true, data: { ...data, dependencies: { ...data.dependencies, unread } } }
+			});
+			expect(isNight(withUnread([2]))).toBe(true);
+			expect(isNight(withUnread('x'))).toBe(false);
 			const bad = { ...data, dependencies: { waiting: 'x' } };
 			expect(isNight({ ...good, failles: { ok: true, data: bad } })).toBe(false);
 		});
