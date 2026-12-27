@@ -13,7 +13,7 @@
  * rien — le code ne doit jamais inventer de date, il pose `now()`.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { createMockSupabase, mockSuccess, mockError } from '#tests/helpers/index.ts';
 
 // Publier un exercice Blocs l'ouvre à la classe : l'ouverture est testée en intégration
@@ -36,6 +36,12 @@ const CLASSE = '33333333-3333-4333-8333-333333333333';
 const FICHE = '44444444-4444-4444-8444-444444444444';
 const VERSION_PRETE = '55555555-5555-4555-8555-555555555555';
 const PRINCIPALE = '66666666-6666-4666-8666-666666666666';
+
+// Le premier chargement du module est lent : compté dans le premier test, il a dépassé
+// ses 5 s sur une CI chargée (2026-12-27).
+beforeAll(async () => {
+	await import('../chapters-publication');
+}, 30_000);
 
 beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
