@@ -720,15 +720,23 @@ après la garde de publication.
   `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
   `buildChapterPlan` ; une fiche en brouillon n'y figure pas (un élève ne la verrait pas). Mêmes
   composants que le lien de consultation (`ResourceRow`, `ChapterSeriesCard`, `ChapterCheckBlock`),
-  sans cases d'objectifs, maîtrise ni révision. Une partie illisible (fiches, exercices, séries,
+  sans cases d'objectifs ni révision ; la maîtrise est celle d'un élève qui n'a rien fait (« 0 / 6 »). Une partie illisible (fiches, exercices, séries,
   exercices Blocs)
   est nommée dans un message, le reste s'affiche ; sans rien à montrer : « Ce modèle est encore
-  vide. ». Chaque ressource ouvre la page que le professeur a déjà pour elle : fichier
-  (`/api/documents/<id>`, ou Drive en `https:`), exercice (`contenu/exercices/<id>`), fiche
-  (`contenu/worksheets/<id>`), série (`series/<id>/edit`), exercice Blocs non archivé
+  vide. ». Une série se **lance comme chez l'élève** (même lien, même
+  forme ; décision de David du 2026-12-27, qui remplace la page de modification) et « Quitter » ramène
+  à l'aperçu (`practiceReturn`). Les autres ressources ouvrent la page que le professeur a déjà :
+  fichier (`/api/documents/<id>`, ou Drive en `https:`), exercice (`contenu/exercices/<id>`), fiche
+  (`contenu/worksheets/<id>`), exercice Blocs non archivé
   (`/blocs/exercices/<id>`). Ces pages reviennent à l'aperçu par
   `?depuis=apercu-modele&modele=<uuid>` (`templatePreviewHref`, `fromTemplatePreview`,
   `templatePreviewReturn` dans `navigation/return-links.ts` ; l'UUID est validé, jamais d'URL libre).
+- **Tester une série** (prof) : bouton ▶ sur chaque ligne de série de l'éditeur
+  (`ChapterSectionsEditor`, `launchHref`), dans un modèle comme dans le chapitre d'une classe ;
+  « Quitter » ramène au modèle (`fromTemplateEditor`) ou au chapitre (`fromClassChapter`). Sur la page
+  de la série (`series/<id>/edit`), « Tester » fait choisir la forme et joue la série telle qu'elle est
+  à l'écran, dans un autre onglet. « Quitter » y mène à « Mes
+  séries ». Rien n'est enregistré pour un prof.
 - **Retirer un élément du modèle** (`retireTemplateElement`, ce que font les actions « supprimer »
   de la page du modèle) : `retired_at` posé, la base supprime les liens non publiés ; puis la ligne
   est supprimée si plus aucun chapitre ne la relie, sinon la base refuse (`RESTRICT`) et elle reste

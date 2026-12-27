@@ -251,3 +251,24 @@ describe('ChapterSectionsEditor — zone « Je vérifie que j’ai compris »', 
 		expect(listes[2].textContent).not.toContain('1ère Spé');
 	});
 });
+
+describe('ChapterSectionsEditor — tester une série', () => {
+	const bouton = (racine: HTMLElement) =>
+		racine.querySelector<HTMLAnchorElement>('a[aria-label^="Tester"]');
+
+	it('« Tester » lance la série, aussi dans « Je vérifie que j’ai compris » et reliée au modèle', async () => {
+		for (const partiel of [
+			{},
+			{ seriesType: 'course' as const },
+			{ seriesType: 'course' as const, sourceId: LIEN }
+		]) {
+			const racine = await rendre([serie(partiel)]);
+			expect(bouton(racine)?.getAttribute('href')).toBe('/automaths/test?mode=flash');
+			racine.remove();
+		}
+	});
+
+	it('série sans question lisible : pas de bouton', async () => {
+		expect(bouton(await rendre([serie({ launchHref: null })]))).toBeNull();
+	});
+});

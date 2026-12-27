@@ -264,11 +264,17 @@ export function seriesAssignmentOf(searchParams: ReadonlyURLSearchParams): strin
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
  * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
- * `series-tuiles`), « Mon travail » pour les automatismes du jour (chantier
+ * `series-tuiles`), l'aperçu ou la page d'un modèle de chapitre, ou le chapitre
+ * d'une classe, si le prof l'y teste (chantier `tester-series`), « Mon travail » pour les automatismes du jour (chantier
  * `aujourd-hui`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
 	const from = searchParams.get(FROM_PARAM);
+	const chapterReturn =
+		templatePreviewReturn(searchParams) ??
+		templateEditorReturn(searchParams) ??
+		classChapterReturn(searchParams);
+	if (chapterReturn) return chapterReturn;
 	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
 	if (from === FROM_SERIES) return SERIES_RETURN;
 	if (from === FROM_STUDENT_WORK) return STUDENT_WORK_RETURN;
@@ -356,7 +362,15 @@ export function templatePreviewHref(templateId: string): string {
 
 /** Ajoute à la page d'une ressource de quoi revenir à l'aperçu du modèle. */
 export function fromTemplatePreview(pageHref: string, templateId: string): string {
-	return `${pageHref}?${FROM_PARAM}=${TEMPLATE_PREVIEW_FROM}&${TEMPLATE_PARAM}=${encodeURIComponent(templateId)}`;
+	return withParams(pageHref, {
+		[FROM_PARAM]: TEMPLATE_PREVIEW_FROM,
+		[TEMPLATE_PARAM]: templateId
+	});
+}
+
+/** Ajoute des paramètres à une adresse qui en porte peut-être déjà (lien de série). */
+function withParams(href: string, params: Record<string, string>): string {
+	return `${href}${href.includes('?') ? '&' : '?'}${new URLSearchParams(params).toString()}`;
 }
 
 /**
@@ -376,4 +390,48 @@ export function templatePreviewReturn(
 		return { href: templatePreviewHref(templateId), label: 'Retour à l’aperçu' };
 	}
 	return null;
+}
+
+// ============================================================================
+// SÉRIE TESTÉE PAR LE PROF — depuis la page d'un modèle de chapitre ou depuis le
+// chapitre d'une classe (bouton « Tester », chantier `tester-series`)
+// ============================================================================
+
+const TEMPLATE_EDITOR_FROM = 'modele-chapitre';
+const CLASS_CHAPTER_FROM = 'chapitre-classe';
+
+/** Série lancée depuis la page du modèle : « Quitter » y ramène. */
+export function fromTemplateEditor(launchHref: string, templateId: string): string {
+	return withParams(launchHref, {
+		[FROM_PARAM]: TEMPLATE_EDITOR_FROM,
+		[TEMPLATE_PARAM]: templateId
+	});
+}
+
+function templateEditorReturn(searchParams: ReadonlyURLSearchParams): ReturnLink | null {
+	const templateId = searchParams.get(TEMPLATE_PARAM);
+	if (searchParams.get(FROM_PARAM) !== TEMPLATE_EDITOR_FROM) return null;
+	if (!templateId || !UUID_PATTERN.test(templateId)) return null;
+	return {
+		href: `/dashboard/teacher/contenu/templates/${templateId}`,
+		label: 'Retour au modèle'
+	};
+}
+
+/** Série lancée par le prof depuis le chapitre d'une classe : « Quitter » y ramène. */
+export function fromClassChapter(launchHref: string, classId: string, chapterId: string): string {
+	return withParams(launchHref, {
+		[FROM_PARAM]: CLASS_CHAPTER_FROM,
+		[CLASS_PARAM]: classId,
+		[CHAPTER_PARAM]: chapterId
+	});
+}
+
+function classChapterReturn(searchParams: ReadonlyURLSearchParams): ReturnLink | null {
+	const classId = searchParams.get(CLASS_PARAM);
+	const chapterId = searchParams.get(CHAPTER_PARAM);
+	if (searchParams.get(FROM_PARAM) !== CLASS_CHAPTER_FROM) return null;
+	if (!classId || !UUID_PATTERN.test(classId)) return null;
+	if (!chapterId || !UUID_PATTERN.test(chapterId)) return null;
+	return { href: `/dashboard/teacher/cours/${classId}/${chapterId}`, label: 'Retour au chapitre' };
 }
