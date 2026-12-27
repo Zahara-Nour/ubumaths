@@ -6,8 +6,9 @@ _Mis à jour le 2026-12-27._
 
 - **État** : retouche de `0113c53d` écrite (lot `ecarts-modeles-pool` de `update-published-questions.ts`), simulation
   verte (36 cas de test, 400 tirages), vue à l'écran sur petit iPhone. Pas encore de PR.
-- **Prochaine action** : revue, PR, merge de la retouche ; ensuite David lance la commande de publication.
-- **En attente de David** : brancher `pool` maintenant, ou le laisser au chantier déjà prévu (question 2 ci-dessous).
+- **Prochaine action** : PR et merge ; puis, quand David a publié, relire la prod, barrer V430 et clore le lot.
+- **En attente de David** : après le merge, lancer la publication
+  (`pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-pool --publier`).
 - **Pièges** : `--publier` est lancé par David seul ; partir de la version **en base** du modèle, pas des anciens
   instantanés de `scripts/questions/` ; une case choix répond par des indices (« 0 », « 1 »), donc les `testSpecs`
   changent aussi.
@@ -30,3 +31,4 @@ _Mis à jour le 2026-12-27._
 2. Champ `pool`. **David : ne pas le retirer** (2026-12-27, déjà tranché le 2026-12-18 pour M65 : le brancher dans un
    chantier à part, `futurs-chantiers.md` § Modèles de questions). Prévu le 2026-02-11 (`8c2a119783`) comme mots proposés
    pendant la saisie ; seuls le type et la recopie ont été écrits, jamais l'affichage dans `BlankInput.svelte`.
+   Confirmé le même jour : pas dans ce lot.
