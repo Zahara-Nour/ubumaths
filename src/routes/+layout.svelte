@@ -71,6 +71,7 @@
 	import MathKeyboardClose from '#lib/components/MathKeyboardClose.svelte';
 	import { provideReaderGrade } from '#lib/dictionary/reader-grade.ts';
 	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
+	import { gererLeDefilementDesPages } from '#lib/utils/defilement-des-pages.ts';
 	import { untrack, type Component } from 'svelte';
 	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
 
@@ -106,6 +107,9 @@
 	beforeNavigate(({ from, to, willUnload }) => {
 		noteNavigationStart(from?.url.pathname ?? null, to?.url.pathname ?? null, willUnload);
 	});
+
+	// Une page neuve s'ouvre en haut, « Précédent » retrouve la page où on l'avait laissée (V423)
+	gererLeDefilementDesPages();
 
 	// Check if we're in a dashboard route
 	let isDashboardRoute = $derived(page.url.pathname.startsWith('/dashboard'));

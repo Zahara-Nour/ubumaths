@@ -251,7 +251,7 @@
 		// Update URL without full navigation
 		const url = new URL(window.location.href);
 		url.searchParams.set('seed', currentSeed.toString());
-		history.replaceState({}, '', url.toString());
+		history.replaceState(history.state, '', url.toString());
 	}
 
 	/**
@@ -264,7 +264,7 @@
 
 		const url = new URL(window.location.href);
 		url.searchParams.set('variation', variation.label);
-		history.replaceState({}, '', url.toString());
+		history.replaceState(history.state, '', url.toString());
 	});
 
 	// ============================================================================

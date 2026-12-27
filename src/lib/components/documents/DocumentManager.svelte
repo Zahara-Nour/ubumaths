@@ -6,6 +6,7 @@
 	import { Search, RefreshCw, FileText, Upload } from '@lucide/svelte';
 	import DocumentUploader from './DocumentUploader.svelte';
 	import DocumentCard from './DocumentCard.svelte';
+	import { remonterEnHaut } from '#lib/utils/defilement-des-pages.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import type { GradeCode } from '#lib/types/grades.ts';
 
@@ -90,9 +91,10 @@
 		loadDocuments(1);
 	}
 
-	function goToPage(page: number) {
+	async function goToPage(page: number) {
 		if (page >= 1 && page <= pagination.totalPages) {
-			loadDocuments(page);
+			await loadDocuments(page);
+			remonterEnHaut();
 		}
 	}
 </script>
